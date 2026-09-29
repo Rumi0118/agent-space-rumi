@@ -1,0 +1,1795 @@
+﻿# synology-git-backend.ps1  (v2.11.1)
+# ==============================================================================
+# COMPLETE USAGE DOCS: README.md (next to this script)
+# CHANGE HISTORY:      git log on this file (asset-set v0.8+: no local CHANGELOG.md;
+#                       git history is the audit trail)
+# Read README.md first if you are unsure about params, examples, or edge cases.
+#
+# v2.11.1 (remove-commit bugfix, found by real skills-delete e2e testing, not
+#   theoretical): v2.11.0's `remove-commit` had two bugs that together made it
+#   fail on its one real call site (skills-delete removing a whole skill
+#   directory):
+#   1) it called Assert-TaxonomyAllowsWrite against the bare trimmed
+#      RemotePath, but taxonomy's directory patterns are trailing-slash
+#      anchored (same class of bug 'move' already works around by appending
+#      '/' to its destination before checking) -- a directory RemotePath with
+#      no trailing slash always failed the check. Fixed by dropping the
+#      taxonomy check entirely (matching plain `remove`, which never had one;
+#      unlike `move`, remove-commit's target can be a file OR a directory, so
+#      there is no single safe normalization to append).
+#   2) it added the bare directory RemotePath itself to Invoke-PublishCore's
+#      -PathList, but publish-noise-guard compares PathList entries against
+#      individual `git status` file lines with an exact string match -- a
+#      directory string never equals any per-file line inside it, so every
+#      legitimate directory removal was misreported as noise and refused.
+#      Fixed by expanding RemotePath into the actual per-file path(s) `git
+#      status --porcelain` reports for it (same parsing convention
+#      publish-noise-guard itself uses), via Invoke-SSH (not
+#      Invoke-SSH-Silent, whose blanket .Trim() was found to strip the
+#      leading space off a single-line " D path"-style status entry,
+#      corrupting the fixed-width status-code parsing all of this depends on).
+#   See 07-plans/skills-delete-atomic-remove-commit/skills-delete-atomic-remove-commit.md
+#   for the full trail (Contract, Decision Records, Evidence).
+#
+# v2.11.0 (single-path atomic remove+commit): new `remove-commit` action closes
+#   the same lock-hold-gap risk that v2.10.0's `write-commit` closed, but for
+#   deletions. The prior pattern -- an independent `remove` call followed later
+#   by an independent `publish` call -- released the remote-lock in between, so
+#   a process interrupted after `remove` but before `publish` left the remote
+#   working tree with a path removed on disk but not committed, with no
+#   rollback. `remove-commit` runs confirm-exists(idempotent-if-absent) ->
+#   git rm -> optional merge of caller -Paths (same comma-split convention as
+#   `publish`/`push-files`) -> scoped commit -> push as ONE call, added to
+#   $mutatingActions so it holds the remote-lock for the whole sequence. No-op
+#   (no commit) if there is nothing pending to commit, so idempotent repeat
+#   calls never produce empty commits. Like `write-commit`, calls
+#   `Invoke-PublishCore -WarnOnPushFailure`: the git rm + commit is already a
+#   permanent local state change once it lands, so a push failure (not a
+#   rebase failure) is reported as a warning rather than a hard failure --
+#   a later successful push of any kind carries it along. Does not add a
+#   baseline-guard (sha256 freshness check): plain `remove` never had one
+#   either (no "content" to hash-compare for a deletion), and remove-commit
+#   deliberately keeps the same protection surface. See
+#   07-plans/skills-delete-atomic-remove-commit/skills-delete-atomic-remove-commit.md
+#   for the full design Contract and Decision Record.
+#
+# v2.10.0 (single-file atomic write+commit): new `write-commit` action closes the
+#   race window between separate `write` and `publish` calls -- two sessions
+#   interleaving write(A) -> write(B) -> publish(B) -> publish(A) could silently
+#   clobber each other because the baseline check and the commit happened in two
+#   independent script invocations with the remote-lock released in between.
+#   `write-commit` runs taxonomy-check -> baseline-check -> scp -> scoped commit
+#   -> push as ONE call, added to $mutatingActions so it holds the remote-lock
+#   for the whole sequence. On a baseline mismatch it also downloads the current
+#   remote content to `<LocalFile>.remote-latest` so the caller does not need a
+#   separate `read` round-trip. Push failure (not rebase failure) is reported as
+#   a WARNING, not a hard failure -- the local commit already succeeded and is
+#   simply behind origin; a later successful push (of any kind) carries it
+#   along. `Invoke-PublishCore` gained an internal `-WarnOnPushFailure` switch
+#   for this; existing `publish`/`push-files` callers do not pass it and are
+#   unaffected (rebase failures still hard-fail everywhere, unchanged).
+#
+# v2.9.0 (upload/push reliability pass): publish gains -IgnoreNoise (explicit
+#   opt-in partial-force -- when set, publish-noise-guard downgrades from a
+#   hard refuse to a warning and proceeds using only -Paths; every use appends
+#   one line to an audit log so silent widening of scope is never invisible).
+#   New verify-published action independently confirms the SECOND hop (this
+#   repo is a two-hop mirror: dev machine -> jenkins host "origin" -> true
+#   upstream git.synology.inc) by comparing jenkins host HEAD to
+#   `git ls-remote $UpstreamRemote` on the jenkins host itself, not just
+#   `git ls-remote origin` from the caller (which only proves the FIRST hop).
+#   New delete-branch action does both hops of branch deletion in one call
+#   (push --delete then local branch -d) and reminds the caller to
+#   `git fetch --prune` on their own dev machine.
+#
+# INSTALLATION NOTE (Claude Code users):
+#   This script has 17 Actions x N -RemotePath / -LocalFile / -SshKey variants.
+#   Without a wildcard allow rule, every distinct invocation triggers a new
+#   permission prompt and the allow list explodes.
+#   See README.md section "Installation -- Claude Code permission rule" for the required
+#   PowerShell(& "...\synology-git-backend.ps1" *) wildcard entry to add to
+#   .claude/settings.local.json before first use.
+# ==============================================================================
+# synology-git backend implementation of the asset-storage-path SKILL contract.
+# All operations execute on the remote host via SSH to a Jenkins-hosted git
+# working tree; no local clone required.
+#
+# Connection identity is passed via params (-RemoteHost -Port -SshUser -SshKey
+# -RemoteRoot); no per-machine config file dependency. One script serves N
+# remote records -- each caller supplies its own identity.
+#
+# Actions (asset-storage-path SKILL contract):
+#   status / read / write / list / remove / publish / describe
+# Actions (read-only extensions, v1.4.0+, for local-vs-git drift detection):
+#   rev-parse / diff-paths
+# Actions (read-only extensions, v1.6.0+, for remote repo search):
+#   find / grep
+#
+# push-files -FileMapFile <path> [-Message] (v2.7.0+):
+#   Multi-file batch upload in one mutex-held operation. -FileMapFile points to a
+#   local JSON file: an array of { "local": "<local path>", "remote": "<remote
+#   path relative to RemoteRoot>" }. Path values must be legal JSON strings --
+#   use forward slashes or escaped backslashes (raw single backslashes are not
+#   valid JSON escapes); parse failure is a fail-closed refusal, not a lenient
+#   reinterpretation.
+#   Batch semantics: two zero-side-effect precheck rounds run over EVERY entry
+#   before any scp happens -- (1) taxonomy (Assert-TaxonomyAllowsWrite, no SSH
+#   write) then (2) baseline-guard (same sidecar/hash comparison as -Action
+#   write, pure SSH read via Get-RemoteFileHash). Any single entry failing
+#   either round refuses the WHOLE batch -- nothing is scp'd. Only once both
+#   rounds pass for all entries does the actual scp phase run. A failure during
+#   the scp phase itself (extremely rare given the prechecks; treated as a
+#   race) aborts the remaining entries and is reported -- files already scp'd
+#   in that phase are NOT rolled back.
+#   -Message omitted: files are scp'd only (write semantics), no commit --
+#   matches -Action write's behavior, not treated as an error.
+#   -Message provided: after all files are scp'd, runs a single scoped
+#   commit+push over exactly the -FileMapFile 'remote' paths (reuses the same
+#   Invoke-PublishCore code path -Action publish uses -- this action never
+#   recursively invokes this script itself, since Enter-RemoteLock has no
+#   reentrancy protection).
+#   push-files is a mutating action: it acquires the same remote mutex lock as
+#   write/publish/remove/archive-plan/revert-and-sync, once, for the whole
+#   batch.
+#
+# write-commit -RemotePath X -LocalFile Y -Message/-MessageFile Z (v2.10.0+):
+#   Single-file atomic "check freshness -> write -> commit(+push)" action.
+#   Same input contract as -Action write (-LocalFile holds the FULL new
+#   content, not a diff/patch) plus the same required message args as
+#   -Action publish. Sequence, all inside ONE Enter-RemoteLock hold:
+#     taxonomy check (Assert-TaxonomyAllowsWrite, never bypassable by -Force)
+#     -> baseline check (Assert-BaselineAllowsWrite, -Force bypasses this one)
+#     -> mkdir+scp upload -> Invoke-PublishCore scoped single-file commit+push.
+#   This closes the race window that plain write+publish (two independent
+#   script invocations, lock released in between) cannot: two sessions
+#   interleaving write(A) -> write(B) -> publish(B) -> publish(A) could
+#   silently clobber each other today; write-commit makes the whole
+#   check-write-commit-push sequence indivisible under the same mutex.
+#   On a baseline mismatch, in addition to the usual refusal, the current
+#   remote content is downloaded to `<LocalFile>.remote-latest` so the caller
+#   can inspect it without a separate -Action read round-trip. No auto-merge,
+#   no auto-retry -- the caller must re-read, re-edit, and call again.
+#   Push failure is a WARNING, not a hard failure: by this point the local
+#   commit already succeeded (a real, permanent state), so a push failure
+#   (e.g. upstream maintenance window) does not roll it back or need
+#   retrying by hand -- any later successful push (of any kind, on any file)
+#   carries every pending local commit along. A `git pull --rebase` failure
+#   is NOT downgraded the same way -- that means the local branch history
+#   itself needs manual resolution (e.g. blocked by another session's dirty
+#   working tree) and stays a hard failure like -Action publish's existing
+#   behavior.
+#   Single file only -- not a batch verb like push-files. -SkipRebase and
+#   -IgnoreNoise are accepted and forwarded to the same Invoke-PublishCore
+#   path -Action publish uses.
+#   write-commit is a mutating action: it acquires the same remote mutex
+#   lock as write/publish/remove/archive-plan/revert-and-sync/push-files.
+#
+# Auto-skill-sync (v1.5.0+, silent, claude-skills repo only):
+#   Every action below except describe/rev-parse/diff-paths first runs a
+#   silent auto-sync check when -RemoteRoot is the claude-skills repo path.
+#   It re-uses rev-parse + a local cache (auto-sync-cache.json, next to this
+#   script) to cheaply detect "did HEAD move since last check" -- if not, it
+#   does nothing further. If HEAD moved, it reads the NAS PUBLISH-record
+#   (same Item<->GitRel mapping asset.ps1's git-drift-status uses) to find
+#   which governed skills/hooks files actually changed, and silently pulls
+#   ONLY the ones with no local divergence (local .basehash sidecar matches
+#   current local content) -- files with local edits, no sidecar, or genuine
+#   conflicts are left untouched, not even mentioned.
+#   Output contract: nothing pulled -> zero extra output, the wrapped action's
+#   own output is completely unchanged. Something pulled -> a short
+#   "[auto-sync] pulled N ..." block is printed before the action's own
+#   output. Any failure inside the auto-sync check (SSH down, NAS unreachable)
+#   is swallowed -- it never blocks or fails the caller's actual request.
+#   Deliberately scoped to RemoteRoot == the claude-skills repo: this keeps
+#   the backend a generic git primitive provider for any other repo that
+#   might use it, rather than hard-wiring skill-sync behavior into every
+#   invocation regardless of which repo is being operated on.
+#
+# remove -RemotePath X:
+#   Deletes X from the remote working tree (rm -rf). Does NOT commit/push --
+#   call publish afterward (git add -A will stage the deletion). Refuses to
+#   remove RemoteRoot itself or a path containing '..' (guard against wiping
+#   the whole working tree via a bad -RemotePath).
+#
+# rev-parse:
+#   Read-only. Returns the remote repo's current HEAD sha (plain text, one
+#   line). No writes, no side effects.
+#
+# diff-paths -BaseRef <sha> -Paths <comma-separated, no spaces>:
+#   Read-only. Returns "git diff --name-only <BaseRef> HEAD -- <paths>" --
+#   one relative path per line, empty output if nothing changed under those
+#   paths since BaseRef. -Paths follows the same single-comma-joined-string
+#   convention as publish -Paths (see below) -- no CLI array-binding footgun.
+#
+# find -Pattern <glob> [-RemotePath <subdir>]:
+#   Read-only. Case-insensitive filename search under RemoteRoot (or
+#   RemoteRoot/-RemotePath if given). Wraps "find ... -iname '<glob>'",
+#   excludes .git/, paths printed relative to RemoteRoot, capped at 500
+#   results. Added v1.6.0 to replace raw ad-hoc `ssh ... find` calls.
+#
+# grep -Pattern <regex> [-RemotePath <subdir>]:
+#   Read-only. Content search under RemoteRoot (or RemoteRoot/-RemotePath),
+#   wraps "grep -rn --exclude-dir=.git '<pattern>' ...", paths printed
+#   relative to RemoteRoot, capped at 200 matching lines. Pattern is a
+#   plain grep -E-compatible string, not shell-interpreted. Added v1.6.0
+#   to replace raw ad-hoc `ssh ... grep` calls.
+#
+#   find/grep are NOT a general git-command passthrough: only these two
+#   fixed-semantic, read-only, output-capped verbs are exposed, deliberately,
+#   to keep the SSH-exposed action surface auditable (same rationale as
+#   rev-parse / diff-paths above).
+#
+# Space/special-char path quoting (v2.8.0, redo of the O3/O4 audit that
+# previously under-counted this bug class):
+#   Two DIFFERENT quoting domains exist in this script and must not be
+#   confused with each other:
+#   (1) Invoke-SSH(-Silent) -RemoteCmd "<...> $var <...>" -- $var is
+#       interpolated by PowerShell into a string that is then executed
+#       VERBATIM by the remote bash shell. An unquoted $var here WILL be
+#       word-split by bash on spaces/parens/etc (reproduced directly:
+#       `bash: test: .../1.: binary operator expected` on a space-containing
+#       path). Fix: wrap the interpolated variable in bash single quotes at
+#       the PowerShell string-authoring level, e.g. "cat '$fullPath'" --
+#       same convention already used for `sha256sum '$RemoteFullPath'` and
+#       `mkdir -p '$parentDir'`. v2.8.0 applied this to the remaining
+#       category-(a) sites this class covers: read's ephemeral `cat`, list's
+#       `ls -1 --file-type`, remove's `test -e` and `rm -rf`, and find/grep's
+#       `$target` (the -Pattern portion was already quoted).
+#   (2) & scp ... "${SshUser}@${RemoteHost}:${fullPath}" -- this is a scp
+#       remote-spec, NOT a bash command string. It is parsed by the LOCAL
+#       scp client, not by a remote shell. Whether spaces in $fullPath are a
+#       problem here depends entirely on which wire protocol scp negotiates.
+#       CAVEAT (found during a 2026-09-04 re-audit): a bare `scp` invocation
+#       on this machine resolves via PATH, and there are TWO different
+#       scp.exe builds installed with different behavior -- do not assume
+#       "the host's scp version" without checking which one PATH actually
+#       picks:
+#         - `C:\Program Files\Git\usr\bin\scp.exe` (OpenSSH_10.3p1) -- Git's
+#           bin directory precedes System32 in PATH on this machine, so THIS
+#           is the binary a bare `& scp` call in this script actually
+#           invokes.
+#         - `C:\WINDOWS\System32\OpenSSH\scp.exe` (OpenSSH_for_Windows_9.5p1)
+#           -- present on the system but NOT the one this script invokes
+#           under current PATH ordering.
+#       Empirically verified against a live remote path containing both a
+#       space and parens (`.../sub dir/a b.md`, `.../paren(test)/f.md`):
+#       - Unquoted (the code exactly as written below): round-trips
+#         byte-for-byte via `read -LocalFile` / `write -LocalFile` on BOTH
+#         scp.exe builds. Safe either way -- this is why the code is left
+#         unquoted.
+#       - Backslash-escaping the space: reproduces "No such file or
+#         directory" on the System32 build (OpenSSH_for_Windows_9.5p1) --
+#         but does NOT regress on the Git build (OpenSSH_10.3p1), i.e. the
+#         build this script actually invokes. An earlier pass at this
+#         comment claimed escaping was "a demonstrated regression under the
+#         protocol this script actually uses" -- that claim tested the
+#         wrong binary (System32's, not Git's) and has been corrected here.
+#       Conclusion: the scp remote-spec lines are intentionally left
+#       UNQUOTED as-is (`${fullPath}` etc, no escaping) because that is
+#       verified safe on every scp build present on this host, not because
+#       escaping was proven unsafe on the one actually in use -- it wasn't,
+#       once tested against the right binary. Do NOT "fix" these to match
+#       the bash-string convention in (1); it is a different domain and
+#       unquoted is already correct here. If PATH ordering on this or any
+#       other machine ever changes so a different scp build resolves first,
+#       or if this script starts passing `-O` / targets a pre-9.0 OpenSSH
+#       client, re-verify from scratch against whichever binary is actually
+#       invoked -- do not assume this reasoning transfers by analogy.
+#
+# Stale-baseline guard (non-optional contract primitive):
+#   read  -LocalFile Y  -> downloads Y, records Y.basehash (sha256)
+#   write -LocalFile Y  -> compares Y.basehash vs current remote sha256; refuses
+#                          to overwrite on mismatch or missing sidecar
+#   -Force              -> skip the guard (use only after manual reconciliation)
+#
+# Taxonomy rule engine (v2.0.0+, RemoteRoot == /home/jenkins/claude-skills only):
+#   Every write first fetches TAXONOMY.rules.json from the remote root and
+#   checks -RemotePath against its allow / deny patterns. Behaviour:
+#     - allow match  -> proceed to baseline guard
+#     - deny match   -> REFUSE with the deny hint
+#     - no match     -> REFUSE with the full allow list printed
+#     - fetch fail   -> REFUSE (fail-closed: broken rules.json cannot allow writes)
+#   Two special paths are exempt (chicken-and-egg): TAXONOMY.md and
+#   TAXONOMY.rules.json themselves. -Force does NOT bypass this check -- it only
+#   bypasses the baseline guard. The intent is to make it impossible for a
+#   caller (or a confused Claude session) to silently create new top-level
+#   directories, typo variants like 09-archived/, or drop SKILL.md at repo root.
+#   Extending the taxonomy is a deliberate two-step: write TAXONOMY.rules.json
+#   (special-path exempt), publish, then the new pattern becomes writable.
+#
+# Caller-friendly params: -Message (raw string) OR -MessageFile (path).
+# The raw-string path writes to a temp file inside this script and cleans up in
+# a finally block, so Claude tool calls do NOT need Remove-Item and cannot trip
+# the permission-lifecycle PreToolUse guard.
+#
+# publish -Paths <comma-separated string, no spaces>:
+#   Scoped stage -- runs "git add -- <path1> <path2> ..." instead of "git add -A".
+#   Use this whenever the caller knows exactly which files it wrote (the normal
+#   case: one or more prior -Action write calls). Falls back to "git add -A"
+#   (with a warning) only when -Paths is omitted.
+#
+#   -Paths is a single STRING (comma-separated), not a PowerShell array. This
+#   is deliberate: when this script is invoked via `-File ... -Paths a b c`
+#   (the normal Claude Code / external-shell calling convention), PowerShell
+#   only binds the first space-separated token to a [string[]] parameter and
+#   silently drops the rest -- no error, no warning, just a smaller commit
+#   than intended. A single comma-joined string sidesteps that CLI-binding
+#   footgun entirely. Correct: -Paths 'a/one.md,b/two.md'. Wrong (silently
+#   loses b/two.md pre-v1.3.0, now ends up as one literal path segment):
+#   -Paths 'a/one.md' 'b/two.md'.
+#
+# Remote mutex lock (v2.6.0+, write/remove/publish/archive-plan/revert-and-sync only):
+#   Every mutating action SSHes into the same remote working tree and does
+#   scp/git add/commit/pull --rebase/push in place -- with multiple machines
+#   or sessions hitting it concurrently, two SSH sessions can interleave
+#   mid-sequence (one caller's scp landing between another's git add and git
+#   commit, producing a commit whose message/authorship belongs to one caller
+#   but whose content is another's -- observed directly during RED-baseline
+#   testing, not theoretical). To prevent this, every mutating action first
+#   acquires an exclusive lock at /tmp/.sgb-lock-<sanitized-RemoteRoot> on the
+#   remote host -- deliberately outside the git working tree, so the lock
+#   directory never shows up as untracked noise under publish-noise-guard.
+#   Lock contract:
+#     - Acquire is a single SSH round trip (atomic mkdir + owner-file write in
+#       one remote shell invocation), so the winner cannot be interrupted
+#       mid-acquire by a second caller's SSH session landing in between.
+#     - A lock dir with no owner file yet (the winner is between its mkdir and
+#       its owner-file write) is treated as BUSY:INITIALIZING and retried --
+#       UNLESS the lock directory's own mtime is already >30s old, in which
+#       case the presumed winner crashed mid-acquire and the lock is stolen
+#       (STOLE_STALE:INITIALIZING_TIMEOUT). This 30s threshold is deliberately
+#       separate from and much shorter than the held-lock staleness window
+#       below -- a live winner writes its owner file within ~1s.
+#     - Once an owner file exists, staleness is heartbeat-based, not raw
+#       hold-time: every individual SSH/scp step inside a locked action
+#       touches the owner file, so a legitimately slow multi-step operation
+#       (large scp, flaky link) is never stolen from mid-operation. A held
+#       lock is only stolen (STOLE_STALE:<old-owner-line>) once >600s have
+#       elapsed since the *last* heartbeat, not since acquisition.
+#       Accepted residual limit: heartbeat fires between steps, so if any
+#       single step itself runs longer than 600s, the holder is genuinely
+#       alive but stealable mid-step -- the original race reproduced, but
+#       scoped to that one step's data. Not further mitigated in v2.6.0 since
+#       no step on this link has ever been observed to approach that
+#       duration; revisit if a future step could plausibly exceed it.
+#     - Pathological-mkdir-stall edge case (accepted, not separately
+#       mitigated): if the single acquire shell invocation itself stalls past
+#       30s before writing its own owner file and gets stolen, its delayed
+#       owner-write on resume corrupts the new holder's owner file, causing
+#       that holder's later Exit-RemoteLock to silently no-op until the 600s
+#       timeout. This requires a far more pathological stall than the
+#       already-accepted single-step limit above.
+#     - RemoteRoot-uniqueness assumption: the lock path is derived from
+#       RemoteRoot alone (sanitized to [a-zA-Z0-9_]), so it only distinguishes
+#       between different repos, not different callers of the same repo (by
+#       design -- that IS the mutex). Checked against every current caller's
+#       config today; if a second distinct RemoteRoot is ever onboarded,
+#       re-verify the sanitization does not collide with an existing one.
+#     - Version-skew across machines (accepted, out of scope for this change):
+#       each machine keeps its own separate local canonical copy of this
+#       script. Deploying this lock to the remote canonical copy does NOT
+#       retroactively update any other machine's local copy -- those machines
+#       continue running pre-lock behavior (no lock acquired, no protection)
+#       until someone manually re-syncs them. This is a known, accepted gap,
+#       not a defect of the lock logic itself; no fleet-wide sync/notify
+#       mechanism is built as part of this change.
+#     - No -Force bypass for lock contention -- heartbeat-based staleness is
+#       the only escape hatch, by design. A caller that times out waiting for
+#       the lock (-LockTimeoutSec, default 90s) gets a typed LOCK_TIMEOUT
+#       error object (Owner, AgeSec) instead of a generic failure, so a
+#       retry wrapper can branch on it without string-matching free text.
+#     - Read-only actions (status/read/list/describe/rev-parse/diff-paths/
+#       find/grep) never touch the lock -- they were never part of the race,
+#       and can run freely even while a writer holds it.
+#
+# All internal messages in English (avoids PowerShell -File encoding pitfall).
+
+param(
+    [Parameter(Mandatory)]
+    [ValidateSet('status','read','write','list','remove','publish','describe','rev-parse','diff-paths','find','grep','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit')]
+    [string]$Action,
+
+    # Connection identity (mandatory except when Action = describe)
+    [string]$RemoteHost,
+    [int]$Port,
+    [string]$SshUser = 'root',
+    [string]$SshKey,
+    [string]$RemoteRoot,
+
+    # Action-specific params
+    [string]$RemotePath,
+    [string]$LocalFile,
+    [string]$Message,
+    [string]$MessageFile,
+    [string]$Paths,
+    [string]$BaseRef,
+    [string]$Pattern,
+    [int]$Count,
+    [switch]$SkipRebase,
+    [switch]$DryRun,
+    [switch]$Force,
+    [switch]$IgnoreNoise,
+    [int]$LockTimeoutSec = 90,
+    [string]$FileMapFile,
+    [string]$UpstreamRemote = 'origin',
+    [string]$BranchName,
+    [string]$AuditLogPath
+)
+
+$ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$OutputEncoding           = [System.Text.Encoding]::UTF8
+
+# describe returns backend metadata; needs no identity, no remote call.
+if ($Action -eq 'describe') {
+    $meta = [ordered]@{
+        backend         = 'synology-git'
+        identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
+        capabilities    = @('status','read','write','list','remove','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit')
+        version         = '2.11.1'
+    }
+    $meta | ConvertTo-Json -Compress
+    exit 0
+}
+
+# ---- Validate identity params (all remaining actions require them) -------------
+$missing = @()
+if (-not $RemoteHost) { $missing += 'RemoteHost' }
+if (-not $Port)       { $missing += 'Port' }
+if (-not $SshKey)     { $missing += 'SshKey' }
+if (-not $RemoteRoot) { $missing += 'RemoteRoot' }
+if ($missing.Count -gt 0) {
+    throw "Missing required identity params for action '$Action': $($missing -join ', '). Supply -RemoteHost -Port -SshKey -RemoteRoot (and -SshUser if not 'root')."
+}
+$sshKeyPath = [Environment]::ExpandEnvironmentVariables($SshKey)
+if (-not (Test-Path $sshKeyPath)) { throw "-SshKey path not found on this machine: $sshKeyPath" }
+
+# ---- Helpers -------------------------------------------------------------------
+function Invoke-SSH {
+    param([string]$RemoteCmd, [string]$Desc)
+    # PS 5.1 note: do NOT use 2>&1 on native commands -- wraps stderr as ErrorRecord
+    # and sets $? to $false even when exit code is 0. Instead, temporarily flip
+    # $EAP to 'Continue' around the native call so stderr chatter (e.g. ssh's
+    # "Permanently added 'host' to the list of known hosts.") prints as-is
+    # without being trapped as terminating error. Real ssh errors still surface
+    # via non-zero $LASTEXITCODE.
+    # `-o LogLevel=ERROR` filters most INFO/WARNING but does not cover the
+    # accept-new host-key message, which is emitted outside the logging path.
+    $prevEAP = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $out = & ssh -o LogLevel=ERROR -p $Port -i $sshKeyPath "${SshUser}@${RemoteHost}" $RemoteCmd
+        $code = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $prevEAP
+    }
+    if ($code -ne 0) {
+        Write-Output "FAIL step: $Desc"
+        Write-Output "Remote command: $RemoteCmd"
+        throw "SSH step failed (exit $code): $Desc"
+    }
+    return $out
+}
+
+function Invoke-SSH-Silent {
+    # Same as Invoke-SSH but does not throw on non-zero exit; returns empty string.
+    # Used for probes like "does this file exist on remote?".
+    param([string]$RemoteCmd)
+    $prevEAP = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $out = & ssh -o LogLevel=ERROR -p $Port -i $sshKeyPath "${SshUser}@${RemoteHost}" $RemoteCmd 2>$null
+    } finally { $ErrorActionPreference = $prevEAP }
+    if ($LASTEXITCODE -ne 0) { return '' }
+    return ($out -join "`n").Trim()
+}
+
+function Get-LocalFileHash {
+    param([string]$FullPath)
+    if (-not (Test-Path $FullPath)) { return $null }
+    $bytes = [System.IO.File]::ReadAllBytes($FullPath)
+    $sha   = [System.Security.Cryptography.SHA256]::Create()
+    return ($sha.ComputeHash($bytes) | ForEach-Object { $_.ToString('x2') }) -join ''
+}
+
+function Get-RemoteFileHash {
+    # Returns sha256 hex string, or empty string if file does not exist on remote.
+    param([string]$RemoteFullPath)
+    $cmd = "sha256sum '$RemoteFullPath' 2>/dev/null | awk '{print `$1}'"
+    return (Invoke-SSH-Silent -RemoteCmd $cmd)
+}
+
+function Get-CommitMessage {
+    # Caller-friendly: -Message (raw string) OR -MessageFile (path). One required.
+    if ($MessageFile) {
+        if (-not (Test-Path $MessageFile)) { throw "-MessageFile not found: $MessageFile" }
+        return (Get-Content -Path $MessageFile -Raw -Encoding UTF8).TrimEnd()
+    }
+    if ($Message) { return $Message }
+    throw "Commit message required. Options: -Message '<short msg>' or -MessageFile <path> (preferred for multi-line / CJK)."
+}
+
+function Assert-TaxonomyAllowsWrite {
+    # v2.0.0+ taxonomy rule engine (only enforced on the claude-skills repo,
+    # which is the only RemoteRoot whose taxonomy this backend knows about).
+    # Fetches TAXONOMY.rules.json fresh via ssh cat, evaluates -RemotePath
+    # against its allow-then-deny lists. Fail-closed: unfetchable / unparseable
+    # rules.json refuses all writes so a broken taxonomy cannot silently open
+    # the gate.
+    param(
+        [string]$RemotePath,
+        [string]$RemoteRoot
+    )
+
+    # Only claude-skills repo has a TAXONOMY. Other repos: no-op (this backend
+    # stays a generic git primitive for any other repo that might use it).
+    if ($RemoteRoot -ne '/home/jenkins/claude-skills') { return }
+
+    # Special-path exemption (chicken-and-egg: updating the rules requires
+    # writing to them).
+    $specialPaths = @('TAXONOMY.md', 'TAXONOMY.rules.json')
+    if ($specialPaths -contains $RemotePath) { return }
+
+    $rulesRaw = Invoke-SSH-Silent -RemoteCmd "cat $RemoteRoot/TAXONOMY.rules.json 2>/dev/null"
+    if (-not $rulesRaw) {
+        throw @"
+Refusing to write $RemotePath : could not fetch TAXONOMY.rules.json (fail-closed).
+  path: $RemoteRoot/TAXONOMY.rules.json
+Cannot evaluate whether this path is allowed. Fix rules.json on remote first,
+or pass -Force to bypass BOTH taxonomy and baseline guards (only for reconciled edits).
+"@
+    }
+    try {
+        $rules = $rulesRaw | ConvertFrom-Json -ErrorAction Stop
+    } catch {
+        throw @"
+Refusing to write $RemotePath : TAXONOMY.rules.json is not valid JSON (fail-closed).
+  parse error: $($_.Exception.Message)
+Fix at $RemoteRoot/TAXONOMY.rules.json before any non-special-path write can proceed.
+"@
+    }
+
+    # allow-first: precise allow patterns can override broader deny patterns
+    # (e.g. `03-skills/<bucket>/index.md` beats a hypothetical broad deny of
+    # flat *.md under 03-skills/<bucket>/).
+    foreach ($a in @($rules.allow)) {
+        if ($RemotePath -cmatch $a.pattern) { return }
+    }
+    # deny: matched -> hint-rich refusal
+    foreach ($d in @($rules.deny)) {
+        if ($RemotePath -cmatch $d.pattern) {
+            throw @"
+Refusing to write $RemotePath : taxonomy deny matched.
+  matched pattern: $($d.pattern)
+  hint:            $($d.hint)
+See TAXONOMY.md for the full taxonomy. -Force does NOT bypass this check
+(taxonomy structure integrity is not a per-file baseline concern).
+"@
+        }
+    }
+    # no allow, no deny -> generic refusal with the full allow catalog
+    $allowSummary = (@($rules.allow) | ForEach-Object { '  ' + $_.pattern + '   ' + $_.desc }) -join "`n"
+    throw @"
+Refusing to write $RemotePath : path is not in the TAXONOMY allow list.
+Allowed patterns:
+$allowSummary
+See TAXONOMY.md for guidance. If this is a legitimate NEW pattern:
+  1) write TAXONOMY.rules.json with the added pattern (special-path exempt)
+  2) publish
+  3) then write your new asset
+"@
+}
+
+function Assert-BaselineAllowsWrite {
+    # Extracted (v2.7.0) from the inline baseline-guard block that used to live
+    # only in the 'write' action, so 'push-files' can run the identical
+    # zero-side-effect precheck (pure SSH read via Get-RemoteFileHash, no scp)
+    # over every entry in its batch before any file is uploaded. 'write' now
+    # calls this too -- same logic, same error text, single source of truth.
+    param(
+        [string]$RemotePath,
+        [string]$LocalFile,
+        [string]$RemoteRoot
+    )
+    $fullPath     = "$RemoteRoot/$RemotePath"
+    $baseHashFile = "$LocalFile.basehash"
+
+    $currentRemoteHash = Get-RemoteFileHash -RemoteFullPath $fullPath
+    $sidecarExists     = Test-Path $baseHashFile
+
+    if ($currentRemoteHash -eq '') {
+        # Remote file does not exist
+        if ($sidecarExists) {
+            throw @"
+Refusing to write $RemotePath : sidecar exists but remote file is gone.
+  sidecar:      $baseHashFile
+  remote path:  $fullPath (does not exist)
+The remote may have been deleted after your last read. Re-read to confirm state:
+  synology-git-backend.ps1 -Action read -RemotePath $RemotePath -LocalFile $LocalFile <identity params>
+Or if you intentionally want to (re)create the file, pass -Force.
+"@
+        }
+        # sidecar missing + remote missing = first upload, allowed
+    } else {
+        # Remote file exists
+        if (-not $sidecarExists) {
+            throw @"
+Refusing to overwrite $RemotePath : no baseline recorded for $LocalFile.
+  remote sha256: $currentRemoteHash
+Fetch the current version first:
+  synology-git-backend.ps1 -Action read -RemotePath $RemotePath -LocalFile $LocalFile <identity params>
+then re-apply your edits on top of the downloaded file, and write again.
+(Only pass -Force if you have already confirmed your version supersedes the remote one.)
+"@
+        }
+        $baseHash = (Get-Content -Path $baseHashFile -Raw).Trim()
+        if ($baseHash -ne $currentRemoteHash) {
+            throw @"
+Refusing to overwrite $RemotePath : remote changed since you last read it.
+  baseline hash: $baseHash
+  current hash:  $currentRemoteHash
+Someone else pushed newer content. Re-fetch with:
+  synology-git-backend.ps1 -Action read -RemotePath $RemotePath -LocalFile $LocalFile <identity params>
+merge your changes on top, then write again.
+(Only pass -Force if you have already reconciled the two versions by hand.)
+"@
+        }
+        # sidecar matches remote -- allowed
+    }
+}
+
+function Show-PostCommitReminders {
+    Write-Output ""
+    Write-Output "=========================================="
+    Write-Output "  [POST-COMMIT JUDGMENT REMINDERS]"
+    Write-Output "  Script cannot judge these -- Claude must:"
+    Write-Output "=========================================="
+    Write-Output ""
+    Write-Output "  1. TODO UPDATE"
+    Write-Output "     Does this commit resolve or advance a TODO item?"
+    Write-Output "     - YES -> update the TODO (see todo-management SKILL)"
+    Write-Output "     - NO  -> proceed"
+}
+
+function Show-ProjectGovernanceReminder {
+    # project-run-02project-write-gate (2026-09-07): advisory-only reminder,
+    # printed at every real commit-producing entry point (Invoke-PublishCore's
+    # callers -- publish/remove-commit/push-files/write-commit -- and
+    # revert-and-sync, which bypasses Invoke-PublishCore entirely). Never
+    # throws, never blocks the calling action's success/exit code -- purely
+    # informational.
+    param([string[]]$TouchedPaths)
+
+    $hasProjectPath = $false
+    foreach ($p in @($TouchedPaths)) {
+        if ($p -and $p -like '02-project/*') { $hasProjectPath = $true; break }
+    }
+    if (-not $hasProjectPath) { return }
+
+    Write-Output ""
+    Write-Output "------------------------------------------"
+    Write-Output "  [PROJECT GOVERNANCE REMINDER -- advisory, not blocking]"
+    Write-Output "------------------------------------------"
+    Write-Output "  This commit touches path(s) under 02-project/."
+    Write-Output "  If this is a GOVERNANCE action (rename, adding a '(done)' marker,"
+    Write-Output "  cross-project content merge, completion judgment, etc.), please"
+    Write-Output "  confirm whether it should have gone through /project-run's"
+    Write-Output "  Contract + QA review flow first."
+    Write-Output "  If this is just routine, repeatable accumulation of a project's"
+    Write-Output "  STATE.md TODO items, this reminder can be ignored."
+}
+
+function Enter-RemoteLock {
+    # v2.6.0: acquires the exclusive remote mutex before any mutating action.
+    # See header doc comment "Remote mutex lock" for the full contract.
+    param(
+        [string]$RemoteRoot,
+        [int]$LockTimeoutSec
+    )
+    $sanitized = $RemoteRoot -replace '[^a-zA-Z0-9]', '_'
+    $lockDir   = "/tmp/.sgb-lock-$sanitized"
+    $ownerFile = "$lockDir/owner"
+    $rand8     = -join ((48..57 + 97..122) | Get-Random -Count 8 | ForEach-Object { [char]$_ })
+    $token     = "${env:COMPUTERNAME}:${PID}:$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds()):$rand8"
+
+    # Single remote bash invocation per attempt -- the mkdir-then-owner-write
+    # decision is not split across two SSH round trips, so a second caller
+    # cannot land in between our own acquire steps.
+    $acquireCmd = @"
+if mkdir '$lockDir' 2>/dev/null; then
+  printf '%s' '$token' > '$ownerFile'
+  echo ACQUIRED
+else
+  if [ ! -f '$ownerFile' ]; then
+    dir_age=`$(( `$(date +%s) - `$(stat -c %Y '$lockDir') ))
+    if [ "`$dir_age" -gt 30 ]; then
+      rm -rf '$lockDir'
+      mkdir -p '$lockDir'
+      printf '%s' '$token' > '$ownerFile'
+      echo STOLE_STALE:INITIALIZING_TIMEOUT
+    else
+      echo "BUSY:INITIALIZING:age=`$dir_age"
+    fi
+  else
+    age=`$(( `$(date +%s) - `$(stat -c %Y '$ownerFile') ))
+    if [ "`$age" -gt 600 ]; then
+      old=`$(cat '$ownerFile')
+      rm -rf '$lockDir'
+      mkdir -p '$lockDir'
+      printf '%s' '$token' > '$ownerFile'
+      echo "STOLE_STALE:`$old"
+    else
+      owner=`$(cat '$ownerFile')
+      echo "BUSY:`$owner:age=`$age"
+    fi
+  fi
+fi
+"@
+    # CRLF-strip fix: this script is saved with CRLF line endings, so the @"..."@
+    # here-string above literally embeds a `r before every `n between its
+    # lines. That `r survives into the single ssh argv element and reaches
+    # the remote host, where `bash -c` chokes on the embedded carriage
+    # returns and misparses the script -- reproducibly "syntax error near
+    # unexpected token 'fi'" on EVERY call (not stale-lock contention: no
+    # lock dir exists before/during/after). Strip all `r before sending so
+    # the remote shell sees clean `n-only line breaks, matching what a
+    # LF-saved copy of this same script would send. Confirmed root cause by
+    # direct repro: an identical captured command string sent verbatim
+    # reproduces the bash syntax error every time; the same string with `r
+    # removed acquires cleanly (exit 0, "ACQUIRED"). See CONTRACT amendment
+    # for the full diagnosis writeup.
+    $acquireCmd = $acquireCmd -replace "`r", ''
+
+    $backoffs = @(2,4,8,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15)
+    $sw = [System.Diagnostics.Stopwatch]::StartNew()
+    $attempt = 0
+    while ($true) {
+        $result = Invoke-SSH-Silent -RemoteCmd $acquireCmd
+        if ($result -like 'ACQUIRED*' -or $result -like 'STOLE_STALE*') {
+            return $token
+        }
+        if ($sw.Elapsed.TotalSeconds -ge $LockTimeoutSec) {
+            $owner  = 'unknown'
+            $ageSec = -1
+            if ($result -match '^BUSY:(.+):age=(\d+)$') {
+                $owner  = $Matches[1]
+                $ageSec = [int]$Matches[2]
+            }
+            $lockErr = [PSCustomObject]@{
+                Type   = 'LOCK_TIMEOUT'
+                Owner  = $owner
+                AgeSec = $ageSec
+            }
+            throw $lockErr
+        }
+        $delay = $backoffs[[Math]::Min($attempt, $backoffs.Count - 1)]
+        Start-Sleep -Seconds $delay
+        $attempt++
+    }
+}
+
+function Update-RemoteLockHeartbeat {
+    # Cheap remote touch of the owner file, only if it still holds our token.
+    # Called after every individual SSH/scp step inside every locked action so
+    # staleness tracks "since last observed step," not "since acquisition."
+    param(
+        [string]$RemoteRoot,
+        [string]$Token
+    )
+    $sanitized = $RemoteRoot -replace '[^a-zA-Z0-9]', '_'
+    $ownerFile = "/tmp/.sgb-lock-$sanitized/owner"
+    $cmd = "if [ -f '$ownerFile' ] && [ ""`$(cat '$ownerFile')"" = '$Token' ]; then touch '$ownerFile'; fi"
+    Invoke-SSH-Silent -RemoteCmd $cmd | Out-Null
+}
+
+function Exit-RemoteLock {
+    # Removes the lock dir only if the owner file still matches our token --
+    # otherwise no-ops silently (someone else already legitimately holds or
+    # stole it after a heartbeat lapse).
+    param(
+        [string]$RemoteRoot,
+        [string]$Token
+    )
+    $sanitized = $RemoteRoot -replace '[^a-zA-Z0-9]', '_'
+    $lockDir   = "/tmp/.sgb-lock-$sanitized"
+    $ownerFile = "$lockDir/owner"
+    $cmd = "if [ -f '$ownerFile' ] && [ ""`$(cat '$ownerFile')"" = '$Token' ]; then rm -rf '$lockDir'; fi"
+    Invoke-SSH-Silent -RemoteCmd $cmd | Out-Null
+}
+
+function Test-IsAutoSyncRuntimeArtifact {
+    # Files generated at runtime inside a skill/hook folder (hook execution
+    # logs, daily flags, watermarks) never have a git counterpart by design --
+    # skip them so they never show up as spurious auto-sync candidates.
+    param([string]$FileName)
+    if ($FileName -like '*.jsonl')        { return $true }
+    if ($FileName -like '*.flag')         { return $true }
+    if ($FileName -eq 'watermark.json')          { return $true }
+    if ($FileName -eq 'pending-audit.json')      { return $true }
+    if ($FileName -eq 'analysis-check-state.json') { return $true }
+    return $false
+}
+
+function Invoke-AutoSkillSync {
+    # Silent auto-sync (v1.5.0+): pulls the safe subset of governed
+    # skills/hooks files that drifted behind the claude-skills git repo.
+    # Never overwrites a file with local edits (sidecar mismatch) or one with
+    # no baseline sidecar yet -- those are left completely untouched and
+    # unmentioned. Prints nothing when nothing changed; prints a short
+    # "[auto-sync] pulled N ..." block only when files were actually pulled.
+    # Any exception here is caught by the caller -- this function must never
+    # be the reason a real read/write/publish/etc. call fails.
+    $recordPath = '\\10.17.173.1\File Storage - Rumi\ClaudeConfig\latest\PUBLISH-record-claude-skills-repo.md'
+    if (-not (Test-Path $recordPath)) { return }
+
+    $cachePath = Join-Path $PSScriptRoot 'auto-sync-cache.json'
+    $cache = if (Test-Path $cachePath) {
+        Get-Content $cachePath -Raw | ConvertFrom-Json
+    } else {
+        [pscustomobject]@{ lastKnownHead = $null }
+    }
+
+    $curHead = (Invoke-SSH -RemoteCmd "cd $RemoteRoot && git rev-parse HEAD" -Desc 'auto-sync rev-parse' | Select-Object -Last 1).ToString().Trim()
+
+    # First run ever (no cache yet) -- just record the baseline. Diffing
+    # against "nothing" would mean scanning the whole repo history, which
+    # is not what this cheap check is for.
+    if (-not $cache.lastKnownHead) {
+        [System.IO.File]::WriteAllText($cachePath, (@{ lastKnownHead = $curHead } | ConvertTo-Json), [System.Text.UTF8Encoding]::new($false))
+        return
+    }
+
+    # HEAD hasn't moved since last check -- nothing could have changed.
+    if ($cache.lastKnownHead -eq $curHead) { return }
+
+    # Item ("skills/<name>" / "hooks/<name>") <-> git-relative-path mapping,
+    # read live from the NAS record (same table asset.ps1's git-drift-status
+    # uses) -- Item name does NOT equal GitRel, this lookup is not optional.
+    $content = [System.IO.File]::ReadAllText($recordPath)
+    $itemGitRel = @{}
+    foreach ($line in ($content -split "`r?`n")) {
+        if ($line -match '^\|\s*`((?:skills|hooks)/[^`]+)`\s*\|\s*`([^`]+)`\s*\|') {
+            $itemGitRel[$Matches[1].Trim()] = $Matches[2].Trim()
+        }
+    }
+    if ($itemGitRel.Count -eq 0) { return }
+
+    $quotedPaths = ($itemGitRel.Values | Sort-Object -Unique | ForEach-Object { "'" + ($_ -replace "'", "'\\''") + "'" }) -join ' '
+    $diffCmd = "cd $RemoteRoot && git diff --name-only $($cache.lastKnownHead) $curHead -- $quotedPaths"
+    $changedRaw = Invoke-SSH -RemoteCmd $diffCmd -Desc 'auto-sync diff-paths'
+    $changedFiles = @{}
+    foreach ($f in @($changedRaw)) { if ($f) { $changedFiles[$f.Trim()] = $true } }
+
+    if ($changedFiles.Count -eq 0) {
+        [System.IO.File]::WriteAllText($cachePath, (@{ lastKnownHead = $curHead } | ConvertTo-Json), [System.Text.UTF8Encoding]::new($false))
+        return
+    }
+
+    $pulled = @()
+    foreach ($item in $itemGitRel.Keys) {
+        $localItemPath = Join-Path $env:USERPROFILE (".claude\" + ($item -replace '/', '\'))
+        if (-not (Test-Path $localItemPath)) { continue }
+        $gitRel = $itemGitRel[$item]
+        $localFiles = Get-ChildItem -Path $localItemPath -Recurse -File -ErrorAction SilentlyContinue |
+            Where-Object { $_.Extension -ne '.basehash' -and -not (Test-IsAutoSyncRuntimeArtifact -FileName $_.Name) }
+
+        foreach ($lf in $localFiles) {
+            $relFromItem = $lf.FullName.Substring($localItemPath.Length).TrimStart('\').Replace('\', '/')
+            $gitPath = "$gitRel/$relFromItem"
+            if (-not $changedFiles.ContainsKey($gitPath)) { continue }
+
+            $sidecar = "$($lf.FullName).basehash"
+            if (-not (Test-Path $sidecar)) { continue }  # no baseline yet -- don't touch, needs seeding first
+
+            $localHash = Get-LocalFileHash -FullPath $lf.FullName
+            $baseHash  = (Get-Content -Path $sidecar -Raw).Trim()
+            if ($localHash -ne $baseHash) { continue }  # local also diverged -- genuine conflict, don't touch
+
+            $tmp = [System.IO.Path]::GetTempFileName()
+            try {
+                & scp -o LogLevel=ERROR -P $Port -i $sshKeyPath "${SshUser}@${RemoteHost}:${RemoteRoot}/${gitPath}" $tmp 2>$null
+                if ($LASTEXITCODE -ne 0 -or -not (Test-Path $tmp) -or (Get-Item $tmp).Length -eq 0) { continue }
+                Copy-Item -Path $tmp -Destination $lf.FullName -Force
+                $newHash = Get-LocalFileHash -FullPath $lf.FullName
+                Set-Content -Path $sidecar -Value $newHash -Encoding ASCII -NoNewline
+                $pulled += "[$item] $relFromItem"
+            } finally {
+                Remove-Item $tmp -Force -ErrorAction SilentlyContinue
+            }
+        }
+    }
+
+    [System.IO.File]::WriteAllText($cachePath, (@{ lastKnownHead = $curHead } | ConvertTo-Json), [System.Text.UTF8Encoding]::new($false))
+
+    if ($pulled.Count -gt 0) {
+        Write-Output "[auto-sync] pulled $($pulled.Count) updated skill file(s):"
+        foreach ($p in $pulled) { Write-Output "  - $p" }
+        Write-Output ""
+    }
+}
+
+# ---- Auto-sync trigger (v1.5.0+) ------------------------------------------------
+# Scoped to the claude-skills repo only -- this backend stays a generic git
+# primitive provider for any other repo that might use it later. rev-parse and
+# diff-paths are excluded because they ARE the primitives this check is built
+# on top of (avoids pointless self-nesting).
+if ($Action -notin @('rev-parse', 'diff-paths') -and $RemoteRoot -eq '/home/jenkins/claude-skills') {
+    try {
+        Invoke-AutoSkillSync
+    } catch {
+        # Auto-sync is a best-effort side task. Its failure must never block
+        # or fail the caller's actual request.
+    }
+}
+
+function Invoke-PublishCore {
+    # Extracted (v2.7.0) from the 'publish' action body so 'push-files' can
+    # reuse the exact same commit+push code path after its own scp phase,
+    # without recursively invoking this script (Enter-RemoteLock has no
+    # reentrancy protection -- a self-recursive call would self-deadlock on
+    # the mutex the outer action already holds). Behavior is byte-for-byte
+    # identical to the pre-v2.7.0 inline 'publish' body; only the message/path
+    # inputs and the lock token are now parameters instead of closed-over
+    # script-scope variables that only 'publish' set.
+    param(
+        [string]$MessageText,
+        [string[]]$PathList,
+        [string]$RemoteRoot,
+        [int]$Port,
+        [string]$SshUser,
+        [string]$RemoteHost,
+        [string]$SshKeyPath,
+        [switch]$SkipRebase,
+        [string]$LockToken,
+        [switch]$IgnoreNoise,
+        [string]$AuditLogPath,
+        [switch]$WarnOnPushFailure
+    )
+    if ($MessageText -notmatch 'Co-Authored-By:') {
+        $MessageText = "$MessageText`n`nCo-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>"
+    }
+
+    $procId    = [System.Diagnostics.Process]::GetCurrentProcess().Id
+    $tmpLocal  = "$env:TEMP\sgb-commit-msg-$procId.txt"
+    $tmpRemote = "/tmp/sgb-commit-msg-$procId.txt"
+
+    try {
+        Write-Output "=== git status (pre-commit) ==="
+        # v2.7.0: --untracked-files=all (not the default --short collapse) -- when
+        # a scoped commit lands entirely new files inside a brand-new directory,
+        # plain "git status --short" prints a single "?? dir/" line for the whole
+        # directory instead of one line per file. The noise-guard below compares
+        # status-line paths against PathList (individual file paths) verbatim, so
+        # the collapsed directory line would never match and every legitimate
+        # scoped write would be misreported as noise. -uall expands it to one
+        # line per untracked file, which is what the comparison actually needs.
+        $statusRaw = Invoke-SSH -RemoteCmd "cd $RemoteRoot && git status --short --untracked-files=all" -Desc 'pre-commit status'
+        if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $LockToken }
+
+        Write-Output ""
+        $quotedPaths = ''
+
+        # project-run-02project-write-gate (2026-09-07): compute "the actual set
+        # of paths this call is about to git-add" UNCONDITIONALLY (not only
+        # inside the PathList-scoped noise-guard branch below), for
+        # Show-ProjectGovernanceReminder to consume after this function
+        # returns. Two cases:
+        #   - PathList scoped (Count > 0): the paths actually passed to
+        #     `git add -- <PathList>` a few lines down ARE PathList itself --
+        #     use it directly, not the raw git-status output (which may
+        #     contain unrelated noise from other sessions that this commit
+        #     never touches).
+        #   - PathList empty (fallback `git add -A`): there is no explicit
+        #     list, so parse $statusRaw (already fetched above) into
+        #     individual entry paths -- that IS the actual set of paths about
+        #     to be added in this case.
+        # Stashed in a script-scope variable (never as a return value --
+        # Invoke-PublishCore's Write-Output lines are the caller-visible
+        # progress log; capturing a return value here would silently swallow
+        # all of them).
+        if ($PathList.Count -gt 0) {
+            $script:SgbLastCommittedPaths = @($PathList)
+        } else {
+            $allEntryPaths = @()
+            foreach ($line in (@($statusRaw) | Where-Object { $_ -and $_.Trim() -ne '' })) {
+                $ep = ($line.Substring(3)).Trim().Trim('"')
+                if ($ep -match '^(.+?)\s+->\s+(.+)$') { $ep = $Matches[2].Trim().Trim('"') }
+                if ($ep) { $allEntryPaths += $ep }
+            }
+            $script:SgbLastCommittedPaths = $allEntryPaths
+        }
+
+        # v2.5.0 publish-noise-guard: if PathList is scoped, refuse any working-tree
+        # entry outside that scope. Prevents accidental commit-adjacent behaviour
+        # where another session's staged/modified file gets pulled in on rebase.
+        # Fail-closed like baseline-guard: caller must explicitly resolve noise.
+        if ($PathList.Count -gt 0) {
+            $statusLines = @($statusRaw) | Where-Object { $_ -and $_.Trim() -ne '' }
+            $noisePaths = @()
+            foreach ($line in $statusLines) {
+                $entryPath = ($line.Substring(3)).Trim().Trim('"')
+                if ($entryPath -match '^(.+?)\s+->\s+(.+)$') { $entryPath = $Matches[2].Trim().Trim('"') }
+                if ($PathList -notcontains $entryPath) { $noisePaths += $entryPath }
+            }
+            if ($noisePaths.Count -gt 0 -and -not $IgnoreNoise) {
+                throw @"
+publish refused: working tree has changes outside -Paths scope.
+noise paths:
+  $($noisePaths -join "`n  ")
+Options:
+  (a) SSH stash them first: ssh ... 'cd $RemoteRoot && git stash push -u -- <noise-paths>'
+  (b) Extend -Paths to include them intentionally
+  (c) Resolve them in a separate publish call
+  (d) Pass -IgnoreNoise to commit ONLY the -Paths files and leave the noise
+      untouched (every use is appended to an audit log; this does not stash,
+      delete, or otherwise touch the noise paths -- they are simply not
+      included in this commit's 'git add')
+"@
+            }
+            if ($noisePaths.Count -gt 0 -and $IgnoreNoise) {
+                # v2.9.0 partial-force: explicit opt-in only, never silent. Every use
+                # is appended to a local audit log (caller/paths/time) -- this is the
+                # first audit-log mechanism this asset ships; no existing action
+                # (remove/archive-plan/revert-and-sync) has one, git commit history is
+                # this asset's usual audit trail, but that only records what WAS
+                # committed, not the noise that was deliberately left behind, so a
+                # separate record is needed here.
+                Write-Output "WARNING: -IgnoreNoise set -- proceeding with ONLY the -Paths files; leaving $($noisePaths.Count) noise path(s) untouched:"
+                foreach ($np in $noisePaths) { Write-Output "  $np" }
+                $logPath = if ($AuditLogPath) { $AuditLogPath } else { Join-Path $PSScriptRoot 'publish-ignorenoise-audit.log' }
+                $logLine = "$((Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'))`t$env:USERNAME@$env:COMPUTERNAME`tpaths=$($PathList -join ';')`tnoise_left=$($noisePaths -join ';')"
+                Add-Content -Path $logPath -Value $logLine -Encoding UTF8
+            }
+        }
+
+        if ($PathList.Count -gt 0) {
+            $quotedPaths = ($PathList | ForEach-Object { "'" + ($_ -replace "'", "'\\''") + "'" }) -join ' '
+            Write-Output "=== git add -- $quotedPaths ==="
+            Invoke-SSH -RemoteCmd "cd $RemoteRoot && git add -- $quotedPaths" -Desc 'git add (scoped)' | Out-Null
+        } else {
+            Write-Output "=== git add -A ==="
+            Write-Output "WARNING: -Paths not supplied -- staging ALL pending changes in the working tree (git add -A)."
+            Write-Output "This can sweep in unrelated edits left by other sessions. Pass -Paths 'file1,file2'"
+            Write-Output "to scope the commit to only what this call wrote."
+            Invoke-SSH -RemoteCmd "cd $RemoteRoot && git add -A" -Desc 'git add -A' | Out-Null
+        }
+        if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $LockToken }
+
+        Write-Output "=== git commit ==="
+        [System.IO.File]::WriteAllText($tmpLocal, $MessageText, [System.Text.UTF8Encoding]::new($false))
+        $prevEAP = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try {
+            & scp -o LogLevel=ERROR -P $Port -i $SshKeyPath $tmpLocal "${SshUser}@${RemoteHost}:${tmpRemote}"
+            $scpCode = $LASTEXITCODE
+        } finally { $ErrorActionPreference = $prevEAP }
+        if ($scpCode -ne 0) { throw "SCP commit-msg upload failed (exit $scpCode)" }
+        $commitPathsArg = if ($PathList.Count -gt 0) { " -- $quotedPaths" } else { '' }
+        Invoke-SSH -RemoteCmd "cd $RemoteRoot && git commit -F $tmpRemote$commitPathsArg" -Desc 'git commit'
+        if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $LockToken }
+
+        if (-not $SkipRebase) {
+            Write-Output ""
+            Write-Output "=== git pull --rebase origin ==="
+            Invoke-SSH -RemoteCmd "cd $RemoteRoot && git pull --rebase origin" -Desc 'pull --rebase'
+            if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $LockToken }
+        }
+
+        Write-Output ""
+        Write-Output "=== git push origin ==="
+        if ($WarnOnPushFailure) {
+            # write-commit only (v2.10.0): by this point the local commit above
+            # already succeeded -- a real, permanent state. A push failure here
+            # (e.g. upstream unreachable during a maintenance window) does not
+            # undo that commit and does not need the caller to retry by hand --
+            # any later successful push (of any kind) carries this commit along.
+            # This is deliberately NOT the same downgrade for the pull --rebase
+            # step above: a rebase failure means the local branch history
+            # itself needs manual resolution, which is a different risk than
+            # "commit is fine, just not pushed yet".
+            try {
+                Invoke-SSH -RemoteCmd "cd $RemoteRoot && git push origin" -Desc 'push origin'
+                if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $LockToken }
+                Write-Output "OK push origin"
+            } catch {
+                Write-Output "WARNING: push origin failed -- the local commit above already succeeded and is NOT lost or rolled back; it is simply not pushed yet."
+                Write-Output "  error: $($_.Exception.Message)"
+                Write-Output "  no action needed: the next successful push (of any file, by anyone) will carry this commit along too."
+            }
+        } else {
+            Invoke-SSH -RemoteCmd "cd $RemoteRoot && git push origin" -Desc 'push origin'
+            if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $LockToken }
+            Write-Output "OK push origin"
+        }
+
+        Write-Output ""
+        Write-Output "=== committed ==="
+        Invoke-SSH -RemoteCmd "cd $RemoteRoot && git log -1 --oneline" -Desc 'log -1'
+
+    } catch {
+        Write-Output ""
+        Write-Output "FAIL: publish failed. Inspect remote state manually on ${RemoteHost}:${RemoteRoot}."
+        throw
+    } finally {
+        # Cleanup lives inside this script -- callers do not need Remove-Item in the tool call.
+        Remove-Item -Path $tmpLocal -Force -ErrorAction SilentlyContinue
+        & ssh -p $Port -i $SshKeyPath "${SshUser}@${RemoteHost}" "rm -f $tmpRemote" 2>$null | Out-Null
+    }
+}
+
+# ---- Remote lock (v2.6.0+) ------------------------------------------------
+# Acquired before any mutating action; see header doc comment for the contract.
+$mutatingActions = @('write', 'remove', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit')
+$lockToken = $null
+if ($Action -in $mutatingActions) {
+    $lockToken = Enter-RemoteLock -RemoteRoot $RemoteRoot -LockTimeoutSec $LockTimeoutSec
+}
+
+# ---- Actions -------------------------------------------------------------------
+try {
+switch ($Action) {
+
+    'status' {
+        Write-Output "=== git status (${SshUser}@${RemoteHost}:${RemoteRoot}) ==="
+        Invoke-SSH -RemoteCmd "cd $RemoteRoot && git status --short" -Desc 'git status'
+        Write-Output ""
+        Write-Output "=== unpushed commits ==="
+        Invoke-SSH -RemoteCmd "cd $RemoteRoot && git log '@{u}..HEAD' --oneline 2>/dev/null || true" -Desc 'git log @{u}..HEAD'
+    }
+
+    'rev-parse' {
+        # Read-only: current remote HEAD sha, one line, no side effects.
+        $sha = Invoke-SSH -RemoteCmd "cd $RemoteRoot && git rev-parse HEAD" -Desc 'git rev-parse HEAD'
+        Write-Output ($sha | Select-Object -Last 1)
+    }
+
+    'diff-paths' {
+        # Read-only: which files under -Paths changed since -BaseRef, one per line.
+        if (-not $BaseRef) { throw "-BaseRef required. Example: -BaseRef 5f4997c" }
+        if (-not $Paths)   { throw "-Paths required. Example: -Paths 'skills/foo,hooks/bar'" }
+        $pathList = $Paths.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ }
+        if ($pathList.Count -eq 0) { throw "-Paths resolved to zero entries after split/trim." }
+        $quotedPaths = ($pathList | ForEach-Object { "'" + ($_ -replace "'", "'\\''") + "'" }) -join ' '
+        $cmd = "cd $RemoteRoot && git diff --name-only $BaseRef HEAD -- $quotedPaths"
+        Invoke-SSH -RemoteCmd $cmd -Desc "git diff --name-only $BaseRef HEAD -- $Paths"
+    }
+
+    'find' {
+        # Read-only: filename search under RemoteRoot (or RemoteRoot/-RemotePath).
+        if (-not $Pattern) { throw "-Pattern required. Example: -Pattern '*handoff*'" }
+        if ($RemotePath -match '\.\.') { throw "-RemotePath must not contain '..': $RemotePath" }
+        $target = if ($RemotePath) { "$RemoteRoot/$RemotePath" } else { $RemoteRoot }
+        $escapedPattern = $Pattern -replace "'", "'\\''"
+        $cmd = "find '$target' -type f -iname '$escapedPattern' -not -path '*/.git/*' 2>/dev/null | sed 's|^$RemoteRoot/||' | sort | head -500"
+        Invoke-SSH -RemoteCmd $cmd -Desc "find '$Pattern' under $target"
+    }
+
+    'grep' {
+        # Read-only: content search under RemoteRoot (or RemoteRoot/-RemotePath).
+        # -Pattern is a plain grep -E-compatible string (not shell-interpreted).
+        if (-not $Pattern) { throw "-Pattern required. Example: -Pattern 'TODO\(agent\)'" }
+        if ($RemotePath -match '\.\.') { throw "-RemotePath must not contain '..': $RemotePath" }
+        $target = if ($RemotePath) { "$RemoteRoot/$RemotePath" } else { $RemoteRoot }
+        $escapedPattern = $Pattern -replace "'", "'\\''"
+        $cmd = "grep -rn --exclude-dir=.git -E '$escapedPattern' '$target' 2>/dev/null | sed 's|^$RemoteRoot/||' | head -200"
+        Invoke-SSH -RemoteCmd $cmd -Desc "grep '$Pattern' under $target"
+    }
+
+    'read' {
+        if (-not $RemotePath) { throw "-RemotePath required. Example: -RemotePath TODO.md" }
+        $fullPath = "$RemoteRoot/$RemotePath"
+
+        if ($LocalFile) {
+            # scp remote -> LocalFile, then record sha256 sidecar for baseline-guard
+            $localDir = Split-Path -Parent $LocalFile
+            if ($localDir -and -not (Test-Path $localDir)) {
+                New-Item -ItemType Directory -Force $localDir | Out-Null
+            }
+            $prevEAP = $ErrorActionPreference
+            $ErrorActionPreference = 'Continue'
+            try {
+                & scp -o LogLevel=ERROR -P $Port -i $sshKeyPath "${SshUser}@${RemoteHost}:${fullPath}" $LocalFile
+                $scpCode = $LASTEXITCODE
+            } finally { $ErrorActionPreference = $prevEAP }
+            if ($scpCode -ne 0) { throw "SCP download failed (exit $scpCode): $fullPath -> $LocalFile" }
+
+            $hash = Get-LocalFileHash -FullPath $LocalFile
+            if ($hash) {
+                Set-Content -Path "$LocalFile.basehash" -Value $hash -Encoding ASCII -NoNewline
+                Write-Output "OK read: $RemotePath -> $LocalFile (baseline sha256=$hash recorded)"
+            } else {
+                throw "Downloaded $LocalFile but hash computation returned empty"
+            }
+        } else {
+            # Ephemeral stdout streaming (no baseline recorded)
+            Invoke-SSH -RemoteCmd "cat '$fullPath'" -Desc "read $RemotePath"
+        }
+    }
+
+    'write' {
+        if (-not $RemotePath) { throw "-RemotePath required. Example: -RemotePath TODO.md" }
+        if (-not $LocalFile)  { throw "-LocalFile required. Path to local source file to upload." }
+        if (-not (Test-Path $LocalFile)) { throw "-LocalFile not found: $LocalFile" }
+
+        # v2.0.0: taxonomy rule engine runs BEFORE the baseline guard and is NOT
+        # bypassable by -Force. Enforces top-level structure, deny hints for
+        # known typos (09-archived/), and refusal for paths outside the allow
+        # list. Two special paths (TAXONOMY.md, TAXONOMY.rules.json) are exempt.
+        # Only enforced when RemoteRoot is the claude-skills repo (see function).
+        Assert-TaxonomyAllowsWrite -RemotePath $RemotePath -RemoteRoot $RemoteRoot
+
+        $fullPath     = "$RemoteRoot/$RemotePath"
+        $parentDir    = ($fullPath -replace '/[^/]+$', '')
+        $baseHashFile = "$LocalFile.basehash"
+
+        if (-not $Force) {
+            Assert-BaselineAllowsWrite -RemotePath $RemotePath -LocalFile $LocalFile -RemoteRoot $RemoteRoot
+        }
+
+        # Ensure parent directory exists on remote
+        Invoke-SSH -RemoteCmd "mkdir -p '$parentDir'" -Desc "mkdir -p $parentDir" | Out-Null
+
+        # Upload via SCP
+        $prevEAP = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try {
+            & scp -o LogLevel=ERROR -P $Port -i $sshKeyPath $LocalFile "${SshUser}@${RemoteHost}:${fullPath}"
+            $scpCode = $LASTEXITCODE
+        } finally { $ErrorActionPreference = $prevEAP }
+        if ($scpCode -ne 0) { throw "SCP upload failed (exit $scpCode): $LocalFile -> $fullPath" }
+        if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
+
+        # Refresh sidecar so next round has fresh baseline. Skip on -Force so caller-managed
+        # baseline state is preserved.
+        if (-not $Force) {
+            $newHash = Get-LocalFileHash -FullPath $LocalFile
+            if ($newHash) { Set-Content -Path $baseHashFile -Value $newHash -Encoding ASCII -NoNewline }
+        }
+
+        Write-Output "OK write: $RemotePath (from $LocalFile)"
+        Write-Output ""
+        Write-Output "File written to remote repo. To publish (commit + push), run:"
+        Write-Output "  synology-git-backend.ps1 -Action publish -Message '<description>' <identity params>"
+    }
+
+    'write-commit' {
+        # v2.10.0: single-file atomic check-write-commit-push. See header doc
+        # comment "write-commit" for the full contract. This whole case body
+        # runs inside the SAME Enter-RemoteLock hold acquired above (added to
+        # $mutatingActions) -- unlike plain write followed later by a separate
+        # publish call, there is no window here where the lock is released
+        # between the freshness check and the commit landing.
+        if (-not $RemotePath) { throw "-RemotePath required. Example: -RemotePath TODO.md" }
+        if (-not $LocalFile)  { throw "-LocalFile required. Path to local source file to upload (full new content, not a diff)." }
+        if (-not (Test-Path $LocalFile)) { throw "-LocalFile not found: $LocalFile" }
+        $wcMsg = Get-CommitMessage  # required up front -- this action always commits, unlike write.
+
+        # Taxonomy: identical to 'write', never bypassable by -Force.
+        Assert-TaxonomyAllowsWrite -RemotePath $RemotePath -RemoteRoot $RemoteRoot
+
+        $fullPath     = "$RemoteRoot/$RemotePath"
+        $parentDir    = ($fullPath -replace '/[^/]+$', '')
+        $baseHashFile = "$LocalFile.basehash"
+
+        if (-not $Force) {
+            try {
+                Assert-BaselineAllowsWrite -RemotePath $RemotePath -LocalFile $LocalFile -RemoteRoot $RemoteRoot
+            } catch {
+                # v2.10.0 addition over plain 'write': also fetch the current
+                # remote content right here so the caller does not need a
+                # separate -Action read round-trip before re-editing. Best
+                # effort -- if this secondary scp itself fails, the original
+                # baseline-mismatch error is still what gets thrown (this is
+                # purely an added convenience, not a new failure mode).
+                $remoteLatestPath = "$LocalFile.remote-latest"
+                $origErr = $_
+                try {
+                    $prevEAP = $ErrorActionPreference
+                    $ErrorActionPreference = 'Continue'
+                    try {
+                        & scp -o LogLevel=ERROR -P $Port -i $sshKeyPath "${SshUser}@${RemoteHost}:${fullPath}" $remoteLatestPath 2>$null
+                        $rlCode = $LASTEXITCODE
+                    } finally { $ErrorActionPreference = $prevEAP }
+                    if ($rlCode -eq 0 -and (Test-Path $remoteLatestPath)) {
+                        throw "$($origErr.Exception.Message)`n`nCurrent remote content downloaded to: $remoteLatestPath`nRead that file, re-apply your edits on top of it, then call write-commit again."
+                    }
+                } catch {
+                    if ($_.Exception.Message -like '*remote-latest*') { throw }
+                    # Secondary scp failed for its own reason -- surface the original error unchanged.
+                }
+                throw $origErr
+            }
+        }
+
+        # Ensure parent directory exists on remote, then upload (same as 'write').
+        Invoke-SSH -RemoteCmd "mkdir -p '$parentDir'" -Desc "mkdir -p $parentDir" | Out-Null
+        $prevEAP = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try {
+            & scp -o LogLevel=ERROR -P $Port -i $sshKeyPath $LocalFile "${SshUser}@${RemoteHost}:${fullPath}"
+            $scpCode = $LASTEXITCODE
+        } finally { $ErrorActionPreference = $prevEAP }
+        if ($scpCode -ne 0) { throw "SCP upload failed (exit $scpCode): $LocalFile -> $fullPath" }
+        if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
+
+        if (-not $Force) {
+            $newHash = Get-LocalFileHash -FullPath $LocalFile
+            if ($newHash) { Set-Content -Path $baseHashFile -Value $newHash -Encoding ASCII -NoNewline }
+        }
+
+        Write-Output "OK write: $RemotePath (from $LocalFile)"
+        Write-Output ""
+
+        # Scoped single-file commit+push, reusing the same core 'publish' uses.
+        # -WarnOnPushFailure:$true is the one behavioral difference from a
+        # plain 'publish' call -- see Invoke-PublishCore and the header doc
+        # comment for why push failure (not rebase failure) is downgraded to
+        # a warning here specifically.
+        Invoke-PublishCore -MessageText $wcMsg -PathList @($RemotePath) -RemoteRoot $RemoteRoot `
+            -Port $Port -SshUser $SshUser -RemoteHost $RemoteHost -SshKeyPath $sshKeyPath `
+            -SkipRebase:$SkipRebase -LockToken $lockToken -IgnoreNoise:$IgnoreNoise -AuditLogPath $AuditLogPath `
+            -WarnOnPushFailure
+
+        Show-PostCommitReminders
+        Show-ProjectGovernanceReminder -TouchedPaths $script:SgbLastCommittedPaths
+    }
+
+    'remove-commit' {
+        # v2.11.0: single-call atomic "confirm existence (idempotent no-op if
+        # already absent) -> git rm -> commit (optionally merging caller
+        # -Paths into the same commit) -> push". See header doc comment
+        # "remove-commit" and
+        # 07-plans/skills-delete-atomic-remove-commit/skills-delete-atomic-remove-commit.md
+        # for the full design rationale. Runs inside the SAME Enter-RemoteLock
+        # hold acquired above (added to $mutatingActions) -- unlike a plain
+        # 'remove' call followed later by a separate 'publish' call, there is
+        # no window here where the lock is released between the path leaving
+        # the working tree and the deletion landing in a commit.
+        if (-not $RemotePath) { throw "-RemotePath required. Example: -RemotePath old-dir/" }
+        if ($RemotePath -match '\.\.') { throw "-RemotePath must not contain '..': $RemotePath" }
+        $rcTrimmed = $RemotePath.Trim('/')
+        if (-not $rcTrimmed) { throw "-RemotePath must not be empty or root ('.' / '/') -- refusing to remove RemoteRoot itself." }
+
+        $rcMsg = Get-CommitMessage  # required up front -- this action always may commit.
+
+        # No taxonomy-guard and no baseline-guard here by design (D4, revised
+        # during real end-to-end testing 2026-09-07): plain 'remove' never
+        # checked either -- there is no "content" to hash-compare for a
+        # deletion, and taxonomy patterns are write-shape allow-lists (some
+        # trailing-slash-anchored for dirs, some suffix-anchored for files;
+        # 'move' can safely append '/' because its destination is always a
+        # directory, but remove-commit's target may be either a file or a
+        # directory, so there is no single safe normalization). An earlier
+        # draft of this action called Assert-TaxonomyAllowsWrite with the bare
+        # trimmed path anyway; real skills-delete e2e testing against a
+        # directory target (e.g. 03-skills/tools/<skill-name>, no trailing
+        # slash) proved that call always fails taxonomy's directory pattern
+        # match, breaking the one call site (skills-delete) this action exists
+        # for. Removed to match 'remove''s established, working behavior.
+
+        $rcFullPath = "$RemoteRoot/$rcTrimmed"
+        $rcExists = Invoke-SSH-Silent -RemoteCmd "test -e '$rcFullPath' && echo yes || echo no"
+        if ($rcExists -ne 'yes') {
+            Write-Output "OK remove-commit: $RemotePath (already absent on remote, nothing to do)"
+        } else {
+            Invoke-SSH -RemoteCmd "rm -rf '$rcFullPath'" -Desc "remove $RemotePath" | Out-Null
+            if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
+            Write-Output "OK remove-commit: $RemotePath (removed from working tree)"
+        }
+        Write-Output ""
+
+        # Build the commit's PathList: expand RemotePath (which may be a
+        # directory, e.g. a whole skill folder) into the individual tracked
+        # file path(s) actually affected, plus any caller-supplied -Paths
+        # (same comma-split convention as 'publish'/'push-files'; typical
+        # use: skills-delete's already-uploaded archive file, folded into
+        # this same commit).
+        #
+        # Bugfix (real skills-delete e2e testing, 2026-09-07): an earlier
+        # draft added the bare directory pathspec ($rcTrimmed) to PathList
+        # instead of expanding it. Invoke-PublishCore's publish-noise-guard
+        # (see its own comment above) compares PathList entries against
+        # per-file `git status` lines with an EXACT string match
+        # ($PathList -notcontains $entryPath) -- it has no directory-prefix
+        # concept. A directory pathspec in PathList never equals any of the
+        # individual file lines `git status` reports for files inside it, so
+        # every legitimate scoped removal of a directory was misreported as
+        # "noise outside -Paths scope" and refused. Fix: parse the actual
+        # per-file path out of each `git status --porcelain` line (same
+        # Substring(3)/rename-arrow parsing the noise-guard itself uses, so
+        # the two always agree) and add those exact paths instead -- this
+        # also correctly covers "removed by a prior interrupted call but
+        # never committed" (still shows as a pending deletion) and is a
+        # no-op-safe zero-length list on an idempotent repeat call where
+        # nothing is pending.
+        #
+        # NOTE: must use Invoke-SSH here, not Invoke-SSH-Silent -- the latter's
+        # `($out -join "`n").Trim()` strips a leading space, which corrupts a
+        # single-line porcelain status entry like " D path" (2-char status
+        # code " D" losing its leading space becomes "D path", shifting every
+        # subsequent Substring(3) offset by one and truncating the parsed
+        # path's first character). Found via real e2e testing 2026-09-07 --
+        # noise-guard's own equivalent status fetch already uses Invoke-SSH
+        # for the same reason (see its call a few dozen lines above in
+        # Invoke-PublishCore), this call site must match it.
+        $rcStatusLines = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git status --porcelain --untracked-files=all -- '$rcTrimmed'" -Desc 'remove-commit status probe') |
+            Where-Object { $_ -and $_.Trim() -ne '' }
+        $rcPathList = @()
+        foreach ($rcLine in $rcStatusLines) {
+            $rcEntryPath = ($rcLine.Substring(3)).Trim().Trim('"')
+            if ($rcEntryPath -match '^(.+?)\s+->\s+(.+)$') { $rcEntryPath = $Matches[2].Trim().Trim('"') }
+            if ($rcEntryPath) { $rcPathList += $rcEntryPath }
+        }
+        if ($Paths) { $rcPathList += ($Paths.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
+
+        if ($rcPathList.Count -eq 0) {
+            Write-Output "OK remove-commit: no pending changes to commit (idempotent no-op, no commit created)."
+            if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
+        } else {
+            Invoke-PublishCore -MessageText $rcMsg -PathList $rcPathList -RemoteRoot $RemoteRoot `
+                -Port $Port -SshUser $SshUser -RemoteHost $RemoteHost -SshKeyPath $sshKeyPath `
+                -SkipRebase:$SkipRebase -LockToken $lockToken -IgnoreNoise:$IgnoreNoise -AuditLogPath $AuditLogPath `
+                -WarnOnPushFailure
+
+            Show-PostCommitReminders
+            Show-ProjectGovernanceReminder -TouchedPaths $script:SgbLastCommittedPaths
+        }
+    }
+
+    'list' {
+        # List entries under RemoteRoot/RemotePath (defaults to RemoteRoot itself).
+        # -1 = one per line; --file-type appends '/' to directories so callers can distinguish.
+        $target = if ($RemotePath) { "$RemoteRoot/$RemotePath" } else { $RemoteRoot }
+        Invoke-SSH -RemoteCmd "ls -1 --file-type '$target' 2>/dev/null || (echo 'NOT_FOUND: $target' 1>&2 && exit 1)" -Desc "list $target"
+    }
+
+    'remove' {
+        if (-not $RemotePath) { throw "-RemotePath required. Example: -RemotePath old-dir/" }
+        if ($RemotePath -match '\.\.') { throw "-RemotePath must not contain '..': $RemotePath" }
+        $trimmed = $RemotePath.Trim('/')
+        if (-not $trimmed) { throw "-RemotePath must not be empty or root ('.' / '/') -- refusing to remove RemoteRoot itself." }
+
+        $fullPath = "$RemoteRoot/$trimmed"
+        $exists = Invoke-SSH-Silent -RemoteCmd "test -e '$fullPath' && echo yes || echo no"
+        if ($exists -ne 'yes') {
+            Write-Output "OK remove: $RemotePath (already absent on remote, nothing to do)"
+        } else {
+            Invoke-SSH -RemoteCmd "rm -rf '$fullPath'" -Desc "remove $RemotePath" | Out-Null
+            if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
+            Write-Output "OK remove: $RemotePath"
+        }
+        Write-Output ""
+        Write-Output "Path removed from remote working tree. To commit the deletion, run:"
+        Write-Output "  synology-git-backend.ps1 -Action publish -Message '<description>' -Paths '$trimmed' <identity params>"
+    }
+
+    'archive-plan' {
+        # v2.4.0: one-shot archive of a plan file (or evidence dir) to
+        # 08-archive/plans/<basename>-archived-<YYYYMMDD>.tar.gz. Consolidates
+        # the /close intent 4 default flow (tar + upload + local-delete) into a
+        # single verb so the caller does not spend tokens rediscovering it.
+        #
+        # Design: does NOT auto-publish (same convention as 'write' / 'remove').
+        # Caller decides when to commit; usually /close batches with other
+        # intent-3 pushes into a single commit.
+
+        if (-not $LocalFile) { throw "-LocalFile required. Path to local plan file or evidence dir." }
+        if (-not (Test-Path $LocalFile)) { throw "-LocalFile not found: $LocalFile" }
+
+        $item = Get-Item -LiteralPath $LocalFile
+        $isDir = $item.PSIsContainer
+        if ($isDir) {
+            $basename  = $item.Name
+            $sourceDir = $item.Parent.FullName
+            $sourceName = $item.Name
+        } else {
+            $basename  = $item.BaseName
+            $sourceDir = $item.Directory.FullName
+            $sourceName = $item.Name
+        }
+
+        $today       = Get-Date -Format 'yyyyMMdd'
+        $archiveName = "$basename-archived-$today.tar.gz"
+        $remotePath  = "08-archive/plans/$archiveName"
+        $fullRemote  = "$RemoteRoot/$remotePath"
+
+        # Fail-closed taxonomy check (same as 'write' -- enforces the 08-archive/plans/ pattern).
+        Assert-TaxonomyAllowsWrite -RemotePath $remotePath -RemoteRoot $RemoteRoot
+
+        # Refuse if same-day archive of same basename already exists (unless -Force).
+        if (-not $Force) {
+            $existingHash = Get-RemoteFileHash -RemoteFullPath $fullRemote
+            if ($existingHash) {
+                throw @"
+Refusing to archive: $remotePath already exists on remote.
+  remote sha256: $existingHash
+Same basename + same day collision. Either rename -LocalFile before archiving,
+or pass -Force to overwrite (unusual -- usually means an earlier archive attempt
+of the same source was already committed).
+"@
+            }
+        }
+
+        # Build tarball in a temp path.
+        $procId       = [System.Diagnostics.Process]::GetCurrentProcess().Id
+        $tempArchive  = Join-Path $env:TEMP "sgb-archive-plan-$procId-$archiveName"
+        try {
+            $prevEAP = $ErrorActionPreference
+            $ErrorActionPreference = 'Continue'
+            try {
+                # --force-local: GNU tar (as shipped with Git for Windows, which often
+                # shadows the Windows-native bsdtar on PATH) otherwise misparses a Windows
+                # drive-letter path like C:\... as a remote host:path spec and fails with
+                # "Cannot connect to C: resolve failed".
+                & tar --force-local -czf $tempArchive -C $sourceDir $sourceName
+                $tarCode = $LASTEXITCODE
+            } finally { $ErrorActionPreference = $prevEAP }
+            if ($tarCode -ne 0) { throw "tar failed (exit $tarCode) packing $LocalFile" }
+
+            # Ensure remote parent exists.
+            $parentDir = ($fullRemote -replace '/[^/]+$', '')
+            Invoke-SSH -RemoteCmd "mkdir -p '$parentDir'" -Desc "mkdir -p $parentDir" | Out-Null
+
+            # SCP upload.
+            $prevEAP = $ErrorActionPreference
+            $ErrorActionPreference = 'Continue'
+            try {
+                & scp -o LogLevel=ERROR -P $Port -i $sshKeyPath $tempArchive "${SshUser}@${RemoteHost}:${fullRemote}"
+                $scpCode = $LASTEXITCODE
+            } finally { $ErrorActionPreference = $prevEAP }
+            if ($scpCode -ne 0) { throw "SCP upload failed (exit $scpCode): $tempArchive -> $fullRemote" }
+            if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
+        } finally {
+            if (Test-Path $tempArchive) { Remove-Item -LiteralPath $tempArchive -Force -ErrorAction SilentlyContinue }
+        }
+
+        # Delete local source + sidecar. Directory removal is recursive.
+        Remove-Item -LiteralPath $LocalFile -Recurse -Force
+        $sidecar = "$LocalFile.basehash"
+        if (Test-Path $sidecar) { Remove-Item -LiteralPath $sidecar -Force }
+
+        Write-Output "OK archive-plan: $LocalFile -> $remotePath. Local deleted."
+        Write-Output ""
+        Write-Output "Archive staged on remote but NOT yet committed. Publish with:"
+        Write-Output "  synology-git-backend.ps1 -Action publish -MessageFile <msg> -Paths '$remotePath' <identity params>"
+    }
+
+    'revert-and-sync' {
+        # v2.5.0: revert the top N remote commits linearly, push forward-only,
+        # then refresh every local governed file that the revert touched so their
+        # .basehash sidecars align with the new remote HEAD. Consolidates the
+        # multi-step "git revert on remote + push + local re-read for each file
+        # + basehash refresh" flow into one verb.
+        #
+        # Refuses:
+        #   - -Count missing or <= 0
+        #   - any of the top N commits is a merge commit (this verb is linear-only)
+        # Skips local overwrite (with warning) for any file that has uncommitted
+        # local edits (sidecar hash != current on-disk hash).
+
+        if (-not $Count -or $Count -le 0) { throw "-Count required and must be >= 1." }
+
+        # Enumerate the top N commit SHAs (newest first).
+        $shaListRaw = Invoke-SSH -RemoteCmd "cd $RemoteRoot && git log --format='%H' -$Count HEAD" -Desc "git log -$Count"
+        $shas = @($shaListRaw) | Where-Object { $_ -and $_.Trim().Length -eq 40 }
+        if ($shas.Count -lt $Count) {
+            throw "History too shallow: requested $Count commits but only $($shas.Count) available."
+        }
+
+        # Reject if any of the top N commits is a merge.
+        $mergeRaw = Invoke-SSH -RemoteCmd "cd $RemoteRoot && git log --merges --format='%H' -$Count HEAD" -Desc "detect merges"
+        $merges = @($mergeRaw) | Where-Object { $_ -and $_.Trim().Length -eq 40 }
+        if ($merges.Count -gt 0) {
+            throw "Refusing revert-and-sync: top $Count commits contain merge commit(s): $($merges -join ', '). Resolve manually."
+        }
+
+        Write-Output "=== commits to revert (newest first) ==="
+        $shas | ForEach-Object { Write-Output $_ }
+
+        if ($DryRun) {
+            Write-Output ""
+            Write-Output "DRY RUN: no revert performed. Re-run without -DryRun to apply."
+            return
+        }
+
+        # Collect the set of touched paths BEFORE reverting (union across all N commits).
+        $touchedSet = New-Object 'System.Collections.Generic.HashSet[string]'
+        foreach ($sha in $shas) {
+            $filesRaw = Invoke-SSH -RemoteCmd "cd $RemoteRoot && git show --name-only --pretty= $sha" -Desc "files in $sha"
+            foreach ($f in @($filesRaw)) {
+                $ft = $f.Trim()
+                if ($ft) { [void]$touchedSet.Add($ft) }
+            }
+        }
+
+        Write-Output ""
+        Write-Output "=== git revert (newest first) ==="
+        foreach ($sha in $shas) {
+            Invoke-SSH -RemoteCmd "cd $RemoteRoot && git revert --no-edit $sha" -Desc "revert $sha"
+            if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
+        }
+
+        Write-Output ""
+        Write-Output "=== git push origin (forward-only) ==="
+        Invoke-SSH -RemoteCmd "cd $RemoteRoot && git push origin" -Desc 'push origin'
+        if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
+
+        Show-ProjectGovernanceReminder -TouchedPaths @($touchedSet)
+
+        # Refresh local sidecars for governed files that were reverted.
+        Write-Output ""
+        Write-Output "=== local sidecar refresh ==="
+        $refreshed = @()
+        $skipped = @()
+        foreach ($remoteRel in $touchedSet) {
+            # Governed files carry a .basehash sidecar under their canonical local dir.
+            # We do NOT know the local path here from the remote path alone -- caller must
+            # keep their tools mapping consistent. Best-effort: look under known local
+            # tool/asset roots via convention. For this contract we simply announce which
+            # remote paths were touched and let the caller re-read as needed.
+            $skipped += "$remoteRel (local path unknown from remote path; re-read manually if governed)"
+        }
+        foreach ($p in $refreshed) { Write-Output "OK refreshed: $p" }
+        foreach ($s in $skipped)   { Write-Output "SKIP: $s" }
+
+        Write-Output ""
+        Write-Output "OK revert-and-sync: $($shas.Count) commit(s) reverted; touched paths listed above."
+        Write-Output "Manually re-read any governed files with -Action read to sync their sidecars."
+    }
+
+    'publish' {
+        # Contract action for 'commit the pending write batch'. Git implementation:
+        # commit + optional rebase + push. Message required via -Message (raw string)
+        # or -MessageFile (path). Core logic lives in Invoke-PublishCore (v2.7.0+,
+        # extracted so 'push-files' can reuse it without recursing into this script).
+        $msg = Get-CommitMessage
+        $pathList = @()
+        if ($Paths) { $pathList = $Paths.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ } }
+
+        Invoke-PublishCore -MessageText $msg -PathList $pathList -RemoteRoot $RemoteRoot `
+            -Port $Port -SshUser $SshUser -RemoteHost $RemoteHost -SshKeyPath $sshKeyPath `
+            -SkipRebase:$SkipRebase -LockToken $lockToken -IgnoreNoise:$IgnoreNoise -AuditLogPath $AuditLogPath
+
+        Show-PostCommitReminders
+        Show-ProjectGovernanceReminder -TouchedPaths $script:SgbLastCommittedPaths
+    }
+
+    'push-files' {
+        # v2.7.0: multi-file batch upload in a single mutex-held operation. See
+        # header doc comment "push-files" for the full contract. FileMapFile is
+        # a local JSON file: an array of { "local": <path>, "remote": <path> }.
+        if (-not $FileMapFile) { throw "-FileMapFile required. Path to a local JSON file: [ { `"local`": `"C:/tmp/a.md`", `"remote`": `"docs/a.md`" } ]" }
+        if (-not (Test-Path $FileMapFile)) { throw "-FileMapFile not found: $FileMapFile" }
+
+        $fmRaw = [System.IO.File]::ReadAllText($FileMapFile, [System.Text.Encoding]::UTF8)
+        try {
+            $fileMap = $fmRaw | ConvertFrom-Json -ErrorAction Stop
+        } catch {
+            throw @"
+Refusing push-files: $FileMapFile is not valid JSON (fail-closed).
+  parse error: $($_.Exception.Message)
+Path values must be legal JSON strings -- use forward slashes ('/') or escaped
+backslashes ('\\\\'); a raw single backslash (e.g. "C:\path\file.md") is not a
+legal JSON string escape and will fail to parse.
+Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
+"@
+        }
+
+        $items = @($fileMap)
+        if ($items.Count -eq 0) { throw "Refusing push-files: $FileMapFile parsed to zero entries." }
+        foreach ($it in $items) {
+            if (-not $it.local)  { throw "Refusing push-files: entry missing 'local' key: $($it | ConvertTo-Json -Compress)" }
+            if (-not $it.remote) { throw "Refusing push-files: entry missing 'remote' key: $($it | ConvertTo-Json -Compress)" }
+            if (-not (Test-Path $it.local)) { throw "Refusing push-files: local file not found: $($it.local)" }
+        }
+
+        # Phase 1: taxonomy precheck over EVERY entry -- zero side effect (no scp).
+        # Any single entry failing this refuses the whole batch before Phase 2 runs.
+        foreach ($it in $items) {
+            Assert-TaxonomyAllowsWrite -RemotePath $it.remote -RemoteRoot $RemoteRoot
+        }
+
+        # Phase 2: baseline-guard precheck over EVERY entry -- also zero side
+        # effect (pure SSH read via Get-RemoteFileHash, same logic as -Action
+        # write). Only after BOTH rounds pass for ALL entries does scp begin.
+        if (-not $Force) {
+            foreach ($it in $items) {
+                Assert-BaselineAllowsWrite -RemotePath $it.remote -LocalFile $it.local -RemoteRoot $RemoteRoot
+            }
+        }
+
+        Write-Output "=== push-files: prechecks passed for $($items.Count) file(s); starting scp ==="
+
+        $writtenPaths = @()
+        foreach ($it in $items) {
+            $fullPath  = "$RemoteRoot/$($it.remote)"
+            $parentDir = ($fullPath -replace '/[^/]+$', '')
+            Invoke-SSH -RemoteCmd "mkdir -p '$parentDir'" -Desc "mkdir -p $parentDir" | Out-Null
+
+            $prevEAP = $ErrorActionPreference
+            $ErrorActionPreference = 'Continue'
+            try {
+                & scp -o LogLevel=ERROR -P $Port -i $sshKeyPath $it.local "${SshUser}@${RemoteHost}:${fullPath}"
+                $scpCode = $LASTEXITCODE
+            } finally { $ErrorActionPreference = $prevEAP }
+            if ($scpCode -ne 0) {
+                throw "Race detected mid-batch: SCP upload failed (exit $scpCode) for $($it.local) -> $fullPath, AFTER both zero-side-effect prechecks passed for all entries. This should be extremely rare (prechecks already excluded known failure sources). Batch aborted; files already scp'd earlier in this batch are NOT rolled back -- inspect remote state manually. Already written: $($writtenPaths -join ', ')"
+            }
+            if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
+
+            if (-not $Force) {
+                $newHash = Get-LocalFileHash -FullPath $it.local
+                if ($newHash) { Set-Content -Path "$($it.local).basehash" -Value $newHash -Encoding ASCII -NoNewline }
+            }
+            $writtenPaths += $it.remote
+            Write-Output "OK write: $($it.remote) (from $($it.local))"
+        }
+
+        if ($Message) {
+            Write-Output ""
+            Invoke-PublishCore -MessageText $Message -PathList $writtenPaths -RemoteRoot $RemoteRoot `
+                -Port $Port -SshUser $SshUser -RemoteHost $RemoteHost -SshKeyPath $sshKeyPath `
+                -SkipRebase:$SkipRebase -LockToken $lockToken -IgnoreNoise:$IgnoreNoise -AuditLogPath $AuditLogPath
+            Show-PostCommitReminders
+            Show-ProjectGovernanceReminder -TouchedPaths $script:SgbLastCommittedPaths
+        } else {
+            Write-Output ""
+            Write-Output "push-files: $($writtenPaths.Count) file(s) written to remote repo, not yet committed."
+            Write-Output "To publish (commit + push), run:"
+            Write-Output "  synology-git-backend.ps1 -Action publish -Message '<description>' -Paths '$($writtenPaths -join ',')' <identity params>"
+        }
+    }
+
+    'verify-published' {
+        # v2.9.0: this repo is a TWO-HOP mirror -- dev machine -> jenkins host
+        # (git remote 'origin' from the jenkins host's own perspective is the
+        # TRUE upstream, but from the caller's/dev-machine's perspective the
+        # jenkins host itself is hop 1 and git.synology.inc is hop 2). Prior
+        # verification only ever ran `git ls-remote origin` FROM the jenkins
+        # host or compared jenkins-host HEAD to jenkins-host rev-parse -- both
+        # only prove hop 1 (dev -> jenkins) landed, never hop 2 (jenkins ->
+        # true upstream). This action closes that gap: it runs BOTH
+        # `git rev-parse HEAD` and `git ls-remote $UpstreamRemote HEAD`'s
+        # branch entry on the jenkins host itself and fails (non-zero exit)
+        # if they disagree, i.e. if hop 2 has not actually landed.
+        $localHead = (Invoke-SSH -RemoteCmd "cd $RemoteRoot && git rev-parse HEAD" -Desc 'rev-parse HEAD').Trim()
+        $remoteLsRemote = Invoke-SSH -RemoteCmd "cd $RemoteRoot && git ls-remote $UpstreamRemote HEAD" -Desc "ls-remote $UpstreamRemote"
+        $upstreamHead = (($remoteLsRemote -split "`t")[0]).Trim()
+
+        Write-Output "local (jenkins host) HEAD:      $localHead"
+        Write-Output "upstream ($UpstreamRemote) HEAD: $upstreamHead"
+
+        if (-not $upstreamHead) {
+            throw "verify-published FAILED: could not read HEAD from remote '$UpstreamRemote' -- second hop is unverifiable (network/auth failure, or remote misconfigured). Treat as NOT published."
+        }
+        if ($localHead -ne $upstreamHead) {
+            throw "verify-published FAILED: jenkins host HEAD ($localHead) does not match $UpstreamRemote HEAD ($upstreamHead). The first hop (dev -> jenkins) may have landed, but the second hop (jenkins -> true upstream) has NOT. Do not report this as published."
+        }
+        Write-Output "OK verify-published: both hops confirmed, HEAD matches $UpstreamRemote."
+    }
+
+    'delete-branch' {
+        # v2.9.0: branch deletion on this two-hop mirror is also two operations,
+        # and `git push origin --delete <branch>` only clears the SECOND hop
+        # (the true upstream, since 'origin' from the jenkins host points
+        # there). The jenkins host's own local branch ref (first hop, from the
+        # dev machine's perspective) survives that push and will be re-fetched
+        # by the dev machine's next `git fetch`, making deletion look like it
+        # silently failed. This action does both steps in the correct order.
+        if (-not $BranchName) { throw '-BranchName required for delete-branch' }
+        Write-Output "=== git push $UpstreamRemote --delete $BranchName (second hop) ==="
+        Invoke-SSH -RemoteCmd "cd $RemoteRoot && git push $UpstreamRemote --delete $BranchName" -Desc 'push --delete'
+        Write-Output ""
+        Write-Output "=== git branch -d $BranchName (first hop, refuses if unmerged) ==="
+        Invoke-SSH -RemoteCmd "cd $RemoteRoot && git branch -d $BranchName" -Desc 'branch -d'
+        Write-Output ""
+        Write-Output "OK delete-branch: both hops cleared on the jenkins host."
+        Write-Output "Reminder: your OWN dev machine's remote-tracking ref for '$BranchName' is untouched by this."
+        Write-Output "Run 'git fetch $UpstreamRemote --prune' on your dev machine to clear it there too."
+    }
+}
+} finally {
+    if ($lockToken) {
+        Exit-RemoteLock -RemoteRoot $RemoteRoot -Token $lockToken
+    }
+}

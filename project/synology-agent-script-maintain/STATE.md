@@ -1,0 +1,166 @@
+# 現況
+
+## 目的
+
+本檔案是 `synology-agent-script-maintain` 專案（維護 `synology-agent-script` 本地端 agent CLI 與相關
+生態系，前身為 `synology-git-tools-maintain` -> `synology-agent-workspace-maintain`，2026-09-04／
+2026-09-21 兩次改名見下方索引）的索引檔。依 `[[asset-set]]` 的 index + items 瘦身整理法（範本：
+`claude-fail-count` 的 `INDEX.md` + `categories/*.md`），本檔只保留索引與導覽，逐項敘事細節搬進
+`items/*.md`，逐字保留原文，不重寫、不摘要化。
+
+## 檔案結構表
+
+| 路徑 | 用途 |
+|---|---|
+| `STATE.md`（本檔） | 索引：目的／檔案結構／已完成索引表／待辦索引表／Blockers／新項目記錄方式／範疇 |
+| `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
+| `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
+
+## 已完成索引表（37 項）
+
+| 日期 | 摘要 | 檔案 |
+|---|---|---|
+| 2026-09-04 | 案例改名（2026-09-04） | [archive/done-case-rename-20260904.md](archive/done-case-rename-20260904.md) |
+| 2026-09-21 | 案例第二次改名（2026-09-21）：案例目錄同步改名 synology-agent-workspace-maintain → synology-agent-script-maintain | [archive/done-case-rename-2-20260921.md](archive/done-case-rename-2-20260921.md) |
+| — | 已完成 | [archive/done-completed-early-list.md](archive/done-completed-early-list.md) |
+| 2026-09-02 | 架構決策（2026-09-02，已裁決、待執行） | [archive/done-architecture-decision-20260902.md](archive/done-architecture-decision-20260902.md) |
+| 2026-09-06 | 2026-09-06 新增待辦：`background-git-pull` hook 失敗完全靜默（三層消音） | [archive/done-background-git-pull-silent-failure-20260906.md](archive/done-background-git-pull-silent-failure-20260906.md) |
+| 2026-09-06 | 2026-09-06 新增待辦：`~/.claude/tools/synology-git-backend/synology-git-backend.ps1` 本機第四份副本仍帶未修復的括號路徑 quoting bug，版本號標示與內容不符 | [archive/done-fourth-copy-quoting-bug-20260906.md](archive/done-fourth-copy-quoting-bug-20260906.md) |
+| 2026-09-06 | 2026-09-06 新增待辦：F-O1-1 `synology-agent-workspace.ps1` 的 `skills-delete` 仍為危險三段式呼叫，需重新設計成原子操作 —— 已於 2026-09-07 完成 | [archive/done-skills-delete-dangerous-call-fixed-20260907.md](archive/done-skills-delete-dangerous-call-fixed-20260907.md) |
+| 2026-09-03 | 踩雷 / 工具限制（2026-09-03，01-intro 改名任務） | [archive/done-01-intro-rename-pitfalls-20260903.md](archive/done-01-intro-rename-pitfalls-20260903.md) |
+| 2026-09-06 | 退役前提盤點（2026-09-06，script-steward-retirement-readiness-audit） | [archive/done-retirement-readiness-audit-20260906.md](archive/done-retirement-readiness-audit-20260906.md) |
+| 2026-09-06 | 2026-09-06 併入紀錄：one-shot 專案 `synology-git-tools-knowledge-retire` 完整併入本專案 | [archive/done-knowledge-retire-merge-20260906.md](archive/done-knowledge-retire-merge-20260906.md) |
+| 2026-09-06 | script-steward.ps1.retired 處置結案（2026-09-06，script-steward-retired-file-disposition） | [archive/done-script-steward-retired-disposition-20260906.md](archive/done-script-steward-retired-disposition-20260906.md) |
+| 2026-09-06 | 2026-09-06 — `07-plans/TODO.md` [tooling]/[maintenance] 4 項 script-steward 相關建議，核對後判定 moot（已刪除，不遷移） | [archive/done-todo-md-4items-moot-20260906.md](archive/done-todo-md-4items-moot-20260906.md) |
+| 2026-09-07 | 2026-09-07 — F-O4-1 修復完成、F-O1b-2 裁定 minimal-fix（`~/.claude/tools/synology-git-backend/synology-git-backend.ps1` 第四份本機副本） | [archive/done-fo4-1-fo1b2-fix-20260907.md](archive/done-fo4-1-fo1b2-fix-20260907.md) |
+| 2026-09-07 | 2026-09-07 — `07-plans/TODO.md` [長期任務] TOKEN 節省 collector Category A 子項核對（全數已由上方 8 項遷入涵蓋，無新增） | [archive/done-token-collector-categoryA-20260907.md](archive/done-token-collector-categoryA-20260907.md) |
+| 2026-09-07 | 2026-09-07 新增待辦：本機 `C:\Users\User\.claude\claude-skills` clone 對 `/home/jenkins/claude-skills` 遠端一律無法直接 `git push`，只能透過 `synology-git-backend.ps1` 寫入 | [archive/done-nonbare-repo-push-restriction-20260907.md](archive/done-nonbare-repo-push-restriction-20260907.md) |
+| 2026-09-08 | 2026-09-08 — 本機第四份 synology-git-backend.ps1 補上 publish 的 `-IgnoreNoise`/`-AuditLogPath` CLI 開關（`sgb-local-copy-publish-ignorenoise-expose` Contract 執行完成） | [archive/done-fourth-copy-ignorenoise-cli-expose-20260908.md](archive/done-fourth-copy-ignorenoise-cli-expose-20260908.md) |
+| 2026-09-09 | 2026-09-09 新增待辦：`MSYS_NO_PATHCONV=1` 只該包住呼叫 `synology-git-backend.ps1` 的指令，本機 `git clone`/`git mv` 等操作 Windows 本機路徑的指令不要套用同一個環境變數（與上方 2026-09-07 段落互為相反方向的同一根因） ✅ 已於 2026-09-13 透過 `07-plans/sgb-skillmd-drift-and-readme-caveats-consolidate/` Contract 寫入兩份 README.md「呼叫慣例與已知陷阱」章節（commit `d2a8c3e`/`7e8274d`） | [archive/done-msys-no-pathconv-scope-20260909.md](archive/done-msys-no-pathconv-scope-20260909.md) |
+| 2026-09-10 | 2026-09-10 新增待辦：`background-git-pull` hook 沒有 canonical 內容來源，導致本機重蹈已知 bug 覆轍 | [archive/done-background-git-pull-canonical-source-gap-20260910.md](archive/done-background-git-pull-canonical-source-gap-20260910.md) |
+| 2026-09-11 | 2026-09-11 新增待辦（兩則）：`publish -Paths` 陣列型別誤用、Bash 呼叫 `powershell.exe -Command` 需單引號包住 `$env:` 變數 | [archive/done-publish-paths-array-type-env-quoting-20260911.md](archive/done-publish-paths-array-type-env-quoting-20260911.md) |
+| 2026-09-12 | 2026-09-12 新增待辦：`archive-plan` action 從 PowerShell 呼叫時，內建 tar 會誤判 Windows 磁碟機代號路徑為遠端主機語法 | [archive/done-archive-plan-tar-drive-letter-bug-20260912.md](archive/done-archive-plan-tar-drive-letter-bug-20260912.md) |
+| 2026-09-12 | 2026-09-12 新增待辦：`synology-git-backend.ps1 -Action read -LocalFile` 給 Bash 風格 `/tmp/...` 路徑時，`scp` 靠 msys 轉譯成功下載、但 PowerShell 原生雜湊計算認不得同一路徑，導致 basehash sidecar 沒寫入、後續 `write` 才報出誤導性的「no baseline recorded」 ✅ 已於 2026-09-13 透過 `07-plans/sgb-skillmd-drift-and-readme-caveats-consolidate/` Contract 寫入兩份 README.md「呼叫慣例與已知陷阱」章節（commit `d2a8c3e`/`7e8274d`） | [archive/done-read-localfile-tmp-path-hash-mismatch-20260912.md](archive/done-read-localfile-tmp-path-hash-mismatch-20260912.md) |
+| 2026-09-14 | 2026-09-14 新增待辦：`synology-git-backend.ps1` 呼叫端參數格式錯誤（`-LocalPath` 誤用、陣列 `-Paths`）——本次已直接在 script 端修正，非僅記錄 | [archive/done-localpath-paths-array-fix-20260914.md](archive/done-localpath-paths-array-fix-20260914.md) |
+| 2026-09-14 | 2026-09-14 新增記錄：consolidate「Bash `rm` 加遞迴強制參數被 hook 擋下時改試 PowerShell `Remove-Item`」為可直接呼叫的 wrapper | [archive/done-saferm-wrapper-20260914.md](archive/done-saferm-wrapper-20260914.md) |
+| 2026-09-17 | 2026-09-17 上游遷移：`claude-skills` 真上游從 `rumilu/claude-skills.git` 改為 `snq/agent-workspace.git` 的 `Rumi` branch | [archive/done-upstream-migration-agent-workspace-20260917.md](archive/done-upstream-migration-agent-workspace-20260917.md) |
+| 2026-09-18 | 2026-09-18（續）：diff-paths -Paths 必填說明補記——Revert 後乾淨重做，Product QA Gate 真正 PASS | [archive/done-diff-paths-caveat-revert-redo-pass-20260918.md](archive/done-diff-paths-caveat-revert-redo-pass-20260918.md) |
+| 2026-09-21 | 資產改名（2026-09-21）：synology-agent-workspace → synology-agent-script | [archive/done-asset-rename-to-synology-agent-script-20260921.md](archive/done-asset-rename-to-synology-agent-script-20260921.md) |
+| — | backend write+publish 本機分支指標不同步，已於2026-09-13解決 | [archive/todo-backlog-backend-sync-mismatch-fixed.md](archive/todo-backlog-backend-sync-mismatch-fixed.md) |
+| — | SKILL.md 補git-read CJK mojibake注意事項，已於2026-09-19補上（checkbox未同步勾選） | [archive/todo-backlog-skillmd-cjk-mojibake-note.md](archive/todo-backlog-skillmd-cjk-mojibake-note.md) |
+| — | 兩個runtime config死路徑已於2026-08-30修好，納入本case追蹤（tracking-only） | [archive/todo-backlog-runtime-config-dead-path-tracking.md](archive/todo-backlog-runtime-config-dead-path-tracking.md) |
+| — | git-list action 壞掉，已修復並驗證（2026-09-01） | [archive/todo-backlog-git-list-action-fixed.md](archive/todo-backlog-git-list-action-fixed.md) |
+| — | git-push-files action 已實作並完成端到端驗證（2026-09-01） | [archive/todo-backlog-git-push-files-action-implemented.md](archive/todo-backlog-git-push-files-action-implemented.md) |
+| — | 發布驗證封裝成動作，已解決（2026-09-04） | [archive/todo-backlog-publish-verify-action-solved.md](archive/todo-backlog-publish-verify-action-solved.md) |
+| — | 分支刪除也是兩跳，已解決（2026-09-04） | [archive/todo-backlog-branch-delete-two-hop-solved.md](archive/todo-backlog-branch-delete-two-hop-solved.md) |
+| — | write action 對含空白 RemotePath 誤判「remote file is gone」，已解決 | [archive/todo-backlog-write-action-space-path-solved.md](archive/todo-backlog-write-action-space-path-solved.md) |
+| — | 另兩處相同未加引號bug（2026-09-01發現），已解決（2026-09-04 O3/O4 redo） | [archive/todo-backlog-two-more-unquoted-bugs-solved.md](archive/todo-backlog-two-more-unquoted-bugs-solved.md) |
+| — | publish noise檢測缺partial-force選項，已解決（2026-09-04） | [archive/todo-backlog-publish-partial-force-solved.md](archive/todo-backlog-publish-partial-force-solved.md) |
+| — | 新增「單檔原子讀取-比對-覆寫-commit」動作，防止多session併發改同一檔案的內容衝突，已完成（2026-09-05） | [archive/todo-backlog-atomic-write-commit-action-done.md](archive/todo-backlog-atomic-write-commit-action-done.md) |
+
+## 待辦索引表（69 項）
+
+| 日期 | 摘要 | 檔案 |
+|---|---|---|
+| 2026-09-26 | 2026-09-26 新增待辦：wiki-ingest 多批次收尾驗證，純機械檢查應固化為腳本 | [items/todo-wiki-ingest-batch-verify-mechanical-20260926.md](items/todo-wiki-ingest-batch-verify-mechanical-20260926.md) |
+| 2026-09-05 | 踩雷 / 工具限制（2026-09-05，補充） | [items/todo-tar-drive-letter-pitfall-20260905.md](items/todo-tar-drive-letter-pitfall-20260905.md) |
+| 2026-09-03 | 踩雷 / 工具限制（2026-09-03，02-project taxonomy 搬遷 publish 階段） | [items/todo-taxonomy-migration-publish-pitfall-20260903.md](items/todo-taxonomy-migration-publish-pitfall-20260903.md) |
+| — | Blockers | [items/todo-blockers.md](items/todo-blockers.md) |
+| 2026-08-29 | 踩雷 / 工具限制（2026-08-29） | [items/todo-pitfalls-20260829.md](items/todo-pitfalls-20260829.md) |
+| 2026-09-02 | 踩雷 / 工具限制（2026-09-02） | [items/todo-pitfalls-20260902.md](items/todo-pitfalls-20260902.md) |
+| 2026-09-02 | 執行進度（2026-09-02，本 session） | [items/todo-progress-20260902-session.md](items/todo-progress-20260902-session.md) |
+| 2026-09-03 | 執行進度（2026-09-03/04，本 session，Contract: synology-agent-workspace-split-and-path-space-fix） | [items/todo-progress-20260903-04-contract.md](items/todo-progress-20260903-04-contract.md) |
+| 2026-09-04 | 執行進度（2026-09-04，本 session，O3/O4 REDO——上一輪 VERDICT: REDO 後的重做） | [items/todo-progress-20260904-o3-o4-redo.md](items/todo-progress-20260904-o3-o4-redo.md) |
+| 2026-09-07 | 2026-09-07 — `07-plans/TODO.md` [tooling]/[maintenance] 8 項遷入（含 3 項與既有記錄部分重疊，附核對結果） | [items/todo-todo-md-8items-migration-20260907.md](items/todo-todo-md-8items-migration-20260907.md) |
+| 2026-09-07 | 2026-09-07 — `07-plans/TODO/todo-long-term-003.md`（919 行大檔）分類遷入：I1/I3/I4 | [items/todo-todo-long-term-003-i1-i3-i4-20260907.md](items/todo-todo-long-term-003-i1-i3-i4-20260907.md) |
+| 2026-09-07 | 2026-09-07 新增待辦：`synology-git-backend.ps1` identity 參數呼叫慣例應 consolidate 成 wrapper | [items/todo-identity-params-wrapper-20260907.md](items/todo-identity-params-wrapper-20260907.md) |
+| 2026-09-10 | 2026-09-10 補充：同一問題第二次由 `/close` Intent 2 掃描浮現，仍未落地執行；2026-09-26 第四次復發（`/close-session-check`，`permission-lifecycle-clean-regex-truncation-fix` session） | [items/todo-identity-params-wrapper-recurrence-20260910.md](items/todo-identity-params-wrapper-recurrence-20260910.md) |
+| 2026-09-07 | 2026-09-07 — `07-plans/TODO/todo-long-term-003.md` 稽核發現的 8 項未落地案件遷入（來源：`07-plans/20260907-todo-long-term-003-archive-verify` 稽核 finding，Contract：`07-plans/20260907-todo-003-finding-migration/20260907-todo-003-finding-migration.md`） | [items/todo-todo-long-term-003-8items-20260907.md](items/todo-todo-long-term-003-8items-20260907.md) |
+| 2026-09-07 | 2026-09-07 — `/close` 檢討：本 session 全程用原始 ssh/scp/git 繞過 script-steward wrapper（來源：`07-plans/20260907-todo-003-finding-migration` 執行 session 收尾檢討） | [items/todo-raw-ssh-scp-bypass-review-20260907.md](items/todo-raw-ssh-scp-bypass-review-20260907.md) |
+| 2026-09-07 | 2026-09-07 新增待辦：本機第四份 seed copy 仍缺 `-IgnoreNoise`，導致本輪重複手動 SSH 繞過 noise-guard；另發現 `move`+`-Paths` scoped publish 會把 rename 拆成兩個 commit（來源：`permission-lifecycle-audit-unification-completion` 稽核收尾 session，`/close` Intent 2 掃描） | [items/todo-fourth-copy-ignorenoise-move-commit-split-20260907.md](items/todo-fourth-copy-ignorenoise-move-commit-split-20260907.md) |
+| 2026-09-07 | 2026-09-07 新增待辦：publish noise-guard 卡關的繞法持續由「各 session 各自摸索手動 SSH」承擔，需要統一做法而非重複各自繞開 | [items/todo-noise-guard-unified-approach-20260907.md](items/todo-noise-guard-unified-approach-20260907.md) |
+| 2026-09-07 | 2026-09-07 新增待辦：`synology-git-backend.ps1` 呼叫時若用 Git-Bash 傳 POSIX 路徑，MSYS 會靜默轉成 Windows 路徑並讓 `-Action write` 假成功 ⚠ 部分完成（2026-09-13）：`07-plans/sgb-skillmd-drift-and-readme-caveats-consolidate/` Contract 已把「Git-Bash 需設 `MSYS_NO_PATHCONV=1`」寫入兩份 README.md（commit `d2a8c3e`/`7e8274d`），但**只涵蓋單一環境變數**，未涵蓋本節下方 `MSYS2_ARG_CONV_EXCL="*"` 這個第二變數（避免 `-SshKey` 路徑被誤轉）——該 Contract 執行後審核（Step 4 QA）已將此列為非阻斷 finding，待後續評估是否需要補寫進 README，本待辦不視為完全結案 | [items/todo-msys-no-pathconv-write-fake-success-20260907.md](items/todo-msys-no-pathconv-write-fake-success-20260907.md) |
+| 2026-09-08 | 2026-09-08 新增待辦：`synology-git-backend.ps1` write/baseline 呼叫慣例第三次踩坑，評估是否可從工具層根治（延續上方 J1） | [items/todo-write-baseline-third-recurrence-20260908.md](items/todo-write-baseline-third-recurrence-20260908.md) |
+| 2026-09-08 | 2026-09-08 新增待辦：`synology-git-backend.ps1 -Action remove` 只刪檔案、不清空目錄本身，需手動 `rmdir` 才算真的清乾淨 | [items/todo-remove-action-empty-dir-20260908.md](items/todo-remove-action-empty-dir-20260908.md) |
+| 2026-09-08 | 2026-09-08 新增待辦：noise-guard 對「單一新檔案、全新目錄」與「多檔全新目錄」的 `-Paths` 用法剛好相反，需要在文件裡明確區分 | [items/todo-noise-guard-single-vs-multi-file-20260908.md](items/todo-noise-guard-single-vs-multi-file-20260908.md) |
+| 2026-09-08 | 2026-09-08 新增待辦：`publish` 內部 `git pull --rebase origin` 出現 `Cannot rebase onto multiple branches` 時，若本機 commit 已成功且 working tree clean，直接補 `git push` 即可，不必整個重跑或懷疑 commit 失敗 | [items/todo-pull-rebase-multiple-branches-20260908.md](items/todo-pull-rebase-multiple-branches-20260908.md) |
+| 2026-09-08 | 2026-09-08 新增待辦：`publish -Paths` 目錄尾斜線寫法不會遞迴收進子目錄檔案，與上方「單一新檔案 vs 多檔全新目錄」是不同維度的同類陷阱 | [items/todo-publish-paths-no-recursive-nested-dir-20260908.md](items/todo-publish-paths-no-recursive-nested-dir-20260908.md) |
+| 2026-09-08 | 2026-09-08 新增待辦：本機第四份副本應終局遷移成 Junction，收斂成單一 source of truth——以此為前提整理尚待裁決的子項 | [items/todo-fourth-copy-junction-migration-20260908.md](items/todo-fourth-copy-junction-migration-20260908.md) |
+| 2026-09-09 | 2026-09-09 新增待辦：Write 工具與 Bash 對同一個 `/tmp/...` 路徑解析不一致，導致 `synology-git-backend` `-LocalFile` 暫存檔操作多繞路 | [items/todo-tmp-path-write-bash-mismatch-20260909.md](items/todo-tmp-path-write-bash-mismatch-20260909.md) |
+| 2026-09-09 | 踩雷 / 工具限制（2026-09-09，skills-execution-bucket-migration 執行過程發現） | [items/todo-pitfalls-skills-execution-bucket-migration-20260909.md](items/todo-pitfalls-skills-execution-bucket-migration-20260909.md) |
+| 2026-09-09 | 待辦 / 工具化建議（2026-09-09，從上一段踩雷記錄衍生） | [items/todo-utf8-safe-replace-workscript-suggestion-20260909.md](items/todo-utf8-safe-replace-workscript-suggestion-20260909.md) |
+| 2026-09-10 | 2026-09-29 補充第三次復發（`$env:` 插值被 Bash 雙引號吃掉），已找到單引號外層 workaround，Priority 調升 High，建議加速落實文件化 | [items/todo-bash-powershell-escaping-20260910.md](items/todo-bash-powershell-escaping-20260910.md) |
+| 2026-09-10 | 2026-09-10 新增待辦：`03-skills/tools/synology-git-backend/SKILL.md` 文件記載的 capabilities/版本落後腳本本體實際版本 | [items/todo-skillmd-capabilities-stale-20260910.md](items/todo-skillmd-capabilities-stale-20260910.md) |
+| 2026-09-10 | 2026-09-10 新增待辦：「補待辦」五步序列建議固化成 script-steward.ps1 新 verb | [items/todo-todo-append-verb-suggestion-20260910.md](items/todo-todo-append-verb-suggestion-20260910.md) |
+| 2026-09-10 | 2026-09-10 新增待辦：Evidence 段落塞逐字 `git show` diff 建議固化成 `insert-evidence-block.py` work-script | [items/todo-insert-evidence-block-workscript-20260910.md](items/todo-insert-evidence-block-workscript-20260910.md) |
+| 2026-09-11 | 2026-09-11 新增待辦：`synology-git-backend.ps1` 兩項可靠性補強（write 缺遠端校驗、noise-guard 無差別 fail-closed）+ 快取/log 誤寫入唯讀 clone 根因 | [items/todo-reliability-enhancements-cache-log-path-20260911.md](items/todo-reliability-enhancements-cache-log-path-20260911.md) |
+| 2026-09-11 | 2026-09-11 新增待辦（兩則）：scp+ssh 腳本執行模式建議固化為 work-script、rumi725p non-bare-repo push 限制補記 | [items/todo-remote-run-workscript-nonbare-push-20260911.md](items/todo-remote-run-workscript-nonbare-push-20260911.md) |
+| 2026-09-11 | 2026-09-11 新增待辦：`.ps1` 一次性 driver 呼叫模式建議固化成可重用 wrapper script | [items/todo-ps1-oneshot-driver-wrapper-20260911.md](items/todo-ps1-oneshot-driver-wrapper-20260911.md) |
+| 2026-09-11 | 2026-09-11 新增待辦：basehash-guard「write 被拒：no baseline」修法建議寫成標準操作說明或 helper script | [items/todo-basehash-guard-no-baseline-helper-20260911.md](items/todo-basehash-guard-no-baseline-helper-20260911.md) |
+| 2026-09-12 | 2026-09-12 新增記錄：`synology-git-backend` 無內容層級 diff/show action，`CONTRACT.md` §G-2 逐字 diff 需求改走裸 SSH `git show`/`git merge-base` | [items/todo-no-content-diff-show-action-20260912.md](items/todo-no-content-diff-show-action-20260912.md) |
+| 2026-09-12 | 2026-09-12 新增待辦：本機 git-bash 環境下 `python3` 指令解析到 Windows Store 空殼、呼叫時靜默無效果 | [items/todo-python3-windows-store-alias-20260912.md](items/todo-python3-windows-store-alias-20260912.md) |
+| 2026-09-12 | 2026-09-12 新增待辦：`synology-agent-workspace` skill 尚未包住 `synology-git-backend` 的 read/write/status/publish 動作，仍需每次手動重複 5 個身分參數 | [items/todo-agent-workspace-skill-identity-params-20260912.md](items/todo-agent-workspace-skill-identity-params-20260912.md) |
+| 2026-09-12 | 2026-09-12 新增待辦：2026-09-11 addendum 對「三個舊 CLI 是否已退役」的記載已與現況出現落差，需另案完整重確認 | [items/todo-three-old-clis-retirement-stale-20260912.md](items/todo-three-old-clis-retirement-stale-20260912.md) |
+| 2026-09-13 | 2026-09-13 新增待辦：claude-fail-count 等「純日誌型」治理資產與 asset-set/execute-division 全套治理流程的適用界線不清楚 | [items/todo-claude-fail-count-governance-boundary-20260913.md](items/todo-claude-fail-count-governance-boundary-20260913.md) |
+| 2026-09-14 | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇到 peer noise 檔仍會讓 `git pull --rebase origin` 失敗，需固化成 wrapper | [items/todo-publish-ignorenoise-rebase-fail-20260914.md](items/todo-publish-ignorenoise-rebase-fail-20260914.md) |
+| 2026-09-16 | 2026-09-16 新增待辦：`MSYS2_ARG_CONV_EXCL='*'` 仍為必要條件、非可選——本輪再次踩坑並補充 tar 案例，請評估能否由 script 端根治 | [items/todo-msys2-arg-conv-excl-required-20260916.md](items/todo-msys2-arg-conv-excl-required-20260916.md) |
+| 2026-09-16 | 2026-09-16 新增待辦：`-Action write` 在缺 MSYS 環境變數時會靜默回報成功但實際沒寫入 remote，且失敗後補寫會被殘留 `.basehash` sidecar 擋下 | [items/todo-write-silent-failure-basehash-block-20260916.md](items/todo-write-silent-failure-basehash-block-20260916.md) |
+| 2026-09-17 | 2026-09-17 新增待辦：`diff-paths` 的 `-Paths` 為必填參數，不給時直接報錯，不能拿來做「全庫掃描找出所有變動路徑」用途 | [items/todo-diff-paths-required-param-20260917.md](items/todo-diff-paths-required-param-20260917.md) |
+| 2026-09-18 | 2026-09-18：diff-paths -Paths 必填說明補記——執行完成但 Product QA Gate 卡在流程違規，待下一輪處理 | [items/todo-diff-paths-caveat-qa-gate-blocked-20260918.md](items/todo-diff-paths-caveat-qa-gate-blocked-20260918.md) |
+| — | 修復 script-steward -Body inline 參數解析 | [items/todo-backlog-script-steward-body-inline-parse.md](items/todo-backlog-script-steward-body-inline-parse.md) |
+| — | 修正 todo-sync 路徑（另有記錄稱2026-08-30已用config修復，狀態存疑） | [items/todo-backlog-todo-sync-path-fix.md](items/todo-backlog-todo-sync-path-fix.md) |
+| — | todo-sync 改 skill class | [items/todo-backlog-todo-sync-skill-class.md](items/todo-backlog-todo-sync-skill-class.md) |
+| — | skills-manager 改名為 skills-sync | [items/todo-backlog-skills-manager-rename.md](items/todo-backlog-skills-manager-rename.md) |
+| — | skills-* actions 實際驗證 | [items/todo-backlog-skills-actions-verify.md](items/todo-backlog-skills-actions-verify.md) |
+| — | script-steward.ps1 廢棄 | [items/todo-backlog-script-steward-deprecate.md](items/todo-backlog-script-steward-deprecate.md) |
+| — | 06-utils/claude-tools/ 三個舊 CLI SKILL 退役 | [items/todo-backlog-three-old-clis-retire.md](items/todo-backlog-three-old-clis-retire.md) |
+| — | auto-sync-cache.json 加進 .gitignore | [items/todo-backlog-auto-sync-cache-gitignore.md](items/todo-backlog-auto-sync-cache-gitignore.md) |
+| — | 新增本機檔案／目錄刪除能力（設計需求） | [items/todo-backlog-local-file-delete-capability.md](items/todo-backlog-local-file-delete-capability.md) |
+| — | 刪除動作一律需要使用者一次性授權 | [items/todo-backlog-delete-action-authorization.md](items/todo-backlog-delete-action-authorization.md) |
+| — | 停止手打 identity 參數（更新後的正確方向） | [items/todo-backlog-stop-manual-identity-params.md](items/todo-backlog-stop-manual-identity-params.md) |
+| — | 能用 backend action 就不要 raw ssh | [items/todo-backlog-prefer-backend-action-over-raw-ssh.md](items/todo-backlog-prefer-backend-action-over-raw-ssh.md) |
+| — | 把 todo 業務邏輯搬進 synology-git-tools（分析完成，未實作） | [items/todo-backlog-todo-logic-move-into-synology-git-tools.md](items/todo-backlog-todo-logic-move-into-synology-git-tools.md) |
+| — | backend read→編輯→write 的往返會破壞換行 | [items/todo-backlog-backend-roundtrip-breaks-newline.md](items/todo-backlog-backend-roundtrip-breaks-newline.md) |
+| — | script-steward.ps1 的 git-write 只認得曾 git-read 過的本機路徑 | [items/todo-backlog-git-write-only-known-local-path.md](items/todo-backlog-git-write-only-known-local-path.md) |
+| — | script 設定檔不應寫死路徑，應動態解析 | [items/todo-backlog-script-config-hardcoded-path.md](items/todo-backlog-script-config-hardcoded-path.md) |
+| — | synology-git-backend.ps1 RemoteRoot 路徑轉換問題，第四次獨立踩到（2026-09-29），根因已定位到腳本第966行未加引號 | [items/todo-backlog-msys-no-pathconv-unsolved.md](items/todo-backlog-msys-no-pathconv-unsolved.md) |
+| — | 正式補回 git-remove verb 與 publish 的 pull-rebase 併發 dirty file 保護 | [items/todo-backlog-git-remove-verb-and-pull-rebase-protection.md](items/todo-backlog-git-remove-verb-and-pull-rebase-protection.md) |
+| — | PS1 CJK mojibake 這類問題本session前段又踩到一次，待裁決 | [items/todo-backlog-ps1-cjk-mojibake-pending-decision.md](items/todo-backlog-ps1-cjk-mojibake-pending-decision.md) |
+| — | 佐證既有待辦：pull --rebase 被同機其他session未提交的dirty file擋住 | [items/todo-backlog-pull-rebase-dirty-file-blocked-corroboration.md](items/todo-backlog-pull-rebase-dirty-file-blocked-corroboration.md) |
+| 2026-09-21 | 2026-09-21 新增待辦：README.md「目標」節在資產改名／STATE.md 重整後未同步更新，需固化機械式檢查 | [items/todo-readme-goals-drift-check-20260921.md](items/todo-readme-goals-drift-check-20260921.md) |
+| 2026-09-21 | 2026-09-21 新增待辦：本 session pinned working directory 造成 `tmp_project_run` 空殼目錄無法移除，待下個 session 清掉 | [items/todo-pinned-dir-stub-cleanup-20260921.md](items/todo-pinned-dir-stub-cleanup-20260921.md) |
+| 2026-09-23 | 2026-09-23 新增待辦：把「read → 本機編輯 → write → publish」流程固化成一個 command 範本，供以後修改遠端 governed repo 檔案並 push 的場景重複使用 | [items/todo-command-template-read-edit-write-publish-flow-20260923.md](items/todo-command-template-read-edit-write-publish-flow-20260923.md) |
+| 2026-09-25 | 2026-09-25 整併自 `permission-lifecycle-audit` 專案的 STATE.md 全文（332 行，逐字保留，未拆分未摘要），仍含多項未結案待辦（heredoc quote-stripping 修復、PowerShell 變數賦值前綴 wildcard 盲點、Edit/Write path-cluster 暫存目錄重新設計、`/close` 移除 `permission-cross-machine-sync` 依賴、`rm -rf` §B 硬擋 fallback 設計、hooks/script 子目錄遷移未收尾、SKILL.md 版本落後等），故歸類待辦而非已完成；2026-09-26 補充一次新的 watermark 觸發訊號（allow rule delta 1901，總數 1951），詳見連結檔案 | [items/todo-permission-lifecycle-audit-merged-source-20260925.md](items/todo-permission-lifecycle-audit-merged-source-20260925.md) |
+
+## Blockers
+
+無獨立於待辦索引表之外的額外 Blockers 彙總——原「## Blockers」節內容已逐字保留於
+[items/todo-blockers.md](items/todo-blockers.md)，其內容本身即為當時的阻塞狀態說明，
+請直接參閱該檔案。若該檔內容已不構成現行阻塞，於下次維護時一併確認並更新其 `status`。
+
+## 新項目記錄方式
+
+沿用既有「YYYY-MM-DD 新增待辦／新增記錄」格式：
+
+- 新事件先判斷屬於既有 `items/*.md` 中哪個主題延續，若有明確對應項目，直接在該 item 檔案
+  內用「YYYY-MM-DD 補充」小節附加記錄（不新增檔案），並同步更新本檔索引表對應列的摘要／狀態。
+- 若是全新主題，於 `items/` 下新增一個 `todo-<slug>.md`，並在本檔「待辦索引表」新增一列，
+  連結到新檔案。
+- 待辦轉為已完成時：以 `git mv` 把該 item 檔從 `items/` 搬到 `archive/`（檔名不變，含
+  `todo-`／`todo-backlog-` 前綴，不重寫內容），並把索引表列從「待辦索引表」移到「已完成索引表」、
+  連結目標同步改成 `archive/<原檔名>.md`（2026-09-25 起採用 `archive/` 慣例，取代此前的
+  「原地把 `todo-` 改名 `done-`」做法）。
+- 大量瑣碎待辦仍可暫時併入既有 `items/todo-backlog-*.md` 對應子主題檔案，不必每則都獨立成檔，
+  除非主題與現有子項明顯不同。
+
+## 範疇
+
+本專案 maintain 的資產範圍：`synology-agent-script`（本地端 agent CLI，原名
+`synology-agent-workspace`，2026-09-21 改名，再往前原名 `synology-git-tools`，2026-09-04 改名，
+見 [archive/done-case-rename-20260904.md](archive/done-case-rename-20260904.md)、
+[archive/done-case-rename-2-20260921.md](archive/done-case-rename-2-20260921.md) 與
+[archive/done-asset-rename-to-synology-agent-script-20260921.md](archive/done-asset-rename-to-synology-agent-script-20260921.md)）
+及其與 `synology-git-backend`（線上端）之間的邊界協調、本機安裝／Junction／設定檔遷移、
+與退役中舊資產（`synology-git-tools`／`script-steward`／`skills-manager`／`todo-sync` 等）的
+交接紀錄。完整背景與範圍決策見
+[archive/done-architecture-decision-20260902.md](archive/done-architecture-decision-20260902.md)。

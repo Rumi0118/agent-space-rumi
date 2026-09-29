@@ -1,0 +1,8 @@
+# Purpose
+
+- Provides a single agent CLI entry point for skills-index and project-memory operations on this machine
+- skills-* actions (drift/sync-folder/add/delete/init/show-config) let agents manage the local/remote skill index
+- memory-* actions (read/write/list/find/update-index) manage project memory files under ~/.claude/projects/*/memory/
+- skills-delete performs the asset-set-mandated archive flow (remote tar.gz to 08-archive/skill/, original path removed, committed, pushed) through synology-git-backend.ps1's `write` (archive upload, independent call) + `remove-commit` (original path removal and commit+push, atomic within a single remote-lock hold) actions -- see SKILL.md "skills-delete implementation note" for why write stays a separate call and what the prior three-step (write/remove/publish) design's failure gap was
+- All actions share a single config file; synology-git-backend.ps1 handles SSH transport
+- describe action returns a JSON manifest listing every available action name

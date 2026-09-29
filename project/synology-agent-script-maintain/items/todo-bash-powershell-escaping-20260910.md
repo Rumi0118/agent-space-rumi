@@ -1,0 +1,47 @@
+---
+source: STATE.md
+source_heading: "2026-09-10 新增待辦：Bash 工具呼叫 PowerShell/cmd 時字串轉義規則會破壞 `$var` 插值與反斜線路徑，尚待評估是否收斂進本專案"
+original_date: 2026-09-10
+status: todo
+---
+
+## 2026-09-10 新增待辦：Bash 工具呼叫 PowerShell/cmd 時字串轉義規則會破壞 `$var` 插值與反斜線路徑，尚待評估是否收斂進本專案
+
+**來源**：`C--ClaudeCode` session 處理另一項任務時，兩次踩到 Bash 工具呼叫 Windows 直譯器的字串轉義問題，使用者指示記錄到本專案待辦。
+
+**現象**：Bash 工具執行 `powershell -Command "...$var..."`（內含 PowerShell `$var` 插值）或 `cmd //c "...反斜線路徑...巢狀雙引號..."` 時，字串會被 Bash 自身的轉義規則破壞，導致目標直譯器（PowerShell 或 cmd）收到的是損毀後的字串而非預期內容，進而執行失敗（例如 `$var` 在傳入 PowerShell 前已被剝除或改寫，`cmd` 收到的反斜線路徑/巢狀雙引號組合被誤解析）。
+
+**目前因應方式（workaround，非根治）**：先用 Write 工具把要執行的內容寫成一份純語法、不經過 Bash 轉義層的暫存 `.ps1`／`.cmd` 檔案，再用 `-File <path>`（PowerShell）或直接執行該檔案路徑（cmd）呼叫，避開 Bash 轉義層。
+
+**待辦動作**：評估 synology-agent-workspace-maintain 既有運作範圍是否適合擴展承接「PowerShell/cmd 呼叫慣例規範化」這類問題——例如是否該在本專案（或某個共用 SKILL／README）明確記錄這條轉義規則與對應 workaround，讓未來 session 有現成參考、不必每次重新踩坑重新摸索。**本次不預先下結論是否要擴展**，留待後續處理本待辦時裁決。
+
+**disposition**：待評估（是否擴展本專案範圍需要人工判斷，非本次記錄本身能決定）。
+
+**Priority**：Medium（與本檔案已大量記載的 synology-git-backend 呼叫慣例類問題同屬「重複踩坑、缺統一參考」性質，但目前僅兩次實例、尚未像 `-Paths`/noise-guard 系列那樣反覆復發，暫不列 High）。
+
+---
+
+## 2026-09-29 補充：第三次復發，且抓到互補的另一個具體 workaround
+
+**情境**：`C--ClaudeCode` session 安裝 `agent-framework` 時，用 Bash 工具跑
+`powershell.exe -NoProfile -Command "& '$env:USERPROFILE\...\sync-status.ps1'"`——
+外層 Bash 用**雙引號**包住整串，導致 `$env:USERPROFILE` 先被 Bash 自己當成（不存在的）
+Bash 變數展開成空字串，PowerShell 收到的是一條斷頭路徑，回報
+`CommandNotFoundException`（路徑變成 `:USERPROFILE\...`）。
+
+**與 2026-09-10 記錄的差異**：當時的现象是「`$var` 插值被剝除」，並列了「先寫成 `.ps1` 檔用
+`-File` 呼叫」這個 workaround；這次額外定位出**另一個更輕量、不需要額外寫檔的解法**——
+把外層 Bash 字串改成**單引號**（`powershell.exe -NoProfile -Command '& "$env:USERPROFILE\...\...ps1"'`），
+Bash 單引號內不做任何變數展開，`$env:USERPROFILE` 會原封不動傳給 PowerShell，由 PowerShell
+自己展開，即可正確解析。也就是說：只要 PowerShell 那段內容本身不需要 Bash 端插入任何
+Bash 變數，外層一律用單引號包住，內層再用雙引號給 PowerShell 自己的字串/路徑用，就能避開這整類
+問題，不必每次都繞去寫暫存 `.ps1` 檔。
+
+**待辦動作更新**：累計已達三次獨立情境（2026-09-10 兩次、2026-09-29 一次），符合原 disposition
+標註的「反覆復發」門檻，建議加速裁決是否擴展本專案範圍——具體建議收斂成一條可直接套用的規則寫進
+README／SKILL 層級：「Bash 呼叫 `powershell.exe -Command` 時，若內容含 `$env:` 或其他只該由
+PowerShell 展開的變數，外層 Bash 字串一律用單引號；若內容本身需要 Bash 端插值，才改用寫暫存
+`.ps1` 檔＋`-File` 呼叫的既有 workaround。」
+
+**Priority**：調升為 High（三次復發，且已有現成的完整規則可直接寫入文件，不再是「待評估」而是「待落實」）。
+

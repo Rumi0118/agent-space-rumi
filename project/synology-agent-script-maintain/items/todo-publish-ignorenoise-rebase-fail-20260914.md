@@ -1,0 +1,19 @@
+---
+source: STATE.md
+source_heading: "2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇到 peer noise 檔仍會讓 `git pull --rebase origin` 失敗，需固化成 wrapper"
+original_date: 2026-09-14
+status: todo
+---
+
+## 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇到 peer noise 檔仍會讓 `git pull --rebase origin` 失敗，需固化成 wrapper
+
+**來源**：`C--ClaudeCode` session，`/close-session-check` 收尾檢查（Intent 2：token-saving opportunities），使用者明確指示記錄到本專案待辦。
+
+**現象**：`synology-git-backend.ps1 -Action publish -Paths <scope> -IgnoreNoise` 只保護 commit 步驟不誤 add 到 scope 外的 dirty 檔案；但緊接著的 `git pull --rebase origin` 仍會因同一個 out-of-scope 的 peer noise 檔失敗（rebase 卡在別人未 commit 的變更上）。此時本地 commit 其實已經成功落地，只是沒推上去；正確修法是直接對 remote host 跑 `ssh ... "cd <repo> && git push origin master"`，不必重跑整個 publish、也不能碰別人的 dirty 檔（見 [[feedback_dont_force_push_others_dirty_tree]]）。這個模式已在近期 session 裡重複出現至少 3 次（`close-session-check` SKILL.md KNOWLEDGE INDEX 條目 `publish-ignorenoise-then-rebase-fails`、wiki inbox `session-20260914-103000-close-session-check-ignorenoise-rebase.md` 各記錄過至少一次），每次都要重新判斷「是不是又是這個已知現象」再手動繞。
+
+**待辦動作**：固化成 wrapper（例如 `C:\ClaudeCode\work-script\` 或 `synology-git-backend.ps1` 本體內），讓 `publish` 偵測到「commit 成功、但 `pull --rebase` 因 out-of-scope 噪音檔失敗」時，自動改走「直接 SSH push」路徑並回報，不必每次由呼叫端手動判斷、手動下 SSH 指令。是否要走 Six Dimensions 稽核（`delegation-enhance`）評估後再固化，或直接在 script 端小幅修正（比照上方 2026-09-14 `-LocalFile`/`-Paths` 參數修正、`saferm.sh` 的「重複三次直接動手固化」模式），待後續評估。
+
+**disposition**：待評估／待固化（尚未動手）。
+
+**Priority**：Low-Medium（不阻斷任務，但重複發生會浪費多次手動判斷與繞行的 token）。
+

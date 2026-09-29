@@ -1,0 +1,56 @@
+# check-version-and-publish-scope.tests.ps1
+# Assert:
+#   (a) synology-git-backend.ps1 header + describe output + SKILL.md frontmatter all agree on version v2.2.0
+#   (b) describe capabilities array includes: baseline-guard, taxonomy-rule-engine,
+#       auto-skill-sync, scoped-add, pretooluse-version-check
+#   (c) publish -Paths implementation contains `$commitPathsArg` block ensuring
+#       git commit takes only the -Paths scope (v2.1.0 regression protection)
+#
+# Exit: 0 pass, 1 fail
+
+$ErrorActionPreference = 'Stop'
+$root = Join-Path $PSScriptRoot '..'
+$scriptPath = Join-Path $root 'synology-git-backend.ps1'
+$skillPath = Join-Path $root 'SKILL.md'
+$failures = @()
+
+$expectedVersion = '2.2.0'
+$requiredCaps = @('baseline-guard','taxonomy-rule-engine','auto-skill-sync','scoped-add','pretooluse-version-check')
+
+# (a1) header first-line: `# synology-git-backend.ps1  (vX.Y.Z)`
+$firstLine = (Get-Content -LiteralPath $scriptPath -TotalCount 1)
+if ($firstLine -notmatch "\(v$([regex]::Escape($expectedVersion))\)") {
+    $failures += "script header does not declare (v$expectedVersion); got: $firstLine"
+}
+
+# (a2) describe internal version literal
+$body = Get-Content -LiteralPath $scriptPath -Raw -Encoding UTF8
+if ($body -notmatch "version\s*=\s*'$([regex]::Escape($expectedVersion))'") {
+    $failures += "describe body missing version = '$expectedVersion'"
+}
+
+# (a3) SKILL.md frontmatter
+$sk = Get-Content -LiteralPath $skillPath -Raw -Encoding UTF8
+if ($sk -notmatch "(?m)^version:\s*v$([regex]::Escape($expectedVersion))\s*$") {
+    $failures += "SKILL.md frontmatter version != v$expectedVersion"
+}
+
+# (b) capabilities list includes each required entry
+foreach ($cap in $requiredCaps) {
+    if ($body -notmatch [regex]::Escape("'$cap'")) {
+        $failures += "describe capabilities missing '$cap'"
+    }
+}
+
+# (c) publish scope: look for `-- $quotedPaths` appended to git commit
+if ($body -notmatch 'commit.*-F.*--\s*\$quotedPaths' -and $body -notmatch '\$commitPathsArg') {
+    $failures += "publish action missing commit-scoped paths (`$commitPathsArg or explicit -- ` `$quotedPaths` `)"
+}
+
+if ($failures.Count -gt 0) {
+    Write-Host ("[FAIL] " + $failures.Count + " issue(s):")
+    foreach ($f in $failures) { Write-Host ("  - " + $f) }
+    exit 1
+}
+Write-Host "[PASS] version + capabilities + publish-scope OK"
+exit 0
