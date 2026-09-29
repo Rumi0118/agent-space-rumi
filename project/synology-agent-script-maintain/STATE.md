@@ -58,10 +58,11 @@
 | — | publish noise檢測缺partial-force選項，已解決（2026-09-04） | [archive/todo-backlog-publish-partial-force-solved.md](archive/todo-backlog-publish-partial-force-solved.md) |
 | — | 新增「單檔原子讀取-比對-覆寫-commit」動作，防止多session併發改同一檔案的內容衝突，已完成（2026-09-05） | [archive/todo-backlog-atomic-write-commit-action-done.md](archive/todo-backlog-atomic-write-commit-action-done.md) |
 
-## 待辦索引表（69 項）
+## 待辦索引表（70 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-09-29 | 2026-09-29 新增待辦：permission-lifecycle-clean.ps1 的 clean-project-rules regex 有截斷 bug（非貪婪 `.*?` 遇陣列內容字面 `]` 提早結束匹配），已在真實 2531 條規則檔上實測重現只抓到 2 條，若無 -DryRun 執行會截斷寫回毀損檔案；本次僅記錄問題，未執行修復（原歸類於已改名前的 permission-lifecycle-audit 專案，one-shot 盤點時歸檔於此） | [items/todo-permission-lifecycle-clean-regex-truncation-fix-20260929.md](items/todo-permission-lifecycle-clean-regex-truncation-fix-20260929.md) |
 | 2026-09-26 | 2026-09-26 新增待辦：wiki-ingest 多批次收尾驗證，純機械檢查應固化為腳本 | [items/todo-wiki-ingest-batch-verify-mechanical-20260926.md](items/todo-wiki-ingest-batch-verify-mechanical-20260926.md) |
 | 2026-09-05 | 踩雷 / 工具限制（2026-09-05，補充） | [items/todo-tar-drive-letter-pitfall-20260905.md](items/todo-tar-drive-letter-pitfall-20260905.md) |
 | 2026-09-03 | 踩雷 / 工具限制（2026-09-03，02-project taxonomy 搬遷 publish 階段） | [items/todo-taxonomy-migration-publish-pitfall-20260903.md](items/todo-taxonomy-migration-publish-pitfall-20260903.md) |
