@@ -1,0 +1,439 @@
+---
+name: permission-lifecycle
+description: Use when managing Claude Code permission rules ??creating, archiving, or auditing allow/deny rules
+version: v1.12.0
+---
+
+# permission-lifecycle
+
+## Loading
+
+When this skill is loaded, before doing any work:
+
+1. Read `README.md` to confirm what "done" looks like for this session.
+2. If the current task conflicts with README, stop and clarify with the user before proceeding.
+
+---
+
+Keeps allow prompts from interrupting work, and keeps the rule set healthy. Made of two mechanisms:
+
+| Subsystem | Mechanism | Effect |
+|--------|------|------|
+| B. Hard-deny of destructive operations | PreToolUse hook (hard enforcement) + behavioral rules + whitelist pass-through | Destructive operations are denied **before** they ever reach the allow-once/always prompt; Claude switches to an alternative path instead. Clearly-safe exceptions pass through a whitelist channel with stderr audit logging (v1.7.0). |
+| C. Snapshots & ruleless-repeat-command detection & wildcard-consolidation suggestions | SessionStart hook + PreToolUse log + UserPromptSubmit hook | Records a rule snapshot every day; detects commands that "keep recurring but have no allow rule"; **proactively suggests wildcard consolidations to reduce future allow prompts** (v1.4.1); the audit workflow now goes through the unified `permission-lifecycle-clean.ps1` CLI (v1.8.0). |
+
+> The original §A Script Gateway was moved out to [[asset-governance]] in v1.6.0 -- "should a repeated operation be wrapped into a script" is an **asset-creation** concern, not part of permission-lifecycle. See §A below. The B/C subsystem labels are kept as-is to avoid breaking existing cross-references.
+
+> **Naming-honesty statement**: this SKILL does not, and cannot, do "allow-once counting". The PreToolUse hook runs **before** the permission prompt, so no hook can ever know whether the user pressed "allow once" or "always allow" (verified empirically, 2026-07-23). Subsystem C therefore uses a **feasible proxy signal** instead: "a command keeps recurring but has no corresponding allow rule" -- this is usually a sign the user has been manually clicking allow over and over. See §C and the Hook Reference below for details.
+
+---
+
+## A. Turning repeated operations into assets -> see [[asset-governance]]
+
+"Should a repeated operation be wrapped into a script/tool" is an **asset-creation** concern, owned by [[asset-governance]]'s create-flow, and out of scope for permission-lifecycle. permission-lifecycle only handles the aftermath: an **already-existing** script/tool gets passed through uniformly via a blanket rule (see "From-Zero Install" §Step 2); an operation that recurs without rule coverage gets a rule-addition suggestion from the §C-4 wildcard-consolidation suggester; if a genuinely dynamic candidate turns up (arguments differ every time, cannot be safely wildcard-covered), it is routed to asset-governance for asset creation instead.
+
+**Migration background** (v1.6.0): before v1.5.4 this section had a built-in Script Gateway SOP + an "add a rule vs. wrap a script" decision table. On 2026-08-02 a diagnostic pass over the exec-log's 384 entries and 14 `[NO RULE]` entries found **zero candidates matching "dynamic -> wrap in script"** -- every dynamic pattern had already been pre-processed by asset-governance into a `.ps1`/`.exe` asset (`synology-git-backend.ps1`, `asset-governance-workflow.ps1`, `claude-allow-click.exe`, ...). What was left on the permission-lifecycle side was either "already a script but without blanket-rule coverage" or a "fixed CLI" -- both just need a rule added, so §A's provisions had no remaining use. Moving the section out lets each asset own a single responsibility.
+
+---
+
+## B. Hard-deny of destructive operations (behavioral rule, Claude must follow)
+
+The following operations **must never be permanently allowed**. **Claude must not attempt to run them directly, and must proactively switch to an alternative path.**
+`hook-pretooluse-block.ps1` hard-denies these before permission evaluation as a backstop, but Claude itself should proactively avoid them rather than relying on the hook to catch the problem.
+
+### Destructive Bash operations
+
+| Dangerous operation | Alternative |
+|---------|---------|
+| `rm -rf`, `rm -r` | Explain the intent, print the list of paths to be deleted, and let the user run it themselves |
+| `del /f /s`, `rmdir /s /q` | Explain the intent and let the user run it themselves |
+| `git reset --hard`, `git restore .`, `git checkout -- .` | Explain the intent and let the user run it themselves |
+| `git clean -f`, `git clean -df` | Run `git clean -n` first to list the impact, and let the user confirm before running it |
+| `git push --force`, `git push -f` | Explain the intent and let the user run it themselves |
+| `git branch -D` (force-delete a branch) | Explain the intent and let the user run it themselves |
+
+### Writes to paths outside the project scope
+
+| Dangerous operation | Alternative |
+|---------|---------|
+| Write/Edit to `C:\Windows\`, `C:\Program Files\`, `C:\ProgramData\` | Write the script into `work-script/` instead, and let the user run it |
+| Writing to a remote host (not via an already-allowed script) | Use the corresponding connection-memory scp/ssh template instead (the user handles connection details manually) |
+
+> The hook's pattern matching **strips quoted content first** before matching, so a command that merely *mentions* a dangerous word (e.g. `echo "never run rm -rf"`) is not falsely blocked. **Exception (v1.12.0, rule b below)**: the `-Force` check is a deliberate exception to this -- see rule (b)'s row for why.
+
+### B-2. Atomic-write-hardening rules (added in v1.12.0)
+
+Two independent hard-deny rules, added via Contract `permission-lifecycle-atomic-write-hardening` (see `07-plans/permission-lifecycle-atomic-write-hardening/`). Both apply to **Bash and PowerShell** tool calls (Job 1's trigger was widened from Bash-only to `@('Bash','PowerShell')` in the same version so these rules -- and the pre-existing destructive chain -- cannot be bypassed just by routing the same command through the `PowerShell` tool).
+
+| Rule | Trigger | Alternative |
+|---|---|---|
+| (a) Raw ssh git write against `git.synology.inc` (`rumilu/claude-skills`) | `ssh` + `git.synology.inc` (quote-stripped scan) **and** `rumilu` + `commit\|push\|receive-pack` (raw, unstripped command) | Use `synology-git-backend.ps1 -Action write` / `push-files` instead -- raw ssh writes bypass its taxonomy check, stale-baseline guard, and mutex-lock atomicity. (The existing git-guard hook deliberately exempts `rumilu/` per Q2; this is a separate, narrower rule, not a modification of that one.) |
+| (b) `-Force` on any command | `-Force` present, matched against the **raw, unstripped** command (see note below) | Requires the user to explicitly type an authorization containing "允許" (>5 chars) in chat, checked against the most recent genuine-human transcript entry (`transcript_path`, `type=='user'` + string content + `origin.kind=='human'`) |
+
+**Rule (b)'s raw-match design (why it's an exception to the quote-stripping convention)**: unlike rule (a) (needs 4 co-occurring signal tokens) or the original 7 destructive patterns, rule (b) fires on `-Force` alone. A real invocation commonly wraps the whole sub-command in quotes (e.g. `powershell -NoProfile -Command "... -Force"`); quote-stripping would silently destroy `-Force` in that shape with no other signal to catch it -- a silent, total bypass. So rule (b) matches the RAW command instead. Accepted trade-off: this can also fire on a command that merely *mentions* `-Force` in an unrelated quoted string. For this specific rule the asymmetry is intentional -- an extra required "允許" turn is cheap; a silent bypass of the stale-baseline guard is not.
+
+**Known limitation, confirmed by a real test during the hardening Contract's execution**: the "most recent genuine human message" is whatever the transcript holds *so far*, not necessarily "this turn." In a long autonomous run with no new human turns, it can match a stale message from many tool-calls earlier. If that stale message happened to contain "允許", it would silently authorize an unrelated, later `-Force` call. This was empirically observed (not just theorized) during the Contract's O3 verification and is **not fixed** by this version -- see the Contract's Evidence section for the concrete trace.
+
+### B-1. Destructive whitelist (added in v1.7.0)
+
+**Goal**: let clearly-safe, destructive-*looking* operations pass through a whitelist channel while still keeping an stderr audit trail, replacing the interruption cost of the user having to manually bypass or run the command themselves.
+
+**Decision order** (hardcoded into the `$Whitelist` array at the top of `hook-pretooluse-block.ps1`):
+
+1. The command first goes through the existing destructive-regex chain (rm -rf, git reset --hard, ...).
+2. **No match** -> Job 2 logs to exec-log and the command passes through normally.
+3. **Match** -> scan `$Whitelist` (each entry is `@{ Pattern = '...'; Reason = '...' }`):
+   - **A whitelist Pattern matches** (matched against the quote-stripped `$scan` regex) -> append one entry to `whitelist-log.jsonl`: `{ts, tool, subject(first 300 chars), destructiveReason, whitelistReason}`; the hook `exit 0`s without emitting a deny JSON, and the tool runs normally.
+   - **No whitelist match** -> falls through to the original hard-deny path (append to `deny-log.jsonl`, emit deny JSON).
+
+The order of **matching destructive first, then checking whitelist** is deliberate: the whitelist can never accidentally pass through some other command that destructive matching didn't catch.
+
+**Seed entries** (fixed into the hook array as shipped in v1.7.0):
+
+| Pattern | Reason | Covered scenario |
+|---|---|---|
+| `\brm\s+-[a-zA-Z]*r[a-zA-Z]*f[a-zA-Z]*\s+.*(AppData\\Local\\Temp\\claude\\|/AppData/Local/Temp/claude/)` | `scratchpad-cleanup` | Cleaning files inside a Claude session scratchpad |
+| `\bgit\s+clean\s+-[a-zA-Z]*f[a-zA-Z]*[dD][a-zA-Z]*[xX]` or `\bgit\s+clean\s+-[a-zA-Z]*[xX][a-zA-Z]*` | `git-clean-gitignored-only` | `-X` / `-fdX` only deletes gitignored files (relatively safe) |
+
+**How to add a whitelist entry** (ongoing maintenance):
+
+1. Append a new hashtable (Pattern + Reason) to the `$Whitelist` array at the top of `hook-pretooluse-block.ps1`
+2. Manually run the same batch of whitelist / destructive counter-case verification (see the new cases added under "§Verify Install")
+3. Observe `whitelist-log.jsonl` for two weeks: if no false positives show up and the passed-through entries match intent -> keep it; otherwise tighten the Pattern
+4. Go through the asset-governance workflow to bump the minor version (extending this mechanism also counts as adding a new feature)
+
+**Observation channel**: `whitelist-log.jsonl` is the only output. An empty file means the whitelist wasn't triggered this session; entries present are used to audit "is the whitelist too permissive". Auditing goes through `permission-lifecycle-clean.ps1 -Action whitelist-log-tail` / `-Action whitelist-log-groups` (v1.8.0).
+
+---
+
+## C. Snapshots & ruleless-repeat-command detection
+
+### C-1. Daily rule snapshot (automatic)
+`hook-session-start.ps1` records one entry per day of the `~/.claude/settings.json` allow list into `rule-log.jsonl`, and when the rule count grows past the last audit watermark by more than **`$PL_RULE_GROWTH_THRESHOLD` (v1.4.1 = 30)**, it **writes the `pending-audit.json` audit flag** (read by `hook-userpromptsubmit-analysis-check.ps1`, which then asks Claude to update the `permission-lifecycle-audit` project's ([[asset-set]] project kind) `STATE.md` -- as of v1.3.0 it no longer calls the now-deleted `todo-manager.ps1` directly, and as of v1.9.0 it no longer accumulates TODO entries via the `todo-management` SKILL).
+
+### C-2. Ruleless-repeat-command detection & wildcard-consolidation suggestions (automatic)
+`hook-pretooluse-block.ps1` logs every Bash/PowerShell request into `execution-log.jsonl`.
+`hook-userpromptsubmit-analysis-check.ps1` runs at most once per day, handling two signals:
+
+- **Signal A**: first calls `Get-UnifiedSuggestions` (source A = execution-log, source B = existing rules, see C-4 for details). If there is a wildcard-consolidation suggestion, list it; only fall back to `Get-RulelessPatterns` if there are no consolidation candidates (a single pattern recurring **>= `$PL_SIGNAL_A_MIN_COUNT` (v1.4.1 = 5)** times with no corresponding rule)
+- **Signal B**: `pending-audit.json` exists (from C-1)
+
+**Gate order** (cheap -> expensive):
+1. Daily flag (once-per-day cap)
+2. Only run Signal A if the exec-log has grown
+3. **Only run Signal A if the exec-log's total entry count >= `$PL_EXECLOG_MIN_TOTAL` (v1.4.1 = 200)** (added in v1.4.1; skip wildcard inference if the sample is too small)
+4. Signal B runs independently, unaffected by the exec-log gate
+
+Whichever signal fires, a reminder is injected: **please have Claude update the `permission-lifecycle-audit` project's `STATE.md`** (an overwrite-in-place record of the current audit state, not accumulated entry by entry); it does not push for adding a rule mid-conversation. After finishing, Signal B requires Claude to delete `pending-audit.json`; the next SessionStart will rewrite it if the threshold is still exceeded.
+
+All threshold constants are centralized as `$script:PL_*` at the top of `lib-analysis.ps1`, for easy future tuning.
+
+### C-5. Edit/Write path clusters (v1.5.1)
+
+Goal: **when Edit/Write touches a different filename every time (session scratchpad, tmp files, timestamped files), it should still be able to trigger a proactive wildcard suggestion.**
+
+Otherwise, although v1.5.0 started logging Edit/Write, each full `file_path` was used as its own pattern key, so `tmpABC.txt`/`tmpDEF.txt`/`tmpGHI.txt`... would each be a separate pattern that never reaches MinCount.
+
+`Get-EditWritePathClusters` handles Edit/Write as follows:
+
+- **Candidate key generation**: for each entry `C:\A\B\C\file.ext`, generate:
+  - `C:\A\B\C\*.ext` (leaf-level, extension-specific)
+  - `C:\A\B\C\**` (parent, recursive)
+  - `C:\A\B\**`
+  - `C:\A\**`
+  - `C:\**`
+- **Threshold**: `totalCount >= $PL_SIGNAL_A_MIN_COUNT` (5) AND `distinct file paths >= 2`. Single-file churn is handled by `Get-RulelessPatterns` and is not double-reported here
+- **Dedup**: the longest qualifying prefix wins. When `*.ext` and `**` cover the same count under the same prefix, `*.ext` is chosen (more precise)
+- **Risk flagging**: system paths only (`C:\Windows` / `Program Files` / `ProgramData`) -- bidirectional check (either the rule prefix is under the sensitive path, or the rule pattern covers the sensitive path)
+
+### C-4. Wildcard-consolidation suggestions (v1.4.1)
+
+Goal: **proactively find recurring commands that can be consolidated into a wildcard, so fewer allow prompts show up.**
+
+This is not "list the recurring ruleless commands individually and tell you to add rules" -- it's "these 8 ruleless commands can actually be merged into one `Bash(scp * host:/*)`; adding this one rule solves all of them at once."
+
+Two sources, unified through `Get-UnifiedSuggestions`:
+
+- **Source A (exec-log observation)**: group execution-log.jsonl entries by token prefix; if the same stem accumulates **>= `$PL_WILDCARD_MIN_VARIANTS` (5) distinct variants** AND **>= `$PL_WILDCARD_MIN_TOTAL` (15) total hits** -> suggest `Tool(stem *)`
+- **Source B (existing-rule consolidation)**: from the settings.json allow list, **>= `$PL_CONSOLIDATION_MIN_RULES` (3) exact rules sharing a token prefix** -> suggest collapsing them into `Tool(prefix *)` and list the old rules to remove
+
+Both sources dedup with "**longest qualifying prefix wins**" (more specific = safer).
+
+**Risk flagging**: if a suggested wildcard would cover a §B destructive pattern (e.g. `Bash(git *)` covers `git reset --hard`), the output flags it -- **but it's still a safe suggestion**, because the PreToolUse hard-deny is an **independent layer** that blocks before the permission check; a wildcard allow rule does not weaken the destructive-operation defenses. The `$destructive` array in `lib-analysis.ps1` is purely for audit risk-flagging and is not kept in sync with the §B-1 hook whitelist -- that side is a pure annotation and does not affect hard-deny or whitelist pass-through results (clarified in v1.7.0).
+
+### C-3. Audit workflow (run when a STATE-update reminder is received; the actual SOP behind `/permissions-clean`)
+
+> **Where cleanup writes go**: every add/change/remove-rule action **always writes back to the user-wide `~/.claude/settings.json`**, never to the project-level `.local.json`. See §D for details.
+
+> **`<permission-lifecycle-hook-script>`**: the physical install directory for the hook scripts, resolved by the [[asset-storage-path]] SKILL. Look up MEMORY `[[reference-asset-storage-path-permission-lifecycle-hook-script]]`; if unregistered, go through [[asset-storage-path]] §Scenario A to register it.
+
+> **v1.8.0 update**: every audit action in this section now goes through the same CLI, `permission-lifecycle-clean.ps1` (lives next to `<permission-lifecycle-hook-script>`), following the asset-* family's "single entry point + `-Action <verb>`" convention. What used to be `Get-Content` / `Set-Content` / `Remove-Item` snippets scattered across 5 places has been consolidated into 11 `-Action` subcommands, making the audit workflow testable and dry-run-able. This section keeps each verb's parameters and intent below, but **no longer lists raw PowerShell snippets** -- to understand the implementation details, read the header comments in `permission-lifecycle-clean.ps1`.
+
+**Reading current state**
+
+```powershell
+# Last 20 rule snapshots (-Last N is adjustable)
+& "<permission-lifecycle-hook-script>\script\permission-lifecycle-clean.ps1" -Action rule-log-tail -Last 20
+
+# Recurring but ruleless command patterns (detailed report; -TopN / -MinCount adjustable, default 25 / 5)
+& "<permission-lifecycle-hook-script>\script\permission-lifecycle-clean.ps1" -Action analyze
+```
+
+**Determining stale rules**
+
+```powershell
+# Find stale candidates (a rule absent from the last 20 snapshots = stale candidate; -Since N adjustable)
+& "<permission-lifecycle-hook-script>\script\permission-lifecycle-clean.ps1" -Action list-stale -Since 20
+```
+
+Criteria:
+- A rule that appears in all of the last 20 snapshots -> still active
+- A rule that is **absent from all** of the last 20 snapshots -> stale candidate, recommend removal
+
+**Audit steps**
+
+1. **List stale and ruleless**:
+   ```powershell
+   & "<permission-lifecycle-hook-script>\script\permission-lifecycle-clean.ps1" -Action list-stale
+   & "<permission-lifecycle-hook-script>\script\permission-lifecycle-clean.ps1" -Action analyze
+   ```
+
+2. **Remove stale** (confirm with -DryRun first):
+   ```powershell
+   & "<permission-lifecycle-hook-script>\script\permission-lifecycle-clean.ps1" -Action remove-rule -Rule "Bash(foo *)" -DryRun
+   & "<permission-lifecycle-hook-script>\script\permission-lifecycle-clean.ps1" -Action remove-rule -Rule "Bash(foo *)"
+   ```
+
+3. **For `[NO RULE]` recurring patterns**: in most cases, just add an allow rule (fixed CLI, or an existing script without blanket coverage) --
+   ```powershell
+   & "<permission-lifecycle-hook-script>\script\permission-lifecycle-clean.ps1" -Action add-rule -Rule "Bash(new-cli *)" -DryRun
+   & "<permission-lifecycle-hook-script>\script\permission-lifecycle-clean.ps1" -Action add-rule -Rule "Bash(new-cli *)"
+   ```
+   If the command has dynamic arguments and no corresponding script/tool yet, route it to [[asset-governance]] for asset creation instead of improvising a script during an audit.
+
+4. **Update watermark**:
+   ```powershell
+   & "<permission-lifecycle-hook-script>\script\permission-lifecycle-clean.ps1" -Action update-watermark
+   ```
+
+5. **If this audit was triggered by Signal B** (`pending-audit.json` exists), clear the flag once done:
+   ```powershell
+   & "<permission-lifecycle-hook-script>\script\permission-lifecycle-clean.ps1" -Action clear-audit-flag
+   ```
+
+6. **Check whitelist-log** (v1.7.0):
+   ```powershell
+   # Last 20 whitelist pass-through entries
+   & "<permission-lifecycle-hook-script>\script\permission-lifecycle-clean.ps1" -Action whitelist-log-tail -Last 20
+
+   # Grouped counts by whitelistReason
+   & "<permission-lifecycle-hook-script>\script\permission-lifecycle-clean.ps1" -Action whitelist-log-groups
+   ```
+   Criteria: if a given `whitelistReason` fires far more often than the user actually performs that kind of operation (e.g. `scratchpad-cleanup` fires hundreds of times a week but actual scratchpad cleanup is rare) -> the Pattern may be over-permissive and needs tightening back in `hook-pretooluse-block.ps1`'s `$Whitelist`; or if the `subject` field shows commands that don't match the seed entry's intent -> tighten that Pattern directly. After tightening, go through the asset-governance workflow to bump the minor version.
+
+7. **Check deny-log** (v1.6.0) -- observe whether the §B hard-deny has actually blocked anything:
+   ```powershell
+   & "<permission-lifecycle-hook-script>\script\permission-lifecycle-clean.ps1" -Action deny-log-tail -Last 20
+   ```
+
+**Full CLI action list** (`permission-lifecycle-clean.ps1 -Action <verb>`):
+
+| Action | Description | Optional parameters |
+|---|---|---|
+| `rule-log-tail` | Print the last N snapshots from rule-log.jsonl | `-Last N` (default 20) |
+| `list-stale` | Find rules in the current settings.json absent from the last N snapshots | `-Since N` (default 20) |
+| `analyze` | Dispatch to analyze-execution-log.ps1 | `-TopN N` / `-MinCount N` |
+| `update-watermark` | Update watermark.json to the current rule count in settings.json | `-DryRun` |
+| `clear-audit-flag` | Delete pending-audit.json | `-DryRun` |
+| `whitelist-log-tail` | Print the last N entries from whitelist-log.jsonl | `-Last N` (default 20) |
+| `whitelist-log-groups` | Grouped counts by whitelistReason | none |
+| `deny-log-tail` | Print the last N entries from deny-log.jsonl | `-Last N` (default 20) |
+| `remove-rule` | Remove one entry from `permissions.allow` in the user-wide settings.json | `-Rule "<str>"` / `-DryRun` |
+| `add-rule` | Add one entry to `permissions.allow` (no-op if it already exists) | `-Rule "<str>"` / `-DryRun` |
+| `clean-project-rules` (v1.13.0) | Clean a **project-level** `settings.local.json`: remove entries with byte-level corruption (U+FFFD), remove entries already covered by a user-wide rule, and report (never write) prefix-consolidation suggestions for the rest | `-ProjectSettingsPath "<path>"` / `-DryRun` |
+
+**Constraint**: every mutating action that touches the **user-wide** `~/.claude/settings.json` (`remove-rule` / `add-rule` / `update-watermark` / `clear-audit-flag`) never touches the project-level `.local.json` (consistent with the §D cleanup-direction policy). The one exception is `clean-project-rules -ProjectSettingsPath "<path>"` (v1.13.0), which is scoped to **removal-only** operations on a project-level `.local.json` (corrupted rules, rules already covered by a user-wide rule); it never adds or merges rules into project-level, and its consolidation suggestions are report-only -- applying one still requires a separate manual `add-rule` against the user-wide settings.json. See §D for why this stays consistent with the cleanup-direction policy.
+
+---
+
+## D. Cleanup-direction policy (added in v1.6.1)
+
+**Core rule**: every rule-cleanup action (wildcard consolidation, removing a stale rule, adding a blanket rule, Edit/Write path-cluster wildcard) **always writes back to the user-wide `~/.claude/settings.json`**, never to the project-level `<project-root>/.claude/settings.local.json`.
+
+**Rationale**: the user's operating habits span sessions and projects -- once a wildcard is added for a commonly used script, the expectation is that **every session, every project** stops triggering allow prompts for it. Doing cleanup at the user-wide level means "do it once, effective everywhere"; doing it at the project level means starting over every time a new project is opened, defeating the whole purpose of this SKILL.
+
+**Concrete mapping**:
+
+| Action | Write target | Note |
+|---|---|---|
+| C-4 wildcard consolidation (`Tool(prefix *)`) | user-wide | If an old rule being consolidated originally lived in a project, remove it from the project too, keeping only the new user-wide version |
+| The blanket allow rule in §From-Zero-Install §Step 2 | user-wide | Already user-wide by nature |
+| Stale rules found during C-3 audit | remove from both | Stale is bad no matter where it lives, it should be cleaned everywhere |
+| C-5 Edit/Write path-cluster wildcard | user-wide | Same as C-4 |
+| A blanket wildcard for a newly added script/tool (e.g. `Tool(& "...\my.ps1" *)`) | user-wide | Such a script is usually a machine-wide, general-purpose asset |
+
+**The sole exception**: a rule whose literal text carries project-only information (e.g. a scratchpad session UUID, or a path that should only apply to this specific project) -> keep it in the project-level `.local.json`. Rules like this also typically won't be suggested for consolidation by C-4 (their token prefixes all differ), so they naturally stay in the project.
+
+**Cross-machine rollout**: updates to this SKILL propagate to each machine via NAS sync or git pull, and each machine follows the new policy starting from its next SessionStart. **Migrating legacy data** (e.g. moving pre-existing project-level rules to user-wide) does not happen automatically -- each machine needs to run an audit once (via `/permissions-clean` or a manual read -> migrate -> verify pass); once each machine has run it once, all new rules will land directly at user-wide from then on.
+
+---
+
+## Full Hook Reference
+
+> This section lets someone who has only read the SKILL, and never opened a `.ps1` file, fully understand what each hook does, where it lives, and what its inputs/outputs look like. Every script fails silently with `exit 0`, ensuring a broken hook never blocks a session. **As of v1.4.1, `$SCRIPT_DIR` inside the scripts uses `$PSScriptRoot`** (PowerShell built-in = the script file's own directory) **instead of a hardcoded absolute path**, so the whole set of `.ps1` files can be dropped into any directory and run directly. The physical location is resolved via the `<permission-lifecycle-hook-script>` placeholder (see the §C-3 blockquote definition, resolved by [[asset-storage-path]]); in sync-mode this defaults to the local folder mapped to the `hooks/permission-lifecycle/` bucket. **As of v1.10.0**, the three hook entry points live under a `hooks\` subfolder and the three support scripts live under a `script\` subfolder, both siblings under `<permission-lifecycle-hook-script>`; every data/log/state file (`rule-log.jsonl`, `execution-log.jsonl`, `deny-log.jsonl`, `whitelist-log.jsonl`, `watermark.json`, `pending-audit.json`, `analysis-check-state.json`, daily flags) still lives at the `<permission-lifecycle-hook-script>` root, one level up from the scripts -- each script computes `$DATA_DIR = Split-Path $SCRIPT_DIR -Parent` to find them.
+
+### Hook 1 -- `hook-session-start.ps1`
+
+| Field | Content |
+|------|------|
+| **Purpose** | Daily snapshot of the allow-rule list + write an audit flag when the rule count exceeds the threshold |
+| **Trigger** | `SessionStart` (every time a session starts) |
+| **Full logic** | 1) dot-source `lib-analysis.ps1` to get `$PL_RULE_GROWTH_THRESHOLD` (v1.4.1 = 30). 2) Read `permissions.allow` from `~/.claude/settings.json` and compute `currentCount`. 3) If `rule-log.jsonl` hasn't logged an entry today yet (compare the last entry's `date`), append one `{date, ts, count, rules[]}`. 4) Read `count` from `watermark.json` and compute `delta = currentCount - watermark`; if `delta < THRESHOLD`, stop. 5) If `delta >= THRESHOLD` -> overwrite `pending-audit.json` (`{ts, currentCount, watermark, delta, threshold}`), which the UserPromptSubmit hook reads and then asks Claude to update the `permission-lifecycle-audit` project's `STATE.md`. |
+| **File location** | `<permission-lifecycle-hook-script>\hooks\hook-session-start.ps1` |
+| **I/O contract** | Input: SessionStart's stdin (not parsed by this hook). Output: no stdout (pure side effect: writes a log / writes a flag). |
+| **Artifacts** | `rule-log.jsonl` (daily snapshot), `pending-audit.json` (audit flag, since v1.3.0) |
+
+### Hook 2 -- `hook-pretooluse-block.ps1`
+
+| Field | Content |
+|------|------|
+| **Purpose** | (Job 1) hard-deny destructive operations; (Job 1a, v1.7.0) after a destructive-pattern match, scan `$Whitelist`, and if matched, write to `whitelist-log.jsonl` and let it pass; (Job 1b, v1.6.0) log every real deny into `deny-log.jsonl` so denies are observable; (Job 2) log every Bash/PowerShell/Edit/Write request for analysis; (v1.12.0) rule (a)/(b) atomic-write-hardening, see §B-2 |
+| **Trigger** | `PreToolUse`, matcher `""` (all tools); runs **before** permission evaluation |
+| **Full logic** | 1) Read the stdin JSON, get `tool_name`/`tool_input`. 2) **Job 1**: if `Bash` or `PowerShell` (widened from Bash-only in v1.12.0), take `command`, **strip quoted content first** to get `$scan` (`-replace '"[^"]*"',''` then `-replace "'[^']*'",''`), and match `$scan` against the destructive patterns (rm -rf, del /f, git reset --hard, git restore ., git clean -f, git push --force, git branch -D), then rule (a) (§B-2, mixed `$scan`/raw-`$cmd` match), then rule (b) (§B-2, raw-`$cmd` match against transcript-based authorization). If `Write` and `file_path` falls under `C:\Windows\`/`Program Files`/`ProgramData\`, also flag it. 3) If a destructive pattern matches -> **Job 1a (v1.7.0)**: scan `$Whitelist` (a hardcoded array at the top, each entry `@{Pattern; Reason}`), try the regex against `$scan`; if a Pattern matches -> append one entry to `whitelist-log.jsonl`: `{ts, tool, subject(first 300 chars), destructiveReason, whitelistReason}`, skip Job 1b, and let it pass through normally (no deny JSON emitted, Job 2 still runs). 4) If a destructive pattern matches and it was NOT passed by the whitelist -> **Job 1b (v1.6.0)**: append one entry to `deny-log.jsonl`: `{ts, tool, subject(first 300 chars), reason}`. This is the only deny-observation channel. Emit the deny JSON to stdout and `exit 0`. 5) **Job 2** (no destructive-pattern match, or passed by the whitelist): append a log entry to `execution-log.jsonl` -- for Bash/PowerShell, `{ts, tool, cmd(first 300 chars)}`; for Edit/Write, `{ts, tool, file_path(full)}`. |
+| **File location** | `<permission-lifecycle-hook-script>\hooks\hook-pretooluse-block.ps1` |
+| **I/O contract** | Input stdin: `{"tool_name":"Bash","tool_input":{"command":"..."}}`. Output (when denying) to stdout:<br>`{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"[permission-lifecycle] BLOCKED -- ..."}}`<br>(the legacy `{"decision":"block","reason":...}` format still works as of the 2026-07 release but is deprecated; this hook uses the documented recommended format.) No stdout when not denying; no stdout when passed by the whitelist. |
+| **Artifacts** | `execution-log.jsonl` (every Bash/PowerShell/Edit/Write request, since v1.5.0), `deny-log.jsonl` (every real deny event, since v1.6.0), `whitelist-log.jsonl` (every whitelist pass-through event, since v1.7.0) |
+
+### Hook 3 -- `hook-userpromptsubmit-analysis-check.ps1`
+
+| Field | Content |
+|------|------|
+| **Purpose** | Detect two signals, and inject a reminder asking Claude to update the `permission-lifecycle-audit` project's `STATE.md` (**not** allow-once counting, see below) |
+| **Trigger** | `UserPromptSubmit` (every time the user submits a message) |
+| **Full logic** | 1) **Gate 1, daily flag**: if `analysis-reminded-<date>.flag` exists -> stop. 2) dot-source `lib-analysis.ps1` for constants and functions. 3) **Signal A** (runs only if all three gates pass): Gate 2, the exec-log has grown; Gate 3 (v1.4.1), the exec-log's total entry count >= `$PL_EXECLOG_MIN_TOTAL` (200). Run `Get-UnifiedSuggestions` -> if there are wildcard candidates, list the top 5 (with a source tag `[exec-log]`/`[existing-rules]`/`[exec-log+existing-rules]`, variant/count stats, old rules to remove, and destructive-coverage flags); only fall back to `Get-RulelessPatterns` (a list of individual patterns) if there are no candidates. Regardless of whether the gates pass, the line count is written back to state first. 4) **Signal B**: if `pending-audit.json` exists -> assemble a STATE entry (including delta / current / watermark / threshold). Unaffected by the exec-log gate. 5) If neither fires -> stop. If either fires -> compose the message, write today's flag, `Write-Output` the reminder. |
+| **File location** | `<permission-lifecycle-hook-script>\hooks\hook-userpromptsubmit-analysis-check.ps1` |
+| **I/O contract** | Input: UserPromptSubmit's stdin (not parsed by this hook). Output to stdout (gets injected into Claude's context):<br>`[permission-lifecycle] Detected rule-hygiene issues. Please update permission-lifecycle-audit/STATE.md with the following item(s):`<br>followed by one or more `STATE entry / Body` blocks. Signal A's body contains one line per wildcard suggestion, `- Bash(prefix *)  [source]  [log:Nx/Kv]  [rules:M]`, plus indented replaces / destructive-coverage annotations below it. No stdout if nothing fires. |
+| **Artifacts** | `analysis-check-state.json` (`lastLineCount`), `analysis-reminded-<date>.flag` (daily dedup flag) |
+
+> **Why this is not allow-once counting**: the PreToolUse hook runs before the permission prompt, so it can never see whether the user pressed allow-once or always. The proxy used instead is `Get-RulelessPatterns`, which finds commands that "keep recurring but have no corresponding allow rule" -- the best observable approximation of "this has been manually allowed over and over."
+
+### Supporting scripts (not hooks)
+
+| Script | Purpose |
+|--------|------|
+| `lib-analysis.ps1` | Shared function library + global threshold constants (`$script:PL_*`). Functions: `Get-ExecEntries` / `Get-AllowRules` / `Get-PatternKey` / `Get-EntryRaw` / `Test-CommandCovered` / `Test-PatternCovered` (legacy) / `Split-CommandTokens` / `Get-RulelessPatterns` / `Get-WildcardSuggestions` / `Get-RuleConsolidation` / `Get-UnifiedSuggestions` / `Get-EditWritePathClusters` (v1.5.1). **Defines only functions and constants; loading has no side effects**, and is dot-sourced by the three hooks plus the analyzer / CLI. The `$destructive` audit-flagging array inside the library is purely visual and is not kept in sync with the §B-1 hook whitelist. |
+| `analyze-execution-log.ps1` | A manually-run detailed report: lists top-N patterns (`[ok]`/`[NO RULE]`/`[one-off]`) + a Wildcard Consolidation Suggestions section + an Edit/Write Path Clusters section (v1.5.1). Parameters `-TopN` (default 25), `-MinCount` (default `$PL_SIGNAL_A_MIN_COUNT` = 5). As of v1.8.0 also invoked via `permission-lifecycle-clean.ps1 -Action analyze`. |
+| `permission-lifecycle-clean.ps1` (v1.13.0) | The unified CLI entry point for the audit workflow (a single script + `-Action <verb>` router). 11 verbs: `rule-log-tail` / `list-stale` / `analyze` / `update-watermark` / `clear-audit-flag` / `whitelist-log-tail` / `whitelist-log-groups` / `deny-log-tail` / `remove-rule` / `add-rule` / `clean-project-rules`. Mutating actions support `-DryRun`; exit-code semantics are the opposite of the hooks' (throw on error / exit != 0, no silent-exit). See the table at the end of §C-3 for the full mapping. All verbs except `clean-project-rules` only touch the user-wide settings.json (consistent with §D); `clean-project-rules -ProjectSettingsPath "<path>"` is the removal-only exception, see §C-3's Constraint note. |
+
+---
+
+## From-Zero Install
+
+This section describes the steps to install from scratch onto a new machine. The scripts self-locate via `$PSScriptRoot`, so no content changes are needed across machines. All paths are always resolved via [[asset-storage-path]]; the body text never hardcodes a machine-specific absolute path.
+
+> **`<permission-lifecycle-hook-script>`**: the physical install directory for the hook scripts, resolved by the [[asset-storage-path]] SKILL. Look up MEMORY `[[reference-asset-storage-path-permission-lifecycle-hook-script]]`; if unregistered, go through [[asset-storage-path]] §Scenario A to register it.
+
+### Steps
+
+1. **Place the scripts**: put the following 6 files into the physical directory resolved by `<permission-lifecycle-hook-script>`, under its `hooks\` / `script\` subfolders (added in v1.10.0 -- see the layout note in the Full Hook Reference intro):
+   - `hooks\hook-session-start.ps1`
+   - `hooks\hook-pretooluse-block.ps1`
+   - `hooks\hook-userpromptsubmit-analysis-check.ps1`
+   - `script\lib-analysis.ps1`
+   - `script\analyze-execution-log.ps1`
+   - `script\permission-lifecycle-clean.ps1` (added in v1.8.0)
+
+   Going through the NAS-pull flow usually already lands these automatically in the sync-mode folder (the `hooks/permission-lifecycle/` bucket maps to the local `~/.claude/hooks/permission-lifecycle/`); this step is only the manual fallback for backup purposes.
+
+2. **Confirm the blanket allow rules** (in `permissions.allow` of the user-wide `~/.claude/settings.json`) -- at minimum these four (`<permission-lifecycle-hook-script>` expands per the §C-3 blockquote):
+   ```
+   Read(<permission-lifecycle-hook-script>\**)
+   Write(<permission-lifecycle-hook-script>\**)
+   Edit(<permission-lifecycle-hook-script>\**)
+   Bash(powershell -ExecutionPolicy Bypass -File "<permission-lifecycle-hook-script>\**)
+   ```
+
+   > Per §D "Cleanup-direction policy": blanket allow rules always write back to the user-wide `~/.claude/settings.json`, never project-level.
+
+3. **Register the hooks**: pick one of two paths -- **automation is recommended**:
+
+   - **(a) Recommended -- automatic idempotent apply**: go through the NAS-pull flow; the `hooks_to_ensure` entries in `workmode.json` idempotently patch the user-wide `~/.claude/settings.json` via the `update-config` skill (already-registered entries are not duplicated). No manual JSON-snippet maintenance is needed across machines; the absolute path inside `command` is computed on the apply side from that machine's live `$env:USERPROFILE`.
+
+   - **(b) Manual fallback**: merge the following 3 hooks into the `hooks` block of the user-wide `~/.claude/settings.json` (if another hook already exists for the same event, add to its `hooks` array -- don't overwrite the whole block). `<permission-lifecycle-hook-script>` expands to the machine's physical path:
+     ```json
+     "hooks": {
+       "SessionStart": [
+         { "hooks": [
+           { "type": "command", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"<permission-lifecycle-hook-script>\\hooks\\hook-session-start.ps1\"" }
+         ] }
+       ],
+       "PreToolUse": [
+         { "matcher": "", "hooks": [
+           { "type": "command", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"<permission-lifecycle-hook-script>\\hooks\\hook-pretooluse-block.ps1\"" }
+         ] }
+       ],
+       "UserPromptSubmit": [
+         { "matcher": "", "hooks": [
+           { "type": "command", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"<permission-lifecycle-hook-script>\\hooks\\hook-userpromptsubmit-analysis-check.ps1\"" }
+         ] }
+       ]
+     }
+     ```
+
+4. **Restart the session** for the hooks to take effect.
+
+### Verify install
+
+> **`<permission-lifecycle-hook-script>`**: same as §C-3, look up MEMORY `[[reference-asset-storage-path-permission-lifecycle-hook-script]]`; if unregistered, go through [[asset-storage-path]] §Scenario A to register it.
+
+```powershell
+# (a) Are the hooks registered
+(Get-Content "$env:USERPROFILE\.claude\settings.json" -Raw | ConvertFrom-Json).hooks.PSObject.Properties.Name
+
+# (b) Does the PreToolUse hard-deny actually block -- should output JSON containing "permissionDecision":"deny"
+'{"tool_name":"Bash","tool_input":{"command":"git reset --hard HEAD"}}' |
+  powershell -NoProfile -ExecutionPolicy Bypass -File "<permission-lifecycle-hook-script>\hooks\hook-pretooluse-block.ps1"
+
+# (c) Does analysis run -- should print an analysis report
+powershell -ExecutionPolicy Bypass -File "<permission-lifecycle-hook-script>\script\analyze-execution-log.ps1"
+
+# (d) Destructive whitelist pass-through (v1.7.0) -- should produce empty output (a whitelist pass-through emits no deny JSON), and should append one entry to whitelist-log.jsonl
+'{"tool_name":"Bash","tool_input":{"command":"rm -rf C:/Users/Synology/AppData/Local/Temp/claude/abc/scratchpad/foo"}}' |
+  powershell -NoProfile -ExecutionPolicy Bypass -File "<permission-lifecycle-hook-script>\hooks\hook-pretooluse-block.ps1"
+
+# (e) Does the CLI run (v1.8.0) -- should print the most recent 1 rule-log entry
+& "<permission-lifecycle-hook-script>\script\permission-lifecycle-clean.ps1" -Action rule-log-tail -Last 1
+```
+(In a real session, commands like (b) will be blocked directly by the harness with a deny reason returned -- that is the proof it works end-to-end.)
+
+---
+
+## Limitations
+
+- hook-session-start reads rule sources from **both** the user-wide `~/.claude/settings.json` **and** the hardcoded `C:\ClaudeCode\.claude\settings.local.json` (if present), taking the union of both when computing the count -- so project-scoped rule growth is also counted toward the audit delta. **The cleanup direction is governed by §D, always writing back to user-wide** -- the project-scoped read is only used for detection, not as a cleanup target. The hardcoded project path is leftover technical debt from the v1.6.1 era; a future version may switch to `$env:CLAUDE_PROJECT_DIR` or remove the project-level read entirely.
+- pattern<->rule matching is a **loose substring heuristic** (`Test-PatternCovered`): it may over- or under-match coverage, and still requires human judgment during audits.
+- Destructive-pattern matching strips quotes to avoid false positives, at the cost that the extreme case of "stuffing the entire dangerous command inside quotes" will slip through unblocked -- the behavioral rule (§B) is the primary line of defense; the hook is only a backstop.
+- "Ruleless recurring command" is a **proxy signal** for allow-once, not an exact count (impossible in principle, see above).
+- **Wildcard-consolidation suggestions only produce "suffix wildcards"** (`Tool(prefix *)`): for something like `scp file jenkins@host:/path`, where the middle changes but the head and tail are fixed, a middle wildcard (`Tool(scp * host:/path)`) is **not currently suggested** -- `Get-UnifiedSuggestions` only looks for a common prefix. This is a known gap as of v1.4.1, to be considered in a future version.
+- **Wildcard suggestions follow token boundaries**: an existing rule like `Bash(powershell*Get-FileHash*)`, whose token itself contains a `*`, will tokenize such that each rule's first token looks different, so `Get-RuleConsolidation` won't group them together. Merging rules like this currently requires human judgment.
+- **Edit/Write uses a dedicated path-cluster analysis** (v1.5.1): an Edit/Write `file_path` is a `\`-delimited path, unlike the whitespace-delimited token logic used for Bash/PowerShell -- so `Get-WildcardSuggestions` still only consumes Bash/PowerShell. Edit/Write is handled by the **new `Get-EditWritePathClusters`**: for each entry it generates `<parent>\*.<ext>` and `<ancestor>\**` candidate keys walking up from the parent directory to the root, dedup'd by longest-qualifying-prefix, with a threshold of `MinCount >= 5` AND `distinct paths >= 2` (single-file recurrence is handled by `Get-RulelessPatterns` and not double-reported).
+- As of v1.4.1 the scripts derive their path automatically via `$PSScriptRoot` (no hardcoded absolute path); when moving to a new machine you only need to update the hook command line in `settings.json` to point at the new install directory. The actual absolute path is computed live from that machine's `$env:USERPROFILE` / `$HOME`.
+- **The destructive whitelist is a hardcoded array, with no dynamic extension mechanism** (v1.7.0): adding a whitelist entry requires editing the `$Whitelist` array at the top of `hook-pretooluse-block.ps1` and going through the asset-governance workflow to bump the minor version; this SKILL explicitly **does not** provide a dynamic UI, an interactive editor, or ML-based automatic whitelist learning.
+- **The audit CLI's user-wide-only actions** `~/.claude/settings.json` (v1.8.0): `remove-rule` / `add-rule` / `update-watermark` / `clear-audit-flag` never touch the project-level `.local.json` (consistent with the §D cleanup-direction policy). The removal-only exception is `clean-project-rules` (v1.13.0) -- see §C-3.
+- **The `.ps1` files exist as two separate copies**: one each under `~/.claude/skills/permission-lifecycle/` and `~/.claude/hooks/permission-lifecycle/`, synced across machines via NAS pull. A local update must be written to both copies to take effect (the settings.json hook command only points at the latter) -- see memory `[[feedback-permission-lifecycle-dual-location-sync]]`.
+- **Cross-machine manual step after v1.10.0's `hooks\`/`script\` restructuring**: `settings.json`'s hook commands and blanket allow-rule wildcards must point at the new subfolder paths. This is not reconciled automatically by NAS sync/git pull -- each machine must manually update its own `settings.json` (3 hook commands + the `Read`/`Write`/`Edit`/`Bash` blanket rules for `<permission-lifecycle-hook-script>`, switching a single trailing `*` to `**` since it must now match recursively into `hooks\`/`script\`) after pulling this version, or its hooks will silently stop firing (`$PSScriptRoot`-based scripts fail closed with `exit 0` on a stale path, so there is no error -- just missing snapshots/denies/reminders).
+- **Rule (b)'s authorization check is not turn-scoped** (v1.12.0): it matches "the most recent genuine human message in the transcript so far", which is not guaranteed to be the current turn. In a long autonomous run with no new human turns between an earlier "允許" and a later unrelated `-Force` call, the later call would be silently authorized by the stale earlier message. Empirically observed (not just theorized) during this version's hardening work; not fixed here -- see the Contract's Evidence section for the concrete trace. Also note: the `origin.kind` transcript field this check depends on is undocumented in the official hooks.md/sessions.md reference and its stability across Claude Code versions is unverified.
+- **Rule (b) matches the raw (unstripped) command, not the quote-stripped scan** (v1.12.0): unlike every other destructive pattern in this file, a command that merely mentions `-Force` inside an unrelated quoted string (e.g. `echo "don't use -Force"`) will also require authorization. This is an intentional, disclosed trade-off (see §B-2) -- fixing rule (a)'s analogous quote-stripping false-negative the same way was considered but rule (a) still uses the quote-stripped scan for its `ssh`/`git.synology.inc` half, since those tokens reliably sit outside the quoted remote-command argument in the real invocation shape this rule targets.
+
+---
+
+## Completion
+
+This asset is outcome-driven. On completion of a session using permission-lifecycle:
+
+1. Read `README.md` -- confirm the goal bullets are satisfied.
+2. Check the personal LLM wiki for any prior caveat matching the current task.
+3. Use the hooks and CLI listed in this SKILL to reach the outcome.
+4. If a new error or caveat surfaces that future runs should avoid, record it via `/wiki-save` to the personal LLM wiki instead of an asset-local file.
+5. If the user's original text prompted this update, append it verbatim to `USER-PROMPT.md`.
+6. Deliver only when the goal bullets are satisfied.
