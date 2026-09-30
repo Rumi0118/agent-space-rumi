@@ -396,3 +396,27 @@
   描述的 STATE.md stash 衝突標記損毀（`=======`/`>>>>>>> Stashed changes`，無對應 `<<<<<<<`）
   於本輪讀取時仍原樣存在，維持現狀不予處理（依 item 18 建議，需使用者親自確認後才授權修正），
   本次索引更新與本節新增內容均以附加方式進行，未觸碰該損毀區塊。
+
+## 2026-09-30（同日第十三次執行）進度
+
+- 步驟2（四個 repo 三層核對，唯讀版，依 item 14 使用者裁示沿用）：NAS 端
+  `agent-framework`／`agent-knowledge`／`agent-workspace`／`agent-space-rumi` 四個 repo 皆
+  `git status --porcelain` 全乾淨、與各自上游 0 ahead / 0 behind；這台機器（`C:\Users\User\...`）
+  僅有的兩個本地 clone（`agent-framework`、`agent-space-rumi`）核對後也都已乾淨同步，與第十一、
+  十二次執行結論一致，未發現需要主動介入收斂的落差。
+- 步驟3（`/framework-verify`）：sync 層 `OK`，manifest 13 個項目全數 `OK`，未執行
+  `/framework-install`。
+- 步驟4（`/space-verify`）：sync 層 `OK`，manifest 6 個項目全數 `OK`，未執行 `/space-install`。
+- 步驟1／步驟6：本輪另有一件本次對話自身攜帶、與其他並發 session 無關的收尾事項——
+  `agent-framework/skills/project-run/SKILL.md` 第 55 行過時檔名引用（`todo-project-run-scope-triage-step`
+  應為 `done-project-run-scope-triage-step`，對應的 `agent-workspace` 檔案已於 2026-09-30 由
+  commit `def5d19`/`f2150ab` 完成改名）。此為使用者本次對話中先前已明確指示「用 /project-run 執行」
+  取得的授權（單行文字修正、內容已由使用者親自確認過），本輪已依 project-run 自身規範完成：
+  先重新核對 `asset-set/README.md` 的 archive 慣例落地仍未定案（grep 無 match，故不需同步更新
+  `project-running-maintain` 慣例描述），再於 NAS 端原生 `git commit -- skills/project-run/SKILL.md`
+  （單檔 pathspec，未使用 `git add -A`）並 `push`，以原生 ssh 核對 `git rev-parse HEAD` 與
+  `origin/master` 一致（皆為 `4a4fd3b`），並核對遠端與本機修改後檔案內容一致（`md5sum` 一度不同，
+  排查後確認純屬本機 Windows clone 的 CRLF 換行符差異，非內容差異，已 `tr -d '\r'` 正規化核對過
+  逐位元組相同）；隨後把本機 clone `fetch`＋`reset --hard` 收斂到新 commit。此事項已完整解決，
+  不需再列入待辦索引。
+- 本輪未發現任何其他需要新增的待辦項目；item 1-19 現況不變，仍分別待使用者裁示或處理。
