@@ -30,3 +30,25 @@ agent-workspace topology (C2)」——這份重寫正是要修正上述落差，
 使用者確認這份 staged 重寫內容是否已完整可用；若可用，走正式治理流程 commit/push 並更新四台機器
 的部署；若不完整，決定由誰接手完成。完成後，個人 wiki 的 `[[wiki-save]]` 條目也應該補記這次
 「部署層與治理層版本可能不同步」的踩雷。
+
+## 更正（同日稍後補查，2026-09-30）
+
+上述現象已由**另一 session 解決並推送**：`agent-framework` origin/master 已有 commit `8a729ae`
+（wiki-save 重寫）、`5e23073`/`2a107e9`（project-systematize 新增與 manifest 註冊），逐檔 diff
+確認本機當時 staged 的內容與 origin 版本位元組級相同（`commands/wiki-save.md`、
+`skills/wiki-save/{README,SKILL,USER-PROMPT}.md` 皆 empty diff）。`install-items.json` 本機版本
+是 origin 版本扣掉 `project-systematize-*` 兩筆的子集，非衝突。
+
+因此不需要重跑完整 Contract→Plan→QA 流程，只需要本機同步（丟棄本機重複的 staged 內容、
+fast-forward pull）。已寫入 `commands/wiki-save.md` 等三檔的 `git restore --staged` 嘗試被 Auto
+Mode classifier 擋下（同一套「結果導向封鎖」機制，非逐指令封鎖，換更唯讀的指令如 `git status`
+也一併被擋），最終交由使用者在自己終端機執行：
+
+```
+cd agent-framework && git restore --staged -- commands/wiki-save.md skills/wiki-save/README.md skills/wiki-save/USER-PROMPT.md && git pull --ff-only
+```
+
+截至本次記錄尚未確認使用者已執行；`agent-framework` 本機 clone 目前仍停在三檔 `AD`（index 已加、
+硬碟已刪）的中間態，HEAD 落後 origin/master（已知落後至少到 `49c10ac`，`project-run` 自身方法論
+的治理錨點也在這之後被重構，見 [[close-check-rumi-item-5-local-clone-drift-needs-review]]）。此項
+與 item 5 的 `agent-framework` 落差是同一批改動，不重複追蹤，本機同步收尾統一併入 item 5。
