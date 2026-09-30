@@ -59,3 +59,25 @@
 
 與 [[close-check-rumi-item-5-local-clone-drift-needs-review]] 為姊妹發現（同樣是「本機 clone 有
 未提交異動需人工判斷」的模式），但物件是不同機器、不同 repo 的不同異動內容，不可合併視為同一項。
+
+## 補充（2026-09-30，同日第六次執行）
+
+本輪重新執行 `/close-check-rumi` 步驟 3，對這台機器同一份 `C:\Users\User\.claude\agent-framework`
+clone 再次 `git fetch origin`，發現 origin/master 已從本項原記載的 `73047f4` 推進到 `63e5a99`
+（新增 3 個 commit：`c31d8fa` asset-set 統一封存慣例為 rename-then-archive 並升版 v0.23.0、
+`9193869` 新增 39 支 `skills/asset-set/tests/self/asset-set-bullet-*.ps1` 覆蓋腳本、`63e5a99`
+新增 `skills/asset-set/tests/self/asset-set-bullet-34.ps1`）。這 3 個新 commit 皆屬
+`skills/asset-set/` 底下的內容，與本項原記載的 7 個未提交檔案（`framework-lifecycle`
+LOCAL_AHEAD/DIVERGED 擴充、`project-run` 進度持久化規則）**沒有路徑重疊**，交叉核對後排除
+「origin 新進度已經取代/涵蓋本機這批 WIP」的可能性——兩者是各自獨立的變更集。
+
+也就是說，本機這份 clone 的真實狀態現在是**同時 `DIRTY` 且 `OUT_OF_DATE`**（落後 origin 3 個
+commit、外加原記載的 7 個檔案未提交異動），比原記載當下（僅 `DIRTY`，HEAD 與 origin 一致）更
+複雜一層。依 `/framework-install` 契約，`DIRTY` 一律優先擋下、不做任何自動調諧（即使同時符合
+`OUT_OF_DATE` 也不會先嘗試 `pull --ff-only`），所以本輪結論不變：僅回報現況，不執行
+`/framework-install`；「建議下一步」一節原有的兩個選項（使用者確認 WIP 完整後親自/指示 commit
+push；或本機繼續補完再一併處理）也都仍然成立，額外差異只在於：選項 1 若要 push，屆時會需要先
+`pull --rebase`（或等價方式）納入這 3 個新 commit，因為此時已不是單純的「本機只是領先」而是
+`DIVERGED` 的前置狀態（本機 7 檔未提交 + origin 3 個新 commit，一旦本機這批東西被 commit，就會
+變成本機領先 1、origin 領先 3 的真分歧，需要 rebase 或 merge 才能 push，不是單純 `git push`
+就會成功）。

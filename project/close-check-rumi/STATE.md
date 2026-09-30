@@ -22,7 +22,7 @@
 | [agent-workspace 的 script-maintain 待辦 publish 也被分類器擋下（-IgnoreNoise），需要使用者一次性授權](items/close-check-rumi-item-6-script-maintain-publish-blocked.md) | 待處理（半完成，遠端有未 commit 的新增/修改檔） |
 | [大型舊 tmp/ 暫存資料夾是否仍有價值，無法單靠檔案系統判斷](items/close-check-rumi-item-7-large-tmp-dirs-unclear-value.md) | 待處理 |
 | [wiki-save 通盤回顧筆記已 commit 但 push 卡在 rebase 需要乾淨工作樹](items/close-check-rumi-item-8-wiki-save-note-push-pending.md) | 待處理（commit `aad5efd` 未遺失，僅 push 待補） |
-| [本機 agent-framework clone（這台機器，`C:\Users\User\...`）有 7 個檔案未提交，屬進行中功能開發](items/close-check-rumi-item-9-agent-framework-local-dirty-wip.md) | 待處理（內容連貫完整，僅待使用者裁示是否收尾 commit） |
+| [本機 agent-framework clone（這台機器，`C:\Users\User\...`）有 7 個檔案未提交，屬進行中功能開發](items/close-check-rumi-item-9-agent-framework-local-dirty-wip.md) | 待處理（同日第六次執行補充：origin 已推進 3 個 commit，現況為 DIRTY+OUT_OF_DATE） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
@@ -101,3 +101,38 @@
 - 步驟 4（`/space-verify`）本輪回報 `OK`，6/6 manifest 項目皆 `OK`，不需執行 `/space-install`。
 - 本檔（STATE.md）與新增的 item 9 本輪透過 `-Action write` 寫入遠端工作區並以原生 ssh
   `sha256sum` 交叉核對雜湊相符，`-Action publish` 是否會再度遭遇分類器封鎖，見下方待授權指令。
+
+## 2026-09-30（同日第六次執行）進度
+
+- 使用者重新叫起 `/close-check-rumi`。步驟 2（四個 host repo 乾淨度檢查，透過 SSH 直查
+  `/home/jenkins/<repo>`，與本機 Windows clone 是不同副本）本輪結果：
+  - `agent-framework`（NAS 端）：同步（0/0），僅 2 個未追蹤新檔（`commands/contract-check.md`、
+    `skills/contract-check/`），研判是其他 session 的進行中草稿，僅追蹤不處理。
+  - `agent-knowledge`：領先 1（本機未推送 commit），另有一筆 `00-SNQ-wiki/inbox/` 刪除+一筆新增，
+    研判是其他 session 的 wiki ingest 流程正常運作中，僅追蹤不處理。
+  - `agent-workspace`：同步（0/0），工作樹有其他 session 的未提交異動（3 個 `project-running-maintain`
+    項目修改、3 篇 wiki inbox 新草稿、1 個 `tests/` 未追蹤目錄、2 個 `synology-agent-script-maintain`
+    項目未追蹤檔），與先前執行觀察到的內容一致，僅追蹤不處理。
+  - `agent-space-rumi`（NAS 端）：同步（0/0），工作樹有其他 session 對 `project/close-check-rumi`
+    本身的未提交異動（2 個項目修改、`archived/` 目錄與 item 6/7/8 等 4 個新增未追蹤檔），僅追蹤
+    不處理。
+  - 上述四項與既有 item 4/5 記載的模式相同，未發現需要新增待辦項目的獨有現象。
+  - **另發現共用腳本 `sync-status.ps1` 帶 `-IgnorePatterns` 陣列參數透過 `-File` 呼叫時結果不穩定**
+    （近乎相同參數兩次呼叫分別回報 `UNREACHABLE` 與 `DIRTY`，真實狀態為 `DIRTY`），已另行寫成
+    `synology-agent-script-maintain` 專案下的獨立待辦項目（`todo-sync-status-ignorepatterns-flaky.md`，
+    commit `7d03cd0`），與 `todo-msys-arg-conv-excl-wildcard.md` 為不同根因、分開記錄，不重複寫入
+    本專案。
+- 步驟 3（`/framework-verify`）：**這台機器**（`C:\Users\User\...`）的 `agent-framework` 本機 clone
+  仍為 `DIRTY`（同 item 9 原記載的 7 個未提交檔案未變），但本輪額外 `git fetch` 後發現 origin/master
+  已從 item 9 記載的 `73047f4` 推進到 `63e5a99`（新增 3 個與本機 WIP 無路徑重疊的 `asset-set`
+  相關 commit），代表本機這份 clone 目前是 **`DIRTY` 疊加 `OUT_OF_DATE`**（落後 3 個 commit）。
+  已將此發現以「補充」段落方式附加到既有 item 9（[[close-check-rumi-item-9-agent-framework-local-dirty-wip]]），
+  不另開新項目。依 `/framework-install` 契約 `DIRTY` 一律優先拒絕、不做任何自動調諧，故本輪同樣
+  只回報現況，未執行 `/framework-install`。
+- 步驟 4（`/space-verify`）本輪回報 `OUT_OF_DATE`（落後 origin 1 個 commit），故執行
+  `/space-install`：成功 `f791f2e..4b466f2` fast-forward（拉入本檔與 item 9 的既有內容），6/6
+  manifest 項目最終皆 `OK`，`RESULT: OK`。
+- 本檔（STATE.md）與 item 9 的補充段落，本輪直接在本機這份已同步乾淨的 `agent-space-rumi` clone
+  上用 Edit 工具修改（此 repo 無 `agent-framework` 那種內容鎖定 hook），`git commit` 後以
+  `git push origin master` 推送（推送前已 `git fetch` 確認本機 HEAD 與 origin 一致、無領先/落後，
+  屬單純新增 commit 後的直接 push，未觸碰任何其他 session 的未提交內容）。
