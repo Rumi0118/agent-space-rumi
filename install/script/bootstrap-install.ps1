@@ -18,15 +18,27 @@
 #   powershell -NoProfile -File <ClonePath>\install\script\bootstrap-install.ps1
 #
 # Deliberately does not modify or wrap agent-framework's shared
-# deploy-item.ps1 -- this script only calls it with explicit params, the
-# same way install/space-install.md already did by hand.
+# deploy-item.ps1 or sync-status.ps1 -- this script only calls both with
+# explicit params, the same way install/space-install.md already did by
+# hand. agent-space-rumi used to carry its own byte-for-byte copy of
+# sync-status.ps1 just to add the -IgnorePatterns filter below (this repo's
+# own synology-git-backend bookkeeping files -- .basehash sidecars, the
+# publish-ignorenoise-audit.log, auto-sync-cache.json -- are permanent local
+# noise that would otherwise report DIRTY forever); the shared script now
+# supports that filter natively via -IgnorePatterns, so the copy was deleted.
 param(
     [string]$ClonePath = "$env:USERPROFILE\.claude\agent-space-rumi",
     [string]$RemoteUrl = 'ssh://root@rumi725p.synology.me:23231/home/jenkins/agent-space-rumi',
     [string]$Branch = 'master',
     [string]$ManifestPath = '',
     [string]$HomeRoot = "$env:USERPROFILE\.claude",
-    [string]$DeployItemScript = ''
+    [string]$DeployItemScript = '',
+    [string]$SyncStatusScript = '',
+    [string[]]$IgnorePatterns = @(
+        '*.basehash',
+        'skill/synology-git-backend/publish-ignorenoise-audit.log',
+        'skill/synology-git-backend/auto-sync-cache.json'
+    )
 )
 $ErrorActionPreference = 'Stop'
 $env:GIT_TERMINAL_PROMPT = '0'
@@ -36,6 +48,9 @@ if ([string]::IsNullOrWhiteSpace($ManifestPath)) {
 }
 if ([string]::IsNullOrWhiteSpace($DeployItemScript)) {
     $DeployItemScript = Join-Path $HomeRoot 'agent-framework\skills\framework-lifecycle\script\deploy-item.ps1'
+}
+if ([string]::IsNullOrWhiteSpace($SyncStatusScript)) {
+    $SyncStatusScript = Join-Path $HomeRoot 'agent-framework\skills\framework-lifecycle\script\sync-status.ps1'
 }
 
 function Write-Step([string]$Message) {
@@ -86,12 +101,11 @@ if (-not (Test-Path -LiteralPath $ClonePath)) {
         exit 1
     }
 } else {
-    $syncScript = Join-Path $ClonePath 'install\script\sync-status.ps1'
-    if (-not (Test-Path -LiteralPath $syncScript)) {
-        Write-Output "RESULT: SYNC_SCRIPT_MISSING ($syncScript not found -- clone exists but looks unexpected, refusing to guess)"
+    if (-not (Test-Path -LiteralPath $SyncStatusScript)) {
+        Write-Output "RESULT: SYNC_SCRIPT_MISSING ($SyncStatusScript not found -- clone exists but looks unexpected, refusing to guess)"
         exit 1
     }
-    $state = (& $syncScript -ClonePath $ClonePath -RemoteUrl $RemoteUrl -Branch $Branch | Select-Object -Last 1).ToString().Trim()
+    $state = (& $SyncStatusScript -ClonePath $ClonePath -RemoteUrl $RemoteUrl -Branch $Branch -IgnorePatterns $IgnorePatterns | Select-Object -Last 1).ToString().Trim()
     Write-Step "sync-status: $state"
     switch ($state) {
         'OUT_OF_DATE' {
@@ -102,6 +116,11 @@ if (-not (Test-Path -LiteralPath $ClonePath)) {
             }
         }
         'OK' { }
+        'LOCAL_AHEAD' { }
+        'DIVERGED' {
+            Write-Output 'RESULT: REFUSED (sync-status=DIVERGED) -- local clone and remote each have commits the other lacks; this needs a human decision (merge/rebase/reset), not an automatic pull, so nothing was touched'
+            exit 1
+        }
         default {
             Write-Output "RESULT: REFUSED (sync-status=$state) -- clone/remote not in a trustworthy state, not touching any deploy target"
             exit 1

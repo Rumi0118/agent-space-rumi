@@ -1,3 +1,5 @@
 *.basehash
 skill/synology-git-backend/auto-sync-cache.json
 skill/synology-git-backend/publish-ignorenoise-audit.log
+skill/permission-lifecycle/deny-log.jsonl
+skill/permission-lifecycle/execution-log.jsonl
