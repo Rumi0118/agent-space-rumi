@@ -1,34 +1,33 @@
 ---
-description: 對 agent-space-rumi 執行單一 idempotent Install：clone/pull 同步 clone，補建缺少的部署 junction/檔案，完成後重跑 Verify 確認
-argument-hint: （無需參數；只有 CONFLICT 需要停下來取得使用者明確同意才能手動加 -Force，其餘狀態含 JUNCTION_MISMATCH/MISMATCH 一律直接覆蓋，不停下來問）
+description: 對 agent-space-rumi 執行單一 idempotent Install：clone/pull 同步 clone，補建缺少的部署 junction/檔案，完成後重新 check 確認——在全新機器上（agent-space-rumi 尚未 clone 過）也可以直接當第一步跑
+argument-hint: （無需參數；只有 CONFLICT/SOURCE_MISSING 需要停下來取得使用者明確同意才能手動加 -Force，其餘狀態一律由腳本直接覆蓋，不停下來問）
 ---
 
-依 SKILL `framework-lifecycle` 的 Install flow 執行，套用下列參數覆蓋預設值（其餘含 `-HomeRoot`、`-Branch` 沿用 SKILL 預設）：
+執行本 repo 內 **`install/script/bootstrap-install.ps1`**，帶下列參數覆蓋預設值（其餘沿用腳本預設，含 `-RemoteUrl`、`-Branch`、`-HomeRoot`）：
 
 - `-ClonePath` = `$env:USERPROFILE\.claude\agent-space-rumi`
 - `-ManifestPath` = `$env:USERPROFILE\.claude\agent-space-rumi\install\manifest\install-items.json`
 
-**本 command 只描述流程順序與參數覆蓋，不展開方法細節**——做法一律以 SKILL `framework-lifecycle` 的 `## Install flow` 為準。
+腳本內部行為完全對應 SKILL `framework-lifecycle` 的 `## Install flow`（clone/pull/refuse 分流 -> 逐項 check/create -> 最終重新 check 回報），差別只在於把原本要靠人工逐步呼叫 `sync-status.ps1`/`deploy-item.ps1` 的步驟收斂成一次腳本呼叫，不需要在每次要求安裝/驗證時重新手動拆解步驟。**不重複、也不修改共用的 `deploy-item.ps1`/`sync-status.ps1` 本身邏輯**，腳本只是呼叫它們並串起分流。
 
-## 1. 先跑 Verify
+## 執行
 
-呼叫 `/space-verify` 取得目前同步狀態與部署層狀態。
+直接跑這個腳本，不需要先跑過 `/space-verify`（腳本內部第一步就是 clone-or-check-sync-status）：
 
-## 2. 依同步狀態分流
+```
+powershell -NoProfile -File "$env:USERPROFILE\.claude\agent-space-rumi\install\script\bootstrap-install.ps1"
+```
 
-- `NOT_INSTALLED` -> clone `agent-space-rumi` repo 到上述 `-ClonePath`。
-- `OUT_OF_DATE` -> `pull --ff-only`。
-- `DIRTY` 或 `UNREACHABLE` -> 拒絕執行，回報原因，不動 clone 或任何部署目標。
-- `OK` -> 不需動 clone。
+若 `$env:USERPROFILE\.claude\agent-space-rumi` 完全不存在（全新機器），腳本會先自動 clone，再繼續走部署檢查；若已存在，直接走 sync-status 分流（`DIRTY`/`UNREACHABLE` 會拒絕並中止，不動任何部署目標）。
 
-## 3. 補建缺少的部署項目
+## 回報
 
-對每個 junction/檔案狀態不是 `OK` 的 manifest 項目：
+把腳本的完整 stdout 如實回報給使用者，包含：
 
-- `JUNCTION_MISSING` / `MISSING` / `JUNCTION_MISMATCH` / `MISMATCH` -> 執行 `script/deploy-item.ps1 -Op create -ItemId <id> -ManifestPath <上述覆蓋值> -ClonePath <上述覆蓋值>`。不需要 `-Force`，這些都是單純的原地覆蓋，沒有需要先移除的既有真實內容。
-- `CONFLICT` -> 拒絕，回報衝突路徑。移除既有真實內容需要先取得使用者明確同意——不可在自動化流程中靜默加 `-Force`；停下來問，使用者同意後才手動帶 `-Force` 重跑。
-- `SOURCE_MISSING` -> 拒絕並回報為異常狀況（clone 步驟理應已避免這個狀態）。
+- 是否有走到 clone/pull，以及其輸出
+- 同步狀態被拒絕的原因（若中止於此）
+- 每個 manifest 項目的最終狀態一覽（`<id>: OK` 或 `<id>: <check前狀態> -> <check後狀態>`）
+- 是否有 `CONFLICT`/`SOURCE_MISSING` 項目卡住需要使用者裁示（此時不可自行加 `-Force` 重跑）
+- 最後一行 `RESULT: OK` / `RESULT: PARTIAL` / 其他拒絕原因
 
-## 4. 重跑 Verify 確認
-
-再次呼叫 `/space-verify`，以這次的結果作為本次 Install 是否成功的依據，不以步驟 2-3 本身自行宣告成功。
+不自行改寫、精簡或省略腳本輸出後再摘要——原始輸出就是回報內容本身。

@@ -1,0 +1,113 @@
+# agent-space-rumi install/ bootstrap-install: single-call orchestrator for
+# the framework-lifecycle Install flow, scoped to agent-space-rumi.
+#
+# Why this exists: framework-lifecycle's own SKILL.md deliberately leaves the
+# Install flow as prose (sync-status.ps1 + deploy-item.ps1 called by hand,
+# item by item) so an executing agent stays in the loop at each branch. That
+# is fine when the agent already has this repo cloned and the slash commands
+# deployed. It is not fine for bootstrapping a brand-new machine: there
+# `/space-install` does not exist yet (nothing has been deployed to
+# ~/.claude/commands), so the whole flow has to be spelled out by hand,
+# item by item, in every prompt asking for it.
+#
+# This script does not duplicate sync-status.ps1's or deploy-item.ps1's
+# actual state-detection/junction logic -- it only orchestrates calls to
+# both (exact same shared scripts, same params), so there is exactly one
+# concrete command to hand to a fresh machine:
+#   git clone -b master <RemoteUrl> <ClonePath>   (only if ClonePath is empty)
+#   powershell -NoProfile -File <ClonePath>\install\script\bootstrap-install.ps1
+#
+# Deliberately does not modify or wrap agent-framework's shared
+# deploy-item.ps1 -- this script only calls it with explicit params, the
+# same way install/space-install.md already did by hand.
+param(
+    [string]$ClonePath = "$env:USERPROFILE\.claude\agent-space-rumi",
+    [string]$RemoteUrl = 'ssh://root@rumi725p.synology.me:23231/home/jenkins/agent-space-rumi',
+    [string]$Branch = 'master',
+    [string]$ManifestPath = '',
+    [string]$HomeRoot = "$env:USERPROFILE\.claude",
+    [string]$DeployItemScript = ''
+)
+$ErrorActionPreference = 'Stop'
+$env:GIT_TERMINAL_PROMPT = '0'
+
+if ([string]::IsNullOrWhiteSpace($ManifestPath)) {
+    $ManifestPath = Join-Path $ClonePath 'install\manifest\install-items.json'
+}
+if ([string]::IsNullOrWhiteSpace($DeployItemScript)) {
+    $DeployItemScript = Join-Path $HomeRoot 'agent-framework\skills\framework-lifecycle\script\deploy-item.ps1'
+}
+
+function Write-Step([string]$Message) {
+    Write-Output "== $Message =="
+}
+
+if (-not (Test-Path -LiteralPath $ClonePath)) {
+    Write-Step "clone: $ClonePath not present, cloning $RemoteUrl (branch $Branch)"
+    git clone -b $Branch $RemoteUrl $ClonePath 2>&1 | Write-Output
+    if ($LASTEXITCODE -ne 0) {
+        Write-Output 'RESULT: CLONE_FAILED'
+        exit 1
+    }
+} else {
+    $syncScript = Join-Path $ClonePath 'install\script\sync-status.ps1'
+    if (-not (Test-Path -LiteralPath $syncScript)) {
+        Write-Output "RESULT: SYNC_SCRIPT_MISSING ($syncScript not found -- clone exists but looks unexpected, refusing to guess)"
+        exit 1
+    }
+    $state = (& $syncScript -ClonePath $ClonePath -RemoteUrl $RemoteUrl -Branch $Branch | Select-Object -Last 1).ToString().Trim()
+    Write-Step "sync-status: $state"
+    switch ($state) {
+        'OUT_OF_DATE' {
+            git -C $ClonePath pull --ff-only 2>&1 | Write-Output
+            if ($LASTEXITCODE -ne 0) {
+                Write-Output 'RESULT: PULL_FAILED'
+                exit 1
+            }
+        }
+        'OK' { }
+        default {
+            Write-Output "RESULT: REFUSED (sync-status=$state) -- clone/remote not in a trustworthy state, not touching any deploy target"
+            exit 1
+        }
+    }
+}
+
+$manifestRaw = [IO.File]::ReadAllText($ManifestPath, [Text.UTF8Encoding]::new($false))
+$manifest = $manifestRaw | ConvertFrom-Json
+
+$finalLines = @()
+$blocked = @()
+
+foreach ($item in $manifest.items) {
+    $checkOut = (& $DeployItemScript -Op check -ItemId $item.id -ManifestPath $ManifestPath -ClonePath $ClonePath -HomeRoot $HomeRoot | Select-Object -Last 1).ToString().Trim()
+
+    if ($checkOut -eq 'OK') {
+        $finalLines += "$($item.id): OK"
+        continue
+    }
+    if ($checkOut -eq 'CONFLICT' -or $checkOut -eq 'SOURCE_MISSING') {
+        $finalLines += "$($item.id): $checkOut (not auto-resolved)"
+        $blocked += "$($item.id): $checkOut"
+        continue
+    }
+
+    & $DeployItemScript -Op create -ItemId $item.id -ManifestPath $ManifestPath -ClonePath $ClonePath -HomeRoot $HomeRoot | Out-Null
+    $recheck = (& $DeployItemScript -Op check -ItemId $item.id -ManifestPath $ManifestPath -ClonePath $ClonePath -HomeRoot $HomeRoot | Select-Object -Last 1).ToString().Trim()
+    $finalLines += "$($item.id): $checkOut -> $recheck"
+    if ($recheck -ne 'OK') {
+        $blocked += "$($item.id): still $recheck after create"
+    }
+}
+
+Write-Step 'final per-item status'
+$finalLines | ForEach-Object { Write-Output $_ }
+
+if ($blocked.Count -gt 0) {
+    Write-Output 'RESULT: PARTIAL -- some items need manual attention:'
+    $blocked | ForEach-Object { Write-Output "  - $_" }
+    exit 1
+}
+
+Write-Output 'RESULT: OK -- all manifest items deployed and verified'
+exit 0
