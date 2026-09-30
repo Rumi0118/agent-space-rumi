@@ -4,7 +4,7 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 
 # /close-check-rumi
 
-依序執行下列六步。**本 command 只描述流程順序與參數覆蓋，不展開方法細節**——各步驟的方法一律以其委派對象為準。步驟 1、2 全程只讀；步驟 3、4 在 verify 判定非 `OK`（含 `DIRTY`）時，會接著執行對應的 install 動作把狀態拉齊，並非只讀；步驟 6 無條件執行,將本次執行中遇到的能力外事項記錄成待辦。
+依序執行下列六步。**本 command 只描述流程順序與參數覆蓋，不展開方法細節**——各步驟的方法一律以其委派對象為準。步驟 1 全程只讀；步驟 2 主動把三層拉到完全同步，非只讀；步驟 3、4 在 verify 判定非 `OK`（含 `DIRTY`）時，會接著執行對應的 install 動作把狀態拉齊，並非只讀；步驟 6 無條件執行,將本次執行中遇到的能力外事項記錄成待辦。
 
 ## 1. 個人化 session 收尾檢查
 
@@ -21,18 +21,25 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 >    - 第一層：每個具體發現，當下直接存檔，不用等其他事做完。
 >    - 第二層：Intent 1-4 掃描一輸出完，立刻做整串對話的通盤回顧＋ `/wiki-save`。不等使用者回覆、不等 Intent 4 項目處理完，這層沒有前提條件。
 
-## 2. 四個 repo 的 clone 乾淨度檢查
+## 2. 四個 repo 的三層完全同步
 
 本 command 執行完使用者即關閉視窗、不會回覆，本步驟需自行判斷完成、不等使用者確認。
 
-對下列四個 repo 各自檢查：本地無未提交異動、與遠端同步（非 dirty、非落後/領先於 remote）：
+對下列四個 repo，把「本地 Windows clone（若存在）／NAS 端 working tree／上游 `git.synology.inc`」三層主動拉到完全同步，不只是檢查回報：
 
 - `/home/jenkins/agent-framework`
 - `/home/jenkins/agent-knowledge`
 - `/home/jenkins/agent-workspace`
 - `/home/jenkins/agent-space-rumi`
 
-有 repo 不乾淨時列出該 repo 與其髒污內容，不代為修復。
+處理原則：
+
+- NAS 端有未提交異動 → 直接在 NAS 端原生 commit 並 `pull --rebase` + `push` 到上游，不透過 `synology-git-backend.ps1` wrapper（透過本機 git-bash 呼叫已知有假成功風險）。
+- 本地 clone 純落後 NAS → `fetch` 後 `reset --hard` 收斂即可。
+- 本地 clone 有 NAS 沒有的內容 → 本地 clone 無法直接 push 到 NAS（topology 限制：origin 指向 NAS 自己 checkout 中的 working tree，會被拒絕），需把差異內容（用 git index 取出正規化過換行符號的版本）上傳到 NAS，由 NAS 端做唯一一次 commit+push，本地再 `fetch`+`reset --hard` 收斂。
+- 本地與 NAS 互有對方沒有的 commit（`DIVERGED`）→ 先做一次可還原的 `git merge --no-commit --no-ff` 測試合併，核對沒有衝突標記、雙邊獨有內容都保留；若合併結果與 NAS 現況逐檔案相同（代表內容已透過其他管道到齊），`merge --abort` 後直接 `reset --hard` 收斂，不必重複發布；若測試合併本身有衝突，停下回報衝突內容，不自動決定合併策略。
+
+四個 repo 都確認三層 HEAD 一致、`git status` 全乾淨才算完成；没有本地 clone 的 repo 只需 NAS↔上游兩層一致即可。
 
 ## 3. agent-framework 部署驗證
 
@@ -50,7 +57,7 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 
 本 command 執行完使用者即關閉視窗、不會回覆，本步驟需自行判斷完成、不等使用者確認。
 
-彙整步驟 1-4 的結果為一份結構化報告，回報給使用者（步驟 6 於報告產出後獨立執行，不併入此報告內容）。步驟 1、2 全程只讀；步驟 3、4 僅在 verify 判定非 `OK` 時才會執行對應 install 動作進行修改，其餘情況（verify 本身、以及 verify 結果為 `OK` 時）維持只讀。
+彙整步驟 1-4 的結果為一份結構化報告，回報給使用者（步驟 6 於報告產出後獨立執行，不併入此報告內容）。步驟 1 全程只讀；步驟 2 主動同步三層狀態；步驟 3、4 僅在 verify 判定非 `OK` 時才會執行對應 install 動作進行修改，其餘情況（verify 本身、以及 verify 結果為 `OK` 時）維持只讀。
 
 ## 6. 待辦分類記錄
 
