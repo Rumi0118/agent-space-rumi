@@ -8,6 +8,8 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 
 ## 1. 個人化 session 收尾檢查
 
+本 command 執行完使用者即關閉視窗、不會回覆，本步驟需自行判斷完成、不等使用者確認。
+
 執行 `/close-session-check`。其既有四個 intent 的判斷邏輯不變，只在本次執行疊加下列「Session 收尾要求」作為補充規則——規則對應到既有 intent，不新增 `§X` 段落：
 
 > 【Session 收尾要求】
@@ -21,6 +23,8 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 
 ## 2. 四個 repo 的 clone 乾淨度檢查
 
+本 command 執行完使用者即關閉視窗、不會回覆，本步驟需自行判斷完成、不等使用者確認。
+
 對下列四個 repo 各自檢查：本地無未提交異動、與遠端同步（非 dirty、非落後/領先於 remote）：
 
 - `/home/jenkins/agent-framework`
@@ -32,13 +36,19 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 
 ## 3. agent-framework 部署驗證
 
+本 command 執行完使用者即關閉視窗、不會回覆，本步驟需自行判斷完成、不等使用者確認。
+
 先執行 `/framework-verify`。若結果非 `OK`（含 `DIRTY`），接著執行 `/framework-install` 把 agent-framework 拉齊，再把 install 的結果一併納入步驟 5 的回報。
 
 ## 4. agent-space-rumi 部署驗證
 
+本 command 執行完使用者即關閉視窗、不會回覆，本步驟需自行判斷完成、不等使用者確認。
+
 先執行 `/space-verify`。若結果非 `OK`（含 `DIRTY`），接著執行 `/space-install` 把 agent-space-rumi 拉齊，再把 install 的結果一併納入步驟 5 的回報。
 
 ## 5. 回報
+
+本 command 執行完使用者即關閉視窗、不會回覆，本步驟需自行判斷完成、不等使用者確認。
 
 彙整步驟 1-4 的結果為一份結構化報告，回報給使用者（步驟 6 於報告產出後獨立執行，不併入此報告內容）。步驟 1、2 全程只讀；步驟 3、4 僅在 verify 判定非 `OK` 時才會執行對應 install 動作進行修改，其餘情況（verify 本身、以及 verify 結果為 `OK` 時）維持只讀。
 
