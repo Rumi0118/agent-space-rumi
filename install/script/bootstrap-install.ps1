@@ -60,8 +60,21 @@ function Write-Step([string]$Message) {
 # ended up capturing git's progress lines bundled with the exit code, so a
 # clone that fully succeeded was still reported as CLONE_FAILED. Not
 # redirecting at all avoids both problems at once.
+#
+# A second, separate case surfaced later: `git pull --ff-only` writes its
+# "Already up to date." line to *stdout*, not stderr. Stdout from a native
+# command is PowerShell's success stream, so when the caller assigns this
+# function's result to a variable (`$pullExit = Invoke-GitNative @(...)`),
+# that stdout line gets collected into the same stream as the trailing
+# `return $LASTEXITCODE`, producing a 2-element result (e.g. "Already up to
+# date." and 0) instead of a plain integer -- `-ne 0` against that
+# collection is truthy, so a successful no-op pull was misreported as
+# PULL_FAILED. Piping only stdout through `Out-Host` (not `2>&1 | Out-Host`,
+# which re-triggers the stderr NativeCommandError problem above) sends that
+# line straight to the console instead of the function's output stream,
+# without touching $LASTEXITCODE.
 function Invoke-GitNative([string[]]$GitArgs) {
-    & git @GitArgs
+    & git @GitArgs | Out-Host
     return $LASTEXITCODE
 }
 

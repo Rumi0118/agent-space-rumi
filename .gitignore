@@ -1,0 +1,3 @@
+*.basehash
+skill/synology-git-backend/auto-sync-cache.json
+skill/synology-git-backend/publish-ignorenoise-audit.log
