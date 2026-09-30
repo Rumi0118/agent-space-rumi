@@ -20,6 +20,7 @@
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-09-30 | 2026-09-30 新增待辦：`/close-check-rumi` 今日已連續執行 9+ 次，步驟 2/3/4 每次重跑整套四 repo 三層同步／verify，缺少短路機制 | [items/todo-close-check-rumi-redundant-runs-20260930.md](items/todo-close-check-rumi-redundant-runs-20260930.md) |
 | 2026-09-30 | 2026-09-30 新增待辦：移除 permission-lifecycle hard-deny 對 `git push --force`／`git reset --hard`／`git clean -f` 的攔截（與 `git-guard` hook 整個移除為同一 session 的延伸需求，`git-guard` 部分已在本機直接處理完成）—— 已於 2026-09-30 透過 `/asset-set` 完成三條規則移除、`SKILL.md`/`README.md` 同步、發布 commit `6075b6a` | [archive/done-remove-permission-lifecycle-git-force-hard-clean-guards-20260930.md](archive/done-remove-permission-lifecycle-git-force-hard-clean-guards-20260930.md) |
 | 2026-09-04 | 案例改名（2026-09-04） | [archive/done-case-rename-20260904.md](archive/done-case-rename-20260904.md) |
 | 2026-09-21 | 案例第二次改名（2026-09-21）：案例目錄同步改名 synology-agent-workspace-maintain → synology-agent-script-maintain | [archive/done-case-rename-2-20260921.md](archive/done-case-rename-2-20260921.md) |
@@ -59,10 +60,11 @@
 | — | publish noise檢測缺partial-force選項，已解決（2026-09-04） | [archive/todo-backlog-publish-partial-force-solved.md](archive/todo-backlog-publish-partial-force-solved.md) |
 | — | 新增「單檔原子讀取-比對-覆寫-commit」動作，防止多session併發改同一檔案的內容衝突，已完成（2026-09-05） | [archive/todo-backlog-atomic-write-commit-action-done.md](archive/todo-backlog-atomic-write-commit-action-done.md) |
 
-## 待辦索引表（72 項）
+## 待辦索引表（73 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-09-30 | 2026-09-30 新增待辦：`/close-check-rumi` 今日已連續執行 9+ 次，步驟 2/3/4 每次重跑整套四 repo 三層同步／verify，缺少短路機制 | [items/todo-close-check-rumi-redundant-runs-20260930.md](items/todo-close-check-rumi-redundant-runs-20260930.md) |
 | 2026-09-30 | 2026-09-30 新增待辦：agent-framework 的 install-items.json 缺少新資產 contract-check 的 manifest 項目，manifest 全 OK 不代表本機已部署此 capability | [items/todo-framework-manifest-missing-contract-check-20260930.md](items/todo-framework-manifest-missing-contract-check-20260930.md) |
 | 2026-09-30 | 2026-09-30 新增記錄：`bootstrap-install.ps1` pull 階段（`git pull --ff-only 2>&1 | Write-Output`）復發同一 stderr-被誤判 terminating error 的 NativeCommandError bug class，查證後確認 origin 已有修復 commit `902e2c9`（同時修 clone/pull 兩處呼叫點），本機只是 clone 落後尚未拉到；已手動 `pull --ff-only` 繞過並拉到修復本身，disposition 為已解決非開放缺陷 | [items/todo-bootstrap-install-pull-stderr-abort-20260930.md](items/todo-bootstrap-install-pull-stderr-abort-20260930.md) |
 | 2026-09-29 | 2026-09-29 新增待辦：permission-lifecycle-clean.ps1 的 clean-project-rules regex 有截斷 bug（非貪婪 `.*?` 遇陣列內容字面 `]` 提早結束匹配），已在真實 2531 條規則檔上實測重現只抓到 2 條，若無 -DryRun 執行會截斷寫回毀損檔案；本次僅記錄問題，未執行修復（原歸類於已改名前的 permission-lifecycle-audit 專案，one-shot 盤點時歸檔於此） | [items/todo-permission-lifecycle-clean-regex-truncation-fix-20260929.md](items/todo-permission-lifecycle-clean-regex-truncation-fix-20260929.md) |
