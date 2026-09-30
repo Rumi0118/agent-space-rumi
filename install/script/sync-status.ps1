@@ -3,11 +3,12 @@
 # Why this exists instead of reusing agent-framework's shared
 # framework-lifecycle/script/sync-status.ps1 directly: that shared script
 # treats ANY `git status --porcelain` entry as DIRTY, including untracked
-# `.basehash` sidecars and the `publish-ignorenoise-audit.log` file that
-# synology-git-backend itself creates locally as bookkeeping (never meant to
-# be committed). In agent-space-rumi that noise is permanent -- this repo's
-# own content is managed via synology-git-backend, so those sidecar/audit
-# files are always present locally. Reusing the shared script unmodified
+# `.basehash` sidecars and the `publish-ignorenoise-audit.log` /
+# `auto-sync-cache.json` files that synology-git-backend itself creates
+# locally as bookkeeping (never meant to be committed). In agent-space-rumi
+# that noise is permanent -- this repo's own content is managed via
+# synology-git-backend, so those sidecar/audit files are always present
+# locally. Reusing the shared script unmodified
 # would make sync-status report DIRTY forever, even when there is no real
 # uncommitted change.
 #
@@ -29,7 +30,8 @@ param(
     [string]$Branch = 'master',
     [string[]]$IgnorePatterns = @(
         '*.basehash',
-        'skill/synology-git-backend/publish-ignorenoise-audit.log'
+        'skill/synology-git-backend/publish-ignorenoise-audit.log',
+        'skill/synology-git-backend/auto-sync-cache.json'
     )
 )
 $ErrorActionPreference = 'Continue'
