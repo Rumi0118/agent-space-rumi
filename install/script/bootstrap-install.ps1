@@ -42,10 +42,33 @@ function Write-Step([string]$Message) {
     Write-Output "== $Message =="
 }
 
+# Native git writes routine progress (e.g. "Cloning into '...'...") to stderr.
+# Under PowerShell 5.1, merging that into the success stream with 2>&1 wraps
+# each stderr line as a NativeCommandError -- and with the script-wide
+# $ErrorActionPreference = 'Stop', that non-terminating error becomes
+# terminating, aborting the git process mid-clone/mid-pull and leaving a
+# broken partial .git directory behind. Reproduced on this machine (empty
+# .git/ shell, no worktree, no HEAD) before this fix.
+#
+# Fix: do not redirect/merge stderr at all. The ErrorRecord-wrapping only
+# happens when PowerShell captures a native command's stderr stream (2>&1,
+# or capturing the call's output into a variable); a plain unredirected
+# `& git @args` call lets both streams pass straight through to the console
+# and leaves $LASTEXITCODE as a normal integer, regardless of
+# $ErrorActionPreference. Confirmed: capturing the call's own output (even
+# via 2>&1 | Out-Host) also corrupted $LASTEXITCODE handling -- the caller
+# ended up capturing git's progress lines bundled with the exit code, so a
+# clone that fully succeeded was still reported as CLONE_FAILED. Not
+# redirecting at all avoids both problems at once.
+function Invoke-GitNative([string[]]$GitArgs) {
+    & git @GitArgs
+    return $LASTEXITCODE
+}
+
 if (-not (Test-Path -LiteralPath $ClonePath)) {
     Write-Step "clone: $ClonePath not present, cloning $RemoteUrl (branch $Branch)"
-    git clone -b $Branch $RemoteUrl $ClonePath 2>&1 | Write-Output
-    if ($LASTEXITCODE -ne 0) {
+    $cloneExit = Invoke-GitNative @('clone', '-b', $Branch, $RemoteUrl, $ClonePath)
+    if ($cloneExit -ne 0) {
         Write-Output 'RESULT: CLONE_FAILED'
         exit 1
     }
@@ -59,8 +82,8 @@ if (-not (Test-Path -LiteralPath $ClonePath)) {
     Write-Step "sync-status: $state"
     switch ($state) {
         'OUT_OF_DATE' {
-            git -C $ClonePath pull --ff-only 2>&1 | Write-Output
-            if ($LASTEXITCODE -ne 0) {
+            $pullExit = Invoke-GitNative @('-C', $ClonePath, 'pull', '--ff-only')
+            if ($pullExit -ne 0) {
                 Write-Output 'RESULT: PULL_FAILED'
                 exit 1
             }
