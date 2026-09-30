@@ -18,9 +18,13 @@
 - 第 1 組：建議使用者確認是否還需要補記「`-IgnoreNoise` 旗標本身會被分類器以 Safety Bypass Flag 理由擋下」這個踩雷（跟 [[close-check-rumi-item-1]]／[[close-check-rumi-item-6]] 屬同一個已知模式，遺失的只是本次的一個重複實例，不是新資訊）——若判斷跟既有 item 1／6 已經足夠涵蓋這個模式，可以不用補記；若要補，新位置是 `agent-workspace/asset-maintain/agent-workspace-maintain/items/`。
 - 額外建議：本次觀察到「retire/consolidate 一個 legacy 路徑時，若該路徑下還有其他 session 尚未 commit 的 working-tree 內容，可能被一併清掉遺失」是一個值得記錄的通用踩雷（多 session 併發改同一個 NAS working tree 時，退役/搬遷操作應該先 `git status`／`git stash` 檢查有無未追蹤內容，而不是直接整目錄 rm）——建議另外走 `/wiki-save` 記錄，不在本 item 重複。
 
-## STATE.md 索引更新暫緩
+## 編號與索引更新記錄
 
-同 [[close-check-rumi-item-18]] 所述，`STATE.md` 目前因已提交到上游的合併衝突汙染而處於不穩定狀態，本項目（item 19）索引尚未加入，待 item 18 經使用者裁示、修復後再一併補上。
+本項目原以 item 19 提交（未附索引列，因 [[close-check-rumi-item-18]] 記錄的 STATE.md 合併衝突
+汙染當時尚未修復），與另一併發 session 已發布並附索引列的
+`close-check-rumi-item-19-todo-storage-location-split.md` 編號衝突。item 18 已於稍後修復
+（commit `dfb6d08`），本次一併將本項目 `git mv` 改編號為 item 20，並在 STATE.md 補上索引列。
+內文其餘部分（現象／原因／建議下一步）維持原提交時的敘述不變。
 
 ## 來源
 
