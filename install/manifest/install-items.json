@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "id": "synology-git-backend",
+      "type": "skill",
+      "source_subpath": "skill/synology-git-backend",
+      "deploy_target": "skills/synology-git-backend"
+    },
+    {
+      "id": "synology-agent-script",
+      "type": "skill",
+      "source_subpath": "skill/synology-agent-script",
+      "deploy_target": "skills/synology-agent-script"
+    },
+    {
+      "id": "space-verify",
+      "type": "command",
+      "source_subpath": "install/space-verify.md",
+      "deploy_target": "commands/space-verify.md"
+    },
+    {
+      "id": "space-install",
+      "type": "command",
+      "source_subpath": "install/space-install.md",
+      "deploy_target": "commands/space-install.md"
+    }
+  ]
+}
