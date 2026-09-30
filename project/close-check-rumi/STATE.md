@@ -542,3 +542,24 @@
 - 本輪未發現需要新增的獨立待辦項目；item 14 的核心問題（command 文字本身尚未修訂為永久唯讀版，
   導致同一種「先動手才發現該問」模式持續在不同 session/輪次重複出現）仍待使用者在步驟 5 報告中做
   最終裁示。
+
+## 2026-10-01（本次執行，接續 commit `ee977a5` 之後）進度
+
+- 執行前重新確認四個 repo 三層同步狀態：NAS 端 `agent-space-rumi` 已由 peer session 完成 commit
+  `ee977a5`（含 STATE.md 本節更新前內容與 item 22），與上游 `0/0` 全同步；四個 repo（agent-framework/
+  agent-knowledge/agent-workspace/agent-space-rumi）NAS↔上游、本機兩個 clone↔NAS 皆確認 `git status`
+  乾淨、`0/0` ahead-behind，未執行任何 commit/push/reset --hard（本輪三層本來就已同步，無需介入）。
+- 交叉核對本 session 稍早（本次視窗內）獨立懷疑的三個能力外現象——裸 SSH 發布時而被擋時而不被擋、
+  `agent-workspace` 路徑重整、待辦記錄地點分裂——分別與既有 item 17、item 20、item 19 逐一核對後，
+  確認三者皆已被更完整記錄，本輪不再重複新增或補註。
+- 清理 4 個確認零價值的本機殘留檔：`plans/precious-toasting-eagle.md`（目標已在現行 command 完整
+  實現的舊 plan）、`tmp/item6-latest.md`、`tmp/item1-latest.md`、`tmp/state-latest-check.md`（皆為
+  已被遠端 `items/` 目錄取代的過期快照），刪除未被任何 hook 攔截。
+- 步驟 3（`/framework-verify`）：sync 層 `OK`，manifest 13 個項目全數 `OK`，未執行
+  `/framework-install`。
+- 步驟 4（`/space-verify`）：sync 層 `OK`（本機未出現 item 22 描述的 `STATE.md.remote-latest` 殘留
+  檔，屬另一台機器 `C:\Users\User\...` 特有現象），manifest 6 個項目中 `close-check-rumi` 一項為
+  `MISMATCH`（本機部署檔落後 repo 最新內容），已執行 `bootstrap-install.ps1` 拉齊，
+  `close-check-rumi: MISMATCH -> OK`，`RESULT: OK`。與上一輪（`cc29ce7` 之後那次）性質相同的單純
+  部署層落差，非需要使用者裁示的內容衝突，已直接處理完成，不另開新項目。
+- 本輪未發現需要新增的獨立待辦項目。
