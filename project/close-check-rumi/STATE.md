@@ -23,6 +23,7 @@
 | [大型舊 tmp/ 暫存資料夾是否仍有價值，無法單靠檔案系統判斷](items/close-check-rumi-item-7-large-tmp-dirs-unclear-value.md) | 待處理 |
 | [wiki-save 通盤回顧筆記已 commit 但 push 卡在 rebase 需要乾淨工作樹](items/close-check-rumi-item-8-wiki-save-note-push-pending.md) | 待處理（commit `aad5efd` 未遺失，僅 push 待補） |
 | [本機 agent-framework clone（這台機器，`C:\Users\User\...`）有 7 個檔案未提交，屬進行中功能開發](items/close-check-rumi-item-9-agent-framework-local-dirty-wip.md) | 待處理（同日第六次執行補充：origin 已推進 3 個 commit，現況為 DIRTY+OUT_OF_DATE） |
+| [`permission-lifecycle` 實際生效的 hook 副本（`hooks/permission-lifecycle`）完全不在 manifest 追蹤範圍內，`/space-verify` 的「6/6 OK」沒有涵蓋它](items/close-check-rumi-item-10-permission-lifecycle-live-hook-untracked-by-manifest.md) | 待處理（需使用者決定架構方向：junction 化或補內容比對檢查） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
@@ -136,3 +137,17 @@
   上用 Edit 工具修改（此 repo 無 `agent-framework` 那種內容鎖定 hook），`git commit` 後以
   `git push origin master` 推送（推送前已 `git fetch` 確認本機 HEAD 與 origin 一致、無領先/落後，
   屬單純新增 commit 後的直接 push，未觸碰任何其他 session 的未提交內容）。
+
+### 補充：同一輪（第六次執行）步驟 1／步驟 6 後續發現
+
+- push 完後 `git fetch` 發現與 origin 短暫「雙向各領先 1」：比對後確認是另一個 session 對
+  同一批 STATE.md／item 9 內容做了**位元組級相同**的更新（僅 CRLF/LF 換行符不同，用
+  `tr -d '\r'` 正規化後逐行 diff 完全一致），非真分歧，已 `git reset --hard origin/master`
+  收斂（無內容遺失，因為兩邊內容本來就相同）。
+- 步驟 1（`/close-session-check` Intent 1）追查 `permission-lifecycle` 部署現況時，發現一個
+  尚未被 item 1-9 涵蓋的結構性缺口：實際掛進 `settings.json` PreToolUse hook、真正執行的
+  `C:\Users\User\.claude\hooks\permission-lifecycle\hooks\hook-pretooluse-block.ps1`，是一個
+  獨立、非 junction 的真實目錄，完全沒有被 `install-items.json` 任何一筆項目追蹤——
+  `/space-verify`「6/6 OK」只驗證了 manifest 追蹤的 `skills/permission-lifecycle` junction，
+  對這份實際生效的獨立副本沒有任何檢查機制。已新增 item 10 記錄，需使用者決定修復方向
+  （junction 化 vs. 補內容比對檢查），agent 不宜自行決定並改動 hook 掛載結構。
