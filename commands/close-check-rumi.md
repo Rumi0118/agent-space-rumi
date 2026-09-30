@@ -4,7 +4,7 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 
 # /close-check-rumi
 
-依序執行下列六步。**本 command 只描述流程順序與參數覆蓋，不展開方法細節**——各步驟的方法一律以其委派對象為準。步驟 1 全程只讀；步驟 2 主動把三層拉到完全同步，非只讀；步驟 3、4 在 verify 判定非 `OK`（含 `DIRTY`）時，會接著執行對應的 install 動作把狀態拉齊，並非只讀；步驟 6 無條件執行,將本次執行中遇到的能力外事項記錄成待辦。
+依序執行下列六步。**本 command 只描述流程順序與參數覆蓋，不展開方法細節**——各步驟的方法一律以其委派對象為準。步驟 1 全程只讀；步驟 2 主動把三層拉到完全同步，非只讀；步驟 3、4 在 verify 判定非 `OK`（含 `DIRTY`）時，會接著執行對應的 install 動作把狀態拉齊，並非只讀；步驟 5 無條件執行,將本次執行中遇到的能力外事項記錄成待辦。
 
 ## 1. 個人化 session 收尾檢查
 
@@ -45,20 +45,20 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 
 本 command 執行完使用者即關閉視窗、不會回覆，本步驟需自行判斷完成、不等使用者確認。
 
-先執行 `/framework-verify`。若結果非 `OK`（含 `DIRTY`），接著執行 `/framework-install` 把 agent-framework 拉齊，再把 install 的結果一併納入步驟 5 的回報。
+先執行 `/framework-verify`。若結果非 `OK`（含 `DIRTY`），接著執行 `/framework-install` 把 agent-framework 拉齊，再把 install 的結果一併納入步驟 6 的回報。
 
 ## 4. agent-space-rumi 部署驗證
 
 本 command 執行完使用者即關閉視窗、不會回覆，本步驟需自行判斷完成、不等使用者確認。
 
-先執行 `/space-verify`。若結果非 `OK`（含 `DIRTY`），接著執行 `/space-install` 把 agent-space-rumi 拉齊，再把 install 的結果一併納入步驟 5 的回報。
+先執行 `/space-verify`。若結果非 `OK`（含 `DIRTY`），接著執行 `/space-install` 把 agent-space-rumi 拉齊，再把 install 的結果一併納入步驟 6 的回報。
 
-## 5. 回報
+## 5. 待辦分類記錄
+
+執行過程中若遇到 agent 沒有能力直接處理的事情（例如：被 hook/自動模式權限分類器擋下、需要人工判斷才能定案的合併衝突或治理資產版本落差、其他 session 併發中尚未完成的工作等），依現象分類，逐項寫成三段式（現象／為什麼 agent 不能直接處理／建議下一步）記錄到 `project/close-check-rumi` 的待辦事項（沿用該專案既有的 `items/close-check-rumi-item-N-<slug>.md` 編號命名慣例並更新 `STATE.md` 索引；有既有項目關聯時用 `[[slug]]` 互相參照）。本 command 執行完使用者即關閉視窗、不會回覆，這一步不等待使用者確認、沒有前提條件，記錄內容必須交代完整（現象、原因、建議下一步都要寫清楚），不能只留標題或摘要等使用者事後補完。
+
+## 6. 回報
 
 本 command 執行完使用者即關閉視窗、不會回覆，本步驟需自行判斷完成、不等使用者確認。
 
-彙整步驟 1-4 的結果為一份結構化報告，回報給使用者（步驟 6 於報告產出後獨立執行，不併入此報告內容）。步驟 1 全程只讀；步驟 2 主動同步三層狀態；步驟 3、4 僅在 verify 判定非 `OK` 時才會執行對應 install 動作進行修改，其餘情況（verify 本身、以及 verify 結果為 `OK` 時）維持只讀。
-
-## 6. 待辦分類記錄
-
-執行過程中若遇到 agent 沒有能力直接處理的事情（例如：被 hook/自動模式權限分類器擋下、需要人工判斷才能定案的合併衝突或治理資產版本落差、其他 session 併發中尚未完成的工作等），依現象分類，逐項寫成三段式（現象／為什麼 agent 不能直接處理／建議下一步）記錄到 `project/close-check-rumi` 的待辦事項（沿用該專案既有的 `items/close-check-rumi-item-N-<slug>.md` 編號命名慣例並更新 `STATE.md` 索引；有既有項目關聯時用 `[[slug]]` 互相參照）。本 command 執行完使用者即關閉視窗、不會回覆，這一步不等待使用者確認、沒有前提條件，記錄內容必須交代完整（現象、原因、建議下一步都要寫清楚），不能只留標題或摘要等使用者事後補完。
+彙整步驟 1-4 的結果為一份結構化報告，回報給使用者（步驟 5 於報告產出後獨立執行，不併入此報告內容）。步驟 1 全程只讀；步驟 2 主動同步三層狀態；步驟 3、4 僅在 verify 判定非 `OK` 時才會執行對應 install 動作進行修改，其餘情況（verify 本身、以及 verify 結果為 `OK` 時）維持只讀。
