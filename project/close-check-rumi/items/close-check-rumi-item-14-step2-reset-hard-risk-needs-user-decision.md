@@ -30,3 +30,14 @@ agent 在未經授權下執行破壞性操作。
 建議使用者裁示：步驟 2 固定回退為唯讀版（只列出 4 個 repo 的髒污/落差現況，不代為收斂）；若真的需要
 強制三層同步，應由使用者親自執行、或在對話中對「這一次」明確授權，不要寫進 command 檔案讓 agent
 每次自動觸發破壞性操作。本輪（第九次執行）已改用唯讀版執行步驟 2，避免觸發上述風險。
+
+## 補充：本輪已觀察到真實案例，非純理論疑慮
+
+寫下本檔（uncommitted）後、正式發布前，重新查詢 NAS 端 `agent-space-rumi` 狀態時發現：另一個
+（peer）session 已依現行 `commands/close-check-rumi.md` 步驟 2「NAS 端有未提交異動 → 直接在
+NAS 端原生 commit」這一條規則，把本檔原生 `commit` 為 `530773e`（commit message 明確寫
+「committing per Step 2 NAS-uncommitted rule」），且尚未 `push`（見 `git status` 的
+「unpushed commits」）。逐位元組核對該 commit 內容與本檔草稿完全相同，非內容分歧問題——但這證實
+了「建議下一步」段落所述風險並非純理論：現行步驟 2 文字確實會讓另一個 session 在未經使用者當下
+授權的情況下，對共用 NAS working tree 執行原生 `commit`（下一步就是 `push` 到上游），即便這次
+commit 的內容本身無害（就是本檔），流程本身仍繞過了使用者授權關卡。

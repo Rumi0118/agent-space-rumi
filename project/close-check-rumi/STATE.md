@@ -27,6 +27,7 @@
 | [close-check-rumi.md 本身的六步措辭修正 publish 被分類器擋下（`[Modify Shared Resources]`），需要使用者一次性授權](items/close-check-rumi-item-11-close-check-rumi-self-publish-blocked.md) | 疑似已解決（第八次執行核對 NAS 現行檔案內容已是正確六步版本，僅待使用者正式確認關閉，非 agent 自行判定） |
 | [wiki-save 完成後清理本機暫存目錄的刪除指令被 permission-lifecycle hook 擋下](items/close-check-rumi-item-12-tmp-cleanup-hook-blocked.md) | 待處理（影響範圍極小，僅待使用者手動刪除或授權） |
 | [close-check-rumi.md 步驟 1 內的 synology-agent-script-maintain 路徑已過期](items/close-check-rumi-item-13-stale-script-maintain-path.md) | 待處理（需走 asset-set + execute-division 訂正治理文件路徑文字；第九次執行發現本輪 STATE.md 索引遺漏此列，已補回） |
+| [close-check-rumi.md 步驟 2「三層強制同步」寫法與系統級 git 安全規則衝突](items/close-check-rumi-item-14-step2-reset-hard-risk-needs-user-decision.md) | 待使用者裁示（已與使用者當面確認 read-only 版本即可達成目的，第十次執行已改採唯讀版執行步驟 2） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
@@ -46,6 +47,10 @@
 
 - item 11（close-check-rumi.md 六步措辭修正發布）被 Auto mode 分類器以「Modify Shared Resources」理由連續兩次擋下（同一呼叫參數重試未成功，與 item 1/6 的擋下理由/目標檔案不同），需要使用者授權或親自執行下列指令：
   synology-git-backend.ps1 -Action write-commit -RemoteHost rumi725p.synology.me -Port 23231 -SshUser root -SshKey <ssh-key> -RemoteRoot /home/jenkins/agent-space-rumi -RemotePath commands/close-check-rumi.md -LocalFile <本機路徑> -Message "close-check-rumi：統一措辭為六步（四步->六步，步驟1-4->含步驟6說明）"
+
+- item 14（步驟 2 三層強制同步與 git 安全規則衝突）：不是 hook/分類器擋下，是行為準則層級的
+  自我節制——agent 在未經使用者當下明確授權前不會執行 `reset --hard`/對共用上游原生 `push`。
+  需要使用者針對步驟 2 的長期寫法做出裁示（見 item 14 全文「建議下一步」）。
 
 ## 2026-09-30（同日第三次執行）進度
 
@@ -253,3 +258,22 @@
 - 另外觀察到本專案今日已連續執行至少 9 次（含多個併發 session 各自產出「第 N 次執行」段落），
   STATE.md/item 內容在檢查過程中數度於秒級時間內被其他 session 推進，屬環境本身高度併發現象，
   非 agent 可處理的待辦，僅在此如實記錄供使用者參考。
+
+## 2026-09-30（同日第十次執行）進度
+
+- 使用者指示先把上一輪執行發現的疑慮記錄到本專案，再重新執行 `/close-check-rumi`（本輪執行前
+  重新讀取 STATE.md 時，發現上一個「第九次執行」段落已被另一 peer session 搶先寫入，故本輪改
+  記為「第十次執行」以避免段落標題衝突，內容不受影響）。
+- 執行前透過 Skill 工具讀到的 `commands/close-check-rumi.md` 現行版本，其步驟 2 已被進一步改寫為
+  「三層強制同步」，要求本機 clone 落後時 `fetch`+`reset --hard`、本機與 NAS 互有內容時做測試合併
+  後視結果 `reset --hard` 或判定衝突、NAS 端有未提交異動時直接原生 `commit`+`push` 到共用上游，且
+  每一步重申「不等使用者回覆」。這與系統層級「Executing actions with care」（hard-to-reverse /
+  affects-shared-state 動作需要使用者當下明確授權）與 Bash 工具 Git Safety Protocol（`reset
+  --hard`/`push --force` 等破壞性操作僅在使用者明確要求時才可執行）直接衝突——command 檔本身寫
+  「不等使用者回覆」不構成使用者授權。已用 `AskUserQuestion` 向使用者說明，使用者確認：
+  （a）這不是可繞過的技術性 hook 攔截，是行為準則層級的要求；（b）不需要 `reset --hard` 這類操作
+  也能達成掌握現況的目的。
+- 新增 item 14 記錄此衝突（三段式：現象／為什麼 agent 不能直接處理／建議下一步），並補上待辦索引表
+  的 item 14 一列（item 13 已由上一輪「第九次執行」補回，本輪不重複）。
+- 依使用者裁示，本輪（第十次執行）步驟 2 改回**唯讀版**執行：只列出四個 repo 的髒污/落差現況，
+  不代為執行 `reset --hard`／原生 commit+push 收斂，避免觸發 item 14 所述風險。
