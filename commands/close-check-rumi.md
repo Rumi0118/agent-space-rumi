@@ -4,7 +4,7 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 
 # /close-check-rumi
 
-依序執行下列四步。**本 command 只描述流程順序與參數覆蓋，不展開方法細節**——各步驟的方法一律以其委派對象為準。
+依序執行下列四步。**本 command 只描述流程順序與參數覆蓋，不展開方法細節**——各步驟的方法一律以其委派對象為準。步驟 1、2 全程只讀；步驟 3、4 在 verify 判定非 `OK`（含 `DIRTY`）時，會接著執行對應的 install 動作把狀態拉齊，並非只讀。
 
 ## 1. 個人化 session 收尾檢查
 
@@ -32,12 +32,12 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 
 ## 3. agent-framework 部署驗證
 
-執行 `/framework-verify`。
+先執行 `/framework-verify`。若結果非 `OK`（含 `DIRTY`），接著執行 `/framework-install` 把 agent-framework 拉齊，再把 install 的結果一併納入步驟 5 的回報。
 
 ## 4. agent-space-rumi 部署驗證
 
-執行 `/space-verify`。
+先執行 `/space-verify`。若結果非 `OK`（含 `DIRTY`），接著執行 `/space-install` 把 agent-space-rumi 拉齊，再把 install 的結果一併納入步驟 5 的回報。
 
 ## 5. 回報
 
-彙整步驟 1-4 的結果為一份結構化報告，回報給使用者。本 command 全程只讀，不修改任何內容。
+彙整步驟 1-4 的結果為一份結構化報告，回報給使用者。步驟 1、2 全程只讀；步驟 3、4 僅在 verify 判定非 `OK` 時才會執行對應 install 動作進行修改，其餘情況（verify 本身、以及 verify 結果為 `OK` 時）維持只讀。
