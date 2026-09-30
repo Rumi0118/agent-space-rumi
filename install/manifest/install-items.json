@@ -29,6 +29,12 @@
       "type": "command",
       "source_subpath": "install/space-install.md",
       "deploy_target": "commands/space-install.md"
+    },
+    {
+      "id": "close-check-rumi",
+      "type": "command",
+      "source_subpath": "commands/close-check-rumi.md",
+      "deploy_target": "commands/close-check-rumi.md"
     }
   ]
 }
