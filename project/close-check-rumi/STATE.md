@@ -27,7 +27,7 @@
 | [close-check-rumi.md 本身的六步措辭修正 publish 被分類器擋下（`[Modify Shared Resources]`），需要使用者一次性授權](items/close-check-rumi-item-11-close-check-rumi-self-publish-blocked.md) | 疑似已解決（第八次執行核對 NAS 現行檔案內容已是正確六步版本，僅待使用者正式確認關閉，非 agent 自行判定） |
 | [wiki-save 完成後清理本機暫存目錄的刪除指令被 permission-lifecycle hook 擋下](items/close-check-rumi-item-12-tmp-cleanup-hook-blocked.md) | 待處理（影響範圍極小，僅待使用者手動刪除或授權） |
 | [close-check-rumi.md 步驟 1 內的 synology-agent-script-maintain 路徑已過期](items/close-check-rumi-item-13-stale-script-maintain-path.md) | 待處理（需走 asset-set + execute-division 訂正治理文件路徑文字；第九次執行發現本輪 STATE.md 索引遺漏此列，已補回） |
-| [close-check-rumi.md 步驟 2「三層強制同步」寫法與系統級 git 安全規則衝突](items/close-check-rumi-item-14-step2-reset-hard-risk-needs-user-decision.md) | 待使用者裁示（已與使用者當面確認 read-only 版本即可達成目的，第十次執行已改採唯讀版執行步驟 2；本機（`C:\Users\Synology\...`）本輪再補一筆同一台機器 agent-framework 同步狀態同 turn 內矛盾的新佐證） |
+| [close-check-rumi.md 步驟 2「三層強制同步」寫法與系統級 git 安全規則衝突](items/close-check-rumi-item-14-step2-reset-hard-risk-needs-user-decision.md) | 已解決（2026-10-01 使用者透過 `/project-run` 裁定保留三層收斂目標，只把 bullet 2/3/4 落地動作換成 `merge --ff-only`／備份分支+`checkout -B`，commit `838cdb3`；另一 session 稍早誤判 bullet 4 仍殘留 `reset --hard`，本輪重新逐行核對 NAS 現行文字證實已更正，並在本機 DIVERGED 實例上驗證新流程可行，詳見 item 14 全文最後一節） |
 | [agent-workspace commit `fe8c65b` 因 `git commit` 未帶 pathspec 意外夾帶另一併發 session 的 2 個 rename](items/close-check-rumi-item-15-fe8c65b-bundled-commit.md) | 待使用者裁示（已完整自揭並提問，使用者尚未回覆） |
 | [permission-lifecycle hook 誤判 Bash 複合指令內容——把 heredoc 檔案內容中的說明性文字當成正在執行的危險指令而整個攔截](items/close-check-rumi-item-16-permission-lifecycle-heredoc-false-positive.md) | 待使用者裁示（需決定是否修正 hook 腳本比對邏輯，本次已用 Write 工具+獨立 scp 繞過個案） |
 | [project/close-check-rumi/STATE.md 已 commit 內容混入未解決的 git stash 衝突標記，且併發 session 即時 git 操作會覆寫本 session 尚未提交的編輯](items/close-check-rumi-item-18-state-md-stash-conflict-corruption.md) | 待使用者裁示（已損毀內容已存在共用上游歷史，不可由 agent 單方面猜測合併） |
@@ -563,3 +563,24 @@
   `close-check-rumi: MISMATCH -> OK`，`RESULT: OK`。與上一輪（`cc29ce7` 之後那次）性質相同的單純
   部署層落差，非需要使用者裁示的內容衝突，已直接處理完成，不另開新項目。
 - 本輪未發現需要新增的獨立待辦項目。
+
+## 2026-10-01（`/project-run` 處理 item 14，`C:\Users\User\...`）進度
+
+- 使用者透過 `/project-run` 指定 item 14 為處理目標，要求（1）估算步驟 2 真正該拿掉的危險動作範圍、
+  （2）不接受「DIRTY 就停、不給資訊」的消極回報。規劃階段一度誤把「放棄三層同步」當成目標本身，
+  被使用者以 ExitPlanMode 回饋逐字駁回更正：三層完全收斂（含既有完成判定句）才是目標，只能換掉
+  危險動詞本身。修正後方案已發布為 `commands/close-check-rumi.md` commit `838cdb3`：bullet 2/3/4
+  的落地動作改為 `git merge --ff-only`／備份分支+`checkout -B`，bullet 1 與完成判定句逐字不動。
+- 發布並 fetch 後發現本機 clone 進入真實 `DIVERGED`（本地 1 個獨有 commit、origin 3 個獨有 commit）。
+  核對後確認本地獨有 commit 內容與 origin 上一份同時期 commit 完全相同（同一份記錄經兩條路徑各自
+  提交造成的重複，非真實分歧），依新版 bullet 4 流程完成收斂：測試合併無衝突、確認合併結果與
+  origin 逐檔案相同、建立備份分支 `backup/pre-sync-20261001-003554` 後 `checkout -B` 對齊，全程
+  未用 `reset --hard`。
+- 準備收尾寫入 item 14/本檔前，重新 fetch 發現另一 session（`C:\Users\Synology\...`）已搶先對同一
+  兩份檔案做了獨立記錄（commit `24a20ed`/`f56be67`/`786d6cb`），內容包含對 item 14 的部分解決判斷，
+  但誤判 bullet 4 仍殘留裸 `reset --hard`。本輪先 `merge --ff-only` 收斂本機到該 session 的最新結果
+  （未丟棄其記錄），再重新從 NAS `-Action read` 取得 `commands/close-check-rumi.md` 現行內容逐行
+  核對，證實 bullet 4 第 40 行其實已是「備份分支+`checkout -B`」寫法，不含裸 `reset --hard`——該
+  session 的殘餘風險判斷是誤讀。已在 item 14 檔尾追加更正段落並改列已解決，避免以錯誤前提繼續懸置。
+- item 14 最終 disposition：步驟 2 四個 bullet 的危險動詞已全數移除且經 NAS 現行文字覆核屬實，
+  新流程亦已在本機真實 DIVERGED 案例中驗證可行，本項目確認已解決。
