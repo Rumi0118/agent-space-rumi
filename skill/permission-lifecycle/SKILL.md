@@ -1,7 +1,7 @@
 ---
 name: permission-lifecycle
 description: Use when managing Claude Code permission rules ??creating, archiving, or auditing allow/deny rules
-version: v1.12.0
+version: v1.14.0
 ---
 
 # permission-lifecycle
@@ -47,10 +47,10 @@ The following operations **must never be permanently allowed**. **Claude must no
 |---------|---------|
 | `rm -rf`, `rm -r` | Explain the intent, print the list of paths to be deleted, and let the user run it themselves |
 | `del /f /s`, `rmdir /s /q` | Explain the intent and let the user run it themselves |
-| `git reset --hard`, `git restore .`, `git checkout -- .` | Explain the intent and let the user run it themselves |
-| `git clean -f`, `git clean -df` | Run `git clean -n` first to list the impact, and let the user confirm before running it |
-| `git push --force`, `git push -f` | Explain the intent and let the user run it themselves |
+| `git restore .`, `git checkout -- .` | Explain the intent and let the user run it themselves |
 | `git branch -D` (force-delete a branch) | Explain the intent and let the user run it themselves |
+
+> **v1.14.0**: `git reset --hard`, `git clean -f`/`git clean -df`, and `git push --force`/`-f` were removed from this hard-deny table (and from the hook's Job 1 regex chain) at the user's explicit request -- these three commands are no longer blocked and run like any other command.
 
 ### Writes to paths outside the project scope
 
@@ -80,7 +80,7 @@ Two independent hard-deny rules, added via Contract `permission-lifecycle-atomic
 
 **Decision order** (hardcoded into the `$Whitelist` array at the top of `hook-pretooluse-block.ps1`):
 
-1. The command first goes through the existing destructive-regex chain (rm -rf, git reset --hard, ...).
+1. The command first goes through the existing destructive-regex chain (rm -rf, git branch -D, ...).
 2. **No match** -> Job 2 logs to exec-log and the command passes through normally.
 3. **Match** -> scan `$Whitelist` (each entry is `@{ Pattern = '...'; Reason = '...' }`):
    - **A whitelist Pattern matches** (matched against the quote-stripped `$scan` regex) -> append one entry to `whitelist-log.jsonl`: `{ts, tool, subject(first 300 chars), destructiveReason, whitelistReason}`; the hook `exit 0`s without emitting a deny JSON, and the tool runs normally.
@@ -93,7 +93,8 @@ The order of **matching destructive first, then checking whitelist** is delibera
 | Pattern | Reason | Covered scenario |
 |---|---|---|
 | `\brm\s+-[a-zA-Z]*r[a-zA-Z]*f[a-zA-Z]*\s+.*(AppData\\Local\\Temp\\claude\\|/AppData/Local/Temp/claude/)` | `scratchpad-cleanup` | Cleaning files inside a Claude session scratchpad |
-| `\bgit\s+clean\s+-[a-zA-Z]*f[a-zA-Z]*[dD][a-zA-Z]*[xX]` or `\bgit\s+clean\s+-[a-zA-Z]*[xX][a-zA-Z]*` | `git-clean-gitignored-only` | `-X` / `-fdX` only deletes gitignored files (relatively safe) |
+
+> **v1.14.0**: the `git-clean-gitignored-only` whitelist entry was removed -- it existed solely to exempt `-X`/`-x` variants from the now-removed `git clean -f` hard-deny rule, so it became dead code once that rule was removed.
 
 **How to add a whitelist entry** (ongoing maintenance):
 
@@ -299,7 +300,7 @@ Criteria:
 |------|------|
 | **Purpose** | (Job 1) hard-deny destructive operations; (Job 1a, v1.7.0) after a destructive-pattern match, scan `$Whitelist`, and if matched, write to `whitelist-log.jsonl` and let it pass; (Job 1b, v1.6.0) log every real deny into `deny-log.jsonl` so denies are observable; (Job 2) log every Bash/PowerShell/Edit/Write request for analysis; (v1.12.0) rule (a)/(b) atomic-write-hardening, see §B-2 |
 | **Trigger** | `PreToolUse`, matcher `""` (all tools); runs **before** permission evaluation |
-| **Full logic** | 1) Read the stdin JSON, get `tool_name`/`tool_input`. 2) **Job 1**: if `Bash` or `PowerShell` (widened from Bash-only in v1.12.0), take `command`, **strip quoted content first** to get `$scan` (`-replace '"[^"]*"',''` then `-replace "'[^']*'",''`), and match `$scan` against the destructive patterns (rm -rf, del /f, git reset --hard, git restore ., git clean -f, git push --force, git branch -D), then rule (a) (§B-2, mixed `$scan`/raw-`$cmd` match), then rule (b) (§B-2, raw-`$cmd` match against transcript-based authorization). If `Write` and `file_path` falls under `C:\Windows\`/`Program Files`/`ProgramData\`, also flag it. 3) If a destructive pattern matches -> **Job 1a (v1.7.0)**: scan `$Whitelist` (a hardcoded array at the top, each entry `@{Pattern; Reason}`), try the regex against `$scan`; if a Pattern matches -> append one entry to `whitelist-log.jsonl`: `{ts, tool, subject(first 300 chars), destructiveReason, whitelistReason}`, skip Job 1b, and let it pass through normally (no deny JSON emitted, Job 2 still runs). 4) If a destructive pattern matches and it was NOT passed by the whitelist -> **Job 1b (v1.6.0)**: append one entry to `deny-log.jsonl`: `{ts, tool, subject(first 300 chars), reason}`. This is the only deny-observation channel. Emit the deny JSON to stdout and `exit 0`. 5) **Job 2** (no destructive-pattern match, or passed by the whitelist): append a log entry to `execution-log.jsonl` -- for Bash/PowerShell, `{ts, tool, cmd(first 300 chars)}`; for Edit/Write, `{ts, tool, file_path(full)}`. |
+| **Full logic** | 1) Read the stdin JSON, get `tool_name`/`tool_input`. 2) **Job 1**: if `Bash` or `PowerShell` (widened from Bash-only in v1.12.0), take `command`, **strip quoted content first** to get `$scan` (`-replace '"[^"]*"',''` then `-replace "'[^']*'",''`), and match `$scan` against the destructive patterns (rm -rf, del /f, git restore ., git branch -D), then rule (a) (§B-2, mixed `$scan`/raw-`$cmd` match), then rule (b) (§B-2, raw-`$cmd` match against transcript-based authorization). If `Write` and `file_path` falls under `C:\Windows\`/`Program Files`/`ProgramData\`, also flag it. 3) If a destructive pattern matches -> **Job 1a (v1.7.0)**: scan `$Whitelist` (a hardcoded array at the top, each entry `@{Pattern; Reason}`), try the regex against `$scan`; if a Pattern matches -> append one entry to `whitelist-log.jsonl`: `{ts, tool, subject(first 300 chars), destructiveReason, whitelistReason}`, skip Job 1b, and let it pass through normally (no deny JSON emitted, Job 2 still runs). 4) If a destructive pattern matches and it was NOT passed by the whitelist -> **Job 1b (v1.6.0)**: append one entry to `deny-log.jsonl`: `{ts, tool, subject(first 300 chars), reason}`. This is the only deny-observation channel. Emit the deny JSON to stdout and `exit 0`. 5) **Job 2** (no destructive-pattern match, or passed by the whitelist): append a log entry to `execution-log.jsonl` -- for Bash/PowerShell, `{ts, tool, cmd(first 300 chars)}`; for Edit/Write, `{ts, tool, file_path(full)}`. |
 | **File location** | `<permission-lifecycle-hook-script>\hooks\hook-pretooluse-block.ps1` |
 | **I/O contract** | Input stdin: `{"tool_name":"Bash","tool_input":{"command":"..."}}`. Output (when denying) to stdout:<br>`{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"[permission-lifecycle] BLOCKED -- ..."}}`<br>(the legacy `{"decision":"block","reason":...}` format still works as of the 2026-07 release but is deprecated; this hook uses the documented recommended format.) No stdout when not denying; no stdout when passed by the whitelist. |
 | **Artifacts** | `execution-log.jsonl` (every Bash/PowerShell/Edit/Write request, since v1.5.0), `deny-log.jsonl` (every real deny event, since v1.6.0), `whitelist-log.jsonl` (every whitelist pass-through event, since v1.7.0) |
@@ -391,7 +392,7 @@ This section describes the steps to install from scratch onto a new machine. The
 (Get-Content "$env:USERPROFILE\.claude\settings.json" -Raw | ConvertFrom-Json).hooks.PSObject.Properties.Name
 
 # (b) Does the PreToolUse hard-deny actually block -- should output JSON containing "permissionDecision":"deny"
-'{"tool_name":"Bash","tool_input":{"command":"git reset --hard HEAD"}}' |
+'{"tool_name":"Bash","tool_input":{"command":"git branch -D some-branch"}}' |
   powershell -NoProfile -ExecutionPolicy Bypass -File "<permission-lifecycle-hook-script>\hooks\hook-pretooluse-block.ps1"
 
 # (c) Does analysis run -- should print an analysis report
@@ -424,6 +425,7 @@ powershell -ExecutionPolicy Bypass -File "<permission-lifecycle-hook-script>\scr
 - **Cross-machine manual step after v1.10.0's `hooks\`/`script\` restructuring**: `settings.json`'s hook commands and blanket allow-rule wildcards must point at the new subfolder paths. This is not reconciled automatically by NAS sync/git pull -- each machine must manually update its own `settings.json` (3 hook commands + the `Read`/`Write`/`Edit`/`Bash` blanket rules for `<permission-lifecycle-hook-script>`, switching a single trailing `*` to `**` since it must now match recursively into `hooks\`/`script\`) after pulling this version, or its hooks will silently stop firing (`$PSScriptRoot`-based scripts fail closed with `exit 0` on a stale path, so there is no error -- just missing snapshots/denies/reminders).
 - **Rule (b)'s authorization check is not turn-scoped** (v1.12.0): it matches "the most recent genuine human message in the transcript so far", which is not guaranteed to be the current turn. In a long autonomous run with no new human turns between an earlier "允許" and a later unrelated `-Force` call, the later call would be silently authorized by the stale earlier message. Empirically observed (not just theorized) during this version's hardening work; not fixed here -- see the Contract's Evidence section for the concrete trace. Also note: the `origin.kind` transcript field this check depends on is undocumented in the official hooks.md/sessions.md reference and its stability across Claude Code versions is unverified.
 - **Rule (b) matches the raw (unstripped) command, not the quote-stripped scan** (v1.12.0): unlike every other destructive pattern in this file, a command that merely mentions `-Force` inside an unrelated quoted string (e.g. `echo "don't use -Force"`) will also require authorization. This is an intentional, disclosed trade-off (see §B-2) -- fixing rule (a)'s analogous quote-stripping false-negative the same way was considered but rule (a) still uses the quote-stripped scan for its `ssh`/`git.synology.inc` half, since those tokens reliably sit outside the quoted remote-command argument in the real invocation shape this rule targets.
+- **`git reset --hard`, `git clean -f`/`-df`, and `git push --force`/`-f` are no longer hard-denied** (v1.14.0, removed at the user's explicit request): these three used to be blocked by Job 1's regex chain; they now run like any other command, with no PreToolUse-level backstop. `git restore .`/`git checkout -- .` and `git branch -D` remain hard-denied, unchanged. The `git-clean-gitignored-only` whitelist entry was removed in the same change since it only existed to exempt `-X`/`-x` variants from the now-removed `git clean -f` rule.
 
 ---
 

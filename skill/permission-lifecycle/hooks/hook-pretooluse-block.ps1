@@ -38,12 +38,6 @@ $Whitelist = @(
     @{
         Pattern = '\brm\s+-[a-zA-Z]*r[a-zA-Z]*f[a-zA-Z]*\s+.*(AppData\\Local\\Temp\\claude\\|/AppData/Local/Temp/claude/)'
         Reason  = 'scratchpad-cleanup'
-    },
-    @{
-        # git clean with -X (or -x) flag: clean gitignored (or all untracked) -- relatively safe.
-        # Matches -X / -x anywhere in the flag block: -X, -fdX, -Xfd, -xdf, etc.
-        Pattern = '\bgit\s+clean\s+-[a-zA-Z]*[XxdDfF]*[Xx][a-zA-Z]*'
-        Reason  = 'git-clean-gitignored-only'
     }
 )
 
@@ -73,14 +67,8 @@ try {
                 $blockReason = "rm -rf is destructive. List paths and ask the user to run manually."
             } elseif ($scan -match '\bdel\b.+(/f|/s|/q)|\brmdir\b.+/s') {
                 $blockReason = "Forced deletion cannot be permanently allowed. Show paths and ask the user to run manually."
-            } elseif ($scan -match '\bgit\s+reset\s+--hard\b') {
-                $blockReason = "git reset --hard discards changes permanently. Explain impact and ask the user to run manually."
             } elseif ($scan -match '\bgit\s+restore\s+\.\b|\bgit\s+checkout\s+--\s+\.') {
                 $blockReason = "Discarding all working tree changes is destructive. Ask the user to run manually."
-            } elseif ($scan -match '\bgit\s+clean\s+(-[a-zA-Z]*f[a-zA-Z]*)') {
-                $blockReason = "git clean -f deletes untracked files. Run git clean -n first and ask the user to confirm."
-            } elseif ($scan -match '\bgit\s+push\s+(--force|-f)\b') {
-                $blockReason = "git push --force can overwrite remote history. Ask the user to run manually."
             } elseif ($scan -match '\bgit\s+branch\s+-D\b') {
                 $blockReason = "git branch -D force-deletes a branch. Ask the user to run manually."
             } elseif ((($scan -match '\bssh\b') -and ($scan -match 'git\.synology\.inc')) -and ($cmd -match 'rumilu') -and ($cmd -match '\b(commit|push|receive-pack)\b')) {

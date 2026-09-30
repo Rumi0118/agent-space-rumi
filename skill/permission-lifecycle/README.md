@@ -1,8 +1,8 @@
 # permission-lifecycle
 
 - 管理 Claude Code permission rule 的完整生命週期，避免 allow 提示中斷工作。
-- 破壞性操作（`rm -rf`、`git reset --hard` 等）在到達 allow-once/always 提示前就被 PreToolUse hook 硬 deny，Claude 改走替代路徑；每次 deny 記到 `deny-log.jsonl`。
-- 明確安全的破壞性操作例外（scratchpad 清檔、`git clean -fdX` 等）由硬編碼白名單放行並記到 `whitelist-log.jsonl`（v1.7.0）。
+- 破壞性操作（`rm -rf`、`git branch -D` 等）在到達 allow-once/always 提示前就被 PreToolUse hook 硬 deny，Claude 改走替代路徑；每次 deny 記到 `deny-log.jsonl`（`git reset --hard`／`git clean -f`／`git push --force` 已於 2026-09-30 移除硬攔截，改為正常放行執行）。
+- 明確安全的破壞性操作例外（scratchpad 清檔等）由硬編碼白名單放行並記到 `whitelist-log.jsonl`（v1.7.0）。
 - 每天記錄 rule 清單快照到 `rule-log.jsonl`；rule 數量比上次稽核 watermark 成長 ≥ 30 條時寫入 `pending-audit.json` 稽核旗標。
 - 找出「重複出現卻沒有對應 allow rule」的指令，主動建議可合併成 wildcard 的組合，減少未來 allow 提示（v1.4.0 起）。
 - 稽核提示與 wildcard 建議統一請 Claude 覆寫更新 `permission-lifecycle-audit` project 的 `STATE.md`（v1.9.0 起，不再累積 TODO 條目）。
