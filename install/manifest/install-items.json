@@ -13,6 +13,12 @@
       "deploy_target": "skills/synology-agent-script"
     },
     {
+      "id": "permission-lifecycle",
+      "type": "skill",
+      "source_subpath": "skill/permission-lifecycle",
+      "deploy_target": "skills/permission-lifecycle"
+    },
+    {
       "id": "space-verify",
       "type": "command",
       "source_subpath": "install/space-verify.md",
