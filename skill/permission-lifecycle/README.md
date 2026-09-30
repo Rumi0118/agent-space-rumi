@@ -16,5 +16,5 @@
 - Destructive whitelist 是硬編碼陣列（v1.7.0），要新增條目請改 `hook-pretooluse-block.ps1` 頂端 `$Whitelist` 並走 asset-governance workflow bump minor；不做動態 UI、不做互動式編輯器。
 - 稽核 CLI 只碰 user-wide `~/.claude/settings.json`（v1.8.0）：`remove-rule` / `add-rule` / `update-watermark` / `clear-audit-flag` 都不動 project-level `.local.json`。要動 project-level 請人工編輯。
 - `.ps1` 檔案同時住 `~/.claude/skills/permission-lifecycle/` 與 `~/.claude/hooks/permission-lifecycle/`——兩處是分離副本、跨機透過 NAS pull 同步，本機更新需寫兩處才會生效。
-- 本 asset 依 asset-set 規範屬 functional kind，正式必要檔案為 `README.md`／`USER-PROMPT.md`／`SKILL.md`（2026-09-30 結構補齊）；舊式 `CHANGELOG.md`／`PURPOSE.md` 保留作為凍結的既有歷史紀錄，此後不再新增內容，新的使用者原文一律寫進 `USER-PROMPT.md`。
+- 本 asset 依 asset-set 規範屬 functional kind，正式必要檔案為 `README.md`／`USER-PROMPT.md`／`SKILL.md`（2026-09-30 結構補齊）；舊式 `CHANGELOG.md`／`PURPOSE.md` 已整份刪除（2026-09-30），版本紀錄一律看 `SKILL.md` frontmatter + git history，不設獨立 CHANGELOG；使用者原文一律寫進 `USER-PROMPT.md`。刪除前已確認其設計決策/背景敘述絕大多數已重複記載於現行 `SKILL.md`，唯一不重複的操作性踩雷（PS 輸出檔案 CJK 編碼需用 `WriteAllText`+UTF8 no BOM，避免 `Set-Content` 走 CP950 產生 mojibake）已另存個人 LLM wiki `inbox/session-20260930-162258-permission-lifecycle-encoding-caveat.md`。
 - 完整 hook 邏輯、I/O 契約、CLI 參數判準、目錄結構、從零安裝步驟見 `SKILL.md`。
