@@ -32,6 +32,7 @@
 | [permission-lifecycle hook 誤判 Bash 複合指令內容——把 heredoc 檔案內容中的說明性文字當成正在執行的危險指令而整個攔截](items/close-check-rumi-item-16-permission-lifecycle-heredoc-false-positive.md) | 待使用者裁示（需決定是否修正 hook 腳本比對邏輯，本次已用 Write 工具+獨立 scp 繞過個案） |
 | [project/close-check-rumi/STATE.md 已 commit 內容混入未解決的 git stash 衝突標記，且併發 session 即時 git 操作會覆寫本 session 尚未提交的編輯](items/close-check-rumi-item-18-state-md-stash-conflict-corruption.md) | 待使用者裁示（已損毀內容已存在共用上游歷史，不可由 agent 單方面猜測合併） |
 | [同一份 close-check-rumi.md 六步版本發布，governed script 路徑被擋、raw SSH git 路徑未被擋（含 Auto-Mode Bypass 攔截記錄行為本身的案例）](items/close-check-rumi-item-17-raw-ssh-vs-governed-script-classifier-inconsistency.md) | 待使用者裁示（兩種解讀擇一，見 item 17 全文「建議下一步」） |
+| [`/close-check-rumi` 步驟 6 待辦記錄地點分裂為 agent-workspace 與 agent-space-rumi 兩個 repo/路徑，雙方互不知情](items/close-check-rumi-item-19-todo-storage-location-split.md) | 待使用者裁示（見 item 19 全文「建議下一步」二選一） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
@@ -357,3 +358,22 @@
 - 同時發現本機（`C:\Users\Synology\...`）local clone 有一份已由其他並行 session 寫好但未提交的
   STATE.md「第十次執行」段落（三層同步收斂＋item 14 自我修正說明），本輪已將其原樣發布
   （commit `a5f1a08`），未更動其內容。
+
+## 2026-09-30（同日第十二次執行）進度
+
+- 步驟2（四個 repo 三層核對，唯讀版，依 item 14 使用者裁示沿用）：NAS 端
+  `agent-framework`／`agent-knowledge`／`agent-workspace`／`agent-space-rumi` 四個 repo 皆
+  `git status --porcelain` 全乾淨、與各自上游 0 ahead / 0 behind；這台機器（`C:\Users\User\...`）
+  僅有的兩個本地 clone（`agent-framework`、`agent-space-rumi`）核對後也都已乾淨同步，未發現需要
+  主動介入收斂的落差，與前一輪（第十一次執行）結論一致。
+- 步驟3（`/framework-verify`，這台機器）：sync 層 `OK`，manifest 13 個項目全數 `OK`，未執行
+  `/framework-install`。
+- 步驟4（`/space-verify`，這台機器）：sync 層 `OK`，manifest 6 個項目全數 `OK`，未執行
+  `/space-install`。
+- 步驟6：核對既有 item 1-18 後，本輪唯一新發現是 item 19（`/close-check-rumi` 步驟 6 待辦記錄
+  地點分裂為 `agent-workspace/asset-maintain/close-check-rumi/` 與本專案兩個位置，雙方互不知情，
+  詳見該項全文）；其餘本輪觀察到的現象（`personal/Rumi/synology-agent-script-maintain` 路徑過期、
+  步驟2三層同步寫法風險）已分別由既有 item 13、item 14 涵蓋，不重複記錄。另獨立確認 item 18
+  描述的 STATE.md stash 衝突標記損毀（`=======`/`>>>>>>> Stashed changes`，無對應 `<<<<<<<`）
+  於本輪讀取時仍原樣存在，維持現狀不予處理（依 item 18 建議，需使用者親自確認後才授權修正），
+  本次索引更新與本節新增內容均以附加方式進行，未觸碰該損毀區塊。
