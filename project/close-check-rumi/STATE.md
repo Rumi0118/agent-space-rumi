@@ -22,10 +22,11 @@
 | [agent-workspace 的 script-maintain 待辦 publish 也被分類器擋下（-IgnoreNoise），需要使用者一次性授權](items/close-check-rumi-item-6-script-maintain-publish-blocked.md) | 待處理（半完成，遠端有未 commit 的新增/修改檔） |
 | [大型舊 tmp/ 暫存資料夾是否仍有價值，無法單靠檔案系統判斷](items/close-check-rumi-item-7-large-tmp-dirs-unclear-value.md) | 待處理 |
 | [wiki-save 通盤回顧筆記已 commit 但 push 卡在 rebase 需要乾淨工作樹](items/close-check-rumi-item-8-wiki-save-note-push-pending.md) | 待處理（commit `aad5efd` 未遺失，僅 push 待補） |
-| [本機 agent-framework clone（這台機器，`C:\Users\User\...`）有 7 個檔案未提交，屬進行中功能開發](items/close-check-rumi-item-9-agent-framework-local-dirty-wip.md) | 待處理（同日第六次執行補充：origin 已推進 3 個 commit，現況為 DIRTY+OUT_OF_DATE） |
+| [本機 agent-framework clone（這台機器，`C:\Users\User\...`）有 7 個檔案未提交，屬進行中功能開發](items/close-check-rumi-item-9-agent-framework-local-dirty-wip.md) | 已解決（第九次執行核對：這台機器的 agent-framework 已同步乾淨，原 7 個檔案的 WIP 已被 commit `376ccde` 收斂並推送到 origin，`git fetch` 後 0 ahead/0 behind） |
 | [`permission-lifecycle` 實際生效的 hook 副本（`hooks/permission-lifecycle`）完全不在 manifest 追蹤範圍內，`/space-verify` 的「6/6 OK」沒有涵蓋它](items/close-check-rumi-item-10-permission-lifecycle-live-hook-untracked-by-manifest.md) | 待處理（需使用者決定架構方向：junction 化或補內容比對檢查） |
 | [close-check-rumi.md 本身的六步措辭修正 publish 被分類器擋下（`[Modify Shared Resources]`），需要使用者一次性授權](items/close-check-rumi-item-11-close-check-rumi-self-publish-blocked.md) | 疑似已解決（第八次執行核對 NAS 現行檔案內容已是正確六步版本，僅待使用者正式確認關閉，非 agent 自行判定） |
 | [wiki-save 完成後清理本機暫存目錄的刪除指令被 permission-lifecycle hook 擋下](items/close-check-rumi-item-12-tmp-cleanup-hook-blocked.md) | 待處理（影響範圍極小，僅待使用者手動刪除或授權） |
+| [close-check-rumi.md 步驟 1 內的 synology-agent-script-maintain 路徑已過期](items/close-check-rumi-item-13-stale-script-maintain-path.md) | 待處理（需走 asset-set + execute-division 訂正治理文件路徑文字；第九次執行發現本輪 STATE.md 索引遺漏此列，已補回） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
@@ -226,3 +227,29 @@
     通盤回顧已 `/wiki-save` 至
     `00-SNQ-wiki/inbox/session-20260930-214309-close-check-rumi-step6-and-three-layer-sync.md`
     （commit `0224b81`）。
+
+## 2026-09-30（同日第九次執行）進度
+
+- 使用者以「用有六個步驟的版本跑」重新叫起本 command。執行前重新 `git fetch` 確認現行
+  `commands/close-check-rumi.md` 已是六步版（步驟2為主動三層同步），依既有原則以現行檔案內容
+  為準，不沿用使用者指令內附帶、可能已過期的舊版指令文字快照。
+- 步驟2（四個 repo 三層同步）本輪結果：NAS 端 `agent-framework`／`agent-knowledge`／
+  `agent-workspace`／`agent-space-rumi` 四個 repo 皆 `git status --porcelain` 全乾淨、與各自
+  上游 `0 ahead / 0 behind`；這台機器（`C:\Users\User\...`）僅有的兩個本地 clone
+  （`agent-framework`、`agent-space-rumi`）核對後也都已乾淨同步，未發現需要主動介入收斂的落差。
+- 步驟3（`/framework-verify`，這台機器）：sync 層 `OK`，manifest 13 個項目逐一 `deploy-item.ps1
+  -Op check` 全數 `OK`，未執行 `/framework-install`。**確認 item 9 記載的 7 個未提交檔案已被
+  commit `376ccde`（"framework-install/verify: add DIVERGED/LOCAL_AHEAD handling; project-run:
+  add section 10 context persistence (v2.1.0)"）收斂並推送到 origin**——item 9 標記為已解決
+  （見上方索引更新），非本輪處理，應是使用者或其他 session 在前幾輪報告後親自完成 commit/push。
+- 步驟4（`/space-verify` → `/space-install`，這台機器）：sync 層本輪首次檢查為 `OUT_OF_DATE`
+  （落後 origin 1 個 commit，即第八次執行新增的 item 12），故執行 `bootstrap-install.ps1`：
+  `b9613fc..d81993b` fast-forward 成功，manifest 6 項全數 `OK`，`RESULT: OK`。
+- 步驟6：發現 STATE.md 索引表遺漏 item 13 這一列（item 檔案本身存在但未被索引收錄，研判是
+  第八次執行的 fast-forward 合併過程中被意外漏掉），已補回索引；此為索引維護疏漏，非新的能力外
+  待辦現象，不另開新項目。
+- 本輪未發現需要新增的獨立待辦項目；item 1/6/8/10/12/13 現況與前一輪報告相比未變，仍待使用者
+  裁示；item 2/11 維持「疑似已解決，待使用者正式確認關閉」。
+- 另外觀察到本專案今日已連續執行至少 9 次（含多個併發 session 各自產出「第 N 次執行」段落），
+  STATE.md/item 內容在檢查過程中數度於秒級時間內被其他 session 推進，屬環境本身高度併發現象，
+  非 agent 可處理的待辦，僅在此如實記錄供使用者參考。
