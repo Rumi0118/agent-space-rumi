@@ -1,3 +1,5 @@
+> **凍結公告（2026-09-30，asset-set 結構補齊）**：本檔案自本次結構補齊起不再新增條目。依 asset-set 規範，本 asset 屬 functional kind，正式必要檔案為 `README.md` + `USER-PROMPT.md` + `SKILL.md`；本檔以下內容整份保留作為 2026-09-30 之前的既有歷史紀錄（背景、目標、設計決策等原文敘述），不刪除、不改寫。以下內嵌的「使用者原文」已於本次一併逐字搬遷至新建的 `USER-PROMPT.md`（依時間順序附加，不影響本檔原文保留）；此後新的使用者原始需求文字一律直接附加到 `USER-PROMPT.md`，不再寫回本檔。
+
 ## 使用者原文
 
 「我想要建立一個 SKILL 來管理 allow once 和 always allow 的困擾

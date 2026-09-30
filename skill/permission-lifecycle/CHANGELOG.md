@@ -1,5 +1,7 @@
 # CHANGELOG — permission-lifecycle
 
+> **凍結公告（2026-09-30，asset-set 結構補齊）**：本檔案自本次結構補齊起不再新增條目。依 asset-set 規範「版本號存在 SKILL.md frontmatter，不另建 CHANGELOG 檔——git history 即為稽核軌跡」，此後版本異動只靠 `SKILL.md` frontmatter 的 `version` 欄位 + git commit 歷史追蹤；本檔以下內容整份保留作為 2026-09-30 之前的既有歷史紀錄，不刪除、不改寫。各條目內嵌的「使用者原文」已於本次一併逐字搬遷至新建的 `USER-PROMPT.md`（依時間順序附加，不影響本檔原文保留）。
+
 ## v1.13.0 — 2026-09-08
 
 Contract: `permission-lifecycle-project-rules-cleanup-command`（見 `07-plans/permission-lifecycle-project-rules-cleanup-command/`）。`permission-lifecycle-clean.ps1` 新增 `-Action clean-project-rules -ProjectSettingsPath <path> [-DryRun]`，並在 `lib-analysis.ps1` 的 `Get-RuleConsolidation` 新增 `-Rules <string[]>` 參數（向下相容既有 `-SettingsFile` 呼叫方式）。
