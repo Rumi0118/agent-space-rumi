@@ -15,13 +15,14 @@
 | 項目 | 狀態 |
 |---|---|
 | [封存 quiet-sprouting-magpie plan 的 publish 被自動模式分類器擋下，需要使用者一次性授權](items/close-check-rumi-item-1-blocked-archive-publish.md) | 待處理（半完成，遠端有未 commit 的新增檔） |
-| [確認 sync-status.ps1 hardcoded-remoteurl 舊項目是否已被 commit a6b80f3 解決並正式關閉](items/close-check-rumi-item-2-confirm-close-sync-status-todo.md) | 待處理 |
-| [wiki-save 資產部署層與治理層版本不同步](items/close-check-rumi-item-3-wiki-save-version-mismatch.md) | 待處理 |
-| [host 端 agent-framework/agent-workspace 未提交異動疑似為其他 session 進行中工作](items/close-check-rumi-item-4-host-repo-peer-inprogress.md) | 待處理（僅追蹤，不建議主動處理） |
-| [本機兩個 Windows clone 的 git 落差需要人工檢視才能處理](items/close-check-rumi-item-5-local-clone-drift-needs-review.md) | 待處理 |
+| [確認 sync-status.ps1 hardcoded-remoteurl 舊項目是否已被 commit a6b80f3 解決並正式關閉](items/close-check-rumi-item-2-confirm-close-sync-status-todo.md) | 待處理（已查證屬實，僅待使用者一次性確認關閉） |
+| [wiki-save 資產部署層與治理層版本不同步](items/close-check-rumi-item-3-wiki-save-version-mismatch.md) | 待處理（peer 未動到此檔，內容仍為唯一有效版本） |
+| [host 端 agent-framework/agent-workspace/agent-knowledge 未提交異動疑似為其他 session 進行中工作](items/close-check-rumi-item-4-host-repo-peer-inprogress.md) | 待處理（僅追蹤，不建議主動處理） |
+| [本機兩個 Windows clone 的 git 落差需要人工檢視才能處理](items/close-check-rumi-item-5-local-clone-drift-needs-review.md) | 待處理（同日第四次執行已與 peer 重寫版本合併，無內容遺失） |
 | [agent-workspace 的 script-maintain 待辦 publish 也被分類器擋下（-IgnoreNoise），需要使用者一次性授權](items/close-check-rumi-item-6-script-maintain-publish-blocked.md) | 待處理（半完成，遠端有未 commit 的新增/修改檔） |
 | [大型舊 tmp/ 暫存資料夾是否仍有價值，無法單靠檔案系統判斷](items/close-check-rumi-item-7-large-tmp-dirs-unclear-value.md) | 待處理 |
 | [wiki-save 通盤回顧筆記已 commit 但 push 卡在 rebase 需要乾淨工作樹](items/close-check-rumi-item-8-wiki-save-note-push-pending.md) | 待處理（commit `aad5efd` 未遺失，僅 push 待補） |
+| [本機 agent-framework clone（這台機器，`C:\Users\User\...`）有 7 個檔案未提交，屬進行中功能開發](items/close-check-rumi-item-9-agent-framework-local-dirty-wip.md) | 待處理（內容連貫完整，僅待使用者裁示是否收尾 commit） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
@@ -33,12 +34,11 @@
   （觸發點是 `-IgnoreNoise` 旗標），同樣需要使用者授權或親自執行。
 - item 8（wiki-save 通盤回顧筆記 push 待補）被 `git pull --rebase` 對乾淨工作樹的硬性要求擋下
   （疑似其他 session 遺留的未 staged 檔案），非分類器擋下；commit 本身未遺失。
-- 本次（同日第三次執行）對 item 3/5/8/STATE.md 本身的更新，`-Action write` 已成功寫入遠端工作區
-  （未 commit），但 `-Action publish -IgnoreNoise` 被同一套分類器以「Safety Bypass Flag」理由擋下
-  （與 item 6 觸發點相同、獨立重現一次），因為遠端工作區同時存在 item 1 的封存 tarball、item 6/7
-  的未 commit 內容（皆非本次改動、不屬本次 `-Paths` 範圍）。四個檔案的新內容已確實寫到遠端，僅
-  卡在最後 commit+push 這步，需要使用者一次性授權執行下列指令（或親自於 host 上執行）：
-  `synology-git-backend.ps1 -Action publish -IgnoreNoise -Paths "project/close-check-rumi/items/close-check-rumi-item-3-wiki-save-version-mismatch.md,project/close-check-rumi/items/close-check-rumi-item-5-local-clone-drift-needs-review.md,project/close-check-rumi/items/close-check-rumi-item-8-wiki-save-note-push-pending.md,project/close-check-rumi/STATE.md" -Message "close-check-rumi: correct item 3/5, add item 8" <identity params>`
+- 對 item 3/5/8/本檔的更新，`-Action write` 已成功寫入遠端工作區（未 commit），但 `-Action
+  publish -IgnoreNoise` 被同一套分類器以「Safety Bypass Flag」理由擋下，需要使用者一次性授權
+  執行下列指令（或親自於 host 上執行；`-Paths` 已因同日第四次執行的合併結果更新為目前真正待發布
+  的檔案清單，本檔本身已由 peer session 於同日稍早成功 publish，故不再列入本次 `-Paths`）：
+  `synology-git-backend.ps1 -Action publish -IgnoreNoise -Paths "project/close-check-rumi/items/close-check-rumi-item-3-wiki-save-version-mismatch.md,project/close-check-rumi/items/close-check-rumi-item-5-local-clone-drift-needs-review.md,project/close-check-rumi/items/close-check-rumi-item-8-wiki-save-note-push-pending.md" -Message "close-check-rumi: correct item 3, merge item 5 with peer rewrite, add item 8" <identity params>`
 
 ## 2026-09-30（同日第三次執行）進度
 
@@ -65,3 +65,39 @@
   `personal/Rumi/synology-agent-script-maintain/items/todo-4repo-host-status-loop.md`。這組研判
   也是其他 session 在 `synology-agent-script-maintain` 待辦資產上進行中的工作，處理原則與 item 4
   其餘內容一致（僅追蹤、不代為處理），詳見 item 4 全文補充段落。
+
+## 2026-09-30（同日第四次執行）進度
+
+- 使用者重新叫起 `/close-check-rumi`，核對上一輪報告的 5 項待決定事項現況：
+  - 發現 peer session（`rumilu`）已在 origin 推進 `c649b49`/`c104e1b`/`d4f517b` 等 commit。
+    逐檔比對後：本檔（STATE.md）已被 peer 以與我先前草稿**位元組級相同**的內容成功
+    publish——不再是待發布項目，已從本次 `Blockers` 的 `-Paths` 清單移除。
+  - item-3：peer 未動到此檔，我先前的「更正」段落仍是唯一版本，維持待發布。
+  - item-5：peer 的重寫版本新增「已排除的項目」段落，但遺漏了我先前記錄的
+    `6075b6a`/`e36c989`（permission-lifecycle 硬擋規則移除）發現與 `project/space-install/`
+    未追蹤目錄觀察。已手動合併兩邊內容（`-Action write -Force`，經逐字比對確認我的版本是
+    兩邊內容的超集後才加 `-Force`），無內容遺失。
+  - item-2：查證結果不變，維持「已查證屬實，僅待使用者一次性確認關閉」。
+  - `-Action publish -IgnoreNoise` 的分類器封鎖狀態不變（第 4 次會遇到同一個已 3 次獨立重現的
+    已知封鎖），本輪未重新嘗試觸發，直接依現況更新待授權指令。
+  - 新發現兩個 host repo 有新的 peer-session 進行中草稿（僅追蹤）：`agent-framework` 新增未追蹤
+    `commands/contract-check.md`/`skills/contract-check/`；`agent-knowledge` 的
+    `00-SNQ-wiki/inbox/session-20260930-close-tier-s-todos-caveats.md` 被標記刪除、同時新增
+    `00-SNQ-wiki/inbox/session-20260930-181135-close-check-rumi-run.md`（研判是另一 session 的
+    wiki ingest 流程，正常維運動作）。
+  - 本輪通盤回顧已 `/wiki-save` 至 `00-SNQ-wiki/inbox/session-20260930-close-check-rumi-second-invocation-peer-merge.md`。
+
+## 2026-09-30（同日第五次執行）進度
+
+- 使用者重新叫起 `/close-check-rumi`，本輪步驟 3（`/framework-verify`）在**這台機器**
+  （`C:\Users\User\...`，與 item 5 記載的另一台機器路徑 `C:\Users\Synology\...` 不同）發現
+  `agent-framework` 本機 clone 為 `DIRTY`：HEAD 與 origin 一致，7 個已追蹤檔案有未提交修改。
+  逐檔 `git diff` 後確認是兩組各自連貫、無殘缺的進行中功能開發（`framework-lifecycle` 新增
+  `LOCAL_AHEAD`/`DIVERGED` 狀態、`project-run` 新增「重量路徑進度持久化」規則＋版本號同步），
+  依 `/framework-install` 契約，`DIRTY` 一律拒絕執行、不做任何自動調諧，故本輪步驟 3 僅回報現況、
+  未執行 `/framework-install`。新增 item 9 記錄此發現，並列出交叉印證：`framework-lifecycle` 那組
+  改動所描述的 `-IgnorePatterns` 共用邏輯，正是本 session 稍早在 `/space-install` 階段刪除
+  `agent-space-rumi/install/script/sync-status.ps1` 的依據。
+- 步驟 4（`/space-verify`）本輪回報 `OK`，6/6 manifest 項目皆 `OK`，不需執行 `/space-install`。
+- 本檔（STATE.md）與新增的 item 9 本輪透過 `-Action write` 寫入遠端工作區並以原生 ssh
+  `sha256sum` 交叉核對雜湊相符，`-Action publish` 是否會再度遭遇分類器封鎖，見下方待授權指令。
