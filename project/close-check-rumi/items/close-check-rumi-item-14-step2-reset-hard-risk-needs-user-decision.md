@@ -41,3 +41,25 @@ NAS 端原生 commit」這一條規則，把本檔原生 `commit` 為 `530773e`�
 了「建議下一步」段落所述風險並非純理論：現行步驟 2 文字確實會讓另一個 session 在未經使用者當下
 授權的情況下，對共用 NAS working tree 執行原生 `commit`（下一步就是 `push` 到上游），即便這次
 commit 的內容本身無害（就是本檔），流程本身仍繞過了使用者授權關卡。
+
+## 補充（本次執行，2026-09-30，這台機器 `C:\Users\Synology\...`）
+
+本輪使用者重新叫起 `/close-check-rumi`，執行前讀到的現行 `commands/close-check-rumi.md` 步驟 2
+仍為「三層強制同步」版本（與第八至十二次執行時相同）。比照既有裁示，本輪同樣先用
+`AskUserQuestion` 向使用者確認處理方式；使用者本輪選擇自訂回答，指示把疑慮記錄到本專案，而非由
+agent 自行從我提出的技術選項中挑一個執行。
+
+本輪取得的具體佐證，是與既有「NAS 端 commit `530773e`」案例不同的另一種現象：**同一個 turn 內**
+對這台機器（`C:\Users\Synology\...`）的 `agent-framework` 本地 clone 連續兩次讀取同步狀態，得到
+互相矛盾的結果——`SessionStart:resume` hook 於 session 開始時回報 `sync=OK, 13/13 deploy items
+OK`；但緊接著本輪自行執行 `sync-status.ps1` 直接檢查時，卻回報 `DIRTY`（`AD commands/wiki-save.md`
+等，與既有 [[close-check-rumi-item-5-local-clone-drift-needs-review]] 記載的 3 個 `AD` wiki-save
+殘留檔為同一組現象）。`sync-status.ps1` 的核心邏輯是確定性的 `git status --porcelain` 讀取，同一份
+clone 在極短時間內兩次獨立呼叫給出不同結果，除非底層檔案系統狀態真的在兩次讀取之間被另一個 session
+變動過，否則無法解釋——這是「另一個 session 正在同時 mutate 這份本機共用 clone」的直接、即時證據，
+而非檢查工具本身不穩定。
+
+這與本節既有的 NAS 端案例、以及 [[close-check-rumi-item-9-agent-framework-local-dirty-wip]] 記載的
+另一台機器（`C:\Users\User\...`）7 檔 WIP 案例，三者分屬三個不同的具體事件，但都指向同一個結構性
+風險：步驟 2 一旦真的觸發 `reset --hard`，有清空另一個尚在進行中的 session 之工作的實際可能性，
+不是理論上的邊角案例。本輪比照既有裁示，步驟 2 仍採唯讀版執行，未對本機 clone 觸發 `reset --hard`。
