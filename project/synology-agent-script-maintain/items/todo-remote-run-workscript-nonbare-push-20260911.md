@@ -39,5 +39,24 @@ remote-run.sh <本機script路徑> [--host rumi725p.synology.me] [--port 23231] 
 
 **Priority**：Medium（屬於會被其他機器/使用者重複踩到的環境限制，一旦漏未記載會導致下次又浪費一輪 push 失敗排查）。
 
+### 2026-09-30 補充：第二次復發（`agent-space-rumi` repo，同一 host 不同 repo 路徑）
+
+**來源**：`C--ClaudeCode` session（`asset-set` 流程新增 `close-check-rumi` command asset 任務）。本機 `C:\Users\Synology\.claude\agent-space-rumi` clone 完成 `commands/close-check-rumi.md` 新增與 `install/manifest/install-items.json` 註冊後，本機 commit `b2a7958` 成功，但 `git push origin master` 被拒絕，錯誤訊息與 2026-09-11 首次記錄的完全相同：
+
+```
+remote: error: refusing to update checked out branch: refs/heads/master
+remote: error: By default, updating the current branch in a non-bare repository
+! [remote rejected] master -> master (branch is currently checked out)
+error: failed to push some refs to 'ssh://rumi725p.synology.me:23231/home/jenkins/agent-space-rumi'
+```
+
+確認同一根因：`/home/jenkins/agent-space-rumi` 與 `/home/jenkins/claude-skills` 一樣，是 rumi725p 上 checkout 著 `master` 的 non-bare repo，不接受外部 clone 直接 `git push` 進去。上方 2026-09-11 記錄的解法（改成 SSH 進 rumi725p 本地執行 `git add`/`commit`/`push`）原則上同樣適用，但本次僅依使用者指示記錄現象，尚未實際執行該解法——本機 commit `b2a7958` 目前仍只停留在本機，未落地到 origin。
+
+**現況**：commit `b2a7958`（`Add close-check-rumi command: personalized close-session-check + 4-repo clone check + framework/space verify`，2 files changed）已存在於本機 `agent-space-rumi` clone，等待落地方式裁決。
+
+**disposition**：待補記＋待落地（是否要就地把「SSH 進 rumi725p 本地跑 git」固化成前述待辦一的 `remote-run` work-script範本，或每次仍手動 SSH，由後續處理者裁決；`b2a7958` 本身待使用者指示如何落地）。
+
+**Priority**：Medium（環境限制本身已記錄過一次仍未固化，第二次獨立復發印證了「待辦一」work-script 固化的 ROI 在上升）。
+
 ---
 

@@ -127,7 +127,7 @@
 | — | synology-git-backend.ps1 RemoteRoot 路徑轉換問題，第四次獨立踩到（2026-09-29），根因已定位到腳本第966行未加引號 | [items/todo-backlog-msys-no-pathconv-unsolved.md](items/todo-backlog-msys-no-pathconv-unsolved.md) |
 | — | 正式補回 git-remove verb 與 publish 的 pull-rebase 併發 dirty file 保護 | [items/todo-backlog-git-remove-verb-and-pull-rebase-protection.md](items/todo-backlog-git-remove-verb-and-pull-rebase-protection.md) |
 | — | PS1 CJK mojibake 這類問題本session前段又踩到一次，待裁決 | [items/todo-backlog-ps1-cjk-mojibake-pending-decision.md](items/todo-backlog-ps1-cjk-mojibake-pending-decision.md) |
-| — | 佐證既有待辦：pull --rebase 被同機其他session未提交的dirty file擋住；2026-09-30 第三次復發（同時打中 agent-framework/agent-workspace 兩個 repo）＋新變因：`-SkipRebase` 被 Claude Code auto-mode 分類器判定 `[Git Destructive]` 擋下 | [items/todo-backlog-pull-rebase-dirty-file-blocked-corroboration.md](items/todo-backlog-pull-rebase-dirty-file-blocked-corroboration.md) |
+| — | 佐證既有待辦：pull --rebase 被同機其他session未提交的dirty file擋住 | [items/todo-backlog-pull-rebase-dirty-file-blocked-corroboration.md](items/todo-backlog-pull-rebase-dirty-file-blocked-corroboration.md) |
 | 2026-09-21 | 2026-09-21 新增待辦：README.md「目標」節在資產改名／STATE.md 重整後未同步更新，需固化機械式檢查 | [items/todo-readme-goals-drift-check-20260921.md](items/todo-readme-goals-drift-check-20260921.md) |
 | 2026-09-21 | 2026-09-21 新增待辦：本 session pinned working directory 造成 `tmp_project_run` 空殼目錄無法移除，待下個 session 清掉 | [items/todo-pinned-dir-stub-cleanup-20260921.md](items/todo-pinned-dir-stub-cleanup-20260921.md) |
 | 2026-09-23 | 2026-09-23 新增待辦：把「read → 本機編輯 → write → publish」流程固化成一個 command 範本，供以後修改遠端 governed repo 檔案並 push 的場景重複使用 | [items/todo-command-template-read-edit-write-publish-flow-20260923.md](items/todo-command-template-read-edit-write-publish-flow-20260923.md) |
