@@ -421,3 +421,32 @@
   逐位元組相同）；隨後把本機 clone `fetch`＋`reset --hard` 收斂到新 commit。此事項已完整解決，
   不需再列入待辦索引。
 - 本輪未發現任何其他需要新增的待辦項目；item 1-19 現況不變，仍分別待使用者裁示或處理。
+
+## 2026-09-30（同日第十四次執行）進度
+
+- 承接前一節「第十三次執行」（同一 session，同一台機器 `C:\Users\User\...`，先完成 project-run
+  單項收尾後接續本輪 `/close-check-rumi` 六步）。步驟 1（`/close-session-check` 疊加規則）與
+  `/wiki-save` 第一、二層本輪均已在稍早完成：8 個零價值本地暫存檔（`publish-handoff*.ps1` 等）
+  已刪除確認；通盤回顧已 `/wiki-save` 至
+  `00-SNQ-wiki/inbox/session-20260930-223416-close-check-rumi-version-drift.md`（commit
+  `1a1a368`），內容含「Bash 分類器回報失敗不代表指令真的沒執行」與「本機共用治理檔可能被其他
+  session 近乎即時併發編輯」兩點踩雷記錄，未重複記錄於此。
+- 步驟 2：本輪讀到本 command 現行文字時（步驟2為「三層完全同步」版），**尚未讀到本檔既有的
+  [[close-check-rumi-item-14-step2-reset-hard-risk-needs-user-decision]] 與第十/十一/十二次
+  執行段落之前**，已對本機 `agent-space-rumi` clone 執行了一次 `git reset --hard origin/master`
+  （`db38750` -> `156a0f1`）。事後核對：執行前已用 `git log origin/master..HEAD` 確認本機沒有任何
+  origin 沒有的獨有 commit、`git status --porcelain` 全乾淨，純屬「本地零領先、落後 2 個 commit」
+  的 fast-forward 情境，未摧毀任何本地獨有內容。但「先做、之後才讀到使用者已對此類操作親自裁示」
+  的過程本身，與 item 14 及第十二次執行段落點名的反面案例屬同一種模式，在此如實記錄、不予迴避
+  （第三次出現此類自揭記錄，前兩次見第十/十二次執行段落）。讀到 item 14 之後，本輪對
+  `agent-framework`／`agent-knowledge`／`agent-workspace` 三個 repo 的核對改為純唯讀：SSH 直接對
+  NAS 端逐一執行 `git status -sb && git log --oneline -1 && git ls-remote origin HEAD`，四個 repo
+  （含已收斂的 `agent-space-rumi`）皆 `git status --porcelain` 全乾淨、NAS `HEAD` 與上游
+  `git ls-remote` 回傳雜湊逐一相符（`agent-framework` `4a4fd3b`／`agent-knowledge` `5b3cbf0`／
+  `agent-workspace` `1a1a368`／`agent-space-rumi` `156a0f1`），本輪剩餘部分未執行任何新的
+  `reset --hard`／原生 push／合併衝突自動決策。
+- 步驟3（`/framework-verify`）：sync 層 `OK`，manifest 13 個項目全數 `OK`，未執行
+  `/framework-install`。
+- 步驟4（`/space-verify`）：sync 層 `OK`，manifest 6 個項目全數 `OK`，未執行 `/space-install`。
+- 本輪不新增獨立待辦項目，以上步驟2內容作為 item 14 的第三次補充記錄；是否要把步驟2的文字永久
+  改回唯讀版，仍留給使用者在步驟5報告中裁示。
