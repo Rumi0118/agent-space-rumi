@@ -10,7 +10,13 @@
   `done-*.md` 本地修改中；未追蹤 `asset-maintain/project-running-maintain/tests/` 整個目錄
   （含 5 個 `prm-goal-*.ps1`）；另有一則未提交的 `00-SNQ-wiki/inbox/` 草稿。
 
-兩個 repo 皆與 origin 同步（無 ahead/behind），純粹是 working tree 有未提交內容。
+2026-09-30 第三次執行本 command 重新核對時，`agent-framework` 仍是純 working tree 未提交內容、
+與 origin 同步；但 `agent-workspace` 已變成 **`[ahead 1]`**：本地有一個尚未 push 的 commit
+`aad5efd`（"wiki-save: project-run wiki-save deploy sync + close-check-rumi hook/classifier
+caveats"），加上新出現的未提交異動：`personal/Rumi/synology-agent-script-maintain/STATE.md`
+本地修改中、新增未追蹤 `personal/Rumi/synology-agent-script-maintain/items/todo-4repo-host-status-loop.md`。
+研判同樣是其他 session 在 `synology-agent-script-maintain` 這個待辦資產上進行中的工作，非本
+session 造成，處理方式不變（見下）。
 
 ## 為什麼 Claude 不能直接處理
 
