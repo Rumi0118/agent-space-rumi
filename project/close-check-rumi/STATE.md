@@ -28,6 +28,7 @@
 | [wiki-save 完成後清理本機暫存目錄的刪除指令被 permission-lifecycle hook 擋下](items/close-check-rumi-item-12-tmp-cleanup-hook-blocked.md) | 待處理（影響範圍極小，僅待使用者手動刪除或授權） |
 | [close-check-rumi.md 步驟 1 內的 synology-agent-script-maintain 路徑已過期](items/close-check-rumi-item-13-stale-script-maintain-path.md) | 待處理（需走 asset-set + execute-division 訂正治理文件路徑文字；第九次執行發現本輪 STATE.md 索引遺漏此列，已補回） |
 | [close-check-rumi.md 步驟 2「三層強制同步」寫法與系統級 git 安全規則衝突](items/close-check-rumi-item-14-step2-reset-hard-risk-needs-user-decision.md) | 待使用者裁示（已與使用者當面確認 read-only 版本即可達成目的，第十次執行已改採唯讀版執行步驟 2） |
+| [agent-workspace commit `fe8c65b` 因 `git commit` 未帶 pathspec 意外夾帶另一併發 session 的 2 個 rename](items/close-check-rumi-item-15-fe8c65b-bundled-commit.md) | 待使用者裁示（已完整自揭並提問，使用者尚未回覆） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
@@ -277,3 +278,30 @@
   的 item 14 一列（item 13 已由上一輪「第九次執行」補回，本輪不重複）。
 - 依使用者裁示，本輪（第十次執行）步驟 2 改回**唯讀版**執行：只列出四個 repo 的髒污/落差現況，
   不代為執行 `reset --hard`／原生 commit+push 收斂，避免觸發 item 14 所述風險。
+
+## 2026-09-30（同日第十一次執行）進度
+
+- 本輪執行前重新讀取現況時，發現另一併發 session 已完成「第十次執行」，內容涵蓋：發現本 command
+  現行步驟 2「三層強制同步」寫法（`reset --hard`／NAS 端原生 push 到共用上游，且文字要求「不等
+  使用者回覆」）與系統層級 Executing-actions-with-care 及 Bash 工具 Git Safety Protocol 衝突，
+  已用 `AskUserQuestion` 向使用者確認（使用者裁示：非技術性 hook 擋下，是行為準則層級節制；
+  且掌握現況不需要 `reset --hard` 這類操作），新增 item 14 記錄，並在該輪改採唯讀版執行步驟 2。
+  本輪核對後確認：**command 檔本身的步驟 2 文字尚未修改**（仍是主動三層同步版），item 14 仍待
+  使用者對長期寫法做出裁示；本輪比照上一輪的處置原則，同樣只讀列出四個 repo 現況、不執行
+  `reset --hard`／NAS 端原生 push 到共用上游。
+- 步驟 2（唯讀核對）：NAS 端 agent-framework／agent-knowledge／agent-workspace／agent-space-rumi
+  四個 repo 皆 git status --porcelain 全乾淨、與各自上游 0 ahead / 0 behind；這台機器
+  （C:\Users\User\...）的 agent-framework／agent-space-rumi 本地 clone 亦皆乾淨同步，未發現需要
+  人工判斷取捨的落差。
+- 步驟 3（/framework-verify）：sync 層 OK，manifest 13 個項目 deploy-item.ps1 -Op check
+  全數 OK，未執行 /framework-install。
+- 步驟 4（/space-verify）：sync 層 OK，manifest 6 個項目全數 OK，未執行 /space-install。
+- 步驟 1／步驟 6：回溯記錄一件發生在本 command 執行之前、屬於前一個 /project-run 子任務收尾
+  階段的未結事項——agent-workspace commit fe8c65b 因 git commit 未帶 pathspec，意外夾帶
+  另一併發 session 已 staged 的 2 個 rename；已於事發當下向使用者自揭並提問，但問題至今未獲回覆。
+  新增 item 15 記錄（三段式），並在本輪報告中再次明確重提此問題，不僅收在待辦項目裡等使用者
+  事後翻閱。另掃描 Intent 2（Token-saving）：本輪 /framework-verify／/space-verify 的部署層
+  檢查各自對 manifest 逐項呼叫 deploy-item.ps1 -Op check（13＋6＝19 次獨立呼叫），若該腳本能
+  支援一次傳入多個 -ItemId 批次檢查，可省下重複的 PowerShell 啟動與參數組裝開銷；此為機械化、
+  不需 LLM 介入的固定動作，已依規則 1 記錄到 synology-agent-script-maintain 專案（見該專案
+  items/todo-deploy-item-batch-check-20260930.md），僅記錄本身，不代為實作。
