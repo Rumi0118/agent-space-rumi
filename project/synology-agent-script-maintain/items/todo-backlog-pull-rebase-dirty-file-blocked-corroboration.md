@@ -83,3 +83,21 @@ status: todo
   條指令可以重新被允許執行。也就是說「這次被擋」不代表「這個 session 剩餘時間內都不能做」，換
   permission mode 是一條有效的解法路徑，不算違反拒絕訊息裡「不要換工具/host/編碼繞過」的限制（因為
   是使用者本人主動改變了決策所在的分類器情境，不是 Claude 自己換一種呼叫方式規避）。
+
+  **2026-09-30 `/close-check-rumi` 後續：發現本項目部分前提已被使用者上游裁決推翻**：本檔案上方
+  記錄的「`git reset --hard` 被 `permission-lifecycle` 硬擋，需使用者手動執行或一次性授權」這條，
+  經 `agent-workspace` origin 已合併的 commit `6075b6a`（`permission-lifecycle: remove git reset
+  --hard / git clean -f / git push --force hard-deny rules...`）與 `e36c989` 確認：**使用者已裁決
+  移除這條硬擋規則**，非本項目記錄當下（本 session 稍早）仍然有效的政策。本機目前仍會擋下，純粹是
+  因為本機實際部署的 `permission-lifecycle` hook 腳本落後 origin（`framework-verify` 的
+  `sync-status.ps1` 回報 `DIRTY`，本機 `agent-framework` clone HEAD 落後 origin/master 5 個
+  commit），尚未同步到這個新版政策，並非分類器規則本身仍主張這個立場。
+
+  **對本項目既有結論的影響**：上方記錄的「分類器擋下 destructive git 操作，需停下來問使用者」這條
+  應對方式，僅適用於「規則當下確實生效」的情境；下次遇到類似擋下時，應先確認本機部署是否落後
+  （`/framework-verify`），而非直接假設規則仍然有效——若規則已被裁決移除但本機未同步，正確動作是
+  建議使用者先 `/framework-install` 讓本機追上新政策，而不是反覆停下來問同一個已經被裁決過的問題。
+
+  **disposition**：本項目主體結論（分類器跨工具/跨呼叫方式追蹤語意結果、mode 切換可解除同 mode
+  內拒絕）仍然成立，不受影響；僅「`git reset --hard` 需人工授權」這個具體案例的前提被推翻，已於此
+  補充說明，不需要另立新檔案。
