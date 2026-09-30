@@ -23,3 +23,24 @@
 ## 來源
 
 2026-09-30 `/close-check-rumi` 執行時發現（`du -sh` 掃描 `C:\ClaudeCode\tmp\`）。
+
+## 2026-09-30 補充（第十五次執行）
+
+本輪在這台機器（`C:\Users\User\...`）的 `C:\ClaudeCode`（非 git repo，session 主要工作目錄）
+根目錄下做了同性質的盤點，範圍與規模比本項目原記載的 `tmp\` 子目錄更大：
+
+- 全目錄共 811 個項目（不含 `.`/`..`/`.claude`），`du -sh` 總計 872MB。
+- 其中 34 個檔案（18 個檔名 + 對應 `.basehash` 側車檔）可確認是本 session 稍早已完成並驗證
+  發布的 `project-run` 退場改寫工作留下的暫存草稿/狀態檔（`_pr_*`/`_verify_*`/`_cc_*`/
+  `_asset_set_skill.md` 等），已逐一核對確定零額外價值後刪除，刪除後複查全數不存在，無 hook
+  攔截。
+- 另有約 140 個同樣是今天日期的檔案／目錄（`_base_*`/`_new_*`/`_tmp_*`/`tmp_awm_*`/
+  `tmp_csc_*`/`tmp_wikisave_*` 等，以及 `build`/`tmp`/`tmp-close-check` 目錄），研判是其他
+  併發 session 當天的暫存工作，本輪比照既有節制原則（不代為處理其他 session 進行中內容）未觸碰。
+- 剩餘約 774 個項目日期落在 09-07～09-17，是比本項目原記載的三個 `tmp\` 子資料夾更早、更大量的
+  舊積壓（`.qa-review-contract.md`、`.scratch-sgb-readme-consolidate*.md`、`.tmp-archive-src/`、
+  `.tmp-case-files/` 等數十個 `.tmp-*.md`），同樣無法單靠檔案系統資訊判斷是否仍有價值，本輪未
+  觸碰，與本項目原記載的成因判斷（無法排除排程工作/其他 session/未來計畫引用）相同。
+
+結論與本項目一致：僅本 session 能明確歸屬且驗證零價值的部分已清除，其餘（無論是今天的其他
+session 暫存還是更舊的積壓）維持待使用者確認用途後才能歸類為可清理，不擴大本項目既有結論。

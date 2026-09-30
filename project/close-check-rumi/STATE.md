@@ -34,6 +34,7 @@
 | [同一份 close-check-rumi.md 六步版本發布，governed script 路徑被擋、raw SSH git 路徑未被擋（含 Auto-Mode Bypass 攔截記錄行為本身的案例）](items/close-check-rumi-item-17-raw-ssh-vs-governed-script-classifier-inconsistency.md) | 待使用者裁示（兩種解讀擇一，見 item 17 全文「建議下一步」） |
 | [`/close-check-rumi` 步驟 6 待辦記錄地點分裂為 agent-workspace 與 agent-space-rumi 兩個 repo/路徑，雙方互不知情](items/close-check-rumi-item-19-todo-storage-location-split.md) | 待使用者裁示（見 item 19 全文「建議下一步」二選一） |
 | [本輪 agent-workspace 兩組待 publish 內容的後續結果（一組已併入他 session commit 完成、一組因目錄退役遺失）](items/close-check-rumi-item-20-agent-workspace-publish-blocked-auto-mode-bypass.md) | 待使用者裁示（多為記錄性質，見 item 20 全文「建議下一步」；原以 item 19 提交因編號衝突已改編號為 20） |
+| [個人 LLM wiki（00-SNQ-wiki）同時存在於 agent-workspace 與 agent-knowledge 兩個 repo，且兩邊都是活躍寫入中](items/close-check-rumi-item-21-wiki-directory-split-two-repos.md) | 待使用者裁示（見 item 21 全文「建議下一步」） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
@@ -450,3 +451,38 @@
 - 步驟4（`/space-verify`）：sync 層 `OK`，manifest 6 個項目全數 `OK`，未執行 `/space-install`。
 - 本輪不新增獨立待辦項目，以上步驟2內容作為 item 14 的第三次補充記錄；是否要把步驟2的文字永久
   改回唯讀版，仍留給使用者在步驟5報告中裁示。
+
+## 2026-09-30（同日第十五次執行）進度
+
+- 步驟2（三層唯讀核對，依 item 14 裁示）：四個 repo（`agent-framework`／`agent-knowledge`／
+  `agent-workspace`／`agent-space-rumi`）皆 `git status --porcelain` 全乾淨，NAS `HEAD` 與上游
+  `git ls-remote` 回傳雜湊逐一相符，本輪未執行任何 `reset --hard`／原生 push／合併衝突自動決策。
+- 步驟3（`/framework-verify`）：sync 層 `OK`，manifest 全數項目 `OK`，未執行 `/framework-install`。
+- 步驟4（`/space-verify`）：sync 層 `OK`，manifest 全數項目 `OK`，未執行 `/space-install`。
+- 核對 item 13 提及的 `synology-agent-script-maintain` 現行路徑：再次以 SSH 直接查證
+  `/home/jenkins/agent-space-rumi/project/synology-agent-script-maintain` 確實存在且結構完整
+  （`README.md`／`STATE.md`／`items/`／`archive/`／`tests/`），memory
+  `reference_asset_storage_path_synology-agent-script-maintain` 記載仍準確，item 13 結論不變、
+  未新增內容。
+- item 7 補充：本輪在 `C:\ClaudeCode` 根目錄（非 git repo，session 主要工作目錄）做了同性質但
+  更大範圍的暫存盤點——全目錄 811 個項目、`du -sh` 總計 872MB；其中 34 個檔案（本 session 稍早
+  `project-run` 退場改寫工作留下、已驗證發布的暫存草稿/狀態檔）確認零額外價值後刪除；約 140 個
+  同為今天日期、研判屬其他併發 session 的暫存項目未觸碰；剩餘約 774 個 09-07～09-17 舊積壓同樣
+  無法單靠檔案系統資訊判斷價值，維持待使用者確認。詳細清單見
+  `items/close-check-rumi-item-7-large-tmp-dirs-unclear-value.md` 補充小節。
+- 新增 item 21：SSH 直接查證發現個人 LLM wiki（`00-SNQ-wiki`）同時存在於 `agent-workspace`
+  （`inbox/` 277 檔、1.8M，今天 22:53 仍有 commit）與 `agent-knowledge`（本專案過去多輪 `/wiki-save`
+  實際落點）兩個 repo，且兩邊都在活躍寫入中，並非三 repo 拆分後的靜態殘骸。無法單靠檔案系統資訊
+  判斷是刻意雙寫還是意外分裂、哪邊才是 canonical，需使用者裁示；同時牽動使用者全域 `CLAUDE.md`
+  「個人 wiki 存放於 claude-skills repo」這句已知過期的描述，訂正需使用者自己動手或明確授權。
+  詳見 `items/close-check-rumi-item-21-wiki-directory-split-two-repos.md`。
+- 流程紀錄：本輪撰寫 item 7 補充與 item 21 全文時，第一次嘗試用
+  `ssh ... "cat >> <path> << 'EOF' ...內容... EOF"`（整條指令以雙引號包住當作 ssh 的單一參數）
+  寫入，內容中的反引號 markdown code-span（例如 `` `tmp\` ``、`` `_pr_*` ``）被本機 shell 在送進
+  ssh 之前就先做了指令替換展開，造成大段中文內容被靜默刪除、遠端檔案損毀（本機 stderr 有多行
+  「command not found」雜訊但不易察覺）。修復做法：改用 `Write` 工具在本機寫出乾淨檔案，
+  再用 `scp` 直接上傳覆蓋目標路徑，最後以 `ssh ... "diff <(cat) <remote-path>" < <local-file>`
+  （exit code 0）逐位元組核對一致，確認兩份補充內容最終皆完整無誤。此問題與既有 item 16
+  （`permission-lifecycle` hook 對 heredoc 內容的誤判）成因不同（本機 shell 展開，非 hook
+  攔截），列為新的 heredoc 陷阱案例，本輪未另開獨立待辦項目，僅在此記錄供未來 session 參考，
+  避免重蹈覆轍。
