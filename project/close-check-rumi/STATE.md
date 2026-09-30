@@ -35,6 +35,7 @@
 | [`/close-check-rumi` 步驟 6 待辦記錄地點分裂為 agent-workspace 與 agent-space-rumi 兩個 repo/路徑，雙方互不知情](items/close-check-rumi-item-19-todo-storage-location-split.md) | 待使用者裁示（見 item 19 全文「建議下一步」二選一） |
 | [本輪 agent-workspace 兩組待 publish 內容的後續結果（一組已併入他 session commit 完成、一組因目錄退役遺失）](items/close-check-rumi-item-20-agent-workspace-publish-blocked-auto-mode-bypass.md) | 待使用者裁示（多為記錄性質，見 item 20 全文「建議下一步」；原以 item 19 提交因編號衝突已改編號為 20） |
 | [個人 LLM wiki（00-SNQ-wiki）同時存在於 agent-workspace 與 agent-knowledge 兩個 repo，且兩邊都是活躍寫入中](items/close-check-rumi-item-21-wiki-directory-split-two-repos.md) | 待使用者裁示（見 item 21 全文「建議下一步」） |
+| [space-verify 判定 DIRTY：agent-space-rumi 本機 clone 有來源不明的 STATE.md.remote-latest 殘留檔](items/close-check-rumi-item-22-space-verify-dirty-remote-latest-scratch.md) | 待使用者裁示（見 item 22 全文「建議下一步」；本現象僅見於該台機器，其餘機器 space-verify 未出現此殘留檔） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
@@ -584,3 +585,22 @@
   session 的殘餘風險判斷是誤讀。已在 item 14 檔尾追加更正段落並改列已解決，避免以錯誤前提繼續懸置。
 - item 14 最終 disposition：步驟 2 四個 bullet 的危險動詞已全數移除且經 NAS 現行文字覆核屬實，
   新流程亦已在本機真實 DIVERGED 案例中驗證可行，本項目確認已解決。
+
+## 2026-09-30/2026-10-01（另一台機器 `C:\Users\User\...`）補充
+
+- 本輪獨立執行時，item 14 尚未被上方裁定解決，本機所見 `/close-check-rumi` 步驟2 對四個 repo
+  執行結果為：NAS↔上游 0/0 全同步、本機兩個 clone（`agent-framework`／`agent-space-rumi`）HEAD
+  與 NAS 一致、`git status` 全乾淨，未執行任何 `reset --hard`／原生 push（當時已是同步狀態，無需
+  介入）；步驟3 `/framework-verify` 為 `OK`、manifest 13/13 全數 `OK`，未觸發 install。
+- 步驟4 `/space-verify` 在本機回報 `DIRTY`，起因是本機 `agent-space-rumi` clone 下
+  `project/close-check-rumi/STATE.md.remote-latest` 這個未追蹤殘留檔（新增
+  [[close-check-rumi-item-22-space-verify-dirty-remote-latest-scratch]]，已於上方索引列出）；
+  `/space-install` 如預期判斷 DIRTY 後拒絕並中止，未觸碰任何部署目標。核對本檔「發現並修正一次誤
+  write-commit 意外覆寫 peer 內容的事故」段落後，研判此殘留檔可能是同性質 write-commit 合併比對
+  流程讀取遠端快照時留下、流程結束未自動清除的暫存產物，但無法排除是其他 session 暫存內容，本輪
+  未刪除，交由使用者於 item 22 裁示。
+- 本輪未發現其他既有 21 個項目未涵蓋的新能力外事項；item 7 原記載的 `C:\ClaudeCode` 大型殘留掃描，
+  本輪在此機器核對數字接近（734 檔／872MB，同量級），判斷同一性質已知現況，不重複新增項目。
+- 本檔案在本輪寫入過程中連續遇到 3 次併發覆寫衝突（其他機器/session 幾乎同時在推進 item 14
+  解決、space-verify 部署修復、本地殘留檔清理等），每次都先重新讀取最新內容、手動核對 diff
+  確認無真實衝突後才合併寫入，未使用 `-Force` 跳過核對，亦未覆蓋任何一方內容。
