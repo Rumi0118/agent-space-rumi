@@ -63,3 +63,35 @@ clone 在極短時間內兩次獨立呼叫給出不同結果，除非底層檔�
 另一台機器（`C:\Users\User\...`）7 檔 WIP 案例，三者分屬三個不同的具體事件，但都指向同一個結構性
 風險：步驟 2 一旦真的觸發 `reset --hard`，有清空另一個尚在進行中的 session 之工作的實際可能性，
 不是理論上的邊角案例。本輪比照既有裁示，步驟 2 仍採唯讀版執行，未對本機 clone 觸發 `reset --hard`。
+
+## 補充（本次執行，2026-10-01，`C:\Users\Synology\...`）：核心訴求已由 command 文字修訂部分解決
+
+本輪執行前，本地 `agent-space-rumi` clone 純落後 NAS 1 個 commit（`116db8e`）、工作區乾淨、無本機
+獨有 commit，依讀到的**當時**（尚未更新前）步驟 2 文字對其執行 `git reset --hard origin/master`。
+執行後才發現：這是第五次以上出現「先依讀到的舊版 command 文字動手、事後才發現使用者已對此類操作
+另有裁示或文字已修訂」的同一種模式（前例見本檔既有記錄與第十／十二次執行段落）。
+
+**本次結果核對**：由於觸發條件本身就是「純落後、無本機獨有內容、工作區乾淨」的單純快轉情境，
+`reset --hard origin/master` 與稍後才讀到的新版文字要求的 `git merge --ff-only origin/master`
+在此情境下結果完全等價（兩者都只是把 HEAD 移動到 `origin/master`，沒有任何內容可能被覆蓋或遺失）——
+本次未造成實質損害，純屬僥倖，不是「這次因為情境剛好安全所以規則本身沒問題」的證據。
+
+**關鍵新事實**：隨後 `fetch` 到的最新 commit（`838cdb3`，commit message：
+「close-check-rumi step2: replace reset --hard landing actions with merge --ff-only /
+backup-branch+checkout -B; keep three-layer convergence goal and NAS auto commit+push bullet
+unchanged per user ruling on item 14」）顯示**使用者已對本項目做出裁示**：
+- 「本地 clone 純落後」情境的收斂方式已改為 `git merge --ff-only`（工作區有未提交/未追蹤內容導致
+  無法快轉時，不強制清除，列清單停下回報）。
+- 「本地 clone 有 NAS 沒有的內容」情境的收斂方式已改為「先建立時間戳記備份分支保留本地獨有內容，
+  再 `checkout -B` 對齊 NAS」，不再直接 `reset --hard` 覆蓋。
+- NAS 端「未提交異動 → 原生 commit+push」這一條**維持不變**——commit message 明確標注這是
+  「per user ruling on item 14」，即使用者已確認這條本身不在本項目要解決的風險範圍內（三層同步的
+  目標本身、以及 NAS 端原生 commit+push 的做法都已由使用者當面確認，見本 session 稍早
+  `AskUserQuestion` 記錄「目標是要讓三層狀態都一致」）。
+
+**disposition 更新**：核心訴求（避免無差別 `reset --hard` 銷毀他人進行中工作）已透過 command 文字
+修訂大部分解決（純落後/本地領先兩種情境都已换成非破壞性做法）。仍未涵蓋的殘餘風險：`DIVERGED`
+情境的最終收斂步驟文字目前仍寫「`merge --abort` 後直接 `reset --hard` 收斂」（僅在「合併結果與 NAS
+現況逐檔案相同」的前提下才觸發，風險已顯著降低但未完全比照另外兩種情境改成備份分支模式）——建議
+下次處理本項目時確認這是否為使用者刻意保留的例外（因為此路徑的前提本身已排除「有本地獨有內容會被
+覆蓋」的情境），或仍需比照補齊備份分支做法以求文字一致性。若確認前者，本項目可標記為已解決。
