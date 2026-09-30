@@ -24,6 +24,7 @@
 | [wiki-save 通盤回顧筆記已 commit 但 push 卡在 rebase 需要乾淨工作樹](items/close-check-rumi-item-8-wiki-save-note-push-pending.md) | 待處理（commit `aad5efd` 未遺失，僅 push 待補） |
 | [本機 agent-framework clone（這台機器，`C:\Users\User\...`）有 7 個檔案未提交，屬進行中功能開發](items/close-check-rumi-item-9-agent-framework-local-dirty-wip.md) | 待處理（同日第六次執行補充：origin 已推進 3 個 commit，現況為 DIRTY+OUT_OF_DATE） |
 | [`permission-lifecycle` 實際生效的 hook 副本（`hooks/permission-lifecycle`）完全不在 manifest 追蹤範圍內，`/space-verify` 的「6/6 OK」沒有涵蓋它](items/close-check-rumi-item-10-permission-lifecycle-live-hook-untracked-by-manifest.md) | 待處理（需使用者決定架構方向：junction 化或補內容比對檢查） |
+| [close-check-rumi.md 本身的六步措辭修正 publish 被分類器擋下（`[Modify Shared Resources]`），需要使用者一次性授權](items/close-check-rumi-item-11-close-check-rumi-self-publish-blocked.md) | 待處理（本機檔案已是正確六步版本，僅待發布） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
@@ -40,6 +41,9 @@
   執行下列指令（或親自於 host 上執行；`-Paths` 已因同日第四次執行的合併結果更新為目前真正待發布
   的檔案清單，本檔本身已由 peer session 於同日稍早成功 publish，故不再列入本次 `-Paths`）：
   `synology-git-backend.ps1 -Action publish -IgnoreNoise -Paths "project/close-check-rumi/items/close-check-rumi-item-3-wiki-save-version-mismatch.md,project/close-check-rumi/items/close-check-rumi-item-5-local-clone-drift-needs-review.md,project/close-check-rumi/items/close-check-rumi-item-8-wiki-save-note-push-pending.md" -Message "close-check-rumi: correct item 3, merge item 5 with peer rewrite, add item 8" <identity params>`
+
+- item 11（close-check-rumi.md 六步措辭修正發布）被 Auto mode 分類器以「Modify Shared Resources」理由連續兩次擋下（同一呼叫參數重試未成功，與 item 1/6 的擋下理由/目標檔案不同），需要使用者授權或親自執行下列指令：
+  synology-git-backend.ps1 -Action write-commit -RemoteHost rumi725p.synology.me -Port 23231 -SshUser root -SshKey <ssh-key> -RemoteRoot /home/jenkins/agent-space-rumi -RemotePath commands/close-check-rumi.md -LocalFile <本機路徑> -Message "close-check-rumi：統一措辭為六步（四步->六步，步驟1-4->含步驟6說明）"
 
 ## 2026-09-30（同日第三次執行）進度
 
@@ -151,3 +155,20 @@
   `/space-verify`「6/6 OK」只驗證了 manifest 追蹤的 `skills/permission-lifecycle` junction，
   對這份實際生效的獨立副本沒有任何檢查機制。已新增 item 10 記錄，需使用者決定修復方向
   （junction 化 vs. 補內容比對檢查），agent 不宜自行決定並改動 hook 掛載結構。
+
+## 2026-09-30（同日第七次執行）進度
+
+- 使用者要求先把 `commands/close-check-rumi.md` 更新到六步措辭一致版本再跑本 command。本機檔案
+  （`C:\Users\Synology\...`）已用 Edit 工具修好兩處遺留措辭（開頭「四步」->「六步」；步驟 5
+  「彙整步驟 1-4」->補充步驟 6 獨立執行的說明）；過程中步驟 6 的內容本身也被另一個併發 session
+  重新措辭（`items/todo-<slug>.md` -> `items/close-check-rumi-item-N-<slug>.md` 編號慣例），未予
+  復原，直接沿用。
+- 步驟 3（`/framework-verify`，這台機器 `C:\Users\Synology\...`）：`DIRTY`——`git status` 顯示
+  3 個 `AD`（已 staged 又刪除）的 wiki-save 相關殘留（`commands/wiki-save.md`、
+  `skills/wiki-save/README.md`、`skills/wiki-save/USER-PROMPT.md`），且落後 origin 8 個 commit。
+  依契約 `DIRTY` 一律拒絕，未執行 `/framework-install`。與 item 9 記載的另一台機器
+  （`C:\Users\User\...`）的 DIRTY 現象（7 個不同檔案的進行中功能開發）是同性質、不同機器/
+  不同檔案的獨立現象，暫不另開新項目，僅在此記錄供未來比對。
+- 步驟 4（`/space-verify` -> `/space-install`）：`sync-status` 為 `DIRTY`，`bootstrap-install.ps1`
+  正確拒絕執行（`RESULT: REFUSED (sync-status=DIRTY)`），未觸碰任何部署目標。
+- 新增 item 11：本機修正完成的六步措辭 publish 被分類器擋下兩次（詳見上方索引與 Blockers）。
