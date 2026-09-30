@@ -24,9 +24,8 @@
 | [wiki-save 通盤回顧筆記已 commit 但 push 卡在 rebase 需要乾淨工作樹](items/close-check-rumi-item-8-wiki-save-note-push-pending.md) | 待處理（commit `aad5efd` 未遺失，僅 push 待補） |
 | [本機 agent-framework clone（這台機器，`C:\Users\User\...`）有 7 個檔案未提交，屬進行中功能開發](items/close-check-rumi-item-9-agent-framework-local-dirty-wip.md) | 待處理（同日第六次執行補充：origin 已推進 3 個 commit，現況為 DIRTY+OUT_OF_DATE） |
 | [`permission-lifecycle` 實際生效的 hook 副本（`hooks/permission-lifecycle`）完全不在 manifest 追蹤範圍內，`/space-verify` 的「6/6 OK」沒有涵蓋它](items/close-check-rumi-item-10-permission-lifecycle-live-hook-untracked-by-manifest.md) | 待處理（需使用者決定架構方向：junction 化或補內容比對檢查） |
-| [close-check-rumi.md 本身的六步措辭修正 publish 被分類器擋下（`[Modify Shared Resources]`），需要使用者一次性授權](items/close-check-rumi-item-11-close-check-rumi-self-publish-blocked.md) | 待處理（本機檔案已是正確六步版本，僅待發布） |
-
-| [close-check-rumi.md 步驟 1 內的 synology-agent-script-maintain 路徑已過期](items/close-check-rumi-item-13-stale-script-maintain-path.md) | 待處理（需走 asset-set + execute-division 訂正治理文件路徑文字） |
+| [close-check-rumi.md 本身的六步措辭修正 publish 被分類器擋下（`[Modify Shared Resources]`），需要使用者一次性授權](items/close-check-rumi-item-11-close-check-rumi-self-publish-blocked.md) | 疑似已解決（第八次執行核對 NAS 現行檔案內容已是正確六步版本，僅待使用者正式確認關閉，非 agent 自行判定） |
+| [wiki-save 完成後清理本機暫存目錄的刪除指令被 permission-lifecycle hook 擋下](items/close-check-rumi-item-12-tmp-cleanup-hook-blocked.md) | 待處理（影響範圍極小，僅待使用者手動刪除或授權） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
@@ -193,3 +192,37 @@
   未另開新項目（與本項既有記載的機器/repo 完全對應，屬既有現況持續惡化的追蹤更新，非新變因）。
 - 步驟 1（`/close-session-check` 疊加規則）、步驟 2（四個 host repo 乾淨度檢查）本輪維持只讀觀察，
   未發現需要新增項目的獨有現象；步驟 6 的記錄動作即本次對 item 5 的補充，本節即其對應說明。
+
+## 2026-09-30（同日第八次執行）進度
+
+- 使用者將 `commands/close-check-rumi.md` 步驟2重寫為「四個 repo 的三層完全同步」（從唯讀檢查改為
+  主動收斂），並在每一步重申無條件執行、不等使用者回覆；步驟5另明確步驟6獨立於報告之外執行。本輪
+  依新版文字執行：
+  - 步驟2：對 `agent-framework`／`agent-knowledge`／`agent-workspace`／`agent-space-rumi` 四個
+    repo 逐一檢查，NAS↔上游兩層皆已 `## master...origin/master`（乾淨、無 ahead/behind）——
+    peer session 已先行完成收斂，「NAS 端有未提交異動」分支本輪未觸發。本機 Windows clone
+    （`C:\Users\User\...`）僅 `agent-framework`／`agent-space-rumi` 有，經 `git fetch` +
+    `git rev-list --left-right --count` 核對亦皆為 `0 ahead / 0 behind`、`git status` 全乾淨，
+    四個 repo 三層（或二層）一致的完成門檻本輪全數達標，未進入決策樹任何一個「需要動手收斂」的分支。
+  - 步驟3（`/framework-verify`，這台機器）：`sync-status = OK`，manifest 13 項全部 `OK`
+    （`asset-set`／`project-run-skill`／`project-run-command`／`framework-lifecycle`／
+    `framework-verify`／`framework-install`／`framework-verify-sessionstart-hook`／
+    `execute-division`／`execute-item`／`wiki-save`／`wiki-save-command`／
+    `project-systematize-skill`／`project-systematize-command`），未執行 `/framework-install`。
+  - 步驟4（`/space-verify`，這台機器）：確認 `install/space-verify.md` 現行版本已migrate為呼叫
+    共用 `agent-framework/skills/framework-lifecycle/script/sync-status.ps1` 並帶
+    `-IgnorePatterns @('*.basehash','skill/synology-git-backend/publish-ignorenoise-audit.log',
+    'skill/synology-git-backend/auto-sync-cache.json')`，不再維護本地專屬 `sync-status.ps1`
+    副本（`install/script/` 下目前只有 `bootstrap-install.ps1`）；`sync-status = OK`，manifest
+    6 項全部 `OK`，未執行 `/space-install`。
+  - 核對 item 11 現況：NAS 端 `commands/close-check-rumi.md` 內容已是正確六步版本（含本輪新版
+    步驟2/5 措辭），代表其發布被分類器擋下的問題已解決；依既有 item 2 的判斷原則（看似解決仍需
+    正式核對＋使用者確認關閉，不可由 agent 自行判定關閉），本輪僅在索引標註「疑似已解決」，
+    不逕行移至 `archive/`。
+  - 新增 item 12：`/wiki-save` push 完成後清理本機暫存目錄的刪除指令被 `permission-lifecycle`
+    hook 擋下，影響範圍極小（單一暫存檔、內容已備份），僅依步驟6規則記錄。
+  - 步驟1（`/close-session-check` 疊加規則）本輪掃描 Intent 1-4 均為 None（僅一項 Token-saving
+    觀察：對話早期快取的 skill 文字與現行檔案不同步，已依既有原則重讀現行檔案處理，非新缺陷），
+    通盤回顧已 `/wiki-save` 至
+    `00-SNQ-wiki/inbox/session-20260930-214309-close-check-rumi-step6-and-three-layer-sync.md`
+    （commit `0224b81`）。
