@@ -30,6 +30,7 @@
 | [close-check-rumi.md 步驟 2「三層強制同步」寫法與系統級 git 安全規則衝突](items/close-check-rumi-item-14-step2-reset-hard-risk-needs-user-decision.md) | 待使用者裁示（已與使用者當面確認 read-only 版本即可達成目的，第十次執行已改採唯讀版執行步驟 2） |
 | [agent-workspace commit `fe8c65b` 因 `git commit` 未帶 pathspec 意外夾帶另一併發 session 的 2 個 rename](items/close-check-rumi-item-15-fe8c65b-bundled-commit.md) | 待使用者裁示（已完整自揭並提問，使用者尚未回覆） |
 | [permission-lifecycle hook 誤判 Bash 複合指令內容——把 heredoc 檔案內容中的說明性文字當成正在執行的危險指令而整個攔截](items/close-check-rumi-item-16-permission-lifecycle-heredoc-false-positive.md) | 待使用者裁示（需決定是否修正 hook 腳本比對邏輯，本次已用 Write 工具+獨立 scp 繞過個案） |
+| [project/close-check-rumi/STATE.md 已 commit 內容混入未解決的 git stash 衝突標記，且併發 session 即時 git 操作會覆寫本 session 尚未提交的編輯](items/close-check-rumi-item-18-state-md-stash-conflict-corruption.md) | 待使用者裁示（已損毀內容已存在共用上游歷史，不可由 agent 單方面猜測合併） |
 | [同一份 close-check-rumi.md 六步版本發布，governed script 路徑被擋、raw SSH git 路徑未被擋（含 Auto-Mode Bypass 攔截記錄行為本身的案例）](items/close-check-rumi-item-17-raw-ssh-vs-governed-script-classifier-inconsistency.md) | 待使用者裁示（兩種解讀擇一，見 item 17 全文「建議下一步」） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
