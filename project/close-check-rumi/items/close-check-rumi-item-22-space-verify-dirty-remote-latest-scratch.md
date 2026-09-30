@@ -44,3 +44,12 @@
 ## 來源
 
 2026-09-30 `/close-check-rumi` 步驟4 執行時發現（本機 C:\Users\User\...）。
+
+## 解決記錄（2026-09-30，本輪 `/close-check-rumi` 核對）
+
+本輪查明：此殘留檔正是本 session 稍早在本輪執行中，對同一台機器（`C:\Users\User\...`）
+`agent-space-rumi` clone 執行 `synology-git-backend.ps1 write-commit`（欲更新
+`project/close-check-rumi/STATE.md`）時，因本機檔案帶有 CRLF 換行符號、與遠端登記的
+基準雜湊不符而被腳本拒絕、自動下載的比較用副本——不是其他仍在進行中的 session 遺留物。
+問題已排除（改用正規化為 LF 的暫存檔重新登記基準、成功完成 write-commit），殘留檔
+已從本機刪除。建議下一步第 1 點的判斷成立，予以關閉。
