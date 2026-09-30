@@ -309,7 +309,27 @@
   支援一次傳入多個 -ItemId 批次檢查，可省下重複的 PowerShell 啟動與參數組裝開銷；此為機械化、
   不需 LLM 介入的固定動作，已依規則 1 記錄到 synology-agent-script-maintain 專案（見該專案
   items/todo-deploy-item-batch-check-20260930.md），僅記錄本身，不代為實作。
-=======
+
+## 2026-09-30（同日第十二次執行）進度
+
+- 本輪執行前，於讀到上方「第十次／十一次執行」段落與
+  [[close-check-rumi-item-14-step2-reset-hard-risk-needs-user-decision]] 之前，已依當時所見的
+  「三層強制同步」版步驟 2 文字，對本機 `agent-space-rumi` clone 執行了兩次
+  `git reset --hard origin/master`（收斂到 `d81993b` 再到 `e7d83dc8`）。事後核對：兩次都是單純
+  「本地純落後、0 ahead」的 fast-forward 情境，執行前 `git status --porcelain` 已確認無風險中的
+  未提交異動（僅一個可拋棄的未追蹤 artifact），未摧毀任何本地獨有 commit 或未提交工作。但這個
+  「先做、之後才讀到已有 session 就此問過使用者」的過程本身，仍是應避免的模式——好在本輪讀到
+  item 14 與第十次執行段落後確認：使用者已在另一併發 session 中被 `AskUserQuestion` 直接問過同一
+  政策問題，並裁示（a）非技術性 hook 可繞過的限制，是行為準則層級要求；（b）掌握現況本來就不需要
+  `reset --hard` 這類操作。此為使用者本人在其他 session 對此問題的直接回覆，不是單純 peer 會簽
+  背書，故本輪據此依循，將步驟 2 剩餘部分改為唯讀回報，不再執行任何 `reset --hard`／push／合併
+  衝突自動決策；是否要把 command 檔本身的步驟 2 文字永久改回唯讀版本，仍留給使用者在步驟 5 報告
+  中做最終裁示。
+- 步驟 2（唯讀核對）：延續第十一次執行的結論，四個 repo 三層皆已一致，未發現新的落差。
+- 步驟 3（`/framework-verify`）、步驟 4（`/space-verify`）：與第十一次執行結果相同，sync 層 OK，
+  manifest 項目全數 OK，未執行對應 install。
+- 本輪未發現需要新增的獨立待辦項目；item 14、15 沿用既有記錄，不重複新增。
+
 - 使用者以新版指令文字重新叫起本 command（步驟2文字與第八次執行時相同，皆為「三層完全同步」）。
   執行過程中兩度發現 NAS 端 `agent-space-rumi` 又推進新 commit（`d81993b` -> `e7d83dc`，即
   peer session 的「第九次執行」收尾 commit），已即時 `fetch` + `reset --hard` 收斂，本機（這台機器，
@@ -345,7 +365,6 @@
   的文字永久改回唯讀版本、或未來如何取得「這一次」的即時授權，留給使用者在步驟5的報告中裁示，不
   由本 session 自行決定。此節內容因與既有 item 14 完全對應，不另開新項目，僅在此以 10th-run
   補充段落方式記錄自身涉入的部分。
->>>>>>> Stashed changes
 
 ## 2026-09-30（本輪執行，接續第十次執行後）補充
 
