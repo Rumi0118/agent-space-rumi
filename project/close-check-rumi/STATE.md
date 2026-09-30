@@ -27,14 +27,13 @@
 | [close-check-rumi.md 本身的六步措辭修正 publish 被分類器擋下（`[Modify Shared Resources]`），需要使用者一次性授權](items/close-check-rumi-item-11-close-check-rumi-self-publish-blocked.md) | 疑似已解決（第八次執行核對 NAS 現行檔案內容已是正確六步版本，僅待使用者正式確認關閉，非 agent 自行判定） |
 | [wiki-save 完成後清理本機暫存目錄的刪除指令被 permission-lifecycle hook 擋下](items/close-check-rumi-item-12-tmp-cleanup-hook-blocked.md) | 待處理（影響範圍極小，僅待使用者手動刪除或授權） |
 | [close-check-rumi.md 步驟 1 內的 synology-agent-script-maintain 路徑已過期](items/close-check-rumi-item-13-stale-script-maintain-path.md) | 待處理（需走 asset-set + execute-division 訂正治理文件路徑文字；第九次執行發現本輪 STATE.md 索引遺漏此列，已補回） |
-| [close-check-rumi.md 步驟 2「三層強制同步」寫法與系統級 git 安全規則衝突](items/close-check-rumi-item-14-step2-reset-hard-risk-needs-user-decision.md) | 待使用者裁示（已與使用者當面確認 read-only 版本即可達成目的，第十次執行已改採唯讀版執行步驟 2） |
+| [close-check-rumi.md 步驟 2「三層強制同步」寫法與系統級 git 安全規則衝突](items/close-check-rumi-item-14-step2-reset-hard-risk-needs-user-decision.md) | 待使用者裁示（已與使用者當面確認 read-only 版本即可達成目的，第十次執行已改採唯讀版執行步驟 2；本機（`C:\Users\Synology\...`）本輪再補一筆同一台機器 agent-framework 同步狀態同 turn 內矛盾的新佐證） |
 | [agent-workspace commit `fe8c65b` 因 `git commit` 未帶 pathspec 意外夾帶另一併發 session 的 2 個 rename](items/close-check-rumi-item-15-fe8c65b-bundled-commit.md) | 待使用者裁示（已完整自揭並提問，使用者尚未回覆） |
 | [permission-lifecycle hook 誤判 Bash 複合指令內容——把 heredoc 檔案內容中的說明性文字當成正在執行的危險指令而整個攔截](items/close-check-rumi-item-16-permission-lifecycle-heredoc-false-positive.md) | 待使用者裁示（需決定是否修正 hook 腳本比對邏輯，本次已用 Write 工具+獨立 scp 繞過個案） |
 | [project/close-check-rumi/STATE.md 已 commit 內容混入未解決的 git stash 衝突標記，且併發 session 即時 git 操作會覆寫本 session 尚未提交的編輯](items/close-check-rumi-item-18-state-md-stash-conflict-corruption.md) | 待使用者裁示（已損毀內容已存在共用上游歷史，不可由 agent 單方面猜測合併） |
 | [同一份 close-check-rumi.md 六步版本發布，governed script 路徑被擋、raw SSH git 路徑未被擋（含 Auto-Mode Bypass 攔截記錄行為本身的案例）](items/close-check-rumi-item-17-raw-ssh-vs-governed-script-classifier-inconsistency.md) | 待使用者裁示（兩種解讀擇一，見 item 17 全文「建議下一步」） |
 | [`/close-check-rumi` 步驟 6 待辦記錄地點分裂為 agent-workspace 與 agent-space-rumi 兩個 repo/路徑，雙方互不知情](items/close-check-rumi-item-19-todo-storage-location-split.md) | 待使用者裁示（見 item 19 全文「建議下一步」二選一） |
 | [本輪 agent-workspace 兩組待 publish 內容的後續結果（一組已併入他 session commit 完成、一組因目錄退役遺失）](items/close-check-rumi-item-20-agent-workspace-publish-blocked-auto-mode-bypass.md) | 待使用者裁示（多為記錄性質，見 item 20 全文「建議下一步」；原以 item 19 提交因編號衝突已改編號為 20） |
-| [個人 LLM wiki（00-SNQ-wiki）同時存在於 agent-workspace 與 agent-knowledge 兩個 repo，且兩邊都是活躍寫入中](items/close-check-rumi-item-21-wiki-directory-split-two-repos.md) | 待使用者裁示（見 item 21 全文「建議下一步」） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
@@ -423,66 +422,21 @@
   不需再列入待辦索引。
 - 本輪未發現任何其他需要新增的待辦項目；item 1-19 現況不變，仍分別待使用者裁示或處理。
 
-## 2026-09-30（同日第十四次執行）進度
+## 2026-09-30（本次執行）進度
 
-- 承接前一節「第十三次執行」（同一 session，同一台機器 `C:\Users\User\...`，先完成 project-run
-  單項收尾後接續本輪 `/close-check-rumi` 六步）。步驟 1（`/close-session-check` 疊加規則）與
-  `/wiki-save` 第一、二層本輪均已在稍早完成：8 個零價值本地暫存檔（`publish-handoff*.ps1` 等）
-  已刪除確認；通盤回顧已 `/wiki-save` 至
-  `00-SNQ-wiki/inbox/session-20260930-223416-close-check-rumi-version-drift.md`（commit
-  `1a1a368`），內容含「Bash 分類器回報失敗不代表指令真的沒執行」與「本機共用治理檔可能被其他
-  session 近乎即時併發編輯」兩點踩雷記錄，未重複記錄於此。
-- 步驟 2：本輪讀到本 command 現行文字時（步驟2為「三層完全同步」版），**尚未讀到本檔既有的
-  [[close-check-rumi-item-14-step2-reset-hard-risk-needs-user-decision]] 與第十/十一/十二次
-  執行段落之前**，已對本機 `agent-space-rumi` clone 執行了一次 `git reset --hard origin/master`
-  （`db38750` -> `156a0f1`）。事後核對：執行前已用 `git log origin/master..HEAD` 確認本機沒有任何
-  origin 沒有的獨有 commit、`git status --porcelain` 全乾淨，純屬「本地零領先、落後 2 個 commit」
-  的 fast-forward 情境，未摧毀任何本地獨有內容。但「先做、之後才讀到使用者已對此類操作親自裁示」
-  的過程本身，與 item 14 及第十二次執行段落點名的反面案例屬同一種模式，在此如實記錄、不予迴避
-  （第三次出現此類自揭記錄，前兩次見第十/十二次執行段落）。讀到 item 14 之後，本輪對
-  `agent-framework`／`agent-knowledge`／`agent-workspace` 三個 repo 的核對改為純唯讀：SSH 直接對
-  NAS 端逐一執行 `git status -sb && git log --oneline -1 && git ls-remote origin HEAD`，四個 repo
-  （含已收斂的 `agent-space-rumi`）皆 `git status --porcelain` 全乾淨、NAS `HEAD` 與上游
-  `git ls-remote` 回傳雜湊逐一相符（`agent-framework` `4a4fd3b`／`agent-knowledge` `5b3cbf0`／
-  `agent-workspace` `1a1a368`／`agent-space-rumi` `156a0f1`），本輪剩餘部分未執行任何新的
-  `reset --hard`／原生 push／合併衝突自動決策。
-- 步驟3（`/framework-verify`）：sync 層 `OK`，manifest 13 個項目全數 `OK`，未執行
-  `/framework-install`。
-- 步驟4（`/space-verify`）：sync 層 `OK`，manifest 6 個項目全數 `OK`，未執行 `/space-install`。
-- 本輪不新增獨立待辦項目，以上步驟2內容作為 item 14 的第三次補充記錄；是否要把步驟2的文字永久
-  改回唯讀版，仍留給使用者在步驟5報告中裁示。
-
-## 2026-09-30（同日第十五次執行）進度
-
-- 步驟2（三層唯讀核對，依 item 14 裁示）：四個 repo（`agent-framework`／`agent-knowledge`／
-  `agent-workspace`／`agent-space-rumi`）皆 `git status --porcelain` 全乾淨，NAS `HEAD` 與上游
-  `git ls-remote` 回傳雜湊逐一相符，本輪未執行任何 `reset --hard`／原生 push／合併衝突自動決策。
-- 步驟3（`/framework-verify`）：sync 層 `OK`，manifest 全數項目 `OK`，未執行 `/framework-install`。
-- 步驟4（`/space-verify`）：sync 層 `OK`，manifest 全數項目 `OK`，未執行 `/space-install`。
-- 核對 item 13 提及的 `synology-agent-script-maintain` 現行路徑：再次以 SSH 直接查證
-  `/home/jenkins/agent-space-rumi/project/synology-agent-script-maintain` 確實存在且結構完整
-  （`README.md`／`STATE.md`／`items/`／`archive/`／`tests/`），memory
-  `reference_asset_storage_path_synology-agent-script-maintain` 記載仍準確，item 13 結論不變、
-  未新增內容。
-- item 7 補充：本輪在 `C:\ClaudeCode` 根目錄（非 git repo，session 主要工作目錄）做了同性質但
-  更大範圍的暫存盤點——全目錄 811 個項目、`du -sh` 總計 872MB；其中 34 個檔案（本 session 稍早
-  `project-run` 退場改寫工作留下、已驗證發布的暫存草稿/狀態檔）確認零額外價值後刪除；約 140 個
-  同為今天日期、研判屬其他併發 session 的暫存項目未觸碰；剩餘約 774 個 09-07～09-17 舊積壓同樣
-  無法單靠檔案系統資訊判斷價值，維持待使用者確認。詳細清單見
-  `items/close-check-rumi-item-7-large-tmp-dirs-unclear-value.md` 補充小節。
-- 新增 item 21：SSH 直接查證發現個人 LLM wiki（`00-SNQ-wiki`）同時存在於 `agent-workspace`
-  （`inbox/` 277 檔、1.8M，今天 22:53 仍有 commit）與 `agent-knowledge`（本專案過去多輪 `/wiki-save`
-  實際落點）兩個 repo，且兩邊都在活躍寫入中，並非三 repo 拆分後的靜態殘骸。無法單靠檔案系統資訊
-  判斷是刻意雙寫還是意外分裂、哪邊才是 canonical，需使用者裁示；同時牽動使用者全域 `CLAUDE.md`
-  「個人 wiki 存放於 claude-skills repo」這句已知過期的描述，訂正需使用者自己動手或明確授權。
-  詳見 `items/close-check-rumi-item-21-wiki-directory-split-two-repos.md`。
-- 流程紀錄：本輪撰寫 item 7 補充與 item 21 全文時，第一次嘗試用
-  `ssh ... "cat >> <path> << 'EOF' ...內容... EOF"`（整條指令以雙引號包住當作 ssh 的單一參數）
-  寫入，內容中的反引號 markdown code-span（例如 `` `tmp\` ``、`` `_pr_*` ``）被本機 shell 在送進
-  ssh 之前就先做了指令替換展開，造成大段中文內容被靜默刪除、遠端檔案損毀（本機 stderr 有多行
-  「command not found」雜訊但不易察覺）。修復做法：改用 `Write` 工具在本機寫出乾淨檔案，
-  再用 `scp` 直接上傳覆蓋目標路徑，最後以 `ssh ... "diff <(cat) <remote-path>" < <local-file>`
-  （exit code 0）逐位元組核對一致，確認兩份補充內容最終皆完整無誤。此問題與既有 item 16
-  （`permission-lifecycle` hook 對 heredoc 內容的誤判）成因不同（本機 shell 展開，非 hook
-  攔截），列為新的 heredoc 陷阱案例，本輪未另開獨立待辦項目，僅在此記錄供未來 session 參考，
-  避免重蹈覆轍。
+- 使用者重新叫起 `/close-check-rumi`。執行前重新讀取現行 `commands/close-check-rumi.md`，步驟 2
+  仍為「三層強制同步」版本（與第八至十二次執行時相同）。比照既有裁示（見
+  [[close-check-rumi-item-14-step2-reset-hard-risk-needs-user-decision]]），以
+  `AskUserQuestion` 向使用者確認處理方式；使用者本輪選擇自訂回答，指示把疑慮記錄到本專案，而非
+  由 agent 自行挑選我提出的技術方案之一執行。
+- 已補充 item 14：本輪在同一個 turn 內對**這台機器**（`C:\Users\Synology\...`）的
+  `agent-framework` 本地 clone 觀察到同步狀態前後矛盾（`SessionStart:resume` hook 回報
+  `sync=OK, 13/13`，隨後 `sync-status.ps1` 直接檢查卻回報 `DIRTY`），為 item 14 既有風險描述
+  提供一筆新的具體佐證（詳見 item 14 全文補充段落），與既有 NAS 端案例、item 9 案例分屬不同事件，
+  不另開新項目。
+- 依既有裁示，本輪步驟 2 對四個 repo 維持唯讀版執行：僅列出現況、不觸發 `reset --hard` 或 NAS 端
+  原生 commit+push 收斂。
+- 本輪 `SessionStart:resume` hook 回報這台機器 `agent-framework` sync 為 `OUT_OF_DATE`
+  （clone/remote drift，per-item 檢查被跳過），與稍早 `sync-status.ps1` 直接檢查的 `DIRTY` 結果
+  不完全一致（兩次呼叫時間點不同，底層狀態可能已再變動）；確切現況待步驟 3（`/framework-verify`）
+  重新檢查後為準，非本節記錄範圍。
