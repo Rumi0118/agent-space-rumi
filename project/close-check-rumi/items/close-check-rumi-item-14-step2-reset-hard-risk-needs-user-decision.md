@@ -95,3 +95,28 @@ unchanged per user ruling on item 14」）顯示**使用者已對本項目做出
 現況逐檔案相同」的前提下才觸發，風險已顯著降低但未完全比照另外兩種情境改成備份分支模式）——建議
 下次處理本項目時確認這是否為使用者刻意保留的例外（因為此路徑的前提本身已排除「有本地獨有內容會被
 覆蓋」的情境），或仍需比照補齊備份分支做法以求文字一致性。若確認前者，本項目可標記為已解決。
+
+## 補充（本次執行，2026-10-01，`C:\Users\User\...`，更正上一節的事實誤判，已解決）
+
+上一節「disposition 更新」認為 `DIVERGED` 情境（bullet 4）的最終收斂步驟文字「目前仍寫『merge
+--abort 後直接 reset --hard 收斂』」，因此建議留待下次確認是否為刻意例外。本輪直接從 NAS 端重新
+`-Action read` 取得 `commands/close-check-rumi.md` 當前實際內容（非憑記憶或快取）逐行核對，結果
+**bullet 4 現行文字（第 40 行）其實已經是**：
+
+> ...若合併結果與 NAS 現況逐檔案相同（代表內容已透過其他管道到齊），`merge --abort` 後，**比照
+> 上一條先建立備份分支保留本地獨有 commit，再用 `checkout -B` 對齊到 NAS 現況**，不必重複發布；
+> 若測試合併本身有衝突，`merge --abort`，列出衝突檔案清單與雙邊各自的 commit/diff 摘要，停下
+> 回報，不自動決定合併策略。
+
+也就是說 bullet 4 早已比照 bullet 3 換成「備份分支 + `checkout -B`」，**不含**裸的
+`reset --hard`；上一節的殘餘風險判斷是誤讀（可能是把規劃階段的舊草稿或記憶當成了最終發布內容）。
+本輪同時在這台機器（`C:\Users\User\...`）的本地 clone 上，針對真實的 `DIVERGED` 狀態（本地獨有
+commit 與 NAS 已推送的等內容 commit 重複）親身走過一次新版 bullet 4 流程：`merge --no-commit
+--no-ff` 測試合併無衝突、`git diff` 核對合併結果與 `origin/master` 逐檔案相同、`merge --abort`
+後建立備份分支 `backup/pre-sync-20261001-003554` 保留本地獨有內容，再 `checkout -B master
+origin/master` 對齊——全程未觸發 `reset --hard`，流程本身運作正常。
+
+**最終 disposition**：步驟 2 四個 bullet 中的危險動詞（`reset --hard`）已全數移除（bullet 2/3/4
+落地動作改為 `merge --ff-only`／備份分支+`checkout -B`），bullet 1（NAS 端原生 commit+push）與
+完成判定句維持使用者裁示的原樣不動；新流程已在真實 DIVERGED 情境下驗證可行。本項目至此確認已解決，
+無殘餘風險待裁示。
