@@ -172,3 +172,22 @@
 - 步驟 4（`/space-verify` -> `/space-install`）：`sync-status` 為 `DIRTY`，`bootstrap-install.ps1`
   正確拒絕執行（`RESULT: REFUSED (sync-status=DIRTY)`），未觸碰任何部署目標。
 - 新增 item 11：本機修正完成的六步措辭 publish 被分類器擋下兩次（詳見上方索引與 Blockers）。
+
+
+## 2026-09-30（同日第七次執行）進度
+
+- 使用者指示先把 `commands/close-check-rumi.md` 更新到六步版本（新增步驟 6：待辦分類記錄，無條件
+  執行）再執行。比對 HEAD（`b2a7958`，四步版）／staged（與 origin `03b3879` 相符，六步但 intro 行
+  仍誤寫「四步」）／本機 worktree（已進一步訂正 intro 行與步驟 6 檔名慣例）三層後，確認本機 worktree
+  版本已是最正確版本，直接以此發布：rumi725p 直接 SSH commit `b0da822`（訂正 intro 行＋統一
+  item-6 檔名慣例為既有 `items/close-check-rumi-item-N-<slug>.md` 格式），隨即發現 scp 傳輸引入
+  CRLF，補一個新 commit `a044ef6`（`sed -i 's/\r$//'` 正規化回 LF）訂正。
+- 步驟 3（`/framework-verify`，本機 `C:\Users\Synology\...`）：`DIRTY`，`0 ahead / 8 behind`
+  origin/master，3 個 `AD` 檔案（`commands/wiki-save.md`、`skills/wiki-save/{README,USER-PROMPT}.md`）
+  未變。依契約 `DIRTY` 一律拒絕，未執行 `/framework-install`，僅回報現況。
+- 步驟 4（`/space-verify`，本機 `C:\Users\Synology\...`）：`DIRTY`（真分歧），`6 ahead / 24 behind`
+  origin/master。依契約同樣未執行 `/space-install`，僅回報現況。
+- 兩項發現皆已追加到既有 [[close-check-rumi-item-5-local-clone-drift-needs-review]] 的補充段落，
+  未另開新項目（與本項既有記載的機器/repo 完全對應，屬既有現況持續惡化的追蹤更新，非新變因）。
+- 步驟 1（`/close-session-check` 疊加規則）、步驟 2（四個 host repo 乾淨度檢查）本輪維持只讀觀察，
+  未發現需要新增項目的獨有現象；步驟 6 的記錄動作即本次對 item 5 的補充，本節即其對應說明。

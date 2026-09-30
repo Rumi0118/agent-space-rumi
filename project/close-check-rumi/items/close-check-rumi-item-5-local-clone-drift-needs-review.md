@@ -28,7 +28,50 @@
    rebase/merge 有覆蓋掉一邊工作的風險。本地未提交的 `commands/close-check-rumi.md` 修改
    意圖明確（本次指令調整內容，已透過 asset-set + execute-division 走治理流程發布到遠端，
    本機工作區本身故意留著未 commit，因本機與 origin 已分歧，不走本機一般 push）。
+3. **具體核對過 `agent-space-rumi` 落後的 21 個 commit 內容，發現其中包含**
+   `6075b6a permission-lifecycle: remove git reset --hard / git clean -f / git push --force
+   hard-deny rules, drop dead git-clean-gitignored-only whitelist entry, sync SKILL.md/README.md,
+   bump v1.12.0 -> v1.14.0` 與 `e36c989 permission-lifecycle: close TODO for permission-lifecycle
+   git-force/reset-hard/clean-f hard-deny removal, archive item, update STATE.md index counts`
+   （另有 `98cfc0b`/`bbb61be` restructuring）。這代表：本 session 稍早遇到的「`git reset --hard`
+   等破壞性指令無白名單、無法透過對話授權解除」這條硬擋，其實是使用者已經決議移除、且已合併到
+   origin 的**舊政策**——本機實際部署生效中的
+   `C:\Users\Synology\.claude\hooks\permission-lifecycle\hook-pretooluse-block.ps1` 只是還沒跟著
+   本機 clone 落後的 21 個 commit 一起更新，不是仍然有效的長期政策。這個發現本身也是決定合併
+   策略時的重要依據（至少這一段落後內容沒有跟本機獨有的 6 個 commit 衝突，可以放心採納）。
+4. 另發現未提交、未追蹤的 `project/space-install/` 目錄，與 origin 的 `c70383c`/`cb8c334`
+   （space-install 專案的新增/紀錄 commit）關係尚未核對清楚，是否為同一份內容的本機殘留副本、
+   或本機獨有的另一份草稿，需要一併納入人工檢視範圍，不建議在合併策略確定前單獨處理。
 
 ## 建議下一步
 
-使用者親自檢視兩邊 log（`git log origin/master..master` 與反向），決定合併策略。
+使用者親自檢視兩邊 log（`git log origin/master..master` 與反向），決定合併策略；上述第 3 點的
+發現（落後內容包含使用者自己已決議的政策移除）可作為「這批落後 commit 大致可以安心採納」的
+參考依據，但仍建議先確認第 4 點的 `project/space-install/` 目錄歸屬，再執行合併。
+
+
+## 補充（2026-09-30，同日第七次執行 `/close-check-rumi`，六步版本首次執行）
+
+本輪先將 `commands/close-check-rumi.md` 更新為六步版本（新增步驟 6：待辦分類記錄，無條件執行）
+並發布落地（rumi725p 直接 SSH commit `b0da822`「fix intro line to say six steps, align item-6
+file naming with existing item-N-<slug> convention」，隨即因 scp 從 Windows 傳輸引入 CRLF，另補一個
+新 commit `a044ef6`「normalize line endings to LF」訂正），再重新執行步驟 3/4 驗證。
+
+重新核對本機（`C:\Users\Synology\.claude\...`）兩個 clone 現況，與本項原記載相比皆持續惡化：
+
+- `agent-framework`：`sync-status.ps1` 回報 `DIRTY`，`git rev-list --left-right --count` 查證為
+  `0 ahead / 8 behind` origin/master（較 [[close-check-rumi-item-3-wiki-save-version-mismatch]]
+  先前提及的「落後 5 個 commit」又退步 3 個）。三個 `AD`（已刪除、未提交）檔案不變：
+  `commands/wiki-save.md`、`skills/wiki-save/README.md`、`skills/wiki-save/USER-PROMPT.md`。
+- `agent-space-rumi`：`6 ahead / 24 behind` origin/master（先前查證為 23-24 behind，本輪多了一個
+  新 commit，證實本項「真分歧」現況持續在雙邊各自累積、未隨時間自動收斂）。本機工作區的
+  `commands/close-check-rumi.md` 未提交差異，本輪確認就是六步版本這批內容——已如上述透過 rumi725p
+  直接 SSH commit 發布到 origin，本機這份未提交差異依本項既有處置方式維持故意不 commit（本機與
+  origin 仍分歧，直接 push 會失敗），不需要新增處置。
+
+依 `/framework-install`／`/space-install` 契約，兩者對 `DIRTY` 狀態一律直接拒絕、不嘗試任何自動
+pull/merge，本輪步驟 3、4 因此在呼叫 install 前即可預期為「拒絕執行、僅回報現況」，已如此執行，
+未對任一 repo 做任何自動調諧嘗試。
+
+**disposition**：現況持續惡化但屬本項既有結論涵蓋範圍（人工合併判斷、無新變因），不需另立新項目；
+建議下一步不變（使用者親自檢視兩邊 log 決定合併策略）。
