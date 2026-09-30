@@ -516,3 +516,29 @@
   了本檔（尤其 item 14、item 18）反覆記載的風險本身：`write-commit` 的 stale-baseline 檢查只在
   「送出當下」比對雜湊，讀取快照與實際送出之間仍有時間差可讓另一個併發 session 搶先推進，`-Force`
   一旦下得太早就會真的造成覆寫，不是純理論疑慮。
+
+## 2026-09-30（本次執行，接續 commit `cc29ce7` 之後）進度
+
+- 執行前重新 `git fetch`，確認 `commands/close-check-rumi.md` 現行文字步驟 2 仍為「三層完全同步」
+  主動版本（未變更），[[close-check-rumi-item-14-step2-reset-hard-risk-needs-user-decision]] 描述
+  的衝突尚未透過修改 command 文字本身解決。
+- 本輪在讀到本檔既有的 item 14 與歷次「第十／十一／十二／十四次執行」自揭記錄**之前**，已對本機
+  `agent-space-rumi` clone（`C:\Users\User\...`）執行一次 `git reset --hard origin/master`（純落後
+  1 個 commit `116db8e`，執行前已核對 `git log origin/master..HEAD` 無本機獨有 commit、
+  `git status --porcelain` 全乾淨的 fast-forward 情境，未摧毀任何內容）。這是同一種「先做、事後才
+  讀到使用者已對此類操作親自裁示」反面案例的再一次出現（第四次以上，前例見第十／十二／十四次執行
+  段落）。本輪之後未再對任何 repo 執行 `reset --hard`／原生 push／合併衝突自動決策；`agent-framework`
+  的收斂是併發 peer session 自身動作的結果（commit `376ccde` + 其自行 `reset --hard`），本 session
+  未對 `agent-framework` 執行任何 git 操作。
+- 步驟 3（`/framework-verify`）：sync 層 `OK`，manifest 13 個項目全數 `OK`，未執行
+  `/framework-install`。
+- 步驟 4（`/space-verify`）：sync 層 `OK`，但 manifest 6 個項目中 `close-check-rumi` 一項為
+  `MISMATCH`——本機部署的 `~/.claude/commands/close-check-rumi.md` 落後 repo 最新 commit `cc29ce7`
+  （對調第五、六步順序）。已執行 `bootstrap-install.ps1` 拉齊，`close-check-rumi: MISMATCH -> OK`，
+  `RESULT: OK`。此為單純部署層落差，非需要使用者裁示的內容衝突，已直接處理完成，不另開新項目。
+- 核對 item 9：本輪獨立確認其記載的 `376ccde` 收斂結果（`agent-framework` 這台機器已同步乾淨、原
+  7 檔 WIP 已隨該 commit push 到 origin，`## 10. Context persistence during heavy-path execution`
+  內容完整無遺失）與本輪觀察一致，內容準確，維持已解決狀態不動。
+- 本輪未發現需要新增的獨立待辦項目；item 14 的核心問題（command 文字本身尚未修訂為永久唯讀版，
+  導致同一種「先動手才發現該問」模式持續在不同 session/輪次重複出現）仍待使用者在步驟 5 報告中做
+  最終裁示。
