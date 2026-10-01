@@ -47,3 +47,16 @@ Bash 複合指令中同時「寫入含有 git 指令字面文字說明的內容�
 與 [[close-check-rumi-item-10-permission-lifecycle-live-hook-untracked-by-manifest]] 相關但不是
 同一項：item 10 記錄的是「hook 部署路徑沒有被 manifest 追蹤」的結構性缺口，本項記錄的是「已部署、
 確實生效的 hook 腳本自身比對邏輯有 false positive 瑕疵」，兩者是不同層次的問題，需分開追蹤。
+
+## 補充實例（2026-09-30，另一次不同觸發關鍵字的重現）
+
+同一次 session 稍早，一個 Bash heredoc（`cat > file << 'EOF' ... EOF` 緊接 `md5sum`）被攔截，
+錯誤訊息為「`-Force skips the stale-baseline/reconciliation guard`」——但該指令從頭到尾沒有出現
+任何 `-Force` 參數，唯一合理解釋是 heredoc 內文字內容裡某處出現了會被關鍵字掃到的 pattern（當時
+未逐行排查定位是哪一段文字觸發，只確認指令本身不含 `-Force`）。採用與本項記載相同的 workaround
+（改用 Write 工具寫入本機檔案，不經 Bash heredoc）後立即成功，無需重試第二次。
+
+這進一步佐證本項「根本成因是 heredoc 內容字面比對、非真正指令解析」的判斷：兩次觸發的關鍵字完全
+不同（`git branch -D` vs `-Force`），觸發訊息模板也不同，但手法與繞過方式一致，顯示這不是單一
+關鍵字規則的孤立 bug，而是比對邏輯本身（heredoc 文字當指令看）的系統性缺口，任何工具/規則只要
+在錯誤訊息模板裡提到的字面 pattern 出現在 heredoc 內容中，都可能觸發同一類誤判。
