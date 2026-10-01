@@ -1,0 +1,40 @@
+# 2026-10-01 新增待辦：scp+ssh cat 安全 append 手法可包裝成小工具
+
+## 現象
+
+本次 session 處理 `permission-lifecycle` Signal B 稽核發現、`close-check-rumi` item 23 補充、
+`synology-agent-script-maintain` 交叉參照等三個待辦記錄時，反覆使用同一套手動流程：
+
+1. 用 `Write` 工具在本機暫存檔寫好要追加的內容
+2. `scp` 上傳到 NAS `/tmp/` 暫存路徑
+3. `ssh ... cat <tmpfile> >> <target-file>` 追加到遠端目標檔案
+4. 用 `wc -l` 取本機暫存檔行數，再用 `diff <(cat local) <(ssh tail -n <行數> remote)` 核對逐字落地
+5. 確認 `exit=0` 後刪除本機暫存檔
+
+三次操作完全同構，只有本機暫存檔路徑／遠端目標路徑／內容三個變數不同。
+
+## 為什麼不需要 LLM 判斷（Session 收尾要求規則 1 的固定動作）
+
+這是純機械式的「寫檔案＋上傳＋append＋核對＋清理」管線，每一步的邏輯都不需要任何語意判斷——
+給定「本機來源檔路徑」「遠端目標檔路徑」兩個輸入，流程完全確定。目前靠每次手動重敲 5 道指令
+組成，容易漏做核對步驟（本 session 內就曾因 `tail -n` 猜錯行數產生假陽性 diff，見下方備註）。
+
+## 建議下一步
+
+包成 `synology-git-backend` 的一個新 action（例如 `-Action append-verified`），或獨立小 wrapper
+script，介面：
+
+```
+<script> -LocalFile <本機來源檔路徑> -RemotePath <遠端目標檔路徑>
+```
+
+內部固定執行上述 5 步，核對失敗時明確報錯並保留本機暫存檔（不自動刪除），核對成功才回報
+「已確認落地、本機檔案可視需要刪除」。
+
+備註：本次操作中曾因本機檔案未先 `wc -l` 就猜 `tail -n` 行數，導致核對出現假性不一致——
+新工具應該自動抓本機檔案的實際行數，不讓呼叫端猜數字。
+
+## 相關
+
+與待辦分類原則一致：見 `synology-agent-script-maintain` 既有的其他「固定動作可自動化」類待辦
+（例如 `items/todo-deploy-item-batch-check-20260930.md`）。

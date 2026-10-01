@@ -61,7 +61,7 @@
 | — | publish noise檢測缺partial-force選項，已解決（2026-09-04） | [archive/todo-backlog-publish-partial-force-solved.md](archive/todo-backlog-publish-partial-force-solved.md) |
 | — | 新增「單檔原子讀取-比對-覆寫-commit」動作，防止多session併發改同一檔案的內容衝突，已完成（2026-09-05） | [archive/todo-backlog-atomic-write-commit-action-done.md](archive/todo-backlog-atomic-write-commit-action-done.md) |
 
-## 待辦索引表（74 項）
+## 待辦索引表（75 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -140,6 +140,7 @@
 | 2026-09-21 | 2026-09-21 新增待辦：本 session pinned working directory 造成 `tmp_project_run` 空殼目錄無法移除，待下個 session 清掉 | [items/todo-pinned-dir-stub-cleanup-20260921.md](items/todo-pinned-dir-stub-cleanup-20260921.md) |
 | 2026-09-23 | 2026-09-23 新增待辦：把「read → 本機編輯 → write → publish」流程固化成一個 command 範本，供以後修改遠端 governed repo 檔案並 push 的場景重複使用 | [items/todo-command-template-read-edit-write-publish-flow-20260923.md](items/todo-command-template-read-edit-write-publish-flow-20260923.md) |
 | 2026-09-25 | 2026-09-25 整併自 `permission-lifecycle-audit` 專案的 STATE.md 全文（332 行，逐字保留，未拆分未摘要），仍含多項未結案待辦（heredoc quote-stripping 修復、PowerShell 變數賦值前綴 wildcard 盲點、Edit/Write path-cluster 暫存目錄重新設計、`/close` 移除 `permission-cross-machine-sync` 依賴、`rm -rf` §B 硬擋 fallback 設計、hooks/script 子目錄遷移未收尾、SKILL.md 版本落後等），故歸類待辦而非已完成；2026-09-26 補充一次新的 watermark 觸發訊號（allow rule delta 1901，總數 1951），詳見連結檔案 | [items/todo-permission-lifecycle-audit-merged-source-20260925.md](items/todo-permission-lifecycle-audit-merged-source-20260925.md) |
+| 2026-10-01 | 2026-10-01 新增待辦：session 內反覆手動執行 scp+ssh cat 安全 append 核對清理流程，可包裝成 synology-git-backend 新 action 或獨立 wrapper script | [items/todo-safe-append-wrapper-20261001.md](items/todo-safe-append-wrapper-20261001.md) |
 
 ## Blockers
 
