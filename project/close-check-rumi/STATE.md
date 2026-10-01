@@ -91,6 +91,7 @@
 | [`close-session-check` 本機 symlink 懸空，且未列入 agent-framework 的 install-items.json manifest](items/close-check-rumi-item-38-close-session-check-manifest-gap.md) | 待使用者裁示（見 item 38 全文「建議下一步」） |
 | [4 個本機 symlink 懸空，正本內容在四個治理 repo 中均遍尋不到（delegation-enhance/delegation-maintenance/smb-install-folder/synology-agent-workspace）](items/close-check-rumi-item-39-dangling-symlinks-orphan-skills.md) | 待使用者裁示（見 item 39 全文「建議下一步」） |
 | [archive-move 對 MSYS 路徑亂碼檔名沒有保護，失敗訊息不指向真因](items/close-check-rumi-item-40-archive-move-msys-filename-corruption.md) | 待裁示（已手動排查並清理完成本次實例，建議 script 層加偵測/修復，見 item 40 全文） |
+| [agent-knowledge NAS 端 automation-synoci/synoCI 四個檔案來源不明的未暫存刪除](items/close-check-rumi-item-41-agent-knowledge-synoci-ambiguous-deletion.md) | 待使用者裁示（已先用 `git checkout HEAD --` 還原保留內容，見 item 41 全文「建議下一步」） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
@@ -818,5 +819,27 @@
   歷史記錄性質，依歷史記錄不回溯改寫原則維持原樣；`agent-framework` 無命中。確認無其他仍生效的
   command/skill 治理文件引用同一過期路徑。
 - item 13 索引列狀態同步更新為已解決，全文收尾段落見該檔案。
+
+## 2026-10-02（本輪，本機 `C:\Users\User\...`）六步執行
+
+- 步驟1（`/close-session-check` 疊加規則）：Intent 1-3 均 None；Intent 4 清掉 `C:\ClaudeCode` 根目錄下
+  57 個孤兒 `.basehash` 側車檔（本體檔案已不存在，含 `wiki-save-close-check-rumi-20261002.md.basehash`），
+  236 個仍有對應本體的 `.basehash` 維持不動；確認不需重複記錄步驟2機械化待辦（已有
+  `synology-agent-script-maintain` 專案 `items/todo-close-check-rumi-step2-sync-script-20261001.md`
+  涵蓋）；`/wiki-save` 兩層皆已觸發，通盤回顧寫入
+  `agent-workspace/00-SNQ-wiki/inbox/session-20261002-015906-project-run-tier-and-close-check-rumi.md`
+  （commit `a70a87b`）。
+- 步驟2（四個 repo 三層同步）：`agent-framework`／`agent-workspace`／`agent-space-rumi` 三層原已乾淨
+  一致，未需介入。`agent-knowledge` NAS 端發現未追蹤的 `checklist/source/`（27 個檔案，核對為合法
+  歷史參考內容）→ 已 commit+push，commit `87197e3`。同一次掃描另發現來源不明的未暫存刪除
+  （`automation-synoci/synoCI/` 4 個檔案）→ 判斷無法確認是否刻意，未一併提交，已用
+  `git checkout HEAD --` 還原保留現狀，詳見新增 item 41。
+- 步驟3（`/framework-verify`）：sync 層 `OK`，16 個 manifest 項目全數 `OK`，未執行 `/framework-install`。
+- 步驟4（`/space-verify`）：sync 層 `OK`（修正呼叫 `sync-status.ps1` 時 bash 對 `-Command` 參數內
+  `$env:USERPROFILE` 雙引號展開導致誤判 `NOT_INSTALLED` 的問題，改單引號包住整段 `-Command` 後重測
+  即正確回報 `OK`），6 個 manifest 項目全數 `OK`，未執行 `/space-install`。
+- 步驟5（待辦分類記錄）：新增 item 41（上述 `synoCI` 來源不明刪除）。
+- 步驟6：回報已彙整本輪步驟 1-5 實際執行內容，逐步驟依其唯讀/主動同步/verify-conditional-install
+  性質分別呈現，交付使用者。
 
 
