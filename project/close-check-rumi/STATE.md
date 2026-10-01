@@ -624,3 +624,29 @@
   路徑展開）；加上環境變數 `MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL="*"` 後重試即成功。性質與既有
   wiki 記載的 MSYS 路徑轉譯問題一致，但這次是在 `read`／`scp` 下載路徑上遇到、且是明確報錯（非
   假成功），修法已驗證有效。
+
+## 2026-10-01（本輪，接續 item 22 解決補記之後）進度
+
+- 使用者這次先指示修正本 command 檔步驟 6 的回報措辭本身（原本寫死「彙整步驟 1-4」，導致步驟 5
+  被整個排除在報告之外），已改成開放式寫法（涵蓋每一個已執行步驟，不寫死範圍），publish 為
+  commit `4b2a01f`，本機 clone 已 `merge --ff-only` 收斂（過程中一併拉入另一併發 session 的
+  `item-23`/`item-5`/permission-lifecycle-audit 等 4 個 commit）。隨後使用者才重新叫起
+  `/close-check-rumi` 本身，本節即該次六步執行的記錄。
+- 步驟1（`/close-session-check` 疊加規則）：Intent 1-4 掃描完成（細節已於本輪稍早的對話中呈現，
+  非本節重複摘要），`/wiki-save` 第一、二層皆已觸發。寫入 inbox 筆記
+  （`session-20261001-104342-close-check-rumi-item14-step6.md`）時遇到一次良性併發：
+  `write-commit` 的 git-commit 步驟回報失敗（exit 1），追查後發現是另一併發 session 自己的
+  commit（`10298d8`）搶先把本檔一併掃入它自己的 commit 範圍——以 MD5（`5bcb4401282bb53c8f90f360d678e27c`）
+  核對本機草稿與遠端落地內容逐位元組相同，確認內容無遺失，僅是「併入別人的 commit」而非「我自己的
+  commit」，未對該 peer commit 做任何 rebase/amend 處理。
+- 步驟2（四個 repo 三層完全同步）：執行時四個 repo（`agent-framework`／`agent-knowledge`／
+  `agent-workspace`／`agent-space-rumi`）皆已是三層一致狀態，未觸發任何決策樹分支（NAS 無未提交
+  異動、本地無落後/領先/分歧），零介入完成。
+- 步驟3（`/framework-verify`）：sync 層 `OK`，manifest 13 個項目全數 `OK`，未執行
+  `/framework-install`。
+- 步驟4（`/space-verify`）：sync 層 `OK`，manifest 6 個項目全數 `OK`，未執行 `/space-install`。
+- 步驟5（待辦分類記錄）：本輪未發現需要新增獨立項目的能力外現象。步驟1記錄的 wiki-save 併發
+  commit 一事屬良性競態——內容已驗證無遺失、未卡住任何後續步驟、也不需要使用者裁示取捨，性質上
+  與本檔先前多輪記載的「併發覆寫但核對後內容相同」案例相同，依既有慣例僅在此如實記錄，不另開
+  `items/close-check-rumi-item-N-*.md` 條目。既有 item 1-23 現況不變，分別仍待使用者裁示或已標記
+  已解決。
