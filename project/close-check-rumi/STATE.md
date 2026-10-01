@@ -22,6 +22,30 @@
   同步本輪部分完成（HEAD 一致，工作區非乾淨）。本機兩個有 clone 的 repo（agent-framework/
   agent-space-rumi）皆已確認與 origin 同步：agent-framework 本機 clone 乾淨無異動；
   agent-space-rumi 本機落後 12 個 commit，已 `fetch` + `merge --ff-only` 收斂到 `7b768ee`。
+- 2026-10-02：六步版本執行步驟 1-4。步驟 2 檢查時四個 repo 三層已全數收斂一致（agent-framework／
+  agent-space-rumi 本機 clone 與 origin `0 0` 無落差，agent-workspace／agent-knowledge NAS↔上游
+  乾淨），為並行/前一 session 成果，本輪未需額外同步動作。步驟 3（`/framework-verify` →
+  `/framework-install`）修復 3 項部署落差（`project-run-command` MISMATCH、`qa-execution-mode`
+  JUNCTION_MISMATCH、`qa-execution-mode-command`/`qa-execution-mode-sessionstart-hook`
+  MISSING），重驗全數 `OK`。步驟 4（`/space-verify` → `/space-install`）修復 `close-check-rumi`
+  命令本身 MISMATCH（即先前 item 13 處理時發現「NAS 內容已修正但本機已部署版本仍是舊路徑文字」
+  的那個落差），`bootstrap-install.ps1` 回報 `RESULT: OK`。另外發現並更正一筆錯誤診斷：
+  2026-10-01 item 13 的 write-commit 失敗其實是呼叫到落後副本 `tools/synology-git-backend/
+  synology-git-backend.ps1`（v2.8.2）而非真正的版本落差，正本在 `skills/` 底下（v2.11.1），已
+  更正對應 MEMORY 並發一筆 wiki-save 更正筆記（commit `99ae0c9`）。新增 item 38、39 記錄本輪
+  掃描發現的本機 symlink 懸空問題。
+- 2026-10-02（同日另一輪執行）：步驟 2 四個 repo 三層再度確認一致（`agent-framework` 本機/
+  NAS/上游皆為 `eac5345`；`agent-space-rumi` 過程中兩度被並行 session 推進，皆以 `merge --ff-only`
+  收斂至 `3bb0a8c`；`agent-knowledge`/`agent-workspace` 無本機 clone，NAS↔上游皆乾淨無待推送
+  commit）。步驟 3（`/framework-verify`）sync `OK`，16 項 manifest 全數 `OK`，未需 install。
+  步驟 4（`/space-verify`）sync 一度因並行 session 推進顯示 `OUT_OF_DATE`，`merge --ff-only`
+  收斂後重驗 `OK`，6 項 manifest 全數 `OK`，未需另外 install。步驟 1 清理 `C:\ClaudeCode\tmp`
+  時發現一批 MSYS 路徑亂碼殘留目錄（根因是另一條 bash 指令的 `$(...)`/管線符號誤寫入檔名），
+  已手動排查、確認內容為已安全 commit 的 coverage 測試腳本重複副本後，重新命名並隨同整個
+  `tmp` 一併 `archive-move` 到 NAS（`tmp.zip`，SHA256 核對通過）；另刪除已完全落地、內容已
+  完整留存於 `agent-workspace/asset-maintain/project-running-maintain` 的過期本機 plan 檔
+  （`~/.claude/plans/majestic-hatching-kite.md`）。新增 item 40 記錄 archive-move 對這類
+  MSYS 亂碼檔名缺乏偵測/修復機制的 script 層缺口。
 
 ## 待辦
 
@@ -64,6 +88,9 @@
 | [`agent-space-rumi` 本機 clone 測試合併產生真實衝突（`project/synology-agent-script-maintain/STATE.md`），已 abort 待人工裁決](items/close-check-rumi-item-35-agent-space-rumi-local-clone-conflict.md) | 待使用者裁示（見 item 35 全文「建議下一步」） |
 | [`agent-workspace` 本機 scratch clone 有過期 staged rename 擋住快轉，已停下回報](items/close-check-rumi-item-36-agent-workspace-stale-staged-rename.md) | 待使用者裁示（見 item 36 全文「建議下一步」） |
 | [`agent-space-rumi` 本機 clone 另有未提交的 in-progress 改動（`nas-rev-sync` action），與 item 35 分屬不同層面問題](items/close-check-rumi-item-37-agent-space-rumi-uncommitted-nas-rev-sync.md) | 待使用者裁示（見 item 37 全文「建議下一步」） |
+| [`close-session-check` 本機 symlink 懸空，且未列入 agent-framework 的 install-items.json manifest](items/close-check-rumi-item-38-close-session-check-manifest-gap.md) | 待使用者裁示（見 item 38 全文「建議下一步」） |
+| [4 個本機 symlink 懸空，正本內容在四個治理 repo 中均遍尋不到（delegation-enhance/delegation-maintenance/smb-install-folder/synology-agent-workspace）](items/close-check-rumi-item-39-dangling-symlinks-orphan-skills.md) | 待使用者裁示（見 item 39 全文「建議下一步」） |
+| [archive-move 對 MSYS 路徑亂碼檔名沒有保護，失敗訊息不指向真因](items/close-check-rumi-item-40-archive-move-msys-filename-corruption.md) | 待裁示（已手動排查並清理完成本次實例，建議 script 層加偵測/修復，見 item 40 全文） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
