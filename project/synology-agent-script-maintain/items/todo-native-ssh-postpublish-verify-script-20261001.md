@@ -83,3 +83,74 @@ script 介面：
 
 本次操作對象：`agent-workspace` repo
 `asset-maintain/project-running-maintain/CONTRACT-PLAN-EXECUTE-QA-SPEC.md`，commit `74bb5c8`。
+
+## Contract（`/project-run` 2026-10-02）
+
+**路徑判斷**：輕量路徑。理由：新增一支獨立 script 檔案，不涉及 `agent-framework` 下的
+SKILL.md／README.md／command 定義檔或跨專案共用慣例，範圍可逆（新檔案可直接刪除，不影響既有
+`synology-git-backend.ps1` 本體行為）。
+
+**分級**：Tier 2（比照 `/plan` 模式寫完整書面計畫）。理由：改動橫跨多個檔案（新 script 本體、
+`synology-git-backend` 的 README.md 說明更新、本 item 檔案自身的 Evidence 記錄），且做法需要
+多步驟說明（兩個互補介面、共用底層核對邏輯、連線參數來源），不是單一檔案的簡單對話即可決定。
+
+**範圍（Scope）**：
+
+新增一支獨立於 `synology-git-backend.ps1` 本體之外的 companion script，暫定命名
+`native-publish-verify.ps1`，放在 `agent-space-rumi/skill/synology-git-backend/` 目錄下（最終
+檔名以 Execute 階段實際內容為準，不影響本 Contract 範圍判斷）。放置位置理由：此能力本質是
+「git/ssh-backed mutation against NAS git repos」，依 `synology-agent-script` 自身 SKILL.md 的
+範疇聲明（"this script owns local file manipulation and plain (non-git) file transfer to NAS
+shares; synology-git-backend.ps1 owns git/ssh-backed mutations against the NAS git repos"），
+不屬於該工具範疇；而 `synology-git-backend.ps1` 本體雖已有 `write-commit`／`remove-commit` 這兩個
+性質相近的原子動作，但兩者內部仍透過 wrapper 自身的 scp／baseline-guard 機制落地，而本待辦的前提
+正是「不信任 wrapper 自身回報的成功／失敗」（見
+[[feedback_synology_git_backend_msys_path_mangling_false_success]]），必須完全繞開 wrapper 的
+write/publish/list/status 內部邏輯，一律用原生 `ssh`/`scp` 子行程落地與核對。因此設計為獨立新
+檔案，不修改、不擴充 `synology-git-backend.ps1` 本體，避免放大本已長年累積大量已知陷阱、極易
+牽一髮動全身的主工具的變更風險。
+
+兩個互補介面（依本檔案「建議下一步」段落）：
+
+- `-Action write-verify-publish -LocalFile <path> -RemoteRoot <repo路徑> -RemotePath <相對路徑>
+  -CommitMessage <msg>`：固定執行 baseline 檢查（原生 `ssh git status --porcelain=v1`）→ 原生
+  `scp` 上傳 → 本機／遠端各跑一次 `sha256sum`／`Get-FileHash` 比對 → 原生 `ssh` 執行
+  `git add -- <path> && git commit -m <msg> -- <path> && git push origin HEAD` → 落地複查
+  （原生 `ssh git status --porcelain=v1` + `git log -1 --stat`）整段流程，任一步驟失敗即
+  fail-fast、印出該步驟完整錯誤、非 0 exit，不進入下一步。
+- `-Action verify-publish -RemoteRoot <repo路徑> -ExpectCommit <hash> [-ExpectTrailer <字串>]
+  [-ExpectStatPattern <正則>]`：獨立使用於任何方式（含 wrapper 的 `publish`）落地後的複查，依序
+  比對 HEAD commit hash／commit message trailer／`--stat` 檔案異動內容是否符合預期，純文字比對、
+  不需語意判斷，任一項不符即非 0 exit 並印出實際 vs 預期的差異。
+
+兩個 Action 共用同一組「原生 ssh 核對」底層函式（git status/log/show 組合），避免重複實作。
+
+**明確排除（Non-goals）**：
+
+- 不修改 `synology-git-backend.ps1` 本體既有的 write/publish/write-commit/remove-commit 邏輯。
+- 不處理分支刪除、`archive-plan` 等既有動作已涵蓋的其他情境。
+- 不設計互動式使用者確認流程——這是純 CLI 機械化工具，by design 不應該有 AskUserQuestion 之類
+  的互動步驟。
+
+**已知相關但不合併的既有待辦（交叉引用）**：
+
+- `items/todo-backlog-prefer-backend-action-over-raw-ssh.md`（既有原則「能用 backend action 就
+  不要 raw ssh」）——本次刻意例外：因 wrapper 自身的 MSYS 假成功風險尚未徹底解決，為了讓複查本身
+  可信，必須繞開 wrapper。此 Contract 明文記載例外理由，不是推翻該既有原則，一般情境仍應優先用
+  backend action。
+- `items/todo-command-template-read-edit-write-publish-flow-20260923.md`（固化「read→本機編輯→
+  write→publish」流程成 command 範本的早期提案）——性質相近但尚未實作，方向一致，本次完成後應
+  回頭檢視是否可與本項合併或關閉。
+- `items/todo-backlog-script-config-hardcoded-path.md`（script 設定檔不應寫死路徑）——本次新
+  script 的連線參數（host/port/user/key）應提供命令列覆寫，不強制寫死，但為了保持獨立、不引入
+  對 `synology-agent-script` config.json 的隱性依賴，預設值可寫死在腳本內，使用者仍可透過參數
+  覆寫，兩者不衝突。
+
+**驗收標準（Acceptance）**：
+
+- 腳本需實際跑過一次 `-Action write-verify-publish` 與一次 `-Action verify-publish`，並在本
+  item 檔案的 Evidence 段落附上實際指令與輸出（不得只憑敘述聲稱已測試）。
+- 任一 sha256 比對失敗／commit 失敗／複查項目不符時，腳本須非 0 exit 並印出明確差異，不得靜默
+  吞掉錯誤或回報誤導性成功訊息——這正是本待辦存在的核心理由（見本檔案最上方「現象」段落）。
+- `/contract-check` 對本 item 檔案的 I-1-1～I-1-7 跑過並回報 GREEN，輸出需原文附上、不得摘要
+  或覆寫其結論。
