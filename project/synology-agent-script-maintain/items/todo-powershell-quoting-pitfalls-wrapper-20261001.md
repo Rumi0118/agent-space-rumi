@@ -76,3 +76,33 @@ wiki 筆記時實測踩到（見同主題 `00-SNQ-wiki/inbox/session-20261002-00
   已知陷阱」主題，建議收斂進同一份文件化慣例（例如 `synology-git-backend` 自己 README 的
   「呼叫慣例與已知陷阱」章節），或納入同一支未來可能設計的 wrapper script，不需要另開新主題。
   人工確認優先序與落地形式時可一併處理，本項僅記錄現象本身。
+
+## 2026-10-02 補充：第四種陷阱——同一 MSYS 私用區編碼也會讓 `Compress-Archive` 原生工具整個失敗
+
+來源：`/close-check-rumi-rumi` 本輪執行中，清理 `C:\ClaudeCode\tmp` 時實測踩到；詳細現象與排查
+過程見 `agent-space-rumi/project/close-check-rumi/items/close-check-rumi-item-40-archive-move-msys-filename-corruption.md`。
+
+### 現象（與上一則「假成功」不同，這次是整個操作直接失敗，且失敗訊息不指路）
+
+這次的觸發源不是呼叫 `synology-git-backend.ps1` 本身，而是**更早一個獨立 bash 指令**（疑似某個
+`$(echo ... | sed ...)` 子殼層沒被正確展開）把字面文字（含 `$(echo`、管線符號、`sed`）寫進了
+目的檔名——MSYS 為了讓 Windows 原生禁止的字元（例如 `|`）能存在於檔案系統，會把它們轉成私用區
+Unicode 替代字元存底層。這類檔名在 bash 裡（`mv`/`find`/`ls`）操作完全正常，但呼叫
+`synology-agent-script.ps1 -Action archive-move`（底層用 `Compress-Archive`）壓縮含這類檔名的
+目錄樹時，`Compress-Archive`/`ZipArchiveHelper` 不認得這個私用區字元對應，直接丟出不指路的
+Zip API 例外（只說路徑不合法，不列出是哪個檔案），需要人工用 `find -type f -ls` 逐層枚舉、比對
+位元組大小才能定位。
+
+### 為什麼是「LLM-free 固定動作」
+
+這是同一個 MSYS 私用區字元編碼平台特性的另一種症狀（上一則是 git 寫入假成功，這則是壓縮工具
+直接失敗），可用同一套機械偵測邏輯處理：在任何呼叫原生 Windows 工具（`Compress-Archive`、或
+其他非 MSYS-aware 的 .NET/PowerShell API）處理一個目錄樹之前，先做一次路徑預掃描，偵測檔名是否
+含 MSYS/Cygwin 常用私用區 Unicode 範圍（`U+F000`–`U+F0FF`）字元；偵測到就先列出確切路徑（而非
+讓下游工具丟出不指路的例外），或自動重新命名後再繼續，不需要每次臨時人工排查。
+
+### 建議下一步
+
+- 與本檔前三則同屬「MSYS 私用區字元編碼在不同下游工具上的不同症狀」同一根因家族，建議收斂進
+  同一份文件化慣例或同一支偵測邏輯，不要分開各寫一套；`synology-agent-script.ps1` 的
+  `archive-move`（或其呼叫的壓縮層）是下一個需要補這道預掃描的具體位置。
