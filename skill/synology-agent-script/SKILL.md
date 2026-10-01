@@ -1,6 +1,6 @@
 ---
 name: synology-agent-script
-description: Unified agent CLI for skills-index and project-memory operations on this machine (skills-* and memory-* actions). Split out of synology-git-tools -- git-* and todo-* responsibilities live elsewhere (synology-git-backend.ps1 directly, or script-steward.ps1).
+description: Unified agent CLI for general local file operations on this machine (skills-* / memory-* / archive-move actions). Split out of synology-git-tools -- git-* and todo-* responsibilities live elsewhere (synology-git-backend.ps1 directly, or script-steward.ps1). Boundary: this script owns local file manipulation and plain (non-git) file transfer to NAS shares; synology-git-backend.ps1 owns git/ssh-backed mutations against the NAS git repos. The two collaborate (e.g. skills-delete calls into the backend) but don't duplicate each other's scope.
 version: v1.0.0
 metadata:
   asset_type: script
@@ -38,8 +38,29 @@ All actions are invoked via `synology-agent-script.ps1 -Action <name>`.
 - `memory-find`         -Pattern
 - `memory-update-index` -Slug -Line
 
+**archive-move (local folder -> NAS network share, plain file copy)**
+- `archive-move` -LocalPath [-DestShare]
+
 **meta**
 - `describe` — returns JSON: { name, version, actions[] }
+
+## archive-move implementation note
+
+`archive-move` is a single "move" action: compress `-LocalPath` into a sibling
+`.zip`, copy that zip to `-DestShare` (default: `archiveShareRoot` in config;
+a plain UNC network-share path -- no git/ssh, no synology-git-backend.ps1
+involvement, since the destination isn't a git-tracked repo path), verify via
+SHA256 that the copied file matches the local zip, and only then remove both
+the original `-LocalPath` folder and the local zip. If the hash check fails,
+nothing local is deleted and the action throws -- the local original and the
+zip are left in place for inspection/retry.
+
+This is deliberately one call, not "archive here, then separately ask the
+user to delete the original" -- a user-directed single "move" intent should
+not be split into a step this script does and a step it asks the user to do
+by hand just because the destructive half of it is harder to express safely.
+The safety net is the hash verification gate, not a human-in-the-loop delete
+step.
 
 ## skills-delete implementation note
 
@@ -90,6 +111,7 @@ Fields:
 - remoteSkillsPrefix, localSkillsDir
 - synologyGitBackendPath
 - skillsManagerPath
+- archiveShareRoot (default destination UNC path for `archive-move`)
 
 ## Completion
 

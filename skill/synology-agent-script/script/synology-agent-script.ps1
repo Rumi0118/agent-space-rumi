@@ -1,7 +1,12 @@
-# synology-agent-script.ps1  v1.0.0
-# Unified agent CLI for skills-index and project-memory operations on this machine.
+# synology-agent-script.ps1  v1.1.0
+# Unified agent CLI for general local file operations on this machine.
 # Split out of synology-git-tools.ps1 (v0.2.0): git-* and todo-* actions are dropped --
 # use synology-git-backend.ps1 directly for git-*, and script-steward.ps1 for todo-*.
+# Boundary: synology-git-backend.ps1 owns git/ssh-backed mutations against the NAS git
+# repos; this script owns local file manipulation and any plain (non-git) file transfer,
+# including to NAS network shares, delegating to the backend only when a step needs a
+# git-tracked remote path (see skills-delete below). The two collaborate but don't
+# duplicate each other's scope.
 # skills-delete no longer shells out to raw ssh git rm/commit/push (see below); the other
 # five skills-* actions keep the same skillsManagerPath delegation as their predecessor.
 #
@@ -18,13 +23,15 @@
 #   memory-list
 #   memory-find    -Pattern
 #   memory-update-index -Slug -Line
+#   archive-move   -LocalPath [-DestShare]
 
 param(
     [Parameter(Mandatory)]
     [ValidateSet(
         'describe',
         'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',
-        'memory-read','memory-write','memory-list','memory-find','memory-update-index'
+        'memory-read','memory-write','memory-list','memory-find','memory-update-index',
+        'archive-move'
     )]
     [string]$Action,
 
@@ -45,6 +52,10 @@ param(
     [string]$Pattern,
     [string]$Slug,
     [string]$Line,
+
+    # archive-move params
+    [string]$LocalPath,
+    [string]$DestShare,
 
     # config override
     [string]$ConfigPath
@@ -72,6 +83,7 @@ function New-DefaultConfig {
         localSkillsDir          = "$env:USERPROFILE\.claude\skills"
         synologyGitBackendPath  = "$env:USERPROFILE\.claude\skills\synology-git-backend\synology-git-backend.ps1"
         skillsManagerPath       = 'C:\ClaudeCode\work-script\skills-manager\skills-manager.ps1'
+        archiveShareRoot        = '\\snoopy.synology.com\homes\rumilu\tmp\ClaudeTmp'
     }
 }
 
@@ -304,16 +316,56 @@ function Do-MemoryUpdateIndex {
     Write-Host "MEMORY.md updated (slug: $Slug)"
 }
 
+# -- archive-move action (local folder -> NAS network share, plain file copy) --------
+
+function Do-ArchiveMove {
+    # Single "move" action: compress -> copy to share -> verify SHA256 -> delete local
+    # original + local zip. Only on a verified hash match does it delete anything; on
+    # mismatch it throws and leaves both the original folder and the local zip in place.
+    # Deliberately not split into "this script archives / user deletes by hand" -- a
+    # user-directed single "move" should complete as one call. No synology-git-backend.ps1
+    # involvement: the destination is a plain UNC network share, not a git-tracked path.
+    if (-not (Test-Path -LiteralPath $LocalPath -PathType Container)) {
+        throw "LocalPath not found or not a directory: $LocalPath"
+    }
+    $cfg = Get-Config -Path $ConfigPath
+    $destRoot = if ($DestShare) { $DestShare } else { $cfg.archiveShareRoot }
+    if (-not (Test-Path -LiteralPath $destRoot)) {
+        throw "Destination share not reachable: $destRoot"
+    }
+
+    $leaf = Split-Path $LocalPath -Leaf
+    $parent = Split-Path $LocalPath -Parent
+    $zipPath = Join-Path $parent "$leaf.zip"
+    if (Test-Path -LiteralPath $zipPath) { Remove-Item -LiteralPath $zipPath -Force }
+    Compress-Archive -Path $LocalPath -DestinationPath $zipPath -CompressionLevel Optimal
+
+    $destZip = Join-Path $destRoot "$leaf.zip"
+    Copy-Item -LiteralPath $zipPath -Destination $destZip -Force
+
+    $srcHash = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash
+    $dstHash = (Get-FileHash -LiteralPath $destZip -Algorithm SHA256).Hash
+    if ($srcHash -ne $dstHash) {
+        throw "Hash mismatch after copy (src=$srcHash dst=$dstHash) -- local original and local zip NOT removed; left in place at $LocalPath and $zipPath for inspection"
+    }
+
+    Remove-Item -LiteralPath $LocalPath -Recurse -Force
+    Remove-Item -LiteralPath $zipPath -Force
+
+    Write-Output "OK archive-move: $LocalPath -> $destZip (SHA256 $srcHash); local original folder and local zip removed"
+}
+
 # -- describe ------------------------------------------------------------------------
 
 function Do-Describe {
     $manifest = [ordered]@{
         name    = 'synology-agent-script'
-        version = 'v1.0.0'
+        version = 'v1.1.0'
         actions = @(
             'describe',
             'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',
-            'memory-read','memory-write','memory-list','memory-find','memory-update-index'
+            'memory-read','memory-write','memory-list','memory-find','memory-update-index',
+            'archive-move'
         )
     }
     Write-Output ($manifest | ConvertTo-Json -Compress)
@@ -334,4 +386,5 @@ switch ($Action) {
     'memory-list'        { Do-MemoryList; break }
     'memory-find'        { Do-MemoryFind; break }
     'memory-update-index'{ Do-MemoryUpdateIndex; break }
+    'archive-move'       { Do-ArchiveMove; break }
 }
