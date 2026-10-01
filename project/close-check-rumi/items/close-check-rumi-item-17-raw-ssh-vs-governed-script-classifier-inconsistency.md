@@ -1,5 +1,10 @@
 # item 17：同一份 close-check-rumi.md 六步版本發布，governed script 路徑被擋、raw SSH git 路徑未被擋
 
+**狀態**：已解決（2026-10-01）。使用者裁示標準：以「四個 repo 的三層完全同步」目標是否達成為準——
+該目標已達成，故裸 SSH 發布的 4 個 commit（`ef16661`、`b0da822`、`a044ef6`、`27363ef`）內容予以
+追認受理，不需切割/撤銷。governed script 路徑與裸 SSH 路徑擋/不擋不一致的根本成因（分類器設計邊界
+or 偵測缺口）維持原記錄，僅供未來參考，不要求本輪修正分類規則。
+
 ## 現象
 
 2026-09-30 同日第七次執行 `/close-check-rumi` 期間，發現另一個 peer session（item 11 作者）在
