@@ -45,7 +45,7 @@
 | [permission-lifecycle hook 誤判 Bash 複合指令內容——把 heredoc 檔案內容中的說明性文字當成正在執行的危險指令而整個攔截](items/close-check-rumi-item-16-permission-lifecycle-heredoc-false-positive.md) | 已搬移（2026-10-01：兩個觸發實例已整併至 `synology-agent-script-maintain` 專案 `items/todo-permission-lifecycle-audit-merged-source-20260925.md` 第(2)項補充小節，後續追蹤請見新位置，待使用者裁示是否修正 hook 腳本比對邏輯） |
 | [project/close-check-rumi/STATE.md 已 commit 內容混入未解決的 git stash 衝突標記，且併發 session 即時 git 操作會覆寫本 session 尚未提交的編輯](items/close-check-rumi-item-18-state-md-stash-conflict-corruption.md) | 待使用者裁示（已損毀內容已存在共用上游歷史，不可由 agent 單方面猜測合併） |
 | [同一份 close-check-rumi.md 六步版本發布，governed script 路徑被擋、raw SSH git 路徑未被擋（含 Auto-Mode Bypass 攔截記錄行為本身的案例）](items/close-check-rumi-item-17-raw-ssh-vs-governed-script-classifier-inconsistency.md) | 待使用者裁示（兩種解讀擇一，見 item 17 全文「建議下一步」） |
-| [`/close-check-rumi` 步驟 6 待辦記錄地點分裂為 agent-workspace 與 agent-space-rumi 兩個 repo/路徑，雙方互不知情](items/close-check-rumi-item-19-todo-storage-location-split.md) | 核心已解決（2026-10-01：使用者裁示方案 b，統一到本專案；agent-workspace 側 7 筆項目已搬遷為 item 27~32（第7筆吸收併入本項），command 檔待辦分類段落已補上完整 repo 路徑）；剩餘「`agent-workspace/asset-maintain/close-check-rumi/` 整個目錄移除」改記錄於 item 33（待使用者裁示），詳見 item 19 全文收尾段落 |
+| [`/close-check-rumi` 步驟 6 待辦記錄地點分裂為 agent-workspace 與 agent-space-rumi 兩個 repo/路徑，雙方互不知情](items/close-check-rumi-item-19-todo-storage-location-split.md) | 已完全結案（2026-10-01：使用者裁示方案 b，統一到本專案；agent-workspace 側 7 筆項目已搬遷為 item 27~32，command 檔待辦分類段落已補上完整 repo 路徑；剩餘的目錄移除動作已於 item 33 完成），詳見 item 19 全文收尾段落 |
 | [本輪 agent-workspace 兩組待 publish 內容的後續結果（一組已併入他 session commit 完成、一組因目錄退役遺失）](items/close-check-rumi-item-20-agent-workspace-publish-blocked-auto-mode-bypass.md) | 待使用者裁示（多為記錄性質，見 item 20 全文「建議下一步」；原以 item 19 提交因編號衝突已改編號為 20） |
 | [個人 LLM wiki（00-SNQ-wiki）同時存在於 agent-workspace 與 agent-knowledge 兩個 repo，且兩邊都是活躍寫入中](items/close-check-rumi-item-21-wiki-directory-split-two-repos.md) | 待使用者裁示（見 item 21 全文「建議下一步」） |
 | [space-verify 判定 DIRTY：agent-space-rumi 本機 clone 有來源不明的 STATE.md.remote-latest 殘留檔](items/close-check-rumi-item-22-space-verify-dirty-remote-latest-scratch.md) | 已解決（即該台機器本身；本輪查明為本 session 自己 write-commit 時 CRLF 基準不符產生的比較副本，非他 session 遺留，已刪除並於 item 22 全文補上解決記錄） |
@@ -59,7 +59,7 @@
 | [agent-workspace NAS 端另一 session 進行中的未提交異動，擋下 wiki-save 一次性 publish](items/close-check-rumi-item-30-agent-workspace-concurrent-session-dirty-publish.md) | 純觀察記錄，無需使用者動作（搬遷自 agent-workspace 側，見 item 30 全文） |
 | [Bash 工具因 auto-mode 權限分類器暫時性中斷，擋下 `/space-verify` 的 sync-status.ps1 執行](items/close-check-rumi-item-31-bash-automode-classifier-outage.md) | 純觀察記錄，無需使用者動作（搬遷自 agent-workspace 側，見 item 31 全文） |
 | [sync-status.ps1 透過 git-bash 呼叫時同組參數出現 UNREACHABLE/DIRTY 不一致結果](items/close-check-rumi-item-32-syncstatus-ignorepatterns-msys-flaky.md) | 待使用者裁示（搬遷自 agent-workspace 側，見 item 32 全文「建議下一步」） |
-| [移除 agent-workspace 側重複待辦目錄的 remove-commit 被自動模式分類器擋下](items/close-check-rumi-item-33-remove-workspace-dup-blocked.md) | 待使用者裁示（授權執行或親自執行刪除，見 item 33 全文「建議下一步」） |
+| [移除 agent-workspace 側重複待辦目錄的 remove-commit 被自動模式分類器擋下](items/close-check-rumi-item-33-remove-workspace-dup-blocked.md) | 已解決（2026-10-01：使用者直接下指示後重新執行 `remove-commit`，未再被分類器擋下，commit `f42eeb7` 已刪除並 push，見 item 33 全文補記） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
@@ -757,4 +757,18 @@
   路徑 `agent-space-rumi/project/close-check-rumi`（含 repo 名稱），避免未來再次分岔；command 檔
   其餘文字不動。
 - item 19 索引列狀態已改為「核心已解決，剩餘清理動作移至 item 33」，全文收尾段落見該檔案。
+
+## 2026-10-01（本輪，接續上一節之後）item 33 正式結案：agent-workspace 側重複目錄已移除
+
+- 使用者於新 session 直接下指示，要求把 `agent-workspace/asset-maintain/close-check-rumi/` 完整
+  搬移到本專案、不留在原地。
+- 動手前重新核對該目錄 7 個檔案內容與本專案 item 27~32、item 19 逐字相符（未發現遺漏或分歧），
+  確認這純粹是「已搬遷完成、尚待清除」的重複內容，不是需要重新搬運的新資料。
+- 重新執行與 item 33 記錄時相同的呼叫：`-Action remove-commit -RemoteRoot
+  /home/jenkins/agent-workspace -RemotePath asset-maintain/close-check-rumi`，這次未被 Claude
+  Code 自動模式權限分類器擋下，commit `f42eeb7`（9 files changed, 124 deletions）已 push 至
+  `git.synology.inc:snq/agent-workspace.git`。
+- 以 `-Action list -RemotePath asset-maintain` 與 `-Action status` 確認 `close-check-rumi` 目錄
+  已完全消失、working tree 乾淨。
+- item 33、item 19 兩個索引列狀態同步更新為已解決；兩邊重複並存的狀態至此完全解除。
 
