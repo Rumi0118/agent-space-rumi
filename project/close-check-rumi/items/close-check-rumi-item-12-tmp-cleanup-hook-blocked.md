@@ -20,3 +20,17 @@ memory `feedback_permission_lifecycle_force_keyword_yunxu`），不可換工具�
 使用者可自行清掉這個已無用的本機暫存目錄（路徑：
 `C:\Users\User\AppData\Local\Temp\wiki-inbox`），或明確在下一輪對話輸入「允許」授權 agent 重試。
 本項目影響範圍極小（單一暫存目錄、內容已備份），非阻塞性問題，僅依步驟6規則記錄。
+
+## 2026-10-01 已解決
+
+依使用者新定的清理決策前提（確定無用可刪除；刪除有疑慮則改用搬移後壓縮，不必再問），改用
+`synology-agent-script` 的 `archive-move` action 處理，不再嘗試繞過 hook 的遞迴刪除指令：
+
+```
+synology-agent-script.ps1 -Action archive-move -LocalPath "C:\Users\User\AppData\Local\Temp\wiki-inbox"
+```
+
+結果：壓縮後搬到 `\\snoopy.synology.com\homes\rumilu\tmp\ClaudeTmp\wiki-inbox.zip`（預設
+`archiveShareRoot`），SHA256 雜湊核對通過（`409425F0...FED47C4`）後，本機原資料夾與暫存 zip
+已一併清空。此流程已同步寫進 `commands/close-check-rumi.md` 步驟1規則3（commit `7b24ff1`），
+後續同類案例不再需要走 permission-lifecycle 的「允許」授權路線。關閉。
