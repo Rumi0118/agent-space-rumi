@@ -59,11 +59,14 @@ close-check-rumi/items/todo-project-path-ambiguity-two-locations-20260930.md` �
   本項分裂現象自己的獨立記錄）內容與本項目（item 19）現象完全重疊，不另開新編號，其「建議下一步」
   描述的兩個選項與使用者本次實際裁示（選項 b）一致，吸收併入本節作為對應記錄，原檔不再保留。
 - `agent-workspace/asset-maintain/close-check-rumi/` 整個目錄（README.md、STATE.md、
-  `items/` 7 個檔案）已從 `agent-workspace` repo 移除。
+  `items/` 7 個檔案）**尚未移除**：`remove-commit` 動作被 Claude Code 自動模式權限分類器擋下
+  （`Blocked by classifier`），需要使用者一次性授權或親自執行，詳見新增的
+  [[close-check-rumi-item-33-remove-workspace-dup-blocked]]。
 - `commands/close-check-rumi.md` 待辦分類記錄段落（現行版本實際位於「## 5. 待辦分類記錄」，而非
   本項目與使用者裁示原文所稱的「步驟 6」——command 檔在本項目記錄之後又經歷一次步驟順序調整，
   待辦記錄與回報的先後對調，現行步驟 5 才是對應待辦記錄的段落，已依現行檔案內容為準修正，非機械
   套用舊版步驟編號字面）已補上完整路徑 `agent-space-rumi/project/close-check-rumi`（含 repo
   名稱），避免未來再次分岔。
 
-本項目正式結案。
+本項目核心問題（待辦記錄位置統一、command 文字修正）已結案；剩餘「刪除 agent-workspace 側重複
+目錄」這個收尾清理動作改記錄於 item 33，待使用者裁示後處理。
