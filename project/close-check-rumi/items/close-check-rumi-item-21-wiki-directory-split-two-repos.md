@@ -15,8 +15,11 @@
 理由擋下；經使用者明確授權（「允許，把第5個檔案也合併過去」）後重試 `-Force` write 成功，commit
 `d50f4bb`。**5/5 全部合併完成。**
 
-**尚待使用者裁示**：合併完成後 `agent-knowledge` 側這 5 個原始檔案（以及後續不再使用的
-`agent-knowledge/00-SNQ-wiki` 整個路徑）是否要移除，或保留不動（僅不再新寫入）——此問題使用者尚未回覆。
+**【已解決】**：使用者裁示移除 `agent-knowledge` 側 `00-SNQ-wiki/inbox`（「/home/jenkins/agent-knowledge/00-SNQ-wiki/inbox 這個移除就行了」）。
+移除前重新核對該目錄內容仍為原本那 5 個檔案、無新增，確認皆已合併進 canonical 位置後，以
+`remove-commit` 一次性刪除並提交，commit `5a4fce1`。本項全部處理完成，無剩餘待裁示問題。
+（使用者裁示僅及於 `inbox/`，`agent-knowledge/00-SNQ-wiki` 下 `index.md`／`log.md`／`wiki/` 等其他
+內容未被要求處理，維持原樣。）
 
 ## 現象
 
