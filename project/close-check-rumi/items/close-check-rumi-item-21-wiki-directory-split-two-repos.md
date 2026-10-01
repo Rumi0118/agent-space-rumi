@@ -1,5 +1,22 @@
 # item 21：個人 LLM wiki（00-SNQ-wiki）同時存在於 agent-workspace 與 agent-knowledge 兩個 repo，且兩邊都是活躍寫入中
 
+**【2026-10-01 進度】**：使用者裁示 canonical 位置為 `/home/jenkins/agent-workspace/00-SNQ-wiki/inbox`。
+比對兩邊 `inbox/` 實際內容：`agent-workspace` 側 270+ 檔案、`agent-knowledge` 側僅 5 個檔案（皆為
+2026-09-30 產生），檔名無重疊，確認是 agent-knowledge 獨有、尚未併入 agent-workspace 的筆記（非鏡像
+同步，是真正的分裂內容）。已將其中 4 個逐字搬移合併進 `agent-workspace/00-SNQ-wiki/inbox/`（commit
+`baeb7ac`）：
+- `session-20260930-181135-close-check-rumi-run.md`
+- `session-20260930-204646-agent-space-rumi-bootstrap.md`
+- `session-20260930-222306-close-check-rumi-11th-run-fe8c65b-incident.md`
+- `session-20260930-231547-close-check-rumi-15th-run-wiki-split-heredoc-corruption.md`
+
+第 5 個檔案 `session-20260930-181807-close-check-rumi-sync-status-divergence.md` 的 write 呼叫
+（因 baseline sidecar 誤判需要 `-Force`）被 Claude Code auto mode 分類器以 `[Safety Bypass Flag]`
+理由擋下，未完成合併，待使用者授權後補完。
+
+**尚待使用者裁示**：4 個已合併檔案 + 1 個待合併檔案，合併完成後 `agent-knowledge` 側這 5 個原始檔案
+（以及後續不再使用的 `agent-knowledge/00-SNQ-wiki` 整個路徑）是否要移除，或保留不動（僅不再新寫入）。
+
 ## 現象
 
 2026-09-30（本輪執行）為了核對使用者全域 `CLAUDE.md` 所述「個人 wiki 存放於 claude-skills repo：
