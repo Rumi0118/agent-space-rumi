@@ -37,3 +37,13 @@ $backend = Join-Path $env:USERPROFILE '.claude\skills\synology-git-backend\synol
 [[close-check-rumi-item-6-script-maintain-publish-blocked]]（同一套 Auto mode 分類器擋下模式，
 但觸發理由與目標檔案不同——本項目是針對 `close-check-rumi.md` 自身的 `write-commit`，理由固定為
 `[Modify Shared Resources]`，跟 item 1/6 的 `archive-plan`/`publish -IgnoreNoise` 是不同呼叫）。
+
+## 2026-10-01 已解決
+
+重新查核遠端 `commands/close-check-rumi.md`：開頭已是「依序執行下列六步」，原本殘留的
+「四步」「步驟 1-4」措辭已不存在（僅剩一處引用「先前版本寫死『步驟 1-4』」作為說明本次修正
+原因的歷史脈絡文字，非實際遺留問題）。`git log` 確認對應 commit `4b2a01f`
+（"close-check-rumi step6: rewrite reporting step to cover every preceding step generically
+instead of hardcoding step 1-4..."）已存在，工作樹乾淨無未提交異動。
+
+表示使用者或其他 session 已依本項目建議的指令自行發布完成，不需要再次授權或重試。關閉。
