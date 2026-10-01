@@ -118,3 +118,12 @@ pull/merge，本輪步驟 3、4 因此在呼叫 install 前即可預期為「拒
 使用者到 `C:\Users\Synology\.claude\agent-framework` 執行 `git diff -- skills/framework-lifecycle/script/deploy-item.ps1`
 確認 `Get-HookRegistrationState` 這批改動是否已完整可用，二選一直接 `commit && push`，或指示
 agent 代為執行（需當次明確指示，不可視為本記錄已預先授權）。
+
+
+## 補充（2026-10-01，步驟 2 執行尾聲再次核對）
+
+`agent-framework` 本機 WIP 在本輪執行過程中持續擴大，確認是本機有其他進行中工作（非殘留）：
+`deploy-item.ps1` diff 從原本記載的規模增長為 `112 insertions(+), 30 deletions(-)`，未追蹤的自測
+腳本從 1 支增加為 4 支（新增 `item-hookmatcher-null-shape.ps1`、`item-register-hook-idempotent.ps1`、
+`item-settings-path-param.ps1`，皆對應同一支 `deploy-item.ps1` 的擴充功能）。HEAD 仍與 origin/master
+一致（0 ahead/0 behind），disposition 不變：僅回報現況持續增長中，不代為 commit，建議下一步不變。
