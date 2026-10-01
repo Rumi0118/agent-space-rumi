@@ -52,3 +52,14 @@ cd agent-framework && git restore --staged -- commands/wiki-save.md skills/wiki-
 硬碟已刪）的中間態，HEAD 落後 origin/master（已知落後至少到 `49c10ac`，`project-run` 自身方法論
 的治理錨點也在這之後被重構，見 [[close-check-rumi-item-5-local-clone-drift-needs-review]]）。此項
 與 item 5 的 `agent-framework` 落差是同一批改動，不重複追蹤，本機同步收尾統一併入 item 5。
+
+## 2026-10-01 已關閉
+
+`C:\Users\Synology\.claude\agent-framework` 本機同步現況已由 [[close-check-rumi-item-5-local-clone-drift-needs-review]]
+2026-10-01 補記段落追蹤確認：該台機器 `agent-framework` HEAD 已追上 origin/master（不再落後），
+上述三個 `AD`（`commands/wiki-save.md`、`skills/wiki-save/README.md`、`skills/wiki-save/USER-PROMPT.md`）
+未提交檔案也已不存在——本項原文「原記載的舊狀態（AD 3 檔、落後 8 commit）已被取代」。目前該機器
+`agent-framework` 剩餘的未提交內容是完全不相關的新功能 WIP（`deploy-item.ps1` 的
+`Get-HookRegistrationState`/`Get-JunctionState`），與本項描述的 wiki-save 版本落差無關，由 item 5
+繼續追蹤。本項（wiki-save 部署層/治理層版本不同步）本身描述的問題已確認解決，正式標記已關閉，
+STATE.md 索引同步更新。
