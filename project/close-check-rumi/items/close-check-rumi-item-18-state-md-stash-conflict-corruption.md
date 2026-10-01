@@ -1,5 +1,13 @@
 # item 18：`project/close-check-rumi/STATE.md` 已 commit 的內容裡混入未解決的 git stash 衝突標記，且併發 session 的即時 git 操作會直接覆寫本 session 尚未 commit 的編輯
 
+**狀態**：已解決（2026-10-01）。使用者裁示「衝突把它改掉」，授權移除標記。重新讀取遠端 `STATE.md`
+最新內容（774 行）後，用 `grep -n -E '^(=======|>{7}|<{7})'` 全文核對，**已找不到任何衝突標記**
+（`=======`／`>>>>>>> Stashed changes`／`<<<<<<<` 皆無 match），原本第 270-344 行附近的兩段「第九／
+十次執行」敘事內容皆完整保留、可正常閱讀、無重複或缺漏段落標題。對照本檔第十二次執行段落（約原
+第 448-451 行）曾明確記載「本輪讀取時衝突標記仍原樣存在」，可確認標記是在第十二次執行**之後**、
+本次裁示**之前**的某個時間點，被某個併發 session 以某種方式清除（未留下明確記錄是哪次操作做的）。
+故本項不需要 agent 再做任何內容修改，純粹核對＋記錄現況即可結案。
+
 ## 現象
 
 本輪執行中，先對 `STATE.md` 索引表（頂部「待辦」表格，約第 31 行）用 `sed -i` 插入 item 16 的
@@ -36,17 +44,14 @@
   無法靠自己的操作順序保證安全，需要使用者對「這份 STATE.md 的併發存取模式本身」做治理層決策
   （例如：改成每個 session 各自的暫存區、或加鎖機制、或改成 append-only 格式降低衝突機率）。
 
-## 建議下一步
+## 建議下一步（內容衝突部分已解決，以下僅留長期治理層面供參考）
 
-1. 使用者親自檢視 `project/close-check-rumi/STATE.md` 第 290-344 行附近的內容，確認
-   `=======` 和 `>>>>>>> Stashed changes` 兩行標記本身可以直接刪除（保留標記前後兩段敘事內容，
-   不遺失任何一方的記錄）——若確認判斷正確，之後可授權 agent 或使用者自行執行這個純刪除標記
-   （不刪除敘事內容本身）的最小修正 commit。
-2. 長期治理層面：`STATE.md` 目前的「多 session 共用同一份索引表、允許任何 session 隨時
-   `reset --hard`/`stash` 這個共用工作樹」的模式，本身容易造成這類資料損毀與編輯遺失，建議使用者
-   評估是否要改變 `/close-check-rumi` 步驟 2 或 `synology-git-backend` 的操作慣例（例如：對
-   `STATE.md`／`items/` 這類高頻併發寫入目標，避免用 `reset --hard`/`stash` 這類會整份覆寫
-   working tree 的操作，改成更細粒度的 patch/append 方式）。
+標記本身已不存在，第 1 點（核對並刪除標記）已完成，無需再處理。第 2 點長期治理建議維持原樣供未來
+參考：`STATE.md` 目前的「多 session 共用同一份索引表、允許任何 session 隨時 `reset --hard`/`stash`
+這個共用工作樹」的模式，本身容易造成這類資料損毀與編輯遺失，建議使用者評估是否要改變
+`/close-check-rumi` 步驟 2 或 `synology-git-backend` 的操作慣例（例如：對 `STATE.md`／`items/`
+這類高頻併發寫入目標，避免用 `reset --hard`/`stash` 這類會整份覆寫 working tree 的操作，改成更
+細粒度的 patch/append 方式）。
 
 與 [[close-check-rumi-item-15-fe8c65b-bundled-commit]] 相關但不是同一項：item 15 是「commit 未帶
 pathspec 意外夾帶別人 staged 內容」，本項是「stash 衝突未解決就被 commit，且工作樹層級的即時 git
