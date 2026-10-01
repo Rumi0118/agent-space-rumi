@@ -11,11 +11,12 @@
 - `session-20260930-231547-close-check-rumi-15th-run-wiki-split-heredoc-corruption.md`
 
 第 5 個檔案 `session-20260930-181807-close-check-rumi-sync-status-divergence.md` 的 write 呼叫
-（因 baseline sidecar 誤判需要 `-Force`）被 Claude Code auto mode 分類器以 `[Safety Bypass Flag]`
-理由擋下，未完成合併，待使用者授權後補完。
+（因 baseline sidecar 誤判需要 `-Force`）起初被 Claude Code auto mode 分類器以 `[Safety Bypass Flag]`
+理由擋下；經使用者明確授權（「允許，把第5個檔案也合併過去」）後重試 `-Force` write 成功，commit
+`d50f4bb`。**5/5 全部合併完成。**
 
-**尚待使用者裁示**：4 個已合併檔案 + 1 個待合併檔案，合併完成後 `agent-knowledge` 側這 5 個原始檔案
-（以及後續不再使用的 `agent-knowledge/00-SNQ-wiki` 整個路徑）是否要移除，或保留不動（僅不再新寫入）。
+**尚待使用者裁示**：合併完成後 `agent-knowledge` 側這 5 個原始檔案（以及後續不再使用的
+`agent-knowledge/00-SNQ-wiki` 整個路徑）是否要移除，或保留不動（僅不再新寫入）——此問題使用者尚未回覆。
 
 ## 現象
 
