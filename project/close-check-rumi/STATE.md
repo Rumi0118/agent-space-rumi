@@ -20,7 +20,7 @@
 | 項目 | 狀態 |
 |---|---|
 | [封存 quiet-sprouting-magpie plan 的 publish 被自動模式分類器擋下，需要使用者一次性授權](items/close-check-rumi-item-1-blocked-archive-publish.md) | 部分已解決（2026-10-01：commit+push 半部經查證已完成，非本次操作完成；僅剩刪除另一台機器 `C:\Users\Synology\...` 本機來源檔待處理） |
-| [確認 sync-status.ps1 hardcoded-remoteurl 舊項目是否已被 commit a6b80f3 解決並正式關閉](items/close-check-rumi-item-2-confirm-close-sync-status-todo.md) | 待處理（已查證屬實，僅待使用者一次性確認關閉） |
+| [確認 sync-status.ps1 hardcoded-remoteurl 舊項目是否已被 commit a6b80f3 解決並正式關閉](items/close-check-rumi-item-2-confirm-close-sync-status-todo.md) | 已解決（2026-10-01：使用者授權正式關閉，`agent-workspace-maintain` 待辦已改名 `items/done-framework-lifecycle-sync-status-hardcoded-remoteurl.md` 並 push，commit `e5425be`/`00f0c7d`） |
 | [wiki-save 資產部署層與治理層版本不同步](items/close-check-rumi-item-3-wiki-save-version-mismatch.md) | 待處理（peer 未動到此檔，內容仍為唯一有效版本） |
 | [host 端 agent-framework/agent-workspace/agent-knowledge 未提交異動疑似為其他 session 進行中工作](items/close-check-rumi-item-4-host-repo-peer-inprogress.md) | 待處理（僅追蹤，不建議主動處理） |
 | [本機兩個 Windows clone 的 git 落差需要人工檢視才能處理](items/close-check-rumi-item-5-local-clone-drift-needs-review.md) | 部分已解決（2026-10-01 六步版本步驟 2：agent-space-rumi 半部三層已同步收斂，正式結案；agent-framework 半部仍待人工裁示，現況為新的 `deploy-item.ps1` WIP） |
@@ -353,6 +353,30 @@
   `agent-space-rumi` 四個 repo 全數 `MATCH`。此為先前 9 次執行皆未做過的獨立第二層驗證（先前各輪
   僅核對「NAS 端 `git status` 是否乾淨」，未曾直接比對 NAS HEAD 與上游 HEAD 的雜湊本身）。
 - 順手清除本機 `agent-space-rumi` clone 下一個遺留的 `commands/close-check-rumi.md.remote-latest`
+
+## 2026-10-01 item-2 正式關閉
+
+- 使用者對 item-2（[items/close-check-rumi-item-2-confirm-close-sync-status-todo.md](items/close-check-rumi-item-2-confirm-close-sync-status-todo.md)）明確指示「幫我走正式關閉流程」。
+- 執行前重新核對 `agent-framework` commit `a6b80f3` 實際 diff（`skills/framework-lifecycle/SKILL.md` +
+  `skills/framework-lifecycle/script/sync-status.ps1`，17 insertions/3 deletions），確認方案 (b)
+  （`-RemoteUrl` 改為執行期 `git remote get-url origin` 動態取得）完整對應 `agent-workspace-maintain`
+  待辦清單描述的缺陷範圍，非僅標題相似。
+- 正式關閉動作：
+  1. `agent-workspace-maintain/items/todo-framework-lifecycle-sync-status-hardcoded-remoteurl.md`
+     補上「2026-10-01 正式關閉」段落（frontmatter 改 `狀態: 已完成`＋`關閉日期: 2026-10-01`），
+     `-Action move` 改名為 `items/done-framework-lifecycle-sync-status-hardcoded-remoteurl.md`。
+  2. `agent-workspace-maintain/STATE.md`：該項從「待辦索引」移至「已完成索引」，並更新第 77 行
+     `agent-framework-deploy-correctness` 項目的重疊說明文字（原「未逕自關閉待核對」改為記錄本次已核對關閉）。
+  3. 發布時踩到一個新的 wrapper 缺口：`git mv` 在 NAS 端工作樹只讓新路徑進入索引（新增），舊路徑的
+     刪除留在索引中但已不存在於工作樹／`git ls-files`，導致 `publish -Paths` 內含該舊路徑時
+     `git add -- <path>` 報 `did not match any files` 而中止（該路徑其實已完整 staged，不需要也
+     無法再 `git add`）。改用 `publish`（不帶 `-Paths`，等同 `git add -A` 把這筆早已 staged 的刪除
+     一併提交）解法，提交內容核對後確實只有該筆刪除（`1 file changed, 25 deletions(-)`），未夾帶
+     無關異動。最終兩筆 commit `e5425be`（STATE.md + 新 done- 檔）、`00f0c7d`（舊 todo- 路徑刪除）
+     皆已 push 至 `agent-workspace` origin，工作樹核對乾淨（status 無殘留）。
+- 本段同步更新即為 item-2 本身的關閉記錄；`items/close-check-rumi-item-2-confirm-close-sync-status-todo.md`
+  另行補上對應「已關閉」註記（見該檔案）。
+
   未追蹤檔案（先前某次 `write-commit` 因 baseline 過期自動下載的比對用副本，內容已無用途）。
 - 步驟3（`/framework-verify`，這台機器）：sync 層 `OK`，manifest 13 項全數 `OK`，未執行
   `/framework-install`。

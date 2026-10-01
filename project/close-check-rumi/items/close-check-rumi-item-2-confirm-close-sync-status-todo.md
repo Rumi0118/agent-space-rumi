@@ -22,3 +22,16 @@
 
 使用者或下個 session 對照 commit `a6b80f3` 的 diff 與該項目的完整描述，確認範圍是否一致；一致的話
 依 `agent-workspace-maintain` 自己的治理流程正式關閉（項目移到 `archive/`，STATE.md 索引更新）。
+
+## 2026-10-01 已關閉
+
+對照結果：`a6b80f3` 實際 diff（`skills/framework-lifecycle/SKILL.md` +
+`skills/framework-lifecycle/script/sync-status.ps1`，17 insertions/3 deletions）完整對應本項目
+描述的方案 (b)（`-RemoteUrl` 改為執行期動態取得 `git remote get-url origin`），非僅標題相似。使用者
+明確授權「走正式關閉流程」後執行：`agent-workspace-maintain` 的
+`items/todo-framework-lifecycle-sync-status-hardcoded-remoteurl.md` 改名為
+`items/done-framework-lifecycle-sync-status-hardcoded-remoteurl.md`（依該專案既有慣例是改名到
+`items/done-*.md`，不是搬到獨立 `archive/` 目錄，上方「建議下一步」的 `archive/` 猜測不準確），
+STATE.md 索引表同步移至「已完成索引」；commit `e5425be`／`00f0c7d` 已 push。本項目（item-2）本身
+狀態同步標記為已關閉，詳見 `close-check-rumi/STATE.md` 對應段落。
+
