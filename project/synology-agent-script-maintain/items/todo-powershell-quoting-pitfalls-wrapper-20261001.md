@@ -37,3 +37,42 @@
   變數」一項的處理方式——該項已透過 README.md「呼叫慣例與已知陷阱」章節收斂，可視為本項的
   直接先例與可複用範本）。
 - 若裁示採「wrapper script」路線，則需另開一個正式待辦項目進行設計與驗證（非本項範圍）。
+
+## 2026-10-02 補充：第三種陷阱——MSYS 路徑轉譯導致 synology-git-backend.ps1 假成功
+
+來源：`/close-check-rumi` 本輪執行中，發布 `synology-git-backend-canonical-path-correction`
+wiki 筆記時實測踩到（見同主題 `00-SNQ-wiki/inbox/session-20261002-001900-synology-git-backend-canonical-path-correction.md`
+與對應 MEMORY 更正 `reference-asset-storage-path-synology-git-backend-script`）。
+
+### 現象
+
+透過 git-bash 呼叫 `synology-git-backend.ps1`（canonical 路徑，`skills/` 底下）時，若未設定
+`MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*'`，MSYS 會把 `-RemoteRoot` 這類 POSIX 風格參數
+（例：`/home/jenkins/agent-workspace`）靜默轉譯成 Windows 路徑並前綴 git-bash 安裝根目錄
+（變成 `C:/Program Files/Git/home/jenkins/agent-workspace`）——`write` 動作在這種情況下仍回報
+`OK write`，但實際完全沒有寫到真正的遠端路徑，是一個假成功，只有後續 `status`/`publish`
+或改用原生 `ssh` 交叉驗證才會暴露。
+
+更麻煩的是：設定 `MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*'` 同時會讓 PowerShell 自己吃不到
+`-File` 參數的 POSIX 風格路徑（例：`/c/Users/User/.claude/skills/.../synology-git-backend.ps1`）
+——必須同時把 `-File` 參數本身也改成 Windows 風格路徑（`C:/Users/User/...`），兩個條件缺一
+都會出錯或假成功。假成功發生後，因為已經在本機留下 stale 的 `.basehash` sidecar，下一次重試
+`write`（即使參數已修正）會被 baseline-guard 以「sidecar exists but remote file is gone」拒絕
+（exit code 2），需要先手動刪除本機該 stale sidecar 檔案（而非直接加強制覆寫參數——那個參數會
+被 `permission-lifecycle` hook 攔下、要求使用者當下在對話中親自打字授權，在本 command「使用者
+不會回覆」的前提下無法使用）才能重新成功寫入。
+
+### 為什麼是「LLM-free 固定動作」
+
+三個條件（① 設環境變數、②`-File` 必須是 Windows 風格路徑、③假成功後靠刪 stale sidecar 而非
+強制覆寫參數復原）都是機械、確定性規則，不需要每次臨時判斷對錯——可以收斂成固定呼叫慣例：
+一律用 Windows 風格 `-File` 路徑＋這兩個環境變數，並在任何疑似假成功（例如 `write` 後
+`status`/`publish` 結果與預期不符）時，第一步用原生 `ssh` 直接核對遠端檔案是否真的存在，
+而不是信任 wrapper 自己回報的 exit code/文字。
+
+### 建議下一步
+
+- 與本檔前一則（2026-10-01）「兩種常見 quoting 陷阱」同屬「呼叫 synology-git-backend.ps1 的
+  已知陷阱」主題，建議收斂進同一份文件化慣例（例如 `synology-git-backend` 自己 README 的
+  「呼叫慣例與已知陷阱」章節），或納入同一支未來可能設計的 wrapper script，不需要另開新主題。
+  人工確認優先序與落地形式時可一併處理，本項僅記錄現象本身。
