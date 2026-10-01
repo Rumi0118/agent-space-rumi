@@ -106,3 +106,43 @@ Zip API 例外（只說路徑不合法，不列出是哪個檔案），需要人
 - 與本檔前三則同屬「MSYS 私用區字元編碼在不同下游工具上的不同症狀」同一根因家族，建議收斂進
   同一份文件化慣例或同一支偵測邏輯，不要分開各寫一套；`synology-agent-script.ps1` 的
   `archive-move`（或其呼叫的壓縮層）是下一個需要補這道預掃描的具體位置。
+
+## 2026-10-02 補充：第五種陷阱——bash 管線把 JSON 餵進 PowerShell `$_` pipeline 會被 bash 先吃掉
+
+來源：`/close-check-rumi` 本輪執行中，為了列舉 `install-items.json` 的 16 個 item id 逐一呼叫
+`deploy-item.ps1 -Op check` 時實測踩到。
+
+### 現象（與前四則不同根因——這次是 bash 管線語法本身，不是路徑/陣列/編碼問題）
+
+嘗試用 `cat install-items.json | powershell -NoProfile -Command "$json = $input | Out-String |
+ConvertFrom-Json; $json | ForEach-Object { $_.id }"`，意圖讓 PowerShell 端用
+`ConvertFrom-Json` 解析從 bash 管線餵入的 JSON，再用 `ForEach-Object { $_.id }` 取出每個
+item 的 id。結果 bash 在把整段 `-Command` payload 當雙引號字串展開時，把字串內的 `$_`（以及
+`$json`）當成 bash 自己的變數展開（展開成空字串），PowerShell 收到的已經是殘缺指令，丟出
+`ParserError: EmptyPipeElement`，錯誤訊息裡還混進一個看起來無關的 `unsetenv.id` 殘片（兩層
+展開疊加後的亂碼化 token，不易第一時間判斷根因）。
+
+### 為什麼是「LLM-free 固定動作」
+
+這類錯誤的機械判準很明確：**任何要靠 bash 管線把資料餵進一段 PowerShell `-Command` payload、
+且該 payload 內用到 `$_`、`$json`、`$input` 等會被 bash 字串展開規則觸碰到的變數語法時**，
+一律不要用這種「bash pipe + 內嵌 PowerShell pipeline 運算式」的寫法，改用下列兩種機械替代
+方案之一，不需要每次臨時除錯：
+
+1. 先用 `Read`／`cat` 取得 JSON 的實際內容（讓呼叫端，例如 LLM 自己或呼叫腳本，直接看到
+   明文資料），把需要的值轉成一個純字面、不含特殊字元的 bash 變數或迴圈清單，再用
+   `powershell -NoProfile -File <script> -ItemId "$id"` 逐一呼叫，只把 `$id` 當成普通
+   bash 迴圈變數傳進具名參數，完全不在 bash 字串裡嵌入任何 PowerShell pipeline 語法。
+2. 若必須在 PowerShell 端解析 JSON，把運算式寫成獨立 `.ps1` 檔案（避免任何一層字串化傳遞），
+   用 `-File` 呼叫該檔案，並用檔案自身的 `$args`/具名參數接收輸入路徑，而不是用 `-Command`
+   內嵌整段運算式。
+
+兩種替代方案都迴避了「bash 字串展開規則先吃掉 PowerShell 特殊變數語法」這個根因，不需要每次
+臨時判斷哪個符號會被哪一層吃掉。
+
+### 建議下一步
+
+- 與本檔前四則同屬「bash 呼叫 PowerShell 時兩層語言的語法邊界沒有清楚切開」同一問題家族，
+  建議收斂進同一份文件化慣例（`synology-git-backend` README 的「呼叫慣例與已知陷阱」章節，
+  或未來的 wrapper script），不需要另開新主題；若裁示採文件化慣例路線，本則可直接追加為該
+  章節的第五個條目。
