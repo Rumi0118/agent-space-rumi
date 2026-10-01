@@ -65,6 +65,7 @@
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-01 | 2026-10-01 新增待辦（原記錄於 `close-check-rumi` 專案 item 10，搬移整併至此，逐字保留原文）：`permission-lifecycle` 實際生效的 hook 副本（`C:\Users\User\.claude\hooks\permission-lifecycle\`）完全不在任何 `install-items.json` manifest 追蹤範圍內，`/space-verify` 回報「6/6 OK」沒有涵蓋它，是結構性缺口（非單次版本落後事實），待使用者裁示處理方向 | [items/todo-permission-lifecycle-hooks-dir-untracked-by-manifest-20261001.md](items/todo-permission-lifecycle-hooks-dir-untracked-by-manifest-20261001.md) |
 | 2026-10-01 | 2026-10-01 新增待辦：`synology-git-backend.ps1 -Action publish` 發布後的原生 ssh 複查（HEAD／commit trailer／diff stat 三項比對）目前靠逐次手動組 ssh 指令，可包裝成 `-Action verify-publish` 或獨立小工具；本 session 正是靠此複查手法抓出 `f759fd3` 只做了一半的編輯缺陷 | [items/todo-native-ssh-postpublish-verify-script-20261001.md](items/todo-native-ssh-postpublish-verify-script-20261001.md) |
 | 2026-10-01 | 2026-10-01 新增待辦：把 `close-check-rumi` 步驟 2（四個 repo 三層同步）處理原則中不需要 LLM 判斷的固定動作固化成腳本，分別放進 `synology-agent-script`（本地端）與 `synology-git-backend`（NAS 端），與既有短路機制待辦（`todo-close-check-rumi-redundant-runs-20260930.md`）互補不重疊 | [items/todo-close-check-rumi-step2-sync-script-20261001.md](items/todo-close-check-rumi-step2-sync-script-20261001.md) |
 | 2026-09-30 | 2026-09-30 新增待辦：ssh heredoc（整條指令雙引號包住）內容含反引號時本機 shell 會提前展開，靜默腐蝕遠端檔案內容；已驗證安全替代做法為 Write 本機寫檔＋scp 上傳＋diff 核對 | [items/todo-ssh-heredoc-backtick-silent-corruption-20260930.md](items/todo-ssh-heredoc-backtick-silent-corruption-20260930.md) |
@@ -141,7 +142,7 @@
 | 2026-09-21 | 2026-09-21 新增待辦：README.md「目標」節在資產改名／STATE.md 重整後未同步更新，需固化機械式檢查 | [items/todo-readme-goals-drift-check-20260921.md](items/todo-readme-goals-drift-check-20260921.md) |
 | 2026-09-21 | 2026-09-21 新增待辦：本 session pinned working directory 造成 `tmp_project_run` 空殼目錄無法移除，待下個 session 清掉 | [items/todo-pinned-dir-stub-cleanup-20260921.md](items/todo-pinned-dir-stub-cleanup-20260921.md) |
 | 2026-09-23 | 2026-09-23 新增待辦：把「read → 本機編輯 → write → publish」流程固化成一個 command 範本，供以後修改遠端 governed repo 檔案並 push 的場景重複使用 | [items/todo-command-template-read-edit-write-publish-flow-20260923.md](items/todo-command-template-read-edit-write-publish-flow-20260923.md) |
-| 2026-09-25 | 2026-09-25 整併自 `permission-lifecycle-audit` 專案的 STATE.md 全文（332 行，逐字保留，未拆分未摘要），仍含多項未結案待辦（heredoc quote-stripping 修復、PowerShell 變數賦值前綴 wildcard 盲點、Edit/Write path-cluster 暫存目錄重新設計、`/close` 移除 `permission-cross-machine-sync` 依賴、`rm -rf` §B 硬擋 fallback 設計、hooks/script 子目錄遷移未收尾、SKILL.md 版本落後等），故歸類待辦而非已完成；2026-09-26 補充一次新的 watermark 觸發訊號（allow rule delta 1901，總數 1951），詳見連結檔案 | [items/todo-permission-lifecycle-audit-merged-source-20260925.md](items/todo-permission-lifecycle-audit-merged-source-20260925.md) |
+| 2026-09-25 | 2026-09-25 整併自 `permission-lifecycle-audit` 專案的 STATE.md 全文（332 行，逐字保留，未拆分未摘要），仍含多項未結案待辦（heredoc quote-stripping 修復、PowerShell 變數賦值前綴 wildcard 盲點、Edit/Write path-cluster 暫存目錄重新設計、`/close` 移除 `permission-cross-machine-sync` 依賴、`rm -rf` §B 硬擋 fallback 設計、hooks/script 子目錄遷移未收尾、SKILL.md 版本落後等），故歸類待辦而非已完成；2026-09-26 補充一次新的 watermark 觸發訊號（allow rule delta 1901，總數 1951）；2026-10-01 補充 watermark 觸發訊號（delta 3037，總數 3106，已執行第 C 節診斷並 update-watermark/clear-audit-flag）；2026-10-01 另補充 heredoc quote-stripping 項目（第(2)項）的兩次新觸發實例（原記錄於 `close-check-rumi` 專案 item 16，確認同一根因後搬移整併，未另立新檔案），詳見連結檔案 | [items/todo-permission-lifecycle-audit-merged-source-20260925.md](items/todo-permission-lifecycle-audit-merged-source-20260925.md) |
 
 ## Blockers
 
