@@ -1,5 +1,9 @@
 # 本輪 `agent-workspace` 兩組待 publish 內容的後續結果（一組已被併入其他 session 的 commit 順利完成、一組因目標目錄被同時退役而遺失）
 
+**狀態**：已解決（2026-10-01）。第2組原本就不需要動作。第1組（遺失的 `-IgnoreNoise` 踩雷記錄）
+判斷為：內容與既有 [[close-check-rumi-item-1]]／[[close-check-rumi-item-6]] 屬同一已知模式的
+重複實例，不補記，不需另走 `/wiki-save`。本項全數結案，不需使用者進一步動作。
+
 ## 現象
 
 本次 `/close-check-rumi` 執行中，透過 `synology-git-backend.ps1 -Action write` 上傳了兩組內容到 `agent-workspace` 遠端 working tree（尚未 commit），且兩次嘗試 `-Action publish` 都被 Claude Code 自動模式權限分類器擋下（第一組以「Safety Bypass Flag」擋 `-IgnoreNoise`；第二組先後以「Stage 2 classifier error」與「[Auto-Mode Bypass]」擋下 plain publish）。事後（本輪稍後時間點）重新核對 `agent-workspace` 現況，發現：
