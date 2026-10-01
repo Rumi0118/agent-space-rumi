@@ -154,3 +154,74 @@ write/publish/list/status 內部邏輯，一律用原生 `ssh`/`scp` 子行程�
   吞掉錯誤或回報誤導性成功訊息——這正是本待辦存在的核心理由（見本檔案最上方「現象」段落）。
 - `/contract-check` 對本 item 檔案的 I-1-1～I-1-7 跑過並回報 GREEN，輸出需原文附上、不得摘要
   或覆寫其結論。
+
+## Plan（`/project-run` Tier 2，2026-10-02）
+
+**涉及檔案清單**：
+
+1. 新增 `agent-space-rumi/skill/synology-git-backend/native-publish-verify.ps1`（新檔案，腳本
+   本體）。
+2. 更新 `agent-space-rumi/skill/synology-git-backend/README.md`——在既有「呼叫慣例與已知陷阱」
+   章節之後新增一小節，說明本 companion script 的用途、兩個 Action 介面、與
+   `synology-git-backend.ps1` 本體的分工關係（本體負責一般寫入／commit／publish，本 script 專門
+   負責「不信任 wrapper 回報」情境下的原生 ssh/scp 落地與複查）。
+3. 更新本 item 檔案（`items/todo-native-ssh-postpublish-verify-script-20261001.md`）——Execute
+   完成後附上 Evidence 段落（實際指令＋輸出）。
+4. 收尾階段更新 `STATE.md`——依本專案既有慣例（2026-09-25 起採用），完成後用 `git mv` 把本檔案
+   從 `items/` 搬到 `archive/`（檔名不變、保留 `todo-` 前綴），索引表從「待辦索引表」移到
+   「已完成索引表」、連結改指向 `archive/todo-native-ssh-postpublish-verify-script-20261001.md`。
+   **注意**：本專案此慣例與 `/project-run` 第 9 節預設的「原地 `todo-`→`done-` 改名」不同，依
+   `/project-run` 第 9 節「比照此專案既有慣例」之但書，以本專案 STATE.md 記載的 `archive/`
+   搬移法為準。
+
+**做法（Approach）**：
+
+1. **連線參數**：腳本頂部以具名參數提供 `-RemoteHost`（預設 `rumi725p.synology.me`）、
+   `-Port`（預設 `23231`）、`-SshUser`（預設 `root`）、`-SshKey`（預設
+   `C:\Users\User\.ssh\id_ed25519`，明確 Windows 反斜線路徑，不用 `$HOME` 自動展開——依既有
+   [[feedback_synology_git_backend_msys_path_mangling_false_success]] 2026-09-18 補充的教訓，
+   搭配 `MSYS_NO_PATHCONV=1` 時 `-SshKey` 必須是明確 Windows 路徑，不能依賴 shell 展開），全部
+   可由呼叫端參數覆寫。所有 `ssh`/`scp` 呼叫一律由腳本內部組字串後以
+   `MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*'` 前綴的子行程呼叫執行（若呼叫端本身已經是
+   PowerShell 直接執行、非經 Git-Bash 轉譯，這兩個環境變數設定為 no-op，不影響正確性；若呼叫端
+   透過 Bash 工具呼叫 `powershell -File`，比照既有 README 慣例由呼叫端自行加這兩個環境變數
+   前綴，腳本內部不重複處理外層已經處理過的轉譯問題）。
+
+2. **`-Action write-verify-publish` 實作步驟**（對應 Contract 所列五步驟，逐步 fail-fast、任一
+   步驟非 0 exit code 立即印出該步驟完整 stderr 並以該步驟序號作為本次腳本的 exit code 不為 0）：
+   - Step 1 Baseline：`ssh ... "cd <RemoteRoot> && git status --porcelain=v1"`，印出目前 working
+     tree 狀態（僅記錄用途，非阻斷條件，除非遠端回報該路徑不是 git repo）。
+   - Step 2 Upload：`scp ... <LocalFile> <SshUser>@<RemoteHost>:<RemoteRoot>/<RemotePath>`。
+   - Step 3 Verify：本機 `Get-FileHash -Algorithm SHA256 <LocalFile>` 與遠端
+     `ssh ... "sha256sum <RemoteRoot>/<RemotePath>"` 比對雜湊值是否相同，不同則立即 fail、不得
+     繼續進入 commit 步驟。
+   - Step 4 Commit+Push：`ssh ... "cd <RemoteRoot> && git add -- <RemotePath> && git commit -m
+     '<CommitMessage>' -- <RemotePath> && git push origin HEAD"`。
+   - Step 5 Post-check：`ssh ... "cd <RemoteRoot> && git status --porcelain=v1 && git log -1
+     --stat"`，印出最終落地狀態供呼叫端肉眼核對，並檢查 `git status --porcelain=v1` 對
+     `<RemotePath>` 這個路徑已無未提交異動。
+   - 全部 5 步驟成功才印出 `RESULT: VERIFIED`，exit code 0；任何一步失敗印出
+     `RESULT: FAILED (step N)`，exit code 對應非 0。
+
+3. **`-Action verify-publish` 實作步驟**：
+   - 透過 `ssh ... "cd <RemoteRoot> && git log --oneline -3 && git show -s --format='%H%n%B'
+     <ExpectCommit> && git show --stat <ExpectCommit>"` 一次取得三項核對所需的原始輸出。
+   - HEAD 比對：解析 `git log --oneline -3` 的第一行 commit hash 是否等於 `<ExpectCommit>`
+     （允許呼叫端傳入短 hash，用字首比對）。
+   - Trailer 比對（若有傳 `-ExpectTrailer`）：在 `git show -s --format='%B'` 輸出中用純文字
+     `-match`／`Select-String` 檢查是否包含該字串，不做語意判斷。
+   - Diff stat 比對（若有傳 `-ExpectStatPattern`）：在 `git show --stat` 輸出中用該正則比對是否
+     存在符合的行。
+   - 三項分別印出 `[OK]`／`[FAIL]` 前綴與實際 vs 預期內容；任一項 FAIL 則整體
+     `RESULT: MISMATCH`，exit code 非 0；全部 OK（或未提供該項比對條件）才印
+     `RESULT: VERIFIED`，exit code 0。
+
+4. **共用底層**：兩個 Action 共用同一個內部函式（例如 `Invoke-RemoteGit`），封裝「組
+   ssh 指令字串＋執行＋回傳 stdout/stderr/exit code」，避免重複實作兩次 ssh 呼叫邏輯。
+
+5. **測試驗證（Execute 階段最後一步）**：用本次 Contract commit（`3029fb4`）本身作為
+   `-Action verify-publish` 的真實測試案例（`-ExpectCommit 3029fb4 -ExpectTrailer
+   'Co-Authored-By: Claude Sonnet 5' -ExpectStatPattern 'todo-native-ssh-postpublish'`），並用
+   Execute 階段產生的 README.md 更新 commit 本身作為 `-Action write-verify-publish` 的真實測試
+   案例（即用腳本自己發布 README.md 的異動），兩次實際執行的完整指令與輸出都附進本 item 檔案的
+   Evidence 段落。
