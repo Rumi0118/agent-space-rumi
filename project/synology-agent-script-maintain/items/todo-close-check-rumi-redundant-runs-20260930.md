@@ -34,3 +34,14 @@ repo 目前的 HEAD commit hash，與 `00-SNQ-wiki/inbox/` 最近一篇
 manifest 逐項 `deploy-item.ps1 -Op check` 掃描），減少短時間內大量重複呼叫消耗的
 token。若使用者認為現狀（每次都完整重跑）本身就是刻意設計（例如為了不依賴可能
 過期的回顧記錄自我證明現況），也可以裁定維持現狀、把本項目結案為「已確認無需改動」。
+
+## 2026-10-01 補充：與 close-check-rumi 側重複記錄
+
+本項目與 `agent-space-rumi/project/close-check-rumi/STATE.md` 的
+`items/close-check-rumi-item-23-step234-no-shortcircuit.md`（2026-10-01 補索引列）記錄的是
+**同一個現象**，內容幾乎逐段相同（步驟 2/3/4 缺少短路機制），兩份文件各自獨立產生、互不知情。
+這是待辦記錄地點分裂在 `synology-agent-script-maintain` 與 `close-check-rumi` 兩個專案的
+一個具體實例，與 `close-check-rumi` 專案自己既有的
+`items/close-check-rumi-item-19-todo-storage-location-split.md` 所描述的問題同一根因。
+
+暫不合併/刪除任一邊——留待使用者裁示整體待辦記錄地點方向後再一併處理。
