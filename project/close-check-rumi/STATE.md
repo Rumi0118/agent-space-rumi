@@ -9,6 +9,11 @@
   session 或同一 session 前一輪），核對 item 1-5 內容後判斷與本輪新發現大部分重疊（尤其 item 4/5
   已涵蓋本輪觀察到的 host repo 併發草稿與 close-check-rumi.md 草稿），故未重複記錄；僅新增 2 項
   本輪獨有的發現（item 6、7）。
+- 2026-10-01：六步版本首次執行步驟 2（「主動三層同步」，非唯讀）。`agent-space-rumi` 本機/NAS/
+  上游三層已完全收斂一致（NAS 端 commit `6c2ceb5`→本機 ff-merge→local realign 到 `128a779`，
+  manifest 6 項全數 `OK`），item 5 該半部正式結案；`agent-framework` 本機再次進入新的、不同內容的
+  `DIRTY`（`deploy-item.ps1` 新增 `Get-HookRegistrationState`/`Get-JunctionState` + 對應自測
+  腳本），仍待人工裁示是否收尾發布，詳見 item 5 最新補充段落。
 
 ## 待辦
 
@@ -18,7 +23,7 @@
 | [確認 sync-status.ps1 hardcoded-remoteurl 舊項目是否已被 commit a6b80f3 解決並正式關閉](items/close-check-rumi-item-2-confirm-close-sync-status-todo.md) | 待處理（已查證屬實，僅待使用者一次性確認關閉） |
 | [wiki-save 資產部署層與治理層版本不同步](items/close-check-rumi-item-3-wiki-save-version-mismatch.md) | 待處理（peer 未動到此檔，內容仍為唯一有效版本） |
 | [host 端 agent-framework/agent-workspace/agent-knowledge 未提交異動疑似為其他 session 進行中工作](items/close-check-rumi-item-4-host-repo-peer-inprogress.md) | 待處理（僅追蹤，不建議主動處理） |
-| [本機兩個 Windows clone 的 git 落差需要人工檢視才能處理](items/close-check-rumi-item-5-local-clone-drift-needs-review.md) | 待處理（同日第四次執行已與 peer 重寫版本合併，無內容遺失） |
+| [本機兩個 Windows clone 的 git 落差需要人工檢視才能處理](items/close-check-rumi-item-5-local-clone-drift-needs-review.md) | 部分已解決（2026-10-01 六步版本步驟 2：agent-space-rumi 半部三層已同步收斂，正式結案；agent-framework 半部仍待人工裁示，現況為新的 `deploy-item.ps1` WIP） |
 | [agent-workspace 的 script-maintain 待辦 publish 也被分類器擋下（-IgnoreNoise），需要使用者一次性授權](items/close-check-rumi-item-6-script-maintain-publish-blocked.md) | 待處理（半完成，遠端有未 commit 的新增/修改檔） |
 | [大型舊 tmp/ 暫存資料夾是否仍有價值，無法單靠檔案系統判斷](items/close-check-rumi-item-7-large-tmp-dirs-unclear-value.md) | 待處理 |
 | [wiki-save 通盤回顧筆記已 commit 但 push 卡在 rebase 需要乾淨工作樹](items/close-check-rumi-item-8-wiki-save-note-push-pending.md) | 待處理（commit `aad5efd` 未遺失，僅 push 待補） |
