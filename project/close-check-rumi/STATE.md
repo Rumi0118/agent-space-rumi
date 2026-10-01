@@ -36,6 +36,7 @@
 | [本輪 agent-workspace 兩組待 publish 內容的後續結果（一組已併入他 session commit 完成、一組因目錄退役遺失）](items/close-check-rumi-item-20-agent-workspace-publish-blocked-auto-mode-bypass.md) | 待使用者裁示（多為記錄性質，見 item 20 全文「建議下一步」；原以 item 19 提交因編號衝突已改編號為 20） |
 | [個人 LLM wiki（00-SNQ-wiki）同時存在於 agent-workspace 與 agent-knowledge 兩個 repo，且兩邊都是活躍寫入中](items/close-check-rumi-item-21-wiki-directory-split-two-repos.md) | 待使用者裁示（見 item 21 全文「建議下一步」） |
 | [space-verify 判定 DIRTY：agent-space-rumi 本機 clone 有來源不明的 STATE.md.remote-latest 殘留檔](items/close-check-rumi-item-22-space-verify-dirty-remote-latest-scratch.md) | 待使用者裁示（見 item 22 全文「建議下一步」；本現象僅見於該台機器，其餘機器 space-verify 未出現此殘留檔） |
+| [`/close-check-rumi` 步驟 2/3/4 每次重跑整套四 repo 三層同步／verify，缺少短路機制](items/close-check-rumi-item-23-step234-no-shortcircuit.md) | 待使用者裁示（設計決策，另與 synology-agent-script-maintain 側同現象重複記錄，見 item 23 全文補充段落） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 

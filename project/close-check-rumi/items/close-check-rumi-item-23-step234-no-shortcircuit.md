@@ -43,3 +43,19 @@ token。若使用者認為現狀（每次都完整重跑）本身就是刻意設
 
 2026-09-30 `/close-check-rumi` 步驟 1（`/close-session-check` Intent 4 延伸調查）發現，原始
 草稿暫存於本機 `C:\Users\User\AppData\Local\Temp\todo-close-check-rumi-redundant-runs.md`。
+
+## 2026-10-01 補充：待辦記錄地點重複
+
+本項目與 `synology-agent-script-maintain` 專案 STATE.md 待辦索引表中的
+`items/todo-close-check-rumi-redundant-runs-20260930.md`（2026-09-30 建立）記錄的是
+**同一個現象**：兩邊各自獨立記錄了「`/close-check-rumi` 步驟 2/3/4 缺少短路機制」這件事，
+彼此互不知情、互不參照。這本身就是
+[[close-check-rumi-item-19-todo-storage-location-split]] 所描述問題的一個具體、現正發生的
+實例——待辦記錄地點分裂在 `agent-workspace`（`synology-agent-script-maintain` 專案）與
+`agent-space-rumi`（本 `close-check-rumi` 專案）兩邊，沒有統一入口，導致同一個發現被
+重複記錄兩份。
+
+建議使用者裁示 item 19 時一併考慮這組重複實例：是否要在其中一邊留存主記錄、另一邊僅留
+`[[slug]]` 互相參照的指標行，或維持兩邊各自獨立記錄但要求未來新增時先搜尋對方是否已有
+同現象記錄。本項目與 `synology-agent-script-maintain` 側的對應條目都暫不刪除/合併，
+留待使用者裁示 item 19 的整體方向後再一併處理，不在本次單方面決定。
