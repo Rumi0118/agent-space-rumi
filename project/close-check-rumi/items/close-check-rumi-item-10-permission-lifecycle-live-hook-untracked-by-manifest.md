@@ -1,5 +1,9 @@
 # item 10：`permission-lifecycle` 實際生效的 hook 副本完全不在 manifest 追蹤範圍內，`/space-verify` 的「6/6 OK」沒有涵蓋它
 
+**【已搬移】2026-10-01**：本項已搬移至 `synology-agent-script-maintain` 專案
+[items/todo-permission-lifecycle-hooks-dir-untracked-by-manifest-20261001.md](../../synology-agent-script-maintain/items/todo-permission-lifecycle-hooks-dir-untracked-by-manifest-20261001.md)，
+逐字保留原文，並於該專案 STATE.md 待辦索引表新增對應列。本檔以下內容保留作為歷史記錄，後續追蹤請見搬移後的新位置。
+
 ## 現象
 
 2026-09-30（同日第六次執行）步驟 1（`/close-session-check` Intent 1）過程中，核對

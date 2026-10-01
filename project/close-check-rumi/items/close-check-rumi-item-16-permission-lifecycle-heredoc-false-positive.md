@@ -1,5 +1,10 @@
 # item 16：permission-lifecycle hook 誤判 Bash 複合指令內容——把 heredoc 檔案內容中的說明性文字當成正在執行的危險指令而整個攔截
 
+**【已搬移】2026-10-01**：本項的兩個觸發實例已搬移整併至 `synology-agent-script-maintain` 專案
+[items/todo-permission-lifecycle-audit-merged-source-20260925.md](../../synology-agent-script-maintain/items/todo-permission-lifecycle-audit-merged-source-20260925.md)
+第 (2) 項「heredoc quote-stripping」下方的「2026-09-30 補充」小節（確認同一根因後整併，未另立新檔案）。
+本檔以下內容保留作為歷史記錄，後續追蹤請見搬移後的新位置。
+
 ## 現象
 
 2026-09-30（本次執行，同日第 10+ 次 `/close-check-rumi`）步驟 1 二層 `/wiki-save`（第二層：整串對話
