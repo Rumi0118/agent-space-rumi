@@ -52,6 +52,7 @@
 | [`/close-check-rumi` 步驟 2/3/4 每次重跑整套四 repo 三層同步／verify，缺少短路機制](items/close-check-rumi-item-23-step234-no-shortcircuit.md) | 待使用者裁示（設計決策，另與 synology-agent-script-maintain 側同現象重複記錄，見 item 23 全文補充段落） |
 | [UserPromptSubmit hook 輸出的「work-mode routing」提示文字編碼損壞，agent 無法據以行動](items/close-check-rumi-item-24-userpromptsubmit-hook-mojibake.md) | 待使用者裁示（需檢查該 hook 腳本輸出編碼設定，修正前任何 session 都應視此輸出為不可讀） |
 | [NAS 端 agent-framework working tree 本身（非本機 clone）有未提交的 qa-execution-mode 相關異動，疑似其他 session 併發中的工作](items/close-check-rumi-item-25-nas-agent-framework-dirty-qa-execution-mode.md) | 待使用者裁示（見 item 25 全文「建議下一步」；與 item 5/item 9 記載的 agent-framework 其他兩組 WIP 為各自獨立的第三組） |
+| [write-commit -Force 被 permission-lifecycle hook 擋下，無法自行修正 STATE.md 的 CRLF 污染](items/close-check-rumi-item-26-writecommit-force-hook-blocked-crlf-fix.md) | 待使用者裁示（見 item 26 全文「建議下一步」三選項；本輪已改用重新 read 刷新 baseline 的方式繞過，不需再次處理 CRLF 本身） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
