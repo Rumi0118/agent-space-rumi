@@ -40,3 +40,30 @@ close-check-rumi/items/todo-project-path-ambiguity-two-locations-20260930.md` �
 與 [[close-check-rumi-item-13-stale-script-maintain-path]] 性質類似（都是 command 文字裡的路徑
 指示與實際現況不符），但本項是「兩個並存的有效位置」而非「單一位置已過期不存在」，處理方式不同，
 分開追蹤。
+
+## 2026-10-01 已解決：統一到本專案（方案 b）
+
+使用者裁示採方案 (b)：待辦記錄只保留 `agent-space-rumi/project/close-check-rumi/` 這一個位置。
+處理內容：
+
+- `agent-workspace/asset-maintain/close-check-rumi/` 現有 7 筆項目（含 README.md、STATE.md 本身）
+  已逐字搬遷至本專案，不可摘要簡化：
+  [[close-check-rumi-item-27-agent-framework-local-clone-dirty]]、
+  [[close-check-rumi-item-28-agent-knowledge-commit-coauthor-stale]]、
+  [[close-check-rumi-item-29-agent-space-rumi-diverged-concurrent-session]]、
+  [[close-check-rumi-item-30-agent-workspace-concurrent-session-dirty-publish]]、
+  [[close-check-rumi-item-31-bash-automode-classifier-outage]]、
+  [[close-check-rumi-item-32-syncstatus-ignorepatterns-msys-flaky]]（原 6 筆待辦項目，編號
+  27~32）。
+- 第 7 筆原始項目 `todo-project-path-ambiguity-two-locations-20260930.md`（`agent-workspace` 側對
+  本項分裂現象自己的獨立記錄）內容與本項目（item 19）現象完全重疊，不另開新編號，其「建議下一步」
+  描述的兩個選項與使用者本次實際裁示（選項 b）一致，吸收併入本節作為對應記錄，原檔不再保留。
+- `agent-workspace/asset-maintain/close-check-rumi/` 整個目錄（README.md、STATE.md、
+  `items/` 7 個檔案）已從 `agent-workspace` repo 移除。
+- `commands/close-check-rumi.md` 待辦分類記錄段落（現行版本實際位於「## 5. 待辦分類記錄」，而非
+  本項目與使用者裁示原文所稱的「步驟 6」——command 檔在本項目記錄之後又經歷一次步驟順序調整，
+  待辦記錄與回報的先後對調，現行步驟 5 才是對應待辦記錄的段落，已依現行檔案內容為準修正，非機械
+  套用舊版步驟編號字面）已補上完整路徑 `agent-space-rumi/project/close-check-rumi`（含 repo
+  名稱），避免未來再次分岔。
+
+本項目正式結案。

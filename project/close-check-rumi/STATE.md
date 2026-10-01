@@ -45,7 +45,7 @@
 | [permission-lifecycle hook 誤判 Bash 複合指令內容——把 heredoc 檔案內容中的說明性文字當成正在執行的危險指令而整個攔截](items/close-check-rumi-item-16-permission-lifecycle-heredoc-false-positive.md) | 待使用者裁示（需決定是否修正 hook 腳本比對邏輯，本次已用 Write 工具+獨立 scp 繞過個案；2026-10-01 補一個不同觸發關鍵字的獨立重現實例，見全文補充段落，佐證為系統性缺口非單一關鍵字孤立 bug） |
 | [project/close-check-rumi/STATE.md 已 commit 內容混入未解決的 git stash 衝突標記，且併發 session 即時 git 操作會覆寫本 session 尚未提交的編輯](items/close-check-rumi-item-18-state-md-stash-conflict-corruption.md) | 待使用者裁示（已損毀內容已存在共用上游歷史，不可由 agent 單方面猜測合併） |
 | [同一份 close-check-rumi.md 六步版本發布，governed script 路徑被擋、raw SSH git 路徑未被擋（含 Auto-Mode Bypass 攔截記錄行為本身的案例）](items/close-check-rumi-item-17-raw-ssh-vs-governed-script-classifier-inconsistency.md) | 待使用者裁示（兩種解讀擇一，見 item 17 全文「建議下一步」） |
-| [`/close-check-rumi` 步驟 6 待辦記錄地點分裂為 agent-workspace 與 agent-space-rumi 兩個 repo/路徑，雙方互不知情](items/close-check-rumi-item-19-todo-storage-location-split.md) | 待使用者裁示（見 item 19 全文「建議下一步」二選一） |
+| [`/close-check-rumi` 步驟 6 待辦記錄地點分裂為 agent-workspace 與 agent-space-rumi 兩個 repo/路徑，雙方互不知情](items/close-check-rumi-item-19-todo-storage-location-split.md) | 已解決（2026-10-01：使用者裁示方案 b，統一到本專案；agent-workspace 側 7 筆項目已搬遷為 item 27~32（第7筆吸收併入本項），`agent-workspace/asset-maintain/close-check-rumi/` 整個目錄已移除，command 檔待辦分類段落已補上完整 repo 路徑，詳見 item 19 全文收尾段落） |
 | [本輪 agent-workspace 兩組待 publish 內容的後續結果（一組已併入他 session commit 完成、一組因目錄退役遺失）](items/close-check-rumi-item-20-agent-workspace-publish-blocked-auto-mode-bypass.md) | 待使用者裁示（多為記錄性質，見 item 20 全文「建議下一步」；原以 item 19 提交因編號衝突已改編號為 20） |
 | [個人 LLM wiki（00-SNQ-wiki）同時存在於 agent-workspace 與 agent-knowledge 兩個 repo，且兩邊都是活躍寫入中](items/close-check-rumi-item-21-wiki-directory-split-two-repos.md) | 待使用者裁示（見 item 21 全文「建議下一步」） |
 | [space-verify 判定 DIRTY：agent-space-rumi 本機 clone 有來源不明的 STATE.md.remote-latest 殘留檔](items/close-check-rumi-item-22-space-verify-dirty-remote-latest-scratch.md) | 已解決（即該台機器本身；本輪查明為本 session 自己 write-commit 時 CRLF 基準不符產生的比較副本，非他 session 遺留，已刪除並於 item 22 全文補上解決記錄） |
@@ -53,6 +53,12 @@
 | [UserPromptSubmit hook 輸出的「work-mode routing」提示文字編碼損壞，agent 無法據以行動](items/close-check-rumi-item-24-userpromptsubmit-hook-mojibake.md) | 待使用者裁示（需檢查該 hook 腳本輸出編碼設定，修正前任何 session 都應視此輸出為不可讀） |
 | [NAS 端 agent-framework working tree 本身（非本機 clone）有未提交的 qa-execution-mode 相關異動，疑似其他 session 併發中的工作](items/close-check-rumi-item-25-nas-agent-framework-dirty-qa-execution-mode.md) | 待使用者裁示（見 item 25 全文「建議下一步」；與 item 5/item 9 記載的 agent-framework 其他兩組 WIP 為各自獨立的第三組） |
 | [write-commit -Force 被 permission-lifecycle hook 擋下，無法自行修正 STATE.md 的 CRLF 污染](items/close-check-rumi-item-26-writecommit-force-hook-blocked-crlf-fix.md) | 待使用者裁示（見 item 26 全文「建議下一步」三選項；本輪已改用重新 read 刷新 baseline 的方式繞過，不需再次處理 CRLF 本身） |
+| [agent-framework 本機 clone 呈 DIRTY，混雜 staged/unstaged 異動](items/close-check-rumi-item-27-agent-framework-local-clone-dirty.md) | 待使用者裁示（搬遷自 agent-workspace 側，見 item 27 全文） |
+| [agent-knowledge commit acd1b9c 掛名版本號過期，amend 被權限分類器擋下](items/close-check-rumi-item-28-agent-knowledge-commit-coauthor-stale.md) | 待使用者裁示（搬遷自 agent-workspace 側，見 item 28 全文） |
+| [agent-space-rumi 本機 clone DIVERGED，卡在另一 session 進行中的重構](items/close-check-rumi-item-29-agent-space-rumi-diverged-concurrent-session.md) | 待使用者裁示（搬遷自 agent-workspace 側，見 item 29 全文） |
+| [agent-workspace NAS 端另一 session 進行中的未提交異動，擋下 wiki-save 一次性 publish](items/close-check-rumi-item-30-agent-workspace-concurrent-session-dirty-publish.md) | 純觀察記錄，無需使用者動作（搬遷自 agent-workspace 側，見 item 30 全文） |
+| [Bash 工具因 auto-mode 權限分類器暫時性中斷，擋下 `/space-verify` 的 sync-status.ps1 執行](items/close-check-rumi-item-31-bash-automode-classifier-outage.md) | 純觀察記錄，無需使用者動作（搬遷自 agent-workspace 側，見 item 31 全文） |
+| [sync-status.ps1 透過 git-bash 呼叫時同組參數出現 UNREACHABLE/DIRTY 不一致結果](items/close-check-rumi-item-32-syncstatus-ignorepatterns-msys-flaky.md) | 待使用者裁示（搬遷自 agent-workspace 側，見 item 32 全文「建議下一步」） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
@@ -726,3 +732,26 @@
   殘留）與既有 handoff（`project-run/SKILL.md` 行 55 過期引用，使用者已明確指示留給下一個 session
   處理、本輪不碰）範圍的新發現。`/wiki-save` 第一層已於本輪稍早（item 16 補充實例、item 24
   本身）隨手觸發；第二層（整串對話通盤回顧）將緊接本次 STATE.md 寫入之後觸發。
+
+## 2026-10-01（本輪，接續上一節之後）item 19 正式結案：待辦記錄地點統一
+
+- 使用者對 item 19 明確裁示採方案 (b)：待辦記錄只保留本專案
+  （`agent-space-rumi/project/close-check-rumi/`）這一個位置。
+- 動手發布前重新 `-Action read` 本檔確認 baseline，發現索引已由其他並發 session 推進到 item 26
+  （非本輪新增），新項目編號據此由原規劃的 26 起改為 **27 起**，避免編號衝突。
+- `agent-workspace/asset-maintain/close-check-rumi/` 現有 7 筆項目已逐字搬遷（不摘要簡化），其中
+  6 筆各自成為新項目 [[close-check-rumi-item-27-agent-framework-local-clone-dirty]]、
+  [[close-check-rumi-item-28-agent-knowledge-commit-coauthor-stale]]、
+  [[close-check-rumi-item-29-agent-space-rumi-diverged-concurrent-session]]、
+  [[close-check-rumi-item-30-agent-workspace-concurrent-session-dirty-publish]]、
+  [[close-check-rumi-item-31-bash-automode-classifier-outage]]、
+  [[close-check-rumi-item-32-syncstatus-ignorepatterns-msys-flaky]]；第 7 筆
+  （`todo-project-path-ambiguity-two-locations-20260930.md`，對方自己對本次分裂現象的記錄）與
+  item 19 本身現象完全重疊，不另開新編號，吸收併入 item 19 收尾段落。
+- `agent-workspace/asset-maintain/close-check-rumi/` 整個目錄（README.md、STATE.md、`items/`
+  7 個檔案）已從 `agent-workspace` repo 移除。
+- `commands/close-check-rumi.md` 待辦分類記錄段落（現行版本位於「## 5. 待辦分類記錄」）已補上完整
+  路徑 `agent-space-rumi/project/close-check-rumi`（含 repo 名稱），避免未來再次分岔；command 檔
+  其餘文字不動。
+- item 19 索引列狀態已改為「已解決」，全文收尾段落見該檔案。
+
