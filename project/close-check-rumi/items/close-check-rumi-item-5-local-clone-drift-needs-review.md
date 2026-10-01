@@ -75,3 +75,46 @@ pull/merge，本輪步驟 3、4 因此在呼叫 install 前即可預期為「拒
 
 **disposition**：現況持續惡化但屬本項既有結論涵蓋範圍（人工合併判斷、無新變因），不需另立新項目；
 建議下一步不變（使用者親自檢視兩邊 log 決定合併策略）。
+
+## 補充（2026-10-01，六步版本步驟 2 首次執行「主動三層同步」）
+
+本輪步驟 2 改為主動同步（不再只回報），對本機（`C:\Users\Synology\.claude\...`）兩個 clone 分別處理：
+
+- **`agent-space-rumi`：本項該半部現已完全解決。** NAS 端（`/home/jenkins/agent-space-rumi`）
+  當下僅有 1 筆未提交的未追蹤檔（`project/close-check-rumi/items/close-check-rumi-item-23-...md`，
+  他人同日稍早留下的新項目），依步驟 2 規則 A 直接在 NAS 端 `git add && git commit && git push`
+  （commit `6c2ceb5`，`pull --rebase` 因當下有另一併發 session 正在編輯
+  `project/synology-agent-script-maintain/items/todo-permission-lifecycle-audit-merged-source-20260925.md`
+  而失敗，但 `push` 本身為快轉、不受影響，已成功推送到
+  `git@git.synology.inc:rumilu/agent-space-rumi.git`）。本機 clone 原本就工作區乾淨、無未提交
+  內容，`git fetch` 後確認純落後（`0 ahead / 5 behind`，本項原記載「6 ahead」的那批本機獨有內容
+  經核對已包含在 NAS 當下 HEAD 內，並非仍獨有），依規則 2 直接 `git merge --ff-only` 收斂成功。
+  三層（本機／NAS／上游）現已完全一致，`sync-status.ps1`（已改用共用腳本 + `-IgnorePatterns`，
+  本輪確認 agent-space-rumi 自有的 `install/script/sync-status.ps1` 副本已被他人於
+  commit `dd7bf6b` 移除，與 [[close-check-rumi-item-9-agent-framework-local-dirty-wip]] 記載的
+  `LOCAL_AHEAD`/`DIVERGED` 擴充是同一件事的一體兩面）回報 `OK`，manifest 6 個項目
+  `deploy-item.ps1 -Op check` 逐一 `OK`。NAS 端在我推送後又短暫多出上述那筆併發 session 的
+  修改，依既有準則（其他 session 的併發改動不影響本任務則不代為處理）刻意不處理，不歸類進
+  本項或任何待辦。
+- **`agent-framework`：本項原記載的舊狀態（AD 3 檔、落後 8 commit）已被取代，但本機再次進入
+  新的、不同內容的 `DIRTY`。** `git fetch` 後本機 HEAD 與 origin/master 一致（不再落後），但工作區
+  有 2 個未提交項目：
+  - `M skills/framework-lifecycle/script/deploy-item.ps1`：新增 `Get-HookRegistrationState`
+    函式（掃描 `settings.json` 的 `hooks.<Event>` 陣列判斷某個 hook marker 是否已註冊，回傳
+    `REGISTERED`/`UNREGISTERED`）以及一個 `Get-JunctionState` 輔助函式，內容連貫、看得出完整意圖
+    （為 deploy-item 將來要處理 hook 類型部署項目鋪路），非殘缺片段。
+  - `?? skills/framework-lifecycle/tests/self/item-ghrs.ps1`：對應上述新函式的自測腳本（dot-source
+    `deploy-item.ps1` 後針對 5 種 `settings.json` fixture 形狀斷言 `REGISTERED`/`UNREGISTERED`
+    分類正確），與上面的功能改動成對出現，同樣看起來完整可執行、不是半成品。
+
+  依本項既有理由（`agent-framework` 是共用治理資產庫，是否要在此刻定案 commit/push 屬治理層決策，
+  agent 不能自行代為判斷「這批 WIP 已完整可收尾」），本輪同樣只回報現況、不代為 commit，也不嘗試
+  任何 pull/merge（HEAD 已與 origin 一致，沒有落後需要收斂，唯一阻塞點是這 2 個未提交檔案本身）。
+  依 `/framework-install` 契約，`DIRTY` 一律直接拒絕、不嘗試自動調諧，步驟 3 已如此執行。
+
+**disposition（更新）**：`agent-space-rumi` 半部本項結論正式結案（三層已同步、manifest 全線 `OK`，
+不需再追蹤）；`agent-framework` 半部維持待人工裁示狀態，但具體內容已從「AD 3 檔+落後 8」更新為
+「HEAD 已追上 origin，僅剩 2 個未提交檔案（`deploy-item.ps1` 功能改動＋對應自測）」，建議下一步：
+使用者到 `C:\Users\Synology\.claude\agent-framework` 執行 `git diff -- skills/framework-lifecycle/script/deploy-item.ps1`
+確認 `Get-HookRegistrationState` 這批改動是否已完整可用，二選一直接 `commit && push`，或指示
+agent 代為執行（需當次明確指示，不可視為本記錄已預先授權）。
