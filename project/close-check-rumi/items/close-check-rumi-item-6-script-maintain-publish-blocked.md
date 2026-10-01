@@ -38,3 +38,28 @@
 ## 來源
 
 2026-09-30 `/close-check-rumi` 執行時發現。
+
+## 2026-10-01 已關閉
+
+重新查證發現：`synology-agent-script-maintain` 整個專案的 canonical 位置已在本項記錄之後搬遷——
+`agent-workspace/personal/Rumi/synology-agent-script-maintain/` 這個路徑（含上方卡住的兩個未
+commit 檔案）已被 2026-09-30 21:08 另一 session 的 commit `8516f0a`
+（"Sync asset-maintain state, TODO items, and retire synology-agent-script-maintain"）整個退役
+刪除；目前 canonical 位置是 `agent-space-rumi/project/synology-agent-script-maintain/`（見個人
+memory `asset-storage-path-synology-agent-script-maintain`）。
+
+核對該退役 commit 的完整 diff，刪除的都是當時已追蹤的舊檔案，**不包含**本項描述的那兩個未
+追蹤/未提交內容（`todo-4repo-host-status-loop.md`、STATE.md 更新）——代表這兩個檔案在退役過程中
+並未被保留，實質上已經遺失，不會再有機會透過 `-IgnoreNoise` 授權把它們 commit 進去（整個目的地
+路徑都不存在了）。
+
+但進一步查證發現，本項遺失內容的主題本身（「四個 host repo 狀態檢查可包腳本」）已經在今天
+（2026-10-01）於新的 canonical 位置以更完整、更具體的形式重新被提出：
+`agent-space-rumi/project/synology-agent-script-maintain/items/todo-close-check-rumi-step2-sync-script-20261001.md`
+涵蓋三層狀態機械分類（`OK`/`LOCAL_BEHIND`/`LOCAL_AHEAD`/`DIVERGED`/`DIRTY` 等）、`--ff-only` 收斂、
+備份分支對齊、衝突測試合併判斷等，範疇完整涵蓋且超越原本遺失的簡短構想。
+
+因此本項描述的問題已用兩個事實排除：(1) 卡住 publish 的目的地路徑已不存在，`-IgnoreNoise` 授權
+需求本身隨之消失；(2) 遺失的構想內容並未真的流失，已由另一條路徑更完整地重新記錄。不需要使用者
+授權執行任何 commit/push 動作，正式標記已關閉，`close-check-rumi` 專案自身的 STATE.md 路徑文字
+過期問題另見 item 13 追蹤。
