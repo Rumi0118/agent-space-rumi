@@ -44,3 +44,27 @@
 
 結論與本項目一致：僅本 session 能明確歸屬且驗證零價值的部分已清除，其餘（無論是今天的其他
 session 暫存還是更舊的積壓）維持待使用者確認用途後才能歸類為可清理，不擴大本項目既有結論。
+
+## 2026-10-01 已關閉
+
+重新查核：原記載的三個資料夾（`close-session-20260912`、`ak-clone`、`aw-clone`）已自然消失，
+本機 `C:\ClaudeCode\tmp\` 下已不存在。
+
+查核過程中另外發現一個不在原記載範圍內、更大的舊資料夾 `claude-skills-cleanup-20260911`
+（2026-09-11 建立，833M）。經使用者確認用途與處置方式（「都壓縮封存到
+`\\snoopy.synology.com\homes\rumilu\tmp\ClaudeTmp`」），已完成搬移：
+
+- 使用者指示把這個搬移流程做成正式治理資產，而非即興手動指令——已在
+  `agent-space-rumi/skill/synology-agent-script` 新增 `archive-move` action
+  （commit `f77e5d8`：壓縮→複製到 NAS 網路分享→SHA256 核對→核對通過才刪除本機原始資料夾
+  ＋本機 zip），並同步修正該 script 的 Purpose／SKILL.md 定位描述（原先被切成「只管
+  skills-index/project-memory」範圍過窄，修正為「通用本機檔案操作，git/ssh 操作委派
+  synology-git-backend.ps1」）。
+- 用新 action 實際執行一次：`claude-skills-cleanup-20260911` 已搬移至
+  `\\snoopy.synology.com\homes\rumilu\tmp\ClaudeTmp\claude-skills-cleanup-20260911.zip`，
+  SHA256 `CB756925796E0D7BFFFD5189414839CA283A356D21731703B846910DE447DBE1` 核對通過；
+  本機原始資料夾與本機 zip 副本皆已刪除，複查 `C:\ClaudeCode\tmp\` 確認無殘留。
+
+本項目原記載範圍（三個資料夾＋新發現的這一個）已全數處置完畢，關閉。2026-09-30 補充段落中
+提到的「約 774 個 09-07～09-17 舊積壓項目」不在本項目原記載範圍內，且同樣無法單靠檔案系統
+資訊判斷價值，維持待使用者後續另行確認，不在本次關閉範圍內。
