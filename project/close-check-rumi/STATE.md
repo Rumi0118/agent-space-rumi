@@ -14,6 +14,14 @@
   manifest 6 項全數 `OK`），item 5 該半部正式結案；`agent-framework` 本機再次進入新的、不同內容的
   `DIRTY`（`deploy-item.ps1` 新增 `Get-HookRegistrationState`/`Get-JunctionState` + 對應自測
   腳本），仍待人工裁示是否收尾發布，詳見 item 5 最新補充段落。
+- 2026-10-01（本機 `C:\Users\User\...`，另一輪執行步驟 2）：四個 repo 批次核對 NAS 現況，
+  `agent-knowledge`/`agent-workspace`/`agent-space-rumi` 三者 NAS↔上游（`agent-space-rumi` 另加
+  本機 clone）三層皆乾淨一致；`agent-framework` 這次是 **NAS working tree 本身**（而非任一台機器
+  的本機 clone）出現 `qa-execution-mode` 新 skill 的未提交 WIP，與 item 5/item 9 記載的另外兩組
+  agent-framework WIP 為不同物件、不同內容，已記錄為新項目 item 25，判定 agent-framework 三層
+  同步本輪部分完成（HEAD 一致，工作區非乾淨）。本機兩個有 clone 的 repo（agent-framework/
+  agent-space-rumi）皆已確認與 origin 同步：agent-framework 本機 clone 乾淨無異動；
+  agent-space-rumi 本機落後 12 個 commit，已 `fetch` + `merge --ff-only` 收斂到 `7b768ee`。
 
 ## 待辦
 
@@ -29,8 +37,8 @@
 | [wiki-save 通盤回顧筆記已 commit 但 push 卡在 rebase 需要乾淨工作樹](items/close-check-rumi-item-8-wiki-save-note-push-pending.md) | 已解決（2026-10-01：重新查核 agent-workspace 工作樹已乾淨，`aad5efd` 已確認存在於 origin/master，其他 session 的後續 publish 已順帶推送） |
 | [本機 agent-framework clone（這台機器，`C:\Users\User\...`）有 7 個檔案未提交，屬進行中功能開發](items/close-check-rumi-item-9-agent-framework-local-dirty-wip.md) | 已解決（第九次執行核對：這台機器的 agent-framework 已同步乾淨，原 7 個檔案的 WIP 已被 commit `376ccde` 收斂並推送到 origin，`git fetch` 後 0 ahead/0 behind） |
 | [`permission-lifecycle` 實際生效的 hook 副本（`hooks/permission-lifecycle`）完全不在 manifest 追蹤範圍內，`/space-verify` 的「6/6 OK」沒有涵蓋它](items/close-check-rumi-item-10-permission-lifecycle-live-hook-untracked-by-manifest.md) | 待處理（需使用者決定架構方向：junction 化或補內容比對檢查） |
-| [close-check-rumi.md 本身的六步措辭修正 publish 被分類器擋下（`[Modify Shared Resources]`），需要使用者一次性授權](items/close-check-rumi-item-11-close-check-rumi-self-publish-blocked.md) | 已解決（2026-10-01：重新查核遠端已是正確六步版本、`4b2a01f` 已存在、工作樹乾淨，確認使用者或其他 session 已自行發布完成） |
-| [wiki-save 完成後清理本機暫存目錄的刪除指令被 permission-lifecycle hook 擋下](items/close-check-rumi-item-12-tmp-cleanup-hook-blocked.md) | 已解決（2026-10-01：依新定清理決策前提改用 `synology-agent-script archive-move` 搬移封存至 NAS 網路分享並驗證雜湊，本機已清空；規則已同步寫入 close-check-rumi.md） |
+| [close-check-rumi.md 本身的六步措辭修正 publish 被分類器擋下（`[Modify Shared Resources]`），需要使用者一次性授權](items/close-check-rumi-item-11-close-check-rumi-self-publish-blocked.md) | 疑似已解決（第八次執行核對 NAS 現行檔案內容已是正確六步版本，僅待使用者正式確認關閉，非 agent 自行判定） |
+| [wiki-save 完成後清理本機暫存目錄的刪除指令被 permission-lifecycle hook 擋下](items/close-check-rumi-item-12-tmp-cleanup-hook-blocked.md) | 待處理（影響範圍極小，僅待使用者手動刪除或授權） |
 | [close-check-rumi.md 步驟 1 內的 synology-agent-script-maintain 路徑已過期](items/close-check-rumi-item-13-stale-script-maintain-path.md) | 待處理（需走 asset-set + execute-division 訂正治理文件路徑文字；第九次執行發現本輪 STATE.md 索引遺漏此列，已補回） |
 | [close-check-rumi.md 步驟 2「三層強制同步」寫法與系統級 git 安全規則衝突](items/close-check-rumi-item-14-step2-reset-hard-risk-needs-user-decision.md) | 已解決（2026-10-01 使用者透過 `/project-run` 裁定保留三層收斂目標，只把 bullet 2/3/4 落地動作換成 `merge --ff-only`／備份分支+`checkout -B`，commit `838cdb3`；另一 session 稍早誤判 bullet 4 仍殘留 `reset --hard`，本輪重新逐行核對 NAS 現行文字證實已更正，並在本機 DIVERGED 實例上驗證新流程可行，詳見 item 14 全文最後一節） |
 | [agent-workspace commit `fe8c65b` 因 `git commit` 未帶 pathspec 意外夾帶另一併發 session 的 2 個 rename](items/close-check-rumi-item-15-fe8c65b-bundled-commit.md) | 待使用者裁示（已完整自揭並提問，使用者尚未回覆） |
@@ -43,6 +51,7 @@
 | [space-verify 判定 DIRTY：agent-space-rumi 本機 clone 有來源不明的 STATE.md.remote-latest 殘留檔](items/close-check-rumi-item-22-space-verify-dirty-remote-latest-scratch.md) | 已解決（即該台機器本身；本輪查明為本 session 自己 write-commit 時 CRLF 基準不符產生的比較副本，非他 session 遺留，已刪除並於 item 22 全文補上解決記錄） |
 | [`/close-check-rumi` 步驟 2/3/4 每次重跑整套四 repo 三層同步／verify，缺少短路機制](items/close-check-rumi-item-23-step234-no-shortcircuit.md) | 待使用者裁示（設計決策，另與 synology-agent-script-maintain 側同現象重複記錄，見 item 23 全文補充段落） |
 | [UserPromptSubmit hook 輸出的「work-mode routing」提示文字編碼損壞，agent 無法據以行動](items/close-check-rumi-item-24-userpromptsubmit-hook-mojibake.md) | 待使用者裁示（需檢查該 hook 腳本輸出編碼設定，修正前任何 session 都應視此輸出為不可讀） |
+| [NAS 端 agent-framework working tree 本身（非本機 clone）有未提交的 qa-execution-mode 相關異動，疑似其他 session 併發中的工作](items/close-check-rumi-item-25-nas-agent-framework-dirty-qa-execution-mode.md) | 待使用者裁示（見 item 25 全文「建議下一步」；與 item 5/item 9 記載的 agent-framework 其他兩組 WIP 為各自獨立的第三組） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
