@@ -38,3 +38,13 @@ FAIL step: pull --rebase
 
 使用者確認該 clone 上其他 session 的未 staged 檔案是否可以安全地 stash 或 commit 掉；清出乾淨
 工作樹後，任何後續的 `publish`（不需特別針對這個 commit）都會自動把 `aad5efd` 一併帶上 push。
+
+## 2026-10-01 已解決
+
+重新查核 `agent-workspace` repo（`root@rumi725p.synology.me:/home/jenkins/agent-workspace`）：
+工作樹乾淨（`nothing to commit, working tree clean`），`git fetch origin` 後確認分支與
+`origin/master` 完全同步（`Your branch is up to date with 'origin/master'`），且
+`origin/master` 的歷史裡已包含 `aad5efd`。
+
+如本項目原本預期：其他 session 之後某次 `publish` 清出乾淨工作樹，順帶把 `aad5efd` 一併帶上
+push，不需使用者介入處理當時卡住的未 staged 檔案。關閉。
