@@ -63,6 +63,7 @@
 | [`/framework-verify` 對 agent-framework 本機 clone 誤判 `DIRTY`，原因是 `.basehash` 側車檔未被忽略](items/close-check-rumi-item-34-framework-verify-basehash-false-dirty.md) | 待使用者裁示（見 item 34 全文「建議下一步」） |
 | [`agent-space-rumi` 本機 clone 測試合併產生真實衝突（`project/synology-agent-script-maintain/STATE.md`），已 abort 待人工裁決](items/close-check-rumi-item-35-agent-space-rumi-local-clone-conflict.md) | 待使用者裁示（見 item 35 全文「建議下一步」） |
 | [`agent-workspace` 本機 scratch clone 有過期 staged rename 擋住快轉，已停下回報](items/close-check-rumi-item-36-agent-workspace-stale-staged-rename.md) | 待使用者裁示（見 item 36 全文「建議下一步」） |
+| [`agent-space-rumi` 本機 clone 另有未提交的 in-progress 改動（`nas-rev-sync` action），與 item 35 分屬不同層面問題](items/close-check-rumi-item-37-agent-space-rumi-uncommitted-nas-rev-sync.md) | 待使用者裁示（見 item 37 全文「建議下一步」） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
