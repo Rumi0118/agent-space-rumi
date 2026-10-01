@@ -61,10 +61,11 @@
 | — | publish noise檢測缺partial-force選項，已解決（2026-09-04） | [archive/todo-backlog-publish-partial-force-solved.md](archive/todo-backlog-publish-partial-force-solved.md) |
 | — | 新增「單檔原子讀取-比對-覆寫-commit」動作，防止多session併發改同一檔案的內容衝突，已完成（2026-09-05） | [archive/todo-backlog-atomic-write-commit-action-done.md](archive/todo-backlog-atomic-write-commit-action-done.md) |
 
-## 待辦索引表（76 項）
+## 待辦索引表（77 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-02 | 2026-10-02 新增待辦：bash shell cwd 位於目標目錄樹內時，`archive-move`（`Remove-Item -Recurse -Force`）會失敗且訊息不指路（「項目正在使用中」），需先 `cd` 到目錄樹外才能重試成功；來源 `/close-check-rumi` 本輪清理 `C:\ClaudeCode\tmp` 時實測 | [items/todo-archive-move-cwd-lock-20261002.md](items/todo-archive-move-cwd-lock-20261002.md) |
 | 2026-10-01 | 2026-10-01 新增待辦（原記錄於 `close-check-rumi` 專案 item 10，搬移整併至此，逐字保留原文）：`permission-lifecycle` 實際生效的 hook 副本（`C:\Users\User\.claude\hooks\permission-lifecycle\`）完全不在任何 `install-items.json` manifest 追蹤範圍內，`/space-verify` 回報「6/6 OK」沒有涵蓋它，是結構性缺口（非單次版本落後事實），待使用者裁示處理方向 | [items/todo-permission-lifecycle-hooks-dir-untracked-by-manifest-20261001.md](items/todo-permission-lifecycle-hooks-dir-untracked-by-manifest-20261001.md) |
 | 2026-10-01 | 2026-10-01 新增待辦：`synology-git-backend.ps1 -Action publish` 發布後的原生 ssh 複查（HEAD／commit trailer／diff stat 三項比對）目前靠逐次手動組 ssh 指令，可包裝成 `-Action verify-publish` 或獨立小工具；本 session 正是靠此複查手法抓出 `f759fd3` 只做了一半的編輯缺陷 | [items/todo-native-ssh-postpublish-verify-script-20261001.md](items/todo-native-ssh-postpublish-verify-script-20261001.md) |
 | 2026-10-01 | 2026-10-01 新增待辦：把 `close-check-rumi` 步驟 2（四個 repo 三層同步）處理原則中不需要 LLM 判斷的固定動作固化成腳本，分別放進 `synology-agent-script`（本地端）與 `synology-git-backend`（NAS 端），與既有短路機制待辦（`todo-close-check-rumi-redundant-runs-20260930.md`）互補不重疊 | [items/todo-close-check-rumi-step2-sync-script-20261001.md](items/todo-close-check-rumi-step2-sync-script-20261001.md) |
