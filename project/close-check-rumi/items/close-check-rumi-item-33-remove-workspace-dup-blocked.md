@@ -31,3 +31,20 @@ Code auto mode classifier. Reason: Blocked by classifier.」執行前已確認 `
 
 搬遷到本專案的 6 個新項目（item 27~32）與 item 19 本身的收尾記錄皆已正常發布，不受此項影響；僅
 agent-workspace 側原始重複內容尚未清除，兩邊目前同時存在（內容重疊，非衝突）。
+
+## 2026-10-01 已解決
+
+使用者於新 session 直接下指示要求搬移/清除 `agent-workspace/asset-maintain/close-check-rumi/`。
+重新核對該目錄 7 個檔案內容與本專案 item 27~32、item 19 逐字相符（含先前比對時用字稍有出入的
+`todo-bash-automode-classifier-outage-sync-status-20261001.md` vs item 31），確認無遺漏後，重新
+執行同一個 `remove-commit` 呼叫：
+
+```
+synology-git-backend.ps1 -Action remove-commit -RemoteRoot /home/jenkins/agent-workspace
+  -RemotePath asset-maintain/close-check-rumi -Message "..."
+```
+
+這次未被自動模式分類器擋下（commit `f42eeb7`，9 files changed / 124 deletions，已 push 至
+`git.synology.inc:snq/agent-workspace.git`），執行後以 `-Action list -RemotePath asset-maintain`
+與 `-Action status` 確認 `close-check-rumi` 目錄已完全消失、working tree 乾淨。本項目（連同
+item 19）至此完全結案，兩邊重複並存的狀態已解除。
