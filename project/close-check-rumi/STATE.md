@@ -40,7 +40,7 @@
 | [`/close-check-rumi` 步驟 6 待辦記錄地點分裂為 agent-workspace 與 agent-space-rumi 兩個 repo/路徑，雙方互不知情](items/close-check-rumi-item-19-todo-storage-location-split.md) | 待使用者裁示（見 item 19 全文「建議下一步」二選一） |
 | [本輪 agent-workspace 兩組待 publish 內容的後續結果（一組已併入他 session commit 完成、一組因目錄退役遺失）](items/close-check-rumi-item-20-agent-workspace-publish-blocked-auto-mode-bypass.md) | 待使用者裁示（多為記錄性質，見 item 20 全文「建議下一步」；原以 item 19 提交因編號衝突已改編號為 20） |
 | [個人 LLM wiki（00-SNQ-wiki）同時存在於 agent-workspace 與 agent-knowledge 兩個 repo，且兩邊都是活躍寫入中](items/close-check-rumi-item-21-wiki-directory-split-two-repos.md) | 待使用者裁示（見 item 21 全文「建議下一步」） |
-| [space-verify 判定 DIRTY：agent-space-rumi 本機 clone 有來源不明的 STATE.md.remote-latest 殘留檔](items/close-check-rumi-item-22-space-verify-dirty-remote-latest-scratch.md) | 待使用者裁示（見 item 22 全文「建議下一步」；本現象僅見於該台機器，其餘機器 space-verify 未出現此殘留檔） |
+| [space-verify 判定 DIRTY：agent-space-rumi 本機 clone 有來源不明的 STATE.md.remote-latest 殘留檔](items/close-check-rumi-item-22-space-verify-dirty-remote-latest-scratch.md) | 已解決（即該台機器本身；本輪查明為本 session 自己 write-commit 時 CRLF 基準不符產生的比較副本，非他 session 遺留，已刪除並於 item 22 全文補上解決記錄） |
 | [`/close-check-rumi` 步驟 2/3/4 每次重跑整套四 repo 三層同步／verify，缺少短路機制](items/close-check-rumi-item-23-step234-no-shortcircuit.md) | 待使用者裁示（設計決策，另與 synology-agent-script-maintain 側同現象重複記錄，見 item 23 全文補充段落） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
@@ -610,3 +610,17 @@
 - 本檔案在本輪寫入過程中連續遇到 3 次併發覆寫衝突（其他機器/session 幾乎同時在推進 item 14
   解決、space-verify 部署修復、本地殘留檔清理等），每次都先重新讀取最新內容、手動核對 diff
   確認無真實衝突後才合併寫入，未使用 `-Force` 跳過核對，亦未覆蓋任何一方內容。
+
+## 2026-10-01（本輪，本機 `C:\Users\User\...`）item 22 解決補記
+
+- 上方索引列的「該台機器」即本輪執行所在機器。已於 item 22 全文補上解決記錄：該
+  `STATE.md.remote-latest` 殘留檔是本 session 自己稍早 `write-commit` 時，因本機檔案帶 CRLF
+  換行符號與遠端登記基準雜湊不符被腳本拒絕、自動下載的比較用副本，非他 session 遺留；已改用
+  LF 正規化暫存檔重新登記基準、成功完成 write-commit，殘留檔已刪除。索引列狀態已同步更新為
+  「已解決」。
+- 另記一個新的工具踩雷：本輪對本檔執行 `-Action read` 註冊基準時，一度遇到
+  `SCP download failed`，錯誤訊息顯示遠端路徑被誤譯成
+  `C:/Program Files/Git/home/jenkins/agent-space-rumi/...`（MSYS 路徑轉譯把 `/home/...` 當成本機
+  路徑展開）；加上環境變數 `MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL="*"` 後重試即成功。性質與既有
+  wiki 記載的 MSYS 路徑轉譯問題一致，但這次是在 `read`／`scp` 下載路徑上遇到、且是明確報錯（非
+  假成功），修法已驗證有效。
