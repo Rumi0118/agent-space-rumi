@@ -127,3 +127,12 @@ agent 代為執行（需當次明確指示，不可視為本記錄已預先授�
 腳本從 1 支增加為 4 支（新增 `item-hookmatcher-null-shape.ps1`、`item-register-hook-idempotent.ps1`、
 `item-settings-path-param.ps1`，皆對應同一支 `deploy-item.ps1` 的擴充功能）。HEAD 仍與 origin/master
 一致（0 ahead/0 behind），disposition 不變：僅回報現況持續增長中，不代為 commit，建議下一步不變。
+
+## 補充（2026-10-01，本機 `C:\Users\User\...` 核對結果）
+
+本機（與上方記載 WIP 持續擴大的 `C:\Users\Synology\...` 不同機器）本輪於步驟 2 開始前與
+`bootstrap-install.ps1` 帶回 peer commit `b3308b8` 之後，皆各自重新 `git fetch` + 檢查
+`git status --porcelain=2 --branch` 確認：本機 `agent-framework` clone 持續維持
+`ab +0 -0`、工作區全乾淨，未出現上方記載的 `deploy-item.ps1`/自測腳本 WIP。確認該 `DIRTY` 狀態
+僅存在於 `C:\Users\Synology\...` 那台機器，本機未受影響、無需任何動作，亦未觸碰該機器的
+未提交內容。

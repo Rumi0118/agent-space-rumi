@@ -59,3 +59,17 @@ token。若使用者認為現狀（每次都完整重跑）本身就是刻意設
 `[[slug]]` 互相參照的指標行，或維持兩邊各自獨立記錄但要求未來新增時先搜尋對方是否已有
 同現象記錄。本項目與 `synology-agent-script-maintain` 側的對應條目都暫不刪除/合併，
 留待使用者裁示 item 19 的整體方向後再一併處理，不在本次單方面決定。
+
+## 2026-10-01 補充：本輪又一次即時實例佐證
+
+本輪（本機 `C:\Users\User\...`）執行 `/close-check-rumi` 步驟 2 時，親身遇到本項現象的具體重演：
+本機已獨立完成 `agent-space-rumi` 的四 repo 三層同步（NAS 端提交多筆 item 23/synology-agent-script-maintain
+交叉參照 commit 後 fetch/merge --ff-only 收斂），隨後執行步驟 4 `/space-install` 時，
+`bootstrap-install.ps1` 的自動 `git pull` 又帶回一筆 peer commit `b3308b8`——其提交訊息內容
+逐字描述的正是「對 `agent-space-rumi` 做同一套三層同步收斂（NAS commit `6c2ceb5`→本機
+ff-merge→realign 到 `128a779`，manifest 6 項全數 `OK`）」，與本機剛完成的動作本質相同，只是
+由另一台機器的另一個 session 獨立重跑了一次。
+
+這不是回溯推論，而是本輪執行過程中當場撞見的新鮮即時佐證：兩個 session 在同一天、極短時間窗內，
+各自對同一個 repo 做了幾乎一模一樣的三層同步工作，彼此都不知道對方已經做過或正在做。直接支持本項
+原本「步驟 2/3/4 缺少短路機制」的判斷，不需要額外新開項目，記錄於此作為既有判斷的補強資料點。
