@@ -61,10 +61,11 @@
 | — | publish noise檢測缺partial-force選項，已解決（2026-09-04） | [archive/todo-backlog-publish-partial-force-solved.md](archive/todo-backlog-publish-partial-force-solved.md) |
 | — | 新增「單檔原子讀取-比對-覆寫-commit」動作，防止多session併發改同一檔案的內容衝突，已完成（2026-09-05） | [archive/todo-backlog-atomic-write-commit-action-done.md](archive/todo-backlog-atomic-write-commit-action-done.md) |
 
-## 待辦索引表（75 項）
+## 待辦索引表（76 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-01 | 2026-10-01 新增待辦：`synology-git-backend.ps1 -Action publish` 發布後的原生 ssh 複查（HEAD／commit trailer／diff stat 三項比對）目前靠逐次手動組 ssh 指令，可包裝成 `-Action verify-publish` 或獨立小工具；本 session 正是靠此複查手法抓出 `f759fd3` 只做了一半的編輯缺陷 | [items/todo-native-ssh-postpublish-verify-script-20261001.md](items/todo-native-ssh-postpublish-verify-script-20261001.md) |
 | 2026-10-01 | 2026-10-01 新增待辦：把 `close-check-rumi` 步驟 2（四個 repo 三層同步）處理原則中不需要 LLM 判斷的固定動作固化成腳本，分別放進 `synology-agent-script`（本地端）與 `synology-git-backend`（NAS 端），與既有短路機制待辦（`todo-close-check-rumi-redundant-runs-20260930.md`）互補不重疊 | [items/todo-close-check-rumi-step2-sync-script-20261001.md](items/todo-close-check-rumi-step2-sync-script-20261001.md) |
 | 2026-09-30 | 2026-09-30 新增待辦：ssh heredoc（整條指令雙引號包住）內容含反引號時本機 shell 會提前展開，靜默腐蝕遠端檔案內容；已驗證安全替代做法為 Write 本機寫檔＋scp 上傳＋diff 核對 | [items/todo-ssh-heredoc-backtick-silent-corruption-20260930.md](items/todo-ssh-heredoc-backtick-silent-corruption-20260930.md) |
 | 2026-09-30 | 2026-09-30 新增待辦：`deploy-item.ps1 -Op check` 缺少批次模式，`/framework-verify`／`/space-verify` 部署層檢查對 manifest 每個項目各自獨立呼叫 PowerShell（19 次），可批次化省開銷 | [items/todo-deploy-item-batch-check-20260930.md](items/todo-deploy-item-batch-check-20260930.md) |
