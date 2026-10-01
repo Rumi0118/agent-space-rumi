@@ -19,7 +19,7 @@
 
 | 項目 | 狀態 |
 |---|---|
-| [封存 quiet-sprouting-magpie plan 的 publish 被自動模式分類器擋下，需要使用者一次性授權](items/close-check-rumi-item-1-blocked-archive-publish.md) | 待處理（半完成，遠端有未 commit 的新增檔） |
+| [封存 quiet-sprouting-magpie plan 的 publish 被自動模式分類器擋下，需要使用者一次性授權](items/close-check-rumi-item-1-blocked-archive-publish.md) | 部分已解決（2026-10-01：commit+push 半部經查證已完成，非本次操作完成；僅剩刪除另一台機器 `C:\Users\Synology\...` 本機來源檔待處理） |
 | [確認 sync-status.ps1 hardcoded-remoteurl 舊項目是否已被 commit a6b80f3 解決並正式關閉](items/close-check-rumi-item-2-confirm-close-sync-status-todo.md) | 待處理（已查證屬實，僅待使用者一次性確認關閉） |
 | [wiki-save 資產部署層與治理層版本不同步](items/close-check-rumi-item-3-wiki-save-version-mismatch.md) | 待處理（peer 未動到此檔，內容仍為唯一有效版本） |
 | [host 端 agent-framework/agent-workspace/agent-knowledge 未提交異動疑似為其他 session 進行中工作](items/close-check-rumi-item-4-host-repo-peer-inprogress.md) | 待處理（僅追蹤，不建議主動處理） |
@@ -48,8 +48,10 @@
 
 ## Blockers
 
-- item 1（封存 publish）被 Claude Code 自動模式權限分類器擋下（「Modify Shared Resources」），
-  需要使用者授權或親自執行才能完成。
+- item 1（封存 publish）原本被 Claude Code 自動模式權限分類器擋下（「Modify Shared Resources」）。
+  2026-10-01 使用者授權後重新執行 `publish` 時發現 commit+push 已在另一 session 完成（`da2927a`，
+  已是 `origin/master` 祖先），此半部已結案；剩餘「刪除另一台機器 `C:\Users\Synology\...` 本機來源
+  檔」仍待該機器上的使用者或 session 處理，詳見 item 1 全文。
 - item 6（script-maintain 待辦 publish）被同一套分類器以「Safety Bypass Flag」理由擋下
   （觸發點是 `-IgnoreNoise` 旗標），同樣需要使用者授權或親自執行。
 - item 8（wiki-save 通盤回顧筆記 push 待補）被 `git pull --rebase` 對乾淨工作樹的硬性要求擋下
