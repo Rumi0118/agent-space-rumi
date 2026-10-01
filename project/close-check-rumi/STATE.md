@@ -22,7 +22,7 @@
 | [封存 quiet-sprouting-magpie plan 的 publish 被自動模式分類器擋下，需要使用者一次性授權](items/close-check-rumi-item-1-blocked-archive-publish.md) | 部分已解決（2026-10-01：commit+push 半部經查證已完成，非本次操作完成；僅剩刪除另一台機器 `C:\Users\Synology\...` 本機來源檔待處理） |
 | [確認 sync-status.ps1 hardcoded-remoteurl 舊項目是否已被 commit a6b80f3 解決並正式關閉](items/close-check-rumi-item-2-confirm-close-sync-status-todo.md) | 已解決（2026-10-01：使用者授權正式關閉，`agent-workspace-maintain` 待辦已改名 `items/done-framework-lifecycle-sync-status-hardcoded-remoteurl.md` 並 push，commit `e5425be`/`00f0c7d`） |
 | [wiki-save 資產部署層與治理層版本不同步](items/close-check-rumi-item-3-wiki-save-version-mismatch.md) | 已解決（2026-10-01：經 item 5 最新補記確認 `C:\Users\Synology\...` 的 agent-framework HEAD 已追上 origin、原 3 個 AD 檔案已不存在，問題已解除） |
-| [host 端 agent-framework/agent-workspace/agent-knowledge 未提交異動疑似為其他 session 進行中工作](items/close-check-rumi-item-4-host-repo-peer-inprogress.md) | 待處理（僅追蹤，不建議主動處理） |
+| [host 端 agent-framework/agent-workspace/agent-knowledge 未提交異動疑似為其他 session 進行中工作](items/close-check-rumi-item-4-host-repo-peer-inprogress.md) | 已解決（2026-10-01：重新查證 host 端兩個 repo 現況已完全乾淨，當時的具體內容皆確認已正常落地，非廢棄半成品） |
 | [本機兩個 Windows clone 的 git 落差需要人工檢視才能處理](items/close-check-rumi-item-5-local-clone-drift-needs-review.md) | 部分已解決（2026-10-01 六步版本步驟 2：agent-space-rumi 半部三層已同步收斂，正式結案；agent-framework 半部仍待人工裁示，現況為新的 `deploy-item.ps1` WIP） |
 | [agent-workspace 的 script-maintain 待辦 publish 也被分類器擋下（-IgnoreNoise），需要使用者一次性授權](items/close-check-rumi-item-6-script-maintain-publish-blocked.md) | 待處理（半完成，遠端有未 commit 的新增/修改檔） |
 | [大型舊 tmp/ 暫存資料夾是否仍有價值，無法單靠檔案系統判斷](items/close-check-rumi-item-7-large-tmp-dirs-unclear-value.md) | 待處理 |

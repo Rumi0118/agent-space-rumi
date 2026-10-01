@@ -30,3 +30,14 @@ session 造成，處理方式不變（見下）。
 
 僅供追蹤，不建議任何 session 主動處理；若確認是已中斷/廢棄的工作（例如對應的 session 已結束且
 確認不會回來完成），再由使用者決定是否代為 commit 或清除。
+
+## 2026-10-01 已關閉
+
+重新查證 host 端現況：`agent-framework`、`agent-workspace` 兩個 repo 的 `git status` 皆完全乾淨
+（無未提交、無未推送 commit）。進一步核對當時記錄的具體內容確認已正常落地、非廢棄：
+`agent-framework/commands/contract-check.md` 與對應 `skills/contract-check/` 已存在於已提交內容；
+`agent-workspace/asset-maintain/project-running-maintain/tests/` 目錄也已存在。即先前觀察到的
+peer session 進行中工作（`contract-check` 開發、`project-running-maintain` 測試撰寫、wiki-save
+commit、`synology-agent-script-maintain` 待辦）皆已由各自的 session 正常完成並推送，非仍在
+進行、也非廢棄半成品。本項描述的「不確定是否為進行中工作」的疑慮已用現況排除，不需要使用者
+判斷是否代為處理，正式標記已關閉。
