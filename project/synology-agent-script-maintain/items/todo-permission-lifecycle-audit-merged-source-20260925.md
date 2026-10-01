@@ -348,3 +348,14 @@ powershell.exe -NoProfile -Command *)  [exec-log] [log:93x/40v]
 - 訊號：allow rule 數量 **1951** 條，watermark **50**，delta **1901**，超過 threshold 30。與上方 2026-09-08／2026-09-21 兩次已記錄的現象同一種模式（逐次工具呼叫各自產生一條式規則、未整合）再次觸發，屬於方向一（跨機規則整合）缺口尚未落地的持續佐證，非新問題類型。
 - 待辦：下次進到本機（或任一機器）維護 session 時，載入 `permission-lifecycle` SKILL 第 C 節稽核流程，針對這批新增規則跑一次整合判斷（哪些可收斂成 wildcard、哪些是一次性雜訊），並更新 `watermark.json` 反映稽核後的新基準；稽核完成後 hook 的 `pending-audit.json` 旗標會被清除，若當天門檻仍超標會重新標記。
 - 本次（2026-09-26）因該次 session 聚焦於 `/close-session-check` 收尾掃描與 asset-set/wiki-skill-maintenance 邊界整理，未當場執行第 C 節稽核本體，僅記錄訊號、清除本機 `pending-audit.json` 旗標檔避免重複提示，稽核動作留待下次維護 session 處理。
+
+## 2026-10-01 補充（本機 C:\ClaudeCode，UserPromptSubmit hook 每日 hygiene 提示，Signal B）
+
+- 訊號：allow rule 數量 **3106**，watermark **69**，delta **3037**，超過 threshold 30（`pending-audit.json` 內容：`{"ts":"2026-10-01T00:45:02","currentCount":3106,"watermark":69,"delta":3037,"threshold":30}`）。
+- 本次已實際執行第 C 節診斷（非僅記錄訊號）：
+  - `permission-lifecycle-clean.ps1 -Action list-stale`：使用者層級 `~/.claude/settings.json` 目前 43 條規則，對比最近 20 份快照查無 stale 候選——使用者層級本身乾淨，delta 的量體不是來自這裡。
+  - 逐檔計數確認：專案層級 `C:\ClaudeCode\.claude\settings.local.json` 本身即有 **3072** 條 allow 規則（佔 delta 絕大部分），與既有 MEMORY `project_permission_bloat_source_project_local_json.md` 記載的既定模式完全一致——根因是逐次工具呼叫（synology-git-backend.ps1／ssh／scp 等，參數各異，如 commit 訊息、暫存路徑）各自落地成一次性規則，不是使用者層級規則本身過期。
+  - `permission-lifecycle-clean.ps1 -Action clean-project-rules -ProjectSettingsPath 'C:\ClaudeCode\.claude\settings.local.json' -DryRun`：原始 3072 條，掃描出 **77 組**可收斂成 wildcard 的候選（report-only，未寫入任何檔案），若全部套用可降到 2517 條（僅供參考，實際是否套用需逐條覆蓋面判斷）。損壞規則（U+FFFD）：無。
+- 為什麼本次不直接套用這 77 組建議：`add-rule`／套用 wildcard 屬於會改變使用者日後哪些指令會被自動放行的實質決策，涉及「這個萬用字元會不會過寬覆蓋到不該自動放行的指令」的風險判斷（例如 `Bash(rm -rf *)` 這類），依既有慣例（見上方 2026-09-26 補充、及 `/close-check-rumi` 標準流程對「能力外事項」的分類原則）需要使用者逐條檢視才能定案，不應在 session 收尾流程中單方面批次套用。
+- 建議下一步：下次使用者有空檢視規則整併時，讀本檔本節的 77 組候選清單（完整清單見本輪 session 執行紀錄；若已不在，重跑上述 `clean-project-rules -DryRun` 指令即可重新取得），逐條決定要不要 `add-rule` 到使用者層級 `settings.json`；套用後對應的專案層級一次性規則可用 `clean-project-rules`（不帶 `-DryRun`）移除。
+- 本次已依 hook 指示執行的機械收尾動作（非判斷性、SKILL 第 C-3 節步驟 4/5 明文指示）：`update-watermark`（把 watermark 基準更新為本次診斷時的使用者層級規則數）、`clear-audit-flag`（刪除 `pending-audit.json`，讓下次 SessionStart 若仍超標會重新標記）。
