@@ -1,6 +1,8 @@
 # item 15：`agent-workspace` commit `fe8c65b` 因 `git commit` 未帶 pathspec，意外夾帶另一併發 session 已 staged 的 2 個 rename
 
-**狀態**：待使用者裁示（已完整自揭，使用者尚未回覆處置方式）
+**狀態**：已解決（2026-10-01）。使用者裁示：以 `/close-check-rumi` 步驟 2「四個 repo 的三層完全同步」
+是否達成為準——該目標已達成，故 `fe8c65b` 誤夾帶的 2 個 rename 內容維持現狀即可，不需要切割歷史、
+不需任何修復動作。
 **記錄日期**：2026-09-30（第十一次執行 `/close-check-rumi` 時回溯記錄，事件本身發生於前一個 `/project-run` 子任務收尾階段）
 
 ## 現象
