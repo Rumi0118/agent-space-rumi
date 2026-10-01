@@ -1,5 +1,24 @@
 # item 13：close-check-rumi.md 步驟 1 內的 synology-agent-script-maintain 路徑已過期
 
+## 2026-10-01 已解決
+
+依本項目「建議下一步」走 governed asset 訂正流程：先本機 Edit 把 `commands/close-check-rumi.md`
+步驟 1「Session 收尾要求」規則 1 的路徑，從已過期的
+`/home/jenkins/agent-workspace/personal/Rumi/synology-agent-script-maintain` 訂正為現存位置
+`/home/jenkins/agent-space-rumi/project/synology-agent-script-maintain`，再用
+`synology-git-backend.ps1` 的 `write` + `publish`（本機 runtime 版本 v2.8.2 尚無 `write-commit`
+動作）發布，`publish` 前 `-Action status` 確認遠端 working tree 僅有本次這一個異動、無夾帶其他
+session 的未提交內容。commit `733e90b`（"close-check-rumi: fix stale
+synology-agent-script-maintain path in step 1 (item 13)"）已 push 至
+`git.synology.inc:rumilu/agent-space-rumi.git`，過程未被 Auto mode 分類器擋下。
+
+另外用 `-Action grep` 對 `agent-space-rumi`／`agent-workspace`／`agent-framework` 三個 repo
+全域搜尋同一段過期路徑文字，確認除本檔（`commands/close-check-rumi.md`）外，其餘命中都是歷史記錄
+性質的檔案——`items/close-check-rumi-item-6-script-maintain-publish-blocked.md`、本項目檔自身、
+`STATE.md` 已解決列的收尾說明文字，以及 `agent-workspace/00-SNQ-wiki/inbox/` 底下數篇 session
+回顧草稿——這些都是在描述「當時」發生的事，依既有「歷史記錄不回溯改寫」原則維持原樣不動；
+`agent-framework` 無任何命中。沒有發現其他仍在生效的 command/skill 治理文件引用同一個過期路徑。
+
 ## 現象
 
 2026-09-30 第八次執行 `/close-check-rumi` 時，依步驟 1「Session 收尾要求」規則 1 要把 Intent 2

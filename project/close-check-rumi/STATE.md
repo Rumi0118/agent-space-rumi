@@ -39,7 +39,7 @@
 | [`permission-lifecycle` 實際生效的 hook 副本（`hooks/permission-lifecycle`）完全不在 manifest 追蹤範圍內，`/space-verify` 的「6/6 OK」沒有涵蓋它](items/close-check-rumi-item-10-permission-lifecycle-live-hook-untracked-by-manifest.md) | 已搬移（2026-10-01：逐字搬移至 `synology-agent-script-maintain` 專案 `items/todo-permission-lifecycle-hooks-dir-untracked-by-manifest-20261001.md`，後續追蹤請見新位置，待使用者裁示架構方向） |
 | [close-check-rumi.md 本身的六步措辭修正 publish 被分類器擋下（`[Modify Shared Resources]`），需要使用者一次性授權](items/close-check-rumi-item-11-close-check-rumi-self-publish-blocked.md) | 疑似已解決（第八次執行核對 NAS 現行檔案內容已是正確六步版本，僅待使用者正式確認關閉，非 agent 自行判定） |
 | [wiki-save 完成後清理本機暫存目錄的刪除指令被 permission-lifecycle hook 擋下](items/close-check-rumi-item-12-tmp-cleanup-hook-blocked.md) | 待處理（影響範圍極小，僅待使用者手動刪除或授權） |
-| [close-check-rumi.md 步驟 1 內的 synology-agent-script-maintain 路徑已過期](items/close-check-rumi-item-13-stale-script-maintain-path.md) | 待處理（需走 asset-set + execute-division 訂正治理文件路徑文字；第九次執行發現本輪 STATE.md 索引遺漏此列，已補回） |
+| [close-check-rumi.md 步驟 1 內的 synology-agent-script-maintain 路徑已過期](items/close-check-rumi-item-13-stale-script-maintain-path.md) | 已解決（2026-10-01：`commands/close-check-rumi.md` 步驟 1 路徑已訂正為 `agent-space-rumi/project/synology-agent-script-maintain`，commit `733e90b`；三 repo 全域搜尋確認無其他仍生效的治理文件引用同一過期路徑） |
 | [close-check-rumi.md 步驟 2「三層強制同步」寫法與系統級 git 安全規則衝突](items/close-check-rumi-item-14-step2-reset-hard-risk-needs-user-decision.md) | 已解決（2026-10-01 使用者透過 `/project-run` 裁定保留三層收斂目標，只把 bullet 2/3/4 落地動作換成 `merge --ff-only`／備份分支+`checkout -B`，commit `838cdb3`；另一 session 稍早誤判 bullet 4 仍殘留 `reset --hard`，本輪重新逐行核對 NAS 現行文字證實已更正，並在本機 DIVERGED 實例上驗證新流程可行，詳見 item 14 全文最後一節） |
 | [agent-workspace commit `fe8c65b` 因 `git commit` 未帶 pathspec 意外夾帶另一併發 session 的 2 個 rename](items/close-check-rumi-item-15-fe8c65b-bundled-commit.md) | 已解決（2026-10-01：使用者裁示以四 repo 三層同步目標達成為準，內容維持現狀，不需切割歷史） |
 | [permission-lifecycle hook 誤判 Bash 複合指令內容——把 heredoc 檔案內容中的說明性文字當成正在執行的危險指令而整個攔截](items/close-check-rumi-item-16-permission-lifecycle-heredoc-false-positive.md) | 已搬移（2026-10-01：兩個觸發實例已整併至 `synology-agent-script-maintain` 專案 `items/todo-permission-lifecycle-audit-merged-source-20260925.md` 第(2)項補充小節，後續追蹤請見新位置，待使用者裁示是否修正 hook 腳本比對邏輯） |
@@ -774,4 +774,21 @@
 - 以 `-Action list -RemotePath asset-maintain` 與 `-Action status` 確認 `close-check-rumi` 目錄
   已完全消失、working tree 乾淨。
 - item 33、item 19 兩個索引列狀態同步更新為已解決；兩邊重複並存的狀態至此完全解除。
+
+## 2026-10-01（本輪，接續上一節之後）item 13 正式結案：close-check-rumi.md 過期路徑已訂正
+
+- 比照 item 11 先例處理：本機 Edit 把 `commands/close-check-rumi.md` 步驟 1「Session 收尾要求」
+  規則 1 的路徑，從已過期的 `/home/jenkins/agent-workspace/personal/Rumi/synology-agent-script-maintain`
+  訂正為現存位置 `/home/jenkins/agent-space-rumi/project/synology-agent-script-maintain`。
+- 本機 `synology-git-backend.ps1` runtime 副本版本 v2.8.2，不含 `write-commit` 動作，改用
+  `write` + `-Action status` 確認遠端僅有本次這一個異動（無夾帶其他 session 未提交內容）+
+  `publish -Paths` 三步完成，commit `733e90b` 已 push 至 `git.synology.inc:rumilu/agent-space-rumi.git`，
+  本次未被 Auto mode 分類器擋下。
+- 用 `-Action grep` 對 `agent-space-rumi`／`agent-workspace`／`agent-framework` 三個 repo 全域
+  搜尋同一段過期路徑文字：除已訂正的 `commands/close-check-rumi.md` 外，其餘命中（item 6、item 13
+  自身、本檔已解決列說明文字、`agent-workspace/00-SNQ-wiki/inbox/` 數篇 session 回顧草稿）皆屬
+  歷史記錄性質，依歷史記錄不回溯改寫原則維持原樣；`agent-framework` 無命中。確認無其他仍生效的
+  command/skill 治理文件引用同一過期路徑。
+- item 13 索引列狀態同步更新為已解決，全文收尾段落見該檔案。
+
 
