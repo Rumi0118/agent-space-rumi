@@ -3,7 +3,7 @@ source: STATE.md
 source_heading: "2026-09-08 新增待辦：本機第四份副本應終局遷移成 Junction，收斂成單一 source of truth——以此為前提整理尚待裁決的子項"
 original_date: 2026-09-08
 status: todo
-disposition_note: 2026-10-02 子項1已裁決（兩項均吸收進canonical），待執行/project-run Contract
+disposition_note: 2026-10-02 /project-run light path Tier2 Contract已寫入；查證後範圍縮小為只搬move（Show-ProjectGovernanceReminder canonical已有），待Plan/Execute
 ---
 
 ## 2026-09-08 新增待辦：本機第四份副本應終局遷移成 Junction，收斂成單一 source of truth——以此為前提整理尚待裁決的子項
@@ -49,6 +49,35 @@ disposition_note: 2026-10-02 子項1已裁決（兩項均吸收進canonical）�
 2. `Show-ProjectGovernanceReminder` / `$script:SgbLastCommittedPaths`：本機 v2.8.3 新增、canonical 從未有過的功能，需設計如何併入。
 
 Contract 完成、兩個 canonical 部署點與本機副本 capability 對齊後，才進入子項 2（刪除本機獨立拷貝 → 建立 Junction → 修正 `config.json` override）。本次僅記錄裁決，尚未啟動 `/project-run`。
+
+## 2026-10-02 /project-run 啟動：路徑判斷 + Contract
+
+**路徑判斷**：Light path, Tier 2。理由——
+
+- 不符合 heavy path 觸發條件：這不是 agent-framework 的 SKILL.md/README.md/command 定義本身，也不是在設計新規則，純粹是把本機已經跑過、已驗證可用的程式碼原封不動搬到另外兩個部署點；用 git 完全可逆，不是高風險的結構性變更。
+- 但也不是 Tier 3（單檔案、單步驟能決定）：這次要動兩個檔案（`03-skills/tools/synology-git-backend/synology-git-backend.ps1`、`06-utils/claude-tools/synology-git-backend.ps1`），且每個檔案要改好幾個地方（ValidateSet、capabilities 清單、mutatingActions 清單、新增 `-To` 參數、新增 `move` 動作區塊），所以歸 **Tier 2**：Execute 前要先把完整計畫寫進本檔案。
+
+**重新查證結果（推翻 2026-09-08 當時的認定之一）**：實際抓了兩個 canonical 部署點的現況下來核對，發現：
+
+- `Show-ProjectGovernanceReminder` 函式和 `$script:SgbLastCommittedPaths` 機制**兩個 canonical 部署點其實都已經有了**（`03-skills` copy 第 654 行、`06-utils` copy 第 659 行），而且三個呼叫點（`publish`/`remove-commit`/`push-files` 經由 `Invoke-PublishCore`，加上 `revert-and-sync` 自己的 `Show-ProjectGovernanceReminder -TouchedPaths @($touchedSet)`）都齊全。這點跟本檔案 2026-09-08 原始記錄（「canonical 完全沒有這段」）不符——應該是 2026-09-08 之後某次未被記錄進本檔案的改動補上的。
+- 真正缺的**只有 `move` 這個動作**：兩個 canonical 部署點的 `-Action` ValidateSet（第 389 行）、`capabilities` 清單（第 428 行）、`$mutatingActions` 清單（第 1122/1127 行）都沒有 `move`，也沒有 `-To` 參數宣告，也沒有 `'move' { ... }` 這個 switch 區塊。
+
+**結論**：本次 Contract 的實際範圍縮小成「只把 `move` 動作搬進兩個 canonical 部署點」，`Show-ProjectGovernanceReminder` 不需要動（已經在那裡了，不用重做）。
+
+**關於「已知陷阱」的釐清**：原始記錄提到的陷阱是「操作面」的——用 `move` 這個動作去搬檔案時，若搭配 `-Paths` 範圍化的 `publish`，一次 rename 會被拆成兩個 commit。但**本次搬運工作本身不是用 `move` 去搬檔案**，而是用一般的 `write`/`publish` 把程式碼內容寫進兩個檔案（檔案本身沒有改名、沒有搬動路徑），所以這個陷阱**不適用於本次執行過程**。之所以還是要提它，是因為搬完之後 `move` 這個動作本身在 canonical 上線後，未來任何人用它搭配 `-Paths` 時都要記得這個既有限制——這是「搬進去的功能自帶的已知限制」，不是「搬運這個動作」這件事本身的執行風險。
+
+**Contract**：
+
+- **Scope**：在兩個 canonical 部署點的 `synology-git-backend.ps1` 各自新增 `move` 動作（含 `-To` 參數宣告、ValidateSet/capabilities/mutatingActions 三處清單登記、`'move' { ... }` 實作區塊），內容對齊本機 v2.8.7 副本第 1295-1336 行的既有實作（逐字照搬，不改邏輯）。不動 `Show-ProjectGovernanceReminder`（已存在，查證過）。
+- **Goal**：兩個 canonical 部署點取得跟本機副本相同的 `move` 能力，為後續 Junction 化（子項 2）清除最後一項功能缺口。
+- **Acceptance criteria**（QA 階段逐項核對）：
+  1. 兩個 canonical 檔案的 `-Action` ValidateSet 都包含 `'move'`。
+  2. 兩個 canonical 檔案的 `capabilities` 清單都包含 `'move'`。
+  3. 兩個 canonical 檔案的 `$mutatingActions` 都包含 `'move'`。
+  4. 兩個 canonical 檔案都有 `[string]$To` 參數宣告。
+  5. 兩個 canonical 檔案都有 `'move' { ... }` switch 區塊，邏輯與本機 v2.8.7 第 1295-1336 行一致（含 taxonomy 檢查、`-Force` 覆蓋語意、`mkdir -p` + `git mv` 單次 SSH round trip、不自動 publish 的提示訊息）。
+  6. `describe` 動作回傳的 JSON 兩邊都能看到 `move` 出現在 capabilities 裡（實際跑一次驗證，非只看原始碼）。
+  7. 執行 section 3 的 `check-references.ps1` 關聯檢查，確認沒有遺漏需要同步更新的 SKILL.md/README.md。
 
 ---
 
