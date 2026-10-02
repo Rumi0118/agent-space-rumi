@@ -83,3 +83,17 @@ in-progress 功能開發——
   [[close-check-rumi-item-37-agent-space-rumi-uncommitted-nas-rev-sync]]：同樣是 agent-space-rumi
   本機 clone 的落差，但分屬不同機器（`C:\Users\User\...`）、不同時間點、已解決的另一個實例，與本項
   是同一支 clone 但不同時間切面的觀察，不要合併視為同一件事。
+
+## 補充（2026-10-03，重新執行 `/close-check-rumi` 核對）
+
+重新核對本機 `agent-space-rumi` clone（`C:\Users\Synology\.claude\agent-space-rumi`）：上一輪記載的
+2 個未提交 commit（`2f0fce6`、`f931f4b`）已不再是「未提交」狀態——同一批 `git-sync-status` 系列
+機械化開發已持續進行並全部提交完成，目前是 7 筆本機獨有 commit（`f931f4b`→`47c02f2`，由舊到新），
+工作區完全乾淨（無未提交/未追蹤內容）。`DIVERGED` 本身沒有解決，反而因為本機持續開發、NAS/上游
+也持續有新 commit 落地，分歧從上一輪的「ahead 2, behind 62」擴大為「ahead 7, behind 144」。
+
+這 7 筆本機獨有 commit 與其對應的真實衝突檔案清單，正是
+[[close-check-rumi-item-51-agent-space-rumi-diverged-real-conflict]] 記錄的那一份——本項描述的
+「item 13 修復未落地到本機部署副本」這個核心問題（本機三層同步落後）依然成立且依然是阻塞主因，
+但具體的收斂動作已與 item 51 完全重疊，後續請併入 item 51 的「建議下一步」一併裁示合併策略，不需要
+為本項單獨再做一次分析。本項維持在 `items/`。

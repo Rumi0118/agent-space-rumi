@@ -23,3 +23,14 @@ MEMORY `feedback_dont_touch_other_sessions_commit`）不可自行 merge/rebase/r
 等待對方 session 完成 `permission-lifecycle` 重構並穩定後，重新檢查 origin 狀態；對方完成後，人工
 確認本機這 3 個 commit（含一次 duplicate-commit 合併與上述 `.gitignore` 調整）是否仍與新版檔案佈局
 相容，再決定 merge 或 rebase 後推送；若 `.gitignore` 兩行已過時，一併更正為對方重構後的實際路徑。
+
+## 補充（2026-10-03，重新執行 `/close-check-rumi` 核對，原始分歧已被取代）
+
+重新核對本機 `agent-space-rumi` clone（`C:\Users\Synology\.claude\agent-space-rumi`），本項記載的
+原始分歧（領先 `9218c87`/`f542109`/`2aaec53` 這 3 筆、落後 7 筆）已不存在——這 3 筆 commit 已不在
+目前 HEAD 的歷史中（已被重置回 origin 後，由新的一輪本機開發取代）。目前本機處於一個全新的
+`DIVERGED` 狀態：領先 7 筆（`47c02f2`…`f931f4b`，內容是本輪 `git-sync-status` 系列機械化開發）、
+落後 144 筆，與 [[close-check-rumi-item-51-agent-space-rumi-diverged-real-conflict]] 記載的分歧是
+同一份、同一時間點的現狀。原始「等待對方重構完成」的情境已成過去式，本項後續請併入 item 51 的
+「建議下一步」一併裁示，不需要為本項單獨再做一次合併決策。本項維持在 `items/`（分歧本身尚未解決，
+但判斷依據已轉移至 item 51），不移至 `archive/`。

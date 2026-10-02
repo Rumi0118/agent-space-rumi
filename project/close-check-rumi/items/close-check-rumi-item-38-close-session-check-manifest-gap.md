@@ -37,3 +37,13 @@ item，比照 `qa-execution-mode-command`/`qa-execution-mode` 的既有寫法）
 - 與 [[close-check-rumi-item-39-dangling-symlinks-orphan-skills]] 同屬本輪「三 repo 拆分後本機
   symlink 未隨遷移同步更新」這個根因下的不同子案例，建議一併處理、一併檢討是否要補一個機械式
   pre-check（例如 session 啟動時掃描 `~/.claude/skills/*` 是否有懸空 symlink）。
+
+## 補充（2026-10-03，重新執行 `/close-check-rumi` 核對）
+
+重新核對本機 `~/.claude/skills/close-session-check`：該路徑現已完全不存在（不是懸空 symlink，而是
+連 symlink 本身都消失了），具體消失原因與經過不明（非本 session 動作）。症狀層面可視為自行消失，
+但核對 `agent-framework/skills/framework-lifecycle/manifest/install-items.json` 全文，確認仍然
+**沒有** `close-session-check` 這個項目（`grep -c close-session-check` 結果為 0）——本項真正的
+根因（manifest 收編與否的治理決策）維持不變、尚未處理。本項維持在 `items/`，待人工裁示是否收編進
+manifest；若裁示收編，symlink 消失這件事不影響處理方式（`/framework-install` 執行 `-Op create`
+時會依 manifest 重建 junction，不需要先有懸空 symlink 才能觸發）。

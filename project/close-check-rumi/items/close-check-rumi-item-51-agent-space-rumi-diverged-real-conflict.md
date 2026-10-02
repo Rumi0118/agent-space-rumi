@@ -221,3 +221,31 @@ f155112 close-check-rumi STATE.md: item 22 索引列更新為已解決＋解決�
 無 `-Force`」的 install 路徑，在本機環境下也會被分類器整體擋下，無法得知腳本內部原本設計的
 拒絕/中止分流是否會正確觸發。待使用者依本項「建議下一步」裁示並人工完成合併策略後，才需要／
 才能重新嘗試 `/space-install` 驗證部署層。
+
+## 補充（2026-10-03，重新執行 `/close-check-rumi` 核對，STILL_BLOCKED）
+
+重新 `fetch` + `git status --porcelain=v1 --branch` 核對：本機仍是 `DIVERGED`，領先筆數不變（仍是
+同一組 7 筆 `f931f4b`…`47c02f2`，HEAD 未變），落後筆數由 119 進一步擴大為 145（NAS/上游持續有新
+commit 落地，含本輪 close-check-rumi 自己對 item 1/25/29/32/36/38/40/44/48/50 等項目的歸檔/補充
+提交）。工作區確認完全乾淨，無未提交/未追蹤內容。
+
+用純讀取、不修改工作區的 `git merge-tree $(git merge-base HEAD origin/master) HEAD origin/master`
+重新核對衝突範圍：確認仍是同一組 6 個檔案（`project/synology-agent-script-maintain/STATE.md`、
+`skill/synology-agent-script/SKILL.md`、`skill/synology-agent-script/script/synology-agent-script.ps1`、
+`skill/synology-git-backend/README.md`、`skill/synology-git-backend/SKILL.md`、
+`skill/synology-git-backend/synology-git-backend.ps1`）同時被兩邊改動，衝突範圍沒有擴大也沒有縮小。
+
+另外，本輪核對期間一度在 `~/.claude/skills/synology-agent-script/SKILL.md`／
+`synology-git-backend/SKILL.md`（經 junction 指向本機 clone 同一份檔案）看到過字面上的
+`<<<<<<< HEAD` / `=======` / `>>>>>>> origin/master` 衝突標記殘留在磁碟上，數秒後重新核對已消失、
+工作區恢復乾淨——研判是另一個併發 session／process 對本項做了一次與本項「現象」段落描述完全相同的
+測試合併（`merge --no-commit --no-ff` 後 `merge --abort`），恰好被本次 session 讀取到中間的瞬時
+狀態，不是本 session 自己的操作，也不代表本項衝突內容或清單有變化（`abort` 後核對結果與本項原始
+記錄一致）。依既有規則（不介入他人併發操作），本項不就此另開新記錄，僅在此註記觀察到的現象。
+
+**本項仍是 STILL_BLOCKED，需要使用者明確裁示「建議下一步」三選項之一**（手動合併／以本機為準
+rebase／以 NAS 上游為準），裁示前本機 clone 維持現狀，不自動選邊。
+[[close-check-rumi-item-5-local-clone-drift-needs-review]]（`agent-space-rumi` 半部）、
+[[close-check-rumi-item-29-agent-space-rumi-diverged-concurrent-session]]、
+[[close-check-rumi-item-44-item13-fix-not-deployed-locally]] 記錄的都是同一支本機 clone 在不同
+時間切面的同一個分歧，後續請統一併入本項裁示，不需要分別回覆四次。

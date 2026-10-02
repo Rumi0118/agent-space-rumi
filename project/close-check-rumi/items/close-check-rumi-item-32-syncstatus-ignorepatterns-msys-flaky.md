@@ -55,3 +55,17 @@ git-bash 呼叫同一份合併後腳本，這個不穩定風險預期依然存�
 縮小範圍的具體下一步（取代原建議第 1 點）：先確認拿掉 `-IgnorePatterns` 是否仍穩定（已確認是），
 再把陣列元素數量從多個減到一個，觀察是否仍不穩定，藉此判斷是「陣列本身」還是「陣列元素數量」造成
 的問題。
+
+## 補充（2026-10-03，重新執行 `/close-check-rumi` 核對）
+
+重新核對：`C:\Users\User\.claude\plans\conflict-lexical-stonebraker.md` 已不存在；該 plan 要處理的
+「`sync-status.ps1` 落後/領先/分歧三態判斷」重構已實際落地（`agent-framework` 歷史可見
+`aab061e`/`a6b80f3`/`73047f4` 等 commit），目前共用版 `script/sync-status.ps1` 已在使用三態分類
+（`OUT_OF_DATE`/`LOCAL_AHEAD`/`DIVERGED`，見 [[close-check-rumi-item-51-agent-space-rumi-diverged-real-conflict]]
+記錄的 `git-sync-status` 實際輸出即含 `"classification":"DIVERGED"`）。「建議下一步」第 4 點
+（與該 plan 排在同一次改動視窗內一併處理）因此已成過去式，不需要再等待或協調排程。
+
+但本項核心懷疑（`-IgnorePatterns` 這個 `string[]` 陣列參數透過 git-bash `-File` 呼叫時解析不穩定）
+本身尚未驗證或修正——重新核對 `script/sync-status.ps1` 原始碼，`-IgnorePatterns` 參數仍宣告為
+`[string[]]$IgnorePatterns = @()`，未改為逗號分隔字串或設定檔等替代寫法（建議下一步第 2 點尚未
+採納）。本項維持在 `items/`，待有人實際執行建議下一步第 1-2 點的重現/修正工作。
