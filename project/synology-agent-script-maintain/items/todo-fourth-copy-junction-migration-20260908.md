@@ -122,5 +122,40 @@ Contract 完成、兩個 canonical 部署點與本機副本 capability 對齊後
 
 **狀態更新**：子項 1 的 disposition 由「待執行」改為「已完成」。依本檔案既定順序，下一步可進入子項 2（Junction 化三個機械步驟：刪除本機獨立拷貝 → 建立 Junction → 修正 `config.json` override），但子項 2 尚未啟動，本檔案整體維持 `todo` 狀態（不符合 `/project-run` 第 9 節整檔案改名 `done-*` 的時機，因為子項 2 仍待執行）。
 
+## 2026-10-03 /project-run 啟動子項2：路徑判斷 + 重新查證現況
+
+**路徑判斷**：Light path, Tier 2。理由——這次要動兩個不同位置（`%APPDATA%\synology-agent-workspace\config.json` 一個欄位、`~/.claude/tools/synology-git-backend/` 整個目錄的去留），不是單檔案單步驟能決定，歸 Tier 2：Execute 前先把完整計畫寫進本檔案。不符合 heavy path 觸發條件（不涉及 agent-framework 的 SKILL.md/README.md/command 定義本身，也不是在設計新規則，且都可逆——config.json 改回去很容易、獨立拷貝採搬移而非直接刪除）。
+
+**重新查證結果（推翻 2026-09-08 原始文字兩項假設）**：
+
+1. **Junction 其實已經存在**，不是待建立項目。實測 `Get-Item 'C:\Users\User\.claude\skills\synology-git-backend'`：`LinkType: Junction`，`Target: C:\Users\User\.claude\agent-space-rumi\skill\synology-git-backend`——而且本 session 稍早已經實際跑過 `-Action describe` 驗證這個 Junction 指向的版本（v2.11.4）capabilities 含 `move`，是完整可用的 canonical 版本。原始文字「`Test-Path` 回 False」那條現況描述已經過時（應該是本 session 稍早、或更早某次未記錄進本檔案的操作建立的）。
+2. **獨立拷貝的唯一殘留引用點，只有 config.json 一處**。全機搜尋 `tools\synology-git-backend` / `tools/synology-git-backend` 字串（排除 config.json 本身與 audit log），`.claude` 目錄與 `%APPDATA%` 底下沒有任何其他命中。獨立拷貝資料夾內 `synology-git-backend.ps1` 本體最後修改時間是今天（Oct 2 15:19），但 `SKILL.md`/`README.md`/`KNOWLEDGE.md` 等文件都是 8 月的舊版——版本號仍是 `v2.8.7`，比對 Junction 指向的 canonical `v2.11.4` 少了 `write-commit`/`verify-published`/`delete-branch` 三個 action，是舊線，不是另一條還在積極開發的分支。
+3. **`synology-agent-workspace` 這個 skill 本身還活著**（`~/.claude/skills/synology-agent-workspace` 也是 Junction，指向 `claude-skills` repo 內的 `03-skills/tools/synology-agent-workspace`），所以 config.json 裡的 `synologyGitBackendPath` 欄位不是個死欄位——它會實際影響 `synology-agent-workspace.ps1` 執行時呼叫到哪一份 `synology-git-backend.ps1`。但 config.json 本身不在任何 git repo 裡（純粹是本機 `%APPDATA%` 執行期設定檔），不屬於「claude-skills 不要動」的範圍，可以安全編輯。
+4. config.json 另外兩個欄位 `remoteRoot`/`remoteSkillsPrefix` 仍指向 `claude-skills` repo——這是 `synology-agent-workspace` 這個 skill 本身對 `claude-skills` repo 的其他用途（與本次 `synology-git-backend` 路徑問題無關），**不在本次範圍內**，不動它，避免 scope creep。
+
+**結論**：子項 2 的實際範圍比原始文字描述的小很多——不需要「建立 Junction」（已存在），只需要「修 config.json 的一個欄位」+「處理獨立拷貝的去留」。
+
+**Contract**：
+
+- **Scope**：
+  1. 編輯 `%APPDATA%\synology-agent-workspace\config.json`，把 `synologyGitBackendPath` 從目前指向獨立拷貝（`C:\Users\User\.claude\tools\synology-git-backend\synology-git-backend.ps1`）改成指向 Junction 路徑（`C:\Users\User\.claude\skills\synology-git-backend\synology-git-backend.ps1`），其餘欄位不動。
+  2. 確認無其他殘留引用後，把獨立拷貝整個目錄 `~/.claude/tools/synology-git-backend/` 搬移歸檔（非直接刪除——該目錄不受 git 追蹤，沒有版本控制安全網，搬移保留可復原性）。
+  3. 不建立 Junction（已存在，不動）、不修改 `remoteRoot`/`remoteSkillsPrefix`、不碰 `claude-skills` repo 任何內容。
+- **Goal**：收斂成單一 source of truth——`synology-agent-workspace` 呼叫 `synology-git-backend` 一律透過 Junction 走 canonical（agent-space-rumi）版本，機器上不再存在也不再被引用任何獨立拷貝。
+- **Acceptance criteria**（QA 階段逐項核對）：
+  1. config.json 的 `synologyGitBackendPath` 欄位值等於 Junction 路徑 `C:\Users\User\.claude\skills\synology-git-backend\synology-git-backend.ps1`。
+  2. 直接執行該路徑的 `-Action describe`，capabilities 清單含 `move`（確認走的是 canonical v2.11.4+、不是舊獨立拷貝 v2.8.7）。
+  3. 獨立拷貝原路徑 `~/.claude/tools/synology-git-backend/` 已不存在於原位置（已搬移歸檔）。
+  4. 搬移後重新對全機（`.claude` 目錄＋`%APPDATA%`）搜尋獨立拷貝原路徑字串，確認沒有任何檔案仍寫死引用該路徑（含 config.json 本身——應該已經在步驟1改掉）。
+  5. 本檔案上方 2026-09-06（line 531 原文所指段落）／2026-09-07 F-O4-1/F-O1b-2／2026-09-08「補 `-IgnoreNoise`」三段既有記錄所述「本機第四份副本」問題，於本檔案標記為已隨本次收斂消失（依本檔案第3段既定收尾承諾，三段記錄本身留在原處不刪除，只加註說明）。
+
+**Plan（Tier 2，Execute 前先寫完整計畫）**：
+
+1. 讀取 config.json 現有內容，只改 `synologyGitBackendPath` 一個欄位的值，其餘欄位（`remoteHost`/`port`/`sshUser`/`sshKey`/`remoteRoot`/`remoteSkillsPrefix`/`localSkillsDir`/`skillsManagerPath`）逐字保留不動，寫回同一檔案。
+2. 直接呼叫新路徑（Junction 路徑）執行 `-Action describe`，確認回傳 JSON 的 capabilities 含 `"move"`，驗證改完後 `synology-agent-workspace` 實際會呼叫到的是 canonical 版本。
+3. 把獨立拷貝整個目錄 `C:\Users\User\.claude\tools\synology-git-backend\` 原地改名搬移到 `C:\Users\User\.claude\tools\_archived-synology-git-backend-fourth-copy-20261003\`（同一層目錄內 rename，不是跨磁碟複製，保留完整內容與可復原性，不壓縮）。
+4. 搬移後，重新對 `~/.claude` 與 `%APPDATA%` 跑一次全機搜尋獨立拷貝原路徑字串，確認搬移前就已查過「只有 config.json 一處引用」這個結論在搬移後依然成立（即沒有遺漏）。
+5. 把上述執行過程與結果記錄進本檔案，並在三段舊記錄（2026-09-06/2026-09-07/2026-09-08）各自段落末尾加一行簡短加註，指向本次收斂完成的記錄，不重寫原文。
+
 ---
 
