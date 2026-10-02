@@ -3,7 +3,7 @@ source: STATE.md
 source_heading: "2026-09-08 新增待辦：本機第四份副本應終局遷移成 Junction，收斂成單一 source of truth——以此為前提整理尚待裁決的子項"
 original_date: 2026-09-08
 status: todo
-disposition_note: 待裁決
+disposition_note: 2026-10-02 子項1已裁決（兩項均吸收進canonical），待執行/project-run Contract
 ---
 
 ## 2026-09-08 新增待辦：本機第四份副本應終局遷移成 Junction，收斂成單一 source of truth——以此為前提整理尚待裁決的子項
@@ -41,6 +41,14 @@ disposition_note: 待裁決
 **2026-10-02 補充**（`synology-agent-script-maintain` 專案撰寫 `TARGET.md` 過程中重新量測）：實測本機第四份副本 `C:\Users\User\.claude\tools\synology-git-backend\synology-git-backend.ps1`，版本註解／`describe` 已來到 `v2.8.7`，`-Action` ValidateSet 仍缺 `write-commit`／`verify-published`／`delete-branch` 三個 action；同時對照 `C:\Users\User\.claude\agent-space-rumi\skill\synology-git-backend\SKILL.md`（canonical 文件，v2.11.4）記載這三個 action 皆已存在。此為**同一條已知落差**（F-O1b-2 2026-09-07 裁定的 minimal-fix 政策下的預期結果），不是新問題，只是落差隨時間繼續拉大（2026-09-08 當時量到的缺口是 v2.8.4，現在是 v2.8.7，缺口三項不變）。
 
 本次僅重新量測與記錄現況，**未**逕自 backport 三個 action 或執行 Junction 化——理由：(a) 逕自 backport 等同重蹈 F-O1b-2 已明確裁定迴避的 scope creep；(b) Junction 化需先完成本檔案子項 1（`move`／`Show-ProjectGovernanceReminder` 兩項本機專屬能力的吸收裁決）才能安全執行，該裁決本身需要使用者裁示，非本次單一量測動作能代為決定。是否現在啟動裁決流程，待使用者回應。
+
+**2026-10-02 裁決（使用者直接答覆）**：子項 1 兩項本機專屬能力**均選擇「吸收進 canonical」**——`move` action 與 `Show-ProjectGovernanceReminder` / `$script:SgbLastCommittedPaths` 都要正式搬進兩個 canonical 部署點（`03-skills/tools/synology-git-backend/`、`06-utils/claude-tools/`），不捨棄。
+
+**狀態更新**：子項 1 的裁決本身已完成，disposition 由「待裁決」改為「待執行」。依上方既定順序，下一步是開一次獨立 `/project-run` Contract，targets 明確指向上述兩個 canonical 部署點，範圍涵蓋：
+1. `move` action：需處理已知陷阱（`move` + `-Paths` 範圍化 publish 會把一次 rename 拆成兩個 commit，不能原封不動搬過去）。
+2. `Show-ProjectGovernanceReminder` / `$script:SgbLastCommittedPaths`：本機 v2.8.3 新增、canonical 從未有過的功能，需設計如何併入。
+
+Contract 完成、兩個 canonical 部署點與本機副本 capability 對齊後，才進入子項 2（刪除本機獨立拷貝 → 建立 Junction → 修正 `config.json` override）。本次僅記錄裁決，尚未啟動 `/project-run`。
 
 ---
 
