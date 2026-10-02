@@ -45,3 +45,13 @@ NAS working tree）、內容都不同，不可合併視為同一項。
 
 本項記錄純為追蹤，不預設立場；`agent-framework` 這個 repo 的三層同步在本輪因此判定為**部分完成**
 （NAS↔上游 HEAD 已一致，但 NAS 工作區非乾淨，不符合步驟 2「全乾淨」的收斂定義）。
+
+## 已解決（2026-10-03，重新執行 `/close-check-rumi` 核對）
+
+重新 ssh 核對 NAS 端 `/home/jenkins/agent-framework`：`git status --porcelain=v1 --branch` 顯示
+工作區完全乾淨（無任何 `M`/`??`），`qa-execution-mode` 這批內容已正式提交並落地，包含
+`af3293d`（`framework-lifecycle: register qa-execution-mode's 3 assets in install-items.json;
+de-hardcode manifest item-count prose in SKILL.md; add/update compliance self-tests`）等後續
+commit，確認這組併發 WIP 已由原本開發的 session 自行完整收尾（README/SKILL/USER-PROMPT/command/
+hook/自測腳本全數落地，且已收編進 `install-items.json` manifest），不需要再追蹤。本項結案，移至
+`archive/`。

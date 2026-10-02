@@ -136,3 +136,12 @@ agent 代為執行（需當次明確指示，不可視為本記錄已預先授�
 `ab +0 -0`、工作區全乾淨，未出現上方記載的 `deploy-item.ps1`/自測腳本 WIP。確認該 `DIRTY` 狀態
 僅存在於 `C:\Users\Synology\...` 那台機器，本機未受影響、無需任何動作，亦未觸碰該機器的
 未提交內容。
+
+## 已解決（2026-10-03，`agent-framework` 半部結案）
+
+重新核對 `C:\Users\Synology\.claude\agent-framework`：`git status --porcelain=v1 --branch` 顯示
+`## master...origin/master`（0 ahead/0 behind，工作區完全乾淨），先前記載的 `deploy-item.ps1`
+功能改動＋自測腳本 WIP 已不再是未提交狀態。核對 commit 歷史，確認該批內容已透過正式 commit 落地
+（含 `d51046b`「framework-lifecycle: hermetic hook-registration tests + UNREGISTERED check state」
+等與 `Get-HookRegistrationState`/hook 註冊檢測相關的提交），非被捨棄。本項兩半（`agent-space-rumi`
+與 `agent-framework`）皆已結案，移至 `archive/`。

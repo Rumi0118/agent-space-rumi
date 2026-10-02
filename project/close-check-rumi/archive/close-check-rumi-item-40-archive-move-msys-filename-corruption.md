@@ -23,3 +23,11 @@
 
 - [[feedback_synology_git_backend_msys_path_mangling_false_success]]（本機 MEMORY，記載同根因的另一種症狀：git 操作假成功）
 - `close-check-rumi-item-32-syncstatus-ignorepatterns-msys-flaky.md`（另一個已記錄的 MSYS 相關 flaky 案例，建議一併參照）
+
+## 已解決（2026-10-03，本次實例結案）
+
+本項「建議下一步」第 4 點已記載本次實例的內容已隨 `C:\ClaudeCode\tmp` 一併 `archive-move` 到 NAS、
+核對 SHA256 通過；本輪重新核對 `C:\ClaudeCode\tmp\.trash\20261002\` 目錄已不存在於本機，確認本次
+實例確實清理完成。本項結案，移至 `archive/`；「建議下一步」第 1-3 點描述的通用腳本層偵測/修復
+能力（MSYS 私用區字元預掃描）仍是未實作的功能建議，與 item 32 同屬 MSYS 相關議題一併提醒使用者
+參考，但不構成需要繼續追蹤的阻塞項。
