@@ -117,3 +117,29 @@ AskUserQuestion 回答二：把既有 TODO.md 的 7 筆 permission-lifecycle-aud
 
 「對 他是多機通用設計所以整合的結果跨機都可以使用
 兩個不衝突阿」
+
+---
+
+2026-10-02（新增待辦 `todo-native-ssh-postpublish-verify-script-20261001.md` 的觸發訊息，
+逐字保留）：
+
+「已完成更新並 push 到遠端 agent-workspace repo（commit 74bb5c8，working tree 乾淨）。
+
+本次全程改用原生 ssh/scp 直連遠端，繞過 synology-git-backend.ps1 wrapper——依既有記憶，透過
+本機 git-bash 呼叫該 wrapper 的某些動作在 MSYS 路徑轉譯下可能回報假成功，用原生指令並以
+sha256 比對本機/遠端內容一致後才 commit+push，確保這次落地是真的生效，不是假成功。
+
+這件問題加到 /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain 待辦事項
+並標記為優先處理解決
+讓這邊之後可以使用 script 做這些固定的動作」
+
+---
+
+2026-10-02（`/project-run` 觸發指令逐字保存，完成本待辦）：
+
+> todo-native-ssh-postpublish-verify-script-20261001.md
+> 完成他
+
+對應本次執行實例：`items/todo-native-ssh-postpublish-verify-script-20261001.md`（收尾後移至
+`archive/todo-native-ssh-postpublish-verify-script-20261001.md`）；走完整 Contract→Plan→
+Execute→QA 光路徑（Tier 2），詳見該檔案全文。
