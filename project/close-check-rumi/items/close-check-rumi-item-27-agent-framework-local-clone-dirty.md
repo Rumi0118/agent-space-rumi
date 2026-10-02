@@ -24,3 +24,31 @@ commit/stash/discard。
 
 使用者確認這批修改來源與意圖，決定 commit/stash/捨棄；確認乾淨後重跑 `/framework-verify` 應回到
 `OUT_OF_DATE`，再跑 `/framework-install`。
+
+## 2026-10-02 補充（本輪，`/close-check-rumi` 步驟 3）：同一本機 clone 再次呈現 DIRTY，異動檔案已換一批
+
+本輪執行步驟 3 對 `agent-framework` 跑 `sync-status.ps1 -ClonePath 'C:\Users\User\.claude\agent-framework'`
+（註：直接帶字面路徑；透過 bash 呼叫時若用雙引號包住含 `$env:USERPROFILE` 的字串會被 bash 自己展開成
+空字串，導致誤判 `NOT_INSTALLED`，已改用字面路徑避開，和 item 34/STATE.md 2026-10-02 當輪記錄的
+`sync-status.ps1`/`$env:` 呼叫陷阱屬同一類坑），結果仍為 `DIRTY`，origin 仍落後 3 個 commit（本次 NAS
+領先的 3 個 commit 內容與落後數和本項目原始記錄相同，疑似尚未被處理；但實際修改檔案清單已不同）：
+
+```
+ M skills/project-run/README.md
+ M skills/project-run/SKILL.md
+ M skills/project-run/USER-PROMPT.md
+ D skills/project-run/notes/commands-step2.3-inspection.md
+ D skills/project-run/tests/self/cov-project-run-bullets.txt
+?? skills/project-run/README.md.basehash
+?? skills/project-run/SKILL.md.basehash
+?? skills/project-run/USER-PROMPT.md.basehash
+```
+
+與原始記錄（`commands/project-run.md`、`tests/self/self-test-asset-set-compliance.ps1` 等）相比，檔名
+完全不同，但同樣集中在 `skills/project-run/` 底下，判斷是同一條「project-run 文件持續被另一 session
+或人工編輯中」的進行中工作線，只是編輯到了不同階段/不同檔案，非新的獨立問題。依 `/framework-install`
+規則（`DIRTY` → 拒絕執行，回報原因，不動 clone 或任何部署目標）執行 `/framework-install` 確認其正確拒絕，
+未嘗試 commit/stash/捨棄這批改動，也未動 NAS 端對應 3 個落後 commit 的其餘同步。
+
+結論與原始記錄相同：需使用者確認這批 `project-run` 文件改動的意圖與時機後，才能決定 commit/stash/捨棄，
+agent 不自行判斷，維持停下回報。
