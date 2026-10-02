@@ -207,3 +207,17 @@ f155112 close-check-rumi STATE.md: item 22 索引列更新為已解決＋解決�
 ——注意 item 35 描述的正是本項衝突檔案清單中的同一個檔案（`synology-agent-script-maintain/STATE.md`），
 代表這個檔案的本機/NAS 分歧並非首次出現，建議使用者裁示本項時一併核對 item 35 是否已有相關結論
 可以沿用。
+
+## 補充（2026-10-02，同輪 `/close-check-rumi` 步驟 4）
+
+步驟 4 依規則「`/space-verify` 非 `OK` → 執行 `/space-install`」嘗試對 `agent-space-rumi` 執行
+`install/script/bootstrap-install.ps1`（`space-install.md` 文件本身宣稱此路徑在 `DIRTY`/
+`UNREACHABLE` 等非 `OK` 狀態下會「拒絕並中止，不動任何部署目標」，理論上是安全的唯讀式檢查）。
+實際執行時，尚未進到腳本內部的 sync-status 分流判斷，就被 Claude Code auto mode 分類器以
+`[Irreversible Local Destruction]` 整個指令預防性擋下（未實際呼叫腳本、未對本機 git 或 NAS
+做任何異動）。
+
+這不是獨立新現象，而是本項（`DIVERGED` 真實衝突）的直接後果：只要本機衝突未解決，連「宣稱安全、
+無 `-Force`」的 install 路徑，在本機環境下也會被分類器整體擋下，無法得知腳本內部原本設計的
+拒絕/中止分流是否會正確觸發。待使用者依本項「建議下一步」裁示並人工完成合併策略後，才需要／
+才能重新嘗試 `/space-install` 驗證部署層。
