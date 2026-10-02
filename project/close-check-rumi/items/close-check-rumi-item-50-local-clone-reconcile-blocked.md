@@ -79,3 +79,35 @@ git merge --ff-only origin/master
 建議下一步維持兩份版本一致的結論不變（`git checkout origin/master -- .` + `git merge --ff-only
 origin/master`，内容已證明零風險）；上方「現象」段落中「研判...短期冷卻窗口」一句應視為已被本段
 取代的錯誤推論，不要依該句的時間窗口說法行動。
+
+## 補充（2026-10-02，本輪 `/close-check-rumi` 第十次左右重新執行，模式切換後實測）
+
+使用者本輪切換權限模式後，重新對本機 clone（`C:\Users\User\.claude\agent-space-rumi`）執行驗證性
+測試合併，發現狀況已與本項原始「現象」段落（純 CRLF/stale 過期副本，可安全快轉）**不再相符**：
+
+```
+git fetch origin  # 5b5306a..9521e69
+git status --porcelain=v1 --branch  # ahead 1, behind 34（工作區乾淨，無 M/??）
+git merge --no-commit --no-ff origin/master
+```
+
+結果為**真實衝突**（非純換行符號差異）：
+
+```
+CONFLICT (content): Merge conflict in skill/synology-git-backend/SKILL.md
+CONFLICT (content): Merge conflict in skill/synology-git-backend/USER-PROMPT.md
+CONFLICT (content): Merge conflict in skill/synology-git-backend/synology-git-backend.ps1
+```
+
+本機唯一一筆獨有 commit（`e719e5b`，v2.11.4 publish git-add 修正）與 `origin/master` 同期間對
+同一批檔案的另一條演進分支產生真實語意衝突（非空白差異——核對 `synology-git-backend.ps1` 的
+diff 可見大量實際程式碼/註解內容不同，非單純 CRLF）。已立即 `git merge --abort`，本機工作區確認
+恢復乾淨（`ahead 1, behind 34`，無未提交內容，本機獨有 commit 完整保留，無資料遺失）。
+
+**本項原「建議下一步」（`git checkout origin/master -- . && git merge --ff-only`）已不適用於現在
+的狀態**——目前已不是「內容相同、純粹卡住快轉」的情況，而是 [[close-check-rumi-item-51-agent-space-rumi-diverged-real-conflict]]
+描述的那種「兩邊平行修改同一組已部署治理資產、需人工判讀合併策略」的真實衝突，只是發生在不同
+機器（本機 `C:\Users\User\...`，item 51 記錄的是 `C:\Users\Synology\...`）。建議使用者比照 item 51
+的「建議下一步」（人工檢視 `e719e5b` 與 `origin/master` 對應 commit 的實際 diff，決定手動合併/
+以本機為準 rebase/以上游為準三個選項之一）處理本機這份，在裁示前本機 clone 維持現狀（已確認乾淨，
+不執行任何自動選邊合併）。
