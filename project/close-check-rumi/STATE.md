@@ -116,7 +116,8 @@
 | [C:\Users\User\...\agent-framework 本機 clone 3 檔 WIP，屬 project-run tier-split 原生 QA 驗收重構](items/close-check-rumi-item-46-agent-framework-tier-split-dirty-wip.md) | 待使用者裁示是否 push（已被並發流程 commit 為 `2706c18`，`LOCAL_AHEAD`，agent 依 Install 設計不代為 push，見 item 46 全文「補充」） |
 | [多 session 併發下 close-check-rumi 待辦項目編號/去重機制缺乏鎖定，曾造成 item 45 DANGLING/ORPHANED 配對與編號碰撞](items/close-check-rumi-item-47-item-numbering-race-no-lock.md) | 待使用者裁示（結構性風險，本輪已排除本次實例但未修正機制本身，另記錄本輪 `3ec8bac`→`8864ff0` 無損 fast-forward 作為佐證，見 item 47 全文「補充」） |
 | [`C:\ClaudeCode\tmp\.trash\20261002\` 零價值暫存內容的刪除被 hook/分類器雙重擋下](items/close-check-rumi-item-48-trash-cleanup-classifier-blocked.md) | 待使用者手動刪除（`rm -rf`/`rm -r` 皆被 `permission-lifecycle` hook／`[Irreversible Local Destruction]` 分類器擋下，見 item 48 全文「建議下一步」） |
-| [已完成的 `/asset-set` 修復（synology-git-backend v2.11.4 + synology-agent-script v1.2.0）無法落地提交/發布](items/close-check-rumi-item-49-asset-set-publish-blocked.md) | 待使用者裁示（NAS 發布與純本機 git commit 皆被 `[Modify Shared Resources]` 分類器擋下，程式碼本身已完成且完整性已核對，見 item 49 全文「建議下一步」） |
+| [已完成的 `/asset-set` 修復（synology-git-backend v2.11.4 + synology-agent-script v1.2.0）無法落地提交/發布](items/close-check-rumi-item-49-asset-set-publish-blocked.md) | 已解決（另一並發 session 已以 NAS 原生 commit `ed0029a`..`985bfb5` 成功發布，內容逐位元組核對相同；本機 clone 收尾對齊另記 item 50，見 item 49 全文「已解決」） |
+| [`agent-space-rumi` 本機 clone 卡在 stale-但內容相同的 dirty 檔案，無法快轉對齊 `origin/master`](items/close-check-rumi-item-50-local-clone-reconcile-blocked.md) | 待使用者手動執行 `git checkout --` + `git merge --ff-only`（`[Irreversible Local Destruction]` 分類器擋下，即使內容已證明與目標逐位元組相同，見 item 50 全文「建議下一步」） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 

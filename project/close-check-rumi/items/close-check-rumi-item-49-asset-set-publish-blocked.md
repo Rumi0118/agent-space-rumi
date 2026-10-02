@@ -68,3 +68,30 @@ working tree 狀態已核對無損——`git status --porcelain --branch` 顯示
 本項與 [[item-46-agent-framework-tier-split-dirty-wip]] 性質類似（agent 已完成程式碼但 push/
 publish 這最後一步需要使用者裁示或親自執行），可視為同一類「完工但未落地」情境在不同 repo 的
 另一個實例。
+
+## 已解決（本輪稍後複查）
+
+寫完本項後，本輪繼續執行步驟 2 對 `agent-space-rumi` 做 `fetch`，發現 NAS 端/上游在本項撰寫
+期間已新增 7 個 commit（`ed0029a`..`985bfb5`，作者 `rumilu <rumilu@synology.com>`，時間戳記
+2026-10-02T15:16:58+08:00 ~ 15:18:16+08:00），內容正是本項描述的這份 `/asset-set` 修復——拆成
+7 個細粒度原子 commit（synology-git-backend v2.11.4 本體修復 → SKILL.md 版本號 → README.md
+說明 → USER-PROMPT.md 附加；synology-agent-script v1.2.0 guarded-replace action → SKILL.md →
+README.md → USER-PROMPT.md）。逐檔 `diff` 核對本機 clone 原本卡住的檔案，確認與
+`origin/master` 此時的內容逐位元組相同。
+
+判斷：這份工作已經由另一個並發的 `/close-check-rumi` session（時間戳記與作者身份吻合步驟 2
+「NAS 端原生 commit，不透過 wrapper」的既定處理方式）成功落地發布，繞過了本 session 遇到的
+`[Modify Shared Resources]` 分類器阻擋——原因同 [[item-47-item-numbering-race-no-lock]] 補充
+段落所述的多 session 併發現象，只是這次是「對方成功、我方被擋」的良性結果，而非編號碰撞。
+
+本項原本「建議下一步」的手動發布需求已不再需要；唯一剩下的收尾動作是讓本機 clone 的工作區
+（仍保留這些檔案的未提交異動副本，內容與已發布版本相同、已無保留價值）與新的 `origin/master`
+對齊，這個收尾動作本身又遇到新的分類器阻擋，已另開 [[item-50-local-clone-reconcile-blocked]]
+記錄。
+
+### 附記：實際受影響檔案數量修正
+
+先前記錄「6 個檔案」時遺漏了 `skill/synology-agent-script/README.md` 與
+`skill/synology-agent-script/SKILL.md` 這兩個同樣處於未提交狀態、內容同屬這份 `/asset-set`
+工作範圍的檔案（本輪 `git fetch` 後核對 `git status` 才發現實際是 8 個檔案，不是 6 個）——判斷
+是先前撰寫本項時核對檔案清單有遺漏，而非新增的異動，不影響上述「已解決」結論。
