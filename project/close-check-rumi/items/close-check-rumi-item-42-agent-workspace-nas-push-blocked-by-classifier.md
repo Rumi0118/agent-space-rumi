@@ -42,3 +42,17 @@ ssh ... "cd /home/jenkins/agent-workspace && git add ... && git commit -m '...' 
 
 在使用者處理前，`agent-workspace` 的 NAS↔上游兩層三層同步（本專案沒有本地 clone）暫時維持現狀：NAS 端
 領先上游 1 個未提交的 commit 份量的異動，上游尚未收到這份新文件。
+
+## 補充（2026-10-02，本輪 `/close-check-rumi` 複查）
+
+重新核對 `agent-workspace` NAS 端現況：`git status --porcelain=2 --branch` 完全乾淨，`ab +0 -0`，原本
+提到的 `AGENT ENVIRONMENT ARCHITECTURE.md` 已不存在於工作目錄中，但其內容並未遺失——`git log` 顯示
+commit `09019aa`「Rename Agent Environment Architecture.md to uppercase filename and normalize heading
+hierarchy...」已把該檔案改名為 `AGENT-ENVIRONMENT-ARCHITECTURE.md`（全大寫、連字號）並成功 commit+push
+到上游，`STATE.md` 的參照連結也同步更新為新檔名。`git log` 同時顯示 `f889d7a`「project-running-maintain:
+Contract phase for contract-check/lightpath incompatibility item」——另一個 session 已經在對本次
+`/close-check-rumi` 執行中新增的待辦（`todo-contractcheck-lightpath-incompatibility-20261002.md`）展開
+Contract 階段工作，屬正常並發，不應介入。
+
+結論：本項目現象已消失（內容透過改名提交的方式成功落地，不是被分類器永久卡住），`agent-workspace` 現為
+NAS↔上游兩層完全同步（本專案無本地 clone）。原本列出的「建議下一步」選項不再需要使用者執行。
