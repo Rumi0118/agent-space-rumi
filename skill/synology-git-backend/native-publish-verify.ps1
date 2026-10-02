@@ -65,10 +65,13 @@ function Invoke-RemoteGit {
     $prevArgConvExcl = $env:MSYS2_ARG_CONV_EXCL
     $env:MSYS_NO_PATHCONV = '1'
     $env:MSYS2_ARG_CONV_EXCL = '*'
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
     try {
         $stdout = & ssh @sshArgs 2>&1
         $exitCode = $LASTEXITCODE
     } finally {
+        $ErrorActionPreference = $prevEap
         $env:MSYS_NO_PATHCONV = $prevNoPathConv
         $env:MSYS2_ARG_CONV_EXCL = $prevArgConvExcl
     }
@@ -86,10 +89,13 @@ function Invoke-ScpUpload {
     $prevArgConvExcl = $env:MSYS2_ARG_CONV_EXCL
     $env:MSYS_NO_PATHCONV = '1'
     $env:MSYS2_ARG_CONV_EXCL = '*'
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
     try {
         $out = & scp @scpArgs 2>&1
         $exitCode = $LASTEXITCODE
     } finally {
+        $ErrorActionPreference = $prevEap
         $env:MSYS_NO_PATHCONV = $prevNoPathConv
         $env:MSYS2_ARG_CONV_EXCL = $prevArgConvExcl
     }
