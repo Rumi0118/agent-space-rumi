@@ -130,8 +130,8 @@
 | — | auto-sync-cache.json 加進 .gitignore | [items/todo-backlog-auto-sync-cache-gitignore.md](items/todo-backlog-auto-sync-cache-gitignore.md) |
 | — | 新增本機檔案／目錄刪除能力（設計需求） | [items/todo-backlog-local-file-delete-capability.md](items/todo-backlog-local-file-delete-capability.md) |
 | — | 刪除動作一律需要使用者一次性授權 | [items/todo-backlog-delete-action-authorization.md](items/todo-backlog-delete-action-authorization.md) |
-| — | 停止手打 identity 參數（更新後的正確方向） | [items/todo-backlog-stop-manual-identity-params.md](items/todo-backlog-stop-manual-identity-params.md) |
-| — | 能用 backend action 就不要 raw ssh | [items/todo-backlog-prefer-backend-action-over-raw-ssh.md](items/todo-backlog-prefer-backend-action-over-raw-ssh.md) |
+| — | 停止手打 identity 參數（更新後的正確方向）；2026-10-02 補充：identity 參數本身散落兩個 project MEMORY + execute-targets baseline 三處，查找耗費多輪 | [items/todo-backlog-stop-manual-identity-params.md](items/todo-backlog-stop-manual-identity-params.md) |
+| — | 能用 backend action 就不要 raw ssh；2026-10-02 補充：raw ssh/scp 現會被 auto-mode 分類器以 `[Credential Exploration]` 直接擋下，已非風格偏好而是硬性限制 | [items/todo-backlog-prefer-backend-action-over-raw-ssh.md](items/todo-backlog-prefer-backend-action-over-raw-ssh.md) |
 | — | 把 todo 業務邏輯搬進 synology-git-tools（分析完成，未實作） | [items/todo-backlog-todo-logic-move-into-synology-git-tools.md](items/todo-backlog-todo-logic-move-into-synology-git-tools.md) |
 | — | backend read→編輯→write 的往返會破壞換行 | [items/todo-backlog-backend-roundtrip-breaks-newline.md](items/todo-backlog-backend-roundtrip-breaks-newline.md) |
 | — | script-steward.ps1 的 git-write 只認得曾 git-read 過的本機路徑 | [items/todo-backlog-git-write-only-known-local-path.md](items/todo-backlog-git-write-only-known-local-path.md) |

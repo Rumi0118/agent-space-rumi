@@ -34,3 +34,10 @@ status: todo
   3. 判斷完成的方法：同一台機器上，對 5 個以上不同 `-Action`（至少涵蓋 read/write/list/publish/status）
      用新 wrapper 呼叫且不重複輸入 identity 參數皆成功，並確認舊的 raw 呼叫方式仍可並存使用（wrapper
      是額外選項，不是取代 `synology-git-backend.ps1` 本身的呼叫介面）。
+
+  **追記（2026-10-02，`/close-check-rumi` 執行過程中再次復發）**：本次 identity 參數（`RemoteHost`/
+  `Port`/`SshUser`/`SshKey`）散落在兩個不同 Claude Code project 的 MEMORY（`C--ClaudeCode` 與
+  `C--Users-Synology`）及 `execute-targets` baseline 快照檔（`identity.local.json`）三處，查找耗費
+  多輪跨 project 翻找才拼齊完整一組可用值。這跟本條目已知的「重複手打」是同一個根因的另一種表現形式——
+  不只是「打起來煩」，而是「值本身要去哪裡找」都缺乏單一可信來源，待下方 wrapper 設計時一併納入：
+  wrapper 的預設值來源本身也該收斂成單一檔案，而非仰賴呼叫者自己先跨多處拼湊。
