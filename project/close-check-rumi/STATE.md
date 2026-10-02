@@ -93,6 +93,7 @@
 | [archive-move 對 MSYS 路徑亂碼檔名沒有保護，失敗訊息不指向真因](items/close-check-rumi-item-40-archive-move-msys-filename-corruption.md) | 待裁示（已手動排查並清理完成本次實例，建議 script 層加偵測/修復，見 item 40 全文） |
 | [agent-knowledge NAS 端 automation-synoci/synoCI 四個檔案來源不明的未暫存刪除](items/close-check-rumi-item-41-agent-knowledge-synoci-ambiguous-deletion.md) | 待使用者裁示（已先用 `git checkout HEAD --` 還原保留內容，見 item 41 全文「建議下一步」） |
 | [agent-workspace NAS 端合法異動（新增 AGENT ENVIRONMENT ARCHITECTURE.md 參照文件）commit+push 被 auto mode 分類器以「Modify Shared Resources」擋下](items/close-check-rumi-item-42-agent-workspace-nas-push-blocked-by-classifier.md) | 已解決（2026-10-02 本輪複查：內容已透過改名提交 `09019aa` 成功落地，NAS↔上游現為兩層完全同步，見 item 42 全文補充段落） |
+| [agent-knowledge NAS 端 checklist/source/ 27 個檔案的未暫存整批刪除，完整性無法百分之百核實](items/close-check-rumi-item-43-agent-knowledge-checklist-source-unstaged-bulk-deletion.md) | 待使用者裁示（本輪維持現狀、未 commit 未 restore，見 item 43 全文「建議下一步」） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 

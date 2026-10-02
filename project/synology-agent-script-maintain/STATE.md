@@ -62,10 +62,11 @@
 | — | publish noise檢測缺partial-force選項，已解決（2026-09-04） | [archive/todo-backlog-publish-partial-force-solved.md](archive/todo-backlog-publish-partial-force-solved.md) |
 | — | 新增「單檔原子讀取-比對-覆寫-commit」動作，防止多session併發改同一檔案的內容衝突，已完成（2026-09-05） | [archive/todo-backlog-atomic-write-commit-action-done.md](archive/todo-backlog-atomic-write-commit-action-done.md) |
 
-## 待辦索引表（76 項）
+## 待辦索引表（77 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-02 | 2026-10-02 新增待辦：`deploy-item.ps1 -Op check` 對 `type: command` 的內容比對未正規化換行符號，`agent-framework` 的 `project-run-command` 實測被誤判 `MISMATCH`（去除 `\r` 後逐字元完全相同），來源 `/close-check-rumi` 本輪 `/framework-verify` 步驟 2 | [items/todo-deploy-item-crlf-false-mismatch-20261002.md](items/todo-deploy-item-crlf-false-mismatch-20261002.md) |
 | 2026-10-02 | 2026-10-02 新增待辦：bash shell cwd 位於目標目錄樹內時，`archive-move`（`Remove-Item -Recurse -Force`）會失敗且訊息不指路（「項目正在使用中」），需先 `cd` 到目錄樹外才能重試成功；來源 `/close-check-rumi` 本輪清理 `C:\ClaudeCode\tmp` 時實測 | [items/todo-archive-move-cwd-lock-20261002.md](items/todo-archive-move-cwd-lock-20261002.md) |
 | 2026-10-01 | 2026-10-01 新增待辦（原記錄於 `close-check-rumi` 專案 item 10，搬移整併至此，逐字保留原文）：`permission-lifecycle` 實際生效的 hook 副本（`C:\Users\User\.claude\hooks\permission-lifecycle\`）完全不在任何 `install-items.json` manifest 追蹤範圍內，`/space-verify` 回報「6/6 OK」沒有涵蓋它，是結構性缺口（非單次版本落後事實），待使用者裁示處理方向 | [items/todo-permission-lifecycle-hooks-dir-untracked-by-manifest-20261001.md](items/todo-permission-lifecycle-hooks-dir-untracked-by-manifest-20261001.md) |
 | 2026-10-01 | 2026-10-01 新增待辦：把 `close-check-rumi` 步驟 2（四個 repo 三層同步）處理原則中不需要 LLM 判斷的固定動作固化成腳本，分別放進 `synology-agent-script`（本地端）與 `synology-git-backend`（NAS 端），與既有短路機制待辦（`todo-close-check-rumi-redundant-runs-20260930.md`）互補不重疊 | [items/todo-close-check-rumi-step2-sync-script-20261001.md](items/todo-close-check-rumi-step2-sync-script-20261001.md) |
@@ -130,8 +131,8 @@
 | — | auto-sync-cache.json 加進 .gitignore | [items/todo-backlog-auto-sync-cache-gitignore.md](items/todo-backlog-auto-sync-cache-gitignore.md) |
 | — | 新增本機檔案／目錄刪除能力（設計需求） | [items/todo-backlog-local-file-delete-capability.md](items/todo-backlog-local-file-delete-capability.md) |
 | — | 刪除動作一律需要使用者一次性授權 | [items/todo-backlog-delete-action-authorization.md](items/todo-backlog-delete-action-authorization.md) |
-| — | 停止手打 identity 參數（更新後的正確方向）；2026-10-02 補充：identity 參數本身散落兩個 project MEMORY + execute-targets baseline 三處，查找耗費多輪 | [items/todo-backlog-stop-manual-identity-params.md](items/todo-backlog-stop-manual-identity-params.md) |
-| — | 能用 backend action 就不要 raw ssh；2026-10-02 補充：raw ssh/scp 現會被 auto-mode 分類器以 `[Credential Exploration]` 直接擋下，已非風格偏好而是硬性限制 | [items/todo-backlog-prefer-backend-action-over-raw-ssh.md](items/todo-backlog-prefer-backend-action-over-raw-ssh.md) |
+| — | 停止手打 identity 參數（更新後的正確方向） | [items/todo-backlog-stop-manual-identity-params.md](items/todo-backlog-stop-manual-identity-params.md) |
+| — | 能用 backend action 就不要 raw ssh | [items/todo-backlog-prefer-backend-action-over-raw-ssh.md](items/todo-backlog-prefer-backend-action-over-raw-ssh.md) |
 | — | 把 todo 業務邏輯搬進 synology-git-tools（分析完成，未實作） | [items/todo-backlog-todo-logic-move-into-synology-git-tools.md](items/todo-backlog-todo-logic-move-into-synology-git-tools.md) |
 | — | backend read→編輯→write 的往返會破壞換行 | [items/todo-backlog-backend-roundtrip-breaks-newline.md](items/todo-backlog-backend-roundtrip-breaks-newline.md) |
 | — | script-steward.ps1 的 git-write 只認得曾 git-read 過的本機路徑 | [items/todo-backlog-git-write-only-known-local-path.md](items/todo-backlog-git-write-only-known-local-path.md) |
