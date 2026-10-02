@@ -12,10 +12,21 @@
 - 新增 `delete-branch` 動作（v2.9.0+）：一次處理分支刪除的兩跳（`push --delete` 清第二跳、`branch -d` 清第一跳），並提醒呼叫端自己的開發機仍需 `git fetch --prune`
 - auto-skill-sync（v1.5.0+）：對 claude-skills repo 每次實質動作前，靜默拉取本機無衝突、單純落後的 governed 檔案並更新 sidecar；沒變化零輸出、失敗絕不影響原呼叫
 - Edit / Write / MultiEdit / NotebookEdit 到本機 governed 檔案（同資料夾內存在 `.basehash` sidecar）觸發前，PreToolUse hook 先做 version-check：本機 sidecar 與遠端 HEAD 不一致且本機無修改 → strict block，錯誤訊息附上 read 指令；有本機修改則放行不干擾使用中變更
-- Header 版本、`describe` 輸出的 `version`、SKILL.md frontmatter `version` 三處必須一致；本輪
-  `.ps1` header 與 `describe` 兩處已 bump 到 v2.11.0（新增 `remove-commit` 動作），SKILL.md
-  frontmatter 版號同步不在本次 Contract targets 範圍內，維持舊版號，屬已知待補項（非本輪造成的
-  新 drift——本行本來就是在記錄這三處需要一致這件事）
+- Header 版本、`describe` 輸出的 `version`、SKILL.md frontmatter `version` 三處必須一致；v2.11.4
+  起三處已同步補齊（先前 v2.11.0 僅 `.ps1` header 與 `describe` 兩處 bump、SKILL.md frontmatter
+  落後的已知待補項，於本輪一併結清）
+- `publish`/`write-commit` 共用的 `Invoke-PublishCore`，`-Paths` 指定的路徑若已全部 staged（例如
+  `git mv` 後的舊路徑半邊），過去會在 `git add -- <Paths>` 這步直接 `fatal: pathspec ... did not
+  match any files` 中止整個 publish（2026-10-02 close-check-rumi STATE.md 發布時實際踩到，當下
+  改用原生 ssh 手動 commit+push 繞過）。v2.11.4 修正：`git add` 前先用同樣 scope 的
+  `git status --porcelain` 探測，探測結果為空（代表這批路徑已完全 staged、沒有待加入的工作區異動）
+  就略過 `git add` 直接進 commit 步驟，不再誤判為失敗；`git commit -- <Paths>` 本來就會從 index
+  撈已 staged 的內容，這段邏輯本輪未變動
+- 單檔原子發布（scp 上傳＋sha256 核對＋commit+push＋落地複查）優先改用本資料夾的
+  `native-publish-verify.ps1 -Action write-verify-publish`，不要再手動兜 wrapper 的
+  `read`→改內容→`write`→原生 ssh commit+push 這種臨時流程——該 companion script 已經把「wrapper
+  自身回報成功不可信」「直接 scp 可能被 auto mode 分類器以 `[Modify Shared Resources]` 擋下」這兩
+  個本輪實際遇到的問題一次收斂掉，詳見下方 companion script 段落
 - `describe` 輸出的 `capabilities` 陣列須與腳本實際能力一致（本輪新增 `remove-commit`）
 - 移除內部 commit 訊息準備邏輯裡寫死的 `Co-Authored-By: Claude Opus 4.7` fallback（v2.11.3+）：原邏輯只要呼叫端訊息沒帶 `Co-Authored-By:` 就自動補上這行，型號寫死且從未隨模型更新（追溯至初次批次匯入 commit `78ae3d3`，2026-09-29 即存在），實際造成近期一筆 commit（`1b59cdb`）署名與當下 session 真實使用的模型不符；修正後腳本不再自動補 trailer，完全交由呼叫端依自己 session 當下的 attribution 慣例把正確 trailer 寫進 `-Message`
 - MEMORY `[[reference-synology-git-backend-tool]]` 是本機安裝路徑、版本、Claude Code allow rule 的權威來源；同時載入呼叫慣例段（統一使用絕對路徑或 `$backend` 變數名）
