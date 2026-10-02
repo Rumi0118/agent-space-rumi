@@ -214,15 +214,16 @@ function Invoke-VerifyPublish {
 
     $allOk = $true
 
-    # HEAD check
+    # HEAD check -- strict: ExpectCommit must be the CURRENT HEAD, not merely an
+    # existing commit somewhere in history. This is the whole point of the check
+    # (did the push actually advance the branch to this commit); a lenient fallback
+    # that accepts any resolvable commit would silently mask a "push didn't land /
+    # landed on the wrong branch" failure as a false OK (caught via this script's
+    # own Execute-phase test: ExpectCommit was 3 commits behind HEAD by the time the
+    # test ran, and an earlier fallback-based version still reported [OK]).
     $firstLine = ($logOneline -split "`n" | Where-Object { $_.Trim() -ne '' })[0]
     $headHash = ($firstLine -split '\s+')[0]
     $headOk = $headHash -and $headHash.StartsWith($ExpectCommit.Substring(0, [Math]::Min(7, $ExpectCommit.Length)))
-    if (-not $headOk) {
-        # fall back to checking the full hash printed by git show
-        $fullHashLine = ($showOutput -split "`n" | Where-Object { $_.Trim() -ne '' })[0]
-        $headOk = $fullHashLine -and $fullHashLine.StartsWith($ExpectCommit)
-    }
     Write-Host "$(if ($headOk) {'[OK]'} else {'[FAIL]'}) HEAD/commit hash: expected prefix '$ExpectCommit', log head line: '$firstLine'"
     if (-not $headOk) { $allOk = $false }
 
