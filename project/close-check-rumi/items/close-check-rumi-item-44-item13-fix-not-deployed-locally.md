@@ -48,3 +48,38 @@ session 內解決的事。
    執行時仍讀到舊版」的落差。
 3. 本次已確認實際影響範圍有限——本 session 全程改用 grep/list 驗證過的現存路徑執行，未誤寫入已過期
    位置，此項僅為記錄部署落差本身，不代表本次 Intent 2 待辦記錄有誤。
+
+## 補充（2026-10-02，另一輪 `/close-check-rumi` 執行，接續上一輪之後）
+
+本輪步驟 2 複查 `agent-space-rumi` 本機 clone（`C:\Users\Synology\.claude\agent-space-rumi`）時，
+重新確認上一輪記錄的 `DIRTY` 狀態（`skill/synology-agent-script/script/synology-agent-script.ps1`
+未提交修改＋未追蹤測試檔 `skill/synology-agent-script/tests/git-sync-upload-ahead.tests.ps1`）依然
+存在，並補上一個上一輪未及核對的面向：這批未提交內容**不是單純的部署落差殘留**，而是實質的
+in-progress 功能開發——
+
+- `git log` 顯示本機獨有、尚未推送的 2 個 commit：`2f0fce6`（"sync-script mechanization:
+  git-sync-status classifier, local-side convergence, NAS-side actions (WIP)"）、`f931f4b`
+  （"synology-agent-script-maintain: 新增待辦 - close-check-rumi 步驟2機械部分腳本化"）。
+- `git status --short --branch` 為 `## master...origin/master [ahead 2, behind 62]`——同時「領先」
+  與「落後」，是 `DIVERGED`，不是上一輪建議步驟所假設的單純「本機落後 NAS」。
+- 未提交的修改/新檔內容（`Get-AheadFileClassification`／`Do-GitSyncUploadAhead` 兩個函式、測試檔頭
+  註解 "Branch 4 (local-ahead-upload-glue, 2026-10-02)"）與
+  `project/synology-agent-script-maintain/items/todo-close-check-rumi-step2-sync-script-20261001.md`
+  第 3 點「`LOCAL_AHEAD` 的收斂」描述的機械化邏輯直接對應，應是有人正在依該既有待辦進行實作。
+
+**修正上一輪建議下一步第 1 點**：上一輪建議「本機落後 NAS → `fetch` 後 `git merge --ff-only` 收斂」
+不適用於目前狀態——`DIVERGED` 加上工作區有未提交內容，依步驟 2 處理原則「本地有未提交/未追蹤內容
+導致無法安全快轉，不強制清除」，本輪同樣判斷為不可自動 fetch/merge/測試合併，避免與他人（很可能是
+使用者本人）正在進行中的功能開發混在一起、事後難以乾淨分離。本輪對此 clone 未做任何操作。
+
+**狀態更新**：上一輪「建議下一步」第 1 點描述的「本機落後 NAS → ff-only 收斂」情境需等這批 WIP 的
+作業者自行決定提交或捨棄之後才會成立，在那之前維持現狀、不強制處理；第 2、3 點建議不變。
+
+## 關聯（本輪新增）
+
+- `project/synology-agent-script-maintain/items/todo-close-check-rumi-step2-sync-script-20261001.md`：
+  本輪確認這批未提交內容正是該待辦第 3 點的進行中實作雛形。
+- [[close-check-rumi-item-35-agent-space-rumi-local-clone-conflict]] /
+  [[close-check-rumi-item-37-agent-space-rumi-uncommitted-nas-rev-sync]]：同樣是 agent-space-rumi
+  本機 clone 的落差，但分屬不同機器（`C:\Users\User\...`）、不同時間點、已解決的另一個實例，與本項
+  是同一支 clone 但不同時間切面的觀察，不要合併視為同一件事。

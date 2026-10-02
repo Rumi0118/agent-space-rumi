@@ -93,8 +93,8 @@
 | [archive-move 對 MSYS 路徑亂碼檔名沒有保護，失敗訊息不指向真因](items/close-check-rumi-item-40-archive-move-msys-filename-corruption.md) | 待裁示（已手動排查並清理完成本次實例，建議 script 層加偵測/修復，見 item 40 全文） |
 | [agent-knowledge NAS 端 automation-synoci/synoCI 四個檔案來源不明的未暫存刪除](items/close-check-rumi-item-41-agent-knowledge-synoci-ambiguous-deletion.md) | 待使用者裁示（已先用 `git checkout HEAD --` 還原保留內容，見 item 41 全文「建議下一步」） |
 | [agent-workspace NAS 端合法異動（新增 AGENT ENVIRONMENT ARCHITECTURE.md 參照文件）commit+push 被 auto mode 分類器以「Modify Shared Resources」擋下](items/close-check-rumi-item-42-agent-workspace-nas-push-blocked-by-classifier.md) | 已解決（2026-10-02 本輪複查：內容已透過改名提交 `09019aa` 成功落地，NAS↔上游現為兩層完全同步，見 item 42 全文補充段落） |
-| [agent-knowledge NAS 端 checklist/source/ 27 個檔案的未暫存整批刪除，完整性無法百分之百核實](items/close-check-rumi-item-43-agent-knowledge-checklist-source-unstaged-bulk-deletion.md) | 待使用者裁示（本輪維持現狀、未 commit 未 restore，見 item 43 全文「建議下一步」） |
-| [item 13 修復未落地到本機部署副本——close-check-rumi.md 仍讀到過期的 synology-agent-script-maintain 路徑](items/close-check-rumi-item-44-item13-fix-not-deployed-locally.md) | 待使用者裁示（NAS 端已確認是正確新路徑，僅本機 clone + 部署副本落後，見 item 44 全文「建議下一步」） |
+| [agent-knowledge NAS 端 checklist/source/ 27 個檔案的未暫存整批刪除，完整性無法百分之百核實](items/close-check-rumi-item-43-agent-knowledge-checklist-source-unstaged-bulk-deletion.md) | 已解決（2026-10-02 本輪複查：已由他方以 commit `1268164` 正式提交並推送上游，`checklist/source/` 目錄已移除，三層恢復一致，見 item 43「已解決」段落） |
+| [item 13 修復未落地到本機部署副本——close-check-rumi.md 仍讀到過期的 synology-agent-script-maintain 路徑；本機 clone 另有實質 in-progress 功能開發（非單純落後）](items/close-check-rumi-item-44-item13-fix-not-deployed-locally.md) | 待使用者裁示（NAS 端路徑已正確；本機 clone 為 DIVERGED 且帶未提交 WIP，非單純落後，不可直接 ff-only，見 item 44 全文補充段落） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
@@ -907,3 +907,41 @@
   實際處理本機三層收斂與部署副本刷新。
 
 
+
+## 2026-10-02（本輪，context 壓縮後接續執行，同日第四次 `/close-check-rumi` 相關動作）進度
+
+- 步驟1（`/close-session-check` 疊加規則）：Intent 2 固定動作掃描未發現新的、既有待辦未涵蓋的機械化
+  動作——先前懷疑的「manifest 16 項逐一呼叫 `deploy-item.ps1`」與「用 grep 取代 python3 解析 manifest
+  JSON」兩項分別已由 `todo-deploy-item-batch-check-20260930.md` 與一般性 grep-over-python3 慣例涵蓋，
+  未新建檔案。規則 1 指定的存放路徑 `/home/jenkins/agent-workspace/personal/Rumi/
+  synology-agent-script-maintain` 本輪再次確認不存在，與 item 44 記載的落後部署副本現象一致，
+  未重複建新項目，於 item 44 補充段落記錄。
+- 步驟2（四 repo 三層同步，主動）：`agent-framework`／`agent-workspace` 本輪複查 NAS↔上游皆乾淨一致，
+  無需動作。`agent-knowledge` 本輪一開始仍是 item 43 記載的 27 檔未暫存刪除，本輪誤判為一般案例嘗試
+  原生 commit，被 auto-mode 分類器以 `[Modify Shared Resources]` 擋下（未造成任何變更）；隨後核對
+  本項目既有紀錄，確認 item 43 已深入分析過同一現象並明示應維持現狀；在準備收尾時重新核對，發現這批
+  刪除已由他方正式提交（commit `1268164`，已推送上游），item 43 改列「已解決」。`agent-space-rumi`
+  本輪 NAS 端乾淨；本機兩台機器的 clone 現況分歧——`C:\Users\User\...`（item 35/37 記載的那台）先前
+  已收斂完成；本輪另確認 `C:\Users\Synology\.claude\agent-space-rumi`（本次 session 所在機器）為
+  `DIVERGED`（ahead 2／behind 62）且帶未提交 WIP（`git-sync-upload-ahead` 機制雛形，對應既有待辦
+  `todo-close-check-rumi-step2-sync-script-20261001.md` 第 3 點），依步驟 2 原則「工作區有未提交/
+  未追蹤內容不可強制收斂」，本輪未做任何 fetch/merge/測試合併，記錄於 item 44 補充段落。四個 repo
+  本輪未達成全部三層完全一致（`agent-space-rumi` 該台本機 clone 仍待 WIP 作業者自行處理）。
+- 步驟3（`/framework-verify`）：sync `OK`，manifest 16 項全數 `OK`（與本 session SessionStart hook
+  回報一致），未執行 `/framework-install`。
+- 步驟4（`/space-verify` → `/space-install`）：`sync-status.ps1` 對本機 clone 判定 `DIRTY`（即上述
+  item 44 補充段落記載的 WIP 未提交內容），接著執行 `/space-install`，`bootstrap-install.ps1` 回報
+  `RESULT: REFUSED (sync-status=DIRTY) -- clone/remote not in a trustworthy state, not touching any
+  deploy target`，未觸碰任何部署目標，符合預期的自我保護行為。
+- 步驟5（待辦分類記錄）：未新建項目編號（下一個可用編號維持 45）。對既有 item 43 補兩段（本輪再次
+  遇到＋最終解決經過），對既有 item 44 補一段（確認 DIRTY 本質是實質 WIP 功能開發、非單純部署落差，
+  修正其原建議下一步第 1 點不適用於目前分叉狀態）。
+- 步驟6：見本輪回報给使用者的結構化報告（本檔更新完成後於對話中輸出，不重複寫入本檔）。
+
+### 本輪方法論記錄：套用步驟 2 預設規則前應先查既有 items
+
+本輪對 `agent-knowledge` 的誤判（在不知道 item 43 已存在更周全結論的情況下，直接套用步驟 2「NAS 端
+未提交異動 → 直接 commit」的預設規則）雖然被 auto-mode 分類器意外攔下、未造成實際損害，但判斷邏輯
+本身有缺口：往後任何一輪對 NAS 端未提交異動套用預設規則前，應先用檔案路徑或子目錄名稱關鍵字掃一次
+`project/close-check-rumi/items/` 是否已有同一現象的既存記錄，再決定是否直接套預設規則——這點已存入
+`/wiki-save` 第二層記錄（見本輪 wiki-save commit）。

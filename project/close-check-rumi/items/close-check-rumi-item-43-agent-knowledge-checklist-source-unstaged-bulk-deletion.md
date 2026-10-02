@@ -62,3 +62,36 @@ dadc309 新增 coding-style SKILL 的 USER-PROMPT.md，彙整 checklist/source �
 - [[close-check-rumi-item-41-agent-knowledge-synoci-ambiguous-deletion]]：同一天、同一個 repo 的另一批
   來源不明刪除（`automation-synoci/synoCI` 4 個檔案），性質相近但處置方向不同（該項選擇還原，本項選擇
   維持現狀），差異原因已在「建議下一步」第 3 點說明。
+
+## 補充（2026-10-02，另一輪 `/close-check-rumi` 執行，接續本輪稍早的 item 42 複查之後）
+
+本輪執行步驟 2 時，在未先查閱本專案既有待辦記錄的情況下，把這批刪除當成步驟 2 預設規則（「NAS 端有未
+提交異動 → 直接 commit」）的一般案例處理，嘗試執行 `git add -A && git commit ... && git pull --rebase
+origin master && git push origin master`。該嘗試在任何 commit 落地前被 Claude Code auto mode 權限
+分類器以「[Modify Shared Resources]」擋下（與本專案 item 42 記載的同一類分類器攔截，但這次擋的是
+不同指令、不同 repo）。
+
+查核本項目既有紀錄後確認：這批刪除的現況與本項目原始記載完全相同（仍是同一批 27 個檔案、仍是
+`branch.ab +0 -0`），分類器的攔截只是意外地「剛好」阻止了一次不應發生的提交——真正不該提交的理由
+不是分類器擋下，而是本項目「建議下一步」第 1 點所述、需要人工確認萃取完整性才能定案；分類器攔截
+只是結果一致的次要因素，不能倒過來當成「這次是因為被擋下所以才沒 commit」。
+
+**流程缺失記錄**：本輪在依步驟 2 預設規則行動前，未先檢查 `project/close-check-rumi` 既有 items 是否
+已涵蓋同一現象，對一件已有更周全結論的案例重新下了較輕率的判斷。一般性提醒已存入 wiki（見本輪
+`/wiki-save` 第二層記錄）：之後對 NAS 端未提交異動套用步驟 2 預設規則前，應先用檔案路徑/子目錄名稱
+掃一次既有 items 是否已有同檔案的既存記錄，再決定要不要直接套預設規則。
+
+**狀態不變**：本項目「建議下一步」原有結論仍然有效，本次未對這批刪除做任何進一步動作（不 commit、
+不 restore）。
+
+## 已解決（2026-10-02，緊接上方補充之後）
+
+在寫完上方補充段落後、進入步驟 5/6 彙整前，重新核對 `agent-knowledge` 現況，發現這批刪除已由他方
+（使用者本人或併發 session，非本 session 動作）正式提交：commit `1268164`
+（"chore: remove obsolete checklist/source skill drafts (synocam-test-cp1-4, workflow, writing,
+test-verification-design)"），且已推送到上游 `git.synology.inc`（`git ls-remote origin master`
+與本機 HEAD 一致）。`checklist/source/` 目錄本身已不存在，working tree 完全乾淨。
+
+commit message 本身明確使用「obsolete」字樣，顯示萃取完整性已由具備判斷依據的一方確認完成後才正式
+提交——本項目「建議下一步」第 1 點所要求的人工確認已經發生。本項目狀態正式改為**已解決**，
+`agent-knowledge` 三層同步（NAS↔上游）恢復完全一致。
