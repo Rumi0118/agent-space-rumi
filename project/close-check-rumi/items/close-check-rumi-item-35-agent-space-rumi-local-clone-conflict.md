@@ -49,3 +49,14 @@ commit、本機獨有的 `f931f4b` 因內容與 `7ac2bd0` 重複可安全捨棄�
 - 長期：可考慮比照 [[close-check-rumi-item-29-agent-space-rumi-diverged-concurrent-session]]
   （若存在）的教訓，在 `/close-check-rumi` 步驟 2 開跑前先檢查是否有並發 session 正在寫同一個 repo，
   降低這類「同一待辦被重複記錄」的 DIVERGED 案例發生頻率。
+
+## 2026-10-02 補充：落差持續擴大，結論不變
+
+本輪重新檢查，`agent-space-rumi` 本機 clone 與 NAS/上游的落後數已由本項目原始記錄時的較小落差
+成長為 `ahead 1, behind 62`。原始記錄的 DIVERGED 測試合併衝突（`project/synology-agent-script-maintain/STATE.md`
+待辦索引表行數不一致）與本地疑似重複的 commit（`f931f4b` vs 上游 `7ac2bd0`，訊息完全相同）兩個
+疑點均未改變、未被其他 session 處理。另外工作區同時有屬於不同主題的未提交改動持續累積，詳見
+`[[close-check-rumi-item-37-agent-space-rumi-uncommitted-nas-rev-sync]]` 的 2026-10-02 補充段落。
+
+結論不變：仍需人工確認 `f931f4b`/`7ac2bd0` 是否語意等價，以及 STATE.md 待辦索引表衝突應如何解決，
+agent 不自動決定合併策略或捨棄任一方，維持停下回報。

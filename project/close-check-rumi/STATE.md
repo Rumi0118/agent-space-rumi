@@ -85,7 +85,7 @@
 | [sync-status.ps1 透過 git-bash 呼叫時同組參數出現 UNREACHABLE/DIRTY 不一致結果](items/close-check-rumi-item-32-syncstatus-ignorepatterns-msys-flaky.md) | 待使用者裁示（搬遷自 agent-workspace 側，見 item 32 全文「建議下一步」） |
 | [移除 agent-workspace 側重複待辦目錄的 remove-commit 被自動模式分類器擋下](items/close-check-rumi-item-33-remove-workspace-dup-blocked.md) | 已解決（2026-10-01：使用者直接下指示後重新執行 `remove-commit`，未再被分類器擋下，commit `f42eeb7` 已刪除並 push，見 item 33 全文補記） |
 | [`/framework-verify` 對 agent-framework 本機 clone 誤判 `DIRTY`，原因是 `.basehash` 側車檔未被忽略](items/close-check-rumi-item-34-framework-verify-basehash-false-dirty.md) | 待使用者裁示（見 item 34 全文「建議下一步」） |
-| [`agent-space-rumi` 本機 clone 測試合併產生真實衝突（`project/synology-agent-script-maintain/STATE.md`），已 abort 待人工裁決](items/close-check-rumi-item-35-agent-space-rumi-local-clone-conflict.md) | 待使用者裁示（見 item 35 全文「建議下一步」） |
+| [`agent-space-rumi` 本機 clone 測試合併產生真實衝突（`project/synology-agent-script-maintain/STATE.md`），已 abort 待人工裁決](items/close-check-rumi-item-35-agent-space-rumi-local-clone-conflict.md) | 待使用者裁示（2026-10-02 補充：落差持續擴大至 behind 62，結論不變，見 item 35 全文補充段落） |
 | [`agent-workspace` 本機 scratch clone 有過期 staged rename 擋住快轉，已停下回報](items/close-check-rumi-item-36-agent-workspace-stale-staged-rename.md) | 待使用者裁示（見 item 36 全文「建議下一步」） |
 | [`agent-space-rumi` 本機 clone 另有未提交的 in-progress 改動（`nas-rev-sync` action），與 item 35 分屬不同層面問題](items/close-check-rumi-item-37-agent-space-rumi-uncommitted-nas-rev-sync.md) | 待使用者裁示（2026-10-02 補充：未提交改動範圍已擴大，新增 `synology-agent-script.ps1` 改動與新 `tests/` 目錄，落後 commit 數由小幅成長至 62，仍判斷為進行中工作，維持停下回報，見 item 37 全文補充段落） |
 | [`close-session-check` 本機 symlink 懸空，且未列入 agent-framework 的 install-items.json manifest](items/close-check-rumi-item-38-close-session-check-manifest-gap.md) | 待使用者裁示（見 item 38 全文「建議下一步」） |
