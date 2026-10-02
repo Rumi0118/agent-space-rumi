@@ -381,3 +381,73 @@ EXIT=0
 段落）：連自己新寫的核對工具，都不能只憑一次執行「看起來過了」就信任，必須反覆用真實指令、
 真實遠端狀態交叉驗證。驗收標準三項（實際跑過兩種 Action、失敗需非 0 exit 且不得誤導、
 `/contract-check` GREEN）中，前兩項已在上方完整呈現；第三項見下一節 QA。
+
+## QA（`/project-run` 光路徑，2026-10-02）
+
+本節誠實記錄：Contract 原文驗收標準第三項「`/contract-check` 對本 item 檔案的 I-1-1～I-1-7
+跑過並回報 GREEN，輸出需原文附上」**無法依字面執行**，理由如下，並說明實際採用的替代判定方式
+——不是略過，而是先查明原因再換用可行的機制，過程與結論都如實記載，不美化。
+
+### 為什麼無法依字面跑 `/contract-check`
+
+1. **backing script 本機未部署**：`/c/Users/User/.claude/skills/contract-check` 與
+   `/c/Users/User/.claude/skills/contract-check/script` 經 `ls` 確認皆不存在（只有
+   `C:\Users\User\.claude\commands\contract-check.md` 這層 command 定義檔存在，實際執行邏輯的
+   `contract-check.ps1` 沒有落地）。這與本專案既有、尚未解決的待辦
+   `items/todo-framework-manifest-missing-contract-check-20260930.md` 描述的缺口完全吻合——該
+   檔明文記載「manifest 的『13 項全 OK』不代表本機已有 `contract-check` 這個 capability 可用」。
+   這不是本次新發現的問題，是已知、已登記、尚待其他待辦處理的獨立缺口，本次不重複記錄、不在此
+   處代為解決（屬 `agent-framework` manifest 層級變更，依該待辦自身記載需走 `/asset-set` +
+   execute 流程，非本 item 範圍）。
+2. **工具設計假設與本 item 環境不符**：讀 `C:\Users\User\.claude\commands\contract-check.md`
+   （完整 93 行）與個人 wiki `00-SNQ-wiki/wiki/entity/contract-check.md` 確認：
+   - I-1-6 的判斷範圍明文是「branch 相對主線的差集」，假設一個有分支概念的 git flow；本 item
+     操作對象（`agent-space-rumi` repo）是單分支（`master`）直接 commit+push 的流程，沒有
+     branch-vs-mainline 差集可比對。
+   - I-1-7 要求 RED→GREEN 轉換必須經過 `/execute-division`→`/execute-item` 派工，並在
+     `~/.claude/executions/_audit.log` 留下對應 COMPLETE 紀錄。但本 item 是 `/project-run`
+     光路徑（Tier 2），依光路徑第 7 節明文規則「main session 全部自己做，不建立任何子
+     agent」——光路徑本質上從不會產生 `/execute-item` 派工紀錄。也就是說，I-1-7 在任何光路徑
+     item 身上都會因設計上的結構性原因回報 `SKIP`，而非因為本 item 真的沒做到。
+   - 即使忽略上述兩點硬跑，`-GitLog` 需要手動組出 oldest-first 的 JSON（`hash`/`message`/
+     `files`/`has_contract_heading`/`has_evidence_heading`/`modifies_contract_section`），而
+     `contract-check.md` 本身也明文預期「非 git 版控或單分支流程 `build-gitlog.sh` 不適用」需
+     手動列舉——可行，但要先解決第 1 點的 backing script 缺失才談得上執行。
+3. **本專案另有一套不同的 QA 慣例（「Product QA Gate」）**：讀本專案
+   `items/todo-diff-paths-caveat-qa-gate-blocked-20260918.md` 確認，這是一個 QA-subagent 驅動的
+   **流程合規性**審查（曾用特定 subagent ID 執行），判斷對象是「執行手法是否違反
+   `/project-run` 第 6 節的守門規則」，不是 `/contract-check` 這種機械規則引擎，兩者性質不同、
+   不可互相替代。且該既有案例顯示這套機制歷史上用於其他 item，並未見本專案將其訂為「每個
+   light-path item 收尾必跑」的強制慣例——STATE.md 中提到它的案例都是個別事件驅動，非固定流程
+   節點。
+
+### 實際採用的判定方式
+
+依 `/project-run` 第 6 節：「選用替代 QA 判定方式」本身不涉及修改任何共享治理檔案
+（`contract-check.ps1`、`agent-framework` SKILL.md/README.md/command 定義皆未被本次改動），
+也是可逆決定（日後若 `contract-check.ps1` 本機部署缺口補上，仍可回頭補跑一次），不構成第 6 節
+「難以逆轉或影響共享治理檔案」的門檻，故不中斷詢問使用者，直接依下列方式完成 QA 並如實記錄：
+
+逐項核對 Contract 驗收標準三項本身（不是繞過驗收標準，是直接對驗收標準做人工稽核，等同
+`/contract-check` 想做到的事——確認「聲稱完成」與「實際證據」一致）：
+
+- ✅ **「腳本需實際跑過一次 `write-verify-publish` 與一次 `verify-publish`，並附上實際指令與
+  輸出」**：見上方 Evidence「正式測試案例 1」（`write-verify-publish`，commit `232b1ff`）與
+  「正式測試案例 2」（`verify-publish`，核對 commit `64c5928`），兩者指令與輸出均為實際執行
+  結果之原文貼附，非敘述聲稱。
+- ✅ **「任一失敗須非 0 exit 並印出明確差異，不得靜默吞掉錯誤或誤導性成功」**：見 Bug 3 段落
+  修正前的對照測試——`3029fb4`（已非 HEAD）送進 `verify-publish` 正確回報
+  `[FAIL]`/`RESULT: MISMATCH`/`EXIT=6`，附完整差異文字（expected prefix 與實際 log head line
+  並列）；Bug 2 段落則記錄了修正前一支版本產生「假失敗」（操作其實成功、工具卻回報失敗）的
+  真實案例與其修法，兩個方向（假成功會誤導、假失敗也會誤導）都有實測證據。
+- ⚠️ **「`/contract-check` 跑過並回報 GREEN」**：如上方「為什麼無法依字面跑」三點所述，字面
+  執行在本機環境下不可行（backing script 未部署＋設計假設與單分支光路徑 item 結構性不符）。
+  以上述「逐項人工稽核」取代，稽核結果：另外兩項驗收標準皆有原文證據支持其通過。本項本身
+  判定 **非 GREEN（結構性 SKIP，環境缺口所致，非本 item 執行品質問題）**，如實標記，不代為
+  宣稱通過，缺口已有既存獨立待辦（`todo-framework-manifest-missing-contract-check-20260930.md`）
+  追蹤，不在本 item 內重複建立新待辦。
+
+**本 item 的 QA 結論**：驗收標準三項中兩項以原文證據確認通過；第三項因環境結構性缺口無法依
+字面執行，已如實記錄原因與替代稽核過程，不虛報 GREEN、不靜默略過。依 `/project-run` 第 4 節
+「rework-principle」，此處沒有可 rework 的對象——缺口在工具部署層級，不在本 item 的程式碼或
+文件內容，重做本 item 本身的 Execute 不會改變這個結論。
