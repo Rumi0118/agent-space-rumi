@@ -34,3 +34,28 @@
 - `MSYS_NO_PATHCONV=1` 與 `MSYS2_ARG_CONV_EXCL='*'` 須同時設定，缺一都可能踩坑：缺 `MSYS_NO_PATHCONV=1` 會讓 Windows 路徑被 MSYS 靜默轉換成 POSIX 路徑（見上一則）；缺 `MSYS2_ARG_CONV_EXCL='*'` 則即使已設 `MSYS_NO_PATHCONV=1`，仍會導致 `-SshKey` 等看似 Windows 路徑的參數被誤轉，且本工具內部呼叫 scp 時遠端 `user@host:/path` 參數也會被誤轉（2026-09-16 實際重現）
 - tar 封存陷阱：組 `tar -czf` 等指令時不要用 Windows 絕對路徑（例如 `C:\...`）當輸出或參照路徑，MSYS 版 tar 會把磁碟機字母誤判為遠端 host 前綴而失敗（`tar (child): Cannot connect to C: resolve failed`）；改用先 `cd` 到來源目錄、以 POSIX 風格相對路徑組指令
 - **`git-read` 落地的 CJK 檔案用 `Get-Content` 檢視會顯示 mojibake（純顯示層問題，檔案本身完好）**：這是本機 PowerShell console 用系統 codepage（本機 CP950）輸出中文內容造成的顯示失真，不是 `git-read` 寫壞了檔案——檔案落地後仍是正確的 UTF-8。看到亂碼時不要誤判成內容損毀而重新處理，改用 Read 工具或其他明確以 UTF-8 解碼的方式（例如 `Get-Content -Encoding UTF8`）檢視即可看到正確內容。（與 `ps1-cjk-anchor-mojibake` 是不同案例：那條是 `.ps1` 腳本內 CJK 字面值在**解析期**被誤譯，屬真實內容損毀；這條純屬**顯示層**失真，兩者修法不同，不要混記。）
+
+## native-publish-verify.ps1（companion script，2026-10-02 新增）
+
+- 與本體 `synology-git-backend.ps1` 同資料夾下的獨立新檔案，**不修改、不依賴**本體的
+  write/publish/write-commit/remove-commit 內部邏輯——本體這些動作仍是透過自身的 scp／
+  baseline-guard 機制落地，而本 companion script 存在的前提正是「連本體自己回報的成功都不能
+  直接信任」（上面「呼叫慣例與已知陷阱」多則條目都是這類假成功案例），因此全程只用原生
+  `ssh`/`scp` 子行程操作，不呼叫本體一行程式碼。
+- 兩個介面：
+  - `-Action write-verify-publish -LocalFile <本機路徑> -RemoteRoot <repo路徑> -RemotePath
+    <相對路徑> -CommitMessage <msg>`：baseline 檢查 → `scp` 上傳 → 本機/遠端 `sha256` 比對 →
+    `git add && git commit && git push` → 落地複查，五步驟任一失敗立即 fail-fast、非 0 exit，
+    不進入下一步。
+  - `-Action verify-publish -RemoteRoot <repo路徑> -ExpectCommit <hash> [-ExpectTrailer <字串>]
+    [-ExpectStatPattern <正則>]`：適用任何方式（含本體 `publish`）落地後的複查，比對 HEAD／
+    commit trailer／diff 內容是否符合預期。
+- **已知陷阱（Execute 階段實測發現）**：`git show --stat` 在非互動 ssh session 下對長檔名路徑
+  會截斷並加上 `...` 前綴（終端寬度假設所致），拿截斷後的字串做 pattern 比對會誤判不符；本
+  script 的 `verify-publish` 改用 `git show --numstat`（機器可讀、不截斷）取代 `--stat` 做比對
+  依據，純顯示用途才考慮 `--stat`。
+- 連線參數（`-RemoteHost`/`-Port`/`-SshUser`/`-SshKey`）皆有預設值且可被呼叫端覆寫；`-SshKey`
+  預設值是明確 Windows 反斜線路徑，不依賴 shell 展開（理由同上面 `-LocalFile` 那則陷阱）。
+- 詳細 Contract/Plan/Execute 記錄見
+  `agent-space-rumi/project/synology-agent-script-maintain/items/` 下
+  `todo-native-ssh-postpublish-verify-script-20261001.md`（或收尾後的 `archive/` 對應檔案）。
