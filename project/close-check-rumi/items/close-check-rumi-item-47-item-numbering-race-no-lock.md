@@ -1,0 +1,53 @@
+# item 47：多 session 併發下 close-check-rumi 待辦項目編號/去重機制缺乏鎖定
+
+## 來源
+
+`/close-check-rumi` 2026-10-02（`C:\Users\User\...` 這台機器，第六次完整重新執行，接續步驟4
+本機 clone 落後+假性 dirty 問題排除）過程中發現並修復了一個具體實例，依步驟5規則記錄為本項，
+描述機制本身的結構性風險（而非單一實例）。
+
+## 現象
+
+`project/close-check-rumi/items/` 的編號分配與 `STATE.md` 索引更新完全依賴「agent 當下讀到的
+STATE.md 內容 + 對話/context 記得的下一個可用編號」，沒有任何鎖定或原子性保證。本輪實際發生的
+具體事故鏈（`git log --oneline` 可查）：
+
+- `db7be92`（新增 item 45 內容）→ `0c10e74` → `da78f30`（疑似重複新增）→ `e45a2b8`（移除重複）
+  → `ed9b256`（再次移除重複，commit message 載明「peer session 已發布相同內容到 STATE.md 索引
+  指向的檔名」）→ `422ac79`（修正重複/索引連結）→ `68f9aca`（restore 遺失的 item-45 檔案，但
+  用了舊的、已被前述修正淘汰的檔名，而非 STATE.md 索引當時實際指向的正確檔名）。
+- 結果是 `STATE.md` 索引列指向 `close-check-rumi-item-45-agent-workspace-synocam-uncommitted-noise.md`
+  （不存在於磁碟 = DANGLING），而實際存在的檔案是
+  `close-check-rumi-item-45-agent-workspace-synocam-noise-step2-exception.md`（未被任何索引列
+  引用 = ORPHANED），兩者內容經比對完全是同一個概念性項目。
+- 本輪我自己（另一個時段/session）也再度撞上同類問題：開始處理時沿用舊 context 記得的「下一個
+  可用編號 45」新建了檔案，稍後對 NAS 版 STATE.md 執行 `read` 取得 baseline 時才發現編號已被
+  更早的「第五次」輪次推進到 46，當場造成另一次編號碰撞，當下手動 rename 修正。
+
+## 為什麼 agent 不能直接處理
+
+這是**機制設計層級**的風險，不是單一次的內容錯誤：
+
+1. 沒有任何 lock/transaction 保護「讀取現有最大編號→分配新編號→寫回索引」這個 read-modify-write
+   序列，多個併發 session（這台機器同時段的另一個對話、或另一台機器的 session）各自讀到舊版
+   STATE.md 時，無法感知對方正在進行中的編號分配，天然會碰撞。
+2. 即使碰撞後能透過「發布前重新核對」人工補救（本輪即是如此），去重過程本身（決定哪個 commit
+   是最終正確版本、哪個檔名才是「對的」）需要跨多個 commit 比對 commit message 與檔案內容，容易
+   在補救過程中再次出錯（`68f9aca` 本身就是一次補救卻補錯檔名的案例），單靠 agent 當下的上下文
+   判斷無法保證不會再發生。
+3 需要的是治理層級的機制調整（例如：改用 `project-run` 已有的
+   `check-state-items-consistency.ps1` 把 DANGLING/ORPHANED 偵測排進 `/close-check-rumi` 步驟1或
+   步驟5的固定檢查項、或改變編號分配方式本身），這屬於跨 session 共用規範的設計決策，不是單一
+   session 能單方面決定並生效的事。
+
+## 建議下一步
+
+1. 評估是否在 `/close-check-rumi` 步驟5（或步驟1的唯讀掃描）固定加一道
+   `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath
+   agent-space-rumi/project/close-check-rumi` 呼叫，把 DANGLING/ORPHANED 偵測機械化、每輪都跑，
+   而不是像本次一樣靠人工 `grep`+`diff`+`Read` 碰巧發現。
+2. 評估是否需要在「分配新編號」這個動作前，強制先對 NAS 端 STATE.md 做一次 `read`/`rev-parse`
+   取得最新內容再決定編號，而不是信任 context 裡記得的數字——本輪與上一輪（item 46 碰撞）都是
+   同一個根因重複發作，顯示光靠「記得查一下」的提醒不足以防止，需要流程本身的強制點。
+3. 若使用者認為目前「發布前人工核對」的補救成本可接受、不值得改流程，也請明確裁示維持現狀，
+   本項記錄即可轉為「已裁示維持現狀」結案，不需要進一步動作。
