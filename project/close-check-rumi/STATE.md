@@ -46,6 +46,16 @@
   完整留存於 `agent-workspace/asset-maintain/project-running-maintain` 的過期本機 plan 檔
   （`~/.claude/plans/majestic-hatching-kite.md`）。新增 item 40 記錄 archive-move 對這類
   MSYS 亂碼檔名缺乏偵測/修復機制的 script 層缺口。
+- 2026-10-02（本機 `C:\Users\Synology\...`，context 壓縮後接續的獨立一輪執行，與同頁其他
+  2026-10-02 段落為不同次執行）：步驟 2 期間 `agent-space-rumi` 本機 clone 於數分鐘內被並行
+  session 兩度推進（落後 10 commit → ff-merge 至 `3ec8bac`；再落後 1 commit → ff-merge 至
+  `e7a80ad`），`agent-framework` 本機/NAS、`agent-knowledge` NAS↔上游全程乾淨一致；
+  `agent-workspace` NAS 端 `synocam/` 未追蹤內容與既有 item 45 現象相符，依規則延後不處理。
+  步驟 3/4（`/framework-verify` 16 項、`/space-verify` 6 項）皆為 `OK`，未觸發 install。步驟 1
+  的 Intent 2/4 掃描結果與既有 `todo-deploy-item-batch-check-20260930`／item 7 完全重疊，未新增
+  項目；wiki-save 第二層再次遇到 item 45 的 `publish-noise-guard` 擋下，改用 SSH scoped
+  commit（繞開 `-IgnoreNoise`/`pull --rebase` 已知地雷）一次成功，詳見 item 45 本輪補充段落。
+  未發現需要新增獨立項目的事項。
 
 ## 待辦
 

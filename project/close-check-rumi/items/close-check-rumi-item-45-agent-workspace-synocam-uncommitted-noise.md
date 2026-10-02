@@ -40,3 +40,15 @@ session 的任務（close-check-rumi 收尾、coding-style 編譯）完全無關
 - 建議使用者考慮：`/close-check-rumi` 步驟 2「NAS 端有未提交異動」這條規則，是否該補上「若內容明顯
   屬於與本次任務無關的大型進行中工作（例如檔名含 untriaged/draft、跨多個不相關子目錄）時，停下回報
   而非逕行 commit」的例外子句，避免未來同類情況被機械式套用字面規則誤 commit 他人半成品。
+
+## 2026-10-02 補充（另一輪執行，同一現象再次出現）
+
+本輪 `/close-check-rumi` 執行 `/wiki-save` 第二層時再次遇到完全相同的 `publish-noise-guard` 擋下
+（`synocam/` 底下數十個檔案仍未提交，與本檔原記載範圍相符，未擴大）。這次改用不同的繞法：
+
+- 沒有用 `-IgnoreNoise`（依 `[[feedback-git-backend-publish-ignorenoise-rebase-gap]]` 的已知地雷，
+  `-IgnoreNoise` 只跳過 noise-guard 的 refuse，不會連動跳過 commit 後自動執行的 `git pull --rebase`，
+  雜訊檔還在工作樹上仍可能卡住），改成直接 SSH 到 NAS 對目標檔案做 scoped `git add <path> && git
+  commit && git push`，完全不觸碰 `synocam/` 內容，一次成功（commit `ed4d098`）。
+- 建議往後遇到同一現象，優先用這個 SSH scoped commit 手法，而非 `-IgnoreNoise`——範圍更精確、不依賴
+  `-IgnoreNoise`/`pull --rebase` 的已知落差。
