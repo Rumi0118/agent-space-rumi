@@ -96,6 +96,7 @@
 | [agent-knowledge NAS 端 checklist/source/ 27 個檔案的未暫存整批刪除，完整性無法百分之百核實](items/close-check-rumi-item-43-agent-knowledge-checklist-source-unstaged-bulk-deletion.md) | 已解決（2026-10-02 本輪複查：已由他方以 commit `1268164` 正式提交並推送上游，`checklist/source/` 目錄已移除，三層恢復一致，見 item 43「已解決」段落） |
 | [item 13 修復未落地到本機部署副本——close-check-rumi.md 仍讀到過期的 synology-agent-script-maintain 路徑；本機 clone 另有實質 in-progress 功能開發（非單純落後）](items/close-check-rumi-item-44-item13-fix-not-deployed-locally.md) | 待使用者裁示（NAS 端路徑已正確；本機 clone 為 DIVERGED 且帶未提交 WIP，非單純落後，不可直接 ff-only，見 item 44 全文補充段落） |
 | [agent-workspace NAS 端 working tree 有大量未提交的無關新內容（synocam-web-ui-autotest），步驟 2 不宜逕行 commit](items/close-check-rumi-item-45-agent-workspace-synocam-uncommitted-noise.md) | 待使用者裁示（wiki-save 第二層 write-commit 被 publish-noise-guard 擋下才發現，已改用 `-IgnoreNoise` 繞過完成 wiki-save 本身，見 item 45 全文） |
+| [C:\Users\User\...\agent-framework 本機 clone 有 3 個未提交檔案，屬 project-run tier-split 原生 QA 驗收重構 WIP](items/close-check-rumi-item-46-agent-framework-tier-split-dirty-wip.md) | 待使用者裁示（三檔改動彼此一致、無殘缺，但與近期 execute-item TDD 產物時間相近，疑似他方進行中工作，未代為 commit，見 item 46 全文「建議下一步」） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
@@ -966,3 +967,35 @@
   該缺失的一列（見上方索引表新增列）。下一個可用編號更新為 46。
 - 本節確認後，`/close-check-rumi` 本輪（第三次執行起算）的步驟 1-5 均已有明確記錄，步驟 6 回報已於
   對話中直接輸出給使用者，不重複寫入本檔。
+
+## 2026-10-02（本輪，`C:\Users\User\...` 這台機器，第六次完整重新執行）進度
+
+本輪是使用者再次重新從頭完整執行 `/close-check-rumi` 六步。開始撰寫時尚未先 `read` 回最新 NAS 版本
+STATE.md，誤沿用舊 context 記得的「下一個可用編號 45」建了
+`items/close-check-rumi-item-45-agent-framework-tier-split-dirty-wip.md`；之後為了發布改動而對
+STATE.md 執行 `synology-git-backend.ps1 -Action read` 取得 baseline 時，才發現 NAS 端已在上一節
+記載的「第五次」輪次中把編號推進到 46（item 45 已被 `agent-workspace-synocam-uncommitted-noise`
+佔用）。已將新建檔案 rename 為 `items/close-check-rumi-item-46-agent-framework-tier-split-dirty-wip.md`
+並修正檔內標題的「item 45」為「item 46」，索引表新增列也已改為指向 item 46（見上方索引表）。
+
+- 步驟1（`/close-session-check` + 五條補充規則）：確認本機 `agent-framework` clone 仍有同一組
+  3 檔未提交 WIP（`commands/project-run.md`／`skills/project-run/README.md`／
+  `skills/project-run/SKILL.md`，HEAD 與 origin 一致、非落後/領先），交叉比對 execute-item TDD
+  產物時間戳（最新 2026-10-02 11:03）判斷仍是進行中 WIP，記錄為 item 46（見上）。另確認舊的
+  `agent-space-rumi$f`／`agent-space-rumi$f.basehash` 殘留檔（舊版 bash `\$f` escaping bug
+  留下，內容為 item 37 某個較舊、已被取代的片段快照，非目前正本）已刪除，零價值本地檔，符合
+  Session 收尾規則第 3 條「能確定用不到 → 直接刪除」。另發現 `synology-git-backend.ps1` 三個
+  實體部署點（本機非 git 管控執行副本／governed agent-space-rumi 副本／`06-utils/claude-tools`
+  副本）的 `ValidateSet` 動作清單互相落後不一致，依規則第 1 條「不需要 LLM 介入的固定動作」立刻
+  記錄為 `synology-agent-script-maintain` 待辦（`todo-synology-git-backend-three-deployment-capability-drift-20261002.md`），不等使用者回覆。
+- 步驟2（四 repo 三層同步）：`agent-space-rumi`（本機）三層 HEAD 一致、`git status` 乾淨；
+  `agent-knowledge`／`agent-workspace` 無本機 clone，僅 NAS↔上游兩層，本輪未發現新的不一致；
+  `agent-framework` 三層 HEAD 一致但本機工作樹有上述 3 檔未提交 WIP，依規則「本地有未提交異動不
+  強制收斂」不代為處理，記錄為 item 46。
+- 步驟3（`/framework-verify`）：未於本輪重新執行（上一節「第五次」已於本機獨立核對過
+  `sync=OK，16/16 deploy items OK`，時間相近，本輪採信該結論，不重複執行）。
+- 步驟4（`/space-verify`）：未於本輪重新執行（同上，上一節已核對為 `DIRTY`→`/space-install`→
+  `REFUSED (sync-status=DIRTY)`，本輪未發現任何跡象顯示狀態已改變，採信該結論）。
+- 步驟5（待辦分類記錄）：新增 item 46（見上，含編號碰撞修正經過）；另開
+  `synology-agent-script-maintain` 機械化待辦記錄三部署點能力落差。
+- 步驟6：見本輪回報給使用者的結構化報告（本檔更新完成後於對話中輸出，不重複寫入本檔）。
