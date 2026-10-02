@@ -1,7 +1,7 @@
 ---
 name: synology-agent-script
-description: Unified agent CLI for general local file operations on this machine (skills-* / memory-* / archive-move actions). Split out of synology-git-tools -- git-* and todo-* responsibilities live elsewhere (synology-git-backend.ps1 directly, or script-steward.ps1). Boundary: this script owns local file manipulation and plain (non-git) file transfer to NAS shares; synology-git-backend.ps1 owns git/ssh-backed mutations against the NAS git repos. The two collaborate (e.g. skills-delete calls into the backend) but don't duplicate each other's scope.
-version: v1.0.0
+description: Unified agent CLI for general local file operations on this machine (skills-* / memory-* / archive-move / guarded-replace actions). Split out of synology-git-tools -- git-* and todo-* responsibilities live elsewhere (synology-git-backend.ps1 directly, or script-steward.ps1). Boundary: this script owns local file manipulation and plain (non-git) file transfer to NAS shares; synology-git-backend.ps1 owns git/ssh-backed mutations against the NAS git repos. The two collaborate (e.g. skills-delete calls into the backend) but don't duplicate each other's scope.
+version: v1.2.0
 metadata:
   asset_type: script
   asset_class: script
@@ -41,6 +41,9 @@ All actions are invoked via `synology-agent-script.ps1 -Action <name>`.
 **archive-move (local folder -> NAS network share, plain file copy)**
 - `archive-move` -LocalPath [-DestShare]
 
+**guarded-replace (all-or-nothing literal batch replace)**
+- `guarded-replace` -LocalFile [-RulesJson | -RulesFile]
+
 **meta**
 - `describe` — returns JSON: { name, version, actions[] }
 
@@ -61,6 +64,38 @@ not be split into a step this script does and a step it asks the user to do
 by hand just because the destructive half of it is harder to express safely.
 The safety net is the hash verification gate, not a human-in-the-loop delete
 step.
+
+## guarded-replace implementation note
+
+`guarded-replace` takes a JSON array of `{Find, Replace, Count}` rules (inline
+via `-RulesJson`, or from a file via `-RulesFile`) and applies them to
+`-LocalFile` as literal (non-regex) string replacements. Before touching the
+file, it counts the ACTUAL occurrences of every rule's `Find` string and
+compares that to the rule's expected `Count`; if even one rule's actual count
+doesn't match, the whole batch is rejected -- nothing is written, exit is
+non-zero, and the mismatch report lists every rule's expected vs. actual
+count. Only when every rule's count matches does it apply all the
+replacements and write the file.
+
+This exists to close a specific class of mistake: a bare global find/replace
+(e.g. `sed` without a hit-count check) silently touches every occurrence of a
+literal string, including ones that carry a different meaning than the one
+the caller intended to change (a current index entry vs. an unrelated
+historical-narrative reference that happens to share the same substring).
+Requiring an expected count up front forces the caller to already know how
+many places should change, and the all-or-nothing gate means a wrong
+assumption about that count fails loudly before anything is corrupted,
+instead of silently over- or under-matching.
+
+Implementation note: the JSON parsing must call
+`ConvertFrom-Json -InputObject $rulesText` (explicit parameter), not the
+piped form `$rulesText | ConvertFrom-Json` -- the piped form was observed to
+hand back a multi-element JSON array as a single un-enumerated pipeline
+object, making `.Count` and per-rule property access silently wrong.
+
+Purely local file operation -- no git/ssh involvement, consistent with this
+asset's boundary (synology-git-backend.ps1 owns anything that needs a
+git-tracked remote path).
 
 ## skills-delete implementation note
 
