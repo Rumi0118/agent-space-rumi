@@ -38,3 +38,11 @@ STATE.md 當時未同步更新反映此事），不是這次操作完成的，�
 **需要使用者做的事**：在實際持有 `C:\Users\Synology\...` 這個路徑的機器上，確認
 `quiet-sprouting-magpie.md` 是否還在，若還在請手動刪除（或由該機器上的 Claude session 處理），
 此項目才能真正結案。
+
+## 2026-10-03 更新：本機來源檔已找到並刪除，項目結案
+
+在持有 `C:\Users\Synology\...` 路徑的機器上重新核對，`C:\Users\Synology\.claude\plans\quiet-sprouting-magpie.md`
+確實存在（先前 2026-10-01 的判斷「屬於另一台機器、無法存取」是誤判）。將此發現回報使用者後，
+使用者明確一次性授權：「item 1 可以刪，幫我刪掉」。隨即執行刪除並以 `ls -la` 確認檔案已不存在。
+
+至此，publish（commit `da2927a`）與本機來源檔刪除兩半部均已完成，項目結案，移至 `archive/`。
