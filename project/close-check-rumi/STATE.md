@@ -118,6 +118,7 @@
 | [`C:\ClaudeCode\tmp\.trash\20261002\` 零價值暫存內容的刪除被 hook/分類器雙重擋下](items/close-check-rumi-item-48-trash-cleanup-classifier-blocked.md) | 待使用者手動刪除（`rm -rf`/`rm -r` 皆被 `permission-lifecycle` hook／`[Irreversible Local Destruction]` 分類器擋下，見 item 48 全文「建議下一步」） |
 | [已完成的 `/asset-set` 修復（synology-git-backend v2.11.4 + synology-agent-script v1.2.0）無法落地提交/發布](archive/close-check-rumi-item-49-asset-set-publish-blocked.md) | 已解決（另一並發 session 已以 NAS 原生 commit `ed0029a`..`985bfb5` 成功發布，內容逐位元組核對相同；本機 clone 收尾對齊另記 item 50，見 item 49 全文「已解決」） |
 | [`agent-space-rumi` 本機 clone 卡在 stale-但內容相同的 dirty 檔案，無法快轉對齊 `origin/master`](items/close-check-rumi-item-50-local-clone-reconcile-blocked.md) | 待使用者手動執行 `git checkout --` + `git merge --ff-only`（`[Irreversible Local Destruction]` 分類器擋下，即使內容已證明與目標逐位元組相同，見 item 50 全文「建議下一步」） |
+| [`agent-space-rumi` 本機 clone（`C:\Users\Synology\...`）與 NAS/上游真實 `DIVERGED`，測試合併出現真實衝突，已 abort 停下回報](items/close-check-rumi-item-51-agent-space-rumi-diverged-real-conflict.md) | 待使用者裁示合併策略（本機 7 筆獨有 commit 與 NAS/上游 119 筆獨有 commit 在 6 個檔案上真實衝突，`merge --abort` 已安全還原、無內容遺失，見 item 51 全文「建議下一步」） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
@@ -1124,3 +1125,30 @@ STATE.md 執行 `synology-git-backend.ps1 -Action read` 取得 baseline 時，�
   （非全域 `sed`）逐一復原為原文。教訓：涉及「檔名字串在檔案中有歷史引用與當前索引兩種
   不同語意」的批次取代，不能用裸字串全域 `sed`，須鎖定索引表所在行號範圍或用更精確的
   上下文（如完整 markdown link 語法）逐一處理，取代後務必人工核對每一處命中是否落在預期範圍。
+
+### 2026-10-02（本輪，`/close-check-rumi` 步驟 2，本機 `C:\Users\Synology\.claude\agent-space-rumi`）
+
+本輪對 `agent-space-rumi` 執行新機械化動作 `git-sync-status`（`synology-agent-script` v1.2.0+
+新增，詳見 `project/synology-agent-script-maintain/STATE.md` 與本次 `/wiki-save` 筆記
+`00-SNQ-wiki/inbox/session-20261002-172251-msys-pathconv.md`），分類結果為真實 `DIVERGED`：
+本機 clone 工作區乾淨，領先 NAS/上游 7 筆（本 session 稍早完成的 close-check-rumi 步驟2
+sync-script 機械化工作）、落後 119 筆；NAS 端本身 `dirty=false`、`ahead=0/behind=0`，與上游
+本就一致。
+
+依 DIVERGED 分支規則執行可還原測試合併 `git-sync-test-merge`，結果為真實衝突（6 個檔案：
+`project/synology-agent-script-maintain/STATE.md`、`skill/synology-agent-script/SKILL.md`、
+`skill/synology-agent-script/script/synology-agent-script.ps1`、
+`skill/synology-git-backend/README.md`、`skill/synology-git-backend/SKILL.md`、
+`skill/synology-git-backend/synology-git-backend.ps1`），已自動 `merge --abort`，本機工作區
+確認恢復乾淨、雙邊 commit 歷史均完整保留、無內容遺失。依步驟 2 自身規則（真實衝突 → 停下
+回報、不自動決定合併策略）與 item 14 既有判例，停止處理並記錄為新待辦項目
+[item 51](items/close-check-rumi-item-51-agent-space-rumi-diverged-real-conflict.md)（詳見
+該檔完整現象/原因/建議下一步三段式記錄）；本項與 item 35（同一衝突檔案
+`synology-agent-script-maintain/STATE.md` 的更早一次真實衝突記錄）為同一類現象的再次發生，
+建議使用者裁示本項時一併核對 item 35 是否已有可沿用的結論；本項與 item 50
+（不同機器 `C:\Users\User\...` 的 stale-但內容相同 dirty 檔案，純粹是分類器誤擋）經核對
+為互不重複的獨立現象。
+
+本機 `agent-space-rumi` clone 在使用者裁示合併策略前維持現狀（HEAD 停在 `47c02f2`，7 筆
+獨有 commit 完整保留，未執行任何 `reset --hard`/強制 push/自動選邊合併）。`agent-knowledge`/
+`agent-workspace`（無本機 clone，僅需 NAS↔上游兩層一致）不受本項影響，可獨立繼續檢查。
