@@ -17,10 +17,11 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（39 項）
+## 已完成索引表（40 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-09-08（2026-10-03 完成） | 2026-09-08 新增待辦：本機第四份副本應終局遷移成 Junction，收斂成單一 source of truth。子項1（2026-10-02）：`move`／`Show-ProjectGovernanceReminder` 吸收進兩個 canonical 部署點。子項2（2026-10-03）：Junction 其實已存在，實際只需修正 `%APPDATA%\synology-agent-workspace\config.json` 的 `synologyGitBackendPath` 欄位改指向 Junction 路徑，並把獨立拷貝目錄搬移歸檔至 `_archived-synology-git-backend-fourth-copy-20261003`；5 條 acceptance criteria 全數 PASS，兩個子項均完成，本待辦結案 | [archive/todo-fourth-copy-junction-migration-20260908.md](archive/todo-fourth-copy-junction-migration-20260908.md) |
 | 2026-10-01 | 2026-10-01 新增待辦：`synology-git-backend.ps1 -Action publish` 發布後的原生 ssh 複查（HEAD／commit trailer／diff stat 三項比對）目前靠逐次手動組 ssh 指令，可包裝成 `-Action verify-publish` 或獨立小工具；本 session 正是靠此複查手法抓出 `f759fd3` 只做了一半的編輯缺陷。2026-10-02 補充：再次於更新 `CONTRACT-PLAN-EXECUTE-QA-SPEC.md`（commit `74bb5c8`）時完全繞過 wrapper、全程手動原生 ssh/scp+sha256 核對落地，使用者明確要求優先處理，範圍擴大為涵蓋整段寫入→commit+push→複查流程，**Priority 調升 High** —— 已於 2026-10-02 透過 `/project-run` 完成 Contract→Plan→Execute→QA：新增 `native-publish-verify.ps1`（`write-verify-publish`／`verify-publish` 兩個 action），Execute 階段實測發現並修正 3 個真實 bug（`git show --stat` 非互動 ssh 下截斷長路徑誤判不符／`$ErrorActionPreference='Stop'`+`2>&1` 把 benign ssh stderr 誤判成終止錯誤造成假失敗回報／`verify-publish` HEAD 核對原有 fallback 會把「HEAD 未真的前進到預期 commit」誤報成 OK），commit 序列 `a11ec97`→`139b4af`→`232b1ff`→`64c5928`→`1adc8f2`；QA 階段因本機未部署 `contract-check.ps1`（已知缺口，見 `items/todo-framework-manifest-missing-contract-check-20260930.md`）且其 I-1-6／I-1-7 設計假設（branch 相對主線差集／`execute-item` 派工稽核軌跡）與本 item 單分支光路徑流程結構性不符，無法依字面跑 `/contract-check`，改採對 Contract 驗收標準三項逐項人工稽核，如實記錄原因與結論（未虛報 GREEN） | [archive/todo-native-ssh-postpublish-verify-script-20261001.md](archive/todo-native-ssh-postpublish-verify-script-20261001.md) |
 | 2026-09-30 | 2026-09-30 新增待辦：`deploy-item.ps1 -Op check` 缺少批次模式，`/framework-verify`／`/space-verify` 部署層檢查對 manifest 每個項目各自獨立呼叫 PowerShell（19 次），可批次化省開銷 | [items/todo-deploy-item-batch-check-20260930.md](items/todo-deploy-item-batch-check-20260930.md) |
 | 2026-09-30 | 2026-09-30 新增待辦：`/close-check-rumi` 今日已連續執行 9+ 次，步驟 2/3/4 每次重跑整套四 repo 三層同步／verify，缺少短路機制 | [items/todo-close-check-rumi-redundant-runs-20260930.md](items/todo-close-check-rumi-redundant-runs-20260930.md) |
@@ -63,7 +64,7 @@
 | — | publish noise檢測缺partial-force選項，已解決（2026-09-04） | [archive/todo-backlog-publish-partial-force-solved.md](archive/todo-backlog-publish-partial-force-solved.md) |
 | — | 新增「單檔原子讀取-比對-覆寫-commit」動作，防止多session併發改同一檔案的內容衝突，已完成（2026-09-05） | [archive/todo-backlog-atomic-write-commit-action-done.md](archive/todo-backlog-atomic-write-commit-action-done.md) |
 
-## 待辦索引表（81 項）
+## 待辦索引表（80 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -104,7 +105,6 @@
 | 2026-09-08 | 2026-09-08 新增待辦：noise-guard 對「單一新檔案、全新目錄」與「多檔全新目錄」的 `-Paths` 用法剛好相反，需要在文件裡明確區分 | [items/todo-noise-guard-single-vs-multi-file-20260908.md](items/todo-noise-guard-single-vs-multi-file-20260908.md) |
 | 2026-09-08 | 2026-09-08 新增待辦：`publish` 內部 `git pull --rebase origin` 出現 `Cannot rebase onto multiple branches` 時，若本機 commit 已成功且 working tree clean，直接補 `git push` 即可，不必整個重跑或懷疑 commit 失敗 | [items/todo-pull-rebase-multiple-branches-20260908.md](items/todo-pull-rebase-multiple-branches-20260908.md) |
 | 2026-09-08 | 2026-09-08 新增待辦：`publish -Paths` 目錄尾斜線寫法不會遞迴收進子目錄檔案，與上方「單一新檔案 vs 多檔全新目錄」是不同維度的同類陷阱 | [items/todo-publish-paths-no-recursive-nested-dir-20260908.md](items/todo-publish-paths-no-recursive-nested-dir-20260908.md) |
-| 2026-09-08（2026-10-02 補充：使用者裁決子項1——`move`／`Show-ProjectGovernanceReminder` 均吸收進canonical，待開 `/project-run` Contract 執行） | 2026-09-08 新增待辦：本機第四份副本應終局遷移成 Junction，收斂成單一 source of truth——以此為前提整理尚待裁決的子項 | [items/todo-fourth-copy-junction-migration-20260908.md](items/todo-fourth-copy-junction-migration-20260908.md) |
 | 2026-09-09 | 2026-09-09 新增待辦：Write 工具與 Bash 對同一個 `/tmp/...` 路徑解析不一致，導致 `synology-git-backend` `-LocalFile` 暫存檔操作多繞路 | [items/todo-tmp-path-write-bash-mismatch-20260909.md](items/todo-tmp-path-write-bash-mismatch-20260909.md) |
 | 2026-09-09 | 踩雷 / 工具限制（2026-09-09，skills-execution-bucket-migration 執行過程發現） | [items/todo-pitfalls-skills-execution-bucket-migration-20260909.md](items/todo-pitfalls-skills-execution-bucket-migration-20260909.md) |
 | 2026-09-09 | 待辦 / 工具化建議（2026-09-09，從上一段踩雷記錄衍生） | [items/todo-utf8-safe-replace-workscript-suggestion-20260909.md](items/todo-utf8-safe-replace-workscript-suggestion-20260909.md) |
