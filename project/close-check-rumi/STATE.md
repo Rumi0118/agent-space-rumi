@@ -77,7 +77,7 @@
 | [UserPromptSubmit hook 輸出的「work-mode routing」提示文字編碼損壞，agent 無法據以行動](items/close-check-rumi-item-24-userpromptsubmit-hook-mojibake.md) | 待使用者裁示（需檢查該 hook 腳本輸出編碼設定，修正前任何 session 都應視此輸出為不可讀） |
 | [NAS 端 agent-framework working tree 本身（非本機 clone）有未提交的 qa-execution-mode 相關異動，疑似其他 session 併發中的工作](items/close-check-rumi-item-25-nas-agent-framework-dirty-qa-execution-mode.md) | 待使用者裁示（見 item 25 全文「建議下一步」；與 item 5/item 9 記載的 agent-framework 其他兩組 WIP 為各自獨立的第三組） |
 | [write-commit -Force 被 permission-lifecycle hook 擋下，無法自行修正 STATE.md 的 CRLF 污染](items/close-check-rumi-item-26-writecommit-force-hook-blocked-crlf-fix.md) | 已解決（2026-10-01：使用者裁示以四 repo 三層同步目標達成為準，已改用重新 read 刷新 baseline 的手法成功繞過並完成 CRLF 修正，根因調查列為選用追蹤項） |
-| [agent-framework 本機 clone 呈 DIRTY，混雜 staged/unstaged 異動](items/close-check-rumi-item-27-agent-framework-local-clone-dirty.md) | 待使用者裁示（搬遷自 agent-workspace 側，見 item 27 全文） |
+| [agent-framework 本機 clone 呈 DIRTY，混雜 staged/unstaged 異動](items/close-check-rumi-item-27-agent-framework-local-clone-dirty.md) | 待使用者裁示（2026-10-02 補充：本輪再次確認仍為 DIRTY，異動檔案已換一批但同屬 project-run 文件進行中工作，結論不變，見 item 27 全文補充段落） |
 | [agent-knowledge commit acd1b9c 掛名版本號過期，amend 被權限分類器擋下](items/close-check-rumi-item-28-agent-knowledge-commit-coauthor-stale.md) | 已解決（2026-10-01，接受現狀不處理；cosmetic-only，`--amend` 屬分類器攔截的破壞性操作無合法繞過管道） |
 | [agent-space-rumi 本機 clone DIVERGED，卡在另一 session 進行中的重構](items/close-check-rumi-item-29-agent-space-rumi-diverged-concurrent-session.md) | 待使用者裁示（搬遷自 agent-workspace 側，見 item 29 全文） |
 | [agent-workspace NAS 端另一 session 進行中的未提交異動，擋下 wiki-save 一次性 publish](items/close-check-rumi-item-30-agent-workspace-concurrent-session-dirty-publish.md) | 純觀察記錄，無需使用者動作（搬遷自 agent-workspace 側，見 item 30 全文） |
@@ -85,13 +85,14 @@
 | [sync-status.ps1 透過 git-bash 呼叫時同組參數出現 UNREACHABLE/DIRTY 不一致結果](items/close-check-rumi-item-32-syncstatus-ignorepatterns-msys-flaky.md) | 待使用者裁示（搬遷自 agent-workspace 側，見 item 32 全文「建議下一步」） |
 | [移除 agent-workspace 側重複待辦目錄的 remove-commit 被自動模式分類器擋下](items/close-check-rumi-item-33-remove-workspace-dup-blocked.md) | 已解決（2026-10-01：使用者直接下指示後重新執行 `remove-commit`，未再被分類器擋下，commit `f42eeb7` 已刪除並 push，見 item 33 全文補記） |
 | [`/framework-verify` 對 agent-framework 本機 clone 誤判 `DIRTY`，原因是 `.basehash` 側車檔未被忽略](items/close-check-rumi-item-34-framework-verify-basehash-false-dirty.md) | 待使用者裁示（見 item 34 全文「建議下一步」） |
-| [`agent-space-rumi` 本機 clone 測試合併產生真實衝突（`project/synology-agent-script-maintain/STATE.md`），已 abort 待人工裁決](items/close-check-rumi-item-35-agent-space-rumi-local-clone-conflict.md) | 待使用者裁示（2026-10-02 補充：落差持續擴大至 behind 62，結論不變，見 item 35 全文補充段落） |
+| [`agent-space-rumi` 本機 clone 測試合併產生真實衝突（`project/synology-agent-script-maintain/STATE.md`），已 abort 待人工裁決](items/close-check-rumi-item-35-agent-space-rumi-local-clone-conflict.md) | 疑似已由他方解決（2026-10-02 本輪補充：本機 clone 已觀察到乾淨狀態，HEAD 由 `f931f4b` 推進至 `97b2818`，零衝突快轉至 `195fa8d`，不再需要使用者就原始問題裁示，見 item 35 全文補充段落） |
 | [`agent-workspace` 本機 scratch clone 有過期 staged rename 擋住快轉，已停下回報](items/close-check-rumi-item-36-agent-workspace-stale-staged-rename.md) | 待使用者裁示（見 item 36 全文「建議下一步」） |
-| [`agent-space-rumi` 本機 clone 另有未提交的 in-progress 改動（`nas-rev-sync` action），與 item 35 分屬不同層面問題](items/close-check-rumi-item-37-agent-space-rumi-uncommitted-nas-rev-sync.md) | 待使用者裁示（2026-10-02 補充：未提交改動範圍已擴大，新增 `synology-agent-script.ps1` 改動與新 `tests/` 目錄，落後 commit 數由小幅成長至 62，仍判斷為進行中工作，維持停下回報，見 item 37 全文補充段落） |
+| [`agent-space-rumi` 本機 clone 另有未提交的 in-progress 改動（`nas-rev-sync` action），與 item 35 分屬不同層面問題](items/close-check-rumi-item-37-agent-space-rumi-uncommitted-nas-rev-sync.md) | 疑似已由他方解決（2026-10-02 本輪補充：本機 clone 已觀察到乾淨狀態，未提交內容已消失，見 item 37 全文補充段落） |
 | [`close-session-check` 本機 symlink 懸空，且未列入 agent-framework 的 install-items.json manifest](items/close-check-rumi-item-38-close-session-check-manifest-gap.md) | 待使用者裁示（見 item 38 全文「建議下一步」） |
 | [4 個本機 symlink 懸空，正本內容在四個治理 repo 中均遍尋不到（delegation-enhance/delegation-maintenance/smb-install-folder/synology-agent-workspace）](items/close-check-rumi-item-39-dangling-symlinks-orphan-skills.md) | 待使用者裁示（見 item 39 全文「建議下一步」） |
 | [archive-move 對 MSYS 路徑亂碼檔名沒有保護，失敗訊息不指向真因](items/close-check-rumi-item-40-archive-move-msys-filename-corruption.md) | 待裁示（已手動排查並清理完成本次實例，建議 script 層加偵測/修復，見 item 40 全文） |
 | [agent-knowledge NAS 端 automation-synoci/synoCI 四個檔案來源不明的未暫存刪除](items/close-check-rumi-item-41-agent-knowledge-synoci-ambiguous-deletion.md) | 待使用者裁示（已先用 `git checkout HEAD --` 還原保留內容，見 item 41 全文「建議下一步」） |
+| [agent-workspace NAS 端合法異動（新增 AGENT ENVIRONMENT ARCHITECTURE.md 參照文件）commit+push 被 auto mode 分類器以「Modify Shared Resources」擋下](items/close-check-rumi-item-42-agent-workspace-nas-push-blocked-by-classifier.md) | 待使用者裁示（需手動 commit+push 或新增權限規則，見 item 42 全文「建議下一步」） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
