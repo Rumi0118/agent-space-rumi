@@ -79,5 +79,19 @@ Contract 完成、兩個 canonical 部署點與本機副本 capability 對齊後
   6. `describe` 動作回傳的 JSON 兩邊都能看到 `move` 出現在 capabilities 裡（實際跑一次驗證，非只看原始碼）。
   7. 執行 section 3 的 `check-references.ps1` 關聯檢查，確認沒有遺漏需要同步更新的 SKILL.md/README.md。
 
+## 2026-10-02 Plan（Tier 2，Execute 前先寫完整計畫）
+
+兩個 canonical 檔案（`03-skills/tools/synology-git-backend/synology-git-backend.ps1`、`06-utils/claude-tools/synology-git-backend.ps1`，目前兩邊內容幾乎一致，只有 `06-utils` 多一個 `-Paths` 參數型別容錯，跟本次無關）各自做以下 5 處編輯，逐字對齊本機 v2.8.7 副本：
+
+1. **`-Action` ValidateSet**：在既有清單裡加入 `'move'`（本機副本第 274 行寫法：`...,'remove','move','publish',...`）。
+2. **`-To` 參數宣告**：在 `[string]$RemotePath,` 那行後面加一行 `[string]$To,`。
+3. **`capabilities` 清單**：在既有陣列裡加入 `'move'`。
+4. **`$mutatingActions` 清單**：在既有陣列裡加入 `'move'`。
+5. **`'move' { ... }` 動作區塊**：插入在 `'remove' { ... }` 區塊之後、`'archive-plan' { ... }` 之前，內容完整複製本機副本第 1295-1336 行（含開頭的 v2.8.0 說明註解、taxonomy 檢查、`-Force` 覆蓋語意、`mkdir -p` + `git mv` 單次 SSH round trip、結尾「staged 但未 commit，請另外 publish」的提示訊息），不做任何邏輯改動。
+
+兩個檔案的編輯內容完全相同（因為兩邊現狀一致），差別只在各自檔案裡上述 5 個錨點的行號不同，用文字比對（不是行號）定位插入點。
+
+**執行方式**：直接在本機已下載的 `C:\ClaudeCode\tmp_canon_skills.ps1`、`C:\ClaudeCode\tmp_canon_utils.ps1` 兩份暫存檔上各自編輯，編輯完用 `write` 寫回、`publish` 一次 commit 兩個檔案（因為是同一個邏輯變更的兩份部署點，合成一個 commit 比較清楚；不涉及任何 `move`/rename 操作，所以不會踩到「`move`+`-Paths` 拆兩個 commit」那個陷阱）。
+
 ---
 
