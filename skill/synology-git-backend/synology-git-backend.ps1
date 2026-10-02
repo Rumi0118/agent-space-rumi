@@ -386,7 +386,7 @@
 
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('status','read','write','list','remove','publish','describe','rev-parse','diff-paths','find','grep','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit')]
+    [ValidateSet('status','read','write','list','remove','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit')]
     [string]$Action,
 
     # Connection identity (mandatory except when Action = describe)
@@ -425,7 +425,7 @@ if ($Action -eq 'describe') {
     $meta = [ordered]@{
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
-        capabilities    = @('status','read','write','list','remove','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit')
+        capabilities    = @('status','read','write','list','remove','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit')
         version         = '2.11.1'
     }
     $meta | ConvertTo-Json -Compress
@@ -1141,6 +1141,25 @@ switch ($Action) {
         # Read-only: current remote HEAD sha, one line, no side effects.
         $sha = Invoke-SSH -RemoteCmd "cd $RemoteRoot && git rev-parse HEAD" -Desc 'git rev-parse HEAD'
         Write-Output ($sha | Select-Object -Last 1)
+    }
+
+    'log' {
+        # Read-only: git log inspection, no side effects, no remote lock needed.
+        # -BaseRef <sha>: full message + stat of that single commit.
+        # otherwise: last -Count (default 10) commits, oneline, optionally scoped to -Paths.
+        if ($BaseRef) {
+            $cmd = "cd $RemoteRoot && git show --stat --no-patch '$BaseRef'"
+            Invoke-SSH -RemoteCmd $cmd -Desc "git show $BaseRef"
+        } else {
+            $count = if ($Count -gt 0) { $Count } else { 10 }
+            $cmd = "cd $RemoteRoot && git log -n $count --oneline"
+            if ($Paths) {
+                $pathList = $Paths.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ }
+                $quotedPaths = ($pathList | ForEach-Object { "'" + ($_ -replace "'", "'\\''") + "'" }) -join ' '
+                $cmd += " -- $quotedPaths"
+            }
+            Invoke-SSH -RemoteCmd $cmd -Desc "git log -n $count"
+        }
     }
 
     'diff-paths' {
