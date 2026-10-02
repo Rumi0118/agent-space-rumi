@@ -38,5 +38,9 @@ disposition_note: 待裁決
 
 **補充提醒**（2026-09-09，`07-plans/sgb-readme-pitfall-consolidate/` QA 審核建議）：本機第四份副本的 README.md 已於同日補齊七則呼叫慣例／已知陷阱說明（見上方各對應段落的「已於本機 README.md 補充完成」記錄）；其中 6/7 項是通用工具知識（非本機副本專屬限制）。日後真正執行本節 Junction 化時，執行者應先檢查這份本機 README 裡的通用內容是否已同步流入 canonical 部署點（`03-skills/tools/synology-git-backend/README.md`／`06-utils/claude-tools/README.md`）的文件，避免 Junction 化收斂後遺漏這批知識。
 
+**2026-10-02 補充**（`synology-agent-script-maintain` 專案撰寫 `TARGET.md` 過程中重新量測）：實測本機第四份副本 `C:\Users\User\.claude\tools\synology-git-backend\synology-git-backend.ps1`，版本註解／`describe` 已來到 `v2.8.7`，`-Action` ValidateSet 仍缺 `write-commit`／`verify-published`／`delete-branch` 三個 action；同時對照 `C:\Users\User\.claude\agent-space-rumi\skill\synology-git-backend\SKILL.md`（canonical 文件，v2.11.4）記載這三個 action 皆已存在。此為**同一條已知落差**（F-O1b-2 2026-09-07 裁定的 minimal-fix 政策下的預期結果），不是新問題，只是落差隨時間繼續拉大（2026-09-08 當時量到的缺口是 v2.8.4，現在是 v2.8.7，缺口三項不變）。
+
+本次僅重新量測與記錄現況，**未**逕自 backport 三個 action 或執行 Junction 化——理由：(a) 逕自 backport 等同重蹈 F-O1b-2 已明確裁定迴避的 scope creep；(b) Junction 化需先完成本檔案子項 1（`move`／`Show-ProjectGovernanceReminder` 兩項本機專屬能力的吸收裁決）才能安全執行，該裁決本身需要使用者裁示，非本次單一量測動作能代為決定。是否現在啟動裁決流程，待使用者回應。
+
 ---
 

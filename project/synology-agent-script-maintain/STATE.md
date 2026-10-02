@@ -13,6 +13,7 @@
 | 路徑 | 用途 |
 |---|---|
 | `STATE.md`（本檔） | 索引：目的／檔案結構／已完成索引表／待辦索引表／Blockers／新項目記錄方式／範疇 |
+| `TARGET.md` | 專案運行的基本概念：`synology-git-backend`／`synology-agent-script`／`permission-lifecycle` 三個 asset 的分工架構、邊界與串接範例（2026-10-02 新增） |
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
@@ -102,7 +103,7 @@
 | 2026-09-08 | 2026-09-08 新增待辦：noise-guard 對「單一新檔案、全新目錄」與「多檔全新目錄」的 `-Paths` 用法剛好相反，需要在文件裡明確區分 | [items/todo-noise-guard-single-vs-multi-file-20260908.md](items/todo-noise-guard-single-vs-multi-file-20260908.md) |
 | 2026-09-08 | 2026-09-08 新增待辦：`publish` 內部 `git pull --rebase origin` 出現 `Cannot rebase onto multiple branches` 時，若本機 commit 已成功且 working tree clean，直接補 `git push` 即可，不必整個重跑或懷疑 commit 失敗 | [items/todo-pull-rebase-multiple-branches-20260908.md](items/todo-pull-rebase-multiple-branches-20260908.md) |
 | 2026-09-08 | 2026-09-08 新增待辦：`publish -Paths` 目錄尾斜線寫法不會遞迴收進子目錄檔案，與上方「單一新檔案 vs 多檔全新目錄」是不同維度的同類陷阱 | [items/todo-publish-paths-no-recursive-nested-dir-20260908.md](items/todo-publish-paths-no-recursive-nested-dir-20260908.md) |
-| 2026-09-08 | 2026-09-08 新增待辦：本機第四份副本應終局遷移成 Junction，收斂成單一 source of truth——以此為前提整理尚待裁決的子項 | [items/todo-fourth-copy-junction-migration-20260908.md](items/todo-fourth-copy-junction-migration-20260908.md) |
+| 2026-09-08（2026-10-02 補充：落差重新量測，仍待裁決） | 2026-09-08 新增待辦：本機第四份副本應終局遷移成 Junction，收斂成單一 source of truth——以此為前提整理尚待裁決的子項 | [items/todo-fourth-copy-junction-migration-20260908.md](items/todo-fourth-copy-junction-migration-20260908.md) |
 | 2026-09-09 | 2026-09-09 新增待辦：Write 工具與 Bash 對同一個 `/tmp/...` 路徑解析不一致，導致 `synology-git-backend` `-LocalFile` 暫存檔操作多繞路 | [items/todo-tmp-path-write-bash-mismatch-20260909.md](items/todo-tmp-path-write-bash-mismatch-20260909.md) |
 | 2026-09-09 | 踩雷 / 工具限制（2026-09-09，skills-execution-bucket-migration 執行過程發現） | [items/todo-pitfalls-skills-execution-bucket-migration-20260909.md](items/todo-pitfalls-skills-execution-bucket-migration-20260909.md) |
 | 2026-09-09 | 待辦 / 工具化建議（2026-09-09，從上一段踩雷記錄衍生） | [items/todo-utf8-safe-replace-workscript-suggestion-20260909.md](items/todo-utf8-safe-replace-workscript-suggestion-20260909.md) |
