@@ -1,0 +1,50 @@
+# item 44：item 13 修復未落地到本機部署副本——`close-check-rumi.md` 仍讀到過期路徑
+
+## 現象
+
+2026-10-02 本次 `/close-check-rumi` 執行到步驟 1「Session 收尾要求」規則 1 時，依本 session 載入的
+`close-check-rumi` command 文字，要把 Intent 2 固定動作待辦存到
+`/home/jenkins/agent-workspace/personal/Rumi/synology-agent-script-maintain`——這正是
+[[close-check-rumi-item-13-stale-script-maintain-path]] 已於 2026-10-01 標記「已解決」的那個過期路徑
+（commit `733e90b` 理應已訂正為 `/home/jenkins/agent-space-rumi/project/synology-agent-script-maintain`）。
+
+實際用 `synology-git-backend.ps1 -Action read` 直接讀取 NAS 端
+`agent-space-rumi/commands/close-check-rumi.md` 現況確認：**NAS 端內容已經是訂正後的新路徑**
+（第 16 行確實寫 `agent-space-rumi/project/synology-agent-script-maintain`），commit `733e90b`
+的修復本身沒有問題、也確實在 NAS 上生效。
+
+但本機（Windows）兩份副本都還是訂正前的舊路徑文字：
+- `C:\Users\Synology\.claude\commands\close-check-rumi.md`（Claude Code 實際載入執行的部署副本）
+- `C:\Users\Synology\.claude\agent-space-rumi\commands\close-check-rumi.md`（本機 clone 的工作副本）
+
+也就是說，問題不是 item 13 的修復本身失敗或回歸，而是**本機這台機器的 agent-space-rumi 三層同步
+（NAS → 本機 clone → 本機部署副本）沒有把 2026-10-01 之後 NAS 的新 commit 拉下來、裝回部署位置**。
+本次 session 一開始載入 command 文字時，吃到的就是本機這份落後的部署副本，因此才又誤判要寫到已過期的
+`agent-workspace/personal/Rumi/...` 路徑——本次已自行用 grep/list 驗證並改用正確現存路徑執行
+（詳見 [[todo-backlog-stop-manual-identity-params]] 同輪的 Intent 2 記錄），未實際寫入錯誤位置。
+
+## 為什麼 agent 不能直接處理
+
+本機三層同步（NAS↔本機 clone↔本機部署副本）的拉齊動作本身就是 `/close-check-rumi` 步驟 2
+（`agent-space-rumi` 三層完全同步）與步驟 4（`/space-verify` → 非 `OK` 時 `/space-install`）
+所涵蓋的職責，不應該在步驟 1（純只讀的 session 收尾檢查）階段就動手改本機檔案——步驟執行順序是
+先讀出問題現象、記錄下來，實際拉齊同步要等到後續步驟 2／4 執行時才做，避免跳過步驟順序直接修改。
+另外，即使本步驟內同步完 commands 目錄，**本次 session 已經載入到 context 裡的 close-check-rumi
+command 文字本身也不會因為本機檔案事後更新而重新整理**——同一個 session 內沒有「重新讀取已載入的
+command/skill 文字」的機制，這部分屬於 agent 執行環境本身的限制，不是光靠同步本機檔案就能在本次
+session 內解決的事。
+
+## 建議下一步
+
+1. 執行本 command 步驟 2／4 時，確認 `agent-space-rumi` 本機 clone 與 NAS 的三層同步狀態，若本機落後
+   NAS（预期至少落後 commit `733e90b` 這一筆），依步驟 2「本地 clone 純落後 NAS」處理原則
+   `fetch` 後 `git merge --ff-only` 收斂；收斂後需確認本機部署副本
+   （`C:\Users\Synology\.claude\commands\close-check-rumi.md`）是否有獨立的安裝/部署步驟
+   （類似 `/framework-install`／`/space-install`）要重跑，才會把 clone 的新內容複製到實際部署位置，
+   不能只同步 clone 卻漏了部署這一步。
+2. 建議使用者裁示：是否要在 `/space-verify` 或 `/framework-verify` 的檢查範圍內，新增一項「本機部署
+   副本 vs 本機 clone 內容雜湊比對」，才能在三層同步「完全一致」的既有判準裡，把「clone 已同步但部署
+   副本沒跟著更新」這個子狀態也納入判定，否則未來同類治理資產修復仍可能重演本次「NAS 已修好、本機
+   執行時仍讀到舊版」的落差。
+3. 本次已確認實際影響範圍有限——本 session 全程改用 grep/list 驗證過的現存路徑執行，未誤寫入已過期
+   位置，此項僅為記錄部署落差本身，不代表本次 Intent 2 待辦記錄有誤。
