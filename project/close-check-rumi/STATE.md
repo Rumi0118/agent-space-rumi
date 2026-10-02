@@ -114,7 +114,9 @@
 | [item 13 修復未落地到本機部署副本——close-check-rumi.md 仍讀到過期的 synology-agent-script-maintain 路徑；本機 clone 另有實質 in-progress 功能開發（非單純落後）](items/close-check-rumi-item-44-item13-fix-not-deployed-locally.md) | 待使用者裁示（NAS 端路徑已正確；本機 clone 為 DIVERGED 且帶未提交 WIP，非單純落後，不可直接 ff-only，見 item 44 全文補充段落） |
 | [agent-workspace NAS 端 working tree 有大量未提交的無關新內容（synocam-web-ui-autotest），步驟 2 不宜逕行 commit](items/close-check-rumi-item-45-agent-workspace-synocam-uncommitted-noise.md) | 待使用者裁示（wiki-save 第二層 write-commit 被 publish-noise-guard 擋下才發現，已改用 `-IgnoreNoise` 繞過完成 wiki-save 本身，見 item 45 全文） |
 | [C:\Users\User\...\agent-framework 本機 clone 3 檔 WIP，屬 project-run tier-split 原生 QA 驗收重構](items/close-check-rumi-item-46-agent-framework-tier-split-dirty-wip.md) | 待使用者裁示是否 push（已被並發流程 commit 為 `2706c18`，`LOCAL_AHEAD`，agent 依 Install 設計不代為 push，見 item 46 全文「補充」） |
-| [多 session 併發下 close-check-rumi 待辦項目編號/去重機制缺乏鎖定，曾造成 item 45 DANGLING/ORPHANED 配對與編號碰撞](items/close-check-rumi-item-47-item-numbering-race-no-lock.md) | 待使用者裁示（結構性風險，本輪已排除本次實例但未修正機制本身，見 item 47 全文「建議下一步」） |
+| [多 session 併發下 close-check-rumi 待辦項目編號/去重機制缺乏鎖定，曾造成 item 45 DANGLING/ORPHANED 配對與編號碰撞](items/close-check-rumi-item-47-item-numbering-race-no-lock.md) | 待使用者裁示（結構性風險，本輪已排除本次實例但未修正機制本身，另記錄本輪 `3ec8bac`→`8864ff0` 無損 fast-forward 作為佐證，見 item 47 全文「補充」） |
+| [`C:\ClaudeCode\tmp\.trash\20261002\` 零價值暫存內容的刪除被 hook/分類器雙重擋下](items/close-check-rumi-item-48-trash-cleanup-classifier-blocked.md) | 待使用者手動刪除（`rm -rf`/`rm -r` 皆被 `permission-lifecycle` hook／`[Irreversible Local Destruction]` 分類器擋下，見 item 48 全文「建議下一步」） |
+| [已完成的 `/asset-set` 修復（synology-git-backend v2.11.4 + synology-agent-script v1.2.0）無法落地提交/發布](items/close-check-rumi-item-49-asset-set-publish-blocked.md) | 待使用者裁示（NAS 發布與純本機 git commit 皆被 `[Modify Shared Resources]` 分類器擋下，程式碼本身已完成且完整性已核對，見 item 49 全文「建議下一步」） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
