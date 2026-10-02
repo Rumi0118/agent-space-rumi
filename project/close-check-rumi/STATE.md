@@ -95,7 +95,7 @@
 | [agent-workspace NAS 端合法異動（新增 AGENT ENVIRONMENT ARCHITECTURE.md 參照文件）commit+push 被 auto mode 分類器以「Modify Shared Resources」擋下](items/close-check-rumi-item-42-agent-workspace-nas-push-blocked-by-classifier.md) | 已解決（2026-10-02 本輪複查：內容已透過改名提交 `09019aa` 成功落地，NAS↔上游現為兩層完全同步，見 item 42 全文補充段落） |
 | [agent-knowledge NAS 端 checklist/source/ 27 個檔案的未暫存整批刪除，完整性無法百分之百核實](items/close-check-rumi-item-43-agent-knowledge-checklist-source-unstaged-bulk-deletion.md) | 已解決（2026-10-02 本輪複查：已由他方以 commit `1268164` 正式提交並推送上游，`checklist/source/` 目錄已移除，三層恢復一致，見 item 43「已解決」段落） |
 | [item 13 修復未落地到本機部署副本——close-check-rumi.md 仍讀到過期的 synology-agent-script-maintain 路徑；本機 clone 另有實質 in-progress 功能開發（非單純落後）](items/close-check-rumi-item-44-item13-fix-not-deployed-locally.md) | 待使用者裁示（NAS 端路徑已正確；本機 clone 為 DIVERGED 且帶未提交 WIP，非單純落後，不可直接 ff-only，見 item 44 全文補充段落） |
-| [agent-workspace NAS 端 working tree 有大量未提交的無關新內容（synocam-web-ui-autotest），步驟 2 不宜逕行 commit](items/close-check-rumi-item-45-agent-workspace-synocam-noise-step2-exception.md) | 待使用者裁示（wiki-save 第二層 write-commit 被 publish-noise-guard 擋下才發現，已改用 `-IgnoreNoise` 繞過完成 wiki-save 本身，見 item 45 全文） |
+| [agent-workspace NAS 端 working tree 有大量未提交的無關新內容（synocam-web-ui-autotest），步驟 2 不宜逕行 commit](items/close-check-rumi-item-45-agent-workspace-synocam-uncommitted-noise.md) | 待使用者裁示（wiki-save 第二層 write-commit 被 publish-noise-guard 擋下才發現，已改用 `-IgnoreNoise` 繞過完成 wiki-save 本身，見 item 45 全文） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
@@ -956,12 +956,13 @@
   git-sync-upload-ahead.tests.ps1` 未追蹤），接著執行 `bootstrap-install.ps1` 得到
   `RESULT: REFUSED (sync-status=DIRTY) -- clone/remote not in a trustworthy state, not touching any
   deploy target`——與「第四次」段落記載的步驟3/4結論完全一致，確認未因時間經過而改變，可直接採信。
-- 新增 **item 45**：`/wiki-save` 第二層 `write-commit` 對 `agent-workspace` 第一次呼叫被
-  `publish-noise-guard` 擋下，核對後發現 NAS 端 working tree 有大量未提交的 `synocam-web-ui-autotest`
-  相關內容（`-fail-untriaged`／`.draft`／`*_probe.py`／`*_repro.py`），明顯是另一工作、非本次任務範圍，
-  已改用 `-IgnoreNoise` 只 commit wiki-save 本檔（commit `01d0246`），不動這批 noise。本項與「第四次」
-  段落記載的步驟2結論（「`agent-workspace` 本輪複查 NAS↔上游皆乾淨一致」）不衝突——後者核對的是
-  commit 層級的 HEAD↔HEAD 同步，前者是 working tree 的 `git status` 乾淨度，屬不同維度；詳見 item 45
-  全文的補充說明段落。下一個可用編號更新為 46。
+- **item 45 索引補登（非新建）**：核對後發現 `project/close-check-rumi/items/` 其實已存在
+  `close-check-rumi-item-45-agent-workspace-synocam-uncommitted-noise.md`——內容與「第四次」段落記載的
+  wiki-save `-IgnoreNoise` 事件（commit `01d0246`）完全對應，應是同一個 session 在「第四次」段落寫完
+  之後、context 壓縮前已實際建檔並發布，只是 STATE.md 本檔的索引表與「下一個可用編號維持 45」敘述
+  未同步更新。本輪一度誤判為「尚未發布」而另外用不同檔名（`...-step2-exception.md`）重複建了一份
+  內容幾乎逐字相同的檔案（commit `db7be92`），核對出重複後已用 `remove-commit` 刪除該重複檔
+  （commit `e45a2b8`），只保留原本就存在的 `...-uncommitted-noise.md` 為唯一正本，並在此補上索引表
+  該缺失的一列（見上方索引表新增列）。下一個可用編號更新為 46。
 - 本節確認後，`/close-check-rumi` 本輪（第三次執行起算）的步驟 1-5 均已有明確記錄，步驟 6 回報已於
   對話中直接輸出給使用者，不重複寫入本檔。
