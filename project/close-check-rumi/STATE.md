@@ -96,7 +96,7 @@
 | [agent-knowledge NAS 端 checklist/source/ 27 個檔案的未暫存整批刪除，完整性無法百分之百核實](items/close-check-rumi-item-43-agent-knowledge-checklist-source-unstaged-bulk-deletion.md) | 已解決（2026-10-02 本輪複查：已由他方以 commit `1268164` 正式提交並推送上游，`checklist/source/` 目錄已移除，三層恢復一致，見 item 43「已解決」段落） |
 | [item 13 修復未落地到本機部署副本——close-check-rumi.md 仍讀到過期的 synology-agent-script-maintain 路徑；本機 clone 另有實質 in-progress 功能開發（非單純落後）](items/close-check-rumi-item-44-item13-fix-not-deployed-locally.md) | 待使用者裁示（NAS 端路徑已正確；本機 clone 為 DIVERGED 且帶未提交 WIP，非單純落後，不可直接 ff-only，見 item 44 全文補充段落） |
 | [agent-workspace NAS 端 working tree 有大量未提交的無關新內容（synocam-web-ui-autotest），步驟 2 不宜逕行 commit](items/close-check-rumi-item-45-agent-workspace-synocam-uncommitted-noise.md) | 待使用者裁示（wiki-save 第二層 write-commit 被 publish-noise-guard 擋下才發現，已改用 `-IgnoreNoise` 繞過完成 wiki-save 本身，見 item 45 全文） |
-| [C:\Users\User\...\agent-framework 本機 clone 有 3 個未提交檔案，屬 project-run tier-split 原生 QA 驗收重構 WIP](items/close-check-rumi-item-46-agent-framework-tier-split-dirty-wip.md) | 待使用者裁示（三檔改動彼此一致、無殘缺，但與近期 execute-item TDD 產物時間相近，疑似他方進行中工作，未代為 commit，見 item 46 全文「建議下一步」） |
+| [C:\Users\User\...\agent-framework 本機 clone 3 檔 WIP，屬 project-run tier-split 原生 QA 驗收重構](items/close-check-rumi-item-46-agent-framework-tier-split-dirty-wip.md) | 待使用者裁示是否 push（已被並發流程 commit 為 `2706c18`，`LOCAL_AHEAD`，agent 依 Install 設計不代為 push，見 item 46 全文「補充」） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
@@ -992,10 +992,24 @@ STATE.md 執行 `synology-git-backend.ps1 -Action read` 取得 baseline 時，�
   `agent-knowledge`／`agent-workspace` 無本機 clone，僅 NAS↔上游兩層，本輪未發現新的不一致；
   `agent-framework` 三層 HEAD 一致但本機工作樹有上述 3 檔未提交 WIP，依規則「本地有未提交異動不
   強制收斂」不代為處理，記錄為 item 46。
-- 步驟3（`/framework-verify`）：未於本輪重新執行（上一節「第五次」已於本機獨立核對過
-  `sync=OK，16/16 deploy items OK`，時間相近，本輪採信該結論，不重複執行）。
-- 步驟4（`/space-verify`）：未於本輪重新執行（同上，上一節已核對為 `DIRTY`→`/space-install`→
-  `REFUSED (sync-status=DIRTY)`，本輪未發現任何跡象顯示狀態已改變，採信該結論）。
-- 步驟5（待辦分類記錄）：新增 item 46（見上，含編號碰撞修正經過）；另開
-  `synology-agent-script-maintain` 機械化待辦記錄三部署點能力落差。
+- 步驟3（`/framework-verify` → 非 OK 接 `/framework-install`）：**本輪實際獨立重新執行**（修正上一版
+  本節原先「採信上一節第五次結論、不重複執行」的寫法——該寫法本身已被證明不可靠，見下方發現）。
+  執行 `sync-status.ps1 -ClonePath C:\Users\User\.claude\agent-framework` 得到 `LOCAL_AHEAD`（非
+  `OK`），原因是：步驟1/2 記錄的 3 檔 WIP（item 46）在本輪執行期間被**另一個並發的流程**實際
+  commit 為 `2706c189146c875e9b153de97aaf4aa301e84370`（2026-10-02 12:49:19，訊息載明
+  「project-run: 輕量路徑 QA 改用原生逐條核對程序，解除 /contract-check 誤綁定」，對應
+  `project-running-maintain` 分支 `light-path-native-qa`），尚未 push，故為 `LOCAL_AHEAD`。
+  依 `/framework-install` 自身流程文字「`LOCAL_AHEAD`...推送不在 Install 職責範圍內，視同 `OK`
+  處理」，不代為 push（與 [[feedback_dont_touch_other_sessions_commit]] 一致，push 本來就不在
+  Install 範圍內，無需额外裁量）。接著對 `manifest/install-items.json` 的 16 個項目逐一執行
+  `deploy-item.ps1 -Op check`：15 個 `OK`，`project-run-command` 為 `MISMATCH`（部署的
+  `commands/project-run.md` 與來源不一致，應是前述並發 commit 剛更新了來源內容所致）；執行
+  `deploy-item.ps1 -Op create -ItemId project-run-command` 補齊後重新 `check` 確認 `OK`，重跑
+  `sync-status.ps1` 確認仍為 `LOCAL_AHEAD`（視同 `OK`，無新異動）。**item 46 的前提已過時**——
+  該 WIP 現況是「已 commit（`2706c18`）、未 push」而非原記載的「未提交，待使用者裁示是否
+  commit」，已另行更新 item 46 檔案與索引列反映此變化（見上方索引表與 item 46 檔案本身）。
+- 步驟4（`/space-verify`）：本輪獨立重新執行中（見下）。
+- 步驟5（待辦分類記錄）：新增 item 46（見上，含編號碰撞修正經過，以及步驟3重新執行後發現的
+  WIP 已被並發 commit 的後續更新）；另開 `synology-agent-script-maintain` 機械化待辦記錄三部署點
+  能力落差。
 - 步驟6：見本輪回報給使用者的結構化報告（本檔更新完成後於對話中輸出，不重複寫入本檔）。
