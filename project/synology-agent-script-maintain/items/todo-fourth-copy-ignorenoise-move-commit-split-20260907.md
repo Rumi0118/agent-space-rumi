@@ -31,3 +31,15 @@ disposition_note: 問題1已於2026-09-08補上-IgnoreNoise，問題2仍待辦
 
 ---
 
+## 2026-10-02 補充（`/close-check-rumi` session，`project-running-maintain` 的 `todo-scope-triage-three-tier-reconciliation` 收尾過程中復發並確認根因）
+
+**根因已確認**（逐行讀過 `C:\Users\User\.claude\tools\synology-git-backend\synology-git-backend.ps1` 的 `move` action 實作：v2.8.0 起是 `mkdir -p <dest-parent> && git mv '<from>' '<to>'`，只 stage 不 commit；`publish -Paths` 內部 `git add` 與 `git commit` 用**同一份** `$PathList` pathspec）：
+
+- 上方「待辦 2」第 1 點的根因猜測方向正確（`git add`/`git commit` 都受 `-Paths` 限定），但建議修法「`-Paths` 同時列出來源與目的地路徑」（待辦 2 第 2 點第一個建議）**實測行不通**：一旦 `git mv` 把整個舊資料夾淨空，舊路徑（不論資料夾本身或資料夾底下的個別檔案路徑）對 `git add --` 而言已經「磁碟上完全不存在」——git 在做 pathspec 比對前會先嘗試開啟其父目錄，開不到就直接 `fatal: pathspec '...' did not match any files`／`warning: could not open directory`，即使那個路徑在 index 裡其實已經正確 staged 成 deletion、理論上該是 no-op 也一樣失敗。也就是說只要新舊路徑放同一次 `-Paths`，這次 `publish` 從 `git add` 那步就整個失敗，根本到不了 `git commit`，連「只 commit 到一半」都不是，而是「新增那一半的 publish 也要分開才能成功」。
+- 實測可行的兩種補救（擇一）：
+  1. 新路徑那半先正常 `publish`（`-Paths` 只放新路徑底下的**實際檔案**，不可用目錄層級路徑，否則會被 noise-guard 誤判成「範圍外異動」擋下）取得一個乾淨 commit；再用**完全不帶 `-Paths`** 的 `-Action publish`（退回 script 文件化的 `git add -A` fallback，不受「父目錄不存在」限制）把殘留的舊路徑 staged deletion 收掉。
+  2. 先用 `-Action status`（或 `ssh ... git status --porcelain`）確認殘留的只有這個 rename 的舊路徑 deletion、沒有夾帶其他人的變更，再直接 `ssh ... "cd <RemoteRoot> && git commit -m '...' && git pull --rebase origin && git push origin HEAD"` 補這個乾淨的 commit——2026-10-02 這次實際用的是這個方式成功收尾。
+
+**待辦 2 更新後的建議方向**：與其讓呼叫端每次都要自己判斷「這次要分兩次 publish 還是補一次裸 ssh commit」，更根本的修法是讓 `move` action 本身支援可選的 `-Commit <message>` 參數，在同一次 SSH round trip 內做完 `mkdir -p && git mv && git commit`（比照既有 `write-commit`/`remove-commit` 的原子化模式）——rename 的 commit 本來就不需要先 `git add`（`git mv` 已經把新舊兩邊都 stage 好了），不會踩到本篇「父目錄不存在」這個 pathspec 限制，從源頭繞開整個問題，而不是在 `publish` 這一層想辦法相容。
+
+此為「機械化、不需要 LLM 逐次判斷」的 script 介面改善建議（`move` 加一個可選旗標），已記錄於此，不代為執行修改——落地需走 `/asset-set` → `execute-division`／`execute-item`。對應的使用情境細節已存入本機 MEMORY [[feedback_synology_git_backend_publish_paths_rename_two_halves]]。
