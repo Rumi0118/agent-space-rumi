@@ -406,7 +406,7 @@
 
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('status','read','write','list','remove','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit')]
+    [ValidateSet('status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit')]
     [string]$Action,
 
     # Connection identity (mandatory except when Action = describe)
@@ -418,6 +418,7 @@ param(
 
     # Action-specific params
     [string]$RemotePath,
+    [string]$To,
     [string]$LocalFile,
     [string]$Message,
     [string]$MessageFile,
@@ -445,7 +446,7 @@ if ($Action -eq 'describe') {
     $meta = [ordered]@{
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
-        capabilities    = @('status','read','write','list','remove','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit')
+        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit')
         version         = '2.11.4'
     }
     $meta | ConvertTo-Json -Compress
@@ -1156,7 +1157,7 @@ Options:
 
 # ---- Remote lock (v2.6.0+) ------------------------------------------------
 # Acquired before any mutating action; see header doc comment for the contract.
-$mutatingActions = @('write', 'remove', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit')
+$mutatingActions = @('write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit')
 $lockToken = $null
 if ($Action -in $mutatingActions) {
     $lockToken = Enter-RemoteLock -RemoteRoot $RemoteRoot -LockTimeoutSec $LockTimeoutSec
@@ -1517,6 +1518,49 @@ switch ($Action) {
         Write-Output ""
         Write-Output "Path removed from remote working tree. To commit the deletion, run:"
         Write-Output "  synology-git-backend.ps1 -Action publish -Message '<description>' -Paths '$trimmed' <identity params>"
+    }
+
+    'move' {
+        # v2.8.0: git mv wrapper, gated by taxonomy on the DESTINATION path (same
+        # contract as 'write' -- structure integrity is not a -Force-bypassable
+        # per-file baseline concern). Fixes the 2026-08-26 footgun (git mv failing
+        # because the destination's parent dir didn't exist yet) by doing
+        # mkdir -p <dest-parent> then git mv in a single SSH round trip.
+        if (-not $RemotePath) { throw "-RemotePath required (source). Example: -RemotePath old-dir/" }
+        if (-not $To)         { throw "-To required (destination). Example: -To new-dir/" }
+        if ($RemotePath -match '\.\.') { throw "-RemotePath must not contain '..': $RemotePath" }
+        if ($To -match '\.\.')         { throw "-To must not contain '..': $To" }
+        $trimmedFrom = $RemotePath.Trim('/')
+        $trimmedTo   = $To.Trim('/')
+        if (-not $trimmedFrom) { throw "-RemotePath must not be empty or root." }
+        if (-not $trimmedTo)   { throw "-To must not be empty or root." }
+
+        # Taxonomy patterns are all trailing-slash-anchored (they describe "this dir and
+        # everything under it", e.g. allow requires .../<project-name>/ ; deny for a loose
+        # bucket-root file requires no further slash after the single segment). 'move'
+        # destinations are directories with the slash stripped by Trim('/') above, which
+        # made a legit two-segment dir destination (bucket/project-name) structurally
+        # indistinguishable from a denied loose file (bucket/README.md) under the deny regex.
+        # Appending '/' here restores that distinction -- see 2026-09-03 14-move-batch failure.
+        Assert-TaxonomyAllowsWrite -RemotePath "$trimmedTo/" -RemoteRoot $RemoteRoot
+
+        $fullFrom = "$RemoteRoot/$trimmedFrom"
+        $fullTo   = "$RemoteRoot/$trimmedTo"
+        $existsFrom = Invoke-SSH-Silent -RemoteCmd "test -e '$fullFrom' && echo yes || echo no"
+        if ($existsFrom -ne 'yes') { throw "Refusing move: source does not exist on remote: $fullFrom" }
+        if (-not $Force) {
+            $existsTo = Invoke-SSH-Silent -RemoteCmd "test -e '$fullTo' && echo yes || echo no"
+            if ($existsTo -eq 'yes') { throw "Refusing move: destination already exists on remote: $fullTo (pass -Force to overwrite)" }
+        }
+
+        $parentTo = ($fullTo -replace '/[^/]+$', '')
+        Invoke-SSH -RemoteCmd "cd $RemoteRoot && mkdir -p '$parentTo' && git mv '$trimmedFrom' '$trimmedTo'" -Desc "move $trimmedFrom -> $trimmedTo" | Out-Null
+        if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
+
+        Write-Output "OK move: $trimmedFrom -> $trimmedTo"
+        Write-Output ""
+        Write-Output "Move staged (git mv) on remote working tree but NOT committed. To publish, run:"
+        Write-Output "  synology-git-backend.ps1 -Action publish -Message '<description>' <identity params>"
     }
 
     'archive-plan' {

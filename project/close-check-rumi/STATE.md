@@ -76,9 +76,9 @@
 | [agent-workspace 的 script-maintain 待辦 publish 也被分類器擋下（-IgnoreNoise），需要使用者一次性授權](archive/close-check-rumi-item-6-script-maintain-publish-blocked.md) | 已解決（2026-10-01：卡住的 `agent-workspace/personal/Rumi/synology-agent-script-maintain/` 路徑已隨另一 session 的退役 commit `8516f0a` 整個消失，未提交內容確認遺失但主題已於新位置 `agent-space-rumi/project/synology-agent-script-maintain/` 更完整重新記錄，無需使用者授權） |
 | [大型舊 tmp/ 暫存資料夾是否仍有價值，無法單靠檔案系統判斷](items/close-check-rumi-item-7-large-tmp-dirs-unclear-value.md) | 已解決（2026-10-01：原記載三個資料夾已自然消失；新發現的 `claude-skills-cleanup-20260911`（833M）經使用者指示，已用新增的 `synology-agent-script archive-move` action 搬移封存至 NAS 網路分享並驗證雜湊，本機已清空） |
 | [wiki-save 通盤回顧筆記已 commit 但 push 卡在 rebase 需要乾淨工作樹](archive/close-check-rumi-item-8-wiki-save-note-push-pending.md) | 已解決（2026-10-01：重新查核 agent-workspace 工作樹已乾淨，`aad5efd` 已確認存在於 origin/master，其他 session 的後續 publish 已順帶推送） |
-| [本機 agent-framework clone（這台機器，`C:\Users\User\...`）有 7 個檔案未提交，屬進行中功能開發](items/close-check-rumi-item-9-agent-framework-local-dirty-wip.md) | 已解決（第九次執行核對：這台機器的 agent-framework 已同步乾淨，原 7 個檔案的 WIP 已被 commit `376ccde` 收斂並推送到 origin，`git fetch` 後 0 ahead/0 behind） |
+| [本機 agent-framework clone（這台機器，`C:\Users\User\...`）有 7 個檔案未提交，屬進行中功能開發](archive/close-check-rumi-item-9-agent-framework-local-dirty-wip.md) | 已解決（第九次執行核對：這台機器的 agent-framework 已同步乾淨，原 7 個檔案的 WIP 已被 commit `376ccde` 收斂並推送到 origin，`git fetch` 後 0 ahead/0 behind） |
 | [`permission-lifecycle` 實際生效的 hook 副本（`hooks/permission-lifecycle`）完全不在 manifest 追蹤範圍內，`/space-verify` 的「6/6 OK」沒有涵蓋它](archive/close-check-rumi-item-10-permission-lifecycle-live-hook-untracked-by-manifest.md) | 已搬移（2026-10-01：逐字搬移至 `synology-agent-script-maintain` 專案 `items/todo-permission-lifecycle-hooks-dir-untracked-by-manifest-20261001.md`，後續追蹤請見新位置，待使用者裁示架構方向） |
-| [close-check-rumi.md 本身的六步措辭修正 publish 被分類器擋下（`[Modify Shared Resources]`），需要使用者一次性授權](items/close-check-rumi-item-11-close-check-rumi-self-publish-blocked.md) | 疑似已解決（第八次執行核對 NAS 現行檔案內容已是正確六步版本，僅待使用者正式確認關閉，非 agent 自行判定） |
+| [close-check-rumi.md 本身的六步措辭修正 publish 被分類器擋下（`[Modify Shared Resources]`），需要使用者一次性授權](archive/close-check-rumi-item-11-close-check-rumi-self-publish-blocked.md) | 已解決（2026-10-01 item 11 全文「已解決」：NAS 現行 `commands/close-check-rumi.md` 已是正確六步版本，對應 commit `4b2a01f` 存在，工作樹乾淨，已由使用者或其他 session 自行發布完成） |
 | [wiki-save 完成後清理本機暫存目錄的刪除指令被 permission-lifecycle hook 擋下](archive/close-check-rumi-item-12-tmp-cleanup-hook-blocked.md) | 待處理（影響範圍極小，僅待使用者手動刪除或授權） |
 | [close-check-rumi.md 步驟 1 內的 synology-agent-script-maintain 路徑已過期](archive/close-check-rumi-item-13-stale-script-maintain-path.md) | 已解決（2026-10-01：`commands/close-check-rumi.md` 步驟 1 路徑已訂正為 `agent-space-rumi/project/synology-agent-script-maintain`，commit `733e90b`；三 repo 全域搜尋確認無其他仍生效的治理文件引用同一過期路徑） |
 | [close-check-rumi.md 步驟 2「三層強制同步」寫法與系統級 git 安全規則衝突](archive/close-check-rumi-item-14-step2-reset-hard-risk-needs-user-decision.md) | 已解決（2026-10-01 使用者透過 `/project-run` 裁定保留三層收斂目標，只把 bullet 2/3/4 落地動作換成 `merge --ff-only`／備份分支+`checkout -B`，commit `838cdb3`；另一 session 稍早誤判 bullet 4 仍殘留 `reset --hard`，本輪重新逐行核對 NAS 現行文字證實已更正，並在本機 DIVERGED 實例上驗證新流程可行，詳見 item 14 全文最後一節） |
@@ -90,14 +90,14 @@
 | [本輪 agent-workspace 兩組待 publish 內容的後續結果（一組已併入他 session commit 完成、一組因目錄退役遺失）](archive/close-check-rumi-item-20-agent-workspace-publish-blocked-auto-mode-bypass.md) | 已解決（2026-10-01：兩組皆屬記錄性質，第一組已確認併入他 session commit 完成，第二組目錄退役遺失已記錄在案不可逆，無需使用者進一步裁示），詳見 item 20 全文 |
 | [個人 LLM wiki（00-SNQ-wiki）同時存在於 agent-workspace 與 agent-knowledge 兩個 repo，且兩邊都是活躍寫入中](archive/close-check-rumi-item-21-wiki-directory-split-two-repos.md) | 已完全結案（2026-10-01：使用者裁示 canonical 為 agent-workspace，5 個 agent-knowledge 獨有筆記已全數合併，`agent-knowledge` 側 `00-SNQ-wiki/inbox` 已移除，commit `d50f4bb`/`5a4fce1`），詳見 item 21 全文 |
 | [space-verify 判定 DIRTY：agent-space-rumi 本機 clone 有來源不明的 STATE.md.remote-latest 殘留檔](archive/close-check-rumi-item-22-space-verify-dirty-remote-latest-scratch.md) | 已解決（即該台機器本身；本輪查明為本 session 自己 write-commit 時 CRLF 基準不符產生的比較副本，非他 session 遺留，已刪除並於 item 22 全文補上解決記錄） |
-| [`/close-check-rumi` 步驟 2/3/4 每次重跑整套四 repo 三層同步／verify，缺少短路機制](items/close-check-rumi-item-23-step234-no-shortcircuit.md) | 待使用者裁示（設計決策，另與 synology-agent-script-maintain 側同現象重複記錄，見 item 23 全文補充段落） |
+| [`/close-check-rumi` 步驟 2/3/4 每次重跑整套四 repo 三層同步／verify，缺少短路機制](archive/close-check-rumi-item-23-step234-no-shortcircuit.md) | 已解決（2026-10-02：使用者裁示維持現狀，不加短路機制——「結果有跑完就好，加機制造成跑不完反而困擾」；synology-agent-script-maintain 側同現象重複記錄比照同一裁示處理） |
 | [UserPromptSubmit hook 輸出的「work-mode routing」提示文字編碼損壞，agent 無法據以行動](items/close-check-rumi-item-24-userpromptsubmit-hook-mojibake.md) | 待使用者裁示（需檢查該 hook 腳本輸出編碼設定，修正前任何 session 都應視此輸出為不可讀） |
 | [NAS 端 agent-framework working tree 本身（非本機 clone）有未提交的 qa-execution-mode 相關異動，疑似其他 session 併發中的工作](items/close-check-rumi-item-25-nas-agent-framework-dirty-qa-execution-mode.md) | 待使用者裁示（見 item 25 全文「建議下一步」；與 item 5/item 9 記載的 agent-framework 其他兩組 WIP 為各自獨立的第三組） |
 | [write-commit -Force 被 permission-lifecycle hook 擋下，無法自行修正 STATE.md 的 CRLF 污染](archive/close-check-rumi-item-26-writecommit-force-hook-blocked-crlf-fix.md) | 已解決（2026-10-01：使用者裁示以四 repo 三層同步目標達成為準，已改用重新 read 刷新 baseline 的手法成功繞過並完成 CRLF 修正，根因調查列為選用追蹤項） |
 | [agent-framework 本機 clone 呈 DIRTY，混雜 staged/unstaged 異動](items/close-check-rumi-item-27-agent-framework-local-clone-dirty.md) | 待使用者裁示（2026-10-02 補充：本輪再次確認仍為 DIRTY，異動檔案已換一批但同屬 project-run 文件進行中工作，結論不變，見 item 27 全文補充段落） |
 | [agent-knowledge commit acd1b9c 掛名版本號過期，amend 被權限分類器擋下](archive/close-check-rumi-item-28-agent-knowledge-commit-coauthor-stale.md) | 已解決（2026-10-01，接受現狀不處理；cosmetic-only，`--amend` 屬分類器攔截的破壞性操作無合法繞過管道） |
 | [agent-space-rumi 本機 clone DIVERGED，卡在另一 session 進行中的重構](items/close-check-rumi-item-29-agent-space-rumi-diverged-concurrent-session.md) | 待使用者裁示（搬遷自 agent-workspace 側，見 item 29 全文） |
-| [agent-workspace NAS 端另一 session 進行中的未提交異動，擋下 wiki-save 一次性 publish](items/close-check-rumi-item-30-agent-workspace-concurrent-session-dirty-publish.md) | 純觀察記錄，無需使用者動作（搬遷自 agent-workspace 側，見 item 30 全文） |
+| [agent-workspace NAS 端另一 session 進行中的未提交異動，擋下 wiki-save 一次性 publish](archive/close-check-rumi-item-30-agent-workspace-concurrent-session-dirty-publish.md) | 純觀察記錄，無需使用者動作（搬遷自 agent-workspace 側，見 item 30 全文） |
 | [Bash 工具因 auto-mode 權限分類器暫時性中斷，擋下 `/space-verify` 的 sync-status.ps1 執行](archive/close-check-rumi-item-31-bash-automode-classifier-outage.md) | 純觀察記錄，無需使用者動作（搬遷自 agent-workspace 側，見 item 31 全文） |
 | [sync-status.ps1 透過 git-bash 呼叫時同組參數出現 UNREACHABLE/DIRTY 不一致結果](items/close-check-rumi-item-32-syncstatus-ignorepatterns-msys-flaky.md) | 待使用者裁示（搬遷自 agent-workspace 側，見 item 32 全文「建議下一步」） |
 | [移除 agent-workspace 側重複待辦目錄的 remove-commit 被自動模式分類器擋下](archive/close-check-rumi-item-33-remove-workspace-dup-blocked.md) | 已解決（2026-10-01：使用者直接下指示後重新執行 `remove-commit`，未再被分類器擋下，commit `f42eeb7` 已刪除並 push，見 item 33 全文補記） |
@@ -112,9 +112,13 @@
 | [agent-workspace NAS 端合法異動（新增 AGENT ENVIRONMENT ARCHITECTURE.md 參照文件）commit+push 被 auto mode 分類器以「Modify Shared Resources」擋下](archive/close-check-rumi-item-42-agent-workspace-nas-push-blocked-by-classifier.md) | 已解決（2026-10-02 本輪複查：內容已透過改名提交 `09019aa` 成功落地，NAS↔上游現為兩層完全同步，見 item 42 全文補充段落） |
 | [agent-knowledge NAS 端 checklist/source/ 27 個檔案的未暫存整批刪除，完整性無法百分之百核實](archive/close-check-rumi-item-43-agent-knowledge-checklist-source-unstaged-bulk-deletion.md) | 已解決（2026-10-02 本輪複查：已由他方以 commit `1268164` 正式提交並推送上游，`checklist/source/` 目錄已移除，三層恢復一致，見 item 43「已解決」段落） |
 | [item 13 修復未落地到本機部署副本——close-check-rumi.md 仍讀到過期的 synology-agent-script-maintain 路徑；本機 clone 另有實質 in-progress 功能開發（非單純落後）](items/close-check-rumi-item-44-item13-fix-not-deployed-locally.md) | 待使用者裁示（NAS 端路徑已正確；本機 clone 為 DIVERGED 且帶未提交 WIP，非單純落後，不可直接 ff-only，見 item 44 全文補充段落） |
-| [agent-workspace NAS 端 working tree 有大量未提交的無關新內容（synocam-web-ui-autotest），步驟 2 不宜逕行 commit](items/close-check-rumi-item-45-agent-workspace-synocam-uncommitted-noise.md) | 待使用者裁示（wiki-save 第二層 write-commit 被 publish-noise-guard 擋下才發現，已改用 `-IgnoreNoise` 繞過完成 wiki-save 本身，見 item 45 全文） |
+| [agent-workspace NAS 端 working tree 有大量未提交的無關新內容（synocam-web-ui-autotest），步驟 2 不宜逕行 commit](archive/close-check-rumi-item-45-agent-workspace-synocam-uncommitted-noise.md) | 已解決（2026-10-02 item 45 全文「已解決」：使用者確認 synocam/ 為手動放置內容並指示提交，已以 NAS 原生 commit `74d88bc` 完成 181 檔案提交並推送） |
 | [C:\Users\User\...\agent-framework 本機 clone 3 檔 WIP，屬 project-run tier-split 原生 QA 驗收重構](items/close-check-rumi-item-46-agent-framework-tier-split-dirty-wip.md) | 待使用者裁示是否 push（已被並發流程 commit 為 `2706c18`，`LOCAL_AHEAD`，agent 依 Install 設計不代為 push，見 item 46 全文「補充」） |
-| [多 session 併發下 close-check-rumi 待辦項目編號/去重機制缺乏鎖定，曾造成 item 45 DANGLING/ORPHANED 配對與編號碰撞](items/close-check-rumi-item-47-item-numbering-race-no-lock.md) | 待使用者裁示（結構性風險，本輪已排除本次實例但未修正機制本身，見 item 47 全文「建議下一步」） |
+| [多 session 併發下 close-check-rumi 待辦項目編號/去重機制缺乏鎖定，曾造成 item 45 DANGLING/ORPHANED 配對與編號碰撞](items/close-check-rumi-item-47-item-numbering-race-no-lock.md) | 待使用者裁示（結構性風險，本輪已排除本次實例但未修正機制本身，另記錄本輪 `3ec8bac`→`8864ff0` 無損 fast-forward 作為佐證，見 item 47 全文「補充」） |
+| [`C:\ClaudeCode\tmp\.trash\20261002\` 零價值暫存內容的刪除被 hook/分類器雙重擋下](items/close-check-rumi-item-48-trash-cleanup-classifier-blocked.md) | 待使用者手動刪除（`rm -rf`/`rm -r` 皆被 `permission-lifecycle` hook／`[Irreversible Local Destruction]` 分類器擋下，見 item 48 全文「建議下一步」） |
+| [已完成的 `/asset-set` 修復（synology-git-backend v2.11.4 + synology-agent-script v1.2.0）無法落地提交/發布](archive/close-check-rumi-item-49-asset-set-publish-blocked.md) | 已解決（另一並發 session 已以 NAS 原生 commit `ed0029a`..`985bfb5` 成功發布，內容逐位元組核對相同；本機 clone 收尾對齊另記 item 50，見 item 49 全文「已解決」） |
+| [`agent-space-rumi` 本機 clone 卡在 stale-但內容相同的 dirty 檔案，無法快轉對齊 `origin/master`](items/close-check-rumi-item-50-local-clone-reconcile-blocked.md) | 待使用者手動執行 `git checkout --` + `git merge --ff-only`（`[Irreversible Local Destruction]` 分類器擋下，即使內容已證明與目標逐位元組相同，見 item 50 全文「建議下一步」） |
+| [`agent-space-rumi` 本機 clone（`C:\Users\Synology\...`）與 NAS/上游真實 `DIVERGED`，測試合併出現真實衝突，已 abort 停下回報](items/close-check-rumi-item-51-agent-space-rumi-diverged-real-conflict.md) | 待使用者裁示合併策略（本機 7 筆獨有 commit 與 NAS/上游 119 筆獨有 commit 在 6 個檔案上真實衝突，`merge --abort` 已安全還原、無內容遺失，見 item 51 全文「建議下一步」） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
@@ -1121,3 +1125,30 @@ STATE.md 執行 `synology-git-backend.ps1 -Action read` 取得 baseline 時，�
   （非全域 `sed`）逐一復原為原文。教訓：涉及「檔名字串在檔案中有歷史引用與當前索引兩種
   不同語意」的批次取代，不能用裸字串全域 `sed`，須鎖定索引表所在行號範圍或用更精確的
   上下文（如完整 markdown link 語法）逐一處理，取代後務必人工核對每一處命中是否落在預期範圍。
+
+### 2026-10-02（本輪，`/close-check-rumi` 步驟 2，本機 `C:\Users\Synology\.claude\agent-space-rumi`）
+
+本輪對 `agent-space-rumi` 執行新機械化動作 `git-sync-status`（`synology-agent-script` v1.2.0+
+新增，詳見 `project/synology-agent-script-maintain/STATE.md` 與本次 `/wiki-save` 筆記
+`00-SNQ-wiki/inbox/session-20261002-172251-msys-pathconv.md`），分類結果為真實 `DIVERGED`：
+本機 clone 工作區乾淨，領先 NAS/上游 7 筆（本 session 稍早完成的 close-check-rumi 步驟2
+sync-script 機械化工作）、落後 119 筆；NAS 端本身 `dirty=false`、`ahead=0/behind=0`，與上游
+本就一致。
+
+依 DIVERGED 分支規則執行可還原測試合併 `git-sync-test-merge`，結果為真實衝突（6 個檔案：
+`project/synology-agent-script-maintain/STATE.md`、`skill/synology-agent-script/SKILL.md`、
+`skill/synology-agent-script/script/synology-agent-script.ps1`、
+`skill/synology-git-backend/README.md`、`skill/synology-git-backend/SKILL.md`、
+`skill/synology-git-backend/synology-git-backend.ps1`），已自動 `merge --abort`，本機工作區
+確認恢復乾淨、雙邊 commit 歷史均完整保留、無內容遺失。依步驟 2 自身規則（真實衝突 → 停下
+回報、不自動決定合併策略）與 item 14 既有判例，停止處理並記錄為新待辦項目
+[item 51](items/close-check-rumi-item-51-agent-space-rumi-diverged-real-conflict.md)（詳見
+該檔完整現象/原因/建議下一步三段式記錄）；本項與 item 35（同一衝突檔案
+`synology-agent-script-maintain/STATE.md` 的更早一次真實衝突記錄）為同一類現象的再次發生，
+建議使用者裁示本項時一併核對 item 35 是否已有可沿用的結論；本項與 item 50
+（不同機器 `C:\Users\User\...` 的 stale-但內容相同 dirty 檔案，純粹是分類器誤擋）經核對
+為互不重複的獨立現象。
+
+本機 `agent-space-rumi` clone 在使用者裁示合併策略前維持現狀（HEAD 停在 `47c02f2`，7 筆
+獨有 commit 完整保留，未執行任何 `reset --hard`/強制 push/自動選邊合併）。`agent-knowledge`/
+`agent-workspace`（無本機 clone，僅需 NAS↔上游兩層一致）不受本項影響，可獨立繼續檢查。

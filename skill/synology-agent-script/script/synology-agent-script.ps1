@@ -1,4 +1,4 @@
-# synology-agent-script.ps1  v1.1.0
+# synology-agent-script.ps1  v1.2.0
 # Unified agent CLI for general local file operations on this machine.
 # Split out of synology-git-tools.ps1 (v0.2.0): git-* and todo-* actions are dropped --
 # use synology-git-backend.ps1 directly for git-*, and script-steward.ps1 for todo-*.
@@ -9,6 +9,13 @@
 # duplicate each other's scope.
 # skills-delete no longer shells out to raw ssh git rm/commit/push (see below); the other
 # five skills-* actions keep the same skillsManagerPath delegation as their predecessor.
+#
+# v1.2.0 (guarded-replace): new all-or-nothing batch literal-replace action. Added after a
+#   bare-sed batch replace (no hit-count check, no /g flag) silently corrupted unrelated
+#   historical-narrative lines in a STATE.md that happened to share literal substrings with
+#   the index lines actually meant to change. guarded-replace validates every rule's actual
+#   hit count against its expected count before applying ANY of them -- any mismatch rejects
+#   the whole batch with nothing written, closing that class of mistake for good.
 #
 # Actions:
 #   describe
@@ -24,6 +31,7 @@
 #   memory-find    -Pattern
 #   memory-update-index -Slug -Line
 #   archive-move   -LocalPath [-DestShare]
+#   guarded-replace -LocalFile [-RulesJson | -RulesFile]
 
 param(
     [Parameter(Mandatory)]
@@ -31,7 +39,7 @@ param(
         'describe',
         'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',
         'memory-read','memory-write','memory-list','memory-find','memory-update-index',
-        'archive-move'
+        'archive-move','guarded-replace'
     )]
     [string]$Action,
 
@@ -56,6 +64,11 @@ param(
     # archive-move params
     [string]$LocalPath,
     [string]$DestShare,
+
+    # guarded-replace params (inline JSON or a JSON file -- both accepted so a caller
+    # with a short rule set is never forced to write a scratch file just to pass it in)
+    [string]$RulesJson,
+    [string]$RulesFile,
 
     # config override
     [string]$ConfigPath
@@ -355,17 +368,80 @@ function Do-ArchiveMove {
     Write-Output "OK archive-move: $LocalPath -> $destZip (SHA256 $srcHash); local original folder and local zip removed"
 }
 
+# -- guarded-replace action (all-or-nothing literal batch replace) ------------------
+
+function Do-GuardedReplace {
+    # Rules are literal (non-regex) find/replace with a required expected hit count.
+    # Every rule's ACTUAL hit count is checked against its expected count BEFORE any
+    # rule is applied; a single mismatch rejects the entire batch with nothing written.
+    # This closes the class of mistake a bare global sed/regex replace invites: a
+    # literal string that carries two different semantics in the same file (e.g. a
+    # current index entry vs. an unrelated historical narrative reference) silently
+    # gets touched in both places because nothing ever checked how many places matched.
+    if (-not $LocalFile) { throw "guarded-replace requires -LocalFile" }
+    if (-not (Test-Path -LiteralPath $LocalFile -PathType Leaf)) {
+        throw "LocalFile not found: $LocalFile"
+    }
+    if (-not $RulesJson -and -not $RulesFile) {
+        throw "guarded-replace requires either -RulesJson (inline) or -RulesFile (path to a JSON rules file)"
+    }
+
+    $rulesText = if ($RulesJson) {
+        $RulesJson
+    } else {
+        if (-not (Test-Path -LiteralPath $RulesFile -PathType Leaf)) { throw "RulesFile not found: $RulesFile" }
+        [IO.File]::ReadAllText($RulesFile, [Text.Encoding]::UTF8)
+    }
+
+    # NOTE: must call ConvertFrom-Json with -InputObject, NOT piped ($rulesText | ConvertFrom-Json).
+    # The piped form was observed (2026-10-02, this action's own smoke test) to hand back a
+    # multi-element JSON array as a single un-enumerated pipeline object, so a later @() wrap
+    # produced a 1-element array whose only element was itself the real array -- $rules.Count
+    # read 1 regardless of the actual rule count, and property access on that mis-wrapped
+    # element silently space-joined values across rules. Calling with -InputObject avoids
+    # whatever pipeline-enumeration path causes that and returns a properly countable array.
+    $parsedRules = ConvertFrom-Json -InputObject $rulesText
+    $rules = @($parsedRules)
+    if ($rules.Count -eq 0) { throw "No rules parsed -- expected a JSON array of {Find, Replace, Count} objects" }
+
+    $content = [IO.File]::ReadAllText($LocalFile, [Text.Encoding]::UTF8)
+
+    $mismatches = [System.Collections.Generic.List[string]]::new()
+    foreach ($rule in $rules) {
+        if (-not $rule.Find) { throw "Each rule needs a non-empty 'Find' field" }
+        if ($null -eq $rule.Count) { throw "Each rule needs an integer 'Count' field (the expected hit count)" }
+        $actual = ([regex]::Matches($content, [regex]::Escape([string]$rule.Find))).Count
+        $expected = [int]$rule.Count
+        if ($actual -ne $expected) {
+            $mismatches.Add("Find='$($rule.Find)' expected=$expected actual=$actual")
+        }
+    }
+
+    if ($mismatches.Count -gt 0) {
+        Write-Output "REJECTED guarded-replace: $($mismatches.Count) of $($rules.Count) rule(s) have a hit-count mismatch -- no changes applied (all-or-nothing):"
+        foreach ($m in $mismatches) { Write-Output "  - $m" }
+        exit 1
+    }
+
+    foreach ($rule in $rules) {
+        $content = $content.Replace([string]$rule.Find, [string]$rule.Replace)
+    }
+
+    [IO.File]::WriteAllText($LocalFile, $content, [Text.UTF8Encoding]::new($false))
+    Write-Output "OK guarded-replace: $($rules.Count) rule(s) applied to $LocalFile (all hit-counts matched expectations)"
+}
+
 # -- describe ------------------------------------------------------------------------
 
 function Do-Describe {
     $manifest = [ordered]@{
         name    = 'synology-agent-script'
-        version = 'v1.1.0'
+        version = 'v1.2.0'
         actions = @(
             'describe',
             'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',
             'memory-read','memory-write','memory-list','memory-find','memory-update-index',
-            'archive-move'
+            'archive-move','guarded-replace'
         )
     }
     Write-Output ($manifest | ConvertTo-Json -Compress)
@@ -387,4 +463,5 @@ switch ($Action) {
     'memory-find'        { Do-MemoryFind; break }
     'memory-update-index'{ Do-MemoryUpdateIndex; break }
     'archive-move'       { Do-ArchiveMove; break }
+    'guarded-replace'    { Do-GuardedReplace; break }
 }

@@ -363,3 +363,12 @@ powershell.exe -NoProfile -Command *)  [exec-log] [log:93x/40v]
 - 為什麼本次不直接套用這 77 組建議：`add-rule`／套用 wildcard 屬於會改變使用者日後哪些指令會被自動放行的實質決策，涉及「這個萬用字元會不會過寬覆蓋到不該自動放行的指令」的風險判斷（例如 `Bash(rm -rf *)` 這類），依既有慣例（見上方 2026-09-26 補充、及 `/close-check-rumi` 標準流程對「能力外事項」的分類原則）需要使用者逐條檢視才能定案，不應在 session 收尾流程中單方面批次套用。
 - 建議下一步：下次使用者有空檢視規則整併時，讀本檔本節的 77 組候選清單（完整清單見本輪 session 執行紀錄；若已不在，重跑上述 `clean-project-rules -DryRun` 指令即可重新取得），逐條決定要不要 `add-rule` 到使用者層級 `settings.json`；套用後對應的專案層級一次性規則可用 `clean-project-rules`（不帶 `-DryRun`）移除。
 - 本次已依 hook 指示執行的機械收尾動作（非判斷性、SKILL 第 C-3 節步驟 4/5 明文指示）：`update-watermark`（把 watermark 基準更新為本次診斷時的使用者層級規則數）、`clear-audit-flag`（刪除 `pending-audit.json`，讓下次 SessionStart 若仍超標會重新標記）。
+
+## 2026-10-02 補充（本機 C:\ClaudeCode，UserPromptSubmit hook 每日 hygiene 提示，Signal B）
+
+- 訊號：allow rule 數量 **3509**，watermark **43**，delta **3466**，超過 threshold 30。
+- 本次已執行第 C 節診斷：
+  - 使用者層級 `~/.claude/settings.json`：直接 `ConvertFrom-Json` 確認恰為 **43** 條，與 watermark 完全相符——使用者層級本身乾淨，未變動，delta 的量體完全不是來自這裡。
+  - 專案層級 `C:\ClaudeCode\.claude\settings.local.json`（非 git 專案）：檔案過大，`ConvertFrom-Json` 直接剖析失敗；改用 Grep 對 `^\s*"(Bash|Read|Write|Edit|WebFetch|mcp__)` 做行數計數，確認恰為 **3466** 條，與 hook 回報的 delta 數字完全吻合——與上方 2026-09-21／2026-09-26／2026-10-01 三次已記錄的同一模式一致（逐次工具呼叫各自落地成一次性規則，非使用者層級規則暴增）。
+  - 本次僅做診斷與既有機械收尾動作，**未對 `settings.local.json` 本身做任何清理**（無論是否 `-DryRun`）；該檔案的實際瘦身仍是獨立、尚待使用者核准的後續工作，不併入本次機械收尾範圍。
+- 已執行的機械收尾動作（同上方歷次慣例，非判斷性）：`update-watermark`（基準更新為使用者層級的 43）、`clear-audit-flag`（已刪除 `pending-audit.json`）。

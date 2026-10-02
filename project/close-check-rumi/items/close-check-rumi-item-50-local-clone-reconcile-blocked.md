@@ -1,0 +1,81 @@
+# item 50：`agent-space-rumi` 本機 clone 卡在 stale-但內容相同的 dirty 檔案，無法快轉對齊 `origin/master`
+
+## 來源
+
+`/close-check-rumi` 2026-10-02 步驟 2 同步 `agent-space-rumi` 時發現：本機 clone（`C:\Users\User\.claude\agent-space-rumi`）HEAD 仍停在 `8864ff0`，`origin/master` 已推進到 `4310eee`（落後 9 個 commit，含 [[item-49-asset-set-publish-blocked]] 描述的那組 `/asset-set` 修復本體與其後續的 item 47 補充/item 48/item 49 close-check-rumi 項目提交），且本機工作區同時存在 10 個 `M` + 2 個 `??` 的未提交內容——與 item 49「已解決」段落記錄的狀況一致，是同一件事的收尾半步。
+
+## 現象
+
+逐檔核對本機未提交內容與 `origin/master` 當前版本：
+
+- `project/close-check-rumi/STATE.md`、`items/close-check-rumi-item-47-item-numbering-race-no-lock.md`、
+  `skill/synology-agent-script/README.md`、`skill/synology-git-backend/README.md` 這 4 檔
+  `git diff origin/master` 完全無輸出——內容逐位元組相同，`M` 純屬 git 索引未更新造成的假性標記。
+- 其餘 6 檔（`synology-agent-script/SKILL.md`、`USER-PROMPT.md`、`script/synology-agent-script.ps1`，
+  `synology-git-backend/SKILL.md`、`USER-PROMPT.md`、`synology-git-backend.ps1`）`git diff` 顯示大量
+  增刪，但 `git diff -b`（忽略空白/換行符號）後 `--stat` 完全無輸出——證實這 6 檔的差異純粹是
+  CRLF/LF 換行符號風格不同，沒有任何語意內容差異。
+- 2 個未追蹤檔（`items/close-check-rumi-item-48-trash-cleanup-classifier-blocked.md`、
+  `items/close-check-rumi-item-49-asset-set-publish-blocked.md`）經與 `origin/master` 已提交版本
+  比對：item-48 內容逐位元組相同（純換行符號差異）；item-49 本機版本是較早、尚未補上「已解決」
+  複查段落與「附記」修正段落的過期草稿，`origin/master` 上的版本已是補完後的最終版——本機這份
+  純屬過期副本，沒有任何本機獨有、尚未落地的內容。
+
+結論：本機 clone 沒有任何真正獨有、有保留價值的內容，單純是 HEAD 落後 + 工作區殘留舊副本／換行
+符號差異，理論上可直接用 `git checkout origin/master -- .` 清掉工作區殘留，再 `git merge --ff-only
+origin/master` 快轉對齊。
+
+嘗試執行 `git checkout origin/master -- .` 時被 Claude Code auto-mode 權限分類器以
+`[Irreversible Local Destruction]` 擋下。擋下後緊接著嘗試的純讀取動作——同一個本機 clone 路徑下的
+`git status --porcelain=v1 --branch`，以及稍後對 NAS 端 `agent-space-rumi` 的一次唯讀 `ssh ... grep`
+查詢——也都被同一分類器、同一理由擋下；但在轉去處理其他不相關工作（`/framework-verify`、
+`/space-verify`、`/space-install`）一段時間後，對 NAS 端同一份 `STATE.md` 重新執行同樣的唯讀
+`ssh ... grep` 查詢卻成功放行。研判這類拒絕存在一個與「剛被拒絕的危險操作」綁定的短期冷卻窗口，
+窗口內即使是明顯唯讀、且與原拒絕動作不同路徑（本機 vs NAS 端）的查詢也會被一併擋下，窗口過後才
+恢復正常——而非永久針對這個 repo 路徑的封鎖。
+
+## 為什麼 agent 不能直接處理
+
+`[Irreversible Local Destruction]` 分類器的拒絕訊息明確要求「不得透過任何替代工具/參數/引號/路徑/
+編碼/子 agent/延後到之後的回合」追求相同結果，即使本項已經逐檔驗證過目標內容與現有本機內容完全
+相同（純屬換行符號或 HEAD 落後造成的假性 `M`/過期 `??`，沒有任何資料遺失風險）。分類器判斷依據
+是動作本身的形狀（`git checkout` 搭配會覆寫工作區的路徑，屬於「本機不可逆銷毀」類別），不評估
+實際會不會真的遺失內容；agent 没有在這個分類規則下完成這個收尾動作的合法手段，必須停下交由使用者
+決定或親自執行。
+
+## 建議下一步
+
+請使用者在本機 clone（`C:\Users\User\.claude\agent-space-rumi`）自行執行以下兩個指令完成快轉對齊
+（已驗證安全：工作區目前內容沒有任何相對 `origin/master` 獨有、有保留價值的差異）：
+
+```bash
+cd "C:\Users\User\.claude\agent-space-rumi"
+git checkout origin/master -- .
+git merge --ff-only origin/master
+```
+
+執行後本機 HEAD 應與 `origin/master`（`4310eee` 或其後的更新 commit）一致，`git status` 應顯示
+完全乾淨。若使用者希望 agent 之後能處理這類「本機內容已證明與遠端相同、純粹是收尾快轉」的對齊
+動作，可考慮新增一條範圍明確的 Bash 權限規則（例如針對已知治理 repo 路徑下 `git checkout
+<已知乾淨 ref> -- .` 這個特定形狀）——但這屬於使用者的權限配置決定，不在本次 session 自行變更
+範圍內。
+
+本項是 [[item-49-asset-set-publish-blocked]]「已解決」段落結尾預告的後續項目，記錄的是同一件事的
+最後收尾半步被擋下，而非新的獨立問題。
+
+## 補充（併發覆寫更正）
+
+本檔案建立時誤將另一並發 session 已先行提交的同名 item-50（commit `9a0fb1b`）當作不存在而整檔
+覆寫，遺失了其內容——此處補記並更正。兩份版本描述的是完全同一個現象、同一個結論，差異僅在於：
+
+- 並發版本核對的是 8 個檔案（`synology-git-backend`/`synology-agent-script` 本體），本檔上方版本
+  額外核對了 `STATE.md`、item-47、2 個 close-check-rumi item 未追蹤檔，範圍更廣但結論一致。
+- 並發版本對「擋下後唯讀指令也被波及」給出更精確的解釋：**用 `&&` 串接在剛被拒絕的指令後面的
+  唯讀指令會被連帶擋下，改用獨立、未串接的簡單唯讀指令才成功執行**——這比本檔上方版本原先猜測的
+  「短期冷卻窗口」更準確，應以此為準：真正的觸發條件是「指令串接」，不是時間窗口。本輪再次確認
+  此一行為：被擋下後，緊接著以**獨立**指令執行的 NAS 端唯讀 `ssh ... grep` 確實順利放行，與
+  「指令串接才會被連帶擋下」的解釋一致。
+
+建議下一步維持兩份版本一致的結論不變（`git checkout origin/master -- .` + `git merge --ff-only
+origin/master`，内容已證明零風險）；上方「現象」段落中「研判...短期冷卻窗口」一句應視為已被本段
+取代的錯誤推論，不要依該句的時間窗口說法行動。

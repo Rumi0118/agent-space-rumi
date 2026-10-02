@@ -22,3 +22,5 @@ disposition_note: README已補，工具層根治方向仍待評估
 
 **已於本機 README.md 補充完成**（2026-09-09，`07-plans/sgb-readme-pitfall-consolidate/`）：README.md「呼叫慣例與已知陷阱」段落已明確記載「baseline 只認本工具自己的 `-Action read -LocalFile`」這項限制與正確操作順序（工具層根治方向 A/B/C 本身仍維持待評估，未在本次範圍內執行）。
 
+**2026-10-02 `/close-check-rumi` 再次復發（非新坑，記錄為既有方向 C 的佐證）**：本輪為 `close-check-rumi` 專案自己的 `STATE.md`／item-47／item-49 兩次編輯都是「本機檔案已有想要的編輯內容、但尚未對該路徑建立過 baseline」的情境，執行流程被迫是：先把編輯好的內容備份到暫存目錄 → 對同一本機路徑執行 `read`（覆寫回遠端舊內容並登記 baseline）→ diff 比對備份與剛抓回的遠端內容確認沒有遺漏其他並發 session 的變更 → 用備份還原編輯內容 → 才能 `write`。這個「backup→read→diff→restore→write」五步往返在本輪重複了兩次（item-47+STATE.md 一次，item-49+STATE.md+item-50 一次），佐證上面「方向 C（放寬 baseline 判定：本機 sha256 吻合遠端當下 sha256 即視同有效 baseline）」若實作，可以把這個五步往返省成一步 `write`，但方向 A/B/C 是否採用、採用哪個，仍是待使用者裁示的事，本次只補記復發實例，不逕自決定方向。
+
