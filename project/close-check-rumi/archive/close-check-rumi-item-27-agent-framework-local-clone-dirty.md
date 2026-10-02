@@ -52,3 +52,12 @@ commit/stash/discard。
 
 結論與原始記錄相同：需使用者確認這批 `project-run` 文件改動的意圖與時機後，才能決定 commit/stash/捨棄，
 agent 不自行判斷，維持停下回報。
+
+## 2026-10-03 補充（本輪，`/close-check-rumi` 步驟 5 回顧處理既有 `items/` backlog）：確認已收斂乾淨，結案移至 archive/
+
+本輪直接核對 `C:\Users\User\.claude\agent-framework` 現況：`git status --porcelain=2 --branch`
+顯示 `branch.ab +0 -0`，`git status --porcelain` 輸出為空（完全乾淨），HEAD 為 `e2b7567`，其後
+還有 `agent-folder-index-systematize` 等多筆後續 commit，確認上一輪補充記載的 `project-run/`
+文件批次異動（README.md/SKILL.md/USER-PROMPT.md 等）已於中間某次 commit 收斂完成並推送，
+目前工作區與 `origin/master` 完全一致、無任何未提交/未追蹤內容殘留。原始「DIRTY 需使用者裁示
+commit/stash/捨棄」的情境已不存在，本項結案移至 archive/。

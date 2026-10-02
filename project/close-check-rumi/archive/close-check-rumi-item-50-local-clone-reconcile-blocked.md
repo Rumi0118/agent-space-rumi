@@ -111,3 +111,20 @@ diff 可見大量實際程式碼/註解內容不同，非單純 CRLF）。已立
 的「建議下一步」（人工檢視 `e719e5b` 與 `origin/master` 對應 commit 的實際 diff，決定手動合併/
 以本機為準 rebase/以上游為準三個選項之一）處理本機這份，在裁示前本機 clone 維持現狀（已確認乾淨，
 不執行任何自動選邊合併）。
+
+## 2026-10-03 補充（本輪，`/close-check-rumi` 步驟 5 回顧處理既有 `items/` backlog）：確認已由其他途徑解決，結案移至 archive/
+
+本輪直接核對 `C:\Users\User\.claude\agent-space-rumi`（這台機器的本機 clone）完整 git log，
+確認「2026-10-02 第十次重新執行」補充段落所記載的真實衝突提交 `e719e5b`（`skill/synology-git-backend/
+{SKILL.md,USER-PROMPT.md,synology-git-backend.ps1}`），已被後續合併解決提交
+`82c2184 merge: take origin/master for all conflicts (local e719e5b was a redundant duplicate
+of origin's already-landed v2.11.4 fix)` 收斂——經核對，本機原本的 `e719e5b` 其實只是
+origin 已經落地的 v2.11.4 修正的重複版本，採用 origin 版本即可，無資料遺失。本機目前
+`git fetch` + `git status` 確認工作區乾淨、`branch.ab +0 -0`，與 origin/master 完全一致。
+
+本項與 item 51 的差異已釐清：本項（item 50）記載的是**這台機器**（`C:\Users\User\...`）
+的衝突實例（已解決），item 51 記載的是**另一台機器**（`C:\Users\Synology\...`）的獨立衝突
+實例（`git-sync-status` 系列 7 筆 commit，`f931f4b`...`47c02f2`，仍未解決）——兩者雖然
+表面上都是「`agent-space-rumi` 本機 clone 與 origin DIVERGED/衝突」，但發生在不同機器、
+不同 commit，是兩個獨立事件，不可互相替代。本項結案移至 archive/；item 51 維持開啟，
+待使用者在 `C:\Users\Synology\...` 機器上裁示 3 選 1 合併策略。

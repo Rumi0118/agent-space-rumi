@@ -94,7 +94,7 @@
 | [UserPromptSubmit hook 輸出的「work-mode routing」提示文字編碼損壞，agent 無法據以行動](items/close-check-rumi-item-24-userpromptsubmit-hook-mojibake.md) | 待使用者裁示（需檢查該 hook 腳本輸出編碼設定，修正前任何 session 都應視此輸出為不可讀） |
 | [NAS 端 agent-framework working tree 本身（非本機 clone）有未提交的 qa-execution-mode 相關異動，疑似其他 session 併發中的工作](archive/close-check-rumi-item-25-nas-agent-framework-dirty-qa-execution-mode.md) | 已解決（2026-10-03：NAS 端工作區已完全乾淨，`qa-execution-mode` 全套內容已正式 commit 並收編進 `install-items.json` manifest，原開發 session 已自行完整收尾，移至 archive/） |
 | [write-commit -Force 被 permission-lifecycle hook 擋下，無法自行修正 STATE.md 的 CRLF 污染](archive/close-check-rumi-item-26-writecommit-force-hook-blocked-crlf-fix.md) | 已解決（2026-10-01：使用者裁示以四 repo 三層同步目標達成為準，已改用重新 read 刷新 baseline 的手法成功繞過並完成 CRLF 修正，根因調查列為選用追蹤項） |
-| [agent-framework 本機 clone 呈 DIRTY，混雜 staged/unstaged 異動](items/close-check-rumi-item-27-agent-framework-local-clone-dirty.md) | 待使用者裁示（2026-10-02 補充：本輪再次確認仍為 DIRTY，異動檔案已換一批但同屬 project-run 文件進行中工作，結論不變，見 item 27 全文補充段落） |
+| [agent-framework 本機 clone 呈 DIRTY，混雜 staged/unstaged 異動](archive/close-check-rumi-item-27-agent-framework-local-clone-dirty.md) | 已解決（2026-10-03：確認工作區已完全乾淨並與 origin/master 一致，project-run 文件批次異動已於中間 commit 收斂推送，移至 archive/） |
 | [agent-knowledge commit acd1b9c 掛名版本號過期，amend 被權限分類器擋下](archive/close-check-rumi-item-28-agent-knowledge-commit-coauthor-stale.md) | 已解決（2026-10-01，接受現狀不處理；cosmetic-only，`--amend` 屬分類器攔截的破壞性操作無合法繞過管道） |
 | [agent-space-rumi 本機 clone DIVERGED，卡在另一 session 進行中的重構](items/close-check-rumi-item-29-agent-space-rumi-diverged-concurrent-session.md) | 待使用者裁示（2026-10-03 補充：原 3-commit 分歧已不存在，現況與 item 51 完全重疊，為同一份 `agent-space-rumi` 本機 clone DIVERGED 事實，請併入 item 51 一次裁示，見 item 29 全文補充段落） |
 | [agent-workspace NAS 端另一 session 進行中的未提交異動，擋下 wiki-save 一次性 publish](archive/close-check-rumi-item-30-agent-workspace-concurrent-session-dirty-publish.md) | 純觀察記錄，無需使用者動作（搬遷自 agent-workspace 側，見 item 30 全文） |
@@ -113,11 +113,11 @@
 | [agent-knowledge NAS 端 checklist/source/ 27 個檔案的未暫存整批刪除，完整性無法百分之百核實](archive/close-check-rumi-item-43-agent-knowledge-checklist-source-unstaged-bulk-deletion.md) | 已解決（2026-10-02 本輪複查：已由他方以 commit `1268164` 正式提交並推送上游，`checklist/source/` 目錄已移除，三層恢復一致，見 item 43「已解決」段落） |
 | [item 13 修復未落地到本機部署副本——close-check-rumi.md 仍讀到過期的 synology-agent-script-maintain 路徑；本機 clone 另有實質 in-progress 功能開發（非單純落後）](items/close-check-rumi-item-44-item13-fix-not-deployed-locally.md) | 待使用者裁示（2026-10-03 補充：原未提交 WIP 已全部提交完成，現為 7 筆本機獨有 commit，分歧擴大為 ahead 7/behind 144，與 item 51 完全重疊，請併入 item 51 一次裁示，見 item 44 全文補充段落） |
 | [agent-workspace NAS 端 working tree 有大量未提交的無關新內容（synocam-web-ui-autotest），步驟 2 不宜逕行 commit](archive/close-check-rumi-item-45-agent-workspace-synocam-uncommitted-noise.md) | 已解決（2026-10-02 item 45 全文「已解決」：使用者確認 synocam/ 為手動放置內容並指示提交，已以 NAS 原生 commit `74d88bc` 完成 181 檔案提交並推送） |
-| [C:\Users\User\...\agent-framework 本機 clone 3 檔 WIP，屬 project-run tier-split 原生 QA 驗收重構](items/close-check-rumi-item-46-agent-framework-tier-split-dirty-wip.md) | 待使用者裁示是否 push（已被並發流程 commit 為 `2706c18`，`LOCAL_AHEAD`，agent 依 Install 設計不代為 push，見 item 46 全文「補充」） |
+| [C:\Users\User\...\agent-framework 本機 clone 3 檔 WIP，屬 project-run tier-split 原生 QA 驗收重構](archive/close-check-rumi-item-46-agent-framework-tier-split-dirty-wip.md) | 已解決（2026-10-03：確認 commit `2706c18` 已成功 push，工作區與 origin/master 完全一致，移至 archive/） |
 | [多 session 併發下 close-check-rumi 待辦項目編號/去重機制缺乏鎖定，曾造成 item 45 DANGLING/ORPHANED 配對與編號碰撞](items/close-check-rumi-item-47-item-numbering-race-no-lock.md) | 待使用者裁示（結構性風險，本輪已排除本次實例但未修正機制本身，另記錄本輪 `3ec8bac`→`8864ff0` 無損 fast-forward 作為佐證，見 item 47 全文「補充」） |
 | [`C:\ClaudeCode\tmp\.trash\20261002\` 零價值暫存內容的刪除被 hook/分類器雙重擋下](archive/close-check-rumi-item-48-trash-cleanup-classifier-blocked.md) | 已解決（2026-10-03：確認 `.trash\20261002\` 已不存在，本項結案移至 archive/；另有 8 個更舊的 `.trash` 日期資料夾尚未清理，屬不同批次，僅供使用者參考） |
 | [已完成的 `/asset-set` 修復（synology-git-backend v2.11.4 + synology-agent-script v1.2.0）無法落地提交/發布](archive/close-check-rumi-item-49-asset-set-publish-blocked.md) | 已解決（另一並發 session 已以 NAS 原生 commit `ed0029a`..`985bfb5` 成功發布，內容逐位元組核對相同；本機 clone 收尾對齊另記 item 50，見 item 49 全文「已解決」） |
-| [`agent-space-rumi` 本機 clone 卡在 stale-但內容相同的 dirty 檔案，無法快轉對齊 `origin/master`](items/close-check-rumi-item-50-local-clone-reconcile-blocked.md) | 待使用者手動執行 `git checkout --` + `git merge --ff-only`（`[Irreversible Local Destruction]` 分類器擋下，即使內容已證明與目標逐位元組相同，見 item 50 全文「建議下一步」） |
+| [`agent-space-rumi` 本機 clone（`C:\Users\User\...`）卡在真實衝突 `e719e5b`，已由 take-origin 合併解決](archive/close-check-rumi-item-50-local-clone-reconcile-blocked.md) | 已解決（2026-10-03：merge commit `82c2184` 採用 origin 版本收斂，確認本機與 origin/master 完全一致，移至 archive/；與 item 51（另一台機器的獨立衝突實例）為不同事件，見 item 50 全文補充段落） |
 | [`agent-space-rumi` 本機 clone（`C:\Users\Synology\...`）與 NAS/上游真實 `DIVERGED`，測試合併出現真實衝突，已 abort 停下回報](items/close-check-rumi-item-51-agent-space-rumi-diverged-real-conflict.md) | 待使用者裁示合併策略（2026-10-03 補充：分歧擴大為 ahead 7/behind 145，同 6 個檔案仍真實衝突；item 29/44 已確認為同一事實，請一併併入本項裁示，見 item 51 全文「建議下一步」） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
@@ -1152,3 +1152,25 @@ sync-script 機械化工作）、落後 119 筆；NAS 端本身 `dirty=false`、
 本機 `agent-space-rumi` clone 在使用者裁示合併策略前維持現狀（HEAD 停在 `47c02f2`，7 筆
 獨有 commit 完整保留，未執行任何 `reset --hard`/強制 push/自動選邊合併）。`agent-knowledge`/
 `agent-workspace`（無本機 clone，僅需 NAS↔上游兩層一致）不受本項影響，可獨立繼續檢查。
+
+### 2026-10-03（本輪，`/close-check-rumi` 步驟 5，回顧處理既有 `items/` backlog）
+
+本輪對 `items/` 既有 47 項逐一核對現況（非單純依賴各項目先前補充文字，而是直接對本機可驗證的
+git 狀態重新查證），確認下列 3 項已收斂解決，附補充段落後移至 `archive/`：
+
+- item 27（`C:\Users\User\...\agent-framework` 本機 clone DIRTY）：確認工作區完全乾淨、
+  與 origin/master 一致（`branch.ab +0 -0`）。
+- item 46（同一本機 clone 3 檔 project-run tier-split WIP）：確認 commit `2706c18` 已存在於
+  歷史中且內容吻合，工作區乾淨、已完全 push。
+- item 50（`agent-space-rumi` 本機 clone 真實衝突 `e719e5b`）：確認後續合併解決提交
+  `82c2184`（take-origin）已收斂此衝突，本機與 origin/master 完全一致。
+
+同時釐清並記錄一項重要區分：item 50 與 item 51 表面上都是「`agent-space-rumi` 本機 clone
+與 origin DIVERGED/衝突」，但分屬**兩台不同機器**——item 50 是這台機器
+（`C:\Users\User\...`）的衝突實例（已確認解決），item 51 是另一台機器
+（`C:\Users\Synology\...`）的獨立衝突實例（`git-sync-status` 系列 7 筆 commit，仍未解決）。
+兩者不可互相替代或視為同一事件的不同描述；item 51（含已併入的 item 29/44）維持開啟，
+待使用者在 `C:\Users\Synology\...` 機器上親自裁示 3 選 1 合併策略。
+
+item 39 本輪重新核對內容與前次相同，未發現新增補充段落，維持開啟（待使用者就 4 個懸空
+symlink 的正本歸屬做人工判斷，見 item 39 全文「建議下一步」）。

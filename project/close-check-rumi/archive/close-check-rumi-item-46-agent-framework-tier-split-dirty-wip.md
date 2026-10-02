@@ -54,3 +54,12 @@ project-run.md`、`skills/project-run/README.md`、`skills/project-run/SKILL.md`
    依 Session 收尾規則可封存或刪除；若尚未走完，應保留）。
 2. 若 tier-split 工作尚未完成，先在本機（或負責的 session）繼續完成，稍後再一併 commit——本記錄
    僅為追蹤，不預設立場。
+
+## 2026-10-03 補充（本輪，`/close-check-rumi` 步驟 5 回顧處理既有 `items/` backlog）：確認已 push，結案移至 archive/
+
+本輪直接核對 `C:\Users\User\.claude\agent-framework`：確認 commit `2706c18`
+（「project-run: 輕量路徑 QA 改用原生逐條核對程序，解除 /contract-check 誤綁定」）已存在於
+本機 clone 歷史中，`git show --stat` 確認內容正是本項記載的 `skills/project-run/README.md`、
+`SKILL.md`、`commands/project-run.md` 三處輕量路徑 QA 描述改寫；目前 `git status --porcelain=2
+--branch` 顯示 `branch.ab +0 -0`、工作區完全乾淨，HEAD 已推進至 `e2b7567`（其後還有更多後續
+commit），確認這組 WIP 已完整定案並成功 push 到 NAS/上游，三層完全一致。本項結案移至 archive/。
