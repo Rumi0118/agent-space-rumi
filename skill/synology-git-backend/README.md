@@ -17,6 +17,7 @@
   frontmatter 版號同步不在本次 Contract targets 範圍內，維持舊版號，屬已知待補項（非本輪造成的
   新 drift——本行本來就是在記錄這三處需要一致這件事）
 - `describe` 輸出的 `capabilities` 陣列須與腳本實際能力一致（本輪新增 `remove-commit`）
+- 移除內部 commit 訊息準備邏輯裡寫死的 `Co-Authored-By: Claude Opus 4.7` fallback（v2.11.3+）：原邏輯只要呼叫端訊息沒帶 `Co-Authored-By:` 就自動補上這行，型號寫死且從未隨模型更新（追溯至初次批次匯入 commit `78ae3d3`，2026-09-29 即存在），實際造成近期一筆 commit（`1b59cdb`）署名與當下 session 真實使用的模型不符；修正後腳本不再自動補 trailer，完全交由呼叫端依自己 session 當下的 attribution 慣例把正確 trailer 寫進 `-Message`
 - MEMORY `[[reference-synology-git-backend-tool]]` 是本機安裝路徑、版本、Claude Code allow rule 的權威來源；同時載入呼叫慣例段（統一使用絕對路徑或 `$backend` 變數名）
 - 本資產完成一輪更新後，須 publish 到 claude-skills repo 遠端 `03-skills/tools/synology-git-backend/`（README / USER-PROMPT / SKILL / .ps1 / hooks / tests），本機 `.basehash` sidecar 同步 refresh
 - 除本路徑外另有兩個實體部署點（`06-utils/claude-tools/synology-git-backend.ps1` 與本機非 git 管控的 `C:\Users\User\.claude\tools\synology-git-backend\synology-git-backend.ps1` 執行時實際使用的 runtime 副本，2026-09-20 修正——原記載的 `C:\ClaudeCode\work-script\...` 路徑已不存在，屬過期記錄）；三者是否收斂為一份、各自現況與消費者，見 `07-plans/synology-git-backend-upload-reliability/` 的 Evidence

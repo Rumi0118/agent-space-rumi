@@ -1,9 +1,17 @@
-﻿# synology-git-backend.ps1  (v2.11.1)
+﻿# synology-git-backend.ps1  (v2.11.3)
 # ==============================================================================
 # COMPLETE USAGE DOCS: README.md (next to this script)
 # CHANGE HISTORY:      git log on this file (asset-set v0.8+: no local CHANGELOG.md;
 #                       git history is the audit trail)
 # Read README.md first if you are unsure about params, examples, or edge cases.
+#
+# v2.11.3 (publish bugfix): removed the hardcoded 'Co-Authored-By: Claude Opus 4.7'
+#   auto-injection in the internal commit-message prep helper. It silently
+#   overrode any correct trailer-less caller message with a stale, version-pinned
+#   model name -- present since the very first bulk-import commit (78ae3d3,
+#   2026-09-29), never updated since. The caller is now solely responsible for
+#   including the correct Co-Authored-By trailer in -Message, per whatever
+#   attribution convention is active for its own session.
 #
 # v2.11.1 (remove-commit bugfix, found by real skills-delete e2e testing, not
 #   theoretical): v2.11.0's `remove-commit` had two bugs that together made it
@@ -426,7 +434,7 @@ if ($Action -eq 'describe') {
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
         capabilities    = @('status','read','write','list','remove','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit')
-        version         = '2.11.1'
+        version         = '2.11.3'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -945,9 +953,10 @@ function Invoke-PublishCore {
         [string]$AuditLogPath,
         [switch]$WarnOnPushFailure
     )
-    if ($MessageText -notmatch 'Co-Authored-By:') {
-        $MessageText = "$MessageText`n`nCo-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>"
-    }
+    # v2.11.3: no longer auto-injects a Co-Authored-By trailer here -- a hardcoded
+    # model name (previously 'Claude Opus 4.7') goes stale the moment the active
+    # model changes. The caller is responsible for including the correct trailer
+    # in $MessageText per its own session's current attribution convention.
 
     $procId    = [System.Diagnostics.Process]::GetCurrentProcess().Id
     $tmpLocal  = "$env:TEMP\sgb-commit-msg-$procId.txt"
