@@ -1,9 +1,21 @@
-﻿# synology-git-backend.ps1  (v2.11.3)
+﻿# synology-git-backend.ps1  (v2.11.4)
 # ==============================================================================
 # COMPLETE USAGE DOCS: README.md (next to this script)
 # CHANGE HISTORY:      git log on this file (asset-set v0.8+: no local CHANGELOG.md;
 #                       git history is the audit trail)
 # Read README.md first if you are unsure about params, examples, or edge cases.
+#
+# v2.11.4 (publish bugfix): Invoke-PublishCore's scoped `git add -- <Paths>` used
+#   to run unconditionally and throw 'fatal: pathspec ... did not match any files'
+#   whenever every path in -Paths was already fully staged (e.g. the old half of
+#   a rename already captured by a prior `git mv`, or a path staged for deletion
+#   with nothing left in the working tree to add) -- that is not a caller error,
+#   the content is already staged and the commit step below still picks it up
+#   from the index by pathspec. Fixed by probing first with a scoped
+#   `git status --porcelain` and only invoking `git add` when that probe finds
+#   something still pending; found via real use (close-check-rumi STATE.md
+#   publish, 2026-10-02) where the caller had to fall back to raw ssh commit+push
+#   to get past this.
 #
 # v2.11.3 (publish bugfix): removed the hardcoded 'Co-Authored-By: Claude Opus 4.7'
 #   auto-injection in the internal commit-message prep helper. It silently
@@ -434,7 +446,7 @@ if ($Action -eq 'describe') {
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
         capabilities    = @('status','read','write','list','remove','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit')
-        version         = '2.11.3'
+        version         = '2.11.4'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -1053,8 +1065,24 @@ Options:
 
         if ($PathList.Count -gt 0) {
             $quotedPaths = ($PathList | ForEach-Object { "'" + ($_ -replace "'", "'\\''") + "'" }) -join ' '
-            Write-Output "=== git add -- $quotedPaths ==="
-            Invoke-SSH -RemoteCmd "cd $RemoteRoot && git add -- $quotedPaths" -Desc 'git add (scoped)' | Out-Null
+            # v2.11.4: `git add -- <pathspec>` throws 'did not match any files' when
+            # every path in PathList is already fully staged (e.g. the old half of a
+            # rename already captured by a prior `git mv`) -- such a path no longer
+            # exists in the working tree OR as a pending diff against the index, so
+            # the pathspec genuinely matches nothing left to add. That is not a
+            # caller error: the content is already staged and `git commit -- <paths>`
+            # below still picks it up from the index. Probe first with a scoped
+            # `git status --porcelain` (lists only entries that still have something
+            # to add) and only run `git add` when that probe is non-empty.
+            Write-Output "=== git status --porcelain (scoped, pre-add probe) ==="
+            $addProbe = Invoke-SSH -RemoteCmd "cd $RemoteRoot && git status --porcelain --untracked-files=all -- $quotedPaths" -Desc 'git status (scoped probe)'
+            $addProbeLines = @($addProbe) | Where-Object { $_ -and $_.ToString().Trim() -ne '' }
+            if ($addProbeLines.Count -gt 0) {
+                Write-Output "=== git add -- $quotedPaths ==="
+                Invoke-SSH -RemoteCmd "cd $RemoteRoot && git add -- $quotedPaths" -Desc 'git add (scoped)' | Out-Null
+            } else {
+                Write-Output "=== git add -- $quotedPaths (skipped: nothing left to add, already fully staged) ==="
+            }
         } else {
             Write-Output "=== git add -A ==="
             Write-Output "WARNING: -Paths not supplied -- staging ALL pending changes in the working tree (git add -A)."
