@@ -16,10 +16,11 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（38 項）
+## 已完成索引表（39 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-01 | 2026-10-01 新增待辦：`synology-git-backend.ps1 -Action publish` 發布後的原生 ssh 複查（HEAD／commit trailer／diff stat 三項比對）目前靠逐次手動組 ssh 指令，可包裝成 `-Action verify-publish` 或獨立小工具；本 session 正是靠此複查手法抓出 `f759fd3` 只做了一半的編輯缺陷。2026-10-02 補充：再次於更新 `CONTRACT-PLAN-EXECUTE-QA-SPEC.md`（commit `74bb5c8`）時完全繞過 wrapper、全程手動原生 ssh/scp+sha256 核對落地，使用者明確要求優先處理，範圍擴大為涵蓋整段寫入→commit+push→複查流程，**Priority 調升 High** —— 已於 2026-10-02 透過 `/project-run` 完成 Contract→Plan→Execute→QA：新增 `native-publish-verify.ps1`（`write-verify-publish`／`verify-publish` 兩個 action），Execute 階段實測發現並修正 3 個真實 bug（`git show --stat` 非互動 ssh 下截斷長路徑誤判不符／`$ErrorActionPreference='Stop'`+`2>&1` 把 benign ssh stderr 誤判成終止錯誤造成假失敗回報／`verify-publish` HEAD 核對原有 fallback 會把「HEAD 未真的前進到預期 commit」誤報成 OK），commit 序列 `a11ec97`→`139b4af`→`232b1ff`→`64c5928`→`1adc8f2`；QA 階段因本機未部署 `contract-check.ps1`（已知缺口，見 `items/todo-framework-manifest-missing-contract-check-20260930.md`）且其 I-1-6／I-1-7 設計假設（branch 相對主線差集／`execute-item` 派工稽核軌跡）與本 item 單分支光路徑流程結構性不符，無法依字面跑 `/contract-check`，改採對 Contract 驗收標準三項逐項人工稽核，如實記錄原因與結論（未虛報 GREEN） | [archive/todo-native-ssh-postpublish-verify-script-20261001.md](archive/todo-native-ssh-postpublish-verify-script-20261001.md) |
 | 2026-09-30 | 2026-09-30 新增待辦：`deploy-item.ps1 -Op check` 缺少批次模式，`/framework-verify`／`/space-verify` 部署層檢查對 manifest 每個項目各自獨立呼叫 PowerShell（19 次），可批次化省開銷 | [items/todo-deploy-item-batch-check-20260930.md](items/todo-deploy-item-batch-check-20260930.md) |
 | 2026-09-30 | 2026-09-30 新增待辦：`/close-check-rumi` 今日已連續執行 9+ 次，步驟 2/3/4 每次重跑整套四 repo 三層同步／verify，缺少短路機制 | [items/todo-close-check-rumi-redundant-runs-20260930.md](items/todo-close-check-rumi-redundant-runs-20260930.md) |
 | 2026-09-30 | 2026-09-30 新增待辦：移除 permission-lifecycle hard-deny 對 `git push --force`／`git reset --hard`／`git clean -f` 的攔截（與 `git-guard` hook 整個移除為同一 session 的延伸需求，`git-guard` 部分已在本機直接處理完成）—— 已於 2026-09-30 透過 `/asset-set` 完成三條規則移除、`SKILL.md`/`README.md` 同步、發布 commit `6075b6a` | [archive/done-remove-permission-lifecycle-git-force-hard-clean-guards-20260930.md](archive/done-remove-permission-lifecycle-git-force-hard-clean-guards-20260930.md) |
@@ -61,13 +62,12 @@
 | — | publish noise檢測缺partial-force選項，已解決（2026-09-04） | [archive/todo-backlog-publish-partial-force-solved.md](archive/todo-backlog-publish-partial-force-solved.md) |
 | — | 新增「單檔原子讀取-比對-覆寫-commit」動作，防止多session併發改同一檔案的內容衝突，已完成（2026-09-05） | [archive/todo-backlog-atomic-write-commit-action-done.md](archive/todo-backlog-atomic-write-commit-action-done.md) |
 
-## 待辦索引表（77 項）
+## 待辦索引表（76 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
 | 2026-10-02 | 2026-10-02 新增待辦：bash shell cwd 位於目標目錄樹內時，`archive-move`（`Remove-Item -Recurse -Force`）會失敗且訊息不指路（「項目正在使用中」），需先 `cd` 到目錄樹外才能重試成功；來源 `/close-check-rumi` 本輪清理 `C:\ClaudeCode\tmp` 時實測 | [items/todo-archive-move-cwd-lock-20261002.md](items/todo-archive-move-cwd-lock-20261002.md) |
 | 2026-10-01 | 2026-10-01 新增待辦（原記錄於 `close-check-rumi` 專案 item 10，搬移整併至此，逐字保留原文）：`permission-lifecycle` 實際生效的 hook 副本（`C:\Users\User\.claude\hooks\permission-lifecycle\`）完全不在任何 `install-items.json` manifest 追蹤範圍內，`/space-verify` 回報「6/6 OK」沒有涵蓋它，是結構性缺口（非單次版本落後事實），待使用者裁示處理方向 | [items/todo-permission-lifecycle-hooks-dir-untracked-by-manifest-20261001.md](items/todo-permission-lifecycle-hooks-dir-untracked-by-manifest-20261001.md) |
-| 2026-10-01 | 2026-10-01 新增待辦：`synology-git-backend.ps1 -Action publish` 發布後的原生 ssh 複查（HEAD／commit trailer／diff stat 三項比對）目前靠逐次手動組 ssh 指令，可包裝成 `-Action verify-publish` 或獨立小工具；本 session 正是靠此複查手法抓出 `f759fd3` 只做了一半的編輯缺陷。2026-10-02 補充：再次於更新 `CONTRACT-PLAN-EXECUTE-QA-SPEC.md`（commit `74bb5c8`）時完全繞過 wrapper、全程手動原生 ssh/scp+sha256 核對落地，使用者明確要求優先處理，範圍擴大為涵蓋整段寫入→commit+push→複查流程，**Priority 調升 High** | [items/todo-native-ssh-postpublish-verify-script-20261001.md](items/todo-native-ssh-postpublish-verify-script-20261001.md) |
 | 2026-10-01 | 2026-10-01 新增待辦：把 `close-check-rumi` 步驟 2（四個 repo 三層同步）處理原則中不需要 LLM 判斷的固定動作固化成腳本，分別放進 `synology-agent-script`（本地端）與 `synology-git-backend`（NAS 端），與既有短路機制待辦（`todo-close-check-rumi-redundant-runs-20260930.md`）互補不重疊 | [items/todo-close-check-rumi-step2-sync-script-20261001.md](items/todo-close-check-rumi-step2-sync-script-20261001.md) |
 | 2026-09-30 | 2026-09-30 新增待辦：ssh heredoc（整條指令雙引號包住）內容含反引號時本機 shell 會提前展開，靜默腐蝕遠端檔案內容；已驗證安全替代做法為 Write 本機寫檔＋scp 上傳＋diff 核對 | [items/todo-ssh-heredoc-backtick-silent-corruption-20260930.md](items/todo-ssh-heredoc-backtick-silent-corruption-20260930.md) |
 | 2026-09-30 | 2026-09-30 新增待辦：`deploy-item.ps1 -Op check` 缺少批次模式，`/framework-verify`／`/space-verify` 部署層檢查對 manifest 每個項目各自獨立呼叫 PowerShell（19 次），可批次化省開銷 | [items/todo-deploy-item-batch-check-20260930.md](items/todo-deploy-item-batch-check-20260930.md) |
