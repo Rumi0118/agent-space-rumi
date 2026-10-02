@@ -94,6 +94,7 @@
 | [agent-knowledge NAS 端 automation-synoci/synoCI 四個檔案來源不明的未暫存刪除](items/close-check-rumi-item-41-agent-knowledge-synoci-ambiguous-deletion.md) | 待使用者裁示（已先用 `git checkout HEAD --` 還原保留內容，見 item 41 全文「建議下一步」） |
 | [agent-workspace NAS 端合法異動（新增 AGENT ENVIRONMENT ARCHITECTURE.md 參照文件）commit+push 被 auto mode 分類器以「Modify Shared Resources」擋下](items/close-check-rumi-item-42-agent-workspace-nas-push-blocked-by-classifier.md) | 已解決（2026-10-02 本輪複查：內容已透過改名提交 `09019aa` 成功落地，NAS↔上游現為兩層完全同步，見 item 42 全文補充段落） |
 | [agent-knowledge NAS 端 checklist/source/ 27 個檔案的未暫存整批刪除，完整性無法百分之百核實](items/close-check-rumi-item-43-agent-knowledge-checklist-source-unstaged-bulk-deletion.md) | 待使用者裁示（本輪維持現狀、未 commit 未 restore，見 item 43 全文「建議下一步」） |
+| [item 13 修復未落地到本機部署副本——close-check-rumi.md 仍讀到過期的 synology-agent-script-maintain 路徑](items/close-check-rumi-item-44-item13-fix-not-deployed-locally.md) | 待使用者裁示（NAS 端已確認是正確新路徑，僅本機 clone + 部署副本落後，見 item 44 全文「建議下一步」） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
@@ -878,5 +879,31 @@
   verify-conditional-install 性質分別呈現，交付使用者；四個 repo 中 `agent-space-rumi`／`agent-knowledge`
   已達三層（或兩層）完全同步，`agent-framework`／`agent-workspace` 因契約性拒絕與權限分類器攔截，本輪
   仍停留在待使用者裁示狀態，非 agent 未盡力處理。
+
+## 2026-10-02（本輪，同日第三次 `/close-check-rumi` 執行）進度
+
+- 步驟1（`/close-session-check` 疊加規則，Intent 2 固定動作）：掃描發現兩項已有既有對應項目的固定
+  動作（identity 參數散落三處待跨 project 拼湊；raw ssh 被 auto-mode 分類器以 `[Credential
+  Exploration]` 擋下、改走 `synology-git-backend` 可行），依規則 1 已補記到
+  `synology-agent-script-maintain` 專案既有的 `todo-backlog-stop-manual-identity-params.md` 與
+  `todo-backlog-prefer-backend-action-over-raw-ssh.md`（未新建檔案），`STATE.md` 索引列同步更新，
+  commit `46835a6`。`/wiki-save` 第一層同一輪已觸發（`session-20261002-110900-sgb-vs-raw-ssh-
+  credential-exploration.md`，commit `42a5c6d`）。
+- 步驟5（待辦分類記錄）：本輪新增 item 44。核對本步驟 1 疊加規則 1 文字指定的目標路徑
+  `/home/jenkins/agent-workspace/personal/Rumi/synology-agent-script-maintain` 時，發現該路徑已
+  確認不存在（`list` 回報 `NOT_FOUND`），改用 `grep` 找到現存正確位置
+  `/home/jenkins/agent-space-rumi/project/synology-agent-script-maintain`——這正是
+  [[close-check-rumi-item-13-stale-script-maintain-path]] 已於 2026-10-01 標記「已解決」的同一個
+  過期路徑（commit `733e90b`）。進一步核對發現：NAS 端 `agent-space-rumi/commands/
+  close-check-rumi.md` 現行內容確實已是訂正後的新路徑（第 16 行核對無誤），item 13 的修復本身沒有
+  問題；但這台機器的**本機 clone**（`C:\Users\Synology\.claude\agent-space-rumi`）與**本機部署副本**
+  （`C:\Users\Synology\.claude\commands\close-check-rumi.md`，本 session 實際載入執行的版本）
+  兩份都仍是訂正前的舊路徑文字——代表本機三層同步（NAS→本機 clone→本機部署）在 2026-10-01 item 13
+  修復之後未再跑過，才會在本次 session 一開始載入 command 文字時吃到落後版本。另外發現本機 clone
+  本身目前也是 `DIRTY`（`skill/synology-agent-script/script/synology-agent-script.ps1` 未提交修改、
+  一個未追蹤測試檔 `skill/synology-agent-script/tests/git-sync-upload-ahead.tests.ps1`），`git fetch`
+  嘗試核對落後幾個 commit 時逾時未完成，已中止背景指令，未取得確切落後 commit 數。已新增
+  [[close-check-rumi-item-44-item13-fix-not-deployed-locally]] 記錄三段式現象，待步驟2/4 執行時
+  實際處理本機三層收斂與部署副本刷新。
 
 
