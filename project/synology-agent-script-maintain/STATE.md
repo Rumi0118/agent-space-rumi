@@ -62,10 +62,11 @@
 | — | publish noise檢測缺partial-force選項，已解決（2026-09-04） | [archive/todo-backlog-publish-partial-force-solved.md](archive/todo-backlog-publish-partial-force-solved.md) |
 | — | 新增「單檔原子讀取-比對-覆寫-commit」動作，防止多session併發改同一檔案的內容衝突，已完成（2026-09-05） | [archive/todo-backlog-atomic-write-commit-action-done.md](archive/todo-backlog-atomic-write-commit-action-done.md) |
 
-## 待辦索引表（79 項）
+## 待辦索引表（80 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-02 | 2026-10-02 新增待辦：`agent-space-rumi` 本機 Windows clone `core.autocrlf=true` 且無 `.gitattributes`，導致每次簽出/編輯都把 LF 重寫成 CRLF，產生與 NAS/上游逐位元組相同、但換行符號不同的假性 `M` 噪音，持續污染 `close-check-rumi`／`sync-status.ps1` 的 dirty 判斷；建議二擇一機械式修法（本機 `core.autocrlf false`／`input`，或 repo 根目錄新增 `.gitattributes` 統一 `eol=lf`），是否／由誰執行待使用者裁示；來源 `/close-check-rumi` 本輪步驟 2 診斷 [[item-50-local-clone-reconcile-blocked]] 時發現 | [items/todo-agent-space-rumi-local-clone-autocrlf-noise-20261002.md](items/todo-agent-space-rumi-local-clone-autocrlf-noise-20261002.md) |
 | 2026-10-02 | 2026-10-02 新增待辦：`~/.claude/executions/` 累積 1292 個歷史 `execute-item` 執行產物，需要稽核腳本比對 `_audit.log` COMPLETE 紀錄以判斷安全可清理範圍，不應憑單次 session 片面判斷手動刪除；來源 `/close-check-rumi` 本輪 Intent 2 掃描 | [items/todo-executions-dir-audit-cleanup-script-20261002.md](items/todo-executions-dir-audit-cleanup-script-20261002.md) |
 | 2026-10-02 | 2026-10-02 新增待辦：`synology-git-backend.ps1` 的 `-LocalFile` 參數應自動正規化 MSYS/git-bash 風格路徑（等同 `cygpath -w` 行為），目前每次從 Bash 呼叫都需人工手動轉換才能避免 baseline/雜湊比對路徑不一致；來源 `/close-check-rumi` 本輪 Intent 2 掃描 | [items/todo-synology-git-backend-cygpath-autoconvert-wrapper-20261002.md](items/todo-synology-git-backend-cygpath-autoconvert-wrapper-20261002.md) |
 | 2026-10-02 | 2026-10-02 新增待辦：`deploy-item.ps1 -Op check` 對 `type: command` 的內容比對未正規化換行符號，`agent-framework` 的 `project-run-command` 實測被誤判 `MISMATCH`（去除 `\r` 後逐字元完全相同），來源 `/close-check-rumi` 本輪 `/framework-verify` 步驟 2 | [items/todo-deploy-item-crlf-false-mismatch-20261002.md](items/todo-deploy-item-crlf-false-mismatch-20261002.md) |
