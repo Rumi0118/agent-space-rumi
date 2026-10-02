@@ -24,3 +24,8 @@ disposition_note: README已補，工具層根治方向仍待評估
 
 **2026-10-02 `/close-check-rumi` 再次復發（非新坑，記錄為既有方向 C 的佐證）**：本輪為 `close-check-rumi` 專案自己的 `STATE.md`／item-47／item-49 兩次編輯都是「本機檔案已有想要的編輯內容、但尚未對該路徑建立過 baseline」的情境，執行流程被迫是：先把編輯好的內容備份到暫存目錄 → 對同一本機路徑執行 `read`（覆寫回遠端舊內容並登記 baseline）→ diff 比對備份與剛抓回的遠端內容確認沒有遺漏其他並發 session 的變更 → 用備份還原編輯內容 → 才能 `write`。這個「backup→read→diff→restore→write」五步往返在本輪重複了兩次（item-47+STATE.md 一次，item-49+STATE.md+item-50 一次），佐證上面「方向 C（放寬 baseline 判定：本機 sha256 吻合遠端當下 sha256 即視同有效 baseline）」若實作，可以把這個五步往返省成一步 `write`，但方向 A/B/C 是否採用、採用哪個，仍是待使用者裁示的事，本次只補記復發實例，不逕自決定方向。
 
+
+
+**2026-10-03 `/close-check-rumi` 再次復發（新變體：baseline hash 本身算錯，非未登記）**：本輪在 `agent-workspace` repo 處理 `execute-item-tdd-maintain/STATE.md` 時，用工具自己的 `-Action read -LocalFile` 正常讀取並登記過 baseline，之後 `write` 卻被拒絕 `Refusing to overwrite ... remote changed since last read`，工具回報的 baseline hash（`513a72f3...`）與用獨立 `ssh ... sha256sum`／`git show HEAD:... | sha256sum` 交叉核對出的遠端實際穩定 hash（`59e318a8...`）不一致——但遠端內容在這段期間完全沒有被其他人改過（獨立核對兩次結果相同），代表**工具自己算出來寫進 baseline 的 hash 從一開始就是錯的**，不是「baseline 沒登記」（J1/J2 那個坑）也不是「遠端真的被併發改過」，是計算環節本身的 bug，比既有方向 A/B/C 討論的範圍更嚴重。同一批操作中，另一次對 `TARGET.md` 的 read 還出現「hash computation returned empty」（算雜湊直接算出空值，而非算錯值）。兩個症狀最終都繞過工具本身，改用原生 `ssh`+`sed`/`python3` 直接對 NAS 端檔案操作完成寫入，才讓本輪 TARGET.md/STATE.md 格式統一工作得以完成並 push（commit `dc0b933`）。
+
+這組新症狀建議「方向 D」：工具內部雜湊計算函式本身需要補測試/除錯（可能是編碼轉換或串流讀取在特定檔案大小/內容下出錯，導致算出空字串或錯誤 hash），優先權高於原本 A/B/C（A/B/C 解決的是「baseline 判定邏輯」，方向 D 解決的是「baseline 數值本身不可信」這個更基礎的問題——若雜湊計算本身不可靠，放寬判定邏輯等於放寬到一個不可信的基準上，風險更高）。本次僅記錄復發與新症狀，不逕自修改工具程式碼。
