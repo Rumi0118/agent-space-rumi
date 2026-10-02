@@ -42,3 +42,38 @@ not in a trustworthy state, not touching any deploy target`）。
   結果決定後續同步順序（先處理 item 35 的衝突對齊，或先 commit 這筆再一起處理，需人工排序）。
 - 若判斷這是重複或已被取代的實作（例如功能已用其他方式完成），才可安全 `git checkout --`/`rm` 丟棄，但不
   應由 agent 單方面下此判斷。
+
+## 2026-10-02 補充：未提交改動範圍擴大，仍判斷為進行中工作，維持停下回報
+
+來源：`/close-check-rumi` 本輪執行 Step 2 對 `agent-space-rumi` 重新核對時發現。
+
+### 現象
+
+本機 clone HEAD 仍為 `f931f4b`（與 item 35 記錄同一點），`origin/master` 相對 merge-base 的落後
+數已從 item 35 記錄當時成長為 **62**（`git rev-list --left-right --count HEAD...origin/master`
+回報 `1  62`）。未提交改動的範圍也比 item 37 原記錄擴大：除原本 3 個檔案（`synology-git-backend.ps1`
+修改、`nas-rev-sync-parser.ps1` 與 `tests/nas-rev-sync.tests.ps1` 新增）外，現在還多出：
+
+- `skill/synology-agent-script/script/synology-agent-script.ps1`：修改，新增 335 行、刪除 4 行
+- `skill/synology-agent-script/tests/`：新增目錄，內含
+  `git-sync-status.tests.ps1`、`git-sync-local-convergence.tests.ps1` 兩個測試檔
+
+`synology-git-backend.ps1` 自身的改動量也從 item 37 記錄當時的 1 個檔案成長為新增 154 行、刪除
+3 行。綜合檔名與測試檔名稱（`git-sync-status`、`git-sync-local-convergence`）判斷，這極可能是
+`synology-agent-script.ps1` 這邊也在實作與 `nas-rev-sync` 同主題、但換一支腳本切入的「git 同步狀態
+判讀」功能，規模已相當完整（有對應測試骨架），更進一步佐證 item 37 原判斷「這是完整但尚未收尾的
+功能實作，不是殘留噪音」。
+
+### 為什麼仍是「agent 不能直接處理」
+
+與 item 35、37 原記錄的判斷理由相同——究竟這批持續擴大的改動是使用者或另一個並發 session 正在進行
+的工作、何時會 commit、以及本機獨有的 `f931f4b` 是否仍可安全捨棄（需要先核對其內容是否已被
+`origin/master` 側的 `7ac2bd0` 等後續 commit 完全涵蓋），都是需要人工判斷意圖與時機的語意決定，不可
+由 agent 自行決定 commit/stash/丟棄，依指令明文停下回報。
+
+### 建議下一步
+
+與 item 35、37 原建議相同：人工確認這批改動（含新增的 `synology-agent-script.ps1`
+git-sync 相關改動）是否為進行中工作；若目前沒有任何 session 在處理且核對後確認安全，才委託
+agent 一次性 commit 並依序處理 item 35 的衝突對齊與 item 37/本補充的新增內容。持續擴大的落後
+commit 數（1→62）建議納入裁決時的急迫性參考。
