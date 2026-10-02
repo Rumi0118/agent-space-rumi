@@ -22,5 +22,7 @@ status: done
 
 **待辦**：`describe` metadata 版本號（`'2.8.2'`）與檔案頭部版本註解（v2.8.4）的既存落差維持 defer，若後續有人專門處理本機第四份拷貝的版本號同步時一併評估。
 
+**2026-10-03 收斂**：`items/done-fourth-copy-junction-migration-20260908.md` 子項 2 完成後，本條記錄所稱「本機第四份拷貝」已搬移歸檔，`synology-agent-workspace.ps1` 改經 Junction 呼叫 canonical（agent-space-rumi）版本。上方「待辦」提到的版本號同步問題，以及本條記錄本身的 `-IgnoreNoise` CLI 開關差異，都隨獨立拷貝消失而失去意義，不需要再處理。
+
 ---
 

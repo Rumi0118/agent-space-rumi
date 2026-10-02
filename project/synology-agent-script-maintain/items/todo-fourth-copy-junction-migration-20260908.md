@@ -157,5 +157,27 @@ Contract 完成、兩個 canonical 部署點與本機副本 capability 對齊後
 4. 搬移後，重新對 `~/.claude` 與 `%APPDATA%` 跑一次全機搜尋獨立拷貝原路徑字串，確認搬移前就已查過「只有 config.json 一處引用」這個結論在搬移後依然成立（即沒有遺漏）。
 5. 把上述執行過程與結果記錄進本檔案，並在三段舊記錄（2026-09-06/2026-09-07/2026-09-08）各自段落末尾加一行簡短加註，指向本次收斂完成的記錄，不重寫原文。
 
+## 2026-10-03 Execute：config.json 修正 + 獨立拷貝搬移歸檔
+
+依上方 Plan 依序執行：
+
+1. 讀取 `%APPDATA%\synology-agent-workspace\config.json`，只改 `synologyGitBackendPath` 一個欄位的值，從 `C:\Users\User\.claude\tools\synology-git-backend\synology-git-backend.ps1` 改成 `C:\Users\User\.claude\skills\synology-git-backend\synology-git-backend.ps1`，其餘 8 個欄位（`remoteHost`/`port`/`sshUser`/`sshKey`/`remoteRoot`/`remoteSkillsPrefix`/`localSkillsDir`/`skillsManagerPath`）逐字未動。
+2. 實測執行 `powershell -Command "& 'C:\Users\User\.claude\skills\synology-git-backend\synology-git-backend.ps1' -Action describe | ConvertFrom-Json | Select-Object -ExpandProperty capabilities"`，確認輸出含 `move`、`remove-commit`，確認這個新路徑走的就是 Junction 指向的 canonical 版本（非舊獨立拷貝 v2.8.7）。
+3. 把 `C:\Users\User\.claude\tools\synology-git-backend\` 整個目錄原地 rename 搬移到 `C:\Users\User\.claude\tools\_archived-synology-git-backend-fourth-copy-20261003\`（`mv`，同一磁碟內純改名，內容完整保留，可隨時復原）。
+4. 搬移後重新對 `~/.claude` 與 `%APPDATA%` 跑 `grep -rl "tools\\synology-git-backend\|tools/synology-git-backend"`（排除 audit log 與剛搬移完的歸檔目錄自身），結果為空——確認沒有遺漏的殘留引用。另以 `Test-Path 'C:\Users\User\.claude\tools\synology-git-backend'` 確認回傳 `False`，原路徑已不存在。
+5. 在三個相關已封存檔案（`archive/done-fourth-copy-quoting-bug-20260906.md`、`archive/done-fo4-1-fo1b2-fix-20260907.md`、`archive/done-fourth-copy-ignorenoise-cli-expose-20260908.md`）各自段落末尾加一行「2026-10-03 收斂」加註，說明各自記錄的問題已隨本次獨立拷貝消失不需再處理，原文本身不重寫。
+
+## 2026-10-03 QA：逐項驗收（對照上方 Contract 的 5 條 acceptance criteria）
+
+1. config.json 的 `synologyGitBackendPath` 欄位值等於 Junction 路徑 —— **PASS**。實測讀回該欄位值為 `C:\\Users\\User\\.claude\\skills\\synology-git-backend\\synology-git-backend.ps1`，與 Junction 路徑逐字相符。
+2. 透過該路徑 `-Action describe`，capabilities 含 `move` —— **PASS**。實際執行輸出的 capabilities 清單含 `move`（與 `remove`、`remove-commit` 相鄰），確認走的是 canonical v2.11.4+ 版本。
+3. 獨立拷貝原路徑已不存在於原位置 —— **PASS**。`Test-Path 'C:\Users\User\.claude\tools\synology-git-backend'` 實測回傳 `False`；內容已完整保留於 `C:\Users\User\.claude\tools\_archived-synology-git-backend-fourth-copy-20261003\`，未遺失。
+4. 搬移後重新搜尋確認無殘留引用 —— **PASS**。`grep -rl` 對 `~/.claude` 與 `%APPDATA%` 全機搜尋舊路徑字串（排除 audit log 與歸檔目錄自身），結果為空輸出，沒有任何檔案仍寫死引用舊路徑。
+5. 三段舊記錄標記為已隨本次收斂消失 —— **PASS**。`archive/done-fourth-copy-quoting-bug-20260906.md`、`archive/done-fo4-1-fo1b2-fix-20260907.md`、`archive/done-fourth-copy-ignorenoise-cli-expose-20260908.md` 三個檔案均已於末尾加入「2026-10-03 收斂」段落，逐一指出各自記錄的根因（獨立於 canonical 的本機第四份副本）已隨本次 Junction 化收斂消失，原文保留未改寫。
+
+**結論**：5 條 acceptance criteria 全數 PASS。子項 2（Junction 化收尾）Execute+QA 完整走完。本檔案 2026-09-08 原始待辦（本機第四份副本終局遷移成 Junction，收斂成單一 source of truth）兩個子項（子項 1：`move` action 吸收進 canonical；子項 2：獨立拷貝搬移 + config.json 修正）均已完成，本待辦整體視為完成。
+
+**disposition**：已完成。依 `/project-run` 第 9 節收尾慣例，本檔案即將改名為 `done-fourth-copy-junction-migration-20260908.md`，`STATE.md` 對應索引項從待辦索引表移至已完成索引表。
+
 ---
 

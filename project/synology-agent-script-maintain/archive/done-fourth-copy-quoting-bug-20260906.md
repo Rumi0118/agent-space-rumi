@@ -24,5 +24,7 @@ disposition_note: 後續由2026-09-07 F-O4-1章節修復
 
 **與同一份 Contract 的另一組獨立 finding 交叉參照**：同一輪 `20260830-sgb-lock-closure-decision` Contract 的 O1b 稽核，針對同一個檔案（`C:\Users\User\.claude\tools\synology-git-backend\synology-git-backend.ps1`）另外發現了版本/capabilities 分岔（finding `F-O1b-SHA256`／`F-O1b-2`：本機版本 `2.8.0` 落後 remote 兩處部署點 `2.10.0` 兩個 minor version，缺 `write-commit`/`verify-published`/`delete-branch`/`publish-partial-force`，但本機反而多出 remote 已移除的 `move` capability），disposition 同為 defer，理由同樣是「此腳本本體不在該 Contract targets 範圍內」。這是**同一份本機檔案、同一輪 Contract 各自獨立發現的兩組不同性質問題**（本條是 quoting bug，F-O1b-2 是版本/功能落差），下方待辦清單第 1 項「盤點」時應一併處理，不要只修 quoting 卻忽略版本已落後兩個 minor version、缺少多個新 action 的事實。
 
+**2026-10-03 收斂**：本條記錄的根因——`~/.claude/tools/synology-git-backend/` 這份獨立於 canonical 的本機第四份副本——已隨 `items/done-fourth-copy-junction-migration-20260908.md` 子項 2 Junction 化收斂消失（獨立拷貝已搬移歸檔，`synology-agent-workspace` 改走 Junction 呼叫 canonical）。quoting bug 本身症狀已隨根因消失，不需要再單獨修復。
+
 ---
 
