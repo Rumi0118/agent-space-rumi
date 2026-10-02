@@ -62,10 +62,12 @@
 | — | publish noise檢測缺partial-force選項，已解決（2026-09-04） | [archive/todo-backlog-publish-partial-force-solved.md](archive/todo-backlog-publish-partial-force-solved.md) |
 | — | 新增「單檔原子讀取-比對-覆寫-commit」動作，防止多session併發改同一檔案的內容衝突，已完成（2026-09-05） | [archive/todo-backlog-atomic-write-commit-action-done.md](archive/todo-backlog-atomic-write-commit-action-done.md) |
 
-## 待辦索引表（77 項）
+## 待辦索引表（79 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-02 | 2026-10-02 新增待辦：`~/.claude/executions/` 累積 1292 個歷史 `execute-item` 執行產物，需要稽核腳本比對 `_audit.log` COMPLETE 紀錄以判斷安全可清理範圍，不應憑單次 session 片面判斷手動刪除；來源 `/close-check-rumi` 本輪 Intent 2 掃描 | [items/todo-executions-dir-audit-cleanup-script-20261002.md](items/todo-executions-dir-audit-cleanup-script-20261002.md) |
+| 2026-10-02 | 2026-10-02 新增待辦：`synology-git-backend.ps1` 的 `-LocalFile` 參數應自動正規化 MSYS/git-bash 風格路徑（等同 `cygpath -w` 行為），目前每次從 Bash 呼叫都需人工手動轉換才能避免 baseline/雜湊比對路徑不一致；來源 `/close-check-rumi` 本輪 Intent 2 掃描 | [items/todo-synology-git-backend-cygpath-autoconvert-wrapper-20261002.md](items/todo-synology-git-backend-cygpath-autoconvert-wrapper-20261002.md) |
 | 2026-10-02 | 2026-10-02 新增待辦：`deploy-item.ps1 -Op check` 對 `type: command` 的內容比對未正規化換行符號，`agent-framework` 的 `project-run-command` 實測被誤判 `MISMATCH`（去除 `\r` 後逐字元完全相同），來源 `/close-check-rumi` 本輪 `/framework-verify` 步驟 2 | [items/todo-deploy-item-crlf-false-mismatch-20261002.md](items/todo-deploy-item-crlf-false-mismatch-20261002.md) |
 | 2026-10-02 | 2026-10-02 新增待辦：bash shell cwd 位於目標目錄樹內時，`archive-move`（`Remove-Item -Recurse -Force`）會失敗且訊息不指路（「項目正在使用中」），需先 `cd` 到目錄樹外才能重試成功；來源 `/close-check-rumi` 本輪清理 `C:\ClaudeCode\tmp` 時實測 | [items/todo-archive-move-cwd-lock-20261002.md](items/todo-archive-move-cwd-lock-20261002.md) |
 | 2026-10-01 | 2026-10-01 新增待辦（原記錄於 `close-check-rumi` 專案 item 10，搬移整併至此，逐字保留原文）：`permission-lifecycle` 實際生效的 hook 副本（`C:\Users\User\.claude\hooks\permission-lifecycle\`）完全不在任何 `install-items.json` manifest 追蹤範圍內，`/space-verify` 回報「6/6 OK」沒有涵蓋它，是結構性缺口（非單次版本落後事實），待使用者裁示處理方向 | [items/todo-permission-lifecycle-hooks-dir-untracked-by-manifest-20261001.md](items/todo-permission-lifecycle-hooks-dir-untracked-by-manifest-20261001.md) |
