@@ -225,3 +225,159 @@ write/publish/list/status 內部邏輯，一律用原生 `ssh`/`scp` 子行程�
    Execute 階段產生的 README.md 更新 commit 本身作為 `-Action write-verify-publish` 的真實測試
    案例（即用腳本自己發布 README.md 的異動），兩次實際執行的完整指令與輸出都附進本 item 檔案的
    Evidence 段落。
+
+## Evidence（Execute 階段實測，2026-10-02）
+
+腳本本體落地在 `agent-space-rumi/skill/synology-git-backend/native-publish-verify.ps1`，
+README 說明落地在同目錄 `README.md`。以下是實際執行過程，**包含過程中發現並修正的三個真實
+bug**，不只附最終成功結果。
+
+### Bug 1（Execute 早期發現，已修正）：`git show --stat` 非互動 ssh 下截斷長路徑
+
+第一版 `verify-publish` 用 `git show --stat $ExpectCommit` 取檔案異動清單，對長檔名路徑會
+自動截斷並加 `...` 前綴（終端寬度假設所致），導致拿截斷後字串做 pattern 比對誤判不符
+（`[FAIL]`，但 commit 內容其實完全正確）。**修法**：改用 `git show --numstat --format=''`
+（機器可讀、不截斷）取代 `--stat` 做比對依據，重跑同一測試案例後三項核對全部 `[OK]`。
+
+### Bug 2（Execute 中期發現，已修正）：`$ErrorActionPreference='Stop'` + `2>&1` 把 ssh 的
+benign stderr 誤判成終止錯誤，造成假失敗回報
+
+腳本自我發布（`-Action write-verify-publish` 把 `native-publish-verify.ps1` 自己發布到遠端）
+第一次實測時，Step 1-3（baseline／scp／sha256）都 `[OK]`，但 Step 4（commit+push）卻以
+PowerShell `NativeCommandError` 中止，錯誤訊息就是 ssh client 自己印的 benign 提示：
+`Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hosts.`——這是
+全域 `$ErrorActionPreference = 'Stop'` 把透過 `2>&1` 併入 stdout 的這行 stderr 文字當成終止例外
+處理，與本專案既有待辦 `items/todo-bootstrap-install-pull-stderr-abort-20260930.md` 是同一類
+bug。
+
+**關鍵發現**：腳本當下回報 `EXIT=1`／失敗，但用原生 ssh 獨立核對遠端真實狀態後，發現
+commit+push 其實**已經真的成功落地**（`git log -3 --oneline` 第一行是
+`a11ec97 feat(synology-git-backend): add native-publish-verify.ps1 companion script`，檔案
+也確實存在於預期路徑）——也就是修正前的腳本版本對自己的這次呼叫**產生了假失敗回報**（操作
+其實成功，工具卻回報失敗）。這對一支「存在理由就是要讓成功/失敗回報可信」的工具而言，是和
+「假成功」同樣嚴重的缺陷，必須修正。
+
+**修法**：在 `Invoke-RemoteGit`／`Invoke-ScpUpload` 呼叫原生 `ssh`/`scp` 前，暫時把
+`$ErrorActionPreference` 設為 `'Continue'`，呼叫結束後在既有 `finally` 區塊內還原，與既有
+MSYS 環境變數 save/restore 手法並列。修正後重跑同一個自我發布指令：
+
+```
+MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*' powershell -NoProfile -File "C:\ClaudeCode\native-publish-verify.ps1" -Action write-verify-publish -LocalFile "C:\ClaudeCode\native-publish-verify.ps1" -RemoteRoot /home/jenkins/agent-space-rumi -RemotePath skill/synology-git-backend/native-publish-verify.ps1 -CommitMessage "fix(synology-git-backend): native-publish-verify.ps1 - avoid NativeCommandError from benign ssh/scp stderr under ErrorActionPreference=Stop"
+```
+
+輸出（節錄）：
+
+```
+[OK] Step 1: baseline status check
+[OK] Step 2: scp upload
+[OK] Step 3: sha256 verify
+local=114bbebcd88b45e8f71f42b4f612ed4f8652f76dc3c64cd590ec2e823a30fbbe remote=114bbebcd88b45e8f71f42b4f612ed4f8652f76dc3c64cd590ec2e823a30fbbe
+[OK] Step 4: commit + push
+[master 139b4af] fix(synology-git-backend): native-publish-verify.ps1 - avoid NativeCommandError from benign ssh/scp stderr under ErrorActionPreference=Stop
+ 1 file changed, 6 insertions(+)
+Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hosts.
+To git.synology.inc:rumilu/agent-space-rumi.git
+   a11ec97..139b4af  HEAD -> master
+[OK] Step 5: post-check
+RESULT: VERIFIED
+EXIT=0
+```
+
+這次 ssh 的同一行 host-key 警告仍然出現在輸出裡，但不再中止腳本——證實修法生效。
+
+### 正式測試案例 1：`-Action write-verify-publish` 發布 README.md 更新
+
+```
+MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*' powershell -NoProfile -File "C:\ClaudeCode\native-publish-verify.ps1" -Action write-verify-publish -LocalFile "C:\ClaudeCode\tmp_sgb_README.md" -RemoteRoot /home/jenkins/agent-space-rumi -RemotePath skill/synology-git-backend/README.md -CommitMessage "docs(synology-git-backend): document native-publish-verify.ps1 companion script"
+```
+
+輸出：
+
+```
+[OK] Step 1: baseline status check
+[OK] Step 2: scp upload
+[OK] Step 3: sha256 verify
+local=c56eab50f52fd2b17cabbda56d796a8eb18791056695760e28a14b5dc62475ec remote=c56eab50f52fd2b17cabbda56d796a8eb18791056695760e28a14b5dc62475ec
+[OK] Step 4: commit + push
+[master 232b1ff] docs(synology-git-backend): document native-publish-verify.ps1 companion script
+ 1 file changed, 25 insertions(+)
+[OK] Step 5: post-check
+RESULT: VERIFIED
+EXIT=0
+```
+
+### Bug 3（正式測試案例 2 執行時發現，已修正）：`verify-publish` 的 HEAD 核對有鬆散 fallback，
+會把「HEAD 沒有真的前進到預期 commit」誤報成 OK
+
+用 Contract 階段的 `3029fb4` 當 `-Action verify-publish` 測試案例時（此時遠端 HEAD 因上面兩次
+發布已前進到 `232b1ff`，`3029fb4` 已經是 3 個 commit 之前的歷史 commit），第一版腳本仍回報
+`[OK] HEAD/commit hash`。追查後發現原始實作在「`git log --oneline -3` 第一行 ≠ ExpectCommit」
+時，會 fallback 去用 `git show -s --format='%H...' $ExpectCommit` 核對該 commit 是否「存在且
+hash 正確」，只要 commit 存在於歷史中就視為 OK——這等於把「HEAD 是否真的前進到預期 commit」
+這個 Contract 明文的核心驗收目的（見本檔案「現象」段落 (a)）做鬆了，會讓「push 沒有真的讓分支
+前進」或「push 到錯誤分支」這類真實失敗被誤報成通過。
+
+**修法**：拿掉 fallback，HEAD 核對改為嚴格比對「`git log --oneline -3` 第一行 commit hash
+是否以 `-ExpectCommit` 為字首」，不符就直接 `[FAIL]`，不再嘗試用 `git show` 從寬認定。
+
+修正前後對照（同一個 `3029fb4`，此時已非目前 HEAD）：
+
+```
+$ ... -Action verify-publish -RemoteRoot /home/jenkins/agent-space-rumi -ExpectCommit 3029fb4 -ExpectTrailer "Co-Authored-By: Claude Sonnet 5" -ExpectStatPattern "todo-native-ssh-postpublish"
+[FAIL] HEAD/commit hash: expected prefix '3029fb4', log head line: '232b1ff docs(synology-git-backend): document native-publish-verify.ps1 companion script'
+[OK] commit trailer contains 'Co-Authored-By: Claude Sonnet 5'
+[OK] diff --numstat matches pattern 'todo-native-ssh-postpublish'
+RESULT: MISMATCH
+EXIT=6
+```
+
+改用目前真正的 HEAD（`232b1ff`）重測，確認修法沒有破壞正常情況：
+
+```
+$ ... -Action verify-publish -RemoteRoot /home/jenkins/agent-space-rumi -ExpectCommit 232b1ff -ExpectTrailer "Co-Authored-By: Claude Sonnet 5" -ExpectStatPattern "README"
+[OK] HEAD/commit hash: expected prefix '232b1ff', log head line: '232b1ff docs(synology-git-backend): document native-publish-verify.ps1 companion script'
+[OK] commit trailer contains 'Co-Authored-By: Claude Sonnet 5'
+[OK] diff --numstat matches pattern 'README'
+RESULT: VERIFIED
+EXIT=0
+```
+
+修正本身也用腳本自己發布（第三次自我發布）：
+
+```
+MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*' powershell -NoProfile -File "C:\ClaudeCode\native-publish-verify.ps1" -Action write-verify-publish -LocalFile "C:\ClaudeCode\native-publish-verify.ps1" -RemoteRoot /home/jenkins/agent-space-rumi -RemotePath skill/synology-git-backend/native-publish-verify.ps1 -CommitMessage "fix(synology-git-backend): native-publish-verify.ps1 - make verify-publish HEAD check strict, drop misleading git-show fallback"
+```
+
+輸出（節錄）：`RESULT: VERIFIED`，`EXIT=0`，新 HEAD 為 `64c5928`。
+
+### 正式測試案例 2（最終確認）：`-Action verify-publish` 核對修正本身這次 commit
+
+```
+MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*' powershell -NoProfile -File "C:\ClaudeCode\native-publish-verify.ps1" -Action verify-publish -RemoteRoot /home/jenkins/agent-space-rumi -ExpectCommit 64c5928 -ExpectTrailer "Co-Authored-By: Claude Sonnet 5" -ExpectStatPattern "native-publish-verify"
+```
+
+輸出：
+
+```
+[OK] HEAD/commit hash: expected prefix '64c5928', log head line: '64c5928 fix(synology-git-backend): native-publish-verify.ps1 - make verify-publish HEAD check strict, drop misleading git-show fallback'
+[OK] commit trailer contains 'Co-Authored-By: Claude Sonnet 5'
+[OK] diff --numstat matches pattern 'native-publish-verify'
+RESULT: VERIFIED
+EXIT=0
+```
+
+### 遠端落地 commit 序列（本次 Execute 階段，`agent-space-rumi` repo，`master` 分支）
+
+| commit | 內容 |
+|---|---|
+| `a11ec97` | 新增 `native-publish-verify.ps1`（Bug 2 修正前版本；腳本自報失敗但實際已成功落地） |
+| `139b4af` | 修正 Bug 2（ErrorActionPreference stderr 誤判） |
+| `232b1ff` | README.md 新增 companion script 說明 |
+| `64c5928` | 修正 Bug 3（verify-publish HEAD 核對改嚴格） |
+
+### 小結
+
+三個 bug 都是**實測才發現**，不是程式碼審閱能預先看出——完全呼應本待辦的核心理由（見「現象」
+段落）：連自己新寫的核對工具，都不能只憑一次執行「看起來過了」就信任，必須反覆用真實指令、
+真實遠端狀態交叉驗證。驗收標準三項（實際跑過兩種 Action、失敗需非 0 exit 且不得誤導、
+`/contract-check` GREEN）中，前兩項已在上方完整呈現；第三項見下一節 QA。
