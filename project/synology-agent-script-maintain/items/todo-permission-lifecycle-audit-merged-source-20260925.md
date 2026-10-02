@@ -372,3 +372,12 @@ powershell.exe -NoProfile -Command *)  [exec-log] [log:93x/40v]
   - 專案層級 `C:\ClaudeCode\.claude\settings.local.json`（非 git 專案）：檔案過大，`ConvertFrom-Json` 直接剖析失敗；改用 Grep 對 `^\s*"(Bash|Read|Write|Edit|WebFetch|mcp__)` 做行數計數，確認恰為 **3466** 條，與 hook 回報的 delta 數字完全吻合——與上方 2026-09-21／2026-09-26／2026-10-01 三次已記錄的同一模式一致（逐次工具呼叫各自落地成一次性規則，非使用者層級規則暴增）。
   - 本次僅做診斷與既有機械收尾動作，**未對 `settings.local.json` 本身做任何清理**（無論是否 `-DryRun`）；該檔案的實際瘦身仍是獨立、尚待使用者核准的後續工作，不併入本次機械收尾範圍。
 - 已執行的機械收尾動作（同上方歷次慣例，非判斷性）：`update-watermark`（基準更新為使用者層級的 43）、`clear-audit-flag`（已刪除 `pending-audit.json`）。
+
+## 2026-10-03 補充（本機 C:\ClaudeCode，UserPromptSubmit hook 每日 hygiene 提示，Signal B，本輪 `/close-check-rumi` 執行）
+
+- 訊號：allow rule 數量 **3518**，watermark **43**，delta **3475**，超過 threshold 30（`pending-audit.json` 內容：`{"ts":"2026-10-03T00:30:59","currentCount":3518,"watermark":43,"delta":3475,"threshold":30}`）。
+- 本次已執行第 C 節診斷：
+  - 使用者層級 `~/.claude/settings.json`：直接 `ConvertFrom-Json` 確認恰為 **43** 條，與 watermark 完全相符——使用者層級本身乾淨，未變動，delta 的量體完全不是來自這裡。
+  - 專案層級 `C:\ClaudeCode\.claude\settings.local.json`（非 git 專案）：檔案過大，`ConvertFrom-Json` 直接剖析失敗（中文編碼錯誤訊息，非結構性問題）；改用 Grep 對 `^\s*"(Bash|Read|Write|Edit|WebFetch|mcp__)` 做行數計數，確認恰為 **3475** 條，與 hook 回報的 delta 數字完全吻合——與上方 2026-09-21／2026-09-26／2026-10-01／2026-10-02 四次已記錄的同一模式一致（逐次工具呼叫各自落地成一次性規則，非使用者層級規則暴增）。
+  - 本次僅做診斷與既有機械收尾動作，**未對 `settings.local.json` 本身做任何清理**（無論是否 `-DryRun`）；該檔案的實際瘦身仍是獨立、尚待使用者核准的後續工作，不併入本次機械收尾範圍。
+- 已執行的機械收尾動作（同上方歷次慣例，非判斷性）：`update-watermark`（基準更新為使用者層級的 43）、`clear-audit-flag`（已刪除 `pending-audit.json`）。
