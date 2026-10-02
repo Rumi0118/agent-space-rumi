@@ -52,3 +52,18 @@ session 的任務（close-check-rumi 收尾、coding-style 編譯）完全無關
   commit && git push`，完全不觸碰 `synocam/` 內容，一次成功（commit `ed4d098`）。
 - 建議往後遇到同一現象，優先用這個 SSH scoped commit 手法，而非 `-IgnoreNoise`——範圍更精確、不依賴
   `-IgnoreNoise`/`pull --rebase` 的已知落差。
+
+## 2026-10-02 已解決
+
+使用者在本次對話中明確確認：「`synocam/` 這個是我手動放的，幫我提交」——解除了本項目原先「待使用者
+裁示」的狀態。依本檔「建議下一步」記載的流程，直接在 NAS 端原生 commit（非透過
+`synology-git-backend.ps1` wrapper）：
+
+```
+ssh -p 23231 root@rumi725p.synology.me "cd /home/jenkins/agent-workspace && git add synocam/ && git commit ... && git push origin master"
+```
+
+執行前先用 `git status --porcelain=v1 | wc -l` 確認整個 working tree 未提交範圍剛好等於 1（只有
+`?? synocam/` 這一行，無其他併發 session 的改動混在一起），確認範圍乾淨無歧義後才動手。結果：
+181 個檔案、commit `74d88bc`，`git push origin master` 直接成功（無需 `pull --rebase`，本地未落後
+上游）。本項目關閉。
