@@ -381,3 +381,13 @@ powershell.exe -NoProfile -Command *)  [exec-log] [log:93x/40v]
   - 專案層級 `C:\ClaudeCode\.claude\settings.local.json`（非 git 專案）：檔案過大，`ConvertFrom-Json` 直接剖析失敗（中文編碼錯誤訊息，非結構性問題）；改用 Grep 對 `^\s*"(Bash|Read|Write|Edit|WebFetch|mcp__)` 做行數計數，確認恰為 **3475** 條，與 hook 回報的 delta 數字完全吻合——與上方 2026-09-21／2026-09-26／2026-10-01／2026-10-02 四次已記錄的同一模式一致（逐次工具呼叫各自落地成一次性規則，非使用者層級規則暴增）。
   - 本次僅做診斷與既有機械收尾動作，**未對 `settings.local.json` 本身做任何清理**（無論是否 `-DryRun`）；該檔案的實際瘦身仍是獨立、尚待使用者核准的後續工作，不併入本次機械收尾範圍。
 - 已執行的機械收尾動作（同上方歷次慣例，非判斷性）：`update-watermark`（基準更新為使用者層級的 43）、`clear-audit-flag`（已刪除 `pending-audit.json`）。
+
+## 2026-10-04 補充（本機 C:\ClaudeCode，UserPromptSubmit hook 每日 hygiene 提示，Signal B）
+
+- 訊號（以本機當下 `pending-audit.json` 實際內容為準，略晚於 hook 最初回報文字）：allow rule 數量 **2501**，watermark **50**，delta **2451**，超過 threshold 30（`pending-audit.json` 內容：`{"ts":"2026-10-04T01:57:55","currentCount":2501,"watermark":50,"delta":2451,"threshold":30}`）。
+- 本次已執行第 C 節診斷：
+  - 使用者層級 `~/.claude/settings.json`：直接 `ConvertFrom-Json` 確認恰為 **50** 條，與 watermark 完全相符——使用者層級本身乾淨，未變動，delta 的量體不是來自這裡。
+  - 專案層級 `C:\ClaudeCode\.claude\settings.local.json`：Grep 對 `^\s*"(Bash|Read|Write|Edit|WebFetch|mcp__)` 做行數計數，為 **2443** 條，與 delta 2451 大致吻合（差 8，推測是計數當下與 `pending-audit.json` 寫入時間差造成的微幅變動，非結構性落差）——與上方歷次（2026-09-21／09-26／10-01／10-02／10-03）已記錄的同一模式一致（逐次工具呼叫各自落地成一次性規則，非使用者層級規則暴增）。
+  - 本次僅做診斷與既有機械收尾動作，**未對 `settings.local.json` 本身做任何清理**；該檔案的實際瘦身仍是獨立、尚待使用者核准的後續工作，不併入本次機械收尾範圍。
+- 已執行的機械收尾動作（同上方歷次慣例，非判斷性）：`update-watermark`（基準更新為使用者層級的 50）、`clear-audit-flag`（已刪除 `pending-audit.json`）。
+- 附帶釐清（本次曾誤判、特此記錄避免下次重犯）：本次一度誤以為 `permission-lifecycle-audit` 專案「沒有現行落腳處」，並據此另立一份高優先權待辦（`items/todo-high-permission-lifecycle-audit-project-location-20261004.md`，已撤銷未發布）。實際上其內容早在 2026-09-25 就已整併進本檔（見檔頭），且此後每次 watermark 觸發（09-26／10-01／10-02／10-03）都持續補記於此——本項目本身就是現行落腳處，並無位置未定的問題。
