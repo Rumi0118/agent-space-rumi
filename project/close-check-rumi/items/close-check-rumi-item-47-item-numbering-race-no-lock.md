@@ -98,3 +98,45 @@ raw-ssh-readonly-find-blocked-by-classifier.md`）——對方改號時只是另
 
 維持本項「待使用者裁示」狀態不變——本次補充只處理了具體殘留物，未改變是否要投資鎖定/序號分配
 機制本身的裁決。
+
+## 2026-10-04 裁示與處理（`/project-run`）
+
+**裁示**：使用者經 `AskUserQuestion` 確認「建議下一步」第 1 點值得做——把一致性檢查排進
+`/close-check-rumi` 固定流程（對應「值得做：把一致性檢查排進固定流程（推薦）」）。
+
+**處理路徑判斷（輕/重量路徑）**：本項與 item 34 同批由使用者裁示**直接採輕量路徑執行**，理由同
+[[close-check-rumi-item-34-framework-verify-basehash-false-dirty]] 的記錄（重量機制設計對象是有
+測試覆蓋的 SKILL 資產、item 51 已有重量機制跑不動的前例、改動本身可逆），不重複展開；補充本項
+特有的範圍判斷：目標檔案 `commands/close-check-rumi.md` 雖然是「command 定義檔」，但 `project-run`
+README 明確把「command 定義檔」這條治理觸發條件限定在 **agent-framework 下**（原文：「agent-framework
+下 SKILL.md／README.md／command 定義檔」），本檔案實際位於 `agent-space-rumi` repo（`commands/
+close-check-rumi.md`），不落在該治理觸發範圍內，屬單一 repo 內部流程檔，進一步支持輕量路徑
+Tier 3（單一檔案、單一步驟）的歸類。
+
+**實作方式的額外發現（Plan 階段決定的一部分）**：原本「建議下一步」第 1 點設想直接呼叫既有
+`skills/project-run/script/check-state-items-consistency.ps1`。但實測對本專案執行後發現**該
+script 與本專案命名慣例不相容**：其連結比對正則寫死為 `items/(?:todo|done)-[^)]+\.md`，只認
+`asset-set` 通用的 `items/todo-*.md`／`items/done-*.md` 格式；本專案實際慣例是
+`items/close-check-rumi-item-N-<slug>.md`（無 todo-/done- 前綴）＋完成後移至 `archive/`（而非原地
+改名為 done-），兩者完全對不上。對本專案 `agent-space-rumi/project/close-check-rumi` 實測執行
+`check-state-items-consistency.ps1 -ProjectPath <本專案路徑>`，結果把現存全部 11 個 item 檔案
+（`close-check-rumi-item-7/24/29/32/38/39/44/47/51/52/53`）連同 `items/README.md` 一律誤判為
+`ORPHANED`（因為正則從未命中 `STATE.md` 任何一列實際連結格式），退出碼 `1`——這不是真實的
+DANGLING/ORPHANED 訊號，是 script 與本專案命名慣例不相容導致的全面假陽性。
+
+因此本項**不直接呼叫該共用 script**，改為在 `commands/close-check-rumi.md` 步驟 5 內寫入
+本專案專屬的核對邏輯（沿用 ORPHANED/DANGLING 兩個概念本身，只是比對依據改為本專案實際的
+`items/close-check-rumi-item-*.md` + `archive/close-check-rumi-item-*.md` 命名慣例，不綁定
+`todo-/done-` 前綴）。這個判斷本身不需要另外詢問使用者裁示——選擇「不修改共用 script」是更保守、
+風險更低的做法（完全不影響其他專案對該共用 script 的既有使用方式，不構成跨專案共用慣例變更），
+屬於 Plan 階段「決定做法」範圍內的技術選擇，不是範圍外的治理決策。
+
+**Contract**：在 `commands/close-check-rumi.md` 步驟 5（待辦分類記錄）新增一段機械化一致性核對
+規則文字，把 DANGLING/ORPHANED 偵測排進每輪固定執行項目。驗收標準：
+1. `commands/close-check-rumi.md` 步驟 5 新增上述核對規則的文字說明（含為何不直接呼叫共用 script
+   的註記）。
+2. 有一筆明確 commit 記錄此次新增及原因。
+3. 已推送至上游。
+4. 實測驗證：依新增規則描述的核對邏輯，對目前 `close-check-rumi` 專案實際跑一次（手動依文字步驟
+   比對 `items/`／`archive/` 實際檔案 vs `STATE.md` 索引列），確認規則本身邏輯可行、且能正確反映
+   本專案當下的實際一致性狀態（而非只是新增一段文字但邏輯本身不可行或與現況不符）。
