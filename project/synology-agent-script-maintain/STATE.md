@@ -64,10 +64,11 @@
 | — | publish noise檢測缺partial-force選項，已解決（2026-09-04） | [archive/todo-backlog-publish-partial-force-solved.md](archive/todo-backlog-publish-partial-force-solved.md) |
 | — | 新增「單檔原子讀取-比對-覆寫-commit」動作，防止多session併發改同一檔案的內容衝突，已完成（2026-09-05） | [archive/todo-backlog-atomic-write-commit-action-done.md](archive/todo-backlog-atomic-write-commit-action-done.md) |
 
-## 待辦索引表（81 項）
+## 待辦索引表（82 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-03 | 2026-10-03 新增待辦（`/close-check-rumi` 步驟 1 收尾掃描 Intent 2，轉錄自 `project-systematize` 整理 `execute-item-tdd-maintain` 時發現的既有項目，非重新調查）：`execute-item` 的 PreToolUse `allowed_paths` 守門規則從未註冊進 `settings.json`／`settings.local.json`，守門規則只存在於設計文件裡，執行期並無任何攔截在運作；加入本待辦只是記錄動作存在，實際補登 matcher 設定仍待使用者裁示 | [items/todo-execute-item-pretooluse-guard-unregistered-20261003.md](items/todo-execute-item-pretooluse-guard-unregistered-20261003.md) |
 | 2026-10-03 | 2026-10-03 新增待辦（`/close-check-rumi` 步驟 1 收尾掃描 Intent 2）：`agent-framework` 本機 clone push 到 NAS 的側分支＋SSH merge workaround（含「主機端 merge 要用側分支裸名稱、不可加 `origin/` 前綴」細節）應固化成腳本 | [items/todo-agent-framework-push-sidebranch-bare-name-20261003.md](items/todo-agent-framework-push-sidebranch-bare-name-20261003.md) |
 | 2026-10-02 | 2026-10-02 新增待辦（`/close-check-rumi` 步驟 1 收尾掃描 Intent 2）：`git-sync-status` 六路分類器沒有把「NAS 不可達」當成獨立分類，`nas.reachable=false` 時 ahead/behind 預設 0，若本地也剛好 ahead=0/behind=0 會誤判成 `OK` | [items/todo-nas-unreachable-classification-gap-20261002.md](items/todo-nas-unreachable-classification-gap-20261002.md) |
 | 2026-10-02 | 2026-10-02 新增待辦：`agent-space-rumi` 本機 Windows clone `core.autocrlf=true` 且無 `.gitattributes`，導致每次簽出/編輯都把 LF 重寫成 CRLF，產生與 NAS/上游逐位元組相同、但換行符號不同的假性 `M` 噪音，持續污染 `close-check-rumi`／`sync-status.ps1` 的 dirty 判斷；建議二擇一機械式修法（本機 `core.autocrlf false`／`input`，或 repo 根目錄新增 `.gitattributes` 統一 `eol=lf`），是否／由誰執行待使用者裁示；來源 `/close-check-rumi` 本輪步驟 2 診斷 [[item-50-local-clone-reconcile-blocked]] 時發現 | [items/todo-agent-space-rumi-local-clone-autocrlf-noise-20261002.md](items/todo-agent-space-rumi-local-clone-autocrlf-noise-20261002.md) |
