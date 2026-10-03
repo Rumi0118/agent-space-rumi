@@ -78,3 +78,23 @@ session 在同一時間也把下一個號碼判斷為 52，但尚未走到 commi
 同時搶到同一號碼、且其中一邊尚未落地 commit 的即時案例（過去多筆補充段落記載的是事後複查
 才發現的撞號後果），可作為本項目「缺乏鎖定機制」結論的直接佐證，不改變既有「待使用者裁示
 是否要建立鎖定/序號分配機制」的建議下一步。
+
+## 2026-10-03 補充（`/project-run` 執行，該撞號實例後續結果）
+
+核對發現對方 session 確實已自行發現衝突並改號：`close-check-rumi-item-53-raw-ssh-readonly-
+find-blocked-by-classifier.md` 已存在，內容與當初卡在 52 號的未提交草稿逐字相同（僅標題行
+編號不同），對應 `STATE.md` 索引列也已正確指向 53 號檔名——對方 session 的補救完全正確。
+
+但遺留問題：原本卡在 52 號的未提交草稿 `close-check-rumi-item-52-raw-ssh-readonly-find-
+blocked-by-classifier.md` 本身並未被對方刪除，核對 NAS 端 `git status` 確認其仍以**未追蹤檔案**
+的狀態殘留在共用 working tree 中（`?? project/close-check-rumi/items/close-check-rumi-item-52-
+raw-ssh-readonly-find-blocked-by-classifier.md`）——對方改號時只是另外新建 53 號檔案，沒有清掉
+原本 52 號那份草稿。由於內容已完整保留於 53 號（逐字核對一致），且該檔案從未進入任何 commit、
+也不被 STATE.md 任何索引列引用，判定為純粹的殘留垃圾，已用
+`synology-git-backend.ps1 -Action remove` 直接清除，`git status` 核對 NAS working tree 恢復
+乾淨。這是本項目「缺乏鎖定機制」風險第一次完整走完「碰撞→補救→殘留垃圾未清→事後清理」全流程
+的實例，佐證建議下一步第 1 點（機械化 DANGLING/ORPHANED 偵測）若當時已啟用，這次殘留垃圾會在
+下一輪掃描時被自動抓出，不需要仰賴人工比對發現。
+
+維持本項「待使用者裁示」狀態不變——本次補充只處理了具體殘留物，未改變是否要投資鎖定/序號分配
+機制本身的裁決。
