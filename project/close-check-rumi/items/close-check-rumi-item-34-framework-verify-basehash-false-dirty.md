@@ -50,3 +50,32 @@
 
 本次未自行修改任何 command 檔或新增 `.gitignore`，純粹回報現況；`/framework-install` 依契約拒絕
 執行，本機 agent-framework clone 內容本身未受影響（三層 HEAD 仍一致，差異純粹是未追蹤的側車檔）。
+
+## 2026-10-04 裁示與處理（`/project-run`）
+
+**裁示**：使用者經 `AskUserQuestion` 選擇「建議下一步」選項 (b)——在 `agent-framework` repo 根目錄
+新增 `.gitignore`，排除 `*.basehash` 與既知側車/稽核噪音。
+
+**處理路徑判斷（輕/重量路徑）**：本項改動對象是 `agent-framework` 根目錄新增 `.gitignore`，依
+`project-run` README 的治理檔案判準屬於會影響所有機器日後 verify/install 判斷結果的共享治理變更，
+本專案過去處理 `agent-framework` 異動的慣例是走完整 `/asset-set`+`/execute-division`+`/execute-item`
+重量路徑。但使用者在本輪針對本項與 item 47 一併裁示：**直接採輕量路徑執行**，理由如下：
+1. 重量機制（RED-first TDD、script 強制覆蓋率檢查、asset-shape 偵測）設計對象是「有測試覆蓋的
+   SKILL 資產」，一個單純的 `.gitignore` 新增不具備可測試的程式邏輯形狀，套用該機制會是形式大於
+   實質的空轉。
+2. 已有 item 51 的前例：同類小範圍、單一分支的改動套用重量機制「跑不動」（`contract-check` 背後
+   script 未部署、branch-diff 設計與單分支流程不匹配），改以人工核對驗收標準取代，顯示重量路徑
+   不是本類改動唯一可行選項。
+3. 改動本身風險可逆——`.gitignore` 僅新增排除規則，不刪除/修改任何既有追蹤內容，誤判可直接刪除
+   該檔案或規則行還原，不符合「難以逆轉」判準。
+綜合上述比例原則判斷，本項改動範圍單一（單一檔案、單一動作），依本 SKILL 第 2 節歸類為輕量路徑
+Tier 3。
+
+**Contract**：在 `agent-framework` NAS 端 repo 根目錄新增 `.gitignore`，內容至少排除
+`*.basehash`、`skill/synology-git-backend/publish-ignorenoise-audit.log`、
+`skill/synology-git-backend/auto-sync-cache.json` 三類既知噪音。驗收標準：
+1. `agent-framework` 根目錄存在 `.gitignore`，且內容包含上述三條排除規則。
+2. 有一筆明確 commit 記錄此次新增及原因。
+3. 已推送至上游。
+4. 實測驗證：核對本機 `agent-framework` clone 目前已存在的 5 個 `*.basehash` 側車檔案，新增
+   `.gitignore` 生效後，`git status --porcelain` 不再將其列為未追蹤檔案（即 `DIRTY` 誤判根因已解除）。
