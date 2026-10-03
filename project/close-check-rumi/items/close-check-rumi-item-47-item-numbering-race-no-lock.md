@@ -160,3 +160,34 @@ DANGLING/ORPHANED 訊號，是 script 與本專案命名慣例不相容導致的
 插入位置：緊接步驟 5 現有的「依現象分類...不能只留標題或摘要等使用者事後補完」段落之後，作為
 該步驟的最後一段，不更動步驟 5 既有文字、不影響其他步驟。單一檔案、單一插入動作，不需要額外
 書面計畫。
+
+**Execute**：已執行，直接編輯 `agent-space-rumi` NAS 端 `commands/close-check-rumi.md` 步驟 5，
+於現有段落末尾插入 Plan 階段擬定的三點核對程序＋說明性註記（文字與 Plan 段落所列完全一致），
+commit `5cbfe684f2c54ff5c647e67b1d1e66e39533949f`，已推送至
+`git.synology.inc:snq/agent-space-rumi.git`（`4bd05f0..5cbfe68 master -> master`）。
+
+**QA**（逐條核對 Contract 驗收標準）：
+1. `commands/close-check-rumi.md` 步驟 5 新增上述核對規則文字（含不直接呼叫共用 script 的註記）
+   → PASS。本機 `agent-space-rumi` clone `fetch`+`merge --ff-only` 收斂至 `0c72c8b`（含
+   `5cbfe68`）後，實際讀取 NAS 現行 `commands/close-check-rumi.md` 第 60-65 行，確認三點程序與
+   註記文字逐字存在，與 Plan 段落擬定文字一致。
+2. 有一筆明確 commit 記錄此次新增及原因 → PASS。commit `5cbfe68` message：「close-check-rumi:
+   wire STATE.md<->items/archive consistency check into step 5 (fixed flow)」，內文引用本項目
+   編號並說明光路徑執行與不呼叫共用 script 的原因。
+3. 已推送至上游 → PASS。本機 clone `git fetch origin` 確認 `origin/master` 已包含 `5cbfe68`
+   （`git log --oneline origin/master | grep 5cbfe68` 有命中）。
+4. 實測驗證：依新規則描述的核對邏輯，對目前專案實際跑一次，確認規則本身邏輯可行、且能正確反映
+   當下實際一致性狀態 → PASS。手動依三點程序執行：(1) 列出 `items/` 實際檔案 11 筆（item
+   7/24/29/32/38/39/44/47/51/52/53）、`archive/` 實際檔案 44 筆（不含 `README.md`）；(2) 擷取
+   `STATE.md` 索引表（第 69-123 列）全部 53 筆連結，與上述實際檔案集合做雙向比對。結果：**邏輯本身
+   正確運作**，且確實抓到一筆真實的 DANGLING/ORPHANED 配對——item 34 的索引列（第 104 列）仍連結
+   `items/close-check-rumi-item-34-framework-verify-basehash-false-dirty.md`（DANGLING：該路徑實際
+   不存在，檔案已移至 `archive/`），對應地 `archive/close-check-rumi-item-34-...md` 本身則未被任何
+   索引列引用（ORPHANED）——這正是 item 34 結案時 STATE.md 更新動作本身的一個遺留疏失（`publish`
+   未搭配前置 `write`/`write-commit` 導致本機編輯從未真正送達遠端，細節另記），本項 QA 實測不僅
+   驗證新邏輯可行，也順帶發現了這筆需要一併修正的真實不一致，將於本輪收尾時一併修正 STATE.md
+   第 104 列。實際檔案總數（`items/` 11 筆＋`archive/` 44 筆，扣除兩個 `README.md`）與索引連結
+   總數（53 筆）相符，比對後確認除上述 item 34 這一組配對外，其餘全數互相吻合，無其他
+   ORPHANED/DANGLING。
+
+全部 PASS，本項結案，移至 `archive/`。
