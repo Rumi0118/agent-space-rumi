@@ -140,3 +140,23 @@ DANGLING/ORPHANED 訊號，是 script 與本專案命名慣例不相容導致的
 4. 實測驗證：依新增規則描述的核對邏輯，對目前 `close-check-rumi` 專案實際跑一次（手動依文字步驟
    比對 `items/`／`archive/` 實際檔案 vs `STATE.md` 索引列），確認規則本身邏輯可行、且能正確反映
    本專案當下的實際一致性狀態（而非只是新增一段文字但邏輯本身不可行或與現況不符）。
+
+**Plan**（Tier 3，單一檔案、單一步驟）：在 `commands/close-check-rumi.md` 步驟 5 現有段落
+（「本 command 執行完使用者即關閉視窗...」後）新增一段文字，內容為：
+
+> 本步驟執行完畢前，固定對本專案 `STATE.md` 與 `items/`／`archive/` 目錄做一次機械化一致性核對：
+> 1. 列出 `items/` 與 `archive/` 目錄下所有 `close-check-rumi-item-*.md` 實際檔案（排除
+>    `README.md`、`_` 開頭與 `.basehash` 側車檔）。
+> 2. 核對 `STATE.md` 每一列連結實際指向的檔案是否存在（DANGLING：連結指向不存在的檔案）；核對
+>    上述實際檔案是否都至少被 `STATE.md` 一列連結引用（ORPHANED：檔案存在但未被任何索引列引用）。
+> 3. 若有 ORPHANED 或 DANGLING，當場修正（補上遺漏連結或移除失效連結），不留到下一輪才發現。
+>
+> （註：`skills/project-run/script/check-state-items-consistency.ps1` 的連結比對正則只認
+> `items/(todo|done)-*.md` 格式，與本專案 `items/close-check-rumi-item-N-<slug>.md` + 完成後移至
+> `archive/` 的既有命名慣例不相容——實測對本專案執行會把全部現存 item 檔案連同 `items/README.md`
+> 一律誤判為 ORPHANED（正則從未匹配 `STATE.md` 任何連結），因此本步驟不直接呼叫該共用 script，
+> 改用上述本專案專屬的核對邏輯，避免把跨專案共用的 script 行為綁死成本專案命名慣例的特例。）
+
+插入位置：緊接步驟 5 現有的「依現象分類...不能只留標題或摘要等使用者事後補完」段落之後，作為
+該步驟的最後一段，不更動步驟 5 既有文字、不影響其他步驟。單一檔案、單一插入動作，不需要額外
+書面計畫。
