@@ -120,6 +120,7 @@
 | [`agent-space-rumi` 本機 clone（`C:\Users\User\...`）卡在真實衝突 `e719e5b`，已由 take-origin 合併解決](archive/close-check-rumi-item-50-local-clone-reconcile-blocked.md) | 已解決（2026-10-03：merge commit `82c2184` 採用 origin 版本收斂，確認本機與 origin/master 完全一致，移至 archive/；與 item 51（另一台機器的獨立衝突實例）為不同事件，見 item 50 全文補充段落） |
 | [`agent-space-rumi` 本機 clone（`C:\Users\Synology\...`）與 NAS/上游真實 `DIVERGED`，測試合併出現真實衝突，已 abort 停下回報](items/close-check-rumi-item-51-agent-space-rumi-diverged-real-conflict.md) | 待使用者裁示合併策略（2026-10-03 補充：分歧擴大為 ahead 7/behind 145，同 6 個檔案仍真實衝突；item 29/44 已確認為同一事實，請一併併入本項裁示，見 item 51 全文「建議下一步」） |
 | [git-bash 下 mv 到雙引號+結尾反斜線路徑，來源消失但目的地找不到檔案](items/close-check-rumi-item-52-gitbash-mv-quoted-backslash-destination-lost.md) | 待後續重現測試確認根因（本次內容零價值無損失，見 item 52 全文「建議下一步」） |
+| [唯讀跨 repo `ssh ... find` 迴圈被 Claude Code auto mode 分類器整句擋下，與既有 item 17/42 的「寫入類」擋下原因不同](items/close-check-rumi-item-53-raw-ssh-readonly-find-blocked-by-classifier.md) | 待使用者裁示（2026-10-03 新增：唯讀 `find` 操作被攔截，理由僅泛用「Blocked by classifier」、無 `[Modify Shared Resources]` 字樣，與既有寫入類攔截案例性質不同，見 item 53 全文「建議下一步」） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
@@ -1187,3 +1188,30 @@ symlink 的正本歸屬做人工判斷，見 item 39 全文「建議下一步」
 步驟 1 中另一筆發現（agent-framework push side-branch SSH-merge 需用裸分支名稱，不可加
 `origin/` 前綴）已依 Session 收尾要求規則 1 記錄到 `synology-agent-script-maintain`
 專案（非本專案範圍），NAS commit `03d0294`，不在本次 close-check-rumi 待辦清單內。
+
+### 2026-10-03（本輪，當日第三次 `/close-check-rumi` 完整六步執行，`C:\Users\User\...` 這台機器）
+
+接續上面兩節（同日已有兩輪執行：一輪完成 `items/` backlog 回顧與 item 27/46/50 結案、
+另一輪新增 item 52）之後，本輪為同日第三次完整六步執行，與上一輪（item 52 新增）為
+**併發的不同 session**，發現當下 NAS working tree 已有對方尚未提交的 STATE.md／item-7／
+item-52 異動，本輪發布時已改用對方最新版本為底插入，未覆蓋對方內容，另把本輪原擬編號
+52 的新項目改為 53 以避開編號碰撞（即 item-47 記載的「多 session 併發編號無鎖定」風險
+的又一次實際發生）。本輪摘要：
+
+- 步驟 2（四 repo 三層同步）：檢查時四個 repo（`agent-framework`／`agent-knowledge`／
+  `agent-workspace`／`agent-space-rumi`）在 NAS↔上游（及兩個有本機 clone 的 repo 的
+  本機↔NAS↔上游）三層已全數 0 ahead/0 behind、工作區乾淨，**零修復動作**——與本專案
+  `items/`/`archive/` 累積的大量歷史阻塞案例形成鮮明對比，記錄供後續參考，不另開待辦。
+- 步驟 3/4（`/framework-verify`／`/space-verify`）：兩者皆為完全 `OK`（`agent-framework`
+  18/18 部署項目 `OK`；`agent-space-rumi` 6/6 部署項目 `OK`），未觸發
+  `/framework-install`／`/space-install`。
+- 步驟 5（待辦分類記錄）：新增 item 53（見上方索引列與
+  `items/close-check-rumi-item-53-raw-ssh-readonly-find-blocked-by-classifier.md` 全文）——
+  唯讀跨 repo 原生 `ssh ... find` 迴圈被 Claude Code auto mode 分類器整句擋下，理由僅泛用
+  「Blocked by classifier」、不帶既有 item 17/42 記載的 `[Modify Shared Resources]` 字樣，
+  判定為與既有寫入類攔截案例不同性質的新現象。
+- 另確認：`synology-agent-script-maintain/STATE.md` 已記載一筆**同日稍早、非本輪**的
+  watermark／allow-rule-delta 修復（2026-10-03 補記於
+  `items/todo-permission-lifecycle-audit-merged-source-20260925.md`，delta 3475／總數 3518，
+  已執行 `update-watermark`/`clear-audit-flag`）——本輪未重複處理、亦不重複記為本輪發現，
+  僅在此註記避免誤認為本輪新增。
