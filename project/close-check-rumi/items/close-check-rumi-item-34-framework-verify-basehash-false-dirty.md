@@ -87,3 +87,29 @@ Tier 3。
 `skill/synology-git-backend/auto-sync-cache.json`），一次完成寫入+commit+push。不涉及
 `commands/framework-verify.md` 或 `framework-install.md`（對應「建議下一步」選項 (a) 的範圍），
 故無需動用 `-IgnorePatterns` 相關改動，單一檔案、單一步驟，不需要額外書面計畫。
+
+**Execute**：已執行，透過 `synology-git-backend.ps1 -Action write-commit` 於 `agent-framework` NAS
+端 repo 根目錄新增 `.gitignore`（3 行規則），commit `e7163cc`，已推送至
+`git.synology.inc:snq/agent-framework.git`（`03e082f..e7163cc master -> master`）。
+
+**QA**（逐條核對 Contract 驗收標準）：
+1. `.gitignore` 存在且內容含三條排除規則 → PASS。`cat .gitignore`（本機 pull 後與 NAS 端一致）
+   確認內容為：
+   ```
+   *.basehash
+   skill/synology-git-backend/publish-ignorenoise-audit.log
+   skill/synology-git-backend/auto-sync-cache.json
+   ```
+2. 有明確 commit 記錄與原因 → PASS。commit `e7163cc` message 明確說明目的（排除 synology-git-backend
+   側車/稽核噪音、解決 `/framework-verify` 誤判 DIRTY 問題）並引用本項目編號。
+3. 已推送上游 → PASS。`write-commit` 輸出確認 `OK push origin`，`03e082f..e7163cc master -> master`；
+   本機 `agent-framework` clone 另行執行 `git pull --ff-only` 確認可正常 fast-forward 取得該 commit。
+4. 實測驗證 `.gitignore` 實際生效排除 `*.basehash` → PASS。對 NAS 端 `agent-framework` 工作目錄
+   實際建立一個測試檔 `commands/project-run.md.basehash` 後核對：`git status --porcelain`（預設
+   不含 `--ignored`）回報空白（不列為未追蹤）；`git status --ignored --porcelain` 則明確列出
+   `!! commands/project-run.md.basehash`（即被 `.gitignore` 規則排除、歸類為 ignored，而非
+   untracked）。測試後已清除該測試檔，`git status --porcelain` 恢復空白，未留痕跡。另確認建立
+   測試檔前 `find . -name '*.basehash'` 無任何既存殘留檔案，排除「本來就沒有側車檔、測試無意義」
+   的疑慮。
+
+全部 PASS，本項結案，移至 `archive/`。
