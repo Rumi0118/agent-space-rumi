@@ -57,6 +57,13 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 
 執行過程中若遇到 agent 沒有能力直接處理的事情（例如：被 hook/自動模式權限分類器擋下、需要人工判斷才能定案的合併衝突或治理資產版本落差、其他 session 併發中尚未完成的工作等），依現象分類，逐項寫成三段式（現象／為什麼 agent 不能直接處理／建議下一步）記錄到 `agent-space-rumi/project/close-check-rumi` 的待辦事項（沿用該專案既有的 `items/close-check-rumi-item-N-<slug>.md` 編號命名慣例並更新 `STATE.md` 索引；有既有項目關聯時用 `[[slug]]` 互相參照）。本 command 執行完使用者即關閉視窗、不會回覆，這一步不等待使用者確認、沒有前提條件，記錄內容必須交代完整（現象、原因、建議下一步都要寫清楚），不能只留標題或摘要等使用者事後補完。
 
+本步驟執行完畢前，固定對本專案 `STATE.md` 與 `items/`／`archive/` 目錄做一次機械化一致性核對：
+1. 列出 `items/` 與 `archive/` 目錄下所有 `close-check-rumi-item-*.md` 實際檔案（排除 `README.md`、`_` 開頭與 `.basehash` 側車檔）。
+2. 核對 `STATE.md` 每一列連結實際指向的檔案是否存在（DANGLING：連結指向不存在的檔案）；核對上述實際檔案是否都至少被 `STATE.md` 一列連結引用（ORPHANED：檔案存在但未被任何索引列引用）。
+3. 若有 ORPHANED 或 DANGLING，當場修正（補上遺漏連結或移除失效連結），不留到下一輪才發現。
+
+（註：`skills/project-run/script/check-state-items-consistency.ps1` 的連結比對正則只認 `items/(todo|done)-*.md` 格式，與本專案 `items/close-check-rumi-item-N-<slug>.md` + 完成後移至 `archive/` 的既有命名慣例不相容——實測對本專案執行會把全部現存 item 檔案連同 `items/README.md` 一律誤判為 ORPHANED（正則從未匹配 `STATE.md` 任何連結），因此本步驟不直接呼叫該共用 script，改用上述本專案專屬的核對邏輯，避免把跨專案共用的 script 行為綁死成本專案命名慣例的特例。見 `project/close-check-rumi/archive/close-check-rumi-item-47-item-numbering-race-no-lock.md`。）
+
 ## 6. 回報
 
 本 command 執行完使用者即關閉視窗、不會回覆，本步驟需自行判斷完成、不等使用者確認。
