@@ -74,7 +74,7 @@
 | [host 端 agent-framework/agent-workspace/agent-knowledge 未提交異動疑似為其他 session 進行中工作](archive/close-check-rumi-item-4-host-repo-peer-inprogress.md) | 已解決（2026-10-01：重新查證 host 端兩個 repo 現況已完全乾淨，當時的具體內容皆確認已正常落地，非廢棄半成品） |
 | [本機兩個 Windows clone 的 git 落差需要人工檢視才能處理](archive/close-check-rumi-item-5-local-clone-drift-needs-review.md) | 已解決（2026-10-03：`agent-framework` 半部重新核對 `C:\Users\Synology\...` 已 0 ahead/0 behind 且工作區乾淨，先前的 `deploy-item.ps1` WIP 已透過正式 commit 落地；兩半部皆已結案，移至 archive/） |
 | [agent-workspace 的 script-maintain 待辦 publish 也被分類器擋下（-IgnoreNoise），需要使用者一次性授權](archive/close-check-rumi-item-6-script-maintain-publish-blocked.md) | 已解決（2026-10-01：卡住的 `agent-workspace/personal/Rumi/synology-agent-script-maintain/` 路徑已隨另一 session 的退役 commit `8516f0a` 整個消失，未提交內容確認遺失但主題已於新位置 `agent-space-rumi/project/synology-agent-script-maintain/` 更完整重新記錄，無需使用者授權） |
-| [大型舊 tmp/ 暫存資料夾是否仍有價值，無法單靠檔案系統判斷](items/close-check-rumi-item-7-large-tmp-dirs-unclear-value.md) | 部分已解決（原記載三個資料夾＋新發現的 `claude-skills-cleanup-20260911` 已於 2026-10-01 全數處置完畢；但 2026-10-02 補充在另一台機器發現同性質積壓仍是結構性缺口，待使用者裁示是否建立系統化機制，見 item 7 全文「2026-10-02 補充」） |
+| [大型舊 tmp/ 暫存資料夾是否仍有價值，無法單靠檔案系統判斷](items/close-check-rumi-item-7-large-tmp-dirs-unclear-value.md) | 部分已解決（原記載三個資料夾＋新發現的 `claude-skills-cleanup-20260911` 已於 2026-10-01 全數處置完畢；但 2026-10-02、2026-10-03 兩則補充在不同機器反覆發現同性質積壓仍是結構性缺口，待使用者裁示是否建立系統化機制，見 item 7 全文補充段落） |
 | [wiki-save 通盤回顧筆記已 commit 但 push 卡在 rebase 需要乾淨工作樹](archive/close-check-rumi-item-8-wiki-save-note-push-pending.md) | 已解決（2026-10-01：重新查核 agent-workspace 工作樹已乾淨，`aad5efd` 已確認存在於 origin/master，其他 session 的後續 publish 已順帶推送） |
 | [本機 agent-framework clone（這台機器，`C:\Users\User\...`）有 7 個檔案未提交，屬進行中功能開發](archive/close-check-rumi-item-9-agent-framework-local-dirty-wip.md) | 已解決（第九次執行核對：這台機器的 agent-framework 已同步乾淨，原 7 個檔案的 WIP 已被 commit `376ccde` 收斂並推送到 origin，`git fetch` 後 0 ahead/0 behind） |
 | [`permission-lifecycle` 實際生效的 hook 副本（`hooks/permission-lifecycle`）完全不在 manifest 追蹤範圍內，`/space-verify` 的「6/6 OK」沒有涵蓋它](archive/close-check-rumi-item-10-permission-lifecycle-live-hook-untracked-by-manifest.md) | 已搬移（2026-10-01：逐字搬移至 `synology-agent-script-maintain` 專案 `items/todo-permission-lifecycle-hooks-dir-untracked-by-manifest-20261001.md`，後續追蹤請見新位置，待使用者裁示架構方向） |
@@ -119,6 +119,7 @@
 | [已完成的 `/asset-set` 修復（synology-git-backend v2.11.4 + synology-agent-script v1.2.0）無法落地提交/發布](archive/close-check-rumi-item-49-asset-set-publish-blocked.md) | 已解決（另一並發 session 已以 NAS 原生 commit `ed0029a`..`985bfb5` 成功發布，內容逐位元組核對相同；本機 clone 收尾對齊另記 item 50，見 item 49 全文「已解決」） |
 | [`agent-space-rumi` 本機 clone（`C:\Users\User\...`）卡在真實衝突 `e719e5b`，已由 take-origin 合併解決](archive/close-check-rumi-item-50-local-clone-reconcile-blocked.md) | 已解決（2026-10-03：merge commit `82c2184` 採用 origin 版本收斂，確認本機與 origin/master 完全一致，移至 archive/；與 item 51（另一台機器的獨立衝突實例）為不同事件，見 item 50 全文補充段落） |
 | [`agent-space-rumi` 本機 clone（`C:\Users\Synology\...`）與 NAS/上游真實 `DIVERGED`，測試合併出現真實衝突，已 abort 停下回報](items/close-check-rumi-item-51-agent-space-rumi-diverged-real-conflict.md) | 待使用者裁示合併策略（2026-10-03 補充：分歧擴大為 ahead 7/behind 145，同 6 個檔案仍真實衝突；item 29/44 已確認為同一事實，請一併併入本項裁示，見 item 51 全文「建議下一步」） |
+| [git-bash 下 mv 到雙引號+結尾反斜線路徑，來源消失但目的地找不到檔案](items/close-check-rumi-item-52-gitbash-mv-quoted-backslash-destination-lost.md) | 待後續重現測試確認根因（本次內容零價值無損失，見 item 52 全文「建議下一步」） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
@@ -1174,3 +1175,15 @@ git 狀態重新查證），確認下列 3 項已收斂解決，附補充段落�
 
 item 39 本輪重新核對內容與前次相同，未發現新增補充段落，維持開啟（待使用者就 4 個懸空
 symlink 的正本歸屬做人工判斷，見 item 39 全文「建議下一步」）。
+
+## 2026-10-03 本輪（另一次執行，步驟 5：記錄本輪新發現）
+
+本輪 `/close-check-rumi` 步驟 1 執行中發現一筆新的能力外事項，新增 item 52
+（git-bash `mv` 到雙引號+結尾反斜線路徑時來源消失但目的地找不到檔案，疑似 MSYS 路徑
+轉譯問題，本次內容零增量價值無實質損失，待後續重現測試確認根因）。另在 item 7
+補充本輪於這台機器（`C:\Users\User\...`）再次觀察到的 `C:\ClaudeCode` 根目錄 tmp
+堆積現象，未新增獨立項目（依既有「套用規則前先查既有 items」慣例併入 item 7）。
+
+步驟 1 中另一筆發現（agent-framework push side-branch SSH-merge 需用裸分支名稱，不可加
+`origin/` 前綴）已依 Session 收尾要求規則 1 記錄到 `synology-agent-script-maintain`
+專案（非本專案範圍），NAS commit `03d0294`，不在本次 close-check-rumi 待辦清單內。
