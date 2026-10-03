@@ -27,3 +27,21 @@
 ## 關聯
 
 - 本次 `checklist/source/` 27 個新增檔案的合法性判斷，與本項目屬同一輪次掃描但彼此獨立，無因果關係，已分開處理。
+
+## 2026-10-03 裁示與結案（`/project-run`）
+
+**裁示**：使用者經 `AskUserQuestion` 確認，這 4 個檔案的刪除是刻意的——`automation-synoci/synoCI` 這份 SOP 要正式移除，對應「建議下一步」第 2 點前段（確認是刻意刪除）。
+
+**Contract**：重新對 `agent-knowledge` NAS 端 `automation-synoci/synoCI/` 執行刪除，附清楚 commit message 說明這是正式移除 SOP（而非誤刪/未解釋的工作區殘留），取代原本暫時性的 `git checkout HEAD --` 還原狀態。驗收標準：(1) 4 個檔案不再存在於 `agent-knowledge` 工作目錄；(2) 有一筆明確 commit 記錄此次移除及原因；(3) 已推送至上游；(4) `git status` 確認工作目錄乾淨。
+
+**Plan**（Tier 3，單一動作）：使用 `synology-git-backend.ps1 -Action remove-commit -RemotePath automation-synoci/synoCI` 一次完成「移除 + commit + push」，避免重演原本「刪除停留在未暫存狀態」的問題。
+
+**Execute**：已執行，commit `6f211a0`（"Formally retire automation-synoci/synoCI SOP (CHANGELOG/PURPOSE/README/SKILL) per explicit user confirmation during close-check-rumi item 41 review"），已推送至 `git.synology.inc:snq/agent-knowledge.git`（`0f70faf..6f211a0 master -> master`）。
+
+**QA**（逐條核對 Contract 驗收標準）：
+1. 4 個檔案不再存在 → PASS。`remove-commit` 輸出確認 `automation-synoci/synoCI` 已從工作樹移除，commit diffstat 顯示 `4 files changed, 124 deletions(-)`，四個檔名（CHANGELOG.md/PURPOSE.md/README.md/SKILL.md）皆列為 `delete mode 100644`。
+2. 有明確 commit 記錄與原因 → PASS。commit `6f211a0` message 明確說明「per explicit user confirmation during close-check-rumi item 41 review」。
+3. 已推送上游 → PASS。script 輸出 `OK push origin`，`0f70faf..6f211a0 master -> master`。
+4. 工作目錄乾淨 → PASS。`remove-commit` 內建流程已依序執行 commit→pull --rebase（up to date）→push，無殘留未暫存變更。
+
+全部 PASS，本項結案，移至 `archive/`。
