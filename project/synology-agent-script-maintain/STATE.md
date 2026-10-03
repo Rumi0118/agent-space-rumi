@@ -64,10 +64,11 @@
 | — | publish noise檢測缺partial-force選項，已解決（2026-09-04） | [archive/todo-backlog-publish-partial-force-solved.md](archive/todo-backlog-publish-partial-force-solved.md) |
 | — | 新增「單檔原子讀取-比對-覆寫-commit」動作，防止多session併發改同一檔案的內容衝突，已完成（2026-09-05） | [archive/todo-backlog-atomic-write-commit-action-done.md](archive/todo-backlog-atomic-write-commit-action-done.md) |
 
-## 待辦索引表（80 項）
+## 待辦索引表（81 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-03 | 2026-10-03 新增待辦（`/close-check-rumi` 步驟 1 收尾掃描 Intent 2）：`agent-framework` 本機 clone push 到 NAS 的側分支＋SSH merge workaround（含「主機端 merge 要用側分支裸名稱、不可加 `origin/` 前綴」細節）應固化成腳本 | [items/todo-agent-framework-push-sidebranch-bare-name-20261003.md](items/todo-agent-framework-push-sidebranch-bare-name-20261003.md) |
 | 2026-10-02 | 2026-10-02 新增待辦（`/close-check-rumi` 步驟 1 收尾掃描 Intent 2）：`git-sync-status` 六路分類器沒有把「NAS 不可達」當成獨立分類，`nas.reachable=false` 時 ahead/behind 預設 0，若本地也剛好 ahead=0/behind=0 會誤判成 `OK` | [items/todo-nas-unreachable-classification-gap-20261002.md](items/todo-nas-unreachable-classification-gap-20261002.md) |
 | 2026-10-02 | 2026-10-02 新增待辦：`agent-space-rumi` 本機 Windows clone `core.autocrlf=true` 且無 `.gitattributes`，導致每次簽出/編輯都把 LF 重寫成 CRLF，產生與 NAS/上游逐位元組相同、但換行符號不同的假性 `M` 噪音，持續污染 `close-check-rumi`／`sync-status.ps1` 的 dirty 判斷；建議二擇一機械式修法（本機 `core.autocrlf false`／`input`，或 repo 根目錄新增 `.gitattributes` 統一 `eol=lf`），是否／由誰執行待使用者裁示；來源 `/close-check-rumi` 本輪步驟 2 診斷 [[item-50-local-clone-reconcile-blocked]] 時發現 | [items/todo-agent-space-rumi-local-clone-autocrlf-noise-20261002.md](items/todo-agent-space-rumi-local-clone-autocrlf-noise-20261002.md) |
 | 2026-10-02 | 2026-10-02 新增待辦：`~/.claude/executions/` 累積 1292 個歷史 `execute-item` 執行產物，需要稽核腳本比對 `_audit.log` COMPLETE 紀錄以判斷安全可清理範圍，不應憑單次 session 片面判斷手動刪除；來源 `/close-check-rumi` 本輪 Intent 2 掃描 | [items/todo-executions-dir-audit-cleanup-script-20261002.md](items/todo-executions-dir-audit-cleanup-script-20261002.md) |
