@@ -79,3 +79,11 @@ Tier 3。
 3. 已推送至上游。
 4. 實測驗證：核對本機 `agent-framework` clone 目前已存在的 5 個 `*.basehash` 側車檔案，新增
    `.gitignore` 生效後，`git status --porcelain` 不再將其列為未追蹤檔案（即 `DIRTY` 誤判根因已解除）。
+
+**Plan**（Tier 3，單一動作，對話決定做法）：直接用 `synology-git-backend.ps1 -Action write-commit`
+對 `agent-framework` NAS 端 repo 根目錄寫入一個新檔案 `.gitignore`（repo 目前未追蹤任何 `.gitignore`，
+純新增、不覆蓋既有檔案），內容為三行排除規則（`*.basehash`、
+`skill/synology-git-backend/publish-ignorenoise-audit.log`、
+`skill/synology-git-backend/auto-sync-cache.json`），一次完成寫入+commit+push。不涉及
+`commands/framework-verify.md` 或 `framework-install.md`（對應「建議下一步」選項 (a) 的範圍），
+故無需動用 `-IgnorePatterns` 相關改動，單一檔案、單一步驟，不需要額外書面計畫。
