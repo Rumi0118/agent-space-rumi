@@ -45,3 +45,17 @@ PowerShell 展開的變數，外層 Bash 字串一律用單引號；若內容本
 
 **Priority**：調升為 High（三次復發，且已有現成的完整規則可直接寫入文件，不再是「待評估」而是「待落實」）。
 
+
+---
+
+## 2026-10-04 補充：第四次復發（`/close-check-rumi` 步驟 4）
+
+**情境**：執行 `/space-verify`／`/space-install` 時，用 Bash 工具跑
+`powershell -NoProfile -Command "... \"$env:USERPROFILE\...\" ..."`（外層雙引號），
+`$env:USERPROFILE` 又一次被 Bash 剝成空字串，PowerShell 收到斷頭路徑，回報
+`NOT_INSTALLED`／`不支援的本機路徑格式` 錯誤結果。本次改回 2026-09-10 記錄的
+「先寫暫存 `.ps1` 檔＋`-File` 呼叫」workaround 後正常執行。
+
+**備註**：本次未測試 2026-09-29 補充的「外層改單引號」解法是否同樣有效，直接採用
+既有 `.ps1` 檔 workaround 收尾；不影響本項「待落實」的 disposition 與 High priority，
+僅追加一次復發紀錄供後續裁決參考（累計四次）。
