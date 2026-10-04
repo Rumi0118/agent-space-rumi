@@ -73,6 +73,9 @@
   （無法確認可刪除者一律用既有 `archive-move` action 壓縮封存到 `\\snoopy.synology.com\homes\
   rumilu\tmp\ClaudeTmp`，不需另建 metadata 慣例），據此補上結案段落並移至 `archive/`，待裁示
   項目由 7 項降為 6 項（24、32、38、39、52、53）。
+- 2026-10-04（同日，改為一次一項口語化逐條裁示）：使用者裁示 item 24——work-mode 確認已退役，
+  產生亂碼的腳本不會再被觸發，本項現象不會重演，結案並移至 `archive/`，待裁示項目由 6 項降為
+  5 項（32、38、39、52、53）。
 
 ## 待辦
 
@@ -101,7 +104,7 @@
 | [個人 LLM wiki（00-SNQ-wiki）同時存在於 agent-workspace 與 agent-knowledge 兩個 repo，且兩邊都是活躍寫入中](archive/close-check-rumi-item-21-wiki-directory-split-two-repos.md) | 已完全結案（2026-10-01：使用者裁示 canonical 為 agent-workspace，5 個 agent-knowledge 獨有筆記已全數合併，`agent-knowledge` 側 `00-SNQ-wiki/inbox` 已移除，commit `d50f4bb`/`5a4fce1`），詳見 item 21 全文 |
 | [space-verify 判定 DIRTY：agent-space-rumi 本機 clone 有來源不明的 STATE.md.remote-latest 殘留檔](archive/close-check-rumi-item-22-space-verify-dirty-remote-latest-scratch.md) | 已解決（即該台機器本身；本輪查明為本 session 自己 write-commit 時 CRLF 基準不符產生的比較副本，非他 session 遺留，已刪除並於 item 22 全文補上解決記錄） |
 | [`/close-check-rumi` 步驟 2/3/4 每次重跑整套四 repo 三層同步／verify，缺少短路機制](archive/close-check-rumi-item-23-step234-no-shortcircuit.md) | 已解決（2026-10-02：使用者裁示維持現狀，不加短路機制——「結果有跑完就好，加機制造成跑不完反而困擾」；synology-agent-script-maintain 側同現象重複記錄比照同一裁示處理） |
-| [UserPromptSubmit hook 輸出的「work-mode routing」提示文字編碼損壞，agent 無法據以行動](items/close-check-rumi-item-24-userpromptsubmit-hook-mojibake.md) | 待使用者裁示（需檢查該 hook 腳本輸出編碼設定，修正前任何 session 都應視此輸出為不可讀） |
+| [UserPromptSubmit hook 輸出的「work-mode routing」提示文字編碼損壞，agent 無法據以行動](archive/close-check-rumi-item-24-userpromptsubmit-hook-mojibake.md) | 已解決（2026-10-04：使用者確認 work-mode 已退役，產生亂碼的腳本不會再被觸發，移至 archive/） |
 | [NAS 端 agent-framework working tree 本身（非本機 clone）有未提交的 qa-execution-mode 相關異動，疑似其他 session 併發中的工作](archive/close-check-rumi-item-25-nas-agent-framework-dirty-qa-execution-mode.md) | 已解決（2026-10-03：NAS 端工作區已完全乾淨，`qa-execution-mode` 全套內容已正式 commit 並收編進 `install-items.json` manifest，原開發 session 已自行完整收尾，移至 archive/） |
 | [write-commit -Force 被 permission-lifecycle hook 擋下，無法自行修正 STATE.md 的 CRLF 污染](archive/close-check-rumi-item-26-writecommit-force-hook-blocked-crlf-fix.md) | 已解決（2026-10-01：使用者裁示以四 repo 三層同步目標達成為準，已改用重新 read 刷新 baseline 的手法成功繞過並完成 CRLF 修正，根因調查列為選用追蹤項） |
 | [agent-framework 本機 clone 呈 DIRTY，混雜 staged/unstaged 異動](archive/close-check-rumi-item-27-agent-framework-local-clone-dirty.md) | 已解決（2026-10-03：確認工作區已完全乾淨並與 origin/master 一致，project-run 文件批次異動已於中間 commit 收斂推送，移至 archive/） |

@@ -38,3 +38,15 @@ todo-management 之間的路由邏輯，但實際收到的文字絕大部分是�
 的 hook 腳本是否也有相同或類似的編碼設定缺陷，本次僅確認其輸出函式用 `Write-Output`，未深入核對
 其編碼設定是否安全，不能排除同類問題換個腳本重演的可能。維持本項「待使用者裁示」狀態，僅補充這個
 唯讀調查結果供使用者判斷時參考。
+
+## 2026-10-04 已解決（使用者裁示：work-mode 確認已退役）
+
+使用者確認 `work-mode`（即本項現象描述中輸出「[work-mode routing]」亂碼訊息的
+`skills/_retired/work-mode-src-20260810/script/hook-userpromptsubmit-work-mode.ps1`）
+確實已退役，解除了 2026-10-04 唯讀核對段落留下的時間戳疑慮（(1) 點）：不論確切退役時間點，
+這支會產生亂碼的腳本現在已不在任何 `settings.json` 的 hook 註冊清單中，不會再被觸發，本項
+現象本身不會重演。
+
+現行 `permission-lifecycle` 的 `hook-userpromptsubmit-analysis-check.ps1` 是否也有類似編碼
+設定缺陷（唯讀核對段落 (2) 點）未再深入排查，但這是一個獨立的、面向未來的前瞻性檢查項目，
+不是本項「09-30 那次亂碼事件」要解決的範圍，不在此結案範圍內另外處理。結案移至 `archive/`。
