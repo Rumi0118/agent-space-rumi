@@ -69,6 +69,10 @@
   32、38、39、52、53）經逐條唯讀核對後確認仍需使用者裁示或無法在本輪安全收斂，維持在 `items/`，
   其中 item 24、39、52 本輪補充了新的唯讀調查發現（分別為：疑似肇事腳本現況、4 個 symlink 已全數
   從磁碟消失、部分根因驗證），但均未改變各自「待裁示」的結論。
+- 2026-10-04（同日，使用者澄清 item 7 其實已有裁示）：使用者指出 item 7 的結構性缺口早已裁示
+  （無法確認可刪除者一律用既有 `archive-move` action 壓縮封存到 `\\snoopy.synology.com\homes\
+  rumilu\tmp\ClaudeTmp`，不需另建 metadata 慣例），據此補上結案段落並移至 `archive/`，待裁示
+  項目由 7 項降為 6 項（24、32、38、39、52、53）。
 
 ## 待辦
 
@@ -80,7 +84,7 @@
 | [host 端 agent-framework/agent-workspace/agent-knowledge 未提交異動疑似為其他 session 進行中工作](archive/close-check-rumi-item-4-host-repo-peer-inprogress.md) | 已解決（2026-10-01：重新查證 host 端兩個 repo 現況已完全乾淨，當時的具體內容皆確認已正常落地，非廢棄半成品） |
 | [本機兩個 Windows clone 的 git 落差需要人工檢視才能處理](archive/close-check-rumi-item-5-local-clone-drift-needs-review.md) | 已解決（2026-10-03：`agent-framework` 半部重新核對 `C:\Users\Synology\...` 已 0 ahead/0 behind 且工作區乾淨，先前的 `deploy-item.ps1` WIP 已透過正式 commit 落地；兩半部皆已結案，移至 archive/） |
 | [agent-workspace 的 script-maintain 待辦 publish 也被分類器擋下（-IgnoreNoise），需要使用者一次性授權](archive/close-check-rumi-item-6-script-maintain-publish-blocked.md) | 已解決（2026-10-01：卡住的 `agent-workspace/personal/Rumi/synology-agent-script-maintain/` 路徑已隨另一 session 的退役 commit `8516f0a` 整個消失，未提交內容確認遺失但主題已於新位置 `agent-space-rumi/project/synology-agent-script-maintain/` 更完整重新記錄，無需使用者授權） |
-| [大型舊 tmp/ 暫存資料夾是否仍有價值，無法單靠檔案系統判斷](items/close-check-rumi-item-7-large-tmp-dirs-unclear-value.md) | 部分已解決（原記載三個資料夾＋新發現的 `claude-skills-cleanup-20260911` 已於 2026-10-01 全數處置完畢；但 2026-10-02、2026-10-03 兩則補充在不同機器反覆發現同性質積壓仍是結構性缺口，待使用者裁示是否建立系統化機制，見 item 7 全文補充段落） |
+| [大型舊 tmp/ 暫存資料夾是否仍有價值，無法單靠檔案系統判斷](archive/close-check-rumi-item-7-large-tmp-dirs-unclear-value.md) | 已解決（2026-10-04：使用者裁示一般性政策——無法確認可刪除的一律用既有 `archive-move` action 壓縮封存到 `\\snoopy.synology.com\homes\rumilu\tmp\ClaudeTmp`，不需另建 metadata 慣例，移至 archive/） |
 | [wiki-save 通盤回顧筆記已 commit 但 push 卡在 rebase 需要乾淨工作樹](archive/close-check-rumi-item-8-wiki-save-note-push-pending.md) | 已解決（2026-10-01：重新查核 agent-workspace 工作樹已乾淨，`aad5efd` 已確認存在於 origin/master，其他 session 的後續 publish 已順帶推送） |
 | [本機 agent-framework clone（這台機器，`C:\Users\User\...`）有 7 個檔案未提交，屬進行中功能開發](archive/close-check-rumi-item-9-agent-framework-local-dirty-wip.md) | 已解決（第九次執行核對：這台機器的 agent-framework 已同步乾淨，原 7 個檔案的 WIP 已被 commit `376ccde` 收斂並推送到 origin，`git fetch` 後 0 ahead/0 behind） |
 | [`permission-lifecycle` 實際生效的 hook 副本（`hooks/permission-lifecycle`）完全不在 manifest 追蹤範圍內，`/space-verify` 的「6/6 OK」沒有涵蓋它](archive/close-check-rumi-item-10-permission-lifecycle-live-hook-untracked-by-manifest.md) | 已搬移（2026-10-01：逐字搬移至 `synology-agent-script-maintain` 專案 `items/todo-permission-lifecycle-hooks-dir-untracked-by-manifest-20261001.md`，後續追蹤請見新位置，待使用者裁示架構方向） |
