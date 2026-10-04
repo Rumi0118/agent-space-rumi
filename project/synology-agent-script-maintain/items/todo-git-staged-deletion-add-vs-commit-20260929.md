@@ -85,3 +85,18 @@ staged deletion 後自動略過 `add` 直接 `commit -- <path>`）是同一個�
 一個 action 的局部修正——若要徹底收斂，可考慮做成一支共用的 post-rename-commit 檢查 script
 （`git status --porcelain` 掃描殘留 `D ` 開頭行、自動補 commit），而不只是改 `synology-git-
 backend.ps1` 自己的 `move`/`publish` 邏輯。
+
+## 2026-10-04 corroboration（第七次重現，project-running-maintain）
+
+來源：`project-running-maintain` 執行 `/project-run` 處理待辦項目「軌1/軌2 review 機制門檻
+檢查」（`todo-track1-track2-review-collector`）的收尾階段。
+
+操作模式與第五、六次重現一致：`-Action move` 把 `items/todo-track1-track2-review-collector/`
+搬到 `archive/done-track1-track2-review-collector/`（staged、未 commit），接著
+`-Action publish -Paths` 只列新路徑（`archive/...` 兩個檔案＋`STATE.md`）成功 commit
+（`c4ccadb`），舊路徑（`items/todo-track1-track2-review-collector/item.md` 與其
+`execution/.gitkeep`）的刪除半邊留在 index，隨之而來的自動 `git pull --rebase origin` 以
+「Your index contains uncommitted changes」失敗。確認後改用原生 ssh 直接
+`git commit -m "..." -- <兩個舊路徑>`（不先 `git add`）成功補上第二個 commit（`2dcedb2`）
+後再 `git push`。與既有記錄的根因、修法完全一致，純屬第七次 corroboration，不含新資訊——
+再次佐證此缺口持續發生頻率高，值得優先收斂進工具層。
