@@ -135,7 +135,7 @@
 | [已完成的 `/asset-set` 修復（synology-git-backend v2.11.4 + synology-agent-script v1.2.0）無法落地提交/發布](archive/close-check-rumi-item-49-asset-set-publish-blocked.md) | 已解決（另一並發 session 已以 NAS 原生 commit `ed0029a`..`985bfb5` 成功發布，內容逐位元組核對相同；本機 clone 收尾對齊另記 item 50，見 item 49 全文「已解決」） |
 | [`agent-space-rumi` 本機 clone（`C:\Users\User\...`）卡在真實衝突 `e719e5b`，已由 take-origin 合併解決](archive/close-check-rumi-item-50-local-clone-reconcile-blocked.md) | 已解決（2026-10-03：merge commit `82c2184` 採用 origin 版本收斂，確認本機與 origin/master 完全一致，移至 archive/；與 item 51（另一台機器的獨立衝突實例）為不同事件，見 item 50 全文補充段落） |
 | [`agent-space-rumi` 本機 clone（`C:\Users\Synology\...`）與 NAS/上游真實 `DIVERGED`，測試合併出現真實衝突，已 abort 停下回報](archive/close-check-rumi-item-51-agent-space-rumi-diverged-real-conflict.md) | 已解決（2026-10-04：Option 3 執行完成，備份分支保留本機獨有內容後對齊 NAS/上游現況，含 CRLF regression 修正（commit `578b7c3`→`7d0aeec`），item 29、44 併案一併結案，移至 archive/） |
-| [git-bash 下 mv 到雙引號+結尾反斜線路徑，來源消失但目的地找不到檔案](items/close-check-rumi-item-52-gitbash-mv-quoted-backslash-destination-lost.md) | 待後續重現測試確認根因（本次內容零價值無損失，見 item 52 全文「建議下一步」） |
+| [git-bash 下 mv 到雙引號+結尾反斜線路徑，來源消失但目的地找不到檔案](archive/close-check-rumi-item-52-gitbash-mv-quoted-backslash-destination-lost.md) | 已解決（2026-10-04）：根因方向已驗證（bash 引號解析規則），完整原始症狀因指令文字不可考無法重現，使用者裁示結案 |
 | [唯讀跨 repo `ssh ... find` 迴圈被 Claude Code auto mode 分類器整句擋下，與既有 item 17/42 的「寫入類」擋下原因不同](items/close-check-rumi-item-53-raw-ssh-readonly-find-blocked-by-classifier.md) | 待使用者裁示（2026-10-03 新增：唯讀 `find` 操作被攔截，理由僅泛用「Blocked by classifier」、無 `[Modify Shared Resources]` 字樣，與既有寫入類攔截案例性質不同，見 item 53 全文「建議下一步」） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
@@ -1282,3 +1282,8 @@ item-52 異動，本輪發布時已改用對方最新版本為底插入，未覆
   `delegation-enhance`／`delegation-maintenance`／`smb-install-folder`／`synology-agent-workspace`
   這 4 個 symlink，確認皆已不存在，無殘留需手動清理，無需再翻查 9/29 拆分當時紀錄。item 39 結案
   移至 `archive/`，待裁示項目由 3 項降為 2 項（52、53）。
+- 2026-10-04：使用者裁示 item 52「找不到就結案」。根因方向已驗證到能驗證的極限（bash 引號解析
+  規則：雙引號字串內反斜線緊貼右引號會造成異常，與 item 51 wiki 踩雷記錄互為獨立佐證），但完整
+  重現原始「來源消失、目的地找不到」症狀需要原始指令完整文字，該文字本身不可考，無法再往下查；
+  本次內容已確認零增量價值，無實際資料損失。item 52 結案移至 `archive/`，待裁示項目由 2 項降為
+  1 項（53）。
