@@ -97,3 +97,11 @@ in-progress 功能開發——
 「item 13 修復未落地到本機部署副本」這個核心問題（本機三層同步落後）依然成立且依然是阻塞主因，
 但具體的收斂動作已與 item 51 完全重疊，後續請併入 item 51 的「建議下一步」一併裁示合併策略，不需要
 為本項單獨再做一次分析。本項維持在 `items/`。
+
+## 補充（2026-10-04，一併參照 item 51 新進度）
+
+[[close-check-rumi-item-51-agent-space-rumi-diverged-real-conflict]] 本次新增一筆
+2026-10-04 補充：6 個衝突檔中的 5 個（governed-asset 半部）已依 Option 1 人工合併並透過
+`/execute-division`+`/execute-item` 正式發布完成；但 `agent-space-rumi` clone 本身對 origin
+的 git 層 `DIVERGED` 未受影響，仍 `STILL_BLOCKED`，需使用者裁示三選項之一。本項內容不再需要
+單獨更新，後續一律看 item 51 的最新狀態即可。
