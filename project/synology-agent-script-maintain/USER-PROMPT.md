@@ -143,3 +143,16 @@ sha256 比對本機/遠端內容一致後才 commit+push，確保這次落地是
 對應本次執行實例：`items/todo-native-ssh-postpublish-verify-script-20261001.md`（收尾後移至
 `archive/todo-native-ssh-postpublish-verify-script-20261001.md`）；走完整 Contract→Plan→
 Execute→QA 光路徑（Tier 2），詳見該檔案全文。
+
+---
+
+2026-10-04（本次觸發指令逐字保存）：
+
+> /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain
+> 依照 permission-lifecycle 處理 rule
+> 記得我們核心目標是利用 script 減少 allow window 的跳出
+
+對應本次執行內容：詳見 `items/todo-permission-lifecycle-audit-merged-source-20260925.md` 的
+「2026-10-04 補充（第二次）」段落——user-wide 規則萬用字元合併（43→39）、`clean-project-rules`
+專案層級去重（3523→2944）、新發現的 `settings.local.json` tab 字元路徑損毀缺陷，以及一批高頻
+exec-log 規則新增被 Claude Code auto mode 分類器以「Self-Modification」擋下、留待使用者決定。
