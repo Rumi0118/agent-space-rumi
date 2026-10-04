@@ -138,6 +138,7 @@
 | [git-bash 下 mv 到雙引號+結尾反斜線路徑，來源消失但目的地找不到檔案](archive/close-check-rumi-item-52-gitbash-mv-quoted-backslash-destination-lost.md) | 已解決（2026-10-04）：根因方向已驗證（bash 引號解析規則），完整原始症狀因指令文字不可考無法重現，使用者裁示結案 |
 | [唯讀跨 repo `ssh ... find` 迴圈被 Claude Code auto mode 分類器整句擋下，與既有 item 17/42 的「寫入類」擋下原因不同](archive/close-check-rumi-item-53-raw-ssh-readonly-find-blocked-by-classifier.md) | 已解決（2026-10-04）：使用者裁示一次對 4 個 repo 做批次搜尋範圍本身夠大，被擋下是合理行為，非偵測缺口，直接結案 |
 
+| [本次 `/close-check-rumi` 執行中，為封存 `C:\ClaudeCode` 178 個散落檔案呼叫 `archive-move` 被 auto-mode 權限分類器以「Irreversible Local Destruction」擋下](items/close-check-rumi-item-54-archive-move-classifier-blocked.md) | 待處理（待使用者裁示：手動核准本次呼叫／將 archive-move 呼叫型態加入白名單／改用其他處置方式） |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
@@ -1291,3 +1292,4 @@ item-52 異動，本輪發布時已改用對方最新版本為底插入，未覆
   做跨 repo 批次 `find` 搜尋，範圍本身夠大，分類器擋下屬合理行為，不是偵測缺口或訊號不穩定，不
   需要定成正式路由規則、也不需要列入待觀察。item 53 結案移至 `archive/`，待裁示項目由 1 項降為
   0 項，close-check-rumi 待辦清單全數處理完畢。
+- 2026-10-04（另一 session 的 `/close-check-rumi` 執行）：新增 item 54——Intent 4 清理 `C:\ClaudeCode` 根目錄 178 個散落檔案（2026-09-29~10-04 累積）時，已先彙整進 `C:\ClaudeCode\_session-cleanup-20261004\`，但後續 `archive-move` 呼叫被 Claude Code auto-mode 權限分類器以「Irreversible Local Destruction」擋下，且明文禁止尋找替代路徑，已依指示停下記錄並回報使用者裁示，`_session-cleanup-20261004\` 目前維持原狀未封存未刪除。
