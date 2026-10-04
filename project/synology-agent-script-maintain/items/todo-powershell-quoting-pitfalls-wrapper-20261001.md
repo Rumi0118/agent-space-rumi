@@ -1,43 +1,3 @@
-## 2026-10-01 新增待辦：PowerShell 呼叫兩種常見 quoting 陷阱，建議固化成 wrapper 或文件化慣例
-
-來源：`/close-check-rumi` 本輪執行中 Intent 2 掃描發現（已在同一輪的
-`/wiki-save` 全對話回顧中記為踩雷項目，此處依 close-check-rumi 的 Session 收尾要求規則 1
-另存一筆不需要 LLM 介入的固定動作待辦）。
-
-### 現象
-
-本輪執行中反覆遇到兩種可機械避免的 PowerShell 呼叫 quoting 錯誤：
-
-1. PowerShell `-Command` 內嵌陣列字面值 `@('a','b','c')`，若整段 `-Command` payload 被外層
-   bash 用雙引號包住，bash 會把陣列字面值的括號誤判為 shell 語法（subshell）而出錯。
-2. `$env:USERPROFILE` 這類環境變數字串放進 PowerShell `-File` 參數（而非 `-Command`）不會被
-   PowerShell 展開——`-File` 吃字面路徑字串，不像 `-Command` 會先跑一次運算式。若外層又是 bash
-   雙引號，bash 自己會先把 `$env`（bash 認不得的語法）當空變數展開，兩層各自出錯、疊加後的
-   錯誤訊息還會以 CP950 編碼呈現亂碼，不易第一時間判斷根因（exit code 127）。
-
-### 為什麼是「LLM-free 固定動作」
-
-這兩種錯誤都有機械、確定性的迴避方式，不需要每次臨時判斷：
-
-1. 整段 `-Command` payload 一律改用 bash 單引號包住，陣列元素內部才用 PowerShell 雙引號：
-   `powershell -Command '& "script.ps1" -Arr @("a","b")'`。
-2. 一律改填完整已展開的字面路徑（例如直接寫 `C:\Users\Synology\...`），不依賴 `-File` 或外層
-   bash 對任何一層做變數展開。
-
-兩者都可以收斂成一支固定的呼叫 wrapper（例如一個會自動把常見變數展開、並統一用單引號包裹
-`-Command` payload 的小工具／文件化範本），避免同一類錯誤重複發生。本項僅記錄「這個可固化動作
-存在」本身，動手設計並落地該 wrapper 或文件化慣例，仍需使用者另外裁示優先順序與形式（例如：
-獨立 script、或補進 `synology-git-backend` README 的「呼叫慣例與已知陷阱」章節）。
-
-### 建議下一步
-
-- 人工確認優先序：這類 PowerShell 呼叫在目前 session 中出現頻率已不低，值得排入下一次維護週期。
-- 若裁示採「文件化慣例」路線，可比照本專案既有同類先例（見已完成索引表 2026-09-11
-  「`publish -Paths` 陣列型別誤用、Bash 呼叫 `powershell.exe -Command` 需單引號包住 `$env:`
-  變數」一項的處理方式——該項已透過 README.md「呼叫慣例與已知陷阱」章節收斂，可視為本項的
-  直接先例與可複用範本）。
-- 若裁示採「wrapper script」路線，則需另開一個正式待辦項目進行設計與驗證（非本項範圍）。
-
 ## 2026-10-02 補充：第三種陷阱——MSYS 路徑轉譯導致 synology-git-backend.ps1 假成功
 
 來源：`/close-check-rumi` 本輪執行中，發布 `synology-git-backend-canonical-path-correction`
@@ -146,3 +106,42 @@ item 的 id。結果 bash 在把整段 `-Command` payload 當雙引號字串展�
   建議收斂進同一份文件化慣例（`synology-git-backend` README 的「呼叫慣例與已知陷阱」章節，
   或未來的 wrapper script），不需要另開新主題；若裁示採文件化慣例路線，本則可直接追加為該
   章節的第五個條目。
+
+## 2026-10-04 補充：第六種陷阱——外層改用雙引號包 `-Command` 時，陣列字面值其實不會被 bash 誤判
+
+來源：`/close-check-rumi` 本輪執行 Step 4（`space-verify` 的 sync-status 同步層檢查）時實測；
+已同步記錄一份獨立 wiki 筆記（`00-SNQ-wiki/inbox/session-20261004-202104-powershell-array-param-bash-quoting.md`，
+commit `ecfc63c`，agent-workspace repo）。
+
+### 現象（補充第一則「陣列字面值」陷阱的修法範圍，而非新根因）
+
+第一則記錄的症狀是「`-Command` 內嵌陣列字面值 `@('a','b','c')`，若整段 payload 被外層 bash
+雙引號包住，bash 會把括號誤判為 shell 語法而出錯」，當時給的建議修法是「整段 `-Command`
+payload 一律改用 bash **單引號**包住」。本次實測發現：真正會踩雷的寫法其實是
+`powershell -NoProfile -File "<script>" -IgnorePatterns @('a','b')`——用 `-File` 直接展開
+陣列參數，此時 `@(` 完全不在任何引號保護內，bash 在呼叫 `powershell.exe` 之前就先用自己的
+語法解析這個裸露的 `@(`，直接報 `unexpected token '('`，腳本連啟動都沒啟動。
+
+改成 `powershell -NoProfile -Command "& '<script>' -IgnorePatterns @('a','b','c')"`——把整個
+陣列字面值（連同 `& '<script>'` 呼叫本身）包進**雙引號**的 `-Command` 字串——實測是可以成功
+執行的：bash 對雙引號字串只解析一層（`(` `)` 在 bash 雙引號內本來就不是特殊字元，只有在
+**無引號**或單引號外的上下文才會被當 subshell 語法），陣列字面值本身原封不動留給
+`powershell.exe` 自己解析。也就是說，只要陣列字面值整個被包進某一種引號（雙引號或單引號皆可）
+裡、不要用 `-File` + 直接展開參數的寫法，就不會踩雷；第一則建議的「一定要用單引號」可能是
+因為當時的案例同時還需要避免 `$env:` 類變數被 bash 展開（見第二則），才傾向單引號，不代表
+雙引號本身不安全。
+
+### 為什麼是「LLM-free 固定動作」
+
+跟前五則同屬「bash 呼叫 PowerShell 時兩層語言的語法邊界沒有清楚切開」問題家族的同一具體症狀
+（`-File` + 直接展開複合型別參數），機械判準明確：任何要從 Bash 呼叫帶陣列/雜湊等複合型別
+參數的 PowerShell 腳本，一律改用 `powershell -NoProfile -Command "& '<script>' ...完整參數
+含陣列字面值..."`（雙引號或單引號包住整段皆可，但不可用 `-File` 直接展開複合型別參數），
+不需要每次臨時判斷。
+
+### 建議下一步
+
+- 與本檔前五則同屬同一問題家族，建議收斂進同一份文件化慣例（`synology-git-backend` README
+  的「呼叫慣例與已知陷阱」章節，或未來的 wrapper script）；若裁示採文件化慣例路線，本則可
+  直接追加為該章節條目，並順便澄清第一則「必須單引號」的描述其實可放寬為「雙引號或單引號
+  包住整段皆可，重點是不要用 `-File` 直接展開」。
