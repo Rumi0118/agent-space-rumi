@@ -1,4 +1,4 @@
-# synology-agent-script.ps1  v1.3.1
+# synology-agent-script.ps1  v1.3.2
 # Unified agent CLI for general local file operations on this machine.
 # Split out of synology-git-tools.ps1 (v0.2.0): git-* and todo-* actions are dropped --
 # use synology-git-backend.ps1 directly for git-*, and script-steward.ps1 for todo-*.
@@ -29,6 +29,12 @@
 #   backend's sync-upload-ahead action and then aligns the local clone onto the result.
 #   All four preserve pre-existing history under a timestamped backup/pre-sync-<ts>
 #   branch before any checkout -B realignment -- nothing is ever force-discarded.
+#
+# v1.3.2 (archive-move cwd-lock guard): archive-move now fails fast with a clear
+#   diagnostic when the calling process's cwd is inside (or equal to) -LocalPath,
+#   instead of letting Remove-Item surface an opaque .NET "item in use" exception
+#   after the compress/copy/hash work already ran (see project/
+#   synology-agent-script-maintain/items/todo-archive-move-cwd-lock-20261002.md).
 #
 # Actions:
 #   describe
@@ -359,6 +365,18 @@ function Do-MemoryUpdateIndex {
 
 # -- archive-move action (local folder -> NAS network share, plain file copy) --------
 
+function Test-CwdInsideTargetPath {
+    # Pure path comparison, no filesystem mutation -- independently unit-testable.
+    # Any process (including the invoking shell itself) whose cwd equals or sits inside
+    # TargetPath holds an implicit Windows handle on that directory tree, which later
+    # makes Remove-Item -Recurse -Force fail with an opaque "item in use" .NET exception.
+    param([Parameter(Mandatory)][string]$TargetPath)
+    $target = (Resolve-Path -LiteralPath $TargetPath).Path.TrimEnd('\')
+    $cwd = (Get-Location).Path.TrimEnd('\')
+    if ($cwd.Equals($target, [StringComparison]::OrdinalIgnoreCase)) { return $true }
+    return $cwd.StartsWith("$target\", [StringComparison]::OrdinalIgnoreCase)
+}
+
 function Do-ArchiveMove {
     # Single "move" action: compress -> copy to share -> verify SHA256 -> delete local
     # original + local zip. Only on a verified hash match does it delete anything; on
@@ -368,6 +386,9 @@ function Do-ArchiveMove {
     # involvement: the destination is a plain UNC network share, not a git-tracked path.
     if (-not (Test-Path -LiteralPath $LocalPath -PathType Container)) {
         throw "LocalPath not found or not a directory: $LocalPath"
+    }
+    if (Test-CwdInsideTargetPath -TargetPath $LocalPath) {
+        throw "Current working directory is inside or equal to LocalPath ($LocalPath); Windows holds an implicit file handle on it from the calling process, which would make the later Remove-Item fail with an opaque 'item in use' error. cd out of $LocalPath (e.g. to its parent directory) and retry."
     }
     $cfg = Get-Config -Path $ConfigPath
     $destRoot = if ($DestShare) { $DestShare } else { $cfg.archiveShareRoot }
@@ -925,7 +946,7 @@ function Do-GitSyncUploadAhead {
 function Do-Describe {
     $manifest = [ordered]@{
         name    = 'synology-agent-script'
-        version = 'v1.3.1'
+        version = 'v1.3.2'
         actions = @(
             'describe',
             'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',
