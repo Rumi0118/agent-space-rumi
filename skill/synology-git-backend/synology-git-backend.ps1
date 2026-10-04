@@ -1,9 +1,24 @@
-﻿# synology-git-backend.ps1  (v2.11.4)
+﻿# synology-git-backend.ps1  (v2.12.0)
 # ==============================================================================
 # COMPLETE USAGE DOCS: README.md (next to this script)
 # CHANGE HISTORY:      git log on this file (asset-set v0.8+: no local CHANGELOG.md;
 #                       git history is the audit trail)
 # Read README.md first if you are unsure about params, examples, or edge cases.
+#
+# v2.12.0 (git-sync-* NAS-side leg): new `nas-rev-sync` / `nas-commit-native` /
+#   `sync-upload-ahead` actions are the backend counterpart that
+#   synology-agent-script.ps1's git-sync-status/-ff/-test-merge/-upload-ahead
+#   orchestration actions call into for their NAS-side leg (see that script's
+#   SKILL.md for the full local-clone-vs-NAS classification/convergence design).
+#   `nas-rev-sync` is read-only (dirty/head/ahead-behind in one SSH round trip,
+#   not in $mutatingActions). `nas-commit-native` commits whatever is already
+#   dirty in the remote working tree with no scp phase. `sync-upload-ahead`
+#   uploads a local-ahead clone's unique commits (content read from the
+#   git-committed blob, never the working tree) and layers an optional
+#   -DeletePaths removal pass into the same single commit. New -DeletePaths
+#   param. nas-rev-sync's SSH output parsing lives in its own dot-sourced
+#   nas-rev-sync-parser.ps1 (next to this script) so it stays unit-testable
+#   without a live SSH round trip -- see tests/nas-rev-sync.tests.ps1.
 #
 # v2.11.4 (publish bugfix): Invoke-PublishCore's scoped `git add -- <Paths>` used
 #   to run unconditionally and throw 'fatal: pathspec ... did not match any files'
@@ -406,7 +421,7 @@
 
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit')]
+    [ValidateSet('status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead')]
     [string]$Action,
 
     # Connection identity (mandatory except when Action = describe)
@@ -434,6 +449,7 @@ param(
     [string]$FileMapFile,
     [string]$UpstreamRemote = 'origin',
     [string]$BranchName,
+    [string]$DeletePaths,
     [string]$AuditLogPath
 )
 
@@ -441,13 +457,17 @@ $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $OutputEncoding           = [System.Text.Encoding]::UTF8
 
+# nas-rev-sync's output parser lives in its own file so it stays unit-testable
+# without a live SSH round trip (see tests/nas-rev-sync.tests.ps1).
+. "$PSScriptRoot\nas-rev-sync-parser.ps1"
+
 # describe returns backend metadata; needs no identity, no remote call.
 if ($Action -eq 'describe') {
     $meta = [ordered]@{
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
-        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit')
-        version         = '2.11.4'
+        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead')
+        version         = '2.12.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -1157,7 +1177,7 @@ Options:
 
 # ---- Remote lock (v2.6.0+) ------------------------------------------------
 # Acquired before any mutating action; see header doc comment for the contract.
-$mutatingActions = @('write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit')
+$mutatingActions = @('write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead')
 $lockToken = $null
 if ($Action -in $mutatingActions) {
     $lockToken = Enter-RemoteLock -RemoteRoot $RemoteRoot -LockTimeoutSec $LockTimeoutSec
@@ -1231,6 +1251,22 @@ switch ($Action) {
         $cmd = "grep -rn --exclude-dir=.git -E '$escapedPattern' '$target' 2>/dev/null | sed 's|^$RemoteRoot/||' | head -200"
         Invoke-SSH -RemoteCmd $cmd -Desc "grep '$Pattern' under $target"
     }
+
+    'nas-rev-sync' {
+        # Read-only: NAS-leg dirty/head/ahead-behind in a single SSH round trip.
+        # No lock (not in $mutatingActions) -- this never mutates the remote tree.
+        if (-not $BranchName) { throw "-BranchName required. Example: -BranchName master" }
+        $remote = $UpstreamRemote
+        $cmd = "cd $RemoteRoot && " +
+               "echo DIRTY_START && git status --porcelain && echo DIRTY_END && " +
+               "echo HEAD_START && git rev-parse HEAD && echo HEAD_END && " +
+               "git fetch -q $remote $BranchName && " +
+               "echo COUNT_START && git rev-list --left-right --count HEAD...FETCH_HEAD && echo COUNT_END"
+        $raw = Invoke-SSH -RemoteCmd $cmd -Desc "nas-rev-sync $BranchName vs $remote"
+        $result = ConvertTo-RevSyncResult -RawLines @($raw) -Branch $BranchName -UpstreamRemote $remote
+        $result | ConvertTo-Json -Compress
+    }
+
 
     'read' {
         if (-not $RemotePath) { throw "-RemotePath required. Example: -RemotePath TODO.md" }
@@ -1491,6 +1527,137 @@ switch ($Action) {
             Show-PostCommitReminders
             Show-ProjectGovernanceReminder -TouchedPaths $script:SgbLastCommittedPaths
         }
+    }
+
+    'nas-commit-native' {
+        # Branch 3 (nas-side-actions, 2026-10-02): NAS-side native commit,
+        # mirrors write-commit's mutex/heartbeat structure but skips the scp
+        # phase entirely -- commits whatever is ALREADY dirty in the remote
+        # working tree (e.g. left behind by a prior sync step), via
+        # Invoke-PublishCore -PathList @() (empty PathList triggers its
+        # internal `git add -A` fallback -- see Invoke-PublishCore's own
+        # comment; Invoke-PublishCore itself is NOT modified for this). No
+        # taxonomy-guard and no baseline-guard here by design, same rationale
+        # as remove-commit: there is no single new "content" being written by
+        # THIS call to hash-compare or taxonomy-check against -- whatever is
+        # dirty was already written by an earlier call that already passed
+        # its own guards. Runs inside the SAME Enter-RemoteLock hold acquired
+        # above (added to $mutatingActions).
+        if (-not $BranchName) { throw "-BranchName required. Example: -BranchName master" }
+        $ncMsg = Get-CommitMessage  # required up front -- this action always may commit.
+
+        $ncStatusLines = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git status --porcelain --untracked-files=all" -Desc 'nas-commit-native status probe') |
+            Where-Object { $_ -and $_.Trim() -ne '' }
+        if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
+
+        if ($ncStatusLines.Count -eq 0) {
+            Write-Output "OK nas-commit-native: no pending changes to commit (idempotent no-op, no commit created)."
+        } else {
+            Invoke-PublishCore -MessageText $ncMsg -PathList @() -RemoteRoot $RemoteRoot `
+                -Port $Port -SshUser $SshUser -RemoteHost $RemoteHost -SshKeyPath $sshKeyPath `
+                -SkipRebase:$SkipRebase -LockToken $lockToken -IgnoreNoise:$IgnoreNoise -AuditLogPath $AuditLogPath `
+                -WarnOnPushFailure
+
+            Show-PostCommitReminders
+            Show-ProjectGovernanceReminder -TouchedPaths $script:SgbLastCommittedPaths
+        }
+    }
+
+    'sync-upload-ahead' {
+        # Branch 3 (nas-side-actions, 2026-10-02): single-commit NAS-side
+        # upload of -FileMapFile entries AND removal of -DeletePaths entries,
+        # mirroring push-files' scp-then-stage technique for the upload side
+        # (ALL prechecks for every entry complete before any scp begins)
+        # plus an --ignore-unmatch removal pass for the delete side (see
+        # Phase 4 below), both landing in exactly ONE Invoke-PublishCore
+        # call inside the SAME
+        # Enter-RemoteLock hold acquired above (added to $mutatingActions).
+        if (-not $FileMapFile) { throw "-FileMapFile required. Path to a local JSON file: [ { `"local`": `"C:/tmp/a.md`", `"remote`": `"docs/a.md`" } ]" }
+        if (-not (Test-Path $FileMapFile)) { throw "-FileMapFile not found: $FileMapFile" }
+        $suaMsg = Get-CommitMessage
+
+        $fmRaw = [System.IO.File]::ReadAllText($FileMapFile, [System.Text.Encoding]::UTF8)
+        try {
+            $fileMap = $fmRaw | ConvertFrom-Json -ErrorAction Stop
+        } catch {
+            throw "Refusing sync-upload-ahead: $FileMapFile is not valid JSON (fail-closed). parse error: $($_.Exception.Message)"
+        }
+        $suaItems = @($fileMap)
+        foreach ($it in $suaItems) {
+            if (-not $it.local)  { throw "Refusing sync-upload-ahead: entry missing 'local' key: $($it | ConvertTo-Json -Compress)" }
+            if (-not $it.remote) { throw "Refusing sync-upload-ahead: entry missing 'remote' key: $($it | ConvertTo-Json -Compress)" }
+            if (-not (Test-Path $it.local)) { throw "Refusing sync-upload-ahead: local file not found: $($it.local)" }
+        }
+
+        $suaDeleteList = @()
+        if ($DeletePaths) { $suaDeleteList = @($DeletePaths.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
+
+        # Phase 1: taxonomy precheck over EVERY upload entry -- zero side
+        # effect (no scp). Any single entry failing this refuses the whole
+        # batch before Phase 2 runs.
+        foreach ($it in $suaItems) {
+            Assert-TaxonomyAllowsWrite -RemotePath $it.remote -RemoteRoot $RemoteRoot
+        }
+
+        # Phase 2: baseline-guard precheck over EVERY upload entry -- also
+        # zero side effect (pure SSH read via Get-RemoteFileHash). Only after
+        # BOTH rounds pass for ALL entries does scp begin.
+        if (-not $Force) {
+            foreach ($it in $suaItems) {
+                Assert-BaselineAllowsWrite -RemotePath $it.remote -LocalFile $it.local -RemoteRoot $RemoteRoot
+            }
+        }
+
+        Write-Output "=== sync-upload-ahead: prechecks passed for $($suaItems.Count) file(s); starting scp ==="
+
+        # Phase 3: scp uploads. Deletes are layered on AFTER all uploads land
+        # (matches push-files' scp-then-stage ordering).
+        $suaWritten = @()
+        foreach ($it in $suaItems) {
+            $fullPath  = "$RemoteRoot/$($it.remote)"
+            $parentDir = ($fullPath -replace '/[^/]+$', '')
+            Invoke-SSH -RemoteCmd "mkdir -p '$parentDir'" -Desc "mkdir -p $parentDir" | Out-Null
+
+            $prevEAP = $ErrorActionPreference
+            $ErrorActionPreference = 'Continue'
+            try {
+                & scp -o LogLevel=ERROR -P $Port -i $sshKeyPath $it.local "${SshUser}@${RemoteHost}:${fullPath}"
+                $scpCode = $LASTEXITCODE
+            } finally { $ErrorActionPreference = $prevEAP }
+            if ($scpCode -ne 0) {
+                throw "Race detected mid-batch: SCP upload failed (exit $scpCode) for $($it.local) -> $fullPath, AFTER both zero-side-effect prechecks passed for all entries. Batch aborted; files already scp'd earlier in this batch are NOT rolled back -- inspect remote state manually. Already written: $($suaWritten -join ', ')"
+            }
+            if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
+
+            if (-not $Force) {
+                $newHash = Get-LocalFileHash -FullPath $it.local
+                if ($newHash) { Set-Content -Path "$($it.local).basehash" -Value $newHash -Encoding ASCII -NoNewline }
+            }
+            $suaWritten += $it.remote
+            Write-Output "OK upload: $($it.remote) (from $($it.local))"
+        }
+
+        # Phase 4: delete side -- git rm each -DeletePaths entry from the
+        # remote working tree. --ignore-unmatch keeps this idempotent-safe
+        # (no separate existence check needed, same convention as
+        # remove-commit's idempotent-no-op for an already-absent path).
+        if ($suaDeleteList.Count -gt 0) {
+            $suaDeleteArgs = ($suaDeleteList | ForEach-Object { "'$_'" }) -join ' '
+            Invoke-SSH -RemoteCmd "cd $RemoteRoot && git rm -r --ignore-unmatch -- $suaDeleteArgs" -Desc 'sync-upload-ahead git rm' | Out-Null
+            if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
+            foreach ($d in $suaDeleteList) { Write-Output "OK delete: $d" }
+        }
+
+        # Single combined commit covering BOTH uploads and deletes.
+        $suaScopeTargets = @($suaWritten) + @($suaDeleteList)
+
+        Invoke-PublishCore -MessageText $suaMsg -PathList $suaScopeTargets -RemoteRoot $RemoteRoot `
+            -Port $Port -SshUser $SshUser -RemoteHost $RemoteHost -SshKeyPath $sshKeyPath `
+            -SkipRebase:$SkipRebase -LockToken $lockToken -IgnoreNoise:$IgnoreNoise -AuditLogPath $AuditLogPath `
+            -WarnOnPushFailure
+
+        Show-PostCommitReminders
+        Show-ProjectGovernanceReminder -TouchedPaths $script:SgbLastCommittedPaths
     }
 
     'list' {

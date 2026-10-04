@@ -1,4 +1,4 @@
-# synology-agent-script.ps1  v1.2.0
+# synology-agent-script.ps1  v1.3.1
 # Unified agent CLI for general local file operations on this machine.
 # Split out of synology-git-tools.ps1 (v0.2.0): git-* and todo-* actions are dropped --
 # use synology-git-backend.ps1 directly for git-*, and script-steward.ps1 for todo-*.
@@ -17,6 +17,19 @@
 #   hit count against its expected count before applying ANY of them -- any mismatch rejects
 #   the whole batch with nothing written, closing that class of mistake for good.
 #
+# v1.3.0 (git-sync-* series): four new actions mechanizing the close-check-rumi step2
+#   local-clone-vs-NAS sync classification and convergence that was previously done by
+#   hand each run (see project/synology-agent-script-maintain/items/
+#   todo-close-check-rumi-step2-sync-script-20261001.md). git-sync-status classifies a
+#   repo's local clone against its NAS/origin leg (OK / LOCAL_AHEAD / LOCAL_BEHIND /
+#   DIVERGED / DIRTY / NO_LOCAL_CLONE); git-sync-ff fast-forwards a LOCAL_BEHIND clone;
+#   git-sync-test-merge trial-merges a DIVERGED clone without mutating real history and
+#   auto-aligns only when the merge is both conflict-free and tree-identical to NAS;
+#   git-sync-upload-ahead pushes a LOCAL_AHEAD clone's unique commits to the NAS via the
+#   backend's sync-upload-ahead action and then aligns the local clone onto the result.
+#   All four preserve pre-existing history under a timestamped backup/pre-sync-<ts>
+#   branch before any checkout -B realignment -- nothing is ever force-discarded.
+#
 # Actions:
 #   describe
 #   skills-drift      [-JsonOut]
@@ -32,6 +45,10 @@
 #   memory-update-index -Slug -Line
 #   archive-move   -LocalPath [-DestShare]
 #   guarded-replace -LocalFile [-RulesJson | -RulesFile]
+#   git-sync-status    -RepoName -ClonePath -RemoteRoot -Branch [-JsonOut]
+#   git-sync-ff        -RepoName -ClonePath -Branch
+#   git-sync-test-merge -RepoName -ClonePath -Branch
+#   git-sync-upload-ahead -RepoName -ClonePath -RemoteRoot -Branch
 
 param(
     [Parameter(Mandatory)]
@@ -39,7 +56,8 @@ param(
         'describe',
         'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',
         'memory-read','memory-write','memory-list','memory-find','memory-update-index',
-        'archive-move','guarded-replace'
+        'archive-move','guarded-replace',
+        'git-sync-status','git-sync-ff','git-sync-test-merge','git-sync-upload-ahead'
     )]
     [string]$Action,
 
@@ -69,6 +87,12 @@ param(
     # with a short rule set is never forced to write a scratch file just to pass it in)
     [string]$RulesJson,
     [string]$RulesFile,
+
+    # git-sync-status params
+    [string]$RepoName,
+    [string]$ClonePath,
+    [string]$RemoteRoot,
+    [string]$Branch,
 
     # config override
     [string]$ConfigPath
@@ -124,14 +148,18 @@ function Invoke-Backend {
     $cfg = Get-Config -Path $ConfigPath
     $sgb = $cfg.synologyGitBackendPath
     if (-not (Test-Path $sgb)) { throw "synologyGitBackendPath not found: $sgb" }
-    $common = @{
+    # Merge (not splat-both) so callers can override any identity default --
+    # e.g. a per-repo RemoteRoot -- without PowerShell rejecting the call for
+    # binding the same parameter twice via two splatted hashtables.
+    $merged = @{
         RemoteHost = $cfg.remoteHost
         Port       = $cfg.port
         SshUser    = $cfg.sshUser
         SshKey     = $cfg.sshKey
         RemoteRoot = $cfg.remoteRoot
     }
-    & $sgb @common @BackendArgs
+    foreach ($k in $BackendArgs.Keys) { $merged[$k] = $BackendArgs[$k] }
+    & $sgb @merged
     if ($LASTEXITCODE -ne 0) { throw "synology-git-backend failed (exit $LASTEXITCODE)" }
 }
 
@@ -431,17 +459,479 @@ function Do-GuardedReplace {
     Write-Output "OK guarded-replace: $($rules.Count) rule(s) applied to $LocalFile (all hit-counts matched expectations)"
 }
 
+
+# -- git-sync-status action ---------------------------------------------------------
+
+function Get-LocalGitLeg {
+    # Local-clone-vs-NAS leg: pure local git ops against ClonePath (its 'origin'
+    # remote is expected to point at the NAS working tree). When ClonePath has
+    # no usable clone, reports that condition instead of throwing.
+    param([string]$ClonePath, [string]$Branch)
+
+    if (-not $ClonePath -or -not (Test-Path (Join-Path $ClonePath '.git'))) {
+        return [ordered]@{
+            has_clone   = $false
+            dirty       = $false
+            dirty_files = @()
+            head_sha    = ''
+            ahead       = 0
+            behind      = 0
+        }
+    }
+
+    Push-Location $ClonePath
+    try {
+        $prevEAP = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try { & git fetch -q origin $Branch 2>&1 | Out-Null } finally { $ErrorActionPreference = $prevEAP }
+
+        $statusLines = @(& git status --porcelain | Where-Object { $_ -ne '' })
+        $headSha = (& git rev-parse HEAD | Select-Object -Last 1)
+        $countLine = (& git rev-list --left-right --count 'HEAD...FETCH_HEAD' | Select-Object -Last 1)
+        $ahead = 0; $behind = 0
+        if ($countLine -match '^(\d+)\s+(\d+)$') {
+            $ahead  = [int]$Matches[1]
+            $behind = [int]$Matches[2]
+        }
+
+        return [ordered]@{
+            has_clone   = $true
+            dirty       = ($statusLines.Count -gt 0)
+            dirty_files = $statusLines
+            head_sha    = $headSha
+            ahead       = $ahead
+            behind      = $behind
+        }
+    } finally { Pop-Location }
+}
+
+function Get-NasLeg {
+    # NAS leg via synology-git-backend.ps1's nas-rev-sync action (single SSH round
+    # trip). RemoteRoot must be a POSIX path on the remote host (nas-rev-sync runs
+    # `cd $RemoteRoot` on Linux) -- a non-POSIX RemoteRoot (e.g. a local Windows test
+    # fixture path) short-circuits without attempting SSH, so local-only tests of
+    # the local-clone leg never depend on network reachability. Any other failure
+    # (unreachable host, path not found) degrades to reachable=false rather than
+    # throwing, so an unreachable NAS doesn't abort the whole classification.
+    param([string]$RemoteRoot, [string]$Branch)
+
+    if (-not $RemoteRoot -or $RemoteRoot -notmatch '^/') {
+        return [ordered]@{ reachable = $false; dirty = $false; dirty_files = @(); head_sha = ''; ahead = 0; behind = 0 }
+    }
+
+    try {
+        $raw = Invoke-Backend @{ Action = 'nas-rev-sync'; BranchName = $Branch; RemoteRoot = $RemoteRoot }
+        $parsed = $raw | ConvertFrom-Json
+        return [ordered]@{
+            reachable   = $true
+            dirty       = [bool]$parsed.dirty
+            dirty_files = @($parsed.dirty_files)
+            head_sha    = [string]$parsed.head_sha
+            ahead       = [int]$parsed.ahead
+            behind      = [int]$parsed.behind
+        }
+    } catch {
+        return [ordered]@{ reachable = $false; dirty = $false; dirty_files = @(); head_sha = ''; ahead = 0; behind = 0 }
+    }
+}
+
+function Get-SyncClassification {
+    # Pure combinator, no I/O -- unit-testable directly (see tests/git-sync-status.tests.ps1
+    # -Only six-way). Local leg's ahead/behind already measures local-vs-NAS directly
+    # (Leg A fetches origin, which points at the NAS working tree), so it alone drives
+    # the ahead/behind axis; the NAS leg contributes only its own dirty flag (DIRTY
+    # takes precedence over ahead/behind, per item statement). NAS_UNREACHABLE is
+    # checked after DIRTY (DIRTY still wins) and before the ahead/behind axis,
+    # since that axis's correctness depends on NAS leg confirmation.
+    param($Local, $Nas)
+
+    if (-not $Local.has_clone) { return 'NO_LOCAL_CLONE' }
+    if ($Local.dirty -or $Nas.dirty) { return 'DIRTY' }
+    if (-not $Nas.reachable) { return 'NAS_UNREACHABLE' }
+    if ($Local.ahead -gt 0 -and $Local.behind -gt 0) { return 'DIVERGED' }
+    if ($Local.ahead -gt 0) { return 'LOCAL_AHEAD' }
+    if ($Local.behind -gt 0) { return 'LOCAL_BEHIND' }
+    return 'OK'
+}
+
+function Do-GitSyncStatus {
+    if (-not $RepoName)   { throw "-RepoName required" }
+    if (-not $ClonePath)  { throw "-ClonePath required" }
+    if (-not $RemoteRoot) { throw "-RemoteRoot required" }
+    if (-not $Branch)     { throw "-Branch required" }
+
+    $localLeg = Get-LocalGitLeg -ClonePath $ClonePath -Branch $Branch
+    $nasLeg = Get-NasLeg -RemoteRoot $RemoteRoot -Branch $Branch
+    $classification = Get-SyncClassification -Local $localLeg -Nas $nasLeg
+
+    $result = [ordered]@{
+        repo_name      = $RepoName
+        branch         = $Branch
+        classification = $classification
+        local          = $localLeg
+        nas            = $nasLeg
+    }
+
+    if ($JsonOut) {
+        Write-Output ($result | ConvertTo-Json -Compress -Depth 6)
+    } else {
+        Write-Output "=== git-sync-status: $RepoName ($Branch) ==="
+        if (-not $localLeg.has_clone) {
+            Write-Output "local clone: NOT FOUND at $ClonePath"
+        } else {
+            Write-Output "classification: $classification"
+            Write-Output "local: dirty=$($localLeg.dirty) ahead=$($localLeg.ahead) behind=$($localLeg.behind) head=$($localLeg.head_sha)"
+            Write-Output "nas:   reachable=$($nasLeg.reachable) dirty=$($nasLeg.dirty) head=$($nasLeg.head_sha)"
+        }
+    }
+}
+
+# -- git-sync-ff action -------------------------------------------------------------
+
+function Do-GitSyncFf {
+    # LOCAL_BEHIND convergence: fetch the NAS ref and fast-forward the local
+    # branch onto it. --ff-only refuses (no-op, no repo mutation) when the
+    # local side has diverged -- that refusal path is completed by item-002.
+    if (-not $RepoName)  { throw "-RepoName required" }
+    if (-not $ClonePath) { throw "-ClonePath required" }
+    if (-not $Branch)    { throw "-Branch required" }
+
+    Push-Location $ClonePath
+    try {
+        $prevEAP = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try { & git fetch -q origin $Branch 2>&1 | Out-Null } finally { $ErrorActionPreference = $prevEAP }
+
+        $prevEAP = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try { & git merge --ff-only FETCH_HEAD 2>&1 | Out-Null } finally { $ErrorActionPreference = $prevEAP }
+
+        if ($LASTEXITCODE -ne 0) {
+            $statusLines = @(& git status --porcelain | Where-Object { $_ -ne '' })
+            $localOnly   = @(& git log --oneline 'FETCH_HEAD..HEAD')
+            $nasOnly     = @(& git log --oneline 'HEAD..FETCH_HEAD')
+            $result = [ordered]@{
+                ok                 = $false
+                repo_name          = $RepoName
+                branch             = $Branch
+                reason             = 'not-fast-forwardable'
+                status_porcelain   = $statusLines
+                local_only_commits = $localOnly
+                nas_only_commits   = $nasOnly
+                message            = "fast-forward not possible for $RepoName ($Branch) -- local has diverged"
+            }
+            Write-Output ($result | ConvertTo-Json -Compress -Depth 5)
+            return
+        }
+
+        $headSha = (& git rev-parse HEAD | Select-Object -Last 1)
+        $result = [ordered]@{
+            ok        = $true
+            repo_name = $RepoName
+            branch    = $Branch
+            head_sha  = $headSha
+            message   = "fast-forwarded $RepoName ($Branch) to $headSha"
+        }
+        Write-Output ($result | ConvertTo-Json -Compress)
+    } finally { Pop-Location }
+}
+
+# -- shared backup-branch helper -----------------------------------------------------
+
+function New-SyncBackupBranch {
+    # Creates a timestamped backup/pre-sync-<yyyyMMdd-HHmmss> branch at -AtCommit
+    # (preserving the pre-sync state under a recoverable name), then re-points
+    # -Branch onto -TargetRef via checkout -B. Single reusable sequence -- callers
+    # (git-sync-test-merge's align path, and future branches) must call this rather
+    # than inlining the branch+checkout -B pair themselves.
+    param(
+        [Parameter(Mandatory)][string]$ClonePath,
+        [Parameter(Mandatory)][string]$AtCommit,
+        [Parameter(Mandatory)][string]$TargetRef,
+        [Parameter(Mandatory)][string]$Branch
+    )
+
+    Push-Location $ClonePath
+    try {
+        $stamp = (Get-Date).ToUniversalTime().ToString('yyyyMMdd-HHmmss')
+        $backupBranch = "backup/pre-sync-$stamp"
+
+        $prevEAP = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try { & git branch $backupBranch $AtCommit 2>&1 | Out-Null } finally { $ErrorActionPreference = $prevEAP }
+        if ($LASTEXITCODE -ne 0) { throw "New-SyncBackupBranch: failed to create backup branch $backupBranch at $AtCommit" }
+
+        $prevEAP = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try { & git checkout -q -B $Branch $TargetRef 2>&1 | Out-Null } finally { $ErrorActionPreference = $prevEAP }
+        if ($LASTEXITCODE -ne 0) { throw "New-SyncBackupBranch: failed to checkout -B $Branch $TargetRef" }
+
+        return [ordered]@{
+            backup_branch = $backupBranch
+            branch        = $Branch
+            target_ref    = $TargetRef
+            at_commit     = $AtCommit
+        }
+    } finally { Pop-Location }
+}
+
+# -- git-sync-test-merge action -------------------------------------------------------
+
+function Do-GitSyncTestMerge {
+    # DIVERGED recoverability probe: fetch the NAS ref and trial-merge it (no
+    # commit, no fast-forward) to see what a real merge WOULD produce, without
+    # touching the real history.
+    #   - real content conflict               -> abort, report conflicted files +
+    #                                             both-side commit summaries (item-003)
+    #   - no conflict, merged tree == NAS tree -> abort, then back up + align onto
+    #                                             the NAS ref via New-SyncBackupBranch (item-004)
+    #   - no conflict, merged tree != NAS tree -> treat like a conflict: abort,
+    #                                             stop-and-report, no auto-alignment (item-005)
+    if (-not $RepoName)  { throw "-RepoName required" }
+    if (-not $ClonePath) { throw "-ClonePath required" }
+    if (-not $Branch)    { throw "-Branch required" }
+
+    Push-Location $ClonePath
+    try {
+        $prevEAP = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try { & git fetch -q origin $Branch 2>&1 | Out-Null } finally { $ErrorActionPreference = $prevEAP }
+
+        $preMergeHead = (& git rev-parse HEAD | Select-Object -Last 1)
+
+        $prevEAP = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try { & git merge --no-commit --no-ff FETCH_HEAD 2>&1 | Out-Null } finally { $ErrorActionPreference = $prevEAP }
+
+        $conflicted = @(& git diff --name-only --diff-filter=U | Where-Object { $_ -ne '' })
+
+        if ($conflicted.Count -gt 0) {
+            $localOnly = @(& git log --oneline 'FETCH_HEAD..HEAD')
+            $nasOnly   = @(& git log --oneline 'HEAD..FETCH_HEAD')
+
+            $prevEAP = $ErrorActionPreference
+            $ErrorActionPreference = 'Continue'
+            try { & git merge --abort 2>&1 | Out-Null } finally { $ErrorActionPreference = $prevEAP }
+
+            $result = [ordered]@{
+                ok                 = $false
+                repo_name          = $RepoName
+                branch             = $Branch
+                reason             = 'conflict'
+                conflicted_files   = $conflicted
+                local_only_commits = $localOnly
+                nas_only_commits   = $nasOnly
+                message            = "merge conflict for $RepoName ($Branch) -- $($conflicted.Count) file(s) conflicted, trial merge aborted"
+            }
+            Write-Output ($result | ConvertTo-Json -Compress -Depth 5)
+            return
+        }
+
+        # No conflict. item-004/005 decide what happens next by comparing the
+        # (still-staged, uncommitted) merged tree against FETCH_HEAD's tree.
+        $nasSha = (& git rev-parse FETCH_HEAD | Select-Object -Last 1)
+        $diffFromNas = @(& git diff --name-status FETCH_HEAD | Where-Object { $_ -ne '' })
+
+        if ($diffFromNas.Count -gt 0) {
+            # Merged tree still differs from NAS's tree (e.g. local carries its own
+            # file alongside NAS's changes) -- same stop-and-report treatment as a
+            # real conflict: abort, no auto-alignment, human judgment required.
+            $localOnly = @(& git log --oneline 'FETCH_HEAD..HEAD')
+            $nasOnly   = @(& git log --oneline 'HEAD..FETCH_HEAD')
+
+            $prevEAP = $ErrorActionPreference
+            $ErrorActionPreference = 'Continue'
+            try { & git merge --abort 2>&1 | Out-Null } finally { $ErrorActionPreference = $prevEAP }
+
+            $result = [ordered]@{
+                ok                 = $false
+                repo_name          = $RepoName
+                branch             = $Branch
+                reason             = 'clean-but-differs'
+                diff_from_nas      = $diffFromNas
+                local_only_commits = $localOnly
+                nas_only_commits   = $nasOnly
+                message            = "merge for $RepoName ($Branch) has no conflicts but the merged tree would still differ from NAS's tree -- stopping for human judgment, no auto-alignment"
+            }
+            Write-Output ($result | ConvertTo-Json -Compress -Depth 5)
+            return
+        }
+
+        $prevEAP = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try { & git merge --abort 2>&1 | Out-Null } finally { $ErrorActionPreference = $prevEAP }
+
+        $backup = New-SyncBackupBranch -ClonePath $ClonePath -AtCommit $preMergeHead -TargetRef $nasSha -Branch $Branch
+
+        $result = [ordered]@{
+            ok            = $true
+            repo_name     = $RepoName
+            branch        = $Branch
+            reason        = 'aligned'
+            backup_branch = $backup.backup_branch
+            head_sha      = $nasSha
+            message       = "no conflict for $RepoName ($Branch) -- backed up pre-merge HEAD to $($backup.backup_branch) and aligned onto NAS ref $nasSha"
+        }
+        Write-Output ($result | ConvertTo-Json -Compress)
+    } finally { Pop-Location }
+}
+
+# -- git-sync-upload-ahead action -----------------------------------------------------
+
+function Get-AheadFileClassification {
+    # Classifies the locally-ahead range (origin/$Branch..HEAD) into upload
+    # paths (added/modified) vs delete paths (deleted), via a single
+    # name-status diff against the fetched origin ref. Pure read, no I/O
+    # mutation beyond the fetch itself.
+    param([string]$ClonePath, [string]$Branch)
+
+    Push-Location $ClonePath
+    try {
+        $prevEAP = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try { & git fetch -q origin $Branch 2>&1 | Out-Null } finally { $ErrorActionPreference = $prevEAP }
+
+        $aheadCommits = @(& git rev-list "origin/$Branch..HEAD" | Where-Object { $_ -ne '' })
+        if ($aheadCommits.Count -eq 0) {
+            return [ordered]@{ has_ahead = $false; uploads = @(); deletes = @() }
+        }
+
+        $nameStatus = @(& git diff --no-renames --name-status "origin/$Branch..HEAD" | Where-Object { $_ -ne '' })
+        $uploads = @()
+        $deletes = @()
+        foreach ($line in $nameStatus) {
+            if ($line -match '^([AMD])\s+(.+)$') {
+                if ($Matches[1] -eq 'D') { $deletes += $Matches[2] } else { $uploads += $Matches[2] }
+            }
+        }
+        return [ordered]@{ has_ahead = $true; uploads = $uploads; deletes = $deletes }
+    } finally { Pop-Location }
+}
+
+function Do-GitSyncUploadAhead {
+    # LOCAL_AHEAD convergence: push the locally-ahead range to the NAS via
+    # synology-git-backend.ps1's sync-upload-ahead action (single dispatch
+    # covering both uploads and deletes), then align the local clone onto
+    # the now-updated origin ref -- unless the working tree is dirty, in
+    # which case we stop and report without touching anything.
+    #
+    # Upload content is always read via `git show HEAD:<path>` (the
+    # committed blob), never the checked-out working-tree file --
+    # core.autocrlf can silently convert the working-tree copy to CRLF on
+    # checkout even when the blob itself is pure LF, and reading the
+    # working tree here would re-introduce exactly that CRLF pollution into
+    # the NAS-side file. Content is force-normalized to LF-only defensively
+    # and always written UTF-8 no-BOM.
+    if (-not $RepoName)   { throw "-RepoName required" }
+    if (-not $ClonePath)  { throw "-ClonePath required" }
+    if (-not $RemoteRoot) { throw "-RemoteRoot required" }
+    if (-not $Branch)     { throw "-Branch required" }
+
+    $classification = Get-AheadFileClassification -ClonePath $ClonePath -Branch $Branch
+    if (-not $classification.has_ahead) {
+        Write-Output "git-sync-upload-ahead: $RepoName ($Branch) has no locally-ahead commits -- nothing to upload"
+        return
+    }
+
+    $tempDir = Join-Path ([IO.Path]::GetTempPath()) ("gsua-upload-" + [Guid]::NewGuid().ToString('N'))
+    New-Item -ItemType Directory -Path $tempDir | Out-Null
+
+    try {
+        $fileMap = @()
+        Push-Location $ClonePath
+        try {
+            foreach ($path in $classification.uploads) {
+                $prevEAP = $ErrorActionPreference
+                $ErrorActionPreference = 'Continue'
+                try { $raw = & git show "HEAD:$path" 2>&1 } finally { $ErrorActionPreference = $prevEAP }
+                if ($LASTEXITCODE -ne 0) { throw "git-sync-upload-ahead: git show HEAD:$path failed" }
+
+                $content = ($raw -join "`n")
+                $content = ($content -replace "`r`n", "`n") -replace "`r", "`n"
+                if ($content.Length -gt 0 -and -not $content.EndsWith("`n")) { $content += "`n" }
+
+                $leafName = [IO.Path]::GetFileName($path)
+                $localTempPath = Join-Path $tempDir ([Guid]::NewGuid().ToString('N') + '-' + $leafName)
+                [IO.File]::WriteAllText($localTempPath, $content, [Text.UTF8Encoding]::new($false))
+                $fileMap += [ordered]@{ local = $localTempPath.Replace('\', '/'); remote = $path }
+            }
+
+            $subjects = @(& git log --format=%s "origin/$Branch..HEAD" | Where-Object { $_ -ne '' })
+        } finally { Pop-Location }
+
+        $fileMapFile = Join-Path $tempDir 'filemap.json'
+        [IO.File]::WriteAllText($fileMapFile, (@($fileMap) | ConvertTo-Json -Depth 6), [Text.UTF8Encoding]::new($false))
+
+        $subjectLines = $subjects -join "`n"
+        $commitMessage = "sync: upload $($classification.uploads.Count) file(s), delete $($classification.deletes.Count) file(s) from $RepoName ($Branch)`n`n$subjectLines"
+        $msgFile = Join-Path $tempDir 'message.txt'
+        [IO.File]::WriteAllText($msgFile, $commitMessage, [Text.UTF8Encoding]::new($false))
+
+        $backendArgs = @{
+            Action      = 'sync-upload-ahead'
+            RemoteRoot  = $RemoteRoot
+            FileMapFile = $fileMapFile
+            MessageFile = $msgFile
+        }
+        if ($classification.deletes.Count -gt 0) { $backendArgs['DeletePaths'] = ($classification.deletes -join ',') }
+
+        Invoke-Backend $backendArgs | Out-Null
+    } finally {
+        if ($env:GSUA_KEEP_UPLOAD_TMP) { Write-Host "DEBUG tempDir kept: $tempDir" } else { Remove-Item $tempDir -Recurse -Force -ErrorAction SilentlyContinue }
+    }
+
+    # Upload succeeded on the NAS side. Re-fetch and, only if the working
+    # tree is clean, back up + align the local clone onto the now-updated
+    # origin ref. A dirty tree is reported and left completely untouched.
+    Push-Location $ClonePath
+    try {
+        $prevEAP = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try { & git fetch -q origin $Branch 2>&1 | Out-Null } finally { $ErrorActionPreference = $prevEAP }
+
+        $dirtyFiles = @(& git status --porcelain | Where-Object { $_ -ne '' })
+        if ($dirtyFiles.Count -gt 0) {
+            $result = [ordered]@{
+                ok          = $false
+                repo_name   = $RepoName
+                branch      = $Branch
+                reason      = 'dirty-worktree'
+                dirty_files = $dirtyFiles
+                message     = "git-sync-upload-ahead: upload to NAS succeeded, but local working tree is dirty -- stopping before local alignment, no backup branch created, no checkout -B performed. Dirty files: $($dirtyFiles -join ', ')"
+            }
+            Write-Output ($result | ConvertTo-Json -Compress -Depth 5)
+            return
+        }
+
+        $preSyncHead = (& git rev-parse HEAD | Select-Object -Last 1)
+        $backup = New-SyncBackupBranch -ClonePath $ClonePath -AtCommit $preSyncHead -TargetRef "origin/$Branch" -Branch $Branch
+
+        $result = [ordered]@{
+            ok            = $true
+            repo_name     = $RepoName
+            branch        = $Branch
+            uploaded      = $classification.uploads
+            deleted       = $classification.deletes
+            backup_branch = $backup.backup_branch
+            head_sha      = (& git rev-parse HEAD | Select-Object -Last 1)
+            message       = "git-sync-upload-ahead: uploaded $($classification.uploads.Count) file(s), deleted $($classification.deletes.Count) file(s) for $RepoName ($Branch); local backed up to $($backup.backup_branch) and aligned onto origin/$Branch"
+        }
+        Write-Output ($result | ConvertTo-Json -Compress -Depth 5)
+    } finally { Pop-Location }
+}
+
 # -- describe ------------------------------------------------------------------------
 
 function Do-Describe {
     $manifest = [ordered]@{
         name    = 'synology-agent-script'
-        version = 'v1.2.0'
+        version = 'v1.3.1'
         actions = @(
             'describe',
             'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',
             'memory-read','memory-write','memory-list','memory-find','memory-update-index',
-            'archive-move','guarded-replace'
+            'archive-move','guarded-replace',
+            'git-sync-status','git-sync-ff','git-sync-test-merge','git-sync-upload-ahead'
         )
     }
     Write-Output ($manifest | ConvertTo-Json -Compress)
@@ -464,4 +954,8 @@ switch ($Action) {
     'memory-update-index'{ Do-MemoryUpdateIndex; break }
     'archive-move'       { Do-ArchiveMove; break }
     'guarded-replace'    { Do-GuardedReplace; break }
+    'git-sync-status'    { Do-GitSyncStatus; break }
+    'git-sync-ff'         { Do-GitSyncFf; break }
+    'git-sync-test-merge' { Do-GitSyncTestMerge; break }
+    'git-sync-upload-ahead' { Do-GitSyncUploadAhead; break }
 }

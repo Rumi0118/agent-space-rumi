@@ -1,7 +1,7 @@
 ---
 name: synology-agent-script
-description: Unified agent CLI for general local file operations on this machine (skills-* / memory-* / archive-move / guarded-replace actions). Split out of synology-git-tools -- git-* and todo-* responsibilities live elsewhere (synology-git-backend.ps1 directly, or script-steward.ps1). Boundary: this script owns local file manipulation and plain (non-git) file transfer to NAS shares; synology-git-backend.ps1 owns git/ssh-backed mutations against the NAS git repos. The two collaborate (e.g. skills-delete calls into the backend) but don't duplicate each other's scope.
-version: v1.2.0
+description: Unified agent CLI for general local file operations on this machine (skills-* / memory-* / archive-move / guarded-replace / git-sync-* actions). Split out of synology-git-tools -- git-* and todo-* responsibilities live elsewhere (synology-git-backend.ps1 directly, or script-steward.ps1). Boundary: this script owns local file manipulation and plain (non-git) file transfer to NAS shares, plus the local-clone-vs-NAS sync orchestration (git-sync-*) that calls into the backend for its NAS-side leg; synology-git-backend.ps1 owns the git/ssh-backed mutations themselves. The two collaborate (e.g. skills-delete and git-sync-* both call into the backend) but don't duplicate each other's scope.
+version: v1.3.1
 metadata:
   asset_type: script
   asset_class: script
@@ -43,6 +43,12 @@ All actions are invoked via `synology-agent-script.ps1 -Action <name>`.
 
 **guarded-replace (all-or-nothing literal batch replace)**
 - `guarded-replace` -LocalFile [-RulesJson | -RulesFile]
+
+**git-sync-* (local/NAS branch convergence)**
+- `git-sync-status`      -RepoName -ClonePath -RemoteRoot -Branch [-JsonOut]
+- `git-sync-ff`          -RepoName -ClonePath -Branch
+- `git-sync-test-merge`  -RepoName -ClonePath -Branch
+- `git-sync-upload-ahead` -RepoName -ClonePath -RemoteRoot -Branch
 
 **meta**
 - `describe` — returns JSON: { name, version, actions[] }
@@ -96,6 +102,35 @@ object, making `.Count` and per-rule property access silently wrong.
 Purely local file operation -- no git/ssh involvement, consistent with this
 asset's boundary (synology-git-backend.ps1 owns anything that needs a
 git-tracked remote path).
+
+## git-sync-* implementation note
+
+Mechanizes the close-check-rumi step 2 local-clone-vs-NAS sync check that was
+previously done by hand each run. `git-sync-status` classifies a repo's local
+clone against its NAS/origin leg into one of `OK` / `LOCAL_AHEAD` /
+`LOCAL_BEHIND` / `DIVERGED` / `DIRTY` / `NO_LOCAL_CLONE` / `NAS_UNREACHABLE`;
+the NAS-side leg is read via the backend's `nas-rev-sync` action (a single
+SSH round trip), degrading to `reachable=false` rather than throwing when the
+NAS is unreachable -- `NAS_UNREACHABLE` is checked after `DIRTY` (DIRTY still
+wins even when the NAS is unreachable) and before the ahead/behind axis,
+since that axis's correctness depends on NAS leg confirmation. `git-sync-ff`
+fast-forwards a `LOCAL_BEHIND` clone. `git-sync-
+test-merge` trial-merges a `DIVERGED` clone (`merge --no-commit --no-ff`,
+always aborted afterward) to see what a real merge would produce without
+touching real history: a real conflict or a clean-but-tree-still-differs
+result both stop and report for human judgment; only a clean merge whose
+tree is identical to the NAS tree auto-aligns. `git-sync-upload-ahead`
+uploads a `LOCAL_AHEAD` clone's unique commits to the NAS via the backend's
+`sync-upload-ahead` action (content always read from the git-committed blob
+via `git show HEAD:<path>`, never the working tree, and force-normalized to
+LF -- `core.autocrlf` can silently reintroduce CRLF into a working-tree
+read) and then aligns the local clone onto the result.
+
+Every realignment (`git-sync-ff`, and the auto-align paths of `git-sync-
+test-merge` / `git-sync-upload-ahead`) first creates a timestamped
+`backup/pre-sync-<yyyyMMdd-HHmmss>` branch at the pre-realignment HEAD before
+any `checkout -B` -- the local clone's prior state is always recoverable
+from that branch, never force-discarded.
 
 ## skills-delete implementation note
 
