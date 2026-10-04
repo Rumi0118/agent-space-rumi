@@ -47,3 +47,32 @@ item，比照 `qa-execution-mode-command`/`qa-execution-mode` 的既有寫法）
 根因（manifest 收編與否的治理決策）維持不變、尚未處理。本項維持在 `items/`，待人工裁示是否收編進
 manifest；若裁示收編，symlink 消失這件事不影響處理方式（`/framework-install` 執行 `-Op create`
 時會依 manifest 重建 junction，不需要先有懸空 symlink 才能觸發）。
+
+## 結案（2026-10-04）
+
+使用者裁示：「修復，並加到 `/home/jenkins/agent-framework/commands/framework-install.md` 和
+`/home/jenkins/agent-framework/commands/framework-verify.md`」。透過 `/execute-division` →
+`/execute-item`（6-item TDD 計畫，全數 GREEN，execution context
+`exec-20261004-fix-close-session-check-manifest-gap` 已於 `_audit.log` 記錄 COMPLETE 並刪除）
+完成：
+
+- `install-items.json` 新增 `close-session-check`（type: skill）與
+  `close-session-check-command`（type: command）兩個項目，比照 `qa-execution-mode`／
+  `qa-execution-mode-command` 既有寫法，manifest 項目數由 19 增為 21。
+- `commands/framework-install.md`、`commands/framework-verify.md` 各補一段 blockquote 補充說明
+  （比照既有「背景同步 hook」註記風格），記錄本次 manifest 漏登記的根因、修復日期與本項編號，
+  並提醒日後任何新遷入的 skill/command 都需要補 manifest 項目，否則 `/framework-verify`／
+  `/framework-install` 永遠偵測不到其 junction 懸空。
+- `/framework-install` 實際重建 `close-session-check` junction，並順帶修復本 session 開頭
+  `/framework-verify` 回報的 3 項既有部署落差（`project-run-command`／`framework-verify`／
+  `framework-install` MISMATCH）；重驗 5 個相關 manifest 項目全數 `OK`。
+- Publish 過程中發現 NAS HEAD（`e5b9483`，其他 session 無關的併發 commit）已領先本機最後已知的
+  同步點，依 close-check-rumi 自己的 DIVERGED 處理原則：確認無檔案層級衝突後，在 NAS 現有 HEAD
+  之上原生 commit（`5ab5b2b`，訊息同本機版本 + `Co-Authored-By` trailer）並推送上游成功
+  （`git.synology.inc` `e5b9483..5ab5b2b`）；本機 `fetch` 後將本機獨有 commit（`77b13a4`）備份到
+  `backup/pre-sync-20261004-184500` 分支，再 `checkout -B master origin/master` 對齊到 NAS 現況。
+  已核對備份分支與新 master 間 3 個改動檔案內容完全相同（diff 為空），本機工作區乾淨。
+- 本 session 下一輪啟動時 SessionStart hook 獨立證實：`[framework-verify] sync=OK, 21/21 deploy
+  items OK`，與上述修復結果一致。
+
+本項正式結案，歸檔至 `archive/`。

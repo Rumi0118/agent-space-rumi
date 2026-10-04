@@ -121,7 +121,7 @@
 | [`agent-space-rumi` 本機 clone 測試合併產生真實衝突（`project/synology-agent-script-maintain/STATE.md`），已 abort 待人工裁決](archive/close-check-rumi-item-35-agent-space-rumi-local-clone-conflict.md) | 疑似已由他方解決（2026-10-02 本輪補充：本機 clone 已觀察到乾淨狀態，HEAD 由 `f931f4b` 推進至 `97b2818`，零衝突快轉至 `195fa8d`，不再需要使用者就原始問題裁示，見 item 35 全文補充段落） |
 | [`agent-workspace` 本機 scratch clone 有過期 staged rename 擋住快轉，已停下回報](archive/close-check-rumi-item-36-agent-workspace-stale-staged-rename.md) | 已解決（2026-10-03：以 CRLF 正規化比對找出並解決過期 staged rename，`git reset --mixed`+`checkout --`+清除孤兒檔後 `merge --ff-only` 成功，本機 clone 現與 origin/master 完全一致，移至 archive/） |
 | [`agent-space-rumi` 本機 clone 另有未提交的 in-progress 改動（`nas-rev-sync` action），與 item 35 分屬不同層面問題](archive/close-check-rumi-item-37-agent-space-rumi-uncommitted-nas-rev-sync.md) | 疑似已由他方解決（2026-10-02 本輪補充：本機 clone 已觀察到乾淨狀態，未提交內容已消失，見 item 37 全文補充段落） |
-| [`close-session-check` 本機 symlink 懸空，且未列入 agent-framework 的 install-items.json manifest](items/close-check-rumi-item-38-close-session-check-manifest-gap.md) | 待使用者裁示（2026-10-03 補充：symlink 本身已消失，但 manifest 仍未收編 `close-session-check`，根因治理決策未變，見 item 38 全文「建議下一步」） |
+| [`close-session-check` 本機 symlink 懸空，且未列入 agent-framework 的 install-items.json manifest](archive/close-check-rumi-item-38-close-session-check-manifest-gap.md) | 已解決（2026-10-04：使用者裁示收編並補文件，透過 `/execute-division`→`/execute-item` 6-item TDD 完成 manifest 新增、`framework-install.md`/`framework-verify.md` 補註、junction 重建、NAS 發布與本機對齊，`/framework-verify` 重驗 21/21 OK，移至 archive/，見 item 38 全文「結案」段落） |
 | [4 個本機 symlink 懸空，正本內容在四個治理 repo 中均遍尋不到（delegation-enhance/delegation-maintenance/smb-install-folder/synology-agent-workspace）](items/close-check-rumi-item-39-dangling-symlinks-orphan-skills.md) | 待使用者裁示（見 item 39 全文「建議下一步」） |
 | [archive-move 對 MSYS 路徑亂碼檔名沒有保護，失敗訊息不指向真因](archive/close-check-rumi-item-40-archive-move-msys-filename-corruption.md) | 已解決（2026-10-03：本次實例已確認 `.trash\20261002\` 不再存在於本機，本項結案移至 archive/；通用腳本層偵測/修復能力仍是未實作的功能建議，與 item 32 一併供使用者參考） |
 | [agent-knowledge NAS 端 automation-synoci/synoCI 四個檔案來源不明的未暫存刪除](archive/close-check-rumi-item-41-agent-knowledge-synoci-ambiguous-deletion.md) | 已解決（2026-10-03：使用者確認為刻意移除 SOP，已以 `remove-commit` 重新執行刪除並附明確 commit message（`agent-knowledge` commit `6f211a0`），逐條 QA 核對 PASS，移至 archive/，見 item 41 全文「2026-10-03 裁示與結案」） |
@@ -1271,3 +1271,10 @@ item-52 異動，本輪發布時已改用對方最新版本為底插入，未覆
 - 本輪機械化一致性核對（依 item 47 新增的步驟 5 核對程序）：`items/` 實際 10 筆（item
   7/24/29/32/38/39/44/51/52/53，item 47 已移出）、`archive/` 實際 45 筆（新增 item 34、47），
   與 STATE.md 索引比對後確認無 ORPHANED/DANGLING 殘留。
+- 2026-10-04：使用者裁示 item 38「修復，並加到 `framework-install.md`／`framework-verify.md`」，
+  透過 `/execute-division`→`/execute-item` 6-item TDD 計畫全數 GREEN 完成（manifest 收編
+  `close-session-check`／`close-session-check-command`、兩份 command 文件補充說明、junction
+  重建、NAS 原生 commit 發布＋本機對齊，過程中遇到 NAS 端其他 session 無關併發 commit 造成
+  DIVERGED，依既有處理原則化解未受阻），`/framework-verify` 下一輪 session 啟動時獨立證實
+  `sync=OK, 21/21 deploy items OK`。item 38 結案移至 `archive/`，待裁示項目由 4 項降為 3 項
+  （39、52、53）。
