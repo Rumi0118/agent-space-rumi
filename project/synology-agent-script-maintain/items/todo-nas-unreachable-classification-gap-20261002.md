@@ -34,3 +34,27 @@ status: todo
   已完成 `synology-git-backend` 側 3 個檔案落地、驗證中，尚未處理 `synology-agent-script` 側。
 - **本項暫停**，待該 session 完成 item 51 合併落地（`git-sync-status` 系列程式碼重新出現在
   NAS/上游 `synology-agent-script.ps1` 中）後再繼續本項 Contract/Plan/Execute/QA。
+
+## Contract（2026-10-04）
+
+**路徑選擇**：原訂 `/project-run` light path（Tier 2，直接在本 session 編輯 `synology-agent-script.ps1` / 測試 / SKILL.md 後 commit）。重新判斷後改走 **`/asset-set` + `/execute-division`** 治理流程，理由：
+- 目標檔案含 `skill/synology-agent-script/SKILL.md`（governed asset，使用者 memory 規則「governed asset 改動要走 asset-set + execute-division」明文指定 SKILL.md 類檔案一律適用，含「順手追加一筆」也不例外）。
+- peer session 剛以同一機制（`land-synology-agent-script` execute-division 分支）完成同一資產的治理落地（commit `416b447`），延續同一慣例可維持一致性，避免同一資產一半走治理、一半繞過。
+
+**範圍（Scope）**：
+- 修正 `synology-agent-script.ps1` 的 `Get-SyncClassification`：目前完全不檢查 `$Nas.reachable`，NAS leg SSH 失敗時靜默降級為 `reachable=false` 但 ahead/behind 皆預設 0，導致分類器可能誤判出 `OK`（實為「無法判斷」）而非誠實回報不可知。
+- 新增一個分類結果 `NAS_UNREACHABLE`：當 `$Nas.reachable` 為 false 時回傳，順序置於既有 `DIRTY` 檢查之後、ahead/behind 軸判斷之前——`Local.dirty` 不受 NAS 可達性影響、仍應優先；但 ahead/behind 軸的正確性依賴 NAS leg 確認，故 NAS 不可達時應搶在該軸之前回報。
+- 更新 `tests/git-sync-status.tests.ps1`：`New-NasLeg` helper 新增 `-Reachable` 參數（預設 `$true`，保持既有呼叫相容），新增一筆 `NAS_UNREACHABLE` 的 `Assert-Classification` 案例。
+- 更新 `SKILL.md`「git-sync-* implementation note」段落，把目前列舉的六種分類（`OK`/`LOCAL_AHEAD`/`LOCAL_BEHIND`/`DIVERGED`/`DIRTY`/`NO_LOCAL_CLONE`）改為納入 `NAS_UNREACHABLE` 的七種分類，並說明其在判斷順序中的位置。
+- 腳本 header 版本號 / `describe` 輸出版本 / SKILL.md frontmatter 版本三處同步 bump（目前皆為 v1.3.0 → v1.3.1，純 bugfix 不增動作，故 patch 號遞增）。
+
+**不在範圍內**：
+- `agent-space-rumi`整個 repo 層級的 8 ahead/175 behind DIVERGED 狀態（peer 已明確保留給 close-check-rumi item 51 後續處理，非本項目範圍）。
+- `SKILL.md.remote-latest` 殘留檔案的清理（與本項目無關的 baseline-mismatch 殘留物，不動它）。
+
+**驗收標準（Acceptance Criteria）**：
+1. `Get-SyncClassification` 在 `Nas.reachable = $false` 且 `Local.dirty = $false` 時回傳 `NAS_UNREACHABLE`，不論 ahead/behind 數值為何。
+2. `Local.dirty = $true`（或 `Nas.dirty = $true`）時，即使 `Nas.reachable = $false`，仍回傳 `DIRTY`（DIRTY 優先序不變）。
+3. `tests/git-sync-status.tests.ps1` 全數通過（含既有六案例 + 新增的 NAS_UNREACHABLE 案例），且既有呼叫（未傳 `-Reachable`）行為不變（向後相容）。
+4. `SKILL.md` 的 git-sync-* 說明段落、腳本 header 版本、`describe` 輸出版本三處版本號一致且與實際改動相符。
+5. 本機 runtime 部署副本與 `claude-skills` NAS/上游遠端皆完成發布，無遺留未同步差異。
