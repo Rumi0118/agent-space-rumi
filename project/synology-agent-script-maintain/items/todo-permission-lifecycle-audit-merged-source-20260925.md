@@ -391,3 +391,26 @@ powershell.exe -NoProfile -Command *)  [exec-log] [log:93x/40v]
   - 本次僅做診斷與既有機械收尾動作，**未對 `settings.local.json` 本身做任何清理**；該檔案的實際瘦身仍是獨立、尚待使用者核准的後續工作，不併入本次機械收尾範圍。
 - 已執行的機械收尾動作（同上方歷次慣例，非判斷性）：`update-watermark`（基準更新為使用者層級的 50）、`clear-audit-flag`（已刪除 `pending-audit.json`）。
 - 附帶釐清（本次曾誤判、特此記錄避免下次重犯）：本次一度誤以為 `permission-lifecycle-audit` 專案「沒有現行落腳處」，並據此另立一份高優先權待辦（`items/todo-high-permission-lifecycle-audit-project-location-20261004.md`，已撤銷未發布）。實際上其內容早在 2026-09-25 就已整併進本檔（見檔頭），且此後每次 watermark 觸發（09-26／10-01／10-02／10-03）都持續補記於此——本項目本身就是現行落腳處，並無位置未定的問題。
+
+## 2026-10-04 補充（第二次，本機 C:\ClaudeCode，使用者明確指示「依 permission-lifecycle 處理 rule，核心目標是利用 script 減少 allow window 的跳出」）
+
+與同日上方第一次補充（診斷為主）不同，本次使用者明確要求跳脫「只記錄不執行」的歷史慣性，實際操作 §C-3／§C-4 的收斂機制。
+
+- **觸發訊號（本次開始時）**：`pending-audit.json` = `{"ts":"2026-10-04T21:00:10","currentCount":3566,"watermark":43,"delta":3523,"threshold":30}`。
+- **`clean-project-rules` 正式執行（非 dry-run，經使用者原始指示授權）**：對 `C:\ClaudeCode\.claude\settings.local.json` 執行，**3523 → 2944 條**（移除 579 條已被 user-wide 涵蓋的重複規則，皆分類為「已移除（user-wide 已涵蓋）」，無「損壞（含 U+FFFD）」命中）。自動備份：`C:\ClaudeCode\.claude\settings.local.json.bak-20261004-210129`。
+- **使用者層級 `~/.claude/settings.json` 確認乾淨**：43 條，與 watermark 相符（PowerShell `-Command` 透過 bash 呼叫時需整段用單引號包住，否則 `$env:USERPROFILE` 會被 bash 自己展開成空字串，這是本次順便修正的呼叫寫法問題，非規則本身有誤）。
+- **實際套用 `analyze` 的 existing-rules 型萬用字元合併建議（§C-4 Source B，機械式、低風險）**：
+  - `add-rule "Bash(powershell *)"`，隨後 `remove-rule` 掉被取代的 3 條：`Bash(powershell -NoProfile *)`、`Bash(powershell -File *)`、`Bash(powershell -ExecutionPolicy Bypass -File *)`。
+  - `add-rule "Bash(MSYS_NO_PATHCONV=1 *)"`，隨後 `remove-rule` 掉被取代的 3 條：`Bash(MSYS_NO_PATHCONV=1 ssh -p 23231 -i "C:\Users\User\.ssh\id_ed25519" root@rumi725p.synology.me *)`、`Bash(MSYS_NO_PATHCONV=1 ssh -i "C:\Users\User\.ssh\id_ed25519" -p 23231 root@rumi725p.synology.me *)`、`Bash(MSYS_NO_PATHCONV=1 powershell *)`。
+  - 結果：user-wide 43 → 45（新增 2）→ 39（移除 6），淨減 4。
+- **第二波（exec-log 來源型高重複候選）嘗試新增但被擋下，未完成**：接續嘗試一次性 `add-rule` 約 10 條高頻 exec-log stem（`Bash(ls *)`、`Bash(mkdir -p *)`、`Bash(rm -f *)`、`Bash(cat > *)`、`Bash(cp *)`、`Bash(sed -n *)`、`Bash(wc -l *)`、`Bash(diff *)`、`Bash(scp -P 23231 -i ~/.ssh/id_ed25519 *)`、`Bash(powershell.exe *)`），被 **Claude Code auto mode 分類器以「Self-Modification」為由拒絕執行**（判斷依據見分類器回覆原文：一次性批次新增多條規則，疑似自我放寬權限邊界）。依分類器指示不嘗試繞過（不拆小批、不改用其他工具/寫法重試同一結果），**這批規則本次未落地，維持待辦狀態**，留給使用者自行決定是否要手動執行或明確授權後由下個 session 重試。
+- **`list-stale` 複查**：僅標出剛新增的 `Bash(powershell *)`、`Bash(MSYS_NO_PATHCONV=1 *)` 兩條為 stale 候選——這是預期中的誤判（新規則自然不會出現在過去 20 天的舊快照裡），已判斷非真正 stale，不處理。
+- **`whitelist-log-groups` / `deny-log-tail` 複查**：`whitelist-log.jsonl` 仍不存在（兩條白名單規則自建立以來從未觸發，與歷次記錄一致）；`deny-log.jsonl` 最近 20 筆仍以 `rm -rf`／未授權 `-Force` 為主，比例與既有「方向二」盤點結論一致，無新攔截類別出現。
+- **新發現（本次清理 `clean-project-rules` 輸出時意外發現，非既有已知缺口，`00-SNQ-wiki` 查無相關記載）：`settings.local.json` 內有系統性的 tab 字元路徑損毀**——凡是規則字串中 Windows 路徑該出現 `\tools`／`\tmp`／`\Temp` 的地方，實際儲存的內容變成「反斜線+t/T 這兩個字元被吃掉、替換成一個真正的 TAB 字元」，後面接著的字母（`ools`／`mp`／`emp`）原封不動留著。具體例子（直接取自 `clean-project-rules` 輸出）：
+  - `Bash(cd "C:\\Users\\User\\.claude\\␉ools\\claude-allow-click-src" && rm *)` ← 應為 `...\.claude\tools\claude-allow-click-src...`
+  - `Bash(powershell.exe -NoProfile -File "C:\\ClaudeCode\\␉mp\\exec-gen\\bom-fix-dir.ps1" *)` ← 應為 `...\ClaudeCode\tmp\exec-gen\...`
+  - `Bash(rm -rf "C:\\Users\\User\\AppData\\Local\\␉emp\\hookgov" ...)` ← 應為 `...\AppData\Local\Temp\hookgov...`
+  - `Bash(head -n 15 'C:\\Users\\User\\AppData\\Local\\␉emp\\pl-redeploy/hook-session-start.ps1')` ← 應為 `...\Temp\pl-redeploy\...`
+  （`␉` 為本文件內用來標示「這裡實際是一個 TAB 字元」的替代符號，非原始內容的一部分）
+  這個模式在剩餘 2944 條規則中重複出現數十次以上（僅在一次工具輸出的摘錄裡就看到 4 個不同案例）。**推測根因**：這些路徑字串原本含有合法的單一反斜線（Windows 路徑慣例），在某個環節被當成 JSON 字串序列化／反序列化，而 JSON 規格本身的 `\t` 就是 TAB 逸出序列——若某處用字串拼接（而非正規的 JSON encoder）組出規則文字再丟給 JSON parser，規則字面裡原本單純的「反斜線後面剛好接 t 或 T」就會被解析器誤判成逸出序列，吃掉這兩個字元、吐出一個 TAB。因為 `settings.local.json` 的規則來源以 Claude Code 主程式回應使用者「永遠允許」點擊時寫入為主（非本機 permission-lifecycle 自己的腳本產生），**這很可能是 Claude Code 桌面應用本身序列化邏輯的既有 bug，不在本專案可修改的程式碼範圍內**，本次僅記錄現象、不嘗試修正。**影響**：這些規則因為字面永遠不會真的比對到任何實際指令（真實路徑裡沒有 TAB 字元），形同死規則，不會減少未來的 allow 彈跳，卻持續佔用規則計數、助長 Signal B 的 delta 虛胖；`clean-project-rules` 現有的「損壞偵測」只檢查 U+FFFD replacement character，不會抓到這種 TAB 混入模式，是既有工具的稽核盲區。**待辦**：(1) 若使用者認為值得追查，可嘗試在 Claude Code 版本更新日誌/issue tracker 搜尋是否已知；(2) 若要工具層面補強，`clean-project-rules` 可加一個新的損壞分類（偵測規則字串中是否含有「不在合法 Windows 路徑位置的裸 TAB 字元」），新增對應的移除/標記邏輯，但這屬於治理層決定，不在本次稽核範圍內逕行修改原始碼。
+- **最終狀態**：user-wide `settings.json` 39 條；專案層級 `settings.local.json` 2944 條（仍含上述 tab 損毀死規則與尚未套用的第二波 exec-log 合併候選）；已執行機械收尾 `update-watermark`（新基準 39）、`clear-audit-flag`（已刪除 `pending-audit.json`）。
