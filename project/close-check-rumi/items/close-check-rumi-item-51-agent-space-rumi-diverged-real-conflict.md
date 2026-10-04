@@ -249,3 +249,25 @@ rebase／以 NAS 上游為準），裁示前本機 clone 維持現狀，不自�
 [[close-check-rumi-item-29-agent-space-rumi-diverged-concurrent-session]]、
 [[close-check-rumi-item-44-item13-fix-not-deployed-locally]] 記錄的都是同一支本機 clone 在不同
 時間切面的同一個分歧，後續請統一併入本項裁示，不需要分別回覆四次。
+
+## 補充（2026-10-04，governed-asset 半部已依 Option 1 落地，git 層分歧仍 STILL_BLOCKED）
+
+本項「建議下一步」選項一（手動合併）已針對 6 個衝突檔案中的 5 個——
+`skill/synology-git-backend/{SKILL.md,README.md,synology-git-backend.ps1}`、
+`skill/synology-agent-script/{SKILL.md,script/synology-agent-script.ps1}`——完成人工合併草稿、
+經 `/asset-set` 結構驗證、透過 `/execute-division`（target `target-20261004-plan-governed-asset-landing`，
+分支 `land-synology-git-backend`、`land-synology-agent-script`，皆 COMPLETE）＋ `/execute-item` 正式
+發布到本機部署副本與 `claude-skills` NAS 遠端／上游 `git.synology.inc`：`synology-git-backend` 落地
+v2.12.0、`synology-agent-script` 落地 v1.3.0。第 6 個衝突檔 `project/synology-agent-script-maintain/STATE.md`
+已於更早之前直接發布完成。落地細節與踩雷已記錄於 wiki-save
+`00-SNQ-wiki/inbox/session-20261004-105427-governed-asset-landing.md`（commit `1597c83`）。
+
+**注意：這只解決了 6 個衝突檔「內容」在 claude-skills repo／本機部署副本這兩個落地點的分歧，
+`agent-space-rumi` 這支 clone 本身對 origin 的 git 層 `DIVERGED`（本機 7 筆獨有 commit vs
+origin 144+ 筆落後，含本次新增的 scoped commit `416b447` 後變成 8 ahead）完全沒有被這次落地動作
+處理**——因為 git 三方合併是逐行比對 merge-base/兩邊 tip 的差異，不會因為某個更新的 commit 裡已經
+有「人工調解後的最終內容」就自動視為無衝突；要解決 `agent-space-rumi` clone 本身的 `DIVERGED`，
+仍然需要使用者在本項原列的三選項（手動合併／以本機 7 筆為準 rebase／以 NAS 上游為準，放棄本機
+7 筆改寫）中擇一裁示，裁示前本機 clone 維持現狀，不自動選邊、不 reset/force-push/auto-merge。
+
+本項、item 5、29、44 皆維持 `STILL_BLOCKED`，不移至 `archive/`。
