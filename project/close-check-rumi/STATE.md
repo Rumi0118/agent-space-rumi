@@ -122,7 +122,7 @@
 | [`agent-workspace` 本機 scratch clone 有過期 staged rename 擋住快轉，已停下回報](archive/close-check-rumi-item-36-agent-workspace-stale-staged-rename.md) | 已解決（2026-10-03：以 CRLF 正規化比對找出並解決過期 staged rename，`git reset --mixed`+`checkout --`+清除孤兒檔後 `merge --ff-only` 成功，本機 clone 現與 origin/master 完全一致，移至 archive/） |
 | [`agent-space-rumi` 本機 clone 另有未提交的 in-progress 改動（`nas-rev-sync` action），與 item 35 分屬不同層面問題](archive/close-check-rumi-item-37-agent-space-rumi-uncommitted-nas-rev-sync.md) | 疑似已由他方解決（2026-10-02 本輪補充：本機 clone 已觀察到乾淨狀態，未提交內容已消失，見 item 37 全文補充段落） |
 | [`close-session-check` 本機 symlink 懸空，且未列入 agent-framework 的 install-items.json manifest](archive/close-check-rumi-item-38-close-session-check-manifest-gap.md) | 已解決（2026-10-04：使用者裁示收編並補文件，透過 `/execute-division`→`/execute-item` 6-item TDD 完成 manifest 新增、`framework-install.md`/`framework-verify.md` 補註、junction 重建、NAS 發布與本機對齊，`/framework-verify` 重驗 21/21 OK，移至 archive/，見 item 38 全文「結案」段落） |
-| [4 個本機 symlink 懸空，正本內容在四個治理 repo 中均遍尋不到（delegation-enhance/delegation-maintenance/smb-install-folder/synology-agent-workspace）](items/close-check-rumi-item-39-dangling-symlinks-orphan-skills.md) | 待使用者裁示（見 item 39 全文「建議下一步」） |
+| [4 個本機 symlink 懸空，正本內容在四個治理 repo 中均遍尋不到（delegation-enhance/delegation-maintenance/smb-install-folder/synology-agent-workspace）](archive/close-check-rumi-item-39-dangling-symlinks-orphan-skills.md) | 已解決（2026-10-04：使用者確認為刻意退役，4 個懸空 symlink 本身已自行消失，無殘留需清理，移至 archive/，見 item 39 全文「結案」段落） |
 | [archive-move 對 MSYS 路徑亂碼檔名沒有保護，失敗訊息不指向真因](archive/close-check-rumi-item-40-archive-move-msys-filename-corruption.md) | 已解決（2026-10-03：本次實例已確認 `.trash\20261002\` 不再存在於本機，本項結案移至 archive/；通用腳本層偵測/修復能力仍是未實作的功能建議，與 item 32 一併供使用者參考） |
 | [agent-knowledge NAS 端 automation-synoci/synoCI 四個檔案來源不明的未暫存刪除](archive/close-check-rumi-item-41-agent-knowledge-synoci-ambiguous-deletion.md) | 已解決（2026-10-03：使用者確認為刻意移除 SOP，已以 `remove-commit` 重新執行刪除並附明確 commit message（`agent-knowledge` commit `6f211a0`），逐條 QA 核對 PASS，移至 archive/，見 item 41 全文「2026-10-03 裁示與結案」） |
 | [agent-workspace NAS 端合法異動（新增 AGENT ENVIRONMENT ARCHITECTURE.md 參照文件）commit+push 被 auto mode 分類器以「Modify Shared Resources」擋下](archive/close-check-rumi-item-42-agent-workspace-nas-push-blocked-by-classifier.md) | 已解決（2026-10-02 本輪複查：內容已透過改名提交 `09019aa` 成功落地，NAS↔上游現為兩層完全同步，見 item 42 全文補充段落） |
@@ -1278,3 +1278,7 @@ item-52 異動，本輪發布時已改用對方最新版本為底插入，未覆
   DIVERGED，依既有處理原則化解未受阻），`/framework-verify` 下一輪 session 啟動時獨立證實
   `sync=OK, 21/21 deploy items OK`。item 38 結案移至 `archive/`，待裁示項目由 4 項降為 3 項
   （39、52、53）。
+- 2026-10-04：使用者裁示 item 39 根因為「故意退役，只是忘記清掉本機 symlink」。重新核對本機
+  `delegation-enhance`／`delegation-maintenance`／`smb-install-folder`／`synology-agent-workspace`
+  這 4 個 symlink，確認皆已不存在，無殘留需手動清理，無需再翻查 9/29 拆分當時紀錄。item 39 結案
+  移至 `archive/`，待裁示項目由 3 項降為 2 項（52、53）。
