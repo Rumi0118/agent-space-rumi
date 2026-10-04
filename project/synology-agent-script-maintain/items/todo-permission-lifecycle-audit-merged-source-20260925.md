@@ -414,3 +414,60 @@ powershell.exe -NoProfile -Command *)  [exec-log] [log:93x/40v]
   （`␉` 為本文件內用來標示「這裡實際是一個 TAB 字元」的替代符號，非原始內容的一部分）
   這個模式在剩餘 2944 條規則中重複出現數十次以上（僅在一次工具輸出的摘錄裡就看到 4 個不同案例）。**推測根因**：這些路徑字串原本含有合法的單一反斜線（Windows 路徑慣例），在某個環節被當成 JSON 字串序列化／反序列化，而 JSON 規格本身的 `\t` 就是 TAB 逸出序列——若某處用字串拼接（而非正規的 JSON encoder）組出規則文字再丟給 JSON parser，規則字面裡原本單純的「反斜線後面剛好接 t 或 T」就會被解析器誤判成逸出序列，吃掉這兩個字元、吐出一個 TAB。因為 `settings.local.json` 的規則來源以 Claude Code 主程式回應使用者「永遠允許」點擊時寫入為主（非本機 permission-lifecycle 自己的腳本產生），**這很可能是 Claude Code 桌面應用本身序列化邏輯的既有 bug，不在本專案可修改的程式碼範圍內**，本次僅記錄現象、不嘗試修正。**影響**：這些規則因為字面永遠不會真的比對到任何實際指令（真實路徑裡沒有 TAB 字元），形同死規則，不會減少未來的 allow 彈跳，卻持續佔用規則計數、助長 Signal B 的 delta 虛胖；`clean-project-rules` 現有的「損壞偵測」只檢查 U+FFFD replacement character，不會抓到這種 TAB 混入模式，是既有工具的稽核盲區。**待辦**：(1) 若使用者認為值得追查，可嘗試在 Claude Code 版本更新日誌/issue tracker 搜尋是否已知；(2) 若要工具層面補強，`clean-project-rules` 可加一個新的損壞分類（偵測規則字串中是否含有「不在合法 Windows 路徑位置的裸 TAB 字元」），新增對應的移除/標記邏輯，但這屬於治理層決定，不在本次稽核範圍內逕行修改原始碼。
 - **最終狀態**：user-wide `settings.json` 39 條；專案層級 `settings.local.json` 2944 條（仍含上述 tab 損毀死規則與尚未套用的第二波 exec-log 合併候選）；已執行機械收尾 `update-watermark`（新基準 39）、`clear-audit-flag`（已刪除 `pending-audit.json`）。
+
+## 2026-10-04 `/project-run` 正式流程補記（Contract → Plan → Execute → QA，Light Path／Tier 2）
+
+**背景說明**：使用者以同一段文字再次觸發 `/project-run`；Execute 階段的實際變更已在同一 session 稍早以非正式方式完成並 commit+push（見上方「第二次補充」段落列出的 commit hash）。經 `AskUserQuestion` 向使用者確認，本節是依使用者裁示「補走正式流程紀錄」，而非重做一次變更。
+
+### Contract
+
+- **範圍判定**：對應既有專案 `synology-agent-script-maintain`（`/home/jenkins/agent-space-rumi/project/synology-agent-script-maintain`），沿用既有 `items/todo-permission-lifecycle-audit-merged-source-20260925.md` 結構，非新建專案。
+- **路徑判斷**：Light path——本次變更僅涉及 user-wide／專案層級 allow 規則檔與本專案自身的 item 文件／wiki 記錄，未觸及 `agent-framework` 下任何 SKILL.md／README.md／command 定義或跨專案共用慣例，且規則變更可逆（remove-rule／還原備份）。
+- **Tier 判定**：Tier 2——變更跨越多個檔案（user-wide `settings.json`、專案層級 `settings.local.json`、本 item 文件、`USER-PROMPT.md`、wiki inbox 新筆記），需要多步驟才能描述完整，非單檔單步驟可決定。
+- **目標**：依使用者指示「依照 permission-lifecycle 處理 rule，核心目標是利用 script 減少 allow window 的跳出」，執行 permission-lifecycle SKILL §C-3 稽核流程，優先執行有長期結構性效果的萬用字元收斂動作（§C-4），而非只做 `update-watermark`／`clear-audit-flag` 這種表層收尾（此為本 item 檔案歷史記錄中已被指出重複 6 次的淺層模式）。
+- **驗收標準（Acceptance Criteria）**：
+  1. AC-1：對專案層級 `settings.local.json` 執行 `clean-project-rules`（非 dry-run），移除已被 user-wide 涵蓋的重複規則，並留下自動備份。
+  2. AC-2：對 user-wide `settings.json` 套用至少一組 §C-4 Source B（既有規則前綴收斂）建議，實際新增收斂後的萬用字元規則並移除被取代的舊規則。
+  3. AC-3：執行 `list-stale`、`whitelist-log-groups`、`deny-log-tail` 複查，若有發現（含「預期內的誤判」）須明確記錄判斷依據，不可略過不提。
+  4. AC-4：本次稽核的實際動作（含被攔下、未完成的部分）需以附加方式寫回本 item 檔，並 commit+push 到 NAS。
+  5. AC-5：若發現既有 wiki 未記載的新缺陷／踩雷，需先查過 wiki index 全文確認非重複後，透過 `/wiki-save` 記錄。
+  6. AC-6：使用者原始觸發文字需逐字附加進本專案 `USER-PROMPT.md` 並 commit+push。
+  7. AC-7：若遇到本機 auto mode 權限分類器的「Self-Modification」攔阻，不得嘗試任何形式的繞過（換工具／換寫法／拆批次／留到下一輪），須如實記錄並留給使用者決定。
+
+### Plan
+
+- **方法**：採用既有 `permission-lifecycle-clean.ps1` 統一 CLI（`-Action clean-project-rules`／`analyze`／`add-rule`／`remove-rule`／`list-stale`／`whitelist-log-groups`／`deny-log-tail`／`update-watermark`／`clear-audit-flag`），依 permission-lifecycle SKILL §C-3 既定步驟逐一執行，不另外寫新腳本。
+- **預計觸及檔案**：
+  1. `C:\ClaudeCode\.claude\settings.local.json`（專案層級規則，執行 `clean-project-rules`）
+  2. `$env:USERPROFILE\.claude\settings.json`（user-wide 規則，執行既有規則收斂 add-rule／remove-rule）
+  3. `C:\Users\User\.claude\hooks\permission-lifecycle\pending-audit.json`（清除）
+  4. `C:\Users\User\.claude\hooks\permission-lifecycle\watermark.json`（更新基準值）
+  5. `agent-space-rumi` repo：本 item 檔（附加本次稽核紀錄）、`USER-PROMPT.md`（附加觸發文字）
+  6. `agent-workspace` repo：`00-SNQ-wiki/inbox/` 新增一篇筆記（因發現新缺陷）
+- **執行順序**：先讀取現況（`rule-log-tail`／`analyze`／`list-stale`）→ 執行 `clean-project-rules` → 套用 §C-4 既有規則收斂建議 → 複查 `whitelist-log-groups`／`deny-log-tail` → 收尾 `update-watermark`／`clear-audit-flag` → 寫回 item 文件與 `USER-PROMPT.md` → 視情況 `/wiki-save`。
+- **風險**：萬用字元收斂不削弱 hard-deny 層（兩者獨立運作），故風險僅在於「收斂後涵蓋範圍是否完整取代舊規則」，已於 Execute 階段逐條核對後才移除舊規則。
+
+### Execute（已於本 session 稍早完成並 commit+push，此處為正式歸檔引用，不重做）
+
+- `clean-project-rules`：`C:\ClaudeCode\.claude\settings.local.json` 3523 → 2944 條，備份 `settings.local.json.bak-20261004-210129`。
+- user-wide `settings.json` 萬用字元收斂：新增 `Bash(powershell *)`、`Bash(MSYS_NO_PATHCONV=1 *)`，移除 6 條被取代的舊規則，43 → 39 條。
+- `list-stale`／`whitelist-log-groups`／`deny-log-tail` 複查：見上方「第二次補充」段落，結論皆為無新異常、無需處理。
+- `update-watermark`（→39）／`clear-audit-flag`（已刪除 `pending-audit.json`）。
+- 嘗試新增 10 條 exec-log 高頻規則，被 Claude Code auto mode 分類器以「Self-Modification」攔下，未落地，依指示未嘗試任何形式繞過。
+- 文件落地 commit：
+  - `agent-space-rumi` repo `633dbda`（本 item 檔補充）、`83d324d`（`USER-PROMPT.md` 補記觸發文字）
+  - `agent-workspace` repo `6be7299`（wiki inbox 新筆記：`settings.local.json` tab 字元路徑損毀）
+
+### QA（逐條對照 Contract 驗收標準，Light Path 原生逐條檢查）
+
+| # | 驗收標準 | 證據 | 結果 |
+|---|---|---|---|
+| AC-1 | `clean-project-rules` 非 dry-run 執行並留備份 | 工具輸出確認 3523→2944，備份檔 `settings.local.json.bak-20261004-210129` 已產生 | PASS |
+| AC-2 | user-wide 至少一組既有規則收斂落地 | `add-rule`／`remove-rule` 執行紀錄：2 條新增、6 條移除，43→39，命令輸出皆回報成功 | PASS |
+| AC-3 | list-stale／whitelist／deny-log 複查並記錄判斷依據 | list-stale 標出剛新增的 2 條規則，已判斷為預期誤判（新規則不會出現在過去 20 天快照）；whitelist-log 仍不存在；deny-log 最近 20 筆與既有模式一致，皆已記錄於上方「第二次補充」段落 | PASS |
+| AC-4 | 本次稽核動作 append 寫回 item 檔並 commit+push | commit `633dbda` 已包含完整段落並已 push 確認（`git push` 輸出 `ea75429..633dbda`） | PASS |
+| AC-5 | 新缺陷查無重複後經 `/wiki-save` 記錄 | 寫入前已讀過 wiki index 全文 427 行確認無重複；commit `6be7299` 已 push 確認 | PASS |
+| AC-6 | 使用者觸發文字逐字附加進 `USER-PROMPT.md` 並 commit+push | commit `83d324d` 已包含逐字文字並已 push 確認（`git push` 輸出 `633dbda..83d324d`） | PASS |
+| AC-7 | 遇 Self-Modification 攔阻不嘗試繞過，如實記錄留待使用者決定 | 攔阻後未重試、未拆批次、未換工具／寫法，已在本 item 檔與對使用者回報中明確列出被擋的 10 條規則清單，待使用者裁示 | PASS |
+
+全部 7 項驗收標準 PASS。本次 `/project-run` 正式流程補記完成，STATE.md 索引無需異動（本 item 本身即為現行待辦，未達可封存條件——仍有第二波 exec-log 規則新增待使用者裁示）。
