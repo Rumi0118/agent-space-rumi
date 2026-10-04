@@ -140,6 +140,7 @@
 
 | [本次 `/close-check-rumi` 執行中，為封存 `C:\ClaudeCode` 178 個散落檔案呼叫 `archive-move` 被 auto-mode 權限分類器以「Irreversible Local Destruction」擋下](items/close-check-rumi-item-54-archive-move-classifier-blocked.md) | 待處理（待使用者裁示：手動核准本次呼叫／將 archive-move 呼叫型態加入白名單／改用其他處置方式） |
 | [`agent-space-rumi` 本機 clone（`C:\Users\Synology\.claude\agent-space-rumi`）與 NAS/上游再次 `DIVERGED`，測試合併對 STATE.md 產生真實衝突，已 abort 停下回報](items/close-check-rumi-item-55-agent-space-rumi-diverged-again-pending-decision.md) | 待處理（2 ahead / 5 behind；本機既有未發布 commit `f109f38` 已完整分析同一問題並提出建議解法，待使用者裁示是否採用＋推送管道待驗證，見 item 55 全文）|
+| [`agent-framework` 的 `wiki-ingest`／`wiki-lint` 兩個 skill 已落地（commit `442641e`）但從未登記進 `manifest/install-items.json`，完全未部署](items/close-check-rumi-item-56-agent-framework-wiki-ingest-lint-manifest-gap.md) | 待處理（待使用者裁示是否仍是現役設計、是否需要補上獨立 command；裁示後比照 item 38 既有修復軌跡補齊 manifest + `/framework-install`，見 item 56 全文） |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
@@ -1294,3 +1295,18 @@ item-52 異動，本輪發布時已改用對方最新版本為底插入，未覆
   需要定成正式路由規則、也不需要列入待觀察。item 53 結案移至 `archive/`，待裁示項目由 1 項降為
   0 項，close-check-rumi 待辦清單全數處理完畢。
 - 2026-10-04（另一 session 的 `/close-check-rumi` 執行）：新增 item 54——Intent 4 清理 `C:\ClaudeCode` 根目錄 178 個散落檔案（2026-09-29~10-04 累積）時，已先彙整進 `C:\ClaudeCode\_session-cleanup-20261004\`，但後續 `archive-move` 呼叫被 Claude Code auto-mode 權限分類器以「Irreversible Local Destruction」擋下，且明文禁止尋找替代路徑，已依指示停下記錄並回報使用者裁示，`_session-cleanup-20261004\` 目前維持原狀未封存未刪除。
+
+## 2026-10-04（`/close-check-rumi` 本輪，`C:\Users\User\...`，六步執行）步驟 2/3/4 結果
+
+- 步驟 2（四 repo 三層同步）：`agent-framework`／`agent-knowledge`／`agent-workspace` 本機 clone
+  起始即與 NAS/上游三層一致、工作區乾淨，無需動作。`agent-space-rumi` 本機 clone 起始落後 NAS
+  3 個 commit（純落後，無本機未提交異動），`fetch`+`merge --ff-only` 收斂到 `a4c2344`；過程中
+  偵測到另一台機器（`C:\Users\Synology\...`）的併發 session 同時執行本輪 `/close-check-rumi`
+  步驟 2，獨立完成了 item 55 的完整分析並發布（commit `1df19d7`），本機再次 `fetch`+`merge
+  --ff-only` 收斂到 `1df19d7`，最終四個 repo 皆達成三層 HEAD 一致、`git status` 全乾淨。NAS↔上游
+  兩層另行以 SSH 直接核對，四個 repo 均為乾淨、與上游同步。
+- 步驟 3（`/framework-verify`）：同步層 `OK`，manifest 21/21 部署項目全數 `OK`，未觸發
+  `/framework-install`。核對 manifest 以外內容時，另發現 `wiki-ingest`／`wiki-lint` 兩個 skill
+  從未登記進 manifest（見新增 item 56）。
+- 步驟 4（`/space-verify`）：同步層 `OK`，manifest 6/6 部署項目全數 `OK`，未觸發
+  `/space-install`。
