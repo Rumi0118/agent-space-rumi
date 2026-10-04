@@ -76,6 +76,9 @@
 - 2026-10-04（同日，改為一次一項口語化逐條裁示）：使用者裁示 item 24——work-mode 確認已退役，
   產生亂碼的腳本不會再被觸發，本項現象不會重演，結案並移至 `archive/`，待裁示項目由 6 項降為
   5 項（32、38、39、52、53）。
+- 2026-10-04（同日）：使用者裁示 item 32——`-IgnorePatterns` 陣列參數在 git-bash 呼叫下解析
+  不穩定這個底層排查太瑣碎，不值得花力氣處理，直接封存，移至 `archive/`，待裁示項目由 5 項
+  降為 4 項（38、39、52、53）。
 
 ## 待辦
 
@@ -112,7 +115,7 @@
 | [agent-space-rumi 本機 clone DIVERGED，卡在另一 session 進行中的重構](archive/close-check-rumi-item-29-agent-space-rumi-diverged-concurrent-session.md) | 已解決（2026-10-04：隨 item 51 Option 3 執行完成併案結案，移至 archive/） |
 | [agent-workspace NAS 端另一 session 進行中的未提交異動，擋下 wiki-save 一次性 publish](archive/close-check-rumi-item-30-agent-workspace-concurrent-session-dirty-publish.md) | 純觀察記錄，無需使用者動作（搬遷自 agent-workspace 側，見 item 30 全文） |
 | [Bash 工具因 auto-mode 權限分類器暫時性中斷，擋下 `/space-verify` 的 sync-status.ps1 執行](archive/close-check-rumi-item-31-bash-automode-classifier-outage.md) | 純觀察記錄，無需使用者動作（搬遷自 agent-workspace 側，見 item 31 全文） |
-| [sync-status.ps1 透過 git-bash 呼叫時同組參數出現 UNREACHABLE/DIRTY 不一致結果](items/close-check-rumi-item-32-syncstatus-ignorepatterns-msys-flaky.md) | 待使用者裁示（2026-10-03 補充：舊 plan 已被三態分類重構取代並已落地，協調排程顧慮已消除；但核心 `-IgnorePatterns` 陣列參數不穩定本身仍未重現/修正，待有人實際執行，見 item 32 全文「建議下一步」） |
+| [sync-status.ps1 透過 git-bash 呼叫時同組參數出現 UNREACHABLE/DIRTY 不一致結果](archive/close-check-rumi-item-32-syncstatus-ignorepatterns-msys-flaky.md) | 已解決（2026-10-04：使用者裁示不值得花力氣處理，直接封存，移至 archive/） |
 | [移除 agent-workspace 側重複待辦目錄的 remove-commit 被自動模式分類器擋下](archive/close-check-rumi-item-33-remove-workspace-dup-blocked.md) | 已解決（2026-10-01：使用者直接下指示後重新執行 `remove-commit`，未再被分類器擋下，commit `f42eeb7` 已刪除並 push，見 item 33 全文補記） |
 | [`/framework-verify` 對 agent-framework 本機 clone 誤判 `DIRTY`，原因是 `.basehash` 側車檔未被忽略](archive/close-check-rumi-item-34-framework-verify-basehash-false-dirty.md) | 已解決（2026-10-04：使用者選擇方案 (b)，`/project-run` 以輕量路徑新增 `agent-framework/.gitignore`（commit `e7163cc`），逐條 QA 核對 PASS，移至 archive/，見 item 34 全文「2026-10-04 裁示與處理」） |
 | [`agent-space-rumi` 本機 clone 測試合併產生真實衝突（`project/synology-agent-script-maintain/STATE.md`），已 abort 待人工裁決](archive/close-check-rumi-item-35-agent-space-rumi-local-clone-conflict.md) | 疑似已由他方解決（2026-10-02 本輪補充：本機 clone 已觀察到乾淨狀態，HEAD 由 `f931f4b` 推進至 `97b2818`，零衝突快轉至 `195fa8d`，不再需要使用者就原始問題裁示，見 item 35 全文補充段落） |
