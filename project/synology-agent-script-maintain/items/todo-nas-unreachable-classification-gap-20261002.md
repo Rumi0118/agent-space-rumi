@@ -19,3 +19,18 @@ status: todo
   依賴這個分類器判斷分支的呼叫端（`/close-check-rumi` 步驟 2 的四個 repo 三層同步處理原則）。
 - 與 [[todo-repo-registry-config-for-sync-actions-20261002]] 是同一輪踩雷發現的不同面向，各自獨立
   記錄、不合併（前者是參數集中設定的體驗問題，本項是分類邏輯本身的正確性問題）。
+
+## 補充（2026-10-04，`/project-run` 選中本項後發現的阻斷依賴）
+
+- `/project-run` 盤點本專案待辦後選中本項優先處理，開始 Plan 階段前核對 remote 端
+  `synology-agent-script.ps1` 最新內容，發現 `Get-SyncClassification`/`Get-NasLeg`/
+  `git-sync-status` 系列動作**在 NAS/上游現行版本（v1.2.0，含 `guarded-replace`）中完全不存在**——
+  這整套邏輯目前只存在於本機 `agent-space-rumi` clone 尚未推送的 7 筆 local-only commit
+  （`close-check-rumi` 步驟2機械化工作）裡，且這 7 筆與 NAS/上游有真實內容衝突（衝突檔案含
+  `synology-agent-script.ps1`/`SKILL.md`），已被 `close-check-rumi` item 51 記錄為 `STILL_BLOCKED`，
+  需使用者裁示合併策略。
+- 使用者已裁示採「手動合併、兩邊都不遺失」（item 51 選項 1）。另一個併發 session（處理
+  close-check-rumi 項目）目前正在執行這個合併落地工作（透過 `/asset-set` + `/execute-division`），
+  已完成 `synology-git-backend` 側 3 個檔案落地、驗證中，尚未處理 `synology-agent-script` 側。
+- **本項暫停**，待該 session 完成 item 51 合併落地（`git-sync-status` 系列程式碼重新出現在
+  NAS/上游 `synology-agent-script.ps1` 中）後再繼續本項 Contract/Plan/Execute/QA。
