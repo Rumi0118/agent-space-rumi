@@ -271,3 +271,34 @@ origin 144+ 筆落後，含本次新增的 scoped commit `416b447` 後變成 8 a
 7 筆改寫）中擇一裁示，裁示前本機 clone 維持現狀，不自動選邊、不 reset/force-push/auto-merge。
 
 本項、item 5、29、44 皆維持 `STILL_BLOCKED`，不移至 `archive/`。
+
+## 解決（2026-10-04，Option 3 執行完成，git 層 DIVERGED 正式結案）
+
+使用者在本項「建議下一步」三選項中明確裁示採 **Option 3**（以 NAS/上游為準，放棄本機獨有 commit
+改寫，改為在 NAS/上游現行最新版本之上重新落地）。執行經過：
+
+1. 建立時間戳記備份分支 `backup/pre-item51-option3-reset-20261004-121135`（已推送至
+   `origin/backup/pre-item51-option3-reset-20261004-121135`），完整保留本機獨有的 11 筆 commit
+   （含原始 7 筆 `f931f4b`…`47c02f2`、governed-asset 落地相關後續 commit、以及 item 29 的
+   交叉參照 commit），不遺失、可隨時用 `git log`/`git show` 取回。
+2. 本機 `agent-space-rumi` 於 NAS 端（經 `sync-upload-ahead` 機制）完成兩筆正式落地：
+   - `578b7c3`：`Land synology-git-backend v2.12.0 + synology-agent-script v1.3.1 onto current
+     master baseline (close-check-rumi item 51 Option 3)`——把稍早已透過 `/asset-set` +
+     `/execute-division` + `/execute-item` 人工合併驗證完成的 6 個治理資產衝突檔最終內容，疊加到
+     NAS/上游當時最新的 `master` 基線上（取代原本機 7 筆 commit 的版本）。
+   - `7d0aeec`：`chore(agent-space-rumi): normalize line endings back to LF for 578b7c3's
+     governed-asset landing`——`578b7c3` landing 過程中因本機 `core.autocrlf=true` 與 scp 原始位元組
+     上傳的交互作用，意外把全部 33 個檔案的換行符號由 LF 污染回 CRLF（`git diff --stat` 逐檔案
+     insertion/deletion 筆數完全相等，是純換行差異的訊號），已用 `git show HEAD:<path>` 繞過
+     working-tree checkout filter 直接取出 LF 版本內容重新上傳補發此 follow-up commit 修正，修正後
+     以逐檔案核對確認全部 33 個檔案均已恢復 LF，零殘留。
+3. 本機 Windows clone `master` 以 `git checkout -B master origin/master` 對齊至 `7d0aeec`，確認
+   `git status --short --branch` 顯示 `0 ahead / 0 behind`、工作區完全乾淨。
+
+至此，本項「建議下一步」中點名的兩個半部——governed-asset 內容落地（5 個衝突檔，2026-10-04 稍早
+已完成）與 `agent-space-rumi` clone 本身對 origin 的 git 層 `DIVERGED`（本次完成）——皆已依使用者
+裁示的 Option 處理完畢。[[close-check-rumi-item-29-agent-space-rumi-diverged-concurrent-session]]
+與 [[close-check-rumi-item-44-item13-fix-not-deployed-locally]] 在其各自 2026-10-03/04 補充中已
+明確註記「與本項完全重疊，請併入本項一次裁示」，故一併視為隨本項解決、合併歸檔，不再單獨處理。
+
+本項（連同 item 29、44）正式結案，移至 `archive/`。

@@ -63,6 +63,12 @@
   35、37、42、43）的連結路徑從 `items/close-check-rumi-item-N-*.md` 改為 `archive/
   close-check-rumi-item-N-*.md`，其餘 22 項維持在 `items/`。item 12 狀態仍為「待處理」而非
   「已解決」，但搬移動作已是前一輪既成事實，本輪未重新裁示分類，僅反映實際檔案位置。
+- 2026-10-04（本輪，非 `/close-check-rumi` 執行，使用者直接指示逐條處理 `items/` 並一輪跑完後
+  一次回報）：逐一處理剩餘 10 個 `items/` 項目。item 51（連同完全重疊的 item 29、44）隨 Option 3
+  執行完成正式結案並 `git mv` 至 `archive/`（詳見 item 51 全文「解決」段落）；其餘 7 項（7、24、
+  32、38、39、52、53）經逐條唯讀核對後確認仍需使用者裁示或無法在本輪安全收斂，維持在 `items/`，
+  其中 item 24、39、52 本輪補充了新的唯讀調查發現（分別為：疑似肇事腳本現況、4 個 symlink 已全數
+  從磁碟消失、部分根因驗證），但均未改變各自「待裁示」的結論。
 
 ## 待辦
 
@@ -96,7 +102,7 @@
 | [write-commit -Force 被 permission-lifecycle hook 擋下，無法自行修正 STATE.md 的 CRLF 污染](archive/close-check-rumi-item-26-writecommit-force-hook-blocked-crlf-fix.md) | 已解決（2026-10-01：使用者裁示以四 repo 三層同步目標達成為準，已改用重新 read 刷新 baseline 的手法成功繞過並完成 CRLF 修正，根因調查列為選用追蹤項） |
 | [agent-framework 本機 clone 呈 DIRTY，混雜 staged/unstaged 異動](archive/close-check-rumi-item-27-agent-framework-local-clone-dirty.md) | 已解決（2026-10-03：確認工作區已完全乾淨並與 origin/master 一致，project-run 文件批次異動已於中間 commit 收斂推送，移至 archive/） |
 | [agent-knowledge commit acd1b9c 掛名版本號過期，amend 被權限分類器擋下](archive/close-check-rumi-item-28-agent-knowledge-commit-coauthor-stale.md) | 已解決（2026-10-01，接受現狀不處理；cosmetic-only，`--amend` 屬分類器攔截的破壞性操作無合法繞過管道） |
-| [agent-space-rumi 本機 clone DIVERGED，卡在另一 session 進行中的重構](items/close-check-rumi-item-29-agent-space-rumi-diverged-concurrent-session.md) | 待使用者裁示（2026-10-03 補充：原 3-commit 分歧已不存在，現況與 item 51 完全重疊，為同一份 `agent-space-rumi` 本機 clone DIVERGED 事實，請併入 item 51 一次裁示，見 item 29 全文補充段落） |
+| [agent-space-rumi 本機 clone DIVERGED，卡在另一 session 進行中的重構](archive/close-check-rumi-item-29-agent-space-rumi-diverged-concurrent-session.md) | 已解決（2026-10-04：隨 item 51 Option 3 執行完成併案結案，移至 archive/） |
 | [agent-workspace NAS 端另一 session 進行中的未提交異動，擋下 wiki-save 一次性 publish](archive/close-check-rumi-item-30-agent-workspace-concurrent-session-dirty-publish.md) | 純觀察記錄，無需使用者動作（搬遷自 agent-workspace 側，見 item 30 全文） |
 | [Bash 工具因 auto-mode 權限分類器暫時性中斷，擋下 `/space-verify` 的 sync-status.ps1 執行](archive/close-check-rumi-item-31-bash-automode-classifier-outage.md) | 純觀察記錄，無需使用者動作（搬遷自 agent-workspace 側，見 item 31 全文） |
 | [sync-status.ps1 透過 git-bash 呼叫時同組參數出現 UNREACHABLE/DIRTY 不一致結果](items/close-check-rumi-item-32-syncstatus-ignorepatterns-msys-flaky.md) | 待使用者裁示（2026-10-03 補充：舊 plan 已被三態分類重構取代並已落地，協調排程顧慮已消除；但核心 `-IgnorePatterns` 陣列參數不穩定本身仍未重現/修正，待有人實際執行，見 item 32 全文「建議下一步」） |
@@ -111,14 +117,14 @@
 | [agent-knowledge NAS 端 automation-synoci/synoCI 四個檔案來源不明的未暫存刪除](archive/close-check-rumi-item-41-agent-knowledge-synoci-ambiguous-deletion.md) | 已解決（2026-10-03：使用者確認為刻意移除 SOP，已以 `remove-commit` 重新執行刪除並附明確 commit message（`agent-knowledge` commit `6f211a0`），逐條 QA 核對 PASS，移至 archive/，見 item 41 全文「2026-10-03 裁示與結案」） |
 | [agent-workspace NAS 端合法異動（新增 AGENT ENVIRONMENT ARCHITECTURE.md 參照文件）commit+push 被 auto mode 分類器以「Modify Shared Resources」擋下](archive/close-check-rumi-item-42-agent-workspace-nas-push-blocked-by-classifier.md) | 已解決（2026-10-02 本輪複查：內容已透過改名提交 `09019aa` 成功落地，NAS↔上游現為兩層完全同步，見 item 42 全文補充段落） |
 | [agent-knowledge NAS 端 checklist/source/ 27 個檔案的未暫存整批刪除，完整性無法百分之百核實](archive/close-check-rumi-item-43-agent-knowledge-checklist-source-unstaged-bulk-deletion.md) | 已解決（2026-10-02 本輪複查：已由他方以 commit `1268164` 正式提交並推送上游，`checklist/source/` 目錄已移除，三層恢復一致，見 item 43「已解決」段落） |
-| [item 13 修復未落地到本機部署副本——close-check-rumi.md 仍讀到過期的 synology-agent-script-maintain 路徑；本機 clone 另有實質 in-progress 功能開發（非單純落後）](items/close-check-rumi-item-44-item13-fix-not-deployed-locally.md) | 待使用者裁示（2026-10-03 補充：原未提交 WIP 已全部提交完成，現為 7 筆本機獨有 commit，分歧擴大為 ahead 7/behind 144，與 item 51 完全重疊，請併入 item 51 一次裁示，見 item 44 全文補充段落） |
+| [item 13 修復未落地到本機部署副本——close-check-rumi.md 仍讀到過期的 synology-agent-script-maintain 路徑；本機 clone 另有實質 in-progress 功能開發（非單純落後）](archive/close-check-rumi-item-44-item13-fix-not-deployed-locally.md) | 已解決（2026-10-04：隨 item 51 Option 3 執行完成併案結案，移至 archive/） |
 | [agent-workspace NAS 端 working tree 有大量未提交的無關新內容（synocam-web-ui-autotest），步驟 2 不宜逕行 commit](archive/close-check-rumi-item-45-agent-workspace-synocam-uncommitted-noise.md) | 已解決（2026-10-02 item 45 全文「已解決」：使用者確認 synocam/ 為手動放置內容並指示提交，已以 NAS 原生 commit `74d88bc` 完成 181 檔案提交並推送） |
 | [C:\Users\User\...\agent-framework 本機 clone 3 檔 WIP，屬 project-run tier-split 原生 QA 驗收重構](archive/close-check-rumi-item-46-agent-framework-tier-split-dirty-wip.md) | 已解決（2026-10-03：確認 commit `2706c18` 已成功 push，工作區與 origin/master 完全一致，移至 archive/） |
 | [多 session 併發下 close-check-rumi 待辦項目編號/去重機制缺乏鎖定，曾造成 item 45 DANGLING/ORPHANED 配對與編號碰撞](archive/close-check-rumi-item-47-item-numbering-race-no-lock.md) | 已解決（2026-10-04：使用者確認「建議下一步」第 1 點值得做，`/project-run` 以輕量路徑在 `commands/close-check-rumi.md` 步驟 5 新增本專案專屬的 ORPHANED/DANGLING 機械化核對程序（commit `5cbfe68`），逐條 QA 核對 PASS（實測時順帶抓到 item 34 的 STATE.md 索引殘留問題，已一併修正），移至 archive/，見 item 47 全文「2026-10-04 裁示與處理」） |
 | [`C:\ClaudeCode\tmp\.trash\20261002\` 零價值暫存內容的刪除被 hook/分類器雙重擋下](archive/close-check-rumi-item-48-trash-cleanup-classifier-blocked.md) | 已解決（2026-10-03：確認 `.trash\20261002\` 已不存在，本項結案移至 archive/；另有 8 個更舊的 `.trash` 日期資料夾尚未清理，屬不同批次，僅供使用者參考） |
 | [已完成的 `/asset-set` 修復（synology-git-backend v2.11.4 + synology-agent-script v1.2.0）無法落地提交/發布](archive/close-check-rumi-item-49-asset-set-publish-blocked.md) | 已解決（另一並發 session 已以 NAS 原生 commit `ed0029a`..`985bfb5` 成功發布，內容逐位元組核對相同；本機 clone 收尾對齊另記 item 50，見 item 49 全文「已解決」） |
 | [`agent-space-rumi` 本機 clone（`C:\Users\User\...`）卡在真實衝突 `e719e5b`，已由 take-origin 合併解決](archive/close-check-rumi-item-50-local-clone-reconcile-blocked.md) | 已解決（2026-10-03：merge commit `82c2184` 採用 origin 版本收斂，確認本機與 origin/master 完全一致，移至 archive/；與 item 51（另一台機器的獨立衝突實例）為不同事件，見 item 50 全文補充段落） |
-| [`agent-space-rumi` 本機 clone（`C:\Users\Synology\...`）與 NAS/上游真實 `DIVERGED`，測試合併出現真實衝突，已 abort 停下回報](items/close-check-rumi-item-51-agent-space-rumi-diverged-real-conflict.md) | 待使用者裁示合併策略（2026-10-04 `/project-run` 補充：使用者經 `AskUserQuestion` 明確裁示本輪暫緩處理，留待下次處理，未變更合併策略裁決本身；2026-10-03 補充：分歧擴大為 ahead 7/behind 145，同 6 個檔案仍真實衝突；item 29/44 已確認為同一事實，請一併併入本項裁示，見 item 51 全文「建議下一步」） |
+| [`agent-space-rumi` 本機 clone（`C:\Users\Synology\...`）與 NAS/上游真實 `DIVERGED`，測試合併出現真實衝突，已 abort 停下回報](archive/close-check-rumi-item-51-agent-space-rumi-diverged-real-conflict.md) | 已解決（2026-10-04：Option 3 執行完成，備份分支保留本機獨有內容後對齊 NAS/上游現況，含 CRLF regression 修正（commit `578b7c3`→`7d0aeec`），item 29、44 併案一併結案，移至 archive/） |
 | [git-bash 下 mv 到雙引號+結尾反斜線路徑，來源消失但目的地找不到檔案](items/close-check-rumi-item-52-gitbash-mv-quoted-backslash-destination-lost.md) | 待後續重現測試確認根因（本次內容零價值無損失，見 item 52 全文「建議下一步」） |
 | [唯讀跨 repo `ssh ... find` 迴圈被 Claude Code auto mode 分類器整句擋下，與既有 item 17/42 的「寫入類」擋下原因不同](items/close-check-rumi-item-53-raw-ssh-readonly-find-blocked-by-classifier.md) | 待使用者裁示（2026-10-03 新增：唯讀 `find` 操作被攔截，理由僅泛用「Blocked by classifier」、無 `[Modify Shared Resources]` 字樣，與既有寫入類攔截案例性質不同，見 item 53 全文「建議下一步」） |
 

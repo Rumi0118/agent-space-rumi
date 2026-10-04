@@ -23,3 +23,18 @@ todo-management 之間的路由邏輯，但實際收到的文字絕大部分是�
 或 ANSI/Big5 與 UTF-8 混用造成的二次轉碼損壞；修正後建議找一次正常觸發時機實際檢視輸出是否已能
 正確顯示完整繁體中文，再視內容決定是否需要更新既有「work-mode routing」相關文件。在此之前，任何
 看到這個 hook 輸出的 session 都應視為不可讀、不依據其內容做路由決策。
+
+## 補充（2026-10-04，唯讀核對：疑似肇事腳本現況）
+
+純讀取核對 `~/.claude/settings.json` 目前實際註冊的 `UserPromptSubmit` hook，是
+`hooks/permission-lifecycle/hook-userpromptsubmit-analysis-check.ps1`，不是本項現象描述中輸出
+「[work-mode routing]」訊息的那支腳本。搜尋全機找到唯一輸出該訊息字樣的腳本是
+`skills/_retired/work-mode-src-20260810/script/hook-userpromptsubmit-work-mode.ps1`——已被移至
+`_retired/` 目錄，不在目前任何 settings.json 的 hook 註冊清單中。
+
+這個發現**不足以直接結案**：(1) 該檔案的檔案系統時間戳（2026-08-10）早於本項記載的現象發生日期
+（2026-09-30），究竟是「拆分/退役當下的時間戳被保留、實際退役時間晚於 09-30」還是「該腳本其實
+早就退役、09-30 當時另有其他路徑在跑這份邏輯」無法單靠時間戳判斷；(2) 現行 `permission-lifecycle`
+的 hook 腳本是否也有相同或類似的編碼設定缺陷，本次僅確認其輸出函式用 `Write-Output`，未深入核對
+其編碼設定是否安全，不能排除同類問題換個腳本重演的可能。維持本項「待使用者裁示」狀態，僅補充這個
+唯讀調查結果供使用者判斷時參考。
