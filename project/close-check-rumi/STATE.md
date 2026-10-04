@@ -139,6 +139,7 @@
 | [唯讀跨 repo `ssh ... find` 迴圈被 Claude Code auto mode 分類器整句擋下，與既有 item 17/42 的「寫入類」擋下原因不同](archive/close-check-rumi-item-53-raw-ssh-readonly-find-blocked-by-classifier.md) | 已解決（2026-10-04）：使用者裁示一次對 4 個 repo 做批次搜尋範圍本身夠大，被擋下是合理行為，非偵測缺口，直接結案 |
 
 | [本次 `/close-check-rumi` 執行中，為封存 `C:\ClaudeCode` 178 個散落檔案呼叫 `archive-move` 被 auto-mode 權限分類器以「Irreversible Local Destruction」擋下](items/close-check-rumi-item-54-archive-move-classifier-blocked.md) | 待處理（待使用者裁示：手動核准本次呼叫／將 archive-move 呼叫型態加入白名單／改用其他處置方式） |
+| [`agent-space-rumi` 本機 clone（`C:\Users\Synology\.claude\agent-space-rumi`）與 NAS/上游再次 `DIVERGED`，測試合併對 STATE.md 產生真實衝突，已 abort 停下回報](items/close-check-rumi-item-55-agent-space-rumi-diverged-again-pending-decision.md) | 待處理（2 ahead / 5 behind；本機既有未發布 commit `f109f38` 已完整分析同一問題並提出建議解法，待使用者裁示是否採用＋推送管道待驗證，見 item 55 全文）|
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
