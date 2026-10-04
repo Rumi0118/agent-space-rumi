@@ -34,3 +34,11 @@ MEMORY `feedback_dont_touch_other_sessions_commit`）不可自行 merge/rebase/r
 同一份、同一時間點的現狀。原始「等待對方重構完成」的情境已成過去式，本項後續請併入 item 51 的
 「建議下一步」一併裁示，不需要為本項單獨再做一次合併決策。本項維持在 `items/`（分歧本身尚未解決，
 但判斷依據已轉移至 item 51），不移至 `archive/`。
+
+## 補充（2026-10-04，一併參照 item 51 新進度）
+
+[[close-check-rumi-item-51-agent-space-rumi-diverged-real-conflict]] 本次新增一筆
+2026-10-04 補充：6 個衝突檔中的 5 個（governed-asset 半部）已依 Option 1 人工合併並透過
+`/execute-division`+`/execute-item` 正式發布完成；但 `agent-space-rumi` clone 本身對 origin
+的 git 層 `DIVERGED` 未受影響，仍 `STILL_BLOCKED`，需使用者裁示三選項之一。本項內容不再需要
+單獨更新，後續一律看 item 51 的最新狀態即可。
