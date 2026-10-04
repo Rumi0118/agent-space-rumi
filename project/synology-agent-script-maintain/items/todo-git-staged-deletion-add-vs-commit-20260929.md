@@ -62,3 +62,26 @@ staged deletion 後自動略過 `add` 直接 `commit -- <path>`）是同一個�
 另見 `[[feedback_synology_git_backend_publish_paths_rename_two_halves]]`（個人 LLM wiki 筆記，
 已記載此行為並给出「做法 (b)：publish 只處理新路徑，commit 後用 `ssh git status --porcelain`
 檢查殘留 `D ` 行，有則原生 ssh 補 commit」的操作流程）。
+
+
+## 2026-10-04 corroboration（第五、六次重現，不經 wrapper 的純 raw git 版本）
+
+來源：`agent-workspace-maintain` 專案 `/project-run` 執行 `todo-claude-skills-insert-command.md`
+結案（§12 folder-conversion + archive/ 收尾），操作全程直接在 NAS 端用原生 `git mv`／
+`git add -- <paths>`／`git commit -F - -- <paths>`，完全沒有經過 `synology-git-backend.ps1`
+的 `move`/`publish` action。
+
+1. folder-conversion commit（`git mv` 單一 flat 檔案轉資料夾形式）：`git add -- <folder下兩個新檔案>`
+   後 commit，舊 flat 檔案路徑的刪除半邊未列入，留在 index，補一個後續 commit 吃掉。
+2. 收尾 commit（`git mv items/todo-X archive/done-X`）：同樣只對新路徑 `git commit`，舊資料夾
+   兩個檔案的刪除半邊留在 index；此次舊路徑在磁碟上已不存在（`git mv` 已經搬移），`git add`
+   補救失敗（`fatal: pathspec ... did not match any files`，因為已是 staged deletion），改用
+   直接 `git commit -- <舊路徑>`（不先 add）解決。
+
+兩次重現確認：**這個缺口與是否經由 `synology-git-backend.ps1` wrapper 完全無關**，是 git
+`commit -- <pathspec>` 本身對 rename 的固有語意（pathspec 只命中列出的路徑，rename 的另一半
+不會被捎帶），純手動原生 git 操作一樣會踩到。這進一步支持本檔案建議的腳本層修法應該視為
+「任何呼叫端（含 agent 自己手動下的 git 指令）都該有的通用防呆」，而不只是 wrapper 內部
+一個 action 的局部修正——若要徹底收斂，可考慮做成一支共用的 post-rename-commit 檢查 script
+（`git status --porcelain` 掃描殘留 `D ` 開頭行、自動補 commit），而不只是改 `synology-git-
+backend.ps1` 自己的 `move`/`publish` 邏輯。
