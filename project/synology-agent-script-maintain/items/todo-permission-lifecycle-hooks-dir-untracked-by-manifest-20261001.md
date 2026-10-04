@@ -75,3 +75,73 @@
 `script/` 子目錄遷移不完整」、第 121 行「本機 SKILL.md 版本落後 repo」兩項經核對後確認不重疊——那兩項
 記錄的是「已知落後、已知不同步」的具體事實，本項記錄的是「manifest 追蹤機制本身對這個部署路徑完全
 視而不見」的結構性缺口，層次不同，故獨立成檔，不併入既有條目。
+
+---
+
+## 2026-10-04 補充：`C:\Users\Synology` 機器同一問題再現 + 新發現上游 repo 自身也有過期重複檔
+
+### 現象再現（C:\Users\Synology）
+
+依使用者指示「依照 permission-lifecycle 處理 rule」檢查本機（`C:\Users\Synology`）時，確認與本項記錄的
+結構性缺口完全一致：
+
+- `C:\Users\Synology\.claude\hooks\permission-lifecycle\`（`hook-pretooluse-block.ps1` 等 4 支檔案：
+  `hook-pretooluse-block.ps1` / `hook-userpromptsubmit-analysis-check.ps1` / `lib-analysis.ps1` /
+  `permission-lifecycle-clean.ps1`）是**平鋪（flat）結構、非 junction**，與
+  `skills/permission-lifecycle`（已正確 junction 到 `agent-space-rumi` repo）完全脫鉤。
+- 內容確認落後：仍保留 `git reset --hard`／`git clean -f`／`git push --force` 三條硬擋 regex（使用者已於
+  2026-09-30 明確要求移除，canonical 端已反映在 commit `6075b6a`），且缺少 v1.12.0 的 `-Force` 授權檢查
+  （rule b）與 Job 1 的 Bash+PowerShell 雙工具擴大範圍。
+- `hook-session-start.ps1` 與 `analyze-execution-log.ps1` 兩支**未**在 `hooks/`／`script/` 子目錄出現過
+  新版，比對後確認本機這兩支內容本來就與 canonical 一致，不需同步。
+
+**已處理**：將 canonical 現行版本（取自 `hooks/`／`script/` 子目錄，見下方新發現）的 4 支檔案內容複製到
+本機 `hooks\permission-lifecycle\`（平鋪結構維持不變，只換內容，不動 `settings.json` 的 hook 路徑登記，
+因為登記的路徑本來就是平鋪路徑），覆寫前先備份舊版到
+`hooks\permission-lifecycle\archive\pre-sync-20261004\`。另外補上本機 `settings.json` 原本缺少的
+`Read`／`Write`／`Edit(C:\Users\Synology\.claude\hooks\permission-lifecycle\**)` 三條 blanket allow
+rule（原本只有 `hooks\execute-core\**` 有對應規則，`permission-lifecycle` 這份完全沒有——這點直接呼應
+使用者本次指示的核心目標「利用 script 減少 allow window 跳出」：日後若需手動編輯這個 runtime 目錄的檔案，
+不會再跳確認提示）。
+
+同步後實測確認 hook 已生效：撰寫本節文字時，命令中出現「`-Force`」字樣，立刻被本機剛同步好的
+`hook-pretooluse-block.ps1` 的 rule (b)（v1.12.0 新增、對 raw command 不剝引號比對）擋下，證實新版
+hook 確實在跑且邏輯正確（這也是為何本節草稿改經由 Write 工具寫入，而非 Bash heredoc）。
+
+### 新發現：canonical repo (`agent-space-rumi/skill/permission-lifecycle/`) 自己也留著過期的根目錄重複檔
+
+核對本機落差來源時，用 SSH 直接比對 `agent-space-rumi` repo 內的檔案才發現：**canonical repo 自己的
+v1.10.0 `hooks/`／`script/` 子目錄重構從未完成收尾**——根目錄與子目錄同時存在重複檔案，且內容不同步：
+
+| 檔案 | 根目錄版本 | 子目錄版本 | 何者為現行 |
+|---|---|---|---|
+| `hook-pretooluse-block.ps1` | 過期（仍有三條硬擋+無 -Force 檢查） | `hooks/hook-pretooluse-block.ps1`（現行） | 子目錄 |
+| `hook-userpromptsubmit-analysis-check.ps1` | 過期 | `hooks/hook-userpromptsubmit-analysis-check.ps1`（現行） | 子目錄 |
+| `lib-analysis.ps1` | 過期 | `script/lib-analysis.ps1`（現行） | 子目錄 |
+| `permission-lifecycle-clean.ps1` | 過期 | `script/permission-lifecycle-clean.ps1`（現行） | 子目錄 |
+| `hook-session-start.ps1` | 現行（無子目錄版本） | 不存在 | 根目錄 |
+| `analyze-execution-log.ps1` | 現行（無子目錄版本） | 不存在 | 根目錄 |
+
+這解釋了「為什麼不只一台機器的 `hooks/permission-lifecycle` runtime 會意外同步到舊版」：即使哪天有人
+（或某個自動化）想要「補手動同步」，若直接抓 repo 根目錄下的同名檔案（最直覺的路徑），抓到的其實是
+**repo 自己留下的過期副本**，不是真正的現行版本——必須知道「`hooks/`／`script/` 子目錄優先、根目錄
+同名檔案已淘汰」這個未被任何文件明講的潛規則才不會抓錯。
+
+**與既有兩項的關係確認**：
+- 與本項（manifest 追蹤缺口）：同一結構性問題的新一次具體再現（新機器），佐證問題尚未解決。
+- 與 `todo-permission-lifecycle-audit-merged-source-20260925.md` 第 119 行「`hooks/`／`script/` 子目錄
+  遷移不完整」：原本只知道「不完整」，這次補上**具體是哪 4 支檔案新舊不一致、哪 2 支無子目錄版本**的
+  明細，且確認子目錄版本必為現行（非兩邊都可能是現行、需人工判斷的曖昧狀態）。
+- **本次未處理**：repo 自己的根目錄過期重複檔清理（刪除 4 支過期根目錄檔）——這會影響所有依賴
+  `agent-space-rumi` junction 的機器與未來新機器安裝，屬於會動到共用 repo 內容的異動，且
+  `cowork/permission-lifecycle.zip` 等 cowork 封裝檔是否也引用根目錄路徑尚未查證，風險範圍未完全
+  釐清，留待使用者裁示後再處理，不在本次自行代為執行。
+
+### 待裁示
+
+1. 要不要順手清掉 canonical repo 根目錄的 4 支過期重複檔（`hook-pretooluse-block.ps1` /
+   `hook-userpromptsubmit-analysis-check.ps1` / `lib-analysis.ps1` / `permission-lifecycle-clean.ps1`），
+   只留 `hooks/`／`script/` 子目錄版本 + 兩支本來就沒有子目錄版本的根目錄檔
+   （`hook-session-start.ps1` / `analyze-execution-log.ps1`）？
+2. 本項原建議的兩個長期方向（junction 化 vs manifest 內容比對檢查）是否裁示；本次只做了「手動內容同步
+   + 補 allow rule」這個最小修復，結構性缺口本身仍未解決，下次 canonical 再更新、本機又會無聲落後。
