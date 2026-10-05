@@ -1383,3 +1383,8 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 ## 2026-10-05（同一輪，`C:\ClaudeCode` 機器，步驟 1／5 獨立觀察）
 
 與上面兩節（`C:\Users\Synology\...` 機器記載的第三、四度 DIVERGED）為**不同機器、不同 session** 的並行觀察，互不影響：步驟 1 期間 `publish-ignorenoise-then-rebase-fails` 連續命中兩次（對 `agent-workspace` 新增 TODO 一次、對 `agent-space-rumi` 自己追加 Intent-2 佐證一次），皆用既有原生 SSH push 修法解決；步驟 5 執行本專案 STATE.md／items／archive 機械化核對時，發現上面兩節記載的併發 session（item 57／58 來源）其未提交內容仍在 NAS working tree 上，依規定未予觸碰，僅以追加方式記錄為 item 59。機械化核對本身結果：核對當下（含本節新增列與併發 session 已寫入但未 commit 的 57/58 兩列）共 59 筆索引列，對應 `items/`＋`archive/` 實際 59 個檔案，無 ORPHANED、無 DANGLING。
+
+
+## 2026-10-05（`C:\ClaudeCode` 機器，步驟 5 機械化核對補登）
+
+步驟 5 機械化核對發現 item 60／61（另一／另兩個併發 session 於步驟 2 新增並已 commit）存在檔案但 STATE.md 索引表缺對應列（ORPHANED），依規定當場補上，不留到下一輪。
