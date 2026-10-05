@@ -37,3 +37,29 @@
 - [[close-check-rumi-item-47-item-numbering-race-no-lock]]（既有結構性問題，本項目是其具體解法待辦化）
 - [[close-check-rumi-item-60-agent-space-rumi-native-commit-blocked-by-classifier]]／[[close-check-rumi-item-61-agent-workspace-native-commit-blocked-by-classifier]]（本輪實際撞見的 ORPHANED／重複列具體案例）
 - [[close-check-rumi-item-62-local-clone-live-mid-merge-collision-with-concurrent-session]]（同一時間窗口內的另一併發碰撞案例，連帶造成行尾字元格式異動）
+
+## 2026-10-06 補充：又一次實際碰撞，這次是「push 前偵測到位」的對照案例（成功而非事後補救）
+
+來源：本輪（`C:\Users\Synology` 機器）七步版本 `/close-check-rumi` 步驟 1／5 執行期間。
+
+本次撞見的併發 session（commit 訊息自稱「Co-Authored-By: Claude Sonnet 5」）同時新增了 item 67
+（`close-check-rumi-item-67-executions-execute-targets-tmp-scratch-debris-cleanup-policy.md`）
+並修正了 `STATE.md` 的行尾字元慣例（統一為 CRLF，其 commit message 明確寫出「to avoid a spurious
+whole-file diff for the concurrently active session also editing this file」——代表對方session
+當下已經偵測到本 session 的存在）。本 session 的因應方式：
+
+1. push 前固定執行的 `git fetch`+`rev-parse` 比對（本 command 既有習慣，非新機制）即時發現本機
+   落後 2 筆 commit。
+2. 因本機尚有未 commit 的目標檔案異動（`STATE.md` 一行＋`item-58` 補述），`git merge --ff-only`
+   依 git 原生保護機制正確拒絕（偵測到本機未提交異動會被覆寫），而非靜默覆寫或衝突。
+3. 用 `git restore` 捨棄尚未提交的 `STATE.md` 異動（內容單純、可零成本重打），保留無衝突風險的
+   `item-58` 檔案異動，完成 fast-forward 合併。
+4. 針對 `STATE.md` 重新讀取合併後最新內容、重新套用同一筆異動（目標列內容未被對方觸及，無衝突），
+   重新核對 diff 乾淨後才上傳＋commit+push。
+
+本次全程**沒有真正的內容衝突或資料遺失**，純粹是「兩個 session 同時想 commit 同一份高流量索引檔」
+的時序碰撞，靠「push 前必查 fetch」＋「遇阻就捨棄未提交異動重做」這個手動反應流程全身而退——但
+也完整印證本項第 17 行所述「純粹依賴每個 session 自己手動核對」的脆弱性：這次能全身而退是因為
+本 session 剛好在每次 commit 前都習慣性 `git fetch` 核對，換一個沒有這個習慣的執行脈絡，同樣的
+時序碰撞就會直接變成 §17 描述的「靜默覆寫」事故。不改變本項既有優先權判斷，僅作為第 5 個併發
+碰撞實例補充佐證。
