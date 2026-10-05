@@ -47,3 +47,36 @@ delegation-maintenance §禮5 健康檢查、第三段 MEMORY 同步。本次 se
    `items/todo-framework-manifest-missing-contract-check-20260930.md`），依本專案既有 precedent
    （`archive/todo-native-ssh-postpublish-verify-script-20261001.md`）改採對上述 1-4 項逐項人工稽核，
    如實記錄結論，不虛報 GREEN。
+
+## Plan（Tier 2，完整書面計畫）
+
+**改動檔案清單**：
+1. `agent-space-rumi/project/synology-agent-script-maintain/items/todo-permissions-organize-stage1-reorg-20261005.md`
+   （本檔案）——Contract/Plan/Execute/QA 逐階段累加內容，每階段各自一次 `write-commit`。
+2. `agent-space-rumi/commands/permissions-organize.md`（新增）——重寫後的僅第一段版本。
+3. `agent-space-rumi/install/manifest/install-items.json`——新增一筆 `permissions-organize` command
+   項目，schema 比照既有 `close-check-rumi` 項目。
+4. 本機 `C:\Users\Synology\.claude\commands\permissions-organize.md`——不手動覆寫，改為執行完
+   2、3 後直接跑本機 `install/script/bootstrap-install.ps1`（`/space-install` 底層腳本），讓既有
+   manifest-driven 部署機制把新內容複製進來，驗證其確實把本機這份舊版換成新版；不另開一條手動
+   覆寫管道，避免兩套部署邏輯並存漂移。
+5. `agent-space-rumi/project/synology-agent-script-maintain/STATE.md`——完工後在已完成索引表加一筆
+   （本任務整個 Contract -> Plan -> Execute -> QA 在同一 session 內走完，不先進待辦索引表再收尾）。
+
+**不改動**：`install/space-install.md`、`install/space-verify.md` 本文——已實地讀過兩份檔案全文，
+內容是純粹對 manifest 的通用 driver（呼叫 `bootstrap-install.ps1`／`sync-status.ps1`+`deploy-item.ps1
+-Op check`，帶固定 `-ClonePath`／`-ManifestPath` 覆蓋參數），沒有逐項列舉部署項目，所以不需要（也
+不應該）逐項加文字——對這兩份文件做文字編輯反而會破壞其既有的通用設計。manifest 註冊（上方第 3
+項）就是使用者要求的「加到 space-install.md/space-verify.md」在這個架構下的正確落地方式：下次跑
+`/space-install`／`/space-verify` 時這個新 command 會自動被涵蓋，不需要這兩份文件本身知道它的存在。
+
+**執行順序**：2 -> 3 -> 跑 `bootstrap-install.ps1` 驗證本機套用 -> 把驗證結果記錄進本檔案 Execute
+區塊 -> STATE.md 收尾 -> QA（人工逐項稽核，見上方驗收標準第 5 項）。
+
+**遠端寫入方式**：全程用 `synology-git-backend.ps1` 的 `write-commit`（單檔原子 write+commit+push），
+不用 `publish`，避免掃到遠端目前另一個 session（`close-check-rumi` 專案）留下的未提交雜訊（本次
+Contract 階段 commit 時已實測遇到：`project/close-check-rumi/STATE.md` 未提交異動＋一個未追蹤檔案，
+用 `-IgnoreNoise` 繞過；該 session 的內建 `git pull --rebase` 仍被同一批雜訊卡住，改手動 SSH
+`git push origin HEAD` 完成最終推送，符合已知缺口記錄
+[[feedback_git_backend_publish_ignorenoise_rebase_gap]]）。那批雜訊是別的 session 的進行中工作，
+不屬於本次範圍，不應被我的 commit 意外掃入或處理。
