@@ -4,7 +4,7 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 
 # /close-check-rumi
 
-依序執行下列六步。**本 command 只描述流程順序與參數覆蓋，不展開方法細節**——各步驟的方法一律以其委派對象為準。步驟 1 全程只讀；步驟 2 主動把三層拉到完全同步，非只讀；步驟 3、4 在 verify 判定非 `OK`（含 `DIRTY`）時，會接著執行對應的 install 動作把狀態拉齊，並非只讀；步驟 5 無條件執行,將本次執行中遇到的能力外事項記錄成待辦。
+依序執行下列七步。**本 command 只描述流程順序與參數覆蓋，不展開方法細節**——各步驟的方法一律以其委派對象為準。步驟 1 全程只讀；步驟 2 主動把三層拉到完全同步，非只讀；步驟 3、4 在 verify 判定非 `OK`（含 `DIRTY`）時，會接著執行對應的 install 動作把狀態拉齊，並非只讀；步驟 5 無條件執行,將本次執行中遇到的能力外事項記錄成待辦；步驟 6 執行 `/permissions-organize` 稽核並整理 allow rule,非唯讀（會寫入 settings.json）。
 
 ## 1. 個人化 session 收尾檢查
 
@@ -45,13 +45,13 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 
 本 command 執行完使用者即關閉視窗、不會回覆，本步驟需自行判斷完成、不等使用者確認。
 
-先執行 `/framework-verify`。若結果非 `OK`（含 `DIRTY`），接著執行 `/framework-install` 把 agent-framework 拉齊，再把 install 的結果一併納入步驟 6 的回報。
+先執行 `/framework-verify`。若結果非 `OK`（含 `DIRTY`），接著執行 `/framework-install` 把 agent-framework 拉齊，再把 install 的結果一併納入步驟 7 的回報。
 
 ## 4. agent-space-rumi 部署驗證
 
 本 command 執行完使用者即關閉視窗、不會回覆，本步驟需自行判斷完成、不等使用者確認。
 
-先執行 `/space-verify`。若結果非 `OK`（含 `DIRTY`），接著執行 `/space-install` 把 agent-space-rumi 拉齊，再把 install 的結果一併納入步驟 6 的回報。
+先執行 `/space-verify`。若結果非 `OK`（含 `DIRTY`），接著執行 `/space-install` 把 agent-space-rumi 拉齊，再把 install 的結果一併納入步驟 7 的回報。
 
 ## 5. 待辦分類記錄
 
@@ -66,7 +66,13 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 
 （註：`skills/project-run/script/check-state-items-consistency.ps1` 的連結比對正則只認 `items/(todo|done)-*.md` 格式，與本專案 `items/close-check-rumi-item-N-<slug>.md` + 完成後移至 `archive/` 的既有命名慣例不相容——實測對本專案執行會把全部現存 item 檔案連同 `items/README.md` 一律誤判為 ORPHANED（正則從未匹配 `STATE.md` 任何連結），因此本步驟不直接呼叫該共用 script，改用上述本專案專屬的核對邏輯，避免把跨專案共用的 script 行為綁死成本專案命名慣例的特例。見 `project/close-check-rumi/archive/close-check-rumi-item-47-item-numbering-race-no-lock.md`。）
 
-## 6. 回報
+## 6. permission allow rule 稽核整理
+
+本 command 執行完使用者即關閉視窗、不會回覆，本步驟需自行判斷完成、不等使用者確認。
+
+執行 `/permissions-organize`，依 `permission-lifecycle` SKILL §C-3 稽核並整理 allow rule 清單。本步驟會寫入 user-wide `settings.json`（新增/移除 allow rule、更新 watermark、視情況清除 audit flag），非唯讀。將其固定格式完成回報一併納入步驟 7 的回報。
+
+## 7. 回報
 
 本 command 執行完使用者即關閉視窗、不會回覆，本步驟需自行判斷完成、不等使用者確認。
 
