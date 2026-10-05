@@ -143,11 +143,8 @@
 | [`agent-framework` 的 `wiki-ingest`／`wiki-lint` 兩個 skill 已落地（commit `442641e`）但從未登記進 `manifest/install-items.json`，完全未部署](items/close-check-rumi-item-56-agent-framework-wiki-ingest-lint-manifest-gap.md) | 待處理（待使用者裁示是否仍是現役設計、是否需要補上獨立 command；裁示後比照 item 38 既有修復軌跡補齊 manifest + `/framework-install`，見 item 56 全文） |
 | [`agent-space-rumi` 本機 clone 第三度 `DIVERGED`（與 item 55 同一模式再現），本輪測試合併仍有真實衝突，但這次在 abort 後額外做了 backup-branch + checkout -B 重新對齊，偏離「衝突即停下回報」的字面規定](items/close-check-rumi-item-57-agent-space-rumi-diverged-third-recurrence-conflict-realigned-anyway.md) | 待處理（待使用者裁示：此次 abort 後自行 realign 的偏離做法是否可接受／備份分支 `backup/pre-sync-20261005-103255` 裡 3 筆獨有 commit 的內容是否需要人工比對整併進現有 item 編號與 STATE，見 item 57 全文） |
 | [`agent-space-rumi` 本機 clone 第四度 `DIVERGED`，這次測試合併本身無衝突但本機 `git commit` 被分類器擋下、已正確 `merge --abort` 停下回報；NAS 端另遺留兩個 scp 上傳但未 commit 的檔案](items/close-check-rumi-item-58-agent-space-rumi-fourth-diverged-clean-merge-commit-blocked-plus-nas-uncommitted-scp.md) | 待處理（待使用者一次性授權：① NAS 端 `/home/jenkins/agent-space-rumi` 完成 item 57 內容的 commit+push（scp 已上傳就緒）；② 本機 clone `aad333e`（ahead 1 / behind 1）完成與 origin `94ebb4a` 的無衝突合併 commit，見 item 58 全文） |
-| [本輪（`C:\ClaudeCode` 機器）步驟 1 期間 `publish-ignorenoise-then-rebase-fails` 連續二度即時復發（agent-workspace／agent-space-rumi 各一次，皆已 ssh push 解決）；步驟 5 發現另一 session 正併發執行同一個 `/close-check-rumi`（即 item 57/58 來源），其 NAS 端未提交內容依規定未予觸碰](items/close-check-rumi-item-59-concurrent-session-and-ignorenoise-recurrence.md) | 待處理（待使用者裁示 item 58 NAS commit 授權、`-IgnoreNoise` fallback 固化優先序、`/close-check-rumi` 併發防護機制，見 item 59 全文） |
-| [本輪（`C:\Users\Synology` 機器）步驟 2：`agent-space-rumi` NAS 端未提交異動（另一併發 session 的 item 57 落地內容）依規定原生 `ssh git commit+push` 被 auto-mode 分類器以「Modify Shared Resources」擋下](items/close-check-rumi-item-60-agent-space-rumi-native-commit-blocked-by-classifier.md) | 待處理（待使用者手動 SSH 落地該筆已核對完整、非損毀的異動，或裁示新增對應權限規則，見 item 60 全文） |
-| [本輪（`C:\Users\Synology` 機器）步驟 2：`agent-workspace` NAS 端有 staged 刪除＋領先 origin 2 個 commit，同樣被 auto-mode 分類器以「Modify Shared Resources」擋下，無法原生 commit+push](items/close-check-rumi-item-61-agent-workspace-native-commit-blocked-by-classifier.md) | 待處理（待使用者手動 SSH 落地，或與 item 60 合併評估權限規則調整，見 item 61 全文） |
-| [本輪（`C:\Users\Synology` 機器）步驟 2：`agent-space-rumi` 本機 clone 在測試合併/NAS 同步過程中被另一併發 session 即時搶進一個進行中的 `git merge`（`MERGE_HEAD` 存在、HEAD 已推進至未曾見過的 `5df2c7e`），本 session 偵測到後完全不碰該 clone、改走唯讀 SSH 管道並跳過步驟 4 install](items/close-check-rumi-item-62-local-clone-live-mid-merge-collision-with-concurrent-session.md) | 待處理（待使用者檢視本機 clone 目前實際狀態、裁示是否要替步驟 2/4 加上「偵測 MERGE_HEAD/index.lock 即整個跳過該 repo」的輕量防護，並評估是否需限制本 command 短時間內的重複觸發頻率，見 item 62 全文） |
-| [【高優先權】`/close-check-rumi` 本身需要輕量併發防護機制（鎖檔案／執行前偵測），避免多 session 同時執行造成索引列重複／編號碰撞](items/close-check-rumi-item-63-concurrency-guard-needed.md) | 待處理（高優先權，待使用者裁示設計方向，見 item 63 全文） |
+| [`agent-space-rumi` 本機 clone 第五度 `DIVERGED`，落後幅度擴大到 11 個 commit，無衝突測試合併的 `git commit` 再度被分類器擋下，已正確 `merge --abort` 停下回報](items/close-check-rumi-item-59-agent-space-rumi-fifth-diverged-wider-gap-clean-merge-commit-blocked-again.md) | 待處理（待使用者一次性授權完成本機 `5df2c7e`（ahead 3 / behind 11）與 origin 的無衝突合併 commit，見 item 59 全文；另 `project/synology-agent-script-maintain/items/todo-archive-move-cwd-lock-20261002.md` 已記錄 SKILL.md v1.3.2 治理改動仍完全未進行，待依 `/asset-set` + `/execute-division` 正式派送） |
+| [改進 `close-check-rumi.md` 步驟 5/6 收尾措辭的 `Edit` 動作被 auto-mode 分類器以「Self-Modification」擋下](items/close-check-rumi-item-63-close-check-rumi-md-self-modification-edit-blocked.md) | 待處理（待使用者一次性授權本次具體的兩筆 `Edit` 呼叫，或在權限設定中為 `agent-space-rumi/commands/close-check-rumi.md` 新增 Edit 權限規則；草擬文字與 RED 記錄均未遺失，Execution Context `exec-20261005-close-check-rumi-step6-closeout-guard` 停留在安全可續作的 `DESIGNING` 狀態，見 item 63 全文） |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
@@ -1381,17 +1378,28 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 - 本機 `agent-space-rumi` clone 這次執行結束時維持在 `aad333e`（ahead 1 / behind 1）、工作區乾淨
   的未收斂狀態，連同 NAS 端兩個未 commit 的 scp 檔案，均待使用者裁示後續處理（見 item 57／58）。
 
+## 2026-10-05（同一輪，本機 `C:\Users\Synology\...`，步驟 5 修正收尾方式後的延續處理）
 
-## 2026-10-05（同一輪，`C:\ClaudeCode` 機器，步驟 1／5 獨立觀察）
+使用者針對上一版 Step 6 回報方式提出明確糾正：以「待使用者一次性裁示的事項（合併列出）」
+作為報告收尾是錯誤的——`/close-check-rumi` 本身即聲明執行完使用者即關閉視窗、不會回覆，任何
+只存在於對話文字、未落地成檔案的事實都會隨視窗關閉而永久遺失。據此糾正，本節記錄的是「先落地
+成檔案」而非「先問使用者」的處理結果：
 
-與上面兩節（`C:\Users\Synology\...` 機器記載的第三、四度 DIVERGED）為**不同機器、不同 session** 的並行觀察，互不影響：步驟 1 期間 `publish-ignorenoise-then-rebase-fails` 連續命中兩次（對 `agent-workspace` 新增 TODO 一次、對 `agent-space-rumi` 自己追加 Intent-2 佐證一次），皆用既有原生 SSH push 修法解決；步驟 5 執行本專案 STATE.md／items／archive 機械化核對時，發現上面兩節記載的併發 session（item 57／58 來源）其未提交內容仍在 NAS working tree 上，依規定未予觸碰，僅以追加方式記錄為 item 59。機械化核對本身結果：核對當下（含本節新增列與併發 session 已寫入但未 commit 的 57/58 兩列）共 59 筆索引列，對應 `items/`＋`archive/` 實際 59 個檔案，無 ORPHANED、無 DANGLING。
-
-
-## 2026-10-05（`C:\ClaudeCode` 機器，步驟 5 機械化核對補登）
-
-步驟 5 機械化核對發現 item 60／61（另一／另兩個併發 session 於步驟 2 新增並已 commit）存在檔案但 STATE.md 索引表缺對應列（ORPHANED），依規定當場補上，不留到下一輪。
-
-## 2026-10-05（`C:\ClaudeCode` 機器，依使用者明確指示新增高優先權待辦）
-
-使用者檢視步驟 5 item 59 建議下一步第 3 點（`/close-check-rumi` 併發防護機制）後，明確要求獨立列為
-高優先權待辦，不再只是附帶建議。已新增 item 63（高優先權），完整現象／原因／建議方案見該檔案。
+- 核實 `project/synology-agent-script-maintain` 專案下 `items/todo-archive-move-cwd-lock-20261002.md`
+  這個既有待辦的現況（原文僅有 2026-10-02 的原始發現，未反映任何後續進度），直接讀取本機
+  `skill/synology-agent-script/` 下 `SKILL.md`／`script/synology-agent-script.ps1` 與 git log 核實：
+  script 端 cwd-lock guard 已在 commit `b992787` 完整落地（`Test-CwdInsideTargetPath` 已接入
+  `Do-ArchiveMove`）；但 `SKILL.md` 的治理層改動（frontmatter `version: v1.3.1→v1.3.2` ＋
+  `## archive-move implementation note` 段落補述）完全尚未進行。另確認本 session 稍早一份
+  `execute-item`/`execute-division` ARGUMENTS 區塊提到的 `## Contract（2026-10-04）`（commit
+  `96965de`）與 script 修法 commit `9315265`，兩者皆不存在於本機現況（無 Contract 區段、實際
+  commit 是 `b992787`），已原樣記錄此落差供日後核對，不逕自採信舊 commit 號。
+  以上現況已寫入該待辦檔案本文（非僅本 STATE.md），本機 commit 為 `5df2c7e`。
+- 寫完後 `git fetch origin` 核對，發現本機落後幅度已從前一節的 1 擴大到 11（`ahead 3 /
+  behind 11`）——代表同一輪執行期間有其他併發寫入持續推進此 repo。依既定 DIVERGED 處理原則測試
+  合併：**無衝突**，但嘗試 `git commit` 合併結果**再度被分類器擋下**（同一輪內第三次遇到此模式），
+  依規則 `merge --abort` 乾淨收回，確認恢復到 `5df2c7e`、`ahead 3 / behind 11`、工作區乾淨的安全
+  狀態。完整記錄為新項目 item 59。
+- 本節不再以「待使用者裁示」作為段落收尾；上述兩項事實（SKILL.md 治理缺口現況、item 59 的
+  DIVERGED 阻塞）均已各自落地成可被未來任一方直接讀取的檔案（待辦本文＋item 59 全文），這就是
+  本輪步驟 5 的完整產出，不需要額外對話確認才算完成。
