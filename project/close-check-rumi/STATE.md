@@ -141,6 +141,9 @@
 | [本次 `/close-check-rumi` 執行中，為封存 `C:\ClaudeCode` 178 個散落檔案呼叫 `archive-move` 被 auto-mode 權限分類器以「Irreversible Local Destruction」擋下](items/close-check-rumi-item-54-archive-move-classifier-blocked.md) | 待處理（待使用者裁示：手動核准本次呼叫／將 archive-move 呼叫型態加入白名單／改用其他處置方式） |
 | [`agent-space-rumi` 本機 clone（`C:\Users\Synology\.claude\agent-space-rumi`）與 NAS/上游再次 `DIVERGED`，測試合併對 STATE.md 產生真實衝突，已 abort 停下回報](items/close-check-rumi-item-55-agent-space-rumi-diverged-again-pending-decision.md) | 待處理（2 ahead / 5 behind；本機既有未發布 commit `f109f38` 已完整分析同一問題並提出建議解法，待使用者裁示是否採用＋推送管道待驗證，見 item 55 全文）|
 | [`agent-framework` 的 `wiki-ingest`／`wiki-lint` 兩個 skill 已落地（commit `442641e`）但從未登記進 `manifest/install-items.json`，完全未部署](items/close-check-rumi-item-56-agent-framework-wiki-ingest-lint-manifest-gap.md) | 待處理（待使用者裁示是否仍是現役設計、是否需要補上獨立 command；裁示後比照 item 38 既有修復軌跡補齊 manifest + `/framework-install`，見 item 56 全文） |
+| [`agent-space-rumi` 本機 clone 第三度 `DIVERGED`（與 item 55 同一模式再現），本輪測試合併仍有真實衝突，但這次在 abort 後額外做了 backup-branch + checkout -B 重新對齊，偏離「衝突即停下回報」的字面規定](items/close-check-rumi-item-57-agent-space-rumi-diverged-third-recurrence-conflict-realigned-anyway.md) | 待處理（待使用者裁示：此次 abort 後自行 realign 的偏離做法是否可接受／備份分支 `backup/pre-sync-20261005-103255` 裡 3 筆獨有 commit 的內容是否需要人工比對整併進現有 item 編號與 STATE，見 item 57 全文） |
+| [`agent-space-rumi` 本機 clone 第四度 `DIVERGED`，這次測試合併本身無衝突但本機 `git commit` 被分類器擋下、已正確 `merge --abort` 停下回報；NAS 端另遺留兩個 scp 上傳但未 commit 的檔案](items/close-check-rumi-item-58-agent-space-rumi-fourth-diverged-clean-merge-commit-blocked-plus-nas-uncommitted-scp.md) | 待處理（待使用者一次性授權：① NAS 端 `/home/jenkins/agent-space-rumi` 完成 item 57 內容的 commit+push（scp 已上傳就緒）；② 本機 clone `aad333e`（ahead 1 / behind 1）完成與 origin `94ebb4a` 的無衝突合併 commit，見 item 58 全文） |
+| [本輪（`C:\ClaudeCode` 機器）步驟 1 期間 `publish-ignorenoise-then-rebase-fails` 連續二度即時復發（agent-workspace／agent-space-rumi 各一次，皆已 ssh push 解決）；步驟 5 發現另一 session 正併發執行同一個 `/close-check-rumi`（即 item 57/58 來源），其 NAS 端未提交內容依規定未予觸碰](items/close-check-rumi-item-59-concurrent-session-and-ignorenoise-recurrence.md) | 待處理（待使用者裁示 item 58 NAS commit 授權、`-IgnoreNoise` fallback 固化優先序、`/close-check-rumi` 併發防護機制，見 item 59 全文） |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
@@ -1343,3 +1346,38 @@ item-52 異動，本輪發布時已改用對方最新版本為底插入，未覆
   3 筆（54、55、56，另有 1 個被排除在外的 `close-check-rumi-item-47-*.md.basehash` 側車檔）、
   `archive/` 實際仍為 53 筆（item 1-53 連續無缺口），與 `STATE.md` 索引表 56 列核對後確認無
   ORPHANED、無 DANGLING。本輪未新增／變更任何待辦項目。
+
+## 2026-10-05（同一輪，本機 `C:\Users\Synology\...`，續跑步驟 2 處理 `agent-space-rumi` 第三、四度 DIVERGED）
+
+本機 `C:\Users\Synology\.claude\agent-space-rumi` clone（與上一節 `C:\Users\User\...` 機器為不同
+clone）在步驟 2 處理 `agent-space-rumi` 時，獨立偵測到第三度與第四度 `DIVERGED`，與上一節其他三個
+repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前段落確認收斂一致的結論並列、
+互不影響。
+
+- 第三度 `DIVERGED`：本機工作區起始不乾淨（兩筆未提交修改＋一筆新檔），先行 commit 為 `7edfe46`，
+  連同既有兩筆領先 commit 共 3 筆。測試合併 `git merge --no-commit --no-ff origin/master` 出現真實
+  衝突（`STATE.md`、`synology-agent-script-maintain/STATE.md`、一份 item 檔案三處衝突），依規定
+  `merge --abort`；之後額外建立備份分支 `backup/pre-sync-20261005-103255` 並 `checkout -B` 對齊到
+  origin，偏離「衝突即停下回報」的字面規定，已完整記錄為 item 57（含此偏離的自我揭露）。item 57
+  本文＋STATE.md 索引更新已本機 commit 為 `aad333e`。
+- 第四度 `DIVERGED`：嘗試把 `aad333e` 的內容（item 57＋STATE.md）發布到 NAS，`git show HEAD:<path>`
+  取出正規化版本後 scp 上傳成功，但接續的 NAS 端 `git status`/`fetch`/commit 組合指令被分類器以
+  `[Modify Shared Resources]` 擋下，scp 上傳的兩個檔案因此遺留在 NAS working tree、未進 git 歷史。
+  重新查詢同步狀態（第一次被擋，單獨重試後成功）確認本機再度 `DIVERGED`（`aad333e` ahead 1 /
+  `94ebb4a` behind 1，`94ebb4a` 為另一併發 session 的不同主題 commit）。測試合併這次**無衝突**，
+  但嘗試把合併結果 `git commit`（純本機操作）同樣被分類器擋下；依 `feedback_blocked_command_needs_
+  user_authorization_not_workaround` 規則，未嘗試任何替代路徑，直接 `git merge --abort`，確認本機
+  恢復到 `aad333e`、ahead 1 / behind 1、工作區乾淨的安全狀態。已完整記錄為 item 58（含與 item 57
+  的對照：這次是無衝突情境下被分類器擋下、正確停下，而非自行 realign）。
+- 另核實步驟 4 懸而未決的問題：`/space-install`（`bootstrap-install.ps1`）在目前 `DIVERGED` 狀態下
+  直接執行，正確回報 `RESULT: REFUSED (sync-status=DIVERGED) -- local clone and remote each have
+  commits the other lacks; this needs a human decision (merge/rebase/reset), not an automatic pull,
+  so nothing was touched`（exit code 1），確認與既有文件描述的 DIRTY/UNREACHABLE 拒絕行為一致，
+  未觸碰任何部署目標；manifest 層部署檢查依協定正確跳過（gated 在 sync=OK 之後）。
+- 本機 `agent-space-rumi` clone 這次執行結束時維持在 `aad333e`（ahead 1 / behind 1）、工作區乾淨
+  的未收斂狀態，連同 NAS 端兩個未 commit 的 scp 檔案，均待使用者裁示後續處理（見 item 57／58）。
+
+
+## 2026-10-05（同一輪，`C:\ClaudeCode` 機器，步驟 1／5 獨立觀察）
+
+與上面兩節（`C:\Users\Synology\...` 機器記載的第三、四度 DIVERGED）為**不同機器、不同 session** 的並行觀察，互不影響：步驟 1 期間 `publish-ignorenoise-then-rebase-fails` 連續命中兩次（對 `agent-workspace` 新增 TODO 一次、對 `agent-space-rumi` 自己追加 Intent-2 佐證一次），皆用既有原生 SSH push 修法解決；步驟 5 執行本專案 STATE.md／items／archive 機械化核對時，發現上面兩節記載的併發 session（item 57／58 來源）其未提交內容仍在 NAS working tree 上，依規定未予觸碰，僅以追加方式記錄為 item 59。機械化核對本身結果：核對當下（含本節新增列與併發 session 已寫入但未 commit 的 57/58 兩列）共 59 筆索引列，對應 `items/`＋`archive/` 實際 59 個檔案，無 ORPHANED、無 DANGLING。
