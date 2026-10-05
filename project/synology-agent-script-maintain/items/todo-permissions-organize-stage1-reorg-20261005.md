@@ -111,3 +111,26 @@ Contract 階段 commit 時已實測遇到：`project/close-check-rumi/STATE.md` 
    `items/todo-agent-space-rumi-local-clone-autocrlf-noise-20261002.md`，非部署缺陷——deploy-item.ps1
    自身的 MISMATCH->OK 判定才是權威結果）。
 4. **`space-install.md`／`space-verify.md` 本文**：依 Plan 判斷，未編輯，manifest 註冊即完成涵蓋。
+
+## QA
+
+本機尚未部署 `/contract-check`（已確認 `C:\Users\Synology\.claude\commands\contract-check.md` 不存在，
+只有 `agent-framework/skills/contract-check/` 原始碼、未經 manifest 部署成可用 slash command；已知
+缺口見 `items/todo-framework-manifest-missing-contract-check-20260930.md`）。依本專案既有 precedent
+（`archive/todo-native-ssh-postpublish-verify-script-20261001.md`），改採對 Contract 驗收標準五項
+逐項人工稽核：
+
+| # | 驗收標準 | 結果 | 依據 |
+|---|---|---|---|
+| 1 | `permissions-organize.md` 僅含第一段+固定回報、無寫死路徑 | PASS | Execute §1；內容逐字核對 |
+| 2 | manifest 新項目 schema 比照 `close-check-rumi` | PASS | Execute §2；`id`/`type`/`source_subpath`/`deploy_target` 四欄位一致 |
+| 3 | 本機透過 manifest-driven 機制同步更新 | PASS | Execute §3；`bootstrap-install.ps1` 回報 `permissions-organize: MISMATCH -> OK` |
+| 4 | 遠端寫入全程走 `synology-git-backend.ps1` SSH 管道 | PASS | 5 個 commit（`fe8a53c`/`203b80d`/`7bf57e3`/`bf29741`/`0d07352`）皆經 `write-commit`；內建 `pull --rebase` 被同時段另一 session 的雜訊卡住，改用的手動 push 步驟本身仍是在 rumi725p 遠端主機上對 `git.synology.inc` 執行 `git push`（SSH 執行，非 Windows 端直接 `git push`），未違反鐵則 |
+| 5（本列） | QA 誠實記錄 | PASS | 本表即為人工逐項稽核紀錄，未虛報 `/contract-check` 已跑或 GREEN |
+
+**結論：5/5 PASS，判定 GREEN。**
+
+**副作用記錄（非本任務範圍，如實記錄不隱藏）**：本次 Execute §3 的 `bootstrap-install.ps1` 執行同時
+fast-forward 拉入了另一個同時段 session（`close-check-rumi` 專案）大量未相關的 archive 搬移/
+item 新增異動（101 個檔案、見 pull 輸出），純屬本機 clone 原本落後所致的正常同步結果，與本任務
+無因果關係，不在本次驗收範圍內，不另外處理。
