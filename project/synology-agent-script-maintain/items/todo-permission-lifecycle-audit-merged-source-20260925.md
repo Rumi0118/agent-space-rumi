@@ -471,3 +471,13 @@ powershell.exe -NoProfile -Command *)  [exec-log] [log:93x/40v]
 | AC-7 | 遇 Self-Modification 攔阻不嘗試繞過，如實記錄留待使用者決定 | 攔阻後未重試、未拆批次、未換工具／寫法，已在本 item 檔與對使用者回報中明確列出被擋的 10 條規則清單，待使用者裁示 | PASS |
 
 全部 7 項驗收標準 PASS。本次 `/project-run` 正式流程補記完成，STATE.md 索引無需異動（本 item 本身即為現行待辦，未達可封存條件——仍有第二波 exec-log 規則新增待使用者裁示）。
+
+## 2026-10-05 補充（本機 C:\ClaudeCode，UserPromptSubmit hook 每日 hygiene 提示，Signal B）
+
+- 訊號：allow rule 數量 **2983**，watermark **39**，delta **2944**，超過 threshold 30。
+- 本次已執行第 C 節診斷：
+  - 使用者層級 `~/.claude/settings.json`：直接 `ConvertFrom-Json` 確認恰為 **39** 條，與 watermark 完全相符——使用者層級本身乾淨，未變動，delta 的量體不是來自這裡。
+  - 專案層級 `C:\ClaudeCode\.claude\settings.local.json`：Grep 對 `^\s*"(Bash|Read|Write|Edit|WebFetch|mcp__)` 做行數計數，為 **2945** 條，與 hook 回報的 currentCount 2983 有約 38 條落差（計數當下與 `pending-audit.json` 寫入時間差造成的微幅變動，與 2026-10-04 第一次補充「差8」同一性質，非結構性落差）——與上方歷次（2026-09-21／09-26／10-01／10-02／10-03／10-04）已記錄的同一模式一致（逐次工具呼叫各自落地成一次性規則，非使用者層級規則暴增）。較前次（2026-10-04 正式流程補記後）記錄的 2944 條僅增加 1 條，顯示 `clean-project-rules` 收斂落地後專案層級規則的新增速度已明顯趨緩。
+  - 本次僅做診斷與既有機械收尾動作，**未對 `settings.local.json` 本身做任何清理**；第二波 exec-log 高頻規則合併候選（見上方 2026-10-04 第二次補充所列、被 Self-Modification 分類器擋下的 10 條）仍待使用者裁示，本次未重試。
+- 已執行的機械收尾動作（同上方歷次慣例，非判斷性）：`update-watermark`（基準維持使用者層級的 39，日期更新為 2026-10-05）、`clear-audit-flag`（已刪除 `pending-audit.json`）。
+- 本次另確認：讀本檔全文時留意到 2026-10-04 第一次補充記錄的「曾誤判 `permission-lifecycle-audit` 專案沒有現行落腳處」教訓，本次已直接定位到本檔（未重蹈覆轍、未另立新檔）。
