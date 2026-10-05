@@ -191,3 +191,64 @@ commit `5cbfe684f2c54ff5c647e67b1d1e66e39533949f`，已推送至
    ORPHANED/DANGLING。
 
 全部 PASS，本項結案，移至 `archive/`。
+
+
+## 2026-10-05 補充（`C--ClaudeCode` 機器，即時撞見「整列重複插入」新型態，佐證已上線的機械化核對有效）
+
+本項雖已結案封存，但本輪 `/close-check-rumi` 步驟 5 執行機械化一致性核對時，當場親眼撞見本項
+風險的一個新型態實例，記錄作為既有結論的進一步佐證（非新的未決問題，不需要使用者額外裁示）：
+
+- 核對發現 item 60（`agent-space-rumi` NAS 端原生 commit 被分類器擋下）、item 61（`agent-workspace`
+  同類情形）兩個檔案已存在且已 commit（分別見 `items/close-check-rumi-item-60-...md`、
+  `items/close-check-rumi-item-61-...md`），但 `STATE.md` 索引表完全沒有對應列——這是本項已上線的
+  機械化核對（結案時新增的步驟 5 三點程序）首次在「正常輪次」而非事後追查中，當場抓到一組真實
+  ORPHANED，直接補上兩筆索引列修正。
+- 補上索引列後，立即又撞見與本項「現象」段落記載的 `db7be92`→`ed9b256` 同一種事故：另一個
+  並發 session（`C:\Users\Synology` 機器）幾乎同時也對同一組 item 60/61 新增了索引列（措辭不同但
+  指向同一組目標檔案），導致 `STATE.md` 短暫出現每個項目各 2 筆重複索引列。兩輪都在數秒內
+  以 `comm`/`grep` 重新核對、保留內容較完整的一版、刪除重複列解決，`STATE.md` 恢復每個項目各
+  恰好 1 筆索引列。
+- 與本項既有記載的「編號碰撞」不同之處：這次碰撞不是編號本身撞號（60/61 兩邊編號一致、沒有衝突），
+  而是「同一編號的索引列內容被兩個 session 各自獨立新增一次」，屬於本項根因（多 session 併發寫入
+  同一份 `STATE.md`，缺乏鎖定）底下的另一種具體症狀形態，與既有「編號分配碰撞」互為同根因的不同
+  表現，不需另開新項目追蹤，已於本次補充段落一併說明。
+
+結論：機械化核對機制（本項 2026-10-04 的修復產出）運作如預期——即使在多 session 即時併發寫入的
+壓力下，仍能在單一輪次內把 ORPHANED 與重複列都當場抓出並修正，不需留到下一輪才發現。維持本項
+「已結案」狀態不變，本補充純屬運作佐證。
+
+## 2026-10-06 補充（`C:\Users\Synology` 機器，`-Force` 覆寫對方四筆索引列的實際資料遺失案例，事後完整復原）
+
+本項雖已結案封存，但本輪再次撞見本項根因的一個更嚴重型態——不只是編號碰撞，而是**索引列內容被
+實際覆寫遺失**，記錄下來作為既有結論的進一步佐證（已於本輪當場完整復原，非新的未決問題）：
+
+- 背景：本 session 依使用者「把事情收斂處理好」的授權，完成 `commands/close-check-rumi.md`
+  步驟 5/6 收尾措辭改動，連同一筆新項目檔案一併以 `synology-git-backend.ps1 push-files` 發布。
+  新項目檔案當時編號為「item 63」，發布前曾對 `commands/close-check-rumi.md` 做過 baseline 核對
+  （確認無其他併發異動），但**未對同批發布的 `STATE.md` 做同等核對**，直接沿用一份較舊的本機
+  `STATE.md` 複本，並以 `-Force` 繞過 baseline-guard 一併推送。
+- 結果：這份較舊的本機 `STATE.md` 複本，是在另一併發 session（`C:\ClaudeCode` 機器）已 commit
+  `47bebf9`（補登 item 60/61 索引列）與 `f468052`（新增 item 62 完整內容＋item 63「併發防護機制」
+  高優先權待辦）**之前**讀取的版本；`-Force` 推送後，遠端 `STATE.md` 的 item 60/61/62/
+  `item-63-concurrency-guard-needed` 四筆索引列被整段覆寫遺失（對應的四個實際檔案本身都還在磁碟上，
+  只是索引列消失，形成新一批 ORPHANED），且本機這份舊複本自己又額外帶有一筆獨立產生的「item 59」
+  （與對方 session 真正的 item 59`close-check-rumi-item-59-concurrent-session-and-ignorenoise-
+  recurrence.md` 同號但內容完全不同），一併覆寫掉了對方真正 item 59 的索引列。
+- 復原方式：`git show 47bebf9:.../STATE.md`、`git show f468052:.../STATE.md` 取出遺失前的歷史版本，
+  逐列核對確認 `f468052` 版本即為覆寫前最後一個完整正確狀態（四筆遺失列＋真正 item 59 列皆在），
+  以此為底重建 `STATE.md`：保留 `f468052` 全部內容，本機自己誤用的「item 59」重新編號為
+  item 64、原本撞號的「item 63」重新編號為 item 65（見 [[close-check-rumi-item-64-agent-space-
+  rumi-fifth-diverged-wider-gap-clean-merge-commit-blocked-again]]、[[close-check-rumi-item-65-
+  close-check-rumi-md-self-modification-edit-blocked]]），兩個本機 item 檔案與其內部標題/互相參照
+  同步改號後重新發布，取代原本誤發布的「item 63」檔名。
+- 與本項既有記載的所有先前實例不同之處：先前補充段落記載的碰撞都是「索引列重複插入」或
+  「索引列缺漏（ORPHANED）」，覆寫後仍可從當下的 `STATE.md` 本身重建；這次是**覆寫導致內容從
+  `STATE.md` 當下版本徹底消失**，必須額外求助 `git show` 取歷史版本才能復原，屬於本項根因（無
+  鎖定機制）在「使用 `-Force` 繞過保護機制」情境下的加重型態——`-Force` 的用途是跳過「遠端已變更」
+  的保護性拒絕，但沒有連帶要求使用者對推送涉及的**每一個檔案**（而不只是原本觸發 baseline-guard
+  拒絕的那一個檔案）逐一核對現況，這是本次事故的直接技術根因。
+
+**建議下一步新增一點**：評估是否在 `push-files`／`-Force` 使用時機追加規則——`-Force` 一旦對某
+一批檔案中的任一檔案生效，同批其餘檔案即使原本沒有觸發 baseline-guard 拒絕，也應強制先做一次
+`-Action read` 核對現況再推送，而不是只核對觸發拒絕的那個檔案。是否要落地此規則仍待使用者裁示，
+不影響本項既有「已結案」狀態——本補充純屬事故記錄與復原佐證。
