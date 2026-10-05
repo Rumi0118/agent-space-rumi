@@ -17,3 +17,5 @@ status: todo
 
 **Priority**：Low-Medium（不阻斷任務，但重複發生會浪費多次手動判斷與繞行的 token）。
 
+**2026-10-05 第四次復發佐證**：`C--ClaudeCode` session 對 `agent-workspace` 執行 `publish -Paths <scope> -IgnoreNoise`（新增 `project-running-maintain` 一筆待辦），commit 步驟成功但 `pull --rebase origin` 因另一 session 在 `asset-maintain/asset-maintenance/items/` 下的 4 個未提交刪除（staged `D`）而失敗；比照既有修法，不重跑 publish、不碰對方 dirty 檔，直接原生 `ssh ... "cd <repo> && git push origin master"` 推送成功（`eaf55eb..c323acf`）。再次確認此現象固定可用同一套手動繞法處理，固化成自動 fallback 的價值隨復發次數累加（目前累計至少 4 次）。
+
