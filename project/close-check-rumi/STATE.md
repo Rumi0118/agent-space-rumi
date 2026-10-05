@@ -1310,3 +1310,12 @@ item-52 異動，本輪發布時已改用對方最新版本為底插入，未覆
   從未登記進 manifest（見新增 item 56）。
 - 步驟 4（`/space-verify`）：同步層 `OK`，manifest 6/6 部署項目全數 `OK`，未觸發
   `/space-install`。
+- 步驟 5（待辦分類記錄，核對完成於 2026-10-05，延續同一輪執行）：本輪步驟 1-4 全程未遇到任何
+  agent 沒有能力直接處理的新事項（步驟 1 掃描 0 項待決定、步驟 2 四個 repo 皆單純 ff-only 收斂
+  無衝突、步驟 3／4 皆乾淨 `OK` 無需 install），不需新增 `items/close-check-rumi-item-N-*.md`。
+  依 item 47 建立的本專案專屬核對法（非共用 `check-state-items-consistency.ps1`，其命名正則與本
+  專案不相容，見本 command 文字說明）對 `STATE.md` 與 `items/`／`archive/` 做機械化一致性核對：
+  `items/` 實際 3 筆（item 54、55、56）、`archive/` 實際 53 筆（item 1-53，編號連續無缺口）；
+  `STATE.md` 索引表 56 列逐列核對後確認全數指向存在的檔案（無 DANGLING），56 個實際檔案全數被
+  索引表引用（無 ORPHANED）。既有 item 54、55、56 現況不變、仍待使用者裁示，本輪未新增／變更
+  任何待辦項目。
