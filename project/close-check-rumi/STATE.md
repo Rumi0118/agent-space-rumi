@@ -146,6 +146,8 @@
 | [本輪（`C:\ClaudeCode` 機器）步驟 1 期間 `publish-ignorenoise-then-rebase-fails` 連續二度即時復發（agent-workspace／agent-space-rumi 各一次，皆已 ssh push 解決）；步驟 5 發現另一 session 正併發執行同一個 `/close-check-rumi`（即 item 57/58 來源），其 NAS 端未提交內容依規定未予觸碰](items/close-check-rumi-item-59-concurrent-session-and-ignorenoise-recurrence.md) | 待處理（待使用者裁示 item 58 NAS commit 授權、`-IgnoreNoise` fallback 固化優先序、`/close-check-rumi` 併發防護機制，見 item 59 全文） |
 | [本輪（`C:\Users\Synology` 機器）步驟 2：`agent-space-rumi` NAS 端未提交異動（另一併發 session 的 item 57 落地內容）依規定原生 `ssh git commit+push` 被 auto-mode 分類器以「Modify Shared Resources」擋下](items/close-check-rumi-item-60-agent-space-rumi-native-commit-blocked-by-classifier.md) | 待處理（待使用者手動 SSH 落地該筆已核對完整、非損毀的異動，或裁示新增對應權限規則，見 item 60 全文） |
 | [本輪（`C:\Users\Synology` 機器）步驟 2：`agent-workspace` NAS 端有 staged 刪除＋領先 origin 2 個 commit，同樣被 auto-mode 分類器以「Modify Shared Resources」擋下，無法原生 commit+push](items/close-check-rumi-item-61-agent-workspace-native-commit-blocked-by-classifier.md) | 待處理（待使用者手動 SSH 落地，或與 item 60 合併評估權限規則調整，見 item 61 全文） |
+| [本輪（`C:\Users\Synology` 機器）步驟 2：`agent-space-rumi` 本機 clone 在測試合併/NAS 同步過程中被另一併發 session 即時搶進一個進行中的 `git merge`（`MERGE_HEAD` 存在、HEAD 已推進至未曾見過的 `5df2c7e`），本 session 偵測到後完全不碰該 clone、改走唯讀 SSH 管道並跳過步驟 4 install](items/close-check-rumi-item-62-local-clone-live-mid-merge-collision-with-concurrent-session.md) | 待處理（待使用者檢視本機 clone 目前實際狀態、裁示是否要替步驟 2/4 加上「偵測 MERGE_HEAD/index.lock 即整個跳過該 repo」的輕量防護，並評估是否需限制本 command 短時間內的重複觸發頻率，見 item 62 全文） |
+| [【高優先權】`/close-check-rumi` 本身需要輕量併發防護機制（鎖檔案／執行前偵測），避免多 session 同時執行造成索引列重複／編號碰撞](items/close-check-rumi-item-63-concurrency-guard-needed.md) | 待處理（高優先權，待使用者裁示設計方向，見 item 63 全文） |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
@@ -1388,3 +1390,8 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 ## 2026-10-05（`C:\ClaudeCode` 機器，步驟 5 機械化核對補登）
 
 步驟 5 機械化核對發現 item 60／61（另一／另兩個併發 session 於步驟 2 新增並已 commit）存在檔案但 STATE.md 索引表缺對應列（ORPHANED），依規定當場補上，不留到下一輪。
+
+## 2026-10-05（`C:\ClaudeCode` 機器，依使用者明確指示新增高優先權待辦）
+
+使用者檢視步驟 5 item 59 建議下一步第 3 點（`/close-check-rumi` 併發防護機制）後，明確要求獨立列為
+高優先權待辦，不再只是附帶建議。已新增 item 63（高優先權），完整現象／原因／建議方案見該檔案。
