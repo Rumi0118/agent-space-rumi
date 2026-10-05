@@ -1319,3 +1319,27 @@ item-52 異動，本輪發布時已改用對方最新版本為底插入，未覆
   `STATE.md` 索引表 56 列逐列核對後確認全數指向存在的檔案（無 DANGLING），56 個實際檔案全數被
   索引表引用（無 ORPHANED）。既有 item 54、55、56 現況不變、仍待使用者裁示，本輪未新增／變更
   任何待辦項目。
+
+## 2026-10-05（同一輪 `/close-check-rumi`，`C:\Users\User\...`，續跑步驟 2-6）
+
+本次呼叫的 ARGUMENTS 指稱「agent-space-rumi 同步 subagent 仍在執行中」，但 `ListAgents` 查無任何
+本 session 或可見 peer session 正在處理 agent-space-rumi 同步（兩個忙碌中的 peer session 經
+`list_events` 核對均為處理其他專案待辦，與本同步無關），故未等待，直接重新以現況為準執行步驟 2。
+
+- 步驟 2（四 repo 三層同步）：重新檢查發現 `agent-workspace`／`agent-space-rumi` 已落後於上一輪
+  （分別因為另一併發 session 持續提交 `project-running-maintain` item 4 相關異動、以及本 session
+  上一輪自己對 `STATE.md` 的發布）。兩者本機工作區皆乾淨、純落後，`fetch`+`merge --ff-only`
+  收斂；`agent-workspace` 因同一 session 持續併發提交，一次收斂後仍偵測到新 commit，第二次
+  `fetch`+`merge --ff-only` 才追平到 `9de8242`。`sync-status.ps1` 對 `agent-knowledge`／
+  `agent-workspace`／`agent-space-rumi` 一度回報 `UNREACHABLE`，以直接 `ssh`／`git fetch` 交叉驗證
+  確認是暫時性誤判（連線實際正常），重跑後三者皆恢復 `OK`。最終四個 repo 以直接比對 `HEAD` 與
+  `origin/master` 的方式確認全數一致、`git status` 全乾淨。
+- 步驟 3（`/framework-verify`）：同步層 `OK`，manifest 20/20 部署項目全數 `OK`，未觸發
+  `/framework-install`。item 56 的 manifest 缺口現況不變。
+- 步驟 4（`/space-verify`）：同步層 `OK`，manifest 6/6 部署項目全數 `OK`，未觸發 `/space-install`。
+- 步驟 5（待辦分類記錄）：本次續跑（步驟 2-4）同樣未遇到任何 agent 沒有能力直接處理的新事項——
+  `sync-status.ps1` 的暫時性 `UNREACHABLE` 誤判與 `agent-workspace` 併發移動目標皆由 agent 自行
+  交叉驗證/重試解決，未達需要使用者裁示的門檻，不計入待辦。機械化一致性核對：`items/` 實際仍為
+  3 筆（54、55、56，另有 1 個被排除在外的 `close-check-rumi-item-47-*.md.basehash` 側車檔）、
+  `archive/` 實際仍為 53 筆（item 1-53 連續無缺口），與 `STATE.md` 索引表 56 列核對後確認無
+  ORPHANED、無 DANGLING。本輪未新增／變更任何待辦項目。
