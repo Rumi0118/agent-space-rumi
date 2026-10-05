@@ -150,7 +150,7 @@
 | [【高優先權】`/close-check-rumi` 本身需要輕量併發防護機制（鎖檔案／執行前偵測），避免多 session 同時執行造成索引列重複／編號碰撞](items/close-check-rumi-item-63-concurrency-guard-needed.md) | 待處理（高優先權，待使用者裁示設計方向，見 item 63 全文） |
 | [`agent-space-rumi` 本機 clone 第五度 `DIVERGED`，落後幅度擴大到 11 個 commit，無衝突測試合併的 `git commit` 再度被分類器擋下，已正確 `merge --abort` 停下回報](items/close-check-rumi-item-64-agent-space-rumi-fifth-diverged-wider-gap-clean-merge-commit-blocked-again.md) | 待處理（待使用者一次性授權完成本機 `5df2c7e`（ahead 3 / behind 11）與 origin 的無衝突合併 commit，見 item 64 全文；另 `project/synology-agent-script-maintain/items/todo-archive-move-cwd-lock-20261002.md` 已記錄 SKILL.md v1.3.2 治理改動仍完全未進行，待依 `/asset-set` + `/execute-division` 正式派送） |
 | [改進 `close-check-rumi.md` 步驟 5/6 收尾措辭的 `Edit` 動作被 auto-mode 分類器以「Self-Modification」擋下，已依使用者授權完成改動並發布](items/close-check-rumi-item-65-close-check-rumi-md-self-modification-edit-blocked.md) | 已結案（使用者授權「把事情收斂處理好」後完成，見 item 65 全文；原編號 item 63 與併發 session 的 item-63-concurrency-guard-needed 撞號，改號過程見 [[close-check-rumi-item-47-item-numbering-race-no-lock]] 2026-10-06 補充） |
-| [`close-check-rumi.md` 新增「permissions-organize 稽核」為第 6 步，原步驟 6（回報）遞延為第 7 步](items/close-check-rumi-item-66-add-permissions-organize-step.md) | 進行中（經 `/project-run` 輕量路徑 Tier 3：Contract/Plan 已記錄，見 item 66 全文） |
+| [`close-check-rumi.md` 新增「permissions-organize 稽核」為第 6 步，原步驟 6（回報）遞延為第 7 步](archive/close-check-rumi-item-66-add-permissions-organize-step.md) | 已完成（經 `/project-run` 輕量路徑 Tier 3：Contract→Plan→Execute→QA 四階段皆已提交，5 項驗收標準全數 PASS，commit `fb2f7bc`/`efdedbe`，見 item 66 全文） |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
