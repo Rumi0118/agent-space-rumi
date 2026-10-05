@@ -19,3 +19,12 @@ status: todo
 
 **2026-10-05 第四次復發佐證**：`C--ClaudeCode` session 對 `agent-workspace` 執行 `publish -Paths <scope> -IgnoreNoise`（新增 `project-running-maintain` 一筆待辦），commit 步驟成功但 `pull --rebase origin` 因另一 session 在 `asset-maintain/asset-maintenance/items/` 下的 4 個未提交刪除（staged `D`）而失敗；比照既有修法，不重跑 publish、不碰對方 dirty 檔，直接原生 `ssh ... "cd <repo> && git push origin master"` 推送成功（`eaf55eb..c323acf`）。再次確認此現象固定可用同一套手動繞法處理，固化成自動 fallback 的價值隨復發次數累加（目前累計至少 4 次）。
 
+**2026-10-05 第五次復發佐證（`C:\Users\Synology` 機器，本輪 `/permissions-organize` + `/close-check-rumi`）**：
+同一 session 內對 `agent-space-rumi` 連續執行 `write-commit -IgnoreNoise` 達 8 次（`permissions-organize`
+待辦 Contract/Plan/Execute/QA 各一次、command 檔／manifest／STATE.md 收尾各一次、`close-check-rumi`
+item 60/61 與其 STATE.md 索引各一次），其中 6 次都因同一時段另一個併發 session 持續寫入
+`project/close-check-rumi/STATE.md`／新 item 檔而使 `pull --rebase origin` 失敗，每次都是「commit 已
+成功落地、只差 push」，改用原生 `ssh ... git push origin HEAD` 全數成功，0 次例外。這次復發量是單一
+session 內最密集的一次（6 次／同一 session），進一步佐證這不是偶發，而是「任何 scoped write-commit
+若目標 repo 同時有其他 session 在寫」就幾乎必然觸發的固定模式，固化價值持續上升，建議提高評估優先序。
+
