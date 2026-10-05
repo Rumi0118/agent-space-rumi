@@ -145,3 +145,28 @@ v1.10.0 `hooks/`／`script/` 子目錄重構從未完成收尾**——根目錄�
    （`hook-session-start.ps1` / `analyze-execution-log.ps1`）？
 2. 本項原建議的兩個長期方向（junction 化 vs manifest 內容比對檢查）是否裁示；本次只做了「手動內容同步
    + 補 allow rule」這個最小修復，結構性缺口本身仍未解決，下次 canonical 再更新、本機又會無聲落後。
+
+## 2026-10-05 補充：進一步釐清 `$DATA_DIR` 這一行永遠不可能單純「同步」，因為兩邊目錄結構本質不同
+
+`/close-check-rumi`／`/permissions-organize` 本輪（`C:\Users\Synology` 機器）重新 diff 本機
+`hooks/permission-lifecycle/` 平鋪結構 vs canonical `agent-space-rumi/skill/permission-lifecycle/`
+的 `hooks/`／`script/` 子目錄版本，發現 2026-10-04 補充記錄的「已處理：複製 canonical 內容」這個修復
+本身帶有一個先前沒寫明的限制：
+
+- canonical 的 `hooks/hook-pretooluse-block.ps1`／`hooks/hook-userpromptsubmit-analysis-check.ps1`／
+  `script/permission-lifecycle-clean.ps1` 內部都用 `$DATA_DIR = Split-Path $SCRIPT_DIR -Parent`——
+  因為這些檔案在 canonical 結構裡**本來就活在 `hooks/`／`script/` 子目錄**，資料檔（`execution-log.jsonl`
+  等）要放在上一層，才能跟同樣活在頂層的 `hook-session-start.ps1`／`analyze-execution-log.ps1` 共用
+  同一份資料。
+- 本機 `hooks/permission-lifecycle/` 是**平鋪**結構（4 支檔案都直接放在同一層，沒有 `hooks/`／
+  `script/` 子目錄），若原封不動複製 canonical 內容過來，`Split-Path $SCRIPT_DIR -Parent` 會指到
+  `hooks/permission-lifecycle/` 的上一層（也就是 `C:\Users\Synology\.claude\hooks\`），完全跑錯目錄。
+- 這就是為什麼 2026-10-04 的同步必須**額外**把這一行改回 `$DATA_DIR = $SCRIPT_DIR`（本次
+  `/permissions-organize` 任務核對時確認這個改動確實只存在本機，從未「漂移」或「忘記同步」——它根本
+  不是應該同步的內容，是結構不同所以必然需要的永久性差異）。
+
+**結論**：只要本機維持平鋪結構、canonical 維持巢狀結構，`$DATA_DIR` 這一行在兩邊會**永遠不同**，
+這不是需要修正的 bug，而是本項待裁示方向 1（junction 化、統一結構）沒有採納前的必然代價。這進一步
+佐證方向 1（junction 化）如果採納，可以連這個「每次同步都要記得手動改一行」的隱性負擔一併解決；如果
+維持方向 2（獨立部署+內容比對檢查），比對邏輯需要能排除/允許這一行的既知差異，不能單純整檔 diff
+判斷「不一致＝過期」。
