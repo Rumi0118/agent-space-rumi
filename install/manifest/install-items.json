@@ -35,6 +35,12 @@
       "type": "command",
       "source_subpath": "commands/close-check-rumi.md",
       "deploy_target": "commands/close-check-rumi.md"
+    },
+    {
+      "id": "permissions-organize",
+      "type": "command",
+      "source_subpath": "commands/permissions-organize.md",
+      "deploy_target": "commands/permissions-organize.md"
     }
   ]
 }
