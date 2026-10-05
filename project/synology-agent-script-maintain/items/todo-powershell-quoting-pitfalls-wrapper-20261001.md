@@ -145,3 +145,32 @@ payload 一律改用 bash **單引號**包住」。本次實測發現：真正�
   的「呼叫慣例與已知陷阱」章節，或未來的 wrapper script）；若裁示採文件化慣例路線，本則可
   直接追加為該章節條目，並順便澄清第一則「必須單引號」的描述其實可放寬為「雙引號或單引號
   包住整段皆可，重點是不要用 `-File` 直接展開」。
+
+## 2026-10-06 補充：第七種陷阱——Bash 工具擷取 PowerShell 含 CJK 字元的 stdout 會變亂碼（純顯示層，非資料損毀）
+
+來源：`/close-check-rumi` item 66 執行中，呼叫 `project-run` 的 `check-references.ps1`
+（`-Paths "commands/close-check-rumi.md"`）核對關聯檔案時實測踩到。
+
+### 現象（與前六則不同根因——這次是終端輸出編碼層，不是呼叫語法或路徑問題）
+
+`check-references.ps1` 正確執行且回報了唯一一筆關聯（`project/close-check-rumi/README.md`
+裡一行含中文的描述文字），但透過 Bash 工具擷取該 PowerShell 腳本的 stdout 時，中文部分被
+顯示成亂碼位元組（類似 `\xE4\xB8\xAD` 這類沒有被正確重新解碼的 UTF-8 bytes 序列）。直接用
+`Read` 工具重新讀取同一份來源檔案（`README.md`）即可看到正確的中文，證實這不是腳本輸出錯誤
+或資料遺失，純粹是 Bash 工具這一層擷取/轉發 PowerShell 子行程 stdout 時的字元編碼轉換問題。
+
+### 為什麼是「LLM-free 固定動作」
+
+機械判準明確：任何 PowerShell 腳本的 stdout 若預期包含非 ASCII（CJK）字元，且需要讓 LLM
+直接讀懂內容（而非只看 exit code／英文訊息），一律不要只信任 Bash 工具擷取到的那份文字；
+改用以下兩種機械替代方案之一：
+1. 讓腳本改寫入檔案（`Out-File -Encoding utf8`），再用 `Read` 工具讀取該檔案（`Read` 工具
+   已確認能正確還原 CJK，見本次實測）。
+2. 若只需確認「有沒有關聯」而非逐字閱讀內容，可用該輸出的英文/路徑部分（檔名本身是 ASCII）
+   做初步判斷，實際語意核對時直接 `Read` 來源檔案本身，不依賴 PowerShell 轉發的那份文字。
+
+### 建議下一步
+
+- 與本檔前六則同屬「Bash 工具與 PowerShell 兩層語言/編碼邊界」同一問題家族的新症狀面向
+  （這次是輸出方向而非輸入/呼叫方向），建議收斂進同一份文件化慣例或未來 wrapper script，
+  一併記錄「輸出端一律重導向檔案＋用 Read 工具核對」這個機械替代規則。
