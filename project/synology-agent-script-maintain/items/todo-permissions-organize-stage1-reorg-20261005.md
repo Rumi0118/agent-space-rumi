@@ -80,3 +80,34 @@ Contract 階段 commit 時已實測遇到：`project/close-check-rumi/STATE.md` 
 `git push origin HEAD` 完成最終推送，符合已知缺口記錄
 [[feedback_git_backend_publish_ignorenoise_rebase_gap]]）。那批雜訊是別的 session 的進行中工作，
 不屬於本次範圍，不應被我的 commit 意外掃入或處理。
+
+## Execute
+
+依 Plan 順序實際執行，commit 序列（`agent-space-rumi`，全程 `write-commit -IgnoreNoise` + 手動 SSH
+`git push origin HEAD` 繞過被雜訊卡住的內建 `pull --rebase`，已知缺口見
+[[feedback_git_backend_publish_ignorenoise_rebase_gap]]）：
+
+| Commit | 內容 |
+|---|---|
+| `fe8a53c` | 待辦 Contract |
+| `203b80d` | 待辦 Plan |
+| `7bf57e3` | 新增 `commands/permissions-organize.md`（僅第一段版本） |
+| `bf29741` | `install-items.json` 新增 `permissions-organize` command 項目 |
+
+1. **新 command 檔**：已新增 `agent-space-rumi/commands/permissions-organize.md`，內容只含第一段
+   permission-lifecycle §C-3 稽核 + 固定回報格式，hook script 路徑改走 SKILL 本身的
+   `<permission-lifecycle-hook-script>` 解法，不再硬編碼單機路徑。
+2. **manifest 註冊**：先用 `-Action read` 下載現有 `install-items.json` 建立 baseline，再追加
+   `permissions-organize`（`type: command`，schema 比照 `close-check-rumi`），`write-commit` 落地。
+3. **本機套用驗證**：執行 `install/script/bootstrap-install.ps1`（未帶參數，沿用腳本預設）。
+   本機 clone 原本落後遠端多個 commit（含另一個同時在跑的 `close-check-rumi` session 的大量
+   archive 搬移異動），`sync-status` 判為 `OUT_OF_DATE`，fast-forward pull 乾淨成功、無衝突。
+   部署層逐項 check 結果：`synology-git-backend: OK`／`synology-agent-script: OK`／
+   `permission-lifecycle: OK`／`space-verify: OK`／`space-install: OK`／
+   `close-check-rumi: MISMATCH -> OK`／**`permissions-organize: MISMATCH -> OK`**，
+   `RESULT: OK -- all manifest items deployed and verified`。確認本機
+   `C:\Users\Synology\.claude\commands\permissions-organize.md` 已被覆寫成新版（內容逐字核對一致，
+   僅有 CRLF/LF 換行符號差異，屬本機 clone 既有已知噪音見
+   `items/todo-agent-space-rumi-local-clone-autocrlf-noise-20261002.md`，非部署缺陷——deploy-item.ps1
+   自身的 MISMATCH->OK 判定才是權威結果）。
+4. **`space-install.md`／`space-verify.md` 本文**：依 Plan 判斷，未編輯，manifest 註冊即完成涵蓋。
