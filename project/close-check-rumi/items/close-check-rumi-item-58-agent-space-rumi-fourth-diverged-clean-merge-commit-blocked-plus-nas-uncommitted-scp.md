@@ -31,3 +31,16 @@
 
 - [[close-check-rumi-item-57-agent-space-rumi-diverged-third-recurrence-conflict-realigned-anyway]]（同一輪前一個事件，上一次是衝突情境下自行 realign 的偏離案例；本項是無衝突情境下被分類器擋下、正確停下的對照案例）
 - [[close-check-rumi-item-55-agent-space-rumi-diverged-again-pending-decision]]（第二次 DIVERGED 的原始完整分析）
+
+## 2026-10-06 補充：建議下一步第 1 點已由另一併發 session 完成
+
+本輪（`/close-check-rumi` 七步版本，步驟 2）核對 `agent-space-rumi` NAS 端現況時，發現 NAS 端
+已多出一筆 commit `00464f7`（"close-check-rumi: commit item 57/58 content left uncommitted by
+an earlier blocked NAS write"），內容正是本項「建議下一步」第 1 點所述、scp 上傳但卡住未 commit
+的 item 57/58 兩份檔案——該動作已由另一個併發 session 完成，非本輪執行。本機 clone 已
+`fetch`+`merge --ff-only` 收斂確認。
+
+「建議下一步」第 2 點（本機舊 clone `aad333e` 的合併裁示）與第 3 點（分類器對純本機 commit 仍擋下
+的行為釐清）維持原狀，本輪未觸及、也未發現新證據，仍待使用者裁示；`aad333e` 這個 commit hash
+在本機（`C:\Users\Synology\.claude\agent-space-rumi`）目前的 git 歷史中已查不到（非 ancestor，
+也非任何現存分支），無法由本輪進一步核實其後續處置，原樣保留待查。
