@@ -23,3 +23,17 @@ status: todo
   的 Execute/QA 段落，以及 `commands/close-check-rumi.md` 步驟 2 處理原則第 3 條對這個 push
   topology 限制的既有文字說明（兩者描述的是同一組限制，前者是本次具體執行記錄，後者是既有
   一般性原則）。
+
+### 補記：2026-10-06 第二次復發佐證（`agent-workspace` repo，無本機 clone 變體）
+
+2026-10-06 `/close-check-rumi` 前一段 session（將 `/project-systematize` 的 skill／script 抽取規劃缺口存成
+`agent-workspace-maintain` 待辦＋wiki inbox 筆記）對 `agent-workspace` repo 又連續手動走了 3 次同構流程：
+`ssh git status --porcelain -- <paths>`（baseline）→ `scp` 上傳 → 再 `git status --porcelain` 核對範圍剛好等於預期 →
+`ssh git add -- <paths>` + `git commit -F - -- <paths>`（heredoc 訊息）+ `git push`。對應 commit：`aff753c`（新增 item＋STATE
+列）、`6703900`（item 追加 wiki 查證段）、`843d756`（wiki inbox 筆記）。
+
+與本項原描述的差異：這個變體**沒有「本機 clone＋fetch＋merge --ff-only 收斂」那一段**（`agent-workspace` 本機無需收斂時
+只走 NAS 端 commit+push），所以固化成 script 時，「本機收斂」應設計成可選尾段，不是必有步驟。baseline／post-upload
+status 兩次核對、`commit -- <path>` 帶 pathspec（避免夾帶別人 staged 內容）則是兩個變體共通、最值得固化的機械檢查。
+既有 MEMORY `reference_agent_workspace_native_ssh_publish_recipe` 已記載這套 5 步流程，但仍是靠 agent 每次手動展開，
+未固化。狀態不變：尚未執行，是否新增共用資產待使用者裁示。
