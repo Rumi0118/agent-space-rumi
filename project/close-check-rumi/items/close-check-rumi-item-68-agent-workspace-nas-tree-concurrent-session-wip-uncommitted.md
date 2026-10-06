@@ -37,3 +37,9 @@
 3. 若作者 session 已結束仍有未提交內容，才由接手的 close-check-rumi 代為提交；提交前務必以 `git diff --stat -- <path>` 核對範圍。
 
 相關：[[close-check-rumi-item-62-local-clone-live-mid-merge-collision-with-concurrent-session]]、[[close-check-rumi-item-63-concurrency-guard-needed]]
+
+## 後續進度（2026-10-06 17:11，同日第二次 `/close-check-rumi`）
+
+- `asset-maintain/project-running-maintain/**`：原作者 session 已自行提交（`d39b061`），不再屬於未提交異動。
+- `asset-maintain/token-saving/source/SOURCE1-3.md`：確認為該專案已完成項目（`archive/done-synthesize-token-saving-target.md`）引用的原始輸入，mtime 靜止 1.5 小時以上，專案其餘檔案早已提交，本輪已用明確 pathspec 提交並推送（`d2531fb`）。
+- `synocam/synocam-web-ui-autotest/runtime/items/` 三個檔案：mtime 仍在更新（最新 17:09:10），仍是進行中的工作，本輪不提交。上方「建議下一步」第 1 點對這三個檔案仍然適用。

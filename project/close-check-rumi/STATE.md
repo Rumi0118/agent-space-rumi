@@ -153,6 +153,7 @@
 | [`close-check-rumi.md` 新增「permissions-organize 稽核」為第 6 步，原步驟 6（回報）遞延為第 7 步](archive/close-check-rumi-item-66-add-permissions-organize-step.md) | 已完成（經 `/project-run` 輕量路徑 Tier 3：Contract→Plan→Execute→QA 四階段皆已提交，5 項驗收標準全數 PASS，commit `fb2f7bc`/`efdedbe`，見 item 66 全文） |
 | [`executions/`／`execute-targets/`／`/tmp` 累積大量歷史 scratch 檔案，清理政策待使用者裁示](items/close-check-rumi-item-67-executions-execute-targets-tmp-scratch-debris-cleanup-policy.md) | 待處理（本輪 `/close-check-rumi` 步驟1 Intent 4 發現；需使用者裁示粗粒度清理規則，見 item 67 全文） |
 | [`agent-workspace` NAS working tree 有其他 session 併發進行中的未提交異動（project-running-maintain／synocam／token-saving），三層同步 HEAD 一致但工作區非乾淨](items/close-check-rumi-item-68-agent-workspace-nas-tree-concurrent-session-wip-uncommitted.md) | 待處理（2026-10-06 本輪步驟 2 發現；異動仍在持續增加，本輪不代為提交，建議下一步見 item 68 全文） |
+| [permission-lifecycle 的 `update-watermark` 只算 user-wide 規則數，SessionStart hook 卻算 user-wide＋專案層級聯集，導致 `pending-audit.json` 每個 session 都重新誤報](items/close-check-rumi-item-69-permission-watermark-union-count-mismatch-audit-flag-retrigger.md) | 待處理（2026-10-06 本輪步驟 6 發現；專案層級規則已由 3014 降到 2133，但口徑不一致本身未修，建議下一步見 item 69 全文） |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
