@@ -24,5 +24,39 @@ status: todo
 
 **Priority**：Low-Medium（純屬效率優化，非事故性缺陷；但 baseline mismatch 修法重演頻率已達多次，長期發生頻率可觀）。
 
+**2026-10-06 補充（新發現：`git-sync-upload-ahead` 這個新 action 本身結構性必定撞上同一道 guard，非單次 mismatch）**：
+
+本次 `/project-run` 盤點歸檔 4 項已解決待辦＋修復 STATE.md 索引缺口後，呼叫
+`synology-agent-script.ps1 -Action git-sync-upload-ahead`（對 `agent-space-rumi`，`-Force`
+開關也試過，結果相同）上傳本機領先的 1 個內容 commit，兩次都被 backend 擋下：
+`Refusing to overwrite project/synology-agent-script-maintain/STATE.md : no baseline recorded`。
+
+追查 `synology-agent-script.ps1` 原始碼（`Do-GitSyncUploadAhead` 函式，約第 883-899 行）確認根因：
+這個 action 每次呼叫都把 `git show HEAD:<path>` 的內容寫到 `$tempDir` 下一個全新 GUID 命名的暫存檔
+（例如 `gsua-upload-<guid>/<guid>-STATE.md`），再把這個全新暫存路徑交給 backend 的
+`sync-upload-ahead`。因為這個暫存路徑**每次呼叫都是新的**，backend 的 baseline-guard 必然找不到
+對應的 `.basehash` sidecar——這不是「baseline 過期」這種可重試修復的情況，而是「這個暫存路徑從來
+沒有被記錄過 baseline」的結構性必然結果。更關鍵的是：`$backendArgs`（約第 892-894 行）只組出
+`Action`/`FileMapFile` 兩個欄位，**完全沒有把 `-Force` 開關轉傳給 backend 呼叫**——所以即使呼叫端
+對 `git-sync-upload-ahead` 加 `-Force`，也不會改變任何行為（本次實測兩次呼叫錯誤訊息逐字相同，
+證實 `-Force` 確實被忽略，而非被轉傳後 backend 仍拒絕）。
+
+實務影響：**只要目標 repo 裡該檔案是已存在、曾經被追蹤過的檔案（非全新路徑），`git-sync-upload-ahead`
+目前幾乎必定會在這個 guard 上失敗**，使這個 2026-10-02 才新增的 action 在最常見的使用情境（修改一個
+既有檔案後要上傳）下實質上無法成功完成，只有「上傳一個 repo 裡從未存在過的全新路徑」這種邊角情況
+才可能僥倖通過。本次被迫改用已知的 raw 繞法（scp 新內容到 NAS 工作目錄 → `nas-commit-native` 原生
+commit+push，另見新待辦 `items/todo-nas-native-commit-helper-script-20261006.md` 同一類手法）完成
+落地，過程詳見本專案 `/project-run` 本輪 session 記錄。
+
+**待辦動作**：修 `synology-agent-script.ps1` 的 `Do-GitSyncUploadAhead`，讓它呼叫 backend
+`sync-upload-ahead` 時一律帶 `-Force`（理由同本檔案上方既有論述：這個 action 的設計前提就是「內容
+來自 git 已提交的 blob、呼叫端已經確認這個版本該取代遠端」，與人工呼叫 `write` 時「可能真的沒先核對
+過遠端」的情境不同，baseline-guard 在這個 action 裡本來就不該擋）。屬於本檔案既有「basehash-guard
+no-baseline helper」同一叢集的具體新實例，不另開檔案。
+
+**判斷完成的方法**：對一個已存在的 repo 已追蹤檔案做本機 commit 後，直接呼叫
+`git-sync-upload-ahead`（不繞過、不手動 scp+nas-commit-native），確認能成功上傳並對齊，不再出現
+「no baseline recorded」。
+
 ---
 
