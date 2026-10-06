@@ -154,6 +154,12 @@
 | [`executions/`／`execute-targets/`／`/tmp` 累積大量歷史 scratch 檔案，清理政策待使用者裁示](items/close-check-rumi-item-67-executions-execute-targets-tmp-scratch-debris-cleanup-policy.md) | 待處理（本輪 `/close-check-rumi` 步驟1 Intent 4 發現；需使用者裁示粗粒度清理規則，見 item 67 全文） |
 | [`agent-workspace` NAS working tree 有其他 session 併發進行中的未提交異動（project-running-maintain／synocam／token-saving），三層同步 HEAD 一致但工作區非乾淨](items/close-check-rumi-item-68-agent-workspace-nas-tree-concurrent-session-wip-uncommitted.md) | 待處理（2026-10-06 本輪步驟 2 發現；異動仍在持續增加，本輪不代為提交，建議下一步見 item 68 全文） |
 | [permission-lifecycle 的 `update-watermark` 只算 user-wide 規則數，SessionStart hook 卻算 user-wide＋專案層級聯集，導致 `pending-audit.json` 每個 session 都重新誤報](items/close-check-rumi-item-69-permission-watermark-union-count-mismatch-audit-flag-retrigger.md) | 待處理（2026-10-06 本輪步驟 6 發現；專案層級規則已由 3014 降到 2133，但口徑不一致本身未修，建議下一步見 item 69 全文） |
+| [`agent-workspace` NAS working tree 再度有其他 session 併發未提交異動（item 68 同型第二次），本輪未代為提交](items/close-check-rumi-item-70-agent-workspace-nas-tree-concurrent-wip-second-recurrence.md) | 待處理（2026-10-06 本輪步驟 2；建議下一步見 item 70 全文） |
+| [`synology-git-backend publish -Paths` 對被 `git mv` 移走的舊路徑 pathspec 失敗，省略舊路徑則刪除半邊不進 commit](items/close-check-rumi-item-71-publish-paths-git-mv-deletion-half-lost.md) | 待處理（2026-10-06；已另記 script-maintain todo，見 item 71 全文） |
+| [`check-state-items-consistency.ps1` 與以反引號列路徑的 STATE.md 不相容，asset-maintenance 專案 77 項全誤報 ORPHANED](items/close-check-rumi-item-72-consistency-script-incompatible-with-backtick-state-format.md) | 待處理（2026-10-06 project-run QA C8 發現；建議下一步見 item 72 全文） |
+| [`agent-workspace` NAS working tree 再度有其他 session 併發未提交異動（item 68 同型第二次），本輪未代為提交](items/close-check-rumi-item-70-agent-workspace-nas-tree-concurrent-wip-second-recurrence.md) | 待處理（2026-10-06 本輪步驟 2；建議下一步見 item 70 全文） |
+| [`synology-git-backend publish -Paths` 對被 `git mv` 移走的舊路徑 pathspec 失敗，省略舊路徑則刪除半邊不進 commit](items/close-check-rumi-item-71-publish-paths-git-mv-deletion-half-lost.md) | 待處理（2026-10-06；已另記 script-maintain todo，見 item 71 全文） |
+| [`check-state-items-consistency.ps1` 與以反引號列路徑的 STATE.md 不相容，asset-maintenance 專案 77 項全誤報 ORPHANED](items/close-check-rumi-item-72-consistency-script-incompatible-with-backtick-state-format.md) | 待處理（2026-10-06 project-run QA C8 發現；建議下一步見 item 72 全文） |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
