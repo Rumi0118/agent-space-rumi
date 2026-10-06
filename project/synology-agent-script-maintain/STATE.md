@@ -17,10 +17,13 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（47 項）
+## 已完成索引表（50 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-06 | 2026-10-06 `/project-run` 使用者裁示「運行目標以現行核心文件為準」後逐條核對歸檔：`git-sync-status` 六路分類器缺少 `NAS_UNREACHABLE` 獨立分類的待辦，本身已有 2026-10-04 完整 Contract（5 條驗收標準）但無 Execute/QA 收尾紀錄；核對現行 `synology-agent-script` SKILL.md（v1.3.1，七路分類已含 `NAS_UNREACHABLE`，順序為 DIRTY 之後、ahead/behind 之前）與 `tests/git-sync-status.tests.ps1`（`nas-unreachable`／`dirty-wins-over-unreachable` 兩案例均存在），5 條驗收標準逐項核對皆 PASS，判定為已落地但收尾紀錄遺漏 | [archive/todo-nas-unreachable-classification-gap-20261002.md](archive/todo-nas-unreachable-classification-gap-20261002.md) |
+| 2026-10-06 | 2026-10-06 `/project-run` 盤點歸檔：舊待辦指 `synology-git-tools` config.json 的 `todoPath` 欄位寫死，核對現行 `synology-agent-script` SKILL.md `## Config` 段落已無此欄位，且該資產明文 todo-* 職責已不在範圍內，問題標的已消失，判定 moot | [archive/todo-backlog-script-config-hardcoded-path.md](archive/todo-backlog-script-config-hardcoded-path.md) |
+| 2026-10-06 | 2026-10-06 `/project-run` 盤點歸檔：舊待辦「補回 git-remove verb 與 publish pull-rebase 保護」拆兩半核對後分別處置——`git-remove` 半邊已由現行 `synology-git-backend`（`remove`/`remove-commit`）涵蓋，判定 moot；`--autostash` 半邊**仍未解決**，與既有 `items/todo-publish-ignorenoise-rebase-fail-20260914.md`（2026-10-05 仍在復發）重複，改以該檔案為現行追蹤點，本檔案歸檔不代表該能力缺口已解決 | [archive/todo-backlog-git-remove-verb-and-pull-rebase-protection.md](archive/todo-backlog-git-remove-verb-and-pull-rebase-protection.md) |
 | 2026-10-06 | 2026-10-06 `/project-run` 盤點歸檔：`03-skills/tools/synology-git-backend/SKILL.md`（現為 `synology-git-backend` SKILL.md）Capabilities 段落曾落後腳本本體（記錄時為缺 `write-commit`/`remove-commit` 說明），現況核對 SKILL.md 已為 v2.12.0，`write-commit (v2.10.0+)`／`remove-commit (v2.11.0+)` 均已有條列說明，落差已不存在 | [archive/todo-skillmd-capabilities-stale-20260910.md](archive/todo-skillmd-capabilities-stale-20260910.md) |
 | 2026-10-06 | 2026-10-06 `/project-run` 盤點歸檔：`archive-plan` action 本機 tar 打包對 Windows 磁碟機代號路徑誤判為遠端 `host:path` 語法的 bug（原待辦建議修法為 `Push-Location`+相對檔名），現況核對 `synology-git-backend` SKILL.md 已記載 `archive-plan` 自 v2.11.2+ 改用 `tar --force-local` 避免此誤判，現行版本 v2.12.0 已涵蓋 | [archive/todo-tar-drive-letter-pitfall-20260905.md](archive/todo-tar-drive-letter-pitfall-20260905.md) |
 | 2026-10-06 | 2026-10-06 `/project-run` 盤點歸檔：`permission-lifecycle-clean.ps1` 的 `clean-project-rules` regex 截斷 bug（2026-09-29 歸檔時記錄為「待辦，尚未執行修復」），核對 `items/todo-permission-lifecycle-audit-merged-source-20260925.md` 第 51 行記載，同一 bug 已早於 2026-09-21 透過 `/project-run`（`exec-20260921-permission-lifecycle-regex-fix`）修復並驗證，commit `5ff66bb0e9c2cab9d393e3fdc37e10ec64fa07bb`，對 2546 條規則的真實案例已驗證不再截斷；本待辦為該修復完成前（2026-09-21）的舊 one-shot 專案盤點產生的重複記錄，非獨立未解決項目 | [archive/todo-permission-lifecycle-clean-regex-truncation-fix-20260929.md](archive/todo-permission-lifecycle-clean-regex-truncation-fix-20260929.md) |
@@ -69,7 +72,7 @@
 | — | publish noise檢測缺partial-force選項，已解決（2026-09-04） | [archive/todo-backlog-publish-partial-force-solved.md](archive/todo-backlog-publish-partial-force-solved.md) |
 | — | 新增「單檔原子讀取-比對-覆寫-commit」動作，防止多session併發改同一檔案的內容衝突，已完成（2026-09-05） | [archive/todo-backlog-atomic-write-commit-action-done.md](archive/todo-backlog-atomic-write-commit-action-done.md) |
 
-## 待辦索引表（85 項）
+## 待辦索引表（82 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -77,7 +80,6 @@
 | 2026-10-06 | 2026-10-06 `/project-run` 盤點發現 ORPHANED，補登索引——2026-10-02 新增待辦：`synology-git-backend.ps1` 三個實體部署點（本機非 git 管控執行副本／governed agent-space-rumi 副本／`06-utils/claude-tools` 副本）的 `ValidateSet` 動作清單互相落後，副本1 缺 `verify-published`/`write-commit`/`delete-branch`，副本2 缺 `move`，第三個部署點本輪未核對；建議以 governed 副本為基準逐一補齊並同步三處版本號 | [items/todo-synology-git-backend-three-deployment-capability-drift-20261002.md](items/todo-synology-git-backend-three-deployment-capability-drift-20261002.md) |
 | 2026-10-03 | 2026-10-03 新增待辦（`/close-check-rumi` 步驟 1 收尾掃描 Intent 2，轉錄自 `project-systematize` 整理 `execute-item-tdd-maintain` 時發現的既有項目，非重新調查）：`execute-item` 的 PreToolUse `allowed_paths` 守門規則從未註冊進 `settings.json`／`settings.local.json`，守門規則只存在於設計文件裡，執行期並無任何攔截在運作；加入本待辦只是記錄動作存在，實際補登 matcher 設定仍待使用者裁示 | [items/todo-execute-item-pretooluse-guard-unregistered-20261003.md](items/todo-execute-item-pretooluse-guard-unregistered-20261003.md) |
 | 2026-10-03 | 2026-10-03 新增待辦（`/close-check-rumi` 步驟 1 收尾掃描 Intent 2）：`agent-framework` 本機 clone push 到 NAS 的側分支＋SSH merge workaround（含「主機端 merge 要用側分支裸名稱、不可加 `origin/` 前綴」細節）應固化成腳本 | [items/todo-agent-framework-push-sidebranch-bare-name-20261003.md](items/todo-agent-framework-push-sidebranch-bare-name-20261003.md) |
-| 2026-10-02 | 2026-10-02 新增待辦（`/close-check-rumi` 步驟 1 收尾掃描 Intent 2）：`git-sync-status` 六路分類器沒有把「NAS 不可達」當成獨立分類，`nas.reachable=false` 時 ahead/behind 預設 0，若本地也剛好 ahead=0/behind=0 會誤判成 `OK` | [items/todo-nas-unreachable-classification-gap-20261002.md](items/todo-nas-unreachable-classification-gap-20261002.md) |
 | 2026-10-02 | 2026-10-02 新增待辦：`agent-space-rumi` 本機 Windows clone `core.autocrlf=true` 且無 `.gitattributes`，導致每次簽出/編輯都把 LF 重寫成 CRLF，產生與 NAS/上游逐位元組相同、但換行符號不同的假性 `M` 噪音，持續污染 `close-check-rumi`／`sync-status.ps1` 的 dirty 判斷；建議二擇一機械式修法（本機 `core.autocrlf false`／`input`，或 repo 根目錄新增 `.gitattributes` 統一 `eol=lf`），是否／由誰執行待使用者裁示；來源 `/close-check-rumi` 本輪步驟 2 診斷 [[item-50-local-clone-reconcile-blocked]] 時發現 | [items/todo-agent-space-rumi-local-clone-autocrlf-noise-20261002.md](items/todo-agent-space-rumi-local-clone-autocrlf-noise-20261002.md) |
 | 2026-10-02 | 2026-10-02 新增待辦：`~/.claude/executions/` 累積 1292 個歷史 `execute-item` 執行產物，需要稽核腳本比對 `_audit.log` COMPLETE 紀錄以判斷安全可清理範圍，不應憑單次 session 片面判斷手動刪除；來源 `/close-check-rumi` 本輪 Intent 2 掃描 | [items/todo-executions-dir-audit-cleanup-script-20261002.md](items/todo-executions-dir-audit-cleanup-script-20261002.md) |
 | 2026-10-02 | 2026-10-02 新增待辦：`synology-git-backend.ps1` 的 `-LocalFile` 參數應自動正規化 MSYS/git-bash 風格路徑（等同 `cygpath -w` 行為），目前每次從 Bash 呼叫都需人工手動轉換才能避免 baseline/雜湊比對路徑不一致；來源 `/close-check-rumi` 本輪 Intent 2 掃描 | [items/todo-synology-git-backend-cygpath-autoconvert-wrapper-20261002.md](items/todo-synology-git-backend-cygpath-autoconvert-wrapper-20261002.md) |
@@ -147,9 +149,7 @@
 | — | 把 todo 業務邏輯搬進 synology-git-tools（分析完成，未實作） | [items/todo-backlog-todo-logic-move-into-synology-git-tools.md](items/todo-backlog-todo-logic-move-into-synology-git-tools.md) |
 | — | backend read→編輯→write 的往返會破壞換行 | [items/todo-backlog-backend-roundtrip-breaks-newline.md](items/todo-backlog-backend-roundtrip-breaks-newline.md) |
 | — | script-steward.ps1 的 git-write 只認得曾 git-read 過的本機路徑 | [items/todo-backlog-git-write-only-known-local-path.md](items/todo-backlog-git-write-only-known-local-path.md) |
-| — | script 設定檔不應寫死路徑，應動態解析 | [items/todo-backlog-script-config-hardcoded-path.md](items/todo-backlog-script-config-hardcoded-path.md) |
 | — | synology-git-backend.ps1 RemoteRoot 路徑轉換問題，第四次獨立踩到（2026-09-29），根因已定位到腳本第966行未加引號 | [items/todo-backlog-msys-no-pathconv-unsolved.md](items/todo-backlog-msys-no-pathconv-unsolved.md) |
-| — | 正式補回 git-remove verb 與 publish 的 pull-rebase 併發 dirty file 保護 | [items/todo-backlog-git-remove-verb-and-pull-rebase-protection.md](items/todo-backlog-git-remove-verb-and-pull-rebase-protection.md) |
 | — | PS1 CJK mojibake 這類問題本session前段又踩到一次，待裁決 | [items/todo-backlog-ps1-cjk-mojibake-pending-decision.md](items/todo-backlog-ps1-cjk-mojibake-pending-decision.md) |
 | — | 佐證既有待辦：pull --rebase 被同機其他session未提交的dirty file擋住；2026-09-30 第三次復發（同時打中 agent-framework/agent-workspace 兩個 repo）＋新變因：`-SkipRebase` 被 Claude Code auto-mode 分類器判定 `[Git Destructive]` 擋下 | [items/todo-backlog-pull-rebase-dirty-file-blocked-corroboration.md](items/todo-backlog-pull-rebase-dirty-file-blocked-corroboration.md) |
 | 2026-09-21 | 2026-09-21 新增待辦：README.md「目標」節在資產改名／STATE.md 重整後未同步更新，需固化機械式檢查 | [items/todo-readme-goals-drift-check-20260921.md](items/todo-readme-goals-drift-check-20260921.md) |
