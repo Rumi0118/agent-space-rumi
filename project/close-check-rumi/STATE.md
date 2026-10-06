@@ -152,6 +152,7 @@
 | [改進 `close-check-rumi.md` 步驟 5/6 收尾措辭的 `Edit` 動作被 auto-mode 分類器以「Self-Modification」擋下，已依使用者授權完成改動並發布](items/close-check-rumi-item-65-close-check-rumi-md-self-modification-edit-blocked.md) | 已結案（使用者授權「把事情收斂處理好」後完成，見 item 65 全文；原編號 item 63 與併發 session 的 item-63-concurrency-guard-needed 撞號，改號過程見 [[close-check-rumi-item-47-item-numbering-race-no-lock]] 2026-10-06 補充） |
 | [`close-check-rumi.md` 新增「permissions-organize 稽核」為第 6 步，原步驟 6（回報）遞延為第 7 步](archive/close-check-rumi-item-66-add-permissions-organize-step.md) | 已完成（經 `/project-run` 輕量路徑 Tier 3：Contract→Plan→Execute→QA 四階段皆已提交，5 項驗收標準全數 PASS，commit `fb2f7bc`/`efdedbe`，見 item 66 全文） |
 | [`executions/`／`execute-targets/`／`/tmp` 累積大量歷史 scratch 檔案，清理政策待使用者裁示](items/close-check-rumi-item-67-executions-execute-targets-tmp-scratch-debris-cleanup-policy.md) | 待處理（本輪 `/close-check-rumi` 步驟1 Intent 4 發現；需使用者裁示粗粒度清理規則，見 item 67 全文） |
+| [`agent-workspace` NAS working tree 有其他 session 併發進行中的未提交異動（project-running-maintain／synocam／token-saving），三層同步 HEAD 一致但工作區非乾淨](items/close-check-rumi-item-68-agent-workspace-nas-tree-concurrent-session-wip-uncommitted.md) | 待處理（2026-10-06 本輪步驟 2 發現；異動仍在持續增加，本輪不代為提交，建議下一步見 item 68 全文） |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
@@ -464,7 +465,7 @@
 
 ## 2026-10-01 item-2 正式關閉
 
-- 使用者對 item-2（[items/close-check-rumi-item-2-confirm-close-sync-status-todo.md](items/close-check-rumi-item-2-confirm-close-sync-status-todo.md)）明確指示「幫我走正式關閉流程」。
+- 使用者對 item-2（[items/close-check-rumi-item-2-confirm-close-sync-status-todo.md](archive/close-check-rumi-item-2-confirm-close-sync-status-todo.md)）明確指示「幫我走正式關閉流程」。
 - 執行前重新核對 `agent-framework` commit `a6b80f3` 實際 diff（`skills/framework-lifecycle/SKILL.md` +
   `skills/framework-lifecycle/script/sync-status.ps1`，17 insertions/3 deletions），確認方案 (b)
   （`-RemoteUrl` 改為執行期 `git remote get-url origin` 動態取得）完整對應 `agent-workspace-maintain`
@@ -1174,7 +1175,7 @@ sync-script 機械化工作）、落後 119 筆；NAS 端本身 `dirty=false`、
 `skill/synology-git-backend/synology-git-backend.ps1`），已自動 `merge --abort`，本機工作區
 確認恢復乾淨、雙邊 commit 歷史均完整保留、無內容遺失。依步驟 2 自身規則（真實衝突 → 停下
 回報、不自動決定合併策略）與 item 14 既有判例，停止處理並記錄為新待辦項目
-[item 51](items/close-check-rumi-item-51-agent-space-rumi-diverged-real-conflict.md)（詳見
+[item 51](archive/close-check-rumi-item-51-agent-space-rumi-diverged-real-conflict.md)（詳見
 該檔完整現象/原因/建議下一步三段式記錄）；本項與 item 35（同一衝突檔案
 `synology-agent-script-maintain/STATE.md` 的更早一次真實衝突記錄）為同一類現象的再次發生，
 建議使用者裁示本項時一併核對 item 35 是否已有可沿用的結論；本項與 item 50
