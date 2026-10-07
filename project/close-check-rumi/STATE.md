@@ -168,10 +168,12 @@
 | [`/space-verify` 因未追蹤的 `skill/permission-lifecycle/watermark.json` 判 DIRTY，該檔是 runtime 產物但未被 .gitignore 涵蓋](items/close-check-rumi-item-80-space-verify-dirty-untracked-permission-lifecycle-watermark.md) | 待處理（2026-10-07 本輪步驟 4；建議下一步見 item 80 全文） |
 | [`/close-check-rumi` 步驟 2：agent-workspace NAS 本地 HEAD 與上游分歧（ahead 9 / behind 11），NAS 工作樹有進行中的測試輸出與其他 session 未完成工作，本輪未同步](items/close-check-rumi-item-81-agent-workspace-nas-diverged-9-11-live-peer-wip-and-live-test-run.md) | 待處理（2026-10-07 本輪步驟 2；三層檢查與 verify 結果見 item 81 全文） |
 | [`/close-check-rumi` 步驟 2 照字面把 live peer／測試執行中的未提交檔案 commit＋push 到上游（item 81 規則缺口的實際後果）](items/close-check-rumi-item-82-step2-committed-live-peer-and-test-run-files-per-literal-rule.md) | 待處理（2026-10-07 本輪步驟 5；與 item 77、79、81 合併裁示） |
-| [`project-running-maintain` 的 cov-tests item 卡在 Plan QA Gate：M3 與 m1–m4 待裁示，item State Tracker 過期](items/close-check-rumi-item-83-cov-tests-item-stuck-at-plan-qa-gate-m3-pending.md) | 待處理（2026-10-07 本輪步驟 5） |
+| [`project-running-maintain` 的 cov-tests item 卡在 Plan QA Gate：M3 與 m1–m4 待裁示，item State Tracker 過期](archive/close-check-rumi-item-83-cov-tests-item-stuck-at-plan-qa-gate-m3-pending.md) | 已解決（2026-10-07：使用者授權後該 item 走完 Execute／QA／收尾，agent-framework `924e76f`、agent-workspace `46bcb5f`） |
 | [`agent-workspace` NAS working tree 再度有其他 session 併發未提交異動（item 68 同型第二次），本輪未代為提交](items/close-check-rumi-item-70-agent-workspace-nas-tree-concurrent-wip-second-recurrence.md) | 待處理（2026-10-06 本輪步驟 2；建議下一步見 item 70 全文） |
 | [`synology-git-backend publish -Paths` 對被 `git mv` 移走的舊路徑 pathspec 失敗，省略舊路徑則刪除半邊不進 commit](items/close-check-rumi-item-71-publish-paths-git-mv-deletion-half-lost.md) | 待處理（2026-10-06；已另記 script-maintain todo，見 item 71 全文） |
 | [`check-state-items-consistency.ps1` 與以反引號列路徑的 STATE.md 不相容，asset-maintenance 專案 77 項全誤報 ORPHANED](items/close-check-rumi-item-72-consistency-script-incompatible-with-backtick-state-format.md) | 待處理（2026-10-06 project-run QA C8 發現；建議下一步見 item 72 全文） |
+| [`project-running-maintain` STATE.md 對 slides 項目持續回報 ORPHANED／DANGLING（使用者指示暫不動）](items/close-check-rumi-item-84-slides-state-orphaned-dangling-user-hold.md) | 待處理（等使用者解除 slides 暫不動；已記錄三段式） |
+| [`self-test-check-state-items-consistency-core.ps1` 缺 `-Case` 參數（基準 `4106c13` 即如此）](items/close-check-rumi-item-85-self-test-consistency-core-missing-case-param.md) | 待處理（需另開 project-running-maintain item，走 `/asset-set`） |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers

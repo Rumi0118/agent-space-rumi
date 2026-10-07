@@ -22,3 +22,7 @@
 1. 下一次 `/project-run` 進入該 item 時，先讀其 item.md，第一件事把 State Tracker 改成「待決定：M3、m1–m4」，再向使用者逐一詢問 M3（附上建議做法）。
 2. M3 裁示後依序：更新 Plan 並 commit、重跑 `check-plan-covers-contract.ps1`、Execute（SKILL.md 三處修改＋升 v2.12.2、五個版本測試更新、USER-PROMPT.md 附加使用者原話、regression 對 `4106c13` 快照、publish 僅在使用者同意後）、QA（`check-references.ps1`、`qa-coverage-verifier` 事後審查、§11 重跑）、收尾（改名 `done-`、移入 `archive/`、更新 STATE.md、發布 agent-workspace）。
 3. 收尾時向使用者說明：slides DANGLING 列與 §10 持久化項目依其指示未動。
+
+## 解決紀錄（2026-10-07）
+
+使用者在後續 `/project-run` 授權 commit＋push 並裁示 slides 相關一律不動；該 item 已走完 Execute／QA／收尾：agent-framework `924e76f`（project-run SKILL v2.12.2），agent-workspace `46bcb5f`（item 封存於 `project-running-maintain/archive/done-cov-tests-conflict-with-skill-md-current-text/`）。本項的「待裁示」前提已不存在，結案。
