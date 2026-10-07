@@ -12,7 +12,7 @@
 - 新增 `delete-branch` 動作（v2.9.0+）：一次處理分支刪除的兩跳（`push --delete` 清第二跳、`branch -d` 清第一跳），並提醒呼叫端自己的開發機仍需 `git fetch --prune`
 - auto-skill-sync（v1.5.0+）：對 claude-skills repo 每次實質動作前，靜默拉取本機無衝突、單純落後的 governed 檔案並更新 sidecar；沒變化零輸出、失敗絕不影響原呼叫
 - Edit / Write / MultiEdit / NotebookEdit 到本機 governed 檔案（同資料夾內存在 `.basehash` sidecar）觸發前，PreToolUse hook 先做 version-check：本機 sidecar 與遠端 HEAD 不一致且本機無修改 → strict block，錯誤訊息附上 read 指令；有本機修改則放行不干擾使用中變更
-- Header 版本、`describe` 輸出的 `version`、SKILL.md frontmatter `version` 三處必須一致；三者目前已一併收斂到 v2.12.0（新增 `nas-rev-sync`/`nas-commit-native`/`sync-upload-ahead` 三個動作時一併 bump）
+- Header 版本、`describe` 輸出的 `version`、SKILL.md frontmatter `version` 三處必須一致；三者目前已一併收斂到 v2.13.0（v2.12.0 新增 `nas-rev-sync`/`nas-commit-native`/`sync-upload-ahead` 三個動作時 bump；v2.13.0 為 publish 已 staged 刪除／rename 舊路徑修復）
 - `publish`/`write-commit` 共用的 `Invoke-PublishCore`，`-Paths` 指定的路徑若已全部 staged（例如
   `git mv` 後的舊路徑半邊），過去會在 `git add -- <Paths>` 這步直接 `fatal: pathspec ... did not
   match any files` 中止整個 publish（2026-10-02 close-check-rumi STATE.md 發布時實際踩到，當下
@@ -27,6 +27,7 @@
   個本輪實際遇到的問題一次收斂掉，詳見下方 companion script 段落
 - `describe` 輸出的 `capabilities` 陣列須與腳本實際能力一致（本輪新增 `remove-commit`）
 - 移除內部 commit 訊息準備邏輯裡寫死的 `Co-Authored-By: Claude Opus 4.7` fallback（v2.11.3+）：原邏輯只要呼叫端訊息沒帶 `Co-Authored-By:` 就自動補上這行，型號寫死且從未隨模型更新（追溯至初次批次匯入 commit `78ae3d3`，2026-09-29 即存在），實際造成近期一筆 commit（`1b59cdb`）署名與當下 session 真實使用的模型不符；修正後腳本不再自動補 trailer，完全交由呼叫端依自己 session 當下的 attribution 慣例把正確 trailer 寫進 `-Message`
+- v2.13.0 擴充 v2.11.4 的 `Invoke-PublishCore` `git add` 修復：每個 `-Paths` 項目先分類（工作區／index／HEAD），只有工作區或 index 有的才進 `git add -A`，已 staged 的刪除（`git mv` 舊路徑、`git rm`）只留在 commit pathspec，加了又刪的路徑從 commit 範圍剔除，全部剔除則印 `nothing to commit` 直接結束；publish-noise-guard 認得目錄前綴，rename 列的新路徑在 `-Paths` 內時自動把舊路徑併入並印 NOTE，不再需要 `-IgnoreNoise`；commit 後若仍有與 `-Paths` 相關的 staged 殘留則警告並跳過 `pull --rebase`（防禦性，實務難觸發，僅靜態驗證），不相關的 staged 路徑不處理；`remove-commit` 探測完整 `git status --porcelain`、保留 rename 兩半；`sync-upload-ahead` 的 `git rm` 改用單引號跳脫。過去的手動繞法（`git reset -q -- <舊路徑>`、`nas-commit-native` 補提交）不再需要。實機測試：`tests/publish-staged-deletion.tests.ps1`
 - MEMORY `[[reference-asset-storage-path-synology-git-backend-script]]` 是本機安裝路徑的權威來源；原本記載在此的兩筆舊 MEMORY slug 經 2026-10-02 全文搜尋確認已不存在、已從 SKILL.md 的 Related MEMORY slugs 表移除（細節見 SKILL.md 同表下方附註）；呼叫慣例請見本檔下方「呼叫慣例與已知陷阱」一節
 - 本資產完成一輪更新後，須 publish 到 claude-skills repo 遠端 `03-skills/tools/synology-git-backend/`（README / USER-PROMPT / SKILL / .ps1 / hooks / tests），本機 `.basehash` sidecar 同步 refresh
 - 除本路徑外另有兩個實體部署點（`06-utils/claude-tools/synology-git-backend.ps1` 與本機非 git 管控的 `C:\Users\User\.claude\tools\synology-git-backend\synology-git-backend.ps1` 執行時實際使用的 runtime 副本，2026-09-20 修正——原記載的 `C:\ClaudeCode\work-script\...` 路徑已不存在，屬過期記錄）；三者是否收斂為一份、各自現況與消費者，見 `07-plans/synology-git-backend-upload-reliability/` 的 Evidence

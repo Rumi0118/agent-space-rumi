@@ -239,3 +239,7 @@
 ---
 
 **加註（append-only 更正，2026-09-20，Product QA Gate 第一輪 F32 回應）**：上方「## v2.12.0（規劃中，2026-09-20 -- archive-plan tar 磁碟機代號誤判修復）」標題所載版本號為 Plan 階段草擬時的暫定推測，與實際落地版本不符，特此加註更正（不覆寫原標題文字）：本次修復實際落地的版本異動僅為 `03-skills/tools/synology-git-backend/SKILL.md` 的 `version` frontmatter 由 `v2.11.1` bump 至 `v2.11.2`（commit `80044372`）；兩份 governed copy（`03-skills`、`06-utils`）的 `.ps1` 檔頭版本標記依 `07-plans/archive-plan-tar-fix/archive-plan-tar-fix.md` O3 §4 明文 disposition 維持 `v2.11.1` 不變（governed copy 依 asset-set 既定慣例以 git history 為稽核依據，不在檔內維護版本號/changelog，此為刻意決定而非疏漏）。標題中的「v2.12.0」自始至終未實際發布為任何一份檔案的版本標記，讀者請以本則加註為準，不要依標題字面推測實際版本。
+
+---
+
+**v2.13.0（2026-10-07，/project-run todo-publish-moved-path-deletion-20261006）**：修 publish/write-commit/sync-upload-ahead/remove-commit 遇到已 staged 刪除或 rename 舊路徑時 `git add` pathspec 失敗、noise-guard 誤判的問題；使用者裁示：noise-guard 認得目錄前綴與 rename 舊路徑、警告放 rebase 前並跳過 rebase、納入 remove-commit、以 /asset-set 為標準。

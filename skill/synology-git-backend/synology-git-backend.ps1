@@ -1,10 +1,14 @@
-﻿# synology-git-backend.ps1  (v2.12.0)
+﻿# synology-git-backend.ps1  (v2.13.0)
 # ==============================================================================
 # COMPLETE USAGE DOCS: README.md (next to this script)
 # CHANGE HISTORY:      git log on this file (asset-set v0.8+: no local CHANGELOG.md;
 #                       git history is the audit trail)
 # Read README.md first if you are unsure about params, examples, or edge cases.
 #
+# v2.13.0 (publish staged-deletion / rename old-path fix): Invoke-PublishCore classifies each -Paths entry
+# (worktree/index/HEAD), only `git add -A`s addable ones, keeps staged deletions in the commit pathspec only,
+# noise-guard is directory-prefix aware and auto-pairs rename old paths, post-commit leftover check skips
+# pull --rebase with a WARNING; remove-commit keeps both rename halves; sync-upload-ahead quotes `git rm`.
 # v2.12.0 (git-sync-* NAS-side leg): new `nas-rev-sync` / `nas-commit-native` /
 #   `sync-upload-ahead` actions are the backend counterpart that
 #   synology-agent-script.ps1's git-sync-status/-ff/-test-merge/-upload-ahead
@@ -467,7 +471,7 @@ if ($Action -eq 'describe') {
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
         capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead')
-        version         = '2.12.0'
+        version         = '2.13.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0

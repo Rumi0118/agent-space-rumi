@@ -1,6 +1,6 @@
 # check-version-and-publish-scope.tests.ps1
 # Assert:
-#   (a) synology-git-backend.ps1 header + describe output + SKILL.md frontmatter all agree on version v2.2.0
+#   (a) synology-git-backend.ps1 header + describe output + SKILL.md frontmatter all agree on the same version
 #   (b) describe capabilities array includes: baseline-guard, taxonomy-rule-engine,
 #       auto-skill-sync, scoped-add, pretooluse-version-check
 #   (c) publish -Paths implementation contains `$commitPathsArg` block ensuring
@@ -14,7 +14,8 @@ $scriptPath = Join-Path $root 'synology-git-backend.ps1'
 $skillPath = Join-Path $root 'SKILL.md'
 $failures = @()
 
-$expectedVersion = '2.2.0'
+$expectedVersion = ([regex]::Match((Get-Content -LiteralPath $skillPath -Raw -Encoding UTF8), '(?m)^version:\s*v(\d+\.\d+\.\d+)\s*$')).Groups[1].Value
+if (-not $expectedVersion) { Write-Host '[FAIL] cannot read SKILL.md version'; exit 1 }
 $requiredCaps = @('baseline-guard','taxonomy-rule-engine','auto-skill-sync','scoped-add','pretooluse-version-check')
 
 # (a1) header first-line: `# synology-git-backend.ps1  (vX.Y.Z)`
