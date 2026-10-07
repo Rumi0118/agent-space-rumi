@@ -41,3 +41,16 @@ noise paths:
 
 ---
 
+
+## Contract（2026-10-07）
+- 範圍：驗證目前 `synology-git-backend`（v2.14.1）是否仍有此陷阱；若已不存在，以測試固化並結案。
+- 驗收：(1) `publish -Paths evidence/`（目錄尾斜線）能收進含巢狀子目錄的新檔；(2) 不被 noise-guard 擋下；(3) 有可重跑測試。
+
+## Plan / 路徑
+輕量 Tier 3（單檔測試新增，不改 governed 資產本體）。程式碼面：v2.7.0 起 status 用 `--untracked-files=all` 逐檔展開，`Test-PathCovered` 以 `StartsWith(dir + '/')` 遞迴比對。
+
+## QA
+1. PASS：新測試 `tests/publish-dir-prefix-nested.tests.ps1`（NAS 上 disposable repo，evidence/ 含 evidence/diffs/ 兩檔）publish 成功。
+2. PASS：輸出無 `refused`。
+3. PASS：遠端 HEAD 含 evidence/ 下 4 檔（含原有 1 檔）。
+結論：陷阱已於 v2.7.0 修掉，舊描述過期；已補測試防回歸。
