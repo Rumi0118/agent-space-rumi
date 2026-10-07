@@ -1,10 +1,12 @@
-# synology-git-backend.ps1  (v2.13.2)
+# synology-git-backend.ps1  (v2.14.0)
 # ==============================================================================
 # COMPLETE USAGE DOCS: README.md (next to this script)
 # CHANGE HISTORY:      git log on this file (asset-set v0.8+: no local CHANGELOG.md;
 #                       git history is the audit trail)
 # Read README.md first if you are unsure about params, examples, or edge cases.
 #
+# v2.14.0 (remove prunes empty parent dirs; write verifies upload): remove/remove-commit rmdir the now-empty parent chain
+# (never above RemoteRoot); write/write-commit confirm the remote file size after scp and fail instead of reporting a false OK.
 # v2.13.2 (Git Bash local-path fix): Resolve-LocalPath (local-path-normalizer.ps1) turns '/c/...' and '/cygdrive/c/...' in
 # -LocalFile/-MessageFile/-SshKey/-FileMapFile/-AuditLogPath (and each FileMap 'local') into 'C:\...' at entry; a single-letter
 # first segment is always a drive; a conversion line is printed to stderr.
@@ -480,7 +482,7 @@ if ($Action -eq 'describe') {
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
         capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead')
-        version         = '2.13.2'
+        version         = '2.14.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -529,6 +531,24 @@ function Invoke-SSH {
         throw "SSH step failed (exit $code): $Desc"
     }
     return $out
+}
+
+function Remove-EmptyParentDirs {
+    # git does not track empty dirs, so after removing a path the now-empty parent chain lingers on the remote
+    # working tree (v2.14.0). Prune upward with rmdir (fails harmlessly on non-empty dirs), never above RemoteRoot.
+    param([string]$RemoteRoot, [string]$FullPath)
+    $cmd = 'r=''' + $RemoteRoot + '''; d=$(dirname ''' + $FullPath + '''); ' +
+        'while [ "$d" != "$r" ] && [ "${d#$r/}" != "$d" ] && rmdir "$d" 2>/dev/null; do d=$(dirname "$d"); done; true'
+    Invoke-SSH-Silent -RemoteCmd $cmd | Out-Null
+}
+
+function Test-RemoteUploadVerified {
+    # After scp, confirm the file really exists on the remote with the same byte size (v2.14.0): a silent upload
+    # failure used to be reported as 'OK write'.
+    param([string]$LocalFile, [string]$FullPath)
+    $want = (Get-Item -LiteralPath $LocalFile).Length
+    $got = Invoke-SSH-Silent -RemoteCmd "stat -c %s '$FullPath' 2>/dev/null"
+    if ($got -ne "$want") { throw "Upload verification failed: remote $FullPath size '$got', expected $want (local $LocalFile). The file was NOT written correctly; do not trust 'OK'. Check -RemoteRoot / MSYS path conversion." }
 }
 
 function Invoke-SSH-Silent {
@@ -1437,6 +1457,7 @@ switch ($Action) {
             $scpCode = $LASTEXITCODE
         } finally { $ErrorActionPreference = $prevEAP }
         if ($scpCode -ne 0) { throw "SCP upload failed (exit $scpCode): $LocalFile -> $fullPath" }
+        Test-RemoteUploadVerified -LocalFile $LocalFile -FullPath $fullPath
         if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
 
         # Refresh sidecar so next round has fresh baseline. Skip on -Force so caller-managed
@@ -1446,7 +1467,7 @@ switch ($Action) {
             if ($newHash) { Set-Content -Path $baseHashFile -Value $newHash -Encoding ASCII -NoNewline }
         }
 
-        Write-Output "OK write: $RemotePath (from $LocalFile)"
+        Write-Output "OK write: $RemotePath (from $LocalFile) [remote size verified]"
         Write-Output ""
         Write-Output "File written to remote repo. To publish (commit + push), run:"
         Write-Output "  synology-git-backend.ps1 -Action publish -Message '<description>' <identity params>"
@@ -1510,6 +1531,7 @@ switch ($Action) {
             $scpCode = $LASTEXITCODE
         } finally { $ErrorActionPreference = $prevEAP }
         if ($scpCode -ne 0) { throw "SCP upload failed (exit $scpCode): $LocalFile -> $fullPath" }
+        Test-RemoteUploadVerified -LocalFile $LocalFile -FullPath $fullPath
         if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
 
         if (-not $Force) {
@@ -1517,7 +1539,7 @@ switch ($Action) {
             if ($newHash) { Set-Content -Path $baseHashFile -Value $newHash -Encoding ASCII -NoNewline }
         }
 
-        Write-Output "OK write: $RemotePath (from $LocalFile)"
+        Write-Output "OK write: $RemotePath (from $LocalFile) [remote size verified]"
         Write-Output ""
 
         # Scoped single-file commit+push, reusing the same core 'publish' uses.
@@ -1573,6 +1595,7 @@ switch ($Action) {
             Write-Output "OK remove-commit: $RemotePath (already absent on remote, nothing to do)"
         } else {
             Invoke-SSH -RemoteCmd "rm -rf '$rcFullPath'" -Desc "remove $RemotePath" | Out-Null
+            Remove-EmptyParentDirs -RemoteRoot $RemoteRoot -FullPath $rcFullPath
             if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
             Write-Output "OK remove-commit: $RemotePath (removed from working tree)"
         }
@@ -1793,6 +1816,7 @@ switch ($Action) {
             Write-Output "OK remove: $RemotePath (already absent on remote, nothing to do)"
         } else {
             Invoke-SSH -RemoteCmd "rm -rf '$fullPath'" -Desc "remove $RemotePath" | Out-Null
+            Remove-EmptyParentDirs -RemoteRoot $RemoteRoot -FullPath $fullPath
             if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
             Write-Output "OK remove: $RemotePath"
         }

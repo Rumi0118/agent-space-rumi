@@ -2,7 +2,7 @@
 source: STATE.md
 source_heading: "2026-09-16 新增待辦：`-Action write` 在缺 MSYS 環境變數時會靜默回報成功但實際沒寫入 remote，且失敗後補寫會被殘留 `.basehash` sidecar 擋下"
 original_date: 2026-09-16
-status: todo
+status: done
 ---
 
 ## 2026-09-16 新增待辦：`-Action write` 在缺 MSYS 環境變數時會靜默回報成功但實際沒寫入 remote，且失敗後補寫會被殘留 `.basehash` sidecar 擋下
@@ -30,3 +30,19 @@ Refusing to write <path> : sidecar exists but remote file is gone.
 
 **Priority**：Medium-High（比單純的 scp/tar 報錯更危險——因為它不報錯，容易讓呼叫端誤以為資料已經安全備份到 remote，屬於「看起來成功但其實沒做到」的靜默資料遺失風險）。
 
+
+## Contract（輕量 Tier 2，2026-10-07；backend v2.14.0）
+
+以核心文件現況為準：v2.13.1 起 `Resolve-RemoteRoot` 在進入點對被 MSYS 改寫的 `-RemoteRoot` 還原或 fail-closed，原根因（缺環境變數導致 scp 目的地被改寫仍回報 OK）已被擋在 SSH 之前；本項只補「寫入後驗證」的防禦層。
+- AC-1：`write`／`write-commit` scp 後驗證遠端檔案存在且位元組數與本機一致，不符即失敗（不回報 OK、不更新 sidecar）。
+- AC-2：成功輸出註明 `[remote size verified]`。
+- AC-3：sidecar 與遠端矛盾的訊息區分情境：不單獨處理——驗證失敗會在寫 sidecar 之前拋錯，上次假成功留下 sidecar 的路徑已被封死。
+
+## Plan / Execute / QA
+
+- RED：測試 W1 先失敗（輸出無驗證字樣）。
+- GREEN：新增 `Test-RemoteUploadVerified`（`stat -c %s`），`write`／`write-commit` 在 scp 成功後、heartbeat 與 sidecar 之前呼叫。W1 通過。
+- AC-1 PASS（驗證位於 sidecar 更新之前；W1 實測 size 驗證通過路徑）。失敗路徑為程式檢視確認，未製造遠端寫入失敗做實測。
+- AC-2 PASS（W1 斷言輸出含 verified）。
+- AC-3 PASS（程式順序檢視）。
+- 另：tests/self 內 asset-set-suite-reverified、local-files-match-draft、remote-published 與 tests/check-asset-shape 為既有失效檢查（指向 C:\ClaudeCode\tmp 草稿、C--AI-cowork MEMORY 等），與本次改動無關，歸入既有 triage 類別。
