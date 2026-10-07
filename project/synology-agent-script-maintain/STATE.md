@@ -110,10 +110,11 @@
 | — | publish noise檢測缺partial-force選項，已解決（2026-09-04） | [archive/todo-backlog-publish-partial-force-solved.md](archive/todo-backlog-publish-partial-force-solved.md) |
 | — | 新增「單檔原子讀取-比對-覆寫-commit」動作，防止多session併發改同一檔案的內容衝突，已完成（2026-09-05） | [archive/todo-backlog-atomic-write-commit-action-done.md](archive/todo-backlog-atomic-write-commit-action-done.md) |
 
-## 待辦索引表（53 項）
+## 待辦索引表（54 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-07 | 2026-10-07 新增待辦（`/close-check-rumi` Intent 2）：「新增 slash command」的固定機械步驟（execute-target／context 產生與完成標記、item 轉資料夾、封存與 STATE 改列、雙 repo commit+push）可包成 `synology-agent-script` action；另含 `build-execute-target.ps1` 的 `target-` 前綴與 pipe 限制 | [items/todo-project-run-heavy-scaffold-script-20261007.md](items/todo-project-run-heavy-scaffold-script-20261007.md) |
 | 2026-10-07 | 2026-10-07 新增待辦：`git-sync-upload-ahead` 讀 blob 時丟掉結尾多餘空行（`$raw -join` 行陣列），NAS 內容與本機 blob 位元不一致（AC-4 雜湊比對發現） | [items/todo-upload-ahead-trailing-blank-line-dropped-20261007.md](items/todo-upload-ahead-trailing-blank-line-dropped-20261007.md) |
 | 2026-10-07 | 2026-10-07 新增待辦：`git-sync-upload-ahead` 祖先檢查在 backend 層的兩個已知缺口——檢查與 scp 間無鎖（TOCTOU）、看不到 NAS 工作樹未提交變更（QA M-2 路徑 B/C） | [items/todo-upload-ahead-nas-toctou-and-uncommitted-wip-20261007.md](items/todo-upload-ahead-nas-toctou-and-uncommitted-wip-20261007.md) |
 | 2026-10-07 | 2026-10-07 新增待辦：既有失敗——兩支過期的 `tests/self` 一次性檢查（item 51）與權威 skill 測試套件 baseline 失敗（project-run／execute-division／asset-set／execute-item） | [items/todo-synology-agent-script-stale-self-checks-and-authority-suite-failures-20261007.md](items/todo-synology-agent-script-stale-self-checks-and-authority-suite-failures-20261007.md) |
