@@ -209,3 +209,4 @@
 與退役中舊資產（`synology-git-tools`／`script-steward`／`skills-manager`／`todo-sync` 等）的
 交接紀錄。完整背景與範圍決策見
 [archive/done-architecture-decision-20260902.md](archive/done-architecture-decision-20260902.md)。
+| 2026-10-07 | 2026-10-07 新增待辦：build-execute-target.ps1 STDIN 含 CJK 在 PS 5.1 亂碼（/close-check-rumi 步驟 1 發現） | [items/todo-build-execute-target-stdin-cjk-garbled-20261007.md](items/todo-build-execute-target-stdin-cjk-garbled-20261007.md) |
