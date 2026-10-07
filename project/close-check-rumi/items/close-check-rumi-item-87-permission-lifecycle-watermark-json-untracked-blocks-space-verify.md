@@ -1,0 +1,20 @@
+# item 87：`skill/permission-lifecycle/watermark.json` 以未追蹤檔案存在 agent-space-rumi 本機 clone，造成 `/space-verify` 長期判 DIRTY
+
+來源：`/close-check-rumi` 2026-10-08 步驟 1/4。
+
+## 現象
+
+- 本機 clone `C:\Users\Synology\.claude\agent-space-rumi` 的 HEAD 與 origin 一致（`df17a96`），唯一的 `git status` 異動是 `?? skill/permission-lifecycle/watermark.json`（內容 `{"count":53,"date":"2026-10-07"}`，非本 session 所寫，早於本次任務就存在）。
+- `/space-verify` 步驟 1 以 `-IgnorePatterns`（只含 `*.basehash` 等三項）跑 `sync-status.ps1`，回 `DIRTY`，步驟 2 部署層檢查因此被短路（只能另外手動跑，7 項部署項目逐項 `OK`）。
+- 同一個檔名在 `C:\Users\Synology\.claude\hooks\permission-lifecycle\watermark.json` 是 permission-lifecycle 的資料檔；repo 內的這份看起來是有人把資料檔複製進 skill 目錄，或某個腳本把 `$DATA_DIR` 解析錯到 repo 內。
+- 另外 `git add -A skill` 會把它掃進 commit（本 session 的 `/project-run` 已踩過一次，已 reset 重做）。
+
+## 為什麼 agent 不能直接處理
+
+- 這是別的 session／工具留下的檔案，來源未確認；不確定它是否仍被某個腳本讀取，不能直接刪除（刪除前依規定要有零價值把握）。
+- 修法有兩條且屬治理檔動作：(a) 在 `.gitignore` 加 `skill/permission-lifecycle/watermark.json`；(b) 在 `/space-verify` 的 `-IgnorePatterns` 補一項。兩者都動共用設定，需使用者裁示。
+
+## 建議下一步
+
+1. 先查是誰寫入（`permission-lifecycle-clean.ps1` 的 `update-watermark` 是否曾以 repo 路徑執行；本輪步驟 6 已改用 `hooks\permission-lifecycle\` 那份，該份更新為 2026-10-08）。
+2. 確認無讀取者後，用 `archive-move` 或 `.trash` 清掉 repo 內那份，並在 `.gitignore` 加規則防再發；或改在 `space-verify` 的忽略清單補一項。
