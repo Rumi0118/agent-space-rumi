@@ -11,3 +11,7 @@
 ## 建議下一步
 
 等對應 session 完成並自行 publish；下次 `/close-check-rumi` 再核對 `agent-workspace` NAS `git status`。若確認無人持有，由使用者裁示逐項提交或封存。
+
+## 2026-10-08 後續補充（第二次 `/close-check-rumi`）
+
+本 item 原列的 `todo-framework-install-claude-md-section`、`STATE.md` 等屬同一任務的內容，已由持有該任務的 session 在 `agent-workspace` commit `2037389` 提交並 push（三層 HEAD 一致，`d21e8e6`／`2037389` 已上游）。目前 NAS `git status` 仍不乾淨，剩下這幾項與該任務無關，仍是其他 session 的進行中內容，本次不代為提交：`asset-maintain/agent-workspace-maintain/SNQ-WIKI-ARCHITECTURE.md`、`synocam/synocam-web-ui-autotest/TARGET.md`、兩個 `synocam/.../runtime/items/test_0023-*.md`／`test_0031-*.md`。處理原則與建議下一步不變。

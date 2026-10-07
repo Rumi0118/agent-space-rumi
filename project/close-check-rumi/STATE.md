@@ -178,6 +178,7 @@
 | [`skill/permission-lifecycle/watermark.json` 以未追蹤檔案存在 agent-space-rumi 本機 clone，造成 `/space-verify` 長期 DIRTY](items/close-check-rumi-item-87-permission-lifecycle-watermark-json-untracked-blocks-space-verify.md) | 待處理（需使用者裁示 .gitignore 或清除） |
 | [permission-lifecycle Signal B 計數異常（2870 vs 實際 53）與 8 個無 allow rule 高頻 pattern](items/close-check-rumi-item-88-permission-lifecycle-signal-b-count-mismatch-and-no-rule-patterns.md) | 待處理（需 asset-set 流程修 hook；pattern 需使用者裁示） |
 | [agent-workspace NAS working tree 有其他 session 未提交的進行中內容，步驟 2 無法達成乾淨](items/close-check-rumi-item-89-agent-workspace-nas-tree-peer-wip-uncommitted.md) | 待處理（等對應 session 完成；2026-10-08） |
+| [agent-framework claude-md-section B1 commit 尚未發布，B2/B3 在另一台電腦續作](items/close-check-rumi-item-90-claude-md-section-b1-unpublished-handoff.md) | 待處理（換機續作，見 handoff；2026-10-08） |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
