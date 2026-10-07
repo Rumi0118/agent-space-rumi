@@ -242,4 +242,17 @@
 
 ---
 
-**v2.13.0（2026-10-07，/project-run todo-publish-moved-path-deletion-20261006）**：修 publish/write-commit/sync-upload-ahead/remove-commit 遇到已 staged 刪除或 rename 舊路徑時 `git add` pathspec 失敗、noise-guard 誤判的問題；使用者裁示：noise-guard 認得目錄前綴與 rename 舊路徑、警告放 rebase 前並跳過 rebase、納入 remove-commit、以 /asset-set 為標準。
+**v2.13.0（2026-10-07，`/project-run`，item `todo-publish-moved-path-deletion-half-20261006`，使用者原話）**：
+
+> 讀取專案的 item，已經處理好的 item 記得要移動到 archive 存查
+> 接著從未完成項目建議一項來處理
+> 以"改善後有效果"或者"能快速完工"為優先考量
+> 有些舊待辦會有一些舊描述
+> 請以核心運作文件敘述的內容為基準
+> 有落差請先和我確認
+
+> 好，開始寫 Contract 用 /project-run 處理
+
+> 繼續把它整個完成 /project-run
+
+Plan QA Gate 使用者裁示（選項原文）：「讓 noise-guard 認得目錄前綴與 rename 舊路徑」、「以 /asset-set 為標準」、「警告放 rebase 前，有殘留就跳過 rebase」、「納入範圍：加 S5 測試並修探測」、「用收尾本身當實機驗證，三項一併封存」。

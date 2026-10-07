@@ -1016,7 +1016,8 @@ function Invoke-PublishCore {
         [string]$LockToken,
         [switch]$IgnoreNoise,
         [string]$AuditLogPath,
-        [switch]$WarnOnPushFailure
+        [switch]$WarnOnPushFailure,
+        [switch]$AllowUnknownPaths
     )
     # v2.11.3: no longer auto-injects a Co-Authored-By trailer here -- a hardcoded
     # model name (previously 'Claude Opus 4.7') goes stale the moment the active
@@ -1037,7 +1038,7 @@ function Invoke-PublishCore {
         # the collapsed directory line would never match and every legitimate
         # scoped write would be misreported as noise. -uall expands it to one
         # line per untracked file, which is what the comparison actually needs.
-        $statusRaw = Invoke-SSH -RemoteCmd "cd $RemoteRoot && git status --short --untracked-files=all" -Desc 'pre-commit status'
+        $statusRaw = Invoke-SSH -RemoteCmd "cd $RemoteRoot && git -c core.quotepath=false status --short --untracked-files=all" -Desc 'pre-commit status'
         if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $LockToken }
 
         Write-Output ""
@@ -1150,14 +1151,21 @@ Options:
             }) -join '; ')
             $classOut = @(Invoke-SSH -RemoteCmd $classifyCmd -Desc 'classify paths') | Where-Object { $_ -and $_.ToString().Trim() -ne '' }
             if (@($classOut).Count -ne $PathList.Count) { throw "publish: path classification returned $(@($classOut).Count) rows for $($PathList.Count) -Paths entries (a path containing a newline?)" }
-            $addable = @(); $commitPaths = @()
+            $addable = @(); $commitPaths = @(); $unknownPaths = @()
             foreach ($cl in $classOut) {
                 $f = $cl.ToString().Split(':', 4)
                 if ($f.Count -lt 4) { continue }
                 $pth = $f[3].TrimStart()
                 $inW = ($f[0] -eq '1'); $inI = ($f[1] -eq '1'); $inH = ($f[2] -eq '1')
+                if (-not ($inW -or $inI -or $inH)) { $unknownPaths += $pth; continue }
                 if ($inW -or $inI) { $addable += $pth }
                 if (-not (-not $inW -and $inI -and -not $inH)) { $commitPaths += $pth }
+            }
+            if ($unknownPaths.Count -gt 0) {
+                # Fail before anything is staged so a bad entry leaves the index untouched
+                # (a later commit-time pathspec failure would strand the earlier add).
+                if (-not $AllowUnknownPaths) { throw "publish: pathspec '$($unknownPaths -join "', '")' did not match any files (not in the working tree, index or HEAD); nothing was staged" }
+                foreach ($up in $unknownPaths) { Write-Output "NOTE: '$up' is not in the working tree, index or HEAD -- already gone, skipped" }
             }
             if ($addable.Count -gt 0) {
                 $quotedAdd = ($addable | ForEach-Object { Get-ShQuote $_ }) -join ' '
@@ -1199,7 +1207,7 @@ Options:
         # call's business and are neither reported nor change rebase behaviour.
         $doRebase = -not $SkipRebase
         if ($doRebase -and $PathList.Count -gt 0) {
-            $leftover = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git diff --cached --name-only" -Desc 'leftover staged probe') | Where-Object { $_ -and $_.ToString().Trim() -ne '' }
+            $leftover = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git -c core.quotepath=false diff --cached --name-only" -Desc 'leftover staged probe') | Where-Object { $_ -and $_.ToString().Trim() -ne '' }
             $related = @($leftover | Where-Object { Test-PathCovered -EntryPath $_.ToString().Trim().Trim('"') -PathList $PathList })
             if ($related.Count -gt 0) {
                 Write-Output ""
@@ -1593,7 +1601,7 @@ switch ($Action) {
         # lies outside '$rcTrimmed' is still seen as one R row; keep both halves of any
         # row touching the removed path (the old half is a staged deletion that would
         # otherwise stay behind in the index).
-        $rcStatusLines = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git status --porcelain --untracked-files=all" -Desc 'remove-commit status probe') |
+        $rcStatusLines = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git -c core.quotepath=false status --porcelain --untracked-files=all" -Desc 'remove-commit status probe') |
             Where-Object { $_ -and $_.Trim() -ne '' }
         $rcPathList = @()
         foreach ($rcLine in $rcStatusLines) {
@@ -1744,7 +1752,7 @@ switch ($Action) {
         Invoke-PublishCore -MessageText $suaMsg -PathList $suaScopeTargets -RemoteRoot $RemoteRoot `
             -Port $Port -SshUser $SshUser -RemoteHost $RemoteHost -SshKeyPath $sshKeyPath `
             -SkipRebase:$SkipRebase -LockToken $lockToken -IgnoreNoise:$IgnoreNoise -AuditLogPath $AuditLogPath `
-            -WarnOnPushFailure
+            -WarnOnPushFailure -AllowUnknownPaths
 
         Show-PostCommitReminders
         Show-ProjectGovernanceReminder -TouchedPaths $script:SgbLastCommittedPaths

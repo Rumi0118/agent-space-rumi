@@ -4,7 +4,7 @@
 # Invoke-PublishCore, sync-upload-ahead and remove-commit.
 #   S1-*  publish after `git mv` with old+new paths, no -IgnoreNoise
 #   S2-*  publish with ONLY the new path (with and without -SkipRebase)
-#   S3    sync-upload-ahead with -DeletePaths
+#   S3    sync-upload-ahead with -DeletePaths (S3-gone: already-absent delete path)
 #   S4-*  regressions (must be GREEN on old and new code)
 #   S5    remove-commit across a rename
 # Usage: publish-staged-deletion.tests.ps1 [-Only <scenario-prefix>]
@@ -39,7 +39,7 @@ function New-Repo([string]$Name) {
     $bare = "$testRoot/$Name/bare.git"; $work = "$testRoot/$Name/work"
     $cmd = "mkdir -p '$bare' '$work' && cd '$bare' && git init --bare -q && cd '$work' && git clone -q '$bare' . 2>/dev/null; " +
         "git config user.email t@t.co && git config user.name t && git checkout -q -B master && " +
-        "mkdir -p dir1/sub 'sp ace' && echo a > a.txt && echo x > dir1/sub/x.txt && echo y > dir1/y.txt && echo z > 'sp ace/z.txt' && " +
+        "mkdir -p dir1/sub 'sp ace' && echo a > a.txt && echo x > dir1/sub/x.txt && echo y > dir1/y.txt && echo z > 'sp ace/z.txt' && mkdir -p dir10 && echo q > dir10/q.txt && " +
         "git add -A && git commit -q -m seed && git push -q -u origin master"
     Invoke-NasSsh $cmd | Out-Null
     return $work
@@ -92,8 +92,32 @@ try {
         Invoke-NasSsh "cd '$work' && echo more >> a.txt" | Out-Null
         $r = Invoke-Backend $work @('-Action','publish','-MessageFile',$msgPath,'-Paths','a.txt,nonexistent.txt','-SkipRebase')
         Assert-True ($r.Code -ne 0) 'S1-neg publish with a nonexistent path must fail'
+        Assert-True ($r.Out -match 'did not match any files') "S1-neg failure must carry the pathspec error string: $(Get-ErrHint $r.Out)"
+        $stg = (Invoke-NasSsh "cd '$work' && git diff --cached --name-only") -join ''
+        Assert-True ($stg.Trim() -eq '') "S1-neg must not leave a half-staged index, got [$stg]"
         $cnt = (Invoke-NasSsh "cd '$work' && git rev-list --count HEAD") -join ''
         Assert-True ($cnt.Trim() -eq '1') "S1-neg must leave history at the seed commit, count=[$cnt]"
+    }
+
+    if (Want 'S1-cjk') {
+        Write-Host '--- S1-cjk (non-ASCII rename needs no -IgnoreNoise)'
+        $zh = [string]::Concat([char]0x4E2D, [char]0x6587)
+        $work = New-Repo 'S1-cjk'
+        Invoke-NasSsh "cd '$work' && mkdir -p $zh && echo c > $zh/c.txt && git add -A && git commit -q -m cjk && git push -q" | Out-Null
+        Invoke-NasSsh "cd '$work' && git mv $zh ${zh}2" | Out-Null
+        $r = Invoke-Backend $work @('-Action','publish','-MessageFile',$msgPath,'-Paths',"$zh,${zh}2")
+        Assert-True ($r.Code -eq 0) "S1-cjk publish must succeed without -IgnoreNoise (exit $($r.Code)): $(Get-ErrHint $r.Out)"
+        Assert-True ((Get-Porcelain $work) -eq '') 'S1-cjk working tree must be clean'
+        Assert-True (Test-Pushed $work) 'S1-cjk HEAD must be pushed'
+    }
+
+    if (Want 'S1-dir10') {
+        Write-Host '--- S1-dir10 (prefix dir1 must not cover sibling dir10)'
+        $work = New-Repo 'S1-dir10'
+        Invoke-NasSsh "cd '$work' && git mv dir1 dir9 && echo m >> dir10/q.txt" | Out-Null
+        $r = Invoke-Backend $work @('-Action','publish','-MessageFile',$msgPath,'-Paths','dir1,dir9')
+        Assert-True ($r.Code -ne 0) 'S1-dir10 must refuse the dirty sibling dir10 as noise'
+        Assert-True ($r.Out -match 'dir10/q\.txt') 'S1-dir10 refusal must list dir10/q.txt'
     }
 
     foreach ($skip in @($false, $true)) {
@@ -129,6 +153,20 @@ try {
         Assert-True ($head -match 'A\s+n\.txt' -and $head -match 'D\s+a\.txt') "S3 single commit must hold upload and delete, got [$head]"
         Assert-True ((Get-Porcelain $work) -eq '') 'S3 must not leave a half-finished staged state'
         Assert-True (Test-Pushed $work) 'S3 HEAD must be pushed'
+    }
+
+    if (Want 'S3-gone') {
+        Write-Host '--- S3-gone (-DeletePaths of an already-absent path is idempotent)'
+        $work = New-Repo 'S3-gone'
+        $localUp = Join-Path $localDir 'g.txt'
+        [IO.File]::WriteAllText($localUp, "g`n", [Text.UTF8Encoding]::new($false))
+        $mapPath = Join-Path $localDir 'map-gone.json'
+        [IO.File]::WriteAllText($mapPath, (@(@{ local = $localUp.Replace([string][char]92,'/'); remote = 'g.txt' }) | ConvertTo-Json), [Text.UTF8Encoding]::new($false))
+        $r = Invoke-Backend $work @('-Action','sync-upload-ahead','-FileMapFile',$mapPath,'-MessageFile',$msgPath,'-DeletePaths','a.txt,never-existed.txt','-Force')
+        Assert-True ($r.Code -eq 0) "S3-gone must succeed (exit $($r.Code)): $(Get-ErrHint $r.Out)"
+        $head = Get-HeadNames $work
+        Assert-True ($head -match 'A\s+g\.txt' -and $head -match 'D\s+a\.txt') "S3-gone commit must hold the upload and the real delete, got [$head]"
+        Assert-True ((Get-Porcelain $work) -eq '') 'S3-gone must leave a clean tree'
     }
 
     if (Want 'S4-plain') {
