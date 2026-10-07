@@ -72,10 +72,11 @@
 | — | publish noise檢測缺partial-force選項，已解決（2026-09-04） | [archive/todo-backlog-publish-partial-force-solved.md](archive/todo-backlog-publish-partial-force-solved.md) |
 | — | 新增「單檔原子讀取-比對-覆寫-commit」動作，防止多session併發改同一檔案的內容衝突，已完成（2026-09-05） | [archive/todo-backlog-atomic-write-commit-action-done.md](archive/todo-backlog-atomic-write-commit-action-done.md) |
 
-## 待辦索引表（82 項）
+## 待辦索引表（83 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-06 | 2026-10-06 `/project-run` 從 basehash-guard 待辦拆出的獨立修復項：`git-sync-upload-ahead` 呼叫 backend `sync-upload-ahead` 時未帶 `-Force`（暫存路徑每次全新，baseline-guard 必定「no baseline recorded」），對已追蹤檔案實質無法成功；已寫 Contract（heavy path），進行中 | [items/todo-git-sync-upload-ahead-force-not-forwarded-20261006.md](items/todo-git-sync-upload-ahead-force-not-forwarded-20261006.md) |
 | 2026-10-06 | 2026-10-06 `/project-run` 盤點（`check-state-items-consistency` 類手動稽核）發現 ORPHANED：檔案存在於 `items/` 但 STATE.md 兩表皆未連結，補登索引——2026-10-01 新增待辦：scp+ssh cat 安全 append 手法（寫暫存檔→上傳→append→diff 核對→清理）三次同構操作，建議包成 `synology-git-backend` 新 action（如 `-Action append-verified`）或獨立 wrapper script，介面 `-LocalFile`/`-RemotePath` | [items/todo-safe-append-wrapper-20261001.md](items/todo-safe-append-wrapper-20261001.md) |
 | 2026-10-06 | 2026-10-06 `/project-run` 盤點發現 ORPHANED，補登索引——2026-10-02 新增待辦：`synology-git-backend.ps1` 三個實體部署點（本機非 git 管控執行副本／governed agent-space-rumi 副本／`06-utils/claude-tools` 副本）的 `ValidateSet` 動作清單互相落後，副本1 缺 `verify-published`/`write-commit`/`delete-branch`，副本2 缺 `move`，第三個部署點本輪未核對；建議以 governed 副本為基準逐一補齊並同步三處版本號 | [items/todo-synology-git-backend-three-deployment-capability-drift-20261002.md](items/todo-synology-git-backend-three-deployment-capability-drift-20261002.md) |
 | 2026-10-03 | 2026-10-03 新增待辦（`/close-check-rumi` 步驟 1 收尾掃描 Intent 2，轉錄自 `project-systematize` 整理 `execute-item-tdd-maintain` 時發現的既有項目，非重新調查）：`execute-item` 的 PreToolUse `allowed_paths` 守門規則從未註冊進 `settings.json`／`settings.local.json`，守門規則只存在於設計文件裡，執行期並無任何攔截在運作；加入本待辦只是記錄動作存在，實際補登 matcher 設定仍待使用者裁示 | [items/todo-execute-item-pretooluse-guard-unregistered-20261003.md](items/todo-execute-item-pretooluse-guard-unregistered-20261003.md) |

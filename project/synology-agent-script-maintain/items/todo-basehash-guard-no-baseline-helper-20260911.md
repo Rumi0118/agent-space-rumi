@@ -52,7 +52,9 @@ commit+push，另見新待辦 `items/todo-nas-native-commit-helper-script-202610
 `sync-upload-ahead` 時一律帶 `-Force`（理由同本檔案上方既有論述：這個 action 的設計前提就是「內容
 來自 git 已提交的 blob、呼叫端已經確認這個版本該取代遠端」，與人工呼叫 `write` 時「可能真的沒先核對
 過遠端」的情境不同，baseline-guard 在這個 action 裡本來就不該擋）。屬於本檔案既有「basehash-guard
-no-baseline helper」同一叢集的具體新實例，不另開檔案。
+no-baseline helper」同一叢集的具體新實例。**（2026-10-06 更正：此修復項已拆成可獨立驗收的
+`items/todo-git-sync-upload-ahead-force-not-forwarded-20261006.md`，Contract／Plan／QA 在該檔進行，
+避免本檔「是否固化 helper」的評估範圍被連帶結案。）**
 
 **判斷完成的方法**：對一個已存在的 repo 已追蹤檔案做本機 commit 後，直接呼叫
 `git-sync-upload-ahead`（不繞過、不手動 scp+nas-commit-native），確認能成功上傳並對齊，不再出現

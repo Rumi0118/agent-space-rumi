@@ -1,7 +1,7 @@
 ---
 name: synology-agent-script
 description: Unified agent CLI for general local file operations on this machine (skills-* / memory-* / archive-move / guarded-replace / git-sync-* actions). Split out of synology-git-tools -- git-* and todo-* responsibilities live elsewhere (synology-git-backend.ps1 directly, or script-steward.ps1). Boundary: this script owns local file manipulation and plain (non-git) file transfer to NAS shares, plus the local-clone-vs-NAS sync orchestration (git-sync-*) that calls into the backend for its NAS-side leg; synology-git-backend.ps1 owns the git/ssh-backed mutations themselves. The two collaborate (e.g. skills-delete and git-sync-* both call into the backend) but don't duplicate each other's scope.
-version: v1.3.1
+version: v1.3.3
 metadata:
   asset_type: script
   asset_class: script
@@ -51,7 +51,7 @@ All actions are invoked via `synology-agent-script.ps1 -Action <name>`.
 - `git-sync-upload-ahead` -RepoName -ClonePath -RemoteRoot -Branch
 
 **meta**
-- `describe` — returns JSON: { name, version, actions[] }
+- `describe` -- returns JSON: { name, version, actions[] }
 
 ## archive-move implementation note
 
@@ -126,6 +126,22 @@ via `git show HEAD:<path>`, never the working tree, and force-normalized to
 LF -- `core.autocrlf` can silently reintroduce CRLF into a working-tree
 read) and then aligns the local clone onto the result.
 
+`git-sync-upload-ahead` always passes `-Force` to the backend's
+`sync-upload-ahead`. The backend's baseline guard ("no baseline recorded")
+refuses every already-tracked file, because the content is a committed blob
+uploaded to a fresh GUID staging path that has no baseline -- so the guard can
+never be satisfied and protects nothing here. An ancestor check replaces it:
+the action first fetches `origin/<branch>` (a failed fetch is fail-closed: it
+refuses before any backend call, because a stale ref would make the check
+unreliable), then runs `git merge-base --is-ancestor origin/<branch> HEAD`; if
+`origin/<branch>` is not an ancestor of HEAD (the clone has DIVERGED), it
+refuses and tells the caller to merge `origin/<branch>` first (`git merge`;
+`git-sync-test-merge` only previews it), so a forced upload does not overwrite
+NAS-side commits the clone has not seen. The guard has known limits: it does
+not lock the NAS between the check and the upload, and it only sees committed
+NAS state, so uncommitted changes in the NAS working tree for the same path are
+not detected.
+
 Every realignment (`git-sync-ff`, and the auto-align paths of `git-sync-
 test-merge` / `git-sync-upload-ahead`) first creates a timestamped
 `backup/pre-sync-<yyyyMMdd-HHmmss>` branch at the pre-realignment HEAD before
@@ -187,7 +203,7 @@ Fields:
 
 This asset is outcome-driven. Route guidance is not defined here.
 
-1. Read `README.md` — understand the intended outcome.
+1. Read `README.md` -- understand the intended outcome.
 2. Check the personal LLM wiki for any prior caveat matching the current task.
 3. Use the capabilities listed above to reach the outcome.
 4. Self-review against `README.md`'s goal bullets before declaring done.

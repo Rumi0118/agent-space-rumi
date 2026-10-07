@@ -1,4 +1,4 @@
-# synology-agent-script.ps1  v1.3.2
+# synology-agent-script.ps1  v1.3.3
 # Unified agent CLI for general local file operations on this machine.
 # Split out of synology-git-tools.ps1 (v0.2.0): git-* and todo-* actions are dropped --
 # use synology-git-backend.ps1 directly for git-*, and script-steward.ps1 for todo-*.
@@ -35,6 +35,16 @@
 #   instead of letting Remove-Item surface an opaque .NET "item in use" exception
 #   after the compress/copy/hash work already ran (see project/
 #   synology-agent-script-maintain/items/todo-archive-move-cwd-lock-20261002.md).
+#
+# v1.3.3 (git-sync-upload-ahead Force fix): git-sync-upload-ahead now always passes
+#   -Force to the backend's sync-upload-ahead action. Without it the backend's
+#   baseline guard refused every already-tracked file ("no baseline recorded"),
+#   because the GUID staging path has no baseline. The guard is meaningless here
+#   (content is a committed blob uploaded to a fresh staging path), so an ancestor
+#   check replaces it: origin/<branch> must be an ancestor of HEAD, otherwise the
+#   action refuses (DIVERGED) before any backend call and asks the caller to merge
+#   first (see project/synology-agent-script-maintain/items/
+#   todo-git-sync-upload-ahead-force-not-forwarded-20261006.md).
 #
 # Actions:
 #   describe
@@ -811,6 +821,11 @@ function Get-AheadFileClassification {
         $prevEAP = $ErrorActionPreference
         $ErrorActionPreference = 'Continue'
         try { & git fetch -q origin $Branch 2>&1 | Out-Null } finally { $ErrorActionPreference = $prevEAP }
+        # Fail closed: a stale origin/<branch> would make the ancestor check in
+        # Do-GitSyncUploadAhead (which guards the always-forced upload) unreliable.
+        if ($LASTEXITCODE -ne 0) {
+            throw "git-sync-upload-ahead: git fetch origin $Branch failed (exit $LASTEXITCODE) -- cannot trust the local origin/$Branch ref, so nothing was uploaded. Fix connectivity and retry."
+        }
 
         $aheadCommits = @(& git rev-list "origin/$Branch..HEAD" | Where-Object { $_ -ne '' })
         if ($aheadCommits.Count -eq 0) {
@@ -854,6 +869,22 @@ function Do-GitSyncUploadAhead {
         return
     }
 
+    # The backend is always called with -Force (see below), so its baseline
+    # guard no longer stops an upload that would overwrite NAS-only changes.
+    # Refuse unless origin/<branch> is an ancestor of HEAD (pure fast-forward
+    # range); Get-AheadFileClassification only counts commits and diffs the two
+    # tips, which is wrong when the branches have diverged.
+    Push-Location $ClonePath
+    try {
+        $prevEAP = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try { & git merge-base --is-ancestor "origin/$Branch" HEAD 2>&1 | Out-Null } finally { $ErrorActionPreference = $prevEAP }
+        $isAncestor = ($LASTEXITCODE -eq 0)
+    } finally { Pop-Location }
+    if (-not $isAncestor) {
+        throw "git-sync-upload-ahead: $RepoName ($Branch) has diverged -- origin/$Branch is not an ancestor of HEAD, so uploading would overwrite NAS-side changes. Merge origin/$Branch into the local branch first (git-sync-test-merge / git merge), then retry."
+    }
+
     $tempDir = Join-Path ([IO.Path]::GetTempPath()) ("gsua-upload-" + [Guid]::NewGuid().ToString('N'))
     New-Item -ItemType Directory -Path $tempDir | Out-Null
 
@@ -888,11 +919,16 @@ function Do-GitSyncUploadAhead {
         $msgFile = Join-Path $tempDir 'message.txt'
         [IO.File]::WriteAllText($msgFile, $commitMessage, [Text.UTF8Encoding]::new($false))
 
+        # Always -Force: the staged content comes from the committed git blob
+        # and the staging path is a fresh GUID per call, so the backend
+        # baseline guard can never find a baseline for an already-tracked
+        # file. Divergence is guarded by the ancestor check above instead.
         $backendArgs = @{
             Action      = 'sync-upload-ahead'
             RemoteRoot  = $RemoteRoot
             FileMapFile = $fileMapFile
             MessageFile = $msgFile
+            Force       = $true
         }
         if ($classification.deletes.Count -gt 0) { $backendArgs['DeletePaths'] = ($classification.deletes -join ',') }
 
@@ -946,7 +982,7 @@ function Do-GitSyncUploadAhead {
 function Do-Describe {
     $manifest = [ordered]@{
         name    = 'synology-agent-script'
-        version = 'v1.3.2'
+        version = 'v1.3.3'
         actions = @(
             'describe',
             'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',

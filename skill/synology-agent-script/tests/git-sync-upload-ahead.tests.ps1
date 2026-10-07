@@ -14,7 +14,9 @@
 #
 # Usage: -Only git-show-lf-normalization | filemap-and-delete-dispatch |
 #               local-align-after-success | dirty-worktree-aborts |
-#               end-to-end-disposable-repo-lf-roundtrip | all
+#               force-forwarded | diverged-refused | fetch-failed-refused |
+#               end-to-end-disposable-repo-lf-roundtrip |
+#               e2e-modify-tracked-file | all
 #        (default: all)
 # Exit: 0 pass, 1 fail
 
@@ -81,7 +83,7 @@ function New-StubConfig {
         'New-Item -ItemType Directory -Path $captureDir -Force | Out-Null',
         'Add-Content -Path (Join-Path $captureDir ''invocations.log'') -Value ([DateTimeOffset]::UtcNow.ToString(''o''))',
         '',
-        '$report = [ordered]@{ action = $Action; remote_root = $RemoteRoot; delete_paths = $DeletePaths; entries = @() }',
+        '$report = [ordered]@{ action = $Action; remote_root = $RemoteRoot; delete_paths = $DeletePaths; force = $Force.IsPresent; entries = @() }',
         'if ($FileMapFile -and (Test-Path $FileMapFile)) {',
         '    $fmJson = [IO.File]::ReadAllText($FileMapFile, [Text.Encoding]::UTF8)',
         '    $fmParsed = ConvertFrom-Json -InputObject $fmJson',
@@ -288,6 +290,119 @@ if ($Only -eq 'filemap-and-delete-dispatch' -or $Only -eq 'all') {
 }
 
 # =========================================================================
+if ($Only -eq 'force-forwarded' -or $Only -eq 'all') {
+    Write-Host "--- force-forwarded ---"
+    # The backend sync-upload-ahead runs a baseline guard unless -Force is
+    # passed. The upload staging path is a fresh GUID per call, so the guard
+    # can never find a baseline for an already-tracked file. The action must
+    # therefore always forward -Force to the backend.
+    $fx = New-BareFixture
+    $capDir = Join-Path $fx.tmp 'capture'
+    try {
+        Push-Location $fx.clone
+        try {
+            git config core.autocrlf false
+            [IO.File]::WriteAllText((Join-Path $fx.clone 'keep.txt'), "keep-v2`n", [Text.UTF8Encoding]::new($false))
+            git add -A
+            git commit -q -m "local ahead: modify tracked file"
+        } finally { Pop-Location }
+
+        $env:GSUA_STUB_CAPTURE_DIR = $capDir
+        $cfgPath = New-StubConfig -TmpDir $fx.tmp -CaptureDir $capDir
+        $res = Invoke-GitSyncUploadAhead -ClonePath $fx.clone -ConfigPath $cfgPath
+        Write-Host $res.out
+        Assert-Equal 0 $res.exit_code "git-sync-upload-ahead invocation must succeed"
+
+        $reportPath = Join-Path $capDir 'report.json'
+        Assert-True (Test-Path $reportPath) "stub must have been invoked and written report.json"
+        if (Test-Path $reportPath) {
+            $report = Get-Content $reportPath -Raw -Encoding UTF8 | ConvertFrom-Json
+            Assert-Equal 'sync-upload-ahead' ([string]$report.action) "backend action must stay sync-upload-ahead"
+            Assert-Equal 'True' ([string]$report.force) "backend must receive -Force (stub saw force=[$($report.force)])"
+            $remotes = @($report.entries | ForEach-Object { $_.remote })
+            Assert-True ($remotes -contains 'keep.txt') "file-map must still include modified keep.txt"
+        }
+    } finally {
+        Remove-Item Env:\GSUA_STUB_CAPTURE_DIR -ErrorAction SilentlyContinue
+        Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+
+# =========================================================================
+if ($Only -eq 'diverged-refused' -or $Only -eq 'all') {
+    Write-Host "--- diverged-refused ---"
+    # Because the backend is always called with -Force, the baseline guard no
+    # longer protects against uploading old content over NAS-only changes.
+    # The action must refuse when origin/<branch> is not an ancestor of HEAD.
+    $fx = New-BareFixture
+    $capDir = Join-Path $fx.tmp 'capture'
+    try {
+        # A second writer advances the NAS branch with a commit the clone lacks.
+        Push-Location $fx.seed
+        try {
+            [IO.File]::WriteAllText((Join-Path $fx.seed 'nas-only.txt'), "nas-only`n", [Text.UTF8Encoding]::new($false))
+            git add -A
+            git commit -q -m "nas-side commit the clone does not have"
+            Invoke-GitQuiet @('push', '-q', 'origin', 'HEAD:master')
+        } finally { Pop-Location }
+
+        Push-Location $fx.clone
+        try {
+            git config core.autocrlf false
+            [IO.File]::WriteAllText((Join-Path $fx.clone 'keep.txt'), "keep-v2`n", [Text.UTF8Encoding]::new($false))
+            git add -A
+            git commit -q -m "local ahead: diverged from origin"
+        } finally { Pop-Location }
+
+        $env:GSUA_STUB_CAPTURE_DIR = $capDir
+        $cfgPath = New-StubConfig -TmpDir $fx.tmp -CaptureDir $capDir
+        $res = Invoke-GitSyncUploadAhead -ClonePath $fx.clone -ConfigPath $cfgPath
+        Write-Host $res.out
+        Assert-True ($res.exit_code -ne 0) "diverged upload must exit non-zero"
+        Assert-True ($res.out -match '(?i)diverge') "output must say the branch has diverged -- actual: $($res.out)"
+        Assert-True ($res.out -match '(?i)merge') "output must tell the caller to merge first -- actual: $($res.out)"
+        Assert-True (-not (Test-Path (Join-Path $capDir 'invocations.log'))) "backend must NOT be invoked when origin is not an ancestor of HEAD"
+    } finally {
+        Remove-Item Env:\GSUA_STUB_CAPTURE_DIR -ErrorAction SilentlyContinue
+        Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+
+# =========================================================================
+if ($Only -eq 'fetch-failed-refused' -or $Only -eq 'all') {
+    Write-Host "--- fetch-failed-refused ---"
+    # The ancestor check reads the local origin/<branch> ref. If the pre-upload
+    # fetch fails, that ref may be stale (the NAS may hold newer commits), so a
+    # forced upload could overwrite NAS-side changes. The action must refuse
+    # before any backend call instead of checking against a stale ref.
+    $fx = New-BareFixture
+    $capDir = Join-Path $fx.tmp 'capture'
+    try {
+        Push-Location $fx.clone
+        try {
+            git config core.autocrlf false
+            [IO.File]::WriteAllText((Join-Path $fx.clone 'keep.txt'), "keep-v2`n", [Text.UTF8Encoding]::new($false))
+            git add -A
+            git commit -q -m "local ahead: fast-forward range, origin unreachable"
+            # Point origin at a path that does not exist: fetch fails, the
+            # remote-tracking ref origin/master stays (stale but an ancestor).
+            Invoke-GitQuiet @('remote', 'set-url', 'origin', (Join-Path $fx.tmp 'does-not-exist.git'))
+        } finally { Pop-Location }
+
+        $env:GSUA_STUB_CAPTURE_DIR = $capDir
+        $cfgPath = New-StubConfig -TmpDir $fx.tmp -CaptureDir $capDir
+        $res = Invoke-GitSyncUploadAhead -ClonePath $fx.clone -ConfigPath $cfgPath
+        Write-Host $res.out
+        Assert-True ($res.exit_code -ne 0) "upload must exit non-zero when the origin fetch fails"
+        Assert-True ($res.out -match '(?i)fetch') "output must name the fetch failure -- actual: $($res.out)"
+        Assert-True (-not (Test-Path (Join-Path $capDir 'invocations.log'))) "backend must NOT be invoked when the origin fetch failed"
+    } finally {
+        Remove-Item Env:\GSUA_STUB_CAPTURE_DIR -ErrorAction SilentlyContinue
+        Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+
+# =========================================================================
 if ($Only -eq 'local-align-after-success' -or $Only -eq 'all') {
     Write-Host "--- local-align-after-success ---"
     $fx = New-BareFixture
@@ -459,6 +574,70 @@ if ($Only -eq 'end-to-end-disposable-repo-lf-roundtrip' -or $Only -eq 'all') {
     } finally {
         Invoke-NasSsh "rm -rf '$testRoot'" | Out-Null
         $lsCheck = Invoke-NasSsh "test -e '$testRoot' && echo STILL_EXISTS || echo GONE"
+        Assert-True (($lsCheck -join '') -match 'GONE') "disposable NAS test root must be confirmed removed after cleanup -- actual: $lsCheck"
+        Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+
+# =========================================================================
+if ($Only -eq 'e2e-modify-tracked-file' -or $Only -eq 'all') {
+    Write-Host "--- e2e-modify-tracked-file (live SSH, disposable NAS repo) ---"
+    # Discriminating case for the always-Force fix: modify a file that the
+    # NAS repo already tracks. Before the fix the backend baseline guard
+    # refused this with "no baseline recorded".
+    $RemoteHostName = 'rumi725p.synology.me'
+    $Port    = 23231
+    $SshUser = 'root'
+    $SshKey  = 'C:\Users\Synology\.ssh\id_ed25519'
+    $ts      = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+    $testRoot = "/tmp/gsua-e2e-mod-$ts"
+
+    function Invoke-NasSshMod {
+        param([string]$Cmd)
+        $prevEAP = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try { $out = & ssh -o LogLevel=ERROR -o StrictHostKeyChecking=accept-new -p $Port -i $SshKey "$SshUser@$RemoteHostName" $Cmd } finally { $ErrorActionPreference = $prevEAP }
+        return $out
+    }
+
+    $tmp = New-TempDir
+    $clone = Join-Path $tmp 'clone'
+    try {
+        Invoke-NasSshMod "mkdir -p '$testRoot' && cd '$testRoot' && git init -q --bare origin.git && git clone -q '$testRoot/origin.git' work && cd work && git config user.email t@t.co && git config user.name t && printf 'seed\n' > seed.txt && git add -A && git commit -q -m seed && git push -q origin master" | Out-Null
+
+        Invoke-GitQuiet @('clone', '-q', '-b', 'master', "ssh://$SshUser@${RemoteHostName}:$Port$testRoot/work", $clone)
+        Assert-True (Test-Path (Join-Path $clone '.git')) "local clone of the disposable NAS repo must succeed"
+
+        if (Test-Path (Join-Path $clone '.git')) {
+            Push-Location $clone
+            try {
+                git config user.email test@example.com
+                git config user.name test
+                git config core.autocrlf false
+                [IO.File]::WriteAllText((Join-Path $clone 'seed.txt'), "seed`nmodified-line`n", [Text.UTF8Encoding]::new($false))
+                git add -A
+                git commit -q -m "local ahead: modify already-tracked seed.txt"
+                $expectedBlob = (& git rev-parse 'HEAD:seed.txt' | Select-Object -Last 1)
+            } finally { Pop-Location }
+
+            $res = Invoke-GitSyncUploadAhead -ClonePath $clone -RemoteRoot "$testRoot/work" -Branch 'master'
+            Write-Host $res.out
+            Assert-Equal 0 $res.exit_code "modifying a tracked file must upload successfully -- output: $($res.out)"
+            Assert-True ($res.out -notmatch 'no baseline recorded') "output must not contain the baseline-guard refusal -- output: $($res.out)"
+
+            $remoteBlob = (Invoke-NasSshMod "cd '$testRoot/work' && git rev-parse HEAD:seed.txt" | Select-Object -Last 1)
+            Assert-Equal $expectedBlob $remoteBlob "NAS seed.txt blob must be byte-identical to the local committed blob"
+
+            Push-Location $clone
+            try {
+                $remoteHeadSha = (Invoke-NasSshMod "cd '$testRoot/work' && git rev-parse HEAD" | Select-Object -Last 1)
+                $localHeadSha  = (& git rev-parse HEAD | Select-Object -Last 1)
+                Assert-Equal $remoteHeadSha $localHeadSha "local clone HEAD must equal the NAS repo's HEAD after local-align"
+            } finally { Pop-Location }
+        }
+    } finally {
+        Invoke-NasSshMod "rm -rf '$testRoot'" | Out-Null
+        $lsCheck = Invoke-NasSshMod "test -e '$testRoot' && echo STILL_EXISTS || echo GONE"
         Assert-True (($lsCheck -join '') -match 'GONE') "disposable NAS test root must be confirmed removed after cleanup -- actual: $lsCheck"
         Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
     }
