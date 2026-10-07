@@ -79,6 +79,7 @@
 - 2026-10-04（同日）：使用者裁示 item 32——`-IgnorePatterns` 陣列參數在 git-bash 呼叫下解析
   不穩定這個底層排查太瑣碎，不值得花力氣處理，直接封存，移至 `archive/`，待裁示項目由 5 項
   降為 4 項（38、39、52、53）。
+- 2026-10-07（同日第二輪，`C:\ClaudeCode` 機器，接在 synology-agent-script upload-ahead Force 修復之後）：步驟 1 wiki-save 三則筆記已發布到 agent-workspace（`172e6d2`）；步驟 2 `agent-framework` 三層收斂於 `30784eb`、`agent-space-rumi` 三層收斂於其後的新 HEAD、`agent-knowledge` NAS↔上游一致，`agent-workspace` NAS HEAD＝上游但 NAS 工作樹仍有 9 檔殘留異動＋`stash@{0}`，僅補寫 item 75 補充段落，未新增 item；步驟 3 `/framework-verify` 發現 `wiki-save-command`、`qa-coverage-verifier` 兩項 MISMATCH，`/framework-install` 後全數 `OK`；步驟 4 `/space-verify` 全 `OK`；步驟 6 `/permissions-organize` 無 stale rule、`[NO RULE]` 高頻 pattern 與 item 76 同一批（未新增規則），watermark 更新為 53、audit flag 已清。
 
 ## 待辦
 
@@ -159,7 +160,7 @@
 | [`check-state-items-consistency.ps1` 與以反引號列路徑的 STATE.md 不相容，asset-maintenance 專案 77 項全誤報 ORPHANED](items/close-check-rumi-item-72-consistency-script-incompatible-with-backtick-state-format.md) | 待處理（2026-10-06 project-run QA C8 發現；建議下一步見 item 72 全文） |
 | [`agent-workspace` NAS 工作樹第三度有併發未提交異動，且本輪 autostash 還原造成一次 STATE.md 衝突（已手動復原）](items/close-check-rumi-item-73-agent-workspace-nas-tree-concurrent-wip-third-recurrence-and-autostash-conflict.md) | 待處理（2026-10-06 本輪步驟 2；建議下一步見 item 73 全文） |
 | [`agent-space-rumi` 本機 clone 第六度 `DIVERGED`（ahead 2 / behind 7），測試合併 script-maintain `STATE.md` 內容衝突，已 `merge --abort`](items/close-check-rumi-item-74-agent-space-rumi-local-clone-sixth-diverged-state-md-conflict.md) | 待處理（2026-10-07 本輪步驟 2/4；`/space-verify` 因 DIVERGED 未跑部署層，建議下一步見 item 74 全文） |
-| [`agent-workspace` NAS 工作樹第四度有併發未提交異動，且 NAS 本地 HEAD 與上游分歧（ahead 3 / behind 4）](items/close-check-rumi-item-75-agent-workspace-nas-tree-fourth-concurrent-wip-and-head-diverged.md) | 待處理（2026-10-07 本輪步驟 2；建議下一步見 item 75 全文） |
+| [`agent-workspace` NAS 工作樹第四度有併發未提交異動，且 NAS 本地 HEAD 與上游分歧（ahead 3 / behind 4）](items/close-check-rumi-item-75-agent-workspace-nas-tree-fourth-concurrent-wip-and-head-diverged.md) | 待處理（2026-10-07 同日第二輪補充：HEAD 已收斂為 172e6d2，剩 9 檔髒工作樹＋殘留 autostash；見 item 75 補充段落） |
 | [`permission-lifecycle-clean.ps1` 經 `~/.claude/skills/` junction 執行時資料目錄解析錯誤（狀態檔寫進 clone、analyze 找不到腳本、audit flag 清不掉），另有 5 個 `[NO RULE]` 高頻 pattern 未加規則](items/close-check-rumi-item-76-permission-lifecycle-clean-script-junction-datadir-and-no-rule-patterns.md) | 待處理（2026-10-07 本輪步驟 6；本輪已改用 hook 目錄副本完成稽核，建議下一步見 item 76 全文） |
 | [`agent-workspace` NAS working tree 再度有其他 session 併發未提交異動（item 68 同型第二次），本輪未代為提交](items/close-check-rumi-item-70-agent-workspace-nas-tree-concurrent-wip-second-recurrence.md) | 待處理（2026-10-06 本輪步驟 2；建議下一步見 item 70 全文） |
 | [`synology-git-backend publish -Paths` 對被 `git mv` 移走的舊路徑 pathspec 失敗，省略舊路徑則刪除半邊不進 commit](items/close-check-rumi-item-71-publish-paths-git-mv-deletion-half-lost.md) | 待處理（2026-10-06；已另記 script-maintain todo，見 item 71 全文） |

@@ -21,3 +21,17 @@
 1. 負責 `asset-maintenance`（asset-set upload-path check）、`project-running-maintain`、`agent-workspace-maintain`、`synocam-web-ui-autotest` 的 session 各自完成後 commit，在 NAS 端 `git pull --rebase origin master`（工作樹乾淨後）再 `git push origin master`，三層才會對齊。
 2. 對齊後驗證：`git rev-list --left-right --count HEAD...origin/master` 為 `0 0`、`git status` 乾淨。
 3. 結構性對策同 item 68/70/73：發布一律走暫時 worktree 或 `--only` 路徑，不 autostash；多 session 共用 NAS 工作樹的併發問題請在 [[close-check-rumi-item-63-concurrency-guard-needed]] 一併設計。
+
+## 2026-10-07 稍後補充（同日第二輪 `/close-check-rumi`，另一個 session／machine 的收尾）
+
+- **HEAD 已收斂，工作樹仍髒**：本輪核對時 NAS `agent-workspace` 的 `ahead 3 / behind 4` 已消失——對方 session 的 asset-maintenance commit（`3050b1e`…`b4f3a8d`）已進上游；本輪的 wiki-save 筆記 commit `172e6d2`（3 則 inbox 筆記，用 `publish -Paths … -IgnoreNoise` 發布）已用 NAS 原生 `git push origin master` 推上游。NAS HEAD＝上游＝`172e6d2`；本機無 clone。
+- **未提交異動仍是同一批 9 個檔案**（`agent-workspace-maintain/STATE.md`、`items/todo-slides-ai-collab-update-refs.md`、`project-running-maintain` 的兩個 todo 與 `slides/project-run-operation/README.md`、被刪除的 `items/todo-slides-project-run.md`、`synocam-web-ui-autotest/runtime/items/` 的 `INDEX.md` 與兩個 test 檔）。它們的 mtime 全部是 `10:45:21.18x`（同一瞬間），且 `git stash list` 有一筆 `stash@{0}: On master: autostash`（同樣 10:45:21）——判斷是另一個 session 跑 `pull --rebase --autostash` 時還原／殘留的結果，不是人正在逐檔編輯；內容語意一致（`todo-slides-project-run` → `done-slides-project-run` 的連結改名，`archive/done-slides-project-run.md` 已在 HEAD），但 `todo-slides-project-run.md` 在 HEAD 仍存在，所以工作樹是「改名收尾做了一半」。
+- **本輪沒有 commit 這批異動**：理由同 item 73／75 原文（無法確認擁有者已完成；synocam 的 76 行新增與 stash 內容不屬於本輪任務）。本輪只提交自己的三個 inbox 檔。
+- **`publish` 的已知副作用再度出現**：因工作樹髒，`publish -IgnoreNoise` 在 commit 成功後 `git pull --rebase origin` 以 "cannot pull with rebase: You have unstaged changes" 失敗，commit 留在 NAS 本機未 push，需手動 `git push`（已做）。這是 STATE.md 已有記載的 `publish-ignorenoise-then-rebase-fails` 同型問題，髒工作樹不清掉就每次都會復發。
+- 另順帶：同輪發現 NAS `agent-framework` 有 2 個未 push 的 commit（`70db588`、`30784eb`，wiki-save 相關，工作樹乾淨），已用 NAS 原生 `pull --rebase`＋`push` 推上游，並 `merge --ff-only` 對齊本機 clone（`30784eb`）；該 repo 三層已一致，不需另立 item。
+
+### 補充後的建議下一步（取代上方第 1 點的前提）
+
+1. 由擁有者（`project-running-maintain` slides 收尾的 session／`synocam-web-ui-autotest` 的 session）確認該批異動：完成者 `git add -- <自己的路徑>` ＋ commit ＋ push；若是殘留，則 `git stash show -p stash@{0}` 對照後 `git checkout -- <路徑>`（務必先確認內容已在上游或 stash 內）再 `git stash drop`。
+2. 清乾淨後驗證：`git status` 乾淨、`git stash list` 為空、`git rev-list --left-right --count HEAD...origin/master` 為 `0 0`。
+3. 結構性對策不變（見 item 63／68／73）：避免 `--autostash`；髒工作樹存在時 `publish` 一律預期要手動補 push。
