@@ -28,3 +28,7 @@ CRLF 換行）與已部署檔（`~/.claude/commands/project-run.md`，LF 換行�
   不代為執行修改。
 - 與既有 [[todo-deploy-item-batch-check-20260930]]（批次模式缺口）是同一支 script 的不同面向問題，
   若之後排進維護排程可一併處理，不必分兩次改動同一支 script。
+
+## 結案紀錄（2026-10-07，無需修改）
+
+已於 2026-10-04 由 agent-framework commit `05377d9`（deploy-item.ps1: normalize line endings before SHA256 comparison）修復：`Get-NormalizedHash` 比對前將 CRLF/CR 轉 LF。驗證：以 LF 版 `project-run.md` 當部署目標、CRLF 版為來源執行 `deploy-item.ps1 -Op check -ItemId project-run-command`，回 `OK`（不再誤報 MISMATCH）。本項建議步驟已完成，未改任何檔案。

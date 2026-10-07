@@ -1,4 +1,4 @@
-# synology-agent-script.ps1  v1.3.4
+# synology-agent-script.ps1  v1.3.5
 # Unified agent CLI for general local file operations on this machine.
 # Split out of synology-git-tools.ps1 (v0.2.0): git-* and todo-* actions are dropped --
 # use synology-git-backend.ps1 directly for git-*, and script-steward.ps1 for todo-*.
@@ -35,6 +35,9 @@
 #   instead of letting Remove-Item surface an opaque .NET "item in use" exception
 #   after the compress/copy/hash work already ran (see project/
 #   synology-agent-script-maintain/items/todo-archive-move-cwd-lock-20261002.md).
+#
+# v1.3.5 (upload-ahead trailing blank lines): Do-GitSyncUploadAhead now reads the HEAD blob as raw bytes instead of
+#   joining PowerShell output lines, so trailing blank lines are preserved (CRLF still normalized to LF).
 #
 # v1.3.4 (git-sync-status MSYS warning): Get-NasLeg now prints a one-line stderr warning (ASCII) when RemoteRoot is a
 #   known Git Bash rewrite of a POSIX path (C:/Program Files/Git/..., msys64, cygwin) instead of silently reporting
@@ -904,12 +907,16 @@ function Do-GitSyncUploadAhead {
         Push-Location $ClonePath
         try {
             foreach ($path in $classification.uploads) {
+                # Read the blob as raw bytes (cmd.exe redirection), NOT through PowerShell's
+                # line-splitting pipeline: `$raw -join "`n"` used to drop trailing blank lines.
+                $blobTmp = Join-Path $tempDir ([Guid]::NewGuid().ToString('N') + '.blob')
                 $prevEAP = $ErrorActionPreference
                 $ErrorActionPreference = 'Continue'
-                try { $raw = & git show "HEAD:$path" 2>&1 } finally { $ErrorActionPreference = $prevEAP }
+                try { & cmd.exe /c "git show `"HEAD:$path`" > `"$blobTmp`" 2>NUL" } finally { $ErrorActionPreference = $prevEAP }
                 if ($LASTEXITCODE -ne 0) { throw "git-sync-upload-ahead: git show HEAD:$path failed" }
 
-                $content = ($raw -join "`n")
+                $content = [Text.UTF8Encoding]::new($false).GetString([IO.File]::ReadAllBytes($blobTmp))
+                Remove-Item -LiteralPath $blobTmp -Force -ErrorAction SilentlyContinue
                 $content = ($content -replace "`r`n", "`n") -replace "`r", "`n"
                 if ($content.Length -gt 0 -and -not $content.EndsWith("`n")) { $content += "`n" }
 
@@ -993,7 +1000,7 @@ function Do-GitSyncUploadAhead {
 function Do-Describe {
     $manifest = [ordered]@{
         name    = 'synology-agent-script'
-        version = 'v1.3.4'
+        version = 'v1.3.5'
         actions = @(
             'describe',
             'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',

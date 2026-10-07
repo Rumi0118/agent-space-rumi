@@ -12,7 +12,8 @@
 # (same technique as synology-git-backend's nas-sync-actions.tests.ps1
 # no-crlf-pollution case).
 #
-# Usage: -Only git-show-lf-normalization | filemap-and-delete-dispatch |
+# Usage: -Only git-show-lf-normalization | trailing-blank-lines-preserved |
+#               filemap-and-delete-dispatch |
 #               local-align-after-success | dirty-worktree-aborts |
 #               force-forwarded | diverged-refused | fetch-failed-refused |
 #               end-to-end-disposable-repo-lf-roundtrip |
@@ -236,6 +237,48 @@ if ($Only -eq 'git-show-lf-normalization' -or $Only -eq 'all') {
             if ($entry) {
                 Assert-True ($entry.hex -notmatch '(?i)(^|\s)0d(\s|$)') "uploaded caf.txt content must contain NO 0d (CR) byte -- hex: $($entry.hex)"
                 Assert-True (-not $entry.has_bom) "uploaded caf.txt content must have NO UTF-8 BOM"
+            }
+        }
+    } finally {
+        Remove-Item Env:\GSUA_STUB_CAPTURE_DIR -ErrorAction SilentlyContinue
+        Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+
+# =========================================================================
+if ($Only -eq 'trailing-blank-lines-preserved' -or $Only -eq 'all') {
+    Write-Host "--- trailing-blank-lines-preserved ---"
+    $fx = New-BareFixture
+    $capDir = Join-Path $fx.tmp 'capture'
+    try {
+        Push-Location $fx.clone
+        try {
+            git config core.autocrlf false
+            # blank.txt ends with TWO newlines (LF blob); crlf-blank.txt is a CRLF blob that ends with two CRLFs.
+            [IO.File]::WriteAllBytes((Join-Path $fx.clone 'blank.txt'), [byte[]](0x61,0x0a,0x0a))
+            [IO.File]::WriteAllBytes((Join-Path $fx.clone 'crlf-blank.txt'), [byte[]](0x62,0x0d,0x0a,0x0d,0x0a))
+            git add -A
+            git commit -q -m "local ahead: files ending in blank lines"
+        } finally { Pop-Location }
+
+        $env:GSUA_STUB_CAPTURE_DIR = $capDir
+        $cfgPath = New-StubConfig -TmpDir $fx.tmp -CaptureDir $capDir
+        $res = Invoke-GitSyncUploadAhead -ClonePath $fx.clone -ConfigPath $cfgPath
+        Write-Host $res.out
+        Assert-Equal 0 $res.exit_code "git-sync-upload-ahead invocation must succeed"
+
+        $reportPath = Join-Path $capDir 'report.json'
+        Assert-True (Test-Path $reportPath) "stub must have been invoked and written report.json"
+        if (Test-Path $reportPath) {
+            $report = Get-Content $reportPath -Raw -Encoding UTF8 | ConvertFrom-Json
+            $want = @{ 'blank.txt' = '61 0a 0a'; 'crlf-blank.txt' = '62 0a 0a' }
+            foreach ($k in $want.Keys) {
+                $entry = $report.entries | Where-Object { $_.remote -eq $k } | Select-Object -First 1
+                Assert-True ($null -ne $entry) "file-map must include an entry for $k"
+                if ($entry) {
+                    $got = ((([string]$entry.hex) -split '\s+' | Where-Object { $_ }) -join ' ').ToLower()
+                    Assert-Equal $want[$k] $got "uploaded $k must keep every trailing newline (blob-exact after CRLF->LF)"
+                }
             }
         }
     } finally {
