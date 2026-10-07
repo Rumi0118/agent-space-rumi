@@ -177,6 +177,7 @@
 | [agent-space-rumi NAS working tree 有 live peer 的未提交 WIP（publish-paths 修復進行中），步驟 2 未納入 commit](archive/close-check-rumi-item-86-agent-space-rumi-nas-tree-live-peer-wip-publish-paths-fix.md) | 已解決（2026-10-08：該 3 筆已由 peer 於 `2c5a808` 發布；NAS 樹實測乾淨。這次對 NAS 髒樹的卡點另以 `sync-upload-ahead -TempWorktree` 從工具面解決，backend v2.15.0） |
 | [`skill/permission-lifecycle/watermark.json` 以未追蹤檔案存在 agent-space-rumi 本機 clone，造成 `/space-verify` 長期 DIRTY](items/close-check-rumi-item-87-permission-lifecycle-watermark-json-untracked-blocks-space-verify.md) | 待處理（需使用者裁示 .gitignore 或清除） |
 | [permission-lifecycle Signal B 計數異常（2870 vs 實際 53）與 8 個無 allow rule 高頻 pattern](items/close-check-rumi-item-88-permission-lifecycle-signal-b-count-mismatch-and-no-rule-patterns.md) | 待處理（需 asset-set 流程修 hook；pattern 需使用者裁示） |
+| [agent-workspace NAS working tree 有其他 session 未提交的進行中內容，步驟 2 無法達成乾淨](items/close-check-rumi-item-89-agent-workspace-nas-tree-peer-wip-uncommitted.md) | 待處理（等對應 session 完成；2026-10-08） |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers

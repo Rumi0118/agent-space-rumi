@@ -18,3 +18,10 @@
 
 1. 先查是誰寫入（`permission-lifecycle-clean.ps1` 的 `update-watermark` 是否曾以 repo 路徑執行；本輪步驟 6 已改用 `hooks\permission-lifecycle\` 那份，該份更新為 2026-10-08）。
 2. 確認無讀取者後，用 `archive-move` 或 `.trash` 清掉 repo 內那份，並在 `.gitignore` 加規則防再發；或改在 `space-verify` 的忽略清單補一項。
+
+## 2026-10-08 復發補充
+
+- 本輪步驟 4：`/space-verify` 同步層 `DIRTY`（僅此一檔），`/space-install`（bootstrap-install.ps1）因此 `RESULT: REFUSED (sync-status=DIRTY)`；七個部署項目逐項 check 皆 `OK`，實際部署沒有問題。
+- 本輪步驟 6 從 `~/.claude/skills/permission-lifecycle`（junction 指向 repo 內的 `skill/permission-lifecycle`）執行 `update-watermark`，把 `{"count":53,"date":"2026-10-08"}` 又寫回 repo 內這份——即上面「建議下一步 1」要避免的路徑；同一份下 `list-stale` 報 `rule-log is empty`、`analyze` 報 `analyze-execution-log.ps1 not found next to this script`（腳本在上一層目錄，不在 `script/`），所以本輪稽核實際上只能做到 update-watermark。
+- 為什麼 agent 不能直接處理：同上（治理檔／共用設定需使用者裁示）。
+- 建議下一步：同上；另外 `/permissions-organize` 應改從 `hooks\permission-lifecycle\` 實際資料目錄執行，才有 rule-log 可稽核，也不會再污染 repo。

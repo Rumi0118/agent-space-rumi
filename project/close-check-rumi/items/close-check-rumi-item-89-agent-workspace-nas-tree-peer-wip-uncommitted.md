@@ -1,0 +1,13 @@
+# close-check-rumi-item-89：agent-workspace NAS working tree 有其他 session 未提交的進行中內容
+
+## 現象
+
+2026-10-08 步驟 2：`/home/jenkins/agent-workspace` NAS working tree 有未提交異動，與本次 session 無關：`SNQ-WIKI-ARCHITECTURE.md`、`asset-maintain/asset-maintenance/STATE.md`、`todo-framework-install-claude-md-section` 的 rename（staged）加 `execution/` 未追蹤資料夾、`synocam/synocam-web-ui-autotest/TARGET.md` 與兩個 `runtime/items/test_*.md`。本次 wiki-save 的 publish 因此被 publish-noise-guard 擋下，改用 `-IgnoreNoise`（只提交 -Paths，噪音不動、有稽核紀錄）；NAS 上同時有他 session 已 commit 但未 push 的 `dcccbd9`，隨本次 push 一起上去（`5603db7..1d4a152`）。三層 HEAD 一致，但 NAS `git status` 仍不乾淨。
+
+## 為什麼 agent 不能直接處理
+
+這些是其他 session 進行中的工作（含 staged rename 與尚在寫入的 `execution/`），原則上要由它們自己完成並提交；替它們 commit 會把半成品發布，且無法判斷哪些是完成態。步驟 2「全部 status 乾淨」因此不能由本 session 達成。
+
+## 建議下一步
+
+等對應 session 完成並自行 publish；下次 `/close-check-rumi` 再核對 `agent-workspace` NAS `git status`。若確認無人持有，由使用者裁示逐項提交或封存。
