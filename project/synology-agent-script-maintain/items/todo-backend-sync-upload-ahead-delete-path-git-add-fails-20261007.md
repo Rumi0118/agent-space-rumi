@@ -26,3 +26,27 @@ SSH step failed (exit 128): git add (scoped)
 
 **建議方向**：backend 對 delete 路徑改用 `git add -A -- <paths>` 或只對 upload 路徑做 scoped add（刪除已由
 `git rm` staged）；加測試（批次含刪檔）。為 `synology-git-backend` 範圍，依該資產治理流程處理。
+
+## 目前的手動繞法（backend 修好前）
+
+本機領先批次含刪檔或 `git mv` 時，`git-sync-upload-ahead` 無法一次落地，改用下列步驟
+（2026-10-07 實際用過兩次，皆成功）。前提：本機工作樹乾淨、`git-sync-status` 為 `LOCAL_AHEAD`、
+`origin/<branch>` 是 HEAD 的祖先。
+
+1. 確認 NAS 工作樹是乾淨的（`git status --porcelain` 為空）；若上一次 `git-sync-upload-ahead` 失敗過，
+   NAS 會留著已上傳、已 staged 刪除、未 commit 的半完成狀態，這時改為核對髒檔都是自己的，再接續步驟 3。
+2. 在 NAS 端對每個被刪除的路徑執行 `git rm -q -- <path>`。
+3. 對每個新增／修改的路徑，把本機 blob 轉成 LF 後 scp 上去：`git show HEAD:<path> | tr -d '\r' > tmp`，
+   再 scp 到 `<RemoteRoot>/<path>`。不要直接 scp 工作樹檔案（autocrlf 會帶入 CRLF）。
+4. 逐檔比對 NAS 端 `sha1sum` 與本機 `tmp` 的 `sha1sum`，任一不符就停下來查。
+5. 用 `synology-git-backend.ps1 -Action nas-commit-native -BranchName <branch> -Message <訊息> -RemoteRoot <RemoteRoot>`
+   （連同 RemoteHost／Port／SshUser／SshKey）commit 並 push；它只 commit NAS 工作樹當下的髒檔。
+6. 本機 `git fetch origin`，確認 `git diff --ignore-cr-at-eol HEAD origin/<branch>` 為空，
+   然後 `git branch backup/pre-sync-<時間>` 並 `git checkout -B <branch> origin/<branch>` 對齊。
+7. 以 `git-sync-status` 確認為 `OK`。
+
+注意：Git Bash 呼叫時要設 `MSYS_NO_PATHCONV=1`，否則 `/home/...` 會被轉成 Windows 路徑（見
+`todo-git-sync-status-nonposix-remoteroot-silent-unreachable-20261007.md`）。NAS 上會是單一 commit，
+不保留本機的多個 commit 歷史，這與 `git-sync-upload-ahead` 正常行為相同。
+
+此繞法在 backend 修好、`git-sync-upload-ahead` 能處理含刪檔批次之後即可移除。
