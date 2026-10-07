@@ -119,7 +119,7 @@
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
 | 2026-10-07 | `synology-git-backend` v2.13.0 的其他部署副本尚未同步 | [items/todo-backend-v2130-other-deployment-copies-sync-20261007.md](items/todo-backend-v2130-other-deployment-copies-sync-20261007.md) |
-| 2026-10-07 | `synology-git-backend` 三個既有 self test 失敗待釐清 | [items/todo-backend-selftests-preexisting-failures-20261007.md](items/todo-backend-selftests-preexisting-failures-20261007.md) |
+| 2026-10-07 | `synology-git-backend` 三個既有 self test 失敗待釐清 | [archive/done-backend-selftests-preexisting-failures-20261007.md](archive/done-backend-selftests-preexisting-failures-20261007.md) |
 | 2026-10-07 | `synology-git-backend` v2.13.0 遺留的測試缺口與 `remove-commit` 範圍問題 | [items/todo-backend-v2130-test-gaps-and-remove-commit-scope-20261007.md](items/todo-backend-v2130-test-gaps-and-remove-commit-scope-20261007.md) |
 | 2026-10-07 | 上傳通道會把 CRLF 工作副本整檔送上 NAS | [items/todo-ship-channel-autocrlf-crlf-blobs-20261007.md](items/todo-ship-channel-autocrlf-crlf-blobs-20261007.md) |
 | 2026-10-07 | 把不屬於本專案的 9 個 item 搬到各自對應的專案 | [items/todo-out-of-scope-items-move-to-owner-projects-20261007.md](items/todo-out-of-scope-items-move-to-owner-projects-20261007.md) |

@@ -35,7 +35,7 @@
 - 本資產完成一輪更新後，須 publish 到 claude-skills repo 遠端 `03-skills/tools/synology-git-backend/`（README / USER-PROMPT / SKILL / .ps1 / hooks / tests），本機 `.basehash` sidecar 同步 refresh
 - 除本路徑外另有兩個實體部署點（`06-utils/claude-tools/synology-git-backend.ps1` 與本機非 git 管控的 `C:\Users\User\.claude\tools\synology-git-backend\synology-git-backend.ps1` 執行時實際使用的 runtime 副本，2026-09-20 修正——原記載的 `C:\ClaudeCode\work-script\...` 路徑已不存在，屬過期記錄）；三者是否收斂為一份、各自現況與消費者，見 `07-plans/synology-git-backend-upload-reliability/` 的 Evidence
 
-## 呼叫慣例與已知陷阱
+- **呼叫慣例與已知陷阱**
 
 - backend 對 remote 做 `write`/`publish`/`write-commit`/`remove-commit`/`push-files` 等 mutate 後，本機這份 clone 的分支指標不會自動跟著移動；要在本機再做 `git status`/`diff`/`log` 等核對前，須先 `git fetch && git pull --ff-only`
 - `write` 動作只支援 `-LocalFile`（從本機檔案讀內容上傳），不支援 `-Body`/`-BodyFile` 這類直接塞字串的參數
@@ -49,7 +49,7 @@
 - tar 封存陷阱：組 `tar -czf` 等指令時不要用 Windows 絕對路徑（例如 `C:\...`）當輸出或參照路徑，MSYS 版 tar 會把磁碟機字母誤判為遠端 host 前綴而失敗（`tar (child): Cannot connect to C: resolve failed`）；改用先 `cd` 到來源目錄、以 POSIX 風格相對路徑組指令
 - **`git-read` 落地的 CJK 檔案用 `Get-Content` 檢視會顯示 mojibake（純顯示層問題，檔案本身完好）**：這是本機 PowerShell console 用系統 codepage（本機 CP950）輸出中文內容造成的顯示失真，不是 `git-read` 寫壞了檔案——檔案落地後仍是正確的 UTF-8。看到亂碼時不要誤判成內容損毀而重新處理，改用 Read 工具或其他明確以 UTF-8 解碼的方式（例如 `Get-Content -Encoding UTF8`）檢視即可看到正確內容。（與 `ps1-cjk-anchor-mojibake` 是不同案例：那條是 `.ps1` 腳本內 CJK 字面值在**解析期**被誤譯，屬真實內容損毀；這條純屬**顯示層**失真，兩者修法不同，不要混記。）
 
-## native-publish-verify.ps1（companion script，2026-10-02 新增）
+- **native-publish-verify.ps1（companion script，2026-10-02 新增）**
 
 - 與本體 `synology-git-backend.ps1` 同資料夾下的獨立新檔案，**不修改、不依賴**本體的
   write/publish/write-commit/remove-commit 內部邏輯——本體這些動作仍是透過自身的 scp／
