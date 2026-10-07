@@ -118,3 +118,29 @@ status: todo
   4. `remove-commit` → 納入範圍，加 S5 並修探測迴圈。
   5. AC-7／AC-8 → 以收尾本身作實機驗證，三 todo 一併封存。
 - 未另請示、直接納入 Plan 的機械性缺口：偏離來源 todo 固定動作的取捨（Reuse 已述）、分類邊界與負向測試、單引號路徑 quoting 共用（sync-upload-ahead Phase 4 `git rm` 未轉義，S3 一併涵蓋；單引號路徑若無法處理則於 Contract 記為範圍外）、`$script:SgbLastCommittedPaths` 分類後仍含舊路徑、其他部署副本同步、RED 須含預期錯誤字串、MSYS 路徑陷阱。
+
+## 路徑判定
+
+Heavy path（改動共享的 governed asset `synology-git-backend`、且 publish 路徑難以逆轉）。實際落地 commit：cfd245b（red-tests）、630e604（core-fix + sync-upload-ahead-verify）、fbc01ea（docs-version）、d79f318（QA 重工）。
+
+## QA 紀錄
+
+- `check-references.ps1`（`synology-git-backend.ps1`／`SKILL.md`／`README.md`）：命中多為 basename 關聯；語意相關者為 `synology-agent-script` 的 SKILL/README（透過 backend 做 archive／publish，行為契約未變）與 `close-check-rumi`（不涉 publish 內部）；結論：無需連動修改。
+- `check-state-items-consistency.ps1`：收尾後重跑結果見「Closeout」。
+- `qa-coverage-verifier` 執行後審核發現並已重工（d79f318）：F6 換行符被 autocrlf 整檔改成 CRLF（已還原 LF，並確認 NAS blob CR=0）、F3 publish 對未知路徑會半 staged（改為 stage 前就報 `did not match any files`）、F4 `-DeletePaths` 已不存在的路徑讓整批失敗（`-AllowUnknownPaths`，冪等略過）、F1 非 ASCII rename 被 noise-guard 誤判（`core.quotepath=false`）、F5 dir1／dir10 邊界與 F8 文件缺漏／USER-PROMPT 非原話（改為使用者原話）。新增 S1-cjk、S1-dir10、強化 S1-neg、S3-gone；其中 S1-cjk／S1-neg／S3-gone 對 630e604 舊碼實測 RED。
+- 未修、如實揭露：F2 related-leftover 的「警告並跳過 rebase」分支實務難觸發，僅靜態驗證，未有自動測試；F7 `remove-commit` 會把 `-RemotePath` 範圍外的 rename 新路徑一併帶進同一 commit（已於 README 註明，無獨立測試）。
+- 流程偏離揭露：未建立 execute-item Execution Context、未跑 `coverage-pass.ps1`；以 RED→GREEN 直接落地（先寫測試對舊碼確認 RED 再修）。`PreToolUse` guard hook 尚未註冊，`allowed_paths` 為自律。
+- 其他部署副本（`06-utils/claude-tools/synology-git-backend.ps1`、本機 runtime 副本、claude-skills 遠端 `03-skills/tools/synology-git-backend/`）本次未同步；本資產目錄現無 `.basehash` 追蹤檔。此為已知待決事項，另列於回報。
+
+### 逐條 AC 結果
+
+| AC | 結果 | 證據 |
+|---|---|---|
+| AC-1 | PASS | S1-file／S1-folder／S1-space／S1-cjk 不帶 `-IgnoreNoise` 成功、HEAD 含兩半、已推送；S1-dir10 守住前綴邊界；S4-noise 仍擋無關髒檔 |
+| AC-2 | PASS（部分靜態） | S2-rebase／S2-skiprebase 只給新路徑時舊路徑自動納入；S2-unrelated 不誤報；related-leftover 警告分支僅靜態驗證 |
+| AC-3 | PASS | S3 單一 commit 含上傳與刪除；S3-gone 冪等 |
+| AC-4 | PASS | S4-plain／noise／ignorenoise／addall 在新舊碼皆 GREEN；`nas-sync-actions.tests.ps1` PASS |
+| AC-5 | PASS | `tests/publish-staged-deletion.tests.ps1` 全 PASS；S1／S2／S3／S5 對舊碼 RED（含 pathspec 錯誤字串） |
+| AC-6 | PASS | header／`describe`／SKILL.md 皆 v2.13.0；`check-version-and-publish-scope.tests.ps1` PASS；無 CHANGELOG；USER-PROMPT append 使用者原話；README／SKILL 暫行做法標為可移除 |
+| AC-7 | 見 Closeout | |
+| AC-8 | 見 Closeout | |
