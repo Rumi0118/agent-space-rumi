@@ -2,7 +2,7 @@
 source: items/todo-basehash-guard-no-baseline-helper-20260911.md（2026-10-06 補充段）
 source_heading: "git-sync-upload-ahead 因 baseline-guard 必定失敗（Force 未轉傳）"
 original_date: 2026-10-06
-status: todo
+status: done
 ---
 
 ## git-sync-upload-ahead 因 baseline-guard 必定失敗（`-Force` 未轉傳給 backend）
@@ -130,7 +130,22 @@ asset-set；tdd 無獨立 README，不列入）。由 `[[execute-item]]` 走 RED
 - Contract：已 commit（a4db83a）
 - Plan：已 commit（2c85286）；Plan QA Gate 通過
 - Execute：完成（execute-item exec-20261007-git-sync-upload-ahead-force，12 項全 GREEN，已寫 _audit.log）
-- QA：進行中（check-references、§11、qa-coverage-verifier 已跑，QA rework 已做；待：AC-4 實機上傳、AC-5 describe/git-sync-status、複驗）
+- QA：完成（check-references、§11、qa-coverage-verifier、QA rework、AC-4 實機上傳、AC-5 回歸皆已執行；AC-1/2/3/5/6 PASS，AC-4 FAIL 且原因已拆出，見 Session Log 與驗收結果）
+- 結案：2026-10-07 搬進 `archive/`（修復範圍內的目標已達成；AC-4 的失敗原因屬 backend／wrapper 的另一個缺陷，已另立 todo）
+
+### 驗收結果（2026-10-07）
+
+- AC-1 PASS：`$backendArgs` 含 `Force = $true`，其餘欄位不變。
+- AC-2 PASS：RED→GREEN 皆有紀錄（舊碼 stub 收不到 `-Force`），原 5 個情境仍 PASS，現共 9 個情境 PASS。
+- AC-3 PASS：script 檔頭／`describe`／SKILL.md frontmatter 皆 v1.3.3，note 已補；tests/self 相對基準線無回歸（11/13，2 支既有過期檢查，另立 todo）；SKILL.md 與 script 純 ASCII。
+- AC-4 **FAIL（部分達成）**：
+  - 達成：對 agent-space-rumi 的領先 commit 實際呼叫 `git-sync-upload-ahead`，輸出**不再出現** `no baseline recorded`，scp 上傳階段成功（Force 轉傳有效）。
+  - 失敗：該批 commit 含刪檔，backend `sync-upload-ahead` 在 `Invoke-PublishCore` 的 scoped `git add` 對已 `git rm` 的路徑報 `pathspec did not match`，未產生 commit。→ 依 Plan 退回 `nas-commit-native` 收尾（NAS commit `bf975d7`，已 push）。
+  - 雜湊比對：13 個髒檔中 12 個與本機 blob（LF 正規化後）逐位元相同；1 個（`todo-basehash-guard-…md`，blob 結尾有 2 個換行）被 wrapper 讀 blob 時丟掉 1 個換行，已手動 scp 精確內容補正後雜湊一致。
+  - 本機對齊：已建立 `backup/pre-sync-*` 分支並 `checkout -B master origin/master`，與 origin 的差異僅該 md 檔的 CRLF/LF（忽略 CR 後相同）。
+  - 兩個失敗原因皆在本項 Out of scope（backend／wrapper 的另一缺陷），已拆成獨立 todo：`todo-backend-sync-upload-ahead-delete-path-git-add-fails-20261007.md`、`todo-upload-ahead-trailing-blank-line-dropped-20261007.md`。
+- AC-5 PASS：`describe` 回 v1.3.3；`git-sync-status` 落地後為 `OK`（local／NAS head 同為 `bf975d7`）。
+- AC-6 PASS：diverged 時拒絕上傳、不呼叫 backend，有 RED→GREEN 測試；實際上也在 QA 時擋下過一次真實的 DIVERGED（ahead 3／behind 10）。
 
 ## Session Log
 
@@ -148,3 +163,4 @@ asset-set；tdd 無獨立 README，不列入）。由 `[[execute-item]]` 走 RED
   - m-1（merge-base 退出碼 128 被一律說成 diverged）、m-2（detached HEAD／非 master 分支無測試）→ 不修，記錄於此。
   - m-3（範圍外新增的 3 支 `tests/self/readme-*.ps1`，用於覆蓋 README bullet、execute-item coverage-pass 要求）→ 於此補登記，全 PASS 無害。
   - m-4（`SKILL.md.basehash` sidecar 與新內容不符）→ 由 backend publish 流程維護，與 todo-basehash-guard 同源，不手改。
+- 2026-10-07：AC-4／AC-5 實機驗證與結案。前置誤判：Git Bash 的 MSYS 路徑轉換把 `-RemoteRoot /home/...` 轉成 Windows 路徑，`git-sync-status` 因而靜默回報 `NAS_UNREACHABLE`（NAS 實際可連），加 `MSYS_NO_PATHCONV=1` 後正常；已另立 todo。結果見「驗收結果」。另立的後續 todo（皆 2026-10-07）：backend 含刪檔批次 `git add` 失敗、wrapper 結尾空行丟失、NAS TOCTOU／未提交 WIP（M-2 B/C）、過期 tests/self 與權威 suite 既有失敗、非 POSIX RemoteRoot 靜默 UNREACHABLE。

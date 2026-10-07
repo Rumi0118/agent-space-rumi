@@ -62,3 +62,8 @@ no-baseline helper」同一叢集的具體新實例。**（2026-10-06 更正：�
 
 ---
 
+
+**2026-10-07 追記**：`git-sync-upload-ahead` 的 `-Force` 轉傳已於 v1.3.3 修復並結案
+（[archive/done-git-sync-upload-ahead-force-not-forwarded-20261006.md](../archive/done-git-sync-upload-ahead-force-not-forwarded-20261006.md)），
+該 action 不再受 baseline-guard 阻擋（改以祖先檢查把關）。本檔「baseline mismatch 修法是否固化成 helper」
+的評估範圍不變、仍待辦。

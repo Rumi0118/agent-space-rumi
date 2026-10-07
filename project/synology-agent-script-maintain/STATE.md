@@ -17,10 +17,11 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（50 項）
+## 已完成索引表（51 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-07 | 2026-10-06 `/project-run` 從 basehash-guard 待辦拆出的獨立修復項：`git-sync-upload-ahead` 未把 `-Force` 轉傳給 backend `sync-upload-ahead`，對已追蹤檔案必定「no baseline recorded」——已於 2026-10-07 以 heavy path 修復並結案（v1.3.3：一律 `-Force`＋`origin/<branch>` 祖先檢查擋 DIVERGED＋fetch 失敗 fail-closed，測試 9 情境、tests/self 升版）；AC-4 實機上傳不再出現 no baseline，但該批含刪檔時 backend `git add` 失敗、改由 `nas-commit-native` 落地（記為 AC-4 FAIL），失敗原因另立 todo | [archive/done-git-sync-upload-ahead-force-not-forwarded-20261006.md](archive/done-git-sync-upload-ahead-force-not-forwarded-20261006.md) |
 | 2026-10-06 | 2026-10-06 `/project-run` 使用者裁示「運行目標以現行核心文件為準」後逐條核對歸檔：`git-sync-status` 六路分類器缺少 `NAS_UNREACHABLE` 獨立分類的待辦，本身已有 2026-10-04 完整 Contract（5 條驗收標準）但無 Execute/QA 收尾紀錄；核對現行 `synology-agent-script` SKILL.md（v1.3.1，七路分類已含 `NAS_UNREACHABLE`，順序為 DIRTY 之後、ahead/behind 之前）與 `tests/git-sync-status.tests.ps1`（`nas-unreachable`／`dirty-wins-over-unreachable` 兩案例均存在），5 條驗收標準逐項核對皆 PASS，判定為已落地但收尾紀錄遺漏 | [archive/todo-nas-unreachable-classification-gap-20261002.md](archive/todo-nas-unreachable-classification-gap-20261002.md) |
 | 2026-10-06 | 2026-10-06 `/project-run` 盤點歸檔：舊待辦指 `synology-git-tools` config.json 的 `todoPath` 欄位寫死，核對現行 `synology-agent-script` SKILL.md `## Config` 段落已無此欄位，且該資產明文 todo-* 職責已不在範圍內，問題標的已消失，判定 moot | [archive/todo-backlog-script-config-hardcoded-path.md](archive/todo-backlog-script-config-hardcoded-path.md) |
 | 2026-10-06 | 2026-10-06 `/project-run` 盤點歸檔：舊待辦「補回 git-remove verb 與 publish pull-rebase 保護」拆兩半核對後分別處置——`git-remove` 半邊已由現行 `synology-git-backend`（`remove`/`remove-commit`）涵蓋，判定 moot；`--autostash` 半邊**仍未解決**，與既有 `items/todo-publish-ignorenoise-rebase-fail-20260914.md`（2026-10-05 仍在復發）重複，改以該檔案為現行追蹤點，本檔案歸檔不代表該能力缺口已解決 | [archive/todo-backlog-git-remove-verb-and-pull-rebase-protection.md](archive/todo-backlog-git-remove-verb-and-pull-rebase-protection.md) |
@@ -72,11 +73,15 @@
 | — | publish noise檢測缺partial-force選項，已解決（2026-09-04） | [archive/todo-backlog-publish-partial-force-solved.md](archive/todo-backlog-publish-partial-force-solved.md) |
 | — | 新增「單檔原子讀取-比對-覆寫-commit」動作，防止多session併發改同一檔案的內容衝突，已完成（2026-09-05） | [archive/todo-backlog-atomic-write-commit-action-done.md](archive/todo-backlog-atomic-write-commit-action-done.md) |
 
-## 待辦索引表（83 項）
+## 待辦索引表（90 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
-| 2026-10-06 | 2026-10-06 `/project-run` 從 basehash-guard 待辦拆出的獨立修復項：`git-sync-upload-ahead` 呼叫 backend `sync-upload-ahead` 時未帶 `-Force`（暫存路徑每次全新，baseline-guard 必定「no baseline recorded」），對已追蹤檔案實質無法成功；已寫 Contract（heavy path），進行中 | [items/todo-git-sync-upload-ahead-force-not-forwarded-20261006.md](items/todo-git-sync-upload-ahead-force-not-forwarded-20261006.md) |
+| 2026-10-07 | 2026-10-07 新增待辦：backend `sync-upload-ahead` 對含刪檔／`git mv` 的批次必定失敗（`Invoke-PublishCore` 對已 `git rm` 路徑做 scoped `git add` → pathspec 失敗，NAS 留半完成狀態；Force 修復項 AC-4 發現） | [items/todo-backend-sync-upload-ahead-delete-path-git-add-fails-20261007.md](items/todo-backend-sync-upload-ahead-delete-path-git-add-fails-20261007.md) |
+| 2026-10-07 | 2026-10-07 新增待辦：`git-sync-upload-ahead` 讀 blob 時丟掉結尾多餘空行（`$raw -join` 行陣列），NAS 內容與本機 blob 位元不一致（AC-4 雜湊比對發現） | [items/todo-upload-ahead-trailing-blank-line-dropped-20261007.md](items/todo-upload-ahead-trailing-blank-line-dropped-20261007.md) |
+| 2026-10-07 | 2026-10-07 新增待辦：`git-sync-upload-ahead` 祖先檢查在 backend 層的兩個已知缺口——檢查與 scp 間無鎖（TOCTOU）、看不到 NAS 工作樹未提交變更（QA M-2 路徑 B/C） | [items/todo-upload-ahead-nas-toctou-and-uncommitted-wip-20261007.md](items/todo-upload-ahead-nas-toctou-and-uncommitted-wip-20261007.md) |
+| 2026-10-07 | 2026-10-07 新增待辦：既有失敗——兩支過期的 `tests/self` 一次性檢查（item 51）與權威 skill 測試套件 baseline 失敗（project-run／execute-division／asset-set／execute-item） | [items/todo-synology-agent-script-stale-self-checks-and-authority-suite-failures-20261007.md](items/todo-synology-agent-script-stale-self-checks-and-authority-suite-failures-20261007.md) |
+| 2026-10-07 | 2026-10-07 新增待辦：RemoteRoot 被 Git Bash 路徑轉換（MSYS）時，`git-sync-status` 靜默回報 `NAS_UNREACHABLE`，與真的連不上無法區分 | [items/todo-git-sync-status-nonposix-remoteroot-silent-unreachable-20261007.md](items/todo-git-sync-status-nonposix-remoteroot-silent-unreachable-20261007.md) |
 | 2026-10-06 | 2026-10-06 `/project-run` 盤點（`check-state-items-consistency` 類手動稽核）發現 ORPHANED：檔案存在於 `items/` 但 STATE.md 兩表皆未連結，補登索引——2026-10-01 新增待辦：scp+ssh cat 安全 append 手法（寫暫存檔→上傳→append→diff 核對→清理）三次同構操作，建議包成 `synology-git-backend` 新 action（如 `-Action append-verified`）或獨立 wrapper script，介面 `-LocalFile`/`-RemotePath` | [items/todo-safe-append-wrapper-20261001.md](items/todo-safe-append-wrapper-20261001.md) |
 | 2026-10-06 | 2026-10-06 `/project-run` 盤點發現 ORPHANED，補登索引——2026-10-02 新增待辦：`synology-git-backend.ps1` 三個實體部署點（本機非 git 管控執行副本／governed agent-space-rumi 副本／`06-utils/claude-tools` 副本）的 `ValidateSet` 動作清單互相落後，副本1 缺 `verify-published`/`write-commit`/`delete-branch`，副本2 缺 `move`，第三個部署點本輪未核對；建議以 governed 副本為基準逐一補齊並同步三處版本號 | [items/todo-synology-git-backend-three-deployment-capability-drift-20261002.md](items/todo-synology-git-backend-three-deployment-capability-drift-20261002.md) |
 | 2026-10-03 | 2026-10-03 新增待辦（`/close-check-rumi` 步驟 1 收尾掃描 Intent 2，轉錄自 `project-systematize` 整理 `execute-item-tdd-maintain` 時發現的既有項目，非重新調查）：`execute-item` 的 PreToolUse `allowed_paths` 守門規則從未註冊進 `settings.json`／`settings.local.json`，守門規則只存在於設計文件裡，執行期並無任何攔截在運作；加入本待辦只是記錄動作存在，實際補登 matcher 設定仍待使用者裁示 | [items/todo-execute-item-pretooluse-guard-unregistered-20261003.md](items/todo-execute-item-pretooluse-guard-unregistered-20261003.md) |
