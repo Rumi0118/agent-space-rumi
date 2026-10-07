@@ -1,4 +1,4 @@
-# synology-agent-script.ps1  v1.3.5
+# synology-agent-script.ps1  v1.3.6
 # Unified agent CLI for general local file operations on this machine.
 # Split out of synology-git-tools.ps1 (v0.2.0): git-* and todo-* actions are dropped --
 # use synology-git-backend.ps1 directly for git-*, and script-steward.ps1 for todo-*.
@@ -36,6 +36,10 @@
 #   after the compress/copy/hash work already ran (see project/
 #   synology-agent-script-maintain/items/todo-archive-move-cwd-lock-20261002.md).
 #
+# v1.3.6 (git-sync-upload-ahead -TempWorktree): new opt-in switch forwarded to the backend's sync-upload-ahead
+#   -TempWorktree (publish via a throw-away detached worktree when the NAS main tree is dirty). Default unchanged.
+#   The wrapper always passes -Force regardless (see v1.3.3).
+#
 # v1.3.5 (upload-ahead trailing blank lines): Do-GitSyncUploadAhead now reads the HEAD blob as raw bytes instead of
 #   joining PowerShell output lines, so trailing blank lines are preserved (CRLF still normalized to LF).
 #
@@ -72,7 +76,7 @@
 #   git-sync-status    -RepoName -ClonePath -RemoteRoot -Branch [-JsonOut]
 #   git-sync-ff        -RepoName -ClonePath -Branch
 #   git-sync-test-merge -RepoName -ClonePath -Branch
-#   git-sync-upload-ahead -RepoName -ClonePath -RemoteRoot -Branch
+#   git-sync-upload-ahead -RepoName -ClonePath -RemoteRoot -Branch [-TempWorktree]
 
 param(
     [Parameter(Mandatory)]
@@ -95,6 +99,7 @@ param(
     [ValidateSet('functional','knowledge','project')]
     [string]$Kind = 'functional',
     [switch]$Force,
+    [switch]$TempWorktree,
     [string]$JsonOut,
 
     # memory-* params
@@ -948,6 +953,7 @@ function Do-GitSyncUploadAhead {
             MessageFile = $msgFile
             Force       = $true
         }
+        if ($TempWorktree) { $backendArgs['TempWorktree'] = $true }
         if ($classification.deletes.Count -gt 0) { $backendArgs['DeletePaths'] = ($classification.deletes -join ',') }
 
         Invoke-Backend $backendArgs | Out-Null
@@ -1000,7 +1006,7 @@ function Do-GitSyncUploadAhead {
 function Do-Describe {
     $manifest = [ordered]@{
         name    = 'synology-agent-script'
-        version = 'v1.3.5'
+        version = 'v1.3.6'
         actions = @(
             'describe',
             'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',

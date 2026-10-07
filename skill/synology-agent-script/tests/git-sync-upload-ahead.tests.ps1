@@ -15,7 +15,7 @@
 # Usage: -Only git-show-lf-normalization | trailing-blank-lines-preserved |
 #               filemap-and-delete-dispatch |
 #               local-align-after-success | dirty-worktree-aborts |
-#               force-forwarded | diverged-refused | fetch-failed-refused |
+#               force-forwarded | tempworktree-forwarded | diverged-refused | fetch-failed-refused |
 #               end-to-end-disposable-repo-lf-roundtrip |
 #               e2e-modify-tracked-file | all
 #        (default: all)
@@ -76,7 +76,8 @@ function New-StubConfig {
         '    [string]$DeletePaths,',
         '    [string]$Message,',
         '    [string]$MessageFile,',
-        '    [switch]$Force',
+        '    [switch]$Force,',
+        '    [switch]$TempWorktree',
         ')',
         '$ErrorActionPreference = ''Stop''',
         '$captureDir = $env:GSUA_STUB_CAPTURE_DIR',
@@ -84,7 +85,7 @@ function New-StubConfig {
         'New-Item -ItemType Directory -Path $captureDir -Force | Out-Null',
         'Add-Content -Path (Join-Path $captureDir ''invocations.log'') -Value ([DateTimeOffset]::UtcNow.ToString(''o''))',
         '',
-        '$report = [ordered]@{ action = $Action; remote_root = $RemoteRoot; delete_paths = $DeletePaths; force = $Force.IsPresent; entries = @() }',
+        '$report = [ordered]@{ action = $Action; remote_root = $RemoteRoot; delete_paths = $DeletePaths; force = $Force.IsPresent; temp_worktree = $TempWorktree.IsPresent; entries = @() }',
         'if ($FileMapFile -and (Test-Path $FileMapFile)) {',
         '    $fmJson = [IO.File]::ReadAllText($FileMapFile, [Text.Encoding]::UTF8)',
         '    $fmParsed = ConvertFrom-Json -InputObject $fmJson',
@@ -172,11 +173,12 @@ function New-BareFixture {
 }
 
 function Invoke-GitSyncUploadAhead {
-    param([string]$ClonePath, [string]$RemoteRoot = '/stub/root', [string]$Branch = 'master', [string]$ConfigPath)
+    param([string]$ClonePath, [string]$RemoteRoot = '/stub/root', [string]$Branch = 'master', [string]$ConfigPath, [switch]$TempWorktree)
     $cmdArgs = @('-NoProfile','-ExecutionPolicy','Bypass','-File',$scriptPath,
                  '-Action','git-sync-upload-ahead','-RepoName','fixture-repo',
                  '-ClonePath',$ClonePath,'-RemoteRoot',$RemoteRoot,'-Branch',$Branch)
     if ($ConfigPath) { $cmdArgs += @('-ConfigPath', $ConfigPath) }
+    if ($TempWorktree) { $cmdArgs += '-TempWorktree' }
     $prevEAP = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
     try { $out = & powershell.exe @cmdArgs 2>&1 } finally { $ErrorActionPreference = $prevEAP }
@@ -368,6 +370,41 @@ if ($Only -eq 'force-forwarded' -or $Only -eq 'all') {
     } finally {
         Remove-Item Env:\GSUA_STUB_CAPTURE_DIR -ErrorAction SilentlyContinue
         Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+
+# =========================================================================
+if ($Only -eq 'tempworktree-forwarded' -or $Only -eq 'all') {
+    Write-Host "--- tempworktree-forwarded ---"
+    # Opt-in: -TempWorktree is forwarded to the backend; without it the backend must NOT see it.
+    # Note the wrapper still always passes -Force (so the backend baseline guard is moot in this mode too).
+    foreach ($case in @($true, $false)) {
+        $fx = New-BareFixture
+        $capDir = Join-Path $fx.tmp 'capture'
+        try {
+            Push-Location $fx.clone
+            try {
+                git config core.autocrlf false
+                [IO.File]::WriteAllText((Join-Path $fx.clone 'keep.txt'), "keep-v3`n", [Text.UTF8Encoding]::new($false))
+                git add -A
+                git commit -q -m "local ahead: tempworktree case"
+            } finally { Pop-Location }
+            $env:GSUA_STUB_CAPTURE_DIR = $capDir
+            $cfgPath = New-StubConfig -TmpDir $fx.tmp -CaptureDir $capDir
+            if ($case) { $res = Invoke-GitSyncUploadAhead -ClonePath $fx.clone -ConfigPath $cfgPath -TempWorktree }
+            else { $res = Invoke-GitSyncUploadAhead -ClonePath $fx.clone -ConfigPath $cfgPath }
+            Assert-Equal 0 $res.exit_code "tempworktree=$case invocation must succeed"
+            $reportPath = Join-Path $capDir 'report.json'
+            Assert-True (Test-Path $reportPath) "tempworktree=$case stub must write report.json"
+            if (Test-Path $reportPath) {
+                $report = Get-Content $reportPath -Raw -Encoding UTF8 | ConvertFrom-Json
+                Assert-Equal ([string]$case) ([string]$report.temp_worktree) "backend temp_worktree must equal the wrapper switch ($case)"
+                Assert-Equal 'True' ([string]$report.force) "backend must still receive -Force (tempworktree=$case)"
+            }
+        } finally {
+            Remove-Item Env:\GSUA_STUB_CAPTURE_DIR -ErrorAction SilentlyContinue
+            Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue
+        }
     }
 }
 

@@ -1,10 +1,11 @@
-# synology-git-backend.ps1  (v2.14.1)
+# synology-git-backend.ps1  (v2.15.0)
 # ==============================================================================
 # COMPLETE USAGE DOCS: README.md (next to this script)
 # CHANGE HISTORY:      git log on this file (asset-set v0.8+: no local CHANGELOG.md;
 #                       git history is the audit trail)
 # Read README.md first if you are unsure about params, examples, or edge cases.
 #
+# v2.15.0 (sync-upload-ahead -TempWorktree): opt-in detached temp-worktree publish for a dirty NAS main tree; refuses only on scope overlap; taxonomy/lock stay on the main root; push retries once after fetch+rebase; capability temp-worktree-fallback. Default unchanged.
 # v2.14.1 (publish chunks large -Paths lists): classify/add run in chunks of ~6000 chars and a long commit pathspec goes through --pathspec-from-file, so ~70+ paths no longer overflow the Windows command-line limit.
 # v2.14.0 (remove prunes empty parent dirs; write verifies upload): remove/remove-commit rmdir the now-empty parent chain
 # (never above RemoteRoot); write/write-commit confirm the remote file size after scp and fail instead of reporting a false OK.
@@ -459,6 +460,7 @@ param(
     [switch]$DryRun,
     [switch]$Force,
     [switch]$IgnoreNoise,
+    [switch]$TempWorktree,
     [int]$LockTimeoutSec = 90,
     [string]$FileMapFile,
     [string]$UpstreamRemote = 'origin',
@@ -482,8 +484,8 @@ if ($Action -eq 'describe') {
     $meta = [ordered]@{
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
-        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead')
-        version         = '2.14.1'
+        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback')
+        version         = '2.15.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -1067,8 +1069,13 @@ function Invoke-PublishCore {
         [switch]$IgnoreNoise,
         [string]$AuditLogPath,
         [switch]$WarnOnPushFailure,
-        [switch]$AllowUnknownPaths
+        [switch]$AllowUnknownPaths,
+        # v2.15.0 temp-worktree mode: -LockRoot = the MAIN repo root that owns the remote lock (heartbeat path is
+        # derived from it); -DetachedPushBranch = push HEAD:<branch> from a detached worktree (no pull --rebase).
+        [string]$LockRoot,
+        [string]$DetachedPushBranch
     )
+    $hbRoot = if ($LockRoot) { $LockRoot } else { $RemoteRoot }
     # v2.11.3: no longer auto-injects a Co-Authored-By trailer here -- a hardcoded
     # model name (previously 'Claude Opus 4.7') goes stale the moment the active
     # model changes. The caller is responsible for including the correct trailer
@@ -1089,7 +1096,7 @@ function Invoke-PublishCore {
         # scoped write would be misreported as noise. -uall expands it to one
         # line per untracked file, which is what the comparison actually needs.
         $statusRaw = Invoke-SSH -RemoteCmd "cd $RemoteRoot && git -c core.quotepath=false status --short --untracked-files=all" -Desc 'pre-commit status'
-        if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $LockToken }
+        if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $hbRoot -Token $LockToken }
 
         Write-Output ""
         $quotedPaths = ''
@@ -1239,7 +1246,7 @@ Options:
             Write-Output "to scope the commit to only what this call wrote."
             Invoke-SSH -RemoteCmd "cd $RemoteRoot && git add -A" -Desc 'git add -A' | Out-Null
         }
-        if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $LockToken }
+        if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $hbRoot -Token $LockToken }
 
         Write-Output "=== git commit ==="
         [System.IO.File]::WriteAllText($tmpLocal, $MessageText, [System.Text.UTF8Encoding]::new($false))
@@ -1265,14 +1272,14 @@ Options:
             $commitPathsArg = " --pathspec-from-file=$psRemote"
         }
         Invoke-SSH -RemoteCmd "cd $RemoteRoot && git commit -F $tmpRemote$commitPathsArg" -Desc 'git commit'
-        if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $LockToken }
+        if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $hbRoot -Token $LockToken }
 
         # v2.13.0: staged leftovers tied to this call's -Paths scope would make `git pull
         # --rebase` die with a raw "index contains uncommitted changes" error after the
         # commit already landed. Warn first and skip the rebase (push still happens).
         # Staged paths OUTSIDE the scope (e.g. noise kept by -IgnoreNoise) are not this
         # call's business and are neither reported nor change rebase behaviour.
-        $doRebase = -not $SkipRebase
+        $doRebase = -not $SkipRebase -and -not $DetachedPushBranch
         if ($doRebase -and $PathList.Count -gt 0) {
             $leftover = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git -c core.quotepath=false diff --cached --name-only" -Desc 'leftover staged probe') | Where-Object { $_ -and $_.ToString().Trim() -ne '' }
             $related = @($leftover | Where-Object { Test-PathCovered -EntryPath $_.ToString().Trim().Trim('"') -PathList $PathList })
@@ -1289,12 +1296,27 @@ Options:
             Write-Output ""
             Write-Output "=== git pull --rebase origin ==="
             Invoke-SSH -RemoteCmd "cd $RemoteRoot && git pull --rebase origin" -Desc 'pull --rebase'
-            if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $LockToken }
+            if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $hbRoot -Token $LockToken }
         }
 
         Write-Output ""
         Write-Output "=== git push origin ==="
-        if ($WarnOnPushFailure) {
+        if ($DetachedPushBranch) {
+            # v2.15.0: detached temp-worktree push. A rejected push (origin moved) is retried ONCE after
+            # fetch + rebase onto origin/<branch>; a second failure is fatal (never downgraded to a warning:
+            # the commit lives only in a throw-away worktree and would be lost).
+            $dpq = Get-ShQuote $DetachedPushBranch
+            $dpRef = Get-ShQuote "origin/$DetachedPushBranch"
+            try {
+                Invoke-SSH -RemoteCmd "cd $RemoteRoot && git push origin HEAD:refs/heads/$DetachedPushBranch" -Desc 'push origin (detached)' | Out-Null
+            } catch {
+                Write-Output "WARNING: push rejected ($($_.Exception.Message)); fetching + rebasing onto origin/$DetachedPushBranch and retrying once."
+                Invoke-SSH -RemoteCmd "cd $RemoteRoot && git fetch -q origin $dpq && git rebase $dpRef" -Desc 'fetch + rebase (retry)' | Out-Null
+                Invoke-SSH -RemoteCmd "cd $RemoteRoot && git push origin HEAD:refs/heads/$DetachedPushBranch" -Desc 'push origin (detached, retry)' | Out-Null
+            }
+            if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $hbRoot -Token $LockToken }
+            Write-Output "OK push origin (HEAD:$DetachedPushBranch)"
+        } elseif ($WarnOnPushFailure) {
             # write-commit only (v2.10.0): by this point the local commit above
             # already succeeded -- a real, permanent state. A push failure here
             # (e.g. upstream unreachable during a maintenance window) does not
@@ -1306,7 +1328,7 @@ Options:
             # "commit is fine, just not pushed yet".
             try {
                 Invoke-SSH -RemoteCmd "cd $RemoteRoot && git push origin" -Desc 'push origin'
-                if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $LockToken }
+                if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $hbRoot -Token $LockToken }
                 Write-Output "OK push origin"
             } catch {
                 Write-Output "WARNING: push origin failed -- the local commit above already succeeded and is NOT lost or rolled back; it is simply not pushed yet."
@@ -1315,7 +1337,7 @@ Options:
             }
         } else {
             Invoke-SSH -RemoteCmd "cd $RemoteRoot && git push origin" -Desc 'push origin'
-            if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $LockToken }
+            if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $hbRoot -Token $LockToken }
             Write-Output "OK push origin"
         }
 
@@ -1768,12 +1790,46 @@ switch ($Action) {
             Assert-TaxonomyAllowsWrite -RemotePath $it.remote -RemoteRoot $RemoteRoot
         }
 
+        # v2.15.0 opt-in -TempWorktree: publish through a throw-away detached worktree so the NAS main
+        # working tree (shared with peers, possibly dirty / behind origin) is never touched. Taxonomy
+        # (above), the remote lock and its heartbeat stay on the MAIN $RemoteRoot -- they derive their
+        # paths from it and would silently no-op if handed the worktree path.
+        $suaRoot = $RemoteRoot; $suaBranch = $null; $suaWt = $null
+        try {
+        if ($TempWorktree) {
+            $suaScope = @($suaItems | ForEach-Object { [string]$_.remote }) + @($suaDeleteList)
+            $dirtyRows = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git -c core.quotepath=false status --porcelain --untracked-files=all" -Desc 'temp-worktree dirty probe') | Where-Object { $_ -and $_.ToString().Trim() -ne '' }
+            $suaOverlap = @()
+            foreach ($row in $dirtyRows) {
+                $de = ConvertFrom-PorcelainLine -Line $row.ToString()
+                if (Test-PathCovered -EntryPath $de.Path -PathList $suaScope) { $suaOverlap += $de.Path }
+                elseif ($de.OldPath -and (Test-PathCovered -EntryPath $de.OldPath -PathList $suaScope)) { $suaOverlap += $de.OldPath }
+            }
+            if ($suaOverlap.Count -gt 0) {
+                throw "sync-upload-ahead -TempWorktree refused: the NAS main working tree has uncommitted changes that overlap this upload/delete scope (overlap):`n  $(($suaOverlap | Select-Object -Unique) -join "`n  ")`nNothing was uploaded and the main tree is untouched. Resolve or commit those paths first, or drop -TempWorktree."
+            }
+            $suaBranch = ([string](@(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git rev-parse --abbrev-ref HEAD" -Desc 'temp-worktree branch') | Select-Object -Last 1)).Trim()
+            if (-not $suaBranch -or $suaBranch -eq 'HEAD') { throw "sync-upload-ahead -TempWorktree refused: the NAS main tree is on a detached HEAD, cannot tell which branch to publish to." }
+            $suaWt = "/tmp/sgb-wt-" + [guid]::NewGuid().ToString('N').Substring(0, 12)
+            $suaRefQ = Get-ShQuote "origin/$suaBranch"
+            $suaSetup = "cd $RemoteRoot && git worktree prune && git fetch -q origin $(Get-ShQuote $suaBranch) && git worktree add -q --detach '$suaWt' $suaRefQ"
+            try { Invoke-SSH -RemoteCmd $suaSetup -Desc 'temp-worktree create' | Out-Null }
+            catch {
+                if ($_.Exception.Message -match 'lock') { Start-Sleep -Seconds 2; Invoke-SSH -RemoteCmd $suaSetup -Desc 'temp-worktree create (retry)' | Out-Null }
+                else { throw }
+            }
+            $suaRoot = $suaWt
+            Write-Output "=== sync-upload-ahead: temp-worktree mode ($suaWt based on origin/$suaBranch; NAS main tree not touched; -SkipRebase has no effect) ==="
+            $twLog = if ($AuditLogPath) { $AuditLogPath } else { Join-Path $PSScriptRoot 'publish-tempworktree-audit.log' }
+            Add-Content -Path $twLog -Encoding UTF8 -Value "$((Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'))`t[temp-worktree]`t$env:USERNAME@$env:COMPUTERNAME`tpaths=$($suaScope.Count)`tworktree=$suaWt"
+        }
+
         # Phase 2: baseline-guard precheck over EVERY upload entry -- also
         # zero side effect (pure SSH read via Get-RemoteFileHash). Only after
         # BOTH rounds pass for ALL entries does scp begin.
         if (-not $Force) {
             foreach ($it in $suaItems) {
-                Assert-BaselineAllowsWrite -RemotePath $it.remote -LocalFile $it.local -RemoteRoot $RemoteRoot
+                Assert-BaselineAllowsWrite -RemotePath $it.remote -LocalFile $it.local -RemoteRoot $suaRoot
             }
         }
 
@@ -1783,7 +1839,7 @@ switch ($Action) {
         # (matches push-files' scp-then-stage ordering).
         $suaWritten = @()
         foreach ($it in $suaItems) {
-            $fullPath  = "$RemoteRoot/$($it.remote)"
+            $fullPath  = "$suaRoot/$($it.remote)"
             $parentDir = ($fullPath -replace '/[^/]+$', '')
             Invoke-SSH -RemoteCmd "mkdir -p '$parentDir'" -Desc "mkdir -p $parentDir" | Out-Null
 
@@ -1794,7 +1850,7 @@ switch ($Action) {
                 $scpCode = $LASTEXITCODE
             } finally { $ErrorActionPreference = $prevEAP }
             if ($scpCode -ne 0) {
-                throw "Race detected mid-batch: SCP upload failed (exit $scpCode) for $($it.local) -> $fullPath, AFTER both zero-side-effect prechecks passed for all entries. Batch aborted; files already scp'd earlier in this batch are NOT rolled back -- inspect remote state manually. Already written: $($suaWritten -join ', ')"
+                throw "Race detected mid-batch: SCP upload failed (exit $scpCode) for $($it.local) -> $fullPath, AFTER both zero-side-effect prechecks passed for all entries. Batch aborted; $(if ($suaWt) { 'temp-worktree mode: the throw-away worktree is removed and the NAS main tree was never written' } else { 'files already scp''d earlier in this batch are NOT rolled back -- inspect remote state manually' }). Already written: $($suaWritten -join ', ')"
             }
             if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
 
@@ -1812,7 +1868,7 @@ switch ($Action) {
         # remove-commit's idempotent-no-op for an already-absent path).
         if ($suaDeleteList.Count -gt 0) {
             $suaDeleteArgs = ($suaDeleteList | ForEach-Object { Get-ShQuote $_ }) -join ' '
-            Invoke-SSH -RemoteCmd "cd $RemoteRoot && git rm -r --ignore-unmatch -- $suaDeleteArgs" -Desc 'sync-upload-ahead git rm' | Out-Null
+            Invoke-SSH -RemoteCmd "cd $suaRoot && git rm -r --ignore-unmatch -- $suaDeleteArgs" -Desc 'sync-upload-ahead git rm' | Out-Null
             if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
             foreach ($d in $suaDeleteList) { Write-Output "OK delete: $d" }
         }
@@ -1820,10 +1876,13 @@ switch ($Action) {
         # Single combined commit covering BOTH uploads and deletes.
         $suaScopeTargets = @($suaWritten) + @($suaDeleteList)
 
-        Invoke-PublishCore -MessageText $suaMsg -PathList $suaScopeTargets -RemoteRoot $RemoteRoot `
+        Invoke-PublishCore -MessageText $suaMsg -PathList $suaScopeTargets -RemoteRoot $suaRoot -LockRoot $RemoteRoot -DetachedPushBranch $suaBranch `
             -Port $Port -SshUser $SshUser -RemoteHost $RemoteHost -SshKeyPath $sshKeyPath `
             -SkipRebase:$SkipRebase -LockToken $lockToken -IgnoreNoise:$IgnoreNoise -AuditLogPath $AuditLogPath `
             -WarnOnPushFailure -AllowUnknownPaths
+        } finally {
+            if ($suaWt) { Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && (git worktree remove --force '$suaWt' >/dev/null 2>&1; rm -rf '$suaWt'; git worktree prune)" | Out-Null }
+        }
 
         Show-PostCommitReminders
         Show-ProjectGovernanceReminder -TouchedPaths $script:SgbLastCommittedPaths

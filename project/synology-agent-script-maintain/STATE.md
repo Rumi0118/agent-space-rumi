@@ -17,9 +17,10 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（92 項）
+## 已完成索引表（93 項）
 
 | 日期 | 摘要 | 檔案 |
+| 2026-10-07 | 2026-10-07 完成：`sync-upload-ahead` 新增 opt-in `-TempWorktree`（NAS 主工作樹有無關髒檔時改走一次性 detached worktree 發布；僅在與上傳/刪除範圍重疊時拒絕；push 被拒 fetch+rebase 重試一次；backend v2.15.0／wrapper v1.3.6；live 測試 `publish-temp-worktree.tests.ps1`；commits `0c4c7ff` `f3a0c47` `5c78983`） | [archive/done-publish-fallback-temp-worktree-when-nas-tree-dirty-20261007/item.md](archive/done-publish-fallback-temp-worktree-when-nas-tree-dirty-20261007/item.md) |
 |---|---|---|
 | 2026-10-07 | 2026-10-07 `/project-run` 盤點歸檔（已重跑核實）：`check-state-items-consistency.ps1` 對 README.md 的 ORPHANED 判定——現行部署版腳本第 44 行已排除 `README.md`，對本專案實跑 exit 0、無 ORPHANED/DANGLING，疑慮不成立 | [archive/todo-state-consistency-readme-orphaned-20261007.md](archive/todo-state-consistency-readme-orphaned-20261007.md) |
 | 2026-10-07 | 2026-10-07 新增待辦：backend `sync-upload-ahead` 對含刪檔／`git mv` 的批次必定失敗（`Invoke-PublishCore` 對已 `git rm` 路徑做 scoped `git add` → pathspec 失敗，NAS 留半完成狀態；Force 修復項 AC-4 發現） | [archive/done-backend-sync-upload-ahead-delete-path-git-add-fails-20261007.md](archive/done-backend-sync-upload-ahead-delete-path-git-add-fails-20261007.md) |
@@ -176,7 +177,7 @@
 | 2026-09-23（2026-10-05 第二次佐證） | 2026-09-23 新增待辦：把「read → 本機編輯 → write → publish」流程固化成一個 command 範本，供以後修改遠端 governed repo 檔案並 push 的場景重複使用；2026-10-05 再次於 `close-step-maintain` 併入 `asset-maintenance` 任務中完整示範（8 新檔+STATE更新+2刪除，單次 publish 成功），佐證範本已足夠涵蓋多檔+刪除混合場景 | [items/todo-command-template-read-edit-write-publish-flow-20260923.md](items/todo-command-template-read-edit-write-publish-flow-20260923.md) |
 | 2026-09-25 | 2026-09-25 整併自 `permission-lifecycle-audit` 專案的 STATE.md 全文（332 行，逐字保留，未拆分未摘要），仍含多項未結案待辦（heredoc quote-stripping 修復、PowerShell 變數賦值前綴 wildcard 盲點、Edit/Write path-cluster 暫存目錄重新設計、`/close` 移除 `permission-cross-machine-sync` 依賴、`rm -rf` §B 硬擋 fallback 設計、hooks/script 子目錄遷移未收尾、SKILL.md 版本落後等），故歸類待辦而非已完成；2026-09-26 補充一次新的 watermark 觸發訊號（allow rule delta 1901，總數 1951）；2026-10-01 補充 watermark 觸發訊號（delta 3037，總數 3106，已執行第 C 節診斷並 update-watermark/clear-audit-flag）；2026-10-01 另補充 heredoc quote-stripping 項目（第(2)項）的兩次新觸發實例（原記錄於 `close-check-rumi` 專案 item 16，確認同一根因後搬移整併，未另立新檔案）；2026-10-02 再補充一次 watermark 觸發訊號（delta 3466，總數 3509，根因同為專案層級 `C:\ClaudeCode\.claude\settings.local.json` 膨脹，使用者層級 43 條本身乾淨，已執行 update-watermark/clear-audit-flag）；2026-10-03 本輪 `/close-check-rumi` 執行中又補充一次 watermark 觸發訊號（delta 3475，總數 3518，根因同上，已執行 update-watermark/clear-audit-flag）；2026-10-04 再補充一次 watermark 觸發訊號（delta 2451，總數 2501，根因同上，已執行 update-watermark/clear-audit-flag；本次並澄清本項目本身即為 `permission-lifecycle-audit` 現行落腳處，撤銷一度誤判的「位置未定」分支記錄）；2026-10-05 補充 watermark 觸發訊號（delta 2944，總數 2983，根因同上，已執行 update-watermark/clear-audit-flag）；2026-10-06 再補充一次 watermark 觸發訊號（delta 2579，總數 2629，根因同上，已執行 update-watermark/clear-audit-flag），詳見連結檔案 | [items/todo-permission-lifecycle-audit-merged-source-20260925.md](items/todo-permission-lifecycle-audit-merged-source-20260925.md) |
 | 2026-10-07 | 2026-10-07 新增待辦：`archive-move` 在 config.json 缺 `archiveShareRoot` 時以 `LiteralPath is null` 失敗，且預設分享路徑對本機不可達（`/close-check-rumi` 步驟 1 發現） | [items/todo-archive-move-dest-share-config-null-20261007.md](items/todo-archive-move-dest-share-config-null-20261007.md) |
-| 2026-10-07 | 2026-10-07 新增待辦：發布在 NAS 工作樹有他人未提交檔案且落後上游時 `pull --rebase` 失敗，缺安全 fallback（暫時 worktree cherry-pick 推送） | [items/todo-publish-fallback-temp-worktree-when-nas-tree-dirty-20261007.md](items/todo-publish-fallback-temp-worktree-when-nas-tree-dirty-20261007.md) |
+| 2026-10-07 | 2026-10-07 新增待辦（索引補登，由 `check-state-items-consistency.ps1` 的 ORPHANED 掃描發現原檔缺索引列）：PS 腳本非 ASCII／無 BOM 檢查，與版本釘選自測的機械式 bump（`/close-check-rumi` 步驟 1 發現） | [items/todo-ps-script-ascii-bom-lint-and-version-pin-bump-20261007.md](items/todo-ps-script-ascii-bom-lint-and-version-pin-bump-20261007.md) |
 
 ## Blockers
 
