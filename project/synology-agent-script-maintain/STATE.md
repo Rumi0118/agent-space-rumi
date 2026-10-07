@@ -17,10 +17,11 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（88 項）
+## 已完成索引表（89 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-07 | 2026-10-07 `/project-run` 盤點歸檔（已重跑核實）：`check-state-items-consistency.ps1` 對 README.md 的 ORPHANED 判定——現行部署版腳本第 44 行已排除 `README.md`，對本專案實跑 exit 0、無 ORPHANED/DANGLING，疑慮不成立 | [archive/todo-state-consistency-readme-orphaned-20261007.md](archive/todo-state-consistency-readme-orphaned-20261007.md) |
 | 2026-10-07 | 2026-10-07 新增待辦：backend `sync-upload-ahead` 對含刪檔／`git mv` 的批次必定失敗（`Invoke-PublishCore` 對已 `git rm` 路徑做 scoped `git add` → pathspec 失敗，NAS 留半完成狀態；Force 修復項 AC-4 發現） | [archive/done-backend-sync-upload-ahead-delete-path-git-add-fails-20261007.md](archive/done-backend-sync-upload-ahead-delete-path-git-add-fails-20261007.md) |
 | 2026-09-29（2026-10-04 第七次重現） | 2026-09-29 新增待辦（索引補登，2026-10-02 由 `check-state-items-consistency.ps1` 的 ORPHANED 掃描發現原檔案缺索引列）：`synology-git-backend.ps1` 對「已 staged 的刪除」pathspec 處理應自動判斷略過 `git add`、直接 `git commit -- <path>`；2026-10-04 `project-running-maintain` 收尾 `todo-track1-track2-review-collector` 時第七次重現，純屬 corroboration 無新資訊 | [archive/done-git-staged-deletion-add-vs-commit-20260929.md](archive/done-git-staged-deletion-add-vs-commit-20260929.md) |
 | 2026-10-06 | 2026-10-06 新增待辦：`publish -Paths` 對被 `git mv` 移走的舊路徑 pathspec 失敗，省略時刪除半邊不進 commit；2026-10-07 補：`token-saving` 專案 closeout 時遇到同症狀（`move` 後 staged deletion），併入此項並附暫行做法 `git reset -q -- <舊路徑>` 再 `publish` | [archive/done-publish-moved-path-deletion-half-20261006.md](archive/done-publish-moved-path-deletion-half-20261006/item.md) |
@@ -110,11 +111,10 @@
 | — | publish noise檢測缺partial-force選項，已解決（2026-09-04） | [archive/todo-backlog-publish-partial-force-solved.md](archive/todo-backlog-publish-partial-force-solved.md) |
 | — | 新增「單檔原子讀取-比對-覆寫-commit」動作，防止多session併發改同一檔案的內容衝突，已完成（2026-09-05） | [archive/todo-backlog-atomic-write-commit-action-done.md](archive/todo-backlog-atomic-write-commit-action-done.md) |
 
-## 待辦索引表（61 項）
+## 待辦索引表（60 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
-| 2026-10-07 | `check-state-items-consistency.ps1` 對 README.md 的 ORPHANED 判定需裁示 | [items/todo-state-consistency-readme-orphaned-20261007.md](items/todo-state-consistency-readme-orphaned-20261007.md) |
 | 2026-10-07 | `synology-git-backend` v2.13.0 的其他部署副本尚未同步 | [items/todo-backend-v2130-other-deployment-copies-sync-20261007.md](items/todo-backend-v2130-other-deployment-copies-sync-20261007.md) |
 | 2026-10-07 | `synology-git-backend` 三個既有 self test 失敗待釐清 | [items/todo-backend-selftests-preexisting-failures-20261007.md](items/todo-backend-selftests-preexisting-failures-20261007.md) |
 | 2026-10-07 | `synology-git-backend` v2.13.0 遺留的測試缺口與 `remove-commit` 範圍問題 | [items/todo-backend-v2130-test-gaps-and-remove-commit-scope-20261007.md](items/todo-backend-v2130-test-gaps-and-remove-commit-scope-20261007.md) |
