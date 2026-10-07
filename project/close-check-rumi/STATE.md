@@ -174,6 +174,7 @@
 | [`check-state-items-consistency.ps1` 與以反引號列路徑的 STATE.md 不相容，asset-maintenance 專案 77 項全誤報 ORPHANED](items/close-check-rumi-item-72-consistency-script-incompatible-with-backtick-state-format.md) | 待處理（2026-10-06 project-run QA C8 發現；建議下一步見 item 72 全文） |
 | [`project-running-maintain` STATE.md 對 slides 項目持續回報 ORPHANED／DANGLING（使用者指示暫不動）](items/close-check-rumi-item-84-slides-state-orphaned-dangling-user-hold.md) | 待處理（等使用者解除 slides 暫不動；已記錄三段式） |
 | [`self-test-check-state-items-consistency-core.ps1` 缺 `-Case` 參數（基準 `4106c13` 即如此）](items/close-check-rumi-item-85-self-test-consistency-core-missing-case-param.md) | 待處理（需另開 project-running-maintain item，走 `/asset-set`） |
+| [agent-space-rumi NAS working tree 有 live peer 的未提交 WIP（publish-paths 修復進行中），步驟 2 未納入 commit](items/close-check-rumi-item-86-agent-space-rumi-nas-tree-live-peer-wip-publish-paths-fix.md) | 待處理（等 peer 自行 commit；下輪若已久無活動再處理） |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
