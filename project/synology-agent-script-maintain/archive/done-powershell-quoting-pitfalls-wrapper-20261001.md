@@ -174,3 +174,8 @@ payload 一律改用 bash **單引號**包住」。本次實測發現：真正�
 - 與本檔前六則同屬「Bash 工具與 PowerShell 兩層語言/編碼邊界」同一問題家族的新症狀面向
   （這次是輸出方向而非輸入/呼叫方向），建議收斂進同一份文件化慣例或未來 wrapper script，
   一併記錄「輸出端一律重導向檔案＋用 Read 工具核對」這個機械替代規則。
+
+
+## 結案備註（2026-10-07）
+
+MSYS 路徑轉譯部分已由 synology-git-backend v2.13.1 的 `Resolve-RemoteRoot` 解決（見 archive/done-backlog-msys-no-pathconv-unsolved/item.md）；經使用者裁示本項隨之結案。

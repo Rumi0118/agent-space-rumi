@@ -35,3 +35,8 @@ export MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*'
 
 **Priority**：Medium（非阻斷性缺陷，但屬於已知問題「只記錄一半」造成重複踩坑的案例，且本次新增 tar 案例佐證同一根因影響範圍不只 scp）——第三項已解決後，剩餘 script/wrapper 根治方向的 Priority 維持原評估，待日後另行裁示是否推進。
 
+
+
+## 結案備註（2026-10-07）
+
+MSYS 路徑轉譯部分已由 synology-git-backend v2.13.1 的 `Resolve-RemoteRoot` 解決（見 archive/done-backlog-msys-no-pathconv-unsolved/item.md）；經使用者裁示本項隨之結案。
