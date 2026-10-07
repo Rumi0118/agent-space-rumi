@@ -171,7 +171,7 @@
 ## Blockers
 
 無獨立於待辦索引表之外的額外 Blockers 彙總——原「## Blockers」節內容已逐字保留於
-[items/todo-blockers.md](items/todo-blockers.md)，其內容本身即為當時的阻塞狀態說明，
+[archive/todo-blockers.md](archive/todo-blockers.md)，其內容本身即為當時的阻塞狀態說明，
 請直接參閱該檔案。若該檔內容已不構成現行阻塞，於下次維護時一併確認並更新其 `status`。
 
 ## 新項目記錄方式
