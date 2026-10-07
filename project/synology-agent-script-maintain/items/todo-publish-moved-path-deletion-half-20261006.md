@@ -49,12 +49,12 @@ status: todo
 
 ### Scope
 
-- 範圍內：`synology-git-backend.ps1` 的 `Invoke-PublishCore`（scoped add 步驟，約 1085-1105 行）與 `sync-upload-ahead`（約 1646-1652 行，delete 路徑傳入 PathList 之處）；對應 `tests/`；SKILL.md／README.md 的行為說明與版本號、CHANGELOG。
+- 範圍內：`synology-git-backend.ps1` 的 `Invoke-PublishCore`（scoped add 步驟，約 1085-1105 行）與 `sync-upload-ahead`（約 1646-1652 行，delete 路徑傳入 PathList 之處）；對應 `tests/`；SKILL.md／README.md 的行為說明與版本號（此 asset 無 CHANGELOG.md，依 asset-set 不新增）。
 - 範圍外：其他 action 的行為、`nas-commit-native` 手動繞法的移除（修好後另行處理）、identity／MSYS 包裝類待辦。
 
 ### Goal
 
-`-Paths`／`PathList` 含「已 staged 的刪除」或「`git mv` 的舊路徑」時，`publish`、`remove-commit`、`sync-upload-ahead` 一次呼叫即可成功 commit，commit 同時含新增與刪除，且不再要求呼叫端先 `git reset` 或繞道 `nas-commit-native`。
+`-Paths`／`PathList` 含「已 staged 的刪除」或「`git mv` 的舊路徑」時，`publish`、`remove-commit`、`sync-upload-ahead` 一次呼叫（`remove-commit` 經 Plan QA 裁示納入）即可成功 commit，commit 同時含新增與刪除，且不再要求呼叫端先 `git reset` 或繞道 `nas-commit-native`。
 
 ### 根因
 
@@ -62,11 +62,59 @@ status: todo
 
 ### 驗收標準
 
-- **AC-1**：在 NAS 工作樹先 `git mv` 一個檔案（或資料夾）後，`publish -Paths <新路徑>,<舊路徑>` 一次成功；產生的 commit 同時包含新增與刪除，上游無舊路徑。
-- **AC-2**：同情境但 `-Paths` 只給新路徑時，不得靜默遺留 staged 刪除半邊：要嘛納入 commit，要嘛在 commit 後輸出剩餘 staged 清單並警告（非空即警告）；行為擇一並於 SKILL.md 寫明。
-- **AC-3**：`sync-upload-ahead` 的批次含至少一個 `-DeletePaths`（含與上傳並存）時，一次呼叫成功，單一 commit 涵蓋上傳與刪除，不再留下「已上傳、已 staged 刪除、未 commit」的半完成狀態。
-- **AC-4**：既有行為不退化：v2.11.4 的「nothing left to add（已完全 staged）」略過 add 的情境、一般新增／修改檔案的 `publish`、noise-guard／`-IgnoreNoise` 行為、`-Paths` 缺省時 `git add -A` 的警告，皆維持原樣。
-- **AC-5**：新增自動化測試覆蓋 AC-1、AC-2、AC-3 三種情境，且遵循 RED-first——修復前對舊程式碼先跑出失敗，修復後全綠；既有測試套件全數通過。
-- **AC-6**：以 governed 流程落地：版本號遞增（minor 或 patch 依 SKILL.md 慣例）、SKILL.md／README.md 補上行為說明與已移除的暫行做法（`git reset -q -- <舊路徑>` 與 `nas-commit-native` 手動繞法的註記標示可移除）、CHANGELOG 有紀錄；Execute 階段不得直接 Edit 目標檔。
-- **AC-7**：實機驗證：對 agent-space-rumi 以真實流程跑一次「`git mv` item 進 archive/ 後 publish」與「含刪檔的 `git-sync-upload-ahead`」，兩者皆一次成功，之後 `git-sync-status` 為 `OK`。
-- **AC-8**：收尾時三個來源 todo 一併封存、STATE.md 列由 pending 移至 done，`check-state-items-consistency.ps1` 無本項造成的 ORPHANED／DANGLING。
+  1. `AC-1` ：在 NAS 工作樹先 `git mv` 一個檔案（或資料夾）後，`publish -Paths <新路徑>,<舊路徑>` 一次成功，**不需 `-IgnoreNoise`**（含資料夾 rename，逐檔 `R` 行不得被 noise-guard 誤判為 noise；noise-guard 認得目錄前綴與 rename 舊路徑，真正無關的髒檔仍被拒絕）；產生的 commit 同時包含新增與刪除，上游無舊路徑。
+  2. `AC-2` ：同情境但 `-Paths` 只給新路徑時，不得靜默遺留 staged 刪除半邊：與本次 `-Paths` 配對的 rename 舊路徑半邊須自動納入 commit；其他殘留 staged 在 `pull --rebase` **之前**輸出警告並跳過 rebase（仍 push），不得讓使用者只看到 rebase 的 index 髒錯誤；與本次 PathList 無關的 staged（如 `-IgnoreNoise` 刻意保留者）不誤報。帶與不帶 `-SkipRebase` 兩種呼叫皆測。行為寫明於 SKILL.md。
+  3. `AC-3` ：`sync-upload-ahead` 的批次含至少一個 `-DeletePaths`（含與上傳並存）時，一次呼叫成功，單一 commit 涵蓋上傳與刪除，不再留下「已上傳、已 staged 刪除、未 commit」的半完成狀態。
+  4. `AC-4` ：既有行為不退化：v2.11.4 的「nothing left to add（已完全 staged）」略過 add 的情境、一般新增／修改檔案的 `publish`、noise-guard／`-IgnoreNoise` 行為、`-Paths` 缺省時 `git add -A` 的警告，皆維持原樣。
+  5. `AC-5` ：新增自動化測試覆蓋 AC-1、AC-2、AC-3 與 `remove-commit` 跨 rename 舊路徑，且遵循 RED-first——修復前對舊程式碼先跑出失敗且失敗訊息須含預期錯誤字串（`pathspec ... did not match` 或刪除半邊遺留，排除 SSH／環境失敗誤判 RED），修復後全綠；案例含檔案 rename、巢狀資料夾 rename、含空格路徑、完全不存在路徑仍明確失敗（負向）；既有測試套件全數通過。
+  6. `AC-6` ：以 governed 流程落地（`/asset-set` 標準）：版本升 v2.13.0，腳本 header、`describe` 輸出 `version`、SKILL.md frontmatter 三處一致，`tests/check-version-and-publish-scope.tests.ps1` 通過；SKILL.md／README.md 補行為說明並把暫行做法（`git reset -q -- <舊路徑>`、`nas-commit-native` 手動繞法）標示可移除；USER-PROMPT.md 追加本次使用者原話（append-only）；既有 `tests/self` 的 publishcore-staged-fix／section-summary 檢查維持通過；不新增 CHANGELOG.md；Execute 階段不得直接 Edit 目標檔。
+  7. `AC-7` ：實機驗證以本項收尾本身為之——前置：NAS 工作樹乾淨、確認跑的是新版 backend 副本；以 `git mv` 把三個來源 todo 搬進 archive/ 後 `publish`（不帶 `-IgnoreNoise`）一次成功；另以含刪檔的 `git-sync-upload-ahead` 落地一次；之後 `git-sync-status` 為 `OK`；失敗以 `git reset` 回復，不另造測試資料。
+  8. `AC-8` ：收尾時三個來源 todo 一併封存、STATE.md 列由 pending 移至 done，`check-state-items-consistency.ps1` 無本項造成的 ORPHANED／DANGLING（三項一併封存已經使用者裁示同意）。
+
+---
+
+## Reuse 決定（execute-division）
+
+- 重用既有資產：不新建 action／script。修復落在 `Invoke-PublishCore` 既有函式；`sync-upload-ahead`、`publish`、`remove-commit`、`write-commit` 都經由它，修一處即涵蓋。
+- 測試重用 `tests/nas-sync-actions.tests.ps1` 的「live SSH + `/tmp/sgb-test-<ts>` 拋棄式 bare repo」模式（不碰真實 agent-space-rumi），新測試比照其 `Invoke-NasSsh`／`Assert-*` 慣例，另檔 `tests/publish-staged-deletion.tests.ps1`。
+- 自我檢查 bullet 比照 `tests/self/synology-git-backend-new-invoke-publishcore-staged-fix.ps1`。
+- execute-target：`~/.claude/execute-targets/target-20261007-backend-staged-deletion-fix.json`（`tdd` 無 README，script fail-closed 拒絕，已自分支 skills 移除；RED-first 由 execute-item 強制）。
+- 跳過的候選：`git add -A -- <path>` 單純替換（對「index 與工作樹皆已無」的路徑仍 pathspec 失敗，無法涵蓋 AC-1 的 staged rename 舊路徑）。
+
+## Plan
+
+### 設計
+
+`Invoke-PublishCore` 的 scoped add 步驟改為：
+1. 以單一 SSH 呼叫對 `PathList` 逐項分類：工作樹存在，或 index 有條目（`git ls-files -- <p>` 非空）→ 歸入 **addable**；兩者皆無（已 staged 的刪除／rename 舊路徑）→ 歸入 **already-staged-deletion**。
+2. 對 addable 執行 `git add -A -- <addable>`（`-A` 使工作樹已刪但 index 仍在的路徑也被 stage）；addable 為空則略過（保留 v2.11.4「nothing left to add」輸出）。
+3. `git commit -F <msg> -- <全部 PathList>`（含 already-staged-deletion，Git 以 HEAD 比對可成功 commit）。
+4. commit 後以 `git diff --cached --name-only` 列剩餘 staged；非空即輸出 WARNING（AC-2：只給新路徑時刪除半邊不被靜默遺留）。
+5. `-Paths` 缺省（`git add -A`）、noise-guard、`-IgnoreNoise` 路徑不動。
+
+`sync-upload-ahead` 無需改邏輯（delete 路徑已 `git rm`，歸類為 already-staged-deletion）；由 Branch 3 以測試證明，必要時才調整。
+
+### 分支
+
+| order | branch_id | 內容 | depends_on | 對應 AC |
+|---|---|---|---|---|
+| 1 | red-tests | 寫 `tests/publish-staged-deletion.tests.ps1`（live 拋棄式 repo：S1 `git mv` 後 publish 含舊路徑、S2 只給新路徑、S3 sync-upload-ahead 含 -DeletePaths、S4 回歸：v2.11.4 全已 staged 略過 add、一般新增、noise-guard 拒絕、`-IgnoreNoise` 審計 log、缺省 `add -A`；S5 `remove-commit` 跨 rename；另含資料夾巢狀 rename、含空格路徑、不存在路徑負向、帶／不帶 `-SkipRebase`；RED 須含預期錯誤字串；先對舊碼確認 S4 為 GREEN），對現行程式 RED | — | `AC-1` `AC-2` `AC-3` `AC-4` `AC-5` |
+| 2 | core-fix | 改 `Invoke-PublishCore`（分類、`add -A`、noise-guard 認目錄前綴與 rename 舊路徑、rebase 前剩餘 staged 警告並跳過 rebase、`$quotedPaths` 共用 quoting）與 `remove-commit` 探測迴圈（保留 rename 舊路徑），S1/S2/S4 GREEN | red-tests | `AC-1` `AC-2` `AC-4` |
+| 3 | sync-upload-ahead-verify | S3 GREEN；既有 `nas-sync-actions`／其餘 tests 全綠；必要時最小調整 sync-upload-ahead | core-fix | `AC-3` `AC-4` `AC-5` |
+| 4 | docs-version | 版本升 v2.13.0（header／`describe`／SKILL.md 三處一致）、SKILL.md／README 行為說明、暫行做法標示可移除、USER-PROMPT.md append、新增 self bullet 並更新既有 staged-fix／section-summary 檢查；README 所列其他部署副本是否同步於本分支明列處理 | sync-upload-ahead-verify | `AC-6` |
+| 5 | live-closeout-verify | 實機＝本項收尾：前置確認 NAS 乾淨與新版副本；三 todo `git mv` archive + publish（不帶 `-IgnoreNoise`）、含刪檔的 `git-sync-upload-ahead`；`git-sync-status`=OK；Git Bash 設 `MSYS2_ARG_CONV_EXCL='*'` | docs-version | `AC-7` |
+
+`AC-8` 屬 project-run 收尾（三 todo 封存、STATE.md、consistency check），不另立分支。
+
+治理：所有對目標資產的寫入都經 `/asset-set` + execute-item（hook 擋越界寫入）；每個分支 COMPLETE 後各自 commit。
+
+### Plan QA Gate 紀錄
+
+- 機械檢查 `check-plan-covers-contract.ps1`：GREEN（8 條 AC 皆有對應分支；Contract 的 AC 條目由項目符號改為編號清單以符合腳本格式，內容未變）。
+- 質性審核 `qa-coverage-verifier`，使用者逐項裁示：
+  1. noise-guard／資料夾 rename → 讓 noise-guard 認目錄前綴與 rename 舊路徑（AC-1、core-fix）。
+  2. AC-6 文件規則 → 以 asset-set 為標準：無 CHANGELOG、三處版本一致、USER-PROMPT append。
+  3. 警告 vs rebase／誤報 → 警告放 rebase 前，有殘留則跳過 rebase；與 PathList 無關的 staged 不誤報（AC-2）。
+  4. `remove-commit` → 納入範圍，加 S5 並修探測迴圈。
+  5. AC-7／AC-8 → 以收尾本身作實機驗證，三 todo 一併封存。
+- 未另請示、直接納入 Plan 的機械性缺口：偏離來源 todo 固定動作的取捨（Reuse 已述）、分類邊界與負向測試、單引號路徑 quoting 共用（sync-upload-ahead Phase 4 `git rm` 未轉義，S3 一併涵蓋；單引號路徑若無法處理則於 Contract 記為範圍外）、`$script:SgbLastCommittedPaths` 分類後仍含舊路徑、其他部署副本同步、RED 須含預期錯誤字串、MSYS 路徑陷阱。
