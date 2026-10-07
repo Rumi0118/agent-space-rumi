@@ -1,0 +1,15 @@
+exit=0 tests/git-sync-local-convergence.tests.ps1
+exit=0 tests/git-sync-status.tests.ps1
+exit=0 tests/git-sync-upload-ahead.tests.ps1
+exit=0 tests/self/archive-move-cwd-guard.ps1
+exit=1 tests/self/asset-set-suite-reverified.ps1
+exit=1 tests/self/land-skill-and-script-match-draft.ps1
+exit=0 tests/self/local-readme-matches-remote-noop-confirmed.ps1
+exit=0 tests/self/nas-unreachable-classification.ps1
+exit=0 tests/self/ps1-ascii-and-portability.ps1
+exit=0 tests/self/readme-describe-manifest-actions.ps1
+exit=0 tests/self/readme-shared-config-backend-transport.ps1
+exit=0 tests/self/readme-skills-actions-and-delete-archive.ps1
+exit=0 tests/self/script-version-v1-3-3.ps1
+exit=0 tests/self/skill-md-seven-classifications.ps1
+exit=0 tests/self/synology-git-backend-invariants-reverified.ps1

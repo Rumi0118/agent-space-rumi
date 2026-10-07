@@ -1,4 +1,4 @@
-# synology-agent-script.ps1  v1.3.3
+# synology-agent-script.ps1  v1.3.4
 # Unified agent CLI for general local file operations on this machine.
 # Split out of synology-git-tools.ps1 (v0.2.0): git-* and todo-* actions are dropped --
 # use synology-git-backend.ps1 directly for git-*, and script-steward.ps1 for todo-*.
@@ -35,6 +35,11 @@
 #   instead of letting Remove-Item surface an opaque .NET "item in use" exception
 #   after the compress/copy/hash work already ran (see project/
 #   synology-agent-script-maintain/items/todo-archive-move-cwd-lock-20261002.md).
+#
+# v1.3.4 (git-sync-status MSYS warning): Get-NasLeg now prints a one-line stderr warning (ASCII) when RemoteRoot is a
+#   known Git Bash rewrite of a POSIX path (C:/Program Files/Git/..., msys64, cygwin) instead of silently reporting
+#   NAS_UNREACHABLE; classification values and JSON output are unchanged; other non-POSIX values stay quiet (see
+#   project/synology-agent-script-maintain/items/todo-git-sync-status-nonposix-remoteroot-silent-unreachable-20261007).
 #
 # v1.3.3 (git-sync-upload-ahead Force fix): git-sync-upload-ahead now always passes
 #   -Force to the backend's sync-upload-ahead action. Without it the backend's
@@ -547,6 +552,12 @@ function Get-NasLeg {
     param([string]$RemoteRoot, [string]$Branch)
 
     if (-not $RemoteRoot -or $RemoteRoot -notmatch '^/') {
+        # Not silent for the known Git Bash (MSYS) rewrite of a POSIX path (v1.3.4): same output as an
+        # unreachable NAS otherwise, which took several calls to diagnose. Other non-POSIX values
+        # (local Windows test fixtures) stay quiet. stderr + ASCII so a JSON stdout is never polluted.
+        if ($RemoteRoot -match '(?i)^[A-Za-z]:[\\/](Program Files( \(x86\))?[\\/]Git|Git|msys64|msys2|cygwin64|cygwin)[\\/]') {
+            [Console]::Error.WriteLine("git-sync: RemoteRoot '$RemoteRoot' is not a POSIX path (Git Bash rewrote it); NAS leg skipped, reporting NAS_UNREACHABLE. Set MSYS_NO_PATHCONV=1 or pass a leading '//' (e.g. //home/jenkins/repo).")
+        }
         return [ordered]@{ reachable = $false; dirty = $false; dirty_files = @(); head_sha = ''; ahead = 0; behind = 0 }
     }
 
@@ -982,7 +993,7 @@ function Do-GitSyncUploadAhead {
 function Do-Describe {
     $manifest = [ordered]@{
         name    = 'synology-agent-script'
-        version = 'v1.3.3'
+        version = 'v1.3.4'
         actions = @(
             'describe',
             'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',
