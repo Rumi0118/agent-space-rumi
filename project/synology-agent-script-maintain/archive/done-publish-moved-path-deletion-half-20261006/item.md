@@ -142,5 +142,10 @@ Heavy path（改動共享的 governed asset `synology-git-backend`、且 publish
 | AC-4 | PASS | S4-plain／noise／ignorenoise／addall 在新舊碼皆 GREEN；`nas-sync-actions.tests.ps1` PASS |
 | AC-5 | PASS | `tests/publish-staged-deletion.tests.ps1` 全 PASS；S1／S2／S3／S5 對舊碼 RED（含 pathspec 錯誤字串） |
 | AC-6 | PASS | header／`describe`／SKILL.md 皆 v2.13.0；`check-version-and-publish-scope.tests.ps1` PASS；無 CHANGELOG；USER-PROMPT append 使用者原話；README／SKILL 暫行做法標為可移除 |
-| AC-7 | 見 Closeout | |
-| AC-8 | 見 Closeout | |
+| AC-7 | PASS | 前置：NAS 工作樹乾淨且已推送、backend 副本為 d79f318 版（symlink 指向本機 clone）。收尾 publish 以 `git mv` 三項 todo（資料夾＋兩個檔案，含舊路徑 `-Paths`）不帶 `-IgnoreNoise` 一次成功（a9383ca）；`sync-upload-ahead` 實機：先上傳 `_sua-probe.txt`（e6fbf0c），再於同一次呼叫「上傳本檔＋`-DeletePaths` 刪探針」單一 commit 成功（見下方 commit） |
+| AC-8 | PASS（附一項待裁示） | 三個來源 todo 已封存（`archive/done-*`）、STATE.md 三列由待辦移至已完成（85→88／56→53）；`check-state-items-consistency.ps1` 收尾後僅剩既有的 `ORPHANED: items/README.md`、`archive/README.md`（非本項造成，需使用者裁示處理方式，已回報） |
+
+## Closeout
+
+- 2026-10-07：STATE.md 列移至已完成、三項 todo 以 `git mv` 封存並以 backend v2.13.0 publish（a9383ca），舊版曾因舊路徑 pathspec 失敗而需 `-IgnoreNoise` 或手動繞過，本次不需。
+- 一致性檢查殘留：`items/README.md`、`archive/README.md` 被腳本判為 ORPHANED（既有、非本項造成），待使用者裁示（調整腳本排除 README.md，或在 STATE.md 加索引）。
