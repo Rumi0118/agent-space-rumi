@@ -1,10 +1,11 @@
-# synology-git-backend.ps1  (v2.14.0)
+# synology-git-backend.ps1  (v2.14.1)
 # ==============================================================================
 # COMPLETE USAGE DOCS: README.md (next to this script)
 # CHANGE HISTORY:      git log on this file (asset-set v0.8+: no local CHANGELOG.md;
 #                       git history is the audit trail)
 # Read README.md first if you are unsure about params, examples, or edge cases.
 #
+# v2.14.1 (publish chunks large -Paths lists): classify/add run in chunks of ~6000 chars and a long commit pathspec goes through --pathspec-from-file, so ~70+ paths no longer overflow the Windows command-line limit.
 # v2.14.0 (remove prunes empty parent dirs; write verifies upload): remove/remove-commit rmdir the now-empty parent chain
 # (never above RemoteRoot); write/write-commit confirm the remote file size after scp and fail instead of reporting a false OK.
 # v2.13.2 (Git Bash local-path fix): Resolve-LocalPath (local-path-normalizer.ps1) turns '/c/...' and '/cygdrive/c/...' in
@@ -482,7 +483,7 @@ if ($Action -eq 'describe') {
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
         capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead')
-        version         = '2.14.0'
+        version         = '2.14.1'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -1015,6 +1016,20 @@ function ConvertFrom-PorcelainLine {
 
 # Test-PathCovered: an entry is inside the caller's scope when it equals a
 # PathList item or sits under a PathList item used as a directory prefix.
+# v2.14.1: split a path list into chunks whose shell-quoted length stays under MaxChars.
+function Split-PathChunks {
+    param([string[]]$Paths, [int]$MaxChars = 6000)
+    $chunks = New-Object System.Collections.ArrayList
+    $cur = New-Object System.Collections.ArrayList; $len = 0
+    foreach ($p in $Paths) {
+        $l = (Get-ShQuote $p).Length + 220
+        if ($cur.Count -gt 0 -and ($len + $l) -gt $MaxChars) { [void]$chunks.Add(@($cur.ToArray())); $cur = New-Object System.Collections.ArrayList; $len = 0 }
+        [void]$cur.Add($p); $len += $l
+    }
+    if ($cur.Count -gt 0) { [void]$chunks.Add(@($cur.ToArray())) }
+    return ,$chunks.ToArray()
+}
+
 function Test-PathCovered {
     param([string]$EntryPath, [string[]]$PathList)
     foreach ($p in $PathList) {
@@ -1180,11 +1195,16 @@ Options:
             #   - anything else (!W, !I): staged deletion, kept for commit only. A path
             #     unknown everywhere still fails at commit with a clear pathspec error.
             Write-Output "=== classify -Paths (worktree/index/HEAD) ==="
-            $classifyCmd = "cd $RemoteRoot && " + (($PathList | ForEach-Object {
-                $q = Get-ShQuote $_
-                "w=0; [ -e $q ] && w=1; i=`$(git ls-files -- $q | head -c1); h=`$(git ls-tree --name-only HEAD -- $q 2>/dev/null | head -c1); echo `${w}:`${i:+1}:`${h:+1}: $q"
-            }) -join '; ')
-            $classOut = @(Invoke-SSH -RemoteCmd $classifyCmd -Desc 'classify paths') | Where-Object { $_ -and $_.ToString().Trim() -ne '' }
+            # v2.14.1: one ssh command per chunk of paths (Windows CreateProcess caps a command
+            # line near 32K chars; ~70 paths used to overflow it).
+            $classOut = @()
+            foreach ($chunk in (Split-PathChunks -Paths $PathList -MaxChars 3500)) {
+                $classifyCmd = "cd $RemoteRoot && " + (($chunk | ForEach-Object {
+                    $q = Get-ShQuote $_
+                    "w=0; [ -e $q ] && w=1; i=`$(git ls-files -- $q | head -c1); h=`$(git ls-tree --name-only HEAD -- $q 2>/dev/null | head -c1); echo `${w}:`${i:+1}:`${h:+1}: $q"
+                }) -join '; ')
+                $classOut += @(Invoke-SSH -RemoteCmd $classifyCmd -Desc 'classify paths') | Where-Object { $_ -and $_.ToString().Trim() -ne '' }
+            }
             if (@($classOut).Count -ne $PathList.Count) { throw "publish: path classification returned $(@($classOut).Count) rows for $($PathList.Count) -Paths entries (a path containing a newline?)" }
             $addable = @(); $commitPaths = @(); $unknownPaths = @()
             foreach ($cl in $classOut) {
@@ -1204,8 +1224,11 @@ Options:
             }
             if ($addable.Count -gt 0) {
                 $quotedAdd = ($addable | ForEach-Object { Get-ShQuote $_ }) -join ' '
-                Write-Output "=== git add -A -- $quotedAdd ==="
-                Invoke-SSH -RemoteCmd "cd $RemoteRoot && git add -A -- $quotedAdd" -Desc 'git add (scoped)' | Out-Null
+                if ($addable.Count -le 20) { Write-Output "=== git add -A -- $quotedAdd ===" } else { Write-Output "=== git add -A -- ($($addable.Count) paths, chunked) ===" }
+                foreach ($chunk in (Split-PathChunks -Paths $addable -MaxChars 6000)) {
+                    $qa = ($chunk | ForEach-Object { Get-ShQuote $_ }) -join ' '
+                    Invoke-SSH -RemoteCmd "cd $RemoteRoot && git add -A -- $qa" -Desc 'git add (scoped)' | Out-Null
+                }
             } else {
                 Write-Output "=== git add -- $quotedPaths (skipped: nothing left to add, already fully staged) ==="
             }
@@ -1232,6 +1255,15 @@ Options:
             return
         }
         $commitPathsArg = if ($PathList.Count -gt 0) { " -- " + (($commitPaths | ForEach-Object { Get-ShQuote $_ }) -join ' ') } else { '' }
+        if ($commitPathsArg.Length -gt 6000) {
+            # v2.14.1: too long for one command line -> hand git the pathspecs through a file.
+            $psLocal = "$tmpLocal.paths"; $psRemote = "$tmpRemote.paths"
+            [System.IO.File]::WriteAllText($psLocal, (($commitPaths -join "`n") + "`n"), [System.Text.UTF8Encoding]::new($false))
+            $prevEAP2 = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+            try { & scp -o LogLevel=ERROR -P $Port -i $SshKeyPath $psLocal "${SshUser}@${RemoteHost}:${psRemote}"; $psScp = $LASTEXITCODE } finally { $ErrorActionPreference = $prevEAP2; Remove-Item -LiteralPath $psLocal -ErrorAction SilentlyContinue }
+            if ($psScp -ne 0) { throw "SCP pathspec file upload failed (exit $psScp)" }
+            $commitPathsArg = " --pathspec-from-file=$psRemote"
+        }
         Invoke-SSH -RemoteCmd "cd $RemoteRoot && git commit -F $tmpRemote$commitPathsArg" -Desc 'git commit'
         if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $LockToken }
 
@@ -1298,7 +1330,7 @@ Options:
     } finally {
         # Cleanup lives inside this script -- callers do not need Remove-Item in the tool call.
         Remove-Item -Path $tmpLocal -Force -ErrorAction SilentlyContinue
-        & ssh -p $Port -i $SshKeyPath "${SshUser}@${RemoteHost}" "rm -f $tmpRemote" 2>$null | Out-Null
+        & ssh -p $Port -i $SshKeyPath "${SshUser}@${RemoteHost}" "rm -f $tmpRemote $tmpRemote.paths" 2>$null | Out-Null
     }
 }
 
