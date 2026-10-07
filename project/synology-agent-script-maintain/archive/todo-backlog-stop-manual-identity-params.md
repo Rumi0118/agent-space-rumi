@@ -41,3 +41,5 @@ status: todo
   多輪跨 project 翻找才拼齊完整一組可用值。這跟本條目已知的「重複手打」是同一個根因的另一種表現形式——
   不只是「打起來煩」，而是「值本身要去哪裡找」都缺乏單一可信來源，待下方 wrapper 設計時一併納入：
   wrapper 的預設值來源本身也該收斂成單一檔案，而非仰賴呼叫者自己先跨多處拼湊。
+
+**結案註記（2026-10-08）**：已由 `items/todo-identity-params-wrapper-20260907/` 的方案取代落地——`synology-git-backend` v2.16.0 起省略連線參數時由 backend 自己的 %APPDATA%\synology-git-backend\config.json 補齊（顯式參數優先、`-RemoteRoot` 不補）。本項歸檔。

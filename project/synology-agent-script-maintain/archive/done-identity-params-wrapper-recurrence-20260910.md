@@ -26,3 +26,4 @@ status: todo
 
 **狀態更新**：不新增獨立設計方案、不重複描述問題，僅記錄「第四次復發」事實，佐證此待辦持續未被排入執行、優先度應再提高。使用者本次明確指示（`/close-session-check` 規範第 1 點）：Intent 2 掃描發現的「不需要 LLM 介入的固定動作」類觀察一律記錄到本專案待辦，不寫入個人 MEMORY——此指示與本專案既有慣例一致，未產生新規則。
 
+**結案註記（2026-10-08）**：已由 `items/todo-identity-params-wrapper-20260907/` 的方案取代落地——`synology-git-backend` v2.16.0 起省略連線參數時由 backend 自己的 %APPDATA%\synology-git-backend\config.json 補齊（顯式參數優先、`-RemoteRoot` 不補）。本項歸檔。

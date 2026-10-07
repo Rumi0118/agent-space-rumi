@@ -1,10 +1,11 @@
-# synology-git-backend.ps1  (v2.15.0)
+# synology-git-backend.ps1  (v2.16.0)
 # ==============================================================================
 # COMPLETE USAGE DOCS: README.md (next to this script)
 # CHANGE HISTORY:      git log on this file (asset-set v0.8+: no local CHANGELOG.md;
 #                       git history is the audit trail)
 # Read README.md first if you are unsure about params, examples, or edge cases.
 #
+# v2.16.0 (identity defaults): when -RemoteHost/-Port/-SshUser/-SshKey are omitted they are filled from the backend OWN config %APPDATA%\synology-git-backend\config.json (env SGB_CONFIG_PATH overrides) via identity-defaults.ps1; explicit params win; -RemoteRoot is never defaulted.
 # v2.15.0 (sync-upload-ahead -TempWorktree): opt-in detached temp-worktree publish for a dirty NAS main tree; refuses only on scope overlap; taxonomy/lock stay on the main root; push retries once after fetch+rebase; capability temp-worktree-fallback. Default unchanged.
 # v2.14.1 (publish chunks large -Paths lists): classify/add run in chunks of ~6000 chars and a long commit pathspec goes through --pathspec-from-file, so ~70+ paths no longer overflow the Windows command-line limit.
 # v2.14.0 (remove prunes empty parent dirs; write verifies upload): remove/remove-commit rmdir the now-empty parent chain
@@ -478,6 +479,7 @@ $OutputEncoding           = [System.Text.Encoding]::UTF8
 . "$PSScriptRoot\nas-rev-sync-parser.ps1"
 . "$PSScriptRoot\remote-root-normalizer.ps1"
 . "$PSScriptRoot\local-path-normalizer.ps1"
+. "$PSScriptRoot\identity-defaults.ps1"
 
 # describe returns backend metadata; needs no identity, no remote call.
 if ($Action -eq 'describe') {
@@ -485,11 +487,22 @@ if ($Action -eq 'describe') {
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
         capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback')
-        version         = '2.15.0'
+        version         = '2.16.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
 }
+
+# ---- Fill unbound connection params from the backend's own config (v2.16.0) ----
+# Reads only %APPDATA%\synology-git-backend\config.json (or $env:SGB_CONFIG_PATH). Explicit params
+# always win; -RemoteRoot is never filled from config.
+$idBound = @{}
+foreach ($n in 'RemoteHost','Port','SshUser','SshKey') { if ($PSBoundParameters.ContainsKey($n)) { $idBound[$n] = $true } }
+$idFill = Resolve-IdentityDefaults -Bound $idBound -ConfigPath (Get-IdentityConfigPath)
+if ($idFill.ContainsKey('RemoteHost')) { $RemoteHost = $idFill['RemoteHost'] }
+if ($idFill.ContainsKey('Port'))       { $Port       = [int]$idFill['Port'] }
+if ($idFill.ContainsKey('SshUser'))    { $SshUser    = $idFill['SshUser'] }
+if ($idFill.ContainsKey('SshKey'))     { $SshKey     = $idFill['SshKey'] }
 
 # ---- Validate identity params (all remaining actions require them) -------------
 $missing = @()
@@ -498,7 +511,7 @@ if (-not $Port)       { $missing += 'Port' }
 if (-not $SshKey)     { $missing += 'SshKey' }
 if (-not $RemoteRoot) { $missing += 'RemoteRoot' }
 if ($missing.Count -gt 0) {
-    throw "Missing required identity params for action '$Action': $($missing -join ', '). Supply -RemoteHost -Port -SshKey -RemoteRoot (and -SshUser if not 'root')."
+    throw "Missing required identity params for action '$Action': $($missing -join ', '). -RemoteRoot must always be passed explicitly; an omitted RemoteHost/Port/SshKey/SshUser is read from $(Get-IdentityConfigPath), but an explicit empty/zero value is treated as missing."
 }
 $RemoteRoot = Resolve-RemoteRoot $RemoteRoot   # undo Git Bash (MSYS) path conversion; fail closed (v2.13.1)
 $SshKey = Resolve-LocalPath $SshKey               # Git Bash '/c/...' -> 'C:\...' for local path params (v2.13.2)
