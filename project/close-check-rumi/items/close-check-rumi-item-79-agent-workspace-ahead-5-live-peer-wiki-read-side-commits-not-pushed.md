@@ -21,3 +21,7 @@
 1. 等 `wiki-read-side` 那條 session 結束後，由它自己的收尾 push；或使用者確認可由本 command 代推。
 2. test_0029 修改請跑測試的 session 提交；inbox 檔案依 item 78 處理。
 3. 與 item 77 一併裁示是否在 `close-check-rumi` 步驟 2 加上「近 N 分鐘內有他人 commit／檔案修改時跳過並記錄」的明確規則（治理資產，走 `/asset-set` + `/execute-division`）。
+
+## 補充（同輪 wiki-save）
+
+本輪 `/wiki-save` 的 inbox 筆記已在 NAS 以 `--only` 單檔 commit（`1228697`，`00-SNQ-wiki/inbox/session-20261007-151500-backend-v2130-staged-deletion-fix-and-closeout.md`），同樣**尚未推送**，所以 NAS 現在領先上游 6 個 commit；推送時機同上述第 1 點，推送後這筆才算發布完成。
