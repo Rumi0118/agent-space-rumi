@@ -12,7 +12,8 @@
 - 新增 `delete-branch` 動作（v2.9.0+）：一次處理分支刪除的兩跳（`push --delete` 清第二跳、`branch -d` 清第一跳），並提醒呼叫端自己的開發機仍需 `git fetch --prune`
 - auto-skill-sync（v1.5.0+）：對 claude-skills repo 每次實質動作前，靜默拉取本機無衝突、單純落後的 governed 檔案並更新 sidecar；沒變化零輸出、失敗絕不影響原呼叫
 - Edit / Write / MultiEdit / NotebookEdit 到本機 governed 檔案（同資料夾內存在 `.basehash` sidecar）觸發前，PreToolUse hook 先做 version-check：本機 sidecar 與遠端 HEAD 不一致且本機無修改 → strict block，錯誤訊息附上 read 指令；有本機修改則放行不干擾使用中變更
-- Header 版本、`describe` 輸出的 `version`、SKILL.md frontmatter `version` 三處必須一致；三者目前已一併收斂到 v2.13.0（v2.12.0 新增 `nas-rev-sync`/`nas-commit-native`/`sync-upload-ahead` 三個動作時 bump；v2.13.0 為 publish 已 staged 刪除／rename 舊路徑修復）
+- Header 版本、`describe` 輸出的 `version`、SKILL.md frontmatter `version` 三處必須一致；三者目前已一併收斂到 v2.13.1（v2.12.0 新增 `nas-rev-sync`/`nas-commit-native`/`sync-upload-ahead` 三個動作時 bump；v2.13.0 為 publish 已 staged 刪除／rename 舊路徑修復；v2.13.1 為 Git Bash `-RemoteRoot` 路徑被 MSYS 改寫的自動還原）
+- v2.13.1 新增 `remote-root-normalizer.ps1`（純函式 `Resolve-RemoteRoot`，由主腳本 dot-source，同 `nas-rev-sync-parser.ps1` 模式）；單元測試 `tests/remote-root-normalizer.tests.ps1`
 - `publish`/`write-commit` 共用的 `Invoke-PublishCore`，`-Paths` 指定的路徑若已全部 staged（例如
   `git mv` 後的舊路徑半邊），過去會在 `git add -- <Paths>` 這步直接 `fatal: pathspec ... did not
   match any files` 中止整個 publish（2026-10-02 close-check-rumi STATE.md 發布時實際踩到，當下
@@ -36,13 +37,13 @@
 
 - backend 對 remote 做 `write`/`publish`/`write-commit`/`remove-commit`/`push-files` 等 mutate 後，本機這份 clone 的分支指標不會自動跟著移動；要在本機再做 `git status`/`diff`/`log` 等核對前，須先 `git fetch && git pull --ff-only`
 - `write` 動作只支援 `-LocalFile`（從本機檔案讀內容上傳），不支援 `-Body`/`-BodyFile` 這類直接塞字串的參數
-- 用 Git-Bash（MSYS）呼叫本工具時，必須設 `MSYS_NO_PATHCONV=1`，否則 Windows 路徑會被 MSYS 靜默轉換成 POSIX 路徑，造成呼叫失敗或誤判為成功
+- 用 Git-Bash（MSYS）呼叫本工具時，`-RemoteRoot /home/x` 會被 MSYS 改寫成 `C:/Program Files/Git/home/x`；v2.13.1 起腳本進入點以 `Resolve-RemoteRoot`（`remote-root-normalizer.ps1`）自動還原已知 MSYS 前綴（Git／msys64／cygwin），`//home/x` 亦等價。還原不了的值（含 `/tmp/x` 被轉成使用者 Temp 目錄、其他磁碟機路徑、相對路徑、UNC、`~`）一律在連線前 fail-closed 並提示改用 `//tmp/...` 或設 `MSYS2_ARG_CONV_EXCL='*'`。`-SshKey` 等本機 Windows 路徑參數仍不要設 `MSYS_NO_PATHCONV=1`（會讓 Windows 路徑原樣保留，通常沒問題，但同一 shell 其他指令勿沿用）。
 - `MSYS_NO_PATHCONV=1` 只該包住呼叫本工具那一行指令；同一個 shell session 內若接著要操作本機路徑的其他 git/檔案指令，不要沿用同一個環境變數設定
 - 本機這份 `claude-skills` clone 對 `/home/jenkins/claude-skills` 是唯讀消費端（non-bare + `denyCurrentBranch`），不能從這裡直接 `git push`；所有寫入一律經本 backend 腳本（另見 `01-intro/02-repo-clone/README.md` 第 33 行既有規則）
 - `-Paths` 多檔案一律是逗號分隔的單一字串（`"a,b,c"`），不接受 PowerShell 陣列
 - `diff-paths` 的 `-Paths` 是必填參數；不給就直接報錯，不會退化成「列出 `-BaseRef` 之後所有變動路徑」的全庫掃描行為——呼叫前要先知道要查哪些具體路徑
 - `-LocalFile` 一律用原生 Windows 絕對路徑（例如 `C:\...`），不要用 Bash 風格的 `/tmp/...` 路徑——否則本機雜湊計算對不上，`.basehash` sidecar 不會正確寫入
-- `MSYS_NO_PATHCONV=1` 與 `MSYS2_ARG_CONV_EXCL='*'` 須同時設定，缺一都可能踩坑：缺 `MSYS_NO_PATHCONV=1` 會讓 Windows 路徑被 MSYS 靜默轉換成 POSIX 路徑（見上一則）；缺 `MSYS2_ARG_CONV_EXCL='*'` 則即使已設 `MSYS_NO_PATHCONV=1`，仍會導致 `-SshKey` 等看似 Windows 路徑的參數被誤轉，且本工具內部呼叫 scp 時遠端 `user@host:/path` 參數也會被誤轉（2026-09-16 實際重現）
+- `MSYS_NO_PATHCONV=1` 與 `MSYS2_ARG_CONV_EXCL='*'` 須同時設定，缺一都可能踩坑：缺 `MSYS_NO_PATHCONV=1` 會讓 Windows 路徑被 MSYS 靜默轉換成 POSIX 路徑（見上一則）；缺 `MSYS2_ARG_CONV_EXCL='*'` 則即使已設 `MSYS_NO_PATHCONV=1`，仍會導致 `-SshKey` 等看似 Windows 路徑的參數被誤轉，且本工具內部呼叫 scp 時遠端 `user@host:/path` 參數也會被誤轉（2026-09-16 實際重現）（v2.13.1 起 `-RemoteRoot` 已由 `Resolve-RemoteRoot` 自動處理、不再依賴這兩個變數；本則僅適用其他路徑類參數）
 - tar 封存陷阱：組 `tar -czf` 等指令時不要用 Windows 絕對路徑（例如 `C:\...`）當輸出或參照路徑，MSYS 版 tar 會把磁碟機字母誤判為遠端 host 前綴而失敗（`tar (child): Cannot connect to C: resolve failed`）；改用先 `cd` 到來源目錄、以 POSIX 風格相對路徑組指令
 - **`git-read` 落地的 CJK 檔案用 `Get-Content` 檢視會顯示 mojibake（純顯示層問題，檔案本身完好）**：這是本機 PowerShell console 用系統 codepage（本機 CP950）輸出中文內容造成的顯示失真，不是 `git-read` 寫壞了檔案——檔案落地後仍是正確的 UTF-8。看到亂碼時不要誤判成內容損毀而重新處理，改用 Read 工具或其他明確以 UTF-8 解碼的方式（例如 `Get-Content -Encoding UTF8`）檢視即可看到正確內容。（與 `ps1-cjk-anchor-mojibake` 是不同案例：那條是 `.ps1` 腳本內 CJK 字面值在**解析期**被誤譯，屬真實內容損毀；這條純屬**顯示層**失真，兩者修法不同，不要混記。）
 

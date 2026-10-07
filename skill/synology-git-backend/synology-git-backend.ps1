@@ -1,9 +1,13 @@
-﻿# synology-git-backend.ps1  (v2.13.0)
+# synology-git-backend.ps1  (v2.13.1)
 # ==============================================================================
 # COMPLETE USAGE DOCS: README.md (next to this script)
 # CHANGE HISTORY:      git log on this file (asset-set v0.8+: no local CHANGELOG.md;
 #                       git history is the audit trail)
 # Read README.md first if you are unsure about params, examples, or edge cases.
+#
+# v2.13.1 (Git Bash -RemoteRoot path-mangling fix): Resolve-RemoteRoot (remote-root-normalizer.ps1) runs once at entry,
+# restores a MSYS-rewritten '/home/x' (C:/Program Files/Git/home/x) and fails closed on anything unrecognized
+# (incl. a mangled /tmp) before any SSH call; MSYS_NO_PATHCONV / MSYS2_ARG_CONV_EXCL are no longer required.
 #
 # v2.13.0 (publish staged-deletion / rename old-path fix): Invoke-PublishCore classifies each -Paths entry
 # (worktree/index/HEAD), only `git add -A`s addable ones, keeps staged deletions in the commit pathspec only,
@@ -464,6 +468,7 @@ $OutputEncoding           = [System.Text.Encoding]::UTF8
 # nas-rev-sync's output parser lives in its own file so it stays unit-testable
 # without a live SSH round trip (see tests/nas-rev-sync.tests.ps1).
 . "$PSScriptRoot\nas-rev-sync-parser.ps1"
+. "$PSScriptRoot\remote-root-normalizer.ps1"
 
 # describe returns backend metadata; needs no identity, no remote call.
 if ($Action -eq 'describe') {
@@ -471,7 +476,7 @@ if ($Action -eq 'describe') {
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
         capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead')
-        version         = '2.13.0'
+        version         = '2.13.1'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -486,6 +491,7 @@ if (-not $RemoteRoot) { $missing += 'RemoteRoot' }
 if ($missing.Count -gt 0) {
     throw "Missing required identity params for action '$Action': $($missing -join ', '). Supply -RemoteHost -Port -SshKey -RemoteRoot (and -SshUser if not 'root')."
 }
+$RemoteRoot = Resolve-RemoteRoot $RemoteRoot   # undo Git Bash (MSYS) path conversion; fail closed (v2.13.1)
 $sshKeyPath = [Environment]::ExpandEnvironmentVariables($SshKey)
 if (-not (Test-Path $sshKeyPath)) { throw "-SshKey path not found on this machine: $sshKeyPath" }
 
