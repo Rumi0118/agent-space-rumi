@@ -56,7 +56,7 @@ function Invoke-Backend([string]$Work, [string[]]$Extra) {
 
 function Get-ErrHint([string]$Out) {
     $m = [regex]::Match($Out, '(?m)^.*(did not match|pathspec|cannot pull|uncommitted changes|fatal:).*$')
-    if ($m.Success) { return $m.Value.Trim() } else { return '(no git error line)' }
+    if ($m.Success) { return $m.Value.Trim() } else { return '(no git error line; tail: ' + ((($Out -split "`n") | Select-Object -Last 4) -join ' / ') + ')' }
 }
 
 function Get-Porcelain([string]$Work) { return (@(Invoke-NasSsh "cd '$Work' && git status --porcelain --untracked-files=all") | Where-Object { $_ }) -join ';' }
@@ -105,15 +105,15 @@ try {
         }
     }
 
-    if (Want 'S2-related') {
-        Write-Host '--- S2-related (leftover staged related to PathList -> warn before rebase, skip rebase, still push)'
-        $work = New-Repo 'S2-related'
+    if (Want 'S2-unrelated') {
+        Write-Host '--- S2-unrelated (staged noise kept by -IgnoreNoise is not reported and not touched)'
+        $work = New-Repo 'S2-unrelated'
         Invoke-NasSsh "cd '$work' && git mv dir1/y.txt dir1/y2.txt && git rm -q -r dir1/sub" | Out-Null
-        $r = Invoke-Backend $work @('-Action','publish','-MessageFile',$msgPath,'-Paths','dir1/y2.txt')
-        Assert-True ($r.Code -eq 0) "S2-related publish must succeed (exit $($r.Code)): $(Get-ErrHint $r.Out)"
-        Assert-True ($r.Out -match 'WARNING: skipping pull --rebase') 'S2-related must warn before rebase that it is skipped'
-        Assert-True ($r.Out -notmatch 'cannot pull with rebase') 'S2-related must not surface the raw rebase index error'
-        Assert-True (Test-Pushed $work) 'S2-related must still push'
+        $r = Invoke-Backend $work @('-Action','publish','-MessageFile',$msgPath,'-Paths','dir1/y2.txt','-IgnoreNoise','-SkipRebase','-AuditLogPath',(Join-Path $localDir 'audit2.log'))
+        Assert-True ($r.Code -eq 0) "S2-unrelated publish must succeed (exit $($r.Code)): $(Get-ErrHint $r.Out)"
+        Assert-True ($r.Out -notmatch 'WARNING: skipping pull --rebase') 'S2-unrelated must not warn about unrelated staged paths'
+        Assert-True ((Get-Porcelain $work) -match 'D  dir1/sub/x\.txt') 'S2-unrelated must leave the unrelated staged deletion alone'
+        Assert-True ((Get-HeadNames $work) -match 'y\.txt') 'S2-unrelated HEAD must hold the rename'
     }
 
     if (Want 'S3') {

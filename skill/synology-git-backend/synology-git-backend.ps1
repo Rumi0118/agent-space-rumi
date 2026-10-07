@@ -963,6 +963,34 @@ if ($Action -notin @('rev-parse', 'diff-paths') -and $RemoteRoot -eq '/home/jenk
     }
 }
 
+# v2.13.0 helpers shared by Invoke-PublishCore, remove-commit and sync-upload-ahead.
+# ConvertFrom-PorcelainLine parses one `git status --short/--porcelain` row into
+# the status code, the (new) path and -- for a rename/copy row -- the old path.
+function ConvertFrom-PorcelainLine {
+    param([string]$Line)
+    $body = $Line.Substring(3).Trim()
+    $old = $null
+    if ($body -match '^(.+?)\s+->\s+(.+)$') { $old = $Matches[1].Trim().Trim('"'); $body = $Matches[2].Trim() }
+    return [pscustomobject]@{ Status = $Line.Substring(0, 2); Path = $body.Trim('"'); OldPath = $old }
+}
+
+# Test-PathCovered: an entry is inside the caller's scope when it equals a
+# PathList item or sits under a PathList item used as a directory prefix.
+function Test-PathCovered {
+    param([string]$EntryPath, [string[]]$PathList)
+    foreach ($p in $PathList) {
+        $t = $p.TrimEnd('/')
+        if ($EntryPath -eq $p -or $EntryPath -eq $t -or $EntryPath.StartsWith($t + '/')) { return $true }
+    }
+    return $false
+}
+
+# Get-ShQuote: single-quote one value for the remote sh (embedded ' becomes '\'').
+function Get-ShQuote {
+    param([string]$Value)
+    return "'" + ($Value -replace "'", "'\''") + "'"
+}
+
 function Invoke-PublishCore {
     # Extracted (v2.7.0) from the 'publish' action body so 'push-files' can
     # reuse the exact same commit+push code path after its own scp phase,
@@ -1048,10 +1076,20 @@ function Invoke-PublishCore {
         if ($PathList.Count -gt 0) {
             $statusLines = @($statusRaw) | Where-Object { $_ -and $_.Trim() -ne '' }
             $noisePaths = @()
+            $pairedOldPaths = @()
             foreach ($line in $statusLines) {
-                $entryPath = ($line.Substring(3)).Trim().Trim('"')
-                if ($entryPath -match '^(.+?)\s+->\s+(.+)$') { $entryPath = $Matches[2].Trim().Trim('"') }
-                if ($PathList -notcontains $entryPath) { $noisePaths += $entryPath }
+                $entry = ConvertFrom-PorcelainLine -Line $line
+                # v2.13.0: directory-prefix aware (a folder `git mv` shows one R row per
+                # file); a rename row whose new path is in scope drags its old-path half
+                # into this commit (see $PathList extension below).
+                if (Test-PathCovered -EntryPath $entry.Path -PathList $PathList) {
+                    if ($entry.OldPath -and -not (Test-PathCovered -EntryPath $entry.OldPath -PathList $PathList)) { $pairedOldPaths += $entry.OldPath }
+                } else { $noisePaths += $entry.Path }
+            }
+            if ($pairedOldPaths.Count -gt 0) {
+                Write-Output "NOTE: rename old-path half auto-included in this commit: $($pairedOldPaths -join ', ')"
+                $PathList = @($PathList) + @($pairedOldPaths | Select-Object -Unique)
+                $script:SgbLastCommittedPaths = @($PathList)
             }
             if ($noisePaths.Count -gt 0 -and -not $IgnoreNoise) {
                 throw @"
@@ -1084,23 +1122,43 @@ Options:
             }
         }
 
+        $commitPaths = @($PathList)
         if ($PathList.Count -gt 0) {
-            $quotedPaths = ($PathList | ForEach-Object { "'" + ($_ -replace "'", "'\\''") + "'" }) -join ' '
-            # v2.11.4: `git add -- <pathspec>` throws 'did not match any files' when
-            # every path in PathList is already fully staged (e.g. the old half of a
-            # rename already captured by a prior `git mv`) -- such a path no longer
-            # exists in the working tree OR as a pending diff against the index, so
-            # the pathspec genuinely matches nothing left to add. That is not a
-            # caller error: the content is already staged and `git commit -- <paths>`
-            # below still picks it up from the index. Probe first with a scoped
-            # `git status --porcelain` (lists only entries that still have something
-            # to add) and only run `git add` when that probe is non-empty.
-            Write-Output "=== git status --porcelain (scoped, pre-add probe) ==="
-            $addProbe = Invoke-SSH -RemoteCmd "cd $RemoteRoot && git status --porcelain --untracked-files=all -- $quotedPaths" -Desc 'git status (scoped probe)'
-            $addProbeLines = @($addProbe) | Where-Object { $_ -and $_.ToString().Trim() -ne '' }
-            if ($addProbeLines.Count -gt 0) {
-                Write-Output "=== git add -- $quotedPaths ==="
-                Invoke-SSH -RemoteCmd "cd $RemoteRoot && git add -- $quotedPaths" -Desc 'git add (scoped)' | Out-Null
+            $quotedPaths = ($PathList | ForEach-Object { Get-ShQuote $_ }) -join ' '
+            # v2.13.0: classify every PathList entry instead of probing `git status`.
+            # `git add -- <pathspec>` throws 'did not match any files' for a path that is
+            # gone from the working tree AND from the index but still in HEAD -- exactly
+            # the old half of a `git mv` or a `git rm`'d path (staged deletion). Such a
+            # path needs no add (the index already records the deletion; the commit's
+            # pathspec still picks it up from HEAD). Per path: W = exists in the working
+            # tree, I = tracked in the index, H = present in HEAD.
+            #   - addable (W or I): goes to `git add -A -- <addable>` (-A also stages a
+            #     tracked file's deletion); v2.11.4 "nothing left to add" still skips
+            #     the add when no entry is addable.
+            #   - vanishing (!W, I, !H): added-then-deleted, nets to nothing -- add -A
+            #     drops it from the index and it must not stay in the commit pathspec.
+            #   - anything else (!W, !I): staged deletion, kept for commit only. A path
+            #     unknown everywhere still fails at commit with a clear pathspec error.
+            Write-Output "=== classify -Paths (worktree/index/HEAD) ==="
+            $classifyCmd = "cd $RemoteRoot && " + (($PathList | ForEach-Object {
+                $q = Get-ShQuote $_
+                "w=0; [ -e $q ] && w=1; i=`$(git ls-files -- $q | head -c1); h=`$(git ls-tree --name-only HEAD -- $q 2>/dev/null | head -c1); echo `${w}:`${i:+1}:`${h:+1}: $q"
+            }) -join '; ')
+            $classOut = @(Invoke-SSH -RemoteCmd $classifyCmd -Desc 'classify paths') | Where-Object { $_ -and $_.ToString().Trim() -ne '' }
+            if (@($classOut).Count -ne $PathList.Count) { throw "publish: path classification returned $(@($classOut).Count) rows for $($PathList.Count) -Paths entries (a path containing a newline?)" }
+            $addable = @(); $commitPaths = @()
+            foreach ($cl in $classOut) {
+                $f = $cl.ToString().Split(':', 4)
+                if ($f.Count -lt 4) { continue }
+                $pth = $f[3].TrimStart()
+                $inW = ($f[0] -eq '1'); $inI = ($f[1] -eq '1'); $inH = ($f[2] -eq '1')
+                if ($inW -or $inI) { $addable += $pth }
+                if (-not (-not $inW -and $inI -and -not $inH)) { $commitPaths += $pth }
+            }
+            if ($addable.Count -gt 0) {
+                $quotedAdd = ($addable | ForEach-Object { Get-ShQuote $_ }) -join ' '
+                Write-Output "=== git add -A -- $quotedAdd ==="
+                Invoke-SSH -RemoteCmd "cd $RemoteRoot && git add -A -- $quotedAdd" -Desc 'git add (scoped)' | Out-Null
             } else {
                 Write-Output "=== git add -- $quotedPaths (skipped: nothing left to add, already fully staged) ==="
             }
@@ -1122,11 +1180,33 @@ Options:
             $scpCode = $LASTEXITCODE
         } finally { $ErrorActionPreference = $prevEAP }
         if ($scpCode -ne 0) { throw "SCP commit-msg upload failed (exit $scpCode)" }
-        $commitPathsArg = if ($PathList.Count -gt 0) { " -- $quotedPaths" } else { '' }
+        if ($PathList.Count -gt 0 -and $commitPaths.Count -eq 0) {
+            Write-Output "OK publish: nothing to commit (every -Paths entry was added and then removed again; no commit created)."
+            return
+        }
+        $commitPathsArg = if ($PathList.Count -gt 0) { " -- " + (($commitPaths | ForEach-Object { Get-ShQuote $_ }) -join ' ') } else { '' }
         Invoke-SSH -RemoteCmd "cd $RemoteRoot && git commit -F $tmpRemote$commitPathsArg" -Desc 'git commit'
         if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $LockToken }
 
-        if (-not $SkipRebase) {
+        # v2.13.0: staged leftovers tied to this call's -Paths scope would make `git pull
+        # --rebase` die with a raw "index contains uncommitted changes" error after the
+        # commit already landed. Warn first and skip the rebase (push still happens).
+        # Staged paths OUTSIDE the scope (e.g. noise kept by -IgnoreNoise) are not this
+        # call's business and are neither reported nor change rebase behaviour.
+        $doRebase = -not $SkipRebase
+        if ($doRebase -and $PathList.Count -gt 0) {
+            $leftover = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git diff --cached --name-only" -Desc 'leftover staged probe') | Where-Object { $_ -and $_.ToString().Trim() -ne '' }
+            $related = @($leftover | Where-Object { Test-PathCovered -EntryPath $_.ToString().Trim().Trim('"') -PathList $PathList })
+            if ($related.Count -gt 0) {
+                Write-Output ""
+                Write-Output "WARNING: skipping pull --rebase -- staged changes tied to -Paths remain after the commit (a rebase would fail on the dirty index):"
+                foreach ($lp in $related) { Write-Output "  $lp" }
+                Write-Output "  Resolve them (git commit / git reset on the NAS), then run a plain pull --rebase. The push below still runs."
+                $doRebase = $false
+            }
+        }
+
+        if ($doRebase) {
             Write-Output ""
             Write-Output "=== git pull --rebase origin ==="
             Invoke-SSH -RemoteCmd "cd $RemoteRoot && git pull --rebase origin" -Desc 'pull --rebase'
@@ -1505,13 +1585,19 @@ switch ($Action) {
         # noise-guard's own equivalent status fetch already uses Invoke-SSH
         # for the same reason (see its call a few dozen lines above in
         # Invoke-PublishCore), this call site must match it.
-        $rcStatusLines = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git status --porcelain --untracked-files=all -- '$rcTrimmed'" -Desc 'remove-commit status probe') |
+        # v2.13.0: probe the FULL status (not pathspec-scoped) so a rename whose old half
+        # lies outside '$rcTrimmed' is still seen as one R row; keep both halves of any
+        # row touching the removed path (the old half is a staged deletion that would
+        # otherwise stay behind in the index).
+        $rcStatusLines = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git status --porcelain --untracked-files=all" -Desc 'remove-commit status probe') |
             Where-Object { $_ -and $_.Trim() -ne '' }
         $rcPathList = @()
         foreach ($rcLine in $rcStatusLines) {
-            $rcEntryPath = ($rcLine.Substring(3)).Trim().Trim('"')
-            if ($rcEntryPath -match '^(.+?)\s+->\s+(.+)$') { $rcEntryPath = $Matches[2].Trim().Trim('"') }
-            if ($rcEntryPath) { $rcPathList += $rcEntryPath }
+            $rcEntry = ConvertFrom-PorcelainLine -Line $rcLine
+            $rcHit = (Test-PathCovered -EntryPath $rcEntry.Path -PathList @($rcTrimmed)) -or ($rcEntry.OldPath -and (Test-PathCovered -EntryPath $rcEntry.OldPath -PathList @($rcTrimmed)))
+            if (-not $rcHit) { continue }
+            if ($rcEntry.Path) { $rcPathList += $rcEntry.Path }
+            if ($rcEntry.OldPath) { $rcPathList += $rcEntry.OldPath }
         }
         if ($Paths) { $rcPathList += ($Paths.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
 
@@ -1642,7 +1728,7 @@ switch ($Action) {
         # (no separate existence check needed, same convention as
         # remove-commit's idempotent-no-op for an already-absent path).
         if ($suaDeleteList.Count -gt 0) {
-            $suaDeleteArgs = ($suaDeleteList | ForEach-Object { "'$_'" }) -join ' '
+            $suaDeleteArgs = ($suaDeleteList | ForEach-Object { Get-ShQuote $_ }) -join ' '
             Invoke-SSH -RemoteCmd "cd $RemoteRoot && git rm -r --ignore-unmatch -- $suaDeleteArgs" -Desc 'sync-upload-ahead git rm' | Out-Null
             if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
             foreach ($d in $suaDeleteList) { Write-Output "OK delete: $d" }
