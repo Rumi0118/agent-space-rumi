@@ -19,3 +19,10 @@
 2. 動作前先把「會被擋的動作清單」整批列給使用者一次授權（見 feedback：多個手動操作一次問完）。
 3. 大量封存改用「先產生清單＋dry-run 摘要，使用者確認後一次執行」，避免被判為不可逆破壞。
 4. 使用者可評估在 settings 為 publish 入口加 allow rule（由使用者自行決定）。
+
+## 處理結果（2026-10-08）
+
+使用者裁示為 synology-git-backend 入口加 allow rule，並寫進 space-install：
+- user-wide settings.json 已新增 `Bash(powershell -NoProfile -File *synology-git-backend.ps1*)` 與 `Bash(powershell -NoProfile -ExecutionPolicy Bypass -File *synology-git-backend.ps1*)`（經 permission-lifecycle-clean.ps1 add-rule，規則數 53→55；原已有 `PowerShell(*synology-git-backend*)`）。
+- `install/space-install.md` 新增「授權規則」段，bootstrap 成功後冪等補這兩條（commit bfebe68）。
+- 邊界：allow rule 只降低權限提示，不保證 auto-mode 分類器不再對特定動作擋下；若之後仍被擋，用本 item 的另兩個方向（發布集中走 backend、大量封存先 dry-run）再評估。
