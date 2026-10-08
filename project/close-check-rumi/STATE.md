@@ -1500,3 +1500,4 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [permissions-organize [NO RULE] 高頻 pattern 皆屬可執行任意內容，未加 allow rule](items/close-check-rumi-item-20261008-214500-a3f7-permissions-no-rule-arbitrary-exec-patterns.md) | pending |
 | [2026-10-09 收尾：agent-workspace 待辦殘項、本機暫存目錄已移 .trash、他 session 的 agent-framework commit 已代為 push](items/close-check-rumi-item-20261009-063000-d8a2-gate-skill-installed-and-leftover-followups.md) | pending |
 | [2026-10-09 permissions-organize：user-wide 0 條、專案層 455 條；[NO RULE] 高頻 pattern 皆未加 rule](items/close-check-rumi-item-20261009-070000-e5b1-permissions-no-rule-ssh-cd-fwchecks-rerun.md) | pending |
+| [check-all-items wrapper 被使用者要求還原後待重做；本機 clone 因本地獨有 commit 再度做了對齊](items/close-check-rumi-item-20261009-024500-f3b1-check-all-items-redo-pending-and-clone-realign.md) | pending |
