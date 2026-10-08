@@ -13,3 +13,7 @@
 ## 建議下一步
 
 分享可連線時：確認 `...\ClaudeTmp\victim.zip` 是否存在，是測試殘留（內容為測試假資料）就刪除。順便決定 `archiveShareRoot` 長期目的地，必要時改 `%APPDATA%\synology-agent-script\config.json`；後續 close-session-check 的 archive-move 就用該值。
+
+## 2026-10-08 核對補充
+
+分享已可連線，`ClaudeTmp` 內只有 4 個 zip（_archive-20261002-item7-stale-tmp、claude-skills-cleanup-20260911、tmp、wiki-inbox），**`victim.zip` 已不存在**，殘留部分已解決。僅剩「archiveShareRoot 長期目的地是否維持現值」待使用者裁示。
