@@ -26,13 +26,21 @@ $ErrorActionPreference = 'Stop'
 if ([string]::IsNullOrWhiteSpace($SettingsPath)) { $SettingsPath = Join-Path $HomeRoot 'settings.json' }
 $enc = [Text.UTF8Encoding]::new($false)
 
-function Test-Registered($settings, [string]$HookEvent, [string]$ScriptPath) {
+function Normalize-Cmd([string]$Text) {
+    return ($Text -replace '/', '\').ToLowerInvariant()
+}
+
+# Match on the machine-independent tail (e.g. skills\permission-lifecycle\hooks\x.ps1),
+# case-insensitive and slash-insensitive, so entries written with another drive
+# letter case, forward slashes or $env:USERPROFILE are still seen as registered.
+function Test-Registered($settings, [string]$HookEvent, [string]$ScriptTail) {
     if (-not $settings.PSObject.Properties['hooks']) { return $false }
     if (-not $settings.hooks.PSObject.Properties[$HookEvent]) { return $false }
+    $tail = Normalize-Cmd $ScriptTail
     foreach ($group in @($settings.hooks.$HookEvent)) {
-        if ($group.command -and ([string]$group.command).Contains($ScriptPath)) { return $true }
+        if ($group.command -and (Normalize-Cmd ([string]$group.command)).Contains($tail)) { return $true }
         foreach ($h in @($group.hooks)) {
-            if ($h.command -and ([string]$h.command).Contains($ScriptPath)) { return $true }
+            if ($h.command -and (Normalize-Cmd ([string]$h.command)).Contains($tail)) { return $true }
         }
     }
     return $false
@@ -53,7 +61,7 @@ foreach ($h in $manifest.hooks) {
         $bad++
         continue
     }
-    if (Test-Registered $settings $h.event $scriptPath) {
+    if (Test-Registered $settings $h.event ($h.script_subpath -replace '/', '\')) {
         Write-Output "$($h.id): REGISTERED"
         continue
     }

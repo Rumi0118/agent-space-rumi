@@ -22,7 +22,7 @@ argument-hint: （無需參數）
 
 ## 3. Hook 註冊檢查
 
-執行 `install/script/ensure-hooks.ps1 -Check`（唯讀），回報每個 hook 的 `REGISTERED` / `UNREGISTERED` / `SCRIPT_MISSING`；有 `UNREGISTERED` 時提示改跑 `/space-install`。
+不論步驟 1 結果為何都執行：`powershell -NoProfile -File "$env:USERPROFILE.claudegent-space-rumiinstallscriptensure-hooks.ps1" -Check`（唯讀；若 clone 尚落後，先看步驟 1 結論再判讀），回報每個 hook 的 `REGISTERED` / `UNREGISTERED` / `SCRIPT_MISSING`；有 `UNREGISTERED` 時提示改跑 `/space-install`。
 
 ## 4. 回報
 

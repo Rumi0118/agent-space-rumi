@@ -34,6 +34,10 @@ Check ($r.rc -eq 0 -and @($s2.hooks.PreToolUse).Count -eq 2 -and @($s2.hooks.Ses
 $r = Run @('-Check')
 Check ($r.rc -eq 0) '-Check exits 0 once all registered'
 
+$alt = '{"hooks":{"PreToolUse":[{"matcher":"","hooks":[{"type":"command","command":"powershell -File \"C:/USERS/Other/.claude/skills/permission-lifecycle/hooks/hook-pretooluse-block.ps1\""}]}]}}'
+[IO.File]::WriteAllText($sp, $alt, [Text.UTF8Encoding]::new($false))
+$r = Run @('-Check')
+Check ($r.out -match 'pretooluse-block: REGISTERED') 'entry with forward slashes / other case / other user dir counts as registered'
 Remove-Item -LiteralPath (Join-Path $hd 'hook-pretooluse-block.ps1')
 $r = Run @('-Check')
 Check ($r.rc -eq 1 -and $r.out -match 'SCRIPT_MISSING') 'missing script reported as SCRIPT_MISSING'
