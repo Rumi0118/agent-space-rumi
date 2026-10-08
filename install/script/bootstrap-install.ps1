@@ -164,5 +164,17 @@ if ($blocked.Count -gt 0) {
     exit 1
 }
 
-Write-Output 'RESULT: OK -- all manifest items deployed and verified'
+# Hook registration: deployed hook scripts do nothing until they are listed in
+# settings.json, so the install flow registers them (idempotent, per-machine
+# absolute paths computed inside ensure-hooks.ps1).
+Write-Step 'ensure-hooks: register hooks listed in hooks-to-ensure.json'
+$ensureScript = Join-Path $PSScriptRoot 'ensure-hooks.ps1'
+$hooksManifest = Join-Path (Split-Path -Parent $ManifestPath) 'hooks-to-ensure.json'
+& powershell -NoProfile -ExecutionPolicy Bypass -File $ensureScript -ManifestPath $hooksManifest -HomeRoot $HomeRoot | Out-Host
+if ($LASTEXITCODE -ne 0) {
+    Write-Output 'RESULT: PARTIAL -- hook registration incomplete (see ensure-hooks lines above)'
+    exit 1
+}
+
+Write-Output 'RESULT: OK -- all manifest items deployed and verified, hooks registered'
 exit 0

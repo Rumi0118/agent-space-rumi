@@ -20,6 +20,10 @@ argument-hint: （無需參數）
 
 僅當步驟 1 結果為 `OK` 時，對 `<上述 -ManifestPath>` 內每個項目執行 `script/deploy-item.ps1 -Op check -ItemId <id> -ManifestPath <上述覆蓋值> -ClonePath <上述覆蓋值>`，取得每個項目的部署狀態——`type: skill` 為 junction 狀態，`type: command` 為檔案內容比對狀態。
 
-## 3. 回報
+## 3. Hook 註冊檢查
 
-彙整同步狀態與（若有跑到）各部署項目的 junction/檔案狀態成一份結構化報告，回報給使用者。不修改任何內容。
+執行 `install/script/ensure-hooks.ps1 -Check`（唯讀），回報每個 hook 的 `REGISTERED` / `UNREGISTERED` / `SCRIPT_MISSING`；有 `UNREGISTERED` 時提示改跑 `/space-install`。
+
+## 4. 回報
+
+彙整同步狀態、（若有跑到）各部署項目的 junction/檔案狀態與 hook 註冊狀態成一份結構化報告，回報給使用者。不修改任何內容。

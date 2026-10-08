@@ -20,6 +20,10 @@ powershell -NoProfile -File "$env:USERPROFILE\.claude\agent-space-rumi\install\s
 
 若 `$env:USERPROFILE\.claude\agent-space-rumi` 完全不存在（全新機器），腳本會先自動 clone，再繼續走部署檢查；若已存在，直接走 sync-status 分流（`DIRTY`/`UNREACHABLE` 會拒絕並中止，不動任何部署目標）。
 
+## Hook 註冊（bootstrap 內建）
+
+bootstrap 最後一步呼叫 `install/script/ensure-hooks.ps1`，依 `install/manifest/hooks-to-ensure.json` 把 permission-lifecycle 的三個 hook（SessionStart、PreToolUse、UserPromptSubmit）冪等註冊進 user-wide `settings.json`（絕對路徑由該機 `$env:USERPROFILE` 現算；已註冊者不重複、其他既有 hook 不動；改動前先備份 `settings.json.bak-ensure-hooks-*`）。新註冊的 hook 要**重開 session** 才生效。每台 PC（含日後新增的）pull 後重跑 `/space-install` 即收斂；`/space-verify` 會以唯讀方式回報是否有未註冊的 hook。
+
 ## 授權規則（bootstrap 成功後接著執行）
 
 `synology-git-backend` 是 NAS 發布的唯一入口，沒有 allow rule 時每次發布都會跳權限提示或被 auto-mode 分類器擋下。bootstrap 腳本回報 `RESULT: OK` 後，用 permission-lifecycle 的 `add-rule` 冪等補上下列兩條 user-wide allow rule（已存在則 no-op，不重複新增）：

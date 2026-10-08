@@ -1,0 +1,43 @@
+# Self-test for install/script/ensure-hooks.ps1 (hermetic: temp HomeRoot, temp settings).
+$ErrorActionPreference = 'Stop'
+$here = Split-Path -Parent $MyInvocation.MyCommand.Path
+$script = Join-Path $here '..\script\ensure-hooks.ps1'
+$manifest = Join-Path $here '..\manifest\hooks-to-ensure.json'
+$fail = 0
+function Check([bool]$ok, [string]$msg) { if ($ok) { Write-Output "  PASS: $msg" } else { Write-Output "  FAIL: $msg"; $script:fail++ } }
+function Run([string[]]$extra) { $o = & powershell -NoProfile -ExecutionPolicy Bypass -File $script -ManifestPath $manifest -HomeRoot $home_ @extra 2>&1; return @{ out = ($o -join "`n"); rc = $LASTEXITCODE } }
+
+$home_ = Join-Path ([IO.Path]::GetTempPath()) ("eh-test-" + [guid]::NewGuid().ToString('N'))
+$hd = Join-Path $home_ 'skills\permission-lifecycle\hooks'
+New-Item -ItemType Directory -Path $hd -Force | Out-Null
+foreach ($f in 'hook-session-start','hook-pretooluse-block','hook-userpromptsubmit-analysis-check') { Set-Content -LiteralPath (Join-Path $hd "$f.ps1") -Value 'x' }
+$sp = Join-Path $home_ 'settings.json'
+$other = '{"permissions":{"allow":["Bash(x)"]},"hooks":{"PreToolUse":[{"matcher":"Foo","hooks":[{"type":"command","command":"other.exe"}]}]}}'
+[IO.File]::WriteAllText($sp, $other, [Text.UTF8Encoding]::new($false))
+
+$r = Run @('-Check')
+Check ($r.rc -eq 1 -and $r.out -match 'pretooluse-block: UNREGISTERED') '-Check reports UNREGISTERED and exits 1'
+Check ([IO.File]::ReadAllText($sp) -eq $other) '-Check does not modify settings.json'
+
+$r = Run @()
+Check ($r.rc -eq 0) 'apply exits 0'
+$s = Get-Content -LiteralPath $sp -Raw | ConvertFrom-Json
+Check ($s.permissions.allow -contains 'Bash(x)') 'unrelated settings preserved'
+Check (@($s.hooks.PreToolUse).Count -eq 2 -and @($s.hooks.PreToolUse)[0].hooks[0].command -eq 'other.exe') 'existing PreToolUse hook preserved, one entry added'
+Check (@($s.hooks.SessionStart).Count -eq 1 -and @($s.hooks.UserPromptSubmit).Count -eq 1) 'SessionStart/UserPromptSubmit added'
+Check ((@($s.hooks.PreToolUse)[1].hooks[0].command) -like '*hook-pretooluse-block.ps1"') 'command points at the PreToolUse script with quoted path'
+Check ((Get-ChildItem $home_ -Filter 'settings.json.bak-ensure-hooks-*').Count -eq 1) 'backup written'
+
+$r = Run @()
+$s2 = Get-Content -LiteralPath $sp -Raw | ConvertFrom-Json
+Check ($r.rc -eq 0 -and @($s2.hooks.PreToolUse).Count -eq 2 -and @($s2.hooks.SessionStart).Count -eq 1) 'second run is a no-op (idempotent)'
+$r = Run @('-Check')
+Check ($r.rc -eq 0) '-Check exits 0 once all registered'
+
+Remove-Item -LiteralPath (Join-Path $hd 'hook-pretooluse-block.ps1')
+$r = Run @('-Check')
+Check ($r.rc -eq 1 -and $r.out -match 'SCRIPT_MISSING') 'missing script reported as SCRIPT_MISSING'
+
+Remove-Item -LiteralPath $home_ -Recurse -Force
+if ($fail) { Write-Output "FAILED: $fail"; exit 1 }
+Write-Output 'ALL PASS'; exit 0

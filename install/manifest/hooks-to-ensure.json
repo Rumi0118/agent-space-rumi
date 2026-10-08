@@ -1,0 +1,22 @@
+{
+  "hooks": [
+    {
+      "id": "permission-lifecycle-sessionstart",
+      "event": "SessionStart",
+      "matcher": null,
+      "script_subpath": "skills/permission-lifecycle/hooks/hook-session-start.ps1"
+    },
+    {
+      "id": "permission-lifecycle-pretooluse-block",
+      "event": "PreToolUse",
+      "matcher": "",
+      "script_subpath": "skills/permission-lifecycle/hooks/hook-pretooluse-block.ps1"
+    },
+    {
+      "id": "permission-lifecycle-userpromptsubmit-analysis-check",
+      "event": "UserPromptSubmit",
+      "matcher": "",
+      "script_subpath": "skills/permission-lifecycle/hooks/hook-userpromptsubmit-analysis-check.ps1"
+    }
+  ]
+}
