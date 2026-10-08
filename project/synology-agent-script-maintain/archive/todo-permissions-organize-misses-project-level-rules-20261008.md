@@ -43,12 +43,28 @@ Tier 3。風險篩：只改 agent-space-rumi 個人 repo 的單一 command 檔�
 
 單一檔案 `commands/permissions-organize.md` 的原地修改：(a) 「執行」第 1 點在讀現況前加入兩層盤點與專案層 `clean-project-rules` 流程（含合併防護清單）；(b) 回報格式加專案層欄位；(c) 邊界段第 1 條改寫。範疇變更記錄加一行 2026-10-08 說明。
 
+## QA（Tier 3 逐條驗收，2026-10-08）
+
+| # | 結果 | 證據 |
+|---|---|---|
+| 1 | PASS | command「執行」第 1 點首項「先盤點兩層 allow rule 條數」，列出 `~/.claude/settings.json`、`<專案根>/.claude/settings.local.json`、`~/.claude/settings.local.json` |
+| 2 | PASS | 第二項「專案層整理」：先 `clean-project-rules ... -DryRun`，確認後實跑 |
+| 3 | PASS | 同項：`add-rule` 寫 user-wide 後重跑 `clean-project-rules`；`cd`/`rm`/`sed -i`/`python -c`/`powershell -Command`/`export`/`tee` 只回報不合併；一次性路徑不合併 |
+| 4 | PASS | 回報格式新增「allow rule 條數」「專案層清除」兩列 |
+| 5 | PASS | 邊界段改為只寫 user-wide、專案層僅移除型操作，與 SKILL §C-3 約束段及 §D 一致 |
+| 6 | PASS | 僅 `commands/permissions-organize.md` 一檔變動（commit 2ea7499）；frontmatter、既有範疇記錄、「以 SKILL 為準」原則保留；無 U+FFFD、無硬編碼單機路徑 |
+| 7 | PASS | 對專案層 `settings.local.json` 實跑 `clean-project-rules -DryRun`：列出亂碼 10 條與 consolidation 建議，執行前後 md5 相同（未寫入） |
+
+另已以 deploy-item `-Op create -ItemId permissions-organize` 部署到本機 `~/.claude/commands/`，與 repo 版 diff 為空。
+
+**刻意未做**：未實跑清理那 432 條規則——合併哪些屬使用者習慣取捨，留給下次 `/permissions-organize`（現在會照新流程處理兩層）。DryRun 已確認 10 條亂碼可安全移除。
+
 ## State Tracker
 
-- 目前階段：Plan 完成，進入 Execute
-- 已完成：待辦記錄（d4b4f2e）、Contract、Plan
-- 下一步：改 command → QA 逐條驗收
+- 目前階段：QA 完成、已結案
+- 已完成：Contract／Plan／Execute（2ea7499）／QA／部署
+- 下一步：無
 
 ## Session Log
 
-- 2026-10-08：建立待辦；Tier 3；Contract／Plan 寫入。
+- 2026-10-08：建立待辦；Tier 3；改 command；QA 7/7 PASS；結案封存。
