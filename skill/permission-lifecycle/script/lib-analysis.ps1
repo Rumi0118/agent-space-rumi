@@ -96,6 +96,32 @@ function Get-AllowRules {
     return $rules
 }
 
+# v1.18.0: project-level settings files whose allow rules also count as "covered".
+# Coverage judgments only; rule WRITES still go to user-wide settings.json (sec. D).
+# PL_PROJECT_SETTINGS (os-path-separator-joined list) overrides the default set:
+# <cwd>\.claude\settings.local.json and ~\.claude\settings.local.json.
+function Get-PLProjectSettingsFiles {
+    $list = @()
+    if ($env:PL_PROJECT_SETTINGS) {
+        $list = @($env:PL_PROJECT_SETTINGS -split ';' | Where-Object { $_ })
+    } else {
+        $list = @((Join-Path (Get-Location).Path '.claude\settings.local.json'),
+                  (Join-Path $env:USERPROFILE '.claude\settings.local.json'))
+    }
+    @($list | Where-Object { $_ -and (Test-Path $_) } | Select-Object -Unique)
+}
+
+# User-wide allow rules plus project-level ones (deduped). A missing or corrupt
+# project file contributes nothing; it never throws.
+function Get-EffectiveAllowRules {
+    param([string]$SettingsFile, [string[]]$ProjectSettingsFile)
+    $all = @(Get-AllowRules -SettingsFile $SettingsFile)
+    foreach ($f in @($ProjectSettingsFile)) {
+        if ($f) { $all += @(Get-AllowRules -SettingsFile $f) }
+    }
+    @($all | Select-Object -Unique)
+}
+
 # Stable grouping key for a log entry.
 # Bash/PowerShell : "<tool>|<first N chars of cmd>"  (truncated for grouping)
 # Edit/Write      : "<tool>|<full file_path>"        (v1.5.0; NOT truncated,
@@ -133,7 +159,8 @@ function Test-CommandCovered {
         $ruleTool    = $Matches[1]
         $rulePattern = $Matches[2]
         if ($ruleTool -ne $Tool) { continue }
-        if ($Cmd -like $rulePattern) { return $true }
+        # A rule with an invalid wildcard (e.g. unbalanced '[') must not abort the analysis.
+        try { if ($Cmd -like $rulePattern) { return $true } } catch { }
     }
     return $false
 }
@@ -182,12 +209,13 @@ function Get-RulelessPatterns {
     param(
         [string]$ExecLog,
         [string]$SettingsFile,
+        [string[]]$ProjectSettingsFile,
         [int]$MinCount = $script:PL_SIGNAL_A_MIN_COUNT,
         [int]$KeyLen = 50
     )
     $entries = Get-ExecEntries -ExecLog $ExecLog
     if ($entries.Count -eq 0) { return @() }
-    $rules = Get-AllowRules -SettingsFile $SettingsFile
+    $rules = Get-EffectiveAllowRules -SettingsFile $SettingsFile -ProjectSettingsFile $ProjectSettingsFile
 
     $groups = $entries | Group-Object { Get-PatternKey -Entry $_ -KeyLen $KeyLen }
 
@@ -220,6 +248,7 @@ function Get-WildcardSuggestions {
     param(
         [string]$ExecLog,
         [string]$SettingsFile,
+        [string[]]$ProjectSettingsFile,
         [int]$MinVariants = $script:PL_WILDCARD_MIN_VARIANTS,
         [int]$MinTotal    = $script:PL_WILDCARD_MIN_TOTAL
     )
@@ -231,7 +260,7 @@ function Get-WildcardSuggestions {
     # Get-RulelessPatterns fallback list instead.
     $entries = @($entries | Where-Object { $_.tool -in @('Bash', 'PowerShell') })
     if ($entries.Count -eq 0) { return @() }
-    $rules = Get-AllowRules -SettingsFile $SettingsFile
+    $rules = Get-EffectiveAllowRules -SettingsFile $SettingsFile -ProjectSettingsFile $ProjectSettingsFile
 
     $map = @{}
     foreach ($e in $entries) {
@@ -408,12 +437,13 @@ function Get-EditWritePathClusters {
     param(
         [string]$ExecLog,
         [string]$SettingsFile,
+        [string[]]$ProjectSettingsFile,
         [int]$MinCount        = $script:PL_SIGNAL_A_MIN_COUNT,
         [int]$MinDistinctPaths = 2
     )
     $entries = @(Get-ExecEntries -ExecLog $ExecLog | Where-Object { $_.tool -in @('Edit', 'Write') })
     if ($entries.Count -eq 0) { return @() }
-    $rules = Get-AllowRules -SettingsFile $SettingsFile
+    $rules = Get-EffectiveAllowRules -SettingsFile $SettingsFile -ProjectSettingsFile $ProjectSettingsFile
 
     # $map[key] = @{ tool; pattern; suggestedRule; totalCount; distinctPaths (set) }
     $map = @{}
@@ -537,11 +567,12 @@ function Get-UnifiedSuggestions {
     param(
         [string]$ExecLog,
         [string]$SettingsFile,
+        [string[]]$ProjectSettingsFile,
         [int]$MinVariants     = $script:PL_WILDCARD_MIN_VARIANTS,
         [int]$MinTotal        = $script:PL_WILDCARD_MIN_TOTAL,
         [int]$MinExistingRules = $script:PL_CONSOLIDATION_MIN_RULES
     )
-    $sourceA = @(Get-WildcardSuggestions -ExecLog $ExecLog -SettingsFile $SettingsFile `
+    $sourceA = @(Get-WildcardSuggestions -ExecLog $ExecLog -SettingsFile $SettingsFile -ProjectSettingsFile $ProjectSettingsFile `
                     -MinVariants $MinVariants -MinTotal $MinTotal)
     $sourceB = @(Get-RuleConsolidation -SettingsFile $SettingsFile -MinRules $MinExistingRules)
 

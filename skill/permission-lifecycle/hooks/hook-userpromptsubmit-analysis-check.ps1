@@ -40,6 +40,7 @@ $LIB           = Join-Path (Split-Path $PSScriptRoot -Parent) 'script\lib-analys
 try { . $LIB; $DATA_DIR = Get-PLDataDir } catch { exit 0 }
 $EXEC_LOG      = "$DATA_DIR\execution-log.jsonl"
 $SETTINGS_FILE = "$env:USERPROFILE\.claude\settings.json"
+try { $PROJECT_SETTINGS = @(Get-PLProjectSettingsFiles) } catch { $PROJECT_SETTINGS = @() }
 $STATE_FILE    = "$DATA_DIR\analysis-check-state.json"
 $PENDING_FILE  = "$DATA_DIR\pending-audit.json"
 $TODAY         = (Get-Date).ToString('yyyy-MM-dd')
@@ -75,7 +76,7 @@ try {
         if (($currentLines -gt $lastLines) -and $hasEnoughSamples) {
             # (v1.5.1) Path clusters for Edit/Write (temp file pattern gap) --
             # independent of the Bash/PowerShell wildcard suggestions below.
-            $pathClusters = @(Get-EditWritePathClusters -ExecLog $EXEC_LOG -SettingsFile $SETTINGS_FILE)
+            $pathClusters = @(Get-EditWritePathClusters -ExecLog $EXEC_LOG -SettingsFile $SETTINGS_FILE -ProjectSettingsFile $PROJECT_SETTINGS)
             if ($pathClusters.Count -gt 0) {
                 $lines = @()
                 foreach ($c in ($pathClusters | Select-Object -First 5)) {
@@ -96,7 +97,7 @@ try {
                 $sections += "  STATE entry: permission-lifecycle - $($pathClusters.Count) Edit/Write path cluster(s)`n    Body:`n$body"
             }
 
-            $unified = @(Get-UnifiedSuggestions -ExecLog $EXEC_LOG -SettingsFile $SETTINGS_FILE)
+            $unified = @(Get-UnifiedSuggestions -ExecLog $EXEC_LOG -SettingsFile $SETTINGS_FILE -ProjectSettingsFile $PROJECT_SETTINGS)
 
             if ($unified.Count -gt 0) {
                 $lines = @()
@@ -123,7 +124,7 @@ try {
                 $sections += "  STATE entry: permission-lifecycle - $($unified.Count) wildcard consolidation candidate(s)`n    Body:`n$body"
             } else {
                 # Fallback: no wildcard clusters, but individual ruleless patterns may still exist.
-                $patterns = @(Get-RulelessPatterns -ExecLog $EXEC_LOG -SettingsFile $SETTINGS_FILE)
+                $patterns = @(Get-RulelessPatterns -ExecLog $EXEC_LOG -SettingsFile $SETTINGS_FILE -ProjectSettingsFile $PROJECT_SETTINGS)
                 if ($patterns.Count -gt 0) {
                     $lines = $patterns | Select-Object -First 5 | ForEach-Object {
                         "    - [$($_.count)x] $($_.tool) | $($_.pattern)"

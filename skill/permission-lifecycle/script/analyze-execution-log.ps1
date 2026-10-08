@@ -32,7 +32,8 @@ if ($entries.Count -eq 0) {
     Write-Host "No Bash/PowerShell entries found in $EXEC_LOG"
     exit 0
 }
-$rules = Get-AllowRules -SettingsFile $SETTINGS_FILE
+$PROJECT_SETTINGS = @(Get-PLProjectSettingsFiles)
+$rules = Get-EffectiveAllowRules -SettingsFile $SETTINGS_FILE -ProjectSettingsFile $PROJECT_SETTINGS
 
 $groups = $entries |
     Group-Object { Get-PatternKey -Entry $_ } |
@@ -82,7 +83,7 @@ Write-Host "  exec-log source   : need >= $($script:PL_WILDCARD_MIN_VARIANTS) di
 Write-Host "  existing-rules    : need >= $($script:PL_CONSOLIDATION_MIN_RULES) allow rules sharing a token prefix"
 Write-Host ""
 
-$unified = @(Get-UnifiedSuggestions -ExecLog $EXEC_LOG -SettingsFile $SETTINGS_FILE)
+$unified = @(Get-UnifiedSuggestions -ExecLog $EXEC_LOG -SettingsFile $SETTINGS_FILE -ProjectSettingsFile $PROJECT_SETTINGS)
 if ($unified.Count -eq 0) {
     Write-Host "  (no consolidation candidates surfaced)"
 } else {
@@ -109,7 +110,7 @@ Write-Host "  need >= $($script:PL_SIGNAL_A_MIN_COUNT) total hits AND >= 2 disti
 Write-Host "  (fills the temp-file / session-scratchpad gap where each filename is unique)"
 Write-Host ""
 
-$pathClusters = @(Get-EditWritePathClusters -ExecLog $EXEC_LOG -SettingsFile $SETTINGS_FILE)
+$pathClusters = @(Get-EditWritePathClusters -ExecLog $EXEC_LOG -SettingsFile $SETTINGS_FILE -ProjectSettingsFile $PROJECT_SETTINGS)
 if ($pathClusters.Count -eq 0) {
     Write-Host "  (no Edit/Write path clusters surfaced)"
 } else {
