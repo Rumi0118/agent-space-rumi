@@ -88,10 +88,12 @@ hook 目錄、repo skill 目錄、junction 三處各有一份資料／腳本，D
 **Plan QA Gate**：機械檢查 GREEN；qa-coverage-verifier 第 3 輪 PASS（共 3 輪，未超過 5 輪上限）。
 
 ## State Tracker
-- 目前階段：Plan 完成（Tier 1），進入 Execute
-- 已完成：Contract（87311b5）、Plan＋Plan QA Gate PASS
-- 下一步：b1.0 差異盤點 → b1 … b5
-- 阻塞／待裁示：無；結案時回報規則數口徑（user-wide only）供使用者確認、PreToolUse 未註冊待裁示
+- 目前階段：Execute 完成（Tier 1），進入 QA
+- 已完成：Contract（87311b5）、Plan＋Plan QA Gate PASS、Execute b1.0/b1/b2/b3/b4（673aa4a 為 repo 主體；b4 為本機部署）
+- 下一步：QA（check-references、consistency、qa-coverage-verifier）→ b5 結案
+- 阻塞／待裁示：結案時回報規則數口徑（user-wide only）供使用者確認；PreToolUse 硬拒絕 hook 未註冊（執行紀錄約自 2026-09-30 停寫）待裁示；items 76/88 高頻無規則 pattern 維持開啟
 
 ## Session Log
 - 2026-10-08 Plan 三輪 QA：R1（過濾入口、注入點、追蹤檔、文件清單）、R2（根目錄與子目錄分歧檔先合併）、R3（盤點範圍）
+- 2026-10-08 Execute：b1.0 差異盤點（clean.ps1 約 190 行差異已合併，pretooluse 的 git-clean-gitignored-only whitelist 併入）；根目錄 6 個 .ps1 git rm；資料目錄固定 ~/.claude/hooks/permission-lifecycle/（PL_DATA_DIR 可覆寫）；Get-PLRuleCount 共用函式（update-watermark 與 SessionStart 同源，count=55）；Get-ExecEntries 暫存目錄過濾；.gitignore 8 行；tests/self 10 個測試（含 test-deploy）run-all ALL: PASS
+- 2026-10-08 b4 部署：settings.json 的 SessionStart/UserPromptSubmit 改指 skills\permission-lifecycle\hooks\；舊碼移 .trash；update-watermark/SessionStart/list-stale/analyze/UserPromptSubmit 實跑 OK；過期 pending-audit.json（delta 2861 為聯集口徑遺留誤報）已 clear-audit-flag，SessionStart 重跑未再標記；allow 規則已含 Read/Write/Edit(**/.claude/skills/**) 與 Bash(powershell.exe ... -File *)，不需新增；workmode.json 無 permission-lifecycle 條目
