@@ -152,7 +152,43 @@ function Get-EntryRaw {
 #   (a) the log entry's tool exactly equals ToolName, AND
 #   (b) the raw command matches the pattern under PowerShell's -like semantics
 #       (which honors '*' and '?' -- the same wildcards Claude Code's matcher uses).
-function Test-CommandCovered {
+# Split a command into its simple-command segments the way the permission matcher sees
+# them: on ';', '&&', '||', '|' and newline, outside quotes. Everything from the first
+# unquoted heredoc marker '<<' on belongs to the heredoc and is NOT split. '&' alone
+# (e.g. 2>&1) is not a separator. Empty segments are dropped.
+function Split-CommandSegments {
+    param([string]$Cmd)
+    $segs = New-Object System.Collections.ArrayList
+    $cur = New-Object System.Text.StringBuilder
+    $inQuote = ''
+    $n = $Cmd.Length
+    for ($i = 0; $i -lt $n; $i++) {
+        $ch = $Cmd[$i]
+        if ($inQuote) {
+            [void]$cur.Append($ch)
+            if ($ch -eq $inQuote) { $inQuote = '' }
+            continue
+        }
+        if ($ch -eq '"' -or $ch -eq "'") { $inQuote = $ch; [void]$cur.Append($ch); continue }
+        if ($ch -eq '<' -and ($i + 1) -lt $n -and $Cmd[$i + 1] -eq '<') {
+            [void]$cur.Append($Cmd.Substring($i)); break
+        }
+        $isSep = $false
+        if ($ch -eq ';' -or $ch -eq "`n" -or $ch -eq "`r") { $isSep = $true }
+        elseif ($ch -eq '|') { $isSep = $true; if (($i + 1) -lt $n -and $Cmd[$i + 1] -eq '|') { $i++ } }
+        elseif ($ch -eq '&' -and ($i + 1) -lt $n -and $Cmd[$i + 1] -eq '&') { $isSep = $true; $i++ }
+        if ($isSep) {
+            $t = $cur.ToString().Trim()
+            if ($t.Length -gt 0) { [void]$segs.Add($t) }
+            [void]$cur.Clear()
+        } else { [void]$cur.Append($ch) }
+    }
+    $t = $cur.ToString().Trim()
+    if ($t.Length -gt 0) { [void]$segs.Add($t) }
+    return [string[]]$segs.ToArray()
+}
+
+function Test-SegmentCovered {
     param([string]$Cmd, [string]$Tool, [string[]]$AllowRules)
     foreach ($r in $AllowRules) {
         if ($r -notmatch '^([A-Za-z]+)\((.*)\)$') { continue }
@@ -163,6 +199,19 @@ function Test-CommandCovered {
         try { if ($Cmd -like $rulePattern) { return $true } } catch { }
     }
     return $false
+}
+
+# v1.19.0: a compound command is covered only if EVERY segment is covered by some rule
+# (the permission matcher checks each simple command separately). A single-segment
+# command behaves exactly as before.
+function Test-CommandCovered {
+    param([string]$Cmd, [string]$Tool, [string[]]$AllowRules)
+    $segs = @(Split-CommandSegments -Cmd $Cmd)
+    if ($segs.Count -le 1) { return (Test-SegmentCovered -Cmd $Cmd -Tool $Tool -AllowRules $AllowRules) }
+    foreach ($seg in $segs) {
+        if (-not (Test-SegmentCovered -Cmd $seg -Tool $Tool -AllowRules $AllowRules)) { return $false }
+    }
+    return $true
 }
 
 # Legacy wrapper kept for callers passing a truncated pattern key without tool.

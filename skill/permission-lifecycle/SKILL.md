@@ -1,7 +1,7 @@
 ---
 name: permission-lifecycle
 description: Use when managing Claude Code permission rules ??creating, archiving, or auditing allow/deny rules
-version: v1.18.1
+version: v1.19.0
 ---
 
 # permission-lifecycle
@@ -444,3 +444,5 @@ This asset is outcome-driven. On completion of a session using permission-lifecy
 6. Deliver only when the goal bullets are satisfied.
 
 - **`add-rule` on a settings.json without `permissions`/`allow` (v1.18.1)**: the verb now creates the missing keys instead of failing with a property-not-found error (fresh machine whose user-wide settings.json holds only hooks). Covered by `tests/self/test-add-rule.ps1`.
+
+- **Compound commands are judged per segment (v1.19.0)**: `Test-CommandCovered` splits a command on `;`, `&&`, `||`, `|` and newline (outside quotes; heredoc bodies and `2>&1` are not split) and calls it covered only if every segment matches some allow rule, mirroring how the permission matcher checks each simple command. A narrow rule such as `Bash(cd /x*)` therefore no longer hides the uncovered tail of `cd /x; foo`. Single-segment commands behave as before. Covered by `tests/self/test-segments.ps1`.
