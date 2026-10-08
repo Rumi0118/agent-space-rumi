@@ -9,4 +9,8 @@ Assert-True ($s -notmatch 'asset-storage-path') 'no asset-storage-path lookup fo
 Assert-True ($s -match 'PL_DATA_DIR') 'SKILL.md documents PL_DATA_DIR'
 Assert-True ($s -match 'Get-PLRuleCount') 'SKILL.md documents Get-PLRuleCount'
 Assert-True ($s -match 'PreToolUse registration') 'SKILL.md notes PreToolUse registration fact'
+foreach ($f in 'SKILL.md','README.md') {
+    $t = Get-Content (Join-Path $script:SkillDir $f) -Raw
+    Assert-True (-not ($t -match '[\x00-\x08\x0B\x0C\x0E-\x1F]')) "$f has no control characters (corrupted escapes)"
+}
 Exit-Result
