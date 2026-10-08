@@ -25,3 +25,11 @@
 - 本輪步驟 6 從 `~/.claude/skills/permission-lifecycle`（junction 指向 repo 內的 `skill/permission-lifecycle`）執行 `update-watermark`，把 `{"count":53,"date":"2026-10-08"}` 又寫回 repo 內這份——即上面「建議下一步 1」要避免的路徑；同一份下 `list-stale` 報 `rule-log is empty`、`analyze` 報 `analyze-execution-log.ps1 not found next to this script`（腳本在上一層目錄，不在 `script/`），所以本輪稽核實際上只能做到 update-watermark。
 - 為什麼 agent 不能直接處理：同上（治理檔／共用設定需使用者裁示）。
 - 建議下一步：同上；另外 `/permissions-organize` 應改從 `hooks\permission-lifecycle\` 實際資料目錄執行，才有 rule-log 可稽核，也不會再污染 repo。
+
+## 2026-10-08 再復發補充（第三次，/project-run 後的 /close-check-rumi）
+
+- 現象：步驟 4 `/space-verify` 同步層 `DIRTY`（僅 `?? skill/permission-lifecycle/watermark.json`），`bootstrap-install.ps1` 回 `RESULT: REFUSED (sync-status=DIRTY)`，七個部署項目未動。步驟 2 的 `git-sync-upload-ahead` 也因同一檔 `dirty-worktree` 跳過本機對齊（上傳 NAS 已成功，e199d53）。
+- 處置：因本機與上游兩側 tree 逐檔相同（`git diff HEAD origin/master` 無輸出），已手動建備份分支 `backup/pre-sync-*` 並 `checkout -B master origin/master`，三層 HEAD 一致為 e199d53；唯一未達標處是這個未追蹤檔。
+- 步驟 6 這次改從 `~/.claude/hooks/permission-lifecycle/` 執行，`list-stale` 與 `analyze` 都有資料（rule-log 20 筆），watermark 寫在該處而非 repo。repo 內這份是舊值，沒人再寫入。
+- 為什麼 agent 不能直接處理：刪除或 gitignore 它屬於治理檔／共用設定變更，需使用者裁示是否有其他讀取者。
+- 建議下一步：沿用上文；最小做法是在 `space-verify` 的 `-IgnorePatterns` 加 `skill/permission-lifecycle/watermark.json`，或把該檔 `archive-move` 後在 `.gitignore` 加規則。

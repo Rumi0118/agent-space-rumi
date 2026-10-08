@@ -15,3 +15,7 @@
 ## 2026-10-08 後續補充（第二次 `/close-check-rumi`）
 
 本 item 原列的 `todo-framework-install-claude-md-section`、`STATE.md` 等屬同一任務的內容，已由持有該任務的 session 在 `agent-workspace` commit `2037389` 提交並 push（三層 HEAD 一致，`d21e8e6`／`2037389` 已上游）。目前 NAS `git status` 仍不乾淨，剩下這幾項與該任務無關，仍是其他 session 的進行中內容，本次不代為提交：`asset-maintain/agent-workspace-maintain/SNQ-WIKI-ARCHITECTURE.md`、`synocam/synocam-web-ui-autotest/TARGET.md`、兩個 `synocam/.../runtime/items/test_0023-*.md`／`test_0031-*.md`。處理原則與建議下一步不變。
+
+## 2026-10-08 第三次補充
+
+NAS `agent-workspace`（HEAD=上游=本次 wiki-save commit `21d9d72`，0/0）working tree 仍有其他 session 的進行中內容，本次未代為提交：`asset-maintain/project-running-maintain/CONTRACT-PLAN-EXECUTE-QA-SPEC.md`（M）、`synocam/synocam-web-ui-autotest/runtime/ENV.md`（M）。我自己的 wiki-save 以 `-IgnoreNoise` 只提交單一 inbox 檔。agent-workspace 沒有本機 clone。處理原則與建議下一步不變：等持有者 publish，或由使用者裁示逐項提交。
