@@ -1492,4 +1492,4 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [close-check-rumi 2026-10-08 18:10 收尾：agent-workspace 他人 WIP 與未推送 commit](archive/close-check-rumi-item-20261008-181000-a4c9-agent-workspace-live-wip-and-unpushed.md) | resolved 2026-10-08：NAS agent-workspace `git status -sb` 乾淨、HEAD 與 origin/master 皆為 d23d7ec、無 ahead commit |
 | [close-check-rumi 2026-10-08 19:00 收尾：掃入他人 WIP、publish rebase 缺口、synoagentcli todo 狀態](items/close-check-rumi-item-20261008-190000-d5f2-workplus-session-sweep-and-publish-gap.md) | pending |
 | [close-check-rumi 2026-10-08 19:30 收尾：agent-framework 既有 9 個 self-test 失敗、本機歷史被 NAS 重寫、檢查腳本散落](items/close-check-rumi-item-20261008-193000-e8a1-framework-selftest-baseline-and-local-leftovers.md) | pending |
-| [synocam-web-ui-autotest：需日後裁示的產品問題歸屬與未提交 source 變更](items/close-check-rumi-item-20261008-201500-a3c9-synocam-autotest-rulings-and-uncommitted-source.md) | pending |
+| [agent-workspace NAS 有他人 WIP 未同步（本輪跳過，2026-10-08 20:30）](items/close-check-rumi-item-20261008-203000-f3a9-agent-workspace-live-wip-skipped.md) | pending |
