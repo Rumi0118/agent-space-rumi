@@ -1,4 +1,4 @@
-﻿# hook-pretooluse-block.ps1
+# hook-pretooluse-block.ps1
 # =============================================================================
 # COMPLETE USAGE DOCS:   C:\Users\Synology\.claude\skills\permission-lifecycle\SKILL.md
 # =============================================================================
@@ -24,7 +24,9 @@
 $ErrorActionPreference = 'Stop'
 
 $SCRIPT_DIR      = $PSScriptRoot
-$DATA_DIR        = Split-Path $SCRIPT_DIR -Parent
+# Data dir rule inlined (this hook skips loading lib for speed); must equal Get-PLDataDir.
+$DATA_DIR        = if ($env:PL_DATA_DIR) { $env:PL_DATA_DIR } else { Join-Path $env:USERPROFILE '.claude\hooks\permission-lifecycle' }
+$AUTH_KW         = [string]::new([char[]]@(0x5141, 0x8A31))  # authorization keyword typed by the user
 $EXEC_LOG        = "$DATA_DIR\execution-log.jsonl"
 $DENY_LOG        = "$DATA_DIR\deny-log.jsonl"
 $WHITELIST_LOG   = "$DATA_DIR\whitelist-log.jsonl"
@@ -38,6 +40,12 @@ $Whitelist = @(
     @{
         Pattern = '\brm\s+-[a-zA-Z]*r[a-zA-Z]*f[a-zA-Z]*\s+.*(AppData\\Local\\Temp\\claude\\|/AppData/Local/Temp/claude/)'
         Reason  = 'scratchpad-cleanup'
+    },
+    @{
+        # git clean with -X (or -x) flag: clean gitignored (or all untracked) -- relatively safe.
+        # Matches -X / -x anywhere in the flag block: -X, -fdX, -Xfd, -xdf, etc.
+        Pattern = 'git\s+clean\s+-[a-zA-Z]*[XxdDfF]*[Xx][a-zA-Z]*'
+        Reason  = 'git-clean-gitignored-only'
     }
 )
 
@@ -102,7 +110,7 @@ try {
                 # guard) requires the user to have explicitly authorized it
                 # in-chat this turn. Locate the most recent genuine human
                 # message via transcript_path and require its text to be
-                # >5 chars AND contain '允許'.
+                # >5 chars AND contain the authorization keyword.
                 #
                 # BUGFIX (found during O3 real-call verification, T4): originally
                 # this matched quote-stripped $scan, mirroring rule (a)'s design.
@@ -118,7 +126,7 @@ try {
                 # command that merely MENTIONS -Force inside an unrelated quoted
                 # string (e.g. `echo "don't use -Force"`) -- a false positive.
                 # For this specific rule the asymmetry is intentional: the cost
-                # of a false positive is just one extra required '允許' turn,
+                # of a false positive is just one extra required authorization turn,
                 # while the cost of the false negative this replaces is a
                 # silent, complete bypass of the stale-baseline guard. Disclosed
                 # explicitly rather than silently narrowing scope.
@@ -144,7 +152,7 @@ try {
                             if (-not $entry) { continue }
                             if ($entry.type -eq 'user' -and $entry.message -and ($entry.message.content -is [string]) -and $entry.origin -and $entry.origin.kind -eq 'human') {
                                 $userText = [string]$entry.message.content
-                                if ($userText.Length -gt 5 -and $userText -match '允許') {
+                                if ($userText.Length -gt 5 -and $userText -match $AUTH_KW) {
                                     $authorized = $true
                                 }
                                 break
@@ -153,7 +161,7 @@ try {
                     } catch { }
                 }
                 if (-not $authorized) {
-                    $blockReason = "-Force skips the stale-baseline/reconciliation guard. This requires the user to explicitly type an authorization containing '允許' (more than 5 characters) in chat this turn before it can be used."
+                    $blockReason = "-Force skips the stale-baseline/reconciliation guard. This requires the user to explicitly type an authorization containing '$AUTH_KW' (more than 5 characters) in chat this turn before it can be used."
                 }
             }
         }

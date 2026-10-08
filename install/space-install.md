@@ -25,13 +25,13 @@ powershell -NoProfile -File "$env:USERPROFILE\.claude\agent-space-rumi\install\s
 `synology-git-backend` 是 NAS 發布的唯一入口，沒有 allow rule 時每次發布都會跳權限提示或被 auto-mode 分類器擋下。bootstrap 腳本回報 `RESULT: OK` 後，用 permission-lifecycle 的 `add-rule` 冪等補上下列兩條 user-wide allow rule（已存在則 no-op，不重複新增）：
 
 ```
-powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\hooks\permission-lifecycle\permission-lifecycle-clean.ps1" -Action add-rule -Rule "Bash(powershell -NoProfile -File *synology-git-backend.ps1*)"
-powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\hooks\permission-lifecycle\permission-lifecycle-clean.ps1" -Action add-rule -Rule "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File *synology-git-backend.ps1*)"
+powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\permission-lifecycle\script\permission-lifecycle-clean.ps1" -Action add-rule -Rule "Bash(powershell -NoProfile -File *synology-git-backend.ps1*)"
+powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\permission-lifecycle\script\permission-lifecycle-clean.ps1" -Action add-rule -Rule "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File *synology-git-backend.ps1*)"
 ```
 
-- 一律用 `hooks\permission-lifecycle\` 底下那份腳本（真實資料目錄），不要用 `skills\permission-lifecycle\` junction 底下那份，後者的資料目錄解析會指到 clone（見 close-check-rumi item 76）。
+- 腳本一律用 `skills\permission-lifecycle\script\` 底下那份（唯一一份程式碼）；執行期資料固定在 `hooks\permission-lifecycle\`（或 `PL_DATA_DIR`），不隨程式碼位置變動（close-check-rumi item 96）。
 - 規則只針對 `synology-git-backend.ps1`，範圍刻意收窄；`remove` 等破壞性操作仍由 permission-lifecycle 的 PreToolUse hard-deny 把關，不因這兩條 allow rule 而放寬。
-- 若 `hooks\permission-lifecycle\permission-lifecycle-clean.ps1` 不存在（`permission-lifecycle` 尚未部署），不要失敗中止：在回報中標明「授權規則未補，permission-lifecycle 尚未部署」。
+- 若 `skills\permission-lifecycle\script\permission-lifecycle-clean.ps1` 不存在（`permission-lifecycle` 尚未部署），不要失敗中止：在回報中標明「授權規則未補，permission-lifecycle 尚未部署」。
 - 這兩條規則會寫入 user-wide `settings.json`，屬非唯讀動作；已存在 `PowerShell(*synology-git-backend*)` 的機器仍要補這兩條，因為 Bash 工具與 PowerShell 工具的規則是分開比對的。
 
 ## 回報

@@ -159,3 +159,7 @@ permission-lifecycle 在整理 RULE 的時候，可以參考往下接的做通�
 「B. permission-lifecycle 這個 asset 本身不符合 asset-set 現行檔案結構規範——它沒有 USER-PROMPT.md，用的是舊式的 CHANGELOG.md/PURPOSE.md。asset-set 的 Completion checklist 要求把使用者原始需求文字附加到 USER-PROMPT.md，但這個檔案根本不存在。這是這個 asset 既有的結構性技術債，跟這次「移除三條規則」的需求範圍無關，我沒有擅自幫它補建/遷移結構——如果您希望我順手補上這個結構缺口，請告訴我。
 
 幫我整理讓他符合 /asset-set」
+
+<!-- 2026-10-08 close-check-rumi item 96 -->
+同意，照這四點做，進治理流程
+（四點：資料目錄固定且不從腳本位置推導；執行期產物進 .gitignore；rule 數計算抽成共用函式；暫存目錄候選在分析階段濾掉）

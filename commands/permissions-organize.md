@@ -46,4 +46,4 @@ description: 照 permission-lifecycle §C-3 稽核並整理 allow rule，完成�
   整合進 `agent-framework/commands/close-session-check.md`；MEMORY 同步因不利跨機協作，不在本
   command 範圍
 - **hook script 實體路徑不在本 command 硬編碼**——各機器路徑可能不同，解法見 permission-lifecycle
-  SKILL §C-3 的 `<permission-lifecycle-hook-script>`（MEMORY slug 解出）
+  SKILL §C-3 的 `<permission-lifecycle-hook-script>`（即 permission-lifecycle skill 目錄本身；資料目錄固定，見 SKILL）

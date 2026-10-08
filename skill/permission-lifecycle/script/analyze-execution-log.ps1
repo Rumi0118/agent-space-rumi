@@ -19,10 +19,9 @@ param(
 )
 
 $SCRIPT_DIR    = $PSScriptRoot
-$EXEC_LOG      = "$SCRIPT_DIR\execution-log.jsonl"
-$SETTINGS_FILE = "$env:USERPROFILE\.claude\settings.json"
-
-. "$SCRIPT_DIR\lib-analysis.ps1"
+. (Join-Path $SCRIPT_DIR 'lib-analysis.ps1')
+$EXEC_LOG      = Join-Path (Get-PLDataDir) 'execution-log.jsonl'
+$SETTINGS_FILE = Join-Path $env:USERPROFILE ".claude\settings.json"
 
 if (-not $PSBoundParameters.ContainsKey('MinCount')) {
     $MinCount = $script:PL_SIGNAL_A_MIN_COUNT

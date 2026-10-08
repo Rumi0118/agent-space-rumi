@@ -17,39 +17,26 @@
 
 $ErrorActionPreference = 'Stop'
 
-$SCRIPT_DIR    = $PSScriptRoot
-$LOG_FILE      = "$SCRIPT_DIR\rule-log.jsonl"
-$WATERMARK_FILE = "$SCRIPT_DIR\watermark.json"
-$PENDING_AUDIT_FILE = "$SCRIPT_DIR\pending-audit.json"
-$USER_SETTINGS = "$env:USERPROFILE\.claude\settings.json"
-$LOCAL_SETTINGS = 'C:\ClaudeCode\.claude\settings.local.json'
-
-# Threshold sourced from lib-analysis so all trigger knobs live in one place.
-# v1.4.0 raised the default from 10 -> 30 so audits fire on a meaningful sample.
-. "$SCRIPT_DIR\lib-analysis.ps1"
+# Code: lib lives in ..\script (sibling of this hooks dir). Data: Get-PLDataDir.
+# Threshold and rule-count definition both come from lib-analysis so all trigger
+# knobs live in one place (v1.4.0 raised the default threshold 10 -> 30).
+$LIB           = Join-Path (Split-Path $PSScriptRoot -Parent) 'script\lib-analysis.ps1'
+try { . $LIB } catch { exit 0 }
+$DATA_DIR      = Get-PLDataDir
+$LOG_FILE      = "$DATA_DIR\rule-log.jsonl"
+$WATERMARK_FILE = "$DATA_DIR\watermark.json"
+$PENDING_AUDIT_FILE = "$DATA_DIR\pending-audit.json"
 $THRESHOLD     = $script:PL_RULE_GROWTH_THRESHOLD
 
 try {
-    # Ensure script directory exists
-    if (-not (Test-Path $SCRIPT_DIR)) {
-        New-Item -ItemType Directory -Force $SCRIPT_DIR | Out-Null
+    # Ensure data directory exists
+    if (-not (Test-Path $DATA_DIR)) {
+        New-Item -ItemType Directory -Force $DATA_DIR | Out-Null
     }
 
-    # --- Read current rules (user settings + this repo's local settings) ---
-    $rules = @()
-    if (Test-Path $USER_SETTINGS) {
-        $u = Get-Content $USER_SETTINGS -Raw -Encoding UTF8 | ConvertFrom-Json
-        if ($u.permissions -and $u.permissions.allow) {
-            $rules += @($u.permissions.allow)
-        }
-    }
-    if (Test-Path $LOCAL_SETTINGS) {
-        $l = Get-Content $LOCAL_SETTINGS -Raw -Encoding UTF8 | ConvertFrom-Json
-        if ($l.permissions -and $l.permissions.allow) {
-            $rules += @($l.permissions.allow)
-        }
-    }
-    $currentCount = $rules.Count
+    # --- Read current rules: user-wide settings.json only (single definition) ---
+    $rules = @(Get-PLUserRules)
+    $currentCount = Get-PLRuleCount
 
     # --- Job 1: Daily snapshot (skip if today already recorded) ---
     $today = (Get-Date).ToString('yyyy-MM-dd')

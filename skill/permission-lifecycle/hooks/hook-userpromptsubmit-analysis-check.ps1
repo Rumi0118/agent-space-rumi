@@ -35,8 +35,9 @@
 
 $ErrorActionPreference = 'Stop'
 
-$SCRIPT_DIR    = $PSScriptRoot
-$DATA_DIR      = Split-Path $SCRIPT_DIR -Parent
+# Code: lib lives in ..\script (sibling of this hooks dir). Data: Get-PLDataDir.
+$LIB           = Join-Path (Split-Path $PSScriptRoot -Parent) 'script\lib-analysis.ps1'
+try { . $LIB; $DATA_DIR = Get-PLDataDir } catch { exit 0 }
 $EXEC_LOG      = "$DATA_DIR\execution-log.jsonl"
 $SETTINGS_FILE = "$env:USERPROFILE\.claude\settings.json"
 $STATE_FILE    = "$DATA_DIR\analysis-check-state.json"
@@ -47,8 +48,6 @@ $FLAG_FILE     = "$DATA_DIR\analysis-reminded-$TODAY.flag"
 try {
     # Gate 1: don't nag more than once per day (covers both signals)
     if (Test-Path $FLAG_FILE) { exit 0 }
-
-    . "$DATA_DIR\script\lib-analysis.ps1"
 
     $sections = @()
 

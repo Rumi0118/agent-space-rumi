@@ -1,4 +1,4 @@
-﻿# lib-analysis.ps1
+# lib-analysis.ps1
 # =============================================================================
 # Shared analysis helpers for the permission-lifecycle SKILL.
 # Dot-sourced by:
@@ -21,6 +21,46 @@ $script:PL_WILDCARD_MIN_VARIANTS  = 5    # Get-WildcardSuggestions: >= this many
 $script:PL_WILDCARD_MIN_TOTAL     = 15   # Get-WildcardSuggestions: >= this many total occurrences under same stem
 $script:PL_CONSOLIDATION_MIN_RULES = 3   # Get-RuleConsolidation: >= this many existing rules sharing a prefix
 
+# --- Data directory, rule count, scratch filter -------------------------------
+
+# Single resolver for the runtime-data directory (logs, watermark, flags).
+# Code lives in the skill dir; data lives here. Never derived from $PSScriptRoot.
+# hook-pretooluse-block.ps1 inlines the same rule (no lib load for speed); the
+# self-test asserts both agree.
+function Get-PLDataDir {
+    if ($env:PL_DATA_DIR) { return $env:PL_DATA_DIR }
+    return (Join-Path $env:USERPROFILE '.claude\hooks\permission-lifecycle')
+}
+
+# Single rule-count definition: user-wide settings.json permissions.allow only.
+# Used by update-watermark and the SessionStart hook so they cannot drift.
+# Returns the rules array via Get-PLUserRules; the count via Get-PLRuleCount.
+function Get-PLUserRules {
+    param([string]$SettingsPath)
+    if (-not $SettingsPath) { $SettingsPath = Join-Path $env:USERPROFILE '.claude\settings.json' }
+    $rules = @()
+    if (Test-Path $SettingsPath) {
+        $s = Get-Content $SettingsPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        if ($s.permissions -and $s.permissions.allow) { $rules = @($s.permissions.allow) }
+    }
+    return $rules
+}
+
+function Get-PLRuleCount {
+    param([string]$SettingsPath)
+    return @(Get-PLUserRules -SettingsPath $SettingsPath).Count
+}
+
+# True when a path/command text points into a scratch location whose entries
+# should never become rule candidates: \tmp\, \tmp_*, \scratchpad\, \staging\,
+# \.trash\, \Temp\ (forward slashes normalised first).
+function Test-PLScratchText {
+    param([string]$Text)
+    if (-not $Text) { return $false }
+    $n = $Text -replace '/', '\'
+    return [bool]($n -match '(?i)\\(tmp|scratchpad|staging|\.trash|temp)\\' -or $n -match '(?i)\\tmp_')
+}
+
 # --- Log & settings I/O -------------------------------------------------------
 
 # Read execution-log.jsonl and return parsed entries for tools we analyze.
@@ -31,10 +71,16 @@ $script:PL_CONSOLIDATION_MIN_RULES = 3   # Get-RuleConsolidation: >= this many e
 function Get-ExecEntries {
     param([string]$ExecLog)
     if (-not (Test-Path $ExecLog)) { return @() }
+    # Scratch-location entries are dropped here (the single input point for every
+    # analysis function), so they never feed any candidate or parent-prefix key.
     @(Get-Content $ExecLog -Encoding UTF8 |
         Where-Object { $_ } |
         ForEach-Object { try { $_ | ConvertFrom-Json } catch { $null } } |
-        Where-Object { $_ -and $_.tool -in @('Bash', 'PowerShell', 'Edit', 'Write') })
+        Where-Object { $_ -and $_.tool -in @('Bash', 'PowerShell', 'Edit', 'Write') } |
+        Where-Object {
+            $txt = if ($_.tool -in @('Edit', 'Write')) { [string]$_.file_path } else { [string]$_.cmd }
+            -not (Test-PLScratchText -Text $txt)
+        })
 }
 
 # Read the user-level allow rules from settings.json.

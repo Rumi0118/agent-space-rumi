@@ -1,7 +1,7 @@
 ---
 name: permission-lifecycle
 description: Use when managing Claude Code permission rules ??creating, archiving, or auditing allow/deny rules
-version: v1.16.0
+version: v1.17.0
 ---
 
 # permission-lifecycle
@@ -110,7 +110,7 @@ The order of **matching destructive first, then checking whitelist** is delibera
 ## C. Snapshots & ruleless-repeat-command detection
 
 ### C-1. Daily rule snapshot (automatic)
-`hook-session-start.ps1` records one entry per day of the `~/.claude/settings.json` allow list into `rule-log.jsonl`, and when the rule count grows past the last audit watermark by more than **`$PL_RULE_GROWTH_THRESHOLD` (v1.4.1 = 30)**, it **writes the `pending-audit.json` audit flag** (read by `hook-userpromptsubmit-analysis-check.ps1`, which then asks Claude to update the `permission-lifecycle-audit` project's ([[asset-set]] project kind) `STATE.md` -- as of v1.3.0 it no longer calls the now-deleted `todo-manager.ps1` directly, and as of v1.9.0 it no longer accumulates TODO entries via the `todo-management` SKILL).
+`hook-session-start.ps1` records one entry per day of the user-wide `~/.claude/settings.json` allow list into `rule-log.jsonl` (the count comes from the shared `Get-PLRuleCount` in `lib-analysis.ps1`, the same function `update-watermark` uses; project-level `settings.local.json` is never counted), and when the rule count grows past the last audit watermark by more than **`$PL_RULE_GROWTH_THRESHOLD` (v1.4.1 = 30)**, it **writes the `pending-audit.json` audit flag** (read by `hook-userpromptsubmit-analysis-check.ps1`, which then asks Claude to update the `permission-lifecycle-audit` project's ([[asset-set]] project kind) `STATE.md` -- as of v1.3.0 it no longer calls the now-deleted `todo-manager.ps1` directly, and as of v1.9.0 it no longer accumulates TODO entries via the `todo-management` SKILL).
 
 ### C-2. Ruleless-repeat-command detection & wildcard-consolidation suggestions (automatic)
 `hook-pretooluse-block.ps1` logs every Bash/PowerShell request into `execution-log.jsonl`.
@@ -166,7 +166,7 @@ Both sources dedup with "**longest qualifying prefix wins**" (more specific = sa
 
 > **Where cleanup writes go**: every add/change/remove-rule action **always writes back to the user-wide `~/.claude/settings.json`**, never to the project-level `.local.json`. See §D for details.
 
-> **`<permission-lifecycle-hook-script>`**: the physical install directory for the hook scripts, resolved by the [[asset-storage-path]] SKILL. Look up MEMORY `[[reference-asset-storage-path-permission-lifecycle-hook-script]]`; if unregistered, go through [[asset-storage-path]] §Scenario A to register it.
+> **`<permission-lifecycle-hook-script>`**: the directory holding the code (`hooks\`, `script\`, `tests\`), i.e. this skill directory itself (`~/.claude/skills/permission-lifecycle` on a standard install). As of v1.17.0 this is the single code copy; runtime data never lives here (see the data-directory rule in the Full Hook Reference intro).
 
 > **v1.8.0 update**: every audit action in this section now goes through the same CLI, `permission-lifecycle-clean.ps1` (lives next to `<permission-lifecycle-hook-script>`), following the asset-* family's "single entry point + `-Action <verb>`" convention. What used to be `Get-Content` / `Set-Content` / `Remove-Item` snippets scattered across 5 places has been consolidated into 11 `-Action` subcommands, making the audit workflow testable and dry-run-able. This section keeps each verb's parameters and intent below, but **no longer lists raw PowerShell snippets** -- to understand the implementation details, read the header comments in `permission-lifecycle-clean.ps1`.
 
@@ -281,7 +281,7 @@ Criteria:
 
 ## Full Hook Reference
 
-> This section lets someone who has only read the SKILL, and never opened a `.ps1` file, fully understand what each hook does, where it lives, and what its inputs/outputs look like. Every script fails silently with `exit 0`, ensuring a broken hook never blocks a session. **As of v1.4.1, `$SCRIPT_DIR` inside the scripts uses `$PSScriptRoot`** (PowerShell built-in = the script file's own directory) **instead of a hardcoded absolute path**, so the whole set of `.ps1` files can be dropped into any directory and run directly. The physical location is resolved via the `<permission-lifecycle-hook-script>` placeholder (see the §C-3 blockquote definition, resolved by [[asset-storage-path]]); in sync-mode this defaults to the local folder mapped to the `hooks/permission-lifecycle/` bucket. **As of v1.10.0**, the three hook entry points live under a `hooks\` subfolder and the three support scripts live under a `script\` subfolder, both siblings under `<permission-lifecycle-hook-script>`; every data/log/state file (`rule-log.jsonl`, `execution-log.jsonl`, `deny-log.jsonl`, `whitelist-log.jsonl`, `watermark.json`, `pending-audit.json`, `analysis-check-state.json`, daily flags) still lives at the `<permission-lifecycle-hook-script>` root, one level up from the scripts -- each script computes `$DATA_DIR = Split-Path $SCRIPT_DIR -Parent` to find them.
+> This section lets someone who has only read the SKILL, and never opened a `.ps1` file, fully understand what each hook does, where it lives, and what its inputs/outputs look like. Every script fails silently with `exit 0`, ensuring a broken hook never blocks a session. Scripts locate sibling code via `$PSScriptRoot`, so the code directory can be anywhere; the physical location is the `<permission-lifecycle-hook-script>` placeholder (see the §C-3 blockquote). **As of v1.10.0**, the three hook entry points live under a `hooks\` subfolder and the three support scripts live under a `script\` subfolder. **As of v1.17.0 the data directory is fixed and independent of where the code lives**: every data/log/state file (`rule-log.jsonl`, `execution-log.jsonl`, `deny-log.jsonl`, `whitelist-log.jsonl`, `watermark.json`, `pending-audit.json`, `analysis-check-state.json`, daily flags) lives in `$env:PL_DATA_DIR` if set, else `$env:USERPROFILE\.claude\hooks\permission-lifecycle`, resolved by `Get-PLDataDir` in `lib-analysis.ps1` (the PreToolUse hook inlines the same two-step rule so it never depends on the lib). No script derives the data location from `$PSScriptRoot`; they use `$PSScriptRoot` only to find sibling code. Scripts must stay pure ASCII.
 
 ### Hook 1 -- `hook-session-start.ps1`
 
@@ -289,7 +289,7 @@ Criteria:
 |------|------|
 | **Purpose** | Daily snapshot of the allow-rule list + write an audit flag when the rule count exceeds the threshold |
 | **Trigger** | `SessionStart` (every time a session starts) |
-| **Full logic** | 1) dot-source `lib-analysis.ps1` to get `$PL_RULE_GROWTH_THRESHOLD` (v1.4.1 = 30). 2) Read `permissions.allow` from `~/.claude/settings.json` and compute `currentCount`. 3) If `rule-log.jsonl` hasn't logged an entry today yet (compare the last entry's `date`), append one `{date, ts, count, rules[]}`. 4) Read `count` from `watermark.json` and compute `delta = currentCount - watermark`; if `delta < THRESHOLD`, stop. 5) If `delta >= THRESHOLD` -> overwrite `pending-audit.json` (`{ts, currentCount, watermark, delta, threshold}`), which the UserPromptSubmit hook reads and then asks Claude to update the `permission-lifecycle-audit` project's `STATE.md`. |
+| **Full logic** | 1) dot-source `lib-analysis.ps1` to get `$PL_RULE_GROWTH_THRESHOLD` (v1.4.1 = 30). 2) Compute `currentCount` with `Get-PLRuleCount` (user-wide `~/.claude/settings.json` `permissions.allow` only). 3) If `rule-log.jsonl` hasn't logged an entry today yet (compare the last entry's `date`), append one `{date, ts, count, rules[]}`. 4) Read `count` from `watermark.json` and compute `delta = currentCount - watermark`; if `delta < THRESHOLD`, stop. 5) If `delta >= THRESHOLD` -> overwrite `pending-audit.json` (`{ts, currentCount, watermark, delta, threshold}`), which the UserPromptSubmit hook reads and then asks Claude to update the `permission-lifecycle-audit` project's `STATE.md`. |
 | **File location** | `<permission-lifecycle-hook-script>\hooks\hook-session-start.ps1` |
 | **I/O contract** | Input: SessionStart's stdin (not parsed by this hook). Output: no stdout (pure side effect: writes a log / writes a flag). |
 | **Artifacts** | `rule-log.jsonl` (daily snapshot), `pending-audit.json` (audit flag, since v1.3.0) |
@@ -330,13 +330,13 @@ Criteria:
 
 ## From-Zero Install
 
-This section describes the steps to install from scratch onto a new machine. The scripts self-locate via `$PSScriptRoot`, so no content changes are needed across machines. All paths are always resolved via [[asset-storage-path]]; the body text never hardcodes a machine-specific absolute path.
+This section describes the steps to install from scratch onto a new machine. The scripts locate sibling code via `$PSScriptRoot` and the data directory via `Get-PLDataDir`, so no content changes are needed across machines. The body text never hardcodes a machine-specific absolute path.
 
-> **`<permission-lifecycle-hook-script>`**: the physical install directory for the hook scripts, resolved by the [[asset-storage-path]] SKILL. Look up MEMORY `[[reference-asset-storage-path-permission-lifecycle-hook-script]]`; if unregistered, go through [[asset-storage-path]] §Scenario A to register it.
+> **`<permission-lifecycle-hook-script>`**: the directory holding the code (`hooks\`, `script\`, `tests\`), i.e. this skill directory itself (`~/.claude/skills/permission-lifecycle` on a standard install). As of v1.17.0 this is the single code copy; runtime data never lives here (see the data-directory rule in the Full Hook Reference intro).
 
 ### Steps
 
-1. **Place the scripts**: put the following 6 files into the physical directory resolved by `<permission-lifecycle-hook-script>`, under its `hooks\` / `script\` subfolders (added in v1.10.0 -- see the layout note in the Full Hook Reference intro):
+1. **Place the scripts**: the following 6 files ship inside this skill directory, under its `hooks\` / `script\` subfolders; there is no second copy to place:
    - `hooks\hook-session-start.ps1`
    - `hooks\hook-pretooluse-block.ps1`
    - `hooks\hook-userpromptsubmit-analysis-check.ps1`
@@ -344,7 +344,7 @@ This section describes the steps to install from scratch onto a new machine. The
    - `script\analyze-execution-log.ps1`
    - `script\permission-lifecycle-clean.ps1` (added in v1.8.0)
 
-   Going through the NAS-pull flow usually already lands these automatically in the sync-mode folder (the `hooks/permission-lifecycle/` bucket maps to the local `~/.claude/hooks/permission-lifecycle/`); this step is only the manual fallback for backup purposes.
+   Installing the skill (git pull / NAS pull of the skills folder) is all that is needed; the data directory is created on first write.
 
 2. **Confirm the blanket allow rules** (in `permissions.allow` of the user-wide `~/.claude/settings.json`) -- at minimum these four (`<permission-lifecycle-hook-script>` expands per the §C-3 blockquote):
    ```
@@ -385,7 +385,7 @@ This section describes the steps to install from scratch onto a new machine. The
 
 ### Verify install
 
-> **`<permission-lifecycle-hook-script>`**: same as §C-3, look up MEMORY `[[reference-asset-storage-path-permission-lifecycle-hook-script]]`; if unregistered, go through [[asset-storage-path]] §Scenario A to register it.
+> **`<permission-lifecycle-hook-script>`**: same as §C-3 (the skill directory).
 
 ```powershell
 # (a) Are the hooks registered
@@ -411,18 +411,20 @@ powershell -ExecutionPolicy Bypass -File "<permission-lifecycle-hook-script>\scr
 
 ## Limitations
 
-- hook-session-start reads rule sources from **both** the user-wide `~/.claude/settings.json` **and** the hardcoded `C:\ClaudeCode\.claude\settings.local.json` (if present), taking the union of both when computing the count -- so project-scoped rule growth is also counted toward the audit delta. **The cleanup direction is governed by §D, always writing back to user-wide** -- the project-scoped read is only used for detection, not as a cleanup target. The hardcoded project path is leftover technical debt from the v1.6.1 era; a future version may switch to `$env:CLAUDE_PROJECT_DIR` or remove the project-level read entirely.
+- The audit rule count is **user-wide `~/.claude/settings.json` only** (v1.17.0, reversing the earlier union with `C:\ClaudeCode\.claude\settings.local.json`). Project-scoped rule growth no longer moves the audit delta; the cleanup direction stays governed by §D (always user-wide).
+- **Scratch locations are filtered at analysis time** (v1.17.0): `Get-ExecEntries` drops Edit/Write `file_path` and Bash/PowerShell `cmd` values containing `	mp\`, `	mp_*`, `\scratchpad\`, `\staging\`, `\.trash\` or `\Temp\`, so they never become wildcard or path-cluster candidates (parent-prefix keys are not inflated either). The raw `execution-log.jsonl` is untouched.
+- **PreToolUse registration is a deployment fact, not guaranteed by this skill**: if `hook-pretooluse-block.ps1` is not registered in `settings.json`, neither the hard-deny backstop nor `execution-log.jsonl` / `deny-log.jsonl` / `whitelist-log.jsonl` writes happen. Check the `hooks` block after install.
 - pattern<->rule matching is a **loose substring heuristic** (`Test-PatternCovered`): it may over- or under-match coverage, and still requires human judgment during audits.
 - Destructive-pattern matching strips quotes to avoid false positives, at the cost that the extreme case of "stuffing the entire dangerous command inside quotes" will slip through unblocked -- the behavioral rule (§B) is the primary line of defense; the hook is only a backstop.
 - "Ruleless recurring command" is a **proxy signal** for allow-once, not an exact count (impossible in principle, see above).
 - **Wildcard-consolidation suggestions only produce "suffix wildcards"** (`Tool(prefix *)`): for something like `scp file jenkins@host:/path`, where the middle changes but the head and tail are fixed, a middle wildcard (`Tool(scp * host:/path)`) is **not currently suggested** -- `Get-UnifiedSuggestions` only looks for a common prefix. This is a known gap as of v1.4.1, to be considered in a future version.
 - **Wildcard suggestions follow token boundaries**: an existing rule like `Bash(powershell*Get-FileHash*)`, whose token itself contains a `*`, will tokenize such that each rule's first token looks different, so `Get-RuleConsolidation` won't group them together. Merging rules like this currently requires human judgment.
 - **Edit/Write uses a dedicated path-cluster analysis** (v1.5.1): an Edit/Write `file_path` is a `\`-delimited path, unlike the whitespace-delimited token logic used for Bash/PowerShell -- so `Get-WildcardSuggestions` still only consumes Bash/PowerShell. Edit/Write is handled by the **new `Get-EditWritePathClusters`**: for each entry it generates `<parent>\*.<ext>` and `<ancestor>\**` candidate keys walking up from the parent directory to the root, dedup'd by longest-qualifying-prefix, with a threshold of `MinCount >= 5` AND `distinct paths >= 2` (single-file recurrence is handled by `Get-RulelessPatterns` and not double-reported).
-- As of v1.4.1 the scripts derive their path automatically via `$PSScriptRoot` (no hardcoded absolute path); when moving to a new machine you only need to update the hook command line in `settings.json` to point at the new install directory. The actual absolute path is computed live from that machine's `$env:USERPROFILE` / `$HOME`.
+- Code locates siblings via `$PSScriptRoot`; moving to a new machine only requires the three hook command lines in `settings.json` to point at `<permission-lifecycle-hook-script>\hooks\...`. Data stays in the fixed data directory regardless.
 - **The destructive whitelist is a hardcoded array, with no dynamic extension mechanism** (v1.7.0): adding a whitelist entry requires editing the `$Whitelist` array at the top of `hook-pretooluse-block.ps1` and going through the asset-governance workflow to bump the minor version; this SKILL explicitly **does not** provide a dynamic UI, an interactive editor, or ML-based automatic whitelist learning.
 - **The audit CLI's user-wide-only actions** `~/.claude/settings.json` (v1.8.0): `remove-rule` / `add-rule` / `update-watermark` / `clear-audit-flag` never touch the project-level `.local.json` (consistent with the §D cleanup-direction policy). The removal-only exception is `clean-project-rules` (v1.13.0) -- see §C-3.
-- **The `.ps1` files exist as two separate copies**: one each under `~/.claude/skills/permission-lifecycle/` and `~/.claude/hooks/permission-lifecycle/`, synced across machines via NAS pull. A local update must be written to both copies to take effect (the settings.json hook command only points at the latter) -- see memory `[[feedback-permission-lifecycle-dual-location-sync]]`.
-- **Cross-machine manual step after v1.10.0's `hooks\`/`script\` restructuring**: `settings.json`'s hook commands and blanket allow-rule wildcards must point at the new subfolder paths. This is not reconciled automatically by NAS sync/git pull -- each machine must manually update its own `settings.json` (3 hook commands + the `Read`/`Write`/`Edit`/`Bash` blanket rules for `<permission-lifecycle-hook-script>`, switching a single trailing `*` to `**` since it must now match recursively into `hooks\`/`script\`) after pulling this version, or its hooks will silently stop firing (`$PSScriptRoot`-based scripts fail closed with `exit 0` on a stale path, so there is no error -- just missing snapshots/denies/reminders).
+- **Single code copy** (v1.17.0): the `.ps1` code exists only in this skill directory (`hooks\`, `script\`, `tests\self\`). Runtime products (`*.jsonl`, `watermark.json`, `pending-audit.json`, `analysis-check-state.json`, `analysis-reminded-*.flag`) are git-ignored and live only in the data directory. Self-tests: `powershell -NoProfile -ExecutionPolicy Bypass -File tests\selfun-all.ps1`.
+- **Cross-machine manual step for v1.17.0**: each machine must repoint its `settings.json` hook commands from the old `...\hooks\permission-lifecycle\` code location to `<permission-lifecycle-hook-script>\hooks\` (and keep blanket allow rules covering the skill directory with `**`). A stale path fails closed with `exit 0`, so a missed update shows up only as missing snapshots/reminders.
 - **Rule (b)'s authorization check is not turn-scoped** (v1.12.0): it matches "the most recent genuine human message in the transcript so far", which is not guaranteed to be the current turn. In a long autonomous run with no new human turns between an earlier "允許" and a later unrelated `-Force` call, the later call would be silently authorized by the stale earlier message. Empirically observed (not just theorized) during this version's hardening work; not fixed here -- see the Contract's Evidence section for the concrete trace. Also note: the `origin.kind` transcript field this check depends on is undocumented in the official hooks.md/sessions.md reference and its stability across Claude Code versions is unverified.
 - **Rule (b) matches the raw (unstripped) command, not the quote-stripped scan** (v1.12.0): unlike every other destructive pattern in this file, a command that merely mentions `-Force` inside an unrelated quoted string (e.g. `echo "don't use -Force"`) will also require authorization. This is an intentional, disclosed trade-off (see §B-2) -- fixing rule (a)'s analogous quote-stripping false-negative the same way was considered but rule (a) still uses the quote-stripped scan for its `ssh`/`git.synology.inc` half, since those tokens reliably sit outside the quoted remote-command argument in the real invocation shape this rule targets.
 - **`git reset --hard`, `git clean -f`/`-df`, and `git push --force`/`-f` are no longer hard-denied** (v1.14.0, removed at the user's explicit request): these three used to be blocked by Job 1's regex chain; they now run like any other command, with no PreToolUse-level backstop. `git restore .`/`git checkout -- .` and `git branch -D` remain hard-denied, unchanged. The `git-clean-gitignored-only` whitelist entry was removed in the same change since it only existed to exempt `-X`/`-x` variants from the now-removed `git clean -f` rule.

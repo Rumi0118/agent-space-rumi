@@ -1,4 +1,4 @@
-﻿# permission-lifecycle-clean.ps1
+# permission-lifecycle-clean.ps1
 # =============================================================================
 # COMPLETE USAGE DOCS: <permission-lifecycle-hook-script>\..\..\skills\permission-lifecycle\SKILL.md Sec.C-3
 # =============================================================================
@@ -25,8 +25,8 @@
 #   permission-lifecycle-clean.ps1 -Action clean-project-rules -ProjectSettingsPath "<path>" [-DryRun]
 #
 # Design decisions:
-# - Auto-locates working dir via $PSScriptRoot (same as hooks). Log/state files
-#   are all under this dir.
+# - Code locates its sibling lib via $PSScriptRoot; log/state files live in the
+#   data dir from Get-PLDataDir (PL_DATA_DIR, else ~/.claude/hooks/permission-lifecycle).
 # - Only touches user-wide ~/.claude/settings.json (permission-lifecycle Sec.D
 #   direction: never write project-level rules from audit flow).
 # - remove-rule / add-rule ONLY act on `permissions.allow`. `permissions.deny`
@@ -69,7 +69,9 @@ $ErrorActionPreference = 'Stop'
 $OutputEncoding          = [System.Text.Encoding]::UTF8
 
 $SCRIPT_DIR    = $PSScriptRoot
-$DATA_DIR      = Split-Path $SCRIPT_DIR -Parent
+$LIB_ANALYSIS  = Join-Path $SCRIPT_DIR 'lib-analysis.ps1'
+. $LIB_ANALYSIS
+$DATA_DIR      = Get-PLDataDir
 $RULE_LOG      = Join-Path $DATA_DIR 'rule-log.jsonl'
 $EXEC_LOG      = Join-Path $DATA_DIR 'execution-log.jsonl'
 $DENY_LOG      = Join-Path $DATA_DIR 'deny-log.jsonl'
@@ -78,8 +80,6 @@ $WATERMARK     = Join-Path $DATA_DIR 'watermark.json'
 $PENDING_AUDIT = Join-Path $DATA_DIR 'pending-audit.json'
 $ANALYZE       = Join-Path $SCRIPT_DIR 'analyze-execution-log.ps1'
 $USER_SETTINGS = Join-Path $env:USERPROFILE '.claude\settings.json'
-$LIB_ANALYSIS  = Join-Path $SCRIPT_DIR 'lib-analysis.ps1'
-. $LIB_ANALYSIS
 
 function Read-Jsonl {
     param([string]$Path)
@@ -141,13 +141,14 @@ switch ($Action) {
 
     'update-watermark' {
         $settings = Read-UserSettings
-        $count = @($settings.permissions.allow).Count
+        $count = Get-PLRuleCount -SettingsPath $USER_SETTINGS
         $date = (Get-Date -Format 'yyyy-MM-dd')
         $payload = [PSCustomObject]@{ count = $count; date = $date } | ConvertTo-Json -Compress
         if ($DryRun) {
             Write-Output "[dry-run] Would write watermark.json: $payload"
             return
         }
+        if (-not (Test-Path $DATA_DIR)) { New-Item -ItemType Directory -Force $DATA_DIR | Out-Null }
         [System.IO.File]::WriteAllText($WATERMARK, $payload, [System.Text.UTF8Encoding]::new($false))
         Write-Output "Updated watermark: $payload"
     }
@@ -332,13 +333,13 @@ switch ($Action) {
         Write-Output "Project settings: $ProjectSettingsPath"
         Write-Output "Original allow rule count: $($originalRules.Count)"
         Write-Output ""
-        Write-Output "已移除（損壞，含 U+FFFD）："
+        Write-Output "Removed (corrupted, contains U+FFFD):"
         if ($corrupted.Count -eq 0) { Write-Output "  (none)" } else { foreach ($r in $corrupted) { Write-Output "  $r" } }
         Write-Output ""
-        Write-Output "已移除（user-wide 已涵蓋）："
+        Write-Output "Removed (already covered by a user-wide rule):"
         if ($covered.Count -eq 0) { Write-Output "  (none)" } else { foreach ($r in $covered) { Write-Output "  $r" } }
         Write-Output ""
-        Write-Output "合併建議（僅回報，不寫入 project-level）："
+        Write-Output "Consolidation suggestions (report only, not written to project-level):"
         if ($suggestions.Count -eq 0) {
             Write-Output "  (none)"
         } else {
