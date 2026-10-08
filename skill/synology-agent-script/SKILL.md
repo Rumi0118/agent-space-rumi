@@ -1,7 +1,7 @@
 ---
 name: synology-agent-script
 description: Unified agent CLI for general local file operations on this machine (skills-* / memory-* / archive-move / guarded-replace / git-sync-* actions). Split out of synology-git-tools -- git-* and todo-* responsibilities live elsewhere (synology-git-backend.ps1 directly, or script-steward.ps1). Boundary: this script owns local file manipulation and plain (non-git) file transfer to NAS shares, plus the local-clone-vs-NAS sync orchestration (git-sync-*) that calls into the backend for its NAS-side leg; synology-git-backend.ps1 owns the git/ssh-backed mutations themselves. The two collaborate (e.g. skills-delete and git-sync-* both call into the backend) but don't duplicate each other's scope.
-version: v1.3.6
+version: v1.3.7
 metadata:
   asset_type: script
   asset_class: script
@@ -63,6 +63,13 @@ SHA256 that the copied file matches the local zip, and only then remove both
 the original `-LocalPath` folder and the local zip. If the hash check fails,
 nothing local is deleted and the action throws -- the local original and the
 zip are left in place for inspection/retry.
+
+Config note (v1.3.7+): `Get-Config` backfills any field that is missing (or null)
+in an older `config.json` -- e.g. `archiveShareRoot` -- with the built-in default,
+in memory only; the file itself is never rewritten. An explicitly empty value is
+kept, and `archive-move` then fails with a message naming `archiveShareRoot` and
+`-DestShare`. If the destination share is unreachable from this machine, pass
+`-DestShare <path>` or fix `archiveShareRoot` in the config.
 
 This is deliberately one call, not "archive here, then separately ask the
 user to delete the original" -- a user-directed single "move" intent should

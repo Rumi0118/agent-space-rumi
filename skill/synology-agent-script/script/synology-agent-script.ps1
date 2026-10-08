@@ -1,4 +1,4 @@
-# synology-agent-script.ps1  v1.3.6
+# synology-agent-script.ps1  v1.3.7
 # Unified agent CLI for general local file operations on this machine.
 # Split out of synology-git-tools.ps1 (v0.2.0): git-* and todo-* actions are dropped --
 # use synology-git-backend.ps1 directly for git-*, and script-steward.ps1 for todo-*.
@@ -35,6 +35,10 @@
 #   instead of letting Remove-Item surface an opaque .NET "item in use" exception
 #   after the compress/copy/hash work already ran (see project/
 #   synology-agent-script-maintain/items/todo-archive-move-cwd-lock-20261002.md).
+#
+# v1.3.7 (config backfill): Get-Config fills fields missing/null in an older config.json with the defaults (in memory
+#   only; file not rewritten; empty string kept). archive-move with an empty destination now throws a message naming
+#   archiveShareRoot and -DestShare instead of the opaque "LiteralPath is null" binding error.
 #
 # v1.3.6 (git-sync-upload-ahead -TempWorktree): new opt-in switch forwarded to the backend's sync-upload-ahead
 #   -TempWorktree (publish via a throw-away detached worktree when the NAS main tree is dirty). Default unchanged.
@@ -162,7 +166,20 @@ function Get-Config {
         $cfg = New-DefaultConfig
         [IO.File]::WriteAllText($target, ($cfg | ConvertTo-Json), [Text.UTF8Encoding]::new($false))
     }
-    return [string]([IO.File]::ReadAllText($target, [Text.Encoding]::UTF8)) | ConvertFrom-Json
+    $cfg = [string]([IO.File]::ReadAllText($target, [Text.Encoding]::UTF8)) | ConvertFrom-Json
+    # An older config.json may lack fields added in later versions (e.g. archiveShareRoot).
+    # Backfill missing/null ones with the defaults in memory only -- the user's file is not
+    # rewritten. An empty-string value is a deliberate setting and is kept as-is.
+    $defaults = New-DefaultConfig
+    foreach ($k in $defaults.Keys) {
+        $prop = $cfg.PSObject.Properties[$k]
+        if (-not $prop) {
+            $cfg | Add-Member -NotePropertyName $k -NotePropertyValue $defaults[$k]
+        } elseif ($null -eq $prop.Value) {
+            $cfg.$k = $defaults[$k]
+        }
+    }
+    return $cfg
 }
 
 # -- backend helper -------------------------------------------------------------
@@ -415,6 +432,9 @@ function Do-ArchiveMove {
     }
     $cfg = Get-Config -Path $ConfigPath
     $destRoot = if ($DestShare) { $DestShare } else { $cfg.archiveShareRoot }
+    if ([string]::IsNullOrWhiteSpace($destRoot)) {
+        throw "No archive destination: config 'archiveShareRoot' is empty and -DestShare was not given. Set archiveShareRoot in the config file or pass -DestShare <path>."
+    }
     if (-not (Test-Path -LiteralPath $destRoot)) {
         throw "Destination share not reachable: $destRoot"
     }
@@ -1006,7 +1026,7 @@ function Do-GitSyncUploadAhead {
 function Do-Describe {
     $manifest = [ordered]@{
         name    = 'synology-agent-script'
-        version = 'v1.3.6'
+        version = 'v1.3.7'
         actions = @(
             'describe',
             'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',

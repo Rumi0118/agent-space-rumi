@@ -17,10 +17,11 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（114 項）
+## 已完成索引表（115 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-08 | 2026-10-08 完成：`archive-move` 設定缺欄位——`Get-Config` 在記憶體補齊缺失／null 欄位（空字串保留、不回寫檔案）；空目的地時錯誤訊息點名 `archiveShareRoot`/`-DestShare`；wrapper v1.3.7；分享不可達與真實封存目的地仍由使用者決定（範圍外） | [archive/done-archive-move-dest-share-config-null-20261007/item.md](archive/done-archive-move-dest-share-config-null-20261007/item.md) |
 | 2026-10-08 | 踩雷 / 工具限制（2026-09-03，02-project taxonomy 搬遷 publish 階段）；2026-10-08 結案：已 staged 純刪除路徑 `git add` pathspec 失敗已由 backend v2.13.0（staged-deletion handling）修復，並有 TempWorktree v2.15.0 與 done-publish-moved-path-deletion-half-20261006 佐證。 | [archive/done-taxonomy-migration-publish-pitfall-20260903.md](archive/done-taxonomy-migration-publish-pitfall-20260903.md) |
 | 2026-10-08 | 2026-09-11 新增待辦：`.ps1` 一次性 driver 呼叫模式建議固化成可重用 wrapper script；2026-10-08 結案：「一次性 driver 重打五個 identity 參數」已由 backend v2.16.0 內建預設身分根治（見 archive/done-identity-params-wrapper-20260907）；殘留的 Bash 引號問題由 todo-bash-powershell-escaping 追蹤。 | [archive/done-ps1-oneshot-driver-wrapper-20260911.md](archive/done-ps1-oneshot-driver-wrapper-20260911.md) |
 | 2026-10-08 | 2026-09-07 完成（backend v2.16.0 內建預設身分）：`synology-git-backend.ps1` identity 參數呼叫慣例應 consolidate 成 wrapper | [archive/done-identity-params-wrapper-20260907/item.md](archive/done-identity-params-wrapper-20260907/item.md) |
@@ -136,7 +137,7 @@
 | 2026-10-08 | 2026-09-08 新增待辦：`publish` pull 出現 `Cannot rebase onto multiple branches`——已由根因修復解決：backend v2.17.0 起 pull 改為 `git pull --rebase --autostash origin <目前分支>`、push 同樣指定分支名，不再需要手動補 `git push` | [archive/done-pull-rebase-multiple-branches-20260908.md](archive/done-pull-rebase-multiple-branches-20260908.md) |
 | 2026-10-08 | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇 peer noise 檔使 `git pull --rebase origin` 失敗——已解決：backend v2.17.0 pull 加 `--autostash` 與明確分支名（取代舊待辦的「失敗改走 ssh push」，使用者 2026-10-08 裁示），測試 `tests/publish-pull-autostash.tests.ps1` | [archive/done-publish-ignorenoise-rebase-fail-20260914.md](archive/done-publish-ignorenoise-rebase-fail-20260914.md) |
 
-## 待辦索引表（37 項）
+## 待辦索引表（36 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -177,7 +178,6 @@
 | 2026-09-21 | 2026-09-21 新增待辦：README.md「目標」節在資產改名／STATE.md 重整後未同步更新，需固化機械式檢查 | [items/todo-readme-goals-drift-check-20260921.md](items/todo-readme-goals-drift-check-20260921.md) |
 | 2026-09-23（2026-10-05 第二次佐證） | 2026-09-23 新增待辦：把「read → 本機編輯 → write → publish」流程固化成一個 command 範本，供以後修改遠端 governed repo 檔案並 push 的場景重複使用；2026-10-05 再次於 `close-step-maintain` 併入 `asset-maintenance` 任務中完整示範（8 新檔+STATE更新+2刪除，單次 publish 成功），佐證範本已足夠涵蓋多檔+刪除混合場景 | [items/todo-command-template-read-edit-write-publish-flow-20260923.md](items/todo-command-template-read-edit-write-publish-flow-20260923.md) |
 | 2026-09-25 | 2026-09-25 整併自 `permission-lifecycle-audit` 專案的 STATE.md 全文（332 行，逐字保留，未拆分未摘要），仍含多項未結案待辦（heredoc quote-stripping 修復、PowerShell 變數賦值前綴 wildcard 盲點、Edit/Write path-cluster 暫存目錄重新設計、`/close` 移除 `permission-cross-machine-sync` 依賴、`rm -rf` §B 硬擋 fallback 設計、hooks/script 子目錄遷移未收尾、SKILL.md 版本落後等），故歸類待辦而非已完成；2026-09-26 補充一次新的 watermark 觸發訊號（allow rule delta 1901，總數 1951）；2026-10-01 補充 watermark 觸發訊號（delta 3037，總數 3106，已執行第 C 節診斷並 update-watermark/clear-audit-flag）；2026-10-01 另補充 heredoc quote-stripping 項目（第(2)項）的兩次新觸發實例（原記錄於 `close-check-rumi` 專案 item 16，確認同一根因後搬移整併，未另立新檔案）；2026-10-02 再補充一次 watermark 觸發訊號（delta 3466，總數 3509，根因同為專案層級 `C:\ClaudeCode\.claude\settings.local.json` 膨脹，使用者層級 43 條本身乾淨，已執行 update-watermark/clear-audit-flag）；2026-10-03 本輪 `/close-check-rumi` 執行中又補充一次 watermark 觸發訊號（delta 3475，總數 3518，根因同上，已執行 update-watermark/clear-audit-flag）；2026-10-04 再補充一次 watermark 觸發訊號（delta 2451，總數 2501，根因同上，已執行 update-watermark/clear-audit-flag；本次並澄清本項目本身即為 `permission-lifecycle-audit` 現行落腳處，撤銷一度誤判的「位置未定」分支記錄）；2026-10-05 補充 watermark 觸發訊號（delta 2944，總數 2983，根因同上，已執行 update-watermark/clear-audit-flag）；2026-10-06 再補充一次 watermark 觸發訊號（delta 2579，總數 2629，根因同上，已執行 update-watermark/clear-audit-flag），詳見連結檔案 | [items/todo-permission-lifecycle-audit-merged-source-20260925.md](items/todo-permission-lifecycle-audit-merged-source-20260925.md) |
-| 2026-10-07 | 2026-10-07 新增待辦：`archive-move` 在 config.json 缺 `archiveShareRoot` 時以 `LiteralPath is null` 失敗，且預設分享路徑對本機不可達（`/close-check-rumi` 步驟 1 發現） | [items/todo-archive-move-dest-share-config-null-20261007.md](items/todo-archive-move-dest-share-config-null-20261007.md) |
 | 2026-10-07 | 2026-10-07 新增待辦（索引補登，由 `check-state-items-consistency.ps1` 的 ORPHANED 掃描發現原檔缺索引列）：PS 腳本非 ASCII／無 BOM 檢查，與版本釘選自測的機械式 bump（`/close-check-rumi` 步驟 1 發現） | [items/todo-ps-script-ascii-bom-lint-and-version-pin-bump-20261007.md](items/todo-ps-script-ascii-bom-lint-and-version-pin-bump-20261007.md) |
 
 ## Blockers
