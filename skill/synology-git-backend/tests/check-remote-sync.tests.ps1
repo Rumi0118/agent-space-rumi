@@ -14,9 +14,9 @@ $identity = @{
     Port       = 23231
     SshUser    = 'root'
     SshKey     = 'C:\Users\Synology\.ssh\id_ed25519'
-    RemoteRoot = '/home/jenkins/claude-skills'
+    RemoteRoot = '/home/jenkins/agent-space-rumi'
 }
-$remoteBase = '03-skills/tools/synology-git-backend'
+$remoteBase = 'skill/synology-git-backend'
 
 $targets = @(
     @{ local = (Join-Path $root 'README.md');       remote = "$remoteBase/README.md" }
@@ -26,6 +26,20 @@ $targets = @(
     @{ local = (Join-Path $root 'hooks\hook-pretooluse-version-check.ps1'); remote = "$remoteBase/hooks/hook-pretooluse-version-check.ps1" }
 )
 
+# Hash with CRLF normalized to LF (paired CR LF only) so checkout eol differences do not read as drift.
+function Get-NormalizedSha256 {
+    param([Parameter(Mandatory)][string]$Path)
+    $raw = [IO.File]::ReadAllBytes($Path)
+    $out = New-Object 'System.Collections.Generic.List[byte]'
+    for ($i = 0; $i -lt $raw.Length; $i++) {
+        if ($raw[$i] -eq 13 -and ($i + 1) -lt $raw.Length -and $raw[$i + 1] -eq 10) { continue }
+        $out.Add($raw[$i])
+    }
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    try { $h = $sha.ComputeHash($out.ToArray()) } finally { $sha.Dispose() }
+    return ([BitConverter]::ToString($h) -replace '-', '').ToLowerInvariant()
+}
+
 $tmpDir = Join-Path $env:TEMP "sgb-remote-check-$([System.Guid]::NewGuid().ToString('N'))"
 New-Item -ItemType Directory -Path $tmpDir -Force | Out-Null
 
@@ -34,7 +48,7 @@ foreach ($t in $targets) {
         $failures += "local missing: $($t.local)"
         continue
     }
-    $localHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $t.local).Hash.ToLowerInvariant()
+    $localHash = Get-NormalizedSha256 -Path $t.local
 
     $tmpFile = Join-Path $tmpDir ([IO.Path]::GetFileName($t.remote))
     try {
@@ -50,7 +64,7 @@ foreach ($t in $targets) {
         $failures += "remote read produced no file: $($t.remote)"
         continue
     }
-    $remoteHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $tmpFile).Hash.ToLowerInvariant()
+    $remoteHash = Get-NormalizedSha256 -Path $tmpFile
     if ($localHash -ne $remoteHash) {
         $failures += "sha mismatch: $($t.remote)  local=$localHash  remote=$remoteHash"
     }

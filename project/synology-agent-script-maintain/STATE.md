@@ -17,10 +17,12 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（115 項）
+## 已完成索引表（117 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-08 | 2026-10-08 完成：`check-remote-sync.tests.ps1` 指向過時 NAS 路徑——RemoteRoot 改 `/home/jenkins/agent-space-rumi`、遠端基底改 `skill/synology-git-backend`，雜湊前把成對 CRLF 正規化為 LF（`Get-NormalizedSha256`）；新增 `tests/self/check-remote-sync-paths-and-eol.ps1` 探針（含三種變異驗證）；全套回歸 33 檔 0 失敗（commit 28c09b6）。另：`close-check-rumi` 專案 `close-check-rumi-item-20261008-172000-b7e3-leftover-followups.md` 也追蹤同一失敗，可一併結案 | [archive/done-check-remote-sync-tests-stale-claude-skills-path-20261008/item.md](archive/done-check-remote-sync-tests-stale-claude-skills-path-20261008/item.md) |
+| 2026-09-30 | 2026-09-30 新增待辦：agent-framework 的 install-items.json 缺少新資產 contract-check 的 manifest 項目，manifest 全 OK 不代表本機已部署此 capability；2026-10-08 結案：`contract-check-skill`／`contract-check-command` 已收錄於 framework-lifecycle manifest（install-items.json） | [archive/todo-framework-manifest-missing-contract-check-20260930.md](archive/todo-framework-manifest-missing-contract-check-20260930.md) |
 | 2026-10-08 | 2026-10-08 完成：`archive-move` 設定缺欄位——`Get-Config` 在記憶體補齊缺失／null 欄位（空字串保留、不回寫檔案）；空目的地時錯誤訊息點名 `archiveShareRoot`/`-DestShare`；wrapper v1.3.7；分享不可達與真實封存目的地仍由使用者決定（範圍外） | [archive/done-archive-move-dest-share-config-null-20261007/item.md](archive/done-archive-move-dest-share-config-null-20261007/item.md) |
 | 2026-10-08 | 踩雷 / 工具限制（2026-09-03，02-project taxonomy 搬遷 publish 階段）；2026-10-08 結案：已 staged 純刪除路徑 `git add` pathspec 失敗已由 backend v2.13.0（staged-deletion handling）修復，並有 TempWorktree v2.15.0 與 done-publish-moved-path-deletion-half-20261006 佐證。 | [archive/done-taxonomy-migration-publish-pitfall-20260903.md](archive/done-taxonomy-migration-publish-pitfall-20260903.md) |
 | 2026-10-08 | 2026-09-11 新增待辦：`.ps1` 一次性 driver 呼叫模式建議固化成可重用 wrapper script；2026-10-08 結案：「一次性 driver 重打五個 identity 參數」已由 backend v2.16.0 內建預設身分根治（見 archive/done-identity-params-wrapper-20260907）；殘留的 Bash 引號問題由 todo-bash-powershell-escaping 追蹤。 | [archive/done-ps1-oneshot-driver-wrapper-20260911.md](archive/done-ps1-oneshot-driver-wrapper-20260911.md) |
@@ -137,11 +139,10 @@
 | 2026-10-08 | 2026-09-08 新增待辦：`publish` pull 出現 `Cannot rebase onto multiple branches`——已由根因修復解決：backend v2.17.0 起 pull 改為 `git pull --rebase --autostash origin <目前分支>`、push 同樣指定分支名，不再需要手動補 `git push` | [archive/done-pull-rebase-multiple-branches-20260908.md](archive/done-pull-rebase-multiple-branches-20260908.md) |
 | 2026-10-08 | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇 peer noise 檔使 `git pull --rebase origin` 失敗——已解決：backend v2.17.0 pull 加 `--autostash` 與明確分支名（取代舊待辦的「失敗改走 ssh push」，使用者 2026-10-08 裁示），測試 `tests/publish-pull-autostash.tests.ps1` | [archive/done-publish-ignorenoise-rebase-fail-20260914.md](archive/done-publish-ignorenoise-rebase-fail-20260914.md) |
 
-## 待辦索引表（36 項）
+## 待辦索引表（34 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
-| 2026-10-08 | `check-remote-sync.tests.ps1` 指向已不存在的 NAS 路徑 `/home/jenkins/claude-skills`（既有失敗，與 v2.17.0 無關） | [items/todo-check-remote-sync-tests-stale-claude-skills-path-20261008.md](items/todo-check-remote-sync-tests-stale-claude-skills-path-20261008.md) |
 | 2026-10-07 | `synology-git-backend` v2.13.0 的其他部署副本尚未同步 | [items/todo-backend-v2130-other-deployment-copies-sync-20261007.md](items/todo-backend-v2130-other-deployment-copies-sync-20261007.md) |
 | 2026-10-07 | `synology-git-backend` v2.13.0 遺留的測試缺口與 `remove-commit` 範圍問題 | [items/todo-backend-v2130-test-gaps-and-remove-commit-scope-20261007.md](items/todo-backend-v2130-test-gaps-and-remove-commit-scope-20261007.md) |
 | 2026-10-07 | 把不屬於本專案的 9 個 item 搬到各自對應的專案 | [items/todo-out-of-scope-items-move-to-owner-projects-20261007.md](items/todo-out-of-scope-items-move-to-owner-projects-20261007.md) |
@@ -158,7 +159,6 @@
 | 2026-09-30 | 2026-09-30 新增待辦：ssh heredoc（整條指令雙引號包住）內容含反引號時本機 shell 會提前展開，靜默腐蝕遠端檔案內容；已驗證安全替代做法為 Write 本機寫檔＋scp 上傳＋diff 核對 | [items/todo-ssh-heredoc-backtick-silent-corruption-20260930.md](items/todo-ssh-heredoc-backtick-silent-corruption-20260930.md) |
 | 2026-09-30 | 2026-09-30 新增待辦：`deploy-item.ps1 -Op check` 缺少批次模式，`/framework-verify`／`/space-verify` 部署層檢查對 manifest 每個項目各自獨立呼叫 PowerShell（19 次），可批次化省開銷 | [items/todo-deploy-item-batch-check-20260930.md](items/todo-deploy-item-batch-check-20260930.md) |
 | 2026-09-30 | 2026-09-30 新增待辦：`/close-check-rumi` 今日已連續執行 9+ 次，步驟 2/3/4 每次重跑整套四 repo 三層同步／verify，缺少短路機制 | [items/todo-close-check-rumi-redundant-runs-20260930.md](items/todo-close-check-rumi-redundant-runs-20260930.md) |
-| 2026-09-30 | 2026-09-30 新增待辦：agent-framework 的 install-items.json 缺少新資產 contract-check 的 manifest 項目，manifest 全 OK 不代表本機已部署此 capability | [items/todo-framework-manifest-missing-contract-check-20260930.md](items/todo-framework-manifest-missing-contract-check-20260930.md) |
 | 2026-09-26 | 2026-09-26 新增待辦：wiki-ingest 多批次收尾驗證，純機械檢查應固化為腳本 | [items/todo-wiki-ingest-batch-verify-mechanical-20260926.md](items/todo-wiki-ingest-batch-verify-mechanical-20260926.md) |
 | 2026-08-29 | 踩雷 / 工具限制（2026-08-29） | [items/todo-pitfalls-20260829.md](items/todo-pitfalls-20260829.md) |
 | 2026-09-07 | 2026-09-07 — `07-plans/TODO.md` [tooling]/[maintenance] 8 項遷入（含 3 項與既有記錄部分重疊，附核對結果） | [items/todo-todo-md-8items-migration-20260907.md](items/todo-todo-md-8items-migration-20260907.md) |
