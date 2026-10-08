@@ -182,7 +182,7 @@
 | [本機 permission-lifecycle 稽核無資料可跑（rule-log 不存在、analyze 腳本路徑不符）](items/close-check-rumi-item-91-permission-lifecycle-no-audit-data-local.md) | 待處理（需裁示 hook 資料目錄；2026-10-08） |
 | [其他 agent-workspace 專案仍残留「輕量／重量路徑」舊用語](items/close-check-rumi-item-92-other-projects-old-light-heavy-path-terms.md) | 待處理（需裁示範圍；2026-10-08） |
 | [`/permissions-organize` analyze 候選 rule 全為暫存目錄路徑，未自動新增](items/close-check-rumi-item-93-permissions-organize-analyze-scratch-path-candidates-not-added.md) | 待處理（需裁示權限範圍；2026-10-08） |
-| [【預防方向】多 session 併發寫入共用 repo 造成 peer WIP／編號撞號／索引列重複的根本預防](items/close-check-rumi-item-94-prevention-concurrent-peer-wip-and-numbering.md) | 待處理（需使用者裁示方向；2026-10-08） |
+| [【預防方向】多 session 併發寫入共用 repo 造成 peer WIP／編號撞號／索引列重複的根本預防](archive/close-check-rumi-item-94-prevention-concurrent-peer-wip-and-numbering.md) | 已解決（2026-10-08：使用者裁示照三項執行；project-run v2.14.0 `-FixOrphan`＋泛化檔名、`close-check-rumi.md` 步驟 2 live-peer 30 分鐘規則、步驟 5 時間戳編號與腳本補列）
 | [【預防方向】auto-mode 分類器反覆擋下 NAS commit／push／archive 動作](items/close-check-rumi-item-95-prevention-classifier-block-on-nas-git-actions.md) | 待處理（需使用者裁示方向；2026-10-08） |
 | [【預防方向】permission-lifecycle 資料目錄單一化並將 runtime 產物排除於版控](items/close-check-rumi-item-96-prevention-permission-lifecycle-single-data-dir.md) | 待處理（需使用者裁示方向；2026-10-08） |
 | [【預防方向】agent-space-rumi 本機 clone 反覆 DIVERGED](items/close-check-rumi-item-97-prevention-local-clone-diverged.md) | 待處理（需使用者裁示方向；2026-10-08） |

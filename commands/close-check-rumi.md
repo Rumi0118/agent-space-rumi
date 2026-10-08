@@ -34,6 +34,7 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 
 處理原則：
 
+- **live peer 跳過規則（優先於下列所有原則）**：NAS 端若有未提交異動且其中任一檔案的修改時間在近 30 分鐘內，或上游在近 30 分鐘內出現他機（非本 session）的 commit，視為另一個 live session 仍在工作——**只記錄、不 commit、不 push、不 `pull --rebase`**，該 repo 本輪以「live peer，未同步」計，並依步驟 5 落地成待辦（現象寫明檔案清單與最後修改時間）。判定用 `git status --porcelain` 搭配檔案 mtime 與 `git log -1 --format=%cI origin/<branch>`。修改時間皆早於 30 分鐘的未提交異動才視為遺留，依下一條處理。
 - NAS 端有未提交異動 → 直接在 NAS 端原生 commit 並 `pull --rebase` + `push` 到上游，不透過 `synology-git-backend.ps1` wrapper（透過本機 git-bash 呼叫已知有假成功風險）。
 - 本地 clone 純落後 NAS（本地無未提交/未追蹤異動）→ `fetch` 後用 `git merge --ff-only` 收斂；若本地有未提交/未追蹤內容導致無法快轉，不強制清除，列出本地異動檔案清單與落後的 commit 數/摘要，停下回報供使用者決定。
 - 本地 clone 有 NAS 沒有的內容 → 本地 clone 無法直接 push 到 NAS（topology 限制：origin 指向 NAS 自己 checkout 中的 working tree，會被拒絕），需把差異內容（用 git index 取出正規化過換行符號的版本）上傳到 NAS，由 NAS 端做唯一一次 commit+push；本地 `fetch` 後，若工作區乾淨，先建立時間戳記備份分支（例如 `backup/pre-sync-<YYYYMMDD-HHMMSS>`）保留本地這批獨有內容，再用 `git checkout -B <branch> origin/<branch>` 對齊到 NAS 剛提交的新版本——本地原內容已完整保留在備份分支，不會遺失；若本地工作區有未提交異動導致無法這樣做，不強制覆蓋，列出檔案清單停下回報。
@@ -55,16 +56,14 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 
 ## 5. 待辦分類記錄
 
-執行過程中若遇到 agent 沒有能力直接處理的事情（例如：被 hook/自動模式權限分類器擋下、需要人工判斷才能定案的合併衝突或治理資產版本落差、其他 session 併發中尚未完成的工作等），依現象分類，逐項寫成三段式（現象／為什麼 agent 不能直接處理／建議下一步）記錄到 `agent-space-rumi/project/close-check-rumi` 的待辦事項（沿用該專案既有的 `items/close-check-rumi-item-N-<slug>.md` 編號命名慣例並更新 `STATE.md` 索引；有既有項目關聯時用 `[[slug]]` 互相參照）。本 command 執行完使用者即關閉視窗、不會回覆，這一步不等待使用者確認、沒有前提條件，記錄內容必須交代完整（現象、原因、建議下一步都要寫清楚），不能只留標題或摘要等使用者事後補完。
+執行過程中若遇到 agent 沒有能力直接處理的事情（例如：被 hook/自動模式權限分類器擋下、需要人工判斷才能定案的合併衝突或治理資產版本落差、其他 session 併發中尚未完成的工作等），依現象分類，逐項寫成三段式（現象／為什麼 agent 不能直接處理／建議下一步）記錄到 `agent-space-rumi/project/close-check-rumi` 的待辦事項（新 item 檔名為 `items/close-check-rumi-item-<YYYYMMDD-HHMMSS>-<4 位隨機 hex>-<slug>.md`，以時間戳加短 hash 取代「取現有最大編號加 1」，避免併發 session 撞號；舊有數字編號的檔案維持原名；`STATE.md` 索引列由下方腳本新增，不手動編輯；有既有項目關聯時用 `[[slug]]` 互相參照）。本 command 執行完使用者即關閉視窗、不會回覆，這一步不等待使用者確認、沒有前提條件，記錄內容必須交代完整（現象、原因、建議下一步都要寫清楚），不能只留標題或摘要等使用者事後補完。
 
 本步驟是任何需要日後人工裁示（人工判斷／決定）事項的唯一合法落地機制——這類事項唯有在本步驟寫成檔案才算真正記錄下來；尚未落地到檔案的事實，不得只留在對話回覆裡、等待步驟 6 轉述。
 
-本步驟執行完畢前，固定對本專案 `STATE.md` 與 `items/`／`archive/` 目錄做一次機械化一致性核對：
-1. 列出 `items/` 與 `archive/` 目錄下所有 `close-check-rumi-item-*.md` 實際檔案（排除 `README.md`、`_` 開頭與 `.basehash` 側車檔）。
-2. 核對 `STATE.md` 每一列連結實際指向的檔案是否存在（DANGLING：連結指向不存在的檔案）；核對上述實際檔案是否都至少被 `STATE.md` 一列連結引用（ORPHANED：檔案存在但未被任何索引列引用）。
-3. 若有 ORPHANED 或 DANGLING，當場修正（補上遺漏連結或移除失效連結），不留到下一輪才發現。
-
-（註：`skills/project-run/script/check-state-items-consistency.ps1` 的連結比對正則只認 `items/(todo|done)-*.md` 格式，與本專案 `items/close-check-rumi-item-N-<slug>.md` + 完成後移至 `archive/` 的既有命名慣例不相容——實測對本專案執行會把全部現存 item 檔案連同 `items/README.md` 一律誤判為 ORPHANED（正則從未匹配 `STATE.md` 任何連結），因此本步驟不直接呼叫該共用 script，改用上述本專案專屬的核對邏輯，避免把跨專案共用的 script 行為綁死成本專案命名慣例的特例。見 `project/close-check-rumi/archive/close-check-rumi-item-47-item-numbering-race-no-lock.md`。）
+本步驟執行完畢前，固定對本專案 `STATE.md` 與 `items/`／`archive/` 目錄做一次機械化一致性核對與補列：
+1. 執行 `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath <本專案目錄> -FixOrphan`。腳本以檔名為鍵，對每個 ORPHANED 檔案補一列索引（冪等，重複執行不會重複列），並輸出 `FIXED: <path>`；排除 `README.md` 與 `_` 開頭檔案。
+2. 若仍輸出 DANGLING（連結指向不存在的檔案），當場移除失效連結列或補回檔案，不留到下一輪。
+3. 腳本須以 exit 0 結束才算完成；索引列的摘要由腳本取自檔案第一行標題，狀態欄位若需更精確，於同一輪手動修飾該列即可。
 
 ## 6. permission allow rule 稽核整理
 
