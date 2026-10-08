@@ -188,7 +188,7 @@
 | [agent-workspace NAS 工作區有他 session 進行中的未提交改動](archive/close-check-rumi-item-98-agent-workspace-nas-dirty-concurrent-session.md) | 已解決（2026-10-08：使用者裁示「別的 session 很可能還在寫就跳過，只 commit 確認沒問題的檔案」；close-check-rumi.md 步驟 2 已改為逐檔判斷（commit 2da5f58），舊 30 分鐘門檻規則已被取代） |
 | [NAS 上殘留多個 _sync-* 分支](archive/close-check-rumi-item-99-stale-sync-branches-on-nas.md) | 已解決（2026-10-08：agent-workspace 8 條、agent-framework 2 條已合併的 _sync-* 分支以 git branch -d 刪除） |
 | [tmp/wp 殘留暫存含 junction](archive/close-check-rumi-item-100-tmp-wp-leftover-with-junctions.md) | 已解決（2026-10-08：tmp/wp 已不存在，真實目錄完整） |
-| [item：使用者網路分享上可能殘留 victim.zip，且 archive-move 真正目的地未定](items/close-check-rumi-item-20261008-111212-b7c2-archive-move-victim-zip-leftover-and-destination.md) | pending |
+| [item：使用者網路分享上可能殘留 victim.zip，且 archive-move 真正目的地未定](archive/close-check-rumi-item-20261008-111212-b7c2-archive-move-victim-zip-leftover-and-destination.md) | pending || 已解決（2026-10-08 使用者裁示：archiveShareRoot 維持現值；victim.zip 已不存在） |
 | [item：尚待使用者裁示的既有項目彙整（本輪未動）](items/close-check-rumi-item-20261008-111213-d4e9-held-back-rulings-summary.md) | pending |
 | [close-check-rumi-item-20261008-132000-a1c3：cross-machine-audit-log-aggregation 已完成 Plan、Execute 尚未開始，需新 session 接手並裁示兩件事](items/close-check-rumi-item-20261008-132000-a1c3-cross-machine-audit-log-execute-handoff.md) | pending |
 | [close-check-rumi-item-20261008-132100-b7e2：agent-workspace NAS 端有 live peer 未提交異動，本輪未同步](archive/close-check-rumi-item-20261008-132100-b7e2-agent-workspace-live-peer-not-synced.md) | pending || 已解決（2026-10-08 14:22 複查：peer 已超過 1 小時無動作，兩個遺留 untracked slides 檔已於 agent-workspace a2a1da5 原生 commit+push，工作樹乾淨） |
