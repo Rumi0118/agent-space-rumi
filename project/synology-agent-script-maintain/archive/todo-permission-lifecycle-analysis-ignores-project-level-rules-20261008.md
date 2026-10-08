@@ -44,3 +44,24 @@ Tier 2。風險篩：改的是 `~/.claude/skills/permission-lifecycle`（agent-s
 3. `analyze-execution-log.ps1`、`lib-analysis.ps1` 內 `Get-RulelessPatterns`／`Get-UnifiedSuggestions`／`Get-EditWritePathClusters` 呼叫端、`hook-userpromptsubmit-analysis-check.ps1` 改用有效規則集合；`permission-lifecycle-clean.ps1` 約第 295 行維持 user-wide。
 4. 新增 `tests/self/test-project-rules.ps1`；跑 `run-all.ps1` 對照基準。
 5. SKILL.md 升版與說明；實跑 `analyze` 對照修改前。
+
+## QA（逐項驗收）
+
+| # | 結果 | 證據 |
+|---|---|---|
+| 1 | PASS | 新增 `Get-PLProjectSettingsFiles`、`Get-EffectiveAllowRules`；`test-project-rules.ps1`「effective rules include project-level rule」與「corrupt or missing project file ... does not throw」PASS |
+| 2 | PASS | `Get-RulelessPatterns`、`Get-WildcardSuggestions`（經 `Get-UnifiedSuggestions`）、`Get-EditWritePathClusters` 新增 `-ProjectSettingsFile`；`analyze-execution-log.ps1` 與 UserPromptSubmit hook 傳入專案層檔案清單；測試「with project file: mytool no longer ruleless」PASS |
+| 3 | PASS | `Get-AllowRules` 仍只讀單一檔；`permission-lifecycle-clean.ps1` 未修改、仍用 `Get-AllowRules -SettingsFile $USER_SETTINGS`（測試斷言）；`Get-RuleConsolidation` 未改；`test-rule-count.ps1` 全 PASS |
+| 4 | PASS | 新增 `tests/self/test-project-rules.ps1`（10 項斷言全 PASS）；修改前基準 `run-all` 為 test-deploy 2 個 FAIL，修改後同樣只有該 2 個 FAIL（`PreToolUse hard-deny hook not newly registered`、`no code files in data dir`，與舊版 hook 目錄並存有關，修改前即存在），無新增失敗 |
+| 5 | PASS | `test-ascii.ps1` PASS；SKILL.md 升為 v1.18.0 並新增「Coverage judgments see project-level rules too」說明，`test-docs.ps1` 改檢查 v1.18.0 且 PASS |
+| 6 | PASS | 自 `C:\ClaudeCode` 實跑 `analyze`：修改前 `[NO RULE]` 5 項，修改後 4 項；消失的是已被專案層規則涵蓋的 `ssh -p 23231 root@rumi725p.synology.me 'cd /home/j...`，其餘 4 項不變 |
+
+實作中發現並一併修正：專案層規則含不合法萬用字元（例如未配對 `[`）時，`Test-CommandCovered` 的 `-like` 會拋 `WildcardPatternException` 中斷整份分析；改為略過該條規則（`try/catch`），並加兩項測試。
+
+## State Tracker
+
+- 目前階段：QA 完成，已封存。完成：Contract／Plan／Execute（commit 13dcace）／QA。下一步：無。舊版 hook 重複註冊仍由 `todo-permission-lifecycle-hooks-dir-untracked-by-manifest-20261001.md` 追蹤，未動 settings.json。
+
+## Session Log
+
+- 2026-10-08：Tier 2；在 `C:\ClaudeCode	mp\pl` 副本修改與測試，轉 LF 後發布到 NAS（13dcace），本機 clone 快轉；6/6 PASS。
