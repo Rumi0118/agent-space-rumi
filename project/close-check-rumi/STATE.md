@@ -1495,3 +1495,6 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [agent-workspace NAS 有他人 WIP 未同步（本輪跳過，2026-10-08 20:30）](items/close-check-rumi-item-20261008-203000-f3a9-agent-workspace-live-wip-skipped.md) | pending |
 | [synocam-web-ui-autotest：需日後裁示的產品問題歸屬與未提交 source 變更](items/close-check-rumi-item-20261008-201500-a3c9-synocam-autotest-rulings-and-uncommitted-source.md) | pending |
 | [高頻 [NO RULE]：以 `cd <路徑>; ...` 開頭的複合命令（2026-10-08 20:40）](items/close-check-rumi-item-20261008-204000-b1c6-no-rule-cd-compound-commands.md) | pending |
+| [build-execute-target.ps1 無效 UTF-8 靜默換字與 tests/self 兩個死測試](items/close-check-rumi-item-20261008-211000-b7e4-build-execute-target-strict-utf8-and-dead-self-tests.md) | pending |
+| [agent-workspace NAS 端他人未提交異動被跳過；本機 clone 因本地獨有 commit 做了對齊](items/close-check-rumi-item-20261008-211500-c2d9-agent-workspace-nas-wip-skipped-and-local-clone-realign.md) | pending |
+| [permissions-organize [NO RULE] 高頻 pattern 皆屬可執行任意內容，未加 allow rule](items/close-check-rumi-item-20261008-214500-a3f7-permissions-no-rule-arbitrary-exec-patterns.md) | pending |
