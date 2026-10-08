@@ -1493,3 +1493,6 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [close-check-rumi 2026-10-08 19:00 收尾：掃入他人 WIP、publish rebase 缺口、synoagentcli todo 狀態](items/close-check-rumi-item-20261008-190000-d5f2-workplus-session-sweep-and-publish-gap.md) | pending |
 | [close-check-rumi 2026-10-08 19:30 收尾：agent-framework 既有 9 個 self-test 失敗、本機歷史被 NAS 重寫、檢查腳本散落](items/close-check-rumi-item-20261008-193000-e8a1-framework-selftest-baseline-and-local-leftovers.md) | pending |
 | [agent-workspace NAS 有他人 WIP 未同步（本輪跳過，2026-10-08 20:30）](items/close-check-rumi-item-20261008-203000-f3a9-agent-workspace-live-wip-skipped.md) | pending |
+| [synocam-web-ui-autotest：需日後裁示的產品問題歸屬與未提交 source 變更](items/close-check-rumi-item-20261008-201500-a3c9-synocam-autotest-rulings-and-uncommitted-source.md) | pending |
+| [build-execute-target.ps1 無效 UTF-8 靜默換字與 tests/self 兩個死測試](items/close-check-rumi-item-20261008-211000-b7e4-build-execute-target-strict-utf8-and-dead-self-tests.md) | pending |
+| [agent-workspace NAS 端他人未提交異動被跳過；本機 clone 因本地獨有 commit 做了對齊](items/close-check-rumi-item-20261008-211500-c2d9-agent-workspace-nas-wip-skipped-and-local-clone-realign.md) | pending |
