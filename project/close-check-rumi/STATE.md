@@ -186,6 +186,8 @@
 | [【預防方向】auto-mode 分類器反覆擋下 NAS commit／push／archive 動作](archive/close-check-rumi-item-95-prevention-classifier-block-on-nas-git-actions.md) | 已解決（2026-10-08：backend 入口 allow rule 已加並寫入 space-install；若分類器仍擋再重開）
 | [【預防方向】permission-lifecycle 資料目錄單一化並將 runtime 產物排除於版控](items/close-check-rumi-item-96-prevention-permission-lifecycle-single-data-dir.md) | 待處理（需使用者裁示方向；2026-10-08） |
 | [【預防方向】agent-space-rumi 本機 clone 反覆 DIVERGED](items/close-check-rumi-item-97-prevention-local-clone-diverged.md) | 待處理（需使用者裁示方向；2026-10-08） |
+| [agent-workspace NAS 工作區有他 session 進行中的未提交改動](items/close-check-rumi-item-98-agent-workspace-nas-dirty-concurrent-session.md) | 待處理（等對方 session 收尾；2026-10-08） |
+| [NAS 上殘留多個 _sync-* 分支](items/close-check-rumi-item-99-stale-sync-branches-on-nas.md) | 待處理（逐一確認已合併後刪除；2026-10-08） |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
