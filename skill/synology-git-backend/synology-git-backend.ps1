@@ -1,10 +1,11 @@
-# synology-git-backend.ps1  (v2.16.0)
+# synology-git-backend.ps1  (v2.17.0)
 # ==============================================================================
 # COMPLETE USAGE DOCS: README.md (next to this script)
 # CHANGE HISTORY:      git log on this file (asset-set v0.8+: no local CHANGELOG.md;
 #                       git history is the audit trail)
 # Read README.md first if you are unsure about params, examples, or edge cases.
 #
+# v2.17.0 (publish pull step): `git pull --rebase --autostash origin <current branch>` (branch resolved on the remote, must exist on origin; detached HEAD or branch absent on origin falls back to the bare form with a WARNING); push is by branch name too, so a peer's unstaged/staged changes or a multi-value branch.<n>.merge no longer break publish; an autostash that cannot re-apply leaves the stash and prints a WARNING.
 # v2.16.0 (identity defaults): when -RemoteHost/-Port/-SshUser/-SshKey are omitted they are filled from the backend OWN config %APPDATA%\synology-git-backend\config.json (env SGB_CONFIG_PATH overrides) via identity-defaults.ps1; explicit params win; -RemoteRoot is never defaulted.
 # v2.15.0 (sync-upload-ahead -TempWorktree): opt-in detached temp-worktree publish for a dirty NAS main tree; refuses only on scope overlap; taxonomy/lock stay on the main root; push retries once after fetch+rebase; capability temp-worktree-fallback. Default unchanged.
 # v2.14.1 (publish chunks large -Paths lists): classify/add run in chunks of ~6000 chars and a long commit pathspec goes through --pathspec-from-file, so ~70+ paths no longer overflow the Windows command-line limit.
@@ -487,7 +488,7 @@ if ($Action -eq 'describe') {
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
         capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback')
-        version         = '2.16.0'
+        version         = '2.17.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -1305,10 +1306,43 @@ Options:
             }
         }
 
+        $pushBranchArg = ''
+        $pullBranch = ''
+        $branchOnOrigin = $false
+        if (-not $DetachedPushBranch) {
+            # v2.17.0: resolve the current branch once. Used by the pull below AND by the push, so a branch
+            # with several branch.<n>.merge values (bare `git push origin` refuses) is pushed by name even
+            # when the rebase is skipped (-SkipRebase / staged leftover). symbolic-ref (not rev-parse
+            # --abbrev-ref) so a same-named tag cannot turn the name into "heads/<name>"; detached HEAD -> empty.
+            $pullBranch = (@(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git symbolic-ref -q HEAD | sed 's#^refs/heads/##'" -Desc 'current branch') | ForEach-Object { "$_".Trim() } | Where-Object { $_ } | Select-Object -Last 1)
+            if ($pullBranch) {
+                $pq = Get-ShQuote $pullBranch
+                # full ref: ls-remote patterns match trailing path segments, so a bare name would also hit x/<name>
+                $probe = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git ls-remote --heads origin refs/heads/$pq | wc -l" -Desc 'origin branch probe') | ForEach-Object { "$_".Trim() } | Where-Object { $_ } | Select-Object -Last 1
+                $branchOnOrigin = ($probe -match '^[1-9]')
+                if ($branchOnOrigin) { $pushBranchArg = " $pq" }
+            }
+        }
         if ($doRebase) {
             Write-Output ""
-            Write-Output "=== git pull --rebase origin ==="
-            Invoke-SSH -RemoteCmd "cd $RemoteRoot && git pull --rebase origin" -Desc 'pull --rebase'
+            # v2.17.0: `git pull --rebase --autostash origin <branch>`. The explicit branch removes the
+            # "Cannot rebase onto multiple branches" failure (bare `origin` relies on branch.<n>.merge);
+            # --autostash lets a peer session's unrelated dirty/staged tracked files ride through the
+            # rebase instead of failing it after the commit already landed. Detached HEAD or a branch
+            # that does not exist on origin falls back to the old bare form (with --autostash) + WARNING.
+            $stashBefore = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git stash list | wc -l" -Desc 'stash count (before)') | ForEach-Object { "$_".Trim() } | Where-Object { $_ } | Select-Object -Last 1
+            if ($branchOnOrigin) {
+                Write-Output "=== git pull --rebase --autostash origin $pullBranch ==="
+                Invoke-SSH -RemoteCmd "cd $RemoteRoot && git pull --rebase --autostash origin $pq" -Desc 'pull --rebase'
+            } else {
+                Write-Output "WARNING: falling back to a bare 'git pull --rebase --autostash origin' (current branch is '$pullBranch' (empty = detached HEAD): detached HEAD or not present on origin)."
+                Write-Output "=== git pull --rebase --autostash origin ==="
+                Invoke-SSH -RemoteCmd "cd $RemoteRoot && git pull --rebase --autostash origin" -Desc 'pull --rebase'
+            }
+            $stashAfter = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git stash list | wc -l" -Desc 'stash count (after)') | ForEach-Object { "$_".Trim() } | Where-Object { $_ } | Select-Object -Last 1
+            if ([int]$stashAfter -gt [int]$stashBefore) {
+                Write-Output "WARNING: autostash could not re-apply cleanly after the rebase -- another session's uncommitted changes are kept in the newest 'git stash' entry on the NAS (and may carry conflict markers). The rebase and the commit are fine; resolve with 'git stash pop' there. The push below still runs."
+            }
             if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $hbRoot -Token $LockToken }
         }
 
@@ -1340,7 +1374,7 @@ Options:
             # itself needs manual resolution, which is a different risk than
             # "commit is fine, just not pushed yet".
             try {
-                Invoke-SSH -RemoteCmd "cd $RemoteRoot && git push origin" -Desc 'push origin'
+                Invoke-SSH -RemoteCmd "cd $RemoteRoot && git push origin$pushBranchArg" -Desc 'push origin'
                 if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $hbRoot -Token $LockToken }
                 Write-Output "OK push origin"
             } catch {
@@ -1349,7 +1383,7 @@ Options:
                 Write-Output "  no action needed: the next successful push (of any file, by anyone) will carry this commit along too."
             }
         } else {
-            Invoke-SSH -RemoteCmd "cd $RemoteRoot && git push origin" -Desc 'push origin'
+            Invoke-SSH -RemoteCmd "cd $RemoteRoot && git push origin$pushBranchArg" -Desc 'push origin'
             if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $hbRoot -Token $LockToken }
             Write-Output "OK push origin"
         }

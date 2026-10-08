@@ -17,7 +17,7 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（110 項）
+## 已完成索引表（112 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -131,8 +131,10 @@
 | 2026-09-16 | 2026-09-16 新增待辦：`MSYS2_ARG_CONV_EXCL='*'` 仍為必要條件、非可選——本輪再次踩坑並補充 tar 案例，請評估能否由 script 端根治 | [archive/done-msys2-arg-conv-excl-required-20260916.md](archive/done-msys2-arg-conv-excl-required-20260916.md) |
 | 2026-10-01 | 2026-10-01 新增待辦：PowerShell 呼叫兩種常見 quoting 陷阱（`-Command` 陣列字面值被 bash 雙引號誤判、`$env:` 變數放進 `-File` 參數不展開＋外層 bash 雙重出錯）建議固化成 wrapper 或文件化慣例，來源 `/close-check-rumi` 本輪 Intent 2 掃描；2026-10-02 補充第三種陷阱——MSYS 路徑轉譯導致 `synology-git-backend.ps1` 的 `write` 假成功（`-RemoteRoot` 被靜默改寫成 `C:/Program Files/Git/...`），需同時設 `MSYS_NO_PATHCONV`/`MSYS2_ARG_CONV_EXCL` 並改用 Windows 風格 `-File` 路徑，否則假成功留下的 stale sidecar 會卡住下一次重試；2026-10-02 再補第四種陷阱——同一 MSYS 私用區字元編碼讓 `archive-move`（底層 `Compress-Archive`）對含亂碼檔名的目錄樹直接整個失敗且錯誤訊息不指路，與第三種同根因不同症狀，詳見 `close-check-rumi` 專案 item 40；2026-10-02 再補第五種陷阱——bash 管線把 JSON 餵進 PowerShell `$_` pipeline 運算式時，bash 字串展開規則會先把 `$_`/`$json` 當自己的變數吃掉，導致 PowerShell 端收到殘缺指令（`ParserError: EmptyPipeElement`），應改用純字面值迴圈變數經 `-File` 具名參數傳遞，或改寫成獨立 `.ps1` 檔案，不在 bash 字串內嵌 PowerShell pipeline 語法；2026-10-04 `/close-check-rumi` 本輪再補第六種陷阱——澄清第一則「陣列字面值」陷阱的修法範圍：真正踩雷點是 `-File` + 直接展開複合型別參數（陣列字面值完全不在引號保護內），改用 `-Command "& '<script>' ...含陣列字面值..."` 整段包進雙引號（或單引號）即可成功，不限定只能單引號；2026-10-06 `/close-check-rumi` item 66 本輪再補第七種陷阱——Bash 工具擷取 PowerShell 含 CJK 字元的 stdout 會顯示成亂碼（純顯示層問題，非資料損毀），機械替代方案是腳本輸出改導向檔案＋用 `Read` 工具核對 | [archive/done-powershell-quoting-pitfalls-wrapper-20261001.md](archive/done-powershell-quoting-pitfalls-wrapper-20261001.md) |
 | 2026-09-08 | noise-guard 對「單一新檔案、全新目錄」與「多檔全新目錄」的 `-Paths` 用法剛好相反，已解決（backend v2.13.0 起 noise-guard 支援目錄前綴比對，2026-10-08 核實歸檔） | [archive/done-noise-guard-single-vs-multi-file-20260908.md](archive/done-noise-guard-single-vs-multi-file-20260908.md) |
+| 2026-10-08 | 2026-09-08 新增待辦：`publish` pull 出現 `Cannot rebase onto multiple branches`——已由根因修復解決：backend v2.17.0 起 pull 改為 `git pull --rebase --autostash origin <目前分支>`、push 同樣指定分支名，不再需要手動補 `git push` | [archive/done-pull-rebase-multiple-branches-20260908.md](archive/done-pull-rebase-multiple-branches-20260908.md) |
+| 2026-10-08 | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇 peer noise 檔使 `git pull --rebase origin` 失敗——已解決：backend v2.17.0 pull 加 `--autostash` 與明確分支名（取代舊待辦的「失敗改走 ssh push」，使用者 2026-10-08 裁示），測試 `tests/publish-pull-autostash.tests.ps1` | [archive/done-publish-ignorenoise-rebase-fail-20260914.md](archive/done-publish-ignorenoise-rebase-fail-20260914.md) |
 
-## 待辦索引表（40 項）
+## 待辦索引表（38 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -160,7 +162,6 @@
 | 2026-09-07 | 2026-09-07 — `07-plans/TODO/todo-long-term-003.md`（919 行大檔）分類遷入：I1/I3/I4 | [items/todo-todo-long-term-003-i1-i3-i4-20260907.md](items/todo-todo-long-term-003-i1-i3-i4-20260907.md) |
 | 2026-09-07 | 2026-09-07 — `07-plans/TODO/todo-long-term-003.md` 稽核發現的 8 項未落地案件遷入（來源：`07-plans/20260907-todo-long-term-003-archive-verify` 稽核 finding，Contract：`07-plans/20260907-todo-003-finding-migration/20260907-todo-003-finding-migration.md`） | [items/todo-todo-long-term-003-8items-20260907.md](items/todo-todo-long-term-003-8items-20260907.md) |
 | 2026-09-08 | 2026-09-08 新增待辦：`synology-git-backend.ps1` write/baseline 呼叫慣例第三次踩坑，評估是否可從工具層根治（延續上方 J1） | [items/todo-write-baseline-third-recurrence-20260908.md](items/todo-write-baseline-third-recurrence-20260908.md) |
-| 2026-09-08 | 2026-09-08 新增待辦：`publish` 內部 `git pull --rebase origin` 出現 `Cannot rebase onto multiple branches` 時，若本機 commit 已成功且 working tree clean，直接補 `git push` 即可，不必整個重跑或懷疑 commit 失敗 | [items/todo-pull-rebase-multiple-branches-20260908.md](items/todo-pull-rebase-multiple-branches-20260908.md) |
 | 2026-09-09 | 踩雷 / 工具限制（2026-09-09，skills-execution-bucket-migration 執行過程發現） | [items/todo-pitfalls-skills-execution-bucket-migration-20260909.md](items/todo-pitfalls-skills-execution-bucket-migration-20260909.md) |
 | 2026-09-10 | 2026-09-29 補充第三次復發（`$env:` 插值被 Bash 雙引號吃掉），已找到單引號外層 workaround，Priority 調升 High，建議加速落實文件化 | [items/todo-bash-powershell-escaping-20260910.md](items/todo-bash-powershell-escaping-20260910.md) |
 | 2026-09-11 | 2026-09-11 新增待辦：`synology-git-backend.ps1` 兩項可靠性補強（write 缺遠端校驗、noise-guard 無差別 fail-closed）+ 快取/log 誤寫入唯讀 clone 根因 | [items/todo-reliability-enhancements-cache-log-path-20260911.md](items/todo-reliability-enhancements-cache-log-path-20260911.md) |
@@ -169,7 +170,6 @@
 | 2026-09-11（2026-10-06 定位到結構性新實例） | 2026-09-11 新增待辦：basehash-guard「write 被拒：no baseline」修法建議寫成標準操作說明或 helper script；2026-10-06 `/project-run` 本輪定位到更具體的根因實例——`git-sync-upload-ahead` action 因每次使用全新暫存路徑，必然觸發「no baseline recorded」，且其 `-Force` 開關未轉傳給 backend，導致此 action 對任何已存在檔案實質無法成功，本次改走 scp+`nas-commit-native` 繞過落地 | [items/todo-basehash-guard-no-baseline-helper-20260911.md](items/todo-basehash-guard-no-baseline-helper-20260911.md) |
 | 2026-09-12 | 2026-09-12 新增記錄：`synology-git-backend` 無內容層級 diff/show action，`CONTRACT.md` §G-2 逐字 diff 需求改走裸 SSH `git show`/`git merge-base` | [items/todo-no-content-diff-show-action-20260912.md](items/todo-no-content-diff-show-action-20260912.md) |
 | 2026-09-13 | 2026-09-13 新增待辦：claude-fail-count 等「純日誌型」治理資產與 asset-set/execute-division 全套治理流程的適用界線不清楚 | [items/todo-claude-fail-count-governance-boundary-20260913.md](items/todo-claude-fail-count-governance-boundary-20260913.md) |
-| 2026-09-14（2026-10-05 第四次佐證） | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇到 peer noise 檔仍會讓 `git pull --rebase origin` 失敗，需固化成 wrapper；2026-10-05 `close-check-rumi` 對 `agent-workspace` publish 又復發一次，確認同一套「直接原生 ssh push」修法仍適用 | [items/todo-publish-ignorenoise-rebase-fail-20260914.md](items/todo-publish-ignorenoise-rebase-fail-20260914.md) |
 | — | 新增本機檔案／目錄刪除能力（設計需求） | [items/todo-backlog-local-file-delete-capability.md](items/todo-backlog-local-file-delete-capability.md) |
 | — | 刪除動作一律需要使用者一次性授權 | [items/todo-backlog-delete-action-authorization.md](items/todo-backlog-delete-action-authorization.md) |
 | — | backend read→編輯→write 的往返會破壞換行 | [items/todo-backlog-backend-roundtrip-breaks-newline.md](items/todo-backlog-backend-roundtrip-breaks-newline.md) |

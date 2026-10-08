@@ -6,9 +6,9 @@ function Read-AssetText($n) { Get-Content -LiteralPath (Join-Path $assetRoot $n)
 $ps1 = Read-AssetText 'synology-git-backend.ps1'; $readme = Read-AssetText 'README.md'; $skill = Read-AssetText 'SKILL.md'
 $fail = $false
 function Need($ok, $msg) { if (-not $ok) { Write-Host "FAIL: $msg"; $script:fail = $true } }
-Need ($ps1 -match '(?m)^# synology-git-backend\.ps1\s+\(v2\.16\.0\)') 'ps1 header not v2.16.0'
-Need ($ps1 -match "version\s*=\s*'2\.16\.0'") 'describe version not 2.16.0'
-Need ($skill -match '(?m)^version:\s*v2\.16\.0\s*$') 'SKILL.md frontmatter not v2.16.0'
+Need ($ps1 -match '(?m)^# synology-git-backend\.ps1\s+\(v2\.(1[6-9]|[2-9]\d)\.\d+\)') 'ps1 header not >= v2.16.0'
+Need ($ps1 -match "version\s*=\s*'2\.(1[6-9]|[2-9]\d)\.\d+'") 'describe version not >= 2.16.0'
+Need ($skill -match '(?m)^version:\s*v2\.(1[6-9]|[2-9]\d)\.\d+\s*$') 'SKILL.md frontmatter not >= v2.16.0'
 foreach ($n in @('v2.16.0','identity-defaults.ps1','Resolve-IdentityDefaults','synology-git-backend\config.json','SGB_CONFIG_PATH','RemoteRoot')) {
     Need ($readme -like "*$n*") "README.md missing '$n'"
 }
