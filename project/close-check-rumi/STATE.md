@@ -180,6 +180,7 @@
 | [agent-workspace NAS working tree 有其他 session 未提交的進行中內容，步驟 2 無法達成乾淨](items/close-check-rumi-item-89-agent-workspace-nas-tree-peer-wip-uncommitted.md) | 待處理（等對應 session 完成；2026-10-08） |
 | [agent-framework claude-md-section B1 commit 尚未發布，B2/B3 在另一台電腦續作](items/close-check-rumi-item-90-claude-md-section-b1-unpublished-handoff.md) | 待處理（換機續作，見 handoff；2026-10-08） |
 | [本機 permission-lifecycle 稽核無資料可跑（rule-log 不存在、analyze 腳本路徑不符）](items/close-check-rumi-item-91-permission-lifecycle-no-audit-data-local.md) | 待處理（需裁示 hook 資料目錄；2026-10-08） |
+| [其他 agent-workspace 專案仍残留「輕量／重量路徑」舊用語](items/close-check-rumi-item-92-other-projects-old-light-heavy-path-terms.md) | 待處理（需裁示範圍；2026-10-08） |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
