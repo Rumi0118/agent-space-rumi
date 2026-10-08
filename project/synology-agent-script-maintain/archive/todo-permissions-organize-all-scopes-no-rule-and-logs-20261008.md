@@ -37,3 +37,22 @@ Tier 3。風險篩：只改 agent-space-rumi 個人 repo 的單一 command 檔�
   4. 回報格式新增 `[NO RULE]` 處理、whitelist-log、deny-log 三欄，加上既有欄位後涵蓋五個範圍。
   5. 邊界段與既有內容（frontmatter、範疇變更記錄、單一定義來源、不硬編碼路徑、寫入只限 user-wide）保持一致，不與前一次修改衝突。
   6. 部署後 `~/.claude/commands/permissions-organize.md` 與 repo 版本內容相同。
+
+## QA（逐項驗收）
+
+| # | 結果 | 證據 |
+|---|---|---|
+| 1 | PASS | 「執行」段新增「`[NO RULE]` 高頻 pattern 逐項處理，不得只在回報提一句」，明訂加 rule 或寫成待辦二選一、不得留空 |
+| 2 | PASS | 「執行」段新增 `whitelist-log-tail`、`whitelist-log-groups`、`deny-log-tail`，註明判準以 SKILL §C-3 步驟 6／7 為準 |
+| 3 | PASS | 不加規則者依三段式寫成待辦；詞幹沿用上方既有不合併清單；動態參數無腳本者不即興造腳本 |
+| 4 | PASS | 回報格式新增 `[NO RULE]` 處理、whitelist-log、deny-log 三欄；邊界段新增「稽核範圍必須完整」五處清單 |
+| 5 | PASS | frontmatter、兩則範疇變更記錄、單一定義來源段、寫入只限 user-wide 的邊界均未動；`diff` 只有新增行與一行改寫 |
+| 6 | PASS | `deploy-item -Op create` 後 `diff ~/.claude/commands/permissions-organize.md <clone>/commands/permissions-organize.md` 無差異 |
+
+## State Tracker
+
+- 目前階段：QA 完成，已封存。完成：Contract／Plan／Execute（commit 173c626）／QA。下一步：無。
+
+## Session Log
+
+- 2026-10-08：Tier 3，主 session 直接修改；發布 173c626；本機 clone 快轉並部署；6/6 PASS。

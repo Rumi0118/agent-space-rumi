@@ -17,10 +17,11 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（118 項）
+## 已完成索引表（119 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-08 | 2026-10-08 完成（改 commands/permissions-organize.md，commit 173c626）；原待辦：`/permissions-organize` 沒涵蓋所有範圍——`[NO RULE]` 逐項處理（加 rule 或寫待辦）、whitelist／deny log 檢查、回報格式五範圍各一行 | [archive/todo-permissions-organize-all-scopes-no-rule-and-logs-20261008.md](archive/todo-permissions-organize-all-scopes-no-rule-and-logs-20261008.md) |
 | 2026-10-08 | 2026-10-08 完成（改 commands/permissions-organize.md，兩層都檢查，commit 2ea7499）；原待辦（`/close-check-rumi` 步驟 6）：`/permissions-organize` 只稽核 user-wide（0 條），漏掉專案層 `settings.local.json` 432 條 allow，回報「0 項變更」失真；改 `commands/permissions-organize.md` 讓兩層都檢查 | [archive/todo-permissions-organize-misses-project-level-rules-20261008.md](archive/todo-permissions-organize-misses-project-level-rules-20261008.md) |
 | 2026-10-08 | 2026-10-08 完成：`check-remote-sync.tests.ps1` 指向過時 NAS 路徑——RemoteRoot 改 `/home/jenkins/agent-space-rumi`、遠端基底改 `skill/synology-git-backend`，雜湊前把成對 CRLF 正規化為 LF（`Get-NormalizedSha256`）；新增 `tests/self/check-remote-sync-paths-and-eol.ps1` 探針（含三種變異驗證）；全套回歸 33 檔 0 失敗（commit 28c09b6）。另：`close-check-rumi` 專案 `close-check-rumi-item-20261008-172000-b7e3-leftover-followups.md` 也追蹤同一失敗，可一併結案 | [archive/done-check-remote-sync-tests-stale-claude-skills-path-20261008/item.md](archive/done-check-remote-sync-tests-stale-claude-skills-path-20261008/item.md) |
 | 2026-09-30 | 2026-09-30 新增待辦：agent-framework 的 install-items.json 缺少新資產 contract-check 的 manifest 項目，manifest 全 OK 不代表本機已部署此 capability；2026-10-08 結案：`contract-check-skill`／`contract-check-command` 已收錄於 framework-lifecycle manifest（install-items.json） | [archive/todo-framework-manifest-missing-contract-check-20260930.md](archive/todo-framework-manifest-missing-contract-check-20260930.md) |
@@ -140,11 +141,10 @@
 | 2026-10-08 | 2026-09-08 新增待辦：`publish` pull 出現 `Cannot rebase onto multiple branches`——已由根因修復解決：backend v2.17.0 起 pull 改為 `git pull --rebase --autostash origin <目前分支>`、push 同樣指定分支名，不再需要手動補 `git push` | [archive/done-pull-rebase-multiple-branches-20260908.md](archive/done-pull-rebase-multiple-branches-20260908.md) |
 | 2026-10-08 | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇 peer noise 檔使 `git pull --rebase origin` 失敗——已解決：backend v2.17.0 pull 加 `--autostash` 與明確分支名（取代舊待辦的「失敗改走 ssh push」，使用者 2026-10-08 裁示），測試 `tests/publish-pull-autostash.tests.ps1` | [archive/done-publish-ignorenoise-rebase-fail-20260914.md](archive/done-publish-ignorenoise-rebase-fail-20260914.md) |
 
-## 待辦索引表（36 項）
+## 待辦索引表（35 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
-| 2026-10-08 | 2026-10-08 新增待辦：`/permissions-organize` 沒涵蓋所有範圍——`analyze` 的 `[NO RULE]` 高頻 pattern 未逐項處理、§C-3 步驟 6/7（whitelist／deny log）未跑、回報格式無對應欄位；改 `commands/permissions-organize.md`（Tier 3） | [items/todo-permissions-organize-all-scopes-no-rule-and-logs-20261008.md](items/todo-permissions-organize-all-scopes-no-rule-and-logs-20261008.md) |
 | 2026-10-08 | 2026-10-08 新增待辦：permission-lifecycle 分析腳本（`Get-AllowRules` 呼叫端）只讀 user-wide 規則，專案層 432 條已涵蓋的 pattern 仍被判 `[NO RULE]`；新增有效規則集合並補測試（Tier 2） | [items/todo-permission-lifecycle-analysis-ignores-project-level-rules-20261008.md](items/todo-permission-lifecycle-analysis-ignores-project-level-rules-20261008.md) |
 | 2026-10-07 | `synology-git-backend` v2.13.0 的其他部署副本尚未同步 | [items/todo-backend-v2130-other-deployment-copies-sync-20261007.md](items/todo-backend-v2130-other-deployment-copies-sync-20261007.md) |
 | 2026-10-07 | `synology-git-backend` v2.13.0 遺留的測試缺口與 `remove-commit` 範圍問題 | [items/todo-backend-v2130-test-gaps-and-remove-commit-scope-20261007.md](items/todo-backend-v2130-test-gaps-and-remove-commit-scope-20261007.md) |
