@@ -1498,3 +1498,4 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [build-execute-target.ps1 無效 UTF-8 靜默換字與 tests/self 兩個死測試](items/close-check-rumi-item-20261008-211000-b7e4-build-execute-target-strict-utf8-and-dead-self-tests.md) | pending |
 | [agent-workspace NAS 端他人未提交異動被跳過；本機 clone 因本地獨有 commit 做了對齊](items/close-check-rumi-item-20261008-211500-c2d9-agent-workspace-nas-wip-skipped-and-local-clone-realign.md) | pending |
 | [permissions-organize [NO RULE] 高頻 pattern 皆屬可執行任意內容，未加 allow rule](items/close-check-rumi-item-20261008-214500-a3f7-permissions-no-rule-arbitrary-exec-patterns.md) | pending |
+| [2026-10-09 收尾：agent-workspace 待辦殘項、本機暫存目錄已移 .trash、他 session 的 agent-framework commit 已代為 push](items/close-check-rumi-item-20261009-063000-d8a2-gate-skill-installed-and-leftover-followups.md) | pending |
