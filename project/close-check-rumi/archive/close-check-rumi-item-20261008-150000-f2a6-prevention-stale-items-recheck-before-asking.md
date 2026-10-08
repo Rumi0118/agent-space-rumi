@@ -54,3 +54,15 @@
 3. `qa-closeout`（skills: project-run，depends_on user-prompt-append）：在本機以 fetch 對齊後的鏡像執行 `check-references.ps1` 並記錄、NAS 樹 `git diff` 範圍檢查、封存 f2a6 並在 `STATE.md` 改為已解決後，`check-state-items-consistency.ps1 -ProjectPath close-check-rumi` 須 rc=0。對應驗收 8、9。
 
 **實作位置**：改動直接在 NAS 的 `agent-space-rumi` 樹進行（本機 clone 為唯讀鏡像），commit 用 `--only` 只帶自己的路徑後 push。
+
+---
+
+## QA（逐條驗收）
+
+- 驗收 1 PASS：NAS 樹 RED `grep -c 重驗既有待辦`=0、改後=2；位置在一致性核對段之前；`git diff` 只動檔頭步驟 5 概述句與步驟 5 新段落（後續修正 e5966fb 另動「不手動編輯」一句與連結句，屬 QA 修正）。
+- 驗收 2、3、4、5、6 PASS：qa-coverage-verifier 逐條對照條文行號確認。
+- 驗收 7 PASS：USER-PROMPT.md 僅追加一行。
+- QA 發現 Major：步驟 5 既有「索引列不手動編輯」與新規則互相矛盾 → 已修（e5966fb，加註例外並規定連結改指 archive/），grep 確認兩處皆已更新。
+- 驗收 8：check-references 只命中專案 README 的範圍描述，仍成立。驗收 9：見 closeout 一致性腳本 rc。
+- 揭露：此規則是對 LLM 行為的文字規範，無腳本可實測「執行時是否被正確套用」；修正後未重跑質性 QA subagent，只做機械 grep 確認。
+
