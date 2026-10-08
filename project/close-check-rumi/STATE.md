@@ -190,6 +190,10 @@
 | [tmp/wp 殘留暫存含 junction](archive/close-check-rumi-item-100-tmp-wp-leftover-with-junctions.md) | 已解決（2026-10-08：tmp/wp 已不存在，真實目錄完整） |
 | [item：使用者網路分享上可能殘留 victim.zip，且 archive-move 真正目的地未定](items/close-check-rumi-item-20261008-111212-b7c2-archive-move-victim-zip-leftover-and-destination.md) | pending |
 | [item：尚待使用者裁示的既有項目彙整（本輪未動）](items/close-check-rumi-item-20261008-111213-d4e9-held-back-rulings-summary.md) | pending |
+| [close-check-rumi-item-20261008-132000-a1c3：cross-machine-audit-log-aggregation 已完成 Plan、Execute 尚未開始，需新 session 接手並裁示兩件事](items/close-check-rumi-item-20261008-132000-a1c3-cross-machine-audit-log-execute-handoff.md) | pending |
+| [close-check-rumi-item-20261008-132100-b7e2：agent-workspace NAS 端有 live peer 未提交異動，本輪未同步](items/close-check-rumi-item-20261008-132100-b7e2-agent-workspace-live-peer-not-synced.md) | pending |
+| [close-check-rumi-item-20261008-132200-c9d4：`/space-install` 文件寫的 permission-lifecycle-clean.ps1 路徑在本機不存在](items/close-check-rumi-item-20261008-132200-c9d4-space-install-doc-wrong-hook-script-path.md) | pending |
+| [item：【預防方向】synology-git-backend 一律以固定入口形狀呼叫（`powershell -NoProfile -File "<入口>" -Action ...`），不外加 allow rule](items/close-check-rumi-item-20261008-160000-c5e1-prevention-backend-call-convention-no-rule-patterns.md) | pending |
 | [【預防方向】步驟 2 只 commit 確認沒問題的檔案，別的 session 可能還在寫的一律跳過](archive/close-check-rumi-item-20261008-143000-a7f3-prevention-skip-peer-wip-commit-only-verified.md) | 已解決（2026-10-08：使用者裁示「別的 session 很可能還在寫就跳過，只 commit 確認沒問題的檔案」；close-check-rumi.md 步驟 2 已改為逐檔判斷（commit 2da5f58），舊 30 分鐘門檻規則已被取代） |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 

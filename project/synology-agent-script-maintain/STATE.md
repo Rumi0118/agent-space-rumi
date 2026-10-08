@@ -213,3 +213,4 @@
 交接紀錄。完整背景與範圍決策見
 [archive/done-architecture-decision-20260902.md](archive/done-architecture-decision-20260902.md)。
 | 2026-10-07 | 2026-10-07 新增待辦：build-execute-target.ps1 STDIN 含 CJK 在 PS 5.1 亂碼（/close-check-rumi 步驟 1 發現） | [items/todo-build-execute-target-stdin-cjk-garbled-20261007.md](items/todo-build-execute-target-stdin-cjk-garbled-20261007.md) |
+| [待辦：NAS 上 item 檔「scp 覆蓋 + pathspec commit」固定動作包成 wrapper action](items/todo-nas-item-file-publish-wrapper-20261008.md) | pending |
