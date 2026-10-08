@@ -14,7 +14,7 @@ Need ($skill -like '*Calling convention from a Bash-tool session*') 'SKILL.md la
 Need ($skill -like '*powershell -NoProfile -File "<home>*synology-git-backend.ps1" -Action*') 'SKILL.md lacks direct -File example'
 foreach ($n in @('MSYS_NO_PATHCONV','-Command','variable prefix','broad allow rule')) { Need ($skill -like "*$n*") "SKILL.md calling convention missing '$n'" }
 Need (-not ($skill -cmatch '[^\u0000-\u007F]')) 'SKILL.md is not pure English/ASCII'
-Need (-not ($skill -match "(?i)C:[\/]Users[\/][A-Za-z]")) "SKILL.md embeds a concrete user path"
+Need (-not ($skill -match "(?i)C:[\\/]Users[\\/][A-Za-z]")) "SKILL.md embeds a concrete user path"
 Need ($readme -like '*v2.17.1*') 'README.md missing v2.17.1'
 & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $assetRoot 'tests\check-asset-shape.tests.ps1') *> $null
 Need ($LASTEXITCODE -eq 0) 'check-asset-shape.tests.ps1 failed'
