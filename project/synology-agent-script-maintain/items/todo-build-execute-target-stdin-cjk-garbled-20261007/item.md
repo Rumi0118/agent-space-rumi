@@ -27,28 +27,73 @@
 只改 `agent-framework/skills/execute-division/` 下三處：`script/build-execute-target.ps1`、`tests/script/run-all.ps1`（加回歸案例）、`SKILL.md`（記錄 STDIN 為 UTF-8 與新參數，版本 0.5.0 → 0.5.1）。不改 `finalize-execute-target.ps1`、README、其他 skill；不改既有 STDIN JSON schema 與 fail-closed 行為。
 
 ### 驗收標準
-1. STDIN 以 UTF-8 位元組解碼，與主控台碼頁無關：以 UTF-8 位元組送入含中文的 payload，exit 0，產出的 execute-target JSON 中 `user_prompt`、branch `title`／`scope` 與原文逐字相同。
-2. STDIN 若帶 UTF-8 BOM 也能解析（BOM 被去除，不造成 JSON 錯誤）。
-3. 新增選用參數 `-PayloadFile <path>`：從檔案以 UTF-8 讀 payload（含 BOM 亦可），行為與 STDIN 路徑相同；檔案不存在或為空 → fail-closed（exit 2、不寫 execute-target）；同時未給 `-PayloadFile` 與 STDIN 時沿用既有 STDIN 路徑。
-4. 既有 7 個案例（golden-path 與 6 個 refuse）全數維持 GREEN，fail-closed 行為（exit 2、不寫檔）不變。
-5. 新增回歸案例先 RED 再 GREEN：對修改前的腳本，中文 STDIN 案例與 `-PayloadFile` 案例必須 RED（證明有鑑別力）；修改後 GREEN。回歸套件 `run-all.ps1` 全綠。
-6. `SKILL.md` 的 Divide 節載明：STDIN 一律當 UTF-8 解碼、`-PayloadFile` 是 PowerShell 呼叫端的建議做法；版本 0.5.1；`tests/self/` 既有檢查在改動前後失敗清單無新增（基準於 Execute 前先量）。
-7. 變更範圍只含 Scope 列的三個檔案（以 `git diff --stat` 為證）；`/project-run` §3 關聯檢查（`check-references.ps1`）已執行並逐一確認。
-8. 收尾：item 搬 archive、STATE.md 改列已完成、`check-state-items-consistency.ps1` exit 0；變更經 backend 發布（見下方「發布」）。
+  1. STDIN 以 UTF-8 位元組解碼，與主控台碼頁無關：以 UTF-8 位元組送入含中文的 payload，exit 0，產出的 execute-target JSON 中 `user_prompt`、branch `title`／`scope` 與原文逐字相同。
+  2. STDIN 若帶 UTF-8 BOM 也能解析（BOM 被去除，不造成 JSON 錯誤）。
+  3. 新增選用參數 `-PayloadFile <path>`：從檔案以 UTF-8 讀 payload（含 BOM 亦可），行為與 STDIN 路徑相同；檔案不存在或為空 → fail-closed（exit 2、不寫 execute-target）；未給 `-PayloadFile` 時沿用既有 STDIN 路徑；同時給 `-PayloadFile` 與 STDIN 時以檔案為準、忽略 STDIN。
+  4. 既有 7 個案例（golden-path 與 6 個 refuse）全數維持 GREEN，fail-closed 行為（exit 2、不寫檔）不變。
+  5. 新增回歸案例先 RED 再 GREEN：對修改前的腳本，中文 STDIN 案例與 `-PayloadFile` 案例必須 RED（證明有鑑別力）；修改後 GREEN。回歸套件 `run-all.ps1` 全綠。
+  6. `SKILL.md` 的 Divide 節載明：STDIN 一律當 UTF-8 解碼、`-PayloadFile` 是 PowerShell 呼叫端的建議做法、兩者同給時以檔案為準；版本 0.5.1；`tests/self/` 既有檢查在改動前後失敗清單無新增（基準於 Execute 前先量）。
+  7. 變更範圍只含 Scope 列的三個檔案（以 `git diff --stat` 為證）；`/project-run` §3 關聯檢查（`check-references.ps1`）已執行並逐一確認。
+  8. 收尾：item 搬 archive、STATE.md 改列已完成、`check-state-items-consistency.ps1` exit 0；兩個 repo（agent-framework、agent-space-rumi）各自 commit；push 到 NAS 不在本 Contract 驗收內，QA 通過後另向使用者確認。
 
 ### 發布
-agent-framework 與 agent-space-rumi 各自 commit；是否 push 到 NAS 在 QA 通過後另行向使用者確認（push 屬對外動作）。
+「發布」在本項只指各 repo 本機 commit；push 屬對外動作，QA 通過後另向使用者確認，確認前不 push。
+
+## Plan
+
+### Reuse 決定（execute-division）
+- 重用既有 `script/build-execute-target.ps1` 與 `tests/script/run-all.ps1`，原地最小修改；不新建 script。
+- 跳過的候選：改在呼叫端（Bash／PowerShell）想辦法轉碼——每個呼叫端都要記得，且 PS 5.1 物件管線在送出前就已破壞中文，無法在被呼叫端修復；固定在腳本內處理才是單一修法。
+
+### 設計
+1. STDIN：改用 `[Console]::OpenStandardInput()` 讀全部位元組，以 `UTF8Encoding($false)` 解碼，並去除開頭 UTF-8 BOM（`EF BB BF`）。不再用 `[Console]::In.ReadToEnd()`。
+2. 新增 `-PayloadFile <path>` 參數：給了就從該檔以相同函式解碼，不讀 STDIN；路徑不存在或內容空白 → `Fail`（exit 2）。未給時走 STDIN，既有行為不變。
+3. 解碼後的後續驗證、輸出與錯誤訊息格式不動。
+4. `SKILL.md`：Divide 第 2 步註明 STDIN 為 UTF-8（含／不含 BOM 皆可）、PowerShell 呼叫端建議用 `-PayloadFile`；frontmatter `version` 0.5.0 → 0.5.1。
+
+### 驗證方法
+在 `tests/script/run-all.ps1` 新增案例；輸入一律以位元組送入以繞過 PS 5.1 的 `$OutputEncoding`（用 `System.Diagnostics.Process` 直接寫入子行程 stdin 的 UTF-8 位元組，不經 PowerShell 物件管線）：
+- `cjk-stdin`：payload 含中文、雙引號、換行、補充平面字元（emoji）；頂層 `user_prompt`、branch `title`／`scope`／branch 層 `user_prompt` 全部在輸出 JSON 逐字相同，`*-prompt-snapshot.txt` 與頂層 `user_prompt` 逐字相同。
+- `bom-stdin`：**純 ASCII** payload 前面加 BOM，exit 0（用 ASCII 才能單獨鑑別 BOM；對舊腳本須 RED，因為 BOM 位元組會變成 JSON 開頭的雜訊）。
+- `payload-file-cjk`：同一 payload 寫檔（含與不含 BOM 各一）以 `-PayloadFile` 傳入，exit 0 且內容相同。
+- `payload-file-missing`、`payload-file-empty`、`payload-file-whitespace`（只有空白字元）、`payload-file-invalid-json`：exit 2 且不寫 execute-target（`Assert-NoFile`）。
+- `payload-file-wins`：同時給 `-PayloadFile`（有效 payload）與 STDIN（亂碼／不同 payload），結果以檔案為準。
+- 位元組輸入 helper：以 `System.Diagnostics.Process` 啟動 `powershell -File`，`RedirectStandardInput/Output/Error`，把 UTF-8 位元組寫進 `StandardInput.BaseStream`，並分別擷取 stdout（保留 `target-*.json` 路徑行供既有 postCheck 使用）與 stderr、exit code；既有 7 案例改走此 helper。證明不變：改前先跑原版 `run-all.ps1` 得 7 GREEN / 0 RED，改後 helper 版對**舊腳本**跑既有 7 案例仍 7 GREEN（只有新案例 RED），兩次結果記入 item。
+- 測試檔編碼：`run-all.ps1` 必須維持 UTF-8 BOM（位元組檢查 `EF BB BF`），且新案例的中文／emoji 一律以 `[char]0x....`／`[char]::ConvertFromUtf32` 組出，不放 CJK 字面，避免檔案編碼被改壞時測試失去鑑別力；分支 1 與 3 各做一次 BOM 位元組檢查。
+- 鑑別力：先把新案例對「修改前的腳本」（`git show HEAD:...` 暫存副本，以 `-Script` 參數指定）跑一次，`cjk-stdin`、`payload-file-*` 必須 RED；修改後全 GREEN。
+
+### 分支
+| order | branch_id | 內容 | depends_on | 對應 AC |
+|---|---|---|---|---|
+| 0 | baseline | 改動前量 `tests/self/` 全部檢查與 `tests/script/run-all.ps1` 的失敗清單，存到 execution 外的暫存檔；記錄 agent-framework HEAD 作為 AC-7 base（`skills/execute-division` 是 junction，實體在 agent-framework repo）（不改任何檔）。失敗清單格式：每行 `<檔名>	<exit code>`、依檔名排序的文字檔；每個失敗項再重跑一次，兩次結果不同者標記為不穩定並排除比對，記入 item | — | 4, 6, 7 |
+| 1 | red-tests | 在 `run-all.ps1` 新增上述案例，對修改前的腳本 RED（`cjk-stdin`、`bom-stdin`、`payload-file-*`），既有 7 案例仍 GREEN | baseline | 1, 2, 3, 5 |
+| 2 | fix-script | 修改 `build-execute-target.ps1` 使全部案例 GREEN；新案例 `payload-file-missing`／`payload-file-empty` 與既有 refuse 案例確認 fail-closed 不變 | red-tests | 1, 2, 3, 4, 5 |
+| 3 | skill-doc | 更新 `SKILL.md`（`version` 與 Divide 說明）；跑 `tests/self/` 比對基準；文字檢查：`SKILL.md` 含 `version: 0.5.1`、UTF-8 解碼說明、`-PayloadFile` 建議三項（逐項 grep 並記錄）；跑 `check-references.ps1`，逐一列出其回報的關聯檔並確認語意仍成立，記入 item；在 agent-framework repo 以分支 0 記錄的 HEAD 為 base 跑 `git diff --stat <base>` 與 `git status --porcelain`，只能出現三個檔案；兩個 repo 各自 commit | fix-script | 6, 7 |
+
+AC-8 屬 project-run 收尾，不另立分支：搬 archive、STATE.md 改列、`check-state-items-consistency.ps1` exit 0、兩個 repo 各自 commit（不 push）。
+
+STDIN 若帶 UTF-8 BOM 也能解析（對應 AC-2，由 `bom-stdin` 驗）；既有 7 個案例（golden-path 與 6 個 refuse）維持 GREEN（對應 AC-4，由分支 2 驗）。
+
+### Plan QA Gate 第 2 輪補充
+
+- RED 鑑別力：子行程可能是 UTF-8 碼頁，使 `Console.In` 不出錯。helper 啟動子行程前以 `chcp 950` 包裝（`cmd /c chcp 950 >nul & powershell -File ...`）使輸入碼頁為非 UTF-8，且 RED 證據記錄子行程 `[Console]::InputEncoding.CodePage`。若無法造成非 UTF-8，改以明確標示「對舊腳本無鑑別力」並回報，不得宣稱 RED。
+- `-PayloadFile` 與 STDIN 同時給時以檔案為準：寫進腳本 `.PARAMETER` 說明與 SKILL.md。
+- 腳本自身說明（屬分支 2）：`.EXAMPLE` 改為安全寫法（`-PayloadFile` 或 UTF-8 位元組 STDIN），補 `-PayloadFile` 的 `.PARAMETER`。
+- Completion 規則：USER-PROMPT.md 逐字追加只在使用者原話促成 skill 變更時適用；本 item 源自既有待辦、非使用者新原話，判定不適用，Scope 維持三檔。「PS 5.1 管線預先破壞 CJK」的踩雷以 `/wiki-save` 於收尾後記錄（wiki 屬另一 repo，不計入 AC-7 範圍）。
+- 共用 repo 防護：分支 3 若 `git status`／diff 出現三檔以外的變更，先判定是否本分支造成；非本分支（peer session）者不處理、不還原，commit 一律用 `git commit --only -- <三個路徑>`。
+- 治理流程：本改動全程在 project-run Tier 1（execute-division/execute-item）內執行，即為 SKILL.md 改動所走的治理流程。
 
 ## State Tracker
 
 - 目前目標：修 build-execute-target.ps1 讀 STDIN 的 UTF-8 解碼，並加 `-PayloadFile`
-- 目前階段與進度：Contract 完成
-- 已完成：Tier 判定、現況確認、Contract
+- 目前階段與進度：Plan 完成（Plan QA Gate 第 3 輪 PASS）
+- 已完成：Tier 判定、現況確認、Contract、Plan、Plan QA Gate
 - 阻塞：無
-- 下一步：Plan（Divide 成分支、Plan QA Gate）
+- 下一步：Execute（Divide 建 execute-target，分支 0→3）
 - 關鍵檔案：`agent-framework/skills/execute-division/script/build-execute-target.ps1`、`tests/script/run-all.ps1`、`SKILL.md`
 - 待決：push 授權
 
 ## Session Log
 
 - 2026-10-08 Contract：item 轉資料夾（§12），實測重現亂碼，寫 Contract。
+- 2026-10-08 Plan：寫 Plan 與 4 分支；Plan QA Gate 3 輪（8 項→5 Minor→2 Minor 皆已修；第 3 輪補 AC-3/AC-6 同給以檔案為準，屬澄清非擴張）後 PASS。
