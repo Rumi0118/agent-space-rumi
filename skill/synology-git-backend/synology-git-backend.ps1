@@ -1,10 +1,11 @@
-# synology-git-backend.ps1  (v2.17.0)
+# synology-git-backend.ps1  (v2.17.1)
 # ==============================================================================
 # COMPLETE USAGE DOCS: README.md (next to this script)
 # CHANGE HISTORY:      git log on this file (asset-set v0.8+: no local CHANGELOG.md;
 #                       git history is the audit trail)
 # Read README.md first if you are unsure about params, examples, or edge cases.
 #
+# v2.17.1: documentation only (SKILL.md Bash-tool calling convention); no behavior change.
 # v2.17.0 (publish pull step): `git pull --rebase --autostash origin <current branch>` (branch resolved on the remote, must exist on origin; detached HEAD or branch absent on origin falls back to the bare form with a WARNING); push is by branch name too, so a peer's unstaged/staged changes or a multi-value branch.<n>.merge no longer break publish; an autostash that cannot re-apply leaves the stash and prints a WARNING.
 # v2.16.0 (identity defaults): when -RemoteHost/-Port/-SshUser/-SshKey are omitted they are filled from the backend OWN config %APPDATA%\synology-git-backend\config.json (env SGB_CONFIG_PATH overrides) via identity-defaults.ps1; explicit params win; -RemoteRoot is never defaulted.
 # v2.15.0 (sync-upload-ahead -TempWorktree): opt-in detached temp-worktree publish for a dirty NAS main tree; refuses only on scope overlap; taxonomy/lock stay on the main root; push retries once after fetch+rebase; capability temp-worktree-fallback. Default unchanged.
@@ -488,7 +489,7 @@ if ($Action -eq 'describe') {
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
         capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback')
-        version         = '2.17.0'
+        version         = '2.17.1'
     }
     $meta | ConvertTo-Json -Compress
     exit 0

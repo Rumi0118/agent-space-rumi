@@ -1,7 +1,7 @@
 ---
 name: synology-git-backend
 description: PowerShell script asset -- synology-git backend for asset-storage-path. Main entry is `synology-git-backend.ps1`; SKILL.md documents capabilities.
-version: v2.17.0
+version: v2.17.1
 metadata:
   asset_type: script
   asset_class: script
@@ -64,7 +64,24 @@ $backend = Join-Path $env:USERPROFILE '.claude\skills\synology-git-backend\synol
     -RemotePath <remote-relative> -LocalFile <local-abs>
 ```
 
-Use the absolute path or a single `$backend` variable. Do NOT invent alternate wrap names (`$sgb` / `$tool` / `$be` etc.) -- those miss the allow rule and prompt-storm.
+Inside a PowerShell session use the absolute path or a single `$backend` variable. Do NOT invent alternate wrap names (`$sgb` / `$tool` / `$be` etc.) -- those miss the allow rule and prompt-storm. From a Bash-tool session follow the calling convention below instead.
+
+### Calling convention from a Bash-tool session (v2.17.1+)
+
+Call the entry directly, one command per call, with the entry path written out literally:
+
+```
+powershell -NoProfile -File "<home>\.claude\skills\synology-git-backend\synology-git-backend.ps1" -Action <action> -RemoteRoot <repo-abs-path> ...
+```
+
+Do NOT use any of these shapes:
+
+- a variable prefix (`backend="..."` / `BACKEND=...`) followed by `powershell -Command "& $backend ..."`;
+- `powershell -Command "& '<path>' ..."` or `powershell.exe -NoProfile -Command '& "<path>" ...'`;
+- an `export MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*'` prefix -- since v2.13.1 `Resolve-RemoteRoot` restores an MSYS-mangled `-RemoteRoot` by itself, and since v2.13.2 local `/c/...` path parameters are converted too;
+- chaining the call behind `cd ... &&`.
+
+Why: the permission allow rules match the command prefix `powershell -NoProfile -File *synology-git-backend.ps1*` (and the same with `-ExecutionPolicy Bypass`). Only the direct `-File` shape matches; every wrapped shape misses the rule and prompts. Never answer a prompt storm by adding a broad allow rule for the wrapped shapes (`powershell -Command *`, `export *`, `cd * && git *`) -- that would allow arbitrary commands; fix the call shape instead.
 
 `-Paths` is a comma-separated string (`"a,b,c"`), never a PowerShell array. `-Message` is raw string; `-MessageFile` reads a file.
 

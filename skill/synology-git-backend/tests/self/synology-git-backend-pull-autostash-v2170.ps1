@@ -7,9 +7,9 @@ function Read-AssetText($n) { Get-Content -LiteralPath (Join-Path $assetRoot $n)
 $ps1 = Read-AssetText 'synology-git-backend.ps1'; $readme = Read-AssetText 'README.md'; $skill = Read-AssetText 'SKILL.md'
 $fail = $false
 function Need($ok, $msg) { if (-not $ok) { Write-Host "FAIL: $msg"; $script:fail = $true } }
-Need ($ps1 -match '(?m)^# synology-git-backend\.ps1\s+\(v2\.17\.0\)') 'ps1 header not v2.17.0'
-Need ($ps1 -match "version\s*=\s*'2\.17\.0'") 'describe version not 2.17.0'
-Need ($skill -match '(?m)^version:\s*v2\.17\.0\s*$') 'SKILL.md frontmatter not v2.17.0'
+Need ($ps1 -match '(?m)^# synology-git-backend\.ps1\s+\(v2\.17\.\d+\)') 'ps1 header not v2.17.x'
+Need ($ps1 -match "version\s*=\s*'2\.17\.\d+'") 'describe version not 2.17.x'
+Need ($skill -match '(?m)^version:\s*v2\.17\.\d+\s*$') 'SKILL.md frontmatter not v2.17.x'
 Need ($ps1 -like '*git pull --rebase --autostash origin*') 'ps1 pull step lacks --autostash'
 foreach ($n in @('v2.17.0','--autostash','multiple branches')) { Need ($readme -like "*$n*") "README.md missing '$n'" }
 foreach ($n in @('v2.17.0','--autostash')) { Need ($skill -like "*$n*") "SKILL.md missing '$n'" }

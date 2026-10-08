@@ -256,3 +256,7 @@
 > 繼續把它整個完成 /project-run
 
 Plan QA Gate 使用者裁示（選項原文）：「讓 noise-guard 認得目錄前綴與 rename 舊路徑」、「以 /asset-set 為標準」、「警告放 rebase 前，有殘留就跳過 rebase」、「納入範圍：加 S5 測試並修探測」、「用收尾本身當實機驗證，三項一併封存」。
+
+> 包成腳本:例如 synology-git-backend 的呼叫,改走固定入口,再對腳本路徑開 rule。
+
+> 照這個計畫走，進治理流程
