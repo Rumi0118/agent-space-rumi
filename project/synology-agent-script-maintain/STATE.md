@@ -139,10 +139,11 @@
 | 2026-10-08 | 2026-09-08 新增待辦：`publish` pull 出現 `Cannot rebase onto multiple branches`——已由根因修復解決：backend v2.17.0 起 pull 改為 `git pull --rebase --autostash origin <目前分支>`、push 同樣指定分支名，不再需要手動補 `git push` | [archive/done-pull-rebase-multiple-branches-20260908.md](archive/done-pull-rebase-multiple-branches-20260908.md) |
 | 2026-10-08 | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇 peer noise 檔使 `git pull --rebase origin` 失敗——已解決：backend v2.17.0 pull 加 `--autostash` 與明確分支名（取代舊待辦的「失敗改走 ssh push」，使用者 2026-10-08 裁示），測試 `tests/publish-pull-autostash.tests.ps1` | [archive/done-publish-ignorenoise-rebase-fail-20260914.md](archive/done-publish-ignorenoise-rebase-fail-20260914.md) |
 
-## 待辦索引表（34 項）
+## 待辦索引表（35 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-08 | 2026-10-08 新增待辦（`/close-check-rumi` 步驟 6）：`/permissions-organize` 只稽核 user-wide（0 條），漏掉專案層 `settings.local.json` 432 條 allow，回報「0 項變更」失真；改 `commands/permissions-organize.md` 讓兩層都檢查 | [items/todo-permissions-organize-misses-project-level-rules-20261008.md](items/todo-permissions-organize-misses-project-level-rules-20261008.md) |
 | 2026-10-07 | `synology-git-backend` v2.13.0 的其他部署副本尚未同步 | [items/todo-backend-v2130-other-deployment-copies-sync-20261007.md](items/todo-backend-v2130-other-deployment-copies-sync-20261007.md) |
 | 2026-10-07 | `synology-git-backend` v2.13.0 遺留的測試缺口與 `remove-commit` 範圍問題 | [items/todo-backend-v2130-test-gaps-and-remove-commit-scope-20261007.md](items/todo-backend-v2130-test-gaps-and-remove-commit-scope-20261007.md) |
 | 2026-10-07 | 把不屬於本專案的 9 個 item 搬到各自對應的專案 | [items/todo-out-of-scope-items-move-to-owner-projects-20261007.md](items/todo-out-of-scope-items-move-to-owner-projects-20261007.md) |
