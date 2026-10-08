@@ -37,8 +37,8 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 - **live peer 跳過規則（優先於下列所有原則）**：NAS 端若有未提交異動且其中任一檔案的修改時間在近 30 分鐘內，或上游在近 30 分鐘內出現他機（非本 session）的 commit，視為另一個 live session 仍在工作——**只記錄、不 commit、不 push、不 `pull --rebase`**，該 repo 本輪以「live peer，未同步」計，並依步驟 5 落地成待辦（現象寫明檔案清單與最後修改時間）。判定用 `git status --porcelain` 搭配檔案 mtime 與 `git log -1 --format=%cI origin/<branch>`。修改時間皆早於 30 分鐘的未提交異動才視為遺留，依下一條處理。
 - NAS 端有未提交異動 → 直接在 NAS 端原生 commit 並 `pull --rebase` + `push` 到上游，不透過 `synology-git-backend.ps1` wrapper（透過本機 git-bash 呼叫已知有假成功風險）。
 - 本地 clone 純落後 NAS（本地無未提交/未追蹤異動）→ `fetch` 後用 `git merge --ff-only` 收斂；若本地有未提交/未追蹤內容導致無法快轉，不強制清除，列出本地異動檔案清單與落後的 commit 數/摘要，停下回報供使用者決定。
-- 本地 clone 有 NAS 沒有的內容 → 本地 clone 無法直接 push 到 NAS（topology 限制：origin 指向 NAS 自己 checkout 中的 working tree，會被拒絕），需把差異內容（用 git index 取出正規化過換行符號的版本）上傳到 NAS，由 NAS 端做唯一一次 commit+push；本地 `fetch` 後，若工作區乾淨，先建立時間戳記備份分支（例如 `backup/pre-sync-<YYYYMMDD-HHMMSS>`）保留本地這批獨有內容，再用 `git checkout -B <branch> origin/<branch>` 對齊到 NAS 剛提交的新版本——本地原內容已完整保留在備份分支，不會遺失；若本地工作區有未提交異動導致無法這樣做，不強制覆蓋，列出檔案清單停下回報。
-- 本地與 NAS 互有對方沒有的 commit（`DIVERGED`）→ 先做一次可還原的 `git merge --no-commit --no-ff` 測試合併，核對沒有衝突標記、雙邊獨有內容都保留；若合併結果與 NAS 現況逐檔案相同（代表內容已透過其他管道到齊），`merge --abort` 後，比照上一條先建立備份分支保留本地獨有 commit，再用 `checkout -B` 對齊到 NAS 現況，不必重複發布；若測試合併本身有衝突，`merge --abort`，列出衝突檔案清單與雙邊各自的 commit/diff 摘要，停下回報，不自動決定合併策略。
+- **本地 clone 是唯讀鏡像**：本地 Windows clone 無法直接 push（origin 指向 NAS 自己 checkout 中的 working tree，會被拒絕），所有修改一律在 NAS 端做、由 NAS 端唯一一次 commit+push；本步驟對本地 clone **只做 `fetch` 並對齊到 NAS 現況，不測試合併、不 commit**。
+- 本地 clone 出現 NAS 沒有的內容（本地獨有 commit，含 `DIVERGED`）屬於違反上條的異常：工作區乾淨時，先建立時間戳記備份分支（例如 `backup/pre-sync-<YYYYMMDD-HHMMSS>`）保留這批內容，再用 `git checkout -B <branch> origin/<branch>` 對齊到 NAS 現況，**不做 `merge --no-commit` 測試合併，也不自動把本地獨有內容發布到 NAS**；並依步驟 5 落地成待辦，寫明備份分支名稱與獨有 commit 摘要，由使用者日後裁示該內容是否需經 NAS 端重做。若本地工作區有未提交異動導致無法對齊，不強制覆蓋，列出檔案清單停下回報。
 
 四個 repo 都確認三層 HEAD 一致、`git status` 全乾淨才算完成；没有本地 clone 的 repo 只需 NAS↔上游兩層一致即可。
 
