@@ -1,20 +1,18 @@
-# close-check-rumi 2026-10-08 收尾：live peer 未同步與未發布 commit
+# close-check-rumi 2026-10-08 收尾：他人 WIP 未同步與本地獨有 commit 已備份
 
 ## 現象
-- 本輪步驟 2 依 live peer 規則跳過三個 repo（檢查時間 16:22–16:23）：
-  - `agent-framework`：NAS 上游 16:09 有他 session 的 commit（0b6c343、cf7bdb7、ea3fe5c、365aae0）。本地 clone 狀態 DIVERGED（ahead 1 / behind 4），本地獨有 commit `5e94bb4`（manifest 登記 asset-set command、framework-verify.md 備註）尚未發布。
-  - `agent-workspace`：未追蹤 `synology-office/`（mtime 16:16），上游 HEAD `dbf707f` 16:18 為他 session。
-  - `agent-space-rumi`：上游 HEAD `8f09940` 16:12 為他 session；本地 clone 已 ff-only 對齊。
-- `agent-knowledge` 無異動，三層一致。
-- `/framework-verify`：同步層 DIVERGED，依 command 規則未跑部署層；`/framework-install` 在 DIVERGED 時拒絕。（本 session 稍早已手動確認 31 項部署皆 OK。）
-- `/space-verify`：OUT_OF_DATE，install 以 ff-only 對齊後 OK；四個 command（space-verify、space-install、close-check-rumi、permissions-organize）MISMATCH，已 create 覆蓋，重 check 皆 OK。
+- `agent-workspace` NAS 有未追蹤 `synology-office/`（`workplus-bug-report/` 下檔案，最後修改 16:16，16:31 檢查）。git log 與 STATE 無對應記錄，無法確認作者 session 已結束或內容完整，判定為「可能還在寫」，本輪未 commit。其餘部分三層一致。
+- `agent-framework` 本地 clone 原有 NAS 沒有的 commit `5e94bb4`（manifest 登記 `asset-set-command`、`framework-verify.md` 備註、`manifest-real-entries.ps1`、`USER-PROMPT.md`）。依「本地是唯讀鏡像」規則，已建備份分支 `backup/pre-sync-20261008-163146`（只在本地），並 `checkout -B master origin/master` 對齊到 `0b6c343`。因此目前 NAS／上游 manifest 沒有 `asset-set-command` 項目；`~/.claude/commands/asset-set.md` 已部署的檔案仍在，但 `/framework-verify` 不會檢查它。
+- 其他 session 同時在 `agent-knowledge`（`c7388d4`，本輪由我 push 到上游）與 `agent-space-rumi` 提交；agent-knowledge 的 push 是代為發布他 session 已完成的 commit。
+- `/framework-verify`：對齊後同步層 OK，5 項非 OK（framework-verify、framework-install、project-systematize-command 為 MISMATCH；contract-check-skill 為 JUNCTION_MISSING；contract-check-command 為 MISSING），已以 `-Op create` 修復，重 check 皆 OK。
+- `/space-verify`：OUT_OF_DATE，已 ff-only；4 個 command 先前 MISMATCH 已修復。
 - 次要：`commands/framework-install.md` 缺少與 framework-verify.md 相同的 asset-set 漏登記備註（M1）。
 
 ## 為什麼 agent 不能直接處理
-- live peer 規則禁止在他 session 仍活躍時 commit/push/rebase；`5e94bb4` 需 rebase 到 4 個他 session commit 之上並發布，屬發布動作且 DIVERGED 需人工決定合併策略。
-- M1 是否補寫屬 shared governance 檔的使用者裁示。
+- `synology-office/` 歸屬不明，貿然 commit 可能發布半寫入內容。
+- `5e94bb4` 屬本地獨有內容，規則禁止自動發布；是否經 NAS 端重做屬使用者裁示。M1 動到共用治理檔，同樣需裁示。
 
 ## 建議下一步
-- 他 session 閒置 30 分鐘後，在本地 `git fetch` 並 `rebase origin/master`（`5e94bb4` 僅動 manifest、測試、framework-verify.md、USER-PROMPT.md，預期無衝突），再依 temp branch + ff-only 流程發布；之後重跑 `/framework-verify` 與 `/framework-install`。
-- `agent-workspace` 的 `synology-office/` 待其 session 結束後再 commit。
+- 確認 `synology-office/` 作者 session 結束後，在 NAS 端 `git commit --only` 該路徑並 push。
+- 若要保留 asset-set command 的部署檢查：在 NAS 端 agent-framework 以 `git show backup/pre-sync-20261008-163146` 的內容（共 4 個檔案、僅小幅新增）重做一次 commit 並 push，之後重跑 `/framework-verify`；備份分支在重做完成前請勿刪。
 - 決定是否補 M1。
