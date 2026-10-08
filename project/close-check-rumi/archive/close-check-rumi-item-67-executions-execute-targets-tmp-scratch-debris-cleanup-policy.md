@@ -34,3 +34,7 @@
    讓之後的 `/close-session-check` Intent 4 掃描可以照規則機械判斷，不需每次重新評估。
 2. 若裁示為批次清理，建議比照既有「封存後才刪」慣例，先用 `synology-agent-script` 的 `archive-move`
    （壓縮→搬到 NAS 網路分享→雜湊核對→核對通過才清空本機）處理，而非直接刪除。
+
+## 2026-10-08 執行結果
+
+規則1：execute-targets 51 檔（_audit.log 有 COMPLETE 紀錄的 id）→ ClaudeTmp/execute-targets-completed.zip；規則3：/tmp/*.py 5 檔 → ClaudeTmp/tmp-py.zip；兩者 SHA256 已驗證。規則2：executions/ 無符合檔案（_audit.log 為現行 log 不動）。
