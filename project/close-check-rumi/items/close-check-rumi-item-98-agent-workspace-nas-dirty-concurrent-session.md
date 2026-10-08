@@ -19,3 +19,10 @@
 ## 本輪補記
 
 本輪還發現：先前記錄的「NAS commit `556f891`」其實只存在於本機 clone，並未進 NAS。本輪已把相同內容在 NAS 端原生 commit 為 `396b64a` 並 push；本機以備份分支 `backup/pre-sync-*` 保留舊 commit 後對齊 origin。
+
+## 補記（2026-10-08 本輪後段 `/close-check-rumi` 步驟 2）
+
+- **現象**：NAS `agent-workspace` 仍有 4 個未提交檔案：`SNQ-WIKI-ARCHITECTURE.md`（修改時間距本輪檢查僅 14 秒，他 session 正在寫）、`CONTRACT-PLAN-EXECUTE-QA-SPEC.md`（與 HEAD 差異主要是 markdown escape 雜訊，819 行 diff）、以及 `runtime/ENV.md`、`test_0031-...md`。
+- **本輪已處理**：`ENV.md` 與 `test_0031` 內容完整（新增「讀取 checklist 文件」說明與第 9 輪記錄，修改時間已 25 分鐘沒變動），以路徑限定在 NAS 原生 commit 並 push（`437ace6`），本機 clone 已快轉同步。
+- **為什麼剩下兩個不能代處理**：`SNQ-WIKI-ARCHITECTURE.md` 是進行中的編輯，commit 會發布半成品；`CONTRACT-PLAN-EXECUTE-QA-SPEC.md` 的差異不是有意修改，commit 會把 escape 雜訊寫進治理規格。
+- **建議下一步**：等 SNQ 那個 session 收尾自行 commit；`CONTRACT-PLAN-EXECUTE-QA-SPEC.md` 的工作區版本由其擁有者確認後 `git checkout --` 還原或有意識地 commit。完成後 agent-workspace 才能達到「HEAD 一致且 status 全乾淨」。
