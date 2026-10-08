@@ -12,3 +12,6 @@
 
 ## 建議下一步
 - 下次任一 session 開始時先跑上述重驗指令；若 RM 仍在且 mtime 已久（數小時以上、無任何 session 活動），在 NAS 端以 `git commit -m <msg> --only -- <該兩路徑>` 發布並 push，再把本檔封存。若已被作者 commit，直接依重驗方式封存本 item。
+
+## 已解決（2026-10-08，close-check-rumi 步驟 5 重驗）
+- NAS agent-workspace `git status --porcelain` 為空；結案檔已於 `b7c9f929` 入庫；HEAD `285c0f8e`，較 `a294122e` 多 13 個 commit。現象不成立，自行封存。
