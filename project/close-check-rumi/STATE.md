@@ -1490,3 +1490,4 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [2026-10-08 收尾遺留：其他 PC 部署與數項已知未結事項](items/close-check-rumi-item-20261008-172000-b7e3-leftover-followups.md) | pending |
 | [synocam-test-env/SKILL.md frontmatter 缺 version（asset-set 規格不符）](items/close-check-rumi-item-20261008-165215-c4d1-synocam-skill-missing-version.md) | pending |
 | [close-check-rumi 2026-10-08 18:10 收尾：agent-workspace 他人 WIP 與未推送 commit](items/close-check-rumi-item-20261008-181000-a4c9-agent-workspace-live-wip-and-unpushed.md) | pending |
+| [close-check-rumi 2026-10-08 19:00 收尾：掃入他人 WIP、publish rebase 缺口、synoagentcli todo 狀態](items/close-check-rumi-item-20261008-190000-d5f2-workplus-session-sweep-and-publish-gap.md) | pending |
