@@ -1488,3 +1488,4 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [【預防方向】pending item 呈現給使用者前先重驗現象是否仍成立，已解決者自行封存](archive/close-check-rumi-item-20261008-150000-f2a6-prevention-stale-items-recheck-before-asking.md) | 已解決（2026-10-08 走治理流程：close-check-rumi.md 步驟 5 新增「重驗既有待辦」規則，f1db0a8／e5966fb；QA 通過） |
 | [close-check-rumi 2026-10-08 收尾：live peer 未同步與未發布 commit](items/close-check-rumi-item-20261008-162500-7b3e-live-peer-skip-and-unpublished-framework-commit.md) | pending |
 | [2026-10-08 收尾遺留：其他 PC 部署與數項已知未結事項](items/close-check-rumi-item-20261008-172000-b7e3-leftover-followups.md) | pending |
+| [synocam-test-env/SKILL.md frontmatter 缺 version（asset-set 規格不符）](items/close-check-rumi-item-20261008-165215-c4d1-synocam-skill-missing-version.md) | pending |
