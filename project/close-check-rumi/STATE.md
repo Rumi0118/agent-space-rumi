@@ -165,7 +165,7 @@
 | [`/close-check-rumi` 步驟 2 要求 commit 併發 session 的未提交異動，與 item 75 判斷衝突；本輪已 commit `68e2572`（10 檔）並 push](items/close-check-rumi-item-77-close-check-commit-concurrent-wip-conflicts-with-item-75.md) | 待處理（2026-10-07 wiki-lint 場次步驟 2；需使用者裁定 commit 或留著，還原路徑見 item 77 全文） |
 | [`/close-check-rumi` 步驟 2 同步 agent-workspace 時，跨 repo 的 inbox 檔案去向不明，本輪留著未動；synocam 執行資料已 commit（28b342e）](items/close-check-rumi-item-78-agent-workspace-cross-repo-inbox-file-unclear-owner.md) | 待處理（2026-10-07 wiki-deploy-gap 場次步驟 2；需確認該檔屬 knowledge 或 workspace，見 item 78 全文） |
 | [`/close-check-rumi` 步驟 2：agent-workspace NAS 領先上游 5 個 commit 且另有未提交異動，來自仍在進行中的併發 session，本輪未推送也未提交](items/close-check-rumi-item-79-agent-workspace-ahead-5-live-peer-wiki-read-side-commits-not-pushed.md) | 待處理（2026-10-07 本輪步驟 2；建議下一步見 item 79 全文） |
-| [`/space-verify` 因未追蹤的 `skill/permission-lifecycle/watermark.json` 判 DIRTY，該檔是 runtime 產物但未被 .gitignore 涵蓋](items/close-check-rumi-item-80-space-verify-dirty-untracked-permission-lifecycle-watermark.md) | 待處理（2026-10-07 本輪步驟 4；建議下一步見 item 80 全文） |
+| [`/space-verify` 因未追蹤的 `skill/permission-lifecycle/watermark.json` 判 DIRTY，該檔是 runtime 產物但未被 .gitignore 涵蓋](archive/close-check-rumi-item-80-space-verify-dirty-untracked-permission-lifecycle-watermark.md) | 已解決（2026-10-08：`.gitignore` 已加入 `skill/permission-lifecycle/watermark.json`）
 | [`/close-check-rumi` 步驟 2：agent-workspace NAS 本地 HEAD 與上游分歧（ahead 9 / behind 11），NAS 工作樹有進行中的測試輸出與其他 session 未完成工作，本輪未同步](items/close-check-rumi-item-81-agent-workspace-nas-diverged-9-11-live-peer-wip-and-live-test-run.md) | 待處理（2026-10-07 本輪步驟 2；三層檢查與 verify 結果見 item 81 全文） |
 | [`/close-check-rumi` 步驟 2 照字面把 live peer／測試執行中的未提交檔案 commit＋push 到上游（item 81 規則缺口的實際後果）](items/close-check-rumi-item-82-step2-committed-live-peer-and-test-run-files-per-literal-rule.md) | 待處理（2026-10-07 本輪步驟 5；與 item 77、79、81 合併裁示） |
 | [`project-running-maintain` 的 cov-tests item 卡在 Plan QA Gate：M3 與 m1–m4 待裁示，item State Tracker 過期](archive/close-check-rumi-item-83-cov-tests-item-stuck-at-plan-qa-gate-m3-pending.md) | 已解決（2026-10-07：使用者授權後該 item 走完 Execute／QA／收尾，agent-framework `924e76f`、agent-workspace `46bcb5f`） |
@@ -175,13 +175,17 @@
 | [`project-running-maintain` STATE.md 對 slides 項目持續回報 ORPHANED／DANGLING（使用者指示暫不動）](items/close-check-rumi-item-84-slides-state-orphaned-dangling-user-hold.md) | 待處理（等使用者解除 slides 暫不動；已記錄三段式） |
 | [`self-test-check-state-items-consistency-core.ps1` 缺 `-Case` 參數（基準 `4106c13` 即如此）](archive/close-check-rumi-item-85-self-test-consistency-core-missing-case-param.md) | 已解決（2026-10-08 驗證 self-test 腳本已有 `[string]$Case` 參數）
 | [agent-space-rumi NAS working tree 有 live peer 的未提交 WIP（publish-paths 修復進行中），步驟 2 未納入 commit](archive/close-check-rumi-item-86-agent-space-rumi-nas-tree-live-peer-wip-publish-paths-fix.md) | 已解決（2026-10-08：該 3 筆已由 peer 於 `2c5a808` 發布；NAS 樹實測乾淨。這次對 NAS 髒樹的卡點另以 `sync-upload-ahead -TempWorktree` 從工具面解決，backend v2.15.0） |
-| [`skill/permission-lifecycle/watermark.json` 以未追蹤檔案存在 agent-space-rumi 本機 clone，造成 `/space-verify` 長期 DIRTY](items/close-check-rumi-item-87-permission-lifecycle-watermark-json-untracked-blocks-space-verify.md) | 待處理（需使用者裁示 .gitignore 或清除） |
+| [`skill/permission-lifecycle/watermark.json` 以未追蹤檔案存在 agent-space-rumi 本機 clone，造成 `/space-verify` 長期 DIRTY](archive/close-check-rumi-item-87-permission-lifecycle-watermark-json-untracked-blocks-space-verify.md) | 已解決（2026-10-08：`.gitignore` 已加入 `skill/permission-lifecycle/watermark.json`）
 | [permission-lifecycle Signal B 計數異常（2870 vs 實際 53）與 8 個無 allow rule 高頻 pattern](items/close-check-rumi-item-88-permission-lifecycle-signal-b-count-mismatch-and-no-rule-patterns.md) | 待處理（需 asset-set 流程修 hook；pattern 需使用者裁示） |
 | [agent-workspace NAS working tree 有其他 session 未提交的進行中內容，步驟 2 無法達成乾淨](items/close-check-rumi-item-89-agent-workspace-nas-tree-peer-wip-uncommitted.md) | 待處理（等對應 session 完成；2026-10-08） |
 | [agent-framework claude-md-section B1 commit 尚未發布，B2/B3 在另一台電腦續作](items/close-check-rumi-item-90-claude-md-section-b1-unpublished-handoff.md) | 待處理（換機續作，見 handoff；2026-10-08） |
 | [本機 permission-lifecycle 稽核無資料可跑（rule-log 不存在、analyze 腳本路徑不符）](items/close-check-rumi-item-91-permission-lifecycle-no-audit-data-local.md) | 待處理（需裁示 hook 資料目錄；2026-10-08） |
 | [其他 agent-workspace 專案仍残留「輕量／重量路徑」舊用語](items/close-check-rumi-item-92-other-projects-old-light-heavy-path-terms.md) | 待處理（需裁示範圍；2026-10-08） |
 | [`/permissions-organize` analyze 候選 rule 全為暫存目錄路徑，未自動新增](items/close-check-rumi-item-93-permissions-organize-analyze-scratch-path-candidates-not-added.md) | 待處理（需裁示權限範圍；2026-10-08） |
+| [【預防方向】多 session 併發寫入共用 repo 造成 peer WIP／編號撞號／索引列重複的根本預防](items/close-check-rumi-item-94-prevention-concurrent-peer-wip-and-numbering.md) | 待處理（需使用者裁示方向；2026-10-08） |
+| [【預防方向】auto-mode 分類器反覆擋下 NAS commit／push／archive 動作](items/close-check-rumi-item-95-prevention-classifier-block-on-nas-git-actions.md) | 待處理（需使用者裁示方向；2026-10-08） |
+| [【預防方向】permission-lifecycle 資料目錄單一化並將 runtime 產物排除於版控](items/close-check-rumi-item-96-prevention-permission-lifecycle-single-data-dir.md) | 待處理（需使用者裁示方向；2026-10-08） |
+| [【預防方向】agent-space-rumi 本機 clone 反覆 DIVERGED](items/close-check-rumi-item-97-prevention-local-clone-diverged.md) | 待處理（需使用者裁示方向；2026-10-08） |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
