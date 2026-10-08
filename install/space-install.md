@@ -20,6 +20,20 @@ powershell -NoProfile -File "$env:USERPROFILE\.claude\agent-space-rumi\install\s
 
 若 `$env:USERPROFILE\.claude\agent-space-rumi` 完全不存在（全新機器），腳本會先自動 clone，再繼續走部署檢查；若已存在，直接走 sync-status 分流（`DIRTY`/`UNREACHABLE` 會拒絕並中止，不動任何部署目標）。
 
+## 授權規則（bootstrap 成功後接著執行）
+
+`synology-git-backend` 是 NAS 發布的唯一入口，沒有 allow rule 時每次發布都會跳權限提示或被 auto-mode 分類器擋下。bootstrap 腳本回報 `RESULT: OK` 後，用 permission-lifecycle 的 `add-rule` 冪等補上下列兩條 user-wide allow rule（已存在則 no-op，不重複新增）：
+
+```
+powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\hooks\permission-lifecycle\permission-lifecycle-clean.ps1" -Action add-rule -Rule "Bash(powershell -NoProfile -File *synology-git-backend.ps1*)"
+powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\hooks\permission-lifecycle\permission-lifecycle-clean.ps1" -Action add-rule -Rule "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File *synology-git-backend.ps1*)"
+```
+
+- 一律用 `hooks\permission-lifecycle\` 底下那份腳本（真實資料目錄），不要用 `skills\permission-lifecycle\` junction 底下那份，後者的資料目錄解析會指到 clone（見 close-check-rumi item 76）。
+- 規則只針對 `synology-git-backend.ps1`，範圍刻意收窄；`remove` 等破壞性操作仍由 permission-lifecycle 的 PreToolUse hard-deny 把關，不因這兩條 allow rule 而放寬。
+- 若 `hooks\permission-lifecycle\permission-lifecycle-clean.ps1` 不存在（`permission-lifecycle` 尚未部署），不要失敗中止：在回報中標明「授權規則未補，permission-lifecycle 尚未部署」。
+- 這兩條規則會寫入 user-wide `settings.json`，屬非唯讀動作；已存在 `PowerShell(*synology-git-backend*)` 的機器仍要補這兩條，因為 Bash 工具與 PowerShell 工具的規則是分開比對的。
+
 ## 回報
 
 把腳本的完整 stdout 如實回報給使用者，包含：
@@ -28,6 +42,7 @@ powershell -NoProfile -File "$env:USERPROFILE\.claude\agent-space-rumi\install\s
 - 同步狀態被拒絕的原因（若中止於此）
 - 每個 manifest 項目的最終狀態一覽（`<id>: OK` 或 `<id>: <check前狀態> -> <check後狀態>`）
 - 是否有 `CONFLICT`/`SOURCE_MISSING` 項目卡住需要使用者裁示（此時不可自行加 `-Force` 重跑）
+- 授權規則步驟的結果（兩條 `Added:` 或已存在的 no-op，或「未補」的原因）
 - 最後一行 `RESULT: OK` / `RESULT: PARTIAL` / 其他拒絕原因
 
 不自行改寫、精簡或省略腳本輸出後再摘要——原始輸出就是回報內容本身。
