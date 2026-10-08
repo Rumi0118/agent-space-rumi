@@ -63,3 +63,7 @@ whole-file diff for the concurrently active session also editing this file」—
 本 session 剛好在每次 commit 前都習慣性 `git fetch` 核對，換一個沒有這個習慣的執行脈絡，同樣的
 時序碰撞就會直接變成 §17 描述的「靜默覆寫」事故。不改變本項既有優先權判斷，僅作為第 5 個併發
 碰撞實例補充佐證。
+
+## 結案（2026-10-08）
+
+使用者裁示結案：由 [[close-check-rumi-item-94-prevention-concurrent-peer-wip-and-numbering]] 取代（步驟 2 live-peer 30 分鐘跳過規則、時間戳加短 hash 編號、腳本冪等補索引列）。僅剩「兩個 session 同一秒動手」的極小窗口，不另建鎖；若再出現實際碰撞即重開。
