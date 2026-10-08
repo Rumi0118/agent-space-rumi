@@ -214,6 +214,9 @@ switch ($Action) {
     'add-rule' {
         if (-not $Rule) { throw "-Rule <string> required for add-rule." }
         $settings = Read-UserSettings
+        # settings.json may have no permissions / allow yet (fresh machine): create them instead of failing.
+        if (-not $settings.PSObject.Properties['permissions']) { $settings | Add-Member -NotePropertyName permissions -NotePropertyValue ([PSCustomObject]@{}) }
+        if (-not $settings.permissions.PSObject.Properties['allow']) { $settings.permissions | Add-Member -NotePropertyName allow -NotePropertyValue @() }
         $before = @($settings.permissions.allow)
         if ($before -contains $Rule) {
             Write-Output "Rule already present in user-wide allow list: $Rule"

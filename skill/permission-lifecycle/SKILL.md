@@ -1,7 +1,7 @@
 ---
 name: permission-lifecycle
 description: Use when managing Claude Code permission rules ??creating, archiving, or auditing allow/deny rules
-version: v1.18.0
+version: v1.18.1
 ---
 
 # permission-lifecycle
@@ -442,3 +442,5 @@ This asset is outcome-driven. On completion of a session using permission-lifecy
 4. If a new error or caveat surfaces that future runs should avoid, record it via `/wiki-save` to the personal LLM wiki instead of an asset-local file.
 5. If the user's original text prompted this update, append it verbatim to `USER-PROMPT.md`.
 6. Deliver only when the goal bullets are satisfied.
+
+- **`add-rule` on a settings.json without `permissions`/`allow` (v1.18.1)**: the verb now creates the missing keys instead of failing with a property-not-found error (fresh machine whose user-wide settings.json holds only hooks). Covered by `tests/self/test-add-rule.ps1`.
