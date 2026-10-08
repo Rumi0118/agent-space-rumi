@@ -16,7 +16,7 @@
 - Destructive whitelist 是硬編碼陣列（v1.7.0），要新增條目請改 `hook-pretooluse-block.ps1` 頂端 `$Whitelist` 並走 asset-governance workflow bump minor；不做動態 UI、不做互動式編輯器。
 - 稽核 CLI 只碰 user-wide `~/.claude/settings.json`（v1.8.0）：`remove-rule` / `add-rule` / `update-watermark` / `clear-audit-flag` 都不動 project-level `.local.json`。要動 project-level 請人工編輯。
 - 程式碼只有一份，住在本 skill 目錄（`hooks/`、`script/`、`tests/self/`）；執行期資料（`*.jsonl`、`watermark.json`、`pending-audit.json`、`analysis-check-state.json`、`analysis-reminded-*.flag`）固定放資料目錄 `$env:PL_DATA_DIR`（未設則 `~/.claude/hooks/permission-lifecycle/`），不從腳本位置推導，也不進 git（`.gitignore` 已列）。
-- 稽核 rule 數統一由 `lib-analysis.ps1` 的 `Get-PLRuleCount` 計算（只算 user-wide `settings.json` 的 allow），`update-watermark` 與 SessionStart hook 共用同一函式，不再與 project-level 取聯集。
+- 稽核 rule 數統一由 `lib-analysis.ps1` 的 `Get-PLRuleCount` 計算（只算該台機器 user-wide `settings.json` 的 allow），`update-watermark` 與 SessionStart hook 共用同一函式，不與 project-level 取聯集；數字以每台機器為單位，各台不同屬正常，不跨機比對或同步，稽核觸發只看該機相對自己上次 watermark 的成長量。
 - 暫存位置（`\tmp\`、`\tmp_*`、`\scratchpad\`、`\staging\`、`\.trash\`、`\Temp\`）的 Edit/Write/Bash 紀錄在分析階段就被濾掉，不會變成 rule 候選；原始 `execution-log.jsonl` 不動。
 - 本 asset 依 asset-set 規範屬 functional kind，正式必要檔案為 `README.md`／`USER-PROMPT.md`／`SKILL.md`（2026-09-30 結構補齊）；舊式 `CHANGELOG.md`／`PURPOSE.md` 已整份刪除（2026-09-30），版本紀錄一律看 `SKILL.md` frontmatter + git history，不設獨立 CHANGELOG；使用者原文一律寫進 `USER-PROMPT.md`。刪除前已確認其設計決策/背景敘述絕大多數已重複記載於現行 `SKILL.md`，唯一不重複的操作性踩雷（PS 輸出檔案 CJK 編碼需用 `WriteAllText`+UTF8 no BOM，避免 `Set-Content` 走 CP950 產生 mojibake）已另存個人 LLM wiki `inbox/session-20260930-162258-permission-lifecycle-encoding-caveat.md`。
 - 完整 hook 邏輯、I/O 契約、CLI 參數判準、目錄結構、從零安裝步驟見 `SKILL.md`。

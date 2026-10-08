@@ -1,7 +1,7 @@
 ---
 name: permission-lifecycle
 description: Use when managing Claude Code permission rules ??creating, archiving, or auditing allow/deny rules
-version: v1.17.0
+version: v1.17.1
 ---
 
 # permission-lifecycle
@@ -411,7 +411,7 @@ powershell -ExecutionPolicy Bypass -File "<permission-lifecycle-hook-script>\scr
 
 ## Limitations
 
-- The audit rule count is **user-wide `~/.claude/settings.json` only** (v1.17.0, reversing the earlier union with `C:\ClaudeCode\.claude\settings.local.json`). Project-scoped rule growth no longer moves the audit delta; the cleanup direction stays governed by §D (always user-wide).
+- The audit rule count is **per machine and per user-wide `settings.json` only** (v1.17.0, reversing the earlier union with a project-level `settings.local.json`; made machine-neutral in v1.17.1). Every machine counts its own user-wide `permissions.allow` with the same `Get-PLRuleCount`, so the absolute number differs between machines and is never compared or synchronized across them. `watermark.json`, `rule-log.jsonl` and `pending-audit.json` live in each machine's own data directory and are git-ignored; the audit trigger is only the growth (`currentCount - watermark`) against that same machine's own last watermark. Project-scoped rule growth never moves the audit delta; the cleanup direction stays governed by Section D (always user-wide).
 - **Scratch locations are filtered at analysis time** (v1.17.0): `Get-ExecEntries` drops Edit/Write `file_path` and Bash/PowerShell `cmd` values containing `\tmp\`, `\tmp_*`, `\scratchpad\`, `\staging\`, `\.trash\` or `\Temp\`, so they never become wildcard or path-cluster candidates (parent-prefix keys are not inflated either). The raw `execution-log.jsonl` is untouched.
 - **PreToolUse registration is a deployment fact, not guaranteed by this skill**: if `hook-pretooluse-block.ps1` is not registered in `settings.json`, neither the hard-deny backstop nor `execution-log.jsonl` / `deny-log.jsonl` / `whitelist-log.jsonl` writes happen. Check the `hooks` block after install.
 - pattern<->rule matching is a **loose substring heuristic** (`Test-PatternCovered`): it may over- or under-match coverage, and still requires human judgment during audits.
