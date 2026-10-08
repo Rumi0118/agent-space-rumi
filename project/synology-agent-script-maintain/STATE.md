@@ -17,10 +17,11 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（121 項）
+## 已完成索引表（122 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-08 | 2026-10-08 完成（permission-lifecycle v1.19.0，commit 2ab7aa8）；原待辦：分析以整串命令比對規則，複合命令的後半段被誤判已涵蓋；`Test-CommandCovered` 改逐段判斷 | [archive/todo-analysis-compound-command-segment-coverage-20261008.md](archive/todo-analysis-compound-command-segment-coverage-20261008.md) |
 | 2026-10-08 | 2026-10-08 完成（permission-lifecycle v1.18.0，commit 13dcace）；原待辦：分析腳本只讀 user-wide 規則，專案層已涵蓋的 pattern 仍判 `[NO RULE]`；新增 `Get-EffectiveAllowRules`，analyze／Signal A／B／UserPromptSubmit hook 的涵蓋判斷納入專案層，並修正不合法萬用字元規則會中斷分析的問題 | [archive/todo-permission-lifecycle-analysis-ignores-project-level-rules-20261008.md](archive/todo-permission-lifecycle-analysis-ignores-project-level-rules-20261008.md) |
 | 2026-10-08 | 2026-10-08 完成（改 commands/permissions-organize.md，commit 173c626）；原待辦：`/permissions-organize` 沒涵蓋所有範圍——`[NO RULE]` 逐項處理（加 rule 或寫待辦）、whitelist／deny log 檢查、回報格式五範圍各一行 | [archive/todo-permissions-organize-all-scopes-no-rule-and-logs-20261008.md](archive/todo-permissions-organize-all-scopes-no-rule-and-logs-20261008.md) |
 | 2026-10-08 | 2026-10-08 完成（改 commands/permissions-organize.md，兩層都檢查，commit 2ea7499）；原待辦（`/close-check-rumi` 步驟 6）：`/permissions-organize` 只稽核 user-wide（0 條），漏掉專案層 `settings.local.json` 432 條 allow，回報「0 項變更」失真；改 `commands/permissions-organize.md` 讓兩層都檢查 | [archive/todo-permissions-organize-misses-project-level-rules-20261008.md](archive/todo-permissions-organize-misses-project-level-rules-20261008.md) |
@@ -143,7 +144,7 @@
 | 2026-10-08 | 2026-09-08 新增待辦：`publish` pull 出現 `Cannot rebase onto multiple branches`——已由根因修復解決：backend v2.17.0 起 pull 改為 `git pull --rebase --autostash origin <目前分支>`、push 同樣指定分支名，不再需要手動補 `git push` | [archive/done-pull-rebase-multiple-branches-20260908.md](archive/done-pull-rebase-multiple-branches-20260908.md) |
 | 2026-10-08 | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇 peer noise 檔使 `git pull --rebase origin` 失敗——已解決：backend v2.17.0 pull 加 `--autostash` 與明確分支名（取代舊待辦的「失敗改走 ssh push」，使用者 2026-10-08 裁示），測試 `tests/publish-pull-autostash.tests.ps1` | [archive/done-publish-ignorenoise-rebase-fail-20260914.md](archive/done-publish-ignorenoise-rebase-fail-20260914.md) |
 
-## 待辦索引表（34 項）
+## 待辦索引表（33 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -218,4 +219,3 @@
 [archive/done-architecture-decision-20260902.md](archive/done-architecture-decision-20260902.md)。
 | [待辦：NAS 上 item 檔「scp 覆蓋 + pathspec commit」固定動作包成 wrapper action](items/todo-nas-item-file-publish-wrapper-20261008.md) | pending |
 | [待辦：manifest 逐項 check＋MISMATCH create 固定動作包成 script](items/todo-check-all-items-wrapper-20261008.md) | pending |
-| [待辦：permission-lifecycle 分析改為複合命令逐段判斷涵蓋](items/todo-analysis-compound-command-segment-coverage-20261008.md) | pending |
