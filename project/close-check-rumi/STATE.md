@@ -191,6 +191,7 @@
 | [tmp/wp 殘留暫存含 junction](archive/close-check-rumi-item-100-tmp-wp-leftover-with-junctions.md) | 已解決（2026-10-08：tmp/wp 已不存在，真實目錄完整） |
 | [item：使用者網路分享上可能殘留 victim.zip，且 archive-move 真正目的地未定](items/close-check-rumi-item-20261008-111212-b7c2-archive-move-victim-zip-leftover-and-destination.md) | pending |
 | [item：尚待使用者裁示的既有項目彙整（本輪未動）](items/close-check-rumi-item-20261008-111213-d4e9-held-back-rulings-summary.md) | pending |
+| [【預防方向】步驟 2 只 commit 確認沒問題的檔案，別的 session 可能還在寫的一律跳過](items/close-check-rumi-item-20261008-143000-a7f3-prevention-skip-peer-wip-commit-only-verified.md) | 處理中（2026-10-08） |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
