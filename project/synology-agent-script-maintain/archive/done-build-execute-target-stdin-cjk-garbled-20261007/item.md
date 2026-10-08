@@ -97,13 +97,34 @@ STDIN 若帶 UTF-8 BOM 也能解析（對應 AC-2，由 `bom-stdin` 驗）；既
   - `skills/project-run/tests/self/cov-execute-division-1.ps1`：守的是「project-run SKILL 不複述 build-execute-target 機制」，本變更未動 project-run，成立。
   - 其餘 repo 內 `build-execute-target` 引用：searched, 僅 execute-division 自身與上述 self test，無其他關聯。
 
+## QA 結果（2026-10-08）
+
+逐項 AC：
+
+| AC | 結果 | 證據 |
+|---|---|---|
+| 1 | PASS | CP950 子行程下 `cjk-stdin` GREEN（逐字比對 user_prompt／title／scope／snapshot）；舊腳本同案例 RED；git-bash 真實 pipe e2e 亦正確 |
+| 2 | PASS | `bom-stdin` 新 GREEN／舊 RED（JSON 解析失敗） |
+| 3 | PASS | `payload-file-cjk`／`-cjk-bom`／`-wins` GREEN；缺檔、空檔、純空白、無效 JSON 皆 exit 2 且不寫檔 |
+| 4 | PASS | 既有 7 案例新舊腳本皆 GREEN |
+| 5 | PASS | 舊腳本 8 GREEN／9 RED，新腳本 17 GREEN／0 RED；`child-codepage-non-utf8` 證明 harness 有鑑別力 |
+| 6 | PASS | SKILL.md 0.5.1 且載明三點；tests/self 失敗 8 = 基準 8（diff SAME） |
+| 7 | PASS | `git diff --stat` 僅 3 檔；§3 check-references 已執行並逐一確認（見「Execute 證據」） |
+| 8 | PASS | 收尾見 Session Log；`check-state-items-consistency.ps1` exit 0 |
+
+§3、§11 皆通過。`qa-coverage-verifier` 事後審查第 1 輪：8 項 AC 全 PASS，另提出不屬本 Contract 的後續項（未修，另列）：
+
+- M-1：`tests/self/finalize-diff.ps1`、`snapshot-emit.ps1` 寫死不存在的 `C:\Users\User\...` 路徑，改動前後皆失敗（既有缺陷），故對 finalize/snapshot 路徑無回歸覆蓋。
+- M-2：`ConvertFrom-Utf8Bytes` 遇無效 UTF-8 位元組會靜默換成 U+FFFD；若落在字串欄位內 JSON 仍有效，違反 fail-closed 精神。建議後續改 `UTF8Encoding($false, $true)` 並補案例。
+- m-1：`-PayloadFile` 排在 param 第一位（repo 內呼叫皆具名，無影響）。m-3：目錄路徑的錯誤訊息為 "does not exist"，不精確。
+
 ## State Tracker
 
 - 目前目標：修 build-execute-target.ps1 讀 STDIN 的 UTF-8 解碼，並加 `-PayloadFile`
-- 目前階段與進度：Execute 完成（6 項全 GREEN；agent-framework 本機 commit 0a239c9）
+- 目前階段與進度：QA 完成（AC-1..8 全 PASS），closeout 完成
 - 已完成：Tier 判定、現況確認、Contract、Plan、Plan QA Gate、Execute
 - 阻塞：無
-- 下一步：QA（AC-1..8 逐項、§3、§11、qa-coverage-verifier）→ closeout/archive
+- 下一步：等使用者裁示 push（agent-framework、agent-space-rumi）
 - 關鍵檔案：`agent-framework/skills/execute-division/script/build-execute-target.ps1`、`tests/script/run-all.ps1`、`SKILL.md`
 - 待決：push 授權（agent-framework、agent-space-rumi）
 
@@ -112,3 +133,5 @@ STDIN 若帶 UTF-8 BOM 也能解析（對應 AC-2，由 `bom-stdin` 驗）；既
 - 2026-10-08 Contract：item 轉資料夾（§12），實測重現亂碼，寫 Contract。
 - 2026-10-08 Plan：寫 Plan 與 4 分支；Plan QA Gate 3 輪（8 項→5 Minor→2 Minor 皆已修；第 3 輪補 AC-3/AC-6 同給以檔案為準，屬澄清非擴張）後 PASS。
 - 2026-10-08 Execute：Divide→design→6 項 RED→GREEN；修 script（raw bytes UTF-8＋BOM 容忍＋-PayloadFile）、run-all 加 10 case、SKILL 0.5.1；§3 關聯檢查完成；agent-framework commit 0a239c9（未 push）。
+- 2026-10-08 QA：AC-1..8 PASS；§3、§11 通過；qa-coverage-verifier 1 輪，提出 M-1/M-2 後續項（不屬 Contract，未修）。
+- 2026-10-08 Closeout：改名 done-、搬 archive、STATE.md 改列已完成。

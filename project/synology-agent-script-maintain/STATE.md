@@ -17,13 +17,14 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（120 項）
+## 已完成索引表（121 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
 | 2026-10-08 | 2026-10-08 完成（permission-lifecycle v1.18.0，commit 13dcace）；原待辦：分析腳本只讀 user-wide 規則，專案層已涵蓋的 pattern 仍判 `[NO RULE]`；新增 `Get-EffectiveAllowRules`，analyze／Signal A／B／UserPromptSubmit hook 的涵蓋判斷納入專案層，並修正不合法萬用字元規則會中斷分析的問題 | [archive/todo-permission-lifecycle-analysis-ignores-project-level-rules-20261008.md](archive/todo-permission-lifecycle-analysis-ignores-project-level-rules-20261008.md) |
 | 2026-10-08 | 2026-10-08 完成（改 commands/permissions-organize.md，commit 173c626）；原待辦：`/permissions-organize` 沒涵蓋所有範圍——`[NO RULE]` 逐項處理（加 rule 或寫待辦）、whitelist／deny log 檢查、回報格式五範圍各一行 | [archive/todo-permissions-organize-all-scopes-no-rule-and-logs-20261008.md](archive/todo-permissions-organize-all-scopes-no-rule-and-logs-20261008.md) |
 | 2026-10-08 | 2026-10-08 完成（改 commands/permissions-organize.md，兩層都檢查，commit 2ea7499）；原待辦（`/close-check-rumi` 步驟 6）：`/permissions-organize` 只稽核 user-wide（0 條），漏掉專案層 `settings.local.json` 432 條 allow，回報「0 項變更」失真；改 `commands/permissions-organize.md` 讓兩層都檢查 | [archive/todo-permissions-organize-misses-project-level-rules-20261008.md](archive/todo-permissions-organize-misses-project-level-rules-20261008.md) |
+| 2026-10-08 | 2026-10-07 新增待辦：build-execute-target.ps1 STDIN 含 CJK 在 PS 5.1 亂碼；2026-10-08 完成：STDIN 改讀 raw bytes 以 UTF-8 解碼（容忍 BOM）、新增 `-PayloadFile`（優先於 STDIN）、回歸套件在 chcp 950 子行程下 17 案例 GREEN、SKILL.md 0.5.1（agent-framework 本機 commit 0a239c9，尚未 push）；後續項見 item QA 節 | [archive/done-build-execute-target-stdin-cjk-garbled-20261007/item.md](archive/done-build-execute-target-stdin-cjk-garbled-20261007/item.md) |
 | 2026-10-08 | 2026-10-08 完成：`check-remote-sync.tests.ps1` 指向過時 NAS 路徑——RemoteRoot 改 `/home/jenkins/agent-space-rumi`、遠端基底改 `skill/synology-git-backend`，雜湊前把成對 CRLF 正規化為 LF（`Get-NormalizedSha256`）；新增 `tests/self/check-remote-sync-paths-and-eol.ps1` 探針（含三種變異驗證）；全套回歸 33 檔 0 失敗（commit 28c09b6）。另：`close-check-rumi` 專案 `close-check-rumi-item-20261008-172000-b7e3-leftover-followups.md` 也追蹤同一失敗，可一併結案 | [archive/done-check-remote-sync-tests-stale-claude-skills-path-20261008/item.md](archive/done-check-remote-sync-tests-stale-claude-skills-path-20261008/item.md) |
 | 2026-09-30 | 2026-09-30 新增待辦：agent-framework 的 install-items.json 缺少新資產 contract-check 的 manifest 項目，manifest 全 OK 不代表本機已部署此 capability；2026-10-08 結案：`contract-check-skill`／`contract-check-command` 已收錄於 framework-lifecycle manifest（install-items.json） | [archive/todo-framework-manifest-missing-contract-check-20260930.md](archive/todo-framework-manifest-missing-contract-check-20260930.md) |
 | 2026-10-08 | 2026-10-08 完成：`archive-move` 設定缺欄位——`Get-Config` 在記憶體補齊缺失／null 欄位（空字串保留、不回寫檔案）；空目的地時錯誤訊息點名 `archiveShareRoot`/`-DestShare`；wrapper v1.3.7；分享不可達與真實封存目的地仍由使用者決定（範圍外） | [archive/done-archive-move-dest-share-config-null-20261007/item.md](archive/done-archive-move-dest-share-config-null-20261007/item.md) |
@@ -215,6 +216,5 @@
 與退役中舊資產（`synology-git-tools`／`script-steward`／`skills-manager`／`todo-sync` 等）的
 交接紀錄。完整背景與範圍決策見
 [archive/done-architecture-decision-20260902.md](archive/done-architecture-decision-20260902.md)。
-| 2026-10-07 | 2026-10-07 新增待辦：build-execute-target.ps1 STDIN 含 CJK 在 PS 5.1 亂碼（/close-check-rumi 步驟 1 發現） | [items/todo-build-execute-target-stdin-cjk-garbled-20261007/item.md](items/todo-build-execute-target-stdin-cjk-garbled-20261007/item.md) |
 | [待辦：NAS 上 item 檔「scp 覆蓋 + pathspec commit」固定動作包成 wrapper action](items/todo-nas-item-file-publish-wrapper-20261008.md) | pending |
 | [待辦：manifest 逐項 check＋MISMATCH create 固定動作包成 script](items/todo-check-all-items-wrapper-20261008.md) | pending |
