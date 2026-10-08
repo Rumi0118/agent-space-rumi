@@ -26,3 +26,5 @@
 - **本輪已處理**：`ENV.md` 與 `test_0031` 內容完整（新增「讀取 checklist 文件」說明與第 9 輪記錄，修改時間已 25 分鐘沒變動），以路徑限定在 NAS 原生 commit 並 push（`437ace6`），本機 clone 已快轉同步。
 - **為什麼剩下兩個不能代處理**：`SNQ-WIKI-ARCHITECTURE.md` 是進行中的編輯，commit 會發布半成品；`CONTRACT-PLAN-EXECUTE-QA-SPEC.md` 的差異不是有意修改，commit 會把 escape 雜訊寫進治理規格。
 - **建議下一步**：等 SNQ 那個 session 收尾自行 commit；`CONTRACT-PLAN-EXECUTE-QA-SPEC.md` 的工作區版本由其擁有者確認後 `git checkout --` 還原或有意識地 commit。完成後 agent-workspace 才能達到「HEAD 一致且 status 全乾淨」。
+
+- **同輪另見**：NAS `agent-space-rumi` 工作區有 `items/close-check-rumi-item-96-...md` 未提交修改（他 session 進行中，本輪不代為 commit，建議由其擁有者收尾後確認 `git status` 乾淨）。
