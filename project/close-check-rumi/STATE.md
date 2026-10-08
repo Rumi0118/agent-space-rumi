@@ -189,6 +189,8 @@
 | [agent-workspace NAS 工作區有他 session 進行中的未提交改動](items/close-check-rumi-item-98-agent-workspace-nas-dirty-concurrent-session.md) | 待處理（等對方 session 收尾；2026-10-08） |
 | [NAS 上殘留多個 _sync-* 分支](items/close-check-rumi-item-99-stale-sync-branches-on-nas.md) | 待處理（逐一確認已合併後刪除；2026-10-08） |
 | [tmp/wp 殘留暫存含 junction](items/close-check-rumi-item-100-tmp-wp-leftover-with-junctions.md) | 待處理（先移除 junction 再封存；2026-10-08） |
+| [item：使用者網路分享上可能殘留 victim.zip，且 archive-move 真正目的地未定](items/close-check-rumi-item-20261008-111212-b7c2-archive-move-victim-zip-leftover-and-destination.md) | pending |
+| [item：尚待使用者裁示的既有項目彙整（本輪未動）](items/close-check-rumi-item-20261008-111213-d4e9-held-back-rulings-summary.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
