@@ -4,7 +4,7 @@
 
 - 本機 PC 已完成 `/framework-install` 與 `/space-install`；其他 3 台 PC 尚未 pull 並執行這兩個 install，因此缺少本輪新增的部署項（含 `/contract-check`）與步驟 5「重驗既有待辦」規則。
 - `project/synology-agent-script-maintain/items/todo-permission-lifecycle-audit-merged-source-20260925.md:47` 仍有過時引用。
-- `check-remote-sync.tests.ps1` 已知失敗；framework-lifecycle hermetic profile 下有 11 個既有測試失敗。
+- ~~`check-remote-sync.tests.ps1` 已知失敗~~（2026-10-08 已解決：synology-agent-script-maintain 的 Tier 1 項目，origin `fc9a20a`；本項不再追蹤）；framework-lifecycle hermetic profile 下有 11 個既有測試失敗。
 - f2a6 變更於 e5966fb 修補自相矛盾後沒有再跑 QA subagent；其 execute-target baseline 因 DirectoryNotFoundException 未備份。
 - 可能需縮窄 PreToolUse matcher。
 
