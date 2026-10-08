@@ -1486,3 +1486,4 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 事故完整記錄見 [[close-check-rumi-item-47-item-numbering-race-no-lock]] 2026-10-06 補充段落，
 本節不重複敘述技術細節，僅記錄本輪已完成復原、`STATE.md` 現況已不再遺漏對方任何索引列。
 | [【預防方向】pending item 呈現給使用者前先重驗現象是否仍成立，已解決者自行封存](items/close-check-rumi-item-20261008-150000-f2a6-prevention-stale-items-recheck-before-asking.md) | 待處理（方向已記，需走治理流程改 close-check-rumi.md，待使用者同意） |
+| [close-check-rumi 2026-10-08 收尾：live peer 未同步與未發布 commit](items/close-check-rumi-item-20261008-162500-7b3e-live-peer-skip-and-unpublished-framework-commit.md) | pending |
