@@ -83,17 +83,32 @@ STDIN 若帶 UTF-8 BOM 也能解析（對應 AC-2，由 `bom-stdin` 驗）；既
 - 共用 repo 防護：分支 3 若 `git status`／diff 出現三檔以外的變更，先判定是否本分支造成；非本分支（peer session）者不處理、不還原，commit 一律用 `git commit --only -- <三個路徑>`。
 - 治理流程：本改動全程在 project-run Tier 1（execute-division/execute-item）內執行，即為 SKILL.md 改動所走的治理流程。
 
+## Execute 證據
+
+執行方式：Tier 1，`execute-division` Divide 建 `target-20261008-stdin-cjk-fix`，`execute-item` 6 項（4 分支項＋scope-and-commit＋rollup），全程 RED→GREEN，完成後 `complete_context.ps1` 寫入 `_audit.log`。agent-framework 本機 commit `0a239c9`（基準 `0b6c343`，僅 3 檔，**尚未 push**）。
+
+- baseline vs after：`tests/self` 失敗清單 8 = 8（無新增失敗）；`tests/script/run-all.ps1` 舊版 7/7 GREEN，新增 10 個 case 後舊 script 下 9 個 RED（child-codepage 為 harness 前置條件），新版 17 GREEN / 0 RED。
+- 測試 harness 以 `chcp 950` 子行程餵 raw UTF-8 bytes，證明解碼不依賴 console code page；另以真實 Git Bash pipe e2e 驗證 CJK 正確。
+- 三檔皆為「純 ASCII＋BOM＋CRLF」（asset-set#31）。
+- check-references（§3）：對 3 個變更檔掃描，回報的關聯檔逐一重讀——
+  - `skills/execute-division/SKILL.md`（Divide 步驟 2、script 契約段）：已同步更新為 UTF-8 STDIN／-PayloadFile，語意成立。
+  - `skills/project-run/SKILL.md`、`commands/project-run.md`：僅以 `[[execute-division]]` 引用 Reuse→Plan→Divide→Dispatch 流程，未涉 STDIN 編碼細節，語意成立。
+  - `skills/execute-item/*`、`skills/asset-set/*`、`close-session-check`、`framework-lifecycle` 等：命中的是 `README.md`/`SKILL.md` 一般字樣（basename 比對），與本變更無語意關聯。
+  - `skills/project-run/tests/self/cov-execute-division-1.ps1`：守的是「project-run SKILL 不複述 build-execute-target 機制」，本變更未動 project-run，成立。
+  - 其餘 repo 內 `build-execute-target` 引用：searched, 僅 execute-division 自身與上述 self test，無其他關聯。
+
 ## State Tracker
 
 - 目前目標：修 build-execute-target.ps1 讀 STDIN 的 UTF-8 解碼，並加 `-PayloadFile`
-- 目前階段與進度：Plan 完成（Plan QA Gate 第 3 輪 PASS）
-- 已完成：Tier 判定、現況確認、Contract、Plan、Plan QA Gate
+- 目前階段與進度：Execute 完成（6 項全 GREEN；agent-framework 本機 commit 0a239c9）
+- 已完成：Tier 判定、現況確認、Contract、Plan、Plan QA Gate、Execute
 - 阻塞：無
-- 下一步：Execute（Divide 建 execute-target，分支 0→3）
+- 下一步：QA（AC-1..8 逐項、§3、§11、qa-coverage-verifier）→ closeout/archive
 - 關鍵檔案：`agent-framework/skills/execute-division/script/build-execute-target.ps1`、`tests/script/run-all.ps1`、`SKILL.md`
-- 待決：push 授權
+- 待決：push 授權（agent-framework、agent-space-rumi）
 
 ## Session Log
 
 - 2026-10-08 Contract：item 轉資料夾（§12），實測重現亂碼，寫 Contract。
 - 2026-10-08 Plan：寫 Plan 與 4 分支；Plan QA Gate 3 輪（8 項→5 Minor→2 Minor 皆已修；第 3 輪補 AC-3/AC-6 同給以檔案為準，屬澄清非擴張）後 PASS。
+- 2026-10-08 Execute：Divide→design→6 項 RED→GREEN；修 script（raw bytes UTF-8＋BOM 容忍＋-PayloadFile）、run-all 加 10 case、SKILL 0.5.1；§3 關聯檢查完成；agent-framework commit 0a239c9（未 push）。
