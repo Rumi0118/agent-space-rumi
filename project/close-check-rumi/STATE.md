@@ -1502,3 +1502,4 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [2026-10-09 permissions-organize：user-wide 0 條、專案層 455 條；[NO RULE] 高頻 pattern 皆未加 rule](items/close-check-rumi-item-20261009-070000-e5b1-permissions-no-rule-ssh-cd-fwchecks-rerun.md) | pending |
 | [check-all-items wrapper 被使用者要求還原後待重做；本機 clone 因本地獨有 commit 再度做了對齊](items/close-check-rumi-item-20261009-024500-f3b1-check-all-items-redo-pending-and-clone-realign.md) | pending |
 | [2026-10-09 permissions-organize（close-check 步驟 6）：user-wide 68／專案層 2257，無可移除項，[NO RULE] 皆未加 rule](items/close-check-rumi-item-20261009-083000-7c1e-permissions-audit-68-2257-no-rule-unchanged.md) | pending |
+| [本地 clone 獨有 4 個 commit（ps-lint-encoding 專案 Contract gate FAIL 中途狀態）已備份分支並對齊 NAS，需裁示是否經 NAS 端重做](items/close-check-rumi-item-20261010-032900-a7d3-local-only-commits-backed-up-ps-lint-encoding.md) | pending |
