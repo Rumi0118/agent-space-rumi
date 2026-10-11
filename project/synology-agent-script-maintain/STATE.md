@@ -220,3 +220,4 @@
 [archive/done-architecture-decision-20260902.md](archive/done-architecture-decision-20260902.md)。
 | [待辦：NAS 上 item 檔「scp 覆蓋 + pathspec commit」固定動作包成 wrapper action](items/todo-nas-item-file-publish-wrapper-20261008.md) | pending |
 | [待辦：manifest 逐項 check＋MISMATCH create 固定動作包成 script](items/todo-check-all-items-wrapper-20261008.md) | pending |
+| [待辦：agent-framework 側分支 push＋NAS ff-merge 固定動作包成 action](items/todo-agent-framework-sidebranch-push-ff-merge-20261011.md) | pending |
