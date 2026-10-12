@@ -1506,4 +1506,5 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [2026-10-10 permissions-organize（/close-check-rumi 步驟 6）：user-wide 68／專案層 2268，僅移除 1 條，[NO RULE] 高頻 pattern 皆未加 rule](items/close-check-rumi-item-20261010-034000-c8e2-permissions-audit-68-2268-no-rule-unchanged.md) | pending |
 | [permission-lifecycle analyze 把已有 user-wide rule 涵蓋的指令標成 [NO RULE]](items/close-check-rumi-item-20261011-210957-1564-analyze-no-rule-false-positive.md) | pending |
 | [[NO RULE] 高頻 cd 開頭複合指令與 powershell -Command／-ExecutionPolicy Bypass -File 任意檔不加 rule](items/close-check-rumi-item-20261011-210957-b4ba-no-rule-cd-compound-not-ruled.md) | pending |
-| [agent-workspace 本機 clone 出現他 session 未提交寫入（todo-project-run-lightweight-process-token-budget.md）](items/close-check-rumi-item-20261012-094848-546a-aw-local-clone-peer-wip.md) | pending |
+| [agent-workspace 本機 clone 出現他 session 未提交寫入（todo-project-run-lightweight-process-token-budget.md）](archive/close-check-rumi-item-20261012-094848-546a-aw-local-clone-peer-wip.md) | 已解決 2026-10-12：該 todo 已由 project-run 輕量化 session 在 NAS 端 commit（540c654 封存為 done-），本機 clone status 乾淨、四 repo 三層一致 |
+| [project-run 輕量化收尾後的非阻塞後續觀察（README 用語、Tier 3 超 6 步、Contract phase commit 歧義、最終 QA 涵蓋）](items/close-check-rumi-item-20261012-213500-7c3a-project-run-lightweight-followups.md) | pending |
