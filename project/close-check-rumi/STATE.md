@@ -1508,3 +1508,4 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [[NO RULE] 高頻 cd 開頭複合指令與 powershell -Command／-ExecutionPolicy Bypass -File 任意檔不加 rule](items/close-check-rumi-item-20261011-210957-b4ba-no-rule-cd-compound-not-ruled.md) | pending |
 | [agent-workspace 本機 clone 出現他 session 未提交寫入（todo-project-run-lightweight-process-token-budget.md）](archive/close-check-rumi-item-20261012-094848-546a-aw-local-clone-peer-wip.md) | 已解決 2026-10-12：該 todo 已由 project-run 輕量化 session 在 NAS 端 commit（540c654 封存為 done-），本機 clone status 乾淨、四 repo 三層一致 |
 | [project-run 輕量化收尾後的非阻塞後續觀察（README 用語、Tier 3 超 6 步、Contract phase commit 歧義、最終 QA 涵蓋）](items/close-check-rumi-item-20261012-213500-7c3a-project-run-lightweight-followups.md) | pending |
+| [本地 clone 獨有 15 個 commit（script-maintain wrapper Contract 四輪 gate FAIL 草稿）已備份分支並對齊 NAS，需裁示是否經 NAS 端重做](items/close-check-rumi-item-20261014-112600-9e4b-script-maintain-wrapper-contract-backed-up.md) | pending |
