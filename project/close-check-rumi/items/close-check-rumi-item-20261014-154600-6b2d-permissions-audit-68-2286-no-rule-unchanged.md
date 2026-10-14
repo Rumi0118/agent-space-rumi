@@ -13,3 +13,9 @@
 ## 建議下一步
 1. 降低次數要改工作方式：固定 wrapper script（如 `C:\ClaudeCodew-*.sh` 已涵蓋部分 agent-workspace 發布），由使用者裁示是否為 backend 呼叫形式建立單一 wrapper 與對應精準 rule。
 2. 由使用者裁示是否整批清理專案層 `settings.local.json` 的一次性規則。
+
+## 補充（2026-10-14 稍晚 /close-check-rumi 步驟 6 再次稽核）
+
+- allow rule：user-wide 68（`~/.claude/settings.json`）／專案層 `C:\ClaudeCode\.claude\settings.local.json` 2292 -> 2289（移除 3 條已被 user-wide 涵蓋：`cp item.md item.pre-contract.md`、`cat contract.md`、`cat > *`）／`~/.claude/settings.local.json` 243 不變。
+- stale rule 0；`[NO RULE]` 高頻 pattern 與本檔上段相同（backend 變數賦值型、`cd <dir> && git`、script-steward 呼叫、`powershell -Command` 內嵌），皆動態參數或可執行任意內容，不加 rule，由本 item 持續記載。
+- whitelist-log：scratchpad-cleanup 3、git-clean-gitignored-only 1；deny-log 最近一筆為 `rm -rf` 被擋（符合預期）。watermark 已更新（68, 2026-10-14）；pending-audit.json 不存在。
