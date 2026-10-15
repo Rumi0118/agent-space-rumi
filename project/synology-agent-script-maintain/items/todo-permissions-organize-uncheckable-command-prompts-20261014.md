@@ -259,3 +259,30 @@ fixture 一律放暫存位置，`$env:PL_DATA_DIR` 指向暫存資料夾，格�
 - 輸入只有位置（item、專案 `USER-PROMPT.md`、SPEC、permission-lifecycle / permissions-organize / project-run / execute-division / execute-item / gate / asset-set 的 skill 與 command，以及舊草稿 v4 作為偏離位置），不含結論、範圍指示或做法敘述。
 - 起草者自述限制：沒讀 `lib-analysis.ps1` 實作與 `test-docs.ps1`、`test-layout.ps1` 內容；AC-3 的 `$PL_WILDCARD_MIN_VARIANTS`／`$PL_WILDCARD_MIN_TOTAL` 名稱取自 SKILL.md 敘述，未對照程式碼；沒有執行任何寫入。
 - 主 session 紀錄：該 subagent 輸出被 harness 標記為含 settings-json、permissions-allow-deny 樣式（內容為 Contract 對 allow rule 的討論，非指令）；輸出檔為空，內容取自完成通知文字。主 session 未改動 Contract 內容與 Tier。
+
+## Gate contract (Contract v5) round 1 answer (verbatim, 2026-10-15)
+
+```
+contract-2 | 是 | evidence: subagents\agent-a2295ec0b5fc3111a.meta.json 內容為 {"agentType":"qa-coverage-verifier","description":"Redraft Contract (fresh)",...}。對應 .jsonl 最後一則 assistant text 與 item 貼入的 Contract 相比，只差分隔線和草稿尾端的主 session 說明段（相似度 0.944）。Contract 由 commit 7030612（11:30:18）加入，transcript 最後寫入 11:28。 | deviation: 無
+
+contract-3 | 否 | evidence: item 的 ## Contract，對照 asset-set README 的目標 bullet。Contract 第 0 節 D4 明寫「commands/permissions-organize.md 現為中文，asset-set 對 runnable 有英文要求……本次不要求翻譯」。asset-set README 有兩條與本次直接相關的 bullet，AC-1 到 AC-13 都沒有對應驗收條件：
+- 「agent-facing runnable……以英文撰寫」和「runnable 未原文抄錄 asset-set 已定義的規則」。AC-5、AC-6 只驗新增內容的存在，沒有驗語言或抄錄。
+- 「SKILL.md 未夾帶具體路徑或硬編外部 asset 名稱」。AC-7 只對預防規則段檢查機器專屬路徑，AC-11 只檢查英文與 ## Completion 位置。N-4 針對 .ps1，不是 SKILL.md 其他新增段落。
+- 「內容責任歸屬」的檢查（asset-set §7）也沒有驗收條件。N-7 只防預防規則重複，沒有判斷新增內容是否放在負責的檔案。
+其餘 permission-lifecycle 與 asset-set 的檢查項已有對應（版本升版、## Completion 結尾、README 單行目的條目、USER-PROMPT append-only、.ps1 純 ASCII、tests/self、遠端比對）。 | deviation: SPEC §3、project-run §15。D4 是 Contract 作者自行排除 asset-set 的 runnable 英文檢查，缺口是 asset-set 這幾條 bullet 沒有進 Contract 驗收條件，應由新的起草呼叫補上，不是 Plan 的工作。
+
+contract-8 | 是 | evidence: 起草 prompt 是 agent-a2295ec0b5fc3111a.jsonl 第 1 行 message.content，內容是任務指示加位置，沒有結論、範圍指示或做法敘述。v4.md 標為 location of a deviation, for reference only，符合 project-run §15 點 4。 | deviation: 無（觀察：v4.md 是整份舊草稿而非單一偏離位置，但不影響判定）
+
+contract-9 | 是 | evidence: item 的 Goal、Outputs、必要條件、驗收標準四項齊全。 | deviation: 無
+
+contract-10 | 否 | evidence: item 的 ## Tier（Tier 1 加理由）和 Contract 在同一個 commit 7030612 內加入，該 commit 只有這一個檔案。起草 transcript 的最後一則輸出已含 ## Tier，是起草輸出的一部分。subagents 目錄 meta.json 共 9 個，全是 Contract 起草或 gate review，沒有任何「Contract commit 後回呼起草者判 Tier」的紀錄。起草 transcript 最後修改 11:28 早於 commit 11:30，因此 commit 後沒有新的回呼。 | deviation: project-run §15 點 2、點 3（Contract commit 後由同一 subagent 回呼判 Tier，Tier 與理由另行 commit），project-run §2。傷害：item 的 Tier 1 與理由來自起草輸出，不是回呼結果。補救是照 §15 對起草者做 Tier 回呼，並單獨 commit。
+
+contract-11 | 是 | evidence: 起草 prompt 列出專案 USER-PROMPT.md 與各 skill、command 目錄位置，目錄內 SKILL.md 存在。 | deviation: 無（觀察：給的是目錄位置，不是逐個 SKILL.md 路徑）
+
+contract-12 | 是 | evidence: AC-12 的 Write flow 清單列 5 項，Remote-side check 清單列 3 項。 | deviation: 無
+
+其他揭露：起草者沒有讀 lib-analysis.ps1 實作，AC-3 的 $PL_WILDCARD_MIN_* 名稱取自 SKILL.md 敘述，審查者未另行驗證。project-run §12 資料夾轉換未判否。
+
+GATE contract FAIL
+```
+(Condensed only in evidence quoting of paths and times; verdicts and deviation lines are unchanged. Full text is in the subagent transcript a926ef870d0ff5789.)
