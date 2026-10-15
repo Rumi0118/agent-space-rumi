@@ -1334,3 +1334,35 @@ Tier 判斷待主 session 於 Contract commit 後另行回呼時再給。
 - 該 subagent 輸出被 harness 標記為含 settings-json、permissions-allow-deny 樣式（內容為 Contract 對 allow rule 的討論，非指令）。主 session 未改動 Contract 內容，只還原 harness 加的逸出字元與標題層級。
 - 通知註明該 agent 結束時仍有自己的背景工作；回覆內容完整（含 §0 到 §5），採用之。
 - v7 的 Contract 與 Tier 改標為 Superseded（原因：U6、U7 在 v7 之後出現）；v8 為現行 Contract。
+
+## Tier
+
+> Source: callback to the same drafter (agent a2b350d36d211c859) after Contract v8 was committed as ad189c5, per project-run section 15. Recorded verbatim in substance; the drafter ran nothing, the judgment is static.
+
+**Tier 1**
+
+依 project-run §2 的兩層篩選。風險篩選第一層就成立，不必進到第二層。
+
+**第一層：風險篩選（成立）**
+
+1. 改動觸及共享治理檔案（SPEC §5.1，project-run §2）。
+   - `permission-lifecycle` 的 `SKILL.md` 與 `README.md` 是跨 session、跨機器共用的 skill。
+   - `commands\permissions-organize.md` 有兩份副本，由 `install-items.json` 部署到其他機器，並被 `close-check-rumi.md` 第 7、80 行引用。
+   - 預防規則（O3）已由使用者裁示落在 `SKILL.md`。這是治理規則本身的變更。
+2. 影響範圍大，失誤成本高。Tier 以實際修改範圍與影響範圍（呼叫端、部署副本、共用慣例）中風險最高者為準。
+   - N-1 要求修改 `lib-analysis.ps1` 的 `Get-RulelessPatterns` 與 `Get-UnifiedSuggestions`。這兩個函式與三個 hook 的 Signal A 共用，hook 在每個 session 的 PreToolUse 與 UserPromptSubmit 都會執行。
+   - `settings.json` 已直接註冊這些 hook，改動後沒有緩衝層。lib 改錯會讓 hook 異常，或讓提醒行為改變。
+3. 發布涉及遠端同步與 stale baseline 風險（AC-16 的 R1 到 R6）。
+4. 隔離 fixture、`-DryRun`、遠端 sha256 比對都是緩解措施，依 §2 不降低 Tier。
+
+**第二層：規劃複雜度（只作佐證，不降級）**
+
+- 工作至少分四段，各段可獨立驗證：
+  - 偵測與 lib 修改（AC-1 到 AC-4、AC-10、AC-12）。
+  - command 步驟與整份翻譯（AC-5、AC-6、AC-13）。
+  - 預防規則、SKILL／README、測試（AC-7、AC-11、AC-14、AC-15）。
+  - 發布與遠端驗證（AC-16）。
+- Plan 若估計超過 6 步，依 SPEC §4.1 與 project-run §16 須在同一 item 內分段，每段對應 `execute-division` 的一個 branch。這符合 SPEC §5.1「需要正式拆分才能安全執行」。
+- 全量 `tests\self`、每個 write flow 隔離跑一次、遠端 sha256 runtime 證據，是 Tier 1 的 QA 強度（project-run §13）。
+
+兩層都指向 Tier 1，沒有降級空間。
