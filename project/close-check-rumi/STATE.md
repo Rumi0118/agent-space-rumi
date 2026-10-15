@@ -1519,3 +1519,4 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [permissions 稽核 [NO RULE] 高頻 pattern 不加 rule 清單（2026-10-15，audit 68 之後）](items/close-check-rumi-item-20261015-144800-0a1e-permissions-no-rule-cd-ssh-pwshcommand-not-ruled.md) | pending |
 | [agent-framework NAS 領先上游 2 個 commit（e215658、62ff352）待授權發布；contract-redraft item 處理被中斷](items/close-check-rumi-item-20261015-184000-7e3b-framework-ahead-2-await-publish-auth-and-interrupted-redraft-item.md) | pending |
 | [background-git-pull 使用教學 README item：Contract 第 5 輪 gate 仍 FAIL，需使用者裁示教學步驟放哪裡](items/close-check-rumi-item-20261015-183000-7f3c-background-git-pull-readme-contract-gate-cap.md) | pending |
+| [2026-10-15 uncheckable 實作後遺留：test-deploy 環境失敗、execution-log 重複寫入、驗收 7 重跑](items/close-check-rumi-item-20261015-160000-d3a8-uncheckable-followups-testdeploy-duplog.md) | pending |
