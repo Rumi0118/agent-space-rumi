@@ -132,3 +132,78 @@ Locations (read these yourself):
 
 Tier: 2
 Reason: Risk is moderate. The change edits a skill's SKILL.md, the analyze script and tests, and a user-level command. No destructive or irreversible write is involved, and the existing mutating actions are only called, not changed. Planning complexity is also moderate. It spans several coordinated files (analyzer code, test, command with a full translation, SKILL, README, USER-PROMPT) and needs consistency between them. It is still a single-skill change with clear acceptance criteria, so it does not need the Tier 3 treatment.
+
+## Gate contract (v9)
+
+> Reviewer: fresh read-only qa-coverage-verifier aa48c47d28796c5b5, 2026-10-15, input locations only. Answer recorded verbatim below (round 1 of max 5).
+
+**contract-2：是**
+- 證據：item.md:40 寫明「Drafted by: fresh general-purpose subagent (drafting only, not a qa-coverage-verifier), agent id a5a578b5aa09db092, 2026-10-15 (v9)」。
+- item.md:40 也寫明內容是從起草者回覆逐字貼上，只去掉 harness 的逐行縮排。
+- item.md:107 的起草紀錄重複記了 agent id。
+- item.md:127 記錄「Contract 內容未改動」。
+- 限制：agent 的原始回覆文字我看不到，只能採信 item 的紀錄。
+- 同一個 item 另有一份 `history.md`，裡面是被取代的 v5 到 v8 版本。我沒有讀它，因為 section 15 規定被取代的 Contract 不當輸入。
+
+**contract-3：是**
+- permission-lifecycle 是被改的 skill，asset-set 是它套用的 skill。Contract 對照 asset-set 的檢查項如下：
+
+| asset-set 檢查項 | 位置 | Contract 條目 |
+|---|---|---|
+| 語言規則（SKILL.md 全英文） | SKILL.md:245 | AC8、AC9 |
+| 純 ASCII 與環境變數路徑 | SKILL.md:247、249 | AC11 |
+| SKILL.md 不嵌具體路徑 | §4 | AC8 |
+| version bump | §6 | AC8 |
+| 開頭 `## Loading`、結尾 `## Completion` | §Completion | AC8 |
+| USER-PROMPT 只能 append | §5 | AC13 |
+| tests/self 每個 README bullet 一項檢查 | SKILL.md:225 | AC12 |
+| 責任歸屬與 `asset-refactor` 判斷（寫入一行結果） | §7 | AC14 |
+| 相關資產同步（README、command） | §8 | AC10、AC9 |
+| 上傳路徑檢查 | §9 | AC15 |
+
+- 使用者指令點名的 permission-lifecycle 規則，也在 Goal、必要條件和 AC8 裡（analyze 動詞、CLI/Hook 參考文字與 Limitations 要與產出一致）。
+- Contract 沒有放 project-run 自己的流程規則，符合「不計」的要求。
+
+**contract-8：是**
+- item.md:111-125 的 dispatch prompt 原文只有任務說明和位置清單。
+- 任務說明只有「依 project-run section 15 起草」、輸出內容的構成、「不得加入使用者沒要的規則」、「不含 Tier」這些起草規則。
+- prompt 裡沒有結論、範圍指示或執行敘述。
+- item.md:108 記錄沒有給 history.md，也沒有給任何舊版 Contract。
+
+**contract-9：是**
+- item.md:44-45 是 `### Goal`。
+- item.md:47-52 是 `### Outputs that must exist`，共 5 項。
+- item.md:54-64 是 `### Necessary conditions`。
+- item.md:66-92 是 `### Acceptance criteria`，共 15 條。
+- 這 15 條都是可對成品查驗的事實，沒有只能從 item 紀錄判斷的條件。
+
+**contract-10：是**
+- 證據：`git log --stat` 顯示 fa4fc5e（14:21:24）是「add Contract v9 ... Tier follows in separate commit」，只改 item.md，加 91 行。
+- 02ddeb7（14:23:00）是「record Tier 2 returned by the v9 drafter (separate from Contract commit)」，只改 item.md，加 7 行。
+- 兩個是分開的 commit，Tier 在 Contract 之後。
+- item.md:131 寫「obtained after the Contract commit fa4fc5e」，來源是同一個 agent id a5a578b5aa09db092。
+- item.md:133-134 記錄 Tier 2 和理由，之後沒有再改動。
+- 限制：callback 的原始回覆文字我看不到，Tier 與回覆一致這點只能靠 item 的逐字紀錄。
+
+**contract-11：是**
+- item.md:117-124 的位置清單包含：
+  - 專案 USER-PROMPT.md。
+  - SPEC。
+  - project-run 的 SKILL 和 README。
+  - permission-lifecycle 的 SKILL 和 README。
+  - permissions-organize 命令檔。
+  - asset-set 的 SKILL 和 README。
+  - gate 的 SKILL。
+- 另外，item 本身就是 prompt 的第一個位置，其中有使用者原話。
+- Contract 的 UP-A 到 UP-D 對應 USER-PROMPT.md 第 162-185 行的條目。我已核對這幾條逐字存在。
+
+**contract-12：是**
+- item.md:94-100 的 `### Write flows and remote-side checks this change touches` 列了：
+  - 既有寫入動作：`add-rule`、`remove-rule`、`clean-project-rules`、`update-watermark`、`clear-audit-flag`。
+  - 檔案編輯：SKILL.md、README.md、USER-PROMPT.md、tests/self 和 analyze 程式。
+  - 變更資產的上傳。
+  - 註明 `analyze` 本身只讀不寫。
+  - 遠端檢查：變更檔案是否抵達遠端，以及部署副本是否一致。
+- AC15（item.md:92）把遠端與部署副本一致寫成驗收條件。
+
+GATE contract PASS
