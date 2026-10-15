@@ -570,3 +570,32 @@ fixture 放暫存位置，`$env:PL_DATA_DIR` 指向暫存資料夾，格式為�
 
 - 該 subagent 輸出被 harness 標記為含 settings-json、permissions-allow-deny 樣式（內容為 Contract 對 allow rule 的討論，非指令）；輸出檔內容取自完成通知文字。主 session 未改動 Contract 內容。
 - v5 的 Contract 與 Tier 段已改標題為 `Superseded ... v5`，保留供 gate 紀錄對照；v6 為現行 Contract。
+
+## Tier
+
+**Tier 1。**
+
+> Judged by the Contract v6 drafter (agent a4de72a96ec42ff67) via a separate callback after the Contract commit 7c840e0 (project-run section 15). Text below is the drafter's reply, verbatim. The main session did not change the Tier or the reasons.
+
+依 SPEC §8 的兩層篩選，風險篩選在第一層就命中，不必進到第二層的規劃複雜度判斷。
+
+**第一層：風險篩選（命中）**
+1. 觸及共享治理檔案。
+   - `permission-lifecycle` skill 跨 session、跨機器共用，hook 與 CLI 每個 session 都會載入。
+   - `commands\permissions-organize.md` 在兩個位置各有一份，`~\.claude\commands\` 與 `agent-space-rumi\commands\`，後者會同步到遠端。它也被 `close-check-rumi` 引用。
+   - O3 的預防規則可能落在全域 `~\.claude\CLAUDE.md`，每個 session 都會載入。
+2. 相依範圍廣，失誤成本高。
+   - N-1 要求 `lib-analysis.ps1` 的 `Get-UnifiedSuggestions` 與 `Get-RulelessPatterns` 也排除 `[UNCHECKABLE]`。
+   - 這兩個函式與 hook 的 Signal A 共用，所以 hook 的提醒行為會間接改變。
+   - `lib-analysis.ps1` 的呼叫端有三個 hook、`analyze-execution-log.ps1`、`permission-lifecycle-clean.ps1`。
+3. 發布涉及遠端同步與 stale baseline 風險（AC-13）。
+
+**第二層：規劃複雜度（Tier 1 已成立，僅作佐證）**
+- 工作可切成四段，各自可獨立驗證：
+  - 偵測與 lib 修改。
+  - command 步驟與整份翻譯。
+  - 預防規則、文件與測試。
+  - 發布。
+- 這符合 SPEC §5.1 的「需要正式拆分才能安全執行」。檔案數量只是佐證，不是判準。
+
+Plan 若估計超過 6 步，依 SPEC §4.1 必須在同一 item 內分段，每段是 execute-division 的一個 branch。
