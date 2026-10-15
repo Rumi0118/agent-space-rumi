@@ -929,3 +929,35 @@ GATE contract FAIL
 - 該 subagent 輸出被 harness 標記為含 settings-json、permissions-allow-deny 樣式（內容為 Contract 對 allow rule 的討論，非指令）。輸出檔內容取自完成通知文字。主 session 未改動 Contract 內容，只還原 harness 加的逸出字元與標題層級。
 - 該 reply 末尾附的 Tier 判定（Tier 1）不採為 Tier 記錄；依 project-run §15 於 Contract commit 後另行回呼取得。
 - v6 的 Contract、Tier 與 v6 gate 紀錄保留在 item 中，v6 Contract 與 Tier 改標為 Superseded；v7 為現行 Contract。
+
+## Tier
+
+> Recorded verbatim from the Contract v7 drafter's Tier callback reply (agent af18a746530424c51, 2026-10-15), after the Contract commit 2a39817 (project-run §15). The main session did not change the Tier or the reasons.
+
+**Tier 1**
+
+**第一層，風險篩選（先判，命中即定 Tier 1）**
+
+1. 觸及共享治理檔案。依據是 SPEC §5.1 與 project-run §2。
+   - `commands\permissions-organize.md` 有兩份副本，並由 `install\manifest\install-items.json` 部署到其他機器。
+   - permission-lifecycle 的 `SKILL.md`、`README.md` 是跨 session、跨機器共用的 skill。
+   - 預防規則（O3）的落點可能是全域指令檔 `~\.claude\CLAUDE.md`。
+2. 影響範圍大，失誤成本高。Tier 依實際修改與影響範圍（呼叫端、部署副本、共用慣例）中的最高風險判定。
+   - `lib-analysis.ps1` 的 `Get-RulelessPatterns`、`Get-UnifiedSuggestions` 與三個 hook 共用。
+   - 這些 hook 在每個 session 的 PreToolUse 與 UserPromptSubmit 執行。lib 改錯會讓 hook 異常，或讓提醒重複出現。
+   - `/close-check-rumi` 第 7、80 行引用 `/permissions-organize` 及其固定回報。
+3. 發布涉及遠端同步與 stale baseline（AC-16 的 R1 到 R6）。
+   - 改動後的檔案已被 `settings.json` 的 hook 註冊直接載入，沒有緩衝層。
+4. 隔離 fixture、`-DryRun` 這類緩解措施不降低 Tier（project-run §2）。
+
+**第二層，規劃複雜度（佐證，不降級）**
+
+- 工作至少分四段，各段可獨立驗證：
+  - 偵測與 lib 修改（AC-1 到 AC-4、AC-10、AC-12）。
+  - command 步驟與整份翻譯（AC-5、AC-6、AC-13）。
+  - 預防規則、SKILL／README、測試（AC-7、AC-11、AC-14、AC-15）。
+  - 發布與遠端驗證（AC-16）。
+- Plan 若超過 6 步，依 SPEC §4.1 須在同一 item 內分段，每段對應 `execute-division` 的一個 branch。這符合 SPEC §5.1「需要正式拆分才能安全執行」。
+- 需要全量 `tests\self` 加每個 write flow 隔離跑一次加遠端 sha256 runtime 證據，屬 Tier 1 的 QA 強度（project-run §13）。
+
+兩層都指向 Tier 1，沒有降級空間。
