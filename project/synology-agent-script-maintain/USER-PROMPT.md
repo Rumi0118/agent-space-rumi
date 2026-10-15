@@ -156,3 +156,13 @@ Execute→QA 光路徑（Tier 2），詳見該檔案全文。
 「2026-10-04 補充（第二次）」段落——user-wide 規則萬用字元合併（43→39）、`clean-project-rules`
 專案層級去重（3523→2944）、新發現的 `settings.local.json` tab 字元路徑損毀缺陷，以及一批高頻
 exec-log 規則新增被 Claude Code auto mode 分類器以「Self-Modification」擋下、留待使用者決定。
+
+---
+
+2026-10-15（使用者範圍裁示，逐字保存；對象 item：`items/todo-permissions-organize-uncheckable-command-prompts-20261014.md`）：
+
+> 我的重點在於這邊 怎麼覺得你問的問題跟我想要的東西都沒有太大關係
+> 讓 allow 請求不再一直跳出來
+> 這種另外加規則的不要吧 自找麻煩嗎 專心處理我想要處理的事情就好了可以嗎
+
+說明：Contract 只包含該 item「建議下一步」三項（偵測 `[UNCHECKABLE]`、處置改寫建議、預防規則）與其驗收，不加其他規則或門檻。
