@@ -961,3 +961,63 @@ GATE contract FAIL
 - 需要全量 `tests\self` 加每個 write flow 隔離跑一次加遠端 sha256 runtime 證據，屬 Tier 1 的 QA 強度（project-run §13）。
 
 兩層都指向 Tier 1，沒有降級空間。
+
+## Gate contract (Contract v7) round 1 answer (verbatim, 2026-10-15)
+
+> Reviewer: fresh read-only qa-coverage-verifier, agent id ae9e75849fc8e8ef9, locations only plus the contract checklist. Pasted from the completion text; harness escapes restored.
+
+```
+contract-2 | 是 | evidence: 起草者是 agent af18a746530424c51。`agent-af18a746530424c51.meta.json` 為 `{"agentType":"qa-coverage-verifier","description":"Redraft Contract v7 (fresh)",...}`。transcript 第 119 行（03:54:27Z）是它的 Contract 全文。我把它做 `html.unescape`、去掉行首 `#`、略過空行後，與 item 的 `## Contract`（到 `## Tier` 之前）逐行比對。唯一差異是起草者開頭兩行說明、它自己附的 Tier 段，以及 item 加的 "Drafted by" 引言和 "主 session 紀錄" 三行。§0 到 §5 的 AC、N、O 條目沒有差異。Contract 由 commit 2a39817（2026-10-15 11:56:33 +0800）加入，只動這一個 item 檔。起草者和 gate 審核在同一台機器，不需要跨機器抄錄。 | deviation: 無（觀察：item 的 Drafted-by 引言寫的是 "pasted from the drafter's completion text"，與實際相符）
+
+contract-3 | 是 | evidence: 使用者指令點名的 skill 只有 `/project-run`（item 現象段與 USER-PROMPT 2026-10-04、2026-10-15 條目），它的流程規則依規定排除。被改的 skill 是 permission-lifecycle，被改的 runnable 是 `permissions-organize.md`，另外還有 asset-set。
+- **permission-lifecycle**。permission-lifecycle SKILL 的 `## Loading`、`## Completion` 步驟 5、版本與 `tests/self` 各項有對應 AC。
+  - AC-11：`version` 升版、英文、`## Loading` 開頭、`## Completion` 結尾、無新增 `##` 標題排在其後、README 單行目的條目、USER-PROMPT 只增不改且逐字含四句原文。
+  - AC-10.4/.5：`run-all` 與 `test-docs` 的 `v1.19.0` 斷言同步更新。
+  - N-4：`.ps1` 純 ASCII，不含機器專屬路徑。
+  - AC-3.2：暫存位置過濾（README 該條）。
+  - N-2：不動原始 log（README 該條）。
+  - N-3：wildcard 與 Edit/Write 輸出不變。
+  - AC-8：不加 `cd`／`for`／`while` 這類 rule。
+- **asset-set**。asset-set README 共 44 行（`README.md:1-44`）。
+  - §0.1 寫明 "asset-set README 全部 44 條"，AC-15 要求逐條列出第 1 到 44 行適用的 bullet，並附結論與引用，不適用者要寫依據。
+  - AC-15 對照表（item 第 866-878 行）：13/16 對 AC-11，22–25 對 AC-11，26 對 AC-14.1，28/29 對 AC-13.3 與 N-7，32–33 對 O6，34/35 對 N-4，36/37/43 對 AC-16，38–41 對 AC-7(b) 與 AC-14.2，42 對 AC-13.5、AC-12 與安裝清單，44 對 AC-14.2。
+  - 對照表沒列第 8-12、14-15、17-21、27、30-31 行。8、10、12、18 的檔案結構由 AC-10.4 的 `test-layout` 與 AC-11 涵蓋；17、21 由 AC-11 的 USER-PROMPT diff 涵蓋；27、30、31 是例外或不適用條款。這些行由 AC-15 的逐條通則（第 1 至 44 行）納入。
+  - v6 gate 指出的缺口第 26 行與第 44 行，現在是 AC-14.1 和 AC-14.2。
+  - v6 判為缺口的 runnable 英文與不抄錄，現在是 AC-13.1 和 AC-13.3，翻譯已列入範圍（USER-PROMPT 第 176-178 行）。 | deviation: 無。觀察三點：
+  1. AC-11 與 U-6 把第 24 行（SKILL.md 不夾帶路徑）限縮為只約束新增內容，而 SKILL.md 既有內容違反。這是 Contract 自揭的限縮，v6 gate 沒有因此判 FAIL，我也不當成缺口，但提醒它存在。
+  2. permission-lifecycle README 的其他目標 bullet（例如 hook 硬 deny、白名單）沒有逐條對應，只靠 AC-12 的 hook 回歸與 AC-10.4 的 `run-all` 間接涵蓋。
+  3. 前一輪 v5 的審核者提過 asset-set §7（內容責任歸屬），v7 以 AC-7(b)、N-7、D8 處理。
+
+contract-8 | 是 | evidence: 起草 prompt 是 `agent-af18a746530424c51.jsonl` 第 0 行（2026-10-15T03:50:24Z），開頭為 "Draft the Contract for the item below, following project-run SKILL section 15. Read-only…"。
+- 內容只有任務指示、唯讀限制與 "Locations only" 清單：item、專案 USER-PROMPT、SPEC、skills 目錄、command、被改的程式目錄。
+- 沒有結論、範圍指示或做法敘述。
+- 對 item 的註記（第 1-36 行是原始待辦，後面是舊 Contract 草稿與 gate 紀錄，僅作偏離位置；最新 gate 答案在最後一節 "Gate contract (Contract v6) round 1 answer"）只是在標示位置。這符合 project-run §15 點 4「重擬時加入偏離位置」。 | deviation: 無
+
+contract-9 | 是 | evidence: item 的 `## Contract` 有 `### 1. Goal`、`### 2. 必須存在的成果`（O1-O7）、`### 3. 必要條件`（N-1 到 N-7）、`### 4. 驗收標準`（AC-1 到 AC-16，每條含證據類型）。Goal 的最終成品面向還包括 AC-7、AC-13 到 AC-15。 | deviation: 無
+
+contract-10 | 是 | evidence: 時序如下。
+- Contract commit 是 2a39817（11:56:33 +0800，即 03:56:33Z）。
+- transcript 第 120 行（03:56:49Z）是回呼訊息，內容為 "Contract v7 you drafted is now committed in the item (commit 2a39817…) judge the Tier for it now… Reply with only the Tier and the reasons… Do not change the Contract."。
+- 同一個 agent 在第 131 行（03:57:44Z）回覆，開頭為 `**Tier 1**`。
+- Tier commit 是 ca09982（11:57:56），單獨 commit，只改 item 檔，32 行新增。
+- 我用程式比對：item `## Tier` 在 `**Tier 1**` 之後的內文完整包含在第 131 行回覆中（`body in reply True`），且回覆開頭也是 `**Tier 1**`。
+- item 的 Tier 引言寫明來自 callback，沒有使用起草輸出中自帶的 Tier 段（主 session 紀錄寫明不採用）。
+- v6 的 Tier 已標 Superseded，現行 Tier 只有一份。
+- Tier 的改動只經過新的起草呼叫（v7）。 | deviation: 無
+
+contract-11 | 是 | evidence: 起草 prompt 第 0 行列出的位置如下。
+- 專案 USER-PROMPT 完整路徑 `C:\Users\rumilu\.claude\agent-space-rumi\project\synology-agent-script-maintain\USER-PROMPT.md`。
+- `C:\Users\rumilu\.claude\skills\`（permission-lifecycle、project-run、execute-division、execute-item、gate、asset-set），註明各取 SKILL.md 與 README.md。
+- `commands\permissions-organize.md`。
+- SPEC 檔名與所在目錄。
+- 起草者實際讀了 USER-PROMPT（transcript 第 11 行）、SPEC（第 26 行）、project-run SKILL（第 27 行）、asset-set README（第 37 行）、permission-lifecycle README 與 SKILL（第 38、39 行）、project-run README（第 40 行）。 | deviation: 無（觀察：給的是目錄加 skill 名稱，不是逐個 SKILL.md 路徑；transcript 沒看到它讀 execute-division、execute-item、gate 的 SKILL.md，但這與 "locations given" 這條無關）
+
+contract-12 | 是 | evidence: item 的 AC-16（`## Contract` 內）列了 Write flow 6 項，包含 `permission-lifecycle` 內檔案、兩份 command、AC-7 落點檔、提交與推送到 `agent-space-rumi`、`add-rule`（本次不要求執行）、證據檔建立。每條要在隔離環境實跑。Remote-side check 列了 R1 到 R6：遠端逐檔 sha256、發布 commit 的 parent、變更行數、兩份 command 副本與 HEAD 一致、上傳路徑判斷、`agent-framework` 為 none。 | deviation: 無
+
+其他揭露：
+- 這次只做了 Static 與 transcript 的 Runtime 比對，沒有執行 `lib-analysis.ps1` 或任何 analyze 指令，因為 contract gate 不要求。
+- Contract 的 evidence 要素依 gate 規則沒有審查。
+- project-run §12 的資料夾轉換不在這七題範圍內，我沒有判定。
+
+GATE contract PASS
+```
