@@ -34,3 +34,228 @@ hook 有記錄這些命令：`~/.claude/hooks/permission-lifecycle/execution-log
    回報格式新增一行 `[UNCHECKABLE] 處理`。
 3. **預防**：把「Bash 命令不用 `cd X;`、`$'…'`、`$(…)`、命令列迴圈；搜尋用 Grep 工具；多步驟寫成腳本檔」寫進 agent 會載入的規則（CLAUDE.md 或 permission-lifecycle SKILL），從源頭減少提示。
 4. **驗收**：重跑一次 QA 類工作流程，`[UNCHECKABLE]` 計數明顯下降，`/permissions-organize` 回報有列出該分類的處理結果。
+
+## Contract
+
+> Drafted by: fresh qa-coverage-verifier, agent id a2295ec0b5fc3111a, 2026-10-15 (v5, B+ redraft). Input was locations only (item, USER-PROMPT.md, SPEC, related SKILLs, and the old draft v4 as a deviation location). The text below is pasted verbatim from the drafter's output; only HTML escapes (`&lt;` `&gt;` `&amp;`) added by the harness were restored.
+
+### 0. 基準盤點與揭露
+
+**User requirement（原話）**
+- U1：「讓 allow 請求不再一直跳出來」（item 的目標，也在 USER-PROMPT 2026-10-15）。
+- U2：「這種另外加規則的不要吧 自找麻煩嗎 專心處理我想要處理的事情就好了可以嗎」（2026-10-15）。
+- U3：`/permissions-organize` 要能涵蓋「命令結構無法事先檢查」類的 allow 提示。這類提示是 Claude Code 內建檢查，任何 allow rule 都擋不掉（item 現象 2）。
+- U4：2026-10-15 對「A／B／B+」的回覆是「B+」。B+ 的定義是：B（偵測加改寫建議，再加預防規則）＋ item 原本就有的「腳本搭一條窄 allow rule」，AC 收斂到 item 原本列的三步（偵測、處置、預防）。
+- U5：首要優先（item priority）。
+
+**SKILL requirement**
+- permission-lifecycle：README 目的條目、SKILL §C-3 稽核流程、§D 清理方向（只寫 user-wide）、SKILL.md 為英文、frontmatter `version` 升版、不夾帶機器專屬路徑、`## Completion` 收尾、`tests/self`、Completion 第 5 步（使用者原文逐字追加到 `USER-PROMPT.md`）。
+- asset-set：
+  - 附掛 `.ps1` 為純 ASCII，並以環境變數解析路徑。
+  - 改動未在 stale baseline 上覆寫，且已同步到遠端並在本地就位。
+  - USER-PROMPT 為 append-only。
+  - README 只寫目的、不寫步驟。
+  - 規則只放在負責它的檔案，不逐字複製到別處。
+- project-run §15 與 §13.7：每個 write flow 與 remote-side check 都要列為 AC，每條 AC 都能由 QA 直接對照成品驗證。
+- execute-item、execute-division、gate：屬於 Tier 1 流程，由各階段關卡檢查，不是 Contract 的內容來源。
+
+**Contract 與原始 requirement 的 discrepancy（揭露）**
+- D1：U2 與 U4 看起來衝突，本 Contract 依 U4 處理。U4 的「B+」是使用者對範圍問題的直接回覆，明確納入預防規則和「窄 rule」，所以不能把 U2 讀成「完全不新增任何規則」。U2 的效力改為界線：只做 item 原本列的三步，這三步以外的東西都不做（見 N-5）。
+- D2：item 的「驗收」第 4 點（重跑 QA 工作流程，`[UNCHECKABLE]` 計數明顯下降）取決於 agent 之後的行為。這一點不是本次能客觀驗證的成品事實，改由 AC-1 到 AC-13 取代，並列在第 6 節。
+- D3：item 的「可順便檢查 execution-log 每筆重複寫兩次」是「可順便」，不是必要成果。本 Contract 不要求修 hook，也不要求去重；計數口徑在 AC-4 寫明。
+- D4：`commands/permissions-organize.md` 現為中文，asset-set 對 runnable 有英文要求。這是既有狀態，本次不要求翻譯，這樣改才不會超出 item 範圍。
+
+**§A 待驗證 claim 清單（全部未被取代，都不當證據）**
+
+| Claim | 來源 | 狀態 |
+|---|---|---|
+| 兩種提示訊息與 `qa7` 實測內容 | item | 只當線索。AC-1 用 item 列出的樣式驗證，不驗 Claude Code 實際判定 |
+| execution-log 每筆寫兩次 | item | 未驗證，不納入 AC |
+| log 只存 `ts`／`tool`／`cmd` | item | AC-4 的 fixture 以此欄位建立。若實際欄位不同，需回報 |
+| 「任何 allow rule 都擋不掉」 | item | 當作需求前提。AC-3 的優先序即依此設計 |
+| wrapper 可能回報假成功 | 專案 USER-PROMPT 2026-10-02 | 只當線索。AC-12 以 sha256 為準，不信 wrapper 回報字串 |
+
+### 1. Goal（要達成什麼）
+
+讓 `/permissions-organize` 的稽核做到三件事：
+1. 把「命令結構本身無法事先檢查」的 Bash 命令獨立分類為 `[UNCHECKABLE]`，不再當成 `[NO RULE]`。
+2. 對這類命令依頻率給出改寫建議，並在固定回報中有一行該分類的處理結果。
+3. 把預防規則放進 agent 會載入的位置，從源頭減少這類 allow 提示。
+
+範圍只有 item 原列的三步（偵測、處置、預防）。
+
+### 2. 必須存在的成果（Outputs）
+
+- O1：`permission-lifecycle\script\` 的 analyze 輸出新增 `[UNCHECKABLE]` 分類，與 `[ok]`、`[NO RULE]`、`[one-off]` 並列，分開統計。
+- O2：`commands\permissions-organize.md` 有專門處理 `[UNCHECKABLE]` 的步驟，固定回報格式新增一行 `[UNCHECKABLE] 處理`。
+- O3：一條預防規則，只落在 item 指名的兩處之一：`~\.claude\CLAUDE.md`，或 `permission-lifecycle\SKILL.md`。
+- O4：`permission-lifecycle\SKILL.md` 升版，§C-3 的描述與 O1 行為一致。`README.md` 新增一條目的性條目。
+- O5：`permission-lifecycle\USER-PROMPT.md` 逐字追加本次使用者原文。
+- O6：`permission-lifecycle\tests\self\` 新增針對 O1 的 self-test，fixture 含 item 實測的兩類樣式。
+- O7：證據檔，存放於 `<item-folder>\evidence\AC-NN-<名稱>.txt`。`<item-folder>` 為 `C:\Users\rumilu\.claude\agent-space-rumi\project\synology-agent-script-maintain\items\<目前階段前綴>todo-permissions-organize-uncheckable-command-prompts-20261014\`（前綴依 project-run §17）。證據檔由執行端產出，QA 以重跑指令逐條覆核。
+
+### 3. 必要條件（Necessary conditions）
+
+- N-1：同一筆 log 命令只落在一個分類。`[UNCHECKABLE]` 的優先序高於 `[ok]`、`[NO RULE]`、`[one-off]`，因為任何 allow rule 都擋不掉它（U3）。被分為 `[UNCHECKABLE]` 的命令，不得出現在 `[NO RULE]` 計數、「Recurring patterns with NO allow rule」清單，以及 analyze 輸出的 wildcard consolidation suggestions 中。
+- N-2：analyze 只讀 `execution-log.jsonl`，不寫入、改寫或刪除任何 log 或狀態檔。
+- N-3：不含不可檢查樣式的輸入，其 `[ok]`／`[NO RULE]`／`[one-off]` 分類、Wildcard Consolidation 與 Edit/Write Path Clusters 輸出保持不變。
+- N-4：新增或修改的 `.ps1` 為純 ASCII，不夾帶特定機器的絕對使用者路徑，機器專屬路徑以環境變數解析。
+- N-5（範圍界線，U2＋D1）：只做 item 原列的三步。不新增 hook、不新增 `permission-lifecycle-clean.ps1` 的 `-Action` verb。改動不碰 `hook-pretooluse-block.ps1` 和 `hook-session-start.ps1`。`[UNCHECKABLE]` 命令本身不得被建議或加入任何 allow rule。
+- N-6：只修改 `permission-lifecycle` skill 目錄、`commands/permissions-organize.md`、O3 選定的那一個檔案，以及本 item 的記錄。超出範圍的需要依 project-run §6 另立待辦。
+- N-7：預防規則只存在一處（O3 選定處）。command 與 SKILL §C-3 只引用，不逐字複製（asset-set 一般化「不重複帶入規則」條）。
+
+### 4. 驗收標準（Acceptance criteria）與證據
+
+fixture 一律放暫存位置，`$env:PL_DATA_DIR` 指向暫存資料夾，格式為每行一個 JSON `{"ts":...,"tool":"Bash","cmd":...}`，不得寫入真實 log。基礎指令（Runtime evidence）：
+`powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\permission-lifecycle\script\permission-lifecycle-clean.ps1" -Action analyze`
+
+**AC-1 偵測：樣式分類（正例）**
+- 事實：下列每個樣式至少一筆，均被標為 `[UNCHECKABLE]`：
+  - `cd /c/ClaudeCode/pr-run-tmp/qa7; for n in 1 2 3; do echo $n; done`
+  - 含 `$?` 的命令
+  - 含 `$(...)` 的命令
+  - 含 `$script:red` 的命令
+  - 含反引號的命令
+  - 含 `$'\r'` 的命令
+  - `while ... do` 迴圈
+  - 以 `cd <路徑>;` 開頭、以 `;`、`|`、`2>/dev/null` 串起多命令的命令
+  - 雙引號內的 `$var`（Claude Code 對雙引號內容會展開）
+- 證據檔：`evidence\AC-01-uncheckable-detect.txt`（命令原文加輸出）。
+
+**AC-2 偵測：不誤判（反例）**
+- 事實：下列輸入不標 `[UNCHECKABLE]`，維持原分類：
+  - `git status`
+  - `grep -P '\r' file`
+  - `powershell -NoProfile -File C:\x\y.ps1 arg`
+  - `git -C /abs/path log`
+  - 單引號內的字面 `$`，如 `grep '$foo' file`
+  - 只有 `&&`、且不以 `cd X;` 開頭的命令
+- 證據檔：`evidence\AC-02-uncheckable-no-false-positive.txt`。
+
+**AC-3 優先序、互斥與守恆（N-1）**
+- 事實：
+  1. 一筆已被某條 allow rule 涵蓋的命令，若含不可檢查樣式，仍顯示為 `[UNCHECKABLE]`。
+  2. 在同一份 fixture 內，各分類的總命令筆數相加，等於 log 的 Bash/PowerShell 總筆數。
+  3. 放入 5 個以上 variant、總計 15 次以上、全為 `cd <不同路徑>; ...` 的命令（達到 `$PL_WILDCARD_MIN_VARIANTS` 與 `$PL_WILDCARD_MIN_TOTAL` 門檻）。輸出的 `[NO RULE]` 計數、「NO allow rule」清單、Wildcard Consolidation Suggestions 都不包含這些命令，也不建議 `Bash(cd *)` 之類的 rule。
+- 證據檔：`evidence\AC-03-exclusive-priority-conservation.txt`。
+
+**AC-4 計數、排序與邊界輸入**
+- 事實：
+  1. 輸出有 `[UNCHECKABLE]` 的獨立筆數，並依樣式類別（如 `$(...)`、`$'...'`、迴圈、`cd X;`）分列，每類顯示筆數與簡短原因，依頻率由高到低排序。fixture 已知筆數時，輸出數字與已知數字一致。
+  2. 計數口徑為 log 的實際筆數，輸出不宣稱已去重。
+  3. 邊界輸入：`cmd` 為空字串或缺欄位、被截成 300 字元仍含樣式、含 CJK 路徑的命令。analyze 都不崩潰、結束碼為 0，輸出沒有亂碼（輸出為純 ASCII 或與輸入一致）。
+- 證據檔：`evidence\AC-04-count-rank-boundary.txt`。
+
+**AC-5 處置：命令流程**
+- 事實：`commands/permissions-organize.md` 有專門處理 `[UNCHECKABLE]` 的步驟，內容含：
+  - 依頻率排序列出。
+  - 對每類給出改寫建議：
+    - 多步驟邏輯寫成腳本檔，以 `bash`／`powershell -File <絕對路徑>` 呼叫，再補一條只涵蓋該腳本絕對路徑的窄 allow rule（不得是 `Bash(bash *)`、`Bash(powershell *)` 這類直譯器萬用字元）。
+    - 搜尋改用 Grep 或 Read 工具。
+    - 以絕對路徑或 `git -C` 取代 `cd`。
+    - `$'\r'` 改成 `grep -P '\r'`。
+  - 明寫「`[UNCHECKABLE]` 命令本身不加 allow rule」，也不得併入既有「`[NO RULE]` 加 rule 或寫待辦」二選一的流程。
+  - 窄 rule 的寫入路徑沿用既有 user-wide `add-rule` 流程（DryRun 後實跑，寫入 user-wide），不另造機制。
+- 證據檔：`evidence\AC-05-command-step.txt`（`檔案:行號` 引用，Static evidence）。
+
+**AC-6 回報格式與邊界清單**
+- 事實：
+  - 固定回報格式新增一行 `[UNCHECKABLE] 處理`，行內有可填結果欄位（如筆數、頻率前幾名、改寫建議，或「無此類」）。
+  - 「邊界」段的「稽核範圍必須完整」清單已同步納入此行，且清單所寫的處數與實際行數一致（現為「五處」，新增後須更新，不得與清單項目數矛盾）。
+- 證據檔：`evidence\AC-06-report-line-and-boundary.txt`。
+
+**AC-7 預防規則（item 第 3 步）**
+- 事實：
+  - 在 O3 選定的單一檔案中，有一條 agent 必須遵守的規則，涵蓋以下禁用與替代：
+    - Bash 命令不用 `cd X;`、`$'…'`、`$(…)`、命令列迴圈。
+    - 搜尋用 Grep 工具。
+    - 多步驟邏輯寫成腳本檔。
+  - 另一個候選檔案（CLAUDE.md 或 SKILL.md 其一）沒有同一條規則的副本（N-7）。
+  - 若落在 SKILL.md，該段為英文且不含機器專屬絕對路徑。
+  - 規則所在檔案是 agent 實際會載入的位置。
+- 證據檔：`evidence\AC-07-prevention-rule.txt`（`檔案:行號` 加 `Grep` 輸出）。
+
+**AC-8 不為 `[UNCHECKABLE]` 加 allow rule（N-5）**
+- 事實：user-wide `~\.claude\settings.json` 與專案層 `settings.local.json` 的 `permissions.allow` 中，沒有詞幹為 `cd`／`for`／`while`、或字面含 `$(`、`$'`、反引號的 rule。本次改動沒有把任何此類命令寫成 rule。
+- 證據：`Grep` 掃描上述兩層檔案（唯讀）。
+- 證據檔：`evidence\AC-08-no-uncheckable-rule.txt`。
+
+**AC-9 範圍邊界（N-5、N-6）**
+- 事實：
+  - `permission-lifecycle-clean.ps1` 的 `-Action` 可用 verb 仍為既有 11 個，與 SKILL 該表一致。
+  - 遠端發布 commit 的檔案清單（`git show --stat`）只含 N-6 允許的路徑；`hook-pretooluse-block.ps1`、`hook-session-start.ps1` 未出現在內。
+  - 沒有新增 hook 註冊。
+- 證據檔：`evidence\AC-09-scope-boundary.txt`。
+
+**AC-10 無污染與回歸（N-2、N-3）**
+- 事實：
+  1. QA 在跑 analyze 前後，對真實 `execution-log.jsonl`（路徑由 `$env:PL_DATA_DIR`，未設則 `$env:USERPROFILE\.claude\hooks\permission-lifecycle\` 解析）各算一次 sha256 與行數，兩次相同。
+  2. 另備一份不含不可檢查樣式的 fixture（含 `[ok]`、`[NO RULE]`、`[one-off]`、Wildcard 候選、Edit/Write 叢集各至少一例），期望輸出的分類與計數寫在證據檔內；實際輸出與期望一致。
+  3. `powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\permission-lifecycle\tests\self\run-all.ps1"` 全量通過，含新增 self-test 與既有 `test-segments.ps1`。
+- 證據檔：`evidence\AC-10-no-pollution-regression.txt`。
+
+**AC-11 permission-lifecycle 自身的 README 與 SKILL 檢查項**
+- 事實：
+  - `SKILL.md` frontmatter `version` 高於遠端上一版（`git show` 的前一版比對）。
+  - SKILL.md 內容為英文，沒有新增 `##` 標題排在 `## Completion` 之後。
+  - SKILL §C-3 與 Supporting scripts 對 `analyze` 的描述含 `[UNCHECKABLE]`，且與 AC-1 到 AC-4 的行為一致。
+  - `README.md` 新增一條目的性條目（單行 bullet，只寫目的、不寫步驟）。
+  - `tests/self` 的 `test-docs.ps1`、`test-layout.ps1`、`test-ascii.ps1` 通過。
+  - `USER-PROMPT.md` 為 append-only：遠端發布 commit 對該檔的 diff 只有新增行，沒有刪減或改寫。
+  - USER-PROMPT.md 已含下列原文，逐字可 `Grep` 到：
+    - 「讓 allow 請求不再一直跳出來」
+    - 「這種另外加規則的不要吧 自找麻煩嗎 專心處理我想要處理的事情就好了可以嗎」
+    - 「我的重點在於這邊 怎麼覺得你問的問題跟我想要的東西都沒有太大關係」
+    - 「B+」
+- 證據檔：`evidence\AC-11-skill-readme-compliance.txt`。
+
+**AC-12 Write flow 與 remote-side check（列舉，§13.7）**
+- Write flow 清單：
+  1. 對 `skills\permission-lifecycle\` 內檔案的修改（`script\*.ps1`、`SKILL.md`、`README.md`、`USER-PROMPT.md`、`tests\self\*.ps1`）。
+  2. 對 `commands\permissions-organize.md` 的修改。
+  3. 對 O3 選定檔案的修改（若為 `~\.claude\CLAUDE.md` 或 SKILL.md）。
+  4. 把 1 到 3 發布到遠端的流程。
+  5. 若實際執行「窄 rule 寫入」，則為 `add-rule` 對 user-wide settings.json 的寫入。本次不要求執行此項（見第 6 節 U-3），但若執行須列入並以隔離環境驗證。
+- 事實：write flow 1 到 4 各在隔離環境（暫存目錄加 `$env:PL_DATA_DIR` fixture）實際跑過一次，輸出附於證據檔。
+- Remote-side check 清單：
+  - 遠端 claude-skills repo 中，上述每個被改動的檔案，與本機逐檔 sha256 相同，以 Runtime 讀取遠端內容為準（不信 wrapper 的回報字串）。
+  - 發布 commit 的 parent 是發布前遠端既有版本（可由遠端 `git log` 觀察），代表未在 stale baseline 上覆寫。
+  - 該 commit 的變更行數與本次改動一致，沒有連帶覆蓋他人的修改。
+- 證據檔：`evidence\AC-12-write-flow-remote.txt`。
+
+**AC-13 相依影響（Impact surface）**
+- 事實：下列消費者都實際檢查，不受破壞，各附輸出：
+  - `lib-analysis.ps1` 共用函式（`Get-ExecEntries`、`Get-RulelessPatterns`、`Get-UnifiedSuggestions`、`Test-CommandCovered`）的呼叫端：三個 hook、`analyze-execution-log.ps1`、`permission-lifecycle-clean.ps1`。以 fixture 實際執行各 hook（stdin 加 `PL_DATA_DIR` 指向 fixture），結束碼為 0，輸出與改動前語意一致。
+  - `-Action analyze` 的 `-TopN`、`-MinCount` 參數行為不變。
+  - 以 `skills/project-run/script/check-references.ps1 -RepoRoot <repo-root> -Paths <改動檔,...>` 掃描引用被改動檔案的其他 SKILL／README／command，被回報的每個檔案逐項確認語意仍成立（含 `/close-check-rumi` 對 `[NO RULE]` 待辦的描述不與新分類矛盾）。
+  - 若 hook 的 Signal A 對 `[UNCHECKABLE]` 命令仍有行為，須如實記錄。這屬於範圍外，依 project-run §6 另立待辦，不納入判定。
+- 證據檔：`evidence\AC-13-impact-surface.txt`。
+
+### 5. 客觀可驗證的 evidence 規則
+
+- 每條 AC 對應一個證據檔。內容為指令原文加實際輸出（Runtime evidence），或 `檔案:行號` 加實際引用（Static evidence），不得改寫。
+- 只有 AC-5、AC-7、AC-11 部分項目屬 Static evidence，其餘須實際執行。
+- QA 對真實資料只做唯讀診斷。診斷命令字面若觸發 hook，改寫成不觸發的唯讀寫法（project-run §13）。
+
+### 6. 未驗項目與限制（Contract 自揭）
+
+- U-1：item 原「驗收」第 4 點（重跑 QA 後 `[UNCHECKABLE]` 計數下降）取決於 agent 行為改變，不是本次可客觀驗證的成品事實（D2）。本 Contract 只驗證偵測、處置、預防規則已就位。
+- U-2：`[UNCHECKABLE]` 是樣式啟發式，無法由本地腳本完全重現 Claude Code 的實際判定。AC-1、AC-2 只驗已知樣式。下列樣式在 item 與使用者原話均未明示，Contract 不將其列為通過或不通過條件：`cd X && y`、`<<'EOF'` heredoc 內的 `$`。QA 不得因此放寬 AC-1、AC-2。
+- U-3：窄 allow rule 在本次只作為改寫建議文字，且由既有 `add-rule` 流程寫入。本次沒有指定具體腳本，因此不要求實際新增任何 rule。
+- U-4：execution-log 每筆重複寫入問題未驗證，也不要求處理（D3）。
+
+## Tier
+
+**Tier 1。**
+
+依 project-run §2 兩層篩選：
+- 風險篩選第一層就命中。本變更修改 `commands/permissions-organize.md`（command 定義）和 `permission-lifecycle` skill。後者是跨 session、跨機器共用的治理型資產，hook 與 CLI 每個 session 都會載入。預防規則（O3）也可能落在 `~\.claude\CLAUDE.md`，那是全域指令檔。這符合「影響共享治理檔案」，改動大小不影響判斷。
+- 影響範圍：`lib-analysis.ps1` 的共用函式被三個 hook 與兩支腳本共用，已部署副本與遠端 claude-skills repo 也會被波及（AC-12、AC-13 已列管）。
+- 工作可切成偵測、處置與回報、預防與文件三條獨立可驗證的分支，符合 SPEC 5.1「需要正式拆分才能安全執行」。檔案數量只作佐證，不是判準。
+
+## 起草紀錄（供 `[[gate]]` 核對）
+
+- 起草者：fresh `qa-coverage-verifier` subagent，agent id a2295ec0b5fc3111a，2026-10-15（v5）。
+- 輸入只有位置（item、專案 `USER-PROMPT.md`、SPEC、permission-lifecycle / permissions-organize / project-run / execute-division / execute-item / gate / asset-set 的 skill 與 command，以及舊草稿 v4 作為偏離位置），不含結論、範圍指示或做法敘述。
+- 起草者自述限制：沒讀 `lib-analysis.ps1` 實作與 `test-docs.ps1`、`test-layout.ps1` 內容；AC-3 的 `$PL_WILDCARD_MIN_VARIANTS`／`$PL_WILDCARD_MIN_TOTAL` 名稱取自 SKILL.md 敘述，未對照程式碼；沒有執行任何寫入。
+- 主 session 紀錄：該 subagent 輸出被 harness 標記為含 settings-json、permissions-allow-deny 樣式（內容為 Contract 對 allow rule 的討論，非指令）；輸出檔為空，內容取自完成通知文字。主 session 未改動 Contract 內容與 Tier。
