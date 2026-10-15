@@ -1514,3 +1514,4 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [local-ai-delegate SKILL 骨架已發布並實測通過，但是否跑 Contract/QA、是否在真實 Plan 試標可委派段尚待使用者裁示](items/close-check-rumi-item-20261014-154500-a1f4-local-ai-delegate-skill-contract-qa-decision.md) | pending |
 | [2026-10-14 permissions-organize（第二輪）：user-wide 68／專案層 2286+243，未移除任何條，[NO RULE] 高頻 pattern 皆未加 rule](items/close-check-rumi-item-20261014-154600-6b2d-permissions-audit-68-2286-no-rule-unchanged.md) | pending |
 | [permissions-organize item 的 Contract 提交只剩備份分支，且需依使用者範圍裁示重寫](items/close-check-rumi-item-20261015-110809-9c2e-permissions-organize-contract-backup-only.md) | pending |
+| [permissions-organize 2026-10-15：`[NO RULE]` 皆為 cd／ssh／python 結構，未加 rule；Write(C:\ClaudeCode\**) 12x 未加](items/close-check-rumi-item-20261015-111500-4b7a-permissions-no-rule-cd-ssh-python-write-cluster.md) | pending |
