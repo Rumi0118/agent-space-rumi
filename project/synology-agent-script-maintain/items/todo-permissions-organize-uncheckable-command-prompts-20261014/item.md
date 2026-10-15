@@ -207,3 +207,12 @@ Reason: Risk is moderate. The change edits a skill's SKILL.md, the analyze scrip
 - AC15（item.md:92）把遠端與部署副本一致寫成驗收條件。
 
 GATE contract PASS
+
+## 實作結果 (2026-10-15, 直接實作，未走 project-run 流程)
+
+- 依使用者指示（「先不要用 project-run ... 完成」）以 v9 Contract 為需求依據直接實作；Tier/Plan/QA gate 未跑。
+- 交付 commit 705b140：偵測（analyze 獨立 [UNCHECKABLE]，涵蓋 Bash 與 PowerShell）、處理（permissions-organize.md 英文化＋[UNCHECKABLE] 步驟與回報行）、預防（SKILL.md「Command-line patterns to avoid」，v1.20.0）、tests/self/test-uncheckable.ps1。
+- 驗證：tests/self 除 test-deploy.ps1 外全 PASS；test-deploy 的 2 項失敗為舊 hooks 目錄與舊 settings.json hook 註冊殘留（環境問題，範圍外，未動）。
+- 真實 log analyze：777 筆中 [UNCHECKABLE] 459（cd-prefix 236、variable 137、cmd-subst 49、backtick 19、ansi-c-quote 18）。AC7「規則生效後 [UNCHECKABLE] 變少」需日後重跑比對，目前基準為 459/777。
+- asset-refactor 檢查：命令檔內含 skill 自有規則（不合併清單等）僅翻譯、未搬移；是否搬進 SKILL 屬選用，另立 item。
+- 範圍外觀察（未處理）：execution-log 每筆寫兩次。
