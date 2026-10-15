@@ -222,3 +222,4 @@
 | [待辦：NAS 上 item 檔「scp 覆蓋 + pathspec commit」固定動作包成 wrapper action](items/todo-nas-item-file-publish-wrapper-20261008.md) | pending |
 | [待辦：manifest 逐項 check＋MISMATCH create 固定動作包成 script](items/todo-check-all-items-wrapper-20261008.md) | pending |
 | [待辦：agent-framework 側分支 push＋NAS ff-merge 固定動作包成 action](items/todo-agent-framework-sidebranch-push-ff-merge-20261011.md) | pending |
+| [待辦：synology-git-backend 補 NAS 側分支 ff-merge action（2026-10-15 實例，另見 todo-agent-framework-sidebranch-push-ff-merge-20261011）](items/todo-backend-merge-ff-action-20261015.md) | pending |
