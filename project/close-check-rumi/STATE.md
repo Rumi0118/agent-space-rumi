@@ -1517,3 +1517,5 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [permissions-organize 2026-10-15：`[NO RULE]` 皆為 cd／ssh／python 結構，未加 rule；Write(C:\ClaudeCode\**) 12x 未加](items/close-check-rumi-item-20261015-111500-4b7a-permissions-no-rule-cd-ssh-python-write-cluster.md) | pending |
 | [agent-framework NAS master 領先上游 1 個 commit（b730969），對方 session 可能仍在跑關卡，本輪未 push](archive/close-check-rumi-item-20261015-143500-c27d-framework-b730969-ahead-of-upstream-peer-session.md) | 已解決（2026-10-15：b730969 已由對方 session 發布，34b9d47 封存） |
 | [permissions 稽核 [NO RULE] 高頻 pattern 不加 rule 清單（2026-10-15，audit 68 之後）](items/close-check-rumi-item-20261015-144800-0a1e-permissions-no-rule-cd-ssh-pwshcommand-not-ruled.md) | pending |
+| [agent-framework NAS 領先上游 2 個 commit（e215658、62ff352）待授權發布；contract-redraft item 處理被中斷](items/close-check-rumi-item-20261015-184000-7e3b-framework-ahead-2-await-publish-auth-and-interrupted-redraft-item.md) | pending |
+| [background-git-pull 使用教學 README item：Contract 第 5 輪 gate 仍 FAIL，需使用者裁示教學步驟放哪裡](items/close-check-rumi-item-20261015-183000-7f3c-background-git-pull-readme-contract-gate-cap.md) | pending |
