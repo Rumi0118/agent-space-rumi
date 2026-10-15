@@ -1515,5 +1515,5 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [2026-10-14 permissions-organize（第二輪）：user-wide 68／專案層 2286+243，未移除任何條，[NO RULE] 高頻 pattern 皆未加 rule](items/close-check-rumi-item-20261014-154600-6b2d-permissions-audit-68-2286-no-rule-unchanged.md) | pending |
 | [permissions-organize item 的 Contract 提交只剩備份分支，且需依使用者範圍裁示重寫](items/close-check-rumi-item-20261015-110809-9c2e-permissions-organize-contract-backup-only.md) | pending |
 | [permissions-organize 2026-10-15：`[NO RULE]` 皆為 cd／ssh／python 結構，未加 rule；Write(C:\ClaudeCode\**) 12x 未加](items/close-check-rumi-item-20261015-111500-4b7a-permissions-no-rule-cd-ssh-python-write-cluster.md) | pending |
-| [agent-framework NAS master 領先上游 1 個 commit（b730969），對方 session 可能仍在跑關卡，本輪未 push](items/close-check-rumi-item-20261015-143500-c27d-framework-b730969-ahead-of-upstream-peer-session.md) | pending |
+| [agent-framework NAS master 領先上游 1 個 commit（b730969），對方 session 可能仍在跑關卡，本輪未 push](archive/close-check-rumi-item-20261015-143500-c27d-framework-b730969-ahead-of-upstream-peer-session.md) | 已解決（2026-10-15：b730969 已由對方 session 發布，34b9d47 封存） |
 | [permissions 稽核 [NO RULE] 高頻 pattern 不加 rule 清單（2026-10-15，audit 68 之後）](items/close-check-rumi-item-20261015-144800-0a1e-permissions-no-rule-cd-ssh-pwshcommand-not-ruled.md) | pending |
