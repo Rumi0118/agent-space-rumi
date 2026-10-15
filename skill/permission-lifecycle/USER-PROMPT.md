@@ -166,3 +166,18 @@ permission-lifecycle 在整理 RULE 的時候，可以參考往下接的做通�
 
 <!-- 2026-10-08 close-check-rumi item 96 -->
 規則數會有個問題，現在有四台 PC 在使用同一份，每一台 PC 的數字都會不一樣，請把它做成通用跨 PC 的敘述
+
+
+## 2026-10-15（[UNCHECKABLE] 提示偵測與預防）
+
+「讓 allow 請求不再一直跳出來」
+
+「這種另外加規則的不要吧 自找麻煩嗎 專心處理我想要處理的事情就好了可以嗎」
+
+「B+」
+
+「要： 翻譯整個 permissions-organize.md 也算本次工作」
+
+「預防規則落點：permission-lifecycle SKILL.md（Recommended）」
+
+「[UNCHECKABLE] 涵蓋範圍：也涵蓋 PowerShell」

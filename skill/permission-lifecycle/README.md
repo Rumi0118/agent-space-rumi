@@ -20,3 +20,4 @@
 - 暫存位置（`\tmp\`、`\tmp_*`、`\scratchpad\`、`\staging\`、`\.trash\`、`\Temp\`）的 Edit/Write/Bash 紀錄在分析階段就被濾掉，不會變成 rule 候選；原始 `execution-log.jsonl` 不動。
 - 本 asset 依 asset-set 規範屬 functional kind，正式必要檔案為 `README.md`／`USER-PROMPT.md`／`SKILL.md`（2026-09-30 結構補齊）；舊式 `CHANGELOG.md`／`PURPOSE.md` 已整份刪除（2026-09-30），版本紀錄一律看 `SKILL.md` frontmatter + git history，不設獨立 CHANGELOG；使用者原文一律寫進 `USER-PROMPT.md`。刪除前已確認其設計決策/背景敘述絕大多數已重複記載於現行 `SKILL.md`，唯一不重複的操作性踩雷（PS 輸出檔案 CJK 編碼需用 `WriteAllText`+UTF8 no BOM，避免 `Set-Content` 走 CP950 產生 mojibake）已另存個人 LLM wiki `inbox/session-20260930-162258-permission-lifecycle-encoding-caveat.md`。
 - 完整 hook 邏輯、I/O 契約、CLI 參數判準、目錄結構、從零安裝步驟見 `SKILL.md`。
+- 讓 allow 請求不再一直跳出來：命令結構無法事先檢查的提示獨立偵測為 [UNCHECKABLE]、給改寫建議並預防再發生

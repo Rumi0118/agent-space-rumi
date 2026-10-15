@@ -83,6 +83,38 @@ function Get-ExecEntries {
         })
 }
 
+# --- Uncheckable command structures -------------------------------------------
+# Claude Code cannot check some command structures before running them, so it
+# prompts no matter what allow rules exist. These entries must never be
+# suggested as allow rules. Returns the reason keys for one Bash/PowerShell
+# command, in fixed priority order (first = primary reason); empty = checkable.
+#   ansi-c-quote : $'...'            cmd-subst : $(...)       backtick : `...`
+#   variable     : $name ${..} $?    loop      : for/while/until ... do
+#   cd-prefix    : leading "cd X;"
+# Text inside single quotes (other than $'...') is literal and is not scanned.
+function Get-UncheckableReasons {
+    param([string]$Cmd)
+    $r = @()
+    if (-not $Cmd) { return $r }
+    $hasAnsi = $Cmd -match '\$'''
+    $t = [regex]::Replace($Cmd, '\$''(?:\\.|[^''\\])*''', '')
+    $t = [regex]::Replace($t, '''[^'']*''', '')
+    if ($hasAnsi)                          { $r += 'ansi-c-quote' }
+    if ($t -match '\$\(')                  { $r += 'cmd-subst' }
+    if ($t -match '`')                     { $r += 'backtick' }
+    if ($t -match '\$[A-Za-z_?!#@*0-9{]')  { $r += 'variable' }
+    if ($t -match '(?:^|[;&|(]\s*)(?:for|while|until)\s[^\r\n]*\bdo\b') { $r += 'loop' }
+    if ($t -match '^\s*cd\s+[^;&|\r\n]+;') { $r += 'cd-prefix' }
+    return $r
+}
+
+# True when the entry is a Bash/PowerShell entry with an uncheckable structure.
+function Test-UncheckableEntry {
+    param($Entry)
+    if (-not $Entry -or $Entry.tool -notin @('Bash', 'PowerShell')) { return $false }
+    return (@(Get-UncheckableReasons -Cmd ([string]$Entry.cmd)).Count -gt 0)
+}
+
 # Read the user-level allow rules from settings.json.
 function Get-AllowRules {
     param([string]$SettingsFile)
@@ -262,7 +294,7 @@ function Get-RulelessPatterns {
         [int]$MinCount = $script:PL_SIGNAL_A_MIN_COUNT,
         [int]$KeyLen = 50
     )
-    $entries = Get-ExecEntries -ExecLog $ExecLog
+    $entries = @(Get-ExecEntries -ExecLog $ExecLog | Where-Object { -not (Test-UncheckableEntry -Entry $_) })
     if ($entries.Count -eq 0) { return @() }
     $rules = Get-EffectiveAllowRules -SettingsFile $SettingsFile -ProjectSettingsFile $ProjectSettingsFile
 
@@ -301,7 +333,7 @@ function Get-WildcardSuggestions {
         [int]$MinVariants = $script:PL_WILDCARD_MIN_VARIANTS,
         [int]$MinTotal    = $script:PL_WILDCARD_MIN_TOTAL
     )
-    $entries = Get-ExecEntries -ExecLog $ExecLog
+    $entries = @(Get-ExecEntries -ExecLog $ExecLog | Where-Object { -not (Test-UncheckableEntry -Entry $_) })
     if ($entries.Count -eq 0) { return @() }
     # v1.5.0: wildcard suggestions apply ONLY to command-shaped tools.
     # Edit/Write paths use `\` separators (not whitespace) so the token-based

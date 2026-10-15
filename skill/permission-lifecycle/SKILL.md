@@ -1,7 +1,7 @@
 ---
 name: permission-lifecycle
 description: Use when managing Claude Code permission rules ??creating, archiving, or auditing allow/deny rules
-version: v1.19.0
+version: v1.20.0
 ---
 
 # permission-lifecycle
@@ -212,6 +212,8 @@ Criteria:
    ```
    If the command has dynamic arguments and no corresponding script/tool yet, route it to [[asset-governance]] for asset creation instead of improvising a script during an audit.
 
+   **`[UNCHECKABLE]` commands are not `[NO RULE]` commands.** `analyze` classifies each Bash/PowerShell entry on its own content; an entry whose structure Claude Code cannot check before running (`$'...'`, `$(...)`, backticks, `$var`, command-line `for`/`while` loops, a leading `cd X;`) is reported under `[UNCHECKABLE]` with a count per pattern category, takes priority over `[ok]`/`[NO RULE]`/`[one-off]`, and never feeds wildcard suggestions. No allow rule can stop these prompts, so none is suggested; the fix is to rewrite the command (see "Command-line patterns to avoid").
+
 4. **Update watermark**:
    ```powershell
    & "<permission-lifecycle-hook-script>\script\permission-lifecycle-clean.ps1" -Action update-watermark
@@ -243,7 +245,7 @@ Criteria:
 |---|---|---|
 | `rule-log-tail` | Print the last N snapshots from rule-log.jsonl | `-Last N` (default 20) |
 | `list-stale` | Find rules in the current settings.json absent from the last N snapshots | `-Since N` (default 20) |
-| `analyze` | Dispatch to analyze-execution-log.ps1 | `-TopN N` / `-MinCount N` |
+| `analyze` | Dispatch to analyze-execution-log.ps1 (classes `[ok]` / `[NO RULE]` / `[one-off]` / `[UNCHECKABLE]`) | `-TopN N` / `-MinCount N` |
 | `update-watermark` | Update watermark.json to the current rule count in settings.json | `-DryRun` |
 | `clear-audit-flag` | Delete pending-audit.json | `-DryRun` |
 | `whitelist-log-tail` | Print the last N entries from whitelist-log.jsonl | `-Last N` (default 20) |
@@ -322,8 +324,8 @@ Criteria:
 
 | Script | Purpose |
 |--------|------|
-| `lib-analysis.ps1` | Shared function library + global threshold constants (`$script:PL_*`). Functions: `Get-ExecEntries` / `Get-AllowRules` / `Get-PatternKey` / `Get-EntryRaw` / `Test-CommandCovered` / `Test-PatternCovered` (legacy) / `Split-CommandTokens` / `Get-RulelessPatterns` / `Get-WildcardSuggestions` / `Get-RuleConsolidation` / `Get-UnifiedSuggestions` / `Get-EditWritePathClusters` (v1.5.1). **Defines only functions and constants; loading has no side effects**, and is dot-sourced by the three hooks plus the analyzer / CLI. The `$destructive` audit-flagging array inside the library is purely visual and is not kept in sync with the §B-1 hook whitelist. |
-| `analyze-execution-log.ps1` | A manually-run detailed report: lists top-N patterns (`[ok]`/`[NO RULE]`/`[one-off]`) + a Wildcard Consolidation Suggestions section + an Edit/Write Path Clusters section (v1.5.1). Parameters `-TopN` (default 25), `-MinCount` (default `$PL_SIGNAL_A_MIN_COUNT` = 5). As of v1.8.0 also invoked via `permission-lifecycle-clean.ps1 -Action analyze`. |
+| `lib-analysis.ps1` | Shared function library + global threshold constants (`$script:PL_*`). Functions: `Get-ExecEntries` / `Get-UncheckableReasons` / `Test-UncheckableEntry` (v1.20.0) / `Get-AllowRules` / `Get-PatternKey` / `Get-EntryRaw` / `Test-CommandCovered` / `Test-PatternCovered` (legacy) / `Split-CommandTokens` / `Get-RulelessPatterns` / `Get-WildcardSuggestions` / `Get-RuleConsolidation` / `Get-UnifiedSuggestions` / `Get-EditWritePathClusters` (v1.5.1). **Defines only functions and constants; loading has no side effects**, and is dot-sourced by the three hooks plus the analyzer / CLI. The `$destructive` audit-flagging array inside the library is purely visual and is not kept in sync with the §B-1 hook whitelist. |
+| `analyze-execution-log.ps1` | A manually-run detailed report: prints per-class entry counts, lists top-N patterns (`[ok]`/`[NO RULE]`/`[one-off]`), an `[UNCHECKABLE]` section (Bash and PowerShell entries, counted per pattern category, v1.20.0) + a Wildcard Consolidation Suggestions section + an Edit/Write Path Clusters section (v1.5.1). Parameters `-TopN` (default 25), `-MinCount` (default `$PL_SIGNAL_A_MIN_COUNT` = 5). As of v1.8.0 also invoked via `permission-lifecycle-clean.ps1 -Action analyze`. |
 | `permission-lifecycle-clean.ps1` (v1.13.0) | The unified CLI entry point for the audit workflow (a single script + `-Action <verb>` router). 11 verbs: `rule-log-tail` / `list-stale` / `analyze` / `update-watermark` / `clear-audit-flag` / `whitelist-log-tail` / `whitelist-log-groups` / `deny-log-tail` / `remove-rule` / `add-rule` / `clean-project-rules`. Mutating actions support `-DryRun`; exit-code semantics are the opposite of the hooks' (throw on error / exit != 0, no silent-exit). See the table at the end of §C-3 for the full mapping. All verbs except `clean-project-rules` only touch the user-wide settings.json (consistent with §D); `clean-project-rules -ProjectSettingsPath "<path>"` is the removal-only exception, see §C-3's Constraint note. |
 
 ---
@@ -409,7 +411,22 @@ powershell -ExecutionPolicy Bypass -File "<permission-lifecycle-hook-script>\scr
 
 ---
 
+## Command-line patterns to avoid
+
+Claude Code cannot check the structure of some Bash/PowerShell commands before running them, so it asks for approval every time and no allow rule can stop that. When writing Bash commands, avoid:
+
+- a leading `cd X;` -- use absolute paths, or `git -C <dir>` for git
+- `$'...'` quoting -- use `grep -P '\r'` style patterns instead
+- `$(...)`, backticks and `$var` expansion inside the command line
+- `for` / `while` loops on the command line
+
+Use the Grep tool for searching instead of shell pipelines. Write multi-step logic as a script file and call it as `bash <abs path>` or `powershell -File <abs path>`, then cover it with one narrow allow rule through `add-rule`.
+
+---
+
 ## Limitations
+
+- **`[UNCHECKABLE]` is a pattern heuristic** (v1.20.0): `Get-UncheckableReasons` matches the pattern list above on the command text (single-quoted spans are ignored); it does not reproduce Claude Code's own decision. The `-MinCount` threshold applies to `[NO RULE]` only; every uncheckable entry is counted. Only the first 300 characters of a command are logged, so a pattern after that point is not seen.
 
 - **Coverage judgments see project-level rules too (v1.18.0)**: `analyze`, Signal A/B and the UserPromptSubmit hook treat a pattern as covered if it matches a user-wide rule OR a rule in `<cwd>\.claude\settings.local.json` / `~\.claude\settings.local.json` (`Get-EffectiveAllowRules`; override the file list with `$env:PL_PROJECT_SETTINGS`, `;`-separated). This only changes which patterns are reported as `[NO RULE]`; the rule count, rule writes and the user-wide covering check in `clean-project-rules` are unchanged.
 - The audit rule count is **per machine and per user-wide `settings.json` only** (v1.17.0, reversing the earlier union with a project-level `settings.local.json`; made machine-neutral in v1.17.1). Every machine counts its own user-wide `permissions.allow` with the same `Get-PLRuleCount`, so the absolute number differs between machines and is never compared or synchronized across them. `watermark.json`, `rule-log.jsonl` and `pending-audit.json` live in each machine's own data directory and are git-ignored; the audit trigger is only the growth (`currentCount - watermark`) against that same machine's own last watermark. Project-scoped rule growth never moves the audit delta; the cleanup direction stays governed by Section D (always user-wide).

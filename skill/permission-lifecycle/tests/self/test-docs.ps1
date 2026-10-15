@@ -1,7 +1,7 @@
-# docs: SKILL.md carries v1.19.0 and no stale dual-copy / union / PSScriptRoot-data statements.
+# docs: SKILL.md carries v1.20.0 and no stale dual-copy / union / PSScriptRoot-data statements.
 . "$PSScriptRoot\_common.ps1"
 $s = Get-Content (Join-Path $script:SkillDir 'SKILL.md') -Raw
-Assert-True ($s -match '(?m)^version: v1.19.0') 'SKILL.md version v1.19.0'
+Assert-True ($s -match '(?m)^version: v1.20.0') 'SKILL.md version v1.20.0'
 Assert-True ($s -notmatch 'exist as two separate copies') 'no dual-copy limitation'
 Assert-True ($s -notmatch 'taking the union of both') 'no union-count statement'
 Assert-True ($s -notmatch 'Split-Path \$SCRIPT_DIR -Parent') 'no parent-derived DATA_DIR statement'
