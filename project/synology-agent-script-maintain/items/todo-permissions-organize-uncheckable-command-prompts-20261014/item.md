@@ -125,3 +125,10 @@ Locations (read these yourself):
 ```
 
 - 主 session 紀錄：Contract 內容未改動，只去掉 harness 加的逐行縮排。
+
+## Tier
+
+> Recorded verbatim from the v9 drafter's callback reply (agent a5a578b5aa09db092, 2026-10-15), obtained after the Contract commit fa4fc5e (project-run section 15).
+
+Tier: 2
+Reason: Risk is moderate. The change edits a skill's SKILL.md, the analyze script and tests, and a user-level command. No destructive or irreversible write is involved, and the existing mutating actions are only called, not changed. Planning complexity is also moderate. It spans several coordinated files (analyzer code, test, command with a full translation, SKILL, README, USER-PROMPT) and needs consistency between them. It is still a single-skill change with clear acceptance criteria, so it does not need the Tier 3 treatment.
