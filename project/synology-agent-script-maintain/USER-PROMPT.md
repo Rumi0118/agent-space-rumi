@@ -176,3 +176,10 @@ exec-log 規則新增被 Claude Code auto mode 分類器以「Self-Modification�
 2026-10-15（使用者範圍裁示，逐字保存；回覆 gate-contract 對 Contract v5 的 FAIL 後提問「asset-set 的 runnable 英文檢查要不要進 Contract：要＝翻譯整個 permissions-organize.md 也算本次工作／不要」）：
 
 > 要： 翻譯整個 permissions-organize.md 也算本次工作
+
+---
+
+2026-10-15（使用者範圍裁示，逐字保存；回覆 Plan 前提問「預防規則要放在哪裡」與「[UNCHECKABLE] 要不要也涵蓋 PowerShell 工具的命令」）：
+
+> 預防規則落點：permission-lifecycle SKILL.md（Recommended）
+> [UNCHECKABLE] 涵蓋範圍：也涵蓋 PowerShell
