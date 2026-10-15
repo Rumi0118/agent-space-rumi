@@ -599,3 +599,38 @@ fixture 放暫存位置，`$env:PL_DATA_DIR` 指向暫存資料夾，格式為�
 - 這符合 SPEC §5.1 的「需要正式拆分才能安全執行」。檔案數量只是佐證，不是判準。
 
 Plan 若估計超過 6 步，依 SPEC §4.1 必須在同一 item 內分段，每段是 execute-division 的一個 branch。
+
+## Gate contract (Contract v6) round 1 answer (verbatim, 2026-10-15)
+
+```
+contract-2 | 是 | evidence: agent-a4de72a96ec42ff67.meta.json 內容為 {"agentType":"qa-coverage-verifier","description":"Redraft Contract v6 (fresh)",...}。jsonl 第 114 行是起草者的最終 assistant 文字，時間 03:43:53Z（11:43:53 +0800）。item 的 Contract 由 commit 7c840e0（11:45:51）加入。逐行比對：item 的 §0 到 §6 與起草輸出只有 10 行不同，其中 8 行是標題層級（## 改成 ###），2 行是「起草者未覆蓋說明」中去掉第一人稱「我」。Contract 本文的 AC 與 N 條目沒有改動。起草者與 gate 審核同機，不需要抄錄原始紀錄。 | deviation: 無（觀察：item 寫「verbatim」，實際有上述標題降級與兩行去「我」，不影響 Contract 內容）
+
+contract-3 | 否 | evidence: 起草 prompt 與 Contract 第 0 節列出本次使用的 skill 為 permission-lifecycle、asset-set、project-run（project-run 的流程規則依規定排除）。permission-lifecycle 的檢查項已有對應：SKILL.md 英文與 version、README 單行條目、## Completion 結尾、USER-PROMPT append-only、tests/self、純 ASCII（N-4、AC-11、AC-10）。asset-set README 的下列目標 bullet 與本次直接相關，AC-1 到 AC-14 都沒有對應驗收條件：
+- 第 44 行：「每次執行 /asset-set 時，一併檢查目標內容是否需要交給 [[asset-refactor]] 區分；需要就委派，不需要就記錄一行結果」。Contract §6 U-7（item 第 561 行）把它列為「過程項，由各階段 gate 檢查，不寫成 AC」。我 Grep 了 skills\gate 全目錄，asset-refactor|refactor 為 0 筆，所以沒有任何 gate 檢查它。asset-set SKILL.md 第 338 到 346 行的觸發條件包含「oversized skill：一個檔案有兩種以上責任」，而 Contract 的 D6 自己承認 command 內有屬於 skill 的規則。這個檢查項確實與本次相關。project-run §15 point 2 與 gate contract-3 只排除「project-run 對 Tier 的流程規則」，沒有排除 asset-set 的 README bullet。
+- 第 26 行：「功能型 skill 的 SKILL.md 未夾帶對外的流程步驟」。本次會在 SKILL.md 新增 [UNCHECKABLE] 的 §C-3 描述與預防規則段落。AC-11 只驗英文、無路徑、## Completion 位置，沒有驗這一條。
+
+其餘 asset-set bullet 都有對應：runnable 英文與不抄錄（AC-12）、責任歸屬（AC-7、N-7、D6）、相關資產同步（AC-12.4、AC-13）、上傳路徑與抵達驗證（AC-13）、stale baseline（AC-13）、README 目的條目（AC-11）。 | deviation: SPEC §3、project-run §15 point 2、gate contract-3。asset-set README 第 44 行與第 26 行沒有進 Contract 驗收條件，其中第 44 行是被 U-7 明文排除。補救是新的起草呼叫把這兩項寫成 AC。傷害的是 asset-set README 的目標 bullet，不是使用者的某句話。
+
+contract-8 | 是 | evidence: 起草 prompt 是 agent-a4de72a96ec42ff67.jsonl 第 0 行，開頭為 "Draft the Contract for the item below, following project-run SKILL section 15"。全文只有任務指示、唯讀限制與位置：item（附「前約 36 行是原始待辦、後面是舊 Contract 與 gate 紀錄，僅作偏離位置」）、專案 USER-PROMPT、SPEC、skills 目錄與 command、舊 Contract 與 v5 gate 答案章節。沒有結論、範圍指示或做法敘述。舊 Contract 與 gate 答案屬 §15 point 4 的偏離位置。 | deviation: 無
+
+contract-9 | 是 | evidence: item 的 ## Contract 內有 §1 Goal（第 350 行）、§2 必須存在的成果 O1 到 O7（第 360 行）、§3 必要條件 N-1 到 N-7（第 370 行）、§4 驗收標準 AC-1 到 AC-14（第 395 行）。 | deviation: 無
+
+contract-10 | 是 | evidence: git log 顯示順序為 7c840e0 11:45:51 Contract v6，然後 3ffe7f8 11:46:23 Tier 1 for Contract v6 (drafter callback)，兩者各自獨立 commit，git diff 7c840e0 3ffe7f8 只新增 ## Tier 段（29 行）。jsonl 第 115 行是 11:46:05Z 的回呼訊息，內容為「Contract v6 is now committed (commit 7c840e0)... judge the Tier now」。第 116 行是起草者同一 agent 的回覆，開頭為「**Tier 1。**」。我用程式比對，item 的 ## Tier 內文（從「依 SPEC」起）完整包含在第 116 行回覆中（tier body in reply: True），標題行「Tier 1。」也與回覆開頭一致。v5 的 Tier 已改標為 Superseded，現行 Tier 只有這一份。目前沒有 item 資料夾轉換，無需追蹤改名。 | deviation: 無
+
+contract-11 | 是 | evidence: 第 0 行 prompt 列出專案 USER-PROMPT.md 的完整路徑，並列出 C:\Users\rumilu\.claude\skills\ (permission-lifecycle, project-run, execute-division, execute-item, gate, asset-set) 與 commands\permissions-organize.md。這些目錄下各有 SKILL.md；我確認 permission-lifecycle 與 asset-set 的 SKILL.md、README.md 都存在並已讀。起草者的 transcript 確實開啟了這些檔案（第 28 到 32 行的 Read：asset-set README／SKILL、permissions-organize.md、permission-lifecycle SKILL／README）。 | deviation: 無（觀察：給的是 skills 目錄加 skill 名稱，不是逐個 SKILL.md 路徑）
+
+contract-12 | 是 | evidence: item 第 519 到 533 行 AC-13「Write flow 與遠端檢查」。Write flow 清單有 5 項，另有 3 條遠端檢查：遠端內容 sha256 與本機相同、發布 commit 的 parent 是發布前遠端 HEAD、兩份 command 副本與 HEAD 一致。 | deviation: 無
+
+contract-1（總結 SPEC §2、2.1、3、15 的其他偏離）| 除 contract-3 外無其他偏離。
+- 起草者是 fresh qa-coverage-verifier，不是主 session。
+- 起草者沒有答 gate。
+- Tier 回呼是同一個 agent，且在 Contract commit 之後。
+- v5 的 Contract 與 Tier 已標為 Superseded，現行 Contract 唯一。
+- 其他觀察，不影響判定：
+  - Contract 是在 item 夾帶舊 Contract 的狀態下起草的。
+  - 起草者自述沒有讀 lib-analysis.ps1 完整內容、Get-RulelessPatterns 與 Get-UnifiedSuggestions 的實作，AC-3 的門檻 5／15 取自 SKILL 敘述並對照檔案第 20、21 行，我沒有另行驗證。
+  - 「Contract 的 evidence 要素」依 gate 規則不查。
+
+GATE contract FAIL
+```
+(Reviewer: fresh qa-coverage-verifier aa89144343ca30eee. The path/time quoting is unchanged except that harness-added escapes were restored.)
