@@ -216,3 +216,14 @@ permission-lifecycle 在整理 RULE 的時候，可以參考往下接的做通�
 「一次性＋UNCHECKABLE」
 
 「併入剩餘未處理那行」
+
+
+## 2026-10-16（agent-workspace／agent-space-rumi 發布常駐授權）
+
+「只限 agent-workspace 和 agent-space-rumi
+有要求 commit push 可以自動允許走 synology-git-backend 完成
+不要再問我」
+
+「那一個 hook 是 /framework-install 安裝的還是舊的 hook 留存?
+如果是舊的留存就直接 hook 刪除
+如果是 /framework-install 安裝的就加白名單」

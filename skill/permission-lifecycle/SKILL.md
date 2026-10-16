@@ -1,7 +1,7 @@
 ---
 name: permission-lifecycle
 description: Use when managing Claude Code permission rules ??creating, archiving, or auditing allow/deny rules
-version: v1.21.3
+version: v1.22.0
 ---
 
 # permission-lifecycle
@@ -68,7 +68,9 @@ Two independent hard-deny rules, added via Contract `permission-lifecycle-atomic
 | Rule | Trigger | Alternative |
 |---|---|---|
 | (a) Raw ssh git write against `git.synology.inc` (`rumilu/claude-skills`) | `ssh` + `git.synology.inc` (quote-stripped scan) **and** `rumilu` + `commit\|push\|receive-pack` (raw, unstripped command) | Use `synology-git-backend.ps1 -Action write` / `push-files` instead -- raw ssh writes bypass its taxonomy check, stale-baseline guard, and mutex-lock atomicity. (The existing git-guard hook deliberately exempts `rumilu/` per Q2; this is a separate, narrower rule, not a modification of that one.) |
-| (b) `-Force` on any command | `-Force` present, matched against the **raw, unstripped** command (see note below) | Requires the user to explicitly type an authorization containing "允許" (>5 chars) in chat, checked against the most recent genuine-human transcript entry (`transcript_path`, `type=='user'` + string content + `origin.kind=='human'`) |
+| (b) `-Force` on any command | `-Force` present, matched against the **raw, unstripped** command (see note below) | Requires the user to explicitly type an authorization containing "允許" (>5 chars) in chat, checked against the most recent genuine-human transcript entry (`transcript_path`, `type=='user'` + string content + `origin.kind=='human'`). Standing exemption (v1.22.0), see below. |
+
+**Rule (b) standing exemption (v1.22.0, user ruling 2026-10-16)**: a `synology-git-backend.ps1` call whose `-RemoteRoot` is `/home/jenkins/agent-workspace` or `/home/jenkins/agent-space-rumi` may carry `-Force` without the in-chat keyword (`Test-StandingForceAuth`, repo list `$StandingForceRepos` in the hook). It applies only when `-Force` occurs exactly once in the whole command, inside the backend call's own segment (the text after the script token, cut at `;`, `|`, `&&` or a newline), and that segment has exactly one `-RemoteRoot` naming an allowed repo; any other shape falls back to the keyword check. Each pass appends one `whitelist-log.jsonl` entry with `whitelistReason` `synology-git-backend-standing-auth`, so `whitelist-log-groups` shows how often it fires. The agent still checks the baseline criterion (remote head == local parent and remote file hashes == parent blobs) before using `-Force`; the exemption only removes the per-publish keyword turn. Other repos (agent-framework, agent-knowledge, ...) keep the keyword requirement.
 
 **Rule (b)'s raw-match design (why it's an exception to the quote-stripping convention)**: unlike rule (a) (needs 4 co-occurring signal tokens) or the original 7 destructive patterns, rule (b) fires on `-Force` alone. A real invocation commonly wraps the whole sub-command in quotes (e.g. `powershell -NoProfile -Command "... -Force"`); quote-stripping would silently destroy `-Force` in that shape with no other signal to catch it -- a silent, total bypass. So rule (b) matches the RAW command instead. Accepted trade-off: this can also fire on a command that merely *mentions* `-Force` in an unrelated quoted string. For this specific rule the asymmetry is intentional -- an extra required "允許" turn is cheap; a silent bypass of the stale-baseline guard is not.
 

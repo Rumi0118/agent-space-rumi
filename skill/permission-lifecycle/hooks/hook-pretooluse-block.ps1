@@ -49,6 +49,24 @@ $Whitelist = @(
     }
 )
 
+# v1.22.0: rule (b) standing authorization (user ruling 2026-10-16). A single
+# synology-git-backend.ps1 call whose -RemoteRoot is one of these repos may carry
+# -Force without the in-chat keyword. Conditions: -Force occurs exactly once in
+# the whole command, inside the backend call's own segment (text after the
+# script token, cut at ; | && or a newline), and that segment has exactly one
+# -RemoteRoot naming an allowed repo. Passes are logged to whitelist-log.jsonl.
+$StandingForceRepos = @('agent-workspace', 'agent-space-rumi')
+function Test-StandingForceAuth([string]$c) {
+    if ([regex]::Matches($c, '(?<![\w-])-Force\b').Count -ne 1) { return $false }
+    $m = [regex]::Match($c, 'synology-git-backend\.ps1')
+    if (-not $m.Success) { return $false }
+    $seg = ($c.Substring($m.Index + $m.Length) -split '[;|\r\n]|&&', 2)[0]
+    if ($seg -notmatch '(?<![\w-])-Force\b') { return $false }
+    if ([regex]::Matches($seg, '(?<![\w-])-RemoteRoot\b').Count -ne 1) { return $false }
+    $alt = ($StandingForceRepos | ForEach-Object { [regex]::Escape($_) }) -join '|'
+    return ($seg -match ('(?<![\w-])-RemoteRoot\s+["'']?/home/jenkins/(' + $alt + ')["'']?(\s|$)'))
+}
+
 try {
     $stdin = [Console]::In.ReadToEnd()
     if (-not $stdin) { exit 0 }
@@ -131,8 +149,22 @@ try {
                 # silent, complete bypass of the stale-baseline guard. Disclosed
                 # explicitly rather than silently narrowing scope.
                 $authorized = $false
+                if (Test-StandingForceAuth $cmd) {
+                    $authorized = $true
+                    try {
+                        $sub = if ($cmd.Length -gt 300) { $cmd.Substring(0, 300) } else { $cmd }
+                        $wlEntry = [PSCustomObject]@{
+                            ts                = (Get-Date).ToString('yyyy-MM-ddTHH:mm:ss')
+                            tool              = $toolName
+                            subject           = $sub
+                            destructiveReason = 'rule (b) -Force'
+                            whitelistReason   = 'synology-git-backend-standing-auth'
+                        } | ConvertTo-Json -Compress
+                        Add-Content -Path $WHITELIST_LOG -Value $wlEntry -Encoding UTF8
+                    } catch { }
+                }
                 $transcriptPath = $payload.transcript_path
-                if ($transcriptPath -and (Test-Path -LiteralPath $transcriptPath)) {
+                if (-not $authorized -and $transcriptPath -and (Test-Path -LiteralPath $transcriptPath)) {
                     try {
                         # NOTE: Get-Content -Encoding UTF8 was tried first during
                         # real-call verification and was found to mis-decode CJK
