@@ -299,7 +299,7 @@ function Get-PLAcceptedPatterns {
     if (-not $AcceptedFile) { $AcceptedFile = Get-PLAcceptedFile }
     if (-not (Test-Path $AcceptedFile)) { return @() }
     try { $a = Get-Content $AcceptedFile -Raw -Encoding UTF8 | ConvertFrom-Json } catch { return @() }
-    @(@($a) | Where-Object { $_ -and $_.rule } | ForEach-Object { [string]$_.rule })
+    @(@($a) | Where-Object { $_ -and $_.rule -is [string] } | ForEach-Object { [string]$_.rule })
 }
 
 # Classify one Bash/PowerShell entry: 'ok' (every segment covered by an allow

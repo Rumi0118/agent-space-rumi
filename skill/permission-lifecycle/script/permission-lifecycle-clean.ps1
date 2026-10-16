@@ -171,8 +171,10 @@ switch ($Action) {
         if ($Rule -notmatch '^[A-Za-z]+\(.+\)$') { throw "-Rule must look like Tool(pattern): $Rule" }
         $list = @()
         if (Test-Path $ACCEPTED) {
-            try { $list = @(Get-Content $ACCEPTED -Raw -Encoding UTF8 | ConvertFrom-Json) } catch { throw "accepted-prompts.json is not valid JSON: $ACCEPTED" }
-            $list = @($list | Where-Object { $_ -and $_.rule })
+            # Assign before @(): PS 5.1 ConvertFrom-Json emits a JSON array as ONE
+            # pipeline object, so @(... | ConvertFrom-Json) nests it one level per write.
+            try { $parsed = Get-Content $ACCEPTED -Raw -Encoding UTF8 | ConvertFrom-Json } catch { throw "accepted-prompts.json is not valid JSON: $ACCEPTED" }
+            $list = @(@($parsed) | Where-Object { $_ -and $_.rule -is [string] })
         }
         if (@($list | Where-Object { $_.rule -ceq $Rule }).Count -gt 0) {
             Write-Output "Already accepted (no-op): $Rule"
@@ -188,7 +190,8 @@ switch ($Action) {
 
     'list-accepted' {
         if (-not (Test-Path $ACCEPTED)) { Write-Output "No accepted prompts."; return }
-        $list = @(Get-Content $ACCEPTED -Raw -Encoding UTF8 | ConvertFrom-Json | Where-Object { $_ -and $_.rule })
+        $parsed = Get-Content $ACCEPTED -Raw -Encoding UTF8 | ConvertFrom-Json
+        $list = @(@($parsed) | Where-Object { $_ -and $_.rule -is [string] })
         if ($list.Count -eq 0) { Write-Output "No accepted prompts."; return }
         foreach ($a in $list) { Write-Output ("  {0}  {1}  {2}" -f $a.date, $a.rule, $a.reason) }
     }

@@ -77,6 +77,17 @@ try {
     Assert-True ($LASTEXITCODE -ne 0) 'malformed -Rule rejected'
     $o = (& powershell -NoProfile -ExecutionPolicy Bypass -File $cli -Action list-accepted 2>&1 | Out-String)
     Assert-True ($o -match 'Bash\(python -c \*\)' -and $o -match 'arbitrary code') 'list-accepted shows rule and reason'
+    # v1.21.1: repeated accepts must stay a flat list (PS 5.1 ConvertFrom-Json nesting regression)
+    foreach ($r in 'Bash(zzz-one *)', 'Bash(zzz-two *)', 'Bash(zzz-three *)') {
+        & powershell -NoProfile -ExecutionPolicy Bypass -File $cli -Action accept-pattern -Rule $r *> $null
+    }
+    $flat = @(Get-PLAcceptedPatterns)
+    Assert-True ($flat.Count -eq 4 -and ($flat -contains 'Bash(python -c *)') -and ($flat -contains 'Bash(zzz-three *)')) 'four sequential accepts give four flat patterns'
+    Assert-True ((Get-Content $acc -Raw) -notmatch '"value"') 'accepted-prompts.json is not nested'
+    $o = (& powershell -NoProfile -ExecutionPolicy Bypass -File $cli -Action accept-pattern -Rule 'Bash(zzz-one *)' 2>&1 | Out-String)
+    Assert-True ($o -match 'no-op') 'duplicate detected after several accepts'
+    $o = (& powershell -NoProfile -ExecutionPolicy Bypass -File $cli -Action list-accepted 2>&1 | Out-String)
+    Assert-True (@($o -split "`n" | Where-Object { $_ -match '^\s+\d{4}-\d{2}-\d{2}\s+Bash\(' }).Count -eq 4) 'list-accepted prints one line per pattern'
     Assert-True (@(Get-AllowRules -SettingsFile $settings).Count -eq 1) 'accept-pattern never touches settings.json'
 
     # --- second run: accepted segment no longer resurfaces ---
