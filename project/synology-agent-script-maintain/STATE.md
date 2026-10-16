@@ -224,3 +224,4 @@
 | [待辦：agent-framework 側分支 push＋NAS ff-merge 固定動作包成 action](items/todo-agent-framework-sidebranch-push-ff-merge-20261011.md) | pending |
 | [待辦：synology-git-backend 補 NAS 側分支 ff-merge action（2026-10-15 實例，另見 todo-agent-framework-sidebranch-push-ff-merge-20261011）](items/todo-backend-merge-ff-action-20261015.md) | pending |
 | [待辦：四個 repo 三層同步檢查＋本機 ff 收斂包成固定腳本](items/todo-four-repo-three-layer-sync-script-20261016.md) | pending |
+| [待辦：governed asset 發布收尾固定序列（commit --only→sync-upload-ahead→fetch/reset --soft→bootstrap-install→audit log）包成單一 action](items/todo-governed-asset-publish-closing-sequence-20261016.md) | pending |
