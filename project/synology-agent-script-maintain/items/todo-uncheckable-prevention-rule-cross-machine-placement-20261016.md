@@ -21,7 +21,7 @@ priority: 首要（阻擋 todo-permissions-organize-uncheckable-command-prompts-
 
 **限制**：
 - 只改本機 `~/.claude/CLAUDE.md` 沒用，其他電腦不會生效（使用者原話）。
-- 不加 allow rule、不加新機制（使用者 2026-10-15：「這種另外加規則的不要吧 自找麻煩嗎」）。
+- ~~不加 allow rule、不加新機制~~（2026-10-16 更正：這是 agent 過度解釋。使用者原話：「怎麼會有這一句 "不新增 allow rule" 可以新增阿，就是要整理而已 怎麼又過度解釋了」。新增、整理 allow rule 都可以。）
 
 **可能做法（未決定，待使用者裁示）**：
 - 既有跨機部署路徑：framework-lifecycle manifest 的 `claude-md-section` 類型（`## LLM Wiki` 就是這樣部署到每台電腦的 CLAUDE.md；`deploy-item.ps1` 第 424 行起處理）。agent-space-rumi 的 `/space-install` 呼叫同一支 `deploy-item.ps1`。
@@ -46,7 +46,7 @@ priority: 首要（阻擋 todo-permissions-organize-uncheckable-command-prompts-
 - permission-lifecycle 的 PreToolUse hook 自己拆解 Claude Code 檢查不了的命令，逐段比對既有 allow rule。
 - 每段命令名稱都是寫死的、而且都有 rule 涵蓋，就回傳 `permissionDecision: allow`，不跳提示。
 - 比不過就照常跳提示。
-- 不規範 agent，也不新增 rule。
+- 不規範 agent 行為。allow rule 可以新增、整理（目的就是整理 allow rule）。
 
 **可行性實驗（2026-10-16）**：
 - 實驗 hook：`C:\ClaudeCode\pl-d-experiment\hook-allow-experiment.ps1`。只對含 `pl-d-experiment-allow` 的 Bash 命令回傳 allow，其他放過；每次呼叫寫進 `hook-calls.log`。
