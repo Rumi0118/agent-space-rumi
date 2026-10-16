@@ -76,3 +76,10 @@ priority: 首要（阻擋 todo-permissions-organize-uncheckable-command-prompts-
 ### 驗收
 - 單元／端到端測試：通過（見上）。
 - 新 session 實測：**待使用者執行**。步驟：新開 session（Default 模式），依序要求 `echo $(date)`（全部被 rule 涵蓋，預期不跳提示）與 `echo $(whoami)`（`whoami` 沒 rule，預期仍跳提示）；再檢查 `hooks\permission-lifecycle\autoallow-log.jsonl` 與 analyze 的 `Auto-allowed` 計數。
+
+### 驗收結果（2026-10-16，新 session、Default 模式實測）
+- `echo $(date)`：**沒有跳提示**（使用者貼回的提示清單沒有這條）；`autoallow-log.jsonl` 有一筆 `{"segments":2,"cmd":"echo $(date)"}`，analyze 顯示 `Auto-allowed : 1`。
+- `echo $(whoami)`：**照常跳提示**（"A nested command in this command can't be checked before it runs"）；autoallow-log 沒有這條。
+- 測試用的 analyze 命令與 log 查看命令含 `$env:USERPROFILE`／`$USERPROFILE`，其命令名稱（`powershell`）有 rule 但 `[ -f ... ] && tail` 之類沒有對應 rule，照常跳提示，符合「有一段沒涵蓋就不放行」。
+- 結論：條件 5 通過，做法 D 驗收完成。
+- 小問題：autoallow-log 第一行開頭帶 BOM（檔案建立時 PowerShell 5.1 的 UTF8 編碼寫入）。目前沒有程式逐行解析此檔，暫不處理；若日後要解析需先去 BOM。
