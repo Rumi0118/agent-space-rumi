@@ -227,3 +227,4 @@
 | [待辦：governed asset 發布收尾固定序列（commit --only→sync-upload-ahead→fetch/reset --soft→bootstrap-install→audit log）包成單一 action](items/todo-governed-asset-publish-closing-sequence-20261016.md) | pending |
 | [待辦：gate reviewer 派工的藏檔／還原與 task-result 抽取包成 action](items/todo-gate-reviewer-hide-and-task-result-actions-20261016.md) | pending |
 | [待辦：git-sync-upload-ahead 壓掉本機 commit 訊息並把孤立 CR 變成空行](items/todo-upload-ahead-squash-messages-and-lone-cr-20261016.md) | pending |
+| [待辦（首要，阻擋 uncheckable 主 item 驗收）：[UNCHECKABLE] 預防規則只在 SKILL 裡，一般 session 看不到；要跨機生效的載入點](items/todo-uncheckable-prevention-rule-cross-machine-placement-20261016.md) | pending |
