@@ -67,3 +67,5 @@ no-baseline helper」同一叢集的具體新實例。**（2026-10-06 更正：�
 （[archive/done-git-sync-upload-ahead-force-not-forwarded-20261006.md](../archive/done-git-sync-upload-ahead-force-not-forwarded-20261006.md)），
 該 action 不再受 baseline-guard 阻擋（改以祖先檢查把關）。本檔「baseline mismatch 修法是否固化成 helper」
 的評估範圍不變、仍待辦。
+
+**2026-10-16 追記（/close-check-rumi 步驟 1 Intent 2）**：同一 session 內發布 permission-lifecycle v1.21.0、v1.21.1、v1.21.2 三次到 agent-space-rumi，`synology-git-backend -Action sync-upload-ahead` 三次都因無 `.basehash` 被 baseline guard 擋下，每次都要人工驗證同一組判準（遠端 master == 本機 commit 的 parent，且每個遠端檔 sha256 == parent blob）後請使用者授權強制旗標。這組判準是固定的機械檢查、不需 LLM 判斷，正是本檔「固化成 helper」的對象；`synology-agent-script.ps1 -Action git-sync-upload-ahead`（v1.3.3）已用祖先檢查自動把關，可評估讓 `sync-upload-ahead` 共用同一檢查，或在 command／SKILL 中改指向 `git-sync-upload-ahead`。
