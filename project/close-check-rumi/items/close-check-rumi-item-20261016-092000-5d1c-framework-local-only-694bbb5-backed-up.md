@@ -1,0 +1,8 @@
+# agent-framework 本機 clone 出現 NAS 沒有的 commit 694bbb5，已建備份分支並對齊 NAS
+
+**現象**：2026-10-16 `/close-check-rumi` 步驟 2 發現本機 `~/.claude/agent-framework` 的 master 在 `694bbb5`，為 NAS／上游都沒有的本地獨有 commit（內容：把 `skills/project-run/tests/self/cov-project-run-18.ps1`、`cov-project-run-19.ps1` 的 bullet 數期望改為 25；時間 2026-10-15 23:15，非本輪 session 所為）。依本機是唯讀鏡像的規則，已建備份分支 `backup/pre-sync-20261016-0916` 保留該 commit，再 `git checkout -B master origin/master` 對齊到 `4139573`；未做合併測試、未發布。另有 NAS 端 `4139573` 一併以原生 git 推到上游（`62ff352..4139573`）。
+**重驗方式**：`git -C ~/.claude/agent-framework branch --list "backup/pre-sync-20261016-0916"` 仍存在，且 `git -C ~/.claude/agent-framework log --oneline origin/master | grep -c 694bbb5` 為 0，代表尚未經 NAS 端重做。
+
+**為什麼 agent 不能直接處理**：本機 clone 不能 push，發布只能由 NAS 端做；該 commit 與已發布的 project-run v2.25.0 對 §6/§15/§17 的 25-bullet 斷言可能重疊或衝突（cov-project-run-12..20 的「24 bullet 假設」本來就是既有紅燈），是否仍需要、怎麼重做屬內容裁示。
+
+**建議下一步**：使用者／後續 session 讀 `git -C ~/.claude/agent-framework show backup/pre-sync-20261016-0916`，對照 v2.25.0 後 cov-project-run-18/19 現況判斷是否需在 NAS 端重做；不需要則刪備份分支並封存本 item。

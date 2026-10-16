@@ -1516,8 +1516,10 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [permissions-organize item 的 Contract 提交只剩備份分支，且需依使用者範圍裁示重寫](items/close-check-rumi-item-20261015-110809-9c2e-permissions-organize-contract-backup-only.md) | pending |
 | [permissions-organize 2026-10-15：`[NO RULE]` 皆為 cd／ssh／python 結構，未加 rule；Write(C:\ClaudeCode\**) 12x 未加](items/close-check-rumi-item-20261015-111500-4b7a-permissions-no-rule-cd-ssh-python-write-cluster.md) | pending |
 | [agent-framework NAS master 領先上游 1 個 commit（b730969），對方 session 可能仍在跑關卡，本輪未 push](archive/close-check-rumi-item-20261015-143500-c27d-framework-b730969-ahead-of-upstream-peer-session.md) | 已解決（2026-10-15：b730969 已由對方 session 發布，34b9d47 封存） |
+| [agent-framework 本機 NAS 領先上游 2 個 commit，待使用者授權發布；contract-redraft item 處理被中斷](archive/close-check-rumi-item-20261015-184000-7e3b-framework-ahead-2-await-publish-auth-and-interrupted-redraft-item.md) | 已解決 2026-10-16：NAS `git status -sb` 無 ahead，上游已含 4139573、64aed78（e215658、62ff352 為其祖先），使用者已授權發布，contract-redraft item 已處理（agent-framework 8619c59）|
 | [permissions 稽核 [NO RULE] 高頻 pattern 不加 rule 清單（2026-10-15，audit 68 之後）](items/close-check-rumi-item-20261015-144800-0a1e-permissions-no-rule-cd-ssh-pwshcommand-not-ruled.md) | pending |
-| [agent-framework NAS 領先上游 2 個 commit（e215658、62ff352）待授權發布；contract-redraft item 處理被中斷](items/close-check-rumi-item-20261015-184000-7e3b-framework-ahead-2-await-publish-auth-and-interrupted-redraft-item.md) | pending |
 | [background-git-pull 使用教學 README item：Contract 第 5 輪 gate 仍 FAIL，需使用者裁示教學步驟放哪裡](items/close-check-rumi-item-20261015-183000-7f3c-background-git-pull-readme-contract-gate-cap.md) | pending |
 | [2026-10-15 uncheckable 實作後遺留：test-deploy 環境失敗、execution-log 重複寫入、驗收 7 重跑](items/close-check-rumi-item-20261015-160000-d3a8-uncheckable-followups-testdeploy-duplog.md) | pending |
 | [permissions-organize：高頻 `[NO RULE]` 皆為 `cd X && ...` 前綴指令，不能加規則](items/close-check-rumi-item-20261015-201500-5c2e-no-rule-cd-prefix-patterns.md) | pending |
+| [agent-framework 本機 clone 出現 NAS 沒有的 commit 694bbb5，已建備份分支並對齊 NAS](items/close-check-rumi-item-20261016-092000-5d1c-framework-local-only-694bbb5-backed-up.md) | pending |
+| [permissions-organize 2026-10-16：user-wide 56 條未增減，[NO RULE] 高頻 pattern 仍皆為任意執行類不加 rule](items/close-check-rumi-item-20261016-092100-8a2e-permissions-no-rule-unchanged-audit-56.md) | pending |

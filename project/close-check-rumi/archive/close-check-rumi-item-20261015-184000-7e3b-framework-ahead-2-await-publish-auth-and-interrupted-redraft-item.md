@@ -10,3 +10,5 @@
 **為什麼 agent 不能直接處理**：使用者明確規定 agent-framework 只在本機 commit、不 push，發布需使用者另行授權；步驟 2 的「推上游」因此依較嚴格讀法跳過。contract-redraft item 是被使用者中斷，是否繼續由使用者決定。
 
 **建議下一步**：使用者授權後從 NAS 端把 agent-framework push 到上游；之後依 contract-redraft item 的「處理流程順序」重新開始（該 item 的 §16 查證 `406a234` 原話尚未做）。
+
+**已解決 2026-10-16**：重驗依據——NAS `/home/jenkins/agent-framework` `git status -sb` 為 `## master...origin/master`（無 ahead），上游 `git log` 已含 `4139573`、`64aed78`，`e215658`／`62ff352` 早在其祖先中；使用者已於本 session 授權「允許發布 agent-framework」並由 NAS 端原生 git 推送。contract-redraft item 已處理完畢（agent-framework `8619c59`，記錄見 agent-workspace `asset-maintain/project-running-maintain/` 三個 item 的處理紀錄）。
