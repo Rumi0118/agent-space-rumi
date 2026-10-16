@@ -65,3 +65,14 @@ priority: 首要（阻擋 todo-permissions-organize-uncheckable-command-prompts-
   - deny rule 和現有的 hard-deny 優先。
 - 加 tests/self、bump 版本，經 `/space-install` 部署到各電腦。
 - 驗收：重算 [UNCHECKABLE] 中「實際有跳提示」的比例。hook 可以記錄自己放行了哪些命令，用來量測。
+
+## 2026-10-16 做法 D 實作紀錄（permission-lifecycle v1.24.0）
+
+- 已實作：`script/lib-autoallow.ps1`（拆段與判斷）、`hooks/hook-pretooluse-block.ps1` Job 3、analyze 的 `Auto-allowed` 計數、`tests/self/test-autoallow.ps1`（52 PASS）。commit 7874b21，已 publish 並由 `/space-install` 部署（hook 已註冊於 user-wide settings.json）。
+- 為了讓實測有意義，user-wide allow 補了 6 條：`echo *`、`date`、`date *`、`cygpath *`、`wc *`、`pwd`。
+- 不放行清單照使用者確認的版本；參數含變數但命令名稱寫死且有 rule 涵蓋者放行。
+- 已知未解：`tests/self/test-deploy.ps1` 失敗（data dir 內有舊的 hook 副本，來自 `todo-duplicate-pretooluse-hook-registration-20261016`，本次範圍外，改動前就已失敗）。user-wide PreToolUse 仍重複註冊 2 項，舊副本不含 Job 3。
+
+### 驗收
+- 單元／端到端測試：通過（見上）。
+- 新 session 實測：**待使用者執行**。步驟：新開 session（Default 模式），依序要求 `echo $(date)`（全部被 rule 涵蓋，預期不跳提示）與 `echo $(whoami)`（`whoami` 沒 rule，預期仍跳提示）；再檢查 `hooks\permission-lifecycle\autoallow-log.jsonl` 與 analyze 的 `Auto-allowed` 計數。
