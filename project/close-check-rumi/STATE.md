@@ -1535,3 +1535,4 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [agent-workspace：NAS 端有他人併發 WIP 與一個尚未 push 的 wiki-save commit，三層未完全同步](archive/close-check-rumi-item-20261016-164900-3b7e-agent-workspace-nas-concurrent-wip-and-unpushed-wiki-save.md) | 已解決（2026-10-16：重驗 NAS agent-workspace `git status --porcelain` 空、HEAD 與上游一致、wiki-save 已推出，現象不成立；自行封存） |
 | [local-ai-delegate 三台 PC 公鑰已授權、等各台重跑回報才能結案；agent-workspace synocam 進行中異動本輪未動](items/close-check-rumi-item-20261016-183000-5e2a-delegate-three-pcs-keys-authorized-and-synocam-wip-skipped.md) | pending |
 | [agent-workspace：synocam round-20261017 他人進行中 WIP 本輪跳過，未完全同步](items/close-check-rumi-item-20261017-022900-7d4c-agent-workspace-synocam-round-20261017-wip-skipped.md) | pending（2026-10-17） |
+| [synocam-web-ui-autotest round-20261016c（r4）遺留的 10 項人工裁示事項](items/close-check-rumi-item-20261017-031500-r4c1-synocam-round-20261016c-decisions-pending.md) | pending（2026-10-17） |
