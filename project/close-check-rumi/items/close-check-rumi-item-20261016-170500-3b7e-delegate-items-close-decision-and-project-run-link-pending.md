@@ -20,3 +20,10 @@
 - 新 session：使用者說「結案 delegate 兩項」即可把兩個 `todo-delegate-*` 改名 `done-` 並 `git mv` 到 `archive/`（順便更新 token-saving 的 STATE 索引）。
 - 新 session：直接處理 `todo-project-run-link-local-ai-delegate-skill`（沿用使用者「不走 project-run」的指示），先讀 local-ai-delegate v0.4.0 SKILL.md 的「Delegation columns of the segment table」與「Batch run」兩節。
 - synocam：該 session 完成並由 NAS 端 commit 後，下次 `/close-check-rumi` 重驗。
+
+## 2026-10-16 補記（同一輪稍後）
+- 使用者後來改要求「用 /asset-set 處理」`todo-delegate-busy-agent-takeover`，已完成並發布 local-ai-delegate v0.5.0（agent-framework `6d4473e`，另有 `f8c5803`）：ollama 忙碌 180 秒後改走 opencode 模型、全失敗印 `TAKEOVER`、狀態檔加心跳、預設值內建於 SKILL。該項目現為 `token-saving/archive/done-delegate-busy-agent-takeover.md`，`todo-delegate-defaults-in-skill-no-settings-env` 已併入（`merged-`）。
+- 因此上述「兩個 todo-delegate 待結案」現況：`todo-delegate-check-task-and-client-entry`、`todo-delegate-plan-batch-run` 仍是 `todo-`（重驗：items 目錄仍列出）。
+- v0.5.0 缺口：真實 Mac mini 實機驗證仍缺（只有離線自測）；opencode 在 ollama 忙碌後接手的風險（task.md 缺 Result file 段時判 FAIL）已寫入 SKILL。
+- 先前第 3 點 synocam WIP 已不成立：NAS agent-workspace 工作區乾淨（`git status --porcelain` 空），不需再追。
+- 重驗方式補充：`ssh ... "ls /home/jenkins/agent-workspace/asset-maintain/token-saving/items | grep delegate"` 仍列出 `todo-delegate-check-task-and-client-entry.md`、`todo-delegate-plan-batch-run.md` 即結案裁示仍待。
