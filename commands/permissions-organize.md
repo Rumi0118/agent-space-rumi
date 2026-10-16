@@ -28,17 +28,18 @@ Tidy the allow-rule lists by following the audit workflow in §C-3 of the `permi
 
 ## Completion report
 
-The report carries exactly two numbers, so the user never has to guess what a number counts. Do not print rule totals, before -> after counts, log entry counts or a changes-in-total footer anywhere in the report; the detail lines are plain lists.
+The report carries exactly three counts, each defined below, so the user never has to guess what a number counts. Do not print rule totals, before -> after counts, any other log count or a changes-in-total footer anywhere in the report; the detail lines are plain lists.
 
 **Counting rules** (one item = one action or one decision of this run):
 - `processed this run` = rules removed (project-level cleanup + stale) + allow rules added (including exact literals and wildcard merges) + `accept-pattern` entries + `[NO RULE]` lines closed as retired or as a standing to-do update + `[UNCHECKABLE]` categories given a rewrite suggestion. Candidates judged "keep" (for example a `list-stale` hit that was added after the last snapshot) are not items.
 - `remaining unprocessed` = decision-list lines left without an outcome + lines in the standing to-do for missing scripts that are still open. By design this is normally 0; when it is not, the line names each remaining item.
+- `unprocessed log entries` = the `[one-off]` + `[UNCHECKABLE]` entries of `analyze`'s audit window, taken from its `Entries by class` line and broken down by class. These executions have no covering rule and no rule can be added for them, so they will prompt again next time; the count is shown even though `remaining unprocessed` is 0.
 
 ```
 ## /permissions-organize completion report
 
 - processed this run: <N> (<short breakdown, e.g. "27 project-level duplicate rules removed, 3 [UNCHECKABLE] categories given rewrites">)
-- remaining unprocessed: <M> (<each remaining item, or "none">)
+- remaining unprocessed: <M> (<each remaining item, or "none">); unprocessed log entries: <L> (one-off <a>, [UNCHECKABLE] <b>)
 
 Details:
 - project-level cleanup (garbled, already covered by user-wide): <list or none>

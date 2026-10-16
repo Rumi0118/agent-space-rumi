@@ -1,7 +1,7 @@
 # docs: SKILL.md carries v1.21.0 and no stale dual-copy / union / PSScriptRoot-data statements.
 . "$PSScriptRoot\_common.ps1"
 $s = Get-Content (Join-Path $script:SkillDir 'SKILL.md') -Raw
-Assert-True ($s -match '(?m)^version: v1.21.2') 'SKILL.md version v1.21.2'
+Assert-True ($s -match '(?m)^version: v1.21.3') 'SKILL.md version v1.21.3'
 # v1.21.2: the command's completion report carries exactly two counts, each with its definition.
 $cmd = Join-Path $script:SkillDir '..\..\commands\permissions-organize.md'
 if (Test-Path $cmd) {
@@ -12,6 +12,10 @@ if (Test-Path $cmd) {
     Assert-True ($tpl -notmatch 'before -> after') 'report template drops before->after rule counts'
     Assert-True ($tpl -notmatch 'changes in total') 'report template drops the changes-in-total footer'
     Assert-True ($r -match 'Counting rules') 'command defines what each count includes'
+    # v1.21.3: the remaining line also lists the unprocessed log entry count ([one-off] + [UNCHECKABLE]).
+    Assert-True ($tpl -match 'remaining unprocessed: <M>[^\r\n]*unprocessed log entries: <L> \(one-off <a>, \[UNCHECKABLE\] <b>\)') 'remaining line carries the unprocessed log entry count by class'
+    Assert-True ($r -match '`unprocessed log entries` = [^\r\n]*\[one-off\][^\r\n]*\[UNCHECKABLE\]') 'counting rules define unprocessed log entries as one-off + UNCHECKABLE'
+    Assert-True ($r -notmatch 'log entry counts or a changes-in-total') 'log entry count is no longer prohibited'
 }
 Assert-True ($s -match 'closed decision table') 'SKILL.md C-3 has the closed decision table'
 Assert-True ($s -match 'accept-pattern' -and $s -match 'list-accepted' -and $s -match 'accepted-prompts\.json') 'SKILL.md documents accepted prompts and their verbs'
