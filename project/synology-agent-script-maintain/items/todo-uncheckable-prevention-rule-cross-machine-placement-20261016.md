@@ -33,3 +33,35 @@ priority: 首要（阻擋 todo-permissions-organize-uncheckable-command-prompts-
 2. 之後累積新的 log，以本 item 上線時間切分重算，[UNCHECKABLE] 比例低於上線前；這同時是主 item 步驟 4 的驗收。
 
 **關聯**：`items/todo-permissions-organize-uncheckable-command-prompts-20261014/item.md`（「後續處理與驗收 (2026-10-16)」一節）。
+
+## 2026-10-16 方向改變：不規範 agent 行為，改用 hook 代替檢查（做法 D）
+
+**使用者原話（逐字）**：
+- 「那 CLAUDE.md 要幹嘛」
+- 「我不想要規範 agent 行為 好幾個月來我想要規範他 他都會千方百計繞過 並沒有用」
+- 「A 不行 Claude Code 會有內建限制很多動作不能做」（A＝改用 auto mode）
+- 「先做 D 的實驗」
+
+**結論**：上面「可能做法」（CLAUDE.md／claude-md-section 放預防規則）作廢，auto mode 也排除。改評估做法 D：
+- permission-lifecycle 的 PreToolUse hook 自己拆解 Claude Code 檢查不了的命令，逐段比對既有 allow rule。
+- 每段命令名稱都是寫死的、而且都有 rule 涵蓋，就回傳 `permissionDecision: allow`，不跳提示。
+- 比不過就照常跳提示。
+- 不規範 agent，也不新增 rule。
+
+**可行性實驗（2026-10-16）**：
+- 實驗 hook：`C:\ClaudeCode\pl-d-experiment\hook-allow-experiment.ps1`。只對含 `pl-d-experiment-allow` 的 Bash 命令回傳 allow，其他放過；每次呼叫寫進 `hook-calls.log`。
+- 第 1、2 次：註冊在 `pl-d-experiment\.claude\settings.local.json`，測試 session 跑了命令，但 hook 完全沒被呼叫（log 不存在）。結果無效。第 1 次的測試 session cwd 是 `C:\ClaudeCode`；第 2 次原因未確認。
+- 第 3 次：改註冊在 user-wide `~/.claude/settings.json` 的 `PreToolUse`（先備份成 `settings.json.bak-pl-d-experiment-20261016`）。新 session、Default 模式：
+  - `echo $(echo pl-d-experiment-control)`：有跳「can't be checked」提示（使用者回報），log `15:39:20 PASS`。
+  - `echo $(echo pl-d-experiment-allow)`：**沒有跳提示**（使用者回報），log `15:39:26 ALLOW`。
+- **結論：PreToolUse hook 回傳 allow 可以壓掉「can't be checked before it runs」提示，做法 D 可行。**
+- 實驗後已移除 user-wide 的實驗 hook，settings.json 與備份逐欄位比對一致（PreToolUse 回到 2 項）。
+
+**下一步（待使用者同意後實作）**：
+- 在 permission-lifecycle 既有的 PreToolUse hook 加入放行判斷。
+- 放行條件要保守：
+  - 每段命令名稱必須是寫死的；`$cmd args`、`eval`、`source` 之類不放行。
+  - `$(...)` 和反引號裡的命令也要逐段比對到 rule。
+  - deny rule 和現有的 hard-deny 優先。
+- 加 tests/self、bump 版本，經 `/space-install` 部署到各電腦。
+- 驗收：重算 [UNCHECKABLE] 中「實際有跳提示」的比例。hook 可以記錄自己放行了哪些命令，用來量測。
