@@ -41,6 +41,12 @@
       "type": "command",
       "source_subpath": "commands/permissions-organize.md",
       "deploy_target": "commands/permissions-organize.md"
+    },
+    {
+      "id": "auto-project-run",
+      "type": "command",
+      "source_subpath": "commands/auto-project-run.md",
+      "deploy_target": "commands/auto-project-run.md"
     }
   ]
 }
