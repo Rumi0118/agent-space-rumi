@@ -80,14 +80,14 @@ try {
     Assert-True ($LASTEXITCODE -eq 0) 'analyze exits 0'
     Assert-True ($out -match '\[UNCHECKABLE\] 23') 'class summary shows 23 uncheckable'
     $total = $entries.Count
-    $m = [regex]::Match($out, '\[ok\] (\d+), \[NO RULE\] (\d+), \[one-off\] (\d+), \[UNCHECKABLE\] (\d+)')
-    $sum = 0; 1..4 | ForEach-Object { $sum += [int]$m.Groups[$_].Value }
+    $m = [regex]::Match($out, '\[ok\] (\d+), \[accepted\] (\d+), \[NO RULE\] (\d+), \[one-off\] (\d+), \[UNCHECKABLE\] (\d+)')
+    $sum = 0; 1..5 | ForEach-Object { $sum += [int]$m.Groups[$_].Value }
     Assert-True ($m.Success -and $sum -eq $total) "class counts sum to total ($sum of $total)"
     Assert-True ($out -match 'cd-prefix') 'category cd-prefix listed'
     Assert-True ($out -notmatch '\[NO RULE\] +\[ *\d+x\] Bash \| cd ') 'cd-prefix not listed as [NO RULE]'
 
     $out1 = (& powershell -NoProfile -ExecutionPolicy Bypass -File $script1 -TopN 1 2>&1 | Out-String)
-    $m1 = [regex]::Match($out1, '\[ok\] (\d+), \[NO RULE\] (\d+), \[one-off\] (\d+), \[UNCHECKABLE\] (\d+)')
+    $m1 = [regex]::Match($out1, '\[ok\] (\d+), \[accepted\] (\d+), \[NO RULE\] (\d+), \[one-off\] (\d+), \[UNCHECKABLE\] (\d+)')
     Assert-True ($m1.Value -eq $m.Value) 'class counts unchanged with -TopN 1'
 
     # empty and missing log

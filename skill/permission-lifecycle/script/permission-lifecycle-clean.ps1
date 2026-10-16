@@ -14,7 +14,7 @@
 # Actions:
 #   permission-lifecycle-clean.ps1 -Action rule-log-tail [-Last N]
 #   permission-lifecycle-clean.ps1 -Action list-stale [-Since N]
-#   permission-lifecycle-clean.ps1 -Action analyze [-TopN N] [-MinCount N]
+#   permission-lifecycle-clean.ps1 -Action analyze [-TopN N] [-MinCount N] [-All]
 #   permission-lifecycle-clean.ps1 -Action update-watermark [-DryRun]
 #   permission-lifecycle-clean.ps1 -Action clear-audit-flag [-DryRun]
 #   permission-lifecycle-clean.ps1 -Action whitelist-log-tail [-Last N]
@@ -23,6 +23,8 @@
 #   permission-lifecycle-clean.ps1 -Action remove-rule -Rule "<rule>" [-DryRun]
 #   permission-lifecycle-clean.ps1 -Action add-rule    -Rule "<rule>" [-DryRun]
 #   permission-lifecycle-clean.ps1 -Action clean-project-rules -ProjectSettingsPath "<path>" [-DryRun]
+#   permission-lifecycle-clean.ps1 -Action accept-pattern -Rule "<Tool(pattern)>" [-Reason "<why>"] [-DryRun]
+#   permission-lifecycle-clean.ps1 -Action list-accepted
 #
 # Design decisions:
 # - Code locates its sibling lib via $PSScriptRoot; log/state files live in the
@@ -51,7 +53,8 @@ param(
         'rule-log-tail', 'list-stale', 'analyze',
         'update-watermark', 'clear-audit-flag',
         'whitelist-log-tail', 'whitelist-log-groups', 'deny-log-tail',
-        'remove-rule', 'add-rule', 'clean-project-rules'
+        'remove-rule', 'add-rule', 'clean-project-rules',
+        'accept-pattern', 'list-accepted'
     )]
     [string]$Action,
 
@@ -61,6 +64,8 @@ param(
     [int]$MinCount = 5,
     [string]$Rule,
     [string]$ProjectSettingsPath,
+    [string]$Reason,
+    [switch]$All,
     [switch]$DryRun
 )
 
@@ -80,6 +85,7 @@ $WATERMARK     = Join-Path $DATA_DIR 'watermark.json'
 $PENDING_AUDIT = Join-Path $DATA_DIR 'pending-audit.json'
 $ANALYZE       = Join-Path $SCRIPT_DIR 'analyze-execution-log.ps1'
 $USER_SETTINGS = Join-Path $env:USERPROFILE '.claude\settings.json'
+$ACCEPTED      = Get-PLAcceptedFile
 
 function Read-Jsonl {
     param([string]$Path)
@@ -136,14 +142,18 @@ switch ($Action) {
 
     'analyze' {
         if (-not (Test-Path $ANALYZE)) { throw "analyze-execution-log.ps1 not found next to this script." }
-        & powershell -NoProfile -ExecutionPolicy Bypass -File $ANALYZE -TopN $TopN -MinCount $MinCount
+        if ($All) { & powershell -NoProfile -ExecutionPolicy Bypass -File $ANALYZE -TopN $TopN -MinCount $MinCount -All }
+        else      { & powershell -NoProfile -ExecutionPolicy Bypass -File $ANALYZE -TopN $TopN -MinCount $MinCount }
     }
 
     'update-watermark' {
         $settings = Read-UserSettings
         $count = Get-PLRuleCount -SettingsPath $USER_SETTINGS
-        $date = (Get-Date -Format 'yyyy-MM-dd')
-        $payload = [PSCustomObject]@{ count = $count; date = $date } | ConvertTo-Json -Compress
+        $now = Get-Date
+        $date = $now.ToString('yyyy-MM-dd')
+        # v1.21.0: ts (same local format as execution-log ts) starts the next audit window.
+        $ts = $now.ToString('yyyy-MM-ddTHH:mm:ss')
+        $payload = [PSCustomObject]@{ count = $count; date = $date; ts = $ts } | ConvertTo-Json -Compress
         if ($DryRun) {
             Write-Output "[dry-run] Would write watermark.json: $payload"
             return
@@ -151,6 +161,36 @@ switch ($Action) {
         if (-not (Test-Path $DATA_DIR)) { New-Item -ItemType Directory -Force $DATA_DIR | Out-Null }
         [System.IO.File]::WriteAllText($WATERMARK, $payload, [System.Text.UTF8Encoding]::new($false))
         Write-Output "Updated watermark: $payload"
+    }
+
+    'accept-pattern' {
+        # v1.21.0: record an arbitrary-execution stem the user keeps confirming by hand.
+        # analyze then classes matching segments [accepted] and never resurfaces them.
+        # Written only to the data dir; never to any settings file.
+        if (-not $Rule) { throw "-Rule is required for accept-pattern" }
+        if ($Rule -notmatch '^[A-Za-z]+\(.+\)$') { throw "-Rule must look like Tool(pattern): $Rule" }
+        $list = @()
+        if (Test-Path $ACCEPTED) {
+            try { $list = @(Get-Content $ACCEPTED -Raw -Encoding UTF8 | ConvertFrom-Json) } catch { throw "accepted-prompts.json is not valid JSON: $ACCEPTED" }
+            $list = @($list | Where-Object { $_ -and $_.rule })
+        }
+        if (@($list | Where-Object { $_.rule -ceq $Rule }).Count -gt 0) {
+            Write-Output "Already accepted (no-op): $Rule"
+            return
+        }
+        $item = [PSCustomObject]@{ rule = $Rule; reason = [string]$Reason; date = (Get-Date -Format 'yyyy-MM-dd') }
+        if ($DryRun) { Write-Output "[dry-run] Would accept: $Rule"; return }
+        if (-not (Test-Path $DATA_DIR)) { New-Item -ItemType Directory -Force $DATA_DIR | Out-Null }
+        $json = ConvertTo-Json -InputObject @($list + $item) -Depth 5
+        [System.IO.File]::WriteAllText($ACCEPTED, $json, [System.Text.UTF8Encoding]::new($false))
+        Write-Output "Accepted: $Rule (total $(@($list).Count + 1))"
+    }
+
+    'list-accepted' {
+        if (-not (Test-Path $ACCEPTED)) { Write-Output "No accepted prompts."; return }
+        $list = @(Get-Content $ACCEPTED -Raw -Encoding UTF8 | ConvertFrom-Json | Where-Object { $_ -and $_.rule })
+        if ($list.Count -eq 0) { Write-Output "No accepted prompts."; return }
+        foreach ($a in $list) { Write-Output ("  {0}  {1}  {2}" -f $a.date, $a.rule, $a.reason) }
     }
 
     'clear-audit-flag' {

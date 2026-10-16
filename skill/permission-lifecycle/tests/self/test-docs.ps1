@@ -1,7 +1,12 @@
-# docs: SKILL.md carries v1.20.0 and no stale dual-copy / union / PSScriptRoot-data statements.
+# docs: SKILL.md carries v1.21.0 and no stale dual-copy / union / PSScriptRoot-data statements.
 . "$PSScriptRoot\_common.ps1"
 $s = Get-Content (Join-Path $script:SkillDir 'SKILL.md') -Raw
-Assert-True ($s -match '(?m)^version: v1.20.0') 'SKILL.md version v1.20.0'
+Assert-True ($s -match '(?m)^version: v1.21.0') 'SKILL.md version v1.21.0'
+Assert-True ($s -match 'closed decision table') 'SKILL.md C-3 has the closed decision table'
+Assert-True ($s -match 'accept-pattern' -and $s -match 'list-accepted' -and $s -match 'accepted-prompts\.json') 'SKILL.md documents accepted prompts and their verbs'
+Assert-True ($s -match 'Audit window' -and $s -match '-All') 'SKILL.md documents the audit window and -All'
+Assert-True ($s -match 'standing to-do') 'SKILL.md routes missing-script cases to one standing to-do'
+Assert-True ($s -match '13 `-Action` subcommands') 'SKILL.md verb count is 13'
 Assert-True ($s -notmatch 'exist as two separate copies') 'no dual-copy limitation'
 Assert-True ($s -notmatch 'taking the union of both') 'no union-count statement'
 Assert-True ($s -notmatch 'Split-Path \$SCRIPT_DIR -Parent') 'no parent-derived DATA_DIR statement'

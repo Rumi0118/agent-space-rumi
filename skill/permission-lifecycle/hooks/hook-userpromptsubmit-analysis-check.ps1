@@ -97,7 +97,7 @@ try {
                 $sections += "  STATE entry: permission-lifecycle - $($pathClusters.Count) Edit/Write path cluster(s)`n    Body:`n$body"
             }
 
-            $unified = @(Get-UnifiedSuggestions -ExecLog $EXEC_LOG -SettingsFile $SETTINGS_FILE -ProjectSettingsFile $PROJECT_SETTINGS)
+            $unified = @(Get-UnifiedSuggestions -ExecLog $EXEC_LOG -SettingsFile $SETTINGS_FILE -ProjectSettingsFile $PROJECT_SETTINGS -Since (Get-PLWindowStart))
 
             if ($unified.Count -gt 0) {
                 $lines = @()
@@ -124,7 +124,7 @@ try {
                 $sections += "  STATE entry: permission-lifecycle - $($unified.Count) wildcard consolidation candidate(s)`n    Body:`n$body"
             } else {
                 # Fallback: no wildcard clusters, but individual ruleless patterns may still exist.
-                $patterns = @(Get-RulelessPatterns -ExecLog $EXEC_LOG -SettingsFile $SETTINGS_FILE -ProjectSettingsFile $PROJECT_SETTINGS)
+                $patterns = @(Get-RulelessPatterns -ExecLog $EXEC_LOG -SettingsFile $SETTINGS_FILE -ProjectSettingsFile $PROJECT_SETTINGS -Since (Get-PLWindowStart))
                 if ($patterns.Count -gt 0) {
                     $lines = $patterns | Select-Object -First 5 | ForEach-Object {
                         "    - [$($_.count)x] $($_.tool) | $($_.pattern)"

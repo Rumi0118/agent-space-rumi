@@ -1,7 +1,7 @@
 ---
 name: permission-lifecycle
 description: Use when managing Claude Code permission rules ??creating, archiving, or auditing allow/deny rules
-version: v1.20.0
+version: v1.21.0
 ---
 
 # permission-lifecycle
@@ -129,6 +129,8 @@ Whichever signal fires, a reminder is injected: **please have Claude update the 
 
 All threshold constants are centralized as `$script:PL_*` at the top of `lib-analysis.ps1`, for easy future tuning.
 
+Since v1.21.0 Signal A counts only exec-log entries after the last audit (`Get-PLWindowStart`: `watermark.json` `ts`, else `date`) and skips entries closed by `accepted-prompts.json`, so a batch already decided in an audit does not trigger the reminder again.
+
 ### C-5. Edit/Write path clusters (v1.5.1)
 
 Goal: **when Edit/Write touches a different filename every time (session scratchpad, tmp files, timestamped files), it should still be able to trigger a proactive wildcard suggestion.**
@@ -168,7 +170,7 @@ Both sources dedup with "**longest qualifying prefix wins**" (more specific = sa
 
 > **`<permission-lifecycle-hook-script>`**: the directory holding the code (`hooks\`, `script\`, `tests\`), i.e. this skill directory itself (`~/.claude/skills/permission-lifecycle` on a standard install). As of v1.17.0 this is the single code copy; runtime data never lives here (see the data-directory rule in the Full Hook Reference intro).
 
-> **v1.8.0 update**: every audit action in this section now goes through the same CLI, `permission-lifecycle-clean.ps1` (lives next to `<permission-lifecycle-hook-script>`), following the asset-* family's "single entry point + `-Action <verb>`" convention. What used to be `Get-Content` / `Set-Content` / `Remove-Item` snippets scattered across 5 places has been consolidated into 11 `-Action` subcommands, making the audit workflow testable and dry-run-able. This section keeps each verb's parameters and intent below, but **no longer lists raw PowerShell snippets** -- to understand the implementation details, read the header comments in `permission-lifecycle-clean.ps1`.
+> **v1.8.0 update**: every audit action in this section now goes through the same CLI, `permission-lifecycle-clean.ps1` (lives next to `<permission-lifecycle-hook-script>`), following the asset-* family's "single entry point + `-Action <verb>`" convention. What used to be `Get-Content` / `Set-Content` / `Remove-Item` snippets scattered across 5 places has been consolidated into 13 `-Action` subcommands, making the audit workflow testable and dry-run-able. This section keeps each verb's parameters and intent below, but **no longer lists raw PowerShell snippets** -- to understand the implementation details, read the header comments in `permission-lifecycle-clean.ps1`.
 
 **Reading current state**
 
@@ -176,7 +178,7 @@ Both sources dedup with "**longest qualifying prefix wins**" (more specific = sa
 # Last 20 rule snapshots (-Last N is adjustable)
 & "<permission-lifecycle-hook-script>\script\permission-lifecycle-clean.ps1" -Action rule-log-tail -Last 20
 
-# Recurring but ruleless command patterns (detailed report; -TopN / -MinCount adjustable, default 25 / 5)
+# Recurring but ruleless command patterns since the last audit (detailed report; -TopN / -MinCount adjustable, default 25 / 5; -All = whole log)
 & "<permission-lifecycle-hook-script>\script\permission-lifecycle-clean.ps1" -Action analyze
 ```
 
@@ -205,14 +207,28 @@ Criteria:
    & "<permission-lifecycle-hook-script>\script\permission-lifecycle-clean.ps1" -Action remove-rule -Rule "Bash(foo *)"
    ```
 
-3. **For `[NO RULE]` recurring patterns**: in most cases, just add an allow rule (fixed CLI, or an existing script without blanket coverage) --
+3. **Close every `[NO RULE]` line in this run (closed decision table, v1.21.0)**. `analyze` ends with `=== [NO RULE] uncovered segments to decide ===`: one line per **stem** (first two tokens of a simple command that no allow rule covers, after splitting on `&&` / `||` / `;` / `|`, so an `export X=1 &&` or `cd X &&` prefix is judged on its own), with the hit count, the distinct-variant count (`v`) and one example. Each line gets exactly one outcome from the table below; "no rule, nothing else" is not an outcome, and no line is left for a later run.
+
+   | Segment shape | Outcome | Command |
+   |---|---|---|
+   | Fixed CLI or an existing script, arguments are data not code (`git log`, `gh pr`, `& "...\tool.ps1"`) | narrow rule on the stem | `add-rule -Rule "Bash(git log *)"` |
+   | One variant repeated verbatim (`1v`), **including** an arbitrary-execution stem (`cd /abs/repo`, `export MSYS_NO_PATHCONV=1`) | exact-literal rule, no wildcard -- an exact literal cannot run anything else | `add-rule -Rule "Bash(export MSYS_NO_PATHCONV=1)"` |
+   | Arbitrary-execution stem with varying arguments (`python -c`, `powershell -Command`, `bash -c`, `ssh <host>`, `eval`, `sed -i`, `tee`, `rm`) | accept: keep the prompt, stop reporting it | `accept-pattern -Rule "Bash(python -c *)" -Reason "<why>"` |
+   | Path that no longer exists (retired script/tool) | none -- it cannot recur; the window drops it after `update-watermark` | (report as retired) |
+   | Dynamic arguments that would be safe behind a script that does not exist yet | update the **one standing to-do** for missing scripts in place (add or bump this stem's line); do not open a new item per run and do not improvise a script during the audit ([[asset-governance]] creates it) | (the project's to-do mechanism) |
+
+   The wildcard ban (never `Tool(<stem> *)` for an arbitrary-execution stem) applies only to wildcards; exact literals of such stems are allowed. Every `add-rule` / `accept-pattern` runs with `-DryRun` first:
    ```powershell
    & "<permission-lifecycle-hook-script>\script\permission-lifecycle-clean.ps1" -Action add-rule -Rule "Bash(new-cli *)" -DryRun
    & "<permission-lifecycle-hook-script>\script\permission-lifecycle-clean.ps1" -Action add-rule -Rule "Bash(new-cli *)"
+   & "<permission-lifecycle-hook-script>\script\permission-lifecycle-clean.ps1" -Action accept-pattern -Rule "Bash(python -c *)" -Reason "arbitrary code" -DryRun
    ```
-   If the command has dynamic arguments and no corresponding script/tool yet, route it to [[asset-governance]] for asset creation instead of improvising a script during an audit.
 
-   **`[UNCHECKABLE]` commands are not `[NO RULE]` commands.** `analyze` classifies each Bash/PowerShell entry on its own content; an entry whose structure Claude Code cannot check before running (`$'...'`, `$(...)`, backticks, `$var`, command-line `for`/`while` loops, a leading `cd X;`) is reported under `[UNCHECKABLE]` with a count per pattern category, takes priority over `[ok]`/`[NO RULE]`/`[one-off]`, and never feeds wildcard suggestions. No allow rule can stop these prompts, so none is suggested; the fix is to rewrite the command (see "Command-line patterns to avoid").
+   **Accepted prompts** live in `accepted-prompts.json` in the data directory (`[{rule, reason, date}]`, same `Tool(pattern)` matching as allow rules). They never touch `settings.json`, so the prompt still appears at run time; an entry whose every uncovered segment matches one is class `[accepted]` in `analyze`, and its stem is never suggested again by `Get-RulelessPatterns` / `Get-WildcardSuggestions`. `list-accepted` prints them; removing one is a hand edit of the file.
+
+   **Audit window**: `analyze`, `Get-RulelessPatterns` and the wildcard suggestions count only exec-log entries after the last audit (`watermark.json` `ts`, else `date`); `-All` restores the whole log. Step 4 moves the window, so a batch decided in this run does not resurface in the next one.
+
+   **`[UNCHECKABLE]` commands are not `[NO RULE]` commands.** `analyze` classifies each Bash/PowerShell entry on its own content; an entry whose structure Claude Code cannot check before running (`$'...'`, `$(...)`, backticks, `$var`, command-line `for`/`while` loops, a leading `cd X;`) is reported under `[UNCHECKABLE]` with a count per pattern category, takes priority over `[ok]`/`[NO RULE]`/`[one-off]`, and never feeds wildcard suggestions. No allow rule can stop these prompts, so none is suggested; the in-run outcome is to report each category with its rewrite (see "Command-line patterns to avoid").
 
 4. **Update watermark**:
    ```powershell
@@ -245,8 +261,10 @@ Criteria:
 |---|---|---|
 | `rule-log-tail` | Print the last N snapshots from rule-log.jsonl | `-Last N` (default 20) |
 | `list-stale` | Find rules in the current settings.json absent from the last N snapshots | `-Since N` (default 20) |
-| `analyze` | Dispatch to analyze-execution-log.ps1 (classes `[ok]` / `[NO RULE]` / `[one-off]` / `[UNCHECKABLE]`) | `-TopN N` / `-MinCount N` |
-| `update-watermark` | Update watermark.json to the current rule count in settings.json | `-DryRun` |
+| `analyze` | Dispatch to analyze-execution-log.ps1 over the audit window (classes `[ok]` / `[accepted]` / `[NO RULE]` / `[one-off]` / `[UNCHECKABLE]`, then the uncovered-segment decision list) | `-TopN N` / `-MinCount N` / `-All` (whole log) |
+| `update-watermark` | Update watermark.json to `{count, date, ts}` (rule count in settings.json; `ts` starts the next audit window) | `-DryRun` |
+| `accept-pattern` (v1.21.0) | Add one `Tool(pattern)` to `accepted-prompts.json` in the data directory: the prompt is kept, `analyze` stops reporting it (no-op if present; never touches settings.json) | `-Rule "<Tool(pattern)>"` / `-Reason "<why>"` / `-DryRun` |
+| `list-accepted` (v1.21.0) | Print accepted-prompts.json (date, rule, reason) | none |
 | `clear-audit-flag` | Delete pending-audit.json | `-DryRun` |
 | `whitelist-log-tail` | Print the last N entries from whitelist-log.jsonl | `-Last N` (default 20) |
 | `whitelist-log-groups` | Grouped counts by whitelistReason | none |

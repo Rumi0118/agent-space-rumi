@@ -21,3 +21,7 @@
 - 本 asset 依 asset-set 規範屬 functional kind，正式必要檔案為 `README.md`／`USER-PROMPT.md`／`SKILL.md`（2026-09-30 結構補齊）；舊式 `CHANGELOG.md`／`PURPOSE.md` 已整份刪除（2026-09-30），版本紀錄一律看 `SKILL.md` frontmatter + git history，不設獨立 CHANGELOG；使用者原文一律寫進 `USER-PROMPT.md`。刪除前已確認其設計決策/背景敘述絕大多數已重複記載於現行 `SKILL.md`，唯一不重複的操作性踩雷（PS 輸出檔案 CJK 編碼需用 `WriteAllText`+UTF8 no BOM，避免 `Set-Content` 走 CP950 產生 mojibake）已另存個人 LLM wiki `inbox/session-20260930-162258-permission-lifecycle-encoding-caveat.md`。
 - 完整 hook 邏輯、I/O 契約、CLI 參數判準、目錄結構、從零安裝步驟見 `SKILL.md`。
 - 讓 allow 請求不再一直跳出來：命令結構無法事先檢查的提示獨立偵測為 [UNCHECKABLE]、給改寫建議並預防再發生
+- 稽核只統計上次稽核（watermark `ts`）之後的 exec-log；上一輪已處理的那批不會在下一輪重新浮現，需要時用 `-All` 看整份紀錄（v1.21.0）。
+- 「已接受、維持每次確認」的 pattern 記在資料目錄的 `accepted-prompts.json`，不寫進 settings.json，analyze 與 wildcard 建議都排除它們（v1.21.0）。
+- `[NO RULE]` 以「實際執行的那一段指令」判斷是否被涵蓋（`export`／變數賦值／`cd X &&` 前綴各自獨立一段），analyze 列出每個未涵蓋段落的詞幹、次數、變體數與範例，作為逐行裁決清單（v1.21.0）。
+- 一次 `/permissions-organize` 就把清單上每一行處理完：加窄規則、加精確字面規則、接受維持確認、或更新唯一一筆常駐待辦，不會留下「不加規則也沒處理」的項目（v1.21.0）。

@@ -15,11 +15,17 @@
 # All heuristics live in lib-analysis.ps1 so this report and the UserPromptSubmit
 # reminder hook stay in sync.
 #
-# Usage: powershell -ExecutionPolicy Bypass -File "...\analyze-execution-log.ps1" [-TopN 25] [-MinCount 5]
+# v1.21.0: by default only entries after the last audit (watermark.json ts, else
+# date) are counted (-All = whole log). Entries whose uncovered segments all match
+# accepted-prompts.json are class [accepted] and never resurface. Each open
+# pattern is reported by its UNCOVERED SEGMENT, the unit an audit decides on.
+#
+# Usage: powershell -ExecutionPolicy Bypass -File "...\analyze-execution-log.ps1" [-TopN 25] [-MinCount 5] [-All]
 
 param(
     [int]$TopN = 25,
-    [int]$MinCount  # if omitted, use lib-analysis default
+    [int]$MinCount,  # if omitted, use lib-analysis default
+    [switch]$All
 )
 
 $SCRIPT_DIR    = $PSScriptRoot
@@ -31,13 +37,16 @@ if (-not $PSBoundParameters.ContainsKey('MinCount')) {
     $MinCount = $script:PL_SIGNAL_A_MIN_COUNT
 }
 
-$entries = Get-ExecEntries -ExecLog $EXEC_LOG
+$since = if ($All) { $null } else { Get-PLWindowStart }
+$entries = @(Select-PLEntriesSince -Entries @(Get-ExecEntries -ExecLog $EXEC_LOG) -Since $since)
+$windowText = if ($since) { "after $since (last audit; -All for whole log)" } else { 'whole log' }
 if ($entries.Count -eq 0) {
-    Write-Host "No Bash/PowerShell entries found in $EXEC_LOG"
+    Write-Host "No Bash/PowerShell/Edit/Write entries in window: $windowText"
     exit 0
 }
 $PROJECT_SETTINGS = @(Get-PLProjectSettingsFiles)
 $rules = Get-EffectiveAllowRules -SettingsFile $SETTINGS_FILE -ProjectSettingsFile $PROJECT_SETTINGS
+$accepted = @(Get-PLAcceptedPatterns)
 
 # Per-entry [UNCHECKABLE] classification (priority over every other class).
 $uncheckable = @($entries | Where-Object { Test-UncheckableEntry -Entry $_ })
@@ -45,38 +54,52 @@ $checkable   = @($entries | Where-Object { -not (Test-UncheckableEntry -Entry $_
 $allGroups = @($checkable | Group-Object { Get-PatternKey -Entry $_ } | Sort-Object Count -Descending)
 $groups    = @($allGroups | Select-Object -First $TopN)
 
-$cntOk = 0; $cntNoRule = 0; $cntOneOff = 0
+# Per-entry class; open entries feed the uncovered-segment tally.
+$cntOk = 0; $cntAcc = 0; $cntNoRule = 0; $cntOneOff = 0
 $classOf = @{}
+$segTally = @{}
 foreach ($g in $allGroups) {
-    $parts = $g.Name -split '\|', 2
-    $covered = Test-CommandCovered -Cmd (Get-EntryRaw -Entry $g.Group[0]) -Tool $parts[0] -AllowRules $rules
-    if ($covered)                   { $classOf[$g.Name] = 'ok';     $cntOk += $g.Count }
-    elseif ($g.Count -ge $MinCount) { $classOf[$g.Name] = 'norule'; $cntNoRule += $g.Count }
-    else                            { $classOf[$g.Name] = 'oneoff'; $cntOneOff += $g.Count }
+    $nOpen = 0
+    foreach ($e in $g.Group) {
+        $c = Get-PLEntryClass -Entry $e -AllowRules $rules -Accepted $accepted
+        if ($c.class -eq 'ok') { $cntOk++ }
+        elseif ($c.class -eq 'accepted') { $cntAcc++ }
+        else {
+            $nOpen++
+            foreach ($seg in $c.uncovered) {
+                # Tally by stem (first two tokens) so arbitrary-argument segments
+                # (python -c "...", powershell -Command '...') aggregate instead of
+                # each falling under the threshold as a one-off.
+                $s1 = ($seg -replace '[\r\n]+', ' ').Trim()
+                $stem = (@($s1 -split '\s+' | Select-Object -First 2) -join ' ')
+                $k = "$($e.tool)|$stem"
+                if (-not $segTally.ContainsKey($k)) { $segTally[$k] = @{ n = 0; v = @{}; ex = $s1 } }
+                $segTally[$k].n++
+                $segTally[$k].v[$s1] = 1
+            }
+        }
+    }
+    if ($nOpen -eq 0) { $classOf[$g.Name] = 'ok' }
+    elseif ($g.Count -ge $MinCount) { $classOf[$g.Name] = 'norule'; $cntNoRule += $nOpen }
+    else { $classOf[$g.Name] = 'oneoff'; $cntOneOff += $nOpen }
 }
 
 Write-Host ""
 Write-Host "=== permission-lifecycle: Execution Log Analysis ==="
-Write-Host "Total Bash/PowerShell entries : $($entries.Count) (min-total gate for auto-analysis: $($script:PL_EXECLOG_MIN_TOTAL))"
+Write-Host "Window                        : $windowText"
+Write-Host "Entries in window             : $($entries.Count) (min-total gate for auto-analysis: $($script:PL_EXECLOG_MIN_TOTAL))"
 Write-Host "Date range                    : $($entries[0].ts) ~ $($entries[-1].ts)"
 Write-Host "Recurrence threshold          : $MinCount"
-Write-Host "Entries by class              : [ok] $cntOk, [NO RULE] $cntNoRule, [one-off] $cntOneOff, [UNCHECKABLE] $($uncheckable.Count)"
+Write-Host "Accepted prompts              : $($accepted.Count) (accepted-prompts.json; list-accepted to show)"
+Write-Host "Entries by class              : [ok] $cntOk, [accepted] $cntAcc, [NO RULE] $cntNoRule, [one-off] $cntOneOff, [UNCHECKABLE] $($uncheckable.Count)"
 Write-Host "Top $TopN patterns:"
 Write-Host ""
 
-$flagged = @()
 foreach ($g in $groups) {
     $parts   = $g.Name -split '\|', 2
     $tool    = $parts[0]
-    $pattern = if ($parts.Count -gt 1) { $parts[1] } else { '' }
-    if ($classOf[$g.Name] -eq 'ok') {
-        $mark = "[ok]      "
-    } elseif ($classOf[$g.Name] -eq 'norule') {
-        $mark = "[NO RULE] "
-        $flagged += $g
-    } else {
-        $mark = "[one-off] "
-    }
+    $pattern = if ($parts.Count -gt 1) { $parts[1] -replace '[\r\n]+', ' ' } else { '' }
+    $mark = switch ($classOf[$g.Name]) { 'ok' { '[ok]      ' } 'norule' { '[NO RULE] ' } default { '[one-off] ' } }
     Write-Host ("  {0}[{1,4}x] {2} | {3}" -f $mark, $g.Count, $tool, $pattern)
 }
 
@@ -104,12 +127,24 @@ if ($uncheckable.Count -eq 0) {
     }
 }
 
+# Decision list: every uncovered segment recurring >= MinCount, one line each.
 Write-Host ""
-if ($flagged.Count -gt 0) {
-    Write-Host "--- Recurring (>= $MinCount) patterns with NO allow rule ($($flagged.Count)) ---"
-    Write-Host "For each, decide: add an allow rule? wrap in a work-script? accept as one-time?"
+$open = @($segTally.GetEnumerator() | Where-Object { $_.Value.n -ge $MinCount } | Sort-Object { $_.Value.n } -Descending)
+if ($open.Count -gt 0) {
+    Write-Host "=== [NO RULE] uncovered segments to decide ($($open.Count)) ==="
+    Write-Host "  Each line is one stem (first two tokens of a simple command) no allow rule covers,"
+    Write-Host "  counted over the window, with its distinct-variant count and one example."
+    Write-Host "  Decide every line in this run with the SKILL C-3 decision table:"
+    Write-Host "  add-rule (fixed CLI/script or exact literal) | accept-pattern (arbitrary-execution stem) | standing to-do (needs a new script)."
+    foreach ($o in $open) {
+        $ex = $o.Value.ex
+        if ($ex.Length -gt 90) { $ex = $ex.Substring(0, 90) + '...' }
+        Write-Host ("  [{0,4}x {1,3}v] {2}" -f $o.Value.n, $o.Value.v.Count, $o.Name)
+        Write-Host ("               e.g. {0}" -f $ex)
+    }
 } else {
-    Write-Host "No recurring rule-less patterns. Nothing to action here."
+    Write-Host "=== [NO RULE] uncovered segments to decide (0) ==="
+    Write-Host "  No recurring uncovered segment in this window. Nothing to decide."
 }
 
 # --- Unified wildcard-consolidation suggestions (v1.4.0) -----------------------
@@ -119,7 +154,7 @@ Write-Host "  exec-log source   : need >= $($script:PL_WILDCARD_MIN_VARIANTS) di
 Write-Host "  existing-rules    : need >= $($script:PL_CONSOLIDATION_MIN_RULES) allow rules sharing a token prefix"
 Write-Host ""
 
-$unified = @(Get-UnifiedSuggestions -ExecLog $EXEC_LOG -SettingsFile $SETTINGS_FILE -ProjectSettingsFile $PROJECT_SETTINGS)
+$unified = @(Get-UnifiedSuggestions -ExecLog $EXEC_LOG -SettingsFile $SETTINGS_FILE -ProjectSettingsFile $PROJECT_SETTINGS -Since $since)
 if ($unified.Count -eq 0) {
     Write-Host "  (no consolidation candidates surfaced)"
 } else {

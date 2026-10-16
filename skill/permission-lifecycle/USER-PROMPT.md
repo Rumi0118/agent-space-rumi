@@ -181,3 +181,23 @@ permission-lifecycle 在整理 RULE 的時候，可以參考往下接的做通�
 「預防規則落點：permission-lifecycle SKILL.md（Recommended）」
 
 「[UNCHECKABLE] 涵蓋範圍：也涵蓋 PowerShell」
+
+
+## 2026-10-16（稽核一次處理完：時間窗、已接受清單、封閉決策表）
+
+「處理的時候 agent 會回下面狀況
+------
+結果與前幾輪相同：高頻 [NO RULE] 皆為 cd／ssh／export／python／powershell -Command 這類執行任意內容的 stem，依規定不加規則。接著收尾動作。
+------
+可是這樣就跟沒處理一樣
+我不是已經加了處理方式嗎?
+為什麼不加規則 依規定是哪個規定」
+
+「他說 stale 0；[NO RULE] 高頻 pattern 皆為 cd／ssh／export／powershell -Command 這類任意執行 stem，沒加 rule，已落地到上面的 8a2e item。」
+
+「會時常執行
+我希望的是一勞永逸把它改好
+讓他執行的時候就可以處理完
+不需要後續等我發現又叫你改」
+
+「好，照這個設計做」

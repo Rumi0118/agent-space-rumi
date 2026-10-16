@@ -255,6 +255,67 @@ function Test-PatternCovered {
     return $false
 }
 
+# v1.21.0: the segments of a command that no rule covers (empty = covered). This is
+# what an audit decides on: one rule or acceptance per uncovered segment, not per
+# whole compound command.
+function Get-UncoveredSegments {
+    param([string]$Cmd, [string]$Tool, [string[]]$AllowRules)
+    $segs = @(Split-CommandSegments -Cmd $Cmd)
+    if ($segs.Count -eq 0) { $segs = @($Cmd) }
+    @($segs | Where-Object { -not (Test-SegmentCovered -Cmd $_ -Tool $Tool -AllowRules $AllowRules) })
+}
+
+# --- Audit window and accepted prompts (v1.21.0) -------------------------------
+
+# Start of the current audit window: watermark.json "ts" (ISO, local time, same
+# format as execution-log "ts"), else its "date", else $null (= whole log).
+# Returned as a string; exec-log ts strings compare lexically.
+function Get-PLWindowStart {
+    param([string]$WatermarkFile)
+    if (-not $WatermarkFile) { $WatermarkFile = Join-Path (Get-PLDataDir) 'watermark.json' }
+    if (-not (Test-Path $WatermarkFile)) { return $null }
+    try { $w = Get-Content $WatermarkFile -Raw -Encoding UTF8 | ConvertFrom-Json } catch { return $null }
+    if ($w.ts)   { return [string]$w.ts }
+    if ($w.date) { return [string]$w.date }
+    return $null
+}
+
+# Entries strictly after the window start ($null start = all entries).
+function Select-PLEntriesSince {
+    param($Entries, [string]$Since)
+    if (-not $Since) { return @($Entries) }
+    @($Entries | Where-Object { [string]$_.ts -gt $Since })
+}
+
+# Accepted prompts: "Tool(pattern)" strings the user chose to keep confirming by
+# hand (arbitrary-execution stems). Stored in <data dir>\accepted-prompts.json as
+# an array of { rule; reason; date }. Never written to any settings file.
+function Get-PLAcceptedFile {
+    Join-Path (Get-PLDataDir) 'accepted-prompts.json'
+}
+
+function Get-PLAcceptedPatterns {
+    param([string]$AcceptedFile)
+    if (-not $AcceptedFile) { $AcceptedFile = Get-PLAcceptedFile }
+    if (-not (Test-Path $AcceptedFile)) { return @() }
+    try { $a = Get-Content $AcceptedFile -Raw -Encoding UTF8 | ConvertFrom-Json } catch { return @() }
+    @(@($a) | Where-Object { $_ -and $_.rule } | ForEach-Object { [string]$_.rule })
+}
+
+# Classify one Bash/PowerShell entry: 'ok' (every segment covered by an allow
+# rule), 'accepted' (every uncovered segment matches an accepted prompt) or
+# 'open' (at least one segment still needs a decision). Returns
+# { class; uncovered } where uncovered lists the still-open segments.
+function Get-PLEntryClass {
+    param($Entry, [string[]]$AllowRules, [string[]]$Accepted)
+    $tool = [string]$Entry.tool
+    $unc = @(Get-UncoveredSegments -Cmd (Get-EntryRaw -Entry $Entry) -Tool $tool -AllowRules $AllowRules)
+    if ($unc.Count -eq 0) { return [PSCustomObject]@{ class = 'ok'; uncovered = @() } }
+    $open = @($unc | Where-Object { -not (Test-SegmentCovered -Cmd $_ -Tool $tool -AllowRules $Accepted) })
+    if ($open.Count -eq 0) { return [PSCustomObject]@{ class = 'accepted'; uncovered = @() } }
+    [PSCustomObject]@{ class = 'open'; uncovered = $open }
+}
+
 # --- Tokenizer ---------------------------------------------------------------
 # Split a command string into tokens by whitespace, treating single- and
 # double-quoted substrings as ONE token (quotes retained). Empty tokens filtered.
@@ -292,11 +353,14 @@ function Get-RulelessPatterns {
         [string]$SettingsFile,
         [string[]]$ProjectSettingsFile,
         [int]$MinCount = $script:PL_SIGNAL_A_MIN_COUNT,
-        [int]$KeyLen = 50
+        [int]$KeyLen = 50,
+        [string]$Since
     )
     $entries = @(Get-ExecEntries -ExecLog $ExecLog | Where-Object { -not (Test-UncheckableEntry -Entry $_) })
+    $entries = @(Select-PLEntriesSince -Entries $entries -Since $Since)
     if ($entries.Count -eq 0) { return @() }
     $rules = Get-EffectiveAllowRules -SettingsFile $SettingsFile -ProjectSettingsFile $ProjectSettingsFile
+    $accepted = @(Get-PLAcceptedPatterns)
 
     $groups = $entries | Group-Object { Get-PatternKey -Entry $_ -KeyLen $KeyLen }
 
@@ -307,8 +371,7 @@ function Get-RulelessPatterns {
         $tool    = $parts[0]
         $pattern = if ($parts.Count -gt 1) { $parts[1] } else { '' }
         # v1.5.0: extract sample raw command/path tool-aware
-        $sampleRaw = Get-EntryRaw -Entry $g.Group[0]
-        if (Test-CommandCovered -Cmd $sampleRaw -Tool $tool -AllowRules $rules) { continue }
+        if ((Get-PLEntryClass -Entry $g.Group[0] -AllowRules $rules -Accepted $accepted).class -ne 'open') { continue }
         $result += [PSCustomObject]@{ tool = $tool; pattern = $pattern; count = $g.Count }
     }
     @($result | Sort-Object count -Descending)
@@ -331,9 +394,11 @@ function Get-WildcardSuggestions {
         [string]$SettingsFile,
         [string[]]$ProjectSettingsFile,
         [int]$MinVariants = $script:PL_WILDCARD_MIN_VARIANTS,
-        [int]$MinTotal    = $script:PL_WILDCARD_MIN_TOTAL
+        [int]$MinTotal    = $script:PL_WILDCARD_MIN_TOTAL,
+        [string]$Since
     )
     $entries = @(Get-ExecEntries -ExecLog $ExecLog | Where-Object { -not (Test-UncheckableEntry -Entry $_) })
+    $entries = @(Select-PLEntriesSince -Entries $entries -Since $Since)
     if ($entries.Count -eq 0) { return @() }
     # v1.5.0: wildcard suggestions apply ONLY to command-shaped tools.
     # Edit/Write paths use `\` separators (not whitespace) so the token-based
@@ -342,6 +407,8 @@ function Get-WildcardSuggestions {
     $entries = @($entries | Where-Object { $_.tool -in @('Bash', 'PowerShell') })
     if ($entries.Count -eq 0) { return @() }
     $rules = Get-EffectiveAllowRules -SettingsFile $SettingsFile -ProjectSettingsFile $ProjectSettingsFile
+    # v1.21.0: accepted prompts count as covered here, so an accepted stem is never re-suggested.
+    $rules = @($rules) + @(Get-PLAcceptedPatterns)
 
     $map = @{}
     foreach ($e in $entries) {
@@ -651,10 +718,11 @@ function Get-UnifiedSuggestions {
         [string[]]$ProjectSettingsFile,
         [int]$MinVariants     = $script:PL_WILDCARD_MIN_VARIANTS,
         [int]$MinTotal        = $script:PL_WILDCARD_MIN_TOTAL,
-        [int]$MinExistingRules = $script:PL_CONSOLIDATION_MIN_RULES
+        [int]$MinExistingRules = $script:PL_CONSOLIDATION_MIN_RULES,
+        [string]$Since
     )
     $sourceA = @(Get-WildcardSuggestions -ExecLog $ExecLog -SettingsFile $SettingsFile -ProjectSettingsFile $ProjectSettingsFile `
-                    -MinVariants $MinVariants -MinTotal $MinTotal)
+                    -MinVariants $MinVariants -MinTotal $MinTotal -Since $Since)
     $sourceB = @(Get-RuleConsolidation -SettingsFile $SettingsFile -MinRules $MinExistingRules)
 
     $byRule = [ordered]@{}
