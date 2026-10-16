@@ -225,3 +225,5 @@
 | [待辦：synology-git-backend 補 NAS 側分支 ff-merge action（2026-10-15 實例，另見 todo-agent-framework-sidebranch-push-ff-merge-20261011）](items/todo-backend-merge-ff-action-20261015.md) | pending |
 | [待辦：四個 repo 三層同步檢查＋本機 ff 收斂包成固定腳本](items/todo-four-repo-three-layer-sync-script-20261016.md) | pending |
 | [待辦：governed asset 發布收尾固定序列（commit --only→sync-upload-ahead→fetch/reset --soft→bootstrap-install→audit log）包成單一 action](items/todo-governed-asset-publish-closing-sequence-20261016.md) | pending |
+| [待辦：gate reviewer 派工的藏檔／還原與 task-result 抽取包成 action](items/todo-gate-reviewer-hide-and-task-result-actions-20261016.md) | pending |
+| [待辦：git-sync-upload-ahead 壓掉本機 commit 訊息並把孤立 CR 變成空行](items/todo-upload-ahead-squash-messages-and-lone-cr-20261016.md) | pending |
