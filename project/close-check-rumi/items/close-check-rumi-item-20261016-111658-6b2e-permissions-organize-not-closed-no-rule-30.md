@@ -1,0 +1,7 @@
+# permissions-organize 2026-10-16：[NO RULE] 30 條、[UNCHECKABLE] 192 條未結案，未更新 watermark、未動任何 rule
+
+**現象**：本輪 `analyze` 顯示 [NO RULE] 30 個 segment（head、git log、sed -n、grep -n、git status、git show、wc -l 及 `cd ~/.claude/agent-space-rumi && git ...` 22x 等）、[UNCHECKABLE] 192 筆（cd-prefix 72、variable 64、cmd-subst 36、backtick 15、ansi-c-quote 5）；`list-stale` 無 stale；user-wide settings.json allow 目前只有 1 條（先前封存的 2026-10-16 稽核紀錄記為 56 條，數量落差原因本輪未查明）；`~/.claude/settings.local.json` 1 條，`C:\ClaudeCode\.claude\settings.local.json` 因編碼無法用 python 讀取、未盤點。分群建議：`Bash(cd /c/Users/rumilu/.claude/agent-space-rumi && git *)`（22x）、`Bash(ssh -p 23231 root@rumi725p.synology.me *)`（18x）兩條合併候選屬任意執行類，依 SKILL 只報告不併入；Write(C:\ClaudeCode\**) 13x/13 檔、Edit(...permission-lifecycle\script\**) 7x/2 檔為路徑叢集候選。
+重驗方式：`powershell -NoProfile -ExecutionPolicy Bypass -File ~/.claude/skills/permission-lifecycle/script/permission-lifecycle-clean.ps1 -Action analyze` 看 [NO RULE] 是否仍 > 0；`python` 以 utf-8 讀 `~/.claude/settings.json` 計 allow 數。
+
+**為什麼 agent 不能直接處理**：結案表要求逐條決定「窄 rule／exact literal／accept-pattern／retired」，且 SKILL §C-3 對 ssh、cd+git 這類任意執行 stem 不得併入萬用字元；其中新增 rule、accept-pattern 會永久改變使用者的權限界線，本輪使用者已關閉視窗、無法裁示；在 30 條未逐一結案下更新 watermark 會讓稽核假裝完成，因此刻意不更新 watermark、不清 audit flag。
+**建議下一步**：下次有人在場時重跑 /permissions-organize，逐條結案；cd-prefix 類改寫成 `git -C <dir>`，ssh 類改包成 synology-agent-script action 後只加窄 rule；並查明 user-wide allow 從 56 變 1 的原因。
