@@ -9,7 +9,7 @@ Tidy the allow-rule lists by following the audit workflow in §C-3 of the `permi
 ## Execution
 
 1. After loading the `permission-lifecycle` SKILL, run its §C-3 "audit workflow" step by step:
-   - **Inventory the rule counts of both layers first**: user-wide (`~/.claude/settings.json`) and project-level (`<project root>/.claude/settings.local.json`, plus `~/.claude/settings.local.json`). Read the `permissions.allow` count of each and put it in the report. **Never look at user-wide only**: `rule-log-tail` / `list-stale` / `update-watermark` reflect user-wide only, so with 0 user-wide rules they are all 0, which does not mean there is nothing to tidy (2026-10-08 example: 0 user-wide rules, 432 project-level rules, wrongly reported as "0 changes").
+   - **Inventory the rule counts of both layers first**: user-wide (`~/.claude/settings.json`) and project-level (`<project root>/.claude/settings.local.json`, plus `~/.claude/settings.local.json`). Read the `permissions.allow` count of each so no layer is skipped (the counts are a working check only and are not printed in the report). **Never look at user-wide only**: `rule-log-tail` / `list-stale` / `update-watermark` reflect user-wide only, so with 0 user-wide rules they are all 0, which does not mean there is nothing to tidy (2026-10-08 example: 0 user-wide rules, 432 project-level rules, wrongly reported as "0 changes").
    - **Project-level cleanup** (each existing project-level file that has allow rules): first run `clean-project-rules -ProjectSettingsPath "<path>" -DryRun`, and after confirming, run it again without `-DryRun` (removal-type operations only: garbled rules and rules already covered by user-wide). Judge each of its "Consolidation suggestions" one by one: keep-worthy ones are written to user-wide with `add-rule`, then `clean-project-rules` is rerun to remove the old rules now covered. A rule whose stem runs arbitrary content or is destructive (such as `cd`, `rm`, `sed -i`, `python -c`, `powershell -Command`, `export`, `tee`) is only reported, never merged into a wildcard. A rule containing a session UUID, scratchpad or one-off temp path is one-off and is not merged.
    - Read the current state (`rule-log-tail` / `list-stale` / `analyze`).
    - Decide which rules are stale; confirm each with a DryRun, then run `remove-rule`.
@@ -28,23 +28,29 @@ Tidy the allow-rule lists by following the audit workflow in §C-3 of the `permi
 
 ## Completion report
 
+The report carries exactly two numbers, so the user never has to guess what a number counts. Do not print rule totals, before -> after counts, log entry counts or a changes-in-total footer anywhere in the report; the detail lines are plain lists.
+
+**Counting rules** (one item = one action or one decision of this run):
+- `processed this run` = rules removed (project-level cleanup + stale) + allow rules added (including exact literals and wildcard merges) + `accept-pattern` entries + `[NO RULE]` lines closed as retired or as a standing to-do update + `[UNCHECKABLE]` categories given a rewrite suggestion. Candidates judged "keep" (for example a `list-stale` hit that was added after the last snapshot) are not items.
+- `remaining unprocessed` = decision-list lines left without an outcome + lines in the standing to-do for missing scripts that are still open. By design this is normally 0; when it is not, the line names each remaining item.
+
 ```
 ## /permissions-organize completion report
 
-- allow rule counts (user-wide / project-level, before -> after): <n / n -> n / n>
+- processed this run: <N> (<short breakdown, e.g. "27 project-level duplicate rules removed, 3 [UNCHECKABLE] categories given rewrites">)
+- remaining unprocessed: <M> (<each remaining item, or "none">)
+
+Details:
 - project-level cleanup (garbled, already covered by user-wide): <list or none>
 - `[NO RULE]` decisions (each decision-list line: rule added / exact-literal rule added / accepted / retired / standing to-do updated <path>): <list or none>
-- `[UNCHECKABLE]` handling (count, top categories, rewrite suggestions given, narrow rules added; no rule is added for the class itself): <summary or none>
+- `[UNCHECKABLE]` handling (top categories, rewrite suggestions given, narrow rules added; no rule is added for the class itself): <summary or none>
 - stale rules removed: <list or none>
 - allow rules added: <list or none>
 - wildcard merges: <list or none>
-- whitelist-log (count by reason, whether too broad): <summary or no data>
-- deny-log (recent block count and summary): <summary or no data>
+- whitelist-log (reasons seen, whether too broad): <summary or no data>
+- deny-log (what was blocked recently): <summary or no data>
 - watermark: updated
 - audit flag: <cleared / not present>
-
----
-N changes in total.
 ```
 
 ## Boundaries

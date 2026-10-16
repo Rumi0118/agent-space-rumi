@@ -1,7 +1,18 @@
 # docs: SKILL.md carries v1.21.0 and no stale dual-copy / union / PSScriptRoot-data statements.
 . "$PSScriptRoot\_common.ps1"
 $s = Get-Content (Join-Path $script:SkillDir 'SKILL.md') -Raw
-Assert-True ($s -match '(?m)^version: v1.21.1') 'SKILL.md version v1.21.1'
+Assert-True ($s -match '(?m)^version: v1.21.2') 'SKILL.md version v1.21.2'
+# v1.21.2: the command's completion report carries exactly two counts, each with its definition.
+$cmd = Join-Path $script:SkillDir '..\..\commands\permissions-organize.md'
+if (Test-Path $cmd) {
+    $r = Get-Content $cmd -Raw -Encoding UTF8
+    $tpl = [regex]::Match($r, '(?s)## Completion report.*?```(.*?)```').Groups[1].Value
+    Assert-True ($tpl -match 'processed this run: <N>') 'report template has processed-this-run count'
+    Assert-True ($tpl -match 'remaining unprocessed: <M>') 'report template has remaining-unprocessed count'
+    Assert-True ($tpl -notmatch 'before -> after') 'report template drops before->after rule counts'
+    Assert-True ($tpl -notmatch 'changes in total') 'report template drops the changes-in-total footer'
+    Assert-True ($r -match 'Counting rules') 'command defines what each count includes'
+}
 Assert-True ($s -match 'closed decision table') 'SKILL.md C-3 has the closed decision table'
 Assert-True ($s -match 'accept-pattern' -and $s -match 'list-accepted' -and $s -match 'accepted-prompts\.json') 'SKILL.md documents accepted prompts and their verbs'
 Assert-True ($s -match 'Audit window' -and $s -match '-All') 'SKILL.md documents the audit window and -All'

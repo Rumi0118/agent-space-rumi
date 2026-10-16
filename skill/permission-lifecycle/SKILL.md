@@ -1,7 +1,7 @@
 ---
 name: permission-lifecycle
 description: Use when managing Claude Code permission rules ??creating, archiving, or auditing allow/deny rules
-version: v1.21.1
+version: v1.21.2
 ---
 
 # permission-lifecycle
