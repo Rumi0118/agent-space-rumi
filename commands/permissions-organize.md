@@ -21,6 +21,10 @@ Tidy the allow-rule lists by following the audit workflow in §C-3 of the `permi
      - `$'\r'`: use `grep -P '\r'` instead.
 
      The patterns to avoid and their replacements are defined in the `permission-lifecycle` SKILL ("Command-line patterns to avoid"); refer to it rather than restating it.
+   - **Route every `cd`-prefixed command by its real cause before handling it.** A leading `cd X;` is not uncheckable by itself: Claude Code splits a compound command on `;`, `&&`, `||`, `|` and newlines and checks each segment on its own, and a `cd` into a working directory or an additional directory is read-only and needs no rule (https://code.claude.com/docs/en/permissions). `analyze` still files these commands under the `cd-prefix` category of `[UNCHECKABLE]`, which keeps their segments out of the `[NO RULE]` list, so sort them again here: the `cd-prefix` category and every `[NO RULE]` / `[one-off]` line that starts with `cd`. `analyze` prints a shortened example; find the full command in `execution-log.jsonl` with the Grep tool. Set the leading `cd <dir>` segment aside and take the first route that matches the rest:
+     1. The rest has an uncheckable structure (`$(...)`, a backtick, a `$` variable, `$'...'`, a `for`/`while`/`until` loop): count it under that category instead of `cd-prefix` and give the rewrite suggestion of the previous step.
+     2. The rest runs `git`: give the rewrite `git -C <dir> ...`, and add no rule. After a `cd` into another directory Claude Code prompts for `git` whatever the rules say, because git can run that directory's hooks.
+     3. Anything else: the `cd <dir>` segment needs no rule when `<dir>` is inside a working directory; otherwise it is a `[NO RULE]` line like any other. Each remaining segment is a `[NO RULE]` line too. Close them all with the decision table of the `[NO RULE]` step.
    - **Check the whitelist-log and the deny-log** (SKILL §C-3 steps 6 and 7; the SKILL decides the criteria): `whitelist-log-tail`, `whitelist-log-groups`, `deny-log-tail`.
    - Closing actions: `update-watermark`; if `pending-audit.json` exists, run `clear-audit-flag`.
 2. The full definition of the steps, script actions, parameters and criteria is always the `permission-lifecycle` SKILL §C-3. This command does not repeat them, so the two documents cannot drift apart (that duplication was the root cause of the two stale bugs the previous version left behind: a hard-coded single-machine path and a reference to a retired tool; keeping the same information in two places means one copy eventually goes stale).
@@ -31,9 +35,9 @@ Tidy the allow-rule lists by following the audit workflow in §C-3 of the `permi
 The report carries exactly three counts, each defined below, so the user never has to guess what a number counts. Do not print rule totals, before -> after counts, any other log count or a changes-in-total footer anywhere in the report; the detail lines are plain lists.
 
 **Counting rules** (one item = one action or one decision of this run):
-- `processed this run` = rules removed (project-level cleanup + stale) + allow rules added (including exact literals and wildcard merges) + `accept-pattern` entries + `[NO RULE]` lines closed as retired or as a standing to-do update + `[UNCHECKABLE]` categories given a rewrite suggestion. Candidates judged "keep" (for example a `list-stale` hit that was added after the last snapshot) are not items.
+- `processed this run` = rules removed (project-level cleanup + stale) + allow rules added (including exact literals and wildcard merges) + `accept-pattern` entries + `[NO RULE]` lines closed as retired or as a standing to-do update + `[UNCHECKABLE]` categories given a rewrite suggestion (route 2 of the `cd`-prefixed step, the `git -C` rewrite, counts as one such category). Candidates judged "keep" (for example a `list-stale` hit that was added after the last snapshot) are not items.
 - `remaining unprocessed` = decision-list lines left without an outcome + lines in the standing to-do for missing scripts that are still open. By design this is normally 0; when it is not, the line names each remaining item.
-- `unprocessed log entries` = the `[one-off]` + `[UNCHECKABLE]` entries of `analyze`'s audit window, taken from its `Entries by class` line and broken down by class. These executions have no covering rule and no rule can be added for them, so they will prompt again next time; the count is shown even though `remaining unprocessed` is 0.
+- `unprocessed log entries` = the `[one-off]` + `[UNCHECKABLE]` entries of `analyze`'s audit window, taken from its `Entries by class` line and broken down by class, minus the `cd-prefix` entries that route 3 of the `cd`-prefixed step closed with a rule. These executions have no covering rule and no rule can be added for them, so they will prompt again next time; the count is shown even though `remaining unprocessed` is 0.
 
 ```
 ## /permissions-organize completion report
@@ -45,6 +49,7 @@ Details:
 - project-level cleanup (garbled, already covered by user-wide): <list or none>
 - `[NO RULE]` decisions (each decision-list line: rule added / exact-literal rule added / accepted / retired / standing to-do updated <path>): <list or none>
 - `[UNCHECKABLE]` handling (top categories, rewrite suggestions given, narrow rules added; no rule is added for the class itself): <summary or none>
+- `cd`-prefixed routing (entries per route: 1 uncheckable rest / 2 `git -C` rewrite / 3 judged as `[NO RULE]`): <counts or none>
 - stale rules removed: <list or none>
 - allow rules added: <list or none>
 - wildcard merges: <list or none>
@@ -57,7 +62,7 @@ Details:
 ## Boundaries
 
 - **Added or merged rules go only into user-wide `~/.claude/settings.json`** (per permission-lifecycle §D). The project-level `.local.json` only allows the removal-type operations of `clean-project-rules`; no rule is added or merged into it.
-- **The audit scope must be complete**: user-wide, project-level `settings.local.json`, `~/.claude/settings.local.json`, the exec-log `[NO RULE]` and `[UNCHECKABLE]` classes, and the whitelist/deny logs (six places in all) must each have a report line; "no data" must still be written out, and no line may be omitted.
+- **The audit scope must be complete**: user-wide, project-level `settings.local.json`, `~/.claude/settings.local.json`, the exec-log `[NO RULE]` and `[UNCHECKABLE]` classes with the `cd`-prefixed routing, and the whitelist/deny logs (six places in all) must each have a report line; "no data" must still be written out, and no line may be omitted.
 - **Stale-rule criterion**: absent from all of the last 20 snapshots (`-Since 20`).
 - **Accepted prompts** (`accept-pattern`) go into `accepted-prompts.json` in the permission-lifecycle data directory, never into any settings file; the prompt keeps appearing at run time, only the audit stops reporting it.
 - **This command only does the audit and tidying of permission-lifecycle §C-3.** The delegation-maintenance health check was merged into `agent-framework/commands/close-session-check.md`; MEMORY sync is out of scope because it does not suit cross-machine collaboration.
