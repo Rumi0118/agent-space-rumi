@@ -216,3 +216,16 @@ GATE contract PASS
 - 真實 log analyze：777 筆中 [UNCHECKABLE] 459（cd-prefix 236、variable 137、cmd-subst 49、backtick 19、ansi-c-quote 18）。AC7「規則生效後 [UNCHECKABLE] 變少」需日後重跑比對，目前基準為 459/777。
 - asset-refactor 檢查：命令檔內含 skill 自有規則（不合併清單等）僅翻譯、未搬移；是否搬進 SKILL 屬選用，另立 item。
 - 範圍外觀察（未處理）：execution-log 每筆寫兩次。
+
+## 後續處理與驗收 (2026-10-16, 直接處理，未走 project-run)
+
+- 使用者指示：「直接處理不要跑 project-run」。
+- cd 前綴改為剝掉後判斷剩下部分（使用者：「這個直接幫我改」）：permission-lifecycle v1.23.0，遠端 a3483d9，已部署。`[UNCHECKABLE]` 的 cd 類別只剩 `cd-git`（cd 之後跑 git，改寫為 `git -C`）；其餘 cd 開頭命令以剩下的段落進 `[NO RULE]`，不為 cd 段加 rule。`permissions-organize.md` 的 cd 步驟、改寫清單與回報行同步更新，政策為「非不得已不加 rule，優先做改寫」。
+- 步驟 1（偵測）、2（處置）、3（預防規則寫進 SKILL）：已交付。
+- **步驟 4／AC7（驗收）：未達成。** 以預防規則上線時間 2026-10-15T14:38:35（commit 705b140）切分真實 execution-log，只算 Bash/PowerShell 條目，用 v1.23.0 的偵測重算：
+  - 上線前：316 / 755 筆 [UNCHECKABLE]（41.9%）；variable 192、cd-git 119、loop 71、cmd-subst 53、backtick 19、ansi-c-quote 18。
+  - 上線後：95 / 168 筆（56.5%）；variable 67、cmd-subst 24、cd-git 21、loop 14、backtick 12。
+  - 上線後 95 筆全部是 Bash，大多是 agent 自己寫的（含本 item 的實作 session）：`S=$(cygpath ...)`、`for r in ...; do`、`cd /c/... && git ...`。
+- **原因判斷**：預防規則放在 permission-lifecycle SKILL.md（UP-D 指定的位置），但這個 SKILL 只在跑 `/permissions-organize` 或明確載入時才讀；一般 session 的 agent 看不到這條規則，所以沒有從源頭減少提示。
+- **待使用者裁示（item 維持 todo）**：預防規則要不要另外放進每個 session 都會載入的位置，例如 user-wide CLAUDE.md 的一行指引並指向 SKILL 的「Command-line patterns to avoid」。這會改變 UP-D 的落點決定，所以沒有自行處理。
+- 觀察（未處理）：偵測會把 quoted heredoc（`<<'EOF'`）本文裡的反引號算成 backtick；這類命令實際是否跳提示未確認。

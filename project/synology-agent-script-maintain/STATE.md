@@ -148,7 +148,7 @@
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
-| 2026-10-14 | **【首要】** 2026-10-14 新增待辦（使用者指定首要處理）：`/permissions-organize` 只處理缺 rule 的提示，處理不到「命令結構無法事先檢查」類提示（變數、`$'…'` 跳脫字元、`cd X;` 複合命令；加 allow rule 也擋不掉），目標是避免 allow 請求一直跳出來；要讓 analyze 新增 `[UNCHECKABLE]` 分類、`/permissions-organize` 補處置步驟與回報列、agent 規則從源頭預防 | [items/todo-permissions-organize-uncheckable-command-prompts-20261014.md](items/todo-permissions-organize-uncheckable-command-prompts-20261014/item.md) |
+| 2026-10-14 | **【首要】** 2026-10-14 新增待辦（使用者指定首要處理）：`/permissions-organize` 只處理缺 rule 的提示，處理不到「命令結構無法事先檢查」類提示（變數、`$'…'` 跳脫字元、`cd X;` 複合命令；加 allow rule 也擋不掉），目標是避免 allow 請求一直跳出來；要讓 analyze 新增 `[UNCHECKABLE]` 分類、`/permissions-organize` 補處置步驟與回報列、agent 規則從源頭預防。2026-10-16：步驟 1–3 已交付（v1.23.0）；驗收未達成（預防規則上線後 [UNCHECKABLE] 41.9% → 56.5%，規則在 SKILL 裡一般 session 看不到），待使用者裁示預防規則落點 | [items/todo-permissions-organize-uncheckable-command-prompts-20261014.md](items/todo-permissions-organize-uncheckable-command-prompts-20261014/item.md) |
 | 2026-10-07 | `synology-git-backend` v2.13.0 的其他部署副本尚未同步 | [items/todo-backend-v2130-other-deployment-copies-sync-20261007.md](items/todo-backend-v2130-other-deployment-copies-sync-20261007.md) |
 | 2026-10-07 | `synology-git-backend` v2.13.0 遺留的測試缺口與 `remove-commit` 範圍問題 | [items/todo-backend-v2130-test-gaps-and-remove-commit-scope-20261007.md](items/todo-backend-v2130-test-gaps-and-remove-commit-scope-20261007.md) |
 | 2026-10-07 | 把不屬於本專案的 9 個 item 搬到各自對應的專案 | [items/todo-out-of-scope-items-move-to-owner-projects-20261007.md](items/todo-out-of-scope-items-move-to-owner-projects-20261007.md) |
