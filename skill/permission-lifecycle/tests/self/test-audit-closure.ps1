@@ -5,8 +5,9 @@
 
 # --- Get-UncoveredSegments ---
 $r = @('Bash(git *)')
-$u = @(Get-UncoveredSegments -Cmd 'cd /abs/x && git status' -Tool 'Bash' -AllowRules $r)
-Assert-True ($u.Count -eq 1 -and $u[0] -eq 'cd /abs/x') 'uncovered segment of "cd /abs/x && git status" is "cd /abs/x"'
+$u = @(Get-UncoveredSegments -Cmd 'cd /abs/x && foo --y' -Tool 'Bash' -AllowRules $r)
+Assert-True ($u.Count -eq 1 -and $u[0] -eq 'foo --y') 'leading cd segment is stripped: uncovered segment of "cd /abs/x && foo --y" is "foo --y"'
+Assert-True (@(Get-UncoveredSegments -Cmd 'cd /abs/x && git status' -Tool 'Bash' -AllowRules $r).Count -eq 0) 'cd + covered rest has no uncovered segment'
 Assert-True (@(Get-UncoveredSegments -Cmd 'git log' -Tool 'Bash' -AllowRules $r).Count -eq 0) 'covered command has no uncovered segment'
 $u2 = @(Get-UncoveredSegments -Cmd 'export A=1 && foo --x' -Tool 'Bash' -AllowRules @('Bash(export A=1)'))
 Assert-True ($u2.Count -eq 1 -and $u2[0] -eq 'foo --x') 'exact-literal export rule covers only its segment'
@@ -32,7 +33,7 @@ try {
     # old batch (before the last audit): must not resurface by default
     1..8 | ForEach-Object { Add-Line '2026-10-01T10:00:00' 'oldtool --retired' }
     # new batch (after the last audit)
-    1..6 | ForEach-Object { Add-Line '2026-10-10T10:00:00' "cd /abs/repo && git log -$_" }
+    1..6 | ForEach-Object { Add-Line '2026-10-10T10:00:00' "cd /abs/repo && mytool --x $_" }
     1..6 | ForEach-Object { Add-Line '2026-10-10T11:00:00' "python -c ""print($_)""" }
     Write-Fixture -Path $log -Text (($lines -join "`n") + "`n")
     $wm = Join-Path $td 'watermark.json'
@@ -56,7 +57,8 @@ try {
     Assert-True ($out -match 'Window\s+: after 2026-10-05T12:00:00') 'header prints the audit window'
     Assert-True ($out -notmatch 'oldtool') 'pre-audit batch absent from default report'
     Assert-True ($out -match '\[NO RULE\] uncovered segments to decide') 'decision list section present'
-    Assert-True ($out -match '\[\s*6x\s+1v\] Bash\|cd /abs/repo') 'uncovered segment "cd /abs/repo" counted 6x, 1 variant'
+    Assert-True ($out -match '\[\s*6x\s+6v\] Bash\|mytool --x') 'rest after the leading cd counted by stem (6x, 6 variants)'
+    Assert-True ($out -notmatch 'x\s+\d+v\] Bash\|cd ') 'leading cd segment never reaches the decision list'
     Assert-True ($out -match '\[\s*6x\s+6v\] Bash\|python -c') 'varying python -c segments aggregate by stem (6x, 6 variants)'
     Assert-True ($out -match 'e\.g\. python -c "print\(') 'decision line shows an example segment'
 

@@ -6,9 +6,11 @@
 #   1. Groups Bash/PowerShell requests by pattern; marks each as [ok] / [NO RULE]
 #      / [one-off] against the current allow list.
 #      Bash/PowerShell commands whose structure cannot be checked before running
-#      ($', $(, backtick, $var, for/while loops, leading "cd X;") are classified
-#      per entry as [UNCHECKABLE] first; they never become [NO RULE] and never
-#      feed wildcard suggestions. A separate count per pattern category is shown.
+#      ($', $(, backtick, $var, for/while loops, git after a leading "cd X;") are
+#      classified per entry as [UNCHECKABLE] first; they never become [NO RULE]
+#      and never feed wildcard suggestions. A separate count per pattern category
+#      is shown. v1.23.0: any other leading "cd X;" segment is stripped and the
+#      rest of the command is judged as usual.
 #   2. (v1.4.0) Prints unified wildcard-consolidation suggestions from
 #      Get-UnifiedSuggestions (exec-log clusters + existing-rule consolidation).
 #
@@ -105,8 +107,8 @@ foreach ($g in $groups) {
 
 Write-Host ""
 Write-Host "=== [UNCHECKABLE] Bash/PowerShell commands ($($uncheckable.Count)) ==="
-Write-Host "  Claude Code cannot check these before running; no allow rule can stop their prompts."
-Write-Host "  They are NOT counted as [NO RULE] and never get a rule. Rewrite them instead."
+Write-Host "  Claude Code cannot check these before running; no allow rule on the command can stop their prompts."
+Write-Host "  They are NOT counted as [NO RULE]. Rewrite them first (SKILL: Command-line patterns to avoid)."
 if ($uncheckable.Count -eq 0) {
     Write-Host "  (none)"
 } else {
@@ -116,7 +118,7 @@ if ($uncheckable.Count -eq 0) {
         'backtick'     = 'backtick command substitution'
         'variable'     = '$variable expansion'
         'loop'         = 'for/while loop on the command line'
-        'cd-prefix'    = 'leading "cd X;" prefix'
+        'cd-git'       = 'git after a leading "cd X;" (use git -C <dir>)'
     }
     $byCat = @($uncheckable | Group-Object { @(Get-UncheckableReasons -Cmd ([string]$_.cmd))[0] } | Sort-Object Count -Descending)
     foreach ($c in $byCat) {

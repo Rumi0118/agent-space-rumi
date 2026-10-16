@@ -227,3 +227,9 @@ permission-lifecycle 在整理 RULE 的時候，可以參考往下接的做通�
 「那一個 hook 是 /framework-install 安裝的還是舊的 hook 留存?
 如果是舊的留存就直接 hook 刪除
 如果是 /framework-install 安裝的就加白名單」
+
+
+## 2026-10-16（analyze：cd 前綴改為剝掉後判斷剩下部分）
+
+「治本要改 analyze：目前的分流靠 agent 手動執行。要讓它變成機械化、穩定重現，得改 analyze 本身：cd-prefix 不再歸成 UNCHECKABLE，改成剝掉 cd 段之後再判斷剩下的部分。這是 permission-lifecycle 腳本的改動，適合另開一個 item。
+這個直接幫我改」

@@ -1,7 +1,7 @@
 ---
 name: permission-lifecycle
 description: Use when managing Claude Code permission rules ??creating, archiving, or auditing allow/deny rules
-version: v1.22.0
+version: v1.23.0
 ---
 
 # permission-lifecycle
@@ -209,7 +209,7 @@ Criteria:
    & "<permission-lifecycle-hook-script>\script\permission-lifecycle-clean.ps1" -Action remove-rule -Rule "Bash(foo *)"
    ```
 
-3. **Close every `[NO RULE]` line in this run (closed decision table, v1.21.0)**. `analyze` ends with `=== [NO RULE] uncovered segments to decide ===`: one line per **stem** (first two tokens of a simple command that no allow rule covers, after splitting on `&&` / `||` / `;` / `|`, so an `export X=1 &&` or `cd X &&` prefix is judged on its own), with the hit count, the distinct-variant count (`v`) and one example. Each line gets exactly one outcome from the table below; "no rule, nothing else" is not an outcome, and no line is left for a later run.
+3. **Close every `[NO RULE]` line in this run (closed decision table, v1.21.0)**. `analyze` ends with `=== [NO RULE] uncovered segments to decide ===`: one line per **stem** (first two tokens of a simple command that no allow rule covers, after splitting on `&&` / `||` / `;` / `|`, so an `export X=1 &&` prefix is judged on its own; a leading `cd <dir>` segment is stripped first and only the rest is judged, v1.23.0), with the hit count, the distinct-variant count (`v`) and one example. Each line gets exactly one outcome from the table below; "no rule, nothing else" is not an outcome, and no line is left for a later run.
 
    | Segment shape | Outcome | Command |
    |---|---|---|
@@ -230,7 +230,7 @@ Criteria:
 
    **Audit window**: `analyze`, `Get-RulelessPatterns` and the wildcard suggestions count only exec-log entries after the last audit (`watermark.json` `ts`, else `date`); `-All` restores the whole log. Step 4 moves the window, so a batch decided in this run does not resurface in the next one.
 
-   **`[UNCHECKABLE]` commands are not `[NO RULE]` commands.** `analyze` classifies each Bash/PowerShell entry on its own content; an entry whose structure Claude Code cannot check before running (`$'...'`, `$(...)`, backticks, `$var`, command-line `for`/`while` loops, a leading `cd X;`) is reported under `[UNCHECKABLE]` with a count per pattern category, takes priority over `[ok]`/`[NO RULE]`/`[one-off]`, and never feeds wildcard suggestions. No allow rule can stop these prompts, so none is suggested; the in-run outcome is to report each category with its rewrite (see "Command-line patterns to avoid").
+   **`[UNCHECKABLE]` commands are not `[NO RULE]` commands.** `analyze` classifies each Bash/PowerShell entry on its own content; an entry whose structure Claude Code cannot check before running (`$'...'`, `$(...)`, backticks, `$var`, command-line `for`/`while` loops, `git` after a leading `cd X;` (`cd-git`: after a `cd` into another directory Claude Code prompts for `git` whatever the rules say); a leading `cd X;` before anything else is not uncheckable, it is stripped and the rest is judged, v1.23.0) is reported under `[UNCHECKABLE]` with a count per pattern category, takes priority over `[ok]`/`[NO RULE]`/`[one-off]`, and never feeds wildcard suggestions. No allow rule on the command itself can stop these prompts, so none is suggested; the in-run outcome is to report each category with its rewrite first (see "Command-line patterns to avoid").
 
 4. **Update watermark**:
    ```powershell
@@ -344,7 +344,7 @@ Criteria:
 
 | Script | Purpose |
 |--------|------|
-| `lib-analysis.ps1` | Shared function library + global threshold constants (`$script:PL_*`). Functions: `Get-ExecEntries` / `Get-UncheckableReasons` / `Test-UncheckableEntry` (v1.20.0) / `Get-AllowRules` / `Get-PatternKey` / `Get-EntryRaw` / `Test-CommandCovered` / `Test-PatternCovered` (legacy) / `Split-CommandTokens` / `Get-RulelessPatterns` / `Get-WildcardSuggestions` / `Get-RuleConsolidation` / `Get-UnifiedSuggestions` / `Get-EditWritePathClusters` (v1.5.1). **Defines only functions and constants; loading has no side effects**, and is dot-sourced by the three hooks plus the analyzer / CLI. The `$destructive` audit-flagging array inside the library is purely visual and is not kept in sync with the §B-1 hook whitelist. |
+| `lib-analysis.ps1` | Shared function library + global threshold constants (`$script:PL_*`). Functions: `Get-ExecEntries` / `Get-UncheckableReasons` / `Test-UncheckableEntry` (v1.20.0) / `Remove-PLLeadingCd` (v1.23.0) / `Get-AllowRules` / `Get-PatternKey` / `Get-EntryRaw` / `Test-CommandCovered` / `Test-PatternCovered` (legacy) / `Split-CommandTokens` / `Get-RulelessPatterns` / `Get-WildcardSuggestions` / `Get-RuleConsolidation` / `Get-UnifiedSuggestions` / `Get-EditWritePathClusters` (v1.5.1). **Defines only functions and constants; loading has no side effects**, and is dot-sourced by the three hooks plus the analyzer / CLI. The `$destructive` audit-flagging array inside the library is purely visual and is not kept in sync with the §B-1 hook whitelist. |
 | `analyze-execution-log.ps1` | A manually-run detailed report: prints per-class entry counts, lists top-N patterns (`[ok]`/`[NO RULE]`/`[one-off]`), an `[UNCHECKABLE]` section (Bash and PowerShell entries, counted per pattern category, v1.20.0) + a Wildcard Consolidation Suggestions section + an Edit/Write Path Clusters section (v1.5.1). Parameters `-TopN` (default 25), `-MinCount` (default `$PL_SIGNAL_A_MIN_COUNT` = 5). As of v1.8.0 also invoked via `permission-lifecycle-clean.ps1 -Action analyze`. |
 | `permission-lifecycle-clean.ps1` (v1.13.0) | The unified CLI entry point for the audit workflow (a single script + `-Action <verb>` router). 11 verbs: `rule-log-tail` / `list-stale` / `analyze` / `update-watermark` / `clear-audit-flag` / `whitelist-log-tail` / `whitelist-log-groups` / `deny-log-tail` / `remove-rule` / `add-rule` / `clean-project-rules`. Mutating actions support `-DryRun`; exit-code semantics are the opposite of the hooks' (throw on error / exit != 0, no silent-exit). See the table at the end of §C-3 for the full mapping. All verbs except `clean-project-rules` only touch the user-wide settings.json (consistent with §D); `clean-project-rules -ProjectSettingsPath "<path>"` is the removal-only exception, see §C-3's Constraint note. |
 
@@ -435,7 +435,7 @@ powershell -ExecutionPolicy Bypass -File "<permission-lifecycle-hook-script>\scr
 
 Claude Code cannot check the structure of some Bash/PowerShell commands before running them, so it asks for approval every time and no allow rule can stop that. When writing Bash commands, avoid:
 
-- a leading `cd X;` -- use absolute paths, or `git -C <dir>` for git
+- `git` after a leading `cd X;` -- use `git -C <dir>` (any other leading `cd X;` is still better written with absolute paths)
 - `$'...'` quoting -- use `grep -P '\r'` style patterns instead
 - `$(...)`, backticks and `$var` expansion inside the command line
 - `for` / `while` loops on the command line

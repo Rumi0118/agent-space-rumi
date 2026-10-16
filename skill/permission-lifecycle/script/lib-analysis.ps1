@@ -90,8 +90,21 @@ function Get-ExecEntries {
 # command, in fixed priority order (first = primary reason); empty = checkable.
 #   ansi-c-quote : $'...'            cmd-subst : $(...)       backtick : `...`
 #   variable     : $name ${..} $?    loop      : for/while/until ... do
-#   cd-prefix    : leading "cd X;"
+#   cd-git       : leading "cd X;" followed by a git segment (git after a cd
+#                  into another directory prompts whatever the rules say)
 # Text inside single quotes (other than $'...') is literal and is not scanned.
+# v1.23.0: a leading "cd X;" alone is no longer uncheckable; it is stripped by
+# Remove-PLLeadingCd and the rest of the command is judged.
+
+# The command with a leading "cd <dir>" segment and its separator removed
+# (unchanged when it has none). A cd into a working directory is read-only and
+# needs no rule, so audits judge only the rest.
+function Remove-PLLeadingCd {
+    param([string]$Cmd)
+    if (-not $Cmd) { return $Cmd }
+    [regex]::Replace($Cmd, '^\s*cd\s+[^;&|\r\n]+?\s*(?:;|&&|\|\||\r?\n)\s*', '')
+}
+
 function Get-UncheckableReasons {
     param([string]$Cmd)
     $r = @()
@@ -104,7 +117,8 @@ function Get-UncheckableReasons {
     if ($t -match '`')                     { $r += 'backtick' }
     if ($t -match '\$[A-Za-z_?!#@*0-9{]')  { $r += 'variable' }
     if ($t -match '(?:^|[;&|(]\s*)(?:for|while|until)\s[^\r\n]*\bdo\b') { $r += 'loop' }
-    if ($t -match '^\s*cd\s+[^;&|\r\n]+;') { $r += 'cd-prefix' }
+    $rest = Remove-PLLeadingCd -Cmd $Cmd
+    if ($rest -ne $Cmd -and @(Split-CommandSegments -Cmd $rest | Where-Object { $_ -match '^git(\s|$)' }).Count -gt 0) { $r += 'cd-git' }
     return $r
 }
 
@@ -257,9 +271,10 @@ function Test-PatternCovered {
 
 # v1.21.0: the segments of a command that no rule covers (empty = covered). This is
 # what an audit decides on: one rule or acceptance per uncovered segment, not per
-# whole compound command.
+# whole compound command. v1.23.0: a leading "cd <dir>" segment is stripped first.
 function Get-UncoveredSegments {
     param([string]$Cmd, [string]$Tool, [string[]]$AllowRules)
+    $Cmd = Remove-PLLeadingCd -Cmd $Cmd
     $segs = @(Split-CommandSegments -Cmd $Cmd)
     if ($segs.Count -eq 0) { $segs = @($Cmd) }
     @($segs | Where-Object { -not (Test-SegmentCovered -Cmd $_ -Tool $Tool -AllowRules $AllowRules) })
@@ -413,7 +428,8 @@ function Get-WildcardSuggestions {
     $map = @{}
     foreach ($e in $entries) {
         $tool = [string]$e.tool
-        $cmd  = [string]$e.cmd
+        # v1.23.0: never suggest a "cd" wildcard; cluster on the rest of the command.
+        $cmd  = Remove-PLLeadingCd -Cmd ([string]$e.cmd)
         if (-not $cmd) { continue }
         $tokens = Split-CommandTokens -Cmd $cmd
         if ($tokens.Count -lt 2) { continue }
