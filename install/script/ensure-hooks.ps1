@@ -85,6 +85,59 @@ foreach ($h in $manifest.hooks) {
     Write-Output "$($h.id): UNREGISTERED -> REGISTERED"
 }
 
+# Stale legacy registrations: older installs registered the hook scripts from the data
+# dir (hooks\permission-lifecycle\hook-*.ps1). Once the current (skills\...) entry is
+# registered, a legacy entry runs the same hook a second time (duplicate log lines,
+# stale code without newer jobs). Remove it (default) or report it (-Check). Only
+# hooks whose current registration exists are touched; other hooks are never altered.
+$staleCount = 0
+foreach ($h in $manifest.hooks) {
+    $name = [IO.Path]::GetFileName($h.script_subpath)
+    $cur = Join-Path $HomeRoot ($h.script_subpath -replace '/', '\')
+    if (-not (Test-Path -LiteralPath $cur -PathType Leaf)) { continue }
+    if (-not (Test-Registered $settings $h.event ($h.script_subpath -replace '/', '\'))) { continue }
+    if (-not $settings.PSObject.Properties['hooks'] -or -not $settings.hooks.PSObject.Properties[$h.event]) { continue }
+    $legacyTail = Normalize-Cmd ("\hooks\permission-lifecycle\$name")
+    $newGroups = @()
+    foreach ($group in @($settings.hooks.($h.event))) {
+        $keep = @()
+        foreach ($x in @($group.hooks)) {
+            if ($x.command -and (Normalize-Cmd ([string]$x.command)).Contains($legacyTail)) {
+                $staleCount++
+                Write-Output "$($h.id): STALE_REGISTRATION ($($x.command))"
+                if (-not $Check) { $changed = $true; continue }
+            }
+            $keep += $x
+        }
+        if ($Check -or $keep.Count -gt 0 -or -not $group.PSObject.Properties['hooks']) {
+            if (-not $Check -and $group.PSObject.Properties['hooks']) { $group.hooks = $keep }
+            $newGroups += $group
+        }
+    }
+    if (-not $Check) { $settings.hooks.($h.event) = $newGroups }
+}
+if ($staleCount -gt 0 -and $Check) { $bad++ }
+
+# Stale code copies in the permission-lifecycle data dir (data files stay). Code lives
+# only under skills\permission-lifecycle; a *.ps1 left in the data dir is an old copy.
+# Default: moved to archive\stale-code-<timestamp>\ (not deleted); -Check: reported.
+$dataDir = Join-Path $HomeRoot 'hooks\permission-lifecycle'
+$skillDir = Join-Path $HomeRoot 'skills\permission-lifecycle'
+if ((Test-Path -LiteralPath $dataDir -PathType Container) -and (Test-Path -LiteralPath $skillDir -PathType Container)) {
+    $stale = @(Get-ChildItem -LiteralPath $dataDir -File -Filter '*.ps1')
+    if ($stale.Count -gt 0) {
+        if ($Check) {
+            Write-Output "permission-lifecycle-data-dir: STALE_CODE_COPIES ($($stale.Count) *.ps1 in $dataDir)"
+            $bad++
+        } else {
+            $dest = Join-Path $dataDir ("archive\stale-code-" + (Get-Date -Format 'yyyyMMddHHmmss'))
+            New-Item -ItemType Directory -Force -Path $dest | Out-Null
+            foreach ($f in $stale) { Move-Item -LiteralPath $f.FullName -Destination $dest }
+            Write-Output "permission-lifecycle-data-dir: STALE_CODE_COPIES moved $($stale.Count) *.ps1 -> $dest"
+        }
+    }
+}
+
 if ($changed) {
     if ($raw -ne '') {
         $bak = "$SettingsPath.bak-ensure-hooks-$(Get-Date -Format 'yyyyMMddHHmmss')"

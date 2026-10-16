@@ -1,7 +1,7 @@
 ---
 source: agent-observation
 original_date: 2026-10-16
-status: todo
+status: done
 priority: 一般
 ---
 
@@ -21,3 +21,8 @@ priority: 一般
 - 確認 ensure-hooks／`/space-verify` 能偵測到這種舊路徑殘留，避免其他電腦也有同樣問題。
 - 處理後重跑 test-deploy。
 - 其他電腦可能也有相同殘留，要逐台確認。
+
+## 2026-10-16 處理結果
+- `install/script/ensure-hooks.ps1` 新增：現行（skills）註冊存在時，移除指向舊 data dir（`hooks\permission-lifecycle\hook-*.ps1`）的重複註冊（SessionStart／PreToolUse／UserPromptSubmit 三個事件都有）；data dir 內的舊 *.ps1 搬到 `archive\stale-code-<時間>\`（不刪除）。`-Check` 唯讀回報 `STALE_REGISTRATION`／`STALE_CODE_COPIES` 並 exit 1，`/space-verify` 文件已補。改動前 settings.json 備份成 `.bak-ensure-hooks-*`。
+- 本機結果：SessionStart 5→4、PreToolUse 2→1、UserPromptSubmit 2→1，其餘欄位不變；6 個舊 *.ps1 已搬走；`test-deploy` PASS。
+- 其他電腦：pull 後跑 `/space-install` 即自動清除；新設定要重開 session 才生效。
