@@ -13,7 +13,7 @@
 | 路徑 | 用途 |
 |---|---|
 | `STATE.md`（本檔） | 索引：目的／檔案結構／已完成索引表／待辦索引表／Blockers／新項目記錄方式／範疇 |
-| `TARGET.md` | 專案大方向目標與原則，不規定做法（2026-10-02 新增；2026-10-16 依使用者要求改寫為只寫目標） |
+| `TARGET.md` | 專案運行的基本概念：`synology-git-backend`／`synology-agent-script`／`permission-lifecycle` 三個 asset 的分工架構、邊界與串接範例（2026-10-02 新增） |
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
