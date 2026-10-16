@@ -1,7 +1,7 @@
 ---
 name: permission-lifecycle
 description: Use when managing Claude Code permission rules ??creating, archiving, or auditing allow/deny rules
-version: v1.23.0
+version: v1.24.0
 ---
 
 # permission-lifecycle
@@ -325,7 +325,8 @@ Criteria:
 | **Full logic** | 1) Read the stdin JSON, get `tool_name`/`tool_input`. 2) **Job 1**: if `Bash` or `PowerShell` (widened from Bash-only in v1.12.0), take `command`, **strip quoted content first** to get `$scan` (`-replace '"[^"]*"',''` then `-replace "'[^']*'",''`), and match `$scan` against the destructive patterns (rm -rf, del /f, git restore ., git branch -D), then rule (a) (§B-2, mixed `$scan`/raw-`$cmd` match), then rule (b) (§B-2, raw-`$cmd` match against transcript-based authorization). If `Write` and `file_path` falls under `C:\Windows\`/`Program Files`/`ProgramData\`, also flag it. 3) If a destructive pattern matches -> **Job 1a (v1.7.0)**: scan `$Whitelist` (a hardcoded array at the top, each entry `@{Pattern; Reason}`), try the regex against `$scan`; if a Pattern matches -> append one entry to `whitelist-log.jsonl`: `{ts, tool, subject(first 300 chars), destructiveReason, whitelistReason}`, skip Job 1b, and let it pass through normally (no deny JSON emitted, Job 2 still runs). 4) If a destructive pattern matches and it was NOT passed by the whitelist -> **Job 1b (v1.6.0)**: append one entry to `deny-log.jsonl`: `{ts, tool, subject(first 300 chars), reason}`. This is the only deny-observation channel. Emit the deny JSON to stdout and `exit 0`. 5) **Job 2** (no destructive-pattern match, or passed by the whitelist): append a log entry to `execution-log.jsonl` -- for Bash/PowerShell, `{ts, tool, cmd(first 300 chars)}`; for Edit/Write, `{ts, tool, file_path(full)}`. |
 | **File location** | `<permission-lifecycle-hook-script>\hooks\hook-pretooluse-block.ps1` |
 | **I/O contract** | Input stdin: `{"tool_name":"Bash","tool_input":{"command":"..."}}`. Output (when denying) to stdout:<br>`{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"[permission-lifecycle] BLOCKED -- ..."}}`<br>(the legacy `{"decision":"block","reason":...}` format still works as of the 2026-07 release but is deprecated; this hook uses the documented recommended format.) No stdout when not denying; no stdout when passed by the whitelist. |
-| **Artifacts** | `execution-log.jsonl` (every Bash/PowerShell/Edit/Write request, since v1.5.0), `deny-log.jsonl` (every real deny event, since v1.6.0), `whitelist-log.jsonl` (every whitelist pass-through event, since v1.7.0) |
+| **Artifacts** | `execution-log.jsonl` (every Bash/PowerShell/Edit/Write request, since v1.5.0; v1.24.0: entries the hook auto-allowed carry `auto:"allow"`), `deny-log.jsonl` (every real deny event, since v1.6.0), `whitelist-log.jsonl` (every whitelist pass-through event, since v1.7.0), `autoallow-log.jsonl` (every auto-allow, since v1.24.0) |
+| **Job 3 (v1.24.0)** | Auto-allow of uncheckable-structure Bash commands, see "Auto-allow of uncheckable commands" below. Runs after Job 1 (so deny and hard-deny always win) and before Job 2; emits `permissionDecision:"allow"` only when every simple command is covered. Any error or doubt emits nothing. |
 
 ### Hook 3 -- `hook-userpromptsubmit-analysis-check.ps1`
 
@@ -345,6 +346,7 @@ Criteria:
 | Script | Purpose |
 |--------|------|
 | `lib-analysis.ps1` | Shared function library + global threshold constants (`$script:PL_*`). Functions: `Get-ExecEntries` / `Get-UncheckableReasons` / `Test-UncheckableEntry` (v1.20.0) / `Remove-PLLeadingCd` (v1.23.0) / `Get-AllowRules` / `Get-PatternKey` / `Get-EntryRaw` / `Test-CommandCovered` / `Test-PatternCovered` (legacy) / `Split-CommandTokens` / `Get-RulelessPatterns` / `Get-WildcardSuggestions` / `Get-RuleConsolidation` / `Get-UnifiedSuggestions` / `Get-EditWritePathClusters` (v1.5.1). **Defines only functions and constants; loading has no side effects**, and is dot-sourced by the three hooks plus the analyzer / CLI. The `$destructive` audit-flagging array inside the library is purely visual and is not kept in sync with the §B-1 hook whitelist. |
+| `lib-autoallow.ps1` (v1.24.0) | Auto-allow decision library: `Get-AASimpleCommands` (splits a Bash command into simple commands, descending into `$(...)`, backticks, `<(...)`), `Test-AASegment`, `Get-AutoAllowDecision`, `Get-AARules`. Functions only, no side effects on load; dot-sourced by the PreToolUse hook only when a command has an uncheckable structure. |
 | `analyze-execution-log.ps1` | A manually-run detailed report: prints per-class entry counts, lists top-N patterns (`[ok]`/`[NO RULE]`/`[one-off]`), an `[UNCHECKABLE]` section (Bash and PowerShell entries, counted per pattern category, v1.20.0) + a Wildcard Consolidation Suggestions section + an Edit/Write Path Clusters section (v1.5.1). Parameters `-TopN` (default 25), `-MinCount` (default `$PL_SIGNAL_A_MIN_COUNT` = 5). As of v1.8.0 also invoked via `permission-lifecycle-clean.ps1 -Action analyze`. |
 | `permission-lifecycle-clean.ps1` (v1.13.0) | The unified CLI entry point for the audit workflow (a single script + `-Action <verb>` router). 11 verbs: `rule-log-tail` / `list-stale` / `analyze` / `update-watermark` / `clear-audit-flag` / `whitelist-log-tail` / `whitelist-log-groups` / `deny-log-tail` / `remove-rule` / `add-rule` / `clean-project-rules`. Mutating actions support `-DryRun`; exit-code semantics are the opposite of the hooks' (throw on error / exit != 0, no silent-exit). See the table at the end of §C-3 for the full mapping. All verbs except `clean-project-rules` only touch the user-wide settings.json (consistent with §D); `clean-project-rules -ProjectSettingsPath "<path>"` is the removal-only exception, see §C-3's Constraint note. |
 
@@ -428,6 +430,26 @@ powershell -ExecutionPolicy Bypass -File "<permission-lifecycle-hook-script>\scr
 & "<permission-lifecycle-hook-script>\script\permission-lifecycle-clean.ps1" -Action rule-log-tail -Last 1
 ```
 (In a real session, commands like (b) will be blocked directly by the harness with a deny reason returned -- that is the proof it works end-to-end.)
+
+---
+
+## Auto-allow of uncheckable commands (v1.24.0)
+
+Claude Code prompts for commands whose structure it cannot check before running (`$(...)`, backticks, `$var`, loops), whatever allow rules exist. The PreToolUse hook (Job 3) removes that prompt without changing agent behavior: for a **Bash** command with such a structure it splits the command into simple commands (descending into `$(...)`, backticks, `<(...)`), and returns `permissionDecision:"allow"` only if **every** simple command has a literal command name and is covered by an allow rule. Otherwise it emits nothing and Claude Code prompts as usual.
+
+Rules read: allow, deny and ask rules from the user-wide settings plus the project-level settings files (same set as the audit coverage check). Registration must be user-wide: a project-level hook registration was not loaded in the 2026-10-16 experiment.
+
+Not allowed (the prompt stays):
+- the command name is a variable or expansion (`$cmd args`)
+- `eval`, `source`, `.`, `exec`, `trap`, `alias`, `builtin`, `command`, `bash|sh -c`, `powershell|pwsh -Command`
+- a command nested in `$(...)`, backticks or `<(...)` is not covered by an allow rule
+- a simple command matches a deny or ask rule, or a hard-deny pattern (the hook's destructive patterns, the force flag, raw ssh git writes) appears anywhere in the text
+- output redirected to a file (only `/dev/null` and fd duplication like `2>&1` are ignored), a heredoc, unbalanced quoting or nesting deeper than 6
+- assignments to `PATH`, `IFS`, `LD_*` and similar
+
+Allowed: variables as arguments, assignments (`S=$(cmd)`), `for`/`while`/`if` structure keywords (only the commands inside are judged), and `$(( ))` arithmetic.
+
+Every allow is written to `autoallow-log.jsonl` before the decision is emitted (a failed write means no allow), and the matching `execution-log.jsonl` entry carries `auto:"allow"`. `analyze` prints an `Auto-allowed` count and removes those entries from `[UNCHECKABLE]`. PowerShell-tool commands are never auto-allowed. If many commands show `no-rule` segments, add the missing narrow rules with `add-rule`.
 
 ---
 

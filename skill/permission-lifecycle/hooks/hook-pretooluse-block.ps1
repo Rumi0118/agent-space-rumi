@@ -30,6 +30,7 @@ $AUTH_KW         = [string]::new([char[]]@(0x5141, 0x8A31))  # authorization key
 $EXEC_LOG        = "$DATA_DIR\execution-log.jsonl"
 $DENY_LOG        = "$DATA_DIR\deny-log.jsonl"
 $WHITELIST_LOG   = "$DATA_DIR\whitelist-log.jsonl"
+$AUTOALLOW_LOG   = "$DATA_DIR\autoallow-log.jsonl"
 
 # v1.7.0: destructive whitelist. Checked AFTER destructive regex hits.
 # Order matters: destructive first, whitelist second -- whitelist cannot
@@ -281,6 +282,34 @@ try {
         exit 0
     }
 
+    # === Job 3 (v1.24.0): auto-allow commands Claude Code cannot check ===
+    # Only Bash commands with an uncheckable structure ($(...), backtick, $var,
+    # loops) are considered. Every simple command inside (including those nested
+    # in $(...) / backticks) must have a literal name and be covered by an allow
+    # rule; any doubt or any error = no decision, so Claude Code prompts as usual.
+    # Never reached for a denied command (the deny path above exits first).
+    $autoDecision = $null
+    if ($toolName -eq 'Bash' -and $toolInput.command) {
+        try {
+            $libDir = if (Test-Path -LiteralPath (Join-Path $SCRIPT_DIR '..\script\lib-analysis.ps1')) { Join-Path $SCRIPT_DIR '..\script' } else { $SCRIPT_DIR }
+            . (Join-Path $libDir 'lib-analysis.ps1')
+            if (@(Get-UncheckableReasons -Cmd ([string]$toolInput.command)).Count -gt 0) {
+                . (Join-Path $libDir 'lib-autoallow.ps1')
+                $userSettings = if ($env:PL_USER_SETTINGS) { $env:PL_USER_SETTINGS } else { Join-Path $env:USERPROFILE '.claude\settings.json' }
+                $setFiles = @($userSettings) + @(Get-PLProjectSettingsFiles)
+                if ($payload.cwd) {
+                    $setFiles += (Join-Path ([string]$payload.cwd) '.claude\settings.json')
+                    $setFiles += (Join-Path ([string]$payload.cwd) '.claude\settings.local.json')
+                }
+                $setFiles = @($setFiles | Select-Object -Unique)
+                $allowR = @(Get-AARules -Files $setFiles -Kind 'allow')
+                $denyR  = @(Get-AARules -Files $setFiles -Kind 'deny') + @(Get-AARules -Files $setFiles -Kind 'ask')
+                $d = Get-AutoAllowDecision -Cmd ([string]$toolInput.command) -AllowRules $allowR -DenyRules $denyR
+                if ($d.allow) { $autoDecision = $d }
+            }
+        } catch { $autoDecision = $null }
+    }
+
     # === Job 2: Log tool requests ===
     # v1.5.0: expanded from Bash/PowerShell to also include Edit/Write so the
     # wildcard analysis can see edits to files without an allow rule (Case 5).
@@ -295,6 +324,7 @@ try {
                 ts   = (Get-Date).ToString('yyyy-MM-ddTHH:mm:ss')
                 tool = $toolName
                 cmd  = $shortCmd
+                auto = $(if ($autoDecision) { 'allow' } else { $null })
             } | ConvertTo-Json -Compress
             Add-Content -Path $EXEC_LOG -Value $entry -Encoding UTF8
         } catch { }
@@ -312,6 +342,27 @@ try {
         } catch { }
     }
 
+    if ($autoDecision) {
+        # Log first; if the log cannot be written the allow is not emitted
+        # (every allow must be countable by analyze).
+        try {
+            $rawCmd2 = $toolInput.command.Trim()
+            $aaEntry = [PSCustomObject]@{
+                ts       = (Get-Date).ToString('yyyy-MM-ddTHH:mm:ss')
+                tool     = $toolName
+                segments = $autoDecision.segments
+                cmd      = $(if ($rawCmd2.Length -gt 300) { $rawCmd2.Substring(0, 300) } else { $rawCmd2 })
+            } | ConvertTo-Json -Compress
+            Add-Content -Path $AUTOALLOW_LOG -Value $aaEntry -Encoding UTF8 -ErrorAction Stop
+            [PSCustomObject]@{
+                hookSpecificOutput = [PSCustomObject]@{
+                    hookEventName            = 'PreToolUse'
+                    permissionDecision       = 'allow'
+                    permissionDecisionReason = '[permission-lifecycle] auto-allow: every simple command in this uncheckable-structure command is covered by an allow rule'
+                }
+            } | ConvertTo-Json -Compress | Write-Output
+        } catch { }
+    }
     exit 0
 
 } catch {

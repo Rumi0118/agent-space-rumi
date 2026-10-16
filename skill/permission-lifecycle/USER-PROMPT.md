@@ -233,3 +233,12 @@ permission-lifecycle 在整理 RULE 的時候，可以參考往下接的做通�
 
 「治本要改 analyze：目前的分流靠 agent 手動執行。要讓它變成機械化、穩定重現，得改 analyze 本身：cd-prefix 不再歸成 UNCHECKABLE，改成剝掉 cd 段之後再判斷剩下的部分。這是 permission-lifecycle 腳本的改動，適合另開一個 item。
 這個直接幫我改」
+
+
+## 2026-10-16（做法 D：hook 放行結構不可檢查但全被 rule 涵蓋的命令）
+
+「目標：allow 提示不再一直跳出來。不規範 agent 行為。allow rule 可以新增、整理。」
+「在 permission-lifecycle 的 user-wide PreToolUse hook 裡，把 Claude Code 檢查不了的命令拆開，每一段都去比對 allow rule。每一段都有 rule 涵蓋，就回傳 permissionDecision: allow；只要有一段沒涵蓋，就照常跳提示。」
+「建議不放行的情況：命令名稱本身是變數或展開；eval、source、.、exec、bash -c、sh -c、powershell -Command；$(...)、反引號、<(...) 裡面的命令沒被 rule 涵蓋；碰到 deny rule 或現有 hard-deny」
+「原本 hook 的行為（hard-deny 等）不變。hook 出錯時不放行，照常跳提示。每次放行都寫 log，analyze 要能統計放行次數。」
+（確認：不放行清單照上列；參數裡有變數但命令名稱寫死且有 rule 涵蓋者放行。）

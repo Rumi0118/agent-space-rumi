@@ -23,7 +23,7 @@ try {
 
     # static scan: no data location derived from PSScriptRoot / SCRIPT_DIR
     $files = @(Get-ChildItem "$script:SkillDir\hooks\*.ps1") + @(Get-ChildItem "$script:SkillDir\script\*.ps1")
-    Assert-True ($files.Count -eq 6) "6 scripts under hooks/ and script/ (found $($files.Count))"
+    Assert-True ($files.Count -eq 7) "7 scripts under hooks/ and script/ (found $($files.Count))"
     foreach ($f in $files) {
         $bad = @(Get-Content $f.FullName | Where-Object {
             ($_ -match '^\s*[^#\s]') -and (

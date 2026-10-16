@@ -51,7 +51,10 @@ $rules = Get-EffectiveAllowRules -SettingsFile $SETTINGS_FILE -ProjectSettingsFi
 $accepted = @(Get-PLAcceptedPatterns)
 
 # Per-entry [UNCHECKABLE] classification (priority over every other class).
-$uncheckable = @($entries | Where-Object { Test-UncheckableEntry -Entry $_ })
+# v1.24.0: entries the PreToolUse hook auto-allowed (auto=allow) did not prompt; they are
+# counted separately and leave the [UNCHECKABLE] list.
+$autoLogged  = @($entries | Where-Object { $_.auto -eq 'allow' })
+$uncheckable = @($entries | Where-Object { $_.auto -ne 'allow' -and (Test-UncheckableEntry -Entry $_) })
 $checkable   = @($entries | Where-Object { -not (Test-UncheckableEntry -Entry $_) })
 $allGroups = @($checkable | Group-Object { Get-PatternKey -Entry $_ } | Sort-Object Count -Descending)
 $groups    = @($allGroups | Select-Object -First $TopN)
@@ -94,6 +97,7 @@ Write-Host "Date range                    : $($entries[0].ts) ~ $($entries[-1].t
 Write-Host "Recurrence threshold          : $MinCount"
 Write-Host "Accepted prompts              : $($accepted.Count) (accepted-prompts.json; list-accepted to show)"
 Write-Host "Entries by class              : [ok] $cntOk, [accepted] $cntAcc, [NO RULE] $cntNoRule, [one-off] $cntOneOff, [UNCHECKABLE] $($uncheckable.Count)"
+Write-Host "Auto-allowed                  : $($autoLogged.Count) (hook allowed uncheckable-structure commands whose every simple command is covered; see autoallow-log.jsonl)"
 Write-Host "Top $TopN patterns:"
 Write-Host ""
 
