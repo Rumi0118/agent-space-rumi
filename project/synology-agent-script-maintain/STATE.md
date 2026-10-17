@@ -231,3 +231,4 @@
 | [待辦：user-wide settings.json 重複註冊兩個 permission-lifecycle PreToolUse hook（舊 hooks 目錄＋現行 skills 目錄），execution-log 每筆寫兩次、test-deploy 失敗](items/todo-duplicate-pretooluse-hook-registration-20261016.md) | pending |
 | [todo-publish-changed-files-wrapper-and-allow-rule-sync-20261016](items/todo-publish-changed-files-wrapper-and-allow-rule-sync-20261016.md) | pending |
 | [todo-backend-read-before-write-guard-and-rename-state-one-commit-20261016](items/todo-backend-read-before-write-guard-and-rename-state-one-commit-20261016.md) | pending |
+| [todo-solidify-synoci-log-parse-script-20261017](items/todo-solidify-synoci-log-parse-script-20261017.md) | pending |
