@@ -1536,3 +1536,4 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [local-ai-delegate 三台 PC 公鑰已授權、等各台重跑回報才能結案；agent-workspace synocam 進行中異動本輪未動](items/close-check-rumi-item-20261016-183000-5e2a-delegate-three-pcs-keys-authorized-and-synocam-wip-skipped.md) | pending |
 | [agent-workspace：synocam round-20261017 他人進行中 WIP 本輪跳過，未完全同步](items/close-check-rumi-item-20261017-022900-7d4c-agent-workspace-synocam-round-20261017-wip-skipped.md) | pending（2026-10-17） |
 | [synocam-web-ui-autotest round-20261016c（r4）遺留的 10 項人工裁示事項](items/close-check-rumi-item-20261017-031500-r4c1-synocam-round-20261016c-decisions-pending.md) | pending（2026-10-17） |
+| [one-review item：scratch 版 Plan／gate-plan 紀錄與 NAS 資料夾版分歧、本機 agent-workspace 13 個獨有 commit 未同步](items/close-check-rumi-item-20261017-150409-9e4f-one-review-item-diverged-scratch-vs-nas.md) | pending（2026-10-17） |
