@@ -1538,3 +1538,4 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [synocam-web-ui-autotest round-20261016c（r4）遺留的 10 項人工裁示事項](items/close-check-rumi-item-20261017-031500-r4c1-synocam-round-20261016c-decisions-pending.md) | pending（2026-10-17） |
 | [one-review item：scratch 版 Plan／gate-plan 紀錄與 NAS 資料夾版分歧、本機 agent-workspace 13 個獨有 commit 未同步](items/close-check-rumi-item-20261017-150409-9e4f-one-review-item-diverged-scratch-vs-nas.md) | pending（2026-10-17） |
 | [synocam round-20261017b：測試相機被我主動啟用、探測腳本密碼進 git 歷史、core 時間線是否開產品 bug 待裁示](items/close-check-rumi-item-20261017-140500-a7f2-synocam-round-20261017b-deviations-password-history-core-bug-decision.md) | pending（2026-10-17） |
+| [agent-workspace：NAS 端 synocam round-20261018 進行中異動未動；本機 clone 仍分歧且有未提交 SPEC 修改](items/close-check-rumi-item-20261018-021900-b6d2-synocam-round-20261018-wip-skipped-and-local-aw-diverged.md) | pending |
