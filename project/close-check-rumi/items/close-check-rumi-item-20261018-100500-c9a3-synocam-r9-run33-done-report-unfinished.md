@@ -20,3 +20,8 @@
 2. 讀 `basic_20261018-0329/` 四台 log，依 PROMPT r9 §3 記錄：C12 每台取回結果（檔名、md5 是否一致、httpd pid 是否 GONE）、C13 新斷言（row 6/12/49）在四台的 PASS／FAIL／沒跑到、G6 第 5 次樣本。row 6 斷言假設 reset 後登入回 423，若某機型 FAIL 歸入「新斷言抓到的問題」，不得放寬。
 3. 做 §4（修正規則：候選測項結束時間 ≤ 失敗測項開始時間且 60 秒內；run30～33 歸因表；例外分群；run31～33 穩定度表）、§5（`bugs/FC600-nvtd.md`、`bugs/DC400-civetweb-worker.md`，只寫檔不送出）、§6（rc_check12.py＋fresh subagent 檢查 rows 6、12、49、8、50、51、56＋SCOREBOARD）、§7（REPORT.md，第一行 `2026-10-18-r9`，用 synology-git-backend publish）。工作基準：`runtime/round-20261018/b1/B1-classify-r8.md`；工具檔在 `runtime/round-20261018/`（parse_run32.py、attrib.py、core_dump.py、g6.py、reb.py）。
 4. §0 結論要寫進報告：pid 7224、12597（兩支舊 `watchdog.sh`）截至 2026-10-18 09:50 仍存活，依規則不 publish `round-20261017c/watchdog.log`、`round-20261018/watchdog.log`，也不 kill。
+
+## 重驗補註（2026-10-18 close-check 步驟 5，r9b 後）
+
+- 現象已部分不成立：run33 歸因／bug 草稿／成果檢查／REPORT 已由 r9b 完成並發布（見 [[close-check-rumi-item-20261018-113500-e8b4-synocam-r9b-report-published-decisions-and-watchdogs]]）；`httpd_residual` 已用真實 IP 重跑（四台 000／rc 7）；C12/C13 已在 `origin/dev`。
+- 仍成立：row 49 刪除後斷言需新增 PUT 步驟的決定、其餘價值裁示，已併入 e8b4 的 REPORT §6。因含價值裁示，本 item 保留不封存。
