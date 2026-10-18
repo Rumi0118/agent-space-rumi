@@ -1541,3 +1541,4 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [agent-workspace：NAS 端 synocam round-20261018 進行中異動未動；本機 clone 仍分歧且有未提交 SPEC 修改](items/close-check-rumi-item-20261018-021900-b6d2-synocam-round-20261018-wip-skipped-and-local-aw-diverged.md) | pending |
 | [synocam round-20261018 r8 收尾：殘留 watchdog 程序、agent-workspace 他人 WIP 未動、報告待決事項](items/close-check-rumi-item-20261018-095500-c8e3-synocam-r8-leftover-watchdogs-and-decisions.md) | pending（2026-10-18） |
 | [synocam round-20261018b（PROMPT r9）：run33 已跑完，歸因／bug 草稿／成果檢查／REPORT 尚未做；C12/C13 本地 commit 未 push](items/close-check-rumi-item-20261018-100500-c9a3-synocam-r9-run33-done-report-unfinished.md) | pending（2026-10-18） |
+| [2026-10-18 收尾：synocam round-20261017c 待使用者裁示事項、watchdog 殘留程序、他 session 的 round-20261018 WIP 被跳過](items/close-check-rumi-item-20261018-043000-c7e2-synocam-round-20261017c-decisions-watchdog-and-peer-wip.md) | pending |
