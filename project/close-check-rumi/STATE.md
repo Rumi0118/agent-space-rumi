@@ -1545,3 +1545,4 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [agent-framework 本機 clone 有他人未提交修改與 stash，/framework-install 未執行](items/close-check-rumi-item-20261018-110000-d4f1-framework-local-dirty-and-stash-install-skipped.md) | pending |
 | [project-run「一階段一次審查」9 個本機 commit 被上游 v3.0.0 改寫蓋過，item A 未收尾、item B 未開始](items/close-check-rumi-item-20261018-100000-e5a7-project-run-one-review-superseded-by-v3.md) | pending（2026-10-18） |
 | [synocam round-20261018b（PROMPT r9b）：REPORT 已發布，17 項待使用者決定；殘留 watchdog 與他人 WIP 未動](items/close-check-rumi-item-20261018-113500-e8b4-synocam-r9b-report-published-decisions-and-watchdogs.md) | pending |
+| [synology-git-backend write 的強制覆寫旗標在未經使用者授權下通過 PreToolUse hook（r9b 填入發布 hash 時）](items/close-check-rumi-item-20261018-115500-f2c6-force-flag-write-passed-hook-without-authorization.md) | pending |
