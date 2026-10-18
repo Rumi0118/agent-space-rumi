@@ -19,3 +19,8 @@
 1. 使用者確認無其他 session 依賴後，自行停掉 pid 7224、12597；之後 watchdog.log 的修改由所屬 session 自行 commit 或丟棄。
 2. `round-20261018b` 由其 session 自行 commit。
 3. 逐項讀 REPORT §11 裁示，並決定是否自行 push C10／C11。
+
+## 重驗補註（2026-10-18 close-check 步驟 5）
+
+- 既有 item b6d2 第二點（本機 agent-workspace clone 分歧、含未提交 SPEC 修改）：本機現在沒有 ~/.claude/agent-workspace，該點的前提已消失；SPEC 未提交修改是否遺失無從重驗。b6d2 因第一點（NAS 端 agent-workspace 他人 WIP：round-20261018/watchdog.log 仍為修改狀態）仍成立且含價值裁示，保留未封存，未編輯（agent-space-rumi 有他 session 同時 commit）。
+- 重驗方式：ls ~/.claude/agent-workspace 不存在；ssh NAS git -C /home/jenkins/agent-workspace status --short 仍列 watchdog.log。
