@@ -144,7 +144,7 @@
 | 2026-10-08 | 2026-09-08 新增待辦：`publish` pull 出現 `Cannot rebase onto multiple branches`——已由根因修復解決：backend v2.17.0 起 pull 改為 `git pull --rebase --autostash origin <目前分支>`、push 同樣指定分支名，不再需要手動補 `git push` | [archive/done-pull-rebase-multiple-branches-20260908.md](archive/done-pull-rebase-multiple-branches-20260908.md) |
 | 2026-10-08 | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇 peer noise 檔使 `git pull --rebase origin` 失敗——已解決：backend v2.17.0 pull 加 `--autostash` 與明確分支名（取代舊待辦的「失敗改走 ssh push」，使用者 2026-10-08 裁示），測試 `tests/publish-pull-autostash.tests.ps1` | [archive/done-publish-ignorenoise-rebase-fail-20260914.md](archive/done-publish-ignorenoise-rebase-fail-20260914.md) |
 
-## 待辦索引表（35 項）
+## 待辦索引表（37 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -187,6 +187,8 @@
 | 2026-09-25 | 2026-09-25 整併自 `permission-lifecycle-audit` 專案的 STATE.md 全文（332 行，逐字保留，未拆分未摘要），仍含多項未結案待辦（heredoc quote-stripping 修復、PowerShell 變數賦值前綴 wildcard 盲點、Edit/Write path-cluster 暫存目錄重新設計、`/close` 移除 `permission-cross-machine-sync` 依賴、`rm -rf` §B 硬擋 fallback 設計、hooks/script 子目錄遷移未收尾、SKILL.md 版本落後等），故歸類待辦而非已完成；2026-09-26 補充一次新的 watermark 觸發訊號（allow rule delta 1901，總數 1951）；2026-10-01 補充 watermark 觸發訊號（delta 3037，總數 3106，已執行第 C 節診斷並 update-watermark/clear-audit-flag）；2026-10-01 另補充 heredoc quote-stripping 項目（第(2)項）的兩次新觸發實例（原記錄於 `close-check-rumi` 專案 item 16，確認同一根因後搬移整併，未另立新檔案）；2026-10-02 再補充一次 watermark 觸發訊號（delta 3466，總數 3509，根因同為專案層級 `C:\ClaudeCode\.claude\settings.local.json` 膨脹，使用者層級 43 條本身乾淨，已執行 update-watermark/clear-audit-flag）；2026-10-03 本輪 `/close-check-rumi` 執行中又補充一次 watermark 觸發訊號（delta 3475，總數 3518，根因同上，已執行 update-watermark/clear-audit-flag）；2026-10-04 再補充一次 watermark 觸發訊號（delta 2451，總數 2501，根因同上，已執行 update-watermark/clear-audit-flag；本次並澄清本項目本身即為 `permission-lifecycle-audit` 現行落腳處，撤銷一度誤判的「位置未定」分支記錄）；2026-10-05 補充 watermark 觸發訊號（delta 2944，總數 2983，根因同上，已執行 update-watermark/clear-audit-flag）；2026-10-06 再補充一次 watermark 觸發訊號（delta 2579，總數 2629，根因同上，已執行 update-watermark/clear-audit-flag），詳見連結檔案 | [items/todo-permission-lifecycle-audit-merged-source-20260925.md](items/todo-permission-lifecycle-audit-merged-source-20260925.md) |
 | 2026-10-07 | 2026-10-07 新增待辦（索引補登，由 `check-state-items-consistency.ps1` 的 ORPHANED 掃描發現原檔缺索引列）：PS 腳本非 ASCII／無 BOM 檢查，與版本釘選自測的機械式 bump（`/close-check-rumi` 步驟 1 發現） | [items/todo-ps-script-ascii-bom-lint-and-version-pin-bump-20261007.md](items/todo-ps-script-ascii-bom-lint-and-version-pin-bump-20261007.md) |
 | 2026-10-09 | 2026-10-09 新增待辦（`/close-check-rumi` Intent 2）：在 NAS 專案目錄跑 `check-state-items-consistency.ps1` 的固定機械步驟（tar 到本機暫存→跑腳本→清理）宜包成固定入口 | [items/todo-nas-project-consistency-check-wrapper-20261009.md](items/todo-nas-project-consistency-check-wrapper-20261009.md) |
+| 2026-10-19 | 2026-10-19 新增待辦：verify 偵測不到「來源已從 manifest／repo 移除、本機仍留著的部署副本」 | [items/todo-deployed-copy-orphan-detection-20261019.md](items/todo-deployed-copy-orphan-detection-20261019.md) |
+| 2026-10-19 | 2026-10-19 新增待辦：`/close-check-rumi` 步驟 3／4 的 verify 每次都要臨時組腳本 | [items/todo-close-check-verify-one-shot-script-20261019.md](items/todo-close-check-verify-one-shot-script-20261019.md) |
 
 ## Blockers
 
