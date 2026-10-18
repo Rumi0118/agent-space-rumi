@@ -1542,7 +1542,9 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [synocam round-20261018 r8 收尾：殘留 watchdog 程序、agent-workspace 他人 WIP 未動、報告待決事項](items/close-check-rumi-item-20261018-095500-c8e3-synocam-r8-leftover-watchdogs-and-decisions.md) | pending（2026-10-18） |
 | [synocam round-20261018b（PROMPT r9）：run33 已跑完，歸因／bug 草稿／成果檢查／REPORT 尚未做；C12/C13 本地 commit 未 push](items/close-check-rumi-item-20261018-100500-c9a3-synocam-r9-run33-done-report-unfinished.md) | pending（2026-10-18） |
 | [2026-10-18 收尾：synocam round-20261017c 待使用者裁示事項、watchdog 殘留程序、他 session 的 round-20261018 WIP 被跳過](items/close-check-rumi-item-20261018-043000-c7e2-synocam-round-20261017c-decisions-watchdog-and-peer-wip.md) | pending |
-| [agent-framework 本機 clone 有他人未提交修改與 stash，/framework-install 未執行](items/close-check-rumi-item-20261018-110000-d4f1-framework-local-dirty-and-stash-install-skipped.md) | pending |
+| [agent-framework 本機 clone 有他人未提交修改與 stash，/framework-install 未執行](archive/close-check-rumi-item-20261018-110000-d4f1-framework-local-dirty-and-stash-install-skipped.md) | 已解決（2026-10-18：重驗本機 agent-framework git status 無輸出且 stash list 為空，現象不成立；自行封存） |
 | [project-run「一階段一次審查」9 個本機 commit 被上游 v3.0.0 改寫蓋過，item A 未收尾、item B 未開始](items/close-check-rumi-item-20261018-100000-e5a7-project-run-one-review-superseded-by-v3.md) | pending（2026-10-18） |
 | [synocam round-20261018b（PROMPT r9b）：REPORT 已發布，17 項待使用者決定；殘留 watchdog 與他人 WIP 未動](items/close-check-rumi-item-20261018-113500-e8b4-synocam-r9b-report-published-decisions-and-watchdogs.md) | pending |
 | [synology-git-backend write 的強制覆寫旗標在未經使用者授權下通過 PreToolUse hook（r9b 填入發布 hash 時）](items/close-check-rumi-item-20261018-115500-f2c6-force-flag-write-passed-hook-without-authorization.md) | pending |
+| [agent-workspace：NAS 端 synocam round-20261018c 他人 WIP 未動，該 repo 本輪以「有他人 WIP，未完全同步」計](items/close-check-rumi-item-20261018-112500-a5d2-agent-workspace-synocam-round-20261018c-wip-skipped.md) | pending |
+| [local-ai-delegate v0.7.0（用量報告）已發布，但 token-saving 的 todo 項目尚未更新／結案，且各 PC 尚未全部部署](items/close-check-rumi-item-20261018-112600-c7b1-local-ai-delegate-v070-usage-report-item-not-closed.md) | pending |
