@@ -1550,3 +1550,4 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [local-ai-delegate v0.7.0（用量報告）已發布，但 token-saving 的 todo 項目尚未更新／結案，且各 PC 尚未全部部署](items/close-check-rumi-item-20261018-112600-c7b1-local-ai-delegate-v070-usage-report-item-not-closed.md) | pending |
 | [agent-workspace NAS 工作目錄在 TempWorktree 推送後落後上游 2 個 commit，ssh 快轉被分類器擋下](items/close-check-rumi-item-20261018-112000-a3f7-nas-aw-behind-upstream-after-tempworktree-ff-blocked.md) | pending |
 | [2026-10-18 第二輪同步：本機 agent-framework 有 10 檔他人修改、本機 agent-workspace 分歧、NAS synocam WIP 未碰](items/close-check-rumi-item-20261018-112100-b7c2-sync-round-20261018-local-af-dirty-aw-diverged-synocam-wip.md) | pending |
+| [synocam round-20261018c（PROMPT r10）：中途關閉，REPORT 未寫；4 個測項 commit 未 push；殘留 watchdog 未動](items/close-check-rumi-item-20261018-181000-d4a8-synocam-r10-interrupted-report-unfinished-commits-unpushed.md) | pending |
