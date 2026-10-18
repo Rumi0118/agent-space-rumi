@@ -1,0 +1,21 @@
+---
+source: close-check-rumi 收尾（session 6ad4151f，2026-10-18 project-running-maintain 其他待辦處置）
+original_date: 2026-10-18
+status: todo
+---
+
+## `sync-upload-ahead` 的 `-DeletePaths` 過長會讓 `git rm` 失敗，且失敗後本機 `.basehash` 已被改寫
+
+**現象**：
+1. 2026-10-18 用 `sync-upload-ahead -TempWorktree` 一次搬移約 90 個檔案，`-DeletePaths` 約 9,670 字元，NAS 端 `git rm` 的 ssh 指令出現 bash 意外 EOF 而失敗。`publish` 已有 v2.14.1 分批處理，`sync-upload-ahead` 的 `git rm` 沒有分批。
+2. 同一次失敗時，scp 前的 baseline 檢查已通過，本機各檔的 `.basehash` sidecar 已被改寫成新內容的雜湊，但遠端沒有 commit。重試時 baseline 檢查會以為遠端已是新內容，只能手動把 sidecar 改回原雜湊。
+3. 當次的繞法：把 `-DeletePaths` 拆成每批 3,500 字元以內、分 3 次呼叫（agent-workspace `143e656`、`0e61143`、`236c366`）。
+
+重驗方式：讀 `synology-git-backend.ps1` 的 `sync-upload-ahead` 段，確認 `git rm` 是否已分批（或改用 `--pathspec-from-file`）、sidecar 是否只在 commit 成功後才寫入。
+
+**為什麼 agent 不能直接處理**：要改治理資產 `synology-git-backend.ps1` 的行為與版本，屬於本專案的維護工作，需要使用者另外裁示動手。
+
+**建議下一步**（不需要 LLM 判斷的固定動作）：
+- `sync-upload-ahead` 的 `git rm` 改用 `--pathspec-from-file`（或比照 `publish` 分批）。
+- `.basehash` 改為 push 成功後才寫入；失敗時保持原值。
+- 相關：從 `core.autocrlf=true` 的本機 clone 複製檔案上傳會把 LF 檔推成 CRLF，見 agent-workspace `asset-maintain/project-running-maintain/items/todo-aw-local-clone-autocrlf-pushes-crlf-into-lf-files.md`；[[todo-upload-ahead-squash-messages-and-lone-cr-20261016]] 是另一個行尾問題。
