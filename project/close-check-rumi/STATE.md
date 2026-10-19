@@ -1553,3 +1553,6 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [synocam round-20261018c（PROMPT r10）：中途關閉，REPORT 未寫；4 個測項 commit 未 push；殘留 watchdog 未動](items/close-check-rumi-item-20261018-181000-d4a8-synocam-r10-interrupted-report-unfinished-commits-unpushed.md) | pending |
 | [agent-workspace：2026-10-19 收尾時 NAS 端仍有 synocam watchdog 持續寫入的未提交檔，本輪未動](items/close-check-rumi-item-20261019-010036-0189-agent-workspace-synocam-watchdog-wip-skipped.md) | pending |
 | [project-run 階段 3 總檢查第 2 輪 FAIL 但 item 已先移入 archive；本機 clone 兩項仍分歧、synocam 他人 WIP 未動](items/close-check-rumi-item-20261019-120000-7c3e-q19-gate-qa-round2-fail-item-already-archived.md) | pending |
+| [/project-run-local 的本地 ollama 實跑路徑尚未驗證、多 executor 未實作](items/close-check-rumi-item-20261019-173000-a1d4-project-run-local-live-ollama-path-not-exercised.md) | pending |
+| [agent-workspace 本輪略過 synocam 他人 WIP，且 NAS 主工作樹落後 origin](items/close-check-rumi-item-20261019-173000-b2e5-agent-workspace-synocam-wip-skipped-and-nas-tree-lag.md) | pending |
+| [C:\ClaudeCode 內有來源不明的殘留檔／怪名目錄（非本 session 產生）](items/close-check-rumi-item-20261019-173000-c3f6-claudecode-stale-junk-from-other-sessions.md) | pending |
