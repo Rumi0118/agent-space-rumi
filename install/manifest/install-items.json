@@ -47,6 +47,12 @@
       "type": "command",
       "source_subpath": "commands/auto-project-run.md",
       "deploy_target": "commands/auto-project-run.md"
+    },
+    {
+      "id": "offload-plan",
+      "type": "command",
+      "source_subpath": "commands/offload-plan.md",
+      "deploy_target": "commands/offload-plan.md"
     }
   ]
 }
