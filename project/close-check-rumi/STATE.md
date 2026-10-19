@@ -1552,3 +1552,4 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [2026-10-18 第二輪同步：本機 agent-framework 有 10 檔他人修改、本機 agent-workspace 分歧、NAS synocam WIP 未碰](items/close-check-rumi-item-20261018-112100-b7c2-sync-round-20261018-local-af-dirty-aw-diverged-synocam-wip.md) | pending |
 | [synocam round-20261018c（PROMPT r10）：中途關閉，REPORT 未寫；4 個測項 commit 未 push；殘留 watchdog 未動](items/close-check-rumi-item-20261018-181000-d4a8-synocam-r10-interrupted-report-unfinished-commits-unpushed.md) | pending |
 | [agent-workspace：2026-10-19 收尾時 NAS 端仍有 synocam watchdog 持續寫入的未提交檔，本輪未動](items/close-check-rumi-item-20261019-010036-0189-agent-workspace-synocam-watchdog-wip-skipped.md) | pending |
+| [project-run 階段 3 總檢查第 2 輪 FAIL 但 item 已先移入 archive；本機 clone 兩項仍分歧、synocam 他人 WIP 未動](items/close-check-rumi-item-20261019-120000-7c3e-q19-gate-qa-round2-fail-item-already-archived.md) | pending |
