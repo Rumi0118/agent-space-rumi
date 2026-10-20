@@ -327,3 +327,15 @@
 ## 追記（2026-10-20，另一 session）
 
 - backend 已新增 mutating action `rebase-continue`（v2.18.0，見 [archive/done-backend-rebase-continue-action-20261020.md](../archive/done-backend-rebase-continue-action-20261020.md)），起因是 agent-workspace 主工作樹被 publish 的 `pull --rebase --autostash` 卡在衝突。本 Contract 的 AC1（DryRun）、AC2（單一結果輸出）實作時請一併涵蓋此 action；版本起點因此變為 v2.18.0（AC14 遞增判定以實作當下版本為準）。根因仍由 Plan (4) 處理。
+
+## 追記（2026-10-20，/auto-project-run 第二輪）：先建 CHECK 再實作
+
+使用者原文：「希望先完成 synology-git-backend 新 SPEC 的CHECK 然後再用 CHECK 來協助 SPEC 的實現」
+
+AskUserQuestion 回答（逐字）：
+- CHECK 排法：「拆成獨立 item 先做（建議）」——`/sgb-spec-gate` 拆到 [[todo-sgb-spec-gate-20261020]] 先做，對現行 backend 跑出的 MISMATCH 清單即紅燈基準。
+- CHECK 範圍：「機械腳本＋題目＋指令檔＋manifest（建議）」。
+- 執行方式：「照你的建議但是中間沒事不要停下來問」——維持一般 session 手動流程、不呼叫 /project-run；但各步之間沒有需要授權或裁示的事就直接接續下一步，不停下來問（覆蓋本 Contract AC24／R2「每步完成即停下回報」中「停下」的部分；只在需要授權、hook 阻擋或與 SPEC 衝突時停）。
+- 本機 clone：「直接用 backend 寫 NAS（建議）」。
+
+對本項的影響：本項 Plan 以 [[todo-sgb-spec-gate-20261020]] 的 MISMATCH 清單為輸入，逐條修到 gate PASS；AC16 的 gate 建置部分由該 item 產出，本項只需在收尾時確認 gate exit 0、故意破壞測試會 FAIL、新鮮 subagent 對 sgb-2..9 答是。本項在該 item 完成前不進 Plan。
