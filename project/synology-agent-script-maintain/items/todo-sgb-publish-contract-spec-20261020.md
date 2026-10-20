@@ -255,3 +255,58 @@
 ## 追記（2026-10-20）：hook 誤擋再現（A2 #20）
 
 - 同日 /auto-project-run 用 Bash heredoc 寫本 item 追記與拆出 item 時，因內文「提到」`-Force` 字樣被 permission-lifecycle hook 整串比對擋下（未寫入任何檔），改用 Edit/Write 工具完成。屬 [[todo-sgb-spec-hooks-alignment-20261020]] 範圍。
+
+## Contract
+
+來源：2026-10-20 使用者派工原文（逐字見下方對照表）＋本 item 〈使用者裁示〉追記＋核心運作文件 `../Synology-git-backend-SPEC.md`（與 item 舊描述衝突時以它為準）。範圍判定：既有專案 `synology-agent-script-maintain`；Tier 1（共用治理資產 `skill/synology-git-backend`，多處呼叫端依賴）。執行方式：一般 session 手動走 Contract → Plan → Execute → 測試 → QA，每步停下回報，不呼叫 `/project-run`。
+
+**目標與產出**：`synology-git-backend` 依 SPEC 成為固定、可驗證、可恢復的發布流程。產出：修改後的 `synology-git-backend.ps1`（Plan (1)～(12)）、新增離線測試（SPEC §8 #3、#4、#5、#8）與離線 runner、`/sgb-spec-gate`（SKILL 題目節＋機械腳本＋指令檔＋manifest 項＋部署副本）、更新的 SKILL／README、退役的 `native-publish-verify.ps1`。
+
+**驗收標準（Acceptance Criteria）**：
+
+1. 【Plan (1) DryRun】`$mutatingActions` 內每個 action，`-DryRun` 要嘛實作零副作用預演（不取鎖、不 fetch、不 scp、不改 `.basehash`、不建 worktree／index／commit／push），要嘛明確拒絕（status BLOCKED、exit 非 0）。證據：離線測試（標 `SPEC-5`）對每個 action 做操作前後狀態比對（本機暫存 repo 模擬 NAS＋remote），全數 PASS；SKILL 記載每個 action 屬哪一種。
+2. 【Plan (2) 結果契約】所有 mutating action 經單一結果輸出函式，最後一行輸出含 SPEC §6 全部欄位（status、code、repo、branch、action、requested_paths、commit、published、verified、side_effects、requires_user_authorization、safe_next_action）的 JSON；五種 status 皆可產生；exit code 與 status 一對一且一致（COMPLETED／ALREADY_SYNCED 為 0，BLOCKED／FAILED／PARTIAL 為彼此可區分的非 0）；`-WarnOnPushFailure` 不再使 PARTIAL 回 exit 0。證據：離線測試（標 `SPEC-8`）逐 status 驗欄位與 exit code；腳本內 grep 無第二條結果輸出路徑。
+3. 【Plan (3) 重試前查狀態】commit 前先檢查所要內容是否已在 HEAD／origin：已存在回 ALREADY_SYNCED（不產生重複 commit、不假 FAILED）；有未推 commit 時只補 push（補完 PARTIAL）；`remove-commit` 路徑已不存在但未推出時不得回假 COMPLETED。證據：離線測試（標 `SPEC-4`，模擬「回應遺失後重試」）前後 commit 數與 status。
+4. 【SPEC §8 #5 第二跳】第一跳成功、第二跳失敗時回 PARTIAL（非 COMPLETED，且 verified=false）並給唯一 `safe_next_action`。證據：離線測試（標 `SPEC-5b` 或等效標記，用本機 bare＋non-bare 模擬雙跳）。
+5. 【Plan (4) IgnoreNoise】`-IgnoreNoise` 路徑不執行 `pull --rebase --autostash`（或有範圍外髒檔時改走不動主工作樹的路徑）；任何訊息不再建議 `git stash`；範圍外髒檔內容與 `git stash list` 在操作前後不變。證據：離線測試前後比對；腳本 grep 無該建議字串。
+6. 【Plan (5) -Paths】publish 系 action 缺 `-Paths`（或空）時 fail closed（BLOCKED），移除 `git add -A` 後備；`write`／`move` 成功訊息與 `nas-commit-native` 不再教人／預設不帶 `-Paths` 發布。證據：離線測試＋腳本 grep 無 `add -A`。
+7. 【Plan (6) 探測 fail-closed】`Invoke-SSH-Silent` 探測失敗（網路／ssh 錯誤）與「確實不存在」可被區分：baseline guard 的 sha256 探測失敗不得被當成檔案不存在而放行覆寫；`remove-commit` 存在探測失敗不得當「已不存在」；取鎖時 ssh 失敗回報為連線錯誤，而非迴圈到 LOCK_TIMEOUT。證據：離線測試以失敗的 ssh stub 驗證各情境結果為 BLOCKED／FAILED。
+8. 【Plan (7) finally 例外】`Invoke-PublishCore` finally 與 :988 一帶的 ssh 呼叫加 `-o LogLevel=ERROR`，且不因 stderr 在 `$ErrorActionPreference='Stop'` 下丟例外；push 成功後 exit code 不被 ssh stderr 改成 1，也不蓋掉原錯誤。證據：離線測試（ssh stub 輸出 stderr）驗 status 與 exit code。
+9. 【Plan (8) verify-published】改為檢查指定 commit 是否為上游「目前分支」的祖先（`merge-base --is-ancestor`），上游已推進、NAS 在別的分支、`-TempWorktree` detached 推送都不再假 FAILED，且真正未推出時仍 FAILED。證據：離線測試覆蓋上述四種情境。
+10. 【Plan (9) nas-rev-sync】`nas-rev-sync` 執行前後 repo 的 refs 與 FETCH_HEAD 不變（改 `ls-remote` 或取鎖），宣稱唯讀即真唯讀。證據：離線測試前後比對。
+11. 【Plan (10)(12) 文件矛盾與死碼】已修正：檔內 `-Force` 範圍矛盾（原 :637／:663）、檔頭 action 數、SKILL 鎖定清單與程式一致、SKILL 對 version-check hook 的註冊描述與事實一致、README／SKILL 的 MSYS 矛盾、SKILL 對 `synology-agent-script` 呼叫方式的描述、README 的 claude-skills 過時段落；`/home/jenkins/claude-skills` 專屬的 taxonomy／auto-skill-sync 死碼分支已移除且既有測試仍 PASS。證據：逐項 diff＋離線測試輸出＋SKILL／README 與程式交叉 grep。
+12. 【Plan (10) action 選擇表】SKILL／README 含與 SPEC §4 表一致的 action 選擇規則：範圍外髒檔預設停止、`-IgnoreNoise` 與 `-Force` 分開說明且 `-Force` 只用於 baseline、失敗時只給一個 `safe_next_action`、不把 `-Force`／重試／換 action／擴大 allow rule 寫成通用解法、規定 `verify-published`／`nas-rev-sync` 通過才算 COMPLETED；README 記錄 SPEC 基準版本。證據：SKILL／README 對應段落與 SPEC §4、§3、§7 逐項對照。
+13. 【Plan (11) 退役】`native-publish-verify.ps1` 已移入 archive，README／SKILL 不再推薦它（改指 `write-commit`／`verify-published`），skill 目錄內無仍指向它的有效引用，依賴舊內容的 `tests/self` 已同步更新。證據：檔案位置、全目錄 grep、self test 輸出。
+14. 【版本一致】腳本 header、`describe` 輸出、SKILL 版本一致且相對本次起點已遞增；SKILL 與 SPEC 基準版本說明一致。證據：gate 腳本版本檢查輸出。
+15. 【測試與 runner】新增離線測試覆蓋 SPEC §8 #3、#4、#5、#8；`nas-sync-actions.tests.ps1`、`check-remote-sync.tests.ps1` 的寫死 `C:\Users\<name>` 路徑已改為可攜；每個測試檔標 `# Mode: Offline|Live` 與 `# SPEC-8.<n>`，八類各至少一個；有只跑離線測試的 runner；離線測試與既有 `tests/self` 完整輸出記錄於本 item，全部 exit 0。證據：runner 輸出貼入 item。
+16. 【/sgb-spec-gate】SKILL 新增 `## SPEC gate (/sgb-spec-gate)` 節（題目 sgb-1..9，英文 ASCII）、機械腳本 `tests/spec-gate/check-sgb-spec.ps1`、`commands/sgb-spec-gate.md`、`install/manifest/install-items.json` 項目、部署副本與來源 byte-equal；結果 JSON 欄位與 DryRun 檢查「立即強制」（缺即 FAIL）；在本次改動上腳本 exit 0，且新鮮 subagent 對 sgb-2..9 答是並附 evidence。證據：腳本輸出＋subagent 逐題答案貼入 item；故意破壞一項（如移除一個 JSON 欄位）時腳本確實 FAIL 的紀錄。
+17. 【治本原則】本次每個改動都對應一個已證實的契約缺陷，且同一改動有新增或修改的測試能重現該缺陷（修前 FAIL、修後 PASS）；不新增平行發布引擎、不新增獨立狀態管理系統、不只改自然語言規則。證據：缺陷↔改動↔測試對照表寫入 item，修前 FAIL 輸出留存。
+18. 【SPEC 優先】item 舊描述與 SPEC 衝突處以 SPEC 為準，衝突點與採用理由記錄於 item；若發現 SPEC 與實際架構衝突，只列證據與最小修正建議，不自行擴大範圍。證據：item 內衝突紀錄（無衝突則明寫無）。
+19. 【live 範圍】live 測試只對 NAS `/tmp/sgb-*` 拋棄式 repo 進行，結束後清理；真實遠端發布驗證只對 `agent-space-rumi` 做且僅一次，並以 `verify-published` 與 `nas-rev-sync` 的輸出佐證；最終回報明寫是否已完成真實發布驗證。證據：live 輸出、發布 commit SHA 與 verify 輸出貼入 item。
+20. 【不碰的範圍】未修改 permission-lifecycle hooks、`agent-framework` 下既有呼叫端指令與 `land-changes.ps1`、`synology-agent-script.ps1` wrapper（已拆至 `todo-sgb-spec-hooks-alignment-20261020`、`todo-sgb-spec-callers-alignment-20261020`，兩檔存在）；未動 `agent-framework`／`agent-knowledge`／`agent-workspace` 三個 repo；`agent-workspace` 的 `stash@{0}` 前後不變；未新增或擴大任何 allow rule。證據：實作前後 NAS 對三 repo 的 `git status`／`stash list` 比對、變更檔清單、settings 檔差異為零。
+21. 【既有 skill 規則仍成立】`synology-git-backend` 的 `SKILL.md` 與 `README.md` 既有規則在改動後仍成立（`check-asset-shape`、`call-convention-v2171`、`check-version-and-publish-scope` 等既有測試通過；SKILL 無非 ASCII；不另建 CHECKLIST.md）；`[[asset-set]]` 檔案形狀仍符合。證據：測試輸出。
+22. 【QA】新開的 `qa-coverage-verifier` subagent 逐條驗證本 Contract 全部標準並給出證據，另執行 `check-references.ps1` 與 `check-state-items-consistency.ps1`；所有未通過項修正後重驗，不縮小驗證範圍。證據：QA 報告與兩支腳本輸出貼入 item。
+23. 【誠信與授權】未執行的驗證不描述成已通過；遇需授權事項（含 hook 阻擋）停下提出明確請求，不繞過 hook、不把 `-Force`、重試或換 action 當故障排除手段；寫檔使用 Edit／Write 工具，不改寫命令繞過 permission-lifecycle hook。證據：item 內執行紀錄；無繞過紀錄。
+24. 【流程】依序 Contract → Plan → Execute → 測試 → QA，每步完成即停下回報、不自動重跑、不迴圈；不呼叫 `/project-run`；Contract 寫入本 item `## Contract` 並經 `check-contract-ready.ps1` GREEN 後才修改任何目標檔。證據：各階段回報；本 item 內 GREEN 輸出。
+
+**使用者原文對照表**：
+
+| # | verbatim sentence | pointer |
+|---|---|---|
+| R1 | 不要呼叫 /project-run——使用者原文：「因為 project-run 可能會 loop，先不用 project-run 執行」 | 24 |
+| R2 | 在一般 session 手動依序走 Contract → Plan → Execute → 測試 → QA；每一步做完就停下來回報，不自動重跑、不迴圈。 | 24 |
+| R3 | 處理這一項：讓 synology-git-backend 符合 Synology Git Publish Contract，成為固定、可驗證、可恢復的發布流程。 | 1-12 |
+| R4 | 核心運作文件：…Synology-git-backend-SPEC.md（item 舊描述與它衝突時以它為準） | 12, 14, 18 |
+| R5 | 做 item D 節 Plan (1)～(12)，加上第 5 點的測試（離線測試要補 SPEC §8 的 #3、#4、#5、#8），以及第 6 點的 /sgb-spec-gate。 | 1-16 |
+| R6 | gate 立即強制：結果 JSON 欄位和 DryRun 的檢查沒達成就 FAIL，本次改完必須 PASS。 | 16 |
+| R7 | native-publish-verify.ps1 退役：README 改為不推薦，檔案移入 archive。 | 13 |
+| R8 | 不做 Plan (13) hooks、(14) 呼叫端；它們已拆成 items/todo-sgb-spec-hooks-alignment-20261020.md 和 items/todo-sgb-spec-callers-alignment-20261020.md。 | 20 |
+| R9 | 真實遠端發布驗證只允許對 agent-space-rumi 做一次。其他 live 測試只用 NAS /tmp/sgb-* 拋棄式 repo，不碰 agent-framework、agent-knowledge、agent-workspace。 | 19, 20 |
+| R10 | agent-workspace 的孤兒 stash@{0} 不動。 | 20 |
+| R11 | Contract 寫入 item 的 `## Contract`；QA 交給新開的 qa-coverage-verifier 逐條驗 Contract，並跑 check-references.ps1 和 check-state-items-consistency.ps1。 | 22, 24 |
+| R12 | 注意：permission-lifecycle hook 會擋下任何文字中含 -Force 字樣的 Bash 命令（包括 heredoc 內文）；寫檔請用 Edit/Write 工具，不要繞過 hook，也不要擴大 allow rule。 | 20, 23 |
+| R13 | 記得我們的處理原則而且我們要處理機制而不是直接處理問題 | 17 |
+| R14 | 預期是 agent 可以互相協助補足各自盲點（新開的 QA subagent 負責找出實作者沒看到的問題） | 16, 22 |
+| R15 | 不需要使用者介入可以產出符合要求的成果；需要授權時停下來提出明確請求 | 23 |
+| R16 | 不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩 | 21, 23 |
+| R17 | 選這項的原因：使用者指定最優先；它是 19 個症狀 item 的機制源頭，稽核（item A／A2／B／C 節）已完成，可直接進 Contract。 | 範圍外：這是選項理由的說明，非待驗收的行為要求 |
