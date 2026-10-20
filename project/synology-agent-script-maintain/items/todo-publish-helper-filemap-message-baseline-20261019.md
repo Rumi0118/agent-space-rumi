@@ -29,4 +29,16 @@ status: todo
 
 **驗收**：重現上述順序（TempWorktree 發布 → read → 改寫 → 發布）不需 `-Force` 即成功；tests 涵蓋此情境。
 
+## 追記（2026-10-21，close-check-rumi Intent 2）：發布後本機 Windows clone 對齊與「baseline 讀回再還原」也是固定動作
+
+**現象**：
+- 2026-10-21 單一 session 發布 agent-workspace／agent-space-rumi 約 6 次，每次發布後本機 clone 都落後遠端，要手動 `git fetch` → `git reset -q origin/master`（必要時再 path-scoped checkout）；遇「本地檔無 baseline」被拒時，又要手動做「核對遠端 sha＝編輯前版本 → 備份自己的修改 → `read` 遠端到 LocalFile → 還原修改 → 重送」。兩段都是同一套步驟，不需 LLM 判斷，成功可用 sha 比對與 exit code 判斷。
+- 他人 WIP 在同一 repo 時，`sync-upload-ahead` 在 commit 階段被噪音擋下，需手動改用 `-IgnoreNoise` 重送。
+- 重驗方式：`grep -n "reset -q origin\|read-then-restore\|restore-baseline" ~/.claude/skills/synology-git-backend/synology-git-backend.ps1`；沒有命中即現象成立。
+
+**建議下一步**（併入本 item 的包裝腳本範圍，不另開 item）：
+- 發布成功後自動對齊本機 clone（`fetch` + `reset -q origin/<branch>`，工作區有未提交異動時只報告不動）。
+- 新增 `-Action restore-baseline`（或在寫入前自動執行）：驗證遠端 sha 等於編輯前版本後，自動「備份→read→還原→重送」，不經 `-Force`。
+- 寫入被他人噪音擋下時，提示並支援以 `-IgnoreNoise` 只送自己的路徑。
+
 **後續（2026-10-21）**：同一天稍後，另一個 session 的發布（agent-workspace `8563a530`）把 NAS 主樹帶到最新，`read` 的 baseline 才和 origin 一致，撤回才得以照一般流程發布（agent-workspace `3fc171d4`）。缺口本身沒有修好：能不能覆寫，取決於有沒有別人剛好同步主樹。驗收條件不變。
