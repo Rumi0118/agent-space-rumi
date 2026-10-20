@@ -20,3 +20,20 @@ project-run 預期就是 agent 可以互相協助補足各自盲點
 不需要使用者介入可以產出符合要求的成果
 不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩
 ------------------
+
+因為 project-run 可能會 loop，先不用 project-run 執行
+用 /asset-set + /execute-division 處理 /home/jenkins/agent-workspace/asset-maintain/token-saving/items/todo-reverify-py-tilde-and-start-failure.md
+改動對象是 agent-space-rumi 的 skill/close-check-rumi-scan/script/reverify.py（治理資產，不直接改）：
+- 檢查沒跑成時（路徑在本機不存在、含未展開的 ~、指令啟動失敗、逾時）不得判 RESOLVED，改回 ERROR 或 MANUAL
+- grep 沒有符合這類正常的非零結束仍要能正確判定
+- 補測試：存在的路徑、不存在的路徑、~ 路徑、grep 無符合
+- 修完對 /home/jenkins/agent-space-rumi/project/close-check-rumi/items 重跑，和修改前的結果比對，不得新增 RESOLVED；數字記進 item 的 Session Log
+- 可機械驗收的部分（產生測試、跑腳本取回結果）交給本地／免費 AI（/project-run-local 或 local-ai-delegate）；判斷與最終驗收由 Claude 做
+
+記得我們的處理原則
+而且我們要處理機制而不是直接處理問題
+------------------
+project-run 預期就是 agent 可以互相協助補足各自盲點
+不需要使用者介入可以產出符合要求的成果
+不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩
+------------------

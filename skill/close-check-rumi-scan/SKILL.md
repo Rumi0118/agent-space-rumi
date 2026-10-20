@@ -1,7 +1,7 @@
 ---
 name: close-check-rumi-scan
 description: Read-only re-verification scanner for the pending items of the close-check-rumi project. Ships reverify.py, which runs each item's reverify block and prints one result row per item.
-version: v0.1.0
+version: v0.2.0
 metadata:
   asset_type: script
   asset_class: skill
@@ -38,6 +38,10 @@ manual: <reason>
 ```
 
 `still-true-if` states the condition under which the phenomenon still holds. Blank lines and `#` comment lines are ignored. Commands run without a shell, from the caller's working directory, with a 30 second limit.
+
+## Check did not run
+
+A check whose command did not run cleanly never yields `RESOLVED`. A leading `~` in a word is expanded to the home directory; if it cannot be expanded the item is `ERROR`. A command that cannot start or times out is `ERROR`. Normal exit codes are `0` for every command, plus `1` for `grep`, `test` and `git` (no match, test false); any other exit code with a condition that does not hold is `ERROR` (for example `ls` or `cat` on a missing path, `grep` on a missing file, a git failure). A condition that does hold stays `STILL-TRUE`, so an absence check such as `ls <path>` with `exit-nonzero` still works.
 
 ## Result priority
 

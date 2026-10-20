@@ -89,28 +89,55 @@ def command_allowed(command):
             return "git branch not allowed"
     return ""
 
-import shlex, subprocess
+import os, shlex, subprocess
+
+# Exit codes that mean "the command ran and gave an answer". Any other exit code
+# means the check did not run cleanly (missing path, bad usage, repo error).
+NORMAL_EXIT = {"grep": (0, 1), "test": (0, 1), "git": (0, 1)}
+
+
+def expand_words(words):
+    out = []
+    for w in words:
+        if w.startswith("~"):
+            w = os.path.expanduser(w)
+            if w.startswith("~"):
+                return None
+        out.append(w)
+    return out
+
+
+def condition_holds(cond, code, out):
+    if cond == "exit0":
+        return code == 0
+    if cond == "exit-nonzero":
+        return code != 0
+    if cond == "empty":
+        return out.strip() == ""
+    if cond == "nonempty":
+        return out.strip() != ""
+    if cond.startswith("contains "):
+        return cond[len("contains "):] in out
+    return False
 
 
 def run_check(command, cond):
+    words = expand_words(shlex.split(command))
+    if words is None:
+        return (False, "cannot expand ~")
     try:
-        p = subprocess.run(shlex.split(command), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
+        p = subprocess.run(words, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
     except subprocess.TimeoutExpired:
         return (False, "timeout")
     except (OSError, ValueError):
         return (False, "cannot start")
     out = p.stdout.decode("utf-8", "replace")
-    if cond == "exit0":
-        return (p.returncode == 0, "")
-    if cond == "exit-nonzero":
-        return (p.returncode != 0, "")
-    if cond == "empty":
-        return (out.strip() == "", "")
-    if cond == "nonempty":
-        return (out.strip() != "", "")
-    if cond.startswith("contains "):
-        return (cond[len("contains "):] in out, "")
-    return (False, "unknown condition")
+    holds = condition_holds(cond, p.returncode, out)
+    # A true condition stays STILL-TRUE (the unsafe error is a false RESOLVED).
+    # A false condition after an abnormal exit proves nothing: the check did not run.
+    if not holds and p.returncode not in NORMAL_EXIT.get(words[0], (0,)):
+        return (False, "check failed exit %d" % p.returncode)
+    return (holds, "")
 
 def decide(has_block, errors, n_checks, n_true, n_manual):
     detail = "checks=%d true=%d manual=%d" % (n_checks, n_true, n_manual)
