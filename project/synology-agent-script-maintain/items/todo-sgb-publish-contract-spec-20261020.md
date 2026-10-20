@@ -239,3 +239,19 @@
 ## 追記（2026-10-20）：A2 #25／#32 實例
 
 - 2026-10-20 對 `agent-knowledge` 跑 `agent-folder-index-systematize/script/land-changes.ps1 -Mode local-clone`：本機 commit 成功，`git push` 到 origin（NAS 非 bare、checkout 在 master）被拒 `! [remote rejected] master -> master (branch is currently checked out)`，script 丟例外結束。當次以「push 到 NAS 暫存分支 → NAS 上 `merge --ff-only` → 刪暫存分支 → NAS `git push origin master`」手動完成（commit 6886c97）。即 local-clone 模式的落地方法沒有走 backend，與 A2 #32 拓撲及「side-branch push＋NAS ff-merge」重複手動診斷同一類，Plan (14) 修 `land-changes.ps1` 時一併涵蓋 local-clone 模式。
+
+## 追記（2026-10-20）：使用者裁示（D 節第 2 點，經 /auto-project-run 的 AskUserQuestion）
+
+使用者原文：「因為 project-run 可能會 loop，先不用 project-run 執行」「希望先完成 synology-git-backend 新 SPEC 的實踐」
+
+回答（逐字）：
+- 執行方式：「一般 session 手動走流程（建議）」——不呼叫 /project-run；一般 session 依序 Contract（寫入本 item `## Contract`）→ Plan → Execute → 測試 → 新鮮 qa-coverage-verifier 驗收，每步做完即停，不自動重跑。
+- (a) 修正範圍：「backend 本體＋測試＋gate（建議）」——做 Plan (1)～(12)、D 節第 5 點測試、第 6 點 `/sgb-spec-gate`；(13) hooks 移到 [[todo-sgb-spec-hooks-alignment-20261020]]，(14) 呼叫端移到 [[todo-sgb-spec-callers-alignment-20261020]]。
+- (b) gate 強度：「立即強制（建議）」——結果 JSON 欄位／DryRun 檢查未達成即 FAIL，本次改完須 PASS。
+- (c) `native-publish-verify.ps1`：「退役（建議）」——README 改為不推薦並移入 archive，用途由 `write-commit`／`verify-published` 涵蓋。
+- (d) 真實遠端發布驗證：「允許 agent-space-rumi 做一次」——其餘 live 測試只用 NAS `/tmp/sgb-*` 拋棄式 repo；不碰 agent-framework／agent-knowledge／agent-workspace。
+- 孤兒 autostash：「不動（建議）」——agent-workspace `stash@{0}` 不處理，只修會產生它的機制（Plan (4)）。
+
+## 追記（2026-10-20）：hook 誤擋再現（A2 #20）
+
+- 同日 /auto-project-run 用 Bash heredoc 寫本 item 追記與拆出 item 時，因內文「提到」`-Force` 字樣被 permission-lifecycle hook 整串比對擋下（未寫入任何檔），改用 Edit/Write 工具完成。屬 [[todo-sgb-spec-hooks-alignment-20261020]] 範圍。
