@@ -1569,3 +1569,4 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [agent-workspace 有他人 WIP 未同步，以及本機 prl-work/tasks1 被鎖無法移走](items/close-check-rumi-item-20261021-014500-b3d9-aw-wip-skipped-and-prl-work-tasks1-locked.md) | pending |
 | [sgb-spec-gate item 的 /gate-qa 第 3 輪被使用者中止、尚待裁示是否重跑或判非收斂停止](items/close-check-rumi-item-20261021-023000-c1d8-sgb-spec-gate-qa-round3-paused-awaiting-ruling.md) | pending |
 | [部署工具不會攔截 install manifest 的重複 id（本輪已改 manifest，工具缺口仍在）](items/close-check-rumi-item-20261021-023000-e7b2-manifest-duplicate-id-fixed-tool-gap-remains.md) | pending |
+| [agent-workspace 有 synocam 他人 WIP 未同步，且本機 agent-workspace clone 與 NAS 嚴重分歧未對齊](items/close-check-rumi-item-20261021-020350-ea86-aw-synocam-wip-and-local-aw-clone-diverged.md) | pending |
