@@ -88,10 +88,16 @@ backend 沒有「每次修改都檢查是否符合 SPEC」的固定檢查；SPEC
 
 ## State Tracker
 
-- 當前步驟：Baseline 已記錄 → 下一步 Reuse／Plan／Divide（execute-division）。
+- 當前步驟：兩個 branch 皆 COMPLETE 並已發布（`3d948d0`）→ 最終檢查（check-references 已跑、新鮮 subagent 驗 sgb-2..9、/gate-qa）。
 - 起點 commit（本項日後 `-BaseRef`／backend 未動證明用）：`cd20f30`（Contract `9a6f539`、folder 轉換 `cd20f30`）。
-- 分支表：（Divide 後填入）
-- 下一步：Reuse → Plan → Divide → Dispatch；branch 1 腳本＋fixture 測試，branch 2 SKILL 節＋指令檔＋manifest＋部署副本。
+- 分支表：
+
+| branch | 狀態 | commit | COMPLETE 記錄 |
+|---|---|---|---|
+| b1-script（check-sgb-spec.ps1＋fixture 測試） | COMPLETE | 3d948d0 | `exec-20261021-sgb-spec-gate-b1 COMPLETE items=4` |
+| b2-artifacts（SKILL 節＋command＋manifest＋部署副本） | COMPLETE | 3d948d0 | `exec-20261021-sgb-spec-gate-b2 COMPLETE items=4` |
+
+- 下一步：/gate-qa → 收尾（done- 改名、STATE.md、consistency、archive）。
 - Blockers：無。
 
 ## Baseline（2026-10-21，commit cd20f30，backend 未改）
@@ -99,6 +105,139 @@ backend 沒有「每次修改都檢查是否符合 SPEC」的固定檢查；SPEC
 - `check-state-items-consistency.ps1 -ProjectPath synology-agent-script-maintain`：exit 0，無輸出（GREEN）。
 - `run-self-tests.ps1 -AssetPath skill/synology-git-backend`：`SELF-TESTS: run=19 green=4 red=15`，exit 1。15 支 RED 皆非本項造成（13 支 source 含 asset 名稱被判網路指令、pull-autostash／rebase-continue 各含 `git pull`／`ssh` 字串、`run-regression-pull-autostash.ps1` 120s timeout）。已另立 [[todo-sgb-selftest-baseline-red-20261021]]。本項新增的測試放 `tests/spec-gate/`（不在 `tests/self`），且不含會被誤判的字串於 tests/self。
 - 判定規則：基準 4 支 GREEN 在本項後必須仍 GREEN；15 支 RED 維持原因不算本項。
+
+## Reuse／Plan／Divide（2026-10-21）
+
+- Reuse：搜尋既有資產（`skills/`、`agent-space-rumi/skill`、`commands/`）無任何 SPEC gate／`check-*-spec` 類腳本可沿用；沿用的只有既有慣例——`tests/` 下 ps1 測試、`install-items.json` 的 `command` 項形狀（`close-check-rumi`）、gate 回答格式引用 `[[gate]]`。結論：新建。
+- Plan：兩個 branch，皆離線、不動 backend。b1 先寫 fixture 測試（腳本不存在時 RED）再寫腳本；b2 加 SKILL 節、command、manifest、部署副本，以 gate 的 C15／C16 檢查由 MISMATCH 轉 OK 為驗證。
+- Divide：`build-execute-target.ps1 -PayloadFile` 產出 `target-20261021-sgb-spec-gate`（b1-script → b2-artifacts，b2 依賴 b1）；結束後 `finalize-execute-target.ps1` 產出 diff.patch。
+- execute-item：每 branch 一份 Execution Context（`exec-20261021-sgb-spec-gate-b1`／`-b2`），items 4 個（工作項 2、`covers` 全部 README bullet 的覆蓋項 2），`coverage-pass.ps1` 兩份皆回 `all bullets already covered -- no items added.`；COMPLETE 後 context 刪除、audit 行如下。
+- 誠實註記：本次先實作再補寫 Execution Context，item 的 RED／GREEN history 是依 session 實際經過回填（實際 RED 證據：測試在腳本不存在時失敗、後續各破壞案例曾紅；b2 的 RED 是 gate 實跑時 AC16 四條 MISMATCH）；未宣稱 hook 全程強制。
+
+COMPLETE 記錄（`_audit.log`）：
+
+```
+2026-10-20T16:54:34Z	exec-20261021-sgb-spec-gate-b1	COMPLETE	items=4	user_prompt_hash=5e643595
+2026-10-20T16:54:34Z	exec-20261021-sgb-spec-gate-b2	COMPLETE	items=4	user_prompt_hash=5e643595
+```
+
+## Branch results（2026-10-21）
+
+- 發布：`3d948d0`（sync-upload-ahead，顯式連線參數；5 個檔：腳本、測試、SKILL.md、`commands/sgb-spec-gate.md`、`install-items.json`）。SKILL.md 與 install-items.json 被 baseline guard 拒絕（本機無 baseline）；先確認遠端 sha256 與我編輯前版本（git HEAD）相同、遠端工作樹乾淨，再 `read` 回本機並還原我的編輯後重送，未使用強制旗標。
+- 版本：backend 未改，不需遞增；SKILL 加節後 `check-version-and-publish-scope.tests.ps1` PASS、`check-asset-shape.tests.ps1` PASS，SKILL 為 ASCII。
+- fixture 測試：`check-sgb-spec.tests.ps1` → `SPEC-GATE-TESTS: green=36 red=0`（含合規 fixture exit 0、用法錯誤 exit 2、28 類破壞各產生對應 `MISMATCH AC<n>`、sidecar `AC-NONE`、BaseRef 未遞增／已遞增、樹不變、無網路指令）。
+- backend 不動：`git diff cd20f30 HEAD -- synology-git-backend.ps1 native-publish-verify.ps1` 為空。
+- 基準維持：`run-self-tests.ps1 -AssetPath skill/synology-git-backend` → `SELF-TESTS: run=19 green=4 red=15`（同基準）。
+- 離線且不污染：gate 與測試執行前後 `git status --porcelain` 比對相同（皆為空，STATUS-UNCHANGED）；gate 原始碼無 scp／curl／`& ssh` 等網路指令（測試中有此斷言）。
+- `check-references.ps1`（-Paths：gate 腳本、command、SKILL.md）：關聯檔為 `skill/synology-git-backend/README.md`、`SKILL.md`、`commands/sgb-spec-gate.md` 及不相干的字面 `SKILL.md`／`README.md` 提及；已重讀 synology-git-backend README，其規則（24 action、版本三處一致、不保留 CHECKLIST.md）仍成立，無需修改。
+- `check-state-items-consistency.ps1`：exit 0（GREEN）。
+
+## 紅燈基準：gate 對 backend v2.18.1 實跑輸出（BaseRef cd20f30，SPEC `../Synology-git-backend-SPEC.md`）
+
+```
+powershell -NoProfile -File check-sgb-spec.ps1 -SpecPath Synology-git-backend-SPEC.md -BaseRef cd20f30 -DeployRoot C:\Users\rumilu\.claude
+INFO C02-actions 24 actions in ValidateSet
+OK C02-mutating-subset 13 mutating actions all in ValidateSet
+OK C02-required-action rebase-continue present in ValidateSet and mutatingActions
+MISMATCH AC1 C03-dryrun mutating actions that never read $DryRun (silently execute): write,remove,move,publish,archive-plan,push-files,delete-branch,write-commit,remove-commit,nas-commit-native,sync-upload-ahead,rebase-continue
+MISMATCH AC2 C04-result-fields no single function defines all 12 SPEC section 6 fields; fields absent from the whole script: repo,branch,action,requested_paths,published,verified,side_effects,requires_user_authorization,safe_next_action
+MISMATCH AC2 C04-statuses status values never produced in code: COMPLETED,ALREADY_SYNCED,BLOCKED
+MISMATCH AC2 C04-partial-exit -WarnOnPushFailure downgrades a push failure to a warning with exit 0; no structured result function, so PARTIAL (non-zero) is never produced
+MISMATCH AC5 C05-stash-advice git stash push/pop/apply text in code (lines 1184,1352)
+MISMATCH AC5 C05-autostash command lines that run pull --rebase --autostash (lines 1344,1348,2376)
+MISMATCH AC6 C05-add-all unscoped git add -A fallback command (lines 1269)
+MISMATCH AC8 C05-ssh-loglevel & ssh without -o LogLevel=ERROR (lines 1410)
+MISMATCH AC7 C06-silent-probe Invoke-SSH-Silent returns an empty string on ssh failure (failure is indistinguishable from "absent")
+MISMATCH AC9 C07-verify-published verify-published does not use merge-base --is-ancestor (compares HEADs for equality)
+MISMATCH AC10 C08-nas-rev-sync nas-rev-sync runs git fetch (updates FETCH_HEAD / remote-tracking refs) although documented read-only
+MISMATCH AC11 C09-action-count header says 17 Actions, ValidateSet has 24
+MISMATCH AC11 C09-dead-claude-skills code branches on the claude-skills repo path, which no longer exists (lines 631,1021)
+MISMATCH AC11 C09-force-contradiction script says -Force bypasses taxonomy in one place and never bypasses it in another
+OK C09-skill-actions every action is listed in SKILL.md
+OK C09-readme-actions every action is listed in README.md
+OK C09-describe-capabilities describe capabilities cover every action
+OK C10-safe-next-action safe_next_action documented
+OK C10-spec-reference SPEC referenced
+INFO C10-force-mention SKILL.md:27 (judge under sgb-5)
+INFO C10-force-mention SKILL.md:35 (judge under sgb-5)
+INFO C10-force-mention SKILL.md:36 (judge under sgb-5)
+INFO C10-force-mention SKILL.md:42 (judge under sgb-5)
+INFO C10-force-mention SKILL.md:47 (judge under sgb-5)
+INFO C10-force-mention SKILL.md:95 (judge under sgb-5)
+INFO C10-force-mention SKILL.md:97 (judge under sgb-5)
+INFO C10-force-mention README.md:8 (judge under sgb-5)
+INFO C10-force-mention README.md:10 (judge under sgb-5)
+INFO C10-force-mention README.md:15 (judge under sgb-5)
+MISMATCH AC13 C11-parallel-engine native-publish-verify.ps1 still sits in the skill directory (parallel publish engine, SPEC section 2.1)
+MISMATCH AC13 C11-parallel-engine-doc README/SKILL still reference native-publish-verify
+OK C12-version header, describe and SKILL all 2.18.1
+INFO C12-base-version backend unchanged since BaseRef (v2.18.1); version-bump rule not yet applicable
+MISMATCH AC15 C13-test-markers test files without '# Mode:' marker: [17 existing test files]; without '# SPEC-8.<n>' marker: [same 17 files]
+MISMATCH AC15 C13-categories SPEC section 8 categories with no marked test: 1,2,3,4,5,6,7,8
+MISMATCH AC15 C13-hardcoded-path tests hard-code a C:\Users\<name> path: check-remote-sync.tests.ps1, local-path-normalizer.tests.ps1, nas-sync-actions.tests.ps1
+MISMATCH AC15 C13-offline-runner no offline-only test runner (tests\**\run-offline*.ps1)
+MISMATCH AC-NONE C14-sidecar-under-force baseline sidecar (.basehash) is written only when -not $Force (lines 1576,1648,1914,2274); SPEC section 4/8 cat.6 baseline rule; no main-item AC covers it -> amend the main Contract
+OK C15-skill-questions sgb-1..9 all present
+OK C15-command commands\sgb-spec-gate.md present
+OK C15-manifest install-items.json has the type:command entry
+OK C15-deployed-copy deployed command copy is byte-equal to source
+OK C16-skill-ascii SKILL.md is ASCII
+OK C16-no-checklist no CHECKLIST.md
+INFO C17-dynamic AC3 (retry checks state first), AC4 (second hop PARTIAL), AC17-AC20, AC22-AC24 are not statically checkable: judged by tests, sgb-2..9 and QA
+SUMMARY mismatches=21   (exit 1)
+```
+
+（此處 `C13-test-markers` 一行為縮寫，17 個檔名即 `tests/` 下除新增 `spec-gate/` 外的 17 支既有 `*.tests.ps1`；完整名單見實跑輸出。）
+
+階段記錄：branch 2 之前（尚無 SKILL 節／command／manifest／部署副本）同一指令為 `mismatches=26`；其中 5 條為 AC16 的項目，branch 2 完成後轉 OK，與上表相差 5。
+
+### MISMATCH → 主 item AC 對照
+
+| gate 檢查 | 標記 | 主 item AC（Contract 735bed8） | 備註 |
+|---|---|---|---|
+| C03-dryrun | AC1 | AC1 mutating action 全數處理 DryRun | 12 個 mutating action 未讀 `$DryRun` |
+| C04-result-fields／statuses／partial-exit | AC2 | AC2 結果 JSON 12 欄位、5 狀態、PARTIAL 非零 | 無統一結果函式 |
+| C05-stash-advice、C05-autostash | AC5 | AC5 反模式（stash／autostash） | 行號見輸出 |
+| C05-add-all | AC6 | AC6 不使用未限範圍 `git add -A` | 1269 |
+| C06-silent-probe | AC7 | AC7 探測失敗不得等同「不存在」 | |
+| C05-ssh-loglevel | AC8 | AC8 `& ssh` 帶 `LogLevel=ERROR` | 1410 |
+| C07-verify-published | AC9 | AC9 verify-published 用祖先判斷 | 現為 HEAD 相等 |
+| C08-nas-rev-sync | AC10 | AC10 nas-rev-sync 唯讀不 fetch | |
+| C09-action-count／dead-claude-skills／force-contradiction | AC11 | AC11 文件／header 與行為一致 | header 17 vs 24；`-Force` 範圍前後矛盾 |
+| C11-parallel-engine（兩條） | AC13 | AC13 移除平行發布引擎 | |
+| C13-test-markers／categories／hardcoded-path／offline-runner | AC15 | AC15 測試標記、八類、離線 runner、無寫死路徑 | |
+| C14-sidecar-under-force | AC-NONE | 無主 AC 可對 | 見下 |
+| （C15 系列、C16 系列已 OK） | AC16／AC21 | 本項產物自身 | 全 OK |
+
+**無法對應者（不得留空）**：`C14-sidecar-under-force`（帶 `-Force` 發布時不寫 `.basehash`，行 1576／1648／1914／2274）。主 item 24 條 AC 無一條涵蓋「`-Force` 分支仍更新 sidecar」，屬 SPEC §4（`-Force` 不可當一般故障排除）＋§8 第 6 類（baseline）。建議：修訂主 item Contract 新增一條 AC（或併入 baseline 相關 AC）再進 Plan；本項不修 backend、不改主 item（共用範圍外）。此建議已寫進本 item 供主 item Plan 取用。
+
+**腳本未涵蓋的主 item AC（逐條）**：AC3（retry 路徑先檢查現況，須動態測試）、AC4（第二跳失敗回 PARTIAL，須動態／fixture 測試）、AC17–AC20（動態行為／hook 接受呼叫形式等，須實跑或測試）、AC22–AC24（流程類：QA、發布、收尾）。這些由主 item 自己的測試、SKILL 題目 sgb-2..9 與 QA 判斷，gate 輸出以 `INFO C17-dynamic` 明列，不假裝已涵蓋。
+
+### 取捨記錄（AC11）
+
+- 起點：以 v2.18.1 為準（item 舊文 v2.18.0），gate 的 mutating 清單涵蓋 24 action 含 `rebase-continue`。
+- `# SPEC-8.<n>` 的 n 為 SPEC §8 類別編號；主 Contract 的 SPEC-5／4／5b／8 標記依其類別讀成 3／4／5／8 的對應。
+- sidecar 檢查對應 AC：無（見上，AC-NONE）。
+- 無其他 item 舊文與 SPEC 的衝突。
+
+## 新鮮 subagent：sgb-2..9 可答性檢查（AC8）
+
+第 1 輪（`qa-coverage-verifier`，只給 SKILL 節與 SPEC 位置，唯讀）逐題回答（(a)＝能否只用是／否回答，(b)＝引用的 SPEC 章節是否存在且內容相符）：
+
+| 題 | (a) | (b) | 缺陷（原文要點） |
+|---|---|---|---|
+| sgb-2 | yes | partial | 把「修契約缺陷」與「有重現測試」併成一題；未指名 SPEC 章節；SPEC §2.5「優先補測試」弱於題目「每項都有測試」 |
+| sgb-3 | yes | yes | 三個子條件但各有 SPEC 位置（§4 表、SPEC:73） |
+| sgb-4 | yes | yes | 未點名 §5 但內容相符 |
+| sgb-5 | partial | yes | 一題兩問（不得提供一般解法＋每個失敗給單一 safe_next_action）；「no document」範圍未定 |
+| sgb-6 | yes | yes | 未點名章節但內容相符（§3、§7、§8.4） |
+| sgb-7 | yes | partial | 未指名 hook 檔；SPEC 無「hook 須接受的呼叫形式」，只在 §8 第 6 類列 permission hook 測試 |
+| sgb-8 | yes | no | 題目「require」比 SPEC §3「優先使用已確認適用的…」嚴格 |
+| sgb-9 | partial | no | 「required live test」在 SPEC 無對應（§8 是「優先」補的契約測試、未標 live）；兩問併成一題 |
+| `[[gate]]` 引用 | — | — | 節內仍重述 gate 規則一句（「answered yes or no… No evidence means no」） |
+| ASCII | — | — | yes（SKILL 全檔 0 個非 ASCII 位元組；控制組 SPEC 有 88 個） |
+
+處置（section 4 的重做原則，重寫內容而非補丁）：重寫 SKILL 節——每題單一問句、點名 SPEC 章節、用語對齊 SPEC 原文（sgb-8 改為「COMPLETED 只在必要驗證通過後回報、已確認適用處使用 verify-published／nas-rev-sync」；sgb-9 改為「未執行的驗證不得報成通過」，不再用 SPEC 無對應的「required live test」；sgb-2 改為「每項改動附一個改動前會失敗的測試（§9.3）」；sgb-7 改為 permission hook 測試涵蓋本 SKILL 規定的呼叫形式（§8 第 6 類））、刪掉重述 gate 規則的句子；`safe_next_action` 併入 sgb-5 的收尾子句以保留 gate 的 C10 檢查。重做後重跑：fixture 測試 36/0、`check-version-and-publish-scope` PASS、`check-asset-shape` PASS、SKILL 0 非 ASCII、gate 仍 `mismatches=21`（中途我把 `safe_next_action` 拿掉時 gate 即時多出 `AC12 C10-safe-next-action`，證明該檢查有效）。第 2 輪結論見下。
 
 ## Session Log
 
