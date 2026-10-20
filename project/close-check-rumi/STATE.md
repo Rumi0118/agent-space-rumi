@@ -1560,3 +1560,5 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [token-saving SPEC 整合 run 在 qa-17 卡住，已結束且未宣告 DONE](items/close-check-rumi-item-20261019-190000-d4a7-token-saving-spec-run-stuck-qa17.md) | pending |
 | [agent-space-rumi 的 install-items.json 有重複 id auto-project-run，bootstrap-install 失敗且該 skill 未部署](items/close-check-rumi-item-20261020-233844-5e1a-space-manifest-duplicate-id-auto-project-run.md) | pending |
 | [synocam r14 輪未完成（run37 中止）與 agent-workspace 他人 WIP 本輪略過](items/close-check-rumi-item-20261020-233844-6f2b-synocam-r14-unfinished-and-agent-workspace-wip.md) | pending |
+| [本機 agent-space-rumi clone 有他人未發布的修改，ff 被擋，/space-verify 為 DIRTY、新 command 未部署](items/close-check-rumi-item-20261020-235000-8c3d-local-space-clone-dirty-blocks-sync.md) | pending |
+| [synology-git-backend：sync-upload-ahead 遇 publish-noise 拒絕時，已上傳的檔案留在 NAS 工作樹且沒有恢復路徑](items/close-check-rumi-item-20261020-235000-9e4f-sgb-sync-upload-ahead-leaves-uncommitted-on-noise.md) | pending |
