@@ -149,7 +149,7 @@
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
-| 2026-10-20 | 2026-10-20 新增待辦（使用者撰寫）：依新規格 `Synology-git-backend-SPEC.md` 把 `synology-git-backend` 改成固定、可驗證、可恢復的發布流程（先只讀稽核＋計畫），並比照 `gate-maintain` 建立每次修改都檢查是否符合 SPEC 的 gate；可能涵蓋多項既有 publish／upload-ahead 待辦（item 內列出） | [items/todo-sgb-publish-contract-spec-20261020.md](items/todo-sgb-publish-contract-spec-20261020.md) |
+| 2026-10-20 | **【最優先】**（2026-10-20 使用者指定，排在既有【首要】之前）2026-10-20 新增待辦（使用者撰寫）：依新規格 `Synology-git-backend-SPEC.md` 把 `synology-git-backend` 改成固定、可驗證、可恢復的發布流程（先只讀稽核＋計畫），並比照 `gate-maintain` 建立每次修改都檢查是否符合 SPEC 的 gate；可能涵蓋多項既有 publish／upload-ahead 待辦（item 內列出）；2026-10-20 三路只讀稽核完成，34 項已證實缺陷、測試缺口、gate 設計與待辦清單已記於 item，待使用者裁示修正範圍 | [items/todo-sgb-publish-contract-spec-20261020.md](items/todo-sgb-publish-contract-spec-20261020.md) |
 | 2026-10-14 | **【首要】** 2026-10-14 新增待辦（使用者指定首要處理）：`/permissions-organize` 只處理缺 rule 的提示，處理不到「命令結構無法事先檢查」類提示（變數、`$'…'` 跳脫字元、`cd X;` 複合命令；加 allow rule 也擋不掉），目標是避免 allow 請求一直跳出來；要讓 analyze 新增 `[UNCHECKABLE]` 分類、`/permissions-organize` 補處置步驟與回報列、agent 規則從源頭預防。2026-10-16：步驟 1–3 已交付（v1.23.0）；驗收未達成（預防規則上線後 [UNCHECKABLE] 41.9% → 56.5%，規則在 SKILL 裡一般 session 看不到），待使用者裁示預防規則落點 | [items/todo-permissions-organize-uncheckable-command-prompts-20261014.md](items/todo-permissions-organize-uncheckable-command-prompts-20261014/item.md) |
 | 2026-10-18 | `sync-upload-ahead` 的 `-DeletePaths` 過長讓 `git rm` 失敗，失敗後本機 `.basehash` 已被改寫 | [items/todo-sync-upload-ahead-long-deletepaths-and-failed-run-basehash-20261018.md](items/todo-sync-upload-ahead-long-deletepaths-and-failed-run-basehash-20261018.md) |
 | 2026-10-07 | `synology-git-backend` v2.13.0 的其他部署副本尚未同步 | [items/todo-backend-v2130-other-deployment-copies-sync-20261007.md](items/todo-backend-v2130-other-deployment-copies-sync-20261007.md) |
