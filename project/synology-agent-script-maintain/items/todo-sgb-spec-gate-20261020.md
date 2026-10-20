@@ -37,3 +37,9 @@ backend 沒有「每次修改都檢查是否符合 SPEC」的固定檢查；SPEC
 ## 與主 item 的關係
 
 主 item [[todo-sgb-publish-contract-spec-20261020]] 已完成 Contract（commit 735bed8，GREEN），停在 Plan 之前。本項完成後主 item 才進 Plan，Plan 以本項的 MISMATCH 清單為輸入。
+
+## 追加（2026-10-21，/auto-project-run 第 3 輪）
+
+- 現行 backend 已是 v2.18.1（SKILL.md frontmatter），`rebase-continue` 在 v2.18.1 另加了「push 被拒時 pull --rebase --autostash 一次再推」。gate 的 mutating action 清單須涵蓋 24 個 action 全部（含 `rebase-continue`），紅燈基準以 v2.18.1 實跑，不是 v2.18.0。
+- close-check-rumi 發現（NAS `project/close-check-rumi/items/close-check-rumi-item-20261021-004000-a3f7-*.md`）：帶 `-Force` 發布時不寫 `.basehash`。屬 SPEC §4「`-Force` 不可當一般故障排除」＋§8 第 6 類（baseline）的範圍；gate 可加一條機械檢查（每個寫入路徑在 `-Force` 分支仍更新 sidecar），對應到主 item 的 AC 由本項實跑後決定，不在本項修 backend。
+- 本機未建 `%APPDATA%\synology-git-backend\config.json`：gate 腳本為離線檢查，不依賴 identity config；實跑發布時須顯式傳 `-RemoteHost/-Port/-SshUser/-SshKey`。
