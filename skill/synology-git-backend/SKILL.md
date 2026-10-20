@@ -86,6 +86,22 @@ Why: the permission allow rules match the command prefix `powershell -NoProfile 
 
 `-Paths` is a comma-separated string (`"a,b,c"`), never a PowerShell array. `-Message` is raw string; `-MessageFile` reads a file.
 
+## SPEC gate (/sgb-spec-gate)
+
+`/sgb-spec-gate` checks this skill against `Synology-git-backend-SPEC.md` (the SPEC; it wins over any older item text). The question and verdict rules are owned by `[[gate]]`; this section only lists the questions and does not copy that rule. Each question is answered yes or no with an evidence location. No evidence means no.
+
+- sgb-1: Does `tests/spec-gate/check-sgb-spec.ps1 -SpecPath <SPEC> -BaseRef <ref> -DeployRoot <claude-home>` exit 0 (no MISMATCH line)?
+- sgb-2: Does every change since BaseRef fix a contract defect of the SPEC, each with a test that reproduces the defect?
+- sgb-3: Do the action-selection rules in this SKILL match the SPEC section 4 table, stop on out-of-scope dirty files, and keep `-IgnoreNoise` and `-Force` separate?
+- sgb-4: Does every action documented as dry-run have a before/after state comparison proving zero side effects?
+- sgb-5: Does no document offer `-Force`, retry, action-switching or a wider allow rule as a general fix, and does every failure give a single `safe_next_action`?
+- sgb-6: Does every retry path check the current state before it commits?
+- sgb-7: Do the hooks accept the call form this SKILL prescribes?
+- sgb-8: Do the documents require `verify-published` / `nas-rev-sync` to pass before a result is COMPLETED?
+- sgb-9: Did every required live test actually run with its output kept, and is no unrun verification described as passed?
+
+Run the script first (sgb-1 is its exit code), then answer sgb-2..9 from the evidence. The script is offline and read-only.
+
 ## Related MEMORY slugs
 
 Update these MEMORY entries whenever this asset changes:

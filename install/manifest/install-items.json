@@ -49,6 +49,12 @@
       "deploy_target": "commands/close-check-rumi.md"
     },
     {
+      "id": "sgb-spec-gate",
+      "type": "command",
+      "source_subpath": "commands/sgb-spec-gate.md",
+      "deploy_target": "commands/sgb-spec-gate.md"
+    },
+    {
       "id": "permissions-organize",
       "type": "command",
       "source_subpath": "commands/permissions-organize.md",
