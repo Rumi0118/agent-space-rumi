@@ -1558,3 +1558,5 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [C:\ClaudeCode 內有來源不明的殘留檔／怪名目錄（非本 session 產生）](archive/close-check-rumi-item-20261019-173000-c3f6-claudecode-stale-junk-from-other-sessions.md) | 已解決（2026-10-19 重驗：`ls -la /c/ClaudeCode | grep -E tmp-ts|prl-tw|ak-readmes|tmp-pr|hash-|token-saving` 無輸出，殘留檔已不存在）|
 | [asset-retirement-reference-sweep 最終檢查依 §16 停止，Contract AC 15 漏列 USER-PROMPT.md，需新一輪修訂與重跑](items/close-check-rumi-item-20261019-173500-d4a7-asset-retirement-gate-stopped-ac15-amend-pending.md) | pending |
 | [token-saving SPEC 整合 run 在 qa-17 卡住，已結束且未宣告 DONE](items/close-check-rumi-item-20261019-190000-d4a7-token-saving-spec-run-stuck-qa17.md) | pending |
+| [agent-space-rumi 的 install-items.json 有重複 id auto-project-run，bootstrap-install 失敗且該 skill 未部署](items/close-check-rumi-item-20261020-233844-5e1a-space-manifest-duplicate-id-auto-project-run.md) | pending |
+| [synocam r14 輪未完成（run37 中止）與 agent-workspace 他人 WIP 本輪略過](items/close-check-rumi-item-20261020-233844-6f2b-synocam-r14-unfinished-and-agent-workspace-wip.md) | pending |
