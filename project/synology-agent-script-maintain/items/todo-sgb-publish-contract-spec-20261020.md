@@ -310,3 +310,16 @@
 | R15 | 不需要使用者介入可以產出符合要求的成果；需要授權時停下來提出明確請求 | 23 |
 | R16 | 不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩 | 21, 23 |
 | R17 | 選這項的原因：使用者指定最優先；它是 19 個症狀 item 的機制源頭，稽核（item A／A2／B／C 節）已完成，可直接進 Contract。 | 範圍外：這是選項理由的說明，非待驗收的行為要求 |
+
+## 進度紀錄（2026-10-20，一般 session 手動流程，不用 /project-run）
+
+### Contract 階段（完成，已停下回報）
+
+- 機械檢查：`check-contract-ready.ps1 -ItemPath <本 item>` 輸出 `GREEN: Contract is ready (24 acceptance criteria, 17 correspondence rows)`。第一次跑為 RED（範圍寫成 `1 to 12` 解析不了、R17 缺「範圍外」標記），改成 `1-12`／`1-16` 與「範圍外：」後 GREEN。
+- Contract commit：`735bed8`（`fd9d71b..735bed8  master -> master`），經 `write-commit` 發布到 agent-space-rumi。此為 Contract 本身，不計入 Contract 第 19 條「真實遠端發布驗證僅一次」。
+- 發布時的實際事件（機制問題，供 Plan／測試參考）：
+  1. 本機無 `%APPDATA%\synology-git-backend\config.json`，`write-commit` 報 `Identity config not found`；改以明示 `-RemoteHost/-Port/-SshUser/-SshKey` 呼叫。未新增 config，是否建立待使用者裁示。
+  2. baseline 守衛拒絕覆寫（`no baseline recorded`），這是已登記的「no baseline」反覆問題；實測重現了 Contract 第 7 條所針對的一類情境（守衛行為本身正確，缺的是取得 baseline 的固定手段）。處理方式：下載遠端版本，用 diff 確認遠端內容是本機版本的前綴、僅本機多出新增的 Contract 段落（遠端無任何被覆蓋的行），確認本機版本取代遠端後才加 `-Force` 重送；hook 未阻擋。守衛留下的 `.remote-latest` 暫存檔已刪除。
+  3. 發布後本機 clone 落後遠端一個 commit（735bed8），待下次 pull 同步。
+- 下一步（待使用者說「繼續」）：Plan——在本 item 寫 `### Plan`：缺陷↔改動↔測試對照表（Contract 第 17 條）與 Execute 順序（先離線測試基礎設施，再逐項先重現後修，最後 gate），寫完停下回報。
+- 尚未執行：Plan、Execute、測試、gate、QA、真實遠端發布驗證，皆未開始，無任何驗證被描述為已通過。
