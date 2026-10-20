@@ -1,0 +1,17 @@
+# sgb Contract session：-Force 發布不寫 .basehash、本機缺 identity config、agent-workspace 有他輪 synoci 執行中
+
+## 現象
+1. 本 session 以 `write-commit` 發布 item 時兩次被 baseline guard 拒絕（"no baseline recorded"）。經 diff 確認遠端版本是本地檔案的前綴（沒有覆蓋遠端內容）後，才用強制旗標重試成功；但強制發布後仍沒有寫入新的 `.basehash`，下次發布同一檔案會再次被拒。已知相關：[[todo-basehash-guard-no-baseline-helper-20260911]]、[[todo-sync-upload-ahead-long-deletepaths-and-failed-run-basehash-20261018]]（synology-agent-script-maintain/items）。
+2. 本機沒有 `%APPDATA%\synology-git-backend\config.json`，`write-commit` 報 "Identity config not found"，須每次手帶 -RemoteHost/-Port/-SshUser/-SshKey。相關：[[todo-repo-registry-config-for-sync-actions-20261002]]。
+3. agent-workspace 的 NAS 工作樹有他輪 synoci 執行中：docker run pid 25307 與 `rc/watchdog.sh` pid 25509（23:33 起），未追蹤 `synocam/synocam-web-ui-autotest/runtime/round-20261020c/`、`round-20261019c/{ci.pid,synoci_run36.log,watchdog.log}` 等，另有已修改的 watchdog.log，以及孤兒 `stash@{0}: autostash`。本輪依規則一律未碰（歸屬他輪、程序仍在跑）。檔案清單與前段見 [[close-check-rumi-item-20261020-233844-6f2b-synocam-r14-unfinished-and-agent-workspace-wip]]。
+4. 重驗方式：(1) `ssh NAS "grep -c . /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-publish-contract-spec-20261020.md.basehash"` 看強制發布後有無新 baseline；(2) `test -f "$APPDATA/synology-git-backend/config.json"`；(3) `ssh NAS "cd /home/jenkins/agent-workspace; git status --short | wc -l; git stash list; pgrep -f synoci"`，status 為 0、無 stash、無程序即不成立。
+
+## 為什麼 agent 不能直接處理
+1. 強制發布不寫 baseline 屬 backend 機制缺陷，修正屬 sgb Contract 工作範圍（已有 item），且本 session 受限於「不擴大範圍」。
+2. 建立 identity config 會寫使用者機器設定與金鑰路徑，需使用者授權。
+3. 他輪 WIP 歸屬無法在其結束前確認；孤兒 stash 使用者已明令不動。
+
+## 建議下一步
+- 由 `todo-sgb-publish-contract-spec-20261020` 的實作把「強制發布後寫 baseline」納入 Plan 並加測試；完成後本項第 1 點即不成立。
+- 使用者在方便時決定是否建立 identity config（或讓 repo registry item 解決）。
+- synoci 執行結束後新 session 逐檔確認 round-20261020c 等內容再入庫；stash@{0} 由使用者裁示保留或丟棄。
