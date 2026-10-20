@@ -1562,3 +1562,5 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [synocam r14 輪未完成（run37 中止）與 agent-workspace 他人 WIP 本輪略過](items/close-check-rumi-item-20261020-233844-6f2b-synocam-r14-unfinished-and-agent-workspace-wip.md) | pending |
 | [本機 agent-space-rumi clone 有他人未發布的修改，ff 被擋，/space-verify 為 DIRTY、新 command 未部署](items/close-check-rumi-item-20261020-235000-8c3d-local-space-clone-dirty-blocks-sync.md) | pending |
 | [synology-git-backend：sync-upload-ahead 遇 publish-noise 拒絕時，已上傳的檔案留在 NAS 工作樹且沒有恢復路徑](items/close-check-rumi-item-20261020-235000-9e4f-sgb-sync-upload-ahead-leaves-uncommitted-on-noise.md) | pending |
+| [project-run-local 的 lint 對 task.md 內「/tmp」字樣誤判，且 check.sh 的 py_compile 會在 input/out 旁寫 __pycache__](items/close-check-rumi-item-20261021-001500-3c8a-prl-lint-tmp-false-positive-and-pycache.md) | pending |
+| [本機 C:\ClaudeCode 與 .trash 殘留：他人 session 的雜檔、本輪搬入 .trash 的暫存與 space-rumi 快轉前備份](items/close-check-rumi-item-20261021-001500-9d41-local-trash-and-claudecode-leftovers.md) | pending |
