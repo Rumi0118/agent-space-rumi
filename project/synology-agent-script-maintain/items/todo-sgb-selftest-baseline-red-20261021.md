@@ -1,0 +1,23 @@
+---
+status: todo
+original_date: 2026-10-21
+source: /project-run todo-sgb-spec-gate-20261020 baseline (run-self-tests.ps1 on skill/synology-git-backend)
+---
+
+# synology-git-backend 的 tests/self 有 15 支在 run-self-tests.ps1 下恆為 RED
+
+## 觀察到的現象
+
+2026-10-21 在 commit cd20f30 對 `skill/synology-git-backend` 跑 `skills/execute-item/script/run-self-tests.ps1 -AssetPath ...`：`SELF-TESTS: run=19 green=4 red=15`（backend 未改動前的基準）。
+
+- 13 支 RED 原因為「network/remote command in source ('synology-git-backend')」：測試原始碼含字串 `synology-git-backend`（資產自己的名稱）即被 runner 判為網路指令，不執行。
+- `synology-git-backend-pull-autostash-v2170.ps1`：source 含 `git pull`；`synology-git-backend-rebase-continue-v2180.ps1`：source 含 `ssh`（皆為靜態文字檢查，非實際連線）。
+- `run-regression-pull-autostash.ps1`：120s timeout。
+
+## 機制缺口
+
+`run-self-tests.ps1` 以原始碼關鍵字判斷「會連網」，對「讀自己 asset 名稱或讀 backend 原始碼做靜態比對」的 self-test 一律誤判，使此 asset 的 Coverage 地板形同虛設（15/19 永遠紅，真退化會被淹沒）。
+
+## 方向
+
+在 execute-item／此 asset 之間擇一處理機制（例如 self-test 搬離會被誤判的字串、或 runner 區分「引用名稱」與「執行連線」）；先查 execute-item 現行判定規則的意圖再動，不以放寬判定當解法。範圍外於 [[todo-sgb-spec-gate-20261020]]（本項只記錄基準）。

@@ -147,7 +147,7 @@
 | 2026-10-08 | 2026-09-08 新增待辦：`publish` pull 出現 `Cannot rebase onto multiple branches`——已由根因修復解決：backend v2.17.0 起 pull 改為 `git pull --rebase --autostash origin <目前分支>`、push 同樣指定分支名，不再需要手動補 `git push` | [archive/done-pull-rebase-multiple-branches-20260908.md](archive/done-pull-rebase-multiple-branches-20260908.md) |
 | 2026-10-08 | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇 peer noise 檔使 `git pull --rebase origin` 失敗——已解決：backend v2.17.0 pull 加 `--autostash` 與明確分支名（取代舊待辦的「失敗改走 ssh push」，使用者 2026-10-08 裁示），測試 `tests/publish-pull-autostash.tests.ps1` | [archive/done-publish-ignorenoise-rebase-fail-20260914.md](archive/done-publish-ignorenoise-rebase-fail-20260914.md) |
 
-## 待辦索引表（40 項）
+## 待辦索引表（41 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -196,6 +196,7 @@
 | 2026-10-09 | 2026-10-09 新增待辦（`/close-check-rumi` Intent 2）：在 NAS 專案目錄跑 `check-state-items-consistency.ps1` 的固定機械步驟（tar 到本機暫存→跑腳本→清理）宜包成固定入口 | [items/todo-nas-project-consistency-check-wrapper-20261009.md](items/todo-nas-project-consistency-check-wrapper-20261009.md) |
 | 2026-10-19 | 2026-10-19 新增待辦：verify 偵測不到「來源已從 manifest／repo 移除、本機仍留著的部署副本」 | [items/todo-deployed-copy-orphan-detection-20261019.md](items/todo-deployed-copy-orphan-detection-20261019.md) |
 | 2026-10-19 | 2026-10-19 新增待辦：`/close-check-rumi` 步驟 3／4 的 verify 每次都要臨時組腳本 | [items/todo-close-check-verify-one-shot-script-20261019.md](items/todo-close-check-verify-one-shot-script-20261019.md) |
+| 2026-10-21 | 2026-10-21 新增待辦（sgb-spec-gate 基準）：`skill/synology-git-backend` tests/self 15／19 在 `run-self-tests.ps1` 下恆 RED（source 含 asset 名稱即被判網路指令） | [items/todo-sgb-selftest-baseline-red-20261021.md](items/todo-sgb-selftest-baseline-red-20261021.md) |
 
 ## Blockers
 

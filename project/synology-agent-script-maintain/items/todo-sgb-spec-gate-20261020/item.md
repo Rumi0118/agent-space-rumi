@@ -85,3 +85,21 @@ backend 沒有「每次修改都檢查是否符合 SPEC」的固定檢查；SPEC
 | R13 | project-run 預期就是 agent 可以互相協助補足各自盲點 | 8, 13 |
 | R14 | 不需要使用者介入可以產出符合要求的成果 | 12 |
 | R15 | 不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩 | 10, 12 |
+
+## State Tracker
+
+- 當前步驟：Baseline 已記錄 → 下一步 Reuse／Plan／Divide（execute-division）。
+- 起點 commit（本項日後 `-BaseRef`／backend 未動證明用）：`cd20f30`（Contract `9a6f539`、folder 轉換 `cd20f30`）。
+- 分支表：（Divide 後填入）
+- 下一步：Reuse → Plan → Divide → Dispatch；branch 1 腳本＋fixture 測試，branch 2 SKILL 節＋指令檔＋manifest＋部署副本。
+- Blockers：無。
+
+## Baseline（2026-10-21，commit cd20f30，backend 未改）
+
+- `check-state-items-consistency.ps1 -ProjectPath synology-agent-script-maintain`：exit 0，無輸出（GREEN）。
+- `run-self-tests.ps1 -AssetPath skill/synology-git-backend`：`SELF-TESTS: run=19 green=4 red=15`，exit 1。15 支 RED 皆非本項造成（13 支 source 含 asset 名稱被判網路指令、pull-autostash／rebase-continue 各含 `git pull`／`ssh` 字串、`run-regression-pull-autostash.ps1` 120s timeout）。已另立 [[todo-sgb-selftest-baseline-red-20261021]]。本項新增的測試放 `tests/spec-gate/`（不在 `tests/self`），且不含會被誤判的字串於 tests/self。
+- 判定規則：基準 4 支 GREEN 在本項後必須仍 GREEN；15 支 RED 維持原因不算本項。
+
+## Session Log
+
+- 2026-10-21：讀 SPEC、主 item Contract、backend 原始碼（24 action、`$mutatingActions`、反模式位置）；寫 `## Contract`（13 AC／15 對照列），`check-contract-ready.ps1` GREEN，commit `9a6f539`（write-commit，顯式連線參數）。轉 folder 形式，commit `cd20f30`（sync-upload-ahead）。發布 STATE.md 時 baseline guard 因本機無 baseline 拒絕；先 `read` 確認遠端 sha256 與我編輯前備份相同（無他人更動）再重套單行編輯，未使用強制旗標。記錄基準並開 todo。下一步 Reuse／Plan／Divide。
