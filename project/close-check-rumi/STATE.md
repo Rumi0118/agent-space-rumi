@@ -1565,3 +1565,4 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [project-run-local 的 lint 對 task.md 內「/tmp」字樣誤判，且 check.sh 的 py_compile 會在 input/out 旁寫 __pycache__](items/close-check-rumi-item-20261021-001500-3c8a-prl-lint-tmp-false-positive-and-pycache.md) | pending |
 | [本機 C:\ClaudeCode 與 .trash 殘留：他人 session 的雜檔、本輪搬入 .trash 的暫存與 space-rumi 快轉前備份](items/close-check-rumi-item-20261021-001500-9d41-local-trash-and-claudecode-leftovers.md) | pending |
 | [synocam r15 已發布、需使用者裁示的口徑與 agent-workspace 他人 WIP 仍略過](items/close-check-rumi-item-20261021-004000-a3f7-synocam-r15-published-and-aw-wip-remaining.md) | pending |
+| [sgb Contract session：-Force 發布不寫 .basehash、本機缺 identity config、agent-workspace 有他輪 synoci 執行中](items/close-check-rumi-item-20261021-004000-a3f7-sgb-contract-session-force-no-basehash-and-live-workspace-run.md) | pending |
