@@ -14,6 +14,7 @@
 |---|---|
 | `STATE.md`（本檔） | 索引：目的／檔案結構／已完成索引表／待辦索引表／Blockers／新項目記錄方式／範疇 |
 | `TARGET.md` | 專案運行的基本概念：`synology-git-backend`／`synology-agent-script`／`permission-lifecycle` 三個 asset 的分工架構、邊界與串接範例（2026-10-02 新增） |
+| `Synology-git-backend-SPEC.md` | 核心參照：Synology Git Publish Contract（`synology-git-backend` 發布生命週期、action 選擇、停止／完成條件、標準結果欄位、契約測試；基準 v2.17.1，2026-10-20 新增）；`synology-git-backend` 的修改以它為準 |
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
@@ -144,10 +145,11 @@
 | 2026-10-08 | 2026-09-08 新增待辦：`publish` pull 出現 `Cannot rebase onto multiple branches`——已由根因修復解決：backend v2.17.0 起 pull 改為 `git pull --rebase --autostash origin <目前分支>`、push 同樣指定分支名，不再需要手動補 `git push` | [archive/done-pull-rebase-multiple-branches-20260908.md](archive/done-pull-rebase-multiple-branches-20260908.md) |
 | 2026-10-08 | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇 peer noise 檔使 `git pull --rebase origin` 失敗——已解決：backend v2.17.0 pull 加 `--autostash` 與明確分支名（取代舊待辦的「失敗改走 ssh push」，使用者 2026-10-08 裁示），測試 `tests/publish-pull-autostash.tests.ps1` | [archive/done-publish-ignorenoise-rebase-fail-20260914.md](archive/done-publish-ignorenoise-rebase-fail-20260914.md) |
 
-## 待辦索引表（37 項）
+## 待辦索引表（38 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-20 | 2026-10-20 新增待辦（使用者撰寫）：依新規格 `Synology-git-backend-SPEC.md` 把 `synology-git-backend` 改成固定、可驗證、可恢復的發布流程（先只讀稽核＋計畫），並比照 `gate-maintain` 建立每次修改都檢查是否符合 SPEC 的 gate；可能涵蓋多項既有 publish／upload-ahead 待辦（item 內列出） | [items/todo-sgb-publish-contract-spec-20261020.md](items/todo-sgb-publish-contract-spec-20261020.md) |
 | 2026-10-14 | **【首要】** 2026-10-14 新增待辦（使用者指定首要處理）：`/permissions-organize` 只處理缺 rule 的提示，處理不到「命令結構無法事先檢查」類提示（變數、`$'…'` 跳脫字元、`cd X;` 複合命令；加 allow rule 也擋不掉），目標是避免 allow 請求一直跳出來；要讓 analyze 新增 `[UNCHECKABLE]` 分類、`/permissions-organize` 補處置步驟與回報列、agent 規則從源頭預防。2026-10-16：步驟 1–3 已交付（v1.23.0）；驗收未達成（預防規則上線後 [UNCHECKABLE] 41.9% → 56.5%，規則在 SKILL 裡一般 session 看不到），待使用者裁示預防規則落點 | [items/todo-permissions-organize-uncheckable-command-prompts-20261014.md](items/todo-permissions-organize-uncheckable-command-prompts-20261014/item.md) |
 | 2026-10-18 | `sync-upload-ahead` 的 `-DeletePaths` 過長讓 `git rm` 失敗，失敗後本機 `.basehash` 已被改寫 | [items/todo-sync-upload-ahead-long-deletepaths-and-failed-run-basehash-20261018.md](items/todo-sync-upload-ahead-long-deletepaths-and-failed-run-basehash-20261018.md) |
 | 2026-10-07 | `synology-git-backend` v2.13.0 的其他部署副本尚未同步 | [items/todo-backend-v2130-other-deployment-copies-sync-20261007.md](items/todo-backend-v2130-other-deployment-copies-sync-20261007.md) |

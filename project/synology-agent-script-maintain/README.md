@@ -4,6 +4,7 @@ kind: project
 
 # 目標
 
+- `synology-git-backend` 的發布行為以專案根目錄 `Synology-git-backend-SPEC.md`（Synology Git Publish Contract）為準；修改 backend 時須符合該規格（2026-10-20 新增）
 - 維護 `synology-agent-script`（本地端 agent CLI；前身依序為 `synology-git-tools`（2026-09-04 改名前）→
   `synology-agent-workspace`（2026-09-04～2026-09-21）→ 現名 `synology-agent-script`（2026-09-21 起））
   及其相關生態系
