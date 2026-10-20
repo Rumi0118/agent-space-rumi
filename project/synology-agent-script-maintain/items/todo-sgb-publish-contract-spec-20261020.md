@@ -323,3 +323,7 @@
   3. 發布後本機 clone 落後遠端一個 commit（735bed8），待下次 pull 同步。
 - 下一步（待使用者說「繼續」）：Plan——在本 item 寫 `### Plan`：缺陷↔改動↔測試對照表（Contract 第 17 條）與 Execute 順序（先離線測試基礎設施，再逐項先重現後修，最後 gate），寫完停下回報。
 - 尚未執行：Plan、Execute、測試、gate、QA、真實遠端發布驗證，皆未開始，無任何驗證被描述為已通過。
+
+## 追記（2026-10-20，另一 session）
+
+- backend 已新增 mutating action `rebase-continue`（v2.18.0，見 [archive/done-backend-rebase-continue-action-20261020.md](../archive/done-backend-rebase-continue-action-20261020.md)），起因是 agent-workspace 主工作樹被 publish 的 `pull --rebase --autostash` 卡在衝突。本 Contract 的 AC1（DryRun）、AC2（單一結果輸出）實作時請一併涵蓋此 action；版本起點因此變為 v2.18.0（AC14 遞增判定以實作當下版本為準）。根因仍由 Plan (4) 處理。

@@ -7,9 +7,9 @@ function Read-AssetText($n) { Get-Content -LiteralPath (Join-Path $assetRoot $n)
 $ps1 = Read-AssetText 'synology-git-backend.ps1'; $readme = Read-AssetText 'README.md'; $skill = Read-AssetText 'SKILL.md'
 $fail = $false
 function Need($ok, $msg) { if (-not $ok) { Write-Host "FAIL: $msg"; $script:fail = $true } }
-Need ($ps1 -match '(?m)^# synology-git-backend\.ps1\s+\(v2\.17\.1\)') 'ps1 header not v2.17.1'
-Need ($ps1 -match "version\s*=\s*'2\.17\.1'") 'describe version not 2.17.1'
-Need ($skill -match '(?m)^version:\s*v2\.17\.1\s*$') 'SKILL.md frontmatter not v2.17.1'
+Need ($ps1 -match '(?m)^# synology-git-backend\.ps1\s+\(v2\.(17\.[1-9]|(1[89]|[2-9]\d)\.\d+)\)') 'ps1 header not >= v2.17.1'
+Need ($ps1 -match "version\s*=\s*'2\.(17\.[1-9]|(1[89]|[2-9]\d)\.\d+)'") 'describe version not >= 2.17.1'
+Need ($skill -match '(?m)^version:\s*v2\.(17\.[1-9]|(1[89]|[2-9]\d)\.\d+)\s*$') 'SKILL.md frontmatter not >= v2.17.1'
 Need ($skill -like '*Calling convention from a Bash-tool session*') 'SKILL.md lacks calling convention heading'
 Need ($skill -like '*powershell -NoProfile -File "<home>*synology-git-backend.ps1" -Action*') 'SKILL.md lacks direct -File example'
 foreach ($n in @('MSYS_NO_PATHCONV','-Command','variable prefix','broad allow rule')) { Need ($skill -like "*$n*") "SKILL.md calling convention missing '$n'" }

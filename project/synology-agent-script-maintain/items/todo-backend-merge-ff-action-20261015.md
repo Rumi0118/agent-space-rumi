@@ -9,3 +9,7 @@
   3. 回報新的 HEAD。
 
   相關：project-running-maintain 的 `items/todo-synology-git-backend-no-merge-action.md`。動手實作需使用者另外裁示。
+
+## 追記（2026-10-20）
+
+- 同類缺口的另一半已補：`rebase-continue`（v2.18.0，[archive/done-backend-rebase-continue-action-20261020.md](../archive/done-backend-rebase-continue-action-20261020.md)）。本項 ff-merge 仍待辦；實作時照 rebase-continue 的形式（取鎖、前置檢查、依分支名 push、live 拋棄式 repo 測試）。缺 action 時的處理方式：記成 item 並補 action，不請使用者允許原生 ssh（使用者 2026-10-20：「待辦事項要存成 ITEM／而不是慫恿使用者允許違規」）。

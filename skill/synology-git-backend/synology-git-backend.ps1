@@ -1,4 +1,8 @@
-# synology-git-backend.ps1  (v2.17.1)
+# synology-git-backend.ps1  (v2.18.0)
+#
+# v2.18.0 (rebase-continue): new mutating action that finishes a rebase left in progress on the NAS tree after the
+# conflicted files were resolved with write; -Paths must equal the unmerged set, no conflict markers may remain,
+# then add + rebase --continue + push by branch name. Replaces "ask the user to allow native ssh".
 # ==============================================================================
 # COMPLETE USAGE DOCS: README.md (next to this script)
 # CHANGE HISTORY:      git log on this file (asset-set v0.8+: no local CHANGELOG.md;
@@ -439,7 +443,7 @@
 
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead')]
+    [ValidateSet('status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue')]
     [string]$Action,
 
     # Connection identity (mandatory except when Action = describe)
@@ -488,8 +492,8 @@ if ($Action -eq 'describe') {
     $meta = [ordered]@{
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
-        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback')
-        version         = '2.17.1'
+        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue')
+        version         = '2.18.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -1406,7 +1410,7 @@ Options:
 
 # ---- Remote lock (v2.6.0+) ------------------------------------------------
 # Acquired before any mutating action; see header doc comment for the contract.
-$mutatingActions = @('write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead')
+$mutatingActions = @('write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue')
 $lockToken = $null
 if ($Action -in $mutatingActions) {
     $lockToken = Enter-RemoteLock -RemoteRoot $RemoteRoot -LockTimeoutSec $LockTimeoutSec
@@ -2311,6 +2315,49 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
             throw "verify-published FAILED: jenkins host HEAD ($localHead) does not match $UpstreamRemote HEAD ($upstreamHead). The first hop (dev -> jenkins) may have landed, but the second hop (jenkins -> true upstream) has NOT. Do not report this as published."
         }
         Write-Output "OK verify-published: both hops confirmed, HEAD matches $UpstreamRemote."
+    }
+
+    'rebase-continue' {
+        # v2.18.0: finish a rebase left in progress on the NAS main tree (e.g. a publish pull --rebase that
+        # stopped on a conflict) after the conflicted files were resolved with write. Without it an agent
+        # could only ask the user to allow native ssh. Guarded: rebase must be in progress, -Paths must equal
+        # the unmerged set exactly, and no conflict markers may remain. Pushes by branch name. Holds the lock.
+        if (-not $BranchName) { throw '-BranchName required for rebase-continue. Example: -BranchName master' }
+        if (-not $Paths) { throw "-Paths required: the comma-separated unmerged paths you resolved (see 'git status' UU lines)." }
+        $rcWant = @($Paths.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Sort-Object -Unique)
+        $rcProbe = 'cd ''' + $RemoteRoot + ''' && for d in rebase-merge rebase-apply; do test -d "$(git rev-parse --git-path $d)" && echo yes; done; true'
+        if (-not ((Invoke-SSH -RemoteCmd $rcProbe -Desc 'rebase-in-progress probe') -match 'yes')) {
+            throw "rebase-continue: no rebase in progress in $RemoteRoot. Nothing to continue."
+        }
+        $rcHave = @(Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git diff --name-only --diff-filter=U" -Desc 'unmerged list' |
+            Where-Object { $_ -and $_.Trim() -ne '' } | ForEach-Object { $_.Trim() } | Sort-Object -Unique)
+        if (($rcWant -join "`n") -ne ($rcHave -join "`n")) {
+            throw "rebase-continue: -Paths must equal the unmerged set exactly. Unmerged: [$($rcHave -join ', ')]; -Paths: [$($rcWant -join ', ')]."
+        }
+        foreach ($p in $rcWant) {
+            $hit = Invoke-SSH-Silent -RemoteCmd ("cd '$RemoteRoot' && grep -nE '^(<<<<<<<|>>>>>>>)( |$)' -- '" + $p + "'")
+            if ($hit) { throw "rebase-continue: conflict markers remain in $p (resolve with write first):`n$hit" }
+        }
+        if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
+        $rcQuoted = ($rcWant | ForEach-Object { "'$_'" }) -join ' '
+        Write-Output "=== git add -- $($rcWant -join ' ') ; git rebase --continue ==="
+        $prevEAP = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+        try {
+            $rcOut = & ssh -o LogLevel=ERROR -p $Port -i $sshKeyPath "${SshUser}@${RemoteHost}" "cd '$RemoteRoot' && git add -- $rcQuoted && GIT_EDITOR=true git rebase --continue" 2>&1
+            $rcCode = $LASTEXITCODE
+        } finally { $ErrorActionPreference = $prevEAP }
+        $rcOut | ForEach-Object { Write-Output "$_" }
+        if ($rcCode -ne 0) {
+            $rcNew = @(Invoke-SSH-Silent -RemoteCmd "cd '$RemoteRoot' && git diff --name-only --diff-filter=U")
+            throw "rebase-continue: git rebase --continue stopped (exit $rcCode). New unmerged paths: [$($rcNew -join ', ')]. Resolve them with write, then run rebase-continue again with those -Paths."
+        }
+        if ((Invoke-SSH -RemoteCmd $rcProbe -Desc 'rebase-done probe') -match 'yes') {
+            throw 'rebase-continue: rebase is still in progress after --continue; inspect with status.'
+        }
+        if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
+        Write-Output "=== git push $UpstreamRemote $BranchName ==="
+        Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git push $UpstreamRemote $BranchName" -Desc 'push after rebase-continue'
+        Write-Output "OK rebase-continue: rebase finished and pushed. Confirm with -Action verify-published."
     }
 
     'delete-branch' {
