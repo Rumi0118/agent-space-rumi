@@ -98,7 +98,7 @@ Why: the permission allow rules match the command prefix `powershell -NoProfile 
 - sgb-6: Does every retry path in the backend query the current state before it commits again (SPEC sections 3 and 7)?
 - sgb-7: Does the permission hook test cover the call form this SKILL prescribes (SPEC section 8 item 6)?
 - sgb-8: Do the documents report COMPLETED only after the required verification passed, using `verify-published` / `nas-rev-sync` where confirmed applicable (SPEC section 3)?
-- sgb-9: Is every verification that was not run reported as not run instead of as passed (SPEC section 9, last line)?
+- sgb-9: Is no change reported as done unless its actual behavior was verified by running it (SPEC section 9, last line)?
 
 Run the script first (sgb-1 is its exit code), then answer sgb-2..9 from the evidence. The script is offline and read-only.
 

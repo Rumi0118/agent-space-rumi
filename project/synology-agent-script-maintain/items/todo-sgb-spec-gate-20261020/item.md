@@ -237,7 +237,15 @@ SUMMARY mismatches=21   (exit 1)
 | `[[gate]]` 引用 | — | — | 節內仍重述 gate 規則一句（「answered yes or no… No evidence means no」） |
 | ASCII | — | — | yes（SKILL 全檔 0 個非 ASCII 位元組；控制組 SPEC 有 88 個） |
 
-處置（section 4 的重做原則，重寫內容而非補丁）：重寫 SKILL 節——每題單一問句、點名 SPEC 章節、用語對齊 SPEC 原文（sgb-8 改為「COMPLETED 只在必要驗證通過後回報、已確認適用處使用 verify-published／nas-rev-sync」；sgb-9 改為「未執行的驗證不得報成通過」，不再用 SPEC 無對應的「required live test」；sgb-2 改為「每項改動附一個改動前會失敗的測試（§9.3）」；sgb-7 改為 permission hook 測試涵蓋本 SKILL 規定的呼叫形式（§8 第 6 類））、刪掉重述 gate 規則的句子；`safe_next_action` 併入 sgb-5 的收尾子句以保留 gate 的 C10 檢查。重做後重跑：fixture 測試 36/0、`check-version-and-publish-scope` PASS、`check-asset-shape` PASS、SKILL 0 非 ASCII、gate 仍 `mismatches=21`（中途我把 `safe_next_action` 拿掉時 gate 即時多出 `AC12 C10-safe-next-action`，證明該檢查有效）。第 2 輪結論見下。
+處置（section 4 的重做原則，重寫內容而非補丁）：重寫 SKILL 節——每題單一問句、點名 SPEC 章節、用語對齊 SPEC 原文（sgb-8 改為「COMPLETED 只在必要驗證通過後回報、已確認適用處使用 verify-published／nas-rev-sync」；sgb-9 改為「未執行的驗證不得報成通過」，不再用 SPEC 無對應的「required live test」；sgb-2 改為「每項改動附一個改動前會失敗的測試（§9.3）」；sgb-7 改為 permission hook 測試涵蓋本 SKILL 規定的呼叫形式（§8 第 6 類））、刪掉重述 gate 規則的句子；`safe_next_action` 併入 sgb-5 的收尾子句以保留 gate 的 C10 檢查。重做後重跑：fixture 測試 36/0、`check-version-and-publish-scope` PASS、`check-asset-shape` PASS、SKILL 0 非 ASCII、gate 仍 `mismatches=21`（中途我把 `safe_next_action` 拿掉時 gate 即時多出 `AC12 C10-safe-next-action`，證明該檢查有效）。第 2 輪（`qa-coverage-verifier`，併在 `/gate-qa` 第 1 輪中、重寫後）逐題結論：sgb-2 yes、sgb-3 yes、sgb-4 yes、sgb-5 yes（可答，但為複合題）、sgb-6 yes、sgb-7 yes（「本 SKILL 規定的呼叫形式」由題目自行定義，SPEC §8 第 6 類只寫 permission hook）、sgb-8 yes、**sgb-9 no**（引用的 §9 最後一行是「不得只改文件而未驗證實際行為」，不含「未執行的驗證須報為未執行」）、`[[gate]]` 引用 yes（節內不再有重述句）。處置：sgb-9 改為「Is no change reported as done unless its actual behavior was verified by running it (SPEC section 9, last line)?」，與 SPEC 原文一致；第 3 輪由新的 fresh reviewer 重驗。
+
+## RED 證據補充（AC6）
+
+AC6 要求「腳本寫成前看到測試 RED」的輸出。實作當時的 RED 輸出沒有留存（本 item 先實作再補 Execution Context，見上方誠實註記）。以下是 2026-10-21 重現：把 `check-sgb-spec.tests.ps1` 單獨複製到沒有 `check-sgb-spec.ps1` 的暫存目錄執行，測試第一次呼叫腳本即報錯，exit 1（輸出為 PowerShell 的中文錯誤訊息：`-File 參數的 '...\check-sgb-spec.ps1' 引數不存在。請為 -File 參數指定現有的 '.ps1' 檔案的路徑`，並停在 `check-sgb-spec.tests.ps1:106`），沒有任何 `SPEC-GATE-TESTS: green=` 摘要行。這是重現而非當時的原始輸出；破壞類案例的 RED 即每個案例在腳本下對應 `MISMATCH AC<n>`（36 案 GREEN，由 fixture 把對應項目破壞後才出現該 MISMATCH）。
+
+## QA 第 1 輪（fresh `qa-coverage-verifier`，2026-10-21）
+
+結果 `GATE qa FAIL`，三處「no」：qa-15.6（item 沒有 RED 輸出，只有敘述）、qa-15.8（第 2 輪結論只寫「見下」卻沒有內容）、sgb-r2 的 sgb-9（見上）。其餘 qa-15.1–5、15.7、15.9–13、qa-16–20 皆 yes（evidence 為 item.md 行、`_audit.log` 第 10／11 行、`git diff cd20f30..HEAD`、STATE.md:154、在暫存副本執行 `check-sgb-spec.tests.ps1` 得 green=36 red=0）。處置：補 RED 重現（上節）、補第 2 輪結論（上節）、重寫 sgb-9；重新由新 reviewer 全題重驗（第 2 輪，結果見下）。
 
 ## Session Log
 
