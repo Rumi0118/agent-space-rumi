@@ -25,6 +25,12 @@
       "deploy_target": "skills/auto-project-run"
     },
     {
+      "id": "close-check-rumi-scan",
+      "type": "skill",
+      "source_subpath": "skill/close-check-rumi-scan",
+      "deploy_target": "skills/close-check-rumi-scan"
+    },
+    {
       "id": "space-verify",
       "type": "command",
       "source_subpath": "install/space-verify.md",

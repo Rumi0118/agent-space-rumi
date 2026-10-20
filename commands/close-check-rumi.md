@@ -62,10 +62,10 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 
 **重驗既有待辦（先於新增待辦與下方一致性核對）**：進入本步驟時，先對本輪之前就已存在於 `items/` 的每筆待辦，重驗其「現象」是否仍成立；現象已不成立者自行封存，不列入給使用者的待審清單。規則如下：
 
-1. 重驗只限唯讀檢查：依該 item「現象」所附的 `重驗方式`（唯讀指令、路徑或檢查對象）實際執行。舊 item 沒附 `重驗方式` 者，只在現象可由「檔案是否存在、腳本 exit code、commit 是否已發布」這類唯讀檢查判定時才自行推導，否則保留。
+1. 重驗只限唯讀檢查，一律先跑 `[[close-check-rumi-scan]]` 的 `reverify.py`（對象為 `agent-space-rumi/project/close-check-rumi/items`），Claude 只讀它的結果表，不逐筆讀 item 原文：`RESOLVED` 的 item 才開原文，確認現象屬事實類後再依規則 2 封存；`STILL-TRUE` 保留；`MANUAL`、`NO-BLOCK`、`ERROR` 一律保留。舊 item 沒有 reverify block（`NO-BLOCK`）者，不在本步驟自行推導重驗，保留。
 2. 現象已不成立且屬事實類（不涉及需要使用者價值裁示的取捨）→ 自行 `rename-then-archive`（`git mv` 到 `archive/`），並只修改該 item 自己在 `STATE.md` 的索引列為已解決（連結改指向 `archive/` 下的新路徑）、註明驗證依據與日期（`-FixOrphan` 只補列、不改既有列，故此列由本規則手動改）。封存與其 `STATE.md` 變更在同一個 `--only` commit 發布。
 3. 一律保留、不得自行封存：現象仍成立、需使用者價值裁示、`無法機械重驗`，或該 item／其索引列有他人併發未提交異動、歸屬不明者（沿用步驟 2 的「他人併發未提交內容一律不碰」，判不準視為可能還在寫）。
-4. 本步驟新寫的 item，其「現象」段須附一行 `重驗方式`，供日後重驗使用。
+4. 本步驟新寫的 item，其「現象」段須附 `reverify` block（格式與 `manual:` 寫法以 `[[close-check-rumi-scan]]` 為準），不再寫自由文字的 `重驗方式`，供日後腳本重驗使用。
 5. 自行封存的 item 於步驟 7 回報時，以其 `STATE.md` 已解決列逐項列出作為佐證。
 
 本步驟執行完畢前，固定對本專案 `STATE.md` 與 `items/`／`archive/` 目錄做一次機械化一致性核對與補列：
