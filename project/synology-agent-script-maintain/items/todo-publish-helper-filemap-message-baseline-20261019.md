@@ -15,3 +15,16 @@ status: todo
 **建議下一步**：
 - 新增包裝腳本（例如 `publish-files.ps1 -Repo <name> -Files <list> -Message <text> [-TempWorktree]`），內建 baseline 讀取、正斜線正規化、發布後的 NAS 端 ff。
 - 與 [[todo-upload-ahead-squash-messages-and-lone-cr-20261016]]、[[todo-upload-ahead-nas-toctou-and-uncommitted-wip-20261007]] 同一個腳本一起處理較合理。
+
+## 追記（2026-10-21）：`-TempWorktree` 發布後，自己剛發布的檔案無法再正常覆寫
+
+**現象**：
+- agent-workspace 5202dc0c 用 `sync-upload-ahead -TempWorktree` 發布了 `asset-maintain/project-running-maintain/items/todo-asset-set-tests-self-hardcoded-mirrors-path.md`（origin 版本 sha256 4e5143a6…）。
+- 同一 session 要撤回這次追加，先 `-Action read -LocalFile` 取 baseline，讀到的是 NAS 主樹的舊版（ca907633…），因為 `-TempWorktree` 發布後 NAS 主樹仍落後 origin。
+- 接著寫回時被拒：「remote changed since you last read it」。只剩 `-Force` 或手改 `.basehash` 能過，兩者都不允許。撤回因此卡住，記在 agent-workspace d778d242 的 `todo-self-tests-not-run-fail-closed-anywhere/item.md` 交接段。
+
+**缺口**：`read` 取 baseline 的來源（NAS 主樹）和寫入比對的來源（origin）在 `-TempWorktree` 發布後不一致，agent 沒有合法的方式覆寫自己剛發布的檔案。
+
+**方向**：二選一或都做——`read` 新增從 origin/master 讀取並記 baseline 的選項；或 `sync-upload-ahead -TempWorktree` 發布成功後，NAS 主樹沒有本地改動時自動 `git merge --ff-only origin/master`（即本 item 原「發布後的 NAS 端 ff」）。
+
+**驗收**：重現上述順序（TempWorktree 發布 → read → 改寫 → 發布）不需 `-Force` 即成功；tests 涵蓋此情境。
