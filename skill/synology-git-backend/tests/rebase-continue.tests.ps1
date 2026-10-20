@@ -5,6 +5,8 @@
 #   R2  -Paths not equal to the unmerged set   -> refused, rebase still in progress
 #   R3  conflict markers still in the file     -> refused, rebase still in progress
 #   R4  resolved file + exact -Paths           -> rebase finished, HEAD pushed, resolved content on origin
+#   R5  upstream moved while stuck (push rejected) -> integrates once (pull --rebase --autostash), pushes (v2.18.1)
+#   R6  no rebase, unpushed commit, no -Paths  -> push step only, HEAD pushed (v2.18.1)
 # Usage: rebase-continue.tests.ps1 [-Only <scenario-prefix>]
 # Exit 0 = all GREEN. ASCII only on purpose.
 
@@ -97,6 +99,30 @@ try {
         Assert-True ($h -eq $o) "R4 HEAD must be pushed (HEAD $h, origin $o)"
         $c = ((Invoke-NasSsh "cd '$w' && git show origin/master:c.txt 2>/dev/null || git --git-dir='$testRoot/R4/bare.git' show master:c.txt") -join '|').Trim()
         Assert-True ($c -eq 'peer|mine') "R4 origin c.txt must hold the resolved content, got [$c]"
+    }
+    if (Want 'R5') {
+        Write-Host '--- R5 upstream moved while stuck'
+        $w = New-Repo 'R5' $true
+        Invoke-NasSsh "cd '$w' && printf 'peer\nmine\n' > c.txt && cd '$testRoot/R5/peer' && echo other > d.txt && git add -A && git commit -q -m other && git push -q origin master" | Out-Null
+        $r = Invoke-Backend $w @('-Action','rebase-continue','-BranchName','master','-Paths','c.txt')
+        Assert-True ($r.Code -eq 0) "R5 must succeed (exit $($r.Code)): $(Get-Tail $r.Out)"
+        Assert-True ($r.Out -match 'Push rejected; integrating') "R5 must report the integrate step: $(Get-Tail $r.Out)"
+        $h = ((Invoke-NasSsh "cd '$w' && git rev-parse HEAD") -join '').Trim()
+        $o = ((Invoke-NasSsh "cd '$w' && git ls-remote origin refs/heads/master | cut -f1") -join '').Trim()
+        Assert-True ($h -eq $o) "R5 HEAD must be pushed (HEAD $h, origin $o)"
+        $d = ((Invoke-NasSsh "cd '$w' && cat d.txt") -join '').Trim()
+        Assert-True ($d -eq 'other') "R5 upstream commit must be integrated, d.txt=[$d]"
+    }
+    if (Want 'R6') {
+        Write-Host '--- R6 no rebase, unpushed commit'
+        $w = New-Repo 'R6' $false
+        Invoke-NasSsh "cd '$w' && git pull -q --rebase origin master && echo extra > e.txt && git add -A && git commit -q -m extra" | Out-Null
+        $r = Invoke-Backend $w @('-Action','rebase-continue','-BranchName','master')
+        Assert-True ($r.Code -eq 0) "R6 must succeed (exit $($r.Code)): $(Get-Tail $r.Out)"
+        Assert-True ($r.Out -match 'unpushed commit') "R6 must report the push-only path: $(Get-Tail $r.Out)"
+        $h = ((Invoke-NasSsh "cd '$w' && git rev-parse HEAD") -join '').Trim()
+        $o = ((Invoke-NasSsh "cd '$w' && git ls-remote origin refs/heads/master | cut -f1") -join '').Trim()
+        Assert-True ($h -eq $o) "R6 HEAD must be pushed (HEAD $h, origin $o)"
     }
 } finally {
     Invoke-NasSsh "rm -rf '$testRoot'" | Out-Null

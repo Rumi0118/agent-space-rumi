@@ -34,3 +34,10 @@ backend 對 NAS 側 git 的「收尾」動作（rebase 續行、ff-merge）沒�
 ## 未完成
 
 - ff-merge 仍缺，見 [[todo-backend-merge-ff-action-20261015]]。
+
+## 追記 2026-10-20（v2.18.1）
+
+- 實際用在 agent-workspace 時，rebase 收尾成功但 push 被拒（卡住期間上游前進了 c0e663a2），重跑則因「已無 rebase」被拒——等於又卡住。
+- 修正：push 被拒時照 publish 的 pull 步驟（`pull --rebase --autostash`）整合一次再推；已無 rebase 但有未推 commit 時直接走推送段、不需 `-Paths`。
+- 測試：`tests/rebase-continue.tests.ps1` R1-R6 live GREEN（新增 R5 上游前進、R6 只剩推送）。
+- 回歸 runner 35 檔中 2 檔失敗（`check-remote-sync`、`nas-sync-actions` 寫死 `C:\Users\Synology` 路徑），既有問題，已由 [[todo-sgb-publish-contract-spec-20261020]] AC15 涵蓋。

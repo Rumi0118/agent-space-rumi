@@ -1,5 +1,8 @@
-# synology-git-backend.ps1  (v2.18.0)
+# synology-git-backend.ps1  (v2.18.1)
 #
+# v2.18.1 (rebase-continue push recovery): push rejected because upstream moved while the tree was stuck ->
+# integrate once with the publish pull step (pull --rebase --autostash) and push again; rerun with no rebase in
+# progress but unpushed commits goes straight to the push step (-Paths not needed).
 # v2.18.0 (rebase-continue): new mutating action that finishes a rebase left in progress on the NAS tree after the
 # conflicted files were resolved with write; -Paths must equal the unmerged set, no conflict markers may remain,
 # then add + rebase --continue + push by branch name. Replaces "ask the user to allow native ssh".
@@ -493,7 +496,7 @@ if ($Action -eq 'describe') {
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
         capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue')
-        version         = '2.18.0'
+        version         = '2.18.1'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -2320,43 +2323,65 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
     'rebase-continue' {
         # v2.18.0: finish a rebase left in progress on the NAS main tree (e.g. a publish pull --rebase that
         # stopped on a conflict) after the conflicted files were resolved with write. Without it an agent
-        # could only ask the user to allow native ssh. Guarded: rebase must be in progress, -Paths must equal
-        # the unmerged set exactly, and no conflict markers may remain. Pushes by branch name. Holds the lock.
+        # could only ask the user to allow native ssh. Guarded: -Paths must equal the unmerged set exactly and
+        # no conflict markers may remain. Push is by branch name; when upstream moved while the tree was stuck
+        # (push rejected) it integrates once with the same pull step as publish, then pushes again. Rerun with
+        # no rebase in progress but unpushed commits (a previous push failed) goes straight to the push step.
+        # Holds the lock.
         if (-not $BranchName) { throw '-BranchName required for rebase-continue. Example: -BranchName master' }
-        if (-not $Paths) { throw "-Paths required: the comma-separated unmerged paths you resolved (see 'git status' UU lines)." }
-        $rcWant = @($Paths.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Sort-Object -Unique)
         $rcProbe = 'cd ''' + $RemoteRoot + ''' && for d in rebase-merge rebase-apply; do test -d "$(git rev-parse --git-path $d)" && echo yes; done; true'
-        if (-not ((Invoke-SSH -RemoteCmd $rcProbe -Desc 'rebase-in-progress probe') -match 'yes')) {
-            throw "rebase-continue: no rebase in progress in $RemoteRoot. Nothing to continue."
+        function Get-RcUnmerged { @(Invoke-SSH-Silent -RemoteCmd "cd '$RemoteRoot' && git diff --name-only --diff-filter=U") | Where-Object { $_ } }
+        function Invoke-RcRaw([string]$Cmd) {
+            $prevEAP = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+            try {
+                $o = & ssh -o LogLevel=ERROR -p $Port -i $sshKeyPath "${SshUser}@${RemoteHost}" $Cmd 2>&1
+                $c = $LASTEXITCODE
+            } finally { $ErrorActionPreference = $prevEAP }
+            $o | ForEach-Object { Write-Host "$_" }
+            return $c
         }
-        $rcHave = @(Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git diff --name-only --diff-filter=U" -Desc 'unmerged list' |
-            Where-Object { $_ -and $_.Trim() -ne '' } | ForEach-Object { $_.Trim() } | Sort-Object -Unique)
-        if (($rcWant -join "`n") -ne ($rcHave -join "`n")) {
-            throw "rebase-continue: -Paths must equal the unmerged set exactly. Unmerged: [$($rcHave -join ', ')]; -Paths: [$($rcWant -join ', ')]."
-        }
-        foreach ($p in $rcWant) {
-            $hit = Invoke-SSH-Silent -RemoteCmd ("cd '$RemoteRoot' && grep -nE '^(<<<<<<<|>>>>>>>)( |$)' -- '" + $p + "'")
-            if ($hit) { throw "rebase-continue: conflict markers remain in $p (resolve with write first):`n$hit" }
-        }
-        if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
-        $rcQuoted = ($rcWant | ForEach-Object { "'$_'" }) -join ' '
-        Write-Output "=== git add -- $($rcWant -join ' ') ; git rebase --continue ==="
-        $prevEAP = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-        try {
-            $rcOut = & ssh -o LogLevel=ERROR -p $Port -i $sshKeyPath "${SshUser}@${RemoteHost}" "cd '$RemoteRoot' && git add -- $rcQuoted && GIT_EDITOR=true git rebase --continue" 2>&1
-            $rcCode = $LASTEXITCODE
-        } finally { $ErrorActionPreference = $prevEAP }
-        $rcOut | ForEach-Object { Write-Output "$_" }
-        if ($rcCode -ne 0) {
-            $rcNew = @(Invoke-SSH-Silent -RemoteCmd "cd '$RemoteRoot' && git diff --name-only --diff-filter=U")
-            throw "rebase-continue: git rebase --continue stopped (exit $rcCode). New unmerged paths: [$($rcNew -join ', ')]. Resolve them with write, then run rebase-continue again with those -Paths."
-        }
-        if ((Invoke-SSH -RemoteCmd $rcProbe -Desc 'rebase-done probe') -match 'yes') {
-            throw 'rebase-continue: rebase is still in progress after --continue; inspect with status.'
+        if ((Invoke-SSH -RemoteCmd $rcProbe -Desc 'rebase-in-progress probe') -match 'yes') {
+            if (-not $Paths) { throw "-Paths required: the comma-separated unmerged paths you resolved (see 'git status' UU lines)." }
+            $rcWant = @($Paths.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Sort-Object -Unique)
+            $rcHave = @(Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git diff --name-only --diff-filter=U" -Desc 'unmerged list' |
+                Where-Object { $_ -and $_.Trim() -ne '' } | ForEach-Object { $_.Trim() } | Sort-Object -Unique)
+            if (($rcWant -join "`n") -ne ($rcHave -join "`n")) {
+                throw "rebase-continue: -Paths must equal the unmerged set exactly. Unmerged: [$($rcHave -join ', ')]; -Paths: [$($rcWant -join ', ')]."
+            }
+            foreach ($p in $rcWant) {
+                $hit = Invoke-SSH-Silent -RemoteCmd ("cd '$RemoteRoot' && grep -nE '^(<<<<<<<|>>>>>>>)( |$)' -- '" + $p + "'")
+                if ($hit) { throw "rebase-continue: conflict markers remain in $p (resolve with write first):`n$hit" }
+            }
+            if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
+            $rcQuoted = ($rcWant | ForEach-Object { "'$_'" }) -join ' '
+            Write-Output "=== git add -- $($rcWant -join ' ') ; git rebase --continue ==="
+            $rcCode = Invoke-RcRaw "cd '$RemoteRoot' && git add -- $rcQuoted && GIT_EDITOR=true git rebase --continue"
+            if ($rcCode -ne 0) {
+                throw "rebase-continue: git rebase --continue stopped (exit $rcCode). New unmerged paths: [$((Get-RcUnmerged) -join ', ')]. Resolve them with write, then run rebase-continue again with those -Paths."
+            }
+            if ((Invoke-SSH -RemoteCmd $rcProbe -Desc 'rebase-done probe') -match 'yes') {
+                throw 'rebase-continue: rebase is still in progress after --continue; inspect with status.'
+            }
+        } else {
+            Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git fetch -q $UpstreamRemote $BranchName" -Desc 'fetch for ahead count' | Out-Null
+            $rcAhead = "$(Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git rev-list --count $UpstreamRemote/$BranchName..HEAD" -Desc 'ahead count')".Trim()
+            if ($rcAhead -eq '0') { throw "rebase-continue: no rebase in progress in $RemoteRoot and no unpushed commits. Nothing to continue." }
+            Write-Output "No rebase in progress; $rcAhead unpushed commit(s) -> push step."
         }
         if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
         Write-Output "=== git push $UpstreamRemote $BranchName ==="
-        Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git push $UpstreamRemote $BranchName" -Desc 'push after rebase-continue'
+        if ((Invoke-RcRaw "cd '$RemoteRoot' && git push $UpstreamRemote $BranchName") -ne 0) {
+            Write-Output "Push rejected; integrating upstream once (same pull step as publish)."
+            Write-Output "=== git pull --rebase --autostash $UpstreamRemote $BranchName ==="
+            if ((Invoke-RcRaw "cd '$RemoteRoot' && git pull --rebase --autostash $UpstreamRemote $BranchName") -ne 0) {
+                $rcNew = Get-RcUnmerged
+                if ($rcNew) { throw "rebase-continue: integrating upstream stopped on a conflict. Unmerged: [$($rcNew -join ', ')]. Resolve them with write, then run rebase-continue again with those -Paths." }
+                throw 'rebase-continue: integrating upstream failed (see output above); inspect with status.'
+            }
+            if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
+            Write-Output "=== git push $UpstreamRemote $BranchName ==="
+            Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git push $UpstreamRemote $BranchName" -Desc 'push after rebase-continue'
+        }
         Write-Output "OK rebase-continue: rebase finished and pushed. Confirm with -Action verify-published."
     }
 

@@ -1,7 +1,7 @@
 ---
 name: synology-git-backend
 description: PowerShell script asset -- synology-git backend for asset-storage-path. Main entry is `synology-git-backend.ps1`; SKILL.md documents capabilities.
-version: v2.18.0
+version: v2.18.1
 metadata:
   asset_type: script
   asset_class: script
@@ -50,7 +50,7 @@ This asset is a script bundle. The AI-facing capability is `synology-git-backend
 - **`nas-rev-sync` action (v2.12.0+, NEW)** -- read-only, single SSH round trip: reports the NAS-side working tree's dirty status, current HEAD, and ahead/behind counts versus a given upstream remote/branch, via `ConvertTo-RevSyncResult` (parsed in its own file, `nas-rev-sync-parser.ps1`, so the parsing logic is unit-testable without a live SSH call). Takes no remote-mutex -- it mutates nothing.
 - **`nas-commit-native` action (v2.12.0+, NEW)** -- commits whatever is already dirty directly on the NAS-side working tree (`git add -A` fallback via `Invoke-PublishCore -PathList @()`), skipping the scp step entirely. No taxonomy-guard and no baseline-guard (same rationale as `remove-commit`: there is no single new local content blob to hash-compare against). Idempotent no-op when nothing is pending. Mirrors `write-commit`'s remote-mutex/heartbeat holding for the whole sequence.
 - **`sync-upload-ahead` action (v2.12.0+, NEW)** -- multi-file single-commit NAS-side upload: `-FileMapFile` points to a local JSON array of `{local, remote}` pairs to scp up, with an optional `-DeletePaths` list folded into the same commit (`git rm --ignore-unmatch`, idempotent-safe). Two zero-side-effect precheck rounds (taxonomy, then baseline) across every entry before any scp begins, same convention as `push-files`, all inside one `Enter-RemoteLock` hold.
-- **`rebase-continue` action (v2.18.0+, NEW)** -- finishes a rebase left in progress on the NAS tree (for example a publish `pull --rebase` that stopped on a conflict). Resolve each conflicted file with `read` + `write` first, then call `-Action rebase-continue -BranchName <branch> -Paths '<unmerged paths>'`. Refuses when no rebase is in progress, when `-Paths` is not exactly the unmerged set, or when a conflict marker line remains; otherwise `git add` + `rebase --continue` + push by branch name, holding the remote lock. A new conflict stops with the new unmerged list. Use this instead of asking the user to allow native ssh. Live test: `tests/rebase-continue.tests.ps1`.
+- **`rebase-continue` action (v2.18.0+, NEW)** -- finishes a rebase left in progress on the NAS tree (for example a publish `pull --rebase` that stopped on a conflict). Resolve each conflicted file with `read` + `write` first, then call `-Action rebase-continue -BranchName <branch> -Paths '<unmerged paths>'`. Refuses when no rebase is in progress, when `-Paths` is not exactly the unmerged set, or when a conflict marker line remains; otherwise `git add` + `rebase --continue` + push by branch name, holding the remote lock. A new conflict stops with the new unmerged list. v2.18.1: if the push is rejected because upstream moved, it integrates once with the publish pull step (`pull --rebase --autostash`) and pushes again; if that stops on a conflict, resolve with `write` and rerun. Rerunning with no rebase in progress but unpushed commits (a previous push failed) skips straight to the push step and needs no `-Paths`. Use this instead of asking the user to allow native ssh. Live test: `tests/rebase-continue.tests.ps1`.
 
 ## How to invoke
 
