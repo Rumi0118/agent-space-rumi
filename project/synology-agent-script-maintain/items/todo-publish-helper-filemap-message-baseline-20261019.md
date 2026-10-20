@@ -28,3 +28,5 @@ status: todo
 **方向**：二選一或都做——`read` 新增從 origin/master 讀取並記 baseline 的選項；或 `sync-upload-ahead -TempWorktree` 發布成功後，NAS 主樹沒有本地改動時自動 `git merge --ff-only origin/master`（即本 item 原「發布後的 NAS 端 ff」）。
 
 **驗收**：重現上述順序（TempWorktree 發布 → read → 改寫 → 發布）不需 `-Force` 即成功；tests 涵蓋此情境。
+
+**後續（2026-10-21）**：同一天稍後，另一個 session 的發布（agent-workspace `8563a530`）把 NAS 主樹帶到最新，`read` 的 baseline 才和 origin 一致，撤回才得以照一般流程發布（agent-workspace `3fc171d4`）。缺口本身沒有修好：能不能覆寫，取決於有沒有別人剛好同步主樹。驗收條件不變。
