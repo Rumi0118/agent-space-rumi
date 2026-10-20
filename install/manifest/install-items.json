@@ -19,6 +19,12 @@
       "deploy_target": "skills/permission-lifecycle"
     },
     {
+      "id": "auto-project-run",
+      "type": "skill",
+      "source_subpath": "skill/auto-project-run",
+      "deploy_target": "skills/auto-project-run"
+    },
+    {
       "id": "space-verify",
       "type": "command",
       "source_subpath": "install/space-verify.md",

@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+import os
+import posixpath
+import re
+import shutil
+
+
+def locate_item(root, slug):
+    file_path = root + '/items/todo-' + slug + '.md'
+    dir_path = root + '/items/todo-' + slug
+    if os.path.isfile(file_path):
+        old_rel = 'items/todo-' + slug + '.md'
+        new_rel = 'archive/done-' + slug + '.md'
+    elif os.path.isdir(dir_path):
+        old_rel = 'items/todo-' + slug
+        new_rel = 'archive/done-' + slug
+    else:
+        raise ValueError('item not found: ' + slug)
+    if os.path.exists(root + '/' + new_rel):
+        raise ValueError('archive target exists: ' + new_rel)
+    return (old_rel, new_rel)
+
+
+def move_item(root, old_rel, new_rel):
+    src = root + '/' + old_rel
+    dst = root + '/' + new_rel
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    shutil.move(src, dst)
+    return None
+
+
+def remove_pending_row(text, old_rel):
+    kept_lines = []
+    removed = 0
+    for line in text.split('\n'):
+        if not line.lstrip().startswith('|'):
+            kept_lines.append(line)
+            continue
+        targets = re.findall(r'\]\(([^)\s]+)\)', line)
+        match = False
+        for target in targets:
+            target = target.split('#', 1)[0]
+            if target == old_rel or target.startswith(old_rel + '/'):
+                match = True
+                break
+        if match:
+            removed += 1
+        else:
+            kept_lines.append(line)
+    return ('\n'.join(kept_lines), removed)
+
+
+def append_done_row(text, header, label, target, date, basis):
+    lines = text.split('\n')
+    i = None
+    for index, line in enumerate(lines):
+        if line.strip() == header.strip():
+            i = index
+            break
+    if i is None:
+        raise ValueError('header not found')
+    j = i
+    for index in range(i + 1, len(lines)):
+        if lines[index].lstrip().startswith('|'):
+            j = index
+        else:
+            break
+    row = '| [`' + label + '`](' + target + ') | ' + date + ' | ' + basis + ' |'
+    lines.insert(j + 1, row)
+    return '\n'.join(lines)
+
+
+def rewrite_links(text, file_dir, old_rel, new_rel):
+    def repl(match):
+        target = match.group(1)
+        if '://' in target or target.startswith('#') or target.startswith('mailto:'):
+            return '](' + target + ')'
+        if '#' in target:
+            path, frag = target.split('#', 1)
+            frag = '#' + frag
+        else:
+            path, frag = target, ''
+        resolved = posixpath.normpath(posixpath.join(file_dir, path))
+        if resolved == old_rel or resolved.startswith(old_rel + '/'):
+            new_resolved = new_rel + resolved[len(old_rel):]
+            new_target = posixpath.relpath(new_resolved, file_dir or '.') + frag
+            return '](' + new_target + ')'
+        return '](' + target + ')'
+
+    return re.sub(r'\]\(([^)\s]+)\)', repl, text)
+
+
+def rewrite_links_in_tree(root, old_rel, new_rel):
+    changed_count = 0
+    for dirpath, dirnames, filenames in os.walk(root):
+        if '.git' in dirnames:
+            dirnames.remove('.git')
+        if '.prl' in dirnames:
+            try:
+                dirnames.remove('.prl')
+            except ValueError:
+                pass
+        for filename in filenames:
+            if not filename.endswith('.md'):
+                continue
+            path = os.path.join(dirpath, filename)
+            try:
+                with open(path, encoding='utf-8', newline='') as f:
+                    text = f.read()
+            except Exception:
+                continue
+            file_dir = os.path.relpath(dirpath, root).replace(os.sep, '/')
+            if file_dir == '.':
+                file_dir = ''
+            new_text = rewrite_links(text, file_dir, old_rel, new_rel)
+            if new_text != text:
+                with open(path, 'w', encoding='utf-8', newline='') as f:
+                    f.write(new_text)
+                changed_count += 1
+    return changed_count
+
+
+DONE_HEADER = "| \u9805\u76ee | \u5b8c\u6210\u65e5\u671f | \u8aaa\u660e |"
+
+
+def main(argv):
+    import datetime
+    import sys
+    if len(argv) != 3 or any(c in argv[2] for c in "|\r\n"):
+        sys.stderr.write("usage: archive_item.py <project-root> <slug> <basis (no pipe, one line)>\n")
+        return 2
+    root, slug, basis = argv
+    old_rel, new_rel = locate_item(root, slug)
+    state_path = root + "/STATE.md"
+    with open(state_path, encoding="utf-8", newline="") as fh:
+        text = fh.read()
+    text, removed = remove_pending_row(text, old_rel)
+    if removed == 0:
+        sys.stderr.write("no STATE.md table row links to " + old_rel + "\n")
+        return 1
+    if new_rel.endswith(".md"):
+        label, target = new_rel[len("archive/"):], new_rel
+    else:
+        label, target = new_rel[len("archive/"):] + "/item.md", new_rel + "/item.md"
+    text = append_done_row(text, DONE_HEADER, label, target, datetime.date.today().isoformat(), basis)
+    with open(state_path, "w", encoding="utf-8", newline="") as fh:
+        fh.write(text)
+    move_item(root, old_rel, new_rel)
+    changed = rewrite_links_in_tree(root, old_rel, new_rel)
+    print("ARCHIVED " + old_rel + " -> " + new_rel + " rows_removed=" + str(removed) + " files_relinked=" + str(changed))
+    return 0
+
+
+if __name__ == "__main__":
+    import sys
+    sys.exit(main(sys.argv[1:]))
