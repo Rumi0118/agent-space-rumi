@@ -43,3 +43,45 @@ backend 沒有「每次修改都檢查是否符合 SPEC」的固定檢查；SPEC
 - 現行 backend 已是 v2.18.1（SKILL.md frontmatter），`rebase-continue` 在 v2.18.1 另加了「push 被拒時 pull --rebase --autostash 一次再推」。gate 的 mutating action 清單須涵蓋 24 個 action 全部（含 `rebase-continue`），紅燈基準以 v2.18.1 實跑，不是 v2.18.0。
 - close-check-rumi 發現（NAS `project/close-check-rumi/items/close-check-rumi-item-20261021-004000-a3f7-*.md`）：帶 `-Force` 發布時不寫 `.basehash`。屬 SPEC §4「`-Force` 不可當一般故障排除」＋§8 第 6 類（baseline）的範圍；gate 可加一條機械檢查（每個寫入路徑在 `-Force` 分支仍更新 sidecar），對應到主 item 的 AC 由本項實跑後決定，不在本項修 backend。
 - 本機未建 `%APPDATA%\synology-git-backend\config.json`：gate 腳本為離線檢查，不依賴 identity config；實跑發布時須顯式傳 `-RemoteHost/-Port/-SshUser/-SshKey`。
+
+## Contract
+
+來源：2026-10-21 `/project-run` 派工原文（逐字見下方對照表）＋本 item 前文（含 2026-10-21 追加）＋核心運作文件 `../Synology-git-backend-SPEC.md`（與 item 舊描述衝突時以它為準）。範圍判定：既有專案 `synology-agent-script-maintain`，one-shot；Tier 1（共用治理資產 `skill/synology-git-backend`）。本項是主 item [[todo-sgb-publish-contract-spec-20261020]] Plan 的前置：只建 CHECK、取得紅燈基準，不修 backend 本體。
+
+**目標與產出**：建立 `/sgb-spec-gate`（SPEC 合規 CHECK）並對 backend v2.18.1 實跑。產出：機械腳本 `skill/synology-git-backend/tests/spec-gate/check-sgb-spec.ps1`＋其離線 fixture 測試；SKILL 節 `## SPEC gate (/sgb-spec-gate)`（sgb-1..9）；`commands/sgb-spec-gate.md`；`install/manifest/install-items.json` 的 `type: command` 項目＋部署副本；紅燈基準（完整 MISMATCH 輸出）與逐條對應主 item AC 編號的表，寫入本 item。
+
+**驗收標準（Acceptance Criteria）**：
+
+1. 【腳本】`tests/spec-gate/check-sgb-spec.ps1 -SpecPath -BaseRef -DeployRoot` 存在、純 ASCII、離線；輸出逐行 `MISMATCH`／`INFO`／`OK`，每條 MISMATCH 帶其對應的主 item AC 編號（`AC<n>`）；exit 0＝無 MISMATCH、1＝有 MISMATCH、2＝用法錯誤。證據：腳本原文與一次實跑輸出。
+2. 【檢查涵蓋】腳本機械檢查至少：24 個 action（含 `rebase-continue`）全數出現在 `$mutatingActions` 判斷與 DryRun 處理（SPEC §5）；結果 JSON 12 欄位（SPEC §6）；測試檔 `# Mode: Offline|Live` 與 `# SPEC-8.<n>` 八類標記（SPEC §8）；`--force` 類旗標分支仍更新 `.basehash` sidecar（SPEC §4／§8 第 6 類）；已知反模式字串（`add -A`、`git stash` 建議、`--autostash`、`-WarnOnPushFailure` 使 PARTIAL 回 0、`& ssh` 缺 `LogLevel=ERROR`）；版本一致（腳本 header／`describe`／SKILL）。Live 測試只列 INFO、不執行。證據：腳本各檢查段落＋實跑輸出。
+3. 【紅燈基準】對現行 backend v2.18.1 實跑，完整輸出貼入本 item；每條 MISMATCH 對應到主 item Contract 的 AC 編號，列成對照表；無法對應的 MISMATCH 明寫原因（不得留空）；主 item 24 條 AC 中腳本未涵蓋者逐條列出並說明（例如只能動態驗證）。本項不修改 backend。證據：item 內輸出與對照表。
+4. 【SKILL 題目】`skill/synology-git-backend/SKILL.md` 新增 `## SPEC gate (/sgb-spec-gate)` 節，題目 sgb-1..9（英文 ASCII，每題可用是／否回答，引用的 SPEC 章節存在，sgb-1 為腳本 exit code），回答格式與 PASS/FAIL 規則引用 `[[gate]]`、不複製；不另建 CHECKLIST.md。證據：SKILL 原文＋grep。
+5. 【指令與安裝】`commands/sgb-spec-gate.md` 存在；`install/manifest/install-items.json` 有 `type: command` 項目（id、source_subpath、deploy_target 與既有 command 項同形）且 JSON 合法；部署副本（`~/.claude/commands/sgb-spec-gate.md`）與來源 byte-equal。證據：JSON 解析輸出、雜湊比對。
+6. 【自我驗證】離線 fixture 測試（`check-sgb-spec.tests.ps1`）證明：合規 fixture 全部 OK、exit 0；對 AC2 每一類檢查故意破壞一項（移除一個 JSON 欄位、某 mutating action 不處理 DryRun、移除某類測試標記、sidecar 分支不寫 `.basehash`、加回反模式字串、版本不一致）各自產生對應 MISMATCH、exit 1；腳本寫成前先看到測試 RED。證據：RED 與 GREEN 輸出。
+7. 【離線且不污染】腳本與測試不連網、不呼叫 ssh／git 遠端；執行前後 repo 內 tracked 檔無任何變動（`git status --porcelain` 比對）。證據：前後比對輸出。
+8. 【新鮮 subagent】新開的 subagent 只拿位置（SKILL 節、SPEC），確認 sgb-2..9 每題可用是／否回答、引用的 SPEC 章節存在；結論逐題貼入 item（題目本身的答案留待主 item 實作完成後才答）。證據：subagent 答覆。
+9. 【不碰的範圍】本項未修改 `synology-git-backend.ps1` 與 `native-publish-verify.ps1`、hooks、呼叫端、`agent-framework`／`agent-knowledge`／`agent-workspace` 三個 repo（含 `stash@{0}`）、allow rule；只 commit 自己動過的檔案。證據：變更檔清單、backend 檔 diff 為零。
+10. 【既有 skill 規則仍成立】`synology-git-backend` 的 `SKILL.md`／`README.md` 既有規則在加入新節後仍成立：`run-self-tests.ps1` 對該 asset 的結果與基準相同（基準既有紅燈另開 todo，不算本項）；SKILL 無非 ASCII；`[[asset-set]]` 檔案形狀仍符合；版本規則（`check-version-and-publish-scope` 等既有測試）若因 SKILL 新增節而要求遞增版本，則照辦並記錄。證據：測試輸出。
+11. 【SPEC 優先與取捨記錄】item 舊描述與 SPEC 衝突處以 SPEC 為準並記錄於本 item：起點為 v2.18.1 而非 v2.18.0；`# SPEC-8.<n>` 的 n 為 SPEC §8 類別編號，主 Contract 的 SPEC-5／4／5b／8 標記依其類別讀成 3／4／5／8 的對應；sidecar 檢查對應的主 item AC 與理由。無其他衝突則明寫無。證據：item 內記錄。
+12. 【授權與誠信】寫檔只用 Edit／Write；不把強制旗標當一般解法；發布走 `synology-git-backend` `write-commit` 並顯式傳 `-RemoteHost rumi725p.synology.me -Port 23231 -SshUser root -SshKey`；未執行的驗證不描述成已通過；遇需授權事項停下提出明確請求，不繞過 hook。證據：item Session Log 無繞過紀錄。
+13. 【QA】新開的 `qa-coverage-verifier` 經 `[[gate]]` 逐條驗證本 Contract 全部標準並附 evidence；另執行 `check-references.ps1` 與 `check-state-items-consistency.ps1`，輸出記錄於 item；未通過項修正後重驗，不縮小範圍。證據：QA 答覆與兩支腳本輸出。
+
+**使用者原文對照表**：
+
+| # | verbatim sentence | pointer |
+|---|---|---|
+| R1 | 處理這一項：建立 /sgb-spec-gate（check-sgb-spec.ps1 機械腳本＋SKILL sgb-1..9 題目＋commands/sgb-spec-gate.md＋install-items.json 項目） | 1, 2, 4, 5 |
+| R2 | 對現行 backend v2.18.1（24 個 action，含 rebase-continue）實跑取得 MISMATCH 紅燈基準 | 2, 3 |
+| R3 | 逐條對應主 item 的 AC 編號，作為主 item Plan 的輸入；本項不修 backend | 3, 9 |
+| R4 | 核心運作文件：Synology-git-backend-SPEC.md，item 舊描述與它衝突時以它為準（item 寫 v2.18.0 起點，實際以 v2.18.1 為準） | 11 |
+| R5 | 選這項的原因：使用者焦點「先完成 SPEC 的 CHECK，再用 CHECK 協助 SPEC 的實現」；主 item 要等本項完成才進 Plan；範圍明確、離線可驗 | 7（離線可驗；其餘為選項理由說明，非待驗收行為） |
+| R6 | 希望先完成 synology-git-backend 新 SPEC 的CHECK 然後再用 CHECK 來協助 SPEC 的實現 | 3, 6 |
+| R7 | 限制：不碰 hooks、呼叫端、agent-framework／agent-knowledge／agent-workspace（含其 stash@{0}）、allow rule | 9 |
+| R8 | 不把強制旗標當一般解法 | 12 |
+| R9 | 寫檔用 Edit/Write（permission-lifecycle hook 會擋 Bash 指令文字含該旗標） | 12 |
+| R10 | 發布走 synology-git-backend write-commit 並顯式傳 -RemoteHost rumi725p.synology.me -Port 23231 -SshUser root -SshKey | 12 |
+| R11 | 只 commit 自己動過的檔案 | 9, 12 |
+| R12 | 記得我們的處理原則而且我們要處理機制而不是直接處理問題 | 2, 6 |
+| R13 | project-run 預期就是 agent 可以互相協助補足各自盲點 | 8, 13 |
+| R14 | 不需要使用者介入可以產出符合要求的成果 | 12 |
+| R15 | 不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩 | 10, 12 |
