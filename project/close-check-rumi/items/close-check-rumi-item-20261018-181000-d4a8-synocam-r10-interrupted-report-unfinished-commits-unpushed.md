@@ -17,3 +17,9 @@
 1. 新 session 讀 HANDOFF.md，依「待做」1~7 順序接續（先 rc_check12，再歸因 run34 新失敗，再 push、寫 REPORT、publish）。
 2. 使用者決定：兩份 bug 草稿是否送出；是否每輪前清 `/mnt/sd/core-*`；是否縮小 svs 0007 `delete_all_cameras()` 範圍；是否調整 lib 層 `_ensure_camera_in_svs`／`active_by_svs`。
 3. 使用者自行停止殘留 watchdog（pid 7224、12597）後，再 commit 那兩個 log 的最終狀態。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: needs ssh
+```

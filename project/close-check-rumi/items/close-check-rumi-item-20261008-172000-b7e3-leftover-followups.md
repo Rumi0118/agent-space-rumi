@@ -19,3 +19,9 @@
 1. 在其他 3 台 PC 執行 `git pull` 後 `/framework-install`、`/space-install`。
 2. 把過時引用與兩組失敗測試各開 item 走 `/project-run`。
 3. 日後若再修改 `commands/close-check-rumi.md`，順手以 `qa-coverage-verifier` 重跑一次 QA。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: unclear condition
+```

@@ -19,3 +19,9 @@
 1. (1) 由修改 gate／project-run 的那個 session 或使用者確認：若是已發布到 `39574b9` 的同一份改動殘留，`git -C ~/.claude/agent-framework checkout -- <10 檔>` 後 `merge --ff-only`；若 5 個不同檔是新修改，就在 NAS 端重做並發布。完成後重跑 `/framework-verify`。
 2. (2) 依 b6d2 item 的建議處理：先備份未提交 SPEC 與 13 個本機 commit，再 `git checkout -B master origin/master` 對齊。
 3. (3) synocam round 結束後，由該流程自己 commit；之後 NAS 快轉見 [[close-check-rumi-item-20261018-112000-a3f7-nas-aw-behind-upstream-after-tempworktree-ff-blocked]]。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: human judgement
+```

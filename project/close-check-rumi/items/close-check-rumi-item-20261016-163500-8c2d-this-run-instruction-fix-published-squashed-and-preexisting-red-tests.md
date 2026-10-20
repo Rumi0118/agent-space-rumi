@@ -15,3 +15,9 @@
 ## 建議下一步
 1. 開新 session 跑 `/project-run` 指向 scope-creep item，沿用第 11 版 Contract 跑 fresh `/gate-contract`（見 [[close-check-rumi-item-20261016-161900-6a3f-scope-creep-v11-interrupted-and-framework-backup-synocam-wip]]）。
 2. 另開 item 處理 cov-project-run-12..20 等 baseline RED（先確認 README 應為 24 或 25 條 bullet）。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: needs ssh
+```

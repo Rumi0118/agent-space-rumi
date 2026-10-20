@@ -12,3 +12,9 @@
 ## 建議下一步
 - 找出產生該 Contract 段的 session：若內容要保留，由它透過 NAS 端流程（synology-git-backend write）合併進 origin 版本，注意 origin 版本已有追記，需在最新版上重新套用；若已無用，再由使用者同意後在本機還原。
 - 之後本機 `git fetch` + `git merge --ff-only origin/master`，重跑 `/space-install` 與 `/space-verify` 至 `OK`（會一併補上 `offload-plan` command）。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: human judgement
+```

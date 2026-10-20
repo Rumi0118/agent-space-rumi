@@ -14,3 +14,9 @@
 ## 建議下一步
 
 用 `/project-run` 開 item（Tier 3）：frontmatter 補 `version: 1.0.1`、對齊 CHANGELOG，保留 BOM，再順帶檢查 agent-knowledge 其他資產是否也缺 version。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: command not allowed
+```

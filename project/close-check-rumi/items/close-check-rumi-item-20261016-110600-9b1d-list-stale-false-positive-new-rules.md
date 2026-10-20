@@ -7,3 +7,9 @@
 **為什麼 agent 不能直接處理**：修正 list-stale 判準（例如排除新增時間晚於最舊比對快照的 rule，或改以 rule-log 新增時間為基準）屬於 governed asset permission-lifecycle 的行為變更，須走 asset-set + execute-division 與版本發布，發布到 agent-space-rumi 時 baseline guard 需使用者授權強制旗標；本輪 /close-check-rumi 使用者不在線、無法授權。
 
 **建議下一步**：開一個 permission-lifecycle 改版項目：list-stale 對「新增時間晚於比對窗口內最舊快照」的 rule 不列為 stale（或另標 `[NEW]`），補 tests/self 迴歸測試，發布 v1.21.3。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: human judgement
+```

@@ -20,3 +20,9 @@
 2. 依裁示重新 `/project-run`（新 fresh 起草者，Contract v6，輸入附本 item 與 history.md 第 5 輪 contract-3 否答案行；起草紀錄須含 agentId 與派工 prompt）。
 3. 先自行驗證 `~/.claude/hooks/background-git-pull/` 是否存在，再定 AC8 的對照對象；另開 todo 處理 background-git-pull 未登記進 `install-items.json`（相關：`todo-framework-commands-stale-background-git-pull-ref`、`todo-01intro-install-update-repair-triad`）。
 4. 本機 agent-workspace 舊備份分支 `backup/pre-sync-20261015-182231`（含 7 個本地獨有 commit，內容為同一 item 的 Contract v4/v5 與 gate 紀錄，已以 NAS 發布版本重做）可在確認後依封存規定處理。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: command not allowed
+```

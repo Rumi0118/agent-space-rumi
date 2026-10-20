@@ -12,3 +12,9 @@
 - synocam 測試輪結束後（`ps` 無 watchdog），確認 log 內容完整，再於 NAS 端 `git commit --only` 其中該入庫的 log；`__pycache__`、`ci.pid` 應加進 `.gitignore`。
 - 之後在 NAS 端執行 `git merge --ff-only origin/master` 補上落後。
 - 相關：[[close-check-rumi-item-20261019-010036-0189-agent-workspace-synocam-watchdog-wip-skipped]]。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: needs ssh
+```

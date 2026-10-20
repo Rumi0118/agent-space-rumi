@@ -11,3 +11,12 @@
 ## 建議下一步
 - 7 天後（2026-10-27 起）確認 `.trash\20261020` 內容無人需要，再清除。
 - 根目錄雜檔：確認對應 session 已結束後移入 .trash；並評估針對 Git Bash 傳 Windows 路徑參數的坑做成 wrapper。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+check: ls C:/ClaudeCode/tmp/.trash/20261020
+still-true-if: exit0
+check: ls C:/ClaudeCode
+still-true-if: nonempty
+```

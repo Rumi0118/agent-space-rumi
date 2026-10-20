@@ -18,3 +18,9 @@
 1. 使用者裁示 wrapper 專案是否續做；續做則從備份分支取 `item.md` 與 Contract 最新版，經 NAS 端（`git show backup/pre-sync-20261014-112600:<path>` 取內容）重新 commit，並處理 gate FAIL。
 2. 兩項 archive 與 process-rules-review-candidates 若仍有效，同樣從備份分支取回經 NAS 端發布。
 3. 處理完後刪除備份分支；另請檢討 `/project-run` 在 synology-agent-script-maintain 的 commit 路徑為何走本機 clone。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: human judgement
+```

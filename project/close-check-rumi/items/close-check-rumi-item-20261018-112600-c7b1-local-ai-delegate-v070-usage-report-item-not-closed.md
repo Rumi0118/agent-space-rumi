@@ -20,3 +20,9 @@
 2. 之後觀察一週累積 log，用 `awk` 統計各 client 的委派次數與 `est-saved`，作為 `todo-delegate-zero-real-usage` 的證據。
 3. 各 PC 開新 session 時 `/framework-verify`，非 OK 就 `/framework-install`。
 4. 給 `delegate.sh` 的試跑加一個 `DELEGATE_USAGE_LOG` 指向暫存檔的說明（SKILL 已有該變數），之後試跑不要污染預設 log。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: needs ssh
+```

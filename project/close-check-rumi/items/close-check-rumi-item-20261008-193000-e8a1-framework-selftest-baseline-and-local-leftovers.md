@@ -20,3 +20,9 @@
 1. 在 agent-workspace-maintain 建立待辦：逐一檢視 9 個失敗測試，更新過時的版本斷言（`skill-md-hook-wording` 改為只檢查版本格式並以 exit code 回報失敗），再於 sandbox 重跑全 suite 至 FAIL=0；`clone-type-deploy-hermetic` 另查偶發原因。
 2. 確認 `backup/pre-sync-20261008-182501` 與 NAS 內容一致後刪除該分支。
 3. 把 `fw-checks\run-suite.ps1`（sandbox 全 suite 執行器）整理成 agent-framework 內正式腳本，再用 `archive-move` 處理 `C:\ClaudeCode\fw-checks` 與 `agent-framework-work`。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: command not allowed
+```

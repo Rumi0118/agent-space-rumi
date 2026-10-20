@@ -15,3 +15,9 @@
 ## 建議下一步
 
 1 確認 SKILL 現行 hook 路徑後，移除舊副本與舊註冊再重跑 test-deploy；2 追查 hook 的 log 寫入點是否被註冊兩次；3 數日後重跑 analyze，占比顯著下降即封存該 item 並更新其 STATE.md。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: human judgement
+```

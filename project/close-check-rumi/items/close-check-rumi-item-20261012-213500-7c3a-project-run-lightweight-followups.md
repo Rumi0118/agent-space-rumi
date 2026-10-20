@@ -13,3 +13,9 @@
 
 ## 建議下一步
 另開 `/project-run` Tier 1 項目於 project-running-maintain：先修 README 措辭，再釐清第 2、3 點並在 SPEC 明定，最後跑一次對照整份 plan 的 fresh qa-coverage-verifier 收尾。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: human judgement
+```

@@ -27,3 +27,10 @@
 - v0.5.0 缺口：真實 Mac mini 實機驗證仍缺（只有離線自測）；opencode 在 ollama 忙碌後接手的風險（task.md 缺 Result file 段時判 FAIL）已寫入 SKILL。
 - 先前第 3 點 synocam WIP 已不成立：NAS agent-workspace 工作區乾淨（`git status --porcelain` 空），不需再追。
 - 重驗方式補充：`ssh ... "ls /home/jenkins/agent-workspace/asset-maintain/token-saving/items | grep delegate"` 仍列出 `todo-delegate-check-task-and-client-entry.md`、`todo-delegate-plan-batch-run.md` 即結案裁示仍待。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: command not allowed
+manual: needs ssh
+```

@@ -12,3 +12,9 @@
 ## 建議下一步
 - 在使用者機器空閒時，用一個小型 item 跑一次 `prl.sh run` 指定 ollama executor，留下 evidence 檔後即可封存本項第 1 點。
 - 第 2、3 點：決定是否要做後，再另開 governed 流程案件；相關項目見 agent-workspace `items/todo-project-run-local-command.md` 的 State Tracker。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: human judgement
+```

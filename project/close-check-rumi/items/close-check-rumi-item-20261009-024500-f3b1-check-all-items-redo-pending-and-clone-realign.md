@@ -15,3 +15,9 @@
 1. 使用者回覆後，以 A 提案重做：先建 Execution Context，逐分支 execute-item，RED/GREEN 與 `_audit.log` COMPLETE 為證據；重做開始時從備份分支取回 item.md 的 Contract/Plan，並透過 NAS 端流程（write-commit）發布。
 2. 重做完成後刪除備份分支與草稿；結案 Gate 的系統層方案（B 的 1、2）併入 `project-running-maintain` 的 `todo-tier1-execute-item-skip-passes-all-gates`。
 3. 相關：[[close-check-rumi-item-20261008-211500-c2d9-agent-workspace-nas-wip-skipped-and-local-clone-realign]]（同型：本機 clone 上直接 commit）。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: human judgement
+```

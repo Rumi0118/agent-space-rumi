@@ -13,3 +13,9 @@ prl.sh 屬 governed asset（SKILL 與其腳本），改動須走 /asset-set + /e
 ## 建議下一步
 - lint 改為只檢查「指示寫入 /tmp 的肯定句」，或明定禁止句的固定寫法白名單。
 - check.sh 範本改 `python -B` 或設 `PYTHONDONTWRITEBYTECODE=1`，並內建 python3/python 自動選用。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: human judgement
+```

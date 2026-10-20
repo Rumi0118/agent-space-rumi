@@ -14,3 +14,9 @@
 - 新 session 讀 REPORT.md 與 todo-dc400-test0037… item，用 `rc/run37/` 的三台完整 log（BC500／BC800Z／FC600）完成 §4 a–e、§5、§6；DC400 填「卡死」。DC400 先確認機況再決定是否重跑。
 - 同時裁示：test_0038 降 B 類、CI DS 實際 IP／帳密（ENV.md 該列過時）、row 78 的 0050／0056 去留、row 61 J 檔名、0041 時間斷言語意。
 - 他輪 WIP 待各輪結束後逐檔確認再入庫；`__pycache__`、`ci.pid` 應加進 .gitignore。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: needs ssh
+```

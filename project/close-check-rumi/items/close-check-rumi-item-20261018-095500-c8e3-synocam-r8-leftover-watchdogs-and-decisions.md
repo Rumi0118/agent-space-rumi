@@ -24,3 +24,9 @@
 
 - 既有 item b6d2 第二點（本機 agent-workspace clone 分歧、含未提交 SPEC 修改）：本機現在沒有 ~/.claude/agent-workspace，該點的前提已消失；SPEC 未提交修改是否遺失無從重驗。b6d2 因第一點（NAS 端 agent-workspace 他人 WIP：round-20261018/watchdog.log 仍為修改狀態）仍成立且含價值裁示，保留未封存，未編輯（agent-space-rumi 有他 session 同時 commit）。
 - 重驗方式：ls ~/.claude/agent-workspace 不存在；ssh NAS git -C /home/jenkins/agent-workspace status --short 仍列 watchdog.log。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: needs ssh
+```

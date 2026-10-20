@@ -28,3 +28,10 @@
 3. 依 REPORT §10 逐項裁示；ENV.md 的 FC600 IP 為低風險事實修正，可優先改為 10.17.52.13。
 
 相關：[[close-check-rumi-item-20261018-021900-b6d2-synocam-round-20261018-wip-skipped-and-local-aw-diverged]]、[[close-check-rumi-item-20261017-140500-a7f2-synocam-round-20261017b-deviations-password-history-core-bug-decision]]
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: command not allowed
+manual: needs ssh
+```

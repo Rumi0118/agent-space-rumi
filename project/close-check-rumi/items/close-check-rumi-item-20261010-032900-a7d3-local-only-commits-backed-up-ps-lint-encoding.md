@@ -21,3 +21,9 @@
 4. 以後在本機 clone 做 project 流程時，改在 NAS 端或經 backend publish 發布，避免再產生本地獨有 commit。
 
 相關：[[close-check-rumi-item-20261008-211500-c2d9-agent-workspace-nas-wip-skipped-and-local-clone-realign]]
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: human judgement
+```

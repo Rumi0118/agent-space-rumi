@@ -15,3 +15,9 @@
 2. 本機 agent-workspace 的 13 個獨有 commit 先備份分支再決定是否在 NAS 端重做。
 3. 以使用者第三次裁示第 5 點處理 plan-4/6/7（舊規則與新流程衝突，記理由續行）。
 4. 取得發布關鍵字後 push agent-framework 的 4 個本地 commit。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: needs ssh
+```

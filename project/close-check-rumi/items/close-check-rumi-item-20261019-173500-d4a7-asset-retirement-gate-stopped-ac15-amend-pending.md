@@ -7,3 +7,9 @@
 **為什麼 agent 不能直接處理**：§16 的非收斂停止規則明定該輪不得延續、DONE 不可在 no 存在時宣告；本 session 已是第 2 輪，再自行改 Contract 後重跑會等於在同一輪內自我放行。必須由接手的另一個 agent 開新一輪（§15 第 6 點修訂 Contract、舊文附到 `history.md`，再由新的 fresh agent 重跑完整最終檢查）。
 
 **建議下一步**：接手 agent 修訂 AC 15，把 `USER-PROMPT.md` 補進檔案清單（舊文逐字附到 item 資料夾的 `history.md`）；不改任何產出；以新的 fresh agent 重跑 `/gate-qa` 全部題目；全 yes 後依 §9 結案（`check-state-items-consistency.ps1` 前後各跑、STATE.md 列移到完成、`todo-` 改 `done-` 並歸檔）。順帶可修正 Contract 末尾「部署副本」一節在 Windows 本機解析不到的相對連結。相關：[[close-check-rumi-item-20261019-120000-7c3e-q19-gate-qa-round2-fail-item-already-archived]]（同類 gate 停止案例）。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: command not allowed
+```

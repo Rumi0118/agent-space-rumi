@@ -12,3 +12,9 @@
 ## 建議下一步
 - 將兩個項目改成唯一 id（如 auto-project-run-skill、auto-project-run-command），並讓 deploy-item.ps1 在 id 重複時明確報錯而非丟型別例外。
 - 改完在各機跑 /space-install，確認 skill junction 建立、command 與 repo 內容一致。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: human judgement
+```

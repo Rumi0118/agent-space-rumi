@@ -18,3 +18,9 @@
 2. 以 0031 審計註記為準與用戶確認間隔／allow-list 取捨。
 3. 用戶自行 commit source 變更後，再發完整四台 SynoCI run 驗證。
 4. 用戶刪除 `C:\AI_cowork\tmp_items`。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: command not allowed
+```

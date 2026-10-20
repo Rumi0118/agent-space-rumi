@@ -29,3 +29,9 @@
 1. 使用者在 `todo-contract-redraft-nonconvergent-cumulative-no-lines-and-bounded-contract-3` 擇定做法後授權修 agent-framework，改完再讓同一份 `todo-contract-scope-creep-beyond-user-prompt` 重跑 project-run 當驗收。
 2. 上列 8 項發現由使用者決定各自是否另立 `project-running-maintain` item；其中第 1、3 項可併入同一次治理檔修改。
 3. 往後 dispatch prompt 的「逐字」區塊只貼原文，不加任何自己的話；改成以位置交付否答案行最能避免此類錯誤（已含在上面既有 item 的建議中）。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: human judgement
+```

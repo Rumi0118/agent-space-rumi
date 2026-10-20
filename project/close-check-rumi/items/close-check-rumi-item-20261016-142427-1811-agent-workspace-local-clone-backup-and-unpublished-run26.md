@@ -15,3 +15,9 @@
 
 1. 若 run26 結果檔有用，從 `C:\ClaudeCode\tmp\.trash\20261016\aw-untracked\` 取回，經 `synology-git-backend` 發布到 NAS 同路徑；否則連同 patch 一併刪除。
 2. 確認 patch 沒有 NAS 沒有的內容後，刪除 `backup/pre-sync-20261016-1400`。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: needs ssh
+```

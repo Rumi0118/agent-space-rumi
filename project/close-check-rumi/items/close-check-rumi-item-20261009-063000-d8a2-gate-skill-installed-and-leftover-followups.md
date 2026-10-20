@@ -16,3 +16,9 @@
 1. 下一輪 `/project-run agent-workspace-maintain` 優先處理兩個舊待辦（沿用 `todo-background-git-pull-followups` 的重做流程：先寫 Contract、再調查、獨立 QA）。
 2. 處理 `todo-synology-git-backend-legacy-copy-retire` 時同步修 memory 與 `settings.local.json:4` 的 allow rule。
 3. `.trash/20261009` 確認後再清。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: needs ssh
+```

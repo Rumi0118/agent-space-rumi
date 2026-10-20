@@ -18,3 +18,9 @@
 1. 下一次 `/project-run` 接續該 item：以 §15.6 修訂 Contract 標準 5（只比對本 run 動過的列）、補 15.2 的處理後雜湊與路徑清單，用新的 fresh agent 重跑整個總檢查。並請決定 FAIL 時已收尾的 item 該放哪個前綴（另案提給 `project-running-maintain` 作為規則異議）。
 2. 本機 clone 兩項沿用 b7c2 item 的建議處理。
 3. synocam WIP 待其 session 結束後再同步。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: human judgement
+```

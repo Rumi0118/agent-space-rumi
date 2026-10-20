@@ -13,3 +13,10 @@
   重驗方式：`ssh -p 23231 root@rumi725p.synology.me "cd /home/jenkins/agent-workspace && git status --short"` 為空即現象不成立。
 - 為什麼 agent 不能直接處理：這些檔案不是本 session 寫的，無法確認內容完整，依收尾規則「他人併發未提交內容一律不碰」。
 - 建議下一步：該 autotest session 結束後由它自己 commit；若無人認領，下輪 close-check-rumi 再依 `git log` 與 mtime 判斷歸屬。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: command not allowed
+manual: needs ssh
+```

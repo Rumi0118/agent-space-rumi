@@ -15,3 +15,9 @@
 
 1. synocam autotest session 結束後由它自行 commit；若無人認領，下輪依 `git log` 與 mtime 判斷歸屬。
 2. 使用者確認本機 SPEC 未提交修改是否要保留（要保留就在 NAS 端以 `project-running-maintain` 的新最高優先 item 承接）；之後先建備份分支再 `git checkout -B master origin/master` 對齊，13 個獨有 commit 是否需在 NAS 端重做，一併依 9e4f 項建議處理。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: needs ssh
+```

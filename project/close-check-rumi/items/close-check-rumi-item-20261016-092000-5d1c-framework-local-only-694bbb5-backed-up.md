@@ -6,3 +6,9 @@
 **為什麼 agent 不能直接處理**：本機 clone 不能 push，發布只能由 NAS 端做；該 commit 與已發布的 project-run v2.25.0 對 §6/§15/§17 的 25-bullet 斷言可能重疊或衝突（cov-project-run-12..20 的「24 bullet 假設」本來就是既有紅燈），是否仍需要、怎麼重做屬內容裁示。
 
 **建議下一步**：使用者／後續 session 讀 `git -C ~/.claude/agent-framework show backup/pre-sync-20261016-0916`，對照 v2.25.0 後 cov-project-run-18/19 現況判斷是否需在 NAS 端重做；不需要則刪備份分支並封存本 item。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: human judgement
+```

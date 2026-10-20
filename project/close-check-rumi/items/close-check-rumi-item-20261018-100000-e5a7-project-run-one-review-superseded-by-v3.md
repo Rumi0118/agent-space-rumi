@@ -21,3 +21,10 @@
 2. 若 v3.0.0 沒涵蓋，從備份分支逐項取需要的規則改動，在 v3.0.0 上重做並各自 commit，再由使用者給發布關鍵字；item A 剩餘步驟（記錄 `/gate-execute` PASS、Product QA、`/gate-qa`、收尾）接著跑。
 3. item B 在步驟 1 判斷完成後，再決定是否在 v3.0.0 上重新評估 Contract 階段反覆重寫的問題。
 4. 使用者確認不需要後，手動清除 `C:\ClaudeCode\tmp\.trash\20261018\` 與 `%TEMP%` 內的 `tmp.1BdLWAM74O`、`qa_gate_exec2`。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: command not allowed
+manual: needs ssh
+```

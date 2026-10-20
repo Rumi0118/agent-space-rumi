@@ -20,3 +20,9 @@
 - 接續 scope-creep：開新 session 跑 `/project-run` 指向 `items/todo-contract-scope-creep-beyond-user-prompt.md`，先補第 11 版 Tier 紀錄（回呼同一起草者 `a061e542b39b05221`，若已失效則走 §15 重新取得判定），再對第 11 版跑 fresh `/gate-contract`；沿用第 11 版，不要重起草，除非 gate 判否。
 - 備份分支：用 `git -C ~/.claude/agent-framework diff backup/pre-sync-20261016-154245 origin/master -- skills/gate skills/project-run` 比對；若無需保留的內容即可由使用者決定刪除該分支。
 - synocam：該 session（synocam-web-ui-autotest）完成並由 NAS 端 commit 後，下次 `/close-check-rumi` 重驗；若長期無人認領再由使用者決定採納或捨棄。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: needs ssh
+```

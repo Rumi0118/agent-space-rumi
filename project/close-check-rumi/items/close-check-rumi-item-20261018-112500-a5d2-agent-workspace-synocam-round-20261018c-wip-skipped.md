@@ -21,3 +21,9 @@
 1. 等 round-20261018c 與 watchdog 結束後，由該 session（或使用者）在 NAS 端 `git commit --only -- <路徑>` 並 push；watchdog.log 這類執行紀錄是否入版控由使用者決定（可考慮加進 .gitignore）。
 2. 下次 `/close-check-rumi` 以重驗方式確認；已清空就封存本項。
 3. 相關既有項目：[[close-check-rumi-item-20261018-113500-e8b4-synocam-r9b-report-published-decisions-and-watchdogs]]、[[close-check-rumi-item-20261018-095500-c8e3-synocam-r8-leftover-watchdogs-and-decisions]]。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: needs ssh
+```

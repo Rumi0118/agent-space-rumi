@@ -23,3 +23,9 @@
 3. `runtime/ENV.md` 的 FC600 IP（寫 10.17.52.77、實際 10.17.52.13）若 `round-20261018c` session 已在改，等其提交後核對。
 
 相關：[[close-check-rumi-item-20261018-100500-c9a3-synocam-r9-run33-done-report-unfinished]]、[[close-check-rumi-item-20261018-095500-c8e3-synocam-r8-leftover-watchdogs-and-decisions]]
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: needs ssh
+```

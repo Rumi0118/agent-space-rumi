@@ -15,3 +15,9 @@
 
 1. 使用者決定是否讓 `hook-pretooluse-block.ps1` 也檢查 `powershell -Command` 字串內的該旗標（走 asset-governance 流程升版）。
 2. 之後 write 一律先 `read` 重建 baseline 再 write，不使用強制覆寫旗標（baseline 已存在時本來就不需要）。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: needs ssh
+```

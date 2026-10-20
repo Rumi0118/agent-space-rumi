@@ -16,3 +16,9 @@
 2. 決定 FC600 保持已啟用狀態，或再 factory reset。
 3. 決定是否用 REPORT §11-4d 的時間線表（兩輪重現）對 nvtd crash 開產品 bug。
 4. 之後若要保存 core，要在 CI 期間（事前取得授權）取回，CI 結尾的 factory reset 會清掉。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: human judgement
+```

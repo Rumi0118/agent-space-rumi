@@ -13,3 +13,9 @@
 1. 開 Tier 1 project-run：build-execute-target 改 `UTF8Encoding($false,$true)`，無效位元組 `Fail` exit 2，補回歸案例（RED→GREEN）。
 2. 另開項目把 tests/self 兩個檔的寫死路徑改為 `$PSScriptRoot` 相對，並確認 finalize/snapshot 回歸能實際跑。
 3. 相關：[[done-build-execute-target-stdin-cjk-garbled-20261007]]。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: command not allowed
+```

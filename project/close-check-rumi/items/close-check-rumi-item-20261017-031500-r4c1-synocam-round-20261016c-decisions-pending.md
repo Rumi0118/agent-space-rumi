@@ -9,3 +9,9 @@ r4 任務已完成並發布（agent-workspace commit `9a60dbbc`），報告在 `
 
 ## 建議下一步
 使用者讀 REPORT §7 逐項裁示；G6 優先（建議方案 A，見同目錄 G6-DESIGN.md）；其後以 BC500 test_0031 搭配 C7 診斷 log 重跑確認根因。裁示後把結果補進 runtime/items 並更新 REPORT §8 的 hash。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: command not allowed
+```

@@ -12,3 +12,9 @@
 ## 建議下一步
 - 在 `synology-agent-script-maintain` 的 sgb publish contract spec 加驗收條件：noise 預檢先於 scp；任何階段失敗都輸出「已上傳、未提交」路徑清單與可直接複製的恢復指令；`-TempWorktree` 對自己上傳的殘留不誤判為 overlap。
 - 在 SKILL.md 的 `sync-upload-ahead` 條目補記目前的恢復步驟（`publish -IgnoreNoise -Paths <清單>`）。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: human judgement
+```

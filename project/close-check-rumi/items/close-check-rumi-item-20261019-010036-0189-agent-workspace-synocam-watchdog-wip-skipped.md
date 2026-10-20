@@ -22,3 +22,9 @@
 - 由負責 synocam round 的 session 或使用者確認 pid 7224／12597 的 watchdog 已無用途後終止，然後決定兩份 watchdog.log 的最終內容要 commit 還是 `git checkout` 還原。
 - 在 agent-workspace 的 synocam runtime 目錄加上 `__pycache__/` 與 `watchdog.log` 的 ignore 規則（或讓 watchdog 改寫到不受版控的位置）。這樣之後每輪收尾就不會再因同一類檔案被判定為「有他人 WIP，未完全同步」。
 - watchdog 結束、工作區乾淨後，本 item 與上列相關 item 可以一起重驗封存。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: needs ssh
+```

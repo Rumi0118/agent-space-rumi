@@ -10,3 +10,9 @@
 ## 建議下一步
 - 在 `project-running-maintain` 處理 `todo-project-run-no-defined-outcome-when-cannot-complete.md`（定義「做不到」結局、限縮 coverage-pass 範圍）。
 - 完成後重跑 token-saving 該 item 的返工 branch 至 COMPLETE，再跑 `/gate-qa`，PASS 後收尾。
+
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+
+```reverify
+manual: human judgement
+```
