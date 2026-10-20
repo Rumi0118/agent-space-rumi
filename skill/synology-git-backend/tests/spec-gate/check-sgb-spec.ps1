@@ -102,6 +102,13 @@ foreach ($need in @('rebase-continue')) {
     elseif ($need -notin $mutating) { Out-Mismatch 'AC1' 'C02-required-action' "$need is not in `$mutatingActions (no lock / DryRun handling decision)" }
     else { Out-Ok 'C02-required-action' "$need present in ValidateSet and mutatingActions" }
 }
+# Every action must be classified: mutating (in $mutatingActions) or read-only (listed here). A new action in neither is a lock / DryRun decision nobody made.
+$readOnlyActions = @('status', 'read', 'list', 'describe', 'rev-parse', 'diff-paths', 'find', 'grep', 'log', 'verify-published', 'nas-rev-sync')
+$unclassified = @($actions | Where-Object { $_ -notin $mutating -and $_ -notin $readOnlyActions })
+if ($actions.Count -gt 0) {
+    if ($unclassified.Count) { Out-Mismatch 'AC1' 'C02-classified' "actions neither in `$mutatingActions nor in the read-only list (decide lock / DryRun handling, then classify): $($unclassified -join ',')" }
+    else { Out-Ok 'C02-classified' "all $($actions.Count) actions classified ($($mutating.Count) mutating, $($readOnlyActions.Count) read-only)" }
+}
 
 # ---- AC1: DryRun for every mutating action ----------------------------------------
 $guard = $false

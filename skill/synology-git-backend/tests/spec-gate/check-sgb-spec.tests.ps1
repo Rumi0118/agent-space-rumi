@@ -133,6 +133,7 @@ Assert-Case 'missing SPEC file is a usage error (exit 2)' ([pscustomobject]@{ Co
 $cases = @(
     @{ n = 'mutating action without DryRun handling (AC1)'; f = "$S\$B"; e = { param($t) $t.Replace("        if (`$DryRun) { Write-SgbResult -Status 'BLOCKED'; exit 1 }`r`n        Write-SgbResult -Status 'COMPLETED'`r`n    }`r`n    'remove' {", "        Write-SgbResult -Status 'COMPLETED'`r`n    }`r`n    'remove' {") }; p = 'MISMATCH AC1 .*write' }
     @{ n = 'rebase-continue missing from mutatingActions (AC1)'; f = "$S\$B"; e = { param($t) $t.Replace(", 'rebase-continue')", ')') }; p = 'MISMATCH AC1 .*rebase-continue' }
+    @{ n = 'new action in ValidateSet is unclassified (AC1)'; f = "$S\$B"; e = { param($t) $t -replace "'\)\]\r?\n(\s+\[string\]\`$Action)", "','brand-new')]`r`n`$1" }; p = 'MISMATCH AC1 C02-classified .*brand-new' }
     @{ n = 'result field removed (AC2)'; f = "$S\$B"; e = { param($t) $t.Replace('safe_next_action = ''''', 'x = ''''') }; p = 'MISMATCH AC2 .*safe_next_action' }
     @{ n = 'status value removed (AC2)'; f = "$S\$B"; e = { param($t) $t.Replace("'ALREADY_SYNCED',", '') }; p = 'MISMATCH AC2 .*ALREADY_SYNCED' }
     @{ n = 'WarnOnPushFailure exit-0 downgrade without result function (AC2)'; f = "$S\$B"; e = { param($t) $t.Replace('safe_next_action = ''''', 'x = ''''') +"`r`n[switch]`$WarnOnPushFailure`r`n" }; p = 'MISMATCH AC2 .*WarnOnPushFailure' }

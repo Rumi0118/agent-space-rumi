@@ -125,7 +125,7 @@ COMPLETE 記錄（`_audit.log`）：
 
 - 發布：`3d948d0`（sync-upload-ahead，顯式連線參數；5 個檔：腳本、測試、SKILL.md、`commands/sgb-spec-gate.md`、`install-items.json`）。SKILL.md 與 install-items.json 被 baseline guard 拒絕（本機無 baseline）；先確認遠端 sha256 與我編輯前版本（git HEAD）相同、遠端工作樹乾淨，再 `read` 回本機並還原我的編輯後重送，未使用強制旗標。
 - 版本：backend 未改，不需遞增；SKILL 加節後 `check-version-and-publish-scope.tests.ps1` PASS、`check-asset-shape.tests.ps1` PASS，SKILL 為 ASCII。
-- fixture 測試：`check-sgb-spec.tests.ps1` → `SPEC-GATE-TESTS: green=36 red=0`（含合規 fixture exit 0、用法錯誤 exit 2、28 類破壞各產生對應 `MISMATCH AC<n>`、sidecar `AC-NONE`、BaseRef 未遞增／已遞增、樹不變、無網路指令）。
+- fixture 測試：`check-sgb-spec.tests.ps1` → `SPEC-GATE-TESTS: green=37 red=0`（含合規 fixture exit 0、用法錯誤 exit 2、各類破壞各產生對應 `MISMATCH AC<n>`、新增未分類 action `C02-classified`、sidecar `AC-NONE`、BaseRef 未遞增／已遞增、樹不變、無網路指令）。
 - backend 不動：`git diff cd20f30 HEAD -- synology-git-backend.ps1 native-publish-verify.ps1` 為空。
 - 基準維持：`run-self-tests.ps1 -AssetPath skill/synology-git-backend` → `SELF-TESTS: run=19 green=4 red=15`（同基準）。
 - 離線且不污染：gate 與測試執行前後 `git status --porcelain` 比對相同（皆為空，STATUS-UNCHANGED）；gate 原始碼無 scp／curl／`& ssh` 等網路指令（測試中有此斷言）。
@@ -139,6 +139,7 @@ powershell -NoProfile -File check-sgb-spec.ps1 -SpecPath Synology-git-backend-SP
 INFO C02-actions 24 actions in ValidateSet
 OK C02-mutating-subset 13 mutating actions all in ValidateSet
 OK C02-required-action rebase-continue present in ValidateSet and mutatingActions
+OK C02-classified all 24 actions classified (13 mutating, 11 read-only)
 MISMATCH AC1 C03-dryrun mutating actions that never read $DryRun (silently execute): write,remove,move,publish,archive-plan,push-files,delete-branch,write-commit,remove-commit,nas-commit-native,sync-upload-ahead,rebase-continue
 MISMATCH AC2 C04-result-fields no single function defines all 12 SPEC section 6 fields; fields absent from the whole script: repo,branch,action,requested_paths,published,verified,side_effects,requires_user_authorization,safe_next_action
 MISMATCH AC2 C04-statuses status values never produced in code: COMPLETED,ALREADY_SYNCED,BLOCKED
@@ -246,6 +247,17 @@ AC6 要求「腳本寫成前看到測試 RED」的輸出。實作當時的 RED �
 ## QA 第 1 輪（fresh `qa-coverage-verifier`，2026-10-21）
 
 結果 `GATE qa FAIL`，三處「no」：qa-15.6（item 沒有 RED 輸出，只有敘述）、qa-15.8（第 2 輪結論只寫「見下」卻沒有內容）、sgb-r2 的 sgb-9（見上）。其餘 qa-15.1–5、15.7、15.9–13、qa-16–20 皆 yes（evidence 為 item.md 行、`_audit.log` 第 10／11 行、`git diff cd20f30..HEAD`、STATE.md:154、在暫存副本執行 `check-sgb-spec.tests.ps1` 得 green=36 red=0）。處置：補 RED 重現（上節）、補第 2 輪結論（上節）、重寫 sgb-9；重新由新 reviewer 全題重驗（第 2 輪，結果見下）。
+
+## QA 第 2 輪（另一位 fresh `qa-coverage-verifier`，2026-10-21）
+
+結果 `GATE qa FAIL`，三處「no」，其餘皆 yes：
+
+- qa-15.2 no：AC2 要求 24 個 action 全數出現在 `$mutatingActions` 判斷；腳本只檢查 13 個 mutating 都在 ValidateSet 且含 `rebase-continue`，沒檢查「每個 action 都已分類」，之後新增 action 若漏列不會被發現。處置：腳本新增 `C02-classified`（每個 ValidateSet action 必須在 `$mutatingActions` 或 gate 內的 11 個唯讀 action 清單，否則 `MISMATCH AC1 C02-classified`），fixture 新增「ValidateSet 加入 brand-new」案例；重跑 `green=37 red=0`、真 backend 24 個全部分類、`mismatches=21` 不變。
+- qa-15.12 no：本項用 `sync-upload-ahead` 發布 5 個檔，而 AC12 寫 `write-commit`，item 未記錄理由。處置（記錄）：`write-commit` 依 SKILL.md:33 是「single-file atomic」，一次只能發布一個檔；本項每次要發布多個檔（腳本＋測試＋SKILL＋command＋manifest／SKILL＋item），同一 backend 對多檔單一 commit 的 action 就是 `sync-upload-ahead`（SKILL.md:52，兩輪零副作用預檢、同一個遠端鎖），兩者都經 baseline guard、都顯式傳 `-RemoteHost/-Port/-SshUser/-SshKey`，未用強制旗標。單檔發布（Contract 與轉 folder 的第一個 commit）仍用 `write-commit`。
+- sgb-r3 sgb-5 no：題目寫的 `-Force` 不在引用的 §2、§6、§7，而在 §3（SPEC:45）與 §4（SPEC:73）。處置：sgb-5 的引用改為「SPEC sections 2, 3, 6 and 7」。
+- qa-15.8 no：第 3 輪 sgb-2..9 結論尚未貼入（sgb-9 改寫後的結果在該輪是 yes）。處置：第 3 輪完成後貼入。
+
+該輪其餘（yes）：qa-15.1／15.3／15.4／15.5／15.6（在暫存副本重現 RED：測試單獨複製、腳本缺席 → `-File` 錯誤 exit 1，並再跑 green=36 red=0）／15.7／15.9／15.10／15.11／15.13、qa-16、17、18、19、20；sgb-r3：sgb-2/3/4/6/7/8/9 yes、`[[gate]]` 引用 yes。
 
 ## Session Log
 

@@ -94,7 +94,7 @@ Why: the permission allow rules match the command prefix `powershell -NoProfile 
 - sgb-2: Does every change since BaseRef come with a test that failed before the change (SPEC section 9 step 3)?
 - sgb-3: Do the action-selection rules in this SKILL match the SPEC section 4 table and its stop-on-out-of-scope-dirty-files and `-IgnoreNoise` versus `-Force` rules?
 - sgb-4: Does every action documented as dry-run have a test that compares state before and after and shows zero side effects (SPEC section 5)?
-- sgb-5: Does every document in this skill directory avoid offering `-Force`, a plain retry, action-switching or a wider allow rule as a general fix, leaving `safe_next_action` as the only next step (SPEC sections 2, 6 and 7)?
+- sgb-5: Does every document in this skill directory avoid offering `-Force`, a plain retry, action-switching or a wider allow rule as a general fix, leaving `safe_next_action` as the only next step (SPEC sections 2, 3, 6 and 7)?
 - sgb-6: Does every retry path in the backend query the current state before it commits again (SPEC sections 3 and 7)?
 - sgb-7: Does the permission hook test cover the call form this SKILL prescribes (SPEC section 8 item 6)?
 - sgb-8: Do the documents report COMPLETED only after the required verification passed, using `verify-published` / `nas-rev-sync` where confirmed applicable (SPEC section 3)?
