@@ -1,7 +1,7 @@
 ---
 name: close-check-rumi-scan
-description: Read-only re-verification scanner for the pending items of the close-check-rumi project. Ships reverify.py, which runs each item's reverify block and prints one result row per item.
-version: v0.2.0
+description: Read-only re-verification scanner for the pending items of the close-check-rumi project. Ships reverify.py (runs each item's reverify block, one result row per item), check_block.py (gate that reports new items lacking a valid block) and convert_block.py (turns free-text recheck notes into a block without a model writing the block).
+version: v0.3.0
 metadata:
   asset_type: script
   asset_class: skill
@@ -26,6 +26,36 @@ python3 script/reverify.py <items-dir>
 - Reads every `*.md` in `<items-dir>` except `README.md` and names starting with `_`.
 - stdout: one row per item, `RESULT<TAB>name<TAB>detail`, sorted by name. stderr: one summary line `items=N KEY=n ...`.
 - Exit codes: 0 done; 2 bad arguments (stdout empty). Nothing is written anywhere.
+
+## check_block.py
+
+```
+python3 script/check_block.py <items-dir> [--from YYYYMMDD-HHMMSS] [--only NAME[,NAME...]]
+```
+
+The gate for newly written items. It reuses the parser and whitelist of `reverify.py` and executes nothing.
+
+- An item is enforced when its name is `close-check-rumi-item-<YYYYMMDD-HHMMSS>-<4hex>-<slug>.md` with a timestamp at or after the cutoff (default `20261021-000000`, `--from` overrides it). Every other `*.md` (legacy numbering, older timestamps, `README.md`, names starting with `_`) is skipped and only counted. `--only` limits the candidates to the named files.
+- stdout: one row per enforced item, `OK|FAIL<TAB>name<TAB>detail`, sorted by name. `FAIL` means no `reverify` fence at all (`NO-BLOCK`), an empty block, a syntax error, an unknown condition, or a check outside the whitelist (`BAD-BLOCK <reason>`). stderr: `enforced=N fail=N skipped=N`.
+- Exit codes: 0 no `FAIL`; 1 at least one `FAIL`; 2 bad arguments (stdout empty). Nothing is written.
+
+## convert_block.py
+
+```
+python3 script/convert_block.py extract  <item.md>
+python3 script/convert_block.py cases    <item.md> [<item.md> ...]
+python3 script/convert_block.py assemble <item.md> <directions.tsv>
+python3 script/convert_block.py apply    <item.md> <directions.tsv>
+```
+
+Converts the free-text recheck notes of an old item into a block. The script finds the commands and writes the block; a model may only supply, per command, the direction of `still-true-if`. Never let a model write the block itself.
+
+- Candidates: backticked spans outside fenced code whose first word is a command word, numbered from 1, duplicates dropped. Status per candidate: `ssh`, `denied` (fails the whitelist), `unsafe` (a `/home/` path, or a non-git command with a relative path), otherwise `ok`.
+- `extract` prints `N<TAB>STATUS<TAB>command`. `cases` prints, per item, a heading and `N<TAB>command<TAB>context` for the `ok` candidates only; this is the model's whole input.
+- `directions.tsv` rows are `name<TAB>N<TAB>direction` with direction one of `exit0`, `exit-nonzero`, `empty`, `nonempty`, `unclear`. Anything else counts as `unclear`.
+- `assemble` prints the block: check pairs for `ok` candidates with a valid direction, then each distinct manual reason (`unclear condition`, `needs ssh`, `local path not portable`, `command not allowed`); no candidates gives a single `manual: no mechanical recheck method`.
+- `apply` appends the block after the original text and leaves the original bytes unchanged. An item that already has a block is skipped. A block that fails the parser or whitelist is not written (exit 1).
+- Exit 2 for bad arguments (stdout empty).
 
 ## reverify block
 
@@ -57,7 +87,7 @@ First word one of `ls`, `test`, `grep`, `head`, `wc`, `cat`, `stat`, `git`. For 
 
 ## Limits
 
-The scanner only reports. Deciding whether a `RESOLVED` item is fact-type, archiving it, and editing the index belong to the command that calls it. `RESOLVED` is a candidate, not a verdict.
+The scanner and the gate only report; the converter only appends a block. Deciding whether a `RESOLVED` item is fact-type, archiving it, and editing the index belong to the command that calls it. `RESOLVED` is a candidate, not a verdict.
 
 ## Completion
 

@@ -13,5 +13,11 @@ kind: functional
 - 只用 Python 3 標準函式庫，檔案純 ASCII，在 Windows 與 Linux 都能執行；參數錯誤以 exit 2 結束且 stdout 為空。
 - 自測 `tests/reverify_test.py` 覆蓋五種結果、六種 ERROR 情境、存在的路徑、不存在的路徑、`~` 路徑、`grep` 無符合、白名單外指令未被執行、items 與 world 未被改動、參數錯誤，且全部通過。
 - `commands/close-check-rumi.md` 步驟 5 先跑腳本、只讀結果表，並要求新寫的待辦使用 reverify block。
+- `commands/close-check-rumi.md` 步驟 5 在新待辦寫完後跑 `check_block.py`，有 `FAIL` 必須補齊重跑到 exit 0，缺 block 的新待辦因此被機械擋下，而不只靠規則文字。
 - 已在真實 close-check-rumi 待辦上試跑，每個 item 剛好一列，目前沒有 block 的項目全部是 `NO-BLOCK`。
-- NAS 上才查得到的檢查不在白名單內（沒有 `ssh`），改寫成本機鏡像上的指令或 `manual:`；舊待辦自由文字轉成 block 另案處理。
+- NAS 上才查得到的檢查不在白名單內（沒有 `ssh`），改寫成本機鏡像上的指令或 `manual:`。
+- 提供 `script/check_block.py` 作為新增待辦的閘門：檔名時間戳在截止點之後的 `close-check-rumi-item-*` 缺 `reverify` block、block 為空或語法錯、檢查不在白名單時，逐項列為 `FAIL` 並以 exit 1 結束；舊編號與較舊時間戳的 item 只計入 skipped；閘門不執行任何檢查、不寫任何檔案，參數錯誤以 exit 2 結束且 stdout 為空。
+- 提供 `script/convert_block.py` 把舊待辦的自由文字重驗方式轉成 block：指令由腳本抽出、模型只能回答每條指令 `still-true-if` 的方向、block 由腳本組裝，不讓模型產出整段 block。
+- 轉換遇到 `ssh`、白名單外、含 `/home/` 或相對路徑、方向不明的指令時一律寫成 `manual:`，不會因本機查不到而被誤判成 `RESOLVED`；追加 block 時不改動原文任何位元組，已有 block 的 item 不重複追加。
+- 自測 `tests/gate_test.py` 與 `tests/convert_test.py` 涵蓋閘門的通過與各種失敗、截止點選項、不執行檢查、參數錯誤，以及轉換的抽取、組裝、追加、冪等與不改原文，且全部通過。
+- 已在真實 close-check-rumi 待辦上重跑 `reverify.py`，`NO-BLOCK` 只剩原本就沒有重驗方式的項目。

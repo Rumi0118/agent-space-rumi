@@ -15,3 +15,8 @@
 - 由 `todo-sgb-publish-contract-spec-20261020` 的實作把「強制發布後寫 baseline」納入 Plan 並加測試；完成後本項第 1 點即不成立。
 - 使用者在方便時決定是否建立 identity config（或讓 repo registry item 解決）。
 - synoci 執行結束後新 session 逐檔確認 round-20261020c 等內容再入庫；stash@{0} 由使用者裁示保留或丟棄。
+
+```reverify
+manual: needs ssh
+manual: command not allowed
+```

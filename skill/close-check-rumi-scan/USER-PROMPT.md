@@ -37,3 +37,21 @@ project-run 預期就是 agent 可以互相協助補足各自盲點
 不需要使用者介入可以產出符合要求的成果
 不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩
 ------------------
+
+因為 project-run 可能會 loop，先不用 project-run 執行
+用 /asset-set + /execute-division 處理 /home/jenkins/agent-workspace/asset-maintain/token-saving/items/todo-convert-new-close-check-rumi-items-reverify.md
+先讀該 item 的 2026-10-21「並行選題」補記，遵守並行邊界：
+- 改動點只在 agent-space-rumi（skill/close-check-rumi-scan/、commands/close-check-rumi.md、project/close-check-rumi/items）；不碰 agent-framework（另一個 session 正在做 token-saving SPEC 合規檢查 command）
+- token-saving 裡只寫本 item 與 STATE.md 的本項那一列；發布用 -Paths 只列自己的路徑
+- 機制：close-check-rumi 新增 item 缺 reverify block 時要被機械檢查擋下或報出，並附測試
+- 轉換腳本收進 close-check-rumi-scan 的 script 目錄；舊的 c01/c02 腳本找不到就依 archive/done-close-check-rumi-reverify-local-ai-convert.md Session Log「機制改版」重建：腳本抽指令、模型只答 still-true-if 方向、腳本組 block。不要用「模型產出整段 block」的做法
+- r15、sgb contract 兩項補上 block（追加，不改原文）；reverify.py（v0.2.0）重跑後 NO-BLOCK 只剩原本就沒有重驗方式者，數字記進 Session Log
+- 腳本撰寫、轉換這類可機械驗收的工作交給本地／免費 AI（/project-run-local 或 local-ai-delegate）；判斷與最終驗收由 Claude 做
+
+記得我們的處理原則
+而且我們要處理機制而不是直接處理問題
+------------------
+project-run 預期就是 agent 可以互相協助補足各自盲點
+不需要使用者介入可以產出符合要求的成果
+不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩
+------------------
