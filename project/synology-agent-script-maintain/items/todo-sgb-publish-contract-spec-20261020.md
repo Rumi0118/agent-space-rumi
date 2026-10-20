@@ -235,3 +235,7 @@
    - NAS `/tmp/sgb-commit-msg-*.txt` 殘留檔。
    - agent-workspace 的孤兒 autostash `stash@{0}`（屬他人內容，**不自行處理**，需使用者裁示）。
    - MEMORY `claude-skills-repo` 條目已過時。
+
+## 追記（2026-10-20）：A2 #25／#32 實例
+
+- 2026-10-20 對 `agent-knowledge` 跑 `agent-folder-index-systematize/script/land-changes.ps1 -Mode local-clone`：本機 commit 成功，`git push` 到 origin（NAS 非 bare、checkout 在 master）被拒 `! [remote rejected] master -> master (branch is currently checked out)`，script 丟例外結束。當次以「push 到 NAS 暫存分支 → NAS 上 `merge --ff-only` → 刪暫存分支 → NAS `git push origin master`」手動完成（commit 6886c97）。即 local-clone 模式的落地方法沒有走 backend，與 A2 #32 拓撲及「side-branch push＋NAS ff-merge」重複手動診斷同一類，Plan (14) 修 `land-changes.ps1` 時一併涵蓋 local-clone 模式。

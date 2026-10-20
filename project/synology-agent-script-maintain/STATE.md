@@ -18,10 +18,11 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（122 項）
+## 已完成索引表（123 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-20 | 2026-10-16 完成（commit f899c0b，`install/script/ensure-hooks.ps1` 移除舊 data dir 重複註冊並搬走舊 .ps1）；2026-10-20 實測本機 settings.json PreToolUse／UserPromptSubmit 各 1 個註冊、`~/.claude/hooks/permission-lifecycle/*.ps1` 已不存在後封存；原待辦：user-wide settings.json 重複註冊兩個 permission-lifecycle PreToolUse hook，execution-log 每筆寫兩次、test-deploy 失敗 | [archive/done-duplicate-pretooluse-hook-registration-20261016.md](archive/done-duplicate-pretooluse-hook-registration-20261016.md) |
 | 2026-10-08 | 2026-10-08 完成（permission-lifecycle v1.19.0，commit 2ab7aa8）；原待辦：分析以整串命令比對規則，複合命令的後半段被誤判已涵蓋；`Test-CommandCovered` 改逐段判斷 | [archive/todo-analysis-compound-command-segment-coverage-20261008.md](archive/todo-analysis-compound-command-segment-coverage-20261008.md) |
 | 2026-10-08 | 2026-10-08 完成（permission-lifecycle v1.18.0，commit 13dcace）；原待辦：分析腳本只讀 user-wide 規則，專案層已涵蓋的 pattern 仍判 `[NO RULE]`；新增 `Get-EffectiveAllowRules`，analyze／Signal A／B／UserPromptSubmit hook 的涵蓋判斷納入專案層，並修正不合法萬用字元規則會中斷分析的問題 | [archive/todo-permission-lifecycle-analysis-ignores-project-level-rules-20261008.md](archive/todo-permission-lifecycle-analysis-ignores-project-level-rules-20261008.md) |
 | 2026-10-08 | 2026-10-08 完成（改 commands/permissions-organize.md，commit 173c626）；原待辦：`/permissions-organize` 沒涵蓋所有範圍——`[NO RULE]` 逐項處理（加 rule 或寫待辦）、whitelist／deny log 檢查、回報格式五範圍各一行 | [archive/todo-permissions-organize-all-scopes-no-rule-and-logs-20261008.md](archive/todo-permissions-organize-all-scopes-no-rule-and-logs-20261008.md) |
@@ -145,7 +146,7 @@
 | 2026-10-08 | 2026-09-08 新增待辦：`publish` pull 出現 `Cannot rebase onto multiple branches`——已由根因修復解決：backend v2.17.0 起 pull 改為 `git pull --rebase --autostash origin <目前分支>`、push 同樣指定分支名，不再需要手動補 `git push` | [archive/done-pull-rebase-multiple-branches-20260908.md](archive/done-pull-rebase-multiple-branches-20260908.md) |
 | 2026-10-08 | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇 peer noise 檔使 `git pull --rebase origin` 失敗——已解決：backend v2.17.0 pull 加 `--autostash` 與明確分支名（取代舊待辦的「失敗改走 ssh push」，使用者 2026-10-08 裁示），測試 `tests/publish-pull-autostash.tests.ps1` | [archive/done-publish-ignorenoise-rebase-fail-20260914.md](archive/done-publish-ignorenoise-rebase-fail-20260914.md) |
 
-## 待辦索引表（38 項）
+## 待辦索引表（37 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -233,7 +234,6 @@
 | [待辦：gate reviewer 派工的藏檔／還原與 task-result 抽取包成 action](items/todo-gate-reviewer-hide-and-task-result-actions-20261016.md) | pending |
 | [待辦：git-sync-upload-ahead 壓掉本機 commit 訊息並把孤立 CR 變成空行](items/todo-upload-ahead-squash-messages-and-lone-cr-20261016.md) | pending |
 | [待辦（首要，阻擋 uncheckable 主 item 驗收）：[UNCHECKABLE] 預防規則只在 SKILL 裡，一般 session 看不到；要跨機生效的載入點（2026-10-16 改為做法 D：hook 代替檢查並放行已有 rule 涵蓋的命令，實驗可行）](items/todo-uncheckable-prevention-rule-cross-machine-placement-20261016.md) | pending |
-| [待辦：user-wide settings.json 重複註冊兩個 permission-lifecycle PreToolUse hook（舊 hooks 目錄＋現行 skills 目錄），execution-log 每筆寫兩次、test-deploy 失敗](items/todo-duplicate-pretooluse-hook-registration-20261016.md) | pending |
 | [todo-publish-changed-files-wrapper-and-allow-rule-sync-20261016](items/todo-publish-changed-files-wrapper-and-allow-rule-sync-20261016.md) | pending |
 | [todo-backend-read-before-write-guard-and-rename-state-one-commit-20261016](items/todo-backend-read-before-write-guard-and-rename-state-one-commit-20261016.md) | pending |
 | [todo-solidify-synoci-log-parse-script-20261017](items/todo-solidify-synoci-log-parse-script-20261017.md) | pending |
