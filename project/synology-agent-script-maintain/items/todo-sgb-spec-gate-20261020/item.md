@@ -97,8 +97,9 @@ backend 沒有「每次修改都檢查是否符合 SPEC」的固定檢查；SPEC
 | b1-script（check-sgb-spec.ps1＋fixture 測試） | COMPLETE | 3d948d0 | `exec-20261021-sgb-spec-gate-b1 COMPLETE items=4` |
 | b2-artifacts（SKILL 節＋command＋manifest＋部署副本） | COMPLETE | 3d948d0 | `exec-20261021-sgb-spec-gate-b2 COMPLETE items=4` |
 
-- 下一步：/gate-qa → 收尾（done- 改名、STATE.md、consistency、archive）。
-- Blockers：無。
+- 當前（2026-10-21 更新）：已發布 `d9ad966`；/gate-qa 第 1、2 輪 FAIL（no 的題不同），第 3 輪依使用者指示暫停，未派出。
+- 下一步：待 `[[todo-gate-qa-non-convergent-open-ended-review]]`（project-running-maintain，agent-workspace `e005d610`）的機制方向落地或使用者裁示後，重跑 /gate-qa（新的 fresh reviewer，只答 Contract 條款）→ 收尾（done- 改名、STATE.md、consistency、archive）；若依 §16 判非收斂則留交接紀錄停止。
+- Blockers：/gate-qa 不收斂（機制問題已記待辦，非本項內容缺陷）。
 
 ## Baseline（2026-10-21，commit cd20f30，backend 未改）
 
@@ -262,3 +263,4 @@ AC6 要求「腳本寫成前看到測試 RED」的輸出。實作當時的 RED �
 ## Session Log
 
 - 2026-10-21：讀 SPEC、主 item Contract、backend 原始碼（24 action、`$mutatingActions`、反模式位置）；寫 `## Contract`（13 AC／15 對照列），`check-contract-ready.ps1` GREEN，commit `9a6f539`（write-commit，顯式連線參數）。轉 folder 形式，commit `cd20f30`（sync-upload-ahead）。發布 STATE.md 時 baseline guard 因本機無 baseline 拒絕；先 `read` 確認遠端 sha256 與我編輯前備份相同（無他人更動）再重套單行編輯，未使用強制旗標。記錄基準並開 todo。下一步 Reuse／Plan／Divide。
+- 2026-10-21（後段）：b1/b2 COMPLETE 發布（`3d948d0`、`3532592`、`5445376`、`d9ad966`）；QA 第 1、2 輪各 FAIL 於不同的新問題，逐一處理（RED 重現、sgb-9／sgb-5 措辭與引用、新增 `C02-classified`、AC12 publish action 理由）；自測 `SPEC-GATE-TESTS green=37 red=0`；對 v2.18.1 mismatches=21。使用者中止第 3 輪並指示把卡住原因記成待辦：已發布 `todo-gate-qa-non-convergent-open-ended-review`（agent-workspace `e005d610`，因他人 synocam 未提交檔案以 `-IgnoreNoise` 只提交自己的 2 檔）。本段 context 曾壓縮一次，Execution Context 為事後補記（見前述揭露）。下一步見 State Tracker。
