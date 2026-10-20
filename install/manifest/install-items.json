@@ -61,7 +61,7 @@
       "deploy_target": "commands/permissions-organize.md"
     },
     {
-      "id": "auto-project-run",
+      "id": "auto-project-run-command",
       "type": "command",
       "source_subpath": "commands/auto-project-run.md",
       "deploy_target": "commands/auto-project-run.md"
