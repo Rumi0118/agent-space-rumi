@@ -1567,3 +1567,5 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [synocam r15 已發布、需使用者裁示的口徑與 agent-workspace 他人 WIP 仍略過](items/close-check-rumi-item-20261021-004000-a3f7-synocam-r15-published-and-aw-wip-remaining.md) | pending |
 | [sgb Contract session：-Force 發布不寫 .basehash、本機缺 identity config、agent-workspace 有他輪 synoci 執行中](items/close-check-rumi-item-20261021-004000-a3f7-sgb-contract-session-force-no-basehash-and-live-workspace-run.md) | pending |
 | [agent-workspace 有他人 WIP 未同步，以及本機 prl-work/tasks1 被鎖無法移走](items/close-check-rumi-item-20261021-014500-b3d9-aw-wip-skipped-and-prl-work-tasks1-locked.md) | pending |
+| [sgb-spec-gate item 的 /gate-qa 第 3 輪被使用者中止、尚待裁示是否重跑或判非收斂停止](items/close-check-rumi-item-20261021-023000-c1d8-sgb-spec-gate-qa-round3-paused-awaiting-ruling.md) | pending |
+| [部署工具不會攔截 install manifest 的重複 id（本輪已改 manifest，工具缺口仍在）](items/close-check-rumi-item-20261021-023000-e7b2-manifest-duplicate-id-fixed-tool-gap-remains.md) | pending |
