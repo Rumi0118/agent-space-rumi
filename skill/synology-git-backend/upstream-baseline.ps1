@@ -1,0 +1,161 @@
+# upstream-baseline.ps1 (v2.21.0)
+# Dot-sourced by synology-git-backend.ps1. Pure functions, no ssh of their own: every git call goes through a
+# -RunGit scriptblock that takes an argument array and returns @{ Code = <int>; Out = <string> }, so the same logic
+# runs against the NAS main tree (via the backend's ssh runner) and against a temporary local repo in tests.
+#
+# Upstream baseline rule: "published", "which paths changed" and "state before the change" are judged against the
+# upstream commit (<remote>/<branch> after a fetch, or a given sha), never against the NAS main tree or a local
+# clone's working files. Both can lag upstream or carry another session's uncommitted files.
+# ASCII only.
+
+function Test-UbName([string]$Value, [string]$Pattern) {
+    return ($Value -match $Pattern -and -not $Value.StartsWith('-'))
+}
+
+function Get-UpstreamTip {
+    # Fetch <Remote> <Branch> into FETCH_HEAD and return its commit sha. Branch defaults to the current branch of the
+    # repo the runner operates in. Fails closed: an unreachable upstream is unverifiable, never "assume current".
+    param([scriptblock]$RunGit, [string]$Remote, [string]$Branch)
+    if (-not (Test-UbName $Remote '^[A-Za-z0-9._-]+$')) { throw "invalid upstream remote name: '$Remote'" }
+    if (-not $Branch) {
+        $b = & $RunGit @('symbolic-ref', '--short', '-q', 'HEAD')
+        if ($b.Code -ne 0 -or -not "$($b.Out)".Trim()) { throw 'cannot determine the branch (detached HEAD?): pass -BranchName' }
+        $Branch = "$($b.Out)".Trim()
+    }
+    if (-not (Test-UbName $Branch '^[A-Za-z0-9._/-]+$')) { throw "invalid branch name: '$Branch'" }
+    $f = & $RunGit @('fetch', '-q', $Remote, $Branch)
+    if ($f.Code -ne 0) { throw "could not fetch '$Remote' '$Branch' -- upstream is unverifiable (network/auth failure, or remote misconfigured). Treat as NOT published. $($f.Out)" }
+    $t = & $RunGit @('rev-parse', '--verify', '-q', 'FETCH_HEAD^{commit}')
+    $sha = "$($t.Out)".Trim()
+    if ($t.Code -ne 0 -or $sha -notmatch '^[0-9a-f]{40}$') { throw "fetched '$Remote' '$Branch' but FETCH_HEAD is not a commit" }
+    return [pscustomobject]@{ Remote = $Remote; Branch = $Branch; Sha = $sha }
+}
+
+function Test-CommitPublished {
+    # Is <Commit> (default: the repo's own HEAD) reachable from the upstream tip? The repo's lag behind upstream is
+    # reported, but it never decides the result. A failure names exactly one cause with a fixed marker string:
+    #   NOT PUSHED TO UPSTREAM  -- upstream does not have the commit (the second hop is missing)
+    #   MAIN TREE LAGS UPSTREAM -- the repo is behind upstream and does not know the commit either
+    param([scriptblock]$RunGit, [string]$Remote, [string]$Branch, [string]$Commit)
+    $tip = Get-UpstreamTip -RunGit $RunGit -Remote $Remote -Branch $Branch
+    $h = & $RunGit @('rev-parse', '--verify', '-q', 'HEAD^{commit}')
+    $mainHead = if ($h.Code -eq 0) { "$($h.Out)".Trim() } else { '' }
+    $lag = $false
+    if ($mainHead -and $mainHead -ne $tip.Sha) {
+        $a = & $RunGit @('merge-base', '--is-ancestor', $mainHead, $tip.Sha)
+        $lag = ($a.Code -eq 0)
+    }
+    $target = ''
+    $known = $false
+    if ($Commit) {
+        if (-not (Test-UbName $Commit '^[A-Za-z0-9._/-]+$')) { throw "invalid -Commit: '$Commit'" }
+        $c = & $RunGit @('rev-parse', '--verify', '-q', ($Commit + '^{commit}'))
+        if ($c.Code -eq 0 -and "$($c.Out)".Trim()) { $target = "$($c.Out)".Trim(); $known = $true } else { $target = $Commit }
+    } else {
+        $target = $mainHead
+        $known = [bool]$mainHead
+    }
+    if (-not $target) { throw 'nothing to verify: the repository has no commits; pass -Commit <sha>' }
+    $inUp = $false
+    if ($known) {
+        $r = & $RunGit @('merge-base', '--is-ancestor', $target, $tip.Sha)
+        $inUp = ($r.Code -eq 0)
+    }
+    $up = "$($tip.Remote)/$($tip.Branch)"
+    $res = [ordered]@{ Ok = $inUp; Lag = $lag; Target = $target; MainHead = $mainHead; Tip = $tip.Sha; Message = '' }
+    if ($inUp) {
+        $m = "OK verify-published: commit $target is in $up ($($tip.Sha))."
+        if ($lag) { $m += " NOTE: the NAS main tree lags upstream (HEAD $mainHead, upstream $($tip.Sha)); that does not change this result. Read published content with: read -Ref $up (or fetch-upstream-ref for a local clone)." }
+        $res.Message = $m
+    } elseif ($known -or -not $lag) {
+        $res.Message = "verify-published FAILED: NOT PUSHED TO UPSTREAM: commit $target is not in $up ($($tip.Sha)). The first hop may have landed, but upstream does not have it. Do not report this as published."
+    } else {
+        $res.Message = "verify-published FAILED: MAIN TREE LAGS UPSTREAM and commit $target is not in $up ($($tip.Sha)): the NAS main tree is behind upstream and does not know this commit, so it was not published from there. Check the sha and branch; judge by upstream, not by the main tree."
+    }
+    return [pscustomobject]$res
+}
+
+function Resolve-UpstreamBaselineRef {
+    # -Ref given -> that ref/sha as is (validated). Otherwise the upstream tip after a fetch.
+    param([scriptblock]$RunGit, [string]$Remote, [string]$Branch, [string]$Ref)
+    if ($Ref) {
+        if (-not (Test-UbName $Ref '^[A-Za-z0-9._/-]+$')) { throw "-Ref has illegal characters: $Ref" }
+        return $Ref
+    }
+    return (Get-UpstreamTip -RunGit $RunGit -Remote $Remote -Branch $Branch).Sha
+}
+
+function Invoke-UpstreamRevParse {
+    param([scriptblock]$RunGit, [string]$Remote, [string]$Branch, [string]$Ref)
+    $r = Resolve-UpstreamBaselineRef -RunGit $RunGit -Remote $Remote -Branch $Branch -Ref $Ref
+    $o = & $RunGit @('rev-parse', '--verify', ($r + '^{commit}'))
+    if ($o.Code -ne 0) { throw "rev-parse: '$r' does not resolve to a commit. $($o.Out)" }
+    return "$($o.Out)".Trim()
+}
+
+function Invoke-UpstreamLog {
+    param([scriptblock]$RunGit, [string]$Remote, [string]$Branch, [string]$Ref, [int]$Count = 10, [string[]]$PathList = @())
+    $r = Resolve-UpstreamBaselineRef -RunGit $RunGit -Remote $Remote -Branch $Branch -Ref $Ref
+    $a = @('log', '-n', "$Count", '--oneline', $r)
+    if ($PathList.Count) { $a += '--'; $a += $PathList }
+    $o = & $RunGit $a
+    if ($o.Code -ne 0) { throw "log failed for '$r'. $($o.Out)" }
+    return "$($o.Out)".TrimEnd()
+}
+
+function Invoke-UpstreamDiffPaths {
+    param([scriptblock]$RunGit, [string]$Remote, [string]$Branch, [string]$Ref, [string]$BaseRef, [string[]]$PathList)
+    if (-not (Test-UbName $BaseRef '^[A-Za-z0-9._/~^-]+$')) { throw "-BaseRef has illegal characters: $BaseRef" }
+    $r = Resolve-UpstreamBaselineRef -RunGit $RunGit -Remote $Remote -Branch $Branch -Ref $Ref
+    $o = & $RunGit (@('diff', '--name-only', $BaseRef, $r, '--') + $PathList)
+    if ($o.Code -ne 0) { throw "diff-paths failed ($BaseRef..$r). $($o.Out)" }
+    return "$($o.Out)".TrimEnd()
+}
+
+function Invoke-FetchUpstreamRef {
+    # Fetch the upstream tip into a private ref refs/sgb/upstream/<remote>/<branch> of a local clone. A private ref
+    # outside refs/heads: working files, index, HEAD and every branch stay untouched. With -Commit it also checks the
+    # commit is part of that tip's history. -DryRun reports the plan and changes nothing.
+    param([string]$Repo, [string]$Remote = 'origin', [string]$Branch, [string]$Commit, [switch]$DryRun)
+    if (-not $Repo -or -not (Test-Path -LiteralPath $Repo)) { throw "-LocalRepo not found: $Repo" }
+    $run = { param($a) $ErrorActionPreference = 'Continue'; $o = & git -C $Repo @a 2>&1; [pscustomobject]@{ Code = $LASTEXITCODE; Out = (($o | ForEach-Object { "$_" }) -join "`n") } }.GetNewClosure()
+    $top = & $run @('rev-parse', '--git-dir')
+    if ($top.Code -ne 0) { throw "-LocalRepo is not a git repository: $Repo" }
+    if (-not (Test-UbName $Remote '^[A-Za-z0-9._-]+$')) { throw "invalid upstream remote name: '$Remote'" }
+    if (-not $Branch) {
+        $b = & $run @('symbolic-ref', '--short', '-q', 'HEAD')
+        if ($b.Code -ne 0 -or -not "$($b.Out)".Trim()) { throw 'cannot determine the branch (detached HEAD?): pass -BranchName' }
+        $Branch = "$($b.Out)".Trim()
+    }
+    if (-not (Test-UbName $Branch '^[A-Za-z0-9._/-]+$')) { throw "invalid branch name: '$Branch'" }
+    if ($Commit -and -not (Test-UbName $Commit '^[0-9A-Fa-f]{7,40}$')) { throw "invalid -Commit (hex sha expected): '$Commit'" }
+    $priv = "refs/sgb/upstream/$Remote/$Branch"
+    if ($DryRun) { return "DRY RUN fetch-upstream-ref: would fetch $Remote $Branch into private ref $priv in $Repo (working files, index, HEAD and branches untouched)." }
+    # fetch from the remote's URL, not its name: a named fetch also moves refs/remotes/<remote>/<branch>, and this action
+    # promises to touch nothing but its private ref
+    $u = & $run @('remote', 'get-url', $Remote)
+    $url = "$($u.Out)".Trim()
+    if ($u.Code -ne 0 -or -not $url) { throw "fetch-upstream-ref: remote '$Remote' is not configured in $Repo" }
+    $f = & $run @('fetch', '-q', '--no-tags', $url, "+refs/heads/${Branch}:$priv")
+    if ($f.Code -ne 0) { throw "fetch-upstream-ref: could not fetch '$Remote' '$Branch' into $priv -- upstream unverifiable. $($f.Out)" }
+    $s = & $run @('rev-parse', '--verify', '-q', ($priv + '^{commit}'))
+    $sha = "$($s.Out)".Trim()
+    if ($s.Code -ne 0 -or $sha -notmatch '^[0-9a-f]{40}$') { throw "fetch-upstream-ref: $priv is not a commit after fetch" }
+    if ($Commit) {
+        $c = & $run @('rev-parse', '--verify', '-q', ($Commit + '^{commit}'))
+        if ($c.Code -ne 0) { throw "fetch-upstream-ref: commit $Commit is not known after fetching $Remote $Branch -- NOT PUSHED TO UPSTREAM." }
+        $a = & $run @('merge-base', '--is-ancestor', "$($c.Out)".Trim(), $sha)
+        if ($a.Code -ne 0) { throw "fetch-upstream-ref: commit $Commit is not in $priv ($sha) -- NOT PUSHED TO UPSTREAM." }
+    }
+    return "OK fetch-upstream-ref: $priv -> $sha. Read published content with: git show ${priv}:<path> (no checkout needed)."
+}
+
+function Get-PublishedHint {
+    # Printed after a successful sync-upload-ahead -TempWorktree publish: the NAS main tree and local clones may now
+    # lag upstream, so say which sha was published and how to read it back from upstream.
+    param([string]$Sha, [string]$Branch)
+    return @(
+        "PUBLISHED sha: $Sha (upstream branch $Branch)",
+        "Next: the NAS main tree and local clones may now lag upstream; judge by upstream, not by them. Use -Action fetch-upstream-ref -LocalRepo <clone> -BranchName $Branch -Commit $Sha to fetch the upstream commit into a private ref, -Action verify-published -Commit $Sha to confirm it is on upstream, or -Action read -Ref origin/$Branch to read content."
+    )
+}

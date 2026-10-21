@@ -7,9 +7,9 @@ $tool = 'synology-git-' + 'backend'
 $ps1 = Read-AssetText ($tool + '.ps1'); $readme = Read-AssetText 'README.md'; $skill = Read-AssetText 'SKILL.md'
 $fail = $false
 function Need($ok, $msg) { if (-not $ok) { Write-Host "FAIL: $msg"; $script:fail = $true } }
-Need ($ps1 -match '(?m)^# ' + [regex]::Escape($tool + '.ps1') + '\s+\(v2\.(20|[3-9]\d)\.\d+\)') 'ps1 header not >= v2.20.0'
-Need ($ps1 -match "version\s*=\s*'2\.(20|[3-9]\d)\.\d+'") 'describe version not >= 2.20.0'
-Need ($skill -match '(?m)^version:\s*v2\.(20|[3-9]\d)\.\d+\s*$') 'SKILL.md frontmatter not >= v2.20.0'
+Need ($ps1 -match '(?m)^# ' + [regex]::Escape($tool + '.ps1') + '\s+\(v2\.(2\d|[3-9]\d)\.\d+\)') 'ps1 header not >= v2.20.0'
+Need ($ps1 -match "version\s*=\s*'2\.(2\d|[3-9]\d)\.\d+'") 'describe version not >= 2.20.0'
+Need ($skill -match '(?m)^version:\s*v2\.(2\d|[3-9]\d)\.\d+\s*$') 'SKILL.md frontmatter not >= v2.20.0'
 Need ($ps1 -match '(?m)^\s*\[string\]\$Ref,') 'param $Ref missing'
 Need ($ps1 -match "capabilities\s*=\s*@\([^)]*'read-ref'") 'read-ref missing from describe capabilities'
 Need ($ps1 -like '*cat-file --filters*') 'read -Ref must read committed content with git cat-file --filters'

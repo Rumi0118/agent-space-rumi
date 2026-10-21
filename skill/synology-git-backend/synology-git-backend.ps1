@@ -1,4 +1,15 @@
-# synology-git-backend.ps1  (v2.20.0)
+# synology-git-backend.ps1  (v2.21.0)
+#
+# v2.21.0 (Upstream baseline rule): "published", "which paths changed" and "state before the change" are judged against the
+# UPSTREAM commit (<UpstreamRemote>/<branch> after a fetch, or a given sha), never against the NAS main tree or a local clone's
+# working files, which lag upstream after a sync-upload-ahead -TempWorktree publish and may carry a peer's uncommitted files.
+#   verify-published [-Commit <sha>]  fetches upstream and checks the commit is in it; two fixed failure strings tell the causes
+#                                     apart: NOT PUSHED TO UPSTREAM (second hop missing) / MAIN TREE LAGS UPSTREAM (tree behind).
+#   rev-parse / log / diff-paths      default to the freshly fetched upstream tip; -Ref <ref|sha> overrides (-Ref HEAD = main tree).
+#   fetch-upstream-ref                NEW, local-only: fetches the upstream tip into the private ref refs/sgb/upstream/<remote>/<branch>
+#                                     of -LocalRepo (default: current dir); working files, index, HEAD and branches stay untouched.
+#   sync-upload-ahead -TempWorktree   prints the published sha and the follow-up actions after the push.
+# Logic lives in upstream-baseline.ps1 (pure functions, unit-tested in tests/self/upstream-baseline-behavior.ps1).
 #
 # v2.20.0 (read -Ref): read -Ref <ref> -RemotePath <p> -LocalFile <f> returns <p> as committed at <ref> (e.g. origin/master) and records
 # a sha256 baseline of those bytes, the same footing sync-upload-ahead -TempWorktree compares against. Use it when the NAS main tree
@@ -455,7 +466,7 @@
 
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff')]
+    [ValidateSet('status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref')]
     [string]$Action,
 
     # Connection identity (mandatory except when Action = describe)
@@ -485,6 +496,8 @@ param(
     [string]$UpstreamRemote = 'origin',
     [string]$BranchName,
     [string]$Ref,
+    [string]$Commit,
+    [string]$LocalRepo,
     [string]$DeletePaths,
     [string]$AuditLogPath
 )
@@ -499,14 +512,15 @@ $OutputEncoding           = [System.Text.Encoding]::UTF8
 . "$PSScriptRoot\remote-root-normalizer.ps1"
 . "$PSScriptRoot\local-path-normalizer.ps1"
 . "$PSScriptRoot\identity-defaults.ps1"
+. "$PSScriptRoot\upstream-baseline.ps1"
 
 # describe returns backend metadata; needs no identity, no remote call.
 if ($Action -eq 'describe') {
     $meta = [ordered]@{
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
-        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','read-ref')
-        version         = '2.20.0'
+        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','read-ref','fetch-upstream-ref','upstream-baseline')
+        version         = '2.21.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -525,6 +539,8 @@ if ($idFill.ContainsKey('SshKey'))     { $SshKey     = $idFill['SshKey'] }
 
 # ---- Validate identity params (all remaining actions require them) -------------
 $missing = @()
+$localOnlyAction = ($Action -eq 'fetch-upstream-ref')   # v2.21.0: acts on a local clone, needs no remote identity
+if ($localOnlyAction) { $RemoteHost = 'local'; $Port = 1; $SshKey = $PSCommandPath; $RemoteRoot = '/local-only' }
 if (-not $RemoteHost) { $missing += 'RemoteHost' }
 if (-not $Port)       { $missing += 'Port' }
 if (-not $SshKey)     { $missing += 'SshKey' }
@@ -597,6 +613,22 @@ function Invoke-SSH-Silent {
     } finally { $ErrorActionPreference = $prevEAP }
     if ($LASTEXITCODE -ne 0) { return '' }
     return ($out -join "`n").Trim()
+}
+
+function New-RemoteGitRunner {
+    # v2.21.0: scriptblock for upstream-baseline.ps1 -- runs `git <args>` in the NAS main tree and returns Code + Out.
+    # Nothing is thrown here; the upstream-baseline functions decide what a non-zero Code means.
+    return {
+        param($a)
+        $q = ($a | ForEach-Object { Get-ShQuote "$_" }) -join ' '
+        $prevEAP = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try {
+            $o = & ssh -o LogLevel=ERROR -p $Port -i $sshKeyPath "${SshUser}@${RemoteHost}" "cd $RemoteRoot && git $q 2>&1"
+            $c = $LASTEXITCODE
+        } finally { $ErrorActionPreference = $prevEAP }
+        return [pscustomobject]@{ Code = $c; Out = (($o | ForEach-Object { "$_" }) -join "`n") }
+    }.GetNewClosure()
 }
 
 function Get-LocalFileHash {
@@ -1387,6 +1419,9 @@ Options:
             }
             if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $hbRoot -Token $LockToken }
             Write-Output "OK push origin (HEAD:$DetachedPushBranch)"
+            # v2.21.0: the NAS main tree / local clones now lag upstream; say which sha went out and how to read it back.
+            $pubSha = (@(Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git rev-parse HEAD") | Select-Object -Last 1)
+            if ($pubSha) { Get-PublishedHint -Sha "$pubSha".Trim() -Branch $DetachedPushBranch | ForEach-Object { Write-Output $_ } }
         } elseif ($WarnOnPushFailure) {
             # write-commit only (v2.10.0): by this point the local commit above
             # already succeeded -- a real, permanent state. A push failure here
@@ -1429,9 +1464,10 @@ Options:
 
 # ---- Remote lock (v2.6.0+) ------------------------------------------------
 # Acquired before any mutating action; see header doc comment for the contract.
-$mutatingActions = @('write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue', 'merge-ff')
+$mutatingActions = @('write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue', 'merge-ff', 'fetch-upstream-ref')
 $lockToken = $null
-if ($Action -in $mutatingActions) {
+# fetch-upstream-ref writes only a private ref of a LOCAL clone: it holds no remote lock (nothing remote is mutated).
+if ($Action -in $mutatingActions -and -not $localOnlyAction) {
     $lockToken = Enter-RemoteLock -RemoteRoot $RemoteRoot -LockTimeoutSec $LockTimeoutSec
 }
 
@@ -1448,39 +1484,35 @@ switch ($Action) {
     }
 
     'rev-parse' {
-        # Read-only: current remote HEAD sha, one line, no side effects.
-        $sha = Invoke-SSH -RemoteCmd "cd $RemoteRoot && git rev-parse HEAD" -Desc 'git rev-parse HEAD'
-        Write-Output ($sha | Select-Object -Last 1)
+        # v2.21.0: default = the freshly fetched UPSTREAM tip (not the NAS main tree's HEAD, which lags after a
+        # TempWorktree publish). -Ref <ref|sha> overrides; -Ref HEAD asks for the main tree's own HEAD explicitly.
+        Write-Output (Invoke-UpstreamRevParse -RunGit (New-RemoteGitRunner) -Remote $UpstreamRemote -Branch $BranchName -Ref $Ref)
     }
 
     'log' {
         # Read-only: git log inspection, no side effects, no remote lock needed.
         # -BaseRef <sha>: full message + stat of that single commit.
-        # otherwise: last -Count (default 10) commits, oneline, optionally scoped to -Paths.
+        # otherwise: last -Count (default 10) commits, oneline, optionally scoped to -Paths, taken from the upstream tip
+        # (v2.21.0; -Ref <ref|sha> overrides, -Ref HEAD = main tree).
         if ($BaseRef) {
             $cmd = "cd $RemoteRoot && git show --stat --no-patch '$BaseRef'"
             Invoke-SSH -RemoteCmd $cmd -Desc "git show $BaseRef"
         } else {
             $count = if ($Count -gt 0) { $Count } else { 10 }
-            $cmd = "cd $RemoteRoot && git log -n $count --oneline"
-            if ($Paths) {
-                $pathList = $Paths.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ }
-                $quotedPaths = ($pathList | ForEach-Object { "'" + ($_ -replace "'", "'\\''") + "'" }) -join ' '
-                $cmd += " -- $quotedPaths"
-            }
-            Invoke-SSH -RemoteCmd $cmd -Desc "git log -n $count"
+            $pathList = @()
+            if ($Paths) { $pathList = @($Paths.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
+            Write-Output (Invoke-UpstreamLog -RunGit (New-RemoteGitRunner) -Remote $UpstreamRemote -Branch $BranchName -Ref $Ref -Count $count -PathList $pathList)
         }
     }
 
     'diff-paths' {
-        # Read-only: which files under -Paths changed since -BaseRef, one per line.
+        # Read-only: which files under -Paths changed between -BaseRef and the upstream tip (v2.21.0; before: main-tree HEAD),
+        # one per line. -Ref <ref|sha> overrides the end point (-Ref HEAD = main tree).
         if (-not $BaseRef) { throw "-BaseRef required. Example: -BaseRef 5f4997c" }
         if (-not $Paths)   { throw "-Paths required. Example: -Paths 'skills/foo,hooks/bar'" }
-        $pathList = $Paths.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ }
+        $pathList = @($Paths.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ })
         if ($pathList.Count -eq 0) { throw "-Paths resolved to zero entries after split/trim." }
-        $quotedPaths = ($pathList | ForEach-Object { "'" + ($_ -replace "'", "'\\''") + "'" }) -join ' '
-        $cmd = "cd $RemoteRoot && git diff --name-only $BaseRef HEAD -- $quotedPaths"
-        Invoke-SSH -RemoteCmd $cmd -Desc "git diff --name-only $BaseRef HEAD -- $Paths"
+        Write-Output (Invoke-UpstreamDiffPaths -RunGit (New-RemoteGitRunner) -Remote $UpstreamRemote -Branch $BranchName -Ref $Ref -BaseRef $BaseRef -PathList $pathList)
     }
 
     'find' {
@@ -2345,31 +2377,25 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
     }
 
     'verify-published' {
-        # v2.9.0: this repo is a TWO-HOP mirror -- dev machine -> jenkins host
-        # (git remote 'origin' from the jenkins host's own perspective is the
-        # TRUE upstream, but from the caller's/dev-machine's perspective the
-        # jenkins host itself is hop 1 and git.synology.inc is hop 2). Prior
-        # verification only ever ran `git ls-remote origin` FROM the jenkins
-        # host or compared jenkins-host HEAD to jenkins-host rev-parse -- both
-        # only prove hop 1 (dev -> jenkins) landed, never hop 2 (jenkins ->
-        # true upstream). This action closes that gap: it runs BOTH
-        # `git rev-parse HEAD` and `git ls-remote $UpstreamRemote HEAD`'s
-        # branch entry on the jenkins host itself and fails (non-zero exit)
-        # if they disagree, i.e. if hop 2 has not actually landed.
-        $localHead = (Invoke-SSH -RemoteCmd "cd $RemoteRoot && git rev-parse HEAD" -Desc 'rev-parse HEAD').Trim()
-        $remoteLsRemote = Invoke-SSH -RemoteCmd "cd $RemoteRoot && git ls-remote $UpstreamRemote HEAD" -Desc "ls-remote $UpstreamRemote"
-        $upstreamHead = (($remoteLsRemote -split "`t")[0]).Trim()
+        # v2.9.0: this repo is a TWO-HOP mirror (dev machine -> jenkins host -> true upstream); proving hop 1 is not
+        # proving hop 2. v2.21.0 (Upstream baseline rule): judged against the fetched UPSTREAM tip. The NAS main tree
+        # lags upstream after a sync-upload-ahead -TempWorktree publish, so comparing its HEAD with upstream wrongly
+        # reported a published commit as unpublished. Now: fetch upstream, then check the commit (-Commit <sha>, default
+        # the main tree's HEAD) is in it. A failure names exactly one cause: NOT PUSHED TO UPSTREAM / MAIN TREE LAGS UPSTREAM.
+        $vp = Test-CommitPublished -RunGit (New-RemoteGitRunner) -Remote $UpstreamRemote -Branch $BranchName -Commit $Commit
+        Write-Output "main tree (jenkins host) HEAD:  $($vp.MainHead)"
+        Write-Output "upstream ($UpstreamRemote) tip:  $($vp.Tip)"
+        if (-not $vp.Ok) { throw $vp.Message }
+        Write-Output $vp.Message
+    }
 
-        Write-Output "local (jenkins host) HEAD:      $localHead"
-        Write-Output "upstream ($UpstreamRemote) HEAD: $upstreamHead"
-
-        if (-not $upstreamHead) {
-            throw "verify-published FAILED: could not read HEAD from remote '$UpstreamRemote' -- second hop is unverifiable (network/auth failure, or remote misconfigured). Treat as NOT published."
-        }
-        if ($localHead -ne $upstreamHead) {
-            throw "verify-published FAILED: jenkins host HEAD ($localHead) does not match $UpstreamRemote HEAD ($upstreamHead). The first hop (dev -> jenkins) may have landed, but the second hop (jenkins -> true upstream) has NOT. Do not report this as published."
-        }
-        Write-Output "OK verify-published: both hops confirmed, HEAD matches $UpstreamRemote."
+    'fetch-upstream-ref' {
+        # v2.21.0: local-only. Fetches the upstream tip into the private ref refs/sgb/upstream/<remote>/<branch> of
+        # -LocalRepo (default: current directory) so a lagging clone can read published content without touching its
+        # working files, index, HEAD or branches. -Commit <sha> also checks that commit is in the fetched history.
+        # -DryRun prints the plan and changes nothing. Holds no remote lock (nothing remote is mutated).
+        $frRepo = if ($LocalRepo) { Resolve-LocalPath $LocalRepo } else { (Get-Location).Path }
+        Write-Output (Invoke-FetchUpstreamRef -Repo $frRepo -Remote $UpstreamRemote -Branch $BranchName -Commit $Commit -DryRun:$DryRun)
     }
 
     'rebase-continue' {
