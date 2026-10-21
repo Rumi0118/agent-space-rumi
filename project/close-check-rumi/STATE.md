@@ -1571,3 +1571,5 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [部署工具不會攔截 install manifest 的重複 id（本輪已改 manifest，工具缺口仍在）](items/close-check-rumi-item-20261021-023000-e7b2-manifest-duplicate-id-fixed-tool-gap-remains.md) | pending |
 | [agent-workspace 有 synocam 他人 WIP 未同步，且本機 agent-workspace clone 與 NAS 嚴重分歧未對齊](items/close-check-rumi-item-20261021-020350-ea86-aw-synocam-wip-and-local-aw-clone-diverged.md) | pending |
 | [agent-workspace 有 synocam-web-ui-autotest 他人 WIP（17 檔）未同步](items/close-check-rumi-item-20261021-120000-4b9e-aw-synocam-autotest-wip-agent-docs-skipped.md) | pending |
+| [閘門報出既有 item ea86 的 reverify block 不合法](items/close-check-rumi-item-20261021-095015-a1c4-gate-flags-ea86-bad-reverify-block.md) | pending |
+| [NAS agent-workspace 有他人未推送 commit 與持續中的 synocam 未提交內容](items/close-check-rumi-item-20261021-095015-b8e2-aw-peer-unpushed-commit-4c499cce-and-wip-persist.md) | pending |
