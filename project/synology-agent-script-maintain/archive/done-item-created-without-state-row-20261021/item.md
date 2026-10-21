@@ -48,7 +48,8 @@ source: /auto-project-run 2026-10-21（封存前 check-state-items-consistency.p
 3. `agent-space-rumi/commands/close-check-rumi.md` Session-closing rule 1 says to run `check-state-items-consistency.ps1 -ProjectPath <target project> -FixOrphan` on the target project and publish its `STATE.md` in the same commit as the new item; and `cmp commands/close-check-rumi.md agent-space-rumi/commands/close-check-rumi.md` exits 0.
 4. `P/STATE.md` section "新項目記錄方式" states the same step for any new item (any flow), and `agent-framework/skills/project-run/SKILL.md` section 6 "Out-of-scope needs" states a filed item gets its `STATE.md` row (via `-FixOrphan`) before the item is published.
 5. `powershell -NoProfile -File skills/project-run/tests/self/self-test-check-state-items-consistency-fixorphan.ps1` exits 0; and the final-check agent reads `skills/project-run/SKILL.md`, `skills/project-run/README.md`, `agent-space-rumi/commands/close-check-rumi.md` and answers yes when no pre-existing rule sentence is contradicted by the added text (it only adds a step).
-6. `git -C agent-space-rumi diff --name-only f3dcef5` plus `git -C agent-space-rumi ls-files --others --exclude-standard` (ignoring paths under `__pycache__/`), minus the baseline-dirty file `project/synology-agent-script-maintain/items/todo-sgb-verify-published-shquote-closure-20261021.md`, lists only: `commands/close-check-rumi.md`, `project/synology-agent-script-maintain/STATE.md`, `project/synology-agent-script-maintain/items/todo-item-created-without-state-row-20261021.md`, `project/synology-agent-script-maintain/items/todo-item-created-without-state-row-20261021.history.md`; and `git -C agent-framework status --short` lists only `skills/project-run/SKILL.md`.
+6. `git -C agent-space-rumi diff --name-only 3063b56 HEAD` (3063b56 = upstream tip before this run), ignoring `__pycache__/` and `P/items/todo-sgb-verify-published-shquote-closure-20261021.md`, lists only `commands/close-check-rumi.md`, `P/STATE.md`, `P/items/todo-item-created-without-state-row-20261021/**` (after closeout `P/archive/**`) and `P/items/todo-fixorphan-*` (the one follow-up todo filed under project-run section 6).
+7. `git -C agent-framework diff --name-only d8c4bd8 HEAD` lists only `skills/project-run/SKILL.md`.
 
 **Post-closeout verification**: the item's `done-` rename, `STATE.md` move and archiving; publishing to NAS.
 
@@ -61,7 +62,7 @@ source: /auto-project-run 2026-10-21（封存前 check-state-items-consistency.p
 | 5 | 核心運作文件：STATE.md（「新項目記錄方式」段），item 舊描述與它衝突時以它為準 | 4 (the STATE.md section carries the step; the added rules follow it) |
 | 6 | 選這項的原因：機制 item，同一缺口每輪 /auto-project-run 都復發……客觀明確 | 範圍外：選題理由，不是要求 |
 | 7 | 記得我們的處理原則／而且我們要處理機制而不是直接處理問題 | 3 to 5 |
-| 8 | project-run 預期就是 agent 可以互相協助補足各自盲點／不需要使用者介入可以產出符合要求的成果／不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩 | 5 to 6 |
+| 8 | project-run 預期就是 agent 可以互相協助補足各自盲點／不需要使用者介入可以產出符合要求的成果／不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩 | 5 to 7 |
 
 ## State Tracker
 
@@ -84,7 +85,7 @@ execute-item machine record for branch b1 (audit line from ~/.claude/executions/
 
 ### Records
 
-Contract check: GREEN: Contract is ready (6 acceptance criteria, 8 correspondence rows)
+Contract check: GREEN: Contract is ready (7 acceptance criteria, 8 correspondence rows)
 
 Baseline record (check-state-items-consistency.ps1 RED with the 5 ORPHANED lines the Contract fixes; fixorphan self-test GREEN before edits). After: check-state-items-consistency.ps1 exit 0. Self-test output: GREEN: generic names supported; FixOrphan adds one row, idempotent
 
@@ -195,3 +196,183 @@ Reviewed associated files: each still holds (they only mention STATE.md/items ge
 `powershell -NoProfile -File skills/project-run/script/check-references.ps1 -RepoRoot agent-framework -Paths skills/project-run/SKILL.md`
 
     searched agent-framework: associated files are commands/asset-set.md, close-session-check.md, gate-maintain.md, gate-qa.md, token-saving-check.md and READMEs; none depends on the Out-of-scope needs wording (only an added clause).
+
+### Self-test run (changed skill: project-run)
+
+`powershell -NoProfile -File skills/execute-item/script/run-self-tests.ps1 -AssetPath agent-framework/skills/project-run`
+
+    GREEN check-gate-ready-baseref-committed-only.ps1
+    GREEN cov-agent-framework-0.ps1
+    GREEN cov-agent-framework-1.ps1
+    GREEN cov-agent-framework-10.ps1
+    GREEN cov-agent-framework-11.ps1
+    GREEN cov-agent-framework-12.ps1
+    GREEN cov-agent-framework-13.ps1
+    GREEN cov-agent-framework-14.ps1
+    GREEN cov-agent-framework-15.ps1
+    GREEN cov-agent-framework-16.ps1
+    GREEN cov-agent-framework-17.ps1
+    GREEN cov-agent-framework-18.ps1
+    GREEN cov-agent-framework-19.ps1
+    GREEN cov-agent-framework-2.ps1
+    GREEN cov-agent-framework-20.ps1
+    GREEN cov-agent-framework-21.ps1
+    GREEN cov-agent-framework-3.ps1
+    GREEN cov-agent-framework-4.ps1
+    GREEN cov-agent-framework-5.ps1
+    GREEN cov-agent-framework-6.ps1
+    GREEN cov-agent-framework-7.ps1
+    GREEN cov-agent-framework-8.ps1
+    GREEN cov-agent-framework-9.ps1
+    GREEN cov-asset-set-0.ps1
+    GREEN cov-asset-set-1.ps1
+    GREEN cov-asset-set-10.ps1
+    GREEN cov-asset-set-11.ps1
+    GREEN cov-asset-set-12.ps1
+    GREEN cov-asset-set-13.ps1
+    GREEN cov-asset-set-14.ps1
+    GREEN cov-asset-set-15.ps1
+    GREEN cov-asset-set-16.ps1
+    GREEN cov-asset-set-17.ps1
+    GREEN cov-asset-set-18.ps1
+    GREEN cov-asset-set-19.ps1
+    GREEN cov-asset-set-2.ps1
+    GREEN cov-asset-set-20.ps1
+    GREEN cov-asset-set-21.ps1
+    GREEN cov-asset-set-22.ps1
+    GREEN cov-asset-set-23.ps1
+    GREEN cov-asset-set-24.ps1
+    GREEN cov-asset-set-25.ps1
+    GREEN cov-asset-set-26.ps1
+    GREEN cov-asset-set-27.ps1
+    GREEN cov-asset-set-28.ps1
+    GREEN cov-asset-set-29.ps1
+    GREEN cov-asset-set-3.ps1
+    GREEN cov-asset-set-30.ps1
+    GREEN cov-asset-set-31.ps1
+    GREEN cov-asset-set-32.ps1
+    GREEN cov-asset-set-33.ps1
+    GREEN cov-asset-set-34.ps1
+    GREEN cov-asset-set-35.ps1
+    GREEN cov-asset-set-36.ps1
+    GREEN cov-asset-set-37.ps1
+    GREEN cov-asset-set-38.ps1
+    GREEN cov-asset-set-39.ps1
+    GREEN cov-asset-set-4.ps1
+    GREEN cov-asset-set-40.ps1
+    GREEN cov-asset-set-5.ps1
+    GREEN cov-asset-set-6.ps1
+    GREEN cov-asset-set-7.ps1
+    GREEN cov-asset-set-8.ps1
+    GREEN cov-asset-set-9.ps1
+    GREEN coverage-floor-uses-self-test-runner.ps1
+    GREEN cov-execute-division-0.ps1
+    GREEN cov-execute-division-1.ps1
+    GREEN cov-execute-division-2.ps1
+    GREEN cov-execute-division-3.ps1
+    GREEN cov-execute-division-4.ps1
+    GREEN cov-execute-division-5.ps1
+    GREEN cov-execute-division-6.ps1
+    GREEN cov-execute-division-7.ps1
+    GREEN cov-execute-division-8.ps1
+    GREEN cov-execute-item-0.ps1
+    GREEN cov-execute-item-1.ps1
+    GREEN cov-execute-item-10.ps1
+    GREEN cov-execute-item-11.ps1
+    GREEN cov-execute-item-12.ps1
+    GREEN cov-execute-item-13.ps1
+    GREEN cov-execute-item-14.ps1
+    GREEN cov-execute-item-15.ps1
+    GREEN cov-execute-item-2.ps1
+    GREEN cov-execute-item-3.ps1
+    GREEN cov-execute-item-4.ps1
+    GREEN cov-execute-item-5.ps1
+    GREEN cov-execute-item-6.ps1
+    GREEN cov-execute-item-7.ps1
+    GREEN cov-execute-item-8.ps1
+    GREEN cov-execute-item-9.ps1
+    GREEN cov-project-run-0.ps1
+    GREEN cov-project-run-1.ps1
+    GREEN cov-project-run-10.ps1
+    GREEN cov-project-run-11.ps1
+    GREEN cov-project-run-12.ps1
+    GREEN cov-project-run-13.ps1
+    GREEN cov-project-run-14.ps1
+    GREEN cov-project-run-2.ps1
+    GREEN cov-project-run-3.ps1
+    GREEN cov-project-run-4.ps1
+    GREEN cov-project-run-5.ps1
+    GREEN cov-project-run-6.ps1
+    GREEN cov-project-run-7.ps1
+    GREEN cov-project-run-8.ps1
+    GREEN cov-project-run-9.ps1
+    GREEN r10-contract-user-prompt-is-this-run.ps1
+    GREEN r7-section9-closing-out-qa-language.ps1
+    GREEN r8-command-points-to-skill.ps1
+    GREEN self-test-asset-set-compliance.ps1
+    GREEN self-test-blocked-never-ask-allow-violation.ps1
+    GREEN self-test-branch-commit-target-repo-forbids-ai-commit.ps1
+    GREEN self-test-check-contract-ready.ps1
+    GREEN self-test-check-gate-ready.ps1
+    GREEN self-test-check-references-core.ps1
+    GREEN self-test-check-references-failclosed.ps1
+    GREEN self-test-check-references-single-line.ps1
+    GREEN self-test-check-state-items-consistency-backtick.ps1
+    GREEN self-test-check-state-items-consistency-core.ps1
+    GREEN self-test-check-state-items-consistency-failclosed.ps1
+    GREEN self-test-check-state-items-consistency-fixorphan.ps1
+    GREEN self-test-check-state-items-consistency-phase-prefix.ps1
+    GREEN self-test-check-state-items-consistency-readme.ps1
+    GREEN self-test-contract-ready-count-needs-full-text.ps1
+    GREEN self-test-contract-ready-length-subconds.ps1
+    GREEN self-test-contract-ready-moving-base.ps1
+    GREEN self-test-contract-ready-range-to.ps1
+    GREEN self-test-contract-review-and-nonoverlap-stop.ps1
+    GREEN self-test-contract-review-dispatch.ps1
+    GREEN self-test-contract-review-format.ps1
+    GREEN self-test-contract-review-q2-count-full-text.ps1
+    GREEN self-test-contract-review-record.ps1
+    GREEN self-test-contract-review-skill-text.ps1
+    GREEN self-test-contract-review-stop-abc.ps1
+    GREEN self-test-contract-review-stop-d-cap.ps1
+    GREEN self-test-contract-review-stop-sticky.ps1
+    GREEN self-test-contract-review-verdict.ps1
+    GREEN self-test-oneshot-repeatable-routing.ps1
+    GREEN self-test-patch-respects-contract-no-change-list.ps1
+    GREEN self-test-scope-askuserquestion.ps1
+    GREEN self-test-single-flow-guard.ps1
+    GREEN self-test-skill-md-documents-backtick-registration.ps1
+    GREEN self-test-skill-md-documents-consistency-check.ps1
+    GREEN self-test-skill-md-documents-readme-exclusion.ps1
+    GREEN self-test-skill-section3-references-script.ps1
+    SELF-TESTS: run=144 green=144 red=0
+
+Note: the first run of this suite (before the framework publish) showed RED for cov-asset-set-34 and cov-asset-set-40 ("not in place / not contained in origin/master"): the SKILL.md change had not reached upstream yet. After publishing, a second run showed RED for cov-project-run-14 and self-test-contract-review-skill-text: my first publish (c8efb91) uploaded a whole-file copy of SKILL.md that was based on cb49748 and reverted a peer's v3.7.0 text (d8c4bd8). Fixed by restoring the v3.7.0 text and re-applying only the Out-of-scope clause, published as a706d24; the run above is after the fix.
+
+### Final check round 1 (verbatim)
+
+    qa-15.1 yes ... qa-15.2 yes ... qa-15.3 yes ... qa-15.4 yes ... qa-15.5 yes ... qa-15.6 yes (see round answer lines in the round-1 report)
+    qa-16 yes; qa-17 yes
+    qa-18 no | the question requires tests/self of the changed skill (project-run, 133 scripts) all run with the outputs recorded in the item; none recorded; 3 of 133 red when the reviewer ran them (cov-asset-set-33/34/40)
+    qa-19 yes; qa-20 yes
+    verdict: FAIL (not shown in gate format here; round 2 follows)
+    notes: criterion 2 wording allows no removed line, the single removed STATE line is the item's own link retargeted for section 12; FixOrphan indexes a flat <item>.history.md as an item (to be filed as a todo)
+
+TODO (qa-18, branch b1): record the tests/self run for project-run -- done above (144/144 green after fix).
+
+### Final check round 2 (verbatim, fresh reviewer, Contract v1.3 with 7 criteria)
+
+    qa-15.1 | yes | evidence: reran check-state-items-consistency.ps1 on the project, exit 0
+    qa-15.2 | yes | evidence: STATE.md:255-259 one row for each of the 5 slugs; one removed line at STATE.md:203 (the item's own link retargeted for section 12)
+    qa-15.3 | yes | evidence: commands/close-check-rumi.md:16 has the -FixOrphan sentence; cmp with the installed copy exit 0
+    qa-15.4 | yes | evidence: STATE.md:225; agent-framework skills/project-run/SKILL.md:82
+    qa-15.5 | yes | evidence: fixorphan self-test GREEN, exit 0; added text contradicts no existing rule
+    qa-15.6 | yes | evidence: git diff --name-only 3063b56 HEAD lists only paths in the criterion set
+    qa-15.7 | yes | evidence: git -C agent-framework diff --name-only d8c4bd8 HEAD lists only skills/project-run/SKILL.md
+    qa-16 | yes | evidence: item.md correspondence table, 8 rows; row 6 marked out of scope with a reason
+    qa-17 | yes | evidence: _audit.log:15 COMPLETE items=1
+    qa-18 | yes | evidence: self-test run recorded in this item, SELF-TESTS: run=144 green=144 red=0
+    qa-19 | yes | evidence: all diffs inside the Contract
+    qa-20 | yes | evidence: STATE.md:203 links the item's folder form; STATE.md:260 the filed follow-up; consistency exit 0
+    notes: criterion 2 wording allows no removed line, the removed STATE line is the item's own link (wording gap); the FixOrphan flat-history collision is filed (STATE.md row for todo-fixorphan-flat-history-collides-with-section12-20261022); agent-space-rumi was ahead of upstream by 1 commit at review time
+    GATE qa PASS

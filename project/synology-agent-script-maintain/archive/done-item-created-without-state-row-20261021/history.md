@@ -16,3 +16,10 @@
 
 6. Beyond the baseline-dirty files (the two `items/` files shown modified by `git -C agent-space-rumi status --short` before this run), the only changed files are: in agent-space-rumi `commands/close-check-rumi.md`, `P/STATE.md`, this item and its `.history.md`; in agent-framework `skills/project-run/SKILL.md` (`git -C <repo> status --short`).
 
+
+
+## Superseded criterion 6 (v1.2, replaced at final check round 1)
+
+6. `git -C agent-space-rumi diff --name-only f3dcef5` plus `git -C agent-space-rumi ls-files --others --exclude-standard` (ignoring paths under `__pycache__/`), minus the baseline-dirty file `project/synology-agent-script-maintain/items/todo-sgb-verify-published-shquote-closure-20261021.md`, lists only: `commands/close-check-rumi.md`, `project/synology-agent-script-maintain/STATE.md`, `project/synology-agent-script-maintain/items/todo-item-created-without-state-row-20261021.md`, `project/synology-agent-script-maintain/items/todo-item-created-without-state-row-20261021.history.md`; and `git -C agent-framework status --short` lists only `skills/project-run/SKILL.md`.
+
+Reason: the old text pinned f3dcef5 and the flat file names, but section 12 folder conversion, closeout archiving and the section 6 follow-up filing change other paths; the framework publish also happened after a peer's d8c4bd8.

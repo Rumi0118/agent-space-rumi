@@ -18,10 +18,11 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（126 項）
+## 已完成索引表（127 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-22 | 2026-10-22 結案（/project-run，gate qa PASS）：新增 item 發布前由 `check-state-items-consistency.ps1 -ProjectPath <專案> -FixOrphan` 補 STATE.md 索引列（沿用既有腳本，已泛用，不另建 helper）——寫入 close-check-rumi 規則 1、本檔「新項目記錄方式」、project-run SKILL 第 6 節；補登 5 筆 ORPHANED，consistency exit 0；另提出 `todo-fixorphan-flat-history-collides-with-section12-20261022`。 | [archive/done-item-created-without-state-row-20261021/item.md](archive/done-item-created-without-state-row-20261021/item.md) |
 | 2026-10-21 | 2026-10-21 完成（sgb-spec-gate 守門恆紅，上游 d24d34c）：`tests/read-ref.tests.ps1` 補 SPEC §8 測試標記（`# Mode:`／`# SPEC-8.<n>`），基準檔只刪不再發生的 `C13-categories 1`、`6`，gate 對 v2.21.0 回到 new=0 stale=0，`spec-gate-no-new` 轉 GREEN | [archive/done-sgb-read-ref-test-spec-markers-20261021/item.md](archive/done-sgb-read-ref-test-spec-markers-20261021/item.md) |
 | 2026-10-21 | 2026-10-21 結案（/auto-project-run）：NAS 側分支 ff-merge action 已由 `ba39c05`（backend v2.19.0）實作——ValidateSet 含 `merge-ff`、取遠端鎖、拒 detached HEAD／dirty tracked tree／非後代、`git merge --ff-only` 後印新 HEAD（SKILL.md:54、`tests/merge-ff.tests.ps1`）；live 測試本輪未實跑 | [archive/done-backend-merge-ff-action-20261015.md](archive/done-backend-merge-ff-action-20261015.md) |
 | 2026-10-20 | 2026-10-20 完成（backend v2.18.0，`tests/rebase-continue.tests.ps1` live R1-R4 GREEN；同日 v2.18.1 補 push 被拒整合重推，R1-R6 GREEN）；新增 `rebase-continue` action，讓卡在 rebase 衝突的 NAS 主工作樹可正規收尾，不再請使用者允許原生 ssh | [archive/done-backend-rebase-continue-action-20261020.md](archive/done-backend-rebase-continue-action-20261020.md) |
@@ -200,7 +201,6 @@
 | 2026-10-19 | 2026-10-19 新增待辦：`/close-check-rumi` 步驟 3／4 的 verify 每次都要臨時組腳本 | [items/todo-close-check-verify-one-shot-script-20261019.md](items/todo-close-check-verify-one-shot-script-20261019.md) |
 | 2026-10-21 | 2026-10-21 新增待辦（sgb-spec-gate 基準）：`skill/synology-git-backend` tests/self 15／19 在 `run-self-tests.ps1` 下恆 RED（source 含 asset 名稱即被判網路指令） | [items/todo-sgb-selftest-baseline-red-20261021.md](items/todo-sgb-selftest-baseline-red-20261021.md) |
 | 2026-10-21 | 2026-10-21 新增機制待辦（/auto-project-run 對 v2.19.0 實跑 gate）：backend 升版沒有強制跑 `/sgb-spec-gate`，且 gate 以類別彙總、新增違規（`merge-ff` 未讀 DryRun、無測試標記）不增加計數——加基準比對＋升版規則 | [items/todo-sgb-spec-gate-regression-guard-20261021.md](items/todo-sgb-spec-gate-regression-guard-20261021/item.md) |
-| 2026-10-21 | 2026-10-21 新增機制待辦（/auto-project-run 封存前 consistency ORPHANED×2）：他 session 新增 item 未同時加 STATE.md 列；建 item 流程發布前跑 consistency 或提供建 item＋加列 helper，完成時補登兩列 | [items/todo-item-created-without-state-row-20261021.md](items/todo-item-created-without-state-row-20261021/item.md) |
 | 2026-10-21 | 2026-10-21 新增機制待辦（/auto-project-run 封存時 helper 報錯，使用者裁示記成待辦）：`archive_item.py` 只認「項目／完成日期／說明」表頭，本專案已完成表是「日期／摘要／檔案」，每次結案都得手動封存 | [items/todo-archive-item-helper-header-mismatch-20261021.md](items/todo-archive-item-helper-header-mismatch-20261021.md) |
 | 2026-10-21 | 2026-10-21 新增待辦（project-run 發現）：backend v2.21.0 `verify-published` 一律失敗，`New-RemoteGitRunner` 的 `GetNewClosure` scriptblock 看不到 `Get-ShQuote`，發布後沒有 backend 認可的驗證路徑，且無測試走到該路徑 | [items/todo-sgb-verify-published-shquote-closure-20261021.md](items/todo-sgb-verify-published-shquote-closure-20261021.md) |
 
@@ -257,3 +257,4 @@
 | [todo-publish-paths-dirty-tree-fallback-20261021](items/todo-publish-paths-dirty-tree-fallback-20261021.md) | pending |
 | [sgb：NAS working tree 殘留只含 autostash 的 .git/rebase-merge 時，所有發布在 pull --rebase 失敗，修復序列應做成 backend action](items/todo-sgb-stale-rebase-merge-autostash-recover-20261021.md) | pending |
 | [synology-git-backend：sync-upload-ahead 遇 baseline guard 拒絕時，應提示「先 read 記錄 baseline」而不是只丟拒絕訊息](items/todo-sgb-sync-upload-ahead-auto-read-baseline-20261021.md) | pending |
+| [todo-fixorphan-flat-history-collides-with-section12-20261022](items/todo-fixorphan-flat-history-collides-with-section12-20261022.md) | pending |
