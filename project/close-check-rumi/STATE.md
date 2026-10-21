@@ -1573,3 +1573,6 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [agent-workspace 有 synocam-web-ui-autotest 他人 WIP（17 檔）未同步](items/close-check-rumi-item-20261021-120000-4b9e-aw-synocam-autotest-wip-agent-docs-skipped.md) | pending |
 | [閘門報出既有 item ea86 的 reverify block 不合法](items/close-check-rumi-item-20261021-095015-a1c4-gate-flags-ea86-bad-reverify-block.md) | pending |
 | [NAS agent-workspace 有他人未推送 commit 與持續中的 synocam 未提交內容](items/close-check-rumi-item-20261021-095015-b8e2-aw-peer-unpushed-commit-4c499cce-and-wip-persist.md) | pending |
+| [agent-workspace 的 synocam-web-ui-autotest 他人 WIP 與 r17 大型 run 產物未提交](items/close-check-rumi-item-20261021-130000-a1c7-aw-r17-synocam-wip-and-large-run-artifacts-uncommitted.md) | pending |
+| [synology-agent-script 的 archive-move 因 archiveShareRoot 未設定而無法使用](items/close-check-rumi-item-20261021-130000-b2d8-archive-move-archiveshareroot-empty.md) | pending |
+| [synocam-web-ui-autotest 測試 repo 的 r17 本地 commit 尚未 push（等使用者同意）](items/close-check-rumi-item-20261021-130000-c3e9-synocam-autotest-test-repo-local-commits-not-pushed.md) | pending |
