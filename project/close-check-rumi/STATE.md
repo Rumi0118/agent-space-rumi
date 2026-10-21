@@ -1591,3 +1591,4 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [agent-workspace 內他人併發未提交檔案已跳過（r18 收尾同步未納入）](items/close-check-rumi-item-20261021-163000-a2b4-aw-peer-wip-skipped-at-r18-close.md) | pending |
 | [synocam-autotest r18 收尾：五項需使用者價值裁示的事項（第 90 列次數、D 文字、混合 commit、release_counter log、鎖 log 缺口）](items/close-check-rumi-item-20261021-163000-f1a9-synocam-r18-five-user-rulings-pending.md) | pending |
 | [sgb sync-upload-ahead TempWorktree 後 verify-published 誤判 hop 不一致，且 basehash 過舊需覆寫旗標](items/close-check-rumi-item-20261021-171000-c3e8-sgb-tempworktree-verify-published-false-negative.md) | pending |
+| [本機 agent-space-rumi clone 正被其他 session 直接修改 synology-git-backend（v2.19.0 merge-ff）](items/close-check-rumi-item-20261021-125500-c9e4-local-space-clone-sgb-v2190-peer-wip-active.md) | pending |
