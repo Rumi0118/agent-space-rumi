@@ -321,3 +321,10 @@ SELF-TESTS: run=22 green=6 red=16
 ```
 
 與 `## Baseline` 比對：Baseline 的 5 個 GREEN 仍 GREEN；RED 集合＝Baseline 的 15 個＋`synology-git-backend-spec-gate-no-new`；新增的 `synology-git-backend-read-ref-v2200` 是 v2.20.0 作者的 GREEN。`spec-gate-no-new` 的 RED 是守門機制如設計抓到 v2.20.0 帶進來的新違規（`NEW C13-test-markers read-ref.tests.ps1`，gate 帶基準檔 exit 3、`SUMMARY mismatches=21 new=1 stale=0`），不是本項造成的退步，已立 [[todo-sgb-read-ref-test-spec-markers-20261021]]；那個 item 完成後它轉 GREEN。本項的 Contract criterion 6（針對本項動手前的 v2.19.0 樹）在 b2 w3 已以 `run=21 green=6 red=15` 驗證。
+
+## 追加（2026-10-21，/auto-project-run 第 5 輪，本項暫停中，只記觀察）
+
+- 本機 clone `37fcd4a`（backend v2.21.0，`e2a4163` 由另一 session 發布）實跑 `check-sgb-spec.ps1 -BaselineFile tests/spec-gate/baseline-subjects.txt`：exit 3，`NEW C13-test-markers read-ref.tests.ps1`、`SUMMARY mismatches=21 new=1 stale=0`；前後 `git status --porcelain` 相同。v2.21.0 本身沒有再帶進新的 NEW（唯一的 NEW 仍是 v2.20.0 的 read-ref 測試）。
+- 但 v2.21.0 是在 SKILL.md 已寫明「發布 `synology-git-backend.ps1` 變更前 gate 不得有 NEW／STALE」之後、gate 仍 exit 3 的狀態下發布的：規則只靠 `run-self-tests.ps1` 的 `synology-git-backend-spec-gate-no-new` 呈現，發布路徑上沒有任何一步會擋。且 no-new 已因 read-ref 那一筆恆 RED，下一筆新違規不會讓任何狀態改變（只是多一行 NEW），等於守門在「已紅」狀態下失效。
+- 對本項的意義：(1) 先讓 gate 回到 new=0（[[todo-sgb-read-ref-test-spec-markers-20261021]]），守門才重新有訊號；(2) 機制缺口第 1 點（升版要求跑 gate）目前只落在文件＋self-test，不在發布路徑上——續跑時於總檢查／收尾評估是否需要把 gate 實跑接到版本發布檢查（例如 `check-version-and-publish-scope`），或另立 item，不在本輪決定。
+- 本項卡住的 Contract 審查迴圈原因已在 agent-workspace `asset-maintain/project-running-maintain/items/todo-contract-review-loop-no-stop-rule-20261021.md` 立項。

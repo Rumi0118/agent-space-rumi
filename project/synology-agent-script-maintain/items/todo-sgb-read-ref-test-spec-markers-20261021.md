@@ -17,3 +17,8 @@ source: /project-run todo-sgb-spec-gate-regression-guard-20261021 (the new gate 
 ## 方向
 
 在 `tests/read-ref.tests.ps1` 加 `# Mode: Live` 與適當的 `# SPEC-8.<n>`（它驗的是 baseline 與 NAS 主樹落後情境，最接近第 6 類），並依「基準檔只減不增」把該類別在 `baseline-subjects.txt` 變成已有標記測試而不再違規的行（`C13-categories 6`）刪掉；然後 gate 帶基準檔回 exit 1、`synology-git-backend-spec-gate-no-new` 回 GREEN。標記選哪一類由測試作者判斷。
+
+## 追加（2026-10-21，/auto-project-run 第 5 輪）
+
+- 對 v2.21.0（`37fcd4a`）重跑 gate 帶基準檔：仍是 `NEW C13-test-markers read-ref.tests.ps1`、exit 3，v2.21.0 沒有修也沒有新增 NEW。v2.21.0 是在 gate exit 3 狀態下發布的，見 [[todo-sgb-spec-gate-regression-guard-20261021]] 本日追加：本項不修，守門會一直處於「已紅」狀態，下一筆新違規不會改變任何結果。這是本項優先的理由。
+- 本項在 STATE.md 無索引列（ORPHANED，regression-guard 原定收尾時補）；已記於 [[todo-item-created-without-state-row-20261021]]。
