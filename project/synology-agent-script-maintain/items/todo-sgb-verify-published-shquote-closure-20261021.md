@@ -19,3 +19,7 @@ status: todo
 
 - 重現失敗：在本機部署副本（與 repo 內 `skill/synology-git-backend/synology-git-backend.ps1` 內容相同，`GetNewClosure` 仍在第 631 行）以 SKILL 規定的呼叫形式 `powershell -NoProfile -File "<home>\.claude\skills\synology-git-backend\synology-git-backend.ps1" -Action verify-published -Commit f3dcef5 -RemoteHost … -Port 23231 -SshUser root -SshKey … -RemoteRoot /home/jenkins/agent-space-rumi` 執行，結果 `OK verify-published`、exit 0；同樣參數的 `-Action rev-parse`（不帶 `-Ref`）也 exit 0。
 - 也就是說錯誤只在某些呼叫條件下出現（原 run 的呼叫形式、被呼叫的 repo、或 PowerShell 宿主未記錄）。修之前先寫出能穩定重現的測試（記下呼叫形式與 repo），沒有重現就不能證明修好；本項不封存。
+
+## 追加（2026-10-22，/project-run item-created-without-state-row）
+
+- 重現了：`verify-published -Commit 386ee9a... -BranchName master -RemoteRoot /home/jenkins/agent-space-rumi`（緊接在 `sync-upload-ahead -TempWorktree` 發布之後，用 `-File` 與 `& script` 兩種形式）在 script 第 623 行拋 `Get-ShQuote` not found；同一 run 較早對 agent-framework 與 agent-space-rumi 的 verify-published 都成功。失敗那次是對 agent-space-rumi 的第二次發布驗證。run 改以 `git fetch origin` 確認 `origin/master` 含發布 sha 作為證據。
