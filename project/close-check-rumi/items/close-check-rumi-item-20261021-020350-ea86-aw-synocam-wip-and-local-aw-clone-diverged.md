@@ -18,6 +18,5 @@
 - 確認那次 NAS 到上游的 push 是否真的完成（`797682a` 之後是否與上游一致）。
 
 ```reverify
-check: powershell -NoProfile -File C:/Users/User/.claude/skills/synology-git-backend/synology-git-backend.ps1 -Action verify-published -RemoteRoot //home/jenkins/agent-workspace
-still-true-if: exit-nonzero
+manual: verify-published on agent-workspace and the synocam WIP state need a human check (powershell is not an allowed reverify command)
 ```
