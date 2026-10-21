@@ -1578,3 +1578,16 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [synocam-web-ui-autotest 測試 repo 的 r17 本地 commit 尚未 push（等使用者同意）](items/close-check-rumi-item-20261021-130000-c3e9-synocam-autotest-test-repo-local-commits-not-pushed.md) | pending |
 | [agent-framework 本機 clone 有已改好但未 publish 的 gate／project-run 修改（灰色地帶三項補法）](items/close-check-rumi-item-20261021-100000-7d2f-gray-zone-fix-unpublished-agent-framework-edits.md) | pending |
 | [r16（round-20261020c）留給使用者的裁示項：B 類判定標準、test_0027 SRTP、DC400 ONVIF 400 等未歸因失敗](items/close-check-rumi-item-20261021-101500-e4a1-r16-pending-rulings-and-unattributed-failures.md) | pending |
+| [本機 agent-framework clone 有 peer session 的 project-run-local 未提交改動、NAS space-rumi 有 reverify pyc 未追蹤檔](items/close-check-rumi-item-20261021-101900-c4f2-fw-peer-wip-and-space-pyc.md) | pending |
+| [本機 agent-framework clone 有 gate／project-run 未提交改動且落後 1 commit，framework-install 因 DIRTY 拒絕](items/close-check-rumi-item-20261021-105500-f1a2-local-fw-dirty-gate-and-project-run-edits.md) | pending |
+| [self-tests item 第 3 輪 /gate-qa 為 FAIL：item 資料夾缺 runner 逐支輸出，check-references 只涵蓋 11/31 個改動路徑](items/close-check-rumi-item-20261021-105600-f2b3-self-tests-item-gate-qa-fail-missing-runner-outputs.md) | pending |
+| [NAS 上 agent-workspace／agent-space-rumi 有他人未提交 WIP、已部署的 project-run-local 指令與 repo 不一致](items/close-check-rumi-item-20261021-110836-e7a1-asr-aw-wip-and-framework-command-mismatch.md) | pending |
+| [check-gate-ready 已發布；本機 agent-framework 仍被他人未提交修改擋住 install；本機 agent-workspace clone 無法對齊](items/close-check-rumi-item-20261021-122500-b6f3-fw-check-gate-ready-published-fw-dirty-install-refused.md) | pending |
+| [agent-space-rumi 內他人未提交的 STATE.md 列與待辦檔已跳過（gate-qa-round 收尾）](items/close-check-rumi-item-20261021-124500-3f7a-asr-state-rows-and-items-peer-wip-uncommitted.md) | pending |
+| [asset-set 的 tests/self 有 14 支長期紅燈（寫死舊路徑與不存在的部署路徑）](items/close-check-rumi-item-20261021-124500-8b21-asset-set-self-tests-14-red-hardcoded-paths.md) | pending |
+| [/project-run-local 步驟 1 通過與否待使用者裁示，與 SKILL 對 BLOCKED 任務的算法缺口](items/close-check-rumi-item-20261021-150000-e7a4-step1-ruling-pending-and-prl-blocked-gap.md) | pending |
+| [project-run-local v0.4.0 已交付，但 NAS item 的 Done 第 3 條（真實失敗任務重跑並記每輪平均時間）尚未完成](items/close-check-rumi-item-20261021-153000-a8c1-prl-v040-done3-real-rerun-not-done.md) | pending |
+| [2026-10-21 close-check-rumi：agent-workspace 與 agent-space-rumi 他人未提交內容跳過，兩 repo 未完全同步](items/close-check-rumi-item-20261021-153000-b7d2-peer-wip-aw-synocam-autotest-and-space-state-skipped.md) | pending |
+| [agent-workspace 內他人併發未提交檔案已跳過（r18 收尾同步未納入）](items/close-check-rumi-item-20261021-163000-a2b4-aw-peer-wip-skipped-at-r18-close.md) | pending |
+| [synocam-autotest r18 收尾：五項需使用者價值裁示的事項（第 90 列次數、D 文字、混合 commit、release_counter log、鎖 log 缺口）](items/close-check-rumi-item-20261021-163000-f1a9-synocam-r18-five-user-rulings-pending.md) | pending |
+| [sgb sync-upload-ahead TempWorktree 後 verify-published 誤判 hop 不一致，且 basehash 過舊需覆寫旗標](items/close-check-rumi-item-20261021-171000-c3e8-sgb-tempworktree-verify-published-false-negative.md) | pending |
