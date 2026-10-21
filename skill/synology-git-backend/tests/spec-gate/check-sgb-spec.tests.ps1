@@ -100,9 +100,10 @@ function Edit-Fixture {
 }
 
 function Invoke-Gate {
-    param([string]$Root, [string]$BaseRef = '')
+    param([string]$Root, [string]$BaseRef = '', [string]$BaselineFile = '')
     $a = @('-NoProfile', '-File', $gate, '-SpecPath', "$Root\SPEC.md", '-DeployRoot', "$Root\deploy", '-SkillRoot', "$Root\repo\skill\synology-git-backend", '-RepoRoot', "$Root\repo")
     if ($BaseRef) { $a += @('-BaseRef', $BaseRef) }
+    if ($BaselineFile) { $a += @('-BaselineFile', $BaselineFile) }
     $out = & powershell @a 2>&1
     return [pscustomobject]@{ Code = $LASTEXITCODE; Text = (($out | ForEach-Object { "$_" }) -join "`n") }
 }
@@ -161,14 +162,102 @@ $cases = @(
     @{ n = 'non-ASCII in SKILL (AC21)'; f = "$S\SKILL.md"; e = { param($t) $t + [string][char]0x4E2D + "`n" }; p = 'MISMATCH AC21' }
     @{ n = 'CHECKLIST.md created (AC21)'; f = "$S\CHECKLIST.md"; e = { param($t) '# x' }; p = 'MISMATCH AC21' }
 )
+$subjectGaps = @()
+$subjectNonAscii = @()
 foreach ($c in $cases) {
     $r = New-Fixture
     $target = Join-Path $r $c.f
     if (-not (Test-Path $target)) { [IO.File]::WriteAllText($target, '', [Text.UTF8Encoding]::new($false)) }
     Edit-Fixture -Root $r -RelPath $c.f -Edit $c.e
-    Assert-Case $c.n (Invoke-Gate $r) 1 $c.p
+    $g = Invoke-Gate $r
+    Assert-Case $c.n $g 1 $c.p
+    # every MISMATCH needs at least one SUBJECT line with the same check-id; SUBJECT text stays ASCII
+    $subIds = @([regex]::Matches($g.Text, '(?m)^SUBJECT (\S+) ') | ForEach-Object { $_.Groups[1].Value })
+    foreach ($m in [regex]::Matches($g.Text, '(?m)^MISMATCH \S+ (\S+) ')) { if ($m.Groups[1].Value -notin $subIds) { $subjectGaps += "$($c.n): $($m.Groups[1].Value)" } }
+    foreach ($m in [regex]::Matches($g.Text, '(?m)^SUBJECT .*$')) { if ($m.Value -match '[^\x20-\x7E]') { $subjectNonAscii += $m.Value } }
     Remove-Item -Recurse -Force $r
 }
+if ($subjectGaps.Count -eq 0) { $pass++; Write-Output 'GREEN every MISMATCH line has a same-check-id SUBJECT line (all breakage cases)' } else { $fail++; Write-Output "RED   MISMATCH without SUBJECT: $($subjectGaps -join '; ')" }
+if ($subjectNonAscii.Count -eq 0) { $pass++; Write-Output 'GREEN SUBJECT lines are ASCII' } else { $fail++; Write-Output "RED   non-ASCII SUBJECT: $($subjectNonAscii -join '; ')" }
+
+# ---- baseline mode (-BaselineFile): cases a-g -------------------------------------
+function Get-SubjectFile {
+    param($GateResult, [string]$Path)
+    $ls = @([regex]::Matches($GateResult.Text, '(?m)^SUBJECT (.+)$') | ForEach-Object { $_.Groups[1].Value.TrimEnd("`r") })
+    [IO.File]::WriteAllText($Path, ((@('# fixture baseline') + $ls) -join "`n") + "`n", [Text.UTF8Encoding]::new($false))
+}
+function Add-NewMutatingAction {
+    param([string]$Root, [string]$Name)
+    Edit-Fixture -Root $Root -RelPath "$S\$B" -Edit {
+        param($t)
+        $t = $t.Replace("'nas-rev-sync')", "'nas-rev-sync','$Name')")
+        $t = $t.Replace("'rebase-continue')", "'rebase-continue', '$Name')")
+        $t = [regex]::Replace($t, 'has (\d+) Actions', { param($m) "has $([int]$m.Groups[1].Value + 1) Actions" })
+        $t = $t.TrimEnd()
+        $t = $t.Substring(0, $t.Length - 1) + "    '$Name' {`r`n        Write-SgbResult -Status 'COMPLETED'`r`n    }`r`n}`r`n"
+        $t
+    }
+    Edit-Fixture -Root $Root -RelPath "$S\SKILL.md" -Edit { param($t) $t.Replace("`n`n## SPEC gate", "`n- $Name`n`n## SPEC gate") }
+    Edit-Fixture -Root $Root -RelPath "$S\README.md" -Edit { param($t) $t + "- $Name`n" }
+}
+$noDryEdit = { param($t) $t.Replace("        if (`$DryRun) { Write-SgbResult -Status 'BLOCKED'; exit 1 }`r`n        Write-SgbResult -Status 'COMPLETED'`r`n    }`r`n    'remove' {", "        Write-SgbResult -Status 'COMPLETED'`r`n    }`r`n    'remove' {") }
+$bl = Join-Path ([IO.Path]::GetTempPath()) ("sgbgate-bl-" + [guid]::NewGuid().ToString('N').Substring(0, 8) + '.txt')
+
+# (a) new mutating action that never reads DryRun, existing violation already in the baseline
+$r = New-Fixture
+Edit-Fixture -Root $r -RelPath "$S\$B" -Edit $noDryEdit
+Get-SubjectFile (Invoke-Gate $r) $bl
+Add-NewMutatingAction $r 'brand-new'
+$g = Invoke-Gate $r '' $bl
+Assert-Case 'baseline (a): new action without DryRun gives NEW C03-dryrun and exit 3' $g 3 '(?m)^NEW C03-dryrun brand-new\s*$'
+if ($g.Text -match '(?m)^NEW C03-dryrun write\s*$') { $fail++; Write-Output 'RED   baseline (a): already-baselined write was reported NEW' } else { $pass++; Write-Output 'GREEN baseline (a): already-baselined write is not NEW' }
+Remove-Item -Recurse -Force $r
+
+# (b) new test file without markers
+$r = New-Fixture
+Get-SubjectFile (Invoke-Gate $r) $bl
+[IO.File]::WriteAllText("$r\$S\tests\case9.tests.ps1", "Write-Output ok`n", [Text.UTF8Encoding]::new($false))
+Assert-Case 'baseline (b): new test file without markers gives NEW C13-test-markers case9 and exit 3' (Invoke-Gate $r '' $bl) 3 '(?m)^NEW C13-test-markers case9\.tests\.ps1\s*$'
+Remove-Item -Recurse -Force $r
+
+# (c) one baselined violation fixed: STALE, exit 4
+$r = New-Fixture
+Edit-Fixture -Root $r -RelPath "$S\$B" -Edit $noDryEdit
+Get-SubjectFile (Invoke-Gate $r) $bl
+Remove-Item -Recurse -Force $r
+$r = New-Fixture
+Assert-Case 'baseline (c): fixed violation gives STALE C03-dryrun write and exit 4' (Invoke-Gate $r '' $bl) 4 '(?m)^STALE C03-dryrun write\s*$'
+Remove-Item -Recurse -Force $r
+
+# (d) unchanged: exit 1, no NEW / STALE
+$r = New-Fixture
+Edit-Fixture -Root $r -RelPath "$S\$B" -Edit $noDryEdit
+Get-SubjectFile (Invoke-Gate $r) $bl
+Assert-Case 'baseline (d): unchanged tree exits 1 with no NEW or STALE' (Invoke-Gate $r '' $bl) 1 '^(?s)(?!.*(?m)^(NEW|STALE) )'
+Remove-Item -Recurse -Force $r
+
+# (e) baseline file missing: usage error
+$r = New-Fixture
+Assert-Case 'baseline (e): missing baseline file exits 2' (Invoke-Gate $r '' (Join-Path ([IO.Path]::GetTempPath()) 'sgbgate-no-such-baseline.txt')) 2 'USAGE'
+Remove-Item -Recurse -Force $r
+
+# (f) without -BaselineFile: no NEW / STALE output, same exit codes as before
+$r = New-Fixture
+Edit-Fixture -Root $r -RelPath "$S\$B" -Edit $noDryEdit
+Assert-Case 'baseline (f): without -BaselineFile exit stays 1 and no NEW/STALE line' (Invoke-Gate $r) 1 '^(?s)(?!.*(?m)^(NEW|STALE) )(?=.*MISMATCH AC1 C03-dryrun)'
+Remove-Item -Recurse -Force $r
+$r = New-Fixture
+Assert-Case 'baseline (f): without -BaselineFile compliant tree still exits 0' (Invoke-Gate $r) 0 '^(?s)(?!.*(?m)^(NEW|STALE) )'
+Remove-Item -Recurse -Force $r
+
+# (g) shifting a violating code line down gives neither NEW nor STALE
+$r = New-Fixture
+Edit-Fixture -Root $r -RelPath "$S\$B" -Edit { param($t) $t + "Write-Output 'ssh ... git stash push -u'`r`n" }
+Get-SubjectFile (Invoke-Gate $r) $bl
+Edit-Fixture -Root $r -RelPath "$S\$B" -Edit { param($t) $t.Replace("`r`nparam(", "`r`n`r`n`r`n`r`nparam(") }
+Assert-Case 'baseline (g): line shift gives no NEW or STALE and exit 1' (Invoke-Gate $r '' $bl) 1 '^(?s)(?!.*(?m)^(NEW|STALE) )(?=.*MISMATCH AC5 C05-stash-advice)'
+Remove-Item -Recurse -Force $r
+Remove-Item -Force $bl -ErrorAction SilentlyContinue
 
 # sidecar under -Force (AC-NONE): write block records the baseline sidecar only when -not $Force
 $r = New-Fixture

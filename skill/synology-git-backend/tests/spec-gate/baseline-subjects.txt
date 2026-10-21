@@ -1,0 +1,78 @@
+# baseline-subjects.txt: SUBJECT keys the SPEC gate reports on backend v2.19.0 (21 mismatches). Pure ASCII.
+# Rule: this file may only shrink. Never add a key to hide a new violation; fix the backend instead.
+C03-dryrun write
+C03-dryrun remove
+C03-dryrun move
+C03-dryrun publish
+C03-dryrun archive-plan
+C03-dryrun push-files
+C03-dryrun delete-branch
+C03-dryrun write-commit
+C03-dryrun remove-commit
+C03-dryrun nas-commit-native
+C03-dryrun sync-upload-ahead
+C03-dryrun rebase-continue
+C03-dryrun merge-ff
+C04-result-fields repo
+C04-result-fields branch
+C04-result-fields action
+C04-result-fields requested_paths
+C04-result-fields published
+C04-result-fields verified
+C04-result-fields side_effects
+C04-result-fields requires_user_authorization
+C04-result-fields safe_next_action
+C04-statuses COMPLETED
+C04-statuses ALREADY_SYNCED
+C04-statuses BLOCKED
+C04-partial-exit WarnOnPushFailure
+C05-stash-advice (a) SSH stash them first: ssh ... 'cd $RemoteRoot && git stash push -u -- <noise-paths>'
+C05-stash-advice Write-Output "WARNING: autostash could not re-apply cleanly after the rebase -- another session's uncommitted changes are kept in the newest 'git stash' entry on the NAS (and may carry conflict markers). The rebase and the commit are fine; resolve with 'git stash pop' there. The push below still runs."
+C05-autostash Invoke-SSH -RemoteCmd "cd $RemoteRoot && git pull --rebase --autostash origin $pq" -Desc 'pull --rebase'
+C05-autostash Invoke-SSH -RemoteCmd "cd $RemoteRoot && git pull --rebase --autostash origin" -Desc 'pull --rebase'
+C05-autostash if ((Invoke-RcRaw "cd '$RemoteRoot' && git pull --rebase --autostash $UpstreamRemote $BranchName") -ne 0) {
+C05-add-all Invoke-SSH -RemoteCmd "cd $RemoteRoot && git add -A" -Desc 'git add -A' | Out-Null
+C05-ssh-loglevel & ssh -p $Port -i $SshKeyPath "${SshUser}@${RemoteHost}" "rm -f $tmpRemote $tmpRemote.paths" 2>$null | Out-Null
+C06-silent-probe Invoke-SSH-Silent
+C07-verify-published verify-published
+C08-nas-rev-sync nas-rev-sync
+C09-action-count header
+C09-dead-claude-skills if ($RemoteRoot -ne '/home/jenkins/claude-skills') { return }
+C09-dead-claude-skills if ($Action -notin @('rev-parse', 'diff-paths') -and $RemoteRoot -eq '/home/jenkins/claude-skills') {
+C09-force-contradiction Force
+C11-parallel-engine native-publish-verify.ps1
+C11-parallel-engine-doc docs
+C13-test-markers check-asset-shape.tests.ps1
+C13-test-markers check-remote-sync.tests.ps1
+C13-test-markers check-version-and-publish-scope.tests.ps1
+C13-test-markers hook-version-check.tests.ps1
+C13-test-markers identity-defaults-live.tests.ps1
+C13-test-markers identity-defaults.tests.ps1
+C13-test-markers local-path-normalizer.tests.ps1
+C13-test-markers merge-ff.tests.ps1
+C13-test-markers nas-rev-sync.tests.ps1
+C13-test-markers nas-sync-actions.tests.ps1
+C13-test-markers publish-dir-prefix-nested.tests.ps1
+C13-test-markers publish-many-paths.tests.ps1
+C13-test-markers publish-pull-autostash.tests.ps1
+C13-test-markers publish-staged-deletion.tests.ps1
+C13-test-markers publish-temp-worktree.tests.ps1
+C13-test-markers rebase-continue.tests.ps1
+C13-test-markers remote-root-normalizer.tests.ps1
+C13-test-markers remove-prune-and-write-verify.tests.ps1
+C13-categories 1
+C13-categories 2
+C13-categories 3
+C13-categories 4
+C13-categories 5
+C13-categories 6
+C13-categories 7
+C13-categories 8
+C13-hardcoded-path check-remote-sync.tests.ps1
+C13-hardcoded-path local-path-normalizer.tests.ps1
+C13-hardcoded-path nas-sync-actions.tests.ps1
+C13-offline-runner run-offline
+C14-sidecar-under-force if ($newHash) { Set-Content -Path $baseHashFile -Value $newHash -Encoding ASCII -NoNewline }
+C14-sidecar-under-force if ($newHash) { Set-Content -Path $baseHashFile -Value $newHash -Encoding ASCII -NoNewline } #2
+C14-sidecar-under-force if ($newHash) { Set-Content -Path "$($it.local).basehash" -Value $newHash -Encoding ASCII -NoNewline }
+C14-sidecar-under-force if ($newHash) { Set-Content -Path "$($it.local).basehash" -Value $newHash -Encoding ASCII -NoNewline } #2

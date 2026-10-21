@@ -91,10 +91,10 @@ spec: ../Synology-git-backend-SPEC.md
 
 | branch | 狀態 | commit | COMPLETE 記錄 |
 |---|---|---|---|
-| b1-gate-baseline-mode（腳本＋fixture 測試＋基準檔） | PENDING | - | - |
+| b1-gate-baseline-mode（腳本＋fixture 測試＋基準檔） | COMPLETE | 見 Session Log（本機 commit 後記） | `2026-10-21T08:20:28Z	exec-20261021-sgb-gate-baseline-b1	COMPLETE	items=3	user_prompt_hash=3e913922` |
 | b2-enforcement-docs（tests/self 測試＋SKILL／README／USER-PROMPT／command／部署副本） | PENDING | - | - |
 
-- 下一步：建 execute-target、b1 的 execute-item design。
+- 下一步：b2 的 execute-item（新 context、coverage-pass、tests/self 測試、文件、部署副本）。
 - Blockers：無。
 
 ## Session Log
@@ -121,3 +121,16 @@ note: criterion 3 requires baseline-subjects.txt pure ASCII but names no check f
 verdict: PASS
 ```
 Decision on notes (non-blocking, not filed as separate items, handled inside this run's own scope): ASCII check of baseline-subjects.txt is added as a fixture/self-test assertion in b1/b2 (inside Contract criterion 3); the per-check-id subject key table is written into the gate script header and SKILL section (criterion 1/7); USER-PROMPT.md gets R1-R9 text appended. Contract is now fixed for the run.
+
+### 2026-10-21 b1 execute-item（gate 基準模式）RED -> GREEN -> COMPLETE
+
+Plan／Divide：b1 = gate 腳本（SUBJECT／`-BaselineFile`／NEW／STALE／exit 3,4,1,0,2）＋ fixture 測試 a-g ＋ 基準檔；3 個 item：w1 fixture 行為、w2 基準檔與現況一致、w3 離線／不污染／不碰範圍／既有規則。Reuse：沿用既有 gate 與其 fixture 測試，不另起新 gate。
+
+- w1 RED（實作前）：`MISSING GREEN case: baseline (a)`，且各 MISMATCH 無對應 SUBJECT 行（exit 1）。
+- w1 GREEN：`SPEC-GATE-TESTS: green=48 red=0`、`w1 GREEN`（含 baseline (a)-(g) 與 SUBJECT 配對斷言）。
+- gate 對真實 backend v2.19.0 實跑：`SUMMARY mismatches=21`，產出 78 行基準（2 行註解＋76 個 SUBJECT 鍵），純 ASCII，寫入 `tests/spec-gate/baseline-subjects.txt`。
+- w2 RED：基準檔暫時移開 -> `RED baseline file missing`（exit 1）；放回後 GREEN：`SUMMARY mismatches=21 new=0 stale=0`、`w2 GREEN`（gate 帶 `-BaselineFile` exit 1）。
+- w3 RED：在 gate 末尾暫時注入一行 `ssh root@host true` -> `RED check-sgb-spec.ps1 line 387 runs a remote command`（已還原）；GREEN：前後 `git status --porcelain -- skill/synology-git-backend` 相同、受保護檔無變更、settings.json／settings.local.json SHA256 等於 Baseline、`check-version-and-publish-scope.tests.ps1`／`check-asset-shape.tests.ps1` 皆 `[PASS]`（與 Baseline 相同：exit 0）、run-self-tests 5 個基準 GREEN 仍 GREEN、無新增 RED，`w3 GREEN`。
+- COMPLETE 記錄：`2026-10-21T08:20:28Z	exec-20261021-sgb-gate-baseline-b1	COMPLETE	items=3	user_prompt_hash=3e913922`
+- Target diff（agent-space-rumi 本機 clone，本項動過的檔）：`skill/synology-git-backend/tests/spec-gate/check-sgb-spec.ps1`、`.../check-sgb-spec.tests.ps1`、`.../baseline-subjects.txt`（新）；無部署副本。
+- 工具缺口（尚未立項）：temp-worktree 發布時 baseline guard 看不到 origin 獨有檔；b1 收尾後與 `todo-sgb-sync-upload-ahead-auto-read-baseline-20261021` 併案處理。
