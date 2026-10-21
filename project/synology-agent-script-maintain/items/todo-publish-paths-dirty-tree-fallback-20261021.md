@@ -15,3 +15,8 @@ disposition_note: 未實作，需使用者裁示是否加入工具層
 **為什麼 agent 不能直接處理**：修改 `synology-git-backend.ps1` 是治理資產變更，需使用者裁示；且 stash／autostash 會動到他人檔案，不能當作替代。
 
 **建議下一步**（方向，未採用）：publish 在 `pull --rebase` 因 dirty tree 失敗且有 `-Paths` 時，自動走上述暫時 worktree 路徑，成功後印出「NAS 本地副本與 origin 同內容的 commit 日後 rebase 會自動略過」；加測試（fake remote、dirty tree 情境）。
+
+## 追加（2026-10-21，/auto-project-run）
+
+- 與核心文件對照：SPEC §4「範圍外存在 dirty files 時，預設停止，不得自動清理或納入提交」、§2.4 Fail Closed。本項方向（dirty 時自動改走暫時 worktree）屬 SPEC 合規範圍的行為變更，歸 [[todo-sgb-publish-contract-spec-20261020]]（主 item，AC5 反 autostash／stash）處理；`/sgb-spec-gate` 現行 `C05-autostash`、`C05-stash-advice` MISMATCH 即此類。實作前以主 item Plan 決定，不單獨改 backend。
+- 本項在 STATE.md 無索引列（ORPHANED，封存前即存在）；依 /auto-project-run 規則本輪不補，記於 [[todo-item-created-without-state-row-20261021]]。

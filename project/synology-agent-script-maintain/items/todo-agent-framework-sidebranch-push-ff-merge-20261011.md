@@ -18,3 +18,7 @@
 ## 建議下一步
 
 在 synology-agent-script 新增 action（例如 `af-push -Branch master`），內含 NAS 端 dirty 檢查、ff-only 失敗即停、刪除側分支；之後一併評估收編 aw-*.sh。
+
+## 追加（2026-10-21，/auto-project-run）
+
+- NAS 端 ff-merge 這一半已有 backend action：`merge-ff`（v2.19.0，`ba39c05`；見 [archive/done-backend-merge-ff-action-20261015.md](../archive/done-backend-merge-ff-action-20261015.md)），刪除 NAS-only 側分支由同版 `delete-branch` 處理。本項剩下的是把「側分支 push → merge-ff → delete-branch」包成單一入口並評估收編 aw-*.sh，仍待辦。

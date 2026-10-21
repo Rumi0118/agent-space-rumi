@@ -264,3 +264,8 @@ AC6 要求「腳本寫成前看到測試 RED」的輸出。實作當時的 RED �
 
 - 2026-10-21：讀 SPEC、主 item Contract、backend 原始碼（24 action、`$mutatingActions`、反模式位置）；寫 `## Contract`（13 AC／15 對照列），`check-contract-ready.ps1` GREEN，commit `9a6f539`（write-commit，顯式連線參數）。轉 folder 形式，commit `cd20f30`（sync-upload-ahead）。發布 STATE.md 時 baseline guard 因本機無 baseline 拒絕；先 `read` 確認遠端 sha256 與我編輯前備份相同（無他人更動）再重套單行編輯，未使用強制旗標。記錄基準並開 todo。下一步 Reuse／Plan／Divide。
 - 2026-10-21（後段）：b1/b2 COMPLETE 發布（`3d948d0`、`3532592`、`5445376`、`d9ad966`）；QA 第 1、2 輪各 FAIL 於不同的新問題，逐一處理（RED 重現、sgb-9／sgb-5 措辭與引用、新增 `C02-classified`、AC12 publish action 理由）；自測 `SPEC-GATE-TESTS green=37 red=0`；對 v2.18.1 mismatches=21。使用者中止第 3 輪並指示把卡住原因記成待辦：已發布 `todo-gate-qa-non-convergent-open-ended-review`（agent-workspace `e005d610`，因他人 synocam 未提交檔案以 `-IgnoreNoise` 只提交自己的 2 檔）。本段 context 曾壓縮一次，Execution Context 為事後補記（見前述揭露）。下一步見 State Tracker。
+
+## 追加（2026-10-21，/auto-project-run 第 4 輪）
+
+- 對 backend v2.19.0（`ba39c05`，新增 `merge-ff`）離線實跑 gate（BaseRef `cd20f30`；前後 `git status --porcelain` 相同）：`mismatches=21`，與 v2.18.1 基準同數；`C02-classified` 25 個 action 全分類（14 mutating），`merge-ff` 併入 `C03-dryrun` 與 `C13-test-markers` 既有行，`C12-base-version` 轉 OK（v2.18.1 → v2.19.0）。gate 本身行為正確，但「新增違規不增加計數」與「升版未跑 gate」記為機制待辦 [[todo-sgb-spec-gate-regression-guard-20261021]]，不擴大本項範圍。
+- 本項仍停在 /gate-qa 第 3 輪前，等 [[todo-gate-qa-non-convergent-open-ended-review]]（agent-workspace，project-running-maintain）。

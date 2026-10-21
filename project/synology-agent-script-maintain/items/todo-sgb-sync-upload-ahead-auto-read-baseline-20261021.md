@@ -13,3 +13,8 @@ backend 腳本屬治理資產（synology-git-backend），修改要走 asset-set
 ## 建議下一步
 - 拒絕訊息附一行建議：先對這些路徑跑 `-Action read` 再重試；或提供 `-Action record-baseline -Paths ...`（只記錄 baseline、不寫檔）。
 - 補自測：模擬無 baseline 的既有檔，確認訊息含此提示，且不需強制旗標即可完成上傳。
+
+## 追加（2026-10-21，/auto-project-run）
+
+- 機制 item：同一缺口（無 baseline → 拒絕 → 只看得到強制旗標）已記於 [[todo-basehash-guard-no-baseline-helper-20260911]]（含 2026-10-16 三次復發）與 [[todo-write-baseline-third-recurrence-20260908]]；本項是該機制的又一個症狀。2026-10-21 同日另有兩次復發：sgb-spec-gate item 發布（見該 item Branch results）與本輪 /auto-project-run 發布 spec-gate item（`fc8d0fe`），皆以「確認遠端 = git HEAD → read 記錄 baseline → 還原自己的版本 → 重送」解決。
+- 本項在 STATE.md 無索引列（`check-state-items-consistency.ps1` ORPHANED，封存前即存在）；依 /auto-project-run 規則本輪不補，記於 [[todo-item-created-without-state-row-20261021]]。
