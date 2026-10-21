@@ -1607,3 +1607,4 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [本機 agent-workspace clone 有 13 個本地獨有 commit（Contract v12／Plan v3 紀錄）且 SPEC 檔有未提交修改，無法對齊 NAS](items/close-check-rumi-item-20261021-163500-b1d7-local-aw-clone-13-unpublished-commits-and-dirty-spec.md) | pending |
 | [2026-10-21 收尾：NAS 上 agent-workspace 與 agent-space-rumi 的他人未提交內容已跳過](items/close-check-rumi-item-20261021-163500-c2e8-nas-aw-and-space-peer-wip-skipped.md) | pending |
 | [本地 clone（framework／agent-workspace／agent-space-rumi）因本地異動無法對齊 NAS（2026-10-21 收尾）](items/close-check-rumi-item-20261021-180000-d5a3-local-clones-fw-aw-rumi-modified-not-aligned-r19.md) | pending |
+| [sgb-spec-gate-regression-guard 暫停收尾：本機 agent-space-rumi clone 分歧且有他人 WIP，space-install 跳過](items/close-check-rumi-item-20261021-180000-d4f6-sgb-gate-pause-local-clone-diverged-and-space-install-skipped.md) | pending |
