@@ -1614,3 +1614,6 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [2026-10-21 17:35 收尾：本機 agent-space-rumi clone DIRTY／分歧導致 /space-install 拒絕、NAS 端他人 WIP 未納入](items/close-check-rumi-item-20261021-173500-e4a7-space-local-clone-dirty-install-refused-and-nas-peer-wip.md) | pending |
 | [sgb sync-upload-ahead 的 -DryRun 被忽略，實際照樣 commit 並 push](items/close-check-rumi-item-20261021-193000-e5b7-sgb-sync-upload-ahead-dryrun-not-dry.md) | pending |
 | [synocam-web-ui-autotest 第 1 階段已完成，取代 e1a7／f2b8 兩筆待辦；三個 lib 庫仍有未提交變更](items/close-check-rumi-item-20261022-002311-5481-synocam-p1-done-supersedes-e1a7-f2b8-and-lib-uncommitted.md) | pending |
+| [PreToolUse hook 誤擋含 git.synology.inc 字串的本機 Bash 指令（訊息指向已退役的 claude-skills）](items/close-check-rumi-item-20261022-110000-a3c9-pretooluse-hook-false-positive-git-url-in-heredoc.md) | pending |
+| [synocam-web-ui-autotest 第 2 階段（Jenkins 入口）停在設計階段，等使用者決策後由 opus session 接手](items/close-check-rumi-item-20261022-110100-b7d2-synocam-phase2-jenkins-awaiting-decisions.md) | pending |
+| [NAS 端 agent-space-rumi 有未追蹤的 skill/close-check-rumi-scan/script/__pycache__/](items/close-check-rumi-item-20261022-110200-c4e8-nas-space-rumi-untracked-pycache.md) | pending |
