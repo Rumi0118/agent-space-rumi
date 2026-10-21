@@ -19,5 +19,7 @@
 — 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
 
 ```reverify
-manual: needs ssh
+check: nas ls /home/jenkins/agent-workspace/synocam/synocam-web-ui-autotest/runtime/items
+still-true-if: not-contains run26-2026-1015
+manual: unclear condition
 ```

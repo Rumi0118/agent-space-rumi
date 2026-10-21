@@ -24,5 +24,8 @@
 — 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
 
 ```reverify
-manual: needs ssh
+check: nas ls /home/jenkins/agent-workspace/asset-maintain/token-saving/items
+still-true-if: contains usage-report
+manual: unclear condition
+manual: command not allowed
 ```

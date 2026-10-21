@@ -24,4 +24,5 @@
 
 ```reverify
 manual: unclear condition
+manual: command not allowed
 ```

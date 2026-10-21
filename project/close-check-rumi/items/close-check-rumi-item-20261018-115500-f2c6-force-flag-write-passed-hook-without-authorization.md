@@ -19,5 +19,7 @@
 — 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
 
 ```reverify
-manual: needs ssh
+check: nas git -C /home/jenkins/agent-workspace log --oneline -3 -- synocam/synocam-web-ui-autotest/runtime/round-20261018b/REPORT.md
+still-true-if: nonempty
+manual: command not allowed
 ```

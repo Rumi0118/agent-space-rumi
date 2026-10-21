@@ -41,6 +41,8 @@ def parse_lines(blocks):
                     cond = s[len("still-true-if:"):].strip()
                     if cond in ("exit0", "exit-nonzero", "empty", "nonempty") or (
                         cond.startswith("contains ") and len(cond) > len("contains ")
+                    ) or (
+                        cond.startswith("not-contains ") and len(cond) > len("not-contains ")
                     ):
                         checks.append((pending, cond))
                     else:
@@ -66,7 +68,32 @@ def parse_lines(blocks):
 import re, shlex
 
 
+NAS_ROOT = "/home/jenkins/"
+
+
 def command_allowed(command):
+    try:
+        first = shlex.split(command)
+    except ValueError:
+        return "unparsable"
+    if first and first[0] == "nas":
+        if not first[1:] or first[1] == "nas":
+            return "bad nas command"
+        reason = _plain_allowed(command[command.index("nas") + 3:].strip())
+        if reason:
+            return reason
+        words = first[1:]
+        if any(w.startswith("~") for w in words):
+            return "tilde in nas command"
+        if any(".." in w.split("/") for w in words):
+            return "dotdot in nas command"
+        if not any(w.startswith(NAS_ROOT) for w in words):
+            return "nas path outside root"
+        return ""
+    return _plain_allowed(command)
+
+
+def _plain_allowed(command):
     if re.search(r'[;&|<>`$()\\]', command):
         return "forbidden character"
     try:
@@ -89,7 +116,7 @@ def command_allowed(command):
             return "git branch not allowed"
     return ""
 
-import os, shlex, subprocess
+import json, os, shlex, subprocess
 
 # Exit codes that mean "the command ran and gave an answer". Any other exit code
 # means the check did not run cleanly (missing path, bad usage, repo error).
@@ -118,19 +145,41 @@ def condition_holds(cond, code, out):
         return out.strip() != ""
     if cond.startswith("contains "):
         return cond[len("contains "):] in out
+    if cond.startswith("not-contains "):
+        return cond[len("not-contains "):] not in out
     return False
 
 
-def run_check(command, cond):
-    words = expand_words(shlex.split(command))
-    if words is None:
-        return (False, "cannot expand ~")
+def nas_argv(words):
+    host = os.environ.get("REVERIFY_NAS_HOST", "root@rumi725p.synology.me")
+    port = os.environ.get("REVERIFY_NAS_PORT", "23231")
     try:
-        p = subprocess.run(words, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
+        base = json.loads(os.environ.get("REVERIFY_SSH_ARGV", '["ssh"]'))
+    except ValueError:
+        base = ["ssh"]
+    remote = " ".join(shlex.quote(w) for w in words)
+    return base + ["-p", port, "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", host, "--", remote]
+
+
+def run_check(command, cond):
+    words = shlex.split(command)
+    is_nas = words[0] == "nas"
+    if is_nas:
+        words = words[1:]
+        argv = nas_argv(words)
+    else:
+        words = expand_words(words)
+        if words is None:
+            return (False, "cannot expand ~")
+        argv = words
+    try:
+        p = subprocess.run(argv, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
     except subprocess.TimeoutExpired:
         return (False, "timeout")
     except (OSError, ValueError):
         return (False, "cannot start")
+    if is_nas and p.returncode == 255:
+        return (False, "ssh failed")
     out = p.stdout.decode("utf-8", "replace")
     holds = condition_holds(cond, p.returncode, out)
     # A true condition stays STILL-TRUE (the unsafe error is a false RESOLVED).

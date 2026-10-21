@@ -17,6 +17,8 @@
 — 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
 
 ```reverify
-manual: command not allowed
+check: nas git -C /home/jenkins/agent-workspace status --short
+still-true-if: nonempty
 manual: needs ssh
+manual: unclear condition
 ```

@@ -25,6 +25,7 @@
 — 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
 
 ```reverify
+manual: local path not portable
 manual: command not allowed
 manual: needs ssh
 ```

@@ -27,4 +27,5 @@
 
 ```reverify
 manual: needs ssh
+manual: command not allowed
 ```

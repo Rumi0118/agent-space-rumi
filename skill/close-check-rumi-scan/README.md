@@ -21,3 +21,9 @@ kind: functional
 - 轉換遇到 `ssh`、白名單外、含 `/home/` 或相對路徑、方向不明的指令時一律寫成 `manual:`，不會因本機查不到而被誤判成 `RESOLVED`；追加 block 時不改動原文任何位元組，已有 block 的 item 不重複追加。
 - 自測 `tests/gate_test.py` 與 `tests/convert_test.py` 涵蓋閘門的通過與各種失敗、截止點選項、不執行檢查、參數錯誤，以及轉換的抽取、組裝、追加、冪等與不改原文，且全部通過。
 - 已在真實 close-check-rumi 待辦上重跑 `reverify.py`，`NO-BLOCK` 只剩原本就沒有重驗方式的項目。
+- reverify block 支援 `check: nas <指令>`：由 `reverify.py` 以固定主機的 ssh 在 NAS 上執行唯讀指令；`nas` 之後的指令套用與本機相同的白名單、禁字元與禁 `--output`，另要求至少一個 `/home/jenkins/` 開頭的絕對路徑、不得含 `~` 與 `..`；主機與連接埠固定（可由環境變數覆蓋供測試），不接受 block 內指定主機。
+- `nas` check 連不上或 ssh 本身失敗（結束碼 255）一律 `ERROR`，不會因條件 `exit-nonzero` 或 `empty` 成立而變成 `STILL-TRUE`，更不會 `RESOLVED`。
+- `still-true-if` 新增 `not-contains <text>`（輸出不含該文字時現象成立），供「`ls <目錄> | grep <字>` 改寫成不用管線」的轉換使用。
+- `convert_block.py` 能把 `ssh <NAS> "<單一唯讀指令>"`、`ssh <NAS> "cd <絕對路徑> && git <子指令>"`（改寫為 `git -C`）、`ssh <NAS> "ls <目錄> | grep <純字面字>"`（改寫為 `ls` 加 `contains`／`not-contains`）、以及指令中直接帶 `/home/jenkins/` 絕對路徑的白名單指令，轉成 `nas` check；含 `ps`、其他主機、其他管線或複合語法的仍寫成 `manual:`。
+- 自測 `tests/nas_test.py` 以假 ssh（不連網）涵蓋 `nas` 的白名單拒絕、路徑規則、255 為 `ERROR`、`contains`／`not-contains`、轉換的各種改寫與保留 manual，且全部通過。
+- 已在真實 close-check-rumi 待辦上重新轉換並重跑 `reverify.py`，可機械重驗（非 `MANUAL`／`NO-BLOCK`）的待辦數明顯高於轉換前，每個 `RESOLVED` 都已回頭讀原文確認。

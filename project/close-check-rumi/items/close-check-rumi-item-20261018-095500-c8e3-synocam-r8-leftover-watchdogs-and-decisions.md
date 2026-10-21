@@ -28,5 +28,7 @@
 — 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
 
 ```reverify
+check: nas git -C /home/jenkins/SynoCam/source/synocam-web-ui-autotest log origin/dev..dev --oneline
+still-true-if: nonempty
 manual: needs ssh
 ```

@@ -10,7 +10,7 @@ EXTRACT = [
     "2\tok\tls ~/.claude/skills/foo",
     "3\tssh\tssh nas \"ls x\"",
     "4\tunsafe\tls items/x.md",
-    "5\tunsafe\tgrep -c needle /home/jenkins/a.md",
+    "5	nas	nas grep -c needle /home/jenkins/a.md",
     "6\tdenied\tpowershell -File x.ps1",
 ]
 
@@ -66,7 +66,7 @@ class ConvertTest(unittest.TestCase):
         lines = p.stdout.decode().splitlines()
         self.assertEqual(lines[0], "### legacy-ok.md")
         rows = [l.split("\t") for l in lines[1:] if not l.startswith("###")]
-        self.assertEqual([r[0] for r in rows], ["1", "2"])
+        self.assertEqual([r[0] for r in rows], ["1", "2", "5"])
         self.assertEqual(rows[0][1], "git -C ~/.claude/agent-space-rumi status --short")
         self.assertIn("is empty means solved", rows[0][2])
         self.assertIn("### nocmd.md", lines)
@@ -122,6 +122,95 @@ class ConvertTest(unittest.TestCase):
         self.assertTrue(has)
         self.assertEqual((checks, errors), ([], []))
         self.assertEqual(manuals, ["no mechanical recheck method"])
+
+    def test_nas_conversions(self):
+        d = self.path("nas.tsv")
+        with open(d, "w") as fh:
+            fh.write("legacy-nas.md\t1\texit0\nlegacy-nas.md\t2\tnonempty\n"
+                     "legacy-nas.md\t3\texit-nonzero\nlegacy-nas.md\t4\texit0\n"
+                     "legacy-nas.md\t5\tempty\n")
+        p = run(["extract", self.path("legacy-nas.md")], self.work)
+        self.assertEqual(p.stdout.decode().splitlines(), [
+            "1\tnas\tnas git -C /home/jenkins/repo status --short",
+            "2\tnas\tnas ls /home/jenkins/d | grep alpha",
+            "3\tnas\tnas ls /home/jenkins/d | grep beta",
+            "4\tnas\tnas cat /home/jenkins/d/a.txt",
+            "5\tssh\tssh macmini \"ls /home/jenkins/x\"",
+            "6\tssh\tssh nas \"ps aux\"",
+            "7\tssh\tssh nas \"ls /home/jenkins/a | wc -l\"",
+        ])
+        p = run(["assemble", self.path("legacy-nas.md"), d], self.work)
+        out = p.stdout.decode()
+        self.assertIn("check: nas git -C /home/jenkins/repo status --short\nstill-true-if: exit0\n", out)
+        self.assertIn("check: nas ls /home/jenkins/d\nstill-true-if: contains alpha\n", out)
+        self.assertIn("check: nas ls /home/jenkins/d\nstill-true-if: not-contains beta\n", out)
+        self.assertIn("check: nas cat /home/jenkins/d/a.txt\nstill-true-if: exit0\n", out)
+        self.assertIn("manual: needs ssh", out)
+        self.assertEqual(out.count("check:"), 4)
+        run(["apply", self.path("legacy-nas.md"), d], self.work)
+        sys.path.insert(0, SCRIPT_DIR)
+        import reverify
+        has, blocks = reverify.extract_blocks(self.read("legacy-nas.md"))
+        checks, manuals, errors = reverify.parse_lines(blocks)
+        self.assertEqual(errors, [])
+        for c, _ in checks:
+            self.assertEqual(reverify.command_allowed(c), "", c)
+
+    def test_nas_form_rules(self):
+        sys.path.insert(0, SCRIPT_DIR)
+        import convert_block as cb
+        self.assertEqual(cb.nas_form("cd /home/jenkins/r && git log -1"), "nas git -C /home/jenkins/r log -1")
+        self.assertEqual(cb.nas_form("cd /home/jenkins/r; git status"), "nas git -C /home/jenkins/r status")
+        self.assertEqual(cb.nas_form("cd /home/jenkins/r && git log | head"), "")
+        self.assertEqual(cb.nas_form("ls /home/jenkins/d | grep 'x.md'"), "nas ls /home/jenkins/d | grep x.md")
+        self.assertEqual(cb.nas_form("ls /home/jenkins/d | wc -l"), "")
+        self.assertEqual(cb.nas_form("cat /home/jenkins/a > /tmp/x"), "")
+        self.assertEqual(cb.nas_form("cat /home/jenkins/a"), "nas cat /home/jenkins/a")
+
+    def test_reapply_replaces_machine_block_only(self):
+        d = self.path("n.tsv")
+        with open(d, "w") as fh:
+            fh.write("legacy-nas.md\t1\texit0\nlegacy-nas.md\t2\tnonempty\n")
+        old = self.read("legacy-nas.md")
+        with open(self.path("legacy-nas.md"), "ab") as fh:
+            fh.write(b"\n```reverify\nmanual: needs ssh\n```\n")
+        stale = self.read("legacy-nas.md")
+        p = run(["reapply", self.path("legacy-nas.md"), d], self.work)
+        self.assertIn("REAPPLIED", p.stdout.decode())
+        new = self.read("legacy-nas.md")
+        self.assertTrue(new.startswith(old))
+        self.assertNotEqual(new, stale)
+        self.assertIn("check: nas ls /home/jenkins/d\nstill-true-if: contains alpha\n", new)
+        self.assertEqual(new.count("```reverify"), 1)
+        p = run(["reapply", self.path("legacy-nas.md"), d], self.work)
+        self.assertIn("UNCHANGED", p.stdout.decode())
+        self.assertEqual(self.read("legacy-nas.md"), new)
+
+    def test_reapply_skips_hand_written_block(self):
+        before = self.read("hasblock.md")
+        p = run(["reapply", self.path("hasblock.md"), self.path("directions.tsv")], self.work)
+        self.assertIn("SKIP", p.stdout.decode())
+        self.assertEqual(self.read("hasblock.md"), before)
+        with open(self.path("hasblock.md"), "ab") as fh:
+            fh.write(b"\nmore text after\n")
+        p = run(["reapply", self.path("hasblock.md"), self.path("directions.tsv")], self.work)
+        self.assertIn("SKIP", p.stdout.decode())
+
+    def test_olddirs(self):
+        run(["apply", self.path("legacy-ok.md"), self.path("directions.tsv")], self.work)
+        p = run(["olddirs", self.path("legacy-ok.md")], self.work)
+        self.assertEqual(p.stdout.decode().splitlines(), ["legacy-ok.md\t1\tnonempty"])
+
+    def test_reapply_never_drops_existing_check(self):
+        with open(self.path("legacy-nas.md"), "ab") as fh:
+            fh.write(b"\n```reverify\ncheck: ls C:/ClaudeCode\nstill-true-if: exit0\nmanual: needs ssh\n```\n")
+        before = self.read("legacy-nas.md")
+        d = self.path("n2.tsv")
+        with open(d, "w") as fh:
+            fh.write("legacy-nas.md\t1\texit0\n")
+        p = run(["reapply", self.path("legacy-nas.md"), d], self.work)
+        self.assertIn("SKIP", p.stdout.decode())
+        self.assertEqual(self.read("legacy-nas.md"), before)
 
     def test_bad_arguments(self):
         for args in ([], ["bogus"], ["extract"], ["extract", self.path("missing.md")],

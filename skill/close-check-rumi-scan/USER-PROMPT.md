@@ -55,3 +55,5 @@ project-run 預期就是 agent 可以互相協助補足各自盲點
 不需要使用者介入可以產出符合要求的成果
 不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩
 ------------------
+
+處理 token-saving 的 todo-reverify-remote-ssh-checks：在 reverify.py 加遠端唯讀白名單與用 synology-git-backend 唯讀 action 當 check 類型之間，選最簡單、唯讀、可機械驗收的一個，把理由寫進 item Contract；用 /asset-set + /execute-division 改 close-check-rumi-scan（reverify.py、格式文件、轉換腳本）並補測試；對既有待辦重新轉換 reverify block，再重跑 reverify.py，比較轉換前後 manual 的數量；RESOLVED 的項目一律回頭讀原文確認。我們要處理機制而不是直接處理問題；不減少該驗證的前提下簡單化。

@@ -17,6 +17,7 @@
 - synoci 執行結束後新 session 逐檔確認 round-20261020c 等內容再入庫；stash@{0} 由使用者裁示保留或丟棄。
 
 ```reverify
-manual: needs ssh
+manual: unclear condition
 manual: command not allowed
+manual: needs ssh
 ```
