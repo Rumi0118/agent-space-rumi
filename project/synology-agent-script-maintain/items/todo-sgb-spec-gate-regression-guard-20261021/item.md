@@ -63,10 +63,30 @@ spec: ../Synology-git-backend-SPEC.md
 | R8 | 不需要使用者介入可以產出符合要求的成果 | 8, 11 |
 | R9 | 不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩 | 6, 10 |
 
+## Baseline
+
+2026-10-21，Contract 修訂後、第一個 branch 前實跑（未改任何 target）。
+
+- `run-self-tests.ps1 -AssetPath agent-space-rumi/skill/synology-git-backend`：`SELF-TESTS: run=20 green=5 red=15`（約 2m12s）。
+  - GREEN（5）：`synology-git-backend-merge-ff-v2190`、`synology-git-backend-new-invoke-publishcore-staged-fix`、`synology-git-backend-new-local-path-normalizer-v2132`、`synology-git-backend-new-publish-staged-deletion-v2130`、`synology-git-backend-new-remote-root-normalizer-v2131`。
+  - RED（15），原因與名稱：`check-remote-sync-paths-and-eol`、`synology-git-backend-bullet-2`、`-call-convention-v2171`、`-new-coauthoredby-fallback-removed`、`-new-companion-connection-defaults`、`-new-companion-contract-plan-pointer`、`-new-companion-no-modify-main`、`-new-companion-stat-truncation-trap`、`-new-companion-two-interfaces`、`-new-identity-defaults-v2160`、`-new-native-publish-verify-recommend`、`-new-section-summary`＝來源含字串 `synology-git-backend` 被判為網路指令；`synology-git-backend-pull-autostash-v2170`＝含 `git pull`；`synology-git-backend-rebase-continue-v2180`＝含 `ssh`；`run-regression-pull-autostash`＝timeout 120s。
+  - 完整逐測試輸出：`C:\ClaudeCode\sgb-pub\baseline-selftests.txt`（本機暫存，內容已全數列於上）。這 15 個已於先前另立 [[todo-sgb-selftest-baseline-red-20261021]]，本項不修、不新增 RED。
+- 本 run 的 baseline-green 守則：上列 5 個 GREEN 仍須 GREEN；新測試 `synology-git-backend-spec-gate-no-new` 的來源必須用 `'synology-git-' + 'backend'` 拼接，且不含 `ssh`／`git pull`／`curl` 等字串，否則會被判 RED 而不執行。
+- `check-state-items-consistency.ps1 -ProjectPath agent-space-rumi/project/synology-agent-script-maintain`（本機，已把本機 STATE.md 的本項連結改到 `items/<slug>/item.md`）：
+  ```
+  ORPHANED: items/todo-publish-paths-dirty-tree-fallback-20261021.md
+  ORPHANED: items/todo-sgb-sync-upload-ahead-auto-read-baseline-20261021.md
+  DANGLING: items/todo-claude-allow-click-add-button-image-script-20261021.md
+  ```
+  三行皆為他 session 的 WIP（本機工作樹未提交的 item／STATE 列），非本項造成；同類機制缺口已有他 session 的 `todo-item-created-without-state-row-20261021`，不重複立項。本項收尾時只要求本項造成的 ORPHANED／DANGLING 為零。
+- allow rule 檔 SHA256（criterion 9 (ii) 的基準）：`~/.claude/settings.json` = `aa6029ab78476d6cdb8baf558fcc437e861f9e9c75f9e4184ef4373068b4fe46`；`~/.claude/settings.local.json` = `c5fb019f12ec404823cddf26a69ee9427e1c5ff7af884d7a998d304925fa1f64`。
+- 修訂前的 gate 實跑：`SUMMARY mismatches=21`（v2.19.0，C03-dryrun、C04×3、C05×4、C06、C07、C08、C09×3、C11×2、C13×4、C14），與使用者原話一致。
+
 ## State Tracker
 
-- 當前步驟：Contract 已草擬且 `check-contract-ready.ps1` GREEN（`GREEN: Contract is ready (12 acceptance criteria, 9 correspondence rows)`）→ Contract commit → fresh reviewer 審 Contract → Baseline → branches。
-- 起點 commit：`81d7edb`。
+- 當前步驟：Contract review round 2 PASS、Baseline 已記錄 → Reuse/Plan/Divide（Plan 與分支切分已在上表）→ 產 execute-target → 驅動 b1。
+- 起點 commit：`81d7edb`（本機 clone）；NAS 上本項 commit：`7a0619f`（Contract）、`582736a`（轉資料夾）、`567b7df`（Contract 修訂）。
+- 本機 clone 與 NAS 歷史分岔（本機 `abff579`；本項走 `sync-upload-ahead -TempWorktree` 發布，不動 NAS 主工作樹）。
 - 分支表：
 
 | branch | 狀態 | commit | COMPLETE 記錄 |
@@ -74,7 +94,7 @@ spec: ../Synology-git-backend-SPEC.md
 | b1-gate-baseline-mode（腳本＋fixture 測試＋基準檔） | PENDING | - | - |
 | b2-enforcement-docs（tests/self 測試＋SKILL／README／USER-PROMPT／command／部署副本） | PENDING | - | - |
 
-- 下一步：Contract commit。
+- 下一步：建 execute-target、b1 的 execute-item design。
 - Blockers：無。
 
 ## Session Log
@@ -91,3 +111,13 @@ note: criterion 12 uses "the QA answer" as its own evidence. note: criterion 1 d
 verdict: FAIL
 ```
 Decision: amended criteria 7 (README bullet = contains `-BaselineFile` and `baseline-subjects.txt`), 8 (status scoped to `skill/synology-git-backend`, before/after one continuous run), 9 (commit file lists + settings.json/settings.local.json SHA256 in `## Baseline`), 10 (baseline pinned to `## Baseline`, rules named with yes conditions), 12 (evidence = script outputs + dispatch record). Superseded text appended to `history.md`. Next: rerun check-contract-ready, commit, publish, new fresh reviewer reruns the whole review (round 2).
+
+### 2026-10-21 Contract review round 2 (new fresh qa-coverage-verifier, locations only; whole review rerun after amendment)
+```
+contract-review-1 | yes | evidence: item.md:52-64 (R1-R9 each carry a pointer) ; item.md:50 post-closeout checks under their own bold line | deviation: none
+contract-review-2 | yes | evidence: item.md:37-48 (script-decidable criteria 2,3,4,5,6,8,10 written as exit codes / test results; no count of output lacks stored text; C15/C16 ids in criterion 7 exist in the gate) | deviation: none
+contract-review-3 | yes | evidence: item.md:43 (7), 45 (9), 46 (10), 47 (11), 48 (12) each judgment clause names a location and a yes condition | deviation: none
+note: criterion 3 requires baseline-subjects.txt pure ASCII but names no check for it (C16-skill-ascii covers SKILL.md only). note: criterion 1 subject keys per check-id unspecified (baseline file fixes it). note: criterion 7 USER-PROMPT.md has no concrete string to look for.
+verdict: PASS
+```
+Decision on notes (non-blocking, not filed as separate items, handled inside this run's own scope): ASCII check of baseline-subjects.txt is added as a fixture/self-test assertion in b1/b2 (inside Contract criterion 3); the per-check-id subject key table is written into the gate script header and SKILL section (criterion 1/7); USER-PROMPT.md gets R1-R9 text appended. Contract is now fixed for the run.
