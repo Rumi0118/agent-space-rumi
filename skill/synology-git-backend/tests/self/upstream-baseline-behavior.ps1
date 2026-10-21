@@ -113,6 +113,30 @@ $threw = $false
 try { [void](Invoke-FetchUpstreamRef -Repo $loc -Remote origin -Branch master -Commit $c3) } catch { $threw = ($_.Exception.Message -match 'NOT PUSHED TO UPSTREAM') }
 if (-not $threw) { $fail += 'fetch-upstream-ref -Commit with a commit absent from upstream did not fail with NOT PUSHED TO UPSTREAM' }
 
+# 7b. a dirty local clone (uncommitted edit + untracked file) is byte-for-byte unchanged by fetch-upstream-ref
+$dirty = Join-Path $tmp 'dirtyclone'
+New-Item -ItemType Directory -Force -Path $dirty | Out-Null
+[void](G $dirty @('init', '-q'))
+[void](G $dirty @('remote', 'add', 'origin', $up))
+Put $dirty 'a.txt' 'committed'
+[void](G $dirty @('add', '-A')); [void](G $dirty @('commit', '-q', '-m', 'd1'))
+Put $dirty 'a.txt' 'edited, not committed'
+Put $dirty 'untracked.txt' 'untracked content'
+function Snap([string]$repo) {
+    $h = @{}
+    foreach ($f in @('a.txt', 'untracked.txt')) { $h[$f] = (Get-FileHash -LiteralPath (Join-Path $repo $f) -Algorithm SHA256).Hash }
+    $h['HEAD'] = Sha $repo 'HEAD'
+    $h['branches'] = (G $repo @('for-each-ref', '--format=%(refname) %(objectname)', 'refs/heads')).Out
+    $h['index'] = (G $repo @('ls-files', '-s')).Out
+    $h['status'] = (G $repo @('status', '--porcelain')).Out
+    return $h
+}
+$before = Snap $dirty
+[void](Invoke-FetchUpstreamRef -Repo $dirty -Remote origin -Branch master -Commit $c2)
+$after = Snap $dirty
+foreach ($k in $before.Keys) { if ($before[$k] -ne $after[$k]) { $fail += "dirty clone: '$k' changed by fetch-upstream-ref" } }
+if ((Sha $dirty 'refs/sgb/upstream/origin/master') -ne $c2) { $fail += 'dirty clone: private ref does not point at the upstream commit' }
+
 # 8. publish hint names the sha and the follow-up actions
 $hint = (Get-PublishedHint -Sha $c2 -Branch master) -join "`n"
 foreach ($n in @($c2, 'fetch-upstream-ref', 'verify-published', 'read -Ref')) { if ($hint -notlike "*$n*") { $fail += "publish hint lacks '$n'" } }

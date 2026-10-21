@@ -77,3 +77,13 @@
 - 詳細 Contract/Plan/Execute 記錄見
   `agent-space-rumi/project/synology-agent-script-maintain/items/` 下
   `todo-native-ssh-postpublish-verify-script-20261001.md`（或收尾後的 `archive/` 對應檔案）。
+
+## Upstream baseline rule
+
+判斷下列三件事，一律以上游 commit（fetch 後的 `origin/<branch>`，或指定 sha）為基準，不用 NAS 主樹或本機 clone 的工作檔：
+
+- **已發布**：某 commit 是否已發布（`verify-published [-Commit <sha>]` 先 fetch 上游，再檢查該 commit 是否在上游裡）。
+- **變更了哪些路徑**：兩個時點之間哪些路徑變了（`diff-paths`、`log`、`rev-parse` 預設用剛 fetch 的上游 tip；`-Ref <ref|sha>` 可覆寫，`-Ref HEAD` 明確要主樹）。
+- **改動前基準**：改動要拿來比對的基準（用 `read -Ref origin/<branch>` 讀，或用 `fetch-upstream-ref` 抓進 clone；它只寫私有 ref `refs/sgb/upstream/<remote>/<branch>`，工作檔、index、HEAD、分支都不動）。
+
+原因：`sync-upload-ahead -TempWorktree` 之後，NAS 主樹與本機 clone 都會落後上游，工作檔裡還可能有別的 session 未提交的檔案，兩者都無法回答「什麼已發布」。細節與兩個固定失敗字串（`NOT PUSHED TO UPSTREAM`、`MAIN TREE LAGS UPSTREAM`）見上方「v2.21.0 新增 Upstream baseline rule」那一條。
