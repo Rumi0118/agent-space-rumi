@@ -269,3 +269,5 @@ Plan QA Gate 使用者裁示（選項原文）：「讓 noise-guard 認得目錄
 > 而不是慫恿使用者允許違規
 
 2026-10-21（v2.19.0 merge-ff）：處理合併項 todo-project-run-unblock-all-remaining 第 6 項（來源 todo-synology-git-backend-no-merge-action、todo-backend-merge-ff-action-20261015）：補 `merge-ff` action（NAS 側分支或 origin/<目前分支> 快轉進目前分支，不 push）、delete-branch 對上游沒有的 NAS 專屬分支略過第二跳，缺 action 一律補工具、不請使用者允許原生 ssh。
+
+2026-10-21（v2.20.0 read -Ref）：處理 todo-backend-stale-nas-main-tree-blocks-read-and-write：讓 synology-git-backend 在 NAS 主樹落後上游、又因別人未提交檔案無法 merge-ff 時，read 仍能取得上游內容並登記與 sync-upload-ahead 同一基準的 baseline，之後寫入能成功；不可處理或改動 NAS 主樹上別的 session 未提交的檔案；要處理機制而不是直接處理問題。

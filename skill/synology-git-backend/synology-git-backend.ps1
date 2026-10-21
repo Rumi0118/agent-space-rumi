@@ -1,4 +1,8 @@
-# synology-git-backend.ps1  (v2.19.0)
+# synology-git-backend.ps1  (v2.20.0)
+#
+# v2.20.0 (read -Ref): read -Ref <ref> -RemotePath <p> -LocalFile <f> returns <p> as committed at <ref> (e.g. origin/master) and records
+# a sha256 baseline of those bytes, the same footing sync-upload-ahead -TempWorktree compares against. Use it when the NAS main tree
+# lags upstream and merge-ff is refused by a peer's uncommitted files. Read-only on the main tree; fails closed (no file, no .basehash).
 #
 # v2.19.0 (merge-ff + delete-branch for NAS-only branches): new mutating action merge-ff -BranchName <name> fast-forwards the
 # NAS main tree's current branch to a side branch (bare local name) or, when <name> is '<upstream remote>/<current branch>',
@@ -480,6 +484,7 @@ param(
     [string]$FileMapFile,
     [string]$UpstreamRemote = 'origin',
     [string]$BranchName,
+    [string]$Ref,
     [string]$DeletePaths,
     [string]$AuditLogPath
 )
@@ -500,8 +505,8 @@ if ($Action -eq 'describe') {
     $meta = [ordered]@{
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
-        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff')
-        version         = '2.19.0'
+        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','read-ref')
+        version         = '2.20.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -706,6 +711,11 @@ function Assert-BaselineAllowsWrite {
 
     $currentRemoteHash = Get-RemoteFileHash -RemoteFullPath $fullPath
     $sidecarExists     = Test-Path $baseHashFile
+    # v2.20.0: under -TempWorktree the compared copy is origin's, not the NAS main tree's; a plain read records the main tree's.
+    $refHint = ''
+    if ($RemoteRoot -like '/tmp/sgb-wt-*') {
+        $refHint = "`n  (this write compares against the upstream copy; if the NAS main tree lags upstream, a plain read records the stale main-tree copy. Use: -Action read -Ref $UpstreamRemote/<branch> -RemotePath $RemotePath -LocalFile $LocalFile)"
+    }
 
     if ($currentRemoteHash -eq '') {
         # Remote file does not exist
@@ -728,6 +738,7 @@ Refusing to overwrite $RemotePath : no baseline recorded for $LocalFile.
   remote sha256: $currentRemoteHash
 Fetch the current version first:
   synology-git-backend.ps1 -Action read -RemotePath $RemotePath -LocalFile $LocalFile <identity params>
+$refHint
 then re-apply your edits on top of the downloaded file, and write again.
 (Only pass -Force if you have already confirmed your version supersedes the remote one.)
 "@
@@ -739,7 +750,7 @@ Refusing to overwrite $RemotePath : remote changed since you last read it.
   baseline hash: $baseHash
   current hash:  $currentRemoteHash
 Someone else pushed newer content. Re-fetch with:
-  synology-git-backend.ps1 -Action read -RemotePath $RemotePath -LocalFile $LocalFile <identity params>
+  synology-git-backend.ps1 -Action read -RemotePath $RemotePath -LocalFile $LocalFile <identity params>$refHint
 merge your changes on top, then write again.
 (Only pass -Force if you have already reconciled the two versions by hand.)
 "@
@@ -1512,6 +1523,42 @@ switch ($Action) {
     'read' {
         if (-not $RemotePath) { throw "-RemotePath required. Example: -RemotePath TODO.md" }
         $fullPath = "$RemoteRoot/$RemotePath"
+
+        if ($Ref) {
+            # v2.20.0: read the content committed at -Ref (not the working file) and record a baseline of those bytes.
+            if (-not $LocalFile) { throw "-Ref requires -LocalFile (its purpose is to record a baseline for a later write)." }
+            if ($Ref -notmatch '^[A-Za-z0-9._/-]+$' -or $Ref.StartsWith('-')) { throw "-Ref has illegal characters: $Ref" }
+            if ($RemotePath -notmatch '^[A-Za-z0-9._/@+=,-]+$' -or $RemotePath.StartsWith('/') -or $RemotePath -match '(^|/)\.\.(/|$)') { throw "-RemotePath not allowed with -Ref: $RemotePath" }
+            $refTmp = "/tmp/sgb-ref-" + [guid]::NewGuid().ToString('N')
+            $fetch = ''
+            if ($Ref.StartsWith("$UpstreamRemote/")) { $fetch = "git fetch -q '$UpstreamRemote' && " }
+            $prepCmd = "cd '$RemoteRoot' && ${fetch}git cat-file --filters '${Ref}:${RemotePath}' > '$refTmp'"
+            $refLocalDir = Split-Path -Parent $LocalFile
+            if ($refLocalDir -and -not (Test-Path $refLocalDir)) { New-Item -ItemType Directory $refLocalDir | Out-Null }
+            $partial = "$LocalFile.sgbref.part"
+            $refOk = $false
+            try {
+                $null = Invoke-SSH -RemoteCmd $prepCmd -Desc "read -Ref $Ref $RemotePath"
+                $prevEAP = $ErrorActionPreference
+                $ErrorActionPreference = 'Continue'
+                try {
+                    & scp -o LogLevel=ERROR -P $Port -i $sshKeyPath "${SshUser}@${RemoteHost}:${refTmp}" $partial
+                    $scpCode = $LASTEXITCODE
+                } finally { $ErrorActionPreference = $prevEAP }
+                if ($scpCode -ne 0) { throw "SCP download failed (exit $scpCode): ${Ref}:${RemotePath}" }
+                $hash = Get-LocalFileHash -FullPath $partial
+                if (-not $hash) { throw "Downloaded ${Ref}:${RemotePath} but hash computation returned empty" }
+                Move-Item -LiteralPath $partial -Destination $LocalFile -Force
+                Set-Content -Path "$LocalFile.basehash" -Value $hash -Encoding ASCII -NoNewline
+                $refOk = $true
+                Write-Output "OK read -Ref ${Ref}: $RemotePath -> $LocalFile (baseline sha256=$hash recorded)"
+            } finally {
+                Invoke-SSH-Silent -RemoteCmd "rm -f '$refTmp'" | Out-Null
+                if (Test-Path -LiteralPath $partial) { Remove-Item -LiteralPath $partial -ErrorAction SilentlyContinue }
+                if (-not $refOk) { Remove-Item -LiteralPath "$LocalFile.basehash" -ErrorAction SilentlyContinue }
+            }
+            break
+        }
 
         if ($LocalFile) {
             # scp remote -> LocalFile, then record sha256 sidecar for baseline-guard
