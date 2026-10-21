@@ -267,3 +267,5 @@ Plan QA Gate 使用者裁示（選項原文）：「讓 noise-guard 認得目錄
 > 有問題的流程要把它改正好
 > 待辦事項要存成 ITEM
 > 而不是慫恿使用者允許違規
+
+2026-10-21（v2.19.0 merge-ff）：處理合併項 todo-project-run-unblock-all-remaining 第 6 項（來源 todo-synology-git-backend-no-merge-action、todo-backend-merge-ff-action-20261015）：補 `merge-ff` action（NAS 側分支或 origin/<目前分支> 快轉進目前分支，不 push）、delete-branch 對上游沒有的 NAS 專屬分支略過第二跳，缺 action 一律補工具、不請使用者允許原生 ssh。

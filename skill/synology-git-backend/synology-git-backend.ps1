@@ -1,5 +1,10 @@
-# synology-git-backend.ps1  (v2.18.1)
+# synology-git-backend.ps1  (v2.19.0)
 #
+# v2.19.0 (merge-ff + delete-branch for NAS-only branches): new mutating action merge-ff -BranchName <name> fast-forwards the
+# NAS main tree's current branch to a side branch (bare local name) or, when <name> is '<upstream remote>/<current branch>',
+# to freshly fetched upstream (fixes the NAS main tree left behind by sync-upload-ahead -TempWorktree). Refuses unless the
+# tree is clean and the target is a descendant of HEAD; git merge --ff-only; no push. delete-branch now skips the second hop
+# when the branch does not exist upstream, so a NAS-only side branch can be removed.
 # v2.18.1 (rebase-continue push recovery): push rejected because upstream moved while the tree was stuck ->
 # integrate once with the publish pull step (pull --rebase --autostash) and push again; rerun with no rebase in
 # progress but unpushed commits goes straight to the push step (-Paths not needed).
@@ -446,7 +451,7 @@
 
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue')]
+    [ValidateSet('status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff')]
     [string]$Action,
 
     # Connection identity (mandatory except when Action = describe)
@@ -495,8 +500,8 @@ if ($Action -eq 'describe') {
     $meta = [ordered]@{
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
-        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue')
-        version         = '2.18.1'
+        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff')
+        version         = '2.19.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -1413,7 +1418,7 @@ Options:
 
 # ---- Remote lock (v2.6.0+) ------------------------------------------------
 # Acquired before any mutating action; see header doc comment for the contract.
-$mutatingActions = @('write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue')
+$mutatingActions = @('write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue', 'merge-ff')
 $lockToken = $null
 if ($Action -in $mutatingActions) {
     $lockToken = Enter-RemoteLock -RemoteRoot $RemoteRoot -LockTimeoutSec $LockTimeoutSec
@@ -2385,6 +2390,34 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
         Write-Output "OK rebase-continue: rebase finished and pushed. Confirm with -Action verify-published."
     }
 
+    'merge-ff' {
+        # v2.19.0: fast-forward the NAS main tree's current branch to -BranchName with git merge --ff-only; no push.
+        # -BranchName is a bare local branch name (a NAS side branch), or '<upstream remote>/<current branch>' to
+        # fast-forward to freshly fetched upstream (the NAS tree lags upstream after sync-upload-ahead -TempWorktree).
+        # Refuses when the tree is dirty, HEAD is detached, or the target is not a descendant of HEAD. Holds the lock.
+        if (-not $BranchName) { throw '-BranchName required for merge-ff. Example: -BranchName pr-range-evidence' }
+        if ($BranchName -notmatch '^[A-Za-z0-9._/-]+$') { throw "merge-ff: invalid branch name '$BranchName'." }
+        $mfCur = Invoke-SSH-Silent -RemoteCmd "cd '$RemoteRoot' && git symbolic-ref --short -q HEAD"
+        if (-not $mfCur) { throw 'merge-ff refused: the NAS main tree is on a detached HEAD.' }
+        $mfTarget = $BranchName
+        if ($BranchName -eq "$UpstreamRemote/$mfCur") {
+            Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git fetch -q $UpstreamRemote $mfCur" -Desc 'fetch upstream for merge-ff' | Out-Null
+        } elseif ($BranchName -like '*/*') {
+            throw "merge-ff: '$BranchName' is not a bare local branch name; the only remote-qualified form accepted is '$UpstreamRemote/$mfCur'."
+        } elseif ($BranchName -eq $mfCur) {
+            throw "merge-ff: '$BranchName' is the current branch; nothing to merge."
+        }
+        if (-not (Invoke-SSH-Silent -RemoteCmd "cd '$RemoteRoot' && git rev-parse --verify -q '$mfTarget^{commit}'")) { throw "merge-ff: branch '$mfTarget' does not exist in $RemoteRoot." }
+        $mfDirty = Invoke-SSH-Silent -RemoteCmd "cd '$RemoteRoot' && git status --porcelain --untracked-files=no"
+        if ($mfDirty) { throw "merge-ff refused: the NAS main tree has uncommitted changes:`n$mfDirty" }
+        Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git merge-base --is-ancestor HEAD '$mfTarget'" -Desc "check $mfTarget descends from HEAD ($mfCur)" | Out-Null
+        if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
+        Write-Output "=== git merge --ff-only $mfTarget (on $mfCur) ==="
+        Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git merge --ff-only '$mfTarget'" -Desc 'merge --ff-only'
+        $mfHead = (Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git rev-parse HEAD" -Desc 'rev-parse HEAD').Trim()
+        Write-Output "OK merge-ff: $mfCur is now at $mfHead (not pushed; use verify-published to compare with upstream)."
+    }
+
     'delete-branch' {
         # v2.9.0: branch deletion on this two-hop mirror is also two operations,
         # and `git push origin --delete <branch>` only clears the SECOND hop
@@ -2394,8 +2427,15 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
         # by the dev machine's next `git fetch`, making deletion look like it
         # silently failed. This action does both steps in the correct order.
         if (-not $BranchName) { throw '-BranchName required for delete-branch' }
-        Write-Output "=== git push $UpstreamRemote --delete $BranchName (second hop) ==="
-        Invoke-SSH -RemoteCmd "cd $RemoteRoot && git push $UpstreamRemote --delete $BranchName" -Desc 'push --delete'
+        # v2.19.0: a side branch that only ever existed on the NAS has nothing to delete on the second hop; skip it
+        # instead of failing, so the first-hop `branch -d` (refuses unmerged) can still clear it.
+        $dbUp = Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git ls-remote --heads $UpstreamRemote $BranchName"
+        if ($dbUp) {
+            Write-Output "=== git push $UpstreamRemote --delete $BranchName (second hop) ==="
+            Invoke-SSH -RemoteCmd "cd $RemoteRoot && git push $UpstreamRemote --delete $BranchName" -Desc 'push --delete'
+        } else {
+            Write-Output "=== second hop skipped: '$BranchName' does not exist on $UpstreamRemote (NAS-only branch) ==="
+        }
         Write-Output ""
         Write-Output "=== git branch -d $BranchName (first hop, refuses if unmerged) ==="
         Invoke-SSH -RemoteCmd "cd $RemoteRoot && git branch -d $BranchName" -Desc 'branch -d'

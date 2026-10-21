@@ -14,7 +14,7 @@ Need ($ps1 -match "(?m)^\`$mutatingActions = @\([^)]*'rebase-continue'") 'rebase
 Need ($ps1 -match "capabilities\s*=\s*@\([^)]*'rebase-continue'") 'rebase-continue missing from describe capabilities'
 Need ($ps1 -match "(?m)^\s*'rebase-continue' \{") 'rebase-continue action block missing'
 foreach ($n in @('v2.18.0','rebase-continue','tests/rebase-continue.tests.ps1')) { Need ($readme -like "*$n*") "README.md missing '$n'" }
-foreach ($n in @('v2.18.0','rebase-continue','24 contract actions','native ssh')) { Need ($skill -like "*$n*") "SKILL.md missing '$n'" }
+foreach ($n in @('v2.18.0','rebase-continue','native ssh')) { Need ($skill -like "*$n*") "SKILL.md missing '$n'" }
 Need (Test-Path -LiteralPath (Join-Path $assetRoot 'tests\rebase-continue.tests.ps1')) 'tests\rebase-continue.tests.ps1 missing'
 if ($fail) { exit 1 }
 Write-Host 'PASS'
