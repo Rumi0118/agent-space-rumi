@@ -14,3 +14,8 @@ status: todo
 
 ### 方向
 讓 runner 內不依賴腳本範圍函式（把 quote 函式內嵌進 scriptblock，或在 `GetNewClosure` 前把函式放進 scriptblock 可見的範圍），並在 `tests/self` 補一個會執行 `verify-published` 路徑的測試（目前沒有任何測試走到 `New-RemoteGitRunner`，所以 v2.21.0 發布時沒被攔下）。同時查 `rev-parse` 預設參數是否走同一路徑（本 run 第一次呼叫也撞到同一個錯誤）。
+
+## 追加（2026-10-22，/auto-project-run 第 6 輪）
+
+- 重現失敗：在本機部署副本（與 repo 內 `skill/synology-git-backend/synology-git-backend.ps1` 內容相同，`GetNewClosure` 仍在第 631 行）以 SKILL 規定的呼叫形式 `powershell -NoProfile -File "<home>\.claude\skills\synology-git-backend\synology-git-backend.ps1" -Action verify-published -Commit f3dcef5 -RemoteHost … -Port 23231 -SshUser root -SshKey … -RemoteRoot /home/jenkins/agent-space-rumi` 執行，結果 `OK verify-published`、exit 0；同樣參數的 `-Action rev-parse`（不帶 `-Ref`）也 exit 0。
+- 也就是說錯誤只在某些呼叫條件下出現（原 run 的呼叫形式、被呼叫的 repo、或 PowerShell 宿主未記錄）。修之前先寫出能穩定重現的測試（記下呼叫形式與 repo），沒有重現就不能證明修好；本項不封存。
