@@ -18,10 +18,11 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（125 項）
+## 已完成索引表（126 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-21 | 2026-10-21 完成（sgb-spec-gate 守門恆紅，上游 d24d34c）：`tests/read-ref.tests.ps1` 補 SPEC §8 測試標記（`# Mode:`／`# SPEC-8.<n>`），基準檔只刪不再發生的 `C13-categories 1`、`6`，gate 對 v2.21.0 回到 new=0 stale=0，`spec-gate-no-new` 轉 GREEN | [archive/done-sgb-read-ref-test-spec-markers-20261021/item.md](archive/done-sgb-read-ref-test-spec-markers-20261021/item.md) |
 | 2026-10-21 | 2026-10-21 結案（/auto-project-run）：NAS 側分支 ff-merge action 已由 `ba39c05`（backend v2.19.0）實作——ValidateSet 含 `merge-ff`、取遠端鎖、拒 detached HEAD／dirty tracked tree／非後代、`git merge --ff-only` 後印新 HEAD（SKILL.md:54、`tests/merge-ff.tests.ps1`）；live 測試本輪未實跑 | [archive/done-backend-merge-ff-action-20261015.md](archive/done-backend-merge-ff-action-20261015.md) |
 | 2026-10-20 | 2026-10-20 完成（backend v2.18.0，`tests/rebase-continue.tests.ps1` live R1-R4 GREEN；同日 v2.18.1 補 push 被拒整合重推，R1-R6 GREEN）；新增 `rebase-continue` action，讓卡在 rebase 衝突的 NAS 主工作樹可正規收尾，不再請使用者允許原生 ssh | [archive/done-backend-rebase-continue-action-20261020.md](archive/done-backend-rebase-continue-action-20261020.md) |
 | 2026-10-20 | 2026-10-16 完成（commit f899c0b，`install/script/ensure-hooks.ps1` 移除舊 data dir 重複註冊並搬走舊 .ps1）；2026-10-20 實測本機 settings.json PreToolUse／UserPromptSubmit 各 1 個註冊、`~/.claude/hooks/permission-lifecycle/*.ps1` 已不存在後封存；原待辦：user-wide settings.json 重複註冊兩個 permission-lifecycle PreToolUse hook，execution-log 每筆寫兩次、test-deploy 失敗 | [archive/done-duplicate-pretooluse-hook-registration-20261016.md](archive/done-duplicate-pretooluse-hook-registration-20261016.md) |
@@ -148,7 +149,7 @@
 | 2026-10-08 | 2026-09-08 新增待辦：`publish` pull 出現 `Cannot rebase onto multiple branches`——已由根因修復解決：backend v2.17.0 起 pull 改為 `git pull --rebase --autostash origin <目前分支>`、push 同樣指定分支名，不再需要手動補 `git push` | [archive/done-pull-rebase-multiple-branches-20260908.md](archive/done-pull-rebase-multiple-branches-20260908.md) |
 | 2026-10-08 | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇 peer noise 檔使 `git pull --rebase origin` 失敗——已解決：backend v2.17.0 pull 加 `--autostash` 與明確分支名（取代舊待辦的「失敗改走 ssh push」，使用者 2026-10-08 裁示），測試 `tests/publish-pull-autostash.tests.ps1` | [archive/done-publish-ignorenoise-rebase-fail-20260914.md](archive/done-publish-ignorenoise-rebase-fail-20260914.md) |
 
-## 待辦索引表（44 項）
+## 待辦索引表（43 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -201,7 +202,7 @@
 | 2026-10-21 | 2026-10-21 新增機制待辦（/auto-project-run 對 v2.19.0 實跑 gate）：backend 升版沒有強制跑 `/sgb-spec-gate`，且 gate 以類別彙總、新增違規（`merge-ff` 未讀 DryRun、無測試標記）不增加計數——加基準比對＋升版規則 | [items/todo-sgb-spec-gate-regression-guard-20261021.md](items/todo-sgb-spec-gate-regression-guard-20261021/item.md) |
 | 2026-10-21 | 2026-10-21 新增機制待辦（/auto-project-run 封存前 consistency ORPHANED×2）：他 session 新增 item 未同時加 STATE.md 列；建 item 流程發布前跑 consistency 或提供建 item＋加列 helper，完成時補登兩列 | [items/todo-item-created-without-state-row-20261021.md](items/todo-item-created-without-state-row-20261021.md) |
 | 2026-10-21 | 2026-10-21 新增機制待辦（/auto-project-run 封存時 helper 報錯，使用者裁示記成待辦）：`archive_item.py` 只認「項目／完成日期／說明」表頭，本專案已完成表是「日期／摘要／檔案」，每次結案都得手動封存 | [items/todo-archive-item-helper-header-mismatch-20261021.md](items/todo-archive-item-helper-header-mismatch-20261021.md) |
-| 2026-10-21 | 2026-10-21 新增待辦（sgb-spec-gate 守門恆紅）：`tests/read-ref.tests.ps1` 補 SPEC §8 測試標記（`# Mode:`／`# SPEC-8.<n>`），基準檔只刪不再發生的 `C13-categories 1`、`6`，gate 對 v2.21.0 回到 new=0 stale=0，`spec-gate-no-new` 轉 GREEN | [items/todo-sgb-read-ref-test-spec-markers-20261021/item.md](items/todo-sgb-read-ref-test-spec-markers-20261021/item.md) |
+| 2026-10-21 | 2026-10-21 新增待辦（project-run 發現）：backend v2.21.0 `verify-published` 一律失敗，`New-RemoteGitRunner` 的 `GetNewClosure` scriptblock 看不到 `Get-ShQuote`，發布後沒有 backend 認可的驗證路徑，且無測試走到該路徑 | [items/todo-sgb-verify-published-shquote-closure-20261021.md](items/todo-sgb-verify-published-shquote-closure-20261021.md) |
 
 ## Blockers
 

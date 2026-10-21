@@ -39,7 +39,7 @@ source: /project-run todo-sgb-spec-gate-regression-guard-20261021 (the new gate 
 4. 【守門回到有訊號】`check-sgb-spec.ps1 -SpecPath <SPEC> -BaselineFile tests/spec-gate/baseline-subjects.txt` 對含本項改動的樹：exit 1，輸出不含任何 `NEW` 或 `STALE` 行，且彙總行含 `new=0 stale=0`（`mismatches` 的值不設驗收值，只以 gate 實跑輸出為準）。證據：本 item `## RED-GREEN 證據` 標題下的完整 gate 輸出與 exit code。
 5. 【強制路徑 GREEN】`run-self-tests.ps1 -AssetPath skill/synology-git-backend` 的逐測試輸出中，`synology-git-backend-spec-gate-no-new` 為 `GREEN`；`## Baseline` 記錄中 GREEN 的測試全部仍 GREEN；本次的 RED 名稱集合是 `## Baseline` RED 名稱集合的子集（無本項新造成的 RED）。證據：`## Baseline` 與 `## RED-GREEN 證據` 的逐行 `GREEN|RED <test>` 輸出。
 6. 【規格文件不被改動】`synology-git-backend` 的 `SKILL.md`、`README.md` 與 `Synology-git-backend-SPEC.md` 本項零變更（`git diff <起點 commit> -- skill/synology-git-backend/SKILL.md skill/synology-git-backend/README.md project/synology-agent-script-maintain/Synology-git-backend-SPEC.md` 為空）。證據：該 diff 輸出，記於本 item。
-7. 【不碰的範圍】本項各 commit 的檔案清單（`git show --name-only <hash>`）只含：`skill/synology-git-backend/tests/read-ref.tests.ps1`、`skill/synology-git-backend/tests/spec-gate/baseline-subjects.txt`、本專案 `items/` 下本項（含資料夾轉換）、`STATE.md`、`archive/`；不含 `synology-git-backend.ps1`、`hooks/`、`tests/spec-gate/check-sgb-spec.ps1`、`SPEC.md`、其他 skill 目錄與三個他 repo；他 session 的 WIP 不入 commit。證據：各 commit 的 `git show --name-only` 輸出，hash 記於 Session Log。
+7. 【不碰的範圍】本項各 commit 的檔案清單（`git show --name-only <hash>`）只含：`skill/synology-git-backend/tests/read-ref.tests.ps1`、`skill/synology-git-backend/tests/spec-gate/baseline-subjects.txt`、本專案 `items/` 下本項（含資料夾轉換）、`STATE.md`、`archive/`，以及依 project-run 第 6 節為範圍外需求另開的 todo item 檔（本項只有 `items/todo-sgb-verify-published-shquote-closure-20261021.md`）；不含 `synology-git-backend.ps1`、`hooks/`、`tests/spec-gate/check-sgb-spec.ps1`、`SPEC.md`、其他 skill 目錄與三個他 repo；他 session 的 WIP 不入 commit。證據：各 commit 的 `git show --name-only` 輸出，hash 記於 Session Log。
 8. 【索引列】`STATE.md` 有本項的索引列，`check-state-items-consistency.ps1 -ProjectPath <專案根>` 的輸出中沒有名指本項的 `ORPHANED`／`DANGLING` 行（他 session 既有的行不算，已記於 `## Baseline`）。證據：該腳本輸出，記於本 item。
 9. 【處理原則】本項沒有繞過任何既有規則（沒有以強制旗標或另一條通道取代正規發布），發布只經 `synology-git-backend`，且全程不請使用者允許任何違規、不問使用者。yes 條件：Session Log 沒有任何一筆顯示上述任一點被違反，且發布紀錄各附所用指令。
 10. 【機制紀錄】Session Log 有一筆標題含「機制」的條目，寫明：本 NEW 如何進來（v2.20.0 帶進 `read-ref.tests.ps1`、v2.21.0 在 gate exit 3 下發布）、既有棘輪為什麼沒擋住（只在 `run-self-tests.ps1` 強制，不阻擋發布），並指向已追蹤此缺口的 [[todo-sgb-spec-gate-regression-guard-20261021]] 的 2026-10-21 第 5 輪追加，或給出新立 item 的連結（二擇一，各有連結＝yes）；不在本項新增規則。
@@ -319,16 +319,113 @@ EXIT=1
 
 本項已不在 `ORPHANED` 之列；其餘 5 個是他 session 既有的 finding（已記於 `## Baseline`），本項不處理。
 
+## 最終變更集的記錄（總檢查用，BaseRef `3d1083e`）
+
+BaseRef 取資料夾轉換 commit `3d1083e`，不用最初的 `37fcd4a`：`37fcd4a..HEAD` 的變更集含被轉換刪掉的平面檔 `items/todo-sgb-read-ref-test-spec-markers-20261021.md`，而 `check-references.ps1` 對磁碟上不存在的 `-Paths` 項會 fail closed（已實測），inv-4 又要求記錄的 `-Paths` 涵蓋每個變更路徑，兩者無法同時滿足。該平面檔是轉換的產物，不是被改的目標；另以 `grep -rn "todo-sgb-read-ref-test-spec-markers-20261021.md" --include=*.md` 查全 repo，引用它的只有他 session 的 item 文字（`todo-item-created-without-state-row-20261021.md`、`todo-sgb-spec-gate-regression-guard-20261021/item.md`），沒有 SKILL／README／commands 引用。
+
+### check-references.ps1（最終變更集）
+
+指令：`powershell -NoProfile -File skills/project-run/script/check-references.ps1 -RepoRoot C:\Users\rumilu\.claude\agent-space-rumi -Paths project/synology-agent-script-maintain/STATE.md,project/synology-agent-script-maintain/items/todo-sgb-read-ref-test-spec-markers-20261021,project/synology-agent-script-maintain/items/todo-sgb-verify-published-shquote-closure-20261021.md,skill/synology-git-backend/tests/read-ref.tests.ps1,skill/synology-git-backend/tests/spec-gate/baseline-subjects.txt`
+
+輸出（每行截前 240 字元）：
+```
+commands/auto-project-run.md:   - **結果來源**（例如 `/home/jenkins/SynoCam/CIENVS/logs/latest`，或「把問題記錄到 <專案> 裡面 items」）→ 步驟 1 之前先讀該來源，把發現的問題逐條記成 `items/todo-<slug>.md`（已有對應 item 的就補進該 item，不重複開），`STATE.md` 加列。
+commands/auto-project-run.md: 1. `STATE.md`／`README.md` 明示的核心參照文件（例如 `AGENT-ENVIRONMENT-ARCHITECTURE.md`）。
+commands/auto-project-run.md: 讀 `STATE.md` 與 `items/` 底下每一項（含資料夾形式的 `items/<prefix>-<slug>/item.md`）。逐項對照核心文件與 repo／環境的實際狀態，判定為以下其一：
+commands/auto-project-run.md: 2. `STATE.md` 對應列移到已完成表，摘要欄補一句結案依據（日期＋證據，例如 commit、檔案路徑、實測結果）。
+commands/auto-project-run.md: - 還沒有 → 新增 `items/todo-<slug>.md`，寫明：觀察到的現象（列出涵蓋的症狀 item）、推測的機制缺口、讓問題不再出現的方向。`STATE.md` 加一列。
+commands/close-check-rumi.md: 依序執行下列七步。**本 command 只描述流程順序與參數覆蓋，不展開方法細節**——各步驟的方法一律以其委派對象為準。步驟 1 全程只讀；步驟 2 主動把三層拉到完全同步，非只讀；步驟 3、4 在 verify 判定非 `OK`（含 `DIRTY`）時，會接著執行對應的 install 動作把狀態拉齊，並非只讀；步驟 5 無條件執行,將本次執行中遇到的能力外事項記錄成待辦；步驟 5 另會先重驗既有待辦、自行封存
+commands/close-check-rumi.md: 執行過程中若遇到 agent 沒有能力直接處理的事情（例如：被 hook/自動模式權限分類器擋下、需要人工判斷才能定案的合併衝突或治理資產版本落差、其他 session 併發中尚未完成的工作等），依現象分類，逐項寫成三段式（現象／為什麼 agent 不能直接處理／建議下一步）記錄到 `agent-space-rumi/project/close-check-rumi` 的待辦事項（新 item 檔名為 `items/
+commands/close-check-rumi.md: 2. 現象已不成立且屬事實類（不涉及需要使用者價值裁示的取捨）→ 自行 `rename-then-archive`（`git mv` 到 `archive/`），並只修改該 item 自己在 `STATE.md` 的索引列為已解決（連結改指向 `archive/` 下的新路徑）、註明驗證依據與日期（`-FixOrphan` 只補列、不改既有列，故此列由本規則手動改）。封存與其 `STATE.md` 變更在同一個 `-
+commands/close-check-rumi.md: 5. 自行封存的 item 於步驟 7 回報時，以其 `STATE.md` 已解決列逐項列出作為佐證。
+commands/close-check-rumi.md: 本步驟執行完畢前，固定對本專案 `STATE.md` 與 `items/`／`archive/` 目錄做一次機械化一致性核對與補列：
+commands/close-check-rumi.md: 回報不得以「待使用者裁示」「待使用者決定」等需要使用者即時回覆才能續行的語氣收尾——本 command 執行完使用者即關閉視窗、不會回覆，任何留待回覆的措辭都會造成資訊遺失。開始彙整本步驟的報告前，先確認本次執行所有需要日後人工判斷的事實都已依步驟 5 落地到檔案（三段式待辦，或對應專案的 `STATE.md`／`items`）；報告只能引用這些已落地檔案的路徑作為佐證，不能把尚未落地的事實直接當作回報內容本身。
+commands/offload-plan.md: 2. 對每個要讀的東西量大小，用 bytes 或檔案數。這是排優先順序的依據，數字寫進 item 的「現象」。例如 items 目錄 108 KB、STATE.md 204 KB，合計約 8 萬 token。
+commands/offload-plan.md: 4. 讀 token-saving 的 `STATE.md` 與 `items/`。已有同一目標的 item 時，補進該 item（文末追加並標日期），不重複開。
+commands/offload-plan.md: `STATE.md` 待辦表每個 item 加一列，`USER-PROMPT.md` 加使用者這次的原話。
+commands/sgb-spec-gate.md:    Baseline mode: add `-BaselineFile "<skill-root>\tests\spec-gate\baseline-subjects.txt"`. The script then prints `NEW <check-id> <subject>` for a violation the baseline does not list and `STALE <check-id> <subje
+project/close-check-rumi/items/README.md: 完成後搬到 `../archive/`（不是原地改檔名）；`STATE.md` 只放索引，完整內容放這裡。
+project/close-check-rumi/items/README.md: 項目不多時不必用這個資料夾，直接寫在 `STATE.md` 即可。
+project/space-install/items/README.md: 完成後搬到 `../archive/`（不是原地改檔名）；`STATE.md` 只放索引，完整內容放這裡。
+project/space-install/items/README.md: 項目不多時不必用這個資料夾，直接寫在 `STATE.md` 即可。
+project/synology-agent-script-maintain/README.md: - 進度與待辦透過 `STATE.md` 追蹤（index + `items/*.md` 瘦身結構，依 `[[asset-set]]` 的
+project/synology-agent-script-maintain/items/README.md: 完成後搬到 `../archive/`（不是原地改檔名）；`STATE.md` 只放索引，完整內容放這裡。
+project/synology-agent-script-maintain/items/README.md: 項目不多時不必用這個資料夾，直接寫在 `STATE.md` 即可。
+skill/auto-project-run/README.md: - 提供 `script/archive_item.py`：把 Index+items 專案裡一個已完成的 item 封存，並同步 STATE.md 的索引與連結。
+skill/auto-project-run/README.md: - 一次呼叫完成四件事：STATE.md 待辦列移除、已完成索引加一列、item 搬到 `archive/`（`todo-` 改 `done-`）、全專案內指向舊路徑的連結改寫。
+skill/auto-project-run/README.md: - 找不到 item、封存目標已存在、STATE.md 沒有指向該 item 的列，三種情況都以非 0 結束，且 STATE.md 與 items 不被改動。
+skill/auto-project-run/SKILL.md: description: Scripts that take over the purely mechanical steps of /auto-project-run. Currently ships archive_item.py, which archives a finished item of an Index+items project (STATE.md rows, move to archive
+skill/auto-project-run/SKILL.md: Deterministic helpers so the agent does not hand-edit STATE.md and move item files itself.
+skill/auto-project-run/SKILL.md: - `<project-root>` holds `STATE.md`, `items/` and `archive/`.
+skill/auto-project-run/SKILL.md: Effects, in order: remove the pending-table row that links to the item, append a completed-index row dated today, write STATE.md, move the item to `archive/done-<slug>` (renaming `todo-` to `done-`), then re
+skill/auto-project-run/SKILL.md: Exit codes: 0 done; 1 no STATE.md row links to the item (nothing changed); 2 bad arguments. A missing item or an existing archive target raises `ValueError` before anything is written.
+skill/close-check-rumi-scan/README.md: - 腳本不封存、不改 STATE.md、不寫任何檔案；封存仍由 `/close-check-rumi` 依自己的規則處理。
+skill/permission-lifecycle/README.md: - 稽核提示與 wildcard 建議統一請 Claude 覆寫更新 `permission-lifecycle-audit` project 的 `STATE.md`（v1.9.0 起，不再累積 TODO 條目）。
+skill/permission-lifecycle/SKILL.md: `hook-session-start.ps1` records one entry per day of the user-wide `~/.claude/settings.json` allow list into `rule-log.jsonl` (the count comes from the shared `Get-PLRuleCount` in `lib-analysis.ps1`, th
+skill/permission-lifecycle/SKILL.md: Whichever signal fires, a reminder is injected: **please have Claude update the `permission-lifecycle-audit` project's `STATE.md`** (an overwrite-in-place record of the current audit state, not accumulat
+skill/permission-lifecycle/SKILL.md: | **Full logic** | 1) dot-source `lib-analysis.ps1` to get `$PL_RULE_GROWTH_THRESHOLD` (v1.4.1 = 30). 2) Compute `currentCount` with `Get-PLRuleCount` (user-wide `~/.claude/settings.json` `permissions.al
+skill/permission-lifecycle/SKILL.md: | **Purpose** | Detect two signals, and inject a reminder asking Claude to update the `permission-lifecycle-audit` project's `STATE.md` (**not** allow-once counting, see below) |
+skill/permission-lifecycle/SKILL.md: | **I/O contract** | Input: UserPromptSubmit's stdin (not parsed by this hook). Output to stdout (gets injected into Claude's context):<br>`[permission-lifecycle] Detected rule-hygiene issues. Please upd
+skill/synology-git-backend/README.md:   match any files` 中止整個 publish（2026-10-02 close-check-rumi STATE.md 發布時實際踩到，當下
+skill/synology-git-backend/README.md: - v2.20.0 新增 `read -Ref`：NAS 主工作樹落後上游、又因 peer 未提交的追蹤檔讓 `merge-ff` 被拒時，`-Action read -Ref <ref> -RemotePath <p> -LocalFile <f>`（例如 `-Ref origin/master`；ref 以上游名開頭時先 fetch）取回該 ref 已 commit 的內容並登記該內容的 sha2
+skill/synology-git-backend/README.md: - SPEC gate 的回歸防線：`tests/spec-gate/check-sgb-spec.ps1 -BaselineFile tests/spec-gate/baseline-subjects.txt` 把違規逐項（SUBJECT 內容鍵）與已提交的基準比對，新增違規為 `NEW`（exit 3）、基準已不再出現的為 `STALE`（exit 4）；基準檔只減不增，由 `tests/self
+skill/synology-git-backend/SKILL.md: - **`read -Ref` (v2.20.0, NEW)** -- `-Action read -Ref <ref> -RemotePath <p> -LocalFile <f>` returns `<p>` as committed at `<ref>` (for example `origin/master`; the upstream is fetched first when `<ref>`
+skill/synology-git-backend/SKILL.md: Baseline mode. The backend still carries known violations, so the script has `-BaselineFile <subjects.txt>` (committed as `tests/spec-gate/baseline-subjects.txt`). Every MISMATCH line is followed by `SUB
+skill/synology-git-backend/SKILL.md: Rule: before any change to `synology-git-backend.ps1` is published, run the script with the baseline file; the run must show neither NEW nor STALE. When a change fixes a baselined violation, remove its l
+EXIT=0
+```
+
+逐一重讀被報檔案的現文：
+- `STATE.md` 命中的檔案（`commands/auto-project-run.md`、`commands/close-check-rumi.md`、`commands/offload-plan.md`、各 `items/README.md`、`project/synology-agent-script-maintain/README.md`、`skill/auto-project-run/README.md`、`skill/close-check-rumi-scan/README.md`、`skill/permission-lifecycle/README.md`、`skill/synology-git-backend/README.md` 的 2026-10-02 條目）都只是泛指「STATE.md 是索引、新增 item 加一列、封存時搬列」的流程描述；本次只在待辦表加兩列（本項與 verify-published 缺口項）、沒有改任何欄位定義或流程，語意仍成立。
+- `skill/synology-git-backend/SKILL.md` 與 `README.md` 的 `read -Ref (v2.20.0)`、Baseline mode、Rule、SPEC gate 回歸防線條目：描述功能與規則，本項只給測試加註解、基準檔刪兩行，規則（發布前跑帶基準的 gate、不得有 NEW 或 STALE、修掉基準違規時刪對應行）正是本項所履行的，仍成立。
+- `commands/sgb-spec-gate.md` 的 Baseline mode：用法與 NEW／STALE 意義未動，仍成立。
+- 結論：不需修改任何關聯檔。
+
+### run-self-tests.ps1（最終，發布後）
+
+指令：`powershell -NoProfile -File skills/execute-item/script/run-self-tests.ps1 -AssetPath skill/synology-git-backend`
+
+輸出（每行截前 220 字元）：
+```
+RED check-remote-sync-paths-and-eol.ps1: network/remote command in source ('synology-git-backend'); a self-test only reads the local working tree
+RED run-regression-pull-autostash.ps1: timeout after 120s
+RED synology-git-backend-bullet-2.ps1: network/remote command in source ('synology-git-backend'); a self-test only reads the local working tree
+RED synology-git-backend-call-convention-v2171.ps1: network/remote command in source ('synology-git-backend'); a self-test only reads the local working tree
+GREEN synology-git-backend-merge-ff-v2190.ps1
+RED synology-git-backend-new-coauthoredby-fallback-removed.ps1: network/remote command in source ('synology-git-backend'); a self-test only reads the local working tree
+RED synology-git-backend-new-companion-connection-defaults.ps1: network/remote command in source ('synology-git-backend'); a self-test only reads the local working tree
+RED synology-git-backend-new-companion-contract-plan-pointer.ps1: network/remote command in source ('synology-git-backend'); a self-test only reads the local working tree
+RED synology-git-backend-new-companion-no-modify-main.ps1: network/remote command in source ('synology-git-backend'); a self-test only reads the local working tree
+RED synology-git-backend-new-companion-stat-truncation-trap.ps1: network/remote command in source ('synology-git-backend'); a self-test only reads the local working tree
+RED synology-git-backend-new-companion-two-interfaces.ps1: network/remote command in source ('synology-git-backend'); a self-test only reads the local working tree
+RED synology-git-backend-new-identity-defaults-v2160.ps1: network/remote command in source ('synology-git-backend'); a self-test only reads the local working tree
+GREEN synology-git-backend-new-invoke-publishcore-staged-fix.ps1
+GREEN synology-git-backend-new-local-path-normalizer-v2132.ps1
+RED synology-git-backend-new-native-publish-verify-recommend.ps1: network/remote command in source ('synology-git-backend'); a self-test only reads the local working tree
+GREEN synology-git-backend-new-publish-staged-deletion-v2130.ps1
+GREEN synology-git-backend-new-remote-root-normalizer-v2131.ps1
+RED synology-git-backend-new-section-summary.ps1: network/remote command in source ('synology-git-backend'); a self-test only reads the local working tree
+RED synology-git-backend-pull-autostash-v2170.ps1: network/remote command in source ('git pull'); a self-test only reads the local working tree
+GREEN synology-git-backend-read-ref-v2200.ps1
+RED synology-git-backend-rebase-continue-v2180.ps1: network/remote command in source ('ssh'); a self-test only reads the local working tree
+GREEN synology-git-backend-spec-gate-no-new.ps1
+GREEN upstream-baseline-behavior.ps1
+GREEN upstream-baseline-static.ps1
+SELF-TESTS: run=24 green=9 red=15
+```
+
+與 `## Baseline` 比對：GREEN 集合是 baseline 的 GREEN 加 `synology-git-backend-spec-gate-no-new.ps1`；RED 集合是 baseline RED 的子集，沒有新增 RED。
+
 ## State Tracker
 
-- 目前步驟：branch b1-read-ref-markers 與 3 個 coverage 項實作完成，進行 commit、發布、總檢查
+- 目前步驟：DONE（待最後發布與發布後 gate 重跑）
 - branch 表：
 
 | branch | 狀態 | commit | COMPLETE 記錄 |
 |---|---|---|---|
-| b1-read-ref-markers（read-ref.tests.ps1 標記＋基準檔刪兩行＋索引列＋紀錄） | 進行中 | （待寫） | （待寫） |
+| b1-read-ref-markers（read-ref.tests.ps1 標記＋基準檔刪兩行＋索引列＋紀錄） | COMPLETE | `c92393c`（本機）／`d24d34c`（上游） | `2026-10-21T10:48:02Z exec-20261021-sgb-read-ref-markers COMPLETE items=7 user_prompt_hash=a536b646`（`_audit.log` 原行以 tab 分隔） |
 
-- 下一步：commit、經 synology-git-backend 發布、COMPLETE、check-gate-ready exit 0、/gate-qa、收尾
+- 下一步：發布收尾 commit、帶基準重跑 gate 並附記
 - 阻擋：無
 
 ## Session Log
@@ -338,3 +435,63 @@ EXIT=1
 - 2026-10-21 Contract 審查第 2 輪（commit `46079fe` 版，fresh qa-coverage-verifier，唯讀）：Q1 是；Q2 是；Q3 否 — 指標準 2 的 ParseFile、標準 3 的純 ASCII 檢查是使用者沒要求的額外檢查；標準 7 的範圍限制若依 project-run 範圍規則可留，標準 6 殘留。處理：刪除標準 2 的 ParseFile 與標準 3 的 ASCII 檢查（只加註解的 diff 已保證解析不變）；標準 7 依 project-run README 第 14 行（範圍外另開 item、不在這次做）保留；標準 6 保留，因為 SPEC 與 SKILL 是使用者列為核心運作文件、「item 舊描述與它衝突時以它為準」，零變更是確認沒有改到它們的最小判定。舊版逐字附加到 history.md。
 - 2026-10-21 Contract 審查第 3 輪（commit `2449754` 版，fresh qa-coverage-verifier，唯讀）：Q1 是；Q2 是；Q3 是（標準 2、3、5、6、7、8、10、11 各對到使用者原話、SKILL 的「baseline may only shrink」或 project-run README 規則，無新規則）。審查通過，進入基準與執行。
 - 2026-10-21 機制紀錄（本 NEW 如何進來、棘輪為什麼沒擋住）：v2.20.0 新增 `read -Ref` 與 `tests/read-ref.tests.ps1`，測試檔沒有 SPEC 第 8 節標記，gate 因此多報 `C13-test-markers read-ref.tests.ps1`；v2.21.0 在 gate exit 3（有 NEW）的狀態下發布。基準檔的「只減不增」棘輪只由 `run-self-tests.ps1` 的 `synology-git-backend-spec-gate-no-new` 強制，它不阻擋發布，發布後那條測試恆 RED、下一筆新違規也不會改變任何狀態。這個缺口已由 [[todo-sgb-spec-gate-regression-guard-20261021]]（`../todo-sgb-spec-gate-regression-guard-20261021/item.md` 的 2026-10-21 第 5 輪追加）追蹤，本項不新增機制或規則、不另立 item：只把棘輪修回有訊號的狀態（標準 4、5），並讓該 item 的收尾解鎖。
+- 2026-10-21 發布（commit `c92393c` 本機，上游 `d24d34c4478b67e27d8e9a0085e34e30f92c5e61`，`d96cda6..d24d34c`）：用 repo 內 v2.21.0 的 `skill/synology-git-backend/synology-git-backend.ps1`（安裝版 v1.6.0 沒有 `sync-upload-ahead`），命令 `synology-git-backend.ps1 -Action sync-upload-ahead -TempWorktree -FileMapFile <map.json> -MessageFile <msg.txt> -DeletePaths <舊平面 item>`（外加 RemoteHost/Port/SshUser/SshKey/RemoteRoot；每個修改檔附 `.basehash` = 上游 blob 的 sha256，由 `refs/sgb/upstream/origin/master` 讀出），輸出 `PUBLISHED sha: d24d34c...`、`OK push origin (HEAD:master)`、EXIT=0。驗證：`-Action verify-published -Commit d24d34c...` 在 v2.21.0 失敗（`Get-ShQuote` 無法辨識：`New-RemoteGitRunner` 的 `GetNewClosure` scriptblock 看不到腳本函式），改用 `-Action fetch-upstream-ref -LocalRepo` 加 `git fetch origin +refs/remotes/origin/master:...` 讀上游：上游 `refs/remotes/origin/master` = `d24d34c`，`read-ref.tests.ps1` 第 11 至 13 行含三行標記；NAS 主工作樹 `master` 仍落後在 `cd0e528`（設計如此，`-TempWorktree` 不動主樹）。`verify-published` 的缺陷不在本項範圍，另開 item 追蹤（範圍外缺口，已另開 `todo-sgb-verify-published-shquote-closure-20261021.md` 並加 STATE.md 索引列，不在本 run 處理）。
+- 2026-10-21 branch b1-read-ref-markers COMPLETE（execute-item 的 COMPLETE 記錄，`_audit.log` 原行，欄位以 tab 分隔）：`2026-10-21T10:48:02Z	exec-20261021-sgb-read-ref-markers	COMPLETE	items=7	user_prompt_hash=a536b646`。
+- 2026-10-21 總檢查：`check-gate-ready.ps1 -RepoRoot C:\Users\rumilu\.claude\agent-space-rumi -ItemPath project/synology-agent-script-maintain/items/todo-sgb-read-ref-test-spec-markers-20261021/item.md -BaseRef 3d1083e`，EXIT=0，輸出：
+  ```
+  OK: inv-1 State Tracker branch table lists 1 branch(es)
+  OK: inv-1 Session Log section present
+  OK: inv-2 every branch has a COMPLETE record line (2 such line(s) in the item)
+  OK: inv-3 recorded check-contract-ready.ps1 GREEN output matches the current Contract
+  OK: inv-4 check-references.ps1 command and output recorded; -Paths covers all 9 changed path(s)
+  OK: inv-5 changed skill 'synology-git-backend': per-test output of all 24 test(s) recorded
+  OK: inv-6 baseline record present
+  OK: inv-7 no previous final-check round recorded; nothing to carry
+  OK: inv-8 STATE.md row for todo-sgb-read-ref-test-spec-markers-20261021 exists
+  INVENTORY OK: every record the final check reads is in the item (9 changed path(s))
+  ```
+- 2026-10-21 /gate-qa 第 1 輪（兩位 fresh qa-coverage-verifier，唯讀，只給位置），逐字：
+  `qa-15.1: yes` `qa-15.2: yes` `qa-15.3: yes` `qa-15.4: yes` `qa-15.5: yes` `qa-15.6: yes` `qa-15.7: yes` `qa-15.8: yes` `qa-15.9: yes` `qa-15.10: yes`；
+  `qa-15.11: no -- the criterion requires "check-gate-ready.ps1（exit 0）...的輸出記於 item" and "Session Log 的總檢查條目". grep check-gate-ready on the item matches only the criterion text and the State Tracker's next step. No check-gate-ready output or exit code is recorded. The Session Log has no 總檢查 entry.`；
+  `qa-16: yes` `qa-17: yes` `qa-18: yes` `qa-19: yes` `qa-20: yes`；
+  note 1：commit b123939 另立 `todo-sgb-verify-published-shquote-closure-20261021.md`，非本項，依 project-run 第 6 節範圍外另開 item，無規定禁止。note 2：發布後驗證沒用 backend 的 verify-published（v2.21.0 對 Get-ShQuote 失敗），改用 fetch-upstream-ref 加 git fetch，缺陷已另立 item（STATE.md 第 205 列）。note 3：工作樹有他 session 未提交修改，不在本項 diff 內。
+  verdict：`GATE qa FAIL`（qa-15.11 為 no）。處理：qa-15.11 的 no 是紀錄缺漏，已補上上列 check-gate-ready 輸出與本總檢查條目；note 1 至 3 已各有對應 item 或與本項無關，不另開。重做後整批重跑。
+- 2026-10-21 /gate-qa 第 2 輪（兩位全新的 fresh qa-coverage-verifier，唯讀，只給位置）。回傳格式為 `qa-NN: yes|no -- 證據`，以下改寫成 gate 的 `qa-<n> | yes/no | evidence:` 行形（內容不增減）：
+  `qa-15.1 | yes | evidence: tests/read-ref.tests.ps1:11-13 三行標記；gate 重跑只剩 INFO C13-live-test`
+  `qa-15.2 | yes | evidence: git diff 37fcd4a HEAD 該檔 3 行新增、皆以 # 開頭、無刪除`
+  `qa-15.3 | yes | evidence: baseline-subjects.txt 只刪 C13-categories 1 與 6`
+  `qa-15.4 | yes | evidence: gate 重跑 exit=1、SUMMARY mismatches=21 new=0 stale=0`
+  `qa-15.5 | yes | evidence: item.md 的 GREEN synology-git-backend-spec-gate-no-new、SELF-TESTS run=24 green=9 red=15`
+  `qa-15.6 | yes | evidence: SKILL.md、README.md、SPEC 的 git diff 為空`
+  `qa-15.7 | no | evidence: commit b123939 | deviation: 標準 7 舊版只列兩個產品檔、本項、STATE.md、archive/，b123939 另含 items/todo-sgb-verify-published-shquote-closure-20261021.md（他項）；禁止清單內的檔案一個都沒出現`
+  `qa-15.8 | yes | evidence: STATE.md:204；一致性腳本重跑只有 5 條他 session 的 ORPHANED、無 DANGLING`
+  `qa-15.9 | yes | evidence: item.md Session Log 發布條目，sync-upload-ahead -TempWorktree，無強制旗標`
+  `qa-15.10 | yes | evidence: Session Log 機制紀錄條目，連到 regression-guard 第 5 輪追加`
+  `qa-15.11 | yes | evidence: item.md 的 check-contract-ready、check-references、check-gate-ready EXIT=0 與一致性腳本輸出`
+  `qa-16 | yes | evidence: 對照表 R1 到 R12 指向標準 1 到 11 或範圍外；check-contract-ready GREEN`
+  `qa-17 | yes | evidence: 分支表一個分支；_audit.log:14 COMPLETE 與 item 一致`
+  `qa-18 | yes | evidence: SKILL.md、README.md 無變更；run-self-tests 24 項、15 RED 全在 Baseline RED 內；check-references 已記錄`
+  `qa-19 | yes | evidence: git diff --name-only 3d1083e HEAD 只有兩個產品檔、STATE.md、本項資料夾、另立的 shquote 缺口 item`
+  `qa-20 | yes | evidence: STATE.md:204 與 205 兩列、連結檔存在、前綴 todo-`
+  note：另一審查員指出 check-gate-ready 重跑 inv-7 因第 1 輪紀錄不是管線行形而 MISSING，本條起改記管線行形。note：工作樹有他 session 未提交的修改，不在本項 commit 內。
+  verdict：`GATE qa FAIL`（qa-15.7 為 no）。處理：兩輪審查員對同一標準判斷不同（第 1 輪視另立 item 為範圍內，第 2 輪視為範圍外）；project-run 第 6 節規定範圍外需求另立 todo item，所以正確的是修訂標準 7，不是刪掉該 item。已修訂標準 7，加入「依 project-run 第 6 節為範圍外需求另開的 todo item 檔（本項只有 shquote 缺口 item）」，舊版逐字附加到 history.md；check-contract-ready 重跑仍 GREEN（11 條標準、12 列對照，EXIT=0）。依第 4 節，整批以全新 agent 重跑第 3 輪。
+- 2026-10-21 /gate-qa 第 3 輪（兩位全新的 fresh qa-coverage-verifier，唯讀，只給位置），逐字（證據欄略去重複長句，每題均為 yes）：
+  `qa-15.1 | yes | evidence: skill/synology-git-backend/tests/read-ref.tests.ps1:11-13；gate 重跑只剩 INFO C13-live-test，無 C13-test-markers`
+  `qa-15.2 | yes | evidence: git diff 37fcd4a HEAD 該檔三行新增皆 #、無刪除`
+  `qa-15.3 | yes | evidence: baseline-subjects.txt 只刪 C13-categories 1 與 6`
+  `qa-15.4 | yes | evidence: 重跑 gate exit 1、SUMMARY mismatches=21 new=0 stale=0`
+  `qa-15.5 | yes | evidence: 本 item RED-GREEN 證據與總檢查前記錄的 GREEN spec-gate-no-new、SELF-TESTS run=24 green=9 red=15`
+  `qa-15.6 | yes | evidence: SKILL.md、README.md、SPEC 的 git diff 為空`
+  `qa-15.7 | yes | evidence: 37fcd4a..HEAD 各 commit 的檔案清單只含兩個產品檔、本項 items 檔、STATE.md、標準 7 載明的 shquote 缺口 item`
+  `qa-15.8 | yes | evidence: STATE.md:204；一致性腳本只有 5 條他 session 的 ORPHANED、無 DANGLING`
+  `qa-15.9 | yes | evidence: Session Log 發布條目 sync-upload-ahead -TempWorktree，無強制旗標、無詢問`
+  `qa-15.10 | yes | evidence: Session Log 機制紀錄條目，連到 regression-guard 第 5 輪追加`
+  `qa-15.11 | yes | evidence: 總檢查前的記錄（check-contract-ready、check-references、一致性腳本）與 Session Log 的 check-gate-ready EXIT=0`
+  `qa-16 | yes | evidence: 對照表 R1 到 R12 指向標準 1 到 11 或範圍外；check-contract-ready GREEN（11 條、12 列）`
+  `qa-17 | yes | evidence: 一個分支 b1-read-ref-markers；_audit.log:14 COMPLETE 與 item 一致`
+  `qa-18 | yes | evidence: git diff --stat 只有兩個測試檔；SKILL.md、README.md 無變更；15 個 RED 全在 Baseline、spec-gate-no-new 為 GREEN；check-references 已記錄並重讀`
+  `qa-19 | yes | evidence: git diff --name-only 3d1083e HEAD 只有兩個產品檔、STATE.md、本項資料夾、標準 7 載明的 shquote 缺口 item`
+  `qa-20 | yes | evidence: STATE.md:204 與 205，連結檔存在、前綴 todo-、在待辦索引表`
+  note：他 session 的未提交修改不在本項 commit 內，與標準 7 一致。note：兩位審查員未重跑 gate 以外的 self-test 全套，題 15.5 依 item 記錄。兩條 note 都沒有對應要處理的需求，不另開 item。
+  verdict：`GATE qa PASS`
+- 2026-10-21 收尾：一致性腳本收尾前後輸出相同，皆為他 session 既有的 5 條 `ORPHANED`（`todo-local-queue-no-output-fetch`、`todo-prl-lint-reject-nonascii-task-when-ascii-product`、`todo-publish-paths-dirty-tree-fallback`、`todo-sgb-stale-rebase-merge-autostash-recover`、`todo-sgb-sync-upload-ahead-auto-read-baseline`，皆 20261021），無本項造成的行、無 `DANGLING`，EXIT=1 僅因這 5 條既有行；它們不是本 run 造成，由各自 session 補列。本項資料夾 `todo-` 改名為 `done-` 後搬到 `archive/`，STATE 列移到已完成表（126 項／待辦 43 項）。

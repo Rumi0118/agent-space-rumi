@@ -82,3 +82,8 @@
 | R11 | 不需要使用者介入可以產出符合要求的成果 | 9 |
 | R12 | 不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩 | 4, 5, 6（驗證用 gate 與強制路徑 self-test 兩個既有判定，不另加檢查） |
 
+
+
+## 2026-10-21 Contract 修訂（gate-qa 第 2 輪 qa-15.7 no）：標準 7 被取代的舊版逐字
+
+7. 【不碰的範圍】本項各 commit 的檔案清單（`git show --name-only <hash>`）只含：`skill/synology-git-backend/tests/read-ref.tests.ps1`、`skill/synology-git-backend/tests/spec-gate/baseline-subjects.txt`、本專案 `items/` 下本項（含資料夾轉換）、`STATE.md`、`archive/`；不含 `synology-git-backend.ps1`、`hooks/`、`tests/spec-gate/check-sgb-spec.ps1`、`SPEC.md`、其他 skill 目錄與三個他 repo；他 session 的 WIP 不入 commit。證據：各 commit 的 `git show --name-only` 輸出，hash 記於 Session Log。
