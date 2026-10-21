@@ -1,0 +1,23 @@
+# sgb：NAS working tree 殘留只含 autostash 的 .git/rebase-merge 時，所有發布在 pull --rebase 失敗，修復序列應做成 backend action
+
+## 現象
+
+```reverify
+manual: 在任一 NAS repo 建立只含 autostash 檔的 .git/rebase-merge 後跑 synology-git-backend sync-upload-ahead，看是否仍在 pull --rebase 失敗且沒有自動診斷/修復提示
+```
+
+2026-10-21 14:45 agent-workspace 的 NAS working tree 留下 stale `.git/rebase-merge`（只剩 `autostash`，sha `f33bcd25…`，內容為 peer 的 synocam watchdog log 與 2 個 item 修改）。之後 `sync-upload-ahead` 在 `pull --rebase` 一律失敗。人工修復固定四步：
+1. `git stash store -m "recovered autostash..." <autostash sha>`
+2. `mv .git/rebase-merge /tmp/rebase-merge-stale-<date>`
+3. `git stash apply stash@{0}`（還原 peer 的未提交修改）
+4. backend `-Action rebase-continue`（無 rebase 進行中時推送待推 commit）
+
+修復後 push `6f5bb1c0..8651f63e` 成功。殘留物：NAS agent-workspace `stash@{0}`、`/tmp/rebase-merge-stale-20261021-1445`。
+
+## 為什麼 agent 不能直接處理
+
+這四步完全機械化，但要改 synology-git-backend（治理資產），須走 /asset-set + /execute-division；且目前每次遇到都要使用者授權動 NAS `.git` 內部狀態。
+
+## 建議下一步
+
+在 synology-git-backend 新增診斷：偵測「`.git/rebase-merge` 存在但沒有 rebase 進行中（只剩 autostash）」時輸出明確狀態碼；再新增一個需顯式旗標的 recover action，執行上述 1→2→3 並保留 autostash 為具名 stash。
