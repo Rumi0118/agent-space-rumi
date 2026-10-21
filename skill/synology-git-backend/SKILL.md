@@ -104,6 +104,10 @@ Why: the permission allow rules match the command prefix `powershell -NoProfile 
 
 Run the script first (sgb-1 is its exit code), then answer sgb-2..9 from the evidence. The script is offline and read-only.
 
+Baseline mode. The backend still carries known violations, so the script has `-BaselineFile <subjects.txt>` (committed as `tests/spec-gate/baseline-subjects.txt`). Every MISMATCH line is followed by `SUBJECT <check-id> <subject>` lines; a subject is a stable content key (action name, field name, file name, or the trimmed text of a code line, never a line number). With `-BaselineFile` the script compares the current subjects with the baseline and prints `NEW <check-id> <subject>` (a violation the baseline does not list) and `STALE <check-id> <subject>` (a baseline entry that has stopped occurring). Exit codes: exit 3 when any NEW exists; exit 4 when STALE exists and NEW does not; exit 1 when MISMATCH lines remain but every one is baselined; exit 0 when zero MISMATCH lines remain and nothing is STALE; exit 2 for a usage error such as a missing baseline file. Without `-BaselineFile` the exit codes are the old ones (1 on any MISMATCH, 0 otherwise).
+
+Rule: before any change to `synology-git-backend.ps1` is published, run the script with the baseline file; the run must show neither NEW nor STALE. When a change fixes a baselined violation, remove its lines from `baseline-subjects.txt` in the same change (the baseline may only shrink; never add a line to hide a new violation, fix the backend instead). `tests/self/synology-git-backend-spec-gate-no-new.ps1` enforces this through `run-self-tests.ps1`: it fails on exit 2, 3 or 4.
+
 ## Related MEMORY slugs
 
 Update these MEMORY entries whenever this asset changes:

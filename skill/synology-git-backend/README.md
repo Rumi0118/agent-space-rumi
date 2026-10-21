@@ -36,6 +36,8 @@
 - 本資產完成一輪更新後，須 publish 到 claude-skills repo 遠端 `03-skills/tools/synology-git-backend/`（README / USER-PROMPT / SKILL / .ps1 / hooks / tests），本機 `.basehash` sidecar 同步 refresh
 - 除本路徑外另有兩個實體部署點（`06-utils/claude-tools/synology-git-backend.ps1` 與本機非 git 管控的 `C:\Users\User\.claude\tools\synology-git-backend\synology-git-backend.ps1` 執行時實際使用的 runtime 副本，2026-09-20 修正——原記載的 `C:\ClaudeCode\work-script\...` 路徑已不存在，屬過期記錄）；三者是否收斂為一份、各自現況與消費者，見 `07-plans/synology-git-backend-upload-reliability/` 的 Evidence
 
+- SPEC gate 的回歸防線：`tests/spec-gate/check-sgb-spec.ps1 -BaselineFile tests/spec-gate/baseline-subjects.txt` 把違規逐項（SUBJECT 內容鍵）與已提交的基準比對，新增違規為 `NEW`（exit 3）、基準已不再出現的為 `STALE`（exit 4）；基準檔只減不增，由 `tests/self/synology-git-backend-spec-gate-no-new.ps1` 經 `run-self-tests.ps1` 強制。
+
 - **呼叫慣例與已知陷阱**
 
 - backend 對 remote 做 `write`/`publish`/`write-commit`/`remove-commit`/`push-files` 等 mutate 後，本機這份 clone 的分支指標不會自動跟著移動；要在本機再做 `git status`/`diff`/`log` 等核對前，須先 `git fetch && git pull --ff-only`

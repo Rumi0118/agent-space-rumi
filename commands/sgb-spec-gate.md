@@ -13,5 +13,7 @@ Arguments: `<SpecPath> [BaseRef]` (SpecPath defaults to the SPEC in the synology
 powershell -NoProfile -File "<skill-root>\tests\spec-gate\check-sgb-spec.ps1" -SpecPath "<SpecPath>" -BaseRef <BaseRef> -DeployRoot "<claude-home>"
 ```
 
+   Baseline mode: add `-BaselineFile "<skill-root>\tests\spec-gate\baseline-subjects.txt"`. The script then prints `NEW <check-id> <subject>` for a violation the baseline does not list and `STALE <check-id> <subject>` for a baseline entry that no longer occurs; exit 3 = NEW, exit 4 = STALE only, exit 1 = only baselined violations remain, exit 0 = none remain, exit 2 = usage error. Run it with the baseline before publishing any change to `synology-git-backend.ps1`; the baseline file may only shrink.
+
 3. Answer sgb-2..9 one by one, yes or no, each with an evidence location. A question with no evidence is answered no.
 4. Report the full script output and the nine answers. Do not modify the backend, hooks, callers or allow rules from this command.
