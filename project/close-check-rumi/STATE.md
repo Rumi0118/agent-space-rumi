@@ -1610,3 +1610,6 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [sgb-spec-gate-regression-guard 暫停收尾：本機 agent-space-rumi clone 分歧且有他人 WIP，space-install 跳過](archive/close-check-rumi-item-20261021-180000-d4f6-sgb-gate-pause-local-clone-diverged-and-space-install-skipped.md) | 已解決（2026-10-21：reverify.py 判 RESOLVED；現象為「他人 WIP 跳過」，重驗 NAS 四庫 git status 乾淨、本機與 NAS 已對齊，屬事實類）|
 | [synocam-web-ui-autotest phase 1：run46 出現 3 個新 FAIL，依 P4 停止，master 未 push，P5～P7 未做](items/close-check-rumi-item-20261021-190000-e1a7-synocam-p1-run46-new-fails-master-not-pushed.md) | pending |
 | [synocam-web-ui-autotest phase 1：試算表 0045 列未搬移、0035 列（第 108 列）未搬移](items/close-check-rumi-item-20261021-190100-f2b8-synocam-p1-sheet-rows-0045-0035-not-moved.md) | pending |
+| [/auto-project-run 步驟 1/2 腳本化（token-saving todo-auto-project-run-step-scripts）只完成一半（2026-10-21 收尾）](items/close-check-rumi-item-20261021-170500-7b2e-auto-project-run-step-scripts-unfinished.md) | pending |
+| [2026-10-21 17:35 收尾：本機 agent-space-rumi clone DIRTY／分歧導致 /space-install 拒絕、NAS 端他人 WIP 未納入](items/close-check-rumi-item-20261021-173500-e4a7-space-local-clone-dirty-install-refused-and-nas-peer-wip.md) | pending |
+| [sgb sync-upload-ahead 的 -DryRun 被忽略，實際照樣 commit 並 push](items/close-check-rumi-item-20261021-193000-e5b7-sgb-sync-upload-ahead-dryrun-not-dry.md) | pending |
