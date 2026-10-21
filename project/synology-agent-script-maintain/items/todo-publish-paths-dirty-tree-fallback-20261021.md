@@ -1,0 +1,17 @@
+---
+source: close-check-rumi session 2026-10-21
+source_heading: "publish -Paths 在 NAS 工作樹有他人未提交檔時 pull --rebase 失敗，只能手動繞過"
+original_date: 2026-10-21
+status: todo
+disposition_note: 未實作，需使用者裁示是否加入工具層
+---
+
+## 2026-10-21 新增待辦：`synology-git-backend.ps1 -Action publish -Paths` 遇到 NAS 工作樹有他人未提交檔時失敗，改成暫時 worktree 推送
+
+**來源**：本 session（token-saving `todo-reverify-remote-ssh-checks` 收尾）`/close-check-rumi` Intent 2，固定動作、不需 LLM 判斷。
+
+**現象**：publish 即使帶 `-Paths`，流程仍是 `add -- paths` → commit → `pull --rebase origin` → push。NAS 工作樹同時有別的 session 的未提交檔時，`pull --rebase` 報 `please commit or stash them` 而失敗；commit 已留在 NAS 本地、尚未 push（agent-space-rumi 與 agent-workspace 本輪都遇到）。手動繞過的固定步驟：在 NAS `git worktree add --detach /tmp/<名稱> origin/master` → `git cherry-pick <commit>` → `git push origin HEAD:master` → `git worktree remove --force` / `prune`。全程不碰他人的檔案，已驗證可行（agent-workspace `b5e3ec9f`）。
+
+**為什麼 agent 不能直接處理**：修改 `synology-git-backend.ps1` 是治理資產變更，需使用者裁示；且 stash／autostash 會動到他人檔案，不能當作替代。
+
+**建議下一步**（方向，未採用）：publish 在 `pull --rebase` 因 dirty tree 失敗且有 `-Paths` 時，自動走上述暫時 worktree 路徑，成功後印出「NAS 本地副本與 origin 同內容的 commit 日後 rebase 會自動略過」；加測試（fake remote、dirty tree 情境）。
