@@ -339,3 +339,8 @@ AskUserQuestion 回答（逐字）：
 - 本機 clone：「直接用 backend 寫 NAS（建議）」。
 
 對本項的影響：本項 Plan 以 [[todo-sgb-spec-gate-20261020]] 的 MISMATCH 清單為輸入，逐條修到 gate PASS；AC16 的 gate 建置部分由該 item 產出，本項只需在收尾時確認 gate exit 0、故意破壞測試會 FAIL、新鮮 subagent 對 sgb-2..9 答是。本項在該 item 完成前不進 Plan。
+
+## 追加（2026-10-21，/auto-project-run 第 4 輪裁示）
+
+- gate 的 `C14-sidecar-under-force`（帶強制旗標上傳時不更新 `.basehash`，下一次正常上傳誤判遠端已變而拒絕、又逼出強制旗標；SPEC §4、§8 第 6 類）目前沒有對應 AC（見 [[todo-sgb-spec-gate-20261020]] 紅燈對照表）。使用者裁示：**留到本項 Plan 再決定**（選項：補一條 AC，或認定非 SPEC 要求而從 gate 拿掉 C14）。本項進 Plan 時必須先處理此題，不得讓 C14 維持無 AC 對應。
+- gate 對 backend v2.19.0（新增 `merge-ff`）實跑仍為 `mismatches=21`；`merge-ff` 併入 C03／C13 既有行。新增違規不增加計數的問題記於 [[todo-sgb-spec-gate-regression-guard-20261021]]。
