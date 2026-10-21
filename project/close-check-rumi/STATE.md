@@ -1577,3 +1577,4 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [synology-agent-script 的 archive-move 因 archiveShareRoot 未設定而無法使用](items/close-check-rumi-item-20261021-130000-b2d8-archive-move-archiveshareroot-empty.md) | pending |
 | [synocam-web-ui-autotest 測試 repo 的 r17 本地 commit 尚未 push（等使用者同意）](items/close-check-rumi-item-20261021-130000-c3e9-synocam-autotest-test-repo-local-commits-not-pushed.md) | pending |
 | [agent-framework 本機 clone 有已改好但未 publish 的 gate／project-run 修改（灰色地帶三項補法）](items/close-check-rumi-item-20261021-100000-7d2f-gray-zone-fix-unpublished-agent-framework-edits.md) | pending |
+| [r16（round-20261020c）留給使用者的裁示項：B 類判定標準、test_0027 SRTP、DC400 ONVIF 400 等未歸因失敗](items/close-check-rumi-item-20261021-101500-e4a1-r16-pending-rulings-and-unattributed-failures.md) | pending |
