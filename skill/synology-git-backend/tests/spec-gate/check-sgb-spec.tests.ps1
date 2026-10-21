@@ -180,7 +180,7 @@ foreach ($c in $cases) {
 if ($subjectGaps.Count -eq 0) { $pass++; Write-Output 'GREEN every MISMATCH line has a same-check-id SUBJECT line (all breakage cases)' } else { $fail++; Write-Output "RED   MISMATCH without SUBJECT: $($subjectGaps -join '; ')" }
 if ($subjectNonAscii.Count -eq 0) { $pass++; Write-Output 'GREEN SUBJECT lines are ASCII' } else { $fail++; Write-Output "RED   non-ASCII SUBJECT: $($subjectNonAscii -join '; ')" }
 
-# ---- baseline mode (-BaselineFile): cases a-g -------------------------------------
+# ---- baseline mode (-BaselineFile): cases a-h -------------------------------------
 function Get-SubjectFile {
     param($GateResult, [string]$Path)
     $ls = @([regex]::Matches($GateResult.Text, '(?m)^SUBJECT (.+)$') | ForEach-Object { $_.Groups[1].Value.TrimEnd("`r") })
@@ -258,6 +258,30 @@ Edit-Fixture -Root $r -RelPath "$S\$B" -Edit { param($t) $t.Replace("`r`nparam("
 Assert-Case 'baseline (g): line shift gives no NEW or STALE and exit 1' (Invoke-Gate $r '' $bl) 1 '^(?s)(?!.*(?m)^(NEW|STALE) )(?=.*MISMATCH AC5 C05-stash-advice)'
 Remove-Item -Recurse -Force $r
 Remove-Item -Force $bl -ErrorAction SilentlyContinue
+
+# (h) compliant tree with an empty baseline file (comment + blank lines only): no MISMATCH, no NEW, no STALE, exit 0
+$r = New-Fixture
+[IO.File]::WriteAllText($bl, "# fixture baseline (empty)`n`n   `n# another comment`n`n", [Text.UTF8Encoding]::new($false))
+Assert-Case 'baseline (h): compliant tree with an empty baseline (blank and comment lines ignored) exits 0 with no MISMATCH, NEW or STALE' (Invoke-Gate $r '' $bl) 0 '^(?s)(?!.*(?m)^(NEW|STALE|MISMATCH) )'
+Remove-Item -Recurse -Force $r
+Remove-Item -Force $bl -ErrorAction SilentlyContinue
+
+# (i) NEW and STALE at the same time: exit 3 (NEW wins), both lines printed
+$r = New-Fixture
+Edit-Fixture -Root $r -RelPath "$S\$B" -Edit $noDryEdit
+Get-SubjectFile (Invoke-Gate $r) $bl
+Remove-Item -Recurse -Force $r
+$r = New-Fixture
+[IO.File]::WriteAllText("$r\$S\tests\case9.tests.ps1", "Write-Output ok`n", [Text.UTF8Encoding]::new($false))
+Assert-Case 'baseline (i): NEW and STALE together exit 3 and print both' (Invoke-Gate $r '' $bl) 3 '^(?s)(?=.*(?m)^NEW C13-test-markers case9\.tests\.ps1\s*$)(?=.*(?m)^STALE C03-dryrun write\s*$)'
+Remove-Item -Recurse -Force $r
+Remove-Item -Force $bl -ErrorAction SilentlyContinue
+
+# (j) the committed baseline file is pure ASCII
+$committed = Join-Path $PSScriptRoot 'baseline-subjects.txt'
+if (-not (Test-Path $committed)) { $fail++; Write-Output 'RED   baseline (j): committed baseline-subjects.txt is missing' }
+elseif ([IO.File]::ReadAllBytes($committed) | Where-Object { $_ -gt 127 }) { $fail++; Write-Output 'RED   baseline (j): committed baseline-subjects.txt has non-ASCII bytes' }
+else { $pass++; Write-Output 'GREEN baseline (j): committed baseline-subjects.txt is pure ASCII' }
 
 # sidecar under -Force (AC-NONE): write block records the baseline sidecar only when -not $Force
 $r = New-Fixture

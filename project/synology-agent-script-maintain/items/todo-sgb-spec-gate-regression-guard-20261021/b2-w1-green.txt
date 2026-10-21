@@ -1,0 +1,5 @@
+OK temp copy with baseline: exit 0
+OK temp copy without baseline: exit 1
+GREEN synology-git-backend-spec-gate-no-new.ps1
+SELF-TESTS: run=21 green=6 red=15
+w1 GREEN

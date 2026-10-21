@@ -1,0 +1,13 @@
+sha256 source=F93A0E46F21119DC686ED8DA47EE74433A7D4CC0A3742C24A828C1B6F1F5B535 deployed=F93A0E46F21119DC686ED8DA47EE74433A7D4CC0A3742C24A828C1B6F1F5B535
+MISMATCH AC15 C13-test-markers test files without '# Mode:' marker: [check-asset-shape.tests.ps1, check-remote-sync.tests.ps1, check-version-and-publish-scope.tests.ps1, hook-version-check.tests.ps1, identity-defaults-live.tests.ps1, identity-defaults.tests.ps1, local-path-normalizer.tests.ps1, merge-ff.tests.ps1, nas-rev-sync.tests.ps1, nas-sync-actions.tests.ps1, publish-dir-prefix-nested.tests.ps1, publish-many-paths.tests.ps1, publish-pull-autostash.tests.ps1, publish-staged-deletion.tests.ps1, publish-temp-worktree.tests.ps1, rebase-continue.tests.ps1, remote-root-normalizer.tests.ps1, remove-prune-and-write-verify.tests.ps1]; without '# SPEC-8.<n>' marker: [check-asset-shape.tests.ps1, check-remote-sync.tests.ps1, check-version-and-publish-scope.tests.ps1, hook-version-check.tests.ps1, identity-defaults-live.tests.ps1, identity-defaults.tests.ps1, local-path-normalizer.tests.ps1, merge-ff.tests.ps1, nas-rev-sync.tests.ps1, nas-sync-actions.tests.ps1, publish-dir-prefix-nested.tests.ps1, publish-many-paths.tests.ps1, publish-pull-autostash.tests.ps1, publish-staged-deletion.tests.ps1, publish-temp-worktree.tests.ps1, rebase-continue.tests.ps1, remote-root-normalizer.tests.ps1, remove-prune-and-write-verify.tests.ps1]
+MISMATCH AC15 C13-categories SPEC section 8 categories with no marked test: 1,2,3,4,5,6,7,8
+MISMATCH AC15 C13-hardcoded-path tests hard-code a C:\Users\<name> path: check-remote-sync.tests.ps1, local-path-normalizer.tests.ps1, nas-sync-actions.tests.ps1
+MISMATCH AC15 C13-offline-runner no offline-only test runner (tests\**\run-offline*.ps1)
+OK C15-skill-questions sgb-1..9 all present
+OK C15-command commands\sgb-spec-gate.md present
+OK C15-manifest install-items.json has the type:command entry
+OK C15-deployed-copy deployed command copy is byte-equal to source
+OK C16-skill-ascii SKILL.md is ASCII
+OK C16-no-checklist no CHECKLIST.md
+SUMMARY mismatches=21 new=0 stale=0
+w2 GREEN

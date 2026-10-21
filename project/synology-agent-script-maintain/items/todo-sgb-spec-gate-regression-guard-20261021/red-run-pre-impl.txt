@@ -1,0 +1,41 @@
+GREEN compliant fixture exits 0 with no MISMATCH
+GREEN compliant fixture prints OK lines
+GREEN missing SPEC file is a usage error (exit 2)
+GREEN mutating action without DryRun handling (AC1)
+GREEN rebase-continue missing from mutatingActions (AC1)
+GREEN new action in ValidateSet is unclassified (AC1)
+GREEN result field removed (AC2)
+GREEN status value removed (AC2)
+GREEN WarnOnPushFailure exit-0 downgrade without result function (AC2)
+GREEN git stash advice returns (AC5)
+GREEN autostash command returns (AC5)
+GREEN git add -A fallback returns (AC6)
+GREEN silent ssh probe returns empty on failure (AC7)
+GREEN ssh without LogLevel=ERROR (AC8)
+GREEN verify-published lacks ancestor check (AC9)
+GREEN nas-rev-sync fetches (AC10)
+GREEN header action count wrong (AC11)
+GREEN dead claude-skills branch (AC11)
+GREEN Force scope contradiction (AC11)
+GREEN action missing from SKILL (AC11)
+GREEN safe_next_action undocumented (AC12)
+GREEN native-publish-verify.ps1 present (AC13)
+GREEN describe version differs (AC14)
+GREEN SKILL version differs (AC14)
+GREEN test marker category missing (AC15)
+GREEN test Mode marker missing (AC15)
+GREEN hard-coded user path in a test (AC15)
+GREEN deployed command copy differs (AC16)
+GREEN manifest entry missing (AC16)
+GREEN SKILL gate question missing (AC16)
+GREEN non-ASCII in SKILL (AC21)
+GREEN CHECKLIST.md created (AC21)
+RED   MISMATCH without SUBJECT: mutating action without DryRun handling (AC1): C03-dryrun; rebase-continue missing from mutatingActions (AC1): C02-required-action; rebase-continue missing from mutatingActions (AC1): C02-classified; new action in ValidateSet is unclassified (AC1): C02-classified; new action in ValidateSet is unclassified (AC1): C09-action-count; new action in ValidateSet is unclassified (AC1): C09-skill-actions; new action in ValidateSet is unclassified (AC1): C09-readme-actions; new action in ValidateSet is unclassified (AC1): C09-describe-capabilities; result field removed (AC2): C04-result-fields; status value removed (AC2): C04-statuses; WarnOnPushFailure exit-0 downgrade without result function (AC2): C04-result-fields; WarnOnPushFailure exit-0 downgrade without result function (AC2): C04-partial-exit; git stash advice returns (AC5): C05-stash-advice; autostash command returns (AC5): C05-autostash; git add -A fallback returns (AC6): C05-add-all; silent ssh probe returns empty on failure (AC7): C06-silent-probe; ssh without LogLevel=ERROR (AC8): C05-ssh-loglevel; verify-published lacks ancestor check (AC9): C07-verify-published; nas-rev-sync fetches (AC10): C08-nas-rev-sync; header action count wrong (AC11): C09-action-count; dead claude-skills branch (AC11): C09-dead-claude-skills; Force scope contradiction (AC11): C09-force-contradiction; action missing from SKILL (AC11): C09-skill-actions; safe_next_action undocumented (AC12): C10-safe-next-action; native-publish-verify.ps1 present (AC13): C11-parallel-engine; describe version differs (AC14): C12-version; SKILL version differs (AC14): C12-version; test marker category missing (AC15): C13-test-markers; test marker category missing (AC15): C13-categories; test Mode marker missing (AC15): C13-test-markers; hard-coded user path in a test (AC15): C13-hardcoded-path; deployed command copy differs (AC16): C15-deployed-copy; manifest entry missing (AC16): C15-manifest; SKILL gate question missing (AC16): C15-skill-questions; non-ASCII in SKILL (AC21): C16-skill-ascii; CHECKLIST.md created (AC21): C16-no-checklist
+GREEN SUBJECT lines are ASCII
+powershell.exe : C:\ClaudeCode\sgb-pub\redrun-hecc\check-sgb-spec.ps1 : тぃ才把计嘿 'BaselineFile' 把计
+ C:\ClaudeCode\sgb-pub\redrun-hecc\check-sgb-spec.tests.ps1:107 じ:12
++     $out = & powershell @a 2>&1
++            ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\ClaudeCode\s...elineFile' 把计:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
