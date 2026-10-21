@@ -60,12 +60,10 @@ C13-test-markers publish-temp-worktree.tests.ps1
 C13-test-markers rebase-continue.tests.ps1
 C13-test-markers remote-root-normalizer.tests.ps1
 C13-test-markers remove-prune-and-write-verify.tests.ps1
-C13-categories 1
 C13-categories 2
 C13-categories 3
 C13-categories 4
 C13-categories 5
-C13-categories 6
 C13-categories 7
 C13-categories 8
 C13-hardcoded-path check-remote-sync.tests.ps1

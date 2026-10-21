@@ -201,6 +201,7 @@
 | 2026-10-21 | 2026-10-21 新增機制待辦（/auto-project-run 對 v2.19.0 實跑 gate）：backend 升版沒有強制跑 `/sgb-spec-gate`，且 gate 以類別彙總、新增違規（`merge-ff` 未讀 DryRun、無測試標記）不增加計數——加基準比對＋升版規則 | [items/todo-sgb-spec-gate-regression-guard-20261021.md](items/todo-sgb-spec-gate-regression-guard-20261021/item.md) |
 | 2026-10-21 | 2026-10-21 新增機制待辦（/auto-project-run 封存前 consistency ORPHANED×2）：他 session 新增 item 未同時加 STATE.md 列；建 item 流程發布前跑 consistency 或提供建 item＋加列 helper，完成時補登兩列 | [items/todo-item-created-without-state-row-20261021.md](items/todo-item-created-without-state-row-20261021.md) |
 | 2026-10-21 | 2026-10-21 新增機制待辦（/auto-project-run 封存時 helper 報錯，使用者裁示記成待辦）：`archive_item.py` 只認「項目／完成日期／說明」表頭，本專案已完成表是「日期／摘要／檔案」，每次結案都得手動封存 | [items/todo-archive-item-helper-header-mismatch-20261021.md](items/todo-archive-item-helper-header-mismatch-20261021.md) |
+| 2026-10-21 | 2026-10-21 新增待辦（sgb-spec-gate 守門恆紅）：`tests/read-ref.tests.ps1` 補 SPEC §8 測試標記（`# Mode:`／`# SPEC-8.<n>`），基準檔只刪不再發生的 `C13-categories 1`、`6`，gate 對 v2.21.0 回到 new=0 stale=0，`spec-gate-no-new` 轉 GREEN | [items/todo-sgb-read-ref-test-spec-markers-20261021/item.md](items/todo-sgb-read-ref-test-spec-markers-20261021/item.md) |
 
 ## Blockers
 

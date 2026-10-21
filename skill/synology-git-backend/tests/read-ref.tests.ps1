@@ -8,6 +8,9 @@
 #   RR3  read -Ref origin/master gives origin bytes + sha256 baseline; main tree HEAD and status unchanged
 #   RR4  modified file from RR3 is written by sync-upload-ahead -TempWorktree; origin holds it; main tree unchanged
 #   RR5  fail closed: unknown ref, illegal characters, path missing in ref, no -LocalFile -> non-zero, no .basehash
+# Mode: Live
+# SPEC-8.6  RR1, RR2: stale baseline / concurrent peer change (merge-ff refused, baseline against a lagging main tree refused)
+# SPEC-8.1  RR3, RR4: scoped read and scoped write with the main tree HEAD and dirty files left untouched
 # ASCII only. Exit: 0 pass, 1 fail
 $ErrorActionPreference = 'Stop'
 $scriptPath = Join-Path (Split-Path -Parent $PSScriptRoot) 'synology-git-backend.ps1'

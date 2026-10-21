@@ -1,0 +1,15 @@
+{
+  "source_plan": "C:/Users/rumilu/.claude/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-read-ref-test-spec-markers-20261021/item.md",
+  "user_prompt": "make skill/synology-git-backend/tests/read-ref.tests.ps1 meet SPEC section 8 test markers; delete only the baseline-subjects.txt lines that stop occurring; gate with baseline returns new=0 stale=0 exit 1; synology-git-backend-spec-gate-no-new GREEN (see item Contract)",
+  "branches": [
+    {
+      "branch_id": "b1-read-ref-markers",
+      "title": "read-ref test markers and baseline shrink",
+      "scope": "Add # Mode: Live, # SPEC-8.1, # SPEC-8.6 comment lines to tests/read-ref.tests.ps1 and delete exactly the C13-categories 1 and 6 lines from tests/spec-gate/baseline-subjects.txt, so the gate with baseline reports new=0 stale=0.",
+      "skills": ["synology-git-backend"],
+      "user_prompt": "Make read-ref.tests.ps1 carry SPEC section 8 markers by the behavior it verifies and shrink the baseline accordingly; Contract criteria 1 to 5 and 7.",
+      "depends_on": [],
+      "order": 1
+    }
+  ]
+}
