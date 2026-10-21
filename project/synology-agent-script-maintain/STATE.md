@@ -200,7 +200,7 @@
 | 2026-10-19 | 2026-10-19 新增待辦：`/close-check-rumi` 步驟 3／4 的 verify 每次都要臨時組腳本 | [items/todo-close-check-verify-one-shot-script-20261019.md](items/todo-close-check-verify-one-shot-script-20261019.md) |
 | 2026-10-21 | 2026-10-21 新增待辦（sgb-spec-gate 基準）：`skill/synology-git-backend` tests/self 15／19 在 `run-self-tests.ps1` 下恆 RED（source 含 asset 名稱即被判網路指令） | [items/todo-sgb-selftest-baseline-red-20261021.md](items/todo-sgb-selftest-baseline-red-20261021.md) |
 | 2026-10-21 | 2026-10-21 新增機制待辦（/auto-project-run 對 v2.19.0 實跑 gate）：backend 升版沒有強制跑 `/sgb-spec-gate`，且 gate 以類別彙總、新增違規（`merge-ff` 未讀 DryRun、無測試標記）不增加計數——加基準比對＋升版規則 | [items/todo-sgb-spec-gate-regression-guard-20261021.md](items/todo-sgb-spec-gate-regression-guard-20261021/item.md) |
-| 2026-10-21 | 2026-10-21 新增機制待辦（/auto-project-run 封存前 consistency ORPHANED×2）：他 session 新增 item 未同時加 STATE.md 列；建 item 流程發布前跑 consistency 或提供建 item＋加列 helper，完成時補登兩列 | [items/todo-item-created-without-state-row-20261021.md](items/todo-item-created-without-state-row-20261021.md) |
+| 2026-10-21 | 2026-10-21 新增機制待辦（/auto-project-run 封存前 consistency ORPHANED×2）：他 session 新增 item 未同時加 STATE.md 列；建 item 流程發布前跑 consistency 或提供建 item＋加列 helper，完成時補登兩列 | [items/todo-item-created-without-state-row-20261021.md](items/todo-item-created-without-state-row-20261021/item.md) |
 | 2026-10-21 | 2026-10-21 新增機制待辦（/auto-project-run 封存時 helper 報錯，使用者裁示記成待辦）：`archive_item.py` 只認「項目／完成日期／說明」表頭，本專案已完成表是「日期／摘要／檔案」，每次結案都得手動封存 | [items/todo-archive-item-helper-header-mismatch-20261021.md](items/todo-archive-item-helper-header-mismatch-20261021.md) |
 | 2026-10-21 | 2026-10-21 新增待辦（project-run 發現）：backend v2.21.0 `verify-published` 一律失敗，`New-RemoteGitRunner` 的 `GetNewClosure` scriptblock 看不到 `Get-ShQuote`，發布後沒有 backend 認可的驗證路徑，且無測試走到該路徑 | [items/todo-sgb-verify-published-shquote-closure-20261021.md](items/todo-sgb-verify-published-shquote-closure-20261021.md) |
 
@@ -222,6 +222,7 @@
   `todo-`／`todo-backlog-` 前綴，不重寫內容），並把索引表列從「待辦索引表」移到「已完成索引表」、
   連結目標同步改成 `archive/<原檔名>.md`（2026-09-25 起採用 `archive/` 慣例，取代此前的
   「原地把 `todo-` 改名 `done-`」做法）。
+- 任何流程（`/close-check-rumi` Intent 2、`/project-run` 執行中新開 item、一般 session 記成 item 等）新增 `items/` 下的檔案後、發布前，先對該專案跑 `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath <專案根目錄> -FixOrphan` 補上索引列（冪等，對任一專案通用），再把 item 與 `STATE.md` 同一個 commit 發布；exit 非 0 不發布。
 - 大量瑣碎待辦仍可暫時併入既有 `items/todo-backlog-*.md` 對應子主題檔案，不必每則都獨立成檔，
   除非主題與現有子項明顯不同。
 
@@ -251,3 +252,8 @@
 | [todo-publish-helper-filemap-message-baseline-20261019](items/todo-publish-helper-filemap-message-baseline-20261019.md) | pending |
 | [todo-sync-upload-ahead-eol-20261019](items/todo-sync-upload-ahead-eol-20261019.md) | pending |
 | [todo-claude-allow-click-add-button-image-script-20261021](items/todo-claude-allow-click-add-button-image-script-20261021.md) | pending |
+| [local-queue：queue.py 沒有取回「產出」sheet 的指令，Worker 跑完後結果只能手動從 Mac mini/表單撈](items/todo-local-queue-no-output-fetch-20261021.md) | pending |
+| [prl lint 加規則：要求純 ASCII 成品的 task.md 不得含非 ASCII 字元](items/todo-prl-lint-reject-nonascii-task-when-ascii-product-20261021.md) | pending |
+| [todo-publish-paths-dirty-tree-fallback-20261021](items/todo-publish-paths-dirty-tree-fallback-20261021.md) | pending |
+| [sgb：NAS working tree 殘留只含 autostash 的 .git/rebase-merge 時，所有發布在 pull --rebase 失敗，修復序列應做成 backend action](items/todo-sgb-stale-rebase-merge-autostash-recover-20261021.md) | pending |
+| [synology-git-backend：sync-upload-ahead 遇 baseline guard 拒絕時，應提示「先 read 記錄 baseline」而不是只丟拒絕訊息](items/todo-sgb-sync-upload-ahead-auto-read-baseline-20261021.md) | pending |
