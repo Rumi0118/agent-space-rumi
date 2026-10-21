@@ -1578,6 +1578,9 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [synocam-web-ui-autotest 測試 repo 的 r17 本地 commit 尚未 push（等使用者同意）](items/close-check-rumi-item-20261021-130000-c3e9-synocam-autotest-test-repo-local-commits-not-pushed.md) | pending |
 | [agent-framework 本機 clone 有已改好但未 publish 的 gate／project-run 修改（灰色地帶三項補法）](items/close-check-rumi-item-20261021-100000-7d2f-gray-zone-fix-unpublished-agent-framework-edits.md) | pending |
 | [r16（round-20261020c）留給使用者的裁示項：B 類判定標準、test_0027 SRTP、DC400 ONVIF 400 等未歸因失敗](items/close-check-rumi-item-20261021-101500-e4a1-r16-pending-rulings-and-unattributed-failures.md) | pending |
+| [2026-10-21 10:10 收尾：agent-workspace 他人 WIP／本機 clone 分歧、agent-framework 本機 clone 有未提交修改導致 Install 拒絕](items/close-check-rumi-item-20261021-102000-d5f1-aw-wip-local-diverged-framework-dirty-install-refused.md) | pending |
+| [synocam-autotest r18 收尾：五項需使用者價值裁示的事項](items/close-check-rumi-item-20261021-163000-f1a9-synocam-r18-five-user-rulings-pending.md) | pending |
+| [agent-workspace 內他人併發未提交檔案已跳過（r18 收尾）](items/close-check-rumi-item-20261021-163000-a2b4-aw-peer-wip-skipped-at-r18-close.md) | pending |
 | [本機 agent-framework clone 有 peer session 的 project-run-local 未提交改動、NAS space-rumi 有 reverify pyc 未追蹤檔](items/close-check-rumi-item-20261021-101900-c4f2-fw-peer-wip-and-space-pyc.md) | pending |
 | [本機 agent-framework clone 有 gate／project-run 未提交改動且落後 1 commit，framework-install 因 DIRTY 拒絕](items/close-check-rumi-item-20261021-105500-f1a2-local-fw-dirty-gate-and-project-run-edits.md) | pending |
 | [self-tests item 第 3 輪 /gate-qa 為 FAIL：item 資料夾缺 runner 逐支輸出，check-references 只涵蓋 11/31 個改動路徑](items/close-check-rumi-item-20261021-105600-f2b3-self-tests-item-gate-qa-fail-missing-runner-outputs.md) | pending |
@@ -1588,15 +1591,13 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [/project-run-local 步驟 1 通過與否待使用者裁示，與 SKILL 對 BLOCKED 任務的算法缺口](items/close-check-rumi-item-20261021-150000-e7a4-step1-ruling-pending-and-prl-blocked-gap.md) | pending |
 | [project-run-local v0.4.0 已交付，但 NAS item 的 Done 第 3 條（真實失敗任務重跑並記每輪平均時間）尚未完成](items/close-check-rumi-item-20261021-153000-a8c1-prl-v040-done3-real-rerun-not-done.md) | pending |
 | [2026-10-21 close-check-rumi：agent-workspace 與 agent-space-rumi 他人未提交內容跳過，兩 repo 未完全同步](items/close-check-rumi-item-20261021-153000-b7d2-peer-wip-aw-synocam-autotest-and-space-state-skipped.md) | pending |
-| [agent-workspace 內他人併發未提交檔案已跳過（r18 收尾同步未納入）](items/close-check-rumi-item-20261021-163000-a2b4-aw-peer-wip-skipped-at-r18-close.md) | pending |
-| [synocam-autotest r18 收尾：五項需使用者價值裁示的事項（第 90 列次數、D 文字、混合 commit、release_counter log、鎖 log 缺口）](items/close-check-rumi-item-20261021-163000-f1a9-synocam-r18-five-user-rulings-pending.md) | pending |
 | [sgb sync-upload-ahead TempWorktree 後 verify-published 誤判 hop 不一致，且 basehash 過舊需覆寫旗標](items/close-check-rumi-item-20261021-171000-c3e8-sgb-tempworktree-verify-published-false-negative.md) | pending |
 | [本機 agent-space-rumi clone 正被其他 session 直接修改 synology-git-backend（v2.19.0 merge-ff）](items/close-check-rumi-item-20261021-125500-c9e4-local-space-clone-sgb-v2190-peer-wip-active.md) | pending |
+| [self-tests item：第 3 輪 /gate-qa 未跑完，證據檔已補傳到 item 資料夾，仍待分組重跑](items/close-check-rumi-item-20261021-140500-e7c3-self-tests-item-round3-gate-qa-unfinished-evidence-uploaded.md) | pending |
 | [2026-10-21 收尾（project-run-local v0.3.0 工作階段）：agent-workspace synocam 執行輪次與 agent-space-rumi STATE.md／未追蹤檔屬他人 WIP，已跳過](items/close-check-rumi-item-20261021-163513-b9a2-peer-wip-aw-synocam-and-rumi-state-skipped-prl-v030-close.md) | pending |
 | [2026-10-21 收尾：agent-workspace NAS 停在他人 rebase 中途，本 session 的 wiki-save commit 已在本地但尚未 push](archive/close-check-rumi-item-20261021-150500-c5f2-aw-nas-mid-rebase-wiki-save-unpushed.md) | 已解決（2026-10-21：reverify.py 判 RESOLVED；重驗 NAS agent-workspace 已無 .git/rebase-merge 與 .git/rebase-apply，wiki 檔 session-20261021-150000-local-queue-overlap.md 已在 origin/master） |
 | [2026-10-21 13:48 close-check-rumi：agent-workspace／agent-space-rumi NAS 端他人 WIP 未清，三個本機 clone 無法對齊，framework／space install 皆因 DIRTY 拒絕](items/close-check-rumi-item-20261021-134800-9b3e-peer-wip-persists-all-four-repos-local-clones-not-aligned.md) | pending |
 | [prl CRLF 修正 session 遺留：舊版 backend 記憶、-Force 被 hook 擋、NAS 殘留暫存目錄](items/close-check-rumi-item-20261021-140158-b7d2-prl-crlf-session-backend-stale-and-leftover-dirs.md) | pending |
-| [self-tests item：第 3 輪 /gate-qa 未跑完，證據檔已補傳到 item 資料夾，仍待分組重跑](items/close-check-rumi-item-20261021-140500-e7c3-self-tests-item-round3-gate-qa-unfinished-evidence-uploaded.md) | pending |
 | [token-saving 步驟 2：另一 session 已建 local-queue skill，與本 session 規劃的 local-queue-worker 重疊，建置暫停待裁示](items/close-check-rumi-item-20261021-143500-a9d3-local-queue-overlaps-local-queue-worker-contract.md) | pending |
 | [2026-10-21 14:30 收尾：NAS agent-space-rumi 有他人未提交內容跳過；agent-workspace NAS 仍有 synocam 舊輪次 WIP](items/close-check-rumi-item-20261021-143600-b4e7-space-rumi-nas-wip-skipped-and-aw-ff.md) | pending |
 | [NAS agent-workspace 留有 stale rebase 修復後的具名 stash 與 /tmp 備份目錄，另有一筆來源不明的舊 autostash，需確認後清理](items/close-check-rumi-item-20261021-154041-9c4f-aw-nas-recovered-autostash-and-stale-rebase-dir-leftover.md) | pending |
