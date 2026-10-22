@@ -1,0 +1,7 @@
+參考 /home/jenkins/agent-workspace/_template
+幫我建立一個專案
+用來記錄處理我的待辦事項跟整理我的 report
+建立在 /home/jenkins/agent-space-rumi/project
+
+https://office.synology.com/oo/r/16StZhR6bze5j8VLapZFkjvJqkWwPDil#heading_id=E3uk8VfMDo
+這個是我的 weekly report
