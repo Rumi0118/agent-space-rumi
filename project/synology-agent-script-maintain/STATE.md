@@ -152,7 +152,7 @@
 | 2026-10-08 | 2026-09-08 新增待辦：`publish` pull 出現 `Cannot rebase onto multiple branches`——已由根因修復解決：backend v2.17.0 起 pull 改為 `git pull --rebase --autostash origin <目前分支>`、push 同樣指定分支名，不再需要手動補 `git push` | [archive/done-pull-rebase-multiple-branches-20260908.md](archive/done-pull-rebase-multiple-branches-20260908.md) |
 | 2026-10-08 | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇 peer noise 檔使 `git pull --rebase origin` 失敗——已解決：backend v2.17.0 pull 加 `--autostash` 與明確分支名（取代舊待辦的「失敗改走 ssh push」，使用者 2026-10-08 裁示），測試 `tests/publish-pull-autostash.tests.ps1` | [archive/done-publish-ignorenoise-rebase-fail-20260914.md](archive/done-publish-ignorenoise-rebase-fail-20260914.md) |
 
-## 待辦索引表（45 項）
+## 待辦索引表（46 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -207,6 +207,7 @@
 | 2026-10-21 | 2026-10-21 新增待辦（project-run 發現）：backend v2.21.0 `verify-published` 一律失敗，`New-RemoteGitRunner` 的 `GetNewClosure` scriptblock 看不到 `Get-ShQuote`，發布後沒有 backend 認可的驗證路徑，且無測試走到該路徑 | [items/todo-sgb-verify-published-shquote-closure-20261021.md](items/todo-sgb-verify-published-shquote-closure-20261021.md) |
 | 2026-10-22 | 2026-10-22 新增機制待辦（/auto-project-run 第 7 輪盤點）：本檔「## 範疇」節後有 15 筆待辦列落在待辦索引表外；`check-state-items-consistency.ps1 -FixOrphan` 插在「最後一個 item 列」之後，持續把新列加到表外，consistency 只比連結抓不到 | [items/todo-state-pending-rows-outside-pending-table-20261022.md](items/todo-state-pending-rows-outside-pending-table-20261022.md) |
 | 2026-10-22 | 2026-10-22 新增待辦（/auto-project-run 第 8 輪實際呼叫發現）：backend v2.21.0 `fetch-upstream-ref` 文件寫 local-only 不需遠端身分，但第 534 行補身分預設值先於第 542 行的 local-only 豁免，本機沒有 config.json 就失敗；測試沒從主腳本入口跑過 | [items/todo-sgb-fetch-upstream-ref-requires-identity-config-20261022.md](items/todo-sgb-fetch-upstream-ref-requires-identity-config-20261022.md) |
+| 2026-10-22 | close-check-rumi Intent 2：Jenkins 參數化 job 觸發／輪詢／取 console／copy-job 每次手組 ssh+curl，固化成通用腳本 | [items/todo-solidify-jenkins-build-trigger-poll-20261022.md](items/todo-solidify-jenkins-build-trigger-poll-20261022.md) |
 
 ## Blockers
 
@@ -268,5 +269,4 @@
 | [todo-sgb-wrapper-base-from-lagging-origin-20261022](items/todo-sgb-wrapper-base-from-lagging-origin-20261022.md) | pending |
 | [todo-sgb-wrapper-docs-old-copy-sentence-20261022](items/todo-sgb-wrapper-docs-old-copy-sentence-20261022.md) | pending |
 | [todo-sgb-upload-guard-fetch-head-race-20261022](items/todo-sgb-upload-guard-fetch-head-race-20261022.md) | pending |
-| [todo-solidify-jenkins-build-trigger-poll-20261022](items/todo-solidify-jenkins-build-trigger-poll-20261022.md) | pending |
 | [close-check-rumi 步驟 5「封存已解決 item＋改 STATE 列＋新增 item」固定動作包成 wrapper](items/todo-close-check-step5-archive-resolved-item-publish-wrapper-20261022.md) | pending |
