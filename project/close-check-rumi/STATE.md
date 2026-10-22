@@ -348,6 +348,7 @@
 | [2026-10-22 收尾：reverify block 用 `ls` 比對 item 檔名，item 轉成資料夾後會誤判 RESOLVED](items/close-check-rumi-item-20261022-183600-a7f3-reverify-ls-filename-breaks-after-folder-conversion.md) | pending |
 | [2026-10-23 收尾：本機 agent-space-rumi clone 分岔（ahead 5／behind 11）且與上游內容重複，已備份後對齊](items/close-check-rumi-item-20261023-010000-3f9a-local-space-clone-diverged-5-ahead-realigned-backup-branch.md) | pending |
 | [2026-10-23 收尾：本機 agent-workspace clone 分岔且有未提交異動，無法自動對齊](items/close-check-rumi-item-20261023-120000-4d6c-local-aw-clone-diverged-dirty-13-ahead-593-behind-backup-0023.md) | pending |
+| [project-run 結案（§9）未指向 auto-project-run 的 archive_item.py，手動結案多花十幾次呼叫](items/close-check-rumi-item-20261023-131500-7d2e-project-run-closeout-not-using-archive-item-py.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
