@@ -9,6 +9,6 @@ kind: functional
 - 檔案形式（`items/todo-<slug>.md`）和資料夾形式（`items/todo-<slug>/item.md`）都能封存。
 - 找不到 item、封存目標已存在、STATE.md 沒有指向該 item 的列，三種情況都以非 0 結束，且 STATE.md 與 items 不被改動。
 - 只用 Python 3 標準函式庫，檔案純 ASCII，不依賴 git 或網路，在 Python 3.11 與 3.12 都能執行。
-- 6 個函式（locate_item、move_item、remove_pending_row、append_done_row、rewrite_links、rewrite_links_in_tree）由 `/project-run-local` 交給本地或免費模型產出，呼叫端只寫參數檢查與組裝的 main。
+- 6 個函式（locate_item、move_item、remove_pending_row、append_done_row、rewrite_links、rewrite_links_in_tree）由本地或免費模型產出（當時走的 `/project-run-local` 已退役，現行入口是 `/local-item`），呼叫端只寫參數檢查與組裝的 main。
 - 自測 `tests/archive_item_test.py` 覆蓋檔案形式、資料夾形式、重跑已封存 slug、三種失敗情境，且全部通過。
 - 盤點腳本（列出 items 與斷鏈）尚未提供，`commands/auto-project-run.md` 步驟 1、2 尚未改成呼叫腳本；這兩件另案處理。

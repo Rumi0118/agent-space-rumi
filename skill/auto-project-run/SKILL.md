@@ -1,7 +1,7 @@
 ---
 name: auto-project-run
 description: Scripts that take over the purely mechanical steps of /auto-project-run. Currently ships archive_item.py, which archives a finished item of an Index+items project (STATE.md rows, move to archive/, link rewrite) in one call.
-version: v0.1.0
+version: v0.1.1
 metadata:
   asset_type: script
   asset_class: skill
@@ -30,7 +30,7 @@ Run the project's consistency check (`check-state-items-consistency.ps1`) before
 
 ## Provenance and limits
 
-- The six functions were produced by local or free models through /project-run-local (one task, one behavior, one top-level function each); the caller-written main only checks arguments and assembles them. Do not hand-patch the functions; fix the task and regenerate.
+- The six functions were produced by local or free models through the then-current /project-run-local, which is now retired and replaced by /local-item (one task, one behavior, one top-level function each); the caller-written main only checks arguments and assembles them. Do not hand-patch the functions; fix the task and regenerate it through /local-item.
 - Python 3 standard library only, pure ASCII, forward-slash relative paths.
 - Not provided yet: the inventory script and the command-file change that calls these scripts.
 
