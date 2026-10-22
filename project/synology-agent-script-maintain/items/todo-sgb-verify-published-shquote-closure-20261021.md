@@ -23,3 +23,8 @@ status: todo
 ## 追加（2026-10-22，/project-run item-created-without-state-row）
 
 - 重現了：`verify-published -Commit 386ee9a... -BranchName master -RemoteRoot /home/jenkins/agent-space-rumi`（緊接在 `sync-upload-ahead -TempWorktree` 發布之後，用 `-File` 與 `& script` 兩種形式）在 script 第 623 行拋 `Get-ShQuote` not found；同一 run 較早對 agent-framework 與 agent-space-rumi 的 verify-published 都成功。失敗那次是對 agent-space-rumi 的第二次發布驗證。run 改以 `git fetch origin` 確認 `origin/master` 含發布 sha 作為證據。
+
+## 追加（2026-10-22，/auto-project-run 第 7 輪）
+
+- 同一部署副本、`-File` 形式、帶 `-BranchName master` 重跑 `verify-published -Commit f33e284 -RemoteRoot /home/jenkins/agent-space-rumi`：`OK`、exit 0（當時主樹 HEAD 與 origin 一致）。
+- 三次成功都在主樹與上游一致時；唯一重現的失敗是緊接 `sync-upload-ahead -TempWorktree` 發布之後（主樹落後上游）。`New-RemoteGitRunner` 對所有路徑都會被呼叫，所以差別可能在主樹落後時 `Test-CommitPublished` 走到的分支／呼叫次數；Plan 時以「TempWorktree 發布後立即 verify-published」為重現條件寫測試。

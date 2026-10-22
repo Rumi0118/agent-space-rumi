@@ -150,7 +150,7 @@
 | 2026-10-08 | 2026-09-08 新增待辦：`publish` pull 出現 `Cannot rebase onto multiple branches`——已由根因修復解決：backend v2.17.0 起 pull 改為 `git pull --rebase --autostash origin <目前分支>`、push 同樣指定分支名，不再需要手動補 `git push` | [archive/done-pull-rebase-multiple-branches-20260908.md](archive/done-pull-rebase-multiple-branches-20260908.md) |
 | 2026-10-08 | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇 peer noise 檔使 `git pull --rebase origin` 失敗——已解決：backend v2.17.0 pull 加 `--autostash` 與明確分支名（取代舊待辦的「失敗改走 ssh push」，使用者 2026-10-08 裁示），測試 `tests/publish-pull-autostash.tests.ps1` | [archive/done-publish-ignorenoise-rebase-fail-20260914.md](archive/done-publish-ignorenoise-rebase-fail-20260914.md) |
 
-## 待辦索引表（43 項）
+## 待辦索引表（44 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -203,6 +203,7 @@
 | 2026-10-21 | 2026-10-21 新增機制待辦（/auto-project-run 對 v2.19.0 實跑 gate）：backend 升版沒有強制跑 `/sgb-spec-gate`，且 gate 以類別彙總、新增違規（`merge-ff` 未讀 DryRun、無測試標記）不增加計數——加基準比對＋升版規則 | [items/todo-sgb-spec-gate-regression-guard-20261021.md](items/todo-sgb-spec-gate-regression-guard-20261021/item.md) |
 | 2026-10-21 | 2026-10-21 新增機制待辦（/auto-project-run 封存時 helper 報錯，使用者裁示記成待辦）：`archive_item.py` 只認「項目／完成日期／說明」表頭，本專案已完成表是「日期／摘要／檔案」，每次結案都得手動封存 | [items/todo-archive-item-helper-header-mismatch-20261021.md](items/todo-archive-item-helper-header-mismatch-20261021.md) |
 | 2026-10-21 | 2026-10-21 新增待辦（project-run 發現）：backend v2.21.0 `verify-published` 一律失敗，`New-RemoteGitRunner` 的 `GetNewClosure` scriptblock 看不到 `Get-ShQuote`，發布後沒有 backend 認可的驗證路徑，且無測試走到該路徑 | [items/todo-sgb-verify-published-shquote-closure-20261021.md](items/todo-sgb-verify-published-shquote-closure-20261021.md) |
+| 2026-10-22 | 2026-10-22 新增機制待辦（/auto-project-run 第 7 輪盤點）：本檔「## 範疇」節後有 15 筆待辦列落在待辦索引表外；`check-state-items-consistency.ps1 -FixOrphan` 插在「最後一個 item 列」之後，持續把新列加到表外，consistency 只比連結抓不到 | [items/todo-state-pending-rows-outside-pending-table-20261022.md](items/todo-state-pending-rows-outside-pending-table-20261022.md) |
 
 ## Blockers
 
