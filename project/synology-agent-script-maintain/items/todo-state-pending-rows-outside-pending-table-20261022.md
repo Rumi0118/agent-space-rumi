@@ -24,3 +24,7 @@ source: /auto-project-run 2026-10-22 第 7 輪（盤點 STATE.md 時發現）
 - consistency 檢查加一項：連到 `items/` 的列出現在待辦索引表之外時回報（例如 `MISPLACED:`）。
 - 本專案一次性收斂：把檔尾 15 列搬進待辦索引表（補日期／摘要欄），更新表頭計數。
 - 與 [[todo-archive-item-helper-header-mismatch-20261021]] 同屬「helper 不認本專案 STATE.md 表頭」，可一起訂 STATE.md 表格的標準格式。
+
+## 追加（2026-10-22，/auto-project-run 第 8 輪）
+
+- 立項後立即復發：`e3ff27c`（close-check-rumi Intent 2）新增 `todo-execute-division-context-helper-20261022`，它的索引列 `| [todo-execute-division-context-helper-20261022](…) | pending |` 又落在檔尾表外區塊；同一 commit 封存 `todo-local-queue-no-output-fetch-20261021` 時移除了一筆表外列，所以表外仍是 15 列。
