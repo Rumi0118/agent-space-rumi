@@ -17,3 +17,5 @@ kind: project
 - 線上 weekly report 文件（Synology Office）：https://office.synology.com/oo/r/16StZhR6bze5j8VLapZFkjvJqkWwPDil#heading_id=E3uk8VfMDo ——新週次在文件最上方；讀取用 synoagentcli（見 `agent-knowledge/synology-office/synoagentcli`）：
   `synoagentcli office export --link-id <上方 URL> --format md -o <本機暫存路徑>`
   全文含全年歷史（數百 KB），只把需要的週次段落存進 `reports/`，不存整份匯出檔；寫回線上文件由使用者貼上
+- Auto 定期會議（我是 Host，每月一次）：會議前準備當月會議區塊並提醒與會者、會後整理「會議討論記錄」結論、把 SynoCI 相關議題轉到週五的 SynoCam to SynoCI 會議。每月一檔 `meetings/auto-monthly/<YYYY-MM>.md`，存當月段落與我整理的內容；置頂規則存 `meetings/auto-monthly/pinned.md`
+  - 線上文件：https://office.synology.com/oo/r/16XFPdwQk3aBKsamjabk8Ax10LFyLFUU#heading_id=2aSrApGEVf ——新月份在置頂／文件區塊下方最上面；同樣用 synoagentcli `office export` 讀取。匯出檔內含 base64 截圖（約 800 KB），存進 repo 前要拿掉圖片

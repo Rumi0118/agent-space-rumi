@@ -13,3 +13,10 @@ https://office.synology.com/oo/r/16StZhR6bze5j8VLapZFkjvJqkWwPDil#heading_id=E3u
 ---
 
 把狀況都記錄到專案裡面
+
+---
+
+另外這個會議也是我要主持
+他一個月開一次會
+也是要整理內容
+https://office.synology.com/oo/r/16XFPdwQk3aBKsamjabk8Ax10LFyLFUU#heading_id=2aSrApGEVf

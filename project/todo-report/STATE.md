@@ -30,6 +30,11 @@
   - SynoCam UI autotest：確認多攝影機套用同一套測項（Working）；code review — Hew（SynoCam UI autotest）、AQ（Synocamlib / Synowebapi，Pending）
   - SynoCam 定版測試 to 新版 synocamlib：新增機型已交接 Hew & Hall（DC500Z、DC800 Done）
 - Future Plan：嘗試改用 SQA，取代舊版 jenkins
+- Auto 定期會議（Host，見 `meetings/auto-monthly/`）
+  - 2026 十月份：10/29（四）PM 3:00 @11A102。會議區塊已建好（專案進度表＋個人進度），目前只有 Hew 填了個人進度；「Rumi:」還空著
+  - 會前：提醒與會者回報 Automation 各週進度、補上自己的個人進度
+  - 會後：在「會議討論記錄」寫結論（九月份這一格也是空的）；把 SynoCI 議題整理到週五 10:00 @10B103 的 SynoCam to SynoCI 會議，並在週四下午提醒
+  - 開會時間不一致，待確認：置頂寫「每個月倒數第二週的週四 PM 3:00 @10B201」，但九月排 9/24、十月排 10/29（都是當月最後一個週四），地點是 11A102；weekly report 概要寫的是「週四 AM 10:00 10B204」（看起來是舊的每週會議時間）
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
