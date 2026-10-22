@@ -268,3 +268,4 @@
 | [todo-sgb-wrapper-base-from-lagging-origin-20261022](items/todo-sgb-wrapper-base-from-lagging-origin-20261022.md) | pending |
 | [todo-sgb-wrapper-docs-old-copy-sentence-20261022](items/todo-sgb-wrapper-docs-old-copy-sentence-20261022.md) | pending |
 | [todo-sgb-upload-guard-fetch-head-race-20261022](items/todo-sgb-upload-guard-fetch-head-race-20261022.md) | pending |
+| [todo-solidify-jenkins-build-trigger-poll-20261022](items/todo-solidify-jenkins-build-trigger-poll-20261022.md) | pending |
