@@ -1,0 +1,11 @@
+---
+source: done-sgb-upload-guard-upstream-baseline-20261022 /gate-qa note（2026-10-22）
+original_date: 2026-10-22
+status: todo
+---
+
+## git-sync-upload-ahead 在本機 clone 的 origin 落後上游時，BaseCommit 是落後的 tip
+
+本項發布時發現：本機 clone 的 `origin` 指向 NAS 主樹（可能落後真上游），包裝層 v1.3.8 傳的 `-BaseCommit` 就是那個落後的 tip。守門仍 fail-closed（上游在該 tip 之後改過且內容不同的檔會被拒），但會多拒、也無法在發布後用 `fetch-upstream-ref` 取得新上游 commit 當下一次的基底（本項改以 `execution/publish.ps1 -Since -Base` 增量發布）。評估由 backend 提供「取得真上游 tip」的動作，供包裝層使用。
+
+Linked mechanism item: [done-sgb-upload-guard-upstream-baseline-20261022](../archive/done-sgb-upload-guard-upstream-baseline-20261022/item.md).

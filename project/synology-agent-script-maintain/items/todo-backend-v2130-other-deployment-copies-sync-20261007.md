@@ -15,7 +15,7 @@ v2.13.0 只落在 `skill/synology-git-backend/`。其他部署點仍是舊版：
 1. 只需處理 `06-utils` 與本機 runtime 兩處（claude-skills 已排除）：確認現況與版本，向使用者確認保留／移除。
 2. 保留者同步到 v2.13.0；README 對齊 `.basehash` 現況。
 
-## 追加 2026-10-22（來自 todo-sgb-upload-guard-upstream-baseline-20261022）
+## 追加 2026-10-22（來自 done-sgb-upload-guard-upstream-baseline-20261022）
 
 - 本機 runtime 複製 `~/.claude/scripts/synology-git-backend/synology-git-backend.ps1` 仍是 `version = '1.6.0'`，沒有 `-TempWorktree`、沒有任何上游比對，也沒有 v2.22.0 的上傳守門（`-BaseCommit`）。
 - 這份複製的上傳（write、write-commit、push-files、sync-upload-ahead、archive）可整檔蓋掉上游已發布的改動，repo 層無法強制，只能靠部署替換或移除；它的 allow rule 仍在，所以不能當作無害。

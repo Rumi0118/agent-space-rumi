@@ -181,7 +181,7 @@ runner 修正（commit 見 Session Log）之後的補跑，輸出都在 `executi
 
 ## State Tracker
 
-- 目前步驟：總檢查前（check-gate-ready 與 /gate-qa）。
+- 目前步驟：DONE（gate qa PASS；已改名 done- 並封存）。
 
 | 分支 | 狀態 | commit |
 |---|---|---|
@@ -350,3 +350,14 @@ SELF-TESTS: run=14 green=11 red=3
 ```
 
 - 2026-10-22 /gate-qa 第一輪（A、B、C 三組）：15.4（Live 逐案例 RED/GREEN）、15.7（文件指向 deployment-copies item）、15.11（腳本輸出補記）、15.12（發布指令）答 no，其餘 yes。已補：`execution/{red,green}-live-percase.txt`、SKILL.md／README.md 加 `todo-backend-v2130-other-deployment-copies-sync-20261007` 指向、腳本輸出補入「總檢查前的記錄」；發布後補指令再重問這四題。另 note：Live 測試會在資產目錄留下被忽略的 `publish-*-audit.log`，使 `upstream-baseline-behavior` 偶發 RED；已清除，run-self-tests 回 run=26 green=11 red=15（與紀錄相同）。
+- 2026-10-22 /gate-qa 第二輪（只重問第一輪答 no 的 15.4、15.7、15.11、15.12；A 組 15.4 與 15.7、B 組 15.11 與 15.12，各一個 fresh 唯讀 subagent）。答案行（原文）：
+  - `qa-15.4: yes` `tests/upload-guard.tests.ps1`（標 Live 與 SPEC-8.6）含 G1 到 G5（write、write-commit、push-files、sync-upload-ahead、`-TempWorktree`）、G6（archive-plan）、G7（既有檔無 `-BaseCommit`），各自對 bare 上游驗證；證據 `execution/red-live-percase.txt` 13 行 `[CASE] … FAIL`、`execution/green-live-percase.txt` 與 `execution/green-live-after-runner-fix.txt` 全部 `[CASE] … PASS`。
+  - `qa-15.7: yes` `upload-guard-static.ps1` 與 `upload-guard-wrapper-base-commit.ps1` 皆 GREEN；backend `SKILL.md`、`README.md` 寫明 v1.6.0 複本無法由 repo 修並指向 `todo-backend-v2130-other-deployment-copies-sync-20261007`。
+  - `qa-15.11: yes` `execution/check-references.txt` 的 9 個關聯檔都有「仍成立／已修」一行；後續補跑又列的 4 個也有；重跑 `check-gate-ready.ps1 -BaseRef 7abfcbb` 為 `INVENTORY OK`，`check-state-items-consistency.ps1` 無輸出 exit 0。
+  - `qa-15.12: yes` Session Log 有發布只經 `synology-git-backend`、未動 NAS 主樹與他人檔案的紀錄、發布指令與結果（`7abfcbb` → `0bcda2f`，`verify-published` OK）。
+  - note（15.7）：`synology-agent-script` 的 SKILL／README 沒有重述舊複本無法強制的那句，只有 backend 文件有；已另立 `todo-sgb-wrapper-docs-old-copy-sentence-20261022`。
+  - note（15.11）：Session Log 預告的 `check-gate-ready -BaseRef 7abfcbb` 輸出未記；已補在下一行。
+  其餘題目沿用第一輪的 yes 答案：`qa-15.1`、`15.2`、`15.3`、`15.5`、`15.6`、`15.8`、`15.9`、`15.10`、`15.13`、`16`、`17`、`18`、`19`、`20`（第一輪原文在本 session 的 subagent 回報中，本項只留此摘要）。
+  `GATE qa PASS`（第一輪 4 個 no 已於第二輪全轉 yes，無剩餘 no）。
+- 2026-10-22 `check-gate-ready.ps1 -ItemPath <本 item> -RepoRoot . -BaseRef 7abfcbb`（commit `4cf80d3` 之後）：所有項目 OK，`INVENTORY OK: every record the final check reads is in the item (62 changed path(s))`，exit 0。
+- 2026-10-22 note 另立的待辦（皆不影響本項結果，已列入 `STATE.md`）：`todo-sgb-wrapper-docs-old-copy-sentence-20261022`、`todo-sgb-read-ref-ref-commit-output-beyond-contract-20261022`、`todo-sgb-live-tests-asset-dir-litter-20261022`、`todo-sgb-archive-vs-archive-plan-wording-20261022`、`todo-sgb-wrapper-base-from-lagging-origin-20261022`。

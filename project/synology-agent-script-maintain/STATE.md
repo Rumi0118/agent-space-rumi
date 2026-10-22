@@ -18,10 +18,11 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（128 項）
+## 已完成索引表（129 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-22 | 2026-10-22 結案（/project-run，gate qa PASS）：synology-git-backend v2.22.0 上傳 guard——所有上傳路徑（write／write-commit／push-files／sync-upload-ahead 含 -TempWorktree／archive-plan）要求 -BaseCommit 並對剛 fetch 的上游比對，舊基底整檔上傳 fail-closed 拒絕且強制參數不可豁免；wrapper v1.3.8 傳 -BaseCommit；修掉 in-process 呼叫時 runner 的 GetNewClosure 範圍缺陷；c8efb91 路徑查證與五個衍生待辦詳見 item | [archive/done-sgb-upload-guard-upstream-baseline-20261022/item.md](archive/done-sgb-upload-guard-upstream-baseline-20261022/item.md) |
 | 2026-10-22 | 2026-10-21 新增待辦（local-queue 沒有取回「產出」sheet 的指令）——已解決：local-queue v0.3.0（agent-framework c556839）`queue.py pull <task> <dir> --output` 可取回產出，`/local-item` 回收即用此路徑；2026-10-22 close-check-rumi 收尾確認後封存 | [archive/todo-local-queue-no-output-fetch-20261021.md](archive/todo-local-queue-no-output-fetch-20261021.md) |
 | 2026-10-22 | 2026-10-22 結案（/project-run，gate qa PASS）：新增 item 發布前由 `check-state-items-consistency.ps1 -ProjectPath <專案> -FixOrphan` 補 STATE.md 索引列（沿用既有腳本，已泛用，不另建 helper）——寫入 close-check-rumi 規則 1、本檔「新項目記錄方式」、project-run SKILL 第 6 節；補登 5 筆 ORPHANED，consistency exit 0；另提出 `todo-fixorphan-flat-history-collides-with-section12-20261022`。 | [archive/done-item-created-without-state-row-20261021/item.md](archive/done-item-created-without-state-row-20261021/item.md) |
 | 2026-10-21 | 2026-10-21 完成（sgb-spec-gate 守門恆紅，上游 d24d34c）：`tests/read-ref.tests.ps1` 補 SPEC §8 測試標記（`# Mode:`／`# SPEC-8.<n>`），基準檔只刪不再發生的 `C13-categories 1`、`6`，gate 對 v2.21.0 回到 new=0 stale=0，`spec-gate-no-new` 轉 GREEN | [archive/done-sgb-read-ref-test-spec-markers-20261021/item.md](archive/done-sgb-read-ref-test-spec-markers-20261021/item.md) |
@@ -259,5 +260,9 @@
 | [sgb：NAS working tree 殘留只含 autostash 的 .git/rebase-merge 時，所有發布在 pull --rebase 失敗，修復序列應做成 backend action](items/todo-sgb-stale-rebase-merge-autostash-recover-20261021.md) | pending |
 | [synology-git-backend：sync-upload-ahead 遇 baseline guard 拒絕時，應提示「先 read 記錄 baseline」而不是只丟拒絕訊息](items/todo-sgb-sync-upload-ahead-auto-read-baseline-20261021.md) | pending |
 | [todo-fixorphan-flat-history-collides-with-section12-20261022](items/todo-fixorphan-flat-history-collides-with-section12-20261022.md) | pending |
-| [todo-sgb-upload-guard-upstream-baseline-20261022](items/todo-sgb-upload-guard-upstream-baseline-20261022/item.md) | pending |
 | [todo-execute-division-context-helper-20261022](items/todo-execute-division-context-helper-20261022.md) | pending |
+| [todo-sgb-archive-vs-archive-plan-wording-20261022](items/todo-sgb-archive-vs-archive-plan-wording-20261022.md) | pending |
+| [todo-sgb-live-tests-asset-dir-litter-20261022](items/todo-sgb-live-tests-asset-dir-litter-20261022.md) | pending |
+| [todo-sgb-read-ref-ref-commit-output-beyond-contract-20261022](items/todo-sgb-read-ref-ref-commit-output-beyond-contract-20261022.md) | pending |
+| [todo-sgb-wrapper-base-from-lagging-origin-20261022](items/todo-sgb-wrapper-base-from-lagging-origin-20261022.md) | pending |
+| [todo-sgb-wrapper-docs-old-copy-sentence-20261022](items/todo-sgb-wrapper-docs-old-copy-sentence-20261022.md) | pending |

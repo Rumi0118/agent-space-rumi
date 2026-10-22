@@ -1,0 +1,11 @@
+---
+source: done-sgb-upload-guard-upstream-baseline-20261022 /gate-qa note（2026-10-22）
+original_date: 2026-10-22
+status: todo
+---
+
+## synology-agent-script 的 SKILL／README 沒有重述「舊部署複本無法由 repo 強制」
+
+gate-qa 第二輪 qa-15.7 note：只有 `skill/synology-git-backend/SKILL.md`、`README.md` 寫明已部署複本（v1.6.0）沒有 `-BaseCommit` 且 repo 無法修，並指向 `todo-backend-v2130-other-deployment-copies-sync-20261007`；`skill/synology-agent-script/SKILL.md` 與 README 沒有同句。評估是否要在包裝層文件加一句指向同一 item（Contract 準則 7 已由 backend 文件滿足，不影響本項結果）。
+
+Linked mechanism item: [done-sgb-upload-guard-upstream-baseline-20261022](../archive/done-sgb-upload-guard-upstream-baseline-20261022/item.md).
