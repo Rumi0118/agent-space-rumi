@@ -270,3 +270,4 @@
 | [todo-sgb-wrapper-docs-old-copy-sentence-20261022](items/todo-sgb-wrapper-docs-old-copy-sentence-20261022.md) | pending |
 | [todo-sgb-upload-guard-fetch-head-race-20261022](items/todo-sgb-upload-guard-fetch-head-race-20261022.md) | pending |
 | [close-check-rumi 步驟 5「封存已解決 item＋改 STATE 列＋新增 item」固定動作包成 wrapper](items/todo-close-check-step5-archive-resolved-item-publish-wrapper-20261022.md) | pending |
+| [todo：固化「從遠端取一份完整專案新副本」與「baseline 不符時重讀再推」兩個固定動作（2026-10-22）](items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md) | pending |
