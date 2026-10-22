@@ -18,7 +18,7 @@ manual: 看 agent-framework skills/execute-division/script/ 與 skills/execute-i
 2. 跑完 RED→GREEN 後，把每個 item 的 history 補上 RED／GREEN 證據、狀態改 COMPLETE、在 `_audit.log` 加一行（含 user_prompt 雜湊）、刪除 context。
 
 這是重複出現的模式，不是單次：
-- 2026-10-21～22 本 session 為此寫了 `C:\ClaudeCode\_lqi\mkctx.py`、`close.py`，前後用了 5 份 spec（spec-lq-queue／lq-skill／lpr／lad／tsm／fix）。
+- 2026-10-21～22 本 session 為此寫了 `mkctx.py`、`close.py`（原在 `C:\ClaudeCode\_lqi\`，已 archive-move 到 `\\snoopy.synology.com\homes\rumilu\tmp\ClaudeTmp\session-0b3e03a9-20261022-local-item-step2.zip`），前後用了 5 份 spec（spec-lq-queue／lq-skill／lpr／lad／tsm／fix）。
 - 更早（2026-10-02）其他 session 也在 `~/.claude/` 根目錄留下同性質的 `create_context.ps1`、`complete_context.ps1`、`advance_item.ps1`、`finish_design.ps1`、`update_item_state.ps1`、`build_exec4_context.ps1` 等手寫腳本。
 
 **為什麼 agent 不能直接處理**：execute-division／execute-item 是 agent-framework 的治理資產，新增 script 要走 `/asset-set` + `/execute-division`；而且 agent-framework 沒有常駐發布授權，發布要使用者裁示。
