@@ -345,6 +345,7 @@
 | [2026-10-22 17:00 收尾：本機 agent-space-rumi clone 分岔（ahead 2／behind 41）且有舊髒檔，已備份後對齊上游](items/close-check-rumi-item-20261022-170000-8e5b-local-space-clone-diverged-dirty-realigned-backup-branch.md) | pending |
 | [2026-10-22 收尾：NAS 端 agent-workspace 有他人未提交異動，本輪未碰、未完全同步](archive/close-check-rumi-item-20261022-231500-b4c7-agent-workspace-peer-wip-skipped-at-close.md) | 已解決（2026-10-22 重驗：NAS aw status 乾淨，他人 WIP 已提交） |
 | [2026-10-22 收尾：token-saving 的 `todo-state-items-consistency-folder-prefix-whitelist` 與已完成的 project-run v3.8.2 重複，item 仍開著](items/close-check-rumi-item-20261022-235900-d6e1-aw-duplicate-prefix-whitelist-todo-superseded-by-v382.md) | pending |
+| [2026-10-22 收尾：reverify block 用 `ls` 比對 item 檔名，item 轉成資料夾後會誤判 RESOLVED](items/close-check-rumi-item-20261022-183600-a7f3-reverify-ls-filename-breaks-after-folder-conversion.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
