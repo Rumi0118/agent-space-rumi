@@ -7,7 +7,7 @@ argument-hint: [--collect-only | --apply]（預設：收集＋產出歸類計畫
 
 目的：每台電腦的 MEMORY 不同步，造成行為落差。本 command 把所有機器的 MEMORY 匯集到同一處、判斷每一條該歸到哪個 SKILL 或專案，讓「規則」住在會同步的資產裡，MEMORY 只留真正個人／機器專屬的事實。
 
-匯集點：agent-space-rumi 的 `project/personal-memory/machines/<COMPUTERNAME>/`（遠端 `/home/jenkins/agent-space-rumi/project/personal-memory/machines/`）。這是唯一跨機共享的通道，因為各機的 MEMORY 目錄本身不同步。
+匯集點：agent-space-rumi 的 `project/memory-consolidate/machines/<COMPUTERNAME>/`（遠端 `/home/jenkins/agent-space-rumi/project/memory-consolidate/machines/`）。這是唯一跨機共享的通道，因為各機的 MEMORY 目錄本身不同步。
 
 ## 模式
 
@@ -18,7 +18,7 @@ argument-hint: [--collect-only | --apply]（預設：收集＋產出歸類計畫
 ## 1. 上傳本機快照
 
 1. 列舉本機所有 `~/.claude/projects/*/memory/`（含 `MEMORY.md` 與各 `*.md`），略過空目錄。
-2. 複製到本機 clone：`~/.claude/agent-space-rumi/project/personal-memory/machines/<COMPUTERNAME>/<project-dir-name>/`。整個機器目錄以本次快照覆蓋；本機已不存在的檔案從快照移除。每台機器另寫 `machines/<COMPUTERNAME>/_snapshot.txt`，記錄時間與檔案數。
+2. 複製到本機 clone：`~/.claude/agent-space-rumi/project/memory-consolidate/machines/<COMPUTERNAME>/<project-dir-name>/`。整個機器目錄以本次快照覆蓋；本機已不存在的檔案從快照移除。每台機器另寫 `machines/<COMPUTERNAME>/_snapshot.txt`，記錄時間與檔案數。
 3. 以 `synology-git-backend` 發布這些路徑（agent-space-rumi 允許自動 commit/push，流程見 `~/.claude/projects/C--ClaudeCode/memory/feedback_agent_workspace_auto_commit_push.md`）。只 commit 自己的路徑。
 
 ## 2. 取得其他機器的快照

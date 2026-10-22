@@ -4,6 +4,8 @@
 
 - 2026-10-22：`/memory-consolidate` 指令已建立並部署項目登記進 manifest。尚未收集任何機器的快照，尚無分類 item。
 
+- 2026-10-22：原 `personal-memory` 專案併入本專案（`items/intent-4-default-archive-per-taxonomy.md` → `backup/`），`personal-memory` 目錄刪除。
+
 ## 待辦
 
 - 一條 MEMORY 一個 item，檔名 `items/memory-consolidate-item-<YYYYMMDD>-<HHMMSS>-<4位hex>-<memory-name>.md`，由 `/memory-consolidate` 在計畫階段建立；每個 item 記來源機器、原文、建議歸宿、狀態（待決定／已歸位／保留／刪除）。
