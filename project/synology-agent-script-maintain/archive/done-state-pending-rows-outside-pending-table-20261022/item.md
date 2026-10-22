@@ -691,3 +691,9 @@ MAINTAIN PASS
 - Before: `check-state-items-consistency.ps1 -ProjectPath project/synology-agent-script-maintain` exit 0, no output.
 - Item renamed todo- to done- and moved to `archive/done-state-pending-rows-outside-pending-table-20261022/`; its STATE.md row moved from the pending table (86 to 85) to the completed table (129 to 130).
 - After: same command exit 0, no output (no ORPHANED, DANGLING or MISPLACED).
+
+### Post-closeout consistency run on the published tree (2026-10-22)
+
+- Published as aba3d0f (verify-published: contained in origin/master d279f6c, which peers have since advanced).
+- Published STATE.md (read at origin/master): `## 已完成索引表（130 項）`, `## 待辦索引表（85 項）`, one row linking `archive/done-state-pending-rows-outside-pending-table-20261022/item.md`, no row left for the todo path, 0 `|` lines after `## 範疇`.
+- `check-state-items-consistency.ps1 -ProjectPath project/synology-agent-script-maintain` on the tree that was published: exit 0, no output.
