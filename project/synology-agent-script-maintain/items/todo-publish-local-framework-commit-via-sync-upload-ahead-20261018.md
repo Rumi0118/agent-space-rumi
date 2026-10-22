@@ -23,3 +23,7 @@ status: todo
 **建議下一步**：
 - 在 `synology-agent-script` 加一個 action，輸入「本機 repo、commit 範圍」，自動做上述 1-5，baseline 缺少時用 `read` 補（對應 [[todo-basehash-guard-no-baseline-helper-20260911]]），內容雜湊不符就停下回報；全程不使用 `-Force`。
 - 與 [[todo-publish-changed-files-wrapper-and-allow-rule-sync-20261016]] 的 A 項合併設計，避免做出兩個相近的 action。
+
+## 2026-10-22 補充
+
+再次發生：token-saving converge item 第 2 步，agent-framework 共 6 個 commit（c556839、a6d47dd、4c5daf4、cb49748、131f968、e48d6d8）分兩輪發布，又手寫了 `C:\ClaudeCode\_lqi\export_commits.py`（逐 commit 用 `git diff-tree -M` 取改名／刪除、`git show` 匯出 blob、產 filemap／deletes／msg）與 `mk_basehash.py`（補 `.basehash`），再逐 commit 跑 sync-upload-ahead -TempWorktree、merge-ff、verify-published、本機 `reset --hard origin/master`。這兩支腳本可直接當作新 action 的參考實作（已隨本 session 暫存檔封存，見 close-check-rumi 回報）。

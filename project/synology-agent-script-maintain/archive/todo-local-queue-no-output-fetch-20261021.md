@@ -15,3 +15,7 @@ manual: 在 agent-framework skills/local-queue/script/queue.py 看 subcommand �
 ## 建議下一步
 
 依 token-saving `todo-local-autonomous-run.md`「2026-10-21 缺口 5 結論」的順序：先處理缺口 1（`[[todo-worker-git-persistence-without-operator]]`），屆時一併加 `queue.py fetch`（拉產出 sheet 到本機目錄）。
+
+## 2026-10-22 補充（結案）
+
+現象已不成立：agent-framework local-queue v0.3.0（token-saving converge item 第 2 步，commit c556839）`queue.py` 已有 `pull <task-id> <dest-dir> --output`，可把「產出」sheet 的結果拉回本機；`/local-item` 回收即用此路徑。另有 `list --item`、`purge --item`、`cancel`。

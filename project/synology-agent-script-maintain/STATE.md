@@ -18,10 +18,11 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（127 項）
+## 已完成索引表（128 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-22 | 2026-10-21 新增待辦（local-queue 沒有取回「產出」sheet 的指令）——已解決：local-queue v0.3.0（agent-framework c556839）`queue.py pull <task> <dir> --output` 可取回產出，`/local-item` 回收即用此路徑；2026-10-22 close-check-rumi 收尾確認後封存 | [archive/todo-local-queue-no-output-fetch-20261021.md](archive/todo-local-queue-no-output-fetch-20261021.md) |
 | 2026-10-22 | 2026-10-22 結案（/project-run，gate qa PASS）：新增 item 發布前由 `check-state-items-consistency.ps1 -ProjectPath <專案> -FixOrphan` 補 STATE.md 索引列（沿用既有腳本，已泛用，不另建 helper）——寫入 close-check-rumi 規則 1、本檔「新項目記錄方式」、project-run SKILL 第 6 節；補登 5 筆 ORPHANED，consistency exit 0；另提出 `todo-fixorphan-flat-history-collides-with-section12-20261022`。 | [archive/done-item-created-without-state-row-20261021/item.md](archive/done-item-created-without-state-row-20261021/item.md) |
 | 2026-10-21 | 2026-10-21 完成（sgb-spec-gate 守門恆紅，上游 d24d34c）：`tests/read-ref.tests.ps1` 補 SPEC §8 測試標記（`# Mode:`／`# SPEC-8.<n>`），基準檔只刪不再發生的 `C13-categories 1`、`6`，gate 對 v2.21.0 回到 new=0 stale=0，`spec-gate-no-new` 轉 GREEN | [archive/done-sgb-read-ref-test-spec-markers-20261021/item.md](archive/done-sgb-read-ref-test-spec-markers-20261021/item.md) |
 | 2026-10-21 | 2026-10-21 結案（/auto-project-run）：NAS 側分支 ff-merge action 已由 `ba39c05`（backend v2.19.0）實作——ValidateSet 含 `merge-ff`、取遠端鎖、拒 detached HEAD／dirty tracked tree／非後代、`git merge --ff-only` 後印新 HEAD（SKILL.md:54、`tests/merge-ff.tests.ps1`）；live 測試本輪未實跑 | [archive/done-backend-merge-ff-action-20261015.md](archive/done-backend-merge-ff-action-20261015.md) |
@@ -253,9 +254,9 @@
 | [todo-publish-helper-filemap-message-baseline-20261019](items/todo-publish-helper-filemap-message-baseline-20261019.md) | pending |
 | [todo-sync-upload-ahead-eol-20261019](items/todo-sync-upload-ahead-eol-20261019.md) | pending |
 | [todo-claude-allow-click-add-button-image-script-20261021](items/todo-claude-allow-click-add-button-image-script-20261021.md) | pending |
-| [local-queue：queue.py 沒有取回「產出」sheet 的指令，Worker 跑完後結果只能手動從 Mac mini/表單撈](items/todo-local-queue-no-output-fetch-20261021.md) | pending |
 | [prl lint 加規則：要求純 ASCII 成品的 task.md 不得含非 ASCII 字元](items/todo-prl-lint-reject-nonascii-task-when-ascii-product-20261021.md) | pending |
 | [todo-publish-paths-dirty-tree-fallback-20261021](items/todo-publish-paths-dirty-tree-fallback-20261021.md) | pending |
 | [sgb：NAS working tree 殘留只含 autostash 的 .git/rebase-merge 時，所有發布在 pull --rebase 失敗，修復序列應做成 backend action](items/todo-sgb-stale-rebase-merge-autostash-recover-20261021.md) | pending |
 | [synology-git-backend：sync-upload-ahead 遇 baseline guard 拒絕時，應提示「先 read 記錄 baseline」而不是只丟拒絕訊息](items/todo-sgb-sync-upload-ahead-auto-read-baseline-20261021.md) | pending |
 | [todo-fixorphan-flat-history-collides-with-section12-20261022](items/todo-fixorphan-flat-history-collides-with-section12-20261022.md) | pending |
+| [todo-execute-division-context-helper-20261022](items/todo-execute-division-context-helper-20261022.md) | pending |
