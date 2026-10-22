@@ -154,7 +154,7 @@
 | 2026-10-08 | 2026-09-08 新增待辦：`publish` pull 出現 `Cannot rebase onto multiple branches`——已由根因修復解決：backend v2.17.0 起 pull 改為 `git pull --rebase --autostash origin <目前分支>`、push 同樣指定分支名，不再需要手動補 `git push` | [archive/done-pull-rebase-multiple-branches-20260908.md](archive/done-pull-rebase-multiple-branches-20260908.md) |
 | 2026-10-08 | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇 peer noise 檔使 `git pull --rebase origin` 失敗——已解決：backend v2.17.0 pull 加 `--autostash` 與明確分支名（取代舊待辦的「失敗改走 ssh push」，使用者 2026-10-08 裁示），測試 `tests/publish-pull-autostash.tests.ps1` | [archive/done-publish-ignorenoise-rebase-fail-20260914.md](archive/done-publish-ignorenoise-rebase-fail-20260914.md) |
 
-## 待辦索引表（85 項）
+## 待辦索引表（86 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -243,6 +243,7 @@
 | 2026-10-22 | todo-space-install-orphaned-archive-session-20261022 | [todo-space-install-orphaned-archive-session-20261022](items/todo-space-install-orphaned-archive-session-20261022.md) |
 | 2026-10-22 | gate-qa reviewer note: STATE.md bullet adds MISPLACED/ERROR wording beyond criterion 9 (2026-10-22) | [todo-gate-qa-note-state-bullet-extra-wording-20261022](items/todo-gate-qa-note-state-bullet-extra-wording-20261022.md) |
 | 2026-10-22 | gate-qa reviewer note: item holds the user instruction only as quoted table fragments (2026-10-22) | [todo-gate-qa-verbatim-instruction-block-missing-in-item-20261022](items/todo-gate-qa-verbatim-instruction-block-missing-in-item-20261022.md) |
+| 2026-10-22 | 2026-10-22 新增機制待辦（/auto-project-run 第 10 輪）：發布時 read 到本機 clone 實際路徑再 sync-upload-ahead，本機 clone 留下已發布檔的未提交副本，close-check 判 DIRTY、/space-install 拒絕（9a2d）；方向：編輯檔放 clone 外或發布後比對還原 | [items/todo-sgb-publish-recipe-leaves-local-clone-dirty-20261022.md](items/todo-sgb-publish-recipe-leaves-local-clone-dirty-20261022.md) |
 
 ## Blockers
 
