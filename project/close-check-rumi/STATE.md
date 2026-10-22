@@ -343,7 +343,7 @@
 | [2026-10-22 15:50 收尾：本機 agent-workspace clone 領先 13／落後 502 且有未提交修改、NAS agent-workspace 有他人未推送 commit](items/close-check-rumi-item-20261022-155000-3c8e-local-aw-clone-diverged-ahead13-behind502-dirty-and-nas-aw-peer-unpushed.md) | pending |
 | [reverify 有 7 筆 item 的檢查寫成他機路徑或已不存在的路徑，本機無法判定](items/close-check-rumi-item-20261022-155200-55cd-reverify-7-items-machine-specific-paths-unjudgeable.md) | pending |
 | [2026-10-22 17:00 收尾：本機 agent-space-rumi clone 分岔（ahead 2／behind 41）且有舊髒檔，已備份後對齊上游](items/close-check-rumi-item-20261022-170000-8e5b-local-space-clone-diverged-dirty-realigned-backup-branch.md) | pending |
-| [2026-10-22 收尾：NAS 端 agent-workspace 有他人未提交異動，本輪未碰、未完全同步](items/close-check-rumi-item-20261022-231500-b4c7-agent-workspace-peer-wip-skipped-at-close.md) | pending |
+| [2026-10-22 收尾：NAS 端 agent-workspace 有他人未提交異動，本輪未碰、未完全同步](archive/close-check-rumi-item-20261022-231500-b4c7-agent-workspace-peer-wip-skipped-at-close.md) | 已解決（2026-10-22 重驗：NAS aw status 乾淨，他人 WIP 已提交） |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
