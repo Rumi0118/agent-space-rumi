@@ -326,7 +326,7 @@
 | [synocam-web-ui-autotest 第 1 階段已完成，取代 e1a7／f2b8 兩筆待辦；三個 lib 庫仍有未提交變更](items/close-check-rumi-item-20261022-002311-5481-synocam-p1-done-supersedes-e1a7-f2b8-and-lib-uncommitted.md) | pending |
 | [PreToolUse hook 誤擋含 git.synology.inc 字串的本機 Bash 指令（訊息指向已退役的 claude-skills）](items/close-check-rumi-item-20261022-110000-a3c9-pretooluse-hook-false-positive-git-url-in-heredoc.md) | pending |
 | [synocam-web-ui-autotest 第 2 階段（Jenkins 入口）停在設計階段，等使用者決策後由 opus session 接手](archive/close-check-rumi-item-20261022-110100-b7d2-synocam-phase2-jenkins-awaiting-decisions.md) | 已解決（2026-10-22 重驗：reverify RESOLVED，p3-diff.patch 已有 commit；JenkinsScripts 214a55e 已 push、job SynoCam_web_ui_autotest 已建、build #1 入口驗收通過，見 agent-workspace synocam/synocam-web-ui-autotest/runtime/items/todo-phase2-jenkins-entry.md 檔尾；RESUME stale 已轉列該 item 待辦 2） |
-| [NAS 端 agent-space-rumi 有未追蹤的 skill/close-check-rumi-scan/script/__pycache__/](archive/close-check-rumi-item-20261022-110200-c4e8-nas-space-rumi-untracked-pycache.md) | 已解決（2026-10-22 重驗：reverify RESOLVED，`nas git status --short` 已不含 __pycache__；殘留目錄已於本輪搬至本機 .trash） |
+| [NAS 端 agent-space-rumi 有未追蹤的 skill/close-check-rumi-scan/script/__pycache__/](items/close-check-rumi-item-20261022-110200-c4e8-nas-space-rumi-untracked-pycache.md) | pending |
 | [synology-git-backend 沒有把 NAS 主樹快轉到上游的 action，收尾步驟 2 無法完成三層同步](items/close-check-rumi-item-20261022-130500-a1f4-no-backend-action-to-ff-nas-main-tree-to-upstream.md) | pending |
 | [本機暫存 worktree wt-sgbbase／wt-sgbguard 殘留，移除被 hook 擋下](items/close-check-rumi-item-20261022-130600-b2e5-wt-sgbbase-worktree-removal-blocked.md) | pending |
 | [本地 agent-framework clone 的 5 個孤兒檔在 stash 後又出現（內容與 stash 位元組相同）](items/close-check-rumi-item-20261022-130700-d1a7-local-fw-orphan-5files-reappear-identical-to-stash.md) | pending |
@@ -340,8 +340,6 @@
 | [驗證型 item（R10 準則）Contract 審查第 2 輪被腳本判 STOP，尚未進到驗證](items/close-check-rumi-item-20261022-141500-9d2f-verify-r10-item-contract-review-stop-at-round2.md) | pending |
 | [2026-10-22 14:38 收尾：本機 agent-space-rumi clone DIRTY 且落後 29 commit、NAS agent-workspace 他人 WIP 未納入](items/close-check-rumi-item-20261022-143800-9a2d-local-space-clone-dirty-29-behind-and-aw-nas-peer-wip.md) | pending |
 | [2026-10-22 14:45 收尾：synocam agent 觸發 Jenkins build #2（違反新準則 D015）、NAS agent-workspace 仍有 synocam 他人 WIP](items/close-check-rumi-item-20261022-144557-7c41-synocam-agent-triggered-jenkins-build2-and-aw-peer-wip.md) | pending |
-| [本機 agent-knowledge clone 有 5 個未追蹤的 .basehash sidecar（synology-office/），非本 session 產生](items/close-check-rumi-item-20261022-150600-3b8e-ak-local-clone-untracked-basehash-sidecars.md) | pending |
-| [本輪收尾：NAS agent-workspace 仍有 synocam／jenkins-maintain 他人 WIP（15:02 仍在更新），未納入同步](items/close-check-rumi-item-20261022-150700-4c9f-aw-synocam-jenkins-maintain-wip-skipped-again.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers

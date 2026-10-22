@@ -1,4 +1,4 @@
-# synology-git-backend.ps1  (v2.22.0)
+# synology-git-backend.ps1  (v2.22.1)
 #
 # v2.22.0 (Upload guard): every whole-file upload (write, write-commit, push-files, sync-upload-ahead in every mode, archive-plan)
 # is judged against the freshly fetched upstream tip before anything is copied. The caller declares the commit it edited from with
@@ -529,7 +529,7 @@ if ($Action -eq 'describe') {
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
         capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard')
-        version         = '2.22.0'
+        version         = '2.22.1'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -538,9 +538,12 @@ if ($Action -eq 'describe') {
 # ---- Fill unbound connection params from the backend's own config (v2.16.0) ----
 # Reads only %APPDATA%\synology-git-backend\config.json (or $env:SGB_CONFIG_PATH). Explicit params
 # always win; -RemoteRoot is never filled from config.
+# v2.22.1: a local-only action (fetch-upstream-ref, acts on a local clone, needs no remote identity) is recognised before the config is read,
+# so it runs with no config.json and no identity parameter. Every other action still reads the config.
+$localOnlyAction = ($Action -eq 'fetch-upstream-ref')
 $idBound = @{}
 foreach ($n in 'RemoteHost','Port','SshUser','SshKey') { if ($PSBoundParameters.ContainsKey($n)) { $idBound[$n] = $true } }
-$idFill = Resolve-IdentityDefaults -Bound $idBound -ConfigPath (Get-IdentityConfigPath)
+$idFill = if ($localOnlyAction) { @{} } else { Resolve-IdentityDefaults -Bound $idBound -ConfigPath (Get-IdentityConfigPath) }
 if ($idFill.ContainsKey('RemoteHost')) { $RemoteHost = $idFill['RemoteHost'] }
 if ($idFill.ContainsKey('Port'))       { $Port       = [int]$idFill['Port'] }
 if ($idFill.ContainsKey('SshUser'))    { $SshUser    = $idFill['SshUser'] }
@@ -548,7 +551,6 @@ if ($idFill.ContainsKey('SshKey'))     { $SshKey     = $idFill['SshKey'] }
 
 # ---- Validate identity params (all remaining actions require them) -------------
 $missing = @()
-$localOnlyAction = ($Action -eq 'fetch-upstream-ref')   # v2.21.0: acts on a local clone, needs no remote identity
 if ($localOnlyAction) { $RemoteHost = 'local'; $Port = 1; $SshKey = $PSCommandPath; $RemoteRoot = '/local-only' }
 if (-not $RemoteHost) { $missing += 'RemoteHost' }
 if (-not $Port)       { $missing += 'Port' }

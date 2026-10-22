@@ -21,3 +21,7 @@ source: /project-run todo-sgb-spec-gate-20261020 baseline (run-self-tests.ps1 on
 ## 方向
 
 在 execute-item／此 asset 之間擇一處理機制（例如 self-test 搬離會被誤判的字串、或 runner 區分「引用名稱」與「執行連線」）；先查 execute-item 現行判定規則的意圖再動，不以放寬判定當解法。範圍外於 [[todo-sgb-spec-gate-20261020]]（本項只記錄基準）。
+
+## 追加（2026-10-22，fetch-upstream-ref 項 /gate-qa note）
+
+- 本檔的 run=19 已過時：v2.22.1 修復後同一資產是 run=28 green=13 red=15（其中 T `fetch-upstream-ref-no-identity-config.ps1` GREEN），15 支 RED 沒有增減。

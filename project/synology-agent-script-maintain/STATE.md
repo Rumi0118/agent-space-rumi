@@ -18,10 +18,11 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（130 項）
+## 已完成索引表（131 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-22 | 2026-10-22 結案（/project-run，gate qa PASS）：synology-git-backend v2.22.1——local-only action（fetch-upstream-ref）在讀身分設定之前辨識，沒有 config.json、不帶身分參數也能執行；新增從主腳本入口跑的 self-test `fetch-upstream-ref-no-identity-config.ps1`（修前 RED、修後 GREEN） | [archive/done-sgb-fetch-upstream-ref-requires-identity-config-20261022/item.md](archive/done-sgb-fetch-upstream-ref-requires-identity-config-20261022/item.md) |
 | 2026-10-22 | 2026-10-22 結案（/project-run，gate qa PASS）：`check-state-items-consistency.ps1` 回報落在待辦索引表外的 items/ 列（`MISPLACED:`，exit 1），`-FixOrphan` 改為插進符合欄位格式的表內、找不到表頭就 `ERROR:` 且不改檔；project-run v3.8.1（SKILL 第 11 節、self-test `self-test-check-state-items-consistency-misplaced`）；本專案「## 範疇」節後 15 筆表外列已搬入待辦索引表、表頭計數更正 | [archive/done-state-pending-rows-outside-pending-table-20261022/item.md](archive/done-state-pending-rows-outside-pending-table-20261022/item.md) |
 | 2026-10-22 | 2026-10-22 結案（/project-run，gate qa PASS）：synology-git-backend v2.22.0 上傳 guard——所有上傳路徑（write／write-commit／push-files／sync-upload-ahead 含 -TempWorktree／archive-plan）要求 -BaseCommit 並對剛 fetch 的上游比對，舊基底整檔上傳 fail-closed 拒絕且強制參數不可豁免；wrapper v1.3.8 傳 -BaseCommit；修掉 in-process 呼叫時 runner 的 GetNewClosure 範圍缺陷；c8efb91 路徑查證與五個衍生待辦詳見 item | [archive/done-sgb-upload-guard-upstream-baseline-20261022/item.md](archive/done-sgb-upload-guard-upstream-baseline-20261022/item.md) |
 | 2026-10-22 | 2026-10-21 新增待辦（local-queue 沒有取回「產出」sheet 的指令）——已解決：local-queue v0.3.0（agent-framework c556839）`queue.py pull <task> <dir> --output` 可取回產出，`/local-item` 回收即用此路徑；2026-10-22 close-check-rumi 收尾確認後封存 | [archive/todo-local-queue-no-output-fetch-20261021.md](archive/todo-local-queue-no-output-fetch-20261021.md) |
@@ -203,10 +204,10 @@
 | 2026-10-19 | 2026-10-19 新增待辦：verify 偵測不到「來源已從 manifest／repo 移除、本機仍留著的部署副本」 | [items/todo-deployed-copy-orphan-detection-20261019.md](items/todo-deployed-copy-orphan-detection-20261019.md) |
 | 2026-10-19 | 2026-10-19 新增待辦：`/close-check-rumi` 步驟 3／4 的 verify 每次都要臨時組腳本 | [items/todo-close-check-verify-one-shot-script-20261019.md](items/todo-close-check-verify-one-shot-script-20261019.md) |
 | 2026-10-21 | 2026-10-21 新增待辦（sgb-spec-gate 基準）：`skill/synology-git-backend` tests/self 15／19 在 `run-self-tests.ps1` 下恆 RED（source 含 asset 名稱即被判網路指令） | [items/todo-sgb-selftest-baseline-red-20261021.md](items/todo-sgb-selftest-baseline-red-20261021.md) |
+| 2026-10-22 | 2026-10-22 新增待辦（/gate-qa note）：spec-gate 記錄輸出沒有結束碼行 | [items/todo-sgb-record-exit-code-in-spec-gate-output-20261022.md](items/todo-sgb-record-exit-code-in-spec-gate-output-20261022.md) |
 | 2026-10-21 | 2026-10-21 新增機制待辦（/auto-project-run 對 v2.19.0 實跑 gate）：backend 升版沒有強制跑 `/sgb-spec-gate`，且 gate 以類別彙總、新增違規（`merge-ff` 未讀 DryRun、無測試標記）不增加計數——加基準比對＋升版規則 | [items/todo-sgb-spec-gate-regression-guard-20261021.md](items/todo-sgb-spec-gate-regression-guard-20261021/item.md) |
 | 2026-10-21 | 2026-10-21 新增機制待辦（/auto-project-run 封存時 helper 報錯，使用者裁示記成待辦）：`archive_item.py` 只認「項目／完成日期／說明」表頭，本專案已完成表是「日期／摘要／檔案」，每次結案都得手動封存 | [items/todo-archive-item-helper-header-mismatch-20261021.md](items/todo-archive-item-helper-header-mismatch-20261021.md) |
 | 2026-10-21 | 2026-10-21 新增待辦（project-run 發現）：backend v2.21.0 `verify-published` 一律失敗，`New-RemoteGitRunner` 的 `GetNewClosure` scriptblock 看不到 `Get-ShQuote`，發布後沒有 backend 認可的驗證路徑，且無測試走到該路徑 | [items/todo-sgb-verify-published-shquote-closure-20261021.md](items/todo-sgb-verify-published-shquote-closure-20261021.md) |
-| 2026-10-22 | 2026-10-22 新增待辦（/auto-project-run 第 8 輪實際呼叫發現）：backend v2.21.0 `fetch-upstream-ref` 文件寫 local-only 不需遠端身分，但第 534 行補身分預設值先於第 542 行的 local-only 豁免，本機沒有 config.json 就失敗；測試沒從主腳本入口跑過 | [items/todo-sgb-fetch-upstream-ref-requires-identity-config-20261022.md](items/todo-sgb-fetch-upstream-ref-requires-identity-config-20261022.md) |
 | 2026-10-22 | close-check-rumi Intent 2：Jenkins 參數化 job 觸發／輪詢／取 console／copy-job 每次手組 ssh+curl，固化成通用腳本 | [items/todo-solidify-jenkins-build-trigger-poll-20261022.md](items/todo-solidify-jenkins-build-trigger-poll-20261022.md) |
 | 2026-10-08 | 待辦：NAS 上 item 檔「scp 覆蓋 + pathspec commit」固定動作包成 wrapper action | [items/todo-nas-item-file-publish-wrapper-20261008.md](items/todo-nas-item-file-publish-wrapper-20261008.md) |
 | 2026-10-08 | 待辦：manifest 逐項 check＋MISMATCH create 固定動作包成 script | [items/todo-check-all-items-wrapper-20261008.md](items/todo-check-all-items-wrapper-20261008.md) |

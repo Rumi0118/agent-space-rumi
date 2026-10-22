@@ -1,7 +1,7 @@
 ---
 name: synology-git-backend
 description: PowerShell script asset -- synology-git backend for asset-storage-path. Main entry is `synology-git-backend.ps1`; SKILL.md documents capabilities.
-version: v2.22.0
+version: v2.22.1
 metadata:
   asset_type: script
   asset_class: script
