@@ -9,3 +9,7 @@ https://office.synology.com/oo/r/16StZhR6bze5j8VLapZFkjvJqkWwPDil#heading_id=E3u
 ---
 
 利用 /home/jenkins/agent-knowledge/synology-office/synoagentcli 讀取那個 office 檔案
+
+---
+
+把狀況都記錄到專案裡面
