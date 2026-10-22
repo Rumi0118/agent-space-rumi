@@ -1,0 +1,3 @@
+GREEN self-test-no-ask-allow-violation.ps1
+GREEN self-test-spec-change-asked-one-by-one.ps1
+SELF-TESTS: run=2 green=2 red=0

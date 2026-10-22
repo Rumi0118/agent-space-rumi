@@ -18,10 +18,11 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（132 項）
+## 已完成索引表（133 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-23 | 2026-10-23 結案（/project-run，gate qa PASS，第 3 輪全部 yes）：STATE.md 表頭「（N 項）」計數改由機制維護——`check-state-items-consistency.ps1` 對帶「（N 項）」的表比對列數並印 `COUNT-MISMATCH:`（exit 1），`-FixOrphan` 改寫 N 並印 `FIXED-COUNT:`（project-run v3.8.3，SKILL 第 11 節，新增 self-test）；auto-project-run v0.1.2 的 `archive_item.py` 搬列時由本地佇列產生的 `sync_heading_counts` 同步兩張表的 N；S-final 4ebc6ca、F-final 183a919 | [archive/done-state-table-header-count-not-maintained-20261022/item.md](archive/done-state-table-header-count-not-maintained-20261022/item.md) |
 | 2026-10-22 | 2026-10-22 結案（/project-run，gate qa PASS）：synology-git-backend v2.22.1——local-only action（fetch-upstream-ref）在讀身分設定之前辨識，沒有 config.json、不帶身分參數也能執行；新增從主腳本入口跑的 self-test `fetch-upstream-ref-no-identity-config.ps1`（修前 RED、修後 GREEN） | [archive/done-sgb-fetch-upstream-ref-requires-identity-config-20261022/item.md](archive/done-sgb-fetch-upstream-ref-requires-identity-config-20261022/item.md) |
 | 2026-10-22 | 2026-10-22 結案（/project-run，gate qa PASS）：`check-state-items-consistency.ps1` 回報落在待辦索引表外的 items/ 列（`MISPLACED:`，exit 1），`-FixOrphan` 改為插進符合欄位格式的表內、找不到表頭就 `ERROR:` 且不改檔；project-run v3.8.1（SKILL 第 11 節、self-test `self-test-check-state-items-consistency-misplaced`）；本專案「## 範疇」節後 15 筆表外列已搬入待辦索引表、表頭計數更正 | [archive/done-state-pending-rows-outside-pending-table-20261022/item.md](archive/done-state-pending-rows-outside-pending-table-20261022/item.md) |
 | 2026-10-22 | 2026-10-22 結案（/project-run，gate qa PASS）：synology-git-backend v2.22.0 上傳 guard——所有上傳路徑（write／write-commit／push-files／sync-upload-ahead 含 -TempWorktree／archive-plan）要求 -BaseCommit 並對剛 fetch 的上游比對，舊基底整檔上傳 fail-closed 拒絕且強制參數不可豁免；wrapper v1.3.8 傳 -BaseCommit；修掉 in-process 呼叫時 runner 的 GetNewClosure 範圍缺陷；c8efb91 路徑查證與五個衍生待辦詳見 item | [archive/done-sgb-upload-guard-upstream-baseline-20261022/item.md](archive/done-sgb-upload-guard-upstream-baseline-20261022/item.md) |
@@ -155,7 +156,7 @@
 | 2026-10-08 | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇 peer noise 檔使 `git pull --rebase origin` 失敗——已解決：backend v2.17.0 pull 加 `--autostash` 與明確分支名（取代舊待辦的「失敗改走 ssh push」，使用者 2026-10-08 裁示），測試 `tests/publish-pull-autostash.tests.ps1` | [archive/done-publish-ignorenoise-rebase-fail-20260914.md](archive/done-publish-ignorenoise-rebase-fail-20260914.md) |
 | 2026-10-22 | 2026-10-22 新增機制待辦（/auto-project-run 第 10 輪）：發布時 read 到本機 clone 實際路徑再 sync-upload-ahead，本機 clone 留下已發布檔的未提交副本，close-check 判 DIRTY、/space-install 拒絕（9a2d）；方向：編輯檔放 clone 外或發布後比對還原；已完成（2026-10-22 /project-run）：backend v2.23.0，sync-upload-ahead 發布後還原 blob 相同的本機副本、不同的只印 LEFT 路徑，T 與 /gate-qa 通過 | [archive/done-sgb-publish-recipe-leaves-local-clone-dirty-20261022/item.md](archive/done-sgb-publish-recipe-leaves-local-clone-dirty-20261022/item.md) |
 
-## 待辦索引表（93 項）
+## 待辦索引表（95 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -249,9 +250,11 @@
 | 2026-10-22 | todo-execute-item-verify-script-root-param-undocumented-20261022 | [todo-execute-item-verify-script-root-param-undocumented-20261022](items/todo-execute-item-verify-script-root-param-undocumented-20261022.md) |
 | 2026-10-22 | todo-sgb-restore-nonhex-sha-branch-untested-20261022 | [todo-sgb-restore-nonhex-sha-branch-untested-20261022](items/todo-sgb-restore-nonhex-sha-branch-untested-20261022.md) |
 | 2026-10-22 | todo-sgb-spec-core-doc-rule-not-checked-20261022 | [todo-sgb-spec-core-doc-rule-not-checked-20261022](items/todo-sgb-spec-core-doc-rule-not-checked-20261022.md) |
-| 2026-10-22 | 2026-10-22 新增機制待辦（/auto-project-run 第 11 輪）：STATE.md 表頭「（N 項）」計數靠人手維護，-FixOrphan／archive_item.py 都不更新、一致性檢查不比對，4ec203a 起待辦表頭少 1（89 vs 90，本輪改為實際 91）；方向：加 COUNT-MISMATCH 檢查並由 helper 同步更新 | [items/todo-state-table-header-count-not-maintained-20261022/item.md](items/todo-state-table-header-count-not-maintained-20261022/item.md) |
 | 2026-10-22 | todo-sgb-publish-lf-normalizes-crlf-files-20261022 | [todo-sgb-publish-lf-normalizes-crlf-files-20261022](items/todo-sgb-publish-lf-normalizes-crlf-files-20261022.md) |
 | 2026-10-22 | todo-sgb-publish-stale-head-deletes-peer-files-20261022 | [todo-sgb-publish-stale-head-deletes-peer-files-20261022](items/todo-sgb-publish-stale-head-deletes-peer-files-20261022.md) |
+| 2026-10-23 | todo-auto-project-run-skill-description-omits-count-sync-20261023 | [todo-auto-project-run-skill-description-omits-count-sync-20261023](items/todo-auto-project-run-skill-description-omits-count-sync-20261023.md) |
+| 2026-10-23 | todo-count-header-item-list-vs-final-diff-listing-20261023 | [todo-count-header-item-list-vs-final-diff-listing-20261023](items/todo-count-header-item-list-vs-final-diff-listing-20261023.md) |
+| 2026-10-23 | todo-state-new-item-section-count-clause-overclaims-20261023 | [todo-state-new-item-section-count-clause-overclaims-20261023](items/todo-state-new-item-section-count-clause-overclaims-20261023.md) |
 
 ## Blockers
 

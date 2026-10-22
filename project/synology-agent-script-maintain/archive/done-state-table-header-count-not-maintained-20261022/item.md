@@ -1,5 +1,5 @@
 ---
-status: todo
+status: done
 original_date: 2026-10-22
 source: /auto-project-run 2026-10-22 第 11 輪（盤點時比對待辦索引表表頭計數與實際列數）
 ---
@@ -305,9 +305,18 @@ Task dir: `project/synology-agent-script-maintain/delegate/ap-sync-heading-count
 
 Collect (2026-10-22): queue status `PASS` (worker machine SNQdeMac-mini.local, started 2026-10-22 18:20:03). Pulled with `queue.py pull ap-sync-heading-counts <tmp> --output` (`LQ PULL OK task=ap-sync-heading-counts files=2`); the product `out/sync_heading_counts.py` was copied to `delegate/ap-sync-heading-counts/out/` here (not committed) and the task's own `check.sh` was re-run on this machine: exit 0, no `[Cn]` failure line. Its function text was then inserted byte-identical into `skill/auto-project-run/script/archive_item.py` before `DONE_HEADER`; `main` got one added line `text = sync_heading_counts(text)` after `append_done_row` and before writing; `git diff` shows 0 removed lines in that file.
 
+Finish (2026-10-23): no waiting or running task. Queue columns from `queue.py list --item` (before purge):
+
+| task id | status | machine | start | secs | model | saved | J |
+|---|---|---|---|---|---|---|---|
+| ap-sync-heading-counts | PASS | SNQdeMac-mini.local | 2026-10-22 18:20:03 | 151 | opencode/big-pickle | 332 | 0 |
+| subtotal | 1 PASS | | | 151 | | 332 | 0 |
+
+Then `MSYS_NO_PATHCONV=1 python3 script/queue.py purge --item <item NAS path>` removed the item's rows from the input and output sheets; task files stay under `delegate/ap-sync-heading-counts/`, the queue row stays.
+
 ## State Tracker
 
-- Current step: STOPPED, non-convergence (round 1 one no, round 2 one no); fix for qa-15.16 committed 4ebc6ca; see Handoff record; next takeover reruns /gate-qa.
+- Current step: GATE qa PASS (round 3, all yes); closeout next (publish S and F record, /gate-maintain, /asset-set project-run, local-queue Finish, done- rename and archive).
 - S = C:/Users/rumilu/AppData/Local/Temp/sgbwt3 (branch cnt-header)
 - F = C:/Users/rumilu/.claude/agent-framework
 - S-base: 4657615
@@ -706,3 +715,60 @@ STOP: non-convergence rule (a): round 2 has one "no" (qa-15.16), not lower than 
 - To-do line: qa-15.16 | SKILL/README count sentences contradicted | owning branch b3 | fixed in 4ebc6ca, awaiting a fresh round.
 - Publish incident (2026-10-22): `publish.ps1` used the local `origin/master` (939a8b6, a stale view of the two-hop mirror) as base and pushed 0ed7dab, which deleted or reverted peers' files. Detected by `verify-published` (MAIN TREE LAGS UPSTREAM) and the upload-guard refusal. Repaired by merging the true upstream tip into the branch and publishing against it (1e349ad, then eb1b3e3); upstream tree now equals the branch tree except EOL and file mode. Mechanism gap filed as `items/todo-sgb-publish-stale-head-deletes-peer-files-20261022.md`.
 - Takeover caveat: `git diff S-base S-final` now includes upstream merge content (48d7e17, 3b74650 merged origin/master), so criterion 14 must be checked against the merge-base or the first-parent chain, not the raw S-base diff.
+
+### Round 3 pre-check records (2026-10-23, takeover; S-final 4ebc6ca, merge-base of S-base and S-final is S-base 4657615 so criterion 14's plain diff to 4ebc6ca holds)
+
+- Scope association check for every changed S path (command `powershell -NoProfile -File skills/project-run/script/check-references.ps1 -RepoRoot C:/Users/rumilu/AppData/Local/Temp/sgbwt3 -Paths <git diff --name-only 4657615 4ebc6ca, without the removed flat item file>`; exit 0; full output `execution/check-references-r3.txt`).
+- Self-tests of the changed skill auto-project-run: command `powershell -NoProfile -File skills/execute-item/script/run-self-tests.ps1 -AssetPath skill/auto-project-run`, run from S; full output `execution/self-tests-auto-project-run-r3.txt`; last line `SELF-TESTS: run=2 green=2 red=0`.
+
+### Round 3 inventory records, literal form (2026-10-23)
+
+Command: `powershell -NoProfile -File skills/project-run/script/check-references.ps1 -RepoRoot C:/Users/rumilu/AppData/Local/Temp/sgbwt3 -Paths project/synology-agent-script-maintain/STATE.md,project/synology-agent-script-maintain/delegate/ap-sync-heading-counts/check.sh,project/synology-agent-script-maintain/delegate/ap-sync-heading-counts/input/example.txt,project/synology-agent-script-maintain/delegate/ap-sync-heading-counts/task.md,project/synology-agent-script-maintain/items/todo-sgb-publish-lf-normalizes-crlf-files-20261022.md,project/synology-agent-script-maintain/items/todo-state-table-header-count-not-maintained-20261022/execution/.gitkeep,project/synology-agent-script-maintain/items/todo-state-table-header-count-not-maintained-20261022/execution/check-references-s.txt,project/synology-agent-script-maintain/items/todo-state-table-header-count-not-maintained-20261022/execution/check-references.txt,project/synology-agent-script-maintain/items/todo-state-table-header-count-not-maintained-20261022/execution/exec-20261022-count-header-b1.context.json,project/synology-agent-script-maintain/items/todo-state-table-header-count-not-maintained-20261022/execution/exec-20261022-count-header-b1.verify-green.txt,project/synology-agent-script-maintain/items/todo-state-table-header-count-not-maintained-20261022/execution/exec-20261022-count-header-b1.verify-red.txt,project/synology-agent-script-maintain/items/todo-state-table-header-count-not-maintained-20261022/execution/exec-20261022-count-header-b2.context.json,project/synology-agent-script-maintain/items/todo-state-table-header-count-not-maintained-20261022/execution/exec-20261022-count-header-b2.verify-green.txt,project/synology-agent-script-maintain/items/todo-state-table-header-count-not-maintained-20261022/execution/exec-20261022-count-header-b2.verify-red.txt,project/synology-agent-script-maintain/items/todo-state-table-header-count-not-maintained-20261022/execution/exec-20261022-count-header-b3.context.json,project/synology-agent-script-maintain/items/todo-state-table-header-count-not-maintained-20261022/execution/exec-20261022-count-header-b3.verify-green.txt,project/synology-agent-script-maintain/items/todo-state-table-header-count-not-maintained-20261022/execution/exec-20261022-count-header-b3.verify-red.txt,project/synology-agent-script-maintain/items/todo-state-table-header-count-not-maintained-20261022/history.md,project/synology-agent-script-maintain/items/todo-state-table-header-count-not-maintained-20261022/item.md,skill/auto-project-run/README.md,skill/auto-project-run/SKILL.md,skill/auto-project-run/USER-PROMPT.md,skill/auto-project-run/script/archive_item.py,skill/auto-project-run/tests/archive_item_test.py` (exit 0; the changed flat item file is removed by the folder conversion, so it is not a -Paths entry; full output in `execution/check-references-r3.txt`).
+
+Command: `powershell -NoProfile -File skills/execute-item/script/run-self-tests.ps1 -AssetPath skill/auto-project-run` full output:
+
+```
+GREEN self-test-no-ask-allow-violation.ps1
+GREEN self-test-spec-change-asked-one-by-one.ps1
+SELF-TESTS: run=2 green=2 red=0
+```
+
+Removed path (folder conversion, section 12): `check-references.ps1 -Paths project/synology-agent-script-maintain/items/todo-state-table-header-count-not-maintained-20261022.md` cannot run (the path no longer exists and the script fails closed); its references were searched through the folder's `item.md` in the command above. searched, result: no association (the remaining hits only name `README.md`/`SKILL.md` in general).
+
+### Gate qa round 3 (2026-10-23, takeover; four fresh read-only agents, groups 15.1-5 / 15.6-10 / 15.11-16 / 16-20; answer lines verbatim)
+
+```
+qa-15.1 | yes | evidence: Runtime. I ran `check-state-items-consistency.ps1 -ProjectPath` from F 183a919 on P taken from S-final 4ebc6ca. It exited 0 and printed nothing. P/STATE.md has `已完成索引表（132 項）` at line 21 and `待辦索引表（92 項）` at line 158. item.md `## Consistency runs` Run 1 stores the command, exit 0 and "(no output)".
+qa-15.2 | yes | evidence: Runtime. I ran the same script with `-FixOrphan` on a copy of P at 4ebc6ca. It exited 0 with no output, so there was no COUNT-MISMATCH, FIXED-COUNT or FIXED line. `diff -r` showed the copy identical to P. item.md `## Consistency runs` Run 2 stores the command, exit 0 and empty output.
+qa-15.3 | yes | evidence: Runtime. Test file exists at 183a919; the test printed `GREEN: wrong heading count reported as COUNT-MISMATCH; ...` and exited 0 on the new script; against the e700fda script it printed `RED: wrong count not reported. exit=0` and exited 1. Both runs are recorded in item.md `## Consistency runs`.
+qa-15.4 | yes | evidence: Static and runtime. The `mismatch` fixture (`（3 項）` over 2 data rows) must give exit 1 and match `^COUNT-MISMATCH: .*header=3 rows=2`; the `match` fixture must give exit 0 and no COUNT-MISMATCH. The test ran GREEN and copies fixtures to a temp dir first.
+qa-15.5 | yes | evidence: Static and runtime. The `nocount` fixture has the heading `## 其他` and 2 data rows; the test requires exit 0 and no COUNT-MISMATCH and ran GREEN.
+qa-15.6 | yes | evidence: self-test "criterion 6" block at F 183a919, run on a git-archive copy: GREEN, exit 0. The `orphan` fixture has heading `（1 項）` over 1 row plus an orphan item file; -FixOrphan exits 0, heading becomes `（2 項）`, a plain check is clean, a second -FixOrphan leaves STATE.md bytes identical.
+qa-15.7 | yes | evidence: self-test "criterion 7" block, `fixcount` fixture: -FixOrphan exits 0, prints exactly 2 lines starting `FIXED-COUNT: `, and the resulting STATE.md equals the original with only the two heading numbers replaced.
+qa-15.8 | yes | evidence: item.md `## Baseline` lines 85-241 hold 153 GREEN lines; the after-change full output in `## Session Log` lines 355-511 ends `SELF-TESTS: run=156 green=156 red=0`; `comm -23 baseline after` printed nothing and the after set contains `GREEN self-test-check-state-items-consistency-count.ps1`. Spot-check of cov-project-run-9, self-test-check-state-items-consistency-fixorphan and self-test-skill-md-documents-consistency-check: GREEN.
+qa-15.9 | yes | evidence: `git diff --ignore-space-at-eol e700fda 183a919 -- skills/project-run/SKILL.md README.md`: section 11 states COUNT-MISMATCH line and exit 1, the compared tables, and -FixOrphan rewriting N with FIXED-COUNT; SKILL.md:3 v3.8.2 to v3.8.3; script lines 203, 232, 236; README.md:17 extended; no contradiction found.
+qa-15.10 | yes | evidence: `git diff -U0 4657615 4ebc6ca -- P/STATE.md` has 3 hunks; the only change inside `## 新項目記錄方式` is the -FixOrphan bullet at line 273, which keeps the step and appends the COUNT-MISMATCH / FIXED-COUNT sentence; lines 265-272 and 274-275 unchanged.
+qa-15.11 | yes | evidence: `git archive 4ebc6ca`: one top-level `def sync_heading_counts` at archive_item.py:123, byte-identical to `out/sync_heading_counts.py` (found once, pure ASCII); `main` line 179 `text = sync_heading_counts(text)` after append_done_row and before the write; `git diff 4657615 4ebc6ca` for the file shows only added lines. Task id, status PASS and check.sh result are in item.md `## 本地佇列`.
+qa-15.12 | yes | evidence: `git -C agent-framework diff --name-only e700fda 183a919` lists README.md, SKILL.md, USER-PROMPT.md and the script under `skills/project-run/`; the other 18 paths are the count self-test, cov-project-run-bullets.txt and the count fixtures; all in the allowed set.
+qa-15.13 | yes | evidence: the same diff has the three allowed kinds of test path (the count self-test, `tests/self/cov-project-run-bullets.txt`, and fixtures fixcount, match, mismatch, nocount, orphan under `tests/fixtures/check-state-items-consistency-count/`).
+qa-15.14 | yes | evidence: `git -C sgbwt3 diff --name-only 4657615 4ebc6ca`, merge-base 4657615: P/STATE.md; the item's flat file removal plus its folder; the lf-normalizes todo; `P/delegate/ap-sync-heading-counts/{check.sh,input/example.txt,task.md}` with no out/; under `skill/auto-project-run/` only README.md, SKILL.md, USER-PROMPT.md, script/archive_item.py, tests/archive_item_test.py.
+qa-15.15 | yes | evidence: `python3 -I tests/archive_item_test.py` on a git-archive 4ebc6ca copy: `Ran 10 tests ... OK`; against the S-base script: `FAIL: test_heading_counts_follow_rows`, `FAIL: test_wrong_heading_counts_are_corrected`, `FAILED (failures=2)`; archive_item_test.py:106-120 asserts `## done (2 項)` and `## pending (2 項)`. Both runs are recorded in item.md `## Consistency runs`.
+qa-15.16 | yes | evidence: reread every sentence of auto-project-run SKILL.md and README.md at 4ebc6ca: SKILL.md:4 v0.1.2; SKILL.md:25 lists the count rewrite; SKILL.md:33 "The seven functions"; README.md:8 "五件事" (five effects counted); README.md:9 states the count sync; README.md:13 lists 7 functions matching the 7 top-level defs; README.md:14 names the count tests; SKILL.md:27 and README.md:11 still match main. No sentence is contradicted.
+qa-16 | yes | evidence: the item.md verbatim-sentence table (rows 1-10) maps every user sentence to criteria or an out-of-scope mark; row 4 maps to criteria 11, 15, 16; rows 5 and 8 out of scope with reasons; `check-contract-ready.ps1` on a copy: `GREEN: Contract is ready (16 acceptance criteria, 10 correspondence rows)`.
+qa-17 | yes | evidence: `C:/Users/rumilu/.claude/executions/_audit.log` lines 23-25 hold exec-20261022-count-header-b1, -b2, -b3 COMPLETE, the three branches of the State Tracker; the b3 record is also in the Session Log.
+qa-18 | yes | evidence: project-run after-change run ends `SELF-TESTS: run=156 green=156 red=0` with the new count test GREEN, baseline GREENs still GREEN; auto-project-run `execution/self-tests-auto-project-run-r3.txt` `SELF-TESTS: run=2 green=2 red=0`, archive_item_test.py `Ran 10 tests OK`; auto-project-run SKILL.md v0.1.2 says "seven functions", README "五件事" and "7 個函式"; no sentence left contradicted.
+qa-19 | yes | evidence: F diff e700fda..183a919 lists 22 paths, all allowed by criteria 12 and 13; S diff 4657615..4ebc6ca (merge-base equals S-base) matches criterion 14.
+qa-20 | yes | evidence: `git show 4ebc6ca:P/STATE.md` line 252 under `## 待辦索引表（92 項）` links the item folder's item.md (todo- prefix, status todo); the lf-normalizes todo row at line 253 exists with its file; `check-state-items-consistency.ps1` on S-final P and on S HEAD exits 0 with no output.
+note: auto-project-run SKILL.md:3 (`description`) still lists the helper's effects as "STATE.md rows, move to archive/, link rewrite" without the count rewrite; a summary, not a count or exhaustive list, nothing contradicted; tied to no requirement.
+note: auto-project-run SKILL.md:25 writes the heading as literal text instead of the character; consistent with the file's pure-ASCII rule; tied to no requirement.
+note: STATE.md `## 新項目記錄方式` trailing clause "所以搬列、補列後不必手改表頭計數" holds for moving a row only through archive_item.py (criterion 11) or the check catching it; tied to no criterion.
+note: `todo-sgb-publish-stale-head-deletes-peer-files-20261022` is listed under `## 本次補登的待辦` but has no file and no STATE row at S-final 4ebc6ca; added later (2460484, 90c923c), exists at S HEAD.
+note: project-run's full self suite was not rerun by the reviewers, as instructed; qa-18 reads the recorded output.
+```
+
+GATE qa PASS (round 3: all 21 questions yes).
+
+### Closeout (2026-10-23)
+- Item folder moved `items/todo-...` -> `archive/done-state-table-header-count-not-maintained-20261022/`, status `done`.
+- STATE.md: pending row removed, completed row added at the top of 已完成索引表; `check-state-items-consistency.ps1 -FixOrphan` indexed the 3 gate-note todos (FIXED x3) and rewrote the counts (FIXED-COUNT: completed 132 -> 133, pending 93 -> 95); plain rerun exit 0, no output.
+- Next: publish S and F records, /gate-maintain, /asset-set project-run.
