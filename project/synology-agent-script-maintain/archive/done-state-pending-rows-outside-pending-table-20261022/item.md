@@ -78,8 +78,8 @@ source: /auto-project-run 2026-10-22 第 7 輪（盤點 STATE.md 時發現）
 7. `run-self-tests.ps1 -AssetPath F/skills/project-run` (the execute-item script) run after the change: every test that is `GREEN` in the record under this item's `## Baseline` heading is `GREEN`, and the new self-test is `GREEN`.
 8. `F/skills/project-run/SKILL.md` section 11 states that the consistency script prints `MISPLACED:` for such rows and that `-FixOrphan` inserts into the matching table in its column layout and errors without changing the file when no such table exists, and no pre-existing sentence of `SKILL.md` or `README.md` of `project-run` is contradicted (the final-check agent reads both and answers yes).
 9. `P/STATE.md` section `## 新項目記錄方式` still tells the `-FixOrphan` step and now also says the row lands inside `## 待辦索引表`; no other sentence of that section changes meaning.
-10. `git -C F diff --name-only 06b15e2 <F-final>` (`<F-final>` = the commit hash on the line starting `F-final:` in this item's Session Log, fixed at the end of the run) lists only paths under `skills/project-run/script/check-state-items-consistency.ps1`, `skills/project-run/SKILL.md`, `skills/project-run/tests/self/self-test-check-state-items-consistency-misplaced.ps1` and `skills/project-run/tests/fixtures/check-state-items-consistency-misplaced/`.
-11. `git -C S diff --name-only <S-base> <S-final>` (hashes on the lines starting `S-base:` and `S-final:` in this item's Session Log: the upstream tip this run sits on, and this run's last commit in S) lists only `P/STATE.md`, this item (folder form, or under `P/archive/` after closeout) and the `P/items/` files listed under `## 本次補登的待辦` of this item, and the diff of `P/items/todo-fixorphan-flat-history-collides-with-section12-20261022.md` is empty.
+10. `git -C F diff --name-only <F-base> <F-final>` (`<F-base>`, `<F-final>` = the hashes after the keys on the lines starting `F-base:`, `F-final:` in this item's `## State Tracker`) lists only paths under `skills/project-run/script/check-state-items-consistency.ps1`, `skills/project-run/SKILL.md`, `skills/project-run/tests/self/self-test-check-state-items-consistency-misplaced.ps1` and `skills/project-run/tests/fixtures/check-state-items-consistency-misplaced/`.
+11. `git -C S diff --name-only <S-base> <S-final>` (hashes on the lines starting `S-base:` and `S-final:` in this item's `## State Tracker`: the upstream tip this run sits on, and this run's last commit in S) lists only `P/STATE.md`, this item (folder form, or under `P/archive/` after closeout) and the `P/items/` files listed under `## 本次補登的待辦` of this item, and the diff of `P/items/todo-fixorphan-flat-history-collides-with-section12-20261022.md` is empty.
 
 **Post-closeout verification**: the item's `done-` rename, `STATE.md` move and archiving; publishing S and F to NAS; the consistency script run against the published `P` exits 0.
 
@@ -203,10 +203,35 @@ contract-review-3 | yes | evidence: item.md:79 (criterion 8: SKILL.md section 11
 
 Verdict: PASS (round 6, all three questions yes)
 
+Dispatch issued for round 1. Contract sha256: af6c6e15472d5ec27b0ef888a16fa434b3df01690be5ee63f9cda08921a6fb8f
+
+### Contract review round 1
+
+```text
+contract-review-1 | yes | evidence: item.md:86-96 (9-row correspondence table; row 6 is marked out of scope with the reason "選題理由，不是要求"; rows 1-5 and 7-9 each point to criteria 1-11; row 3 points to the `## 搬移清單` list at item.md:34-64) | deviation:
+contract-review-2 | no | evidence: item.md:81 (criterion 10), item.md:82 (criterion 11), item.md:208-214 (`## State Tracker` holds the hash lines), item.md:221-231 (`## Session Log` holds none), item.md:619 | deviation: Criteria 10 and 11. They say the hashes are "on the lines starting `F-base:`, `F-final:`" (and `S-base:`, `S-final:`) "in this item's Session Log". No line in `## Session Log` has any of those hashes. The `S-base`, `F-base`, `F-final` and `S-final` lines are under `## State Tracker` (item.md:211-214), and each starts with `- `, not with the key. A second `- F-base:` line sits after the verdict at item.md:619. A script or reviewer following the criterion text cannot find the hashes, so the diff base and tip are not fixed to one stored location.
+contract-review-3 | yes | evidence: item.md:79 (criterion 8: SKILL.md section 11 and README.md of project-run, final-check agent reads both and answers yes), item.md:80 (criterion 9: `P/STATE.md` section `## 新項目記錄方式`, the row lands inside `## 待辦索引表`) | deviation:
+```
+
+Verdict: CONTINUE (round 1, no on question 2)
+
+Dispatch issued for round 2. Contract sha256: 212d3abdcd40b4bdf49bb6c5dd4bcf671ccd807db57428d464c0a2244307a798
+
+### Contract review round 2
+
+```text
+contract-review-1 | yes | evidence: item.md:86-96 (the 9-row correspondence table; row 6 is out of scope with the reason "選題理由，不是要求"; rows 1-5 and 7-9 point to criteria 1-11; row 3 points to the `## 搬移清單` list at item.md:34-64) | deviation:
+contract-review-2 | yes | evidence: item.md:72-78 and 81-82 (criteria 1, 3-7, 10 and 11 are decided by exit code, test result or path-scoped diff against the hashes at item.md:223-226 under `## State Tracker`; criterion 1 pins its output to `## Consistency runs`, criterion 7 to `## Baseline`, criterion 11 to `## 本次補登的待辦`; criterion 2's only counts are the heading number and the data-row count in `P/STATE.md` itself, with its list pinned to `## 搬移清單`) | deviation:
+contract-review-3 | yes | evidence: item.md:79 (criterion 8: SKILL.md section 11 and README.md of project-run, final-check agent answers yes), item.md:80 (criterion 9: `P/STATE.md` section `## 新項目記錄方式`, the row lands inside `## 待辦索引表`) | deviation:
+```
+
+Verdict: PASS (round 2, all three questions yes)
+
 ## State Tracker
 
-- Current step: record written; next S commit, publish, `check-gate-ready.ps1`, `/gate-qa`, then closeout.
+- Current step: DONE (closed out, archived).
 - S-base: 28d098278718a71346b16a8813f9a48deab7a725
+- F-base: f99300b70addfa408ec03f712013909fa091a809
 - F-final: e9fd0f73f0ed6dce1d166d83ff0ec47c7269747b (published)
 - S-final: d00fd8c2d42178875906224338a07604a4b266c2 (last S commit before the record commit; S rebased onto upstream 28d098278718a71346b16a8813f9a48deab7a725 before publish)
 
@@ -586,3 +611,83 @@ GREEN self-test-skill-md-documents-readme-exclusion.ps1
 GREEN self-test-skill-section3-references-script.ps1
 SELF-TESTS: run=154 green=154 red=0
 ```
+
+### Final check round 1 (2026-10-22; fresh groups qa-15.1 to 15.4, qa-15.5 to 15.11, qa-16 to 20)
+
+```text
+qa-15.1 | yes | evidence: item.md `## Consistency runs` (synology-agent-script-maintain run, exit=0, no output); my rerun of F/skills/project-run/script/check-state-items-consistency.ps1 on P exited 0 with no output | deviation:
+qa-15.2 | yes | evidence: P/STATE.md (I parsed it). All 29 paths under `## 搬移清單` appear exactly once, inside the `## 待辦索引表` table, each with non-empty date and summary cells. There are 0 `|` lines after `## 範疇`. The heading says 84 and the table has 84 data rows. | deviation:
+qa-15.3 | yes | evidence: item.md Session Log RED/GREEN line (new script GREEN, 06b15e2 script RED); my reruns: new script gave `GREEN: ...` with exit 0, and the 06b15e2 script (via `git show`) gave `RED: headerless row not reported MISPLACED...` with exit 1 | deviation:
+qa-15.4 | yes | evidence: F/skills/project-run/tests/self/self-test-check-state-items-consistency-misplaced.ps1 (the criterion 4 block). On the `headerless` fixture it requires exit 1 and `MISPLACED: items/todo-b-20260101.md`, and fails if the in-table `todo-a` row is reported. On the `clean` fixture it requires exit 0 with no `MISPLACED`. The fixture copies are made via Copy-Fixture. | deviation:
+qa-15.5 | yes | evidence: F/skills/project-run/tests/self/self-test-check-state-items-consistency-misplaced.ps1 lines 29-47 (reran, exit 0, GREEN line); fixture tests/fixtures/check-state-items-consistency-misplaced/layout-orphan/STATE.md (日期/摘要/檔案 table plus a headerless row after `## 範疇`) | deviation:
+qa-15.6 | yes | evidence: same self-test lines 49-56 (reran, exit 0, GREEN); fixture no-table/STATE.md (only a headerless pipe row) | deviation:
+qa-15.7 | yes | evidence: item.md `## Baseline` (143 of 144 green at 06b15e2, red = cov-asset-set-34 only) and `## 總檢查前的記錄` run-self-tests output (`SELF-TESTS: run=154 green=154 red=0`, `GREEN self-test-check-state-items-consistency-misplaced.ps1`) | deviation:
+qa-15.8 | yes | evidence: F/skills/project-run/SKILL.md lines 121-123 (section 11: `MISPLACED:` printed for rows outside every table, `-FixOrphan` inserts into the matching table in its column layout, `ERROR:` with exit 1 and no change to STATE.md, never guesses); lines 104 and README.md:17 mention only ORPHANED/DANGLING for this run and do not conflict | deviation:
+qa-15.9 | yes | evidence: S/project/synology-agent-script-maintain/STATE.md line 262 (the `-FixOrphan` step is kept, and now says the row lands inside `## 待辦索引表` and that a `MISPLACED:` row exits 1); `git diff` of STATE.md between S-base and S-final shows no other change in `## 新項目記錄方式` | deviation:
+qa-15.10 | no | evidence: `git -C F diff --name-only 06b15e2 e9fd0f73f0ed6dce1d166d83ff0ec47c7269747b` (F-final is in item.md State Tracker); `git log 06b15e2..e9fd0f7` shows 7 commits | deviation: Criterion 10 requires the diff "lists only paths under" the script, SKILL.md, the new self-test and the fixtures dir. The actual list also includes commands/token-saving-check.md, skills/asset-set/*, skills/project-run/README.md, skills/project-run/USER-PROMPT.md, skills/project-run/script/check-contract-review.ps1, skills/token-saving-check/*, cov-project-run-bullets.txt and eight self-test-contract-review-*.ps1 files. They come from peer commits 45f5e01 through f99300b that landed between 06b15e2 and the run's commit. The run's own commit e9fd0f7 touches only allowed paths (`git diff --name-only e9fd0f7^ e9fd0f7`), but the Contract's fixed 06b15e2 baseline does not match.
+qa-15.11 | yes | evidence: `git -C S diff --name-only 28d0982 d00fd8c` lists STATE.md, the item folder (item.md, history.md, execution/*) with the old flat item file, and the three todos under `## 本次補登的待辦`; `git diff 28d0982 d00fd8c -- items/todo-fixorphan-flat-history-collides-with-section12-20261022.md` is empty | deviation:
+qa-16 | yes | evidence: item.md:86-96 (9-row correspondence table; row 6 marked out of scope with the reason "選題理由，不是要求"; the other rows point to criteria 1-11), item.md:234-237 (`check-contract-ready.ps1` output: GREEN, 11 criteria, 9 rows) | deviation:
+qa-17 | yes | evidence: item.md:213-216 (branch table: b1 and b2, both COMPLETE), C:/Users/rumilu/.claude/executions/_audit.log lines 19-20 (COMPLETE records for `exec-20261022-state-pending-rows-b1` and `-b2`) | deviation:
+qa-18 | yes | evidence: `git -C F diff e9fd0f7~1 e9fd0f7` (only skill changed is project-run; SKILL.md bumped to v3.8.1 with section 11 updated and no sentence contradicted), item.md:239-243 (`check-references.ps1` exit 0), item.md:429-587 (`run-self-tests`: run=154 green=154 red=0, new misplaced test GREEN) | deviation:
+qa-19 | yes | evidence: `git -C F diff --stat e9fd0f7~1 e9fd0f7` (15 files: only `check-state-items-consistency.ps1`, `SKILL.md`, the new misplaced self-test and its fixtures), `git -C S diff --name-only 28d0982 d00fd8c` (only `P/STATE.md`, this item in folder form, and the three todo items listed under `## 本次補登的待辦`; the flat-history todo is untouched) | deviation:
+qa-20 | yes | evidence: P/STATE.md:208 (row inside `## 待辦索引表`, which starts at line 155, linking `items/todo-state-pending-rows-outside-pending-table-20261022/item.md`, which exists in folder form; the item's prefix is `todo-`, matching its place in the pending table), P/STATE.md:240-242 (rows for the three todo items this run filed, links to existing files) | deviation:
+note: `git -C F diff --name-only 06b15e2 e9fd0f7` lists many paths beyond the four Contract criterion 10 allows, such as asset-set, token-saving-check and the contract-review tests. Those come from other sessions' commits between 06b15e2 and e9fd0f7. This run's own commit e9fd0f7 touched only allowed paths, so I answered qa-19 yes and left criterion 10 to qa-15.10.
+note: qa-15.10 fails only because 06b15e2 is a fixed base while F kept moving. The item's State Tracker records no F-base for the run (criterion 11 has S-base, criterion 10 has none), so the Contract could not hold literally. The review rounds flagged the moving-base problem for criterion 10, and the Contract keeps the `06b15e2` form.
+```
+
+GATE qa FAIL
+
+- To-do: qa-15.10 -- the fixed F base 06b15e2 in criterion 10 was passed by peer commits; owning step: the Contract wording of the base (no branch). Action: criterion 10 amended to a stored F-base (history.md, Contract v7), fresh Contract review, then the whole final check rerun with new fresh agents.
+
+### Final check round 2 (2026-10-22; fresh groups qa-15.1 to 15.4, qa-15.5 to 15.11, qa-16 to 20; after Contract v8)
+
+```text
+qa-15.1 | yes | evidence: item.md `## Consistency runs` (project/synology-agent-script-maintain, no output, exit=0, command stored); my rerun of F/skills/project-run/script/check-state-items-consistency.ps1 on P exited 0 with no output | deviation:
+qa-15.2 | yes | evidence: P/STATE.md checked by script: all 29 paths of `## 搬移清單` appear exactly once, each on a row in the `## 待辦索引表` table with non-empty date and summary cells; no `|` line after `## 範疇`; heading says 84 and the table has 84 data rows | deviation:
+qa-15.3 | yes | evidence: item.md Session Log line 249 (new script GREEN; 06b15e2 script "RED: headerless row not reported MISPLACED with exit 1. exit=0"); item.md line 578 (`GREEN self-test-check-state-items-consistency-misplaced.ps1`); my rerun of F/skills/project-run/tests/self/self-test-check-state-items-consistency-misplaced.ps1 gave a GREEN line and exit 0. I did not rerun the 06b15e2 script. | deviation:
+qa-15.4 | yes | evidence: F/skills/project-run/tests/self/self-test-check-state-items-consistency-misplaced.ps1 lines 20-27. The headerless fixture must give exit 1 and `MISPLACED: items/todo-b-20260101.md`. It fails if the in-table row todo-a is reported. The clean-table fixture must give exit 0 with no MISPLACED. | deviation:
+qa-15.5 | yes | evidence: F/skills/project-run/tests/self/self-test-check-state-items-consistency-misplaced.ps1 (layout-orphan block; I reran it: GREEN, exit 0); fixture tests/fixtures/check-state-items-consistency-misplaced/layout-orphan/STATE.md (日期/摘要/檔案 table plus a headerless row after `## 範疇`). The test asserts the new row sits directly after the last data row, has 3 cells (date, summary, link in the 檔案 column), and that a second `-FixOrphan` run leaves the bytes unchanged. | deviation:
+qa-15.6 | yes | evidence: same self-test, no-table block (requires an `ERROR:` line, exit 1 and byte-identical STATE.md); fixture no-table/STATE.md (only a headerless pipe row). | deviation:
+qa-15.7 | yes | evidence: item.md `## Baseline` (143 of 144 green at 06b15e2, the one red is cov-asset-set-34) and item.md `## 總檢查前的記錄` run-self-tests record (`SELF-TESTS: run=154 green=154 red=0`, which includes the new misplaced self-test). I did not rerun the suite. | deviation:
+qa-15.8 | yes | evidence: F/skills/project-run/SKILL.md lines 121-123. Section 11 says `MISPLACED:` is printed and the script exits non-zero on such rows, `-FixOrphan` inserts into the matching table in that table's column layout, and it prints `ERROR:` and exits 1 without changing STATE.md when no table fits. The `git diff f99300b e9fd0f7` of SKILL.md shows only the version bump and sections 11.1-11.3 changed. SKILL.md line 82 and README.md say nothing that contradicts this; README only names ORPHANED/DANGLING. | deviation:
+qa-15.9 | yes | evidence: S/project/synology-agent-script-maintain/STATE.md `## 新項目記錄方式` (line 262): the `-FixOrphan` step is kept and now says the row lands in `## 待辦索引表` or the matching done table, in the 日期／摘要／檔案 layout. The `git diff` of STATE.md from S-base to S-final shows only that bullet changed in the section. | deviation:
+note: the bullet also adds that `MISPLACED:` exits 1 and that `ERROR:` leaves the file unchanged. Both are consistent with the script and Contract, so I read them as part of the "now also says" change.
+qa-15.10 | yes | evidence: `git -C F diff --name-only f99300b e9fd0f7` lists only skills/project-run/SKILL.md, skills/project-run/script/check-state-items-consistency.ps1, skills/project-run/tests/self/self-test-check-state-items-consistency-misplaced.ps1 and files under skills/project-run/tests/fixtures/check-state-items-consistency-misplaced/. | deviation:
+qa-15.11 | yes | evidence: `git -C S diff --name-only 28d0982 d00fd8c` lists P/STATE.md, the three `P/items/todo-*` files named under `## 本次補登的待辦` (baseline-red, misplaced-wording, space-install-orphaned), and this item (flat file deleted, folder-form item.md, history.md and execution/*). The diff of `todo-fixorphan-flat-history-collides-with-section12-20261022.md` is empty. | deviation:
+qa-16 | yes | evidence: item.md:86-96 (9-row correspondence table; row 6 marked out of scope with the reason "選題理由，不是要求"; the other rows point to criteria 1-11), item.md:258-262 (`check-contract-ready.ps1` output: GREEN, 11 criteria, 9 rows) | deviation:
+qa-17 | yes | evidence: item.md State Tracker branch table (b1 and b2, both COMPLETE), C:/Users/rumilu/.claude/executions/_audit.log lines 19-20 (COMPLETE records for exec-20261022-state-pending-rows-b1 and -b2) | deviation:
+qa-18 | yes | evidence: the changed skill is project-run only. `git -C F diff --name-only f99300b e9fd0f7` shows SKILL.md changed and README.md untouched. SKILL.md section 11 describes MISPLACED, the matching-table insert and the ERROR exit, and I found no contradiction with README.md:424. The item's recorded `check-references.ps1` run exited 0, and the recorded `run-self-tests` run reads `SELF-TESTS: run=154 green=154 red=0` with the new misplaced self-test GREEN. | deviation:
+qa-19 | yes | evidence: `git -C F diff --name-only f99300b e9fd0f7` lists only check-state-items-consistency.ps1, SKILL.md, the new self-test and the fixtures dir. `git -C S diff --name-only 28d0982 d00fd8c` lists only P/STATE.md, this item in folder form (the old flat file is replaced by the folder), and the three todo items under `## 本次補登的待辦`. The flat-history todo is not in the diff. | deviation:
+note: item.md holds no standalone block of the user's verbatim instruction; the instruction sentences appear only as quoted fragments in the correspondence table. Rows 6 and 9 are shortened (row 6 with "……") or merged. I judged qa-16 against the table text as the record of the instruction.
+qa-20 | yes | evidence: P/STATE.md:208 (row inside `## 待辦索引表`, which starts at line 155; it links items/todo-state-pending-rows-outside-pending-table-20261022/item.md, which exists in folder form with a `todo-` prefix matching the pending table), P/STATE.md:240-242 (rows for the three todos this run filed, each linking an existing file) | deviation:
+```
+
+GATE qa PASS
+
+- Notes filed as todos (do not block DONE): todo-gate-qa-verbatim-instruction-block-missing-in-item-20261022, todo-gate-qa-note-state-bullet-extra-wording-20261022.
+
+### /gate-maintain (2026-10-22, after the project-run SKILL change)
+
+```text
+maintain-1 | yes | evidence: check-gate-maintain.ps1 -RepoRoot F -SpecPath <fresh SPEC copy> exit 0 ("OK: gate table, deployed commands, SPEC citations, item format and numbering agree") | deviation:
+maintain-2 | yes | evidence: gate/SKILL.md:96-101 and GATES.md:7-12 against spec.md:78-84; 6 rows (Q15 plus Q16-Q20), none added or skipped | deviation:
+maintain-3 | yes | evidence: project-run/SKILL.md:41, :113, :148, :153, :162-164, :194-202; no rule a question would answer no for when followed | deviation:
+maintain-4 | yes | evidence: gate/SKILL.md:96-101 each question names its evidence; :47 bans "not applicable" | deviation:
+maintain-5 | yes | evidence: build.js:8-17 map and slide text :24-246 match spec.md and gate/SKILL.md; build source fetched fresh | deviation: (not a "no") build.js:73 says the verbatim instruction is stored in items/todo-<slug>.md; project-run/SKILL.md:129-131 moves it into the item folder after the Contract commit, so the slide is accurate for the kickoff moment only.
+```
+
+MAINTAIN PASS
+
+### /asset-set on project-run (2026-10-22, after the SKILL change)
+
+- Structure: kind functional, version bumped to v3.8.1; the SKILL text added by e9fd0f7 has no non-ASCII bytes (English only); the changed script and self-test have 0 non-ASCII bytes (fixtures are STATE.md data files, not scripts).
+- Related-asset sync: commands/project-run.md is byte-equal to its deployed copy and names no changed behaviour; README.md names only ORPHANED/DANGLING (qa-15.8 read it, no conflict). Deployed skill dir is a symlink to F, so no copy can drift.
+- Content responsibility / refactor trigger: not needed (the change is a script, its test and SKILL section 11 only).
+- Upload path: F is a plain copy published through the S backend (sync-upload-ahead); arrival verified earlier against upstream e9fd0f7.
+- USER-PROMPT.md: not appended; Contract criterion 10 allows only the script, SKILL.md, the new self-test and fixtures, so appending would leave the Contract scope. Filed no todo: the item itself holds the user's words.
+
+### Closeout (2026-10-22)
+
+- Before: `check-state-items-consistency.ps1 -ProjectPath project/synology-agent-script-maintain` exit 0, no output.
+- Item renamed todo- to done- and moved to `archive/done-state-pending-rows-outside-pending-table-20261022/`; its STATE.md row moved from the pending table (86 to 85) to the completed table (129 to 130).
+- After: same command exit 0, no output (no ORPHANED, DANGLING or MISPLACED).

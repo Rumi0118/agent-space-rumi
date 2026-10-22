@@ -18,10 +18,11 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（129 項）
+## 已完成索引表（130 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-22 | 2026-10-22 結案（/project-run，gate qa PASS）：`check-state-items-consistency.ps1` 回報落在待辦索引表外的 items/ 列（`MISPLACED:`，exit 1），`-FixOrphan` 改為插進符合欄位格式的表內、找不到表頭就 `ERROR:` 且不改檔；project-run v3.8.1（SKILL 第 11 節、self-test `self-test-check-state-items-consistency-misplaced`）；本專案「## 範疇」節後 15 筆表外列已搬入待辦索引表、表頭計數更正 | [archive/done-state-pending-rows-outside-pending-table-20261022/item.md](archive/done-state-pending-rows-outside-pending-table-20261022/item.md) |
 | 2026-10-22 | 2026-10-22 結案（/project-run，gate qa PASS）：synology-git-backend v2.22.0 上傳 guard——所有上傳路徑（write／write-commit／push-files／sync-upload-ahead 含 -TempWorktree／archive-plan）要求 -BaseCommit 並對剛 fetch 的上游比對，舊基底整檔上傳 fail-closed 拒絕且強制參數不可豁免；wrapper v1.3.8 傳 -BaseCommit；修掉 in-process 呼叫時 runner 的 GetNewClosure 範圍缺陷；c8efb91 路徑查證與五個衍生待辦詳見 item | [archive/done-sgb-upload-guard-upstream-baseline-20261022/item.md](archive/done-sgb-upload-guard-upstream-baseline-20261022/item.md) |
 | 2026-10-22 | 2026-10-21 新增待辦（local-queue 沒有取回「產出」sheet 的指令）——已解決：local-queue v0.3.0（agent-framework c556839）`queue.py pull <task> <dir> --output` 可取回產出，`/local-item` 回收即用此路徑；2026-10-22 close-check-rumi 收尾確認後封存 | [archive/todo-local-queue-no-output-fetch-20261021.md](archive/todo-local-queue-no-output-fetch-20261021.md) |
 | 2026-10-22 | 2026-10-22 結案（/project-run，gate qa PASS）：新增 item 發布前由 `check-state-items-consistency.ps1 -ProjectPath <專案> -FixOrphan` 補 STATE.md 索引列（沿用既有腳本，已泛用，不另建 helper）——寫入 close-check-rumi 規則 1、本檔「新項目記錄方式」、project-run SKILL 第 6 節；補登 5 筆 ORPHANED，consistency exit 0；另提出 `todo-fixorphan-flat-history-collides-with-section12-20261022`。 | [archive/done-item-created-without-state-row-20261021/item.md](archive/done-item-created-without-state-row-20261021/item.md) |
@@ -152,7 +153,7 @@
 | 2026-10-08 | 2026-09-08 新增待辦：`publish` pull 出現 `Cannot rebase onto multiple branches`——已由根因修復解決：backend v2.17.0 起 pull 改為 `git pull --rebase --autostash origin <目前分支>`、push 同樣指定分支名，不再需要手動補 `git push` | [archive/done-pull-rebase-multiple-branches-20260908.md](archive/done-pull-rebase-multiple-branches-20260908.md) |
 | 2026-10-08 | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇 peer noise 檔使 `git pull --rebase origin` 失敗——已解決：backend v2.17.0 pull 加 `--autostash` 與明確分支名（取代舊待辦的「失敗改走 ssh push」，使用者 2026-10-08 裁示），測試 `tests/publish-pull-autostash.tests.ps1` | [archive/done-publish-ignorenoise-rebase-fail-20260914.md](archive/done-publish-ignorenoise-rebase-fail-20260914.md) |
 
-## 待辦索引表（84 項）
+## 待辦索引表（85 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -205,7 +206,6 @@
 | 2026-10-21 | 2026-10-21 新增機制待辦（/auto-project-run 對 v2.19.0 實跑 gate）：backend 升版沒有強制跑 `/sgb-spec-gate`，且 gate 以類別彙總、新增違規（`merge-ff` 未讀 DryRun、無測試標記）不增加計數——加基準比對＋升版規則 | [items/todo-sgb-spec-gate-regression-guard-20261021.md](items/todo-sgb-spec-gate-regression-guard-20261021/item.md) |
 | 2026-10-21 | 2026-10-21 新增機制待辦（/auto-project-run 封存時 helper 報錯，使用者裁示記成待辦）：`archive_item.py` 只認「項目／完成日期／說明」表頭，本專案已完成表是「日期／摘要／檔案」，每次結案都得手動封存 | [items/todo-archive-item-helper-header-mismatch-20261021.md](items/todo-archive-item-helper-header-mismatch-20261021.md) |
 | 2026-10-21 | 2026-10-21 新增待辦（project-run 發現）：backend v2.21.0 `verify-published` 一律失敗，`New-RemoteGitRunner` 的 `GetNewClosure` scriptblock 看不到 `Get-ShQuote`，發布後沒有 backend 認可的驗證路徑，且無測試走到該路徑 | [items/todo-sgb-verify-published-shquote-closure-20261021.md](items/todo-sgb-verify-published-shquote-closure-20261021.md) |
-| 2026-10-22 | 2026-10-22 新增機制待辦（/auto-project-run 第 7 輪盤點）：本檔「## 範疇」節後有 15 筆待辦列落在待辦索引表外；`check-state-items-consistency.ps1 -FixOrphan` 插在「最後一個 item 列」之後，持續把新列加到表外，consistency 只比連結抓不到 | [items/todo-state-pending-rows-outside-pending-table-20261022/item.md](items/todo-state-pending-rows-outside-pending-table-20261022/item.md) |
 | 2026-10-22 | 2026-10-22 新增待辦（/auto-project-run 第 8 輪實際呼叫發現）：backend v2.21.0 `fetch-upstream-ref` 文件寫 local-only 不需遠端身分，但第 534 行補身分預設值先於第 542 行的 local-only 豁免，本機沒有 config.json 就失敗；測試沒從主腳本入口跑過 | [items/todo-sgb-fetch-upstream-ref-requires-identity-config-20261022.md](items/todo-sgb-fetch-upstream-ref-requires-identity-config-20261022.md) |
 | 2026-10-22 | close-check-rumi Intent 2：Jenkins 參數化 job 觸發／輪詢／取 console／copy-job 每次手組 ssh+curl，固化成通用腳本 | [items/todo-solidify-jenkins-build-trigger-poll-20261022.md](items/todo-solidify-jenkins-build-trigger-poll-20261022.md) |
 | 2026-10-08 | 待辦：NAS 上 item 檔「scp 覆蓋 + pathspec commit」固定動作包成 wrapper action | [items/todo-nas-item-file-publish-wrapper-20261008.md](items/todo-nas-item-file-publish-wrapper-20261008.md) |
@@ -240,6 +240,8 @@
 | 2026-10-22 | todo-baseline-red-cov-asset-set-34-execution-location-20261022 | [todo-baseline-red-cov-asset-set-34-execution-location-20261022](items/todo-baseline-red-cov-asset-set-34-execution-location-20261022.md) |
 | 2026-10-22 | todo-misplaced-wording-in-closeout-and-token-saving-20261022 | [todo-misplaced-wording-in-closeout-and-token-saving-20261022](items/todo-misplaced-wording-in-closeout-and-token-saving-20261022.md) |
 | 2026-10-22 | todo-space-install-orphaned-archive-session-20261022 | [todo-space-install-orphaned-archive-session-20261022](items/todo-space-install-orphaned-archive-session-20261022.md) |
+| 2026-10-22 | gate-qa reviewer note: STATE.md bullet adds MISPLACED/ERROR wording beyond criterion 9 (2026-10-22) | [todo-gate-qa-note-state-bullet-extra-wording-20261022](items/todo-gate-qa-note-state-bullet-extra-wording-20261022.md) |
+| 2026-10-22 | gate-qa reviewer note: item holds the user instruction only as quoted table fragments (2026-10-22) | [todo-gate-qa-verbatim-instruction-block-missing-in-item-20261022](items/todo-gate-qa-verbatim-instruction-block-missing-in-item-20261022.md) |
 
 ## Blockers
 

@@ -52,3 +52,19 @@
 ## Contract v6 (2026-10-22) -- superseded criterion 11 (v5 text; the base 696c20e is replaced by a stored S-base because peers published to the same repo before this run could publish)
 
 11. `git -C S diff --name-only 696c20e <S-final>` (`<S-final>` = the hash on the line starting `S-final:` in this item's Session Log, this run's own last commit in S's worktree) lists only `P/STATE.md`, this item (folder form, or under `P/archive/` after closeout) and the `P/items/` files listed under `## 本次補登的待辦` of this item, and the diff of `P/items/todo-fixorphan-flat-history-collides-with-section12-20261022.md` is empty.
+
+## Contract v7 (2026-10-22) -- superseded criterion 10 (the fixed base 06b15e2 was passed by peer commits to F before this run committed; the final check answered no on it in round 1; the base is now a stored F-base)
+
+10. `git -C F diff --name-only 06b15e2 <F-final>` (`<F-final>` = the commit hash on the line starting `F-final:` in this item's Session Log, fixed at the end of the run) lists only paths under `skills/project-run/script/check-state-items-consistency.ps1`, `skills/project-run/SKILL.md`, `skills/project-run/tests/self/self-test-check-state-items-consistency-misplaced.ps1` and `skills/project-run/tests/fixtures/check-state-items-consistency-misplaced/`.
+
+Amended Contract sha256: 72a1f456bd17c460c791df028afb69ffbf98bfff08c3255a2782e74efd415ce9
+
+## Contract v8 (2026-10-22) -- superseded criterion 10. (location of the stored hashes: the lines are under State Tracker, not Session Log)
+
+10. `git -C F diff --name-only <F-base> <F-final>` (`<F-base>`, `<F-final>` = the hashes on the lines starting `F-base:`, `F-final:` in this item's Session Log) lists only paths under `skills/project-run/script/check-state-items-consistency.ps1`, `skills/project-run/SKILL.md`, `skills/project-run/tests/self/self-test-check-state-items-consistency-misplaced.ps1` and `skills/project-run/tests/fixtures/check-state-items-consistency-misplaced/`.
+
+## Contract v8 (2026-10-22) -- superseded criterion 11. (location of the stored hashes: the lines are under State Tracker, not Session Log)
+
+11. `git -C S diff --name-only <S-base> <S-final>` (hashes on the lines starting `S-base:` and `S-final:` in this item's Session Log: the upstream tip this run sits on, and this run's last commit in S) lists only `P/STATE.md`, this item (folder form, or under `P/archive/` after closeout) and the `P/items/` files listed under `## 本次補登的待辦` of this item, and the diff of `P/items/todo-fixorphan-flat-history-collides-with-section12-20261022.md` is empty.
+
+Amended Contract sha256: 212d3abdcd40b4bdf49bb6c5dd4bcf671ccd807db57428d464c0a2244307a798
