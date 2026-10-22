@@ -155,7 +155,7 @@
 | 2026-10-08 | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇 peer noise 檔使 `git pull --rebase origin` 失敗——已解決：backend v2.17.0 pull 加 `--autostash` 與明確分支名（取代舊待辦的「失敗改走 ssh push」，使用者 2026-10-08 裁示），測試 `tests/publish-pull-autostash.tests.ps1` | [archive/done-publish-ignorenoise-rebase-fail-20260914.md](archive/done-publish-ignorenoise-rebase-fail-20260914.md) |
 | 2026-10-22 | 2026-10-22 新增機制待辦（/auto-project-run 第 10 輪）：發布時 read 到本機 clone 實際路徑再 sync-upload-ahead，本機 clone 留下已發布檔的未提交副本，close-check 判 DIRTY、/space-install 拒絕（9a2d）；方向：編輯檔放 clone 外或發布後比對還原；已完成（2026-10-22 /project-run）：backend v2.23.0，sync-upload-ahead 發布後還原 blob 相同的本機副本、不同的只印 LEFT 路徑，T 與 /gate-qa 通過 | [archive/done-sgb-publish-recipe-leaves-local-clone-dirty-20261022/item.md](archive/done-sgb-publish-recipe-leaves-local-clone-dirty-20261022/item.md) |
 
-## 待辦索引表（92 項）
+## 待辦索引表（93 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -251,6 +251,7 @@
 | 2026-10-22 | todo-sgb-spec-core-doc-rule-not-checked-20261022 | [todo-sgb-spec-core-doc-rule-not-checked-20261022](items/todo-sgb-spec-core-doc-rule-not-checked-20261022.md) |
 | 2026-10-22 | 2026-10-22 新增機制待辦（/auto-project-run 第 11 輪）：STATE.md 表頭「（N 項）」計數靠人手維護，-FixOrphan／archive_item.py 都不更新、一致性檢查不比對，4ec203a 起待辦表頭少 1（89 vs 90，本輪改為實際 91）；方向：加 COUNT-MISMATCH 檢查並由 helper 同步更新 | [items/todo-state-table-header-count-not-maintained-20261022/item.md](items/todo-state-table-header-count-not-maintained-20261022/item.md) |
 | 2026-10-22 | todo-sgb-publish-lf-normalizes-crlf-files-20261022 | [todo-sgb-publish-lf-normalizes-crlf-files-20261022](items/todo-sgb-publish-lf-normalizes-crlf-files-20261022.md) |
+| 2026-10-22 | todo-sgb-publish-stale-head-deletes-peer-files-20261022 | [todo-sgb-publish-stale-head-deletes-peer-files-20261022](items/todo-sgb-publish-stale-head-deletes-peer-files-20261022.md) |
 
 ## Blockers
 

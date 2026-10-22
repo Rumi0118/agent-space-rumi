@@ -75,6 +75,7 @@ The user's words allow one of three directions ("Plan 擇一"). Chosen: directio
 ## 本次補登的待辦
 
 - `items/todo-sgb-publish-lf-normalizes-crlf-files-20261022.md`（gate-qa note：後端發布把 CRLF 檔整檔改成 LF，commit diff 變整檔差異）
+- `items/todo-sgb-publish-stale-head-deletes-peer-files-20261022.md`（發布事故：publish.ps1 以過期的本機 origin/master 為 base，把同儕檔案刪除或回退；已修復，機制缺口另開）
 
 ## Baseline
 
@@ -703,3 +704,5 @@ STOP: non-convergence rule (a): round 2 has one "no" (qa-15.16), not lower than 
 - Approaches that did not work: reading only the sentences about the new behavior; the doc-contradiction check must reread every sentence that counts or lists the helper's functions and effects.
 - Suggested next step (takeover): a new session reruns the whole final check (`/gate-qa`, fresh agents) on S-final 4ebc6ca; if all yes, closeout (SKILL section 9), publish S and F-record, `/gate-maintain` and `/asset-set` on project-run.
 - To-do line: qa-15.16 | SKILL/README count sentences contradicted | owning branch b3 | fixed in 4ebc6ca, awaiting a fresh round.
+- Publish incident (2026-10-22): `publish.ps1` used the local `origin/master` (939a8b6, a stale view of the two-hop mirror) as base and pushed 0ed7dab, which deleted or reverted peers' files. Detected by `verify-published` (MAIN TREE LAGS UPSTREAM) and the upload-guard refusal. Repaired by merging the true upstream tip into the branch and publishing against it (1e349ad, then eb1b3e3); upstream tree now equals the branch tree except EOL and file mode. Mechanism gap filed as `items/todo-sgb-publish-stale-head-deletes-peer-files-20261022.md`.
+- Takeover caveat: `git diff S-base S-final` now includes upstream merge content (48d7e17, 3b74650 merged origin/master), so criterion 14 must be checked against the merge-base or the first-parent chain, not the raw S-base diff.
