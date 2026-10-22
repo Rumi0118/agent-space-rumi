@@ -25,3 +25,12 @@ auto-project-run 是在 /home/jenkins/agent-space-rumi，這邊我個人使用�
 處理這一項：讓 STATE.md 表頭「（N 項）」計數不再靠人手維護——project-run 的 check-state-items-consistency.ps1 對表頭含「（N 項）」的表比對 N 與表內 item 列數，不符時回報（例如 COUNT-MISMATCH: <表頭> header=N rows=M，exit 1），-FixOrphan 補列後同步更新 N；auto-project-run 的 archive_item.py 搬列時同步更新兩張表的 N（依其 SKILL 規則修 task 重新產生，不手改函式）；或改為拿掉表頭計數由腳本輸出（Plan 擇一）。驗收：新增的 self-test 案例 GREEN、對本專案跑一致性檢查 exit 0 且無 COUNT-MISMATCH
 
 做錯了就重新把它做好
+
+---
+
+## 2026-10-23
+
+加一項檢查
+就是檢查 item 修改的範圍是不是這個專案的負責範圍
+如果不是的話要改移動到負責的專案去
+不知道移動到哪裡就用 ask 問
