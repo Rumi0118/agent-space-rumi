@@ -244,6 +244,7 @@
 | 2026-10-22 | gate-qa reviewer note: STATE.md bullet adds MISPLACED/ERROR wording beyond criterion 9 (2026-10-22) | [todo-gate-qa-note-state-bullet-extra-wording-20261022](items/todo-gate-qa-note-state-bullet-extra-wording-20261022.md) |
 | 2026-10-22 | gate-qa reviewer note: item holds the user instruction only as quoted table fragments (2026-10-22) | [todo-gate-qa-verbatim-instruction-block-missing-in-item-20261022](items/todo-gate-qa-verbatim-instruction-block-missing-in-item-20261022.md) |
 | 2026-10-22 | 2026-10-22 新增機制待辦（/auto-project-run 第 10 輪）：發布時 read 到本機 clone 實際路徑再 sync-upload-ahead，本機 clone 留下已發布檔的未提交副本，close-check 判 DIRTY、/space-install 拒絕（9a2d）；方向：編輯檔放 clone 外或發布後比對還原 | [items/todo-sgb-publish-recipe-leaves-local-clone-dirty-20261022.md](items/todo-sgb-publish-recipe-leaves-local-clone-dirty-20261022.md) |
+| 2026-10-22 | 取 Jenkins build console 並彙整逐機逐測項結果的步驟重複手寫，應固化成 script | [todo-script-jenkins-build-result-summary-20261022](items/todo-script-jenkins-build-result-summary-20261022.md) |
 
 ## Blockers
 
