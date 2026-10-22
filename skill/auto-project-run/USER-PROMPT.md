@@ -34,3 +34,12 @@ auto-project-run 是在 /home/jenkins/agent-space-rumi，這邊我個人使用�
 就是檢查 item 修改的範圍是不是這個專案的負責範圍
 如果不是的話要改移動到負責的專案去
 不知道移動到哪裡就用 ask 問
+
+---
+
+## 2026-10-23（確認改動結果）
+
+4. 開頭的「不中途問」是指 project-run 不中途問
+這應該在 auto-project-run 就問清楚
+
+其他符合
