@@ -1617,4 +1617,6 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [PreToolUse hook 誤擋含 git.synology.inc 字串的本機 Bash 指令（訊息指向已退役的 claude-skills）](items/close-check-rumi-item-20261022-110000-a3c9-pretooluse-hook-false-positive-git-url-in-heredoc.md) | pending |
 | [synocam-web-ui-autotest 第 2 階段（Jenkins 入口）停在設計階段，等使用者決策後由 opus session 接手](items/close-check-rumi-item-20261022-110100-b7d2-synocam-phase2-jenkins-awaiting-decisions.md) | pending |
 | [NAS 端 agent-space-rumi 有未追蹤的 skill/close-check-rumi-scan/script/__pycache__/](items/close-check-rumi-item-20261022-110200-c4e8-nas-space-rumi-untracked-pycache.md) | pending |
+| [synology-git-backend 沒有把 NAS 主樹快轉到上游的 action，收尾步驟 2 無法完成三層同步](items/close-check-rumi-item-20261022-130500-a1f4-no-backend-action-to-ff-nas-main-tree-to-upstream.md) | pending |
+| [本機暫存 worktree wt-sgbbase／wt-sgbguard 殘留，移除被 hook 擋下](items/close-check-rumi-item-20261022-130600-b2e5-wt-sgbbase-worktree-removal-blocked.md) | pending |
 | [NAS agent-space-rumi 有他人 WIP 未同步（synology-agent-script-maintain 的 STATE.md、shquote item、新 todo item）](archive/close-check-rumi-item-20261022-094500-d3f7-nas-space-rumi-peer-wip-state-and-shquote-item.md) | 已解決（2026-10-22：reverify.py 判 RESOLVED；NAS `git status --short` 已不含 todo-state-pending-rows-outside-pending-table-20261022，peer commit c075639 已提交該批 WIP，屬事實類）|
