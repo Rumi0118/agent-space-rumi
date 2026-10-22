@@ -12,4 +12,6 @@ kind: functional
 - 只用 Python 3 標準函式庫，檔案純 ASCII，不依賴 git 或網路，在 Python 3.11 與 3.12 都能執行。
 - 7 個函式（locate_item、move_item、remove_pending_row、append_done_row、rewrite_links、rewrite_links_in_tree、sync_heading_counts）由本地或免費模型產出（當時走的 `/project-run-local` 已退役，現行入口是 `/local-item`），呼叫端只寫參數檢查與組裝的 main。
 - 自測 `tests/archive_item_test.py` 覆蓋檔案形式、資料夾形式、重跑已封存 slug、三種失敗情境與表頭計數同步（正確與原本就錯兩種），且全部通過。
-- 盤點腳本（列出 items 與斷鏈）尚未提供，`commands/auto-project-run.md` 步驟 1、2 尚未改成呼叫腳本；這兩件另案處理。
+- 封存前綴 `done-`／`dropped-`／`merged-` 依 asset-set §1（v0.27.0「Archive-only prefixes」），用 `--prefix` 指定，預設 `done`，未知前綴以 exit 2 拒絕。
+- `script/check_archive_prefixes.py` 是下游偵測漂移的機制：比對 asset-set §1 的前綴集合與 `archive_item.py` 的 `ARCHIVE_PREFIXES`，不一致 exit 1、無法解析 exit 3；`/auto-project-run` 步驟 2 封存前會跑它。
+- 盤點腳本（列出 items 與斷鏈）尚未提供，`commands/auto-project-run.md` 步驟 1 尚未改成呼叫腳本；這兩件另案處理。
