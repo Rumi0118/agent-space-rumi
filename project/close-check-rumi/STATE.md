@@ -1619,4 +1619,7 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [NAS 端 agent-space-rumi 有未追蹤的 skill/close-check-rumi-scan/script/__pycache__/](items/close-check-rumi-item-20261022-110200-c4e8-nas-space-rumi-untracked-pycache.md) | pending |
 | [synology-git-backend 沒有把 NAS 主樹快轉到上游的 action，收尾步驟 2 無法完成三層同步](items/close-check-rumi-item-20261022-130500-a1f4-no-backend-action-to-ff-nas-main-tree-to-upstream.md) | pending |
 | [本機暫存 worktree wt-sgbbase／wt-sgbguard 殘留，移除被 hook 擋下](items/close-check-rumi-item-20261022-130600-b2e5-wt-sgbbase-worktree-removal-blocked.md) | pending |
+| [本地 agent-framework clone 的 5 個孤兒檔在 stash 後又出現（內容與 stash 位元組相同）](items/close-check-rumi-item-20261022-130700-d1a7-local-fw-orphan-5files-reappear-identical-to-stash.md) | pending |
+| [本地 agent-workspace clone 分歧且過期（本地獨有 13 個 commit、落後 466 個，另有未提交的 SPEC 修改）](items/close-check-rumi-item-20261022-130800-e2b8-local-aw-clone-diverged-stale-13-ahead-466-behind.md) | pending |
+| [contract-review-loop-no-stop-rule 項目未完成：gate-qa 的 qa-19 為 no、R10 無準則涵蓋、§6 規則爭議尚未登記](items/close-check-rumi-item-20261022-130900-f3c9-loop-item-not-done-qa19-r10-dispute-unfiled.md) | pending |
 | [NAS agent-space-rumi 有他人 WIP 未同步（synology-agent-script-maintain 的 STATE.md、shquote item、新 todo item）](archive/close-check-rumi-item-20261022-094500-d3f7-nas-space-rumi-peer-wip-state-and-shquote-item.md) | 已解決（2026-10-22：reverify.py 判 RESOLVED；NAS `git status --short` 已不含 todo-state-pending-rows-outside-pending-table-20261022，peer commit c075639 已提交該批 WIP，屬事實類）|
