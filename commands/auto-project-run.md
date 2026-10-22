@@ -66,11 +66,16 @@ argument-hint: <專案路徑或其 items 路徑> [額外焦點或結果來源，
 
 ## 4. 本地佇列（/local-item）
 
+開始前先跑 `[[local-queue]]` 的 `worker-ctl.sh status`；Worker 沒在跑就 `worker-ctl.sh start`（2026-10-23 使用者裁示）。
+
 對每個仍待辦的項目（含步驟 3 新增的機制 item），依 `[[local-queue]]` SKILL「/local-item method」做一般模式的「收 → 報 → 切」，等同對該 item 跑 `/local-item <item NAS 路徑>`：
 
 - **收**：item 有 `## 本地佇列` 段時，依 Collect 回收佇列狀態為 `PASS` 的 `待回收` task（操作端重跑該 task 的 `check.sh`，通過才寫回 item 並 commit）；`BLOCKED` 的依 Re-cut 重切後上佇列，同一 task 最多重切兩次，超過就在 State Tracker 標 blocked。段內已沒有待處理或處理中的 task 時，依 Finish 收尾。
 - **報**：每個 task 的狀態與本次回收的 J 加總寫進 item 的 Session Log，並帶到步驟 8 輸出。
-- **切**：item 剩下的工作依 Four classes 分類，只有 script／local AI 的部分依 Hard limits 與 Cutting tasks 切成 task 上佇列（`prl.sh lint` 要先 `LINT PASS`），寫進 `## 本地佇列` 段。全部屬於 keep Claude、或省下的不抵維護成本的，不切，輸出寫一行理由。
+- **切**：判斷和切都交給本地 AI，Claude 只做檢查（2026-10-23 使用者裁示：「你乾脆連判斷跟切的動作都交給本地AI / 你做檢查就好」）。Claude 不自行判斷哪些 item 能切，也不得以「只有幾行」「省下的不抵維護成本」為由略過。
+  1. 分類：每個待辦 item 上一個本地 AI 分類 task，格式照 token-saving `delegate/ts-cls-*`：輸入 item 原文，超過大小上限時拿掉 Session Log／歷史段後截尾，另附 Four classes 與 Hard limits；輸出 `out/classify.tsv`（no／piece／class／task／reason），check.sh 驗格式，並驗 piece 是否逐字出自原文。item 已有分類 task 在佇列上、還沒回收的，不重上。
+  2. 檢查分類：回收後，Claude 逐列對照原文檢查 class。分錯的列記進 item，並列入步驟 8 輸出。
+  3. 切：被接受的 script／local-ai 列，再上一個本地 AI task 寫 task 目錄（task.md、check.sh、假資料，附參考實作與故意寫錯的實作）。回收後，Claude 驗 `prl.sh lint` 是否 `LINT PASS`，以及 check.sh 對參考實作是否 rc=0、對錯誤實作是否 rc≠0；通過就 `add` 上佇列，寫進 `## 本地佇列` 段。
 
 item 的下一步要等使用者裁示（例如是否補走治理流程）時，先做完所有 item 的「收」，再把這類裁示用 AskUserQuestion 一次問完（題目寫法同步驟 7），拿到回答就把回答原文以日期標記追加到該 item 文末，並依回答對該 item 做「切」。使用者選擇暫不決定的，該 item 只做「收」。
 
@@ -79,7 +84,7 @@ item 的下一步要等使用者裁示（例如是否補走治理流程）時，
 - item 的下一步仍要等使用者裁示（使用者在上面的提問中選擇暫不決定）。
 - item 的 prefix 是 `contract-`／`plan-`／`execute-`／`qa-`，表示 `/project-run` 正在處理它。
 
-這一步只把量大、可機械驗收的工作交給本地佇列，並把已通過驗收的結果收回 item，**不算執行 item**：不做 Contract／Plan／Execute／QA，task 失敗時也不由 Claude 代做，只重切。判斷不了該不該切或怎麼驗收的，不切，記成「待你確認的落差」。
+這一步只把量大、可機械驗收的工作交給本地佇列，並把已通過驗收的結果收回 item，**不算執行 item**：不做 Contract／Plan／Execute／QA，task 失敗時也不由 Claude 代做，只重切。Claude 檢查時判斷不了的列，不上佇列，記成「待你確認的落差」。
 
 ## 5. 選一項
 
