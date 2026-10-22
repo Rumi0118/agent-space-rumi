@@ -4,6 +4,7 @@ skill/synology-git-backend/publish-ignorenoise-audit.log
 skill/permission-lifecycle/deny-log.jsonl
 skill/permission-lifecycle/execution-log.jsonl
 skill/synology-git-backend/publish-tempworktree-audit.log
+skill/synology-git-backend/upload-guard-audit.log
 skill/permission-lifecycle/watermark.json
 skill/permission-lifecycle/rule-log.jsonl
 skill/permission-lifecycle/whitelist-log.jsonl

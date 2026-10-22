@@ -45,6 +45,8 @@ try {
 
     $lf = Join-Path $localDir 'w.txt'
     [IO.File]::WriteAllText($lf, "hello`n", [Text.UTF8Encoding]::new($false))
+    # v2.22.0: every upload is checked against the upstream, so the disposable repo needs an origin that has the branch (no upstream copy of n/w.txt).
+    Invoke-NasSsh "git init -q --bare '$testRoot/bare.git' && cd '$work' && git remote add origin '$testRoot/bare.git' && git -c user.email=t@t.co -c user.name=t commit -q --allow-empty -m seed && git push -q origin HEAD:refs/heads/`$(git symbolic-ref --short HEAD)" | Out-Null
     $r = Invoke-Backend $work @('-Action','write','-RemotePath','n/w.txt','-LocalFile',$lf,'-Force')
     Assert-True ($r.Code -eq 0 -and $r.Out -match 'OK write') "W1 write failed: $($r.Out)"
     Assert-True ($r.Out -match '(?i)verified') 'W1 output does not mention remote verification'

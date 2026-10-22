@@ -1,0 +1,36 @@
+{
+    "execution_id":  "exec-20261022-sgb-upload-guard-b3",
+    "status":  "COMPLETE",
+    "note":  "Recorded after the implementation: the branch was built before an execute-item context existed. RED = this verify against ee0446b plus the new tests only; GREEN = the same verify against the worktree HEAD.",
+    "user_prompt":  {
+                        "raw":  "todo-sgb-whole-file-upload-overwrites-others-published-edits-20261022 -\u003e todo-sgb-upload-guard-upstream-baseline-20261022"
+                    },
+    "items":  [
+                  {
+                      "id":  "b3",
+                      "statement":  "SPEC clause, SKILL/README wording, read-ref Live test, spec-gate baseline retires C13-categories 8",
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File C:\\Users\\rumilu\\.claude\\executions\\cov-artifacts\\exec-20261022-sgb-upload-guard\\verify.ps1 -Root \u003ctree\u003e -Branch B3",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\cov-artifacts\\exec-20261022-sgb-upload-guard\\verify.ps1"
+                                       },
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "first_red_at":  "2026-10-22T03:00:02Z",
+                                    "green_at":  "2026-10-22T03:00:02Z",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-22T03:00:02Z",
+                                                        "result":  "RED",
+                                                        "note":  "RED: SPEC has no upload guard / BaseCommit clause | RED: SKILL.md lacks BaseCommit | RED: README.md lacks BaseCommit | RED: SKILL.md lacks ref-commit=\u003csha\u003e | RED: baseline still lists retired C13-categories 8 | RED: read-ref Live test does not check ref-commit"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-22T03:00:02Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN: B3 all checks pass"
+                                                    }
+                                                ]
+                                }
+                  }
+              ]
+}

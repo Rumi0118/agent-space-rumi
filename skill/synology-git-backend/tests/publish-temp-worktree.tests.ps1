@@ -136,7 +136,9 @@ try {
     if ($r.Code -ne 0) { $failures += "T6 first publish failed: $($r.Out)" }
     [IO.File]::WriteAllText($fv, 'v2', [Text.UTF8Encoding]::new($false))
     $before = Get-MainStatus
-    $r = Invoke-Sua (New-Map @(@{ local = $fv; remote = 'docs/v.md' })) @('-TempWorktree')
+    # v2.22.0: docs/v.md now exists upstream, so the second upload must declare the commit it was edited from (the upstream tip it just re-read).
+    $tipV = Invoke-NasSsh "git --git-dir='$bare' rev-parse master"
+    $r = Invoke-Sua (New-Map @(@{ local = $fv; remote = 'docs/v.md' })) @('-TempWorktree', '-BaseCommit', $tipV)
     if ($r.Code -ne 0) { $failures += "T6 second publish must not be judged a conflict: $($r.Out)" }
     if ((Get-BareFile 'docs/v.md') -ne 'v2') { $failures += 'T6 bare repo should hold v2' }
     if ((Get-MainStatus) -ne $before) { $failures += 'T6 main status changed' }

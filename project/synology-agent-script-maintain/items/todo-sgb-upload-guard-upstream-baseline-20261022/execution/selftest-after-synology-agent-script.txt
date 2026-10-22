@@ -1,0 +1,15 @@
+GREEN archive-move-cwd-guard.ps1
+GREEN archive-move-dest-config.ps1
+GREEN get-config-backfills-missing-fields.ps1
+RED local-readme-matches-remote-noop-confirmed.ps1: network/remote command in source ('ssh'); a self-test only reads the local working tree
+GREEN nas-leg-msys-warning.ps1
+GREEN nas-unreachable-classification.ps1
+GREEN ps1-ascii-and-portability.ps1
+GREEN readme-describe-manifest-actions.ps1
+RED readme-shared-config-backend-transport.ps1: network/remote command in source ('SSH'); a self-test only reads the local working tree
+GREEN readme-skills-actions-and-delete-archive.ps1
+GREEN script-version-v1-3-8.ps1
+GREEN skill-md-seven-classifications.ps1
+RED synology-git-backend-invariants-reverified.ps1: network/remote command in source ('git fetch'); a self-test only reads the local working tree
+GREEN upload-guard-wrapper-base-commit.ps1
+SELF-TESTS: run=14 green=11 red=3

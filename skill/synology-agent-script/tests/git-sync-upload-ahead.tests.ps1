@@ -15,7 +15,7 @@
 # Usage: -Only git-show-lf-normalization | trailing-blank-lines-preserved |
 #               filemap-and-delete-dispatch |
 #               local-align-after-success | dirty-worktree-aborts |
-#               force-forwarded | tempworktree-forwarded | diverged-refused | fetch-failed-refused |
+#               force-forwarded | tempworktree-forwarded | base-commit-forwarded | diverged-refused | fetch-failed-refused |
 #               end-to-end-disposable-repo-lf-roundtrip |
 #               e2e-modify-tracked-file | all
 #        (default: all)
@@ -77,6 +77,7 @@ function New-StubConfig {
         '    [string]$Message,',
         '    [string]$MessageFile,',
         '    [switch]$Force,',
+        '    [string]$BaseCommit,',
         '    [switch]$TempWorktree',
         ')',
         '$ErrorActionPreference = ''Stop''',
@@ -85,7 +86,7 @@ function New-StubConfig {
         'New-Item -ItemType Directory -Path $captureDir -Force | Out-Null',
         'Add-Content -Path (Join-Path $captureDir ''invocations.log'') -Value ([DateTimeOffset]::UtcNow.ToString(''o''))',
         '',
-        '$report = [ordered]@{ action = $Action; remote_root = $RemoteRoot; delete_paths = $DeletePaths; force = $Force.IsPresent; temp_worktree = $TempWorktree.IsPresent; entries = @() }',
+        '$report = [ordered]@{ action = $Action; remote_root = $RemoteRoot; delete_paths = $DeletePaths; force = $Force.IsPresent; base_commit = $BaseCommit; temp_worktree = $TempWorktree.IsPresent; entries = @() }',
         'if ($FileMapFile -and (Test-Path $FileMapFile)) {',
         '    $fmJson = [IO.File]::ReadAllText($FileMapFile, [Text.Encoding]::UTF8)',
         '    $fmParsed = ConvertFrom-Json -InputObject $fmJson',
@@ -405,6 +406,41 @@ if ($Only -eq 'tempworktree-forwarded' -or $Only -eq 'all') {
             Remove-Item Env:\GSUA_STUB_CAPTURE_DIR -ErrorAction SilentlyContinue
             Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue
         }
+    }
+}
+
+# =========================================================================
+if ($Only -eq 'base-commit-forwarded' -or $Only -eq 'all') {
+    Write-Host "--- base-commit-forwarded ---"
+    # The backend upload guard (v2.22.0+) needs the commit the upload was edited from.
+    # The wrapper must pass the origin/<branch> tip it just fetched (and proved an
+    # ancestor of HEAD) as -BaseCommit, so the backend can refuse a file that upstream
+    # changed after that commit even though -Force is set.
+    $fx = New-BareFixture
+    $capDir = Join-Path $fx.tmp 'capture'
+    try {
+        Push-Location $fx.clone
+        try {
+            git config core.autocrlf false
+            [IO.File]::WriteAllText((Join-Path $fx.clone 'keep.txt'), "keep-v4`n", [Text.UTF8Encoding]::new($false))
+            git add -A
+            git commit -q -m "local ahead: base-commit case"
+            $expectedBase = (git rev-parse origin/master).Trim()
+        } finally { Pop-Location }
+        $env:GSUA_STUB_CAPTURE_DIR = $capDir
+        $cfgPath = New-StubConfig -TmpDir $fx.tmp -CaptureDir $capDir
+        $res = Invoke-GitSyncUploadAhead -ClonePath $fx.clone -ConfigPath $cfgPath
+        Assert-Equal 0 $res.exit_code "base-commit invocation must succeed"
+        $reportPath = Join-Path $capDir 'report.json'
+        Assert-True (Test-Path $reportPath) "stub must write report.json"
+        if (Test-Path $reportPath) {
+            $report = Get-Content $reportPath -Raw -Encoding UTF8 | ConvertFrom-Json
+            Assert-True ([string]$report.base_commit -match '^[0-9a-f]{40}$') "backend must receive a 40-hex -BaseCommit (stub saw [$($report.base_commit)])"
+            Assert-Equal $expectedBase ([string]$report.base_commit) "-BaseCommit must be the fetched origin/master tip"
+        }
+    } finally {
+        Remove-Item Env:\GSUA_STUB_CAPTURE_DIR -ErrorAction SilentlyContinue
+        Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue
     }
 }
 

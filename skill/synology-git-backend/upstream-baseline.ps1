@@ -1,4 +1,4 @@
-# upstream-baseline.ps1 (v2.21.0)
+# upstream-baseline.ps1 (v2.22.0)
 # Dot-sourced by synology-git-backend.ps1. Pure functions, no ssh of their own: every git call goes through a
 # -RunGit scriptblock that takes an argument array and returns @{ Code = <int>; Out = <string> }, so the same logic
 # runs against the NAS main tree (via the backend's ssh runner) and against a temporary local repo in tests.
@@ -158,4 +158,54 @@ function Get-PublishedHint {
         "PUBLISHED sha: $Sha (upstream branch $Branch)",
         "Next: the NAS main tree and local clones may now lag upstream; judge by upstream, not by them. Use -Action fetch-upstream-ref -LocalRepo <clone> -BranchName $Branch -Commit $Sha to fetch the upstream commit into a private ref, -Action verify-published -Commit $Sha to confirm it is on upstream, or -Action read -Ref origin/$Branch to read content."
     )
+}
+
+# ---- v2.22.0: upload guard ---------------------------------------------------------------------------------------
+# A whole-file upload replaces the upstream copy. The caller declares the commit it edited from (-BaseCommit); the
+# upload is refused when upstream changed that file since then and the upload is not upstream's own content. This
+# is judged against the freshly fetched upstream commit and is independent of the force switch and of any .basehash
+# sidecar (a sidecar only proves the last read, not the commit the edit started from).
+
+function Get-GitBlobSha {
+    # sha1 of "blob <len>\0<bytes>", the same value `git hash-object --no-filters` prints.
+    param([byte[]]$Bytes)
+    $head = [Text.Encoding]::ASCII.GetBytes("blob $($Bytes.Length)`0")
+    $all = New-Object byte[] ($head.Length + $Bytes.Length)
+    [Array]::Copy($head, 0, $all, 0, $head.Length)
+    [Array]::Copy($Bytes, 0, $all, $head.Length, $Bytes.Length)
+    $sha = [Security.Cryptography.SHA1]::Create()
+    return (($sha.ComputeHash($all) | ForEach-Object { $_.ToString('x2') }) -join '')
+}
+
+function Test-UploadBaseCurrent {
+    # Returns [pscustomobject]@{ Ok; Message }. Fails closed: anything not provable is refused.
+    param([scriptblock]$RunGit, [string]$UpstreamRef, [string]$BaseCommit, [string]$Path, [string]$UploadBlob)
+    function Refuse([string]$m) { return [pscustomobject]@{ Ok = $false; Message = "upload-guard: refusing to overwrite '$Path'. $m" } }
+    if (-not (Test-UbName $UpstreamRef '^[A-Za-z0-9._/-]+$')) { return (Refuse "invalid upstream ref '$UpstreamRef'.") }
+    if ($Path -match '[\x00-\x1f]' -or $Path.StartsWith('-') -or $Path -match '(^|/)\.\.(/|$)') { return (Refuse 'illegal path.') }
+    $u = & $RunGit @('rev-parse', '--verify', '-q', "${UpstreamRef}:$Path")
+    $upBlob = "$($u.Out)".Trim()
+    if ($u.Code -ne 0 -or $upBlob -notmatch '^[0-9a-f]{40}$') {
+        # absent upstream: only a new file may be uploaded; a declared base must still be a real commit
+        if ($BaseCommit) {
+            if (-not (Test-UbName $BaseCommit '^[0-9A-Fa-f]{7,40}$')) { return (Refuse "-BaseCommit must be a hex sha, got '$BaseCommit'.") }
+            $c = & $RunGit @('rev-parse', '--verify', '-q', "${BaseCommit}^{commit}")
+            if ($c.Code -ne 0) { return (Refuse "-BaseCommit $BaseCommit is not a commit known upstream (publish it or pick the commit you read from).") }
+        }
+        return [pscustomobject]@{ Ok = $true; Message = 'new file upstream' }
+    }
+    if ($UploadBlob -eq $upBlob) { return [pscustomobject]@{ Ok = $true; Message = 'upload equals the upstream copy' } }
+    if (-not $BaseCommit) {
+        return (Refuse "the file exists upstream and no -BaseCommit was given. Declare the commit you edited from (the sha printed by 'read -Ref', or 'git merge-base <upstream> HEAD' in your clone); the force switch does not waive this.")
+    }
+    if (-not (Test-UbName $BaseCommit '^[0-9A-Fa-f]{7,40}$')) { return (Refuse "-BaseCommit must be a hex sha, got '$BaseCommit'.") }
+    $c = & $RunGit @('rev-parse', '--verify', '-q', "${BaseCommit}^{commit}")
+    $baseSha = "$($c.Out)".Trim()
+    if ($c.Code -ne 0 -or $baseSha -notmatch '^[0-9a-f]{40}$') { return (Refuse "-BaseCommit $BaseCommit is not a commit known upstream (publish it or pick the commit you read from).") }
+    $b = & $RunGit @('rev-parse', '--verify', '-q', "${baseSha}:$Path")
+    $baseBlob = "$($b.Out)".Trim()
+    if ($b.Code -eq 0 -and $baseBlob -eq $upBlob) { return [pscustomobject]@{ Ok = $true; Message = 'upstream copy unchanged since the base commit' } }
+    $d = & $RunGit @('diff', '--no-color', '-U1', $baseSha, $UpstreamRef, '--', $Path)
+    $lines = @("$($d.Out)" -split "`n" | Select-Object -First 40)
+    return (Refuse ("upstream changed this file since your base ($baseSha). Re-read it (read -Ref), reapply your edit on top, and upload again.`n  changed upstream since your base:`n" + (($lines | ForEach-Object { "    $_" }) -join "`n")))
 }

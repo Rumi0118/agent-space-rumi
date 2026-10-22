@@ -10,13 +10,13 @@ $targets = @(
     (Join-Path $assetRoot 'tests\git-sync-status.tests.ps1'),
     (Join-Path $assetRoot 'tests\self\nas-unreachable-classification.ps1'),
     (Join-Path $assetRoot 'tests\self\skill-md-seven-classifications.ps1'),
-    (Join-Path $assetRoot 'tests\self\script-version-v1-3-7.ps1'),
+    (Join-Path $assetRoot 'tests\self\script-version-v1-3-8.ps1'),
     (Join-Path $PSScriptRoot 'ps1-ascii-and-portability.ps1')
 )
 $selfTestsNeedingPSScriptRoot = @(
     (Join-Path $assetRoot 'tests\self\nas-unreachable-classification.ps1'),
     (Join-Path $assetRoot 'tests\self\skill-md-seven-classifications.ps1'),
-    (Join-Path $assetRoot 'tests\self\script-version-v1-3-7.ps1')
+    (Join-Path $assetRoot 'tests\self\script-version-v1-3-8.ps1')
 )
 
 $failures = @()

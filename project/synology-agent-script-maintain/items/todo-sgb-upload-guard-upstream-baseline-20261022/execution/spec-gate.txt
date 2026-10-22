@@ -1,0 +1,125 @@
+INFO C02-actions 26 actions in ValidateSet
+OK C02-mutating-subset 15 mutating actions all in ValidateSet
+OK C02-required-action rebase-continue present in ValidateSet and mutatingActions
+OK C02-classified all 26 actions classified (15 mutating, 11 read-only)
+MISMATCH AC1 C03-dryrun mutating actions that never read $DryRun (silently execute): write,remove,move,publish,archive-plan,push-files,delete-branch,write-commit,remove-commit,nas-commit-native,sync-upload-ahead,rebase-continue,merge-ff
+SUBJECT C03-dryrun write
+SUBJECT C03-dryrun remove
+SUBJECT C03-dryrun move
+SUBJECT C03-dryrun publish
+SUBJECT C03-dryrun archive-plan
+SUBJECT C03-dryrun push-files
+SUBJECT C03-dryrun delete-branch
+SUBJECT C03-dryrun write-commit
+SUBJECT C03-dryrun remove-commit
+SUBJECT C03-dryrun nas-commit-native
+SUBJECT C03-dryrun sync-upload-ahead
+SUBJECT C03-dryrun rebase-continue
+SUBJECT C03-dryrun merge-ff
+MISMATCH AC2 C04-result-fields no single function defines all 12 SPEC section 6 fields; fields absent from the whole script: repo,branch,action,requested_paths,published,verified,side_effects,requires_user_authorization,safe_next_action
+SUBJECT C04-result-fields repo
+SUBJECT C04-result-fields branch
+SUBJECT C04-result-fields action
+SUBJECT C04-result-fields requested_paths
+SUBJECT C04-result-fields published
+SUBJECT C04-result-fields verified
+SUBJECT C04-result-fields side_effects
+SUBJECT C04-result-fields requires_user_authorization
+SUBJECT C04-result-fields safe_next_action
+MISMATCH AC2 C04-statuses status values never produced in code: COMPLETED,ALREADY_SYNCED,BLOCKED
+SUBJECT C04-statuses COMPLETED
+SUBJECT C04-statuses ALREADY_SYNCED
+SUBJECT C04-statuses BLOCKED
+MISMATCH AC2 C04-partial-exit -WarnOnPushFailure downgrades a push failure to a warning with exit 0; no structured result function, so PARTIAL (non-zero) is never produced
+SUBJECT C04-partial-exit WarnOnPushFailure
+MISMATCH AC5 C05-stash-advice git stash push/pop/apply text in code (lines 1265,1433)
+SUBJECT C05-stash-advice (a) SSH stash them first: ssh ... 'cd $RemoteRoot && git stash push -u -- <noise-paths>'
+SUBJECT C05-stash-advice Write-Output "WARNING: autostash could not re-apply cleanly after the rebase -- another session's uncommitted changes are kept in the newest 'git stash' entry on the NAS (and may carry conflict markers). The rebase and the commit are fine; resolve with 'git stash pop' there. The push below still runs."
+MISMATCH AC5 C05-autostash command lines that run pull --rebase --autostash (lines 1425,1429,2507)
+SUBJECT C05-autostash Invoke-SSH -RemoteCmd "cd $RemoteRoot && git pull --rebase --autostash origin $pq" -Desc 'pull --rebase'
+SUBJECT C05-autostash Invoke-SSH -RemoteCmd "cd $RemoteRoot && git pull --rebase --autostash origin" -Desc 'pull --rebase'
+SUBJECT C05-autostash if ((Invoke-RcRaw "cd '$RemoteRoot' && git pull --rebase --autostash $UpstreamRemote $BranchName") -ne 0) {
+MISMATCH AC6 C05-add-all unscoped git add -A fallback command (lines 1350)
+SUBJECT C05-add-all Invoke-SSH -RemoteCmd "cd $RemoteRoot && git add -A" -Desc 'git add -A' | Out-Null
+MISMATCH AC8 C05-ssh-loglevel & ssh without -o LogLevel=ERROR (lines 1494)
+SUBJECT C05-ssh-loglevel & ssh -p $Port -i $SshKeyPath "${SshUser}@${RemoteHost}" "rm -f $tmpRemote $tmpRemote.paths" 2>$null | Out-Null
+MISMATCH AC7 C06-silent-probe Invoke-SSH-Silent returns an empty string on ssh failure (failure is indistinguishable from "absent")
+SUBJECT C06-silent-probe Invoke-SSH-Silent
+MISMATCH AC9 C07-verify-published verify-published does not use merge-base --is-ancestor (compares HEADs for equality)
+SUBJECT C07-verify-published verify-published
+MISMATCH AC10 C08-nas-rev-sync nas-rev-sync runs git fetch (updates FETCH_HEAD / remote-tracking refs) although documented read-only
+SUBJECT C08-nas-rev-sync nas-rev-sync
+MISMATCH AC11 C09-action-count header says 17 Actions, ValidateSet has 26
+SUBJECT C09-action-count header
+MISMATCH AC11 C09-dead-claude-skills code branches on the claude-skills repo path, which no longer exists (lines 706,1102)
+SUBJECT C09-dead-claude-skills if ($RemoteRoot -ne '/home/jenkins/claude-skills') { return }
+SUBJECT C09-dead-claude-skills if ($Action -notin @('rev-parse', 'diff-paths') -and $RemoteRoot -eq '/home/jenkins/claude-skills') {
+MISMATCH AC11 C09-force-contradiction script says -Force bypasses taxonomy in one place and never bypasses it in another
+SUBJECT C09-force-contradiction Force
+OK C09-skill-actions every action is listed in SKILL.md
+OK C09-readme-actions every action is listed in README.md
+OK C09-describe-capabilities describe capabilities cover every action
+OK C10-safe-next-action safe_next_action documented
+OK C10-spec-reference SPEC referenced
+INFO C10-force-mention SKILL.md:27 (judge under sgb-5)
+INFO C10-force-mention SKILL.md:35 (judge under sgb-5)
+INFO C10-force-mention SKILL.md:36 (judge under sgb-5)
+INFO C10-force-mention SKILL.md:42 (judge under sgb-5)
+INFO C10-force-mention SKILL.md:47 (judge under sgb-5)
+INFO C10-force-mention SKILL.md:109 (judge under sgb-5)
+INFO C10-force-mention SKILL.md:111 (judge under sgb-5)
+INFO C10-force-mention README.md:8 (judge under sgb-5)
+INFO C10-force-mention README.md:10 (judge under sgb-5)
+INFO C10-force-mention README.md:15 (judge under sgb-5)
+MISMATCH AC13 C11-parallel-engine native-publish-verify.ps1 still sits in the skill directory (parallel publish engine, SPEC section 2.1)
+SUBJECT C11-parallel-engine native-publish-verify.ps1
+MISMATCH AC13 C11-parallel-engine-doc README/SKILL still reference native-publish-verify
+SUBJECT C11-parallel-engine-doc docs
+OK C12-version header, describe and SKILL all 2.22.0
+INFO C12-base-version no -BaseRef given; version-bump rule skipped
+MISMATCH AC15 C13-test-markers test files without '# Mode:' marker: [check-asset-shape.tests.ps1, check-remote-sync.tests.ps1, check-version-and-publish-scope.tests.ps1, hook-version-check.tests.ps1, identity-defaults-live.tests.ps1, identity-defaults.tests.ps1, local-path-normalizer.tests.ps1, merge-ff.tests.ps1, nas-rev-sync.tests.ps1, nas-sync-actions.tests.ps1, publish-dir-prefix-nested.tests.ps1, publish-many-paths.tests.ps1, publish-pull-autostash.tests.ps1, publish-staged-deletion.tests.ps1, publish-temp-worktree.tests.ps1, rebase-continue.tests.ps1, remote-root-normalizer.tests.ps1, remove-prune-and-write-verify.tests.ps1]; without '# SPEC-8.<n>' marker: [check-asset-shape.tests.ps1, check-remote-sync.tests.ps1, check-version-and-publish-scope.tests.ps1, hook-version-check.tests.ps1, identity-defaults-live.tests.ps1, identity-defaults.tests.ps1, local-path-normalizer.tests.ps1, merge-ff.tests.ps1, nas-rev-sync.tests.ps1, nas-sync-actions.tests.ps1, publish-dir-prefix-nested.tests.ps1, publish-many-paths.tests.ps1, publish-pull-autostash.tests.ps1, publish-staged-deletion.tests.ps1, publish-temp-worktree.tests.ps1, rebase-continue.tests.ps1, remote-root-normalizer.tests.ps1, remove-prune-and-write-verify.tests.ps1]
+SUBJECT C13-test-markers check-asset-shape.tests.ps1
+SUBJECT C13-test-markers check-remote-sync.tests.ps1
+SUBJECT C13-test-markers check-version-and-publish-scope.tests.ps1
+SUBJECT C13-test-markers hook-version-check.tests.ps1
+SUBJECT C13-test-markers identity-defaults-live.tests.ps1
+SUBJECT C13-test-markers identity-defaults.tests.ps1
+SUBJECT C13-test-markers local-path-normalizer.tests.ps1
+SUBJECT C13-test-markers merge-ff.tests.ps1
+SUBJECT C13-test-markers nas-rev-sync.tests.ps1
+SUBJECT C13-test-markers nas-sync-actions.tests.ps1
+SUBJECT C13-test-markers publish-dir-prefix-nested.tests.ps1
+SUBJECT C13-test-markers publish-many-paths.tests.ps1
+SUBJECT C13-test-markers publish-pull-autostash.tests.ps1
+SUBJECT C13-test-markers publish-staged-deletion.tests.ps1
+SUBJECT C13-test-markers publish-temp-worktree.tests.ps1
+SUBJECT C13-test-markers rebase-continue.tests.ps1
+SUBJECT C13-test-markers remote-root-normalizer.tests.ps1
+SUBJECT C13-test-markers remove-prune-and-write-verify.tests.ps1
+MISMATCH AC15 C13-categories SPEC section 8 categories with no marked test: 2,3,4,5,7
+SUBJECT C13-categories 2
+SUBJECT C13-categories 3
+SUBJECT C13-categories 4
+SUBJECT C13-categories 5
+SUBJECT C13-categories 7
+MISMATCH AC15 C13-hardcoded-path tests hard-code a C:\Users\<name> path: check-remote-sync.tests.ps1, local-path-normalizer.tests.ps1, nas-sync-actions.tests.ps1
+SUBJECT C13-hardcoded-path check-remote-sync.tests.ps1
+SUBJECT C13-hardcoded-path local-path-normalizer.tests.ps1
+SUBJECT C13-hardcoded-path nas-sync-actions.tests.ps1
+MISMATCH AC15 C13-offline-runner no offline-only test runner (tests\**\run-offline*.ps1)
+SUBJECT C13-offline-runner run-offline
+INFO C13-live-test read-ref.tests.ps1 is Live (not executed by the gate)
+INFO C13-live-test upload-guard.tests.ps1 is Live (not executed by the gate)
+MISMATCH AC-NONE C14-sidecar-under-force baseline sidecar (.basehash) is written only when -not $Force (lines 1698,1773,2044,2411); SPEC section 4/8 cat.6 baseline rule; no main-item AC covers it -> amend the main Contract
+SUBJECT C14-sidecar-under-force if ($newHash) { Set-Content -Path $baseHashFile -Value $newHash -Encoding ASCII -NoNewline }
+SUBJECT C14-sidecar-under-force if ($newHash) { Set-Content -Path $baseHashFile -Value $newHash -Encoding ASCII -NoNewline } #2
+SUBJECT C14-sidecar-under-force if ($newHash) { Set-Content -Path "$($it.local).basehash" -Value $newHash -Encoding ASCII -NoNewline }
+SUBJECT C14-sidecar-under-force if ($newHash) { Set-Content -Path "$($it.local).basehash" -Value $newHash -Encoding ASCII -NoNewline } #2
+OK C15-skill-questions sgb-1..9 all present
+OK C15-command commands\sgb-spec-gate.md present
+OK C15-manifest install-items.json has the type:command entry
+OK C15-deployed-copy deployed command copy is byte-equal to source
+OK C16-skill-ascii SKILL.md is ASCII
+OK C16-no-checklist no CHECKLIST.md
+INFO C17-dynamic AC3 (retry checks state first), AC4 (second hop PARTIAL), AC17-AC20, AC22-AC24 are not statically checkable: judged by tests, sgb-2..9 and QA
+SUMMARY mismatches=21 new=0 stale=0

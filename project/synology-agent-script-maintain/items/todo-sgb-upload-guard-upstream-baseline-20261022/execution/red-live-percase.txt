@@ -1,0 +1,228 @@
+[CASE] G1 FAIL (1)
+[CASE] G2 FAIL (1)
+[CASE] G3 FAIL (1)
+[CASE] G4 FAIL (1)
+[CASE] G5 FAIL (1)
+[CASE] G6 FAIL (1)
+[CASE] G7 FAIL (1)
+[CASE] G8 FAIL (2)
+[CASE] G9 FAIL (2)
+[CASE] A1 FAIL (1)
+[CASE] A2 FAIL (1)
+[CASE] A3 FAIL (1)
+[CASE] AU FAIL (5)
+[FAIL] G1 write must be refused (exit 0): OK write: docs/a.md (from C:\Users\rumilu\AppData\Local\Temp\sgb-ug-1792638604\a-v3.md) [remote size verified]
+
+File written to remote repo. To publish (commit + push), run:
+  synology-git-backend.ps1 -Action publish -Message '<description>' <identity params>
+[FAIL] G2 write-commit refusal must say upload-guard: OK write: docs/a.md (from C:\Users\rumilu\AppData\Local\Temp\sgb-ug-1792638604\a-v3.md) [remote size verified]
+
+=== git status (pre-commit) ===
+
+=== classify -Paths (worktree/index/HEAD) ===
+=== git add -A -- 'docs/a.md' ===
+=== git commit ===
+[master 6115b2f] test: upload guard
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+=== git pull --rebase --autostash origin master ===
+From /tmp/sgb-ug-1792638604/bare
+ * branch            master     -> FETCH_HEAD
+   2a3f620..b3752a3  master     -> origin/master
+Rebasing (1/1)
+error: could not apply 6115b2f... test: upload guard
+hint: Resolve all conflicts manually, mark them as resolved with
+hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
+hint: You can instead skip this commit: run "git rebase --skip".
+hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
+Could not apply 6115b2f... test: upload guard
+FAIL step: pull --rebase
+Remote command: cd /tmp/sgb-ug-1792638604/work && git pull --rebase --autostash origin 'master'
+
+FAIL: publish failed. Inspect remote state manually on rumi725p.synology.me:/tmp/sgb-ug-1792638604/work.
+SSH step failed (exit 1): pull --rebase
+At C:\Users\rumilu\AppData\Local\Temp\wt-sgbbase\skill\synology-git-backend\synology-git-backend.ps1:582 char:9
++         throw "SSH step failed (exit $code): $Desc"
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (SSH step failed (exit 1): pull --rebase:String) [], RuntimeException
+    + FullyQualifiedErrorId : SSH step failed (exit 1): pull --rebase
+ 
+[FAIL] G3 push-files must be refused (exit 0): === push-files: prechecks passed for 1 file(s); starting scp ===
+OK write: docs/a.md (from C:\Users\rumilu\AppData\Local\Temp\sgb-ug-1792638604\a-v3.md)
+
+push-files: 1 file(s) written to remote repo, not yet committed.
+To publish (commit + push), run:
+  synology-git-backend.ps1 -Action publish -Message '<description>' -Paths 'docs/a.md' <identity params>
+[FAIL] G4 sync-upload-ahead refusal must say upload-guard: === sync-upload-ahead: prechecks passed for 1 file(s); starting scp ===
+OK upload: docs/a.md (from C:\Users\rumilu\AppData\Local\Temp\sgb-ug-1792638604\a-v3.md)
+=== git status (pre-commit) ===
+
+=== classify -Paths (worktree/index/HEAD) ===
+=== git add -A -- 'docs/a.md' ===
+=== git commit ===
+[detached HEAD 0dddbfe] test: upload guard
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+WARNING: falling back to a bare 'git pull --rebase --autostash origin' (current branch is '' (empty = detached HEAD): detached HEAD or not present on origin).
+=== git pull --rebase --autostash origin ===
+You are not currently on a branch.
+Please specify which branch you want to rebase against.
+See git-pull(1) for details.
+System.Management.Automation.RemoteException
+    git pull <remote> <branch>
+System.Management.Automation.RemoteException
+FAIL step: pull --rebase
+Remote command: cd /tmp/sgb-ug-1792638604/work && git pull --rebase --autostash origin
+
+FAIL: publish failed. Inspect remote state manually on rumi725p.synology.me:/tmp/sgb-ug-1792638604/work.
+SSH step failed (exit 1): pull --rebase
+At C:\Users\rumilu\AppData\Local\Temp\wt-sgbbase\skill\synology-git-backend\synology-git-backend.ps1:582 char:9
++         throw "SSH step failed (exit $code): $Desc"
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (SSH step failed (exit 1): pull --rebase:String) [], RuntimeException
+    + FullyQualifiedErrorId : SSH step failed (exit 1): pull --rebase
+ 
+[FAIL] G5 sync-upload-ahead -TempWorktree refusal must say upload-guard: sync-upload-ahead -TempWorktree refused: the NAS main tree is on a detached HEAD, cannot tell which branch to publish t
+o.
+At C:\Users\rumilu\AppData\Local\Temp\wt-sgbbase\skill\synology-git-backend\synology-git-backend.ps1:1951 char:62
++ ... q 'HEAD') { throw "sync-upload-ahead -TempWorktree refused: the NAS m ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (sync-upload-ahe... to publish to.:String) [], RuntimeException
+    + FullyQualifiedErrorId : sync-upload-ahead -TempWorktree refused: the NAS main tree is on a detached HEAD, cannot 
+    tell which branch to publish to.
+ 
+[FAIL] G6 archive-plan must be refused (exit 0): OK archive-plan: C:\Users\rumilu\AppData\Local\Temp\sgb-ug-1792638604\guard-plan -> 08-archive/plans/guard-plan-archived-20261022.tar.gz. Local deleted.
+
+Archive staged on remote but NOT yet committed. Publish with:
+  synology-git-backend.ps1 -Action publish -MessageFile <msg> -Paths '08-archive/plans/guard-plan-archived-20261022.tar.gz' <identity params>
+[FAIL] G7 no base must be refused (exit 0): OK write: docs/a.md (from C:\Users\rumilu\AppData\Local\Temp\sgb-ug-1792638604\a-v3.md) [remote size verified]
+
+File written to remote repo. To publish (commit + push), run:
+  synology-git-backend.ps1 -Action publish -Message '<description>' <identity params>
+[FAIL] G8 refusal must start with upload-guard: OK write: docs/a.md (from C:\Users\rumilu\AppData\Local\Temp\sgb-ug-1792638604\a-v3.md) [remote size verified]
+
+File written to remote repo. To publish (commit + push), run:
+  synology-git-backend.ps1 -Action publish -Message '<description>' <identity params>
+[FAIL] G8 refusal must show the upstream changed line (v2): OK write: docs/a.md (from C:\Users\rumilu\AppData\Local\Temp\sgb-ug-1792638604\a-v3.md) [remote size verified]
+
+File written to remote repo. To publish (commit + push), run:
+  synology-git-backend.ps1 -Action publish -Message '<description>' <identity params>
+[FAIL] G9 base [not-a-sha;touch x] must be refused (exit 0): OK write: docs/a.md (from C:\Users\rumilu\AppData\Local\Temp\sgb-ug-1792638604\a-v3.md) [remote size verified]
+
+File written to remote repo. To publish (commit + push), run:
+  synology-git-backend.ps1 -Action publish -Message '<description>' <identity params>
+[FAIL] G9 base [0000000000000000000000000000000000000000] must be refused (exit 0): OK write: docs/a.md (from C:\Users\rumilu\AppData\Local\Temp\sgb-ug-1792638604\a-v3.md) [remote size verified]
+
+File written to remote repo. To publish (commit + push), run:
+  synology-git-backend.ps1 -Action publish -Message '<description>' <identity params>
+[FAIL] A1 unchanged-upstream file must be allowed: OK write: other.txt (from C:\Users\rumilu\AppData\Local\Temp\sgb-ug-1792638604\other-new.txt) [remote size verified]
+
+=== git status (pre-commit) ===
+
+
+FAIL: publish failed. Inspect remote state manually on rumi725p.synology.me:/tmp/sgb-ug-1792638604/work.
+publish refused: working tree has changes outside -Paths scope.
+noise paths:
+  08-archive/plans/guard-plan-archived-20261022.tar.gz
+Options:
+  (a) SSH stash them first: ssh ... 'cd /tmp/sgb-ug-1792638604/work && git stash push -u -- <noise-paths>'
+  (b) Extend -Paths to include them intentionally
+  (c) Resolve them in a separate publish call
+  (d) Pass -IgnoreNoise to commit ONLY the -Paths files and leave the noise
+      untouched (every use is appended to an audit log; this does not stash,
+      delete, or otherwise touch the noise paths -- they are simply not
+      included in this commit's 'git add')
+At C:\Users\rumilu\AppData\Local\Temp\wt-sgbbase\skill\synology-git-backend\synology-git-backend.ps1:1227 char:17
++                 throw @"
++                 ~~~~~~~~
+    + CategoryInfo          : OperationStopped: (publish refused...it's 'git add'):String) [], RuntimeException
+    + FullyQualifiedErrorId : publish refused: working tree has changes outside -Paths scope.
+noise paths:
+  08-archive/plans/guard-plan-archived-20261022.tar.gz
+Options:
+  (a) SSH stash them first: ssh ... 'cd /tmp/sgb-ug-1792638604/work && git stash push -u -- <noise-paths>'
+  (b) Extend -Paths to include them intentionally
+  (c) Resolve them in a separate publish call
+  (d) Pass -IgnoreNoise to commit ONLY the -Paths files and leave the noise
+      untouched (every use is appended to an audit log; this does not stash,
+      delete, or otherwise touch the noise paths -- they are simply not
+      included in this commit's 'git add')
+ 
+[FAIL] A2 new file without base must be allowed: OK write: docs/new.txt (from C:\Users\rumilu\AppData\Local\Temp\sgb-ug-1792638604\new.txt) [remote size verified]
+
+=== git status (pre-commit) ===
+
+
+FAIL: publish failed. Inspect remote state manually on rumi725p.synology.me:/tmp/sgb-ug-1792638604/work.
+publish refused: working tree has changes outside -Paths scope.
+noise paths:
+  08-archive/plans/guard-plan-archived-20261022.tar.gz
+  other.txt
+Options:
+  (a) SSH stash them first: ssh ... 'cd /tmp/sgb-ug-1792638604/work && git stash push -u -- <noise-paths>'
+  (b) Extend -Paths to include them intentionally
+  (c) Resolve them in a separate publish call
+  (d) Pass -IgnoreNoise to commit ONLY the -Paths files and leave the noise
+      untouched (every use is appended to an audit log; this does not stash,
+      delete, or otherwise touch the noise paths -- they are simply not
+      included in this commit's 'git add')
+At C:\Users\rumilu\AppData\Local\Temp\wt-sgbbase\skill\synology-git-backend\synology-git-backend.ps1:1227 char:17
++                 throw @"
++                 ~~~~~~~~
+    + CategoryInfo          : OperationStopped: (publish refused...it's 'git add'):String) [], RuntimeException
+    + FullyQualifiedErrorId : publish refused: working tree has changes outside -Paths scope.
+noise paths:
+  08-archive/plans/guard-plan-archived-20261022.tar.gz
+  other.txt
+Options:
+  (a) SSH stash them first: ssh ... 'cd /tmp/sgb-ug-1792638604/work && git stash push -u -- <noise-paths>'
+  (b) Extend -Paths to include them intentionally
+  (c) Resolve them in a separate publish call
+  (d) Pass -IgnoreNoise to commit ONLY the -Paths files and leave the noise
+      untouched (every use is appended to an audit log; this does not stash,
+      delete, or otherwise touch the noise paths -- they are simply not
+      included in this commit's 'git add')
+ 
+[FAIL] A3 base == upstream tip must be allowed: OK write: docs/a.md (from C:\Users\rumilu\AppData\Local\Temp\sgb-ug-1792638604\a-v3.md) [remote size verified]
+
+=== git status (pre-commit) ===
+
+
+FAIL: publish failed. Inspect remote state manually on rumi725p.synology.me:/tmp/sgb-ug-1792638604/work.
+publish refused: working tree has changes outside -Paths scope.
+noise paths:
+  08-archive/plans/guard-plan-archived-20261022.tar.gz
+  other.txt
+  docs/new.txt
+Options:
+  (a) SSH stash them first: ssh ... 'cd /tmp/sgb-ug-1792638604/work && git stash push -u -- <noise-paths>'
+  (b) Extend -Paths to include them intentionally
+  (c) Resolve them in a separate publish call
+  (d) Pass -IgnoreNoise to commit ONLY the -Paths files and leave the noise
+      untouched (every use is appended to an audit log; this does not stash,
+      delete, or otherwise touch the noise paths -- they are simply not
+      included in this commit's 'git add')
+At C:\Users\rumilu\AppData\Local\Temp\wt-sgbbase\skill\synology-git-backend\synology-git-backend.ps1:1227 char:17
++                 throw @"
++                 ~~~~~~~~
+    + CategoryInfo          : OperationStopped: (publish refused...it's 'git add'):String) [], RuntimeException
+    + FullyQualifiedErrorId : publish refused: working tree has changes outside -Paths scope.
+noise paths:
+  08-archive/plans/guard-plan-archived-20261022.tar.gz
+  other.txt
+  docs/new.txt
+Options:
+  (a) SSH stash them first: ssh ... 'cd /tmp/sgb-ug-1792638604/work && git stash push -u -- <noise-paths>'
+  (b) Extend -Paths to include them intentionally
+  (c) Resolve them in a separate publish call
+  (d) Pass -IgnoreNoise to commit ONLY the -Paths files and leave the noise
+      untouched (every use is appended to an audit log; this does not stash,
+      delete, or otherwise touch the noise paths -- they are simply not
+      included in this commit's 'git add')
+ 
+[FAIL] AU expected at least 12 audit lines, got 0
+[FAIL] AU missing a refused write-commit line with force/base fields
+[FAIL] AU lines must record force=True
+[FAIL] AU lines must record the upstream sha
+[FAIL] AU must record the three allowed calls
+done

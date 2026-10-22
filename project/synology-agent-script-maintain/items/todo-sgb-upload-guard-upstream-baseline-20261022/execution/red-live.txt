@@ -1,0 +1,103 @@
+[FAIL] G1 write refusal must say upload-guard: C:\Users\rumilu\AppData\Local\Temp\sgb-old-v2210-1381\synology-git-backend.ps1 : �䤣��ŦX�ѼƦW�� 'BaseCommit' ���Ѽ�
+�C
+    + CategoryInfo          : InvalidArgument: (:) [synology-git-backend.ps1]�AParentContainsErrorRecordException
+    + FullyQualifiedErrorId : NamedParameterNotFound,synology-git-backend.ps1
+ 
+[FAIL] G2 write-commit refusal must say upload-guard: C:\Users\rumilu\AppData\Local\Temp\sgb-old-v2210-1381\synology-git-backend.ps1 : �䤣��ŦX�ѼƦW�� 'BaseCommit' ���Ѽ�
+�C
+    + CategoryInfo          : InvalidArgument: (:) [synology-git-backend.ps1]�AParentContainsErrorRecordException
+    + FullyQualifiedErrorId : NamedParameterNotFound,synology-git-backend.ps1
+ 
+[FAIL] G3 push-files refusal must say upload-guard: C:\Users\rumilu\AppData\Local\Temp\sgb-old-v2210-1381\synology-git-backend.ps1 : �䤣��ŦX�ѼƦW�� 'BaseCommit' ���Ѽ�
+�C
+    + CategoryInfo          : InvalidArgument: (:) [synology-git-backend.ps1]�AParentContainsErrorRecordException
+    + FullyQualifiedErrorId : NamedParameterNotFound,synology-git-backend.ps1
+ 
+[FAIL] G4 sync-upload-ahead refusal must say upload-guard: C:\Users\rumilu\AppData\Local\Temp\sgb-old-v2210-1381\synology-git-backend.ps1 : �䤣��ŦX�ѼƦW�� 'BaseCommit' ���Ѽ�
+�C
+    + CategoryInfo          : InvalidArgument: (:) [synology-git-backend.ps1]�AParentContainsErrorRecordException
+    + FullyQualifiedErrorId : NamedParameterNotFound,synology-git-backend.ps1
+ 
+[FAIL] G5 sync-upload-ahead -TempWorktree refusal must say upload-guard: C:\Users\rumilu\AppData\Local\Temp\sgb-old-v2210-1381\synology-git-backend.ps1 : �䤣��ŦX�ѼƦW�� 'BaseCommit' ���Ѽ�
+�C
+    + CategoryInfo          : InvalidArgument: (:) [synology-git-backend.ps1]�AParentContainsErrorRecordException
+    + FullyQualifiedErrorId : NamedParameterNotFound,synology-git-backend.ps1
+ 
+[FAIL] G6 archive-plan must be refused (exit 0): OK archive-plan: C:\Users\rumilu\AppData\Local\Temp\sgb-ug-1792636016\guard-plan -> 08-archive/plans/guard-plan-archived-20261022.tar.gz. Local deleted.
+
+Archive staged on remote but NOT yet committed. Publish with:
+  synology-git-backend.ps1 -Action publish -MessageFile <msg> -Paths '08-archive/plans/guard-plan-archived-20261022.tar.gz' <identity params>
+[FAIL] G7 no base must be refused (exit 0): OK write: docs/a.md (from C:\Users\rumilu\AppData\Local\Temp\sgb-ug-1792636016\a-v3.md) [remote size verified]
+
+File written to remote repo. To publish (commit + push), run:
+  synology-git-backend.ps1 -Action publish -Message '<description>' <identity params>
+[FAIL] G8 refusal must start with upload-guard: C:\Users\rumilu\AppData\Local\Temp\sgb-old-v2210-1381\synology-git-backend.ps1 : �䤣��ŦX�ѼƦW�� 'BaseCommit' ���Ѽ�
+�C
+    + CategoryInfo          : InvalidArgument: (:) [synology-git-backend.ps1]�AParentContainsErrorRecordException
+    + FullyQualifiedErrorId : NamedParameterNotFound,synology-git-backend.ps1
+ 
+[FAIL] G8 refusal must name the path: C:\Users\rumilu\AppData\Local\Temp\sgb-old-v2210-1381\synology-git-backend.ps1 : �䤣��ŦX�ѼƦW�� 'BaseCommit' ���Ѽ�
+�C
+    + CategoryInfo          : InvalidArgument: (:) [synology-git-backend.ps1]�AParentContainsErrorRecordException
+    + FullyQualifiedErrorId : NamedParameterNotFound,synology-git-backend.ps1
+ 
+[FAIL] G9 base [not-a-sha;touch x] refusal must say upload-guard: C:\Users\rumilu\AppData\Local\Temp\sgb-old-v2210-1381\synology-git-backend.ps1 : A parameter cannot be found that match
+es parameter name 'BaseCommit'.
+    + CategoryInfo          : InvalidArgument: (:) [synology-git-backend.ps1], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : NamedParameterNotFound,synology-git-backend.ps1
+ 
+[FAIL] G9 base [0000000000000000000000000000000000000000] refusal must say upload-guard: C:\Users\rumilu\AppData\Local\Temp\sgb-old-v2210-1381\synology-git-backend.ps1 : A parameter cannot be found that match
+es parameter name 'BaseCommit'.
+    + CategoryInfo          : InvalidArgument: (:) [synology-git-backend.ps1], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : NamedParameterNotFound,synology-git-backend.ps1
+ 
+[FAIL] A1 unchanged-upstream file must be allowed: C:\Users\rumilu\AppData\Local\Temp\sgb-old-v2210-1381\synology-git-backend.ps1 : A parameter cannot be found that match
+es parameter name 'BaseCommit'.
+    + CategoryInfo          : InvalidArgument: (:) [synology-git-backend.ps1], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : NamedParameterNotFound,synology-git-backend.ps1
+ 
+[FAIL] A2 new file without base must be allowed: OK write: docs/new.txt (from C:\Users\rumilu\AppData\Local\Temp\sgb-ug-1792636016\new.txt) [remote size verified]
+
+=== git status (pre-commit) ===
+
+
+FAIL: publish failed. Inspect remote state manually on rumi725p.synology.me:/tmp/sgb-ug-1792636016/work.
+publish refused: working tree has changes outside -Paths scope.
+noise paths:
+  docs/a.md
+  08-archive/plans/guard-plan-archived-20261022.tar.gz
+Options:
+  (a) SSH stash them first: ssh ... 'cd /tmp/sgb-ug-1792636016/work && git stash push -u -- <noise-paths>'
+  (b) Extend -Paths to include them intentionally
+  (c) Resolve them in a separate publish call
+  (d) Pass -IgnoreNoise to commit ONLY the -Paths files and leave the noise
+      untouched (every use is appended to an audit log; this does not stash,
+      delete, or otherwise touch the noise paths -- they are simply not
+      included in this commit's 'git add')
+At C:\Users\rumilu\AppData\Local\Temp\sgb-old-v2210-1381\synology-git-backend.ps1:1227 char:17
++                 throw @"
++                 ~~~~~~~~
+    + CategoryInfo          : OperationStopped: (publish refused...it's 'git add'):String) [], RuntimeException
+    + FullyQualifiedErrorId : publish refused: working tree has changes outside -Paths scope.
+noise paths:
+  docs/a.md
+  08-archive/plans/guard-plan-archived-20261022.tar.gz
+Options:
+  (a) SSH stash them first: ssh ... 'cd /tmp/sgb-ug-1792636016/work && git stash push -u -- <noise-paths>'
+  (b) Extend -Paths to include them intentionally
+  (c) Resolve them in a separate publish call
+  (d) Pass -IgnoreNoise to commit ONLY the -Paths files and leave the noise
+      untouched (every use is appended to an audit log; this does not stash,
+      delete, or otherwise touch the noise paths -- they are simply not
+      included in this commit's 'git add')
+ 
+[FAIL] A3 base == upstream tip must be allowed: C:\Users\rumilu\AppData\Local\Temp\sgb-old-v2210-1381\synology-git-backend.ps1 : A parameter cannot be found that match
+es parameter name 'BaseCommit'.
+    + CategoryInfo          : InvalidArgument: (:) [synology-git-backend.ps1], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : NamedParameterNotFound,synology-git-backend.ps1
+ 
+[FAIL] AU expected at least 12 audit lines, got 0
+[FAIL] AU missing a refused write-commit line with force/base fields
+[FAIL] AU lines must record force=True
+[FAIL] AU lines must record the upstream sha
+[FAIL] AU must record the three allowed calls

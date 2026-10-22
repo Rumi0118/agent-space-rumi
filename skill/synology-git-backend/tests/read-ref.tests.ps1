@@ -42,7 +42,7 @@ function Get-BareFile([string]$path) { Invoke-NasSsh "git --git-dir='$bare' show
 function Get-Sha([string]$f) { (Get-FileHash -Algorithm SHA256 -LiteralPath $f).Hash.ToLower() }
 function Write-Local([string]$name, [string]$text) { $f = Join-Path $localDir $name; [IO.File]::WriteAllText($f, $text, [Text.UTF8Encoding]::new($false)); return $f }
 function New-Map($items) { Write-Local ("map-" + [guid]::NewGuid().ToString('N') + '.json') (ConvertTo-Json -InputObject @($items) -Compress) }
-function Invoke-Sua([string]$map) { Invoke-Backend @('-Action', 'sync-upload-ahead', '-TempWorktree', '-FileMapFile', $map, '-MessageFile', $msg) }
+function Invoke-Sua([string]$map, [string[]]$More = @()) { Invoke-Backend (@('-Action', 'sync-upload-ahead', '-TempWorktree', '-FileMapFile', $map, '-MessageFile', $msg) + $More) }
 
 try {
     $mk = "mkdir -p '$bare' '$work' '$peer' && cd '$bare' && git init --bare -q && cd '$work' && git clone -q '$bare' . 2>/dev/null; " +
@@ -78,11 +78,15 @@ try {
     elseif (-not (Test-Path "$rf.basehash") -or ((Get-Content "$rf.basehash" -Raw).Trim() -ne (Get-Sha $rf))) { $failures += 'RR3 baseline sidecar must be the sha256 of the origin content' }
     if ((Get-MainHead) -ne $head0) { $failures += 'RR3 main tree HEAD moved' }
     if ((Get-MainStatus) -ne $status0) { $failures += 'RR3 main tree status changed' }
+    # v2.22.0: read -Ref prints the commit it read, to be passed as -BaseCommit on the upload (the upload guard needs the edit base)
+    $originTip = Invoke-NasSsh "git --git-dir='$bare' rev-parse master"
+    $refCommit = if ($r.Out -match 'ref-commit=([0-9a-f]{40})') { $Matches[1] } else { '' }
+    if ($refCommit -ne $originTip) { $failures += "RR3 read -Ref must print ref-commit=<origin tip $originTip>, got [$refCommit]: $($r.Out)" }
 
     # RR4 write with that baseline
     if ($r.Code -eq 0) {
         [IO.File]::WriteAllText($rf, 'v4', [Text.UTF8Encoding]::new($false))
-        $r4 = Invoke-Sua (New-Map @(@{ local = $rf; remote = 'docs/a.md' }))
+        $r4 = Invoke-Sua (New-Map @(@{ local = $rf; remote = 'docs/a.md' })) @('-BaseCommit', $refCommit)
         if ($r4.Code -ne 0) { $failures += "RR4 write after read -Ref must succeed: $($r4.Out)" }
         if ((Get-BareFile 'docs/a.md') -ne 'v4') { $failures += 'RR4 origin must hold v4' }
         if ((Get-MainHead) -ne $head0) { $failures += 'RR4 main tree HEAD moved' }

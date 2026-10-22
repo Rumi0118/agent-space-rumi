@@ -1,0 +1,2 @@
+FAIL: runner did not return Code 0 when run in-process: THROWN: �L�k���� 'Get-ShQuote' ���J�O�_�� Cmdlet�B��ơB���O�ɩΥi����{�����W�١C���ˬd�W�٫��r�O�_���T�A�p�G�]�t��|���ܡA�нT�{��|�O�_���T�A�M��A�դ@���C
+exit=1

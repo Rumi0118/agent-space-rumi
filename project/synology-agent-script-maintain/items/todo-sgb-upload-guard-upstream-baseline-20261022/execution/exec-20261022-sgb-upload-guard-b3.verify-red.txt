@@ -1,0 +1,6 @@
+RED: SPEC has no upload guard / BaseCommit clause
+RED: SKILL.md lacks BaseCommit
+RED: README.md lacks BaseCommit
+RED: SKILL.md lacks ref-commit=<sha>
+RED: baseline still lists retired C13-categories 8
+RED: read-ref Live test does not check ref-commit

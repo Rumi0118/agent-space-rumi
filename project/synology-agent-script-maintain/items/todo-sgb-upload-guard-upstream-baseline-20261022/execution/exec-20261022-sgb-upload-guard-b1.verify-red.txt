@@ -1,0 +1,3 @@
+RED: skill/synology-git-backend/tests/self/upload-guard-behavior.ps1 exit 1 : FAIL: Test-UploadBaseCurrent is not defined in upstream-baseline.ps1
+RED: skill/synology-git-backend/tests/self/upload-guard-static.ps1 exit 1 : FAIL: param block does not declare -BaseCommit; Assert-UploadBasedOnUpstream is not defined; action 'write' never calls Assert-UploadBasedOnUpstream; action 'write-commit' never calls Assert-UploadBasedOnUpstream; action 'push-files' never calls Assert-UploadBasedOnUpstream; action 'sync-upload-ahead' never calls Assert-UploadBasedOnUpstream; action 'archive-plan' never calls Assert-UploadBasedOnUpstream
+RED: backend read -Ref does not print ref-commit=

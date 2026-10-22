@@ -1,4 +1,4 @@
-# synology-agent-script.ps1  v1.3.7
+# synology-agent-script.ps1  v1.3.8
 # Unified agent CLI for general local file operations on this machine.
 # Split out of synology-git-tools.ps1 (v0.2.0): git-* and todo-* actions are dropped --
 # use synology-git-backend.ps1 directly for git-*, and script-steward.ps1 for todo-*.
@@ -35,6 +35,10 @@
 #   instead of letting Remove-Item surface an opaque .NET "item in use" exception
 #   after the compress/copy/hash work already ran (see project/
 #   synology-agent-script-maintain/items/todo-archive-move-cwd-lock-20261002.md).
+#
+# v1.3.8 (git-sync-upload-ahead base commit): the backend call (always the force switch) now also passes -BaseCommit, the
+#   origin/<branch> tip fetched just before and proven an ancestor of HEAD, so the backend (v2.22.0+) can refuse any file that
+#   upstream changed after that commit. A backend older than v2.22.0 rejects the unknown parameter (fail closed).
 #
 # v1.3.7 (config backfill): Get-Config fills fields missing/null in an older config.json with the defaults (in memory
 #   only; file not rewritten; empty string kept). archive-move with an empty destination now throws a message naming
@@ -920,6 +924,11 @@ function Do-GitSyncUploadAhead {
         try { & git merge-base --is-ancestor "origin/$Branch" HEAD 2>&1 | Out-Null } finally { $ErrorActionPreference = $prevEAP }
         $isAncestor = ($LASTEXITCODE -eq 0)
     } finally { Pop-Location }
+    # v1.3.8: the commit the uploaded files were edited from. origin/<branch> was just fetched and is an ancestor of
+    # HEAD, so it is the merge-base; the backend refuses any file upstream changed after this commit.
+    Push-Location $ClonePath
+    try { $baseCommit = ("$(& git rev-parse --verify "origin/$Branch^{commit}")").Trim() } finally { Pop-Location }
+    if ($baseCommit -notmatch '^[0-9a-f]{40}$') { throw "git-sync-upload-ahead: cannot resolve origin/$Branch to a commit; nothing was uploaded." }
     if (-not $isAncestor) {
         throw "git-sync-upload-ahead: $RepoName ($Branch) has diverged -- origin/$Branch is not an ancestor of HEAD, so uploading would overwrite NAS-side changes. Merge origin/$Branch into the local branch first (git-sync-test-merge / git merge), then retry."
     }
@@ -972,6 +981,7 @@ function Do-GitSyncUploadAhead {
             FileMapFile = $fileMapFile
             MessageFile = $msgFile
             Force       = $true
+            BaseCommit  = $baseCommit
         }
         if ($TempWorktree) { $backendArgs['TempWorktree'] = $true }
         if ($classification.deletes.Count -gt 0) { $backendArgs['DeletePaths'] = ($classification.deletes -join ',') }
@@ -1026,7 +1036,7 @@ function Do-GitSyncUploadAhead {
 function Do-Describe {
     $manifest = [ordered]@{
         name    = 'synology-agent-script'
-        version = 'v1.3.7'
+        version = 'v1.3.8'
         actions = @(
             'describe',
             'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',

@@ -1,0 +1,4 @@
+--- base-commit-forwarded ---
+[FAIL] 2 issue(s) ($Only=base-commit-forwarded):
+  - backend must receive a 40-hex -BaseCommit (stub saw [])
+  - -BaseCommit must be the fetched origin/master tip -- expected [5109b90aa071896b3eb39b7340b6b21461bc943f] actual []

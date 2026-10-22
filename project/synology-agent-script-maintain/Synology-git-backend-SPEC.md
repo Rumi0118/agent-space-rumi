@@ -72,6 +72,8 @@
 
 範圍外存在 dirty files 時，預設停止，不得自動清理或納入提交。`-IgnoreNoise` 與 `-Force` 不可視為同義參數。任何例外操作都必須符合既有權限、範圍保護及 audit 契約。
 
+整檔上傳（`write`、`write-commit`、`push-files`、`sync-upload-ahead`（含 `-TempWorktree`）、`archive-plan`）會取代上游那一份，所以每次上傳都必須以上游目前內容為基底：呼叫端以 `-BaseCommit <sha>` 宣告編輯起點的 commit（`read -Ref` 印出的 sha，或自己 clone 裡 `git merge-base <上游> HEAD`），backend 對剛 fetch 的上游逐檔比對；檔案已在上游、上傳內容又不是上游本身的內容時，上游自該基底起改過該檔、或沒有宣告基底，一律拒絕並印出上游改過的行。此檢查不受 `-Force` 影響、不依賴 `.basehash`（`.basehash` 只證明最後一次讀取，不證明編輯起點），拒絕與放行都寫 audit 行（含 force 與 base 欄位）。不認得 `-BaseCommit` 的舊版 backend 會因未知參數而拒絕執行，不會靜默放行；已部署的舊版副本（例如 v1.6.0）無法由本 repo 改正，須以更新部署處理。
+
 ## 5. Dry-run 契約
 
 任何宣稱為 dry-run 或 preview 的操作，都必須保證零副作用。

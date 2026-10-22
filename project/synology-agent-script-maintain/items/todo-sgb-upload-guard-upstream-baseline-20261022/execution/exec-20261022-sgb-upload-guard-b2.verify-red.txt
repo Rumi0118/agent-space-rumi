@@ -1,0 +1,2 @@
+RED: skill/synology-agent-script/tests/self/upload-guard-wrapper-base-commit.ps1 exit 1 : FAIL: the backend argument table never carries BaseCommit; BaseCommit is not derived from origin/$Branch with rev-parse
+RED: skill/synology-agent-script/tests/self/script-version-v1-3-8.ps1 exit 1 : [FAIL] 3 issue(s): |   - header version comment (line 1) is not v1.3.8 -- got: # synology-agent-script.ps1  v1.3.7 |   - describe action's version field is not v1.3.8 -- got:         version = 'v1.3.7'

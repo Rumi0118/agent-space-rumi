@@ -1,0 +1,36 @@
+{
+    "execution_id":  "exec-20261022-sgb-upload-guard-b2",
+    "status":  "COMPLETE",
+    "note":  "Recorded after the implementation: the branch was built before an execute-item context existed. RED = this verify against ee0446b plus the new tests only; GREEN = the same verify against the worktree HEAD.",
+    "user_prompt":  {
+                        "raw":  "todo-sgb-whole-file-upload-overwrites-others-published-edits-20261022 -\u003e todo-sgb-upload-guard-upstream-baseline-20261022"
+                    },
+    "items":  [
+                  {
+                      "id":  "b2",
+                      "statement":  "wrapper v1.3.8 git-sync-upload-ahead passes -BaseCommit (fetched origin/\u003cbranch\u003e tip) to the backend",
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File C:\\Users\\rumilu\\.claude\\executions\\cov-artifacts\\exec-20261022-sgb-upload-guard\\verify.ps1 -Root \u003ctree\u003e -Branch B2",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\cov-artifacts\\exec-20261022-sgb-upload-guard\\verify.ps1"
+                                       },
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "first_red_at":  "2026-10-22T02:59:46Z",
+                                    "green_at":  "2026-10-22T02:59:46Z",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-22T02:59:46Z",
+                                                        "result":  "RED",
+                                                        "note":  "RED: skill/synology-agent-script/tests/self/upload-guard-wrapper-base-commit.ps1 exit 1 : FAIL: the backend argument table never carries BaseCommit; BaseCommit is not derived from origin/$Branch with rev-parse | RED: skill/synology-agent-script/tests/self/script-version-v1-3-8.ps1 exit 1 : [FAIL] 3 issue(s): |   - header version comment (line 1) is not v1.3.8 -- got: # synology-agent-script.ps1  v1.3.7 |   - describe action\u0027s version field is not v1.3.8 -- got:         version = \u0027v1.3.7\u0027"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-22T02:59:46Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN: B2 all checks pass"
+                                                    }
+                                                ]
+                                }
+                  }
+              ]
+}

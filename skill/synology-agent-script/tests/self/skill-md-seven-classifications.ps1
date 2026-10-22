@@ -1,7 +1,7 @@
 #requires -Version 5.1
 # Regression check: SKILL.md's "git-sync-* implementation note" documents all
 # seven git-sync-status classifications (including NAS_UNREACHABLE with its
-# precedence note), the frontmatter version reads v1.3.7, and the file still
+# precedence note), the frontmatter version reads v1.3.8, and the file still
 # opens with ## Loading and ends with ## Completion. Portable: resolves the
 # SKILL.md path via $PSScriptRoot rather than a hardcoded machine path.
 $ErrorActionPreference = 'Stop'
@@ -16,8 +16,8 @@ if (-not (Test-Path -LiteralPath $skillPath)) {
 $text = Get-Content -Raw -LiteralPath $skillPath
 $failures = @()
 
-if ($text -notmatch 'version:\s*v1.3.7') {
-    $failures += "frontmatter version is not v1.3.7"
+if ($text -notmatch 'version:\s*v1.3.8') {
+    $failures += "frontmatter version is not v1.3.8"
 }
 
 $noteMatch = [regex]::Match($text, '## git-sync-\* implementation note(.*?)(\r?\n## )', 'Singleline')

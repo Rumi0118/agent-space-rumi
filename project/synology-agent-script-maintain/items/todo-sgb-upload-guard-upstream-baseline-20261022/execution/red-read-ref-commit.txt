@@ -1,0 +1,7 @@
+[FAIL] RR3 read -Ref must print ref-commit=<origin tip 7506d86322ca27886b4eacde0a60e34aba4dfd34>, got []: OK read -Ref origin/master: docs/a.md -> C:\Users\rumilu\AppData\Local\Temp\sgb-rr-1792636689\ref.md (baseline sha256=fb04dcb6970e4c3d1873de51fd5a50d7bb46b3383113602665c350ec40b5f990 recorded)
+[FAIL] RR4 write after read -Ref must succeed: C:\Users\rumilu\AppData\Local\Temp\sgb-old-v2210-1381\synology-git-backend.ps1 : A parameter cannot be found that match
+es parameter name 'BaseCommit'.
+    + CategoryInfo          : InvalidArgument: (:) [synology-git-backend.ps1], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : NamedParameterNotFound,synology-git-backend.ps1
+ 
+[FAIL] RR4 origin must hold v4

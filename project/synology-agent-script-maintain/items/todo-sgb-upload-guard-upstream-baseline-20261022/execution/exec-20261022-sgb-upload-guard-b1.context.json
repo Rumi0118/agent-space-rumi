@@ -1,0 +1,36 @@
+{
+    "execution_id":  "exec-20261022-sgb-upload-guard-b1",
+    "status":  "COMPLETE",
+    "note":  "Recorded after the implementation: the branch was built before an execute-item context existed. RED = this verify against ee0446b plus the new tests only; GREEN = the same verify against the worktree HEAD.",
+    "user_prompt":  {
+                        "raw":  "todo-sgb-whole-file-upload-overwrites-others-published-edits-20261022 -\u003e todo-sgb-upload-guard-upstream-baseline-20261022"
+                    },
+    "items":  [
+                  {
+                      "id":  "b1",
+                      "statement":  "backend v2.22.0 upload guard: -BaseCommit, Test-UploadBaseCurrent, every upload path calls Assert-UploadBasedOnUpstream, read -Ref prints ref-commit",
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File C:\\Users\\rumilu\\.claude\\executions\\cov-artifacts\\exec-20261022-sgb-upload-guard\\verify.ps1 -Root \u003ctree\u003e -Branch B1",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\cov-artifacts\\exec-20261022-sgb-upload-guard\\verify.ps1"
+                                       },
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "first_red_at":  "2026-10-22T02:59:39Z",
+                                    "green_at":  "2026-10-22T02:59:39Z",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-22T02:59:39Z",
+                                                        "result":  "RED",
+                                                        "note":  "RED: skill/synology-git-backend/tests/self/upload-guard-behavior.ps1 exit 1 : FAIL: Test-UploadBaseCurrent is not defined in upstream-baseline.ps1 | RED: skill/synology-git-backend/tests/self/upload-guard-static.ps1 exit 1 : FAIL: param block does not declare -BaseCommit; Assert-UploadBasedOnUpstream is not defined; action \u0027write\u0027 never calls Assert-UploadBasedOnUpstream; action \u0027write-commit\u0027 never calls Assert-UploadBasedOnUpstream; action \u0027push-files\u0027 never calls Assert-UploadBasedOnUpstream; action \u0027sync-upload-ahead\u0027 never calls Assert-UploadBasedOnUpstream; action \u0027archive-plan\u0027 never calls Assert-UploadBasedOnUpstream | RED: backend read -Ref does not print ref-commit="
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-22T02:59:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN: B1 all checks pass"
+                                                    }
+                                                ]
+                                }
+                  }
+              ]
+}

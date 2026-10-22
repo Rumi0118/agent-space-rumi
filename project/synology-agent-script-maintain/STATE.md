@@ -259,4 +259,5 @@
 | [sgb：NAS working tree 殘留只含 autostash 的 .git/rebase-merge 時，所有發布在 pull --rebase 失敗，修復序列應做成 backend action](items/todo-sgb-stale-rebase-merge-autostash-recover-20261021.md) | pending |
 | [synology-git-backend：sync-upload-ahead 遇 baseline guard 拒絕時，應提示「先 read 記錄 baseline」而不是只丟拒絕訊息](items/todo-sgb-sync-upload-ahead-auto-read-baseline-20261021.md) | pending |
 | [todo-fixorphan-flat-history-collides-with-section12-20261022](items/todo-fixorphan-flat-history-collides-with-section12-20261022.md) | pending |
+| [todo-sgb-upload-guard-upstream-baseline-20261022](items/todo-sgb-upload-guard-upstream-baseline-20261022/item.md) | pending |
 | [todo-execute-division-context-helper-20261022](items/todo-execute-division-context-helper-20261022.md) | pending |

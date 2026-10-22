@@ -1,4 +1,12 @@
-# synology-git-backend.ps1  (v2.21.0)
+# synology-git-backend.ps1  (v2.22.0)
+#
+# v2.22.0 (Upload guard): every whole-file upload (write, write-commit, push-files, sync-upload-ahead in every mode, archive-plan)
+# is judged against the freshly fetched upstream tip before anything is copied. The caller declares the commit it edited from with
+# -BaseCommit <sha>; the upload is refused when the file exists upstream, the upload is not upstream's own content, and either no
+# base was declared or upstream changed that file since the base (the refusal prints the changed lines). The check does not read
+# the force switch and does not use the .basehash sidecar (a sidecar proves only the last read, not the commit the edit started
+# from). Every call writes one audit line (force, base, upstream sha, result) to upload-guard-audit.log or -AuditLogPath. An older
+# backend rejects the unknown -BaseCommit parameter, so the caller fails closed. Logic: upstream-baseline.ps1 (Test-UploadBaseCurrent).
 #
 # v2.21.0 (Upstream baseline rule): "published", "which paths changed" and "state before the change" are judged against the
 # UPSTREAM commit (<UpstreamRemote>/<branch> after a fetch, or a given sha), never against the NAS main tree or a local clone's
@@ -499,7 +507,8 @@ param(
     [string]$Commit,
     [string]$LocalRepo,
     [string]$DeletePaths,
-    [string]$AuditLogPath
+    [string]$AuditLogPath,
+    [string]$BaseCommit
 )
 
 $ErrorActionPreference = 'Stop'
@@ -519,8 +528,8 @@ if ($Action -eq 'describe') {
     $meta = [ordered]@{
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
-        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','read-ref','fetch-upstream-ref','upstream-baseline')
-        version         = '2.21.0'
+        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard')
+        version         = '2.22.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -616,6 +625,7 @@ function Invoke-SSH-Silent {
 }
 
 function New-RemoteGitRunner {
+    # No GetNewClosure: a closure runs in a module scope that cannot see Get-ShQuote when the backend is called in-process (tests/self/upload-guard-runner-scope.ps1). The runner reads $Port, $sshKeyPath, $SshUser, $RemoteHost, $RemoteRoot from the script scope at call time.
     # v2.21.0: scriptblock for upstream-baseline.ps1 -- runs `git <args>` in the NAS main tree and returns Code + Out.
     # Nothing is thrown here; the upstream-baseline functions decide what a non-zero Code means.
     return {
@@ -628,7 +638,31 @@ function New-RemoteGitRunner {
             $c = $LASTEXITCODE
         } finally { $ErrorActionPreference = $prevEAP }
         return [pscustomobject]@{ Code = $c; Out = (($o | ForEach-Object { "$_" }) -join "`n") }
-    }.GetNewClosure()
+    }
+}
+
+function Assert-UploadBasedOnUpstream {
+    # v2.22.0: every whole-file upload is judged against the freshly fetched upstream tip. The caller declares the commit it
+    # edited from (-BaseCommit). This is never waived by the force switch (it does not read it) and does not use the
+    # .basehash sidecar. Writes one audit line per call, allowed or refused.
+    param([string]$ActionName, [string]$RemotePath, [string]$LocalFile, [bool]$ForceGiven)
+    $log = if ($AuditLogPath) { $AuditLogPath } else { Join-Path $PSScriptRoot 'upload-guard-audit.log' }
+    $tip = $null; $res = $null
+    try {
+        $run = New-RemoteGitRunner
+        $tip = Get-UpstreamTip -RunGit $run -Remote $UpstreamRemote -Branch $BranchName
+        $blob = Get-GitBlobSha -Bytes ([System.IO.File]::ReadAllBytes($LocalFile))
+        $res = Test-UploadBaseCurrent -RunGit $run -UpstreamRef $tip.Sha -BaseCommit $BaseCommit -Path $RemotePath -UploadBlob $blob
+    } catch {
+        $res = [pscustomobject]@{ Ok = $false; Message = "upload-guard: refusing to overwrite '$RemotePath': upstream could not be checked (fail-closed). $($_.Exception.Message)" }
+    }
+    $verdict = if ($res.Ok) { 'allow' } else { 'refuse' }
+    $tipSha = if ($tip) { $tip.Sha } else { '-' }
+    $baseTxt = if ($BaseCommit) { $BaseCommit } else { '-' }
+    try {
+        Add-Content -Path $log -Encoding UTF8 -Value "$((Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'))`t[upload-guard]`t$env:USERNAME@$env:COMPUTERNAME`taction=$ActionName`tforce=$ForceGiven`tbase=$baseTxt`tupstream=$tipSha`troot=$RemoteRoot`tpath=$RemotePath`tresult=$verdict"
+    } catch { }
+    if (-not $res.Ok) { throw $res.Message }
 }
 
 function Get-LocalFileHash {
@@ -1564,13 +1598,14 @@ switch ($Action) {
             $refTmp = "/tmp/sgb-ref-" + [guid]::NewGuid().ToString('N')
             $fetch = ''
             if ($Ref.StartsWith("$UpstreamRemote/")) { $fetch = "git fetch -q '$UpstreamRemote' && " }
-            $prepCmd = "cd '$RemoteRoot' && ${fetch}git cat-file --filters '${Ref}:${RemotePath}' > '$refTmp'"
+            $prepCmd = "cd '$RemoteRoot' && ${fetch}git cat-file --filters '${Ref}:${RemotePath}' > '$refTmp' && git rev-parse '${Ref}^{commit}'"
             $refLocalDir = Split-Path -Parent $LocalFile
             if ($refLocalDir -and -not (Test-Path $refLocalDir)) { New-Item -ItemType Directory $refLocalDir | Out-Null }
             $partial = "$LocalFile.sgbref.part"
             $refOk = $false
             try {
-                $null = Invoke-SSH -RemoteCmd $prepCmd -Desc "read -Ref $Ref $RemotePath"
+                $prepOut = Invoke-SSH -RemoteCmd $prepCmd -Desc "read -Ref $Ref $RemotePath"
+                $refCommit = @(@($prepOut) | ForEach-Object { "$_".Trim() } | Where-Object { $_ -match '^[0-9a-f]{40}$' }) | Select-Object -Last 1
                 $prevEAP = $ErrorActionPreference
                 $ErrorActionPreference = 'Continue'
                 try {
@@ -1584,6 +1619,7 @@ switch ($Action) {
                 Set-Content -Path "$LocalFile.basehash" -Value $hash -Encoding ASCII -NoNewline
                 $refOk = $true
                 Write-Output "OK read -Ref ${Ref}: $RemotePath -> $LocalFile (baseline sha256=$hash recorded)"
+                if ($refCommit) { Write-Output "ref-commit=$refCommit (pass as -BaseCommit when you upload an edit of this file)" }
             } finally {
                 Invoke-SSH-Silent -RemoteCmd "rm -f '$refTmp'" | Out-Null
                 if (Test-Path -LiteralPath $partial) { Remove-Item -LiteralPath $partial -ErrorAction SilentlyContinue }
@@ -1638,6 +1674,9 @@ switch ($Action) {
         if (-not $Force) {
             Assert-BaselineAllowsWrite -RemotePath $RemotePath -LocalFile $LocalFile -RemoteRoot $RemoteRoot
         }
+
+        # v2.22.0: the upload must be based on the upstream copy; the force switch does not waive this.
+        Assert-UploadBasedOnUpstream -ActionName 'write' -RemotePath $RemotePath -LocalFile $LocalFile -ForceGiven ([bool]$Force)
 
         # Ensure parent directory exists on remote
         Invoke-SSH -RemoteCmd "mkdir -p '$parentDir'" -Desc "mkdir -p $parentDir" | Out-Null
@@ -1714,6 +1753,9 @@ switch ($Action) {
                 throw $origErr
             }
         }
+
+        # v2.22.0: the upload must be based on the upstream copy; the force switch does not waive this.
+        Assert-UploadBasedOnUpstream -ActionName 'write-commit' -RemotePath $RemotePath -LocalFile $LocalFile -ForceGiven ([bool]$Force)
 
         # Ensure parent directory exists on remote, then upload (same as 'write').
         Invoke-SSH -RemoteCmd "mkdir -p '$parentDir'" -Desc "mkdir -p $parentDir" | Out-Null
@@ -1972,6 +2014,11 @@ switch ($Action) {
             }
         }
 
+        # v2.22.0: every entry must be based on the upstream copy, in every mode; the force switch does not waive this.
+        foreach ($it in $suaItems) {
+            Assert-UploadBasedOnUpstream -ActionName 'sync-upload-ahead' -RemotePath $it.remote -LocalFile $it.local -ForceGiven ([bool]$Force)
+        }
+
         Write-Output "=== sync-upload-ahead: prechecks passed for $($suaItems.Count) file(s); starting scp ==="
 
         # Phase 3: scp uploads. Deletes are layered on AFTER all uploads land
@@ -2166,6 +2213,8 @@ of the same source was already committed).
             Invoke-SSH -RemoteCmd "mkdir -p '$parentDir'" -Desc "mkdir -p $parentDir" | Out-Null
 
             # SCP upload.
+            # v2.22.0: the archive must not replace an upstream copy it was not based on; the force switch does not waive this.
+            Assert-UploadBasedOnUpstream -ActionName 'archive-plan' -RemotePath $remotePath -LocalFile $tempArchive -ForceGiven ([bool]$Force)
             $prevEAP = $ErrorActionPreference
             $ErrorActionPreference = 'Continue'
             try {
@@ -2332,6 +2381,11 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
             foreach ($it in $items) {
                 Assert-BaselineAllowsWrite -RemotePath $it.remote -LocalFile $it.local -RemoteRoot $RemoteRoot
             }
+        }
+
+        # v2.22.0: every entry must be based on the upstream copy; the force switch does not waive this.
+        foreach ($it in $items) {
+            Assert-UploadBasedOnUpstream -ActionName 'push-files' -RemotePath $it.remote -LocalFile $it.local -ForceGiven ([bool]$Force)
         }
 
         Write-Output "=== push-files: prechecks passed for $($items.Count) file(s); starting scp ==="
