@@ -18,7 +18,7 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（131 項）
+## 已完成索引表（132 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -153,8 +153,9 @@
 | 2026-09-08 | noise-guard 對「單一新檔案、全新目錄」與「多檔全新目錄」的 `-Paths` 用法剛好相反，已解決（backend v2.13.0 起 noise-guard 支援目錄前綴比對，2026-10-08 核實歸檔） | [archive/done-noise-guard-single-vs-multi-file-20260908.md](archive/done-noise-guard-single-vs-multi-file-20260908.md) |
 | 2026-10-08 | 2026-09-08 新增待辦：`publish` pull 出現 `Cannot rebase onto multiple branches`——已由根因修復解決：backend v2.17.0 起 pull 改為 `git pull --rebase --autostash origin <目前分支>`、push 同樣指定分支名，不再需要手動補 `git push` | [archive/done-pull-rebase-multiple-branches-20260908.md](archive/done-pull-rebase-multiple-branches-20260908.md) |
 | 2026-10-08 | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇 peer noise 檔使 `git pull --rebase origin` 失敗——已解決：backend v2.17.0 pull 加 `--autostash` 與明確分支名（取代舊待辦的「失敗改走 ssh push」，使用者 2026-10-08 裁示），測試 `tests/publish-pull-autostash.tests.ps1` | [archive/done-publish-ignorenoise-rebase-fail-20260914.md](archive/done-publish-ignorenoise-rebase-fail-20260914.md) |
+| 2026-10-22 | 2026-10-22 新增機制待辦（/auto-project-run 第 10 輪）：發布時 read 到本機 clone 實際路徑再 sync-upload-ahead，本機 clone 留下已發布檔的未提交副本，close-check 判 DIRTY、/space-install 拒絕（9a2d）；方向：編輯檔放 clone 外或發布後比對還原；已完成（2026-10-22 /project-run）：backend v2.23.0，sync-upload-ahead 發布後還原 blob 相同的本機副本、不同的只印 LEFT 路徑，T 與 /gate-qa 通過 | [archive/done-sgb-publish-recipe-leaves-local-clone-dirty-20261022/item.md](archive/done-sgb-publish-recipe-leaves-local-clone-dirty-20261022/item.md) |
 
-## 待辦索引表（86 項）
+## 待辦索引表（89 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -243,8 +244,11 @@
 | 2026-10-22 | todo-space-install-orphaned-archive-session-20261022 | [todo-space-install-orphaned-archive-session-20261022](items/todo-space-install-orphaned-archive-session-20261022.md) |
 | 2026-10-22 | gate-qa reviewer note: STATE.md bullet adds MISPLACED/ERROR wording beyond criterion 9 (2026-10-22) | [todo-gate-qa-note-state-bullet-extra-wording-20261022](items/todo-gate-qa-note-state-bullet-extra-wording-20261022.md) |
 | 2026-10-22 | gate-qa reviewer note: item holds the user instruction only as quoted table fragments (2026-10-22) | [todo-gate-qa-verbatim-instruction-block-missing-in-item-20261022](items/todo-gate-qa-verbatim-instruction-block-missing-in-item-20261022.md) |
-| 2026-10-22 | 2026-10-22 新增機制待辦（/auto-project-run 第 10 輪）：發布時 read 到本機 clone 實際路徑再 sync-upload-ahead，本機 clone 留下已發布檔的未提交副本，close-check 判 DIRTY、/space-install 拒絕（9a2d）；方向：編輯檔放 clone 外或發布後比對還原 | [items/todo-sgb-publish-recipe-leaves-local-clone-dirty-20261022.md](items/todo-sgb-publish-recipe-leaves-local-clone-dirty-20261022.md) |
 | 2026-10-22 | 取 Jenkins build console 並彙整逐機逐測項結果的步驟重複手寫，應固化成 script | [todo-script-jenkins-build-result-summary-20261022](items/todo-script-jenkins-build-result-summary-20261022.md) |
+| 2026-10-22 | todo-execute-item-complete-record-created-at-order-20261022 | [todo-execute-item-complete-record-created-at-order-20261022](items/todo-execute-item-complete-record-created-at-order-20261022.md) |
+| 2026-10-22 | todo-execute-item-verify-script-root-param-undocumented-20261022 | [todo-execute-item-verify-script-root-param-undocumented-20261022](items/todo-execute-item-verify-script-root-param-undocumented-20261022.md) |
+| 2026-10-22 | todo-sgb-restore-nonhex-sha-branch-untested-20261022 | [todo-sgb-restore-nonhex-sha-branch-untested-20261022](items/todo-sgb-restore-nonhex-sha-branch-untested-20261022.md) |
+| 2026-10-22 | todo-sgb-spec-core-doc-rule-not-checked-20261022 | [todo-sgb-spec-core-doc-rule-not-checked-20261022](items/todo-sgb-spec-core-doc-rule-not-checked-20261022.md) |
 
 ## Blockers
 

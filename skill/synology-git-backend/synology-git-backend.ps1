@@ -1,4 +1,8 @@
-# synology-git-backend.ps1  (v2.22.1)
+# synology-git-backend.ps1  (v2.23.0)
+#
+# v2.23.0: after a successful sync-upload-ahead, Restore-PublishedLocalCopies (upstream-baseline.ps1) reverts each FileMap 'local' that is the
+# local clone's own working copy of the published path when its blob equals the published commit's blob (RESTORED: <path>); a copy whose
+# blob differs is only printed (LEFT: <path>). Tested by tests/self/publish-restore-local-copy.ps1.
 #
 # v2.22.0 (Upload guard): every whole-file upload (write, write-commit, push-files, sync-upload-ahead in every mode, archive-plan)
 # is judged against the freshly fetched upstream tip before anything is copied. The caller declares the commit it edited from with
@@ -529,7 +533,7 @@ if ($Action -eq 'describe') {
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
         capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard')
-        version         = '2.22.1'
+        version         = '2.23.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -1977,7 +1981,7 @@ switch ($Action) {
         # working tree (shared with peers, possibly dirty / behind origin) is never touched. Taxonomy
         # (above), the remote lock and its heartbeat stay on the MAIN $RemoteRoot -- they derive their
         # paths from it and would silently no-op if handed the worktree path.
-        $suaRoot = $RemoteRoot; $suaBranch = $null; $suaWt = $null
+        $suaRoot = $RemoteRoot; $suaBranch = $null; $suaWt = $null; $suaSha = ''
         try {
         if ($TempWorktree) {
             $suaScope = @($suaItems | ForEach-Object { [string]$_.remote }) + @($suaDeleteList)
@@ -2068,9 +2072,17 @@ switch ($Action) {
             -Port $Port -SshUser $SshUser -RemoteHost $RemoteHost -SshKeyPath $sshKeyPath `
             -SkipRebase:$SkipRebase -LockToken $lockToken -IgnoreNoise:$IgnoreNoise -AuditLogPath $AuditLogPath `
             -WarnOnPushFailure -AllowUnknownPaths
+        # v2.23.0: the commit that holds the published blobs; read only after the publish returned (a publish that threw never gets here).
+        $suaSha = ([string](Invoke-SSH-Silent -RemoteCmd "cd $suaRoot && git rev-parse HEAD")).Trim()
         } finally {
             if ($suaWt) { Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && (git worktree remove --force '$suaWt' >/dev/null 2>&1; rm -rf '$suaWt'; git worktree prune)" | Out-Null }
         }
+
+        # v2.23.0: an uncommitted copy of a published file would keep the local clone DIRTY. Revert it only when its blob equals the published
+        # blob (read from the published commit in the NAS repo, never from the local file); a different copy is only printed.
+        if ($suaSha -match '^[0-9a-f]{40}$') {
+            Restore-PublishedLocalCopies -Entries $suaItems -GetPublishedBlob { param($p) ([string](Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git rev-parse ${suaSha}:$(Get-ShQuote $p)")).Trim() }
+        } else { Write-Output 'NOTE: published commit sha unknown; local copies were not restored' }
 
         Show-PostCommitReminders
         Show-ProjectGovernanceReminder -TouchedPaths $script:SgbLastCommittedPaths

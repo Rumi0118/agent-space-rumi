@@ -209,3 +209,47 @@ function Test-UploadBaseCurrent {
     $lines = @("$($d.Out)" -split "`n" | Select-Object -First 40)
     return (Refuse ("upstream changed this file since your base ($baseSha). Re-read it (read -Ref), reapply your edit on top, and upload again.`n  changed upstream since your base:`n" + (($lines | ForEach-Object { "    $_" }) -join "`n")))
 }
+
+# ---- v2.23.0: restore the clone's working copy of a published file ----
+# After sync-upload-ahead publishes, a FileMap 'local' that is the local clone's own working copy of the published path
+# (same path relative to the work tree top level as 'remote') is an uncommitted copy of what is now published; it keeps the
+# clone dirty (the sync-status DIRTY / install refusal that peers then cannot attribute). This function reverts such a copy
+# only when its blob is byte-identical to the blob the published commit holds, so no work can be lost; a differing copy is
+# only reported. No ssh of its own: the published blob comes from the -GetPublishedBlob scriptblock (param($remotePath) ->
+# 40-hex blob sha or $null), so the same logic runs against the NAS commit and against a temp repo in tests.
+# Output lines: 'RESTORED: <path>' and 'LEFT: <path> (<reason>)'. ASCII only.
+function Restore-PublishedLocalCopies {
+    param([object[]]$Entries, [scriptblock]$GetPublishedBlob)
+    $prevEAP = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    try {
+        foreach ($e in @($Entries)) {
+            $local = [string]$e.local; $remote = ([string]$e.remote).Trim('/')
+            if (-not $local -or -not $remote -or -not (Test-Path -LiteralPath $local -PathType Leaf)) { continue }
+            $full = (Resolve-Path -LiteralPath $local).ProviderPath
+            $dir = Split-Path -Parent $full
+            $leaf = Split-Path -Leaf $full
+            $top = @(& git -C $dir rev-parse --show-toplevel 2>$null | ForEach-Object { "$_" })
+            if ($LASTEXITCODE -ne 0 -or $top.Count -eq 0 -or -not $top[0].Trim()) { continue }
+            $prefix = @(& git -C $dir rev-parse --show-prefix 2>$null | ForEach-Object { "$_" })
+            if ($LASTEXITCODE -ne 0) { continue }
+            $rel = ($(if ($prefix.Count -gt 0) { $prefix[0].Trim() } else { '' })) + $leaf
+            if ($rel -cne $remote) { continue }
+            $topDir = $top[0].Trim()
+            $st = @(& git -C $topDir status --porcelain -- $rel 2>$null | ForEach-Object { "$_" })
+            if ($st.Count -eq 0) { continue }
+            $localBlob = (@(& git -C $topDir hash-object --no-filters -- $rel 2>$null | ForEach-Object { "$_" }) | Select-Object -First 1)
+            $pubBlob = $null
+            try { $pubBlob = "$(& $GetPublishedBlob $remote)".Trim() } catch { $pubBlob = $null }
+            if ($pubBlob -notmatch '^[0-9a-f]{40}$') { Write-Output "LEFT: $rel (published blob could not be read)"; continue }
+            if ("$localBlob".Trim() -ne $pubBlob) { Write-Output "LEFT: $rel (differs from the published copy)"; continue }
+            & git -C $topDir ls-files --error-unmatch -- $rel 2>$null | Out-Null
+            if ($LASTEXITCODE -eq 0) {
+                & git -C $topDir checkout HEAD -- $rel 2>$null | Out-Null
+                if ($LASTEXITCODE -ne 0) { Write-Output "LEFT: $rel (git checkout HEAD failed)"; continue }
+            } else {
+                Remove-Item -LiteralPath $full
+            }
+            Write-Output "RESTORED: $rel"
+        }
+    } finally { $ErrorActionPreference = $prevEAP }
+}

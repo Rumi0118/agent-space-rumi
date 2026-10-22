@@ -1,0 +1,15 @@
+---
+status: todo
+original_date: 2026-10-22
+source: project-run todo-sgb-publish-recipe-leaves-local-clone-dirty-20261022 的 /gate-qa 第 1 輪 note
+---
+
+# item 對應表把「核心運作文件 SPEC.md」指向只檢查 SKILL／README diff 的標準，SPEC.md 規則本身沒有檢查條件
+
+## 觀察到的現象
+
+- 原話提到 Synology-git-backend-SPEC.md 與 SKILL.md 為核心運作文件；對應表第 4 列指向第 12 至 15 條，這些只檢查 SKILL／README 差異與變更集，SPEC.md 的規則本身沒有被檢查的條件。判為鬆散指向，不算漏掉原話。
+
+## 讓問題不再出現的方向（待 Plan 決定）
+
+- 評估是否要在後續 SPEC 修訂時把 sync-upload-ahead 還原規則寫進 SPEC.md 並加檢查。
