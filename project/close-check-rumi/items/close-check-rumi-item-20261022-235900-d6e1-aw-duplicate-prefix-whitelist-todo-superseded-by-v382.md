@@ -5,7 +5,7 @@
 
 ```reverify
 check: nas ls /home/jenkins/agent-workspace/asset-maintain/token-saving/items
-still-true-if: contains todo-state-items-consistency-folder-prefix-whitelist.md
+still-true-if: contains todo-state-items-consistency-folder-prefix-whitelist
 ```
 
 ## 為什麼 agent 不能直接處理
