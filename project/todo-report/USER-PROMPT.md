@@ -5,3 +5,7 @@
 
 https://office.synology.com/oo/r/16StZhR6bze5j8VLapZFkjvJqkWwPDil#heading_id=E3uk8VfMDo
 這個是我的 weekly report
+
+---
+
+利用 /home/jenkins/agent-knowledge/synology-office/synoagentcli 讀取那個 office 檔案
