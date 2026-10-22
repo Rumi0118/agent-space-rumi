@@ -26,3 +26,8 @@ source: /auto-project-run 2026-10-22 第 8 輪（盤點時呼叫 fetch-upstream-
 - 把 local-only 判斷移到 `Resolve-IdentityDefaults` 之前（local-only action 不讀 config）。
 - 補一個 self-test：`SGB_CONFIG_PATH` 指向不存在的檔、不帶身分參數，從主腳本入口跑 `fetch-upstream-ref -DryRun`，期望不出現 `Identity config not found`。
 - 檢討 v2.21.0 新 action 是否都有「從主腳本入口跑一次」的測試（與 shquote 項一起看）。
+
+## 追加（2026-10-22，/auto-project-run 第 9 輪）
+
+- repo 已升到 v2.22.0（`0bcda2f`，upload guard），順序問題仍在：`Resolve-IdentityDefaults` 在第 543 行、`$localOnlyAction` 在第 551–552 行（上方第 534／542 行是 v2.21.0 的行號）。修的時候以 repo 現行版本為準。
+- 本機部署副本仍是 v2.21.0（`~/.claude/skills/synology-git-backend/SKILL.md` 第 4 行），repo 已是 v2.22.0；部署副本落後屬 [[todo-sgb-wrapper-docs-old-copy-sentence-20261022]] 一類，本項不處理。
