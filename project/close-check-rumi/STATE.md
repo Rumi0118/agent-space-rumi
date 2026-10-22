@@ -340,6 +340,7 @@
 | [驗證型 item（R10 準則）Contract 審查第 2 輪被腳本判 STOP，尚未進到驗證](items/close-check-rumi-item-20261022-141500-9d2f-verify-r10-item-contract-review-stop-at-round2.md) | pending |
 | [2026-10-22 14:38 收尾：本機 agent-space-rumi clone DIRTY 且落後 29 commit、NAS agent-workspace 他人 WIP 未納入](items/close-check-rumi-item-20261022-143800-9a2d-local-space-clone-dirty-29-behind-and-aw-nas-peer-wip.md) | pending |
 | [2026-10-22 14:45 收尾：synocam agent 觸發 Jenkins build #2（違反新準則 D015）、NAS agent-workspace 仍有 synocam 他人 WIP](items/close-check-rumi-item-20261022-144557-7c41-synocam-agent-triggered-jenkins-build2-and-aw-peer-wip.md) | pending |
+| [2026-10-22 15:50 收尾：本機 agent-workspace clone 領先 13／落後 502 且有未提交修改、NAS agent-workspace 有他人未推送 commit](items/close-check-rumi-item-20261022-155000-3c8e-local-aw-clone-diverged-ahead13-behind502-dirty-and-nas-aw-peer-unpushed.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
