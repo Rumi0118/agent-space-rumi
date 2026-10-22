@@ -1,14 +1,14 @@
 # publish.ps1 -- publish the worktree HEAD (relative to fetched origin/master) to the agent-space-rumi NAS through the
 # v2.22.0 backend of the worktree: sync-upload-ahead -TempWorktree with -BaseCommit = origin/master tip (upload guard).
-param([string]$Wt = 'C:/Users/rumilu/AppData/Local/Temp/wt-sgbguard', [string]$RemoteRoot = '/home/jenkins/agent-space-rumi', [string]$Msg = 'sgb v2.22.0 upload guard: -BaseCommit upstream baseline guard on every upload path (todo-sgb-upload-guard-upstream-baseline-20261022)')
+param([string]$Since = '', [string]$Base = '', [string]$Wt = 'C:/Users/rumilu/AppData/Local/Temp/wt-sgbguard', [string]$RemoteRoot = '/home/jenkins/agent-space-rumi', [string]$Msg = 'sgb v2.22.0 upload guard: -BaseCommit upstream baseline guard on every upload path (todo-sgb-upload-guard-upstream-baseline-20261022)')
 $ErrorActionPreference = 'Stop'
 $enc = [Text.UTF8Encoding]::new($false)
 Set-Location $Wt
-& git fetch -q origin master
-$base = ("$(& git rev-parse --verify 'origin/master^{commit}')").Trim()
-& git merge-base --is-ancestor $base HEAD
-if ($LASTEXITCODE -ne 0) { throw "origin/master $base is not an ancestor of HEAD; merge it first" }
-$lines = @(& git -c core.quotepath=false diff --name-status --no-renames $base HEAD)
+if (-not $Base) { & git fetch -q origin master }
+$base = if ($Base) { $Base } else { ("$(& git rev-parse --verify 'origin/master^{commit}')").Trim() }
+if (-not $Base) { & git merge-base --is-ancestor $base HEAD }
+if (-not $Base -and $LASTEXITCODE -ne 0) { throw "origin/master $base is not an ancestor of HEAD; merge it first" }
+$lines = @(& git -c core.quotepath=false diff --name-status --no-renames $(if ($Since) { $Since } else { $base }) HEAD)
 $tmp = Join-Path ([IO.Path]::GetTempPath()) ('sgbpub-' + [guid]::NewGuid().ToString('N')); New-Item -ItemType Directory $tmp | Out-Null
 $map = @(); $del = @()
 foreach ($l in $lines) {
