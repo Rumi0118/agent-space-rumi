@@ -155,7 +155,7 @@
 | 2026-10-08 | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇 peer noise 檔使 `git pull --rebase origin` 失敗——已解決：backend v2.17.0 pull 加 `--autostash` 與明確分支名（取代舊待辦的「失敗改走 ssh push」，使用者 2026-10-08 裁示），測試 `tests/publish-pull-autostash.tests.ps1` | [archive/done-publish-ignorenoise-rebase-fail-20260914.md](archive/done-publish-ignorenoise-rebase-fail-20260914.md) |
 | 2026-10-22 | 2026-10-22 新增機制待辦（/auto-project-run 第 10 輪）：發布時 read 到本機 clone 實際路徑再 sync-upload-ahead，本機 clone 留下已發布檔的未提交副本，close-check 判 DIRTY、/space-install 拒絕（9a2d）；方向：編輯檔放 clone 外或發布後比對還原；已完成（2026-10-22 /project-run）：backend v2.23.0，sync-upload-ahead 發布後還原 blob 相同的本機副本、不同的只印 LEFT 路徑，T 與 /gate-qa 通過 | [archive/done-sgb-publish-recipe-leaves-local-clone-dirty-20261022/item.md](archive/done-sgb-publish-recipe-leaves-local-clone-dirty-20261022/item.md) |
 
-## 待辦索引表（91 項）
+## 待辦索引表（92 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -249,7 +249,8 @@
 | 2026-10-22 | todo-execute-item-verify-script-root-param-undocumented-20261022 | [todo-execute-item-verify-script-root-param-undocumented-20261022](items/todo-execute-item-verify-script-root-param-undocumented-20261022.md) |
 | 2026-10-22 | todo-sgb-restore-nonhex-sha-branch-untested-20261022 | [todo-sgb-restore-nonhex-sha-branch-untested-20261022](items/todo-sgb-restore-nonhex-sha-branch-untested-20261022.md) |
 | 2026-10-22 | todo-sgb-spec-core-doc-rule-not-checked-20261022 | [todo-sgb-spec-core-doc-rule-not-checked-20261022](items/todo-sgb-spec-core-doc-rule-not-checked-20261022.md) |
-| 2026-10-22 | 2026-10-22 新增機制待辦（/auto-project-run 第 11 輪）：STATE.md 表頭「（N 項）」計數靠人手維護，-FixOrphan／archive_item.py 都不更新、一致性檢查不比對，4ec203a 起待辦表頭少 1（89 vs 90，本輪改為實際 91）；方向：加 COUNT-MISMATCH 檢查並由 helper 同步更新 | [items/todo-state-table-header-count-not-maintained-20261022.md](items/todo-state-table-header-count-not-maintained-20261022.md) |
+| 2026-10-22 | 2026-10-22 新增機制待辦（/auto-project-run 第 11 輪）：STATE.md 表頭「（N 項）」計數靠人手維護，-FixOrphan／archive_item.py 都不更新、一致性檢查不比對，4ec203a 起待辦表頭少 1（89 vs 90，本輪改為實際 91）；方向：加 COUNT-MISMATCH 檢查並由 helper 同步更新 | [items/todo-state-table-header-count-not-maintained-20261022/item.md](items/todo-state-table-header-count-not-maintained-20261022/item.md) |
+| 2026-10-22 | todo-sgb-publish-lf-normalizes-crlf-files-20261022 | [todo-sgb-publish-lf-normalizes-crlf-files-20261022](items/todo-sgb-publish-lf-normalizes-crlf-files-20261022.md) |
 
 ## Blockers
 
@@ -269,7 +270,7 @@
   `todo-`／`todo-backlog-` 前綴，不重寫內容），並把索引表列從「待辦索引表」移到「已完成索引表」、
   連結目標同步改成 `archive/<原檔名>.md`（2026-09-25 起採用 `archive/` 慣例，取代此前的
   「原地把 `todo-` 改名 `done-`」做法）。
-- 任何流程（`/close-check-rumi` Intent 2、`/project-run` 執行中新開 item、一般 session 記成 item 等）新增 `items/` 下的檔案後、發布前，先對該專案跑 `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath <專案根目錄> -FixOrphan` 補上索引列（冪等，對任一專案通用）：補的列落在「## 待辦索引表」（或對應已完成表）內、照該表的欄位格式（日期／摘要／檔案）產生，找不到表頭＋分隔列時印 `ERROR:`、exit 1 且不改 STATE.md、不猜位置；一致性檢查另對落在表外的 `items/` 列印 `MISPLACED: <路徑>`（exit 1）。再把 item 與 `STATE.md` 同一個 commit 發布；exit 非 0 不發布。
+- 任何流程（`/close-check-rumi` Intent 2、`/project-run` 執行中新開 item、一般 session 記成 item 等）新增 `items/` 下的檔案後、發布前，先對該專案跑 `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath <專案根目錄> -FixOrphan` 補上索引列（冪等，對任一專案通用）：補的列落在「## 待辦索引表」（或對應已完成表）內、照該表的欄位格式（日期／摘要／檔案）產生，找不到表頭＋分隔列時印 `ERROR:`、exit 1 且不改 STATE.md、不猜位置；一致性檢查另對落在表外的 `items/` 列印 `MISPLACED: <路徑>`（exit 1）；表頭帶「（N 項）」的表，N 與表內資料列數不同時印 `COUNT-MISMATCH: <表頭> header=N rows=M`（exit 1），`-FixOrphan` 會把 N 改成列數並印 `FIXED-COUNT:`（補列後與沒有列可補時都會改），所以搬列、補列後不必手改表頭計數。再把 item 與 `STATE.md` 同一個 commit 發布；exit 非 0 不發布。
 - 大量瑣碎待辦仍可暫時併入既有 `items/todo-backlog-*.md` 對應子主題檔案，不必每則都獨立成檔，
   除非主題與現有子項明顯不同。
 

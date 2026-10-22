@@ -1,0 +1,36 @@
+{
+    "execution_id":  "exec-20261022-count-header-b2",
+    "status":  "COMPLETE",
+    "note":  "Recorded after the implementation. RED = this verify against the pre-change script (B1) or the pre-change STATE.md at 4657615 (B2); GREEN = the same verify against the changed state.",
+    "user_prompt":  {
+                        "raw":  "todo-state-table-header-count-not-maintained-20261022"
+                    },
+    "items":  [
+                  {
+                      "id":  "b2",
+                      "statement":  "STATE.md heading counts equal their rows (consistency exit 0, no COUNT-MISMATCH) and the new-item recording bullet names COUNT-MISMATCH / FIXED-COUNT",
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File C:\\Users\\rumilu\\.claude\\executions\\cov-artifacts\\exec-20261022-count-header\\verify.ps1 -Branch B2 ...",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\cov-artifacts\\exec-20261022-count-header\\verify.ps1"
+                                       },
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "first_red_at":  "2026-10-22T09:31:41Z",
+                                    "green_at":  "2026-10-22T09:31:41Z",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-22T09:31:41Z",
+                                                        "result":  "RED",
+                                                        "note":  "RED: STATE.md bullet does not mention COUNT-MISMATCH / FIXED-COUNT"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-22T09:31:41Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN: consistency exit 0, no COUNT-MISMATCH. "
+                                                    }
+                                                ]
+                                }
+                  }
+              ]
+}

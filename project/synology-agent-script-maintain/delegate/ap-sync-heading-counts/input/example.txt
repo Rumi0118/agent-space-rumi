@@ -1,0 +1,7 @@
+Python string literals (the \u escapes are written exactly like this in the source):
+
+text = "# Index\n\n## Pending \uff083 \u9805\uff09\n\n| a | b |\n|---|---|\n| 1 | 2 |\n| 3 | 4 |\n\nend\n"
+
+sync_heading_counts(text) == "# Index\n\n## Pending \uff082 \u9805\uff09\n\n| a | b |\n|---|---|\n| 1 | 2 |\n| 3 | 4 |\n\nend\n"
+
+Here the table has 2 data rows (the lines after |---|---|), so the 3 in the heading line becomes 2.

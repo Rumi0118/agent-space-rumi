@@ -1,0 +1,36 @@
+{
+    "execution_id":  "exec-20261022-count-header-b1",
+    "status":  "COMPLETE",
+    "note":  "Recorded after the implementation. RED = this verify against the pre-change script (B1) or the pre-change STATE.md at 4657615 (B2); GREEN = the same verify against the changed state.",
+    "user_prompt":  {
+                        "raw":  "todo-state-table-header-count-not-maintained-20261022"
+                    },
+    "items":  [
+                  {
+                      "id":  "b1",
+                      "statement":  "check-state-items-consistency.ps1 v3.8.3: COUNT-MISMATCH report (exit 1) and -FixOrphan FIXED-COUNT rewrite, with the new self-test, SKILL section 11 and README",
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File C:\\Users\\rumilu\\.claude\\executions\\cov-artifacts\\exec-20261022-count-header\\verify.ps1 -Branch B1 ...",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\cov-artifacts\\exec-20261022-count-header\\verify.ps1"
+                                       },
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "first_red_at":  "2026-10-22T09:31:35Z",
+                                    "green_at":  "2026-10-22T09:31:35Z",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-22T09:31:35Z",
+                                                        "result":  "RED",
+                                                        "note":  "RED: mismatch not reported. exit=0 "
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-22T09:31:35Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN: COUNT-MISMATCH reported (exit 1) and FixOrphan rewrote the count (FIXED-COUNT, exit 0)"
+                                                    }
+                                                ]
+                                }
+                  }
+              ]
+}

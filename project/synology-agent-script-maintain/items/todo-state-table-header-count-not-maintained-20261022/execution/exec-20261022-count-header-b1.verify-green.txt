@@ -1,0 +1,1 @@
+GREEN: COUNT-MISMATCH reported (exit 1) and FixOrphan rewrote the count (FIXED-COUNT, exit 0)

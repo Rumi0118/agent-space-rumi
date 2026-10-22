@@ -338,14 +338,10 @@
 | [agent-workspace 有 synocam 他人 WIP 未同步；token-saving 第 2 輪 TS FAIL 三項裁示待定](items/close-check-rumi-item-20261022-134921-a1b2-aw-synocam-wip-skipped-and-token-saving-ts-fail.md) | pending |
 | [本機 agent-framework 與 agent-knowledge 有兩筆 stash，內容與上游相同只差換行格式](items/close-check-rumi-item-20261022-134921-c3d4-local-fw-ak-stash-identical-to-origin.md) | pending |
 | [驗證型 item（R10 準則）Contract 審查第 2 輪被腳本判 STOP，尚未進到驗證](items/close-check-rumi-item-20261022-141500-9d2f-verify-r10-item-contract-review-stop-at-round2.md) | pending |
-| [2026-10-22 14:38 收尾：本機 agent-space-rumi clone DIRTY 且落後 29 commit、NAS agent-workspace 他人 WIP 未納入](archive/close-check-rumi-item-20261022-143800-9a2d-local-space-clone-dirty-29-behind-and-aw-nas-peer-wip.md) | 已解決（2026-10-22：reverify.py 判 RESOLVED；本機 agent-space-rumi clone 與 NAS agent-workspace `git status --short` 皆已空，本輪已 ff 追平並重跑 /space-install 得 RESULT: OK，屬事實類）|
+| [2026-10-22 14:38 收尾：本機 agent-space-rumi clone DIRTY 且落後 29 commit、NAS agent-workspace 他人 WIP 未納入](items/close-check-rumi-item-20261022-143800-9a2d-local-space-clone-dirty-29-behind-and-aw-nas-peer-wip.md) | pending |
 | [2026-10-22 14:45 收尾：synocam agent 觸發 Jenkins build #2（違反新準則 D015）、NAS agent-workspace 仍有 synocam 他人 WIP](items/close-check-rumi-item-20261022-144557-7c41-synocam-agent-triggered-jenkins-build2-and-aw-peer-wip.md) | pending |
 | [2026-10-22 15:50 收尾：本機 agent-workspace clone 領先 13／落後 502 且有未提交修改、NAS agent-workspace 有他人未推送 commit](items/close-check-rumi-item-20261022-155000-3c8e-local-aw-clone-diverged-ahead13-behind502-dirty-and-nas-aw-peer-unpushed.md) | pending |
 | [reverify 有 7 筆 item 的檢查寫成他機路徑或已不存在的路徑，本機無法判定](items/close-check-rumi-item-20261022-155200-55cd-reverify-7-items-machine-specific-paths-unjudgeable.md) | pending |
-| [2026-10-22 17:00 收尾：本機 agent-space-rumi clone 分岔（ahead 2／behind 41）且有舊髒檔，已備份後對齊上游](items/close-check-rumi-item-20261022-170000-8e5b-local-space-clone-diverged-dirty-realigned-backup-branch.md) | pending |
-| [2026-10-22 收尾：NAS 端 agent-workspace 有他人未提交異動，本輪未碰、未完全同步](archive/close-check-rumi-item-20261022-231500-b4c7-agent-workspace-peer-wip-skipped-at-close.md) | 已解決（2026-10-22 重驗：NAS aw status 乾淨，他人 WIP 已提交） |
-| [2026-10-22 收尾：token-saving 的 `todo-state-items-consistency-folder-prefix-whitelist` 與已完成的 project-run v3.8.2 重複，item 仍開著](items/close-check-rumi-item-20261022-235900-d6e1-aw-duplicate-prefix-whitelist-todo-superseded-by-v382.md) | pending |
-| [2026-10-22 收尾：reverify block 用 `ls` 比對 item 檔名，item 轉成資料夾後會誤判 RESOLVED](items/close-check-rumi-item-20261022-183600-a7f3-reverify-ls-filename-breaks-after-folder-conversion.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers

@@ -120,35 +120,50 @@ def rewrite_links_in_tree(root, old_rel, new_rel):
     return changed_count
 
 
+def sync_heading_counts(text):
+    lines = text.split('\n')
+    n = len(lines)
+    i = 0
+    while i < n:
+        if re.match(r'^\s*\|', lines[i]) and i + 1 < n:
+            sep = lines[i + 1]
+            if re.match(r'^\s*\|[\s:|-]+\|\s*$', sep) and '-' in sep:
+                last = i + 1
+                j = i + 2
+                while j < n and re.match(r'^\s*\|', lines[j]):
+                    last = j
+                    j += 1
+                rows = last - i - 1
+                h = i - 1
+                while h >= 0 and not re.match(
+                        r'^\s{0,3}#{1,6}\s', lines[h].rstrip('\r')):
+                    h -= 1
+                if h >= 0:
+                    raw = lines[h]
+                    stripped = raw.rstrip('\r')
+                    m = re.search(
+                        r'[\uff08(]\s*(\d+)\s*\u9805\s*[\uff09)]', stripped)
+                    if m and int(m.group(1)) != rows:
+                        updated = (stripped[:m.start(1)] + str(rows)
+                                   + stripped[m.end(1):])
+                        lines[h] = updated + raw[len(stripped):]
+                i = last + 1
+                continue
+        i += 1
+    return '\n'.join(lines)
+
+
 DONE_HEADER = "| \u9805\u76ee | \u5b8c\u6210\u65e5\u671f | \u8aaa\u660e |"
-
-# Archive prefixes of asset-set section 1 (Archive-only prefixes). check_archive_prefixes.py
-# compares this set with the one asset-set currently defines.
-ARCHIVE_PREFIXES = ("done", "dropped", "merged")
-
-
-def retarget(new_rel, prefix):
-    # locate_item always builds archive/done-<slug>; swap in the chosen prefix.
-    return "archive/" + prefix + "-" + new_rel[len("archive/done-"):]
 
 
 def main(argv):
     import datetime
     import sys
-    usage = "usage: archive_item.py <project-root> <slug> <basis (no pipe, one line)> [--prefix " + "|".join(ARCHIVE_PREFIXES) + "]\n"
-    prefix = "done"
-    if len(argv) == 5 and argv[3] == "--prefix":
-        prefix = argv[4]
-        argv = argv[:3]
-    if len(argv) != 3 or any(c in argv[2] for c in "|\r\n") or prefix not in ARCHIVE_PREFIXES:
-        sys.stderr.write(usage)
+    if len(argv) != 3 or any(c in argv[2] for c in "|\r\n"):
+        sys.stderr.write("usage: archive_item.py <project-root> <slug> <basis (no pipe, one line)>\n")
         return 2
     root, slug, basis = argv
     old_rel, new_rel = locate_item(root, slug)
-    new_rel = retarget(new_rel, prefix)
-    if os.path.exists(root + "/" + new_rel):
-        sys.stderr.write("archive target exists: " + new_rel + "\n")
-        return 1
     state_path = root + "/STATE.md"
     with open(state_path, encoding="utf-8", newline="") as fh:
         text = fh.read()
@@ -161,6 +176,7 @@ def main(argv):
     else:
         label, target = new_rel[len("archive/"):] + "/item.md", new_rel + "/item.md"
     text = append_done_row(text, DONE_HEADER, label, target, datetime.date.today().isoformat(), basis)
+    text = sync_heading_counts(text)
     with open(state_path, "w", encoding="utf-8", newline="") as fh:
         fh.write(text)
     move_item(root, old_rel, new_rel)

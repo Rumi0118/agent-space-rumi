@@ -1,0 +1,1 @@
+RED: mismatch not reported. exit=0 

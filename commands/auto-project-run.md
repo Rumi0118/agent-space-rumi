@@ -1,21 +1,21 @@
 ---
-description: 盤點專案 items、把已完成的封存到 archive、對待辦項目做 /local-item 的回收與拆分、依收斂效益從未完成項目建議一項，有待確認的落差先用 AskUserQuestion 問清楚，最後產出可複製到其他 session／電腦執行的 /project-run prompt。
+description: 盤點專案 items、把已完成的封存到 archive、依收斂效益從未完成項目建議一項，有待確認的落差先用 AskUserQuestion 問清楚，最後產出可複製到其他 session／電腦執行的 /project-run prompt。
 argument-hint: <專案路徑或其 items 路徑> [額外焦點或結果來源，例如「接下來要讓 X 可以能用」、log 路徑]
 ---
 
 # /auto-project-run
 
-對 `$ARGUMENTS` 指定的專案做「盤點 → 封存 → 機制化 → 本地佇列 → 選一項 → 產出 prompt」。**本 command 不執行 item 本身**：Contract／Plan／Execute／QA 全部交給最後產出的 `/project-run` prompt，在另一個 session 或另一台電腦執行。整體目標是讓問題持續收斂，不是把清單逐條清掉。
+對 `$ARGUMENTS` 指定的專案做「盤點 → 封存 → 機制化 → 選一項 → 產出 prompt」。**本 command 不執行 item 本身**：Contract／Plan／Execute／QA 全部交給最後產出的 `/project-run` prompt，在另一個 session 或另一台電腦執行。整體目標是讓問題持續收斂，不是把清單逐條清掉。
 
-步驟 0～6 執行中不停下來問使用者，只有一個例外：步驟 4 遇到下一步要等使用者裁示的 item，當場先問，讓更多 item 能先交給本地佇列跑。其他判斷不了的事先記成「待你確認的落差」。產出 prompt 之前，用 AskUserQuestion 把這些落差一次問清楚（步驟 7），確認後才給 prompt。
+步驟 0～5 執行中不停下來問使用者；判斷不了的事先記成「待你確認的落差」。產出 prompt 之前，用 AskUserQuestion 把這些落差一次問清楚（步驟 6），確認後才給 prompt。
 
 ## 參數
 
 - 第一個絕對路徑：目標專案。給的是 `.../items` 時，以其上一層為專案根目錄。
 - 其餘文字（可省略）：
-  - **選題焦點**（例如「接下來要讓 project-run 可以能用」）→ 步驟 5 只在與焦點相關的項目中選。
+  - **選題焦點**（例如「接下來要讓 project-run 可以能用」）→ 步驟 4 只在與焦點相關的項目中選。
   - **結果來源**（例如 `/home/jenkins/SynoCam/CIENVS/logs/latest`，或「把問題記錄到 <專案> 裡面 items」）→ 步驟 1 之前先讀該來源，把發現的問題逐條記成 `items/todo-<slug>.md`（已有對應 item 的就補進該 item，不重複開），`STATE.md` 加列。
-  - 其他附帶規則（例如「處理測項以 test 編號前面的開始」）→ 作為步驟 5 的排序條件，並原文帶進產出的 prompt。
+  - 其他附帶規則（例如「處理測項以 test 編號前面的開始」）→ 作為步驟 4 的排序條件，並原文帶進產出的 prompt。
 
 路徑都是 NAS 端（`/home/jenkins/...`）的路徑；本機沒有對應 clone 時，用既有的 NAS 存取方式（ssh／`synology-git-backend`）讀寫。
 
@@ -31,23 +31,20 @@ argument-hint: <專案路徑或其 items 路徑> [額外焦點或結果來源，
 
 ## 1. 盤點
 
-讀 `STATE.md` 與 `items/` 底下每一項（含資料夾形式的 `items/<prefix>-<slug>/item.md`）。逐項對照核心文件與 repo／環境的實際狀態，判定為以下其一，每一種對應一個封存前綴（`[[asset-set]]` §1「Archive-only prefixes」）：
+讀 `STATE.md` 與 `items/` 底下每一項（含資料夾形式的 `items/<prefix>-<slug>/item.md`）。逐項對照核心文件與 repo／環境的實際狀態，判定為以下其一：
 
-- **已完成**（封存為 `done-`）：要求的結果已存在於 repo 或環境中，並有獨立的驗收證據：通過 `/gate-qa`，或沒走 `/gate-qa` 時，在結案依據寫明以什麼驗收代替（例如 `/token-saving-check` 的結果）。沒有驗收證據的，不算已完成，留在待辦。
-- **前提已不成立**（封存為 `dropped-`）：描述的現象已消失、所依賴的機制已退役或被取代，或目標只部分達成而不再繼續。檔內要寫明原因與日期。
-- **併入別的 item**（封存為 `merged-`）：內容已被另一個 item 吸收。檔內要用相對連結指明併入的目標 item。
+- **已完成**：要求的結果已存在於 repo 或環境中。
+- **前提已不成立**：描述的現象已消失、所依賴的機制已退役或被取代。
 - **仍待辦**。
 
-`dropped-` 與 `merged-` 都不代表完成，不算已完成的交付物。
-
-判定依據是實際狀態，不是 item 自己寫的「已完成」。若 item 的 prefix 不是 `todo-`／`done-`／`dropped-`／`merged-`（`contract-`、`plan-`、`execute-`、`qa-`），表示 `/project-run` 進行到一半：不封存，列為待辦，並優先考慮接續它。
+判定依據是實際狀態，不是 item 自己寫的「已完成」。若 item 的 prefix 不是 `todo-`／`done-`（`contract-`、`plan-`、`execute-`、`qa-`），表示 `/project-run` 進行到一半：不封存，列為待辦，並優先考慮接續它。
 
 ## 2. 封存
 
-對判定為「已完成」「前提已不成立」「併入別的 item」的項目，依 `[[asset-set]]` project-kind 慣例。先跑一次 `python3 <agent-space-rumi>/skill/auto-project-run/script/check_archive_prefixes.py`（`<agent-space-rumi>` 為本 command 所在的 agent-space-rumi 根目錄）：exit 0 才往下封存；exit 1（asset-set 的前綴集合已與封存腳本不同）或 exit 3（無法解析）時，不憑猜測封存，把差異記成機制 item（已有就追加），並以 BLOCKED 結束封存這一步。
+對「已完成」或「前提已不成立」的項目，依 `[[asset-set]]` project-kind 慣例：
 
-1. 依判定結果的前綴，改名為 `<prefix>-<slug>`（`done-`／`dropped-`／`merged-`），移入 `archive/`（檔名不變；資料夾形式整個資料夾一起搬）。可用 `skill/auto-project-run/script/archive_item.py <專案根目錄> <slug> <結案依據> --prefix <done|dropped|merged>`（不給 `--prefix` 就是 `done`）；`dropped-` 與 `merged-` 要先在 item 檔內補上原因與日期、或併入目標的相對連結，再封存。
-2. `STATE.md` 對應列移到已完成表，摘要欄補一句結案依據（日期＋證據，例如 commit、檔案路徑、實測結果；`dropped-` 寫原因，`merged-` 寫併入的 item）。
+1. 改名為 `done-<slug>`，移入 `archive/`（檔名不變；資料夾形式整個資料夾一起搬）。
+2. `STATE.md` 對應列移到已完成表，摘要欄補一句結案依據（日期＋證據，例如 commit、檔案路徑、實測結果）。
 3. 封存前、後各跑一次 `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath <專案根目錄>`。這次動作造成的 ORPHANED／DANGLING 要修到沒有；封存前就存在的發現不在這次修，記成一個獨立的 todo item。
 
 判定沒有把握的項目不封存，留在待辦，並在輸出寫明卡在哪裡。
@@ -64,24 +61,7 @@ argument-hint: <專案路徑或其 items 路徑> [額外焦點或結果來源，
 
 不改既有 item 的原文；有需要補的只在文末追加，並標明日期。
 
-## 4. 本地佇列（/local-item）
-
-對每個仍待辦的項目（含步驟 3 新增的機制 item），依 `[[local-queue]]` SKILL「/local-item method」做一般模式的「收 → 報 → 切」，等同對該 item 跑 `/local-item <item NAS 路徑>`：
-
-- **收**：item 有 `## 本地佇列` 段時，依 Collect 回收佇列狀態為 `PASS` 的 `待回收` task（操作端重跑該 task 的 `check.sh`，通過才寫回 item 並 commit）；`BLOCKED` 的依 Re-cut 重切後上佇列，同一 task 最多重切兩次，超過就在 State Tracker 標 blocked。段內已沒有待處理或處理中的 task 時，依 Finish 收尾。
-- **報**：每個 task 的狀態與本次回收的 J 加總寫進 item 的 Session Log，並帶到步驟 8 輸出。
-- **切**：item 剩下的工作依 Four classes 分類，只有 script／local AI 的部分依 Hard limits 與 Cutting tasks 切成 task 上佇列（`prl.sh lint` 要先 `LINT PASS`），寫進 `## 本地佇列` 段。全部屬於 keep Claude、或省下的不抵維護成本的，不切，輸出寫一行理由。
-
-item 的下一步要等使用者裁示（例如是否補走治理流程）時，先做完所有 item 的「收」，再把這類裁示用 AskUserQuestion 一次問完（題目寫法同步驟 7），拿到回答就把回答原文以日期標記追加到該 item 文末，並依回答對該 item 做「切」。使用者選擇暫不決定的，該 item 只做「收」。
-
-以下情況只做「收」，不切新 task：
-
-- item 的下一步仍要等使用者裁示（使用者在上面的提問中選擇暫不決定）。
-- item 的 prefix 是 `contract-`／`plan-`／`execute-`／`qa-`，表示 `/project-run` 正在處理它。
-
-這一步只把量大、可機械驗收的工作交給本地佇列，並把已通過驗收的結果收回 item，**不算執行 item**：不做 Contract／Plan／Execute／QA，task 失敗時也不由 Claude 代做，只重切。判斷不了該不該切或怎麼驗收的，不切，記成「待你確認的落差」。
-
-## 5. 選一項
+## 4. 選一項
 
 從仍待辦項目（含步驟 3 新增的機制 item）中建議**一項**。依下列順序考量：
 
@@ -91,45 +71,43 @@ item 的下一步要等使用者裁示（例如是否補走治理流程）時，
 
 item 的舊描述與核心文件衝突時，以核心文件為準，並把修正後的理解寫進 prompt。懷疑是核心文件本身錯了（不是 item 過時）時，不自行改寫核心文件，也不據此選題，列進「待你確認的落差」。
 
-## 6. 發布
+## 5. 發布
 
-步驟 2、3、4（以及參數的結果來源）有寫入時，在產出 prompt **之前**完成 commit 與 push，讓其他電腦讀得到：
+步驟 2、3（以及參數的結果來源）有寫入時，在產出 prompt **之前**完成 commit 與 push，讓其他電腦讀得到：
 
 - `agent-workspace`、`agent-space-rumi`：自動 commit，push 走 `synology-git-backend`。
 - 其他 repo：照該 repo 既有的規則；需要使用者同意才能 push 的，在輸出註明「尚未 push」，並把 prompt 裡的路徑改成能取得最新內容的說法。
 
 只 commit 這次自己動過的檔案，不碰別人的未提交內容。
 
-## 7. 給 prompt 前先確認
+## 6. 給 prompt 前先確認
 
-步驟 0～6 記下的「待你確認的落差」不是空的時（步驟 4 已問過的裁示不再重問），在輸出 prompt **之前**用 AskUserQuestion 問使用者：
+步驟 0～5 記下的「待你確認的落差」不是空的時，在輸出 prompt **之前**用 AskUserQuestion 問使用者：
 
 - 每個落差一題，用大白話講清楚問題，選項給具體的處理方式；有建議的選項放第一個並標「（建議）」。一次最多 4 題，超過就分次問。
 - **要改 SPEC（核心運作文件）的落差，一條一條問，不跟其他落差併成一次問**：每一題只講一處要改的條文，用口語交代前因後果（發生了什麼事、為什麼覺得現行條文有問題、改了會怎樣、不改會怎樣），選項給「照建議改／不改／改成別的寫法」；使用者答完這一題才問下一題。使用者沒點頭的 SPEC 不改，也不據此選題。**改完之後還要再問一次**：照使用者的回答改完那一條 SPEC 後，把實際改好的結果（改了哪裡、前後差在哪）用口語講給使用者看，再用 AskUserQuestion 問「改的結果是不是符合你的預期」，選項給「符合／不符合，要再改」；使用者說符合才算這一條定案並發布，說不符合就依回覆再改、改完再問，直到符合為止。
 - 拿到回答後依回答處理：
-  - 影響封存、機制化或選題的（例如使用者裁示某項其實已完成、或要改選另一項），回到對應步驟重做，有寫入的照步驟 6 再發布一次。
+  - 影響封存、機制化或選題的（例如使用者裁示某項其實已完成、或要改選另一項），回到對應步驟重做，有寫入的照步驟 5 再發布一次。
   - 影響 prompt 內容的，寫進 prompt。
-  - 使用者的回答原文以日期標記追加到相關 item 文末（同步驟 3「只追加、不改原文」），並照步驟 6 發布。
+  - 使用者的回答原文以日期標記追加到相關 item 文末（同步驟 3「只追加、不改原文」），並照步驟 5 發布。
 - 沒有落差就跳過本步驟，直接輸出。
 
 AskUserQuestion 只用來問真正需要使用者決定的事（範圍、取捨）。選項不得包含違反既有規定的做法，也不問「能不能允許繞過規定」（例如改用原生 ssh）。本 command 卡在工具或規則限制時：不提議繞過；把缺口記成 item（已有就追加）並連到對應的機制 item；能在本 session 修好工具就修完再接續；修不了就以 BLOCKED 結束，輸出寫明等哪一項。
 
-## 8. 輸出
+## 7. 輸出
 
 依序輸出：
 
 1. **核心運作文件**：步驟 0 採用的檔案。
 2. **封存**：每項一行，附結案依據。
 3. **新增／連結的機制 item**。
-4. **本地佇列**：每個有動到的 item 一行，寫本次回收（task id、結果、J 加總）、重切、新上佇列的 task，以及不切的理由。
-5. **候選排序**：前三名，每項一句理由（效果／工作量）。
-6. **已確認的落差**：每項一行，寫問題與使用者的回答，以及因此做的調整（沒有就寫「無」）。
-7. **可複製的 prompt**：一個 code block，內容自足，不依賴本 session 的脈絡，所有路徑用 NAS 絕對路徑：
+4. **候選排序**：前三名，每項一句理由（效果／工作量）。
+5. **已確認的落差**：每項一行，寫問題與使用者的回答，以及因此做的調整（沒有就寫「無」）。
+6. **可複製的 prompt**：一個 code block，內容自足，不依賴本 session 的脈絡，所有路徑用 NAS 絕對路徑：
 
 ```
 /project-run
 <選定 item 的 NAS 絕對路徑>
-<選定 item 的本地佇列段仍有待回收的 task 時加這行：先跑 /local-item <選定 item 的 NAS 絕對路徑> --handoff；沒有就省略>
 處理這一項：<一句話目標（依核心文件修正後的理解）>
 核心運作文件：<路徑>，item 舊描述與它衝突時以它為準
 選這項的原因：<效果／快速完工的依據>

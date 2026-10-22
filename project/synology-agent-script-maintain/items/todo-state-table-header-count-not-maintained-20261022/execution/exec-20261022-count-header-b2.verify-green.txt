@@ -1,0 +1,1 @@
+GREEN: consistency exit 0, no COUNT-MISMATCH. 

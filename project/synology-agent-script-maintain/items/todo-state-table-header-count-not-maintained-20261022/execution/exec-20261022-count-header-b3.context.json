@@ -1,0 +1,36 @@
+{
+    "execution_id":  "exec-20261022-count-header-b3",
+    "status":  "COMPLETE",
+    "note":  "Recorded after the implementation. RED = this verify against the pre-change script (B1) the pre-change STATE.md at 4657615 (B2) or the S-base archive_item.py (B3); GREEN = the same verify against the changed state.",
+    "user_prompt":  {
+                        "raw":  "todo-state-table-header-count-not-maintained-20261022"
+                    },
+    "items":  [
+                  {
+                      "id":  "b3",
+                      "statement":  "auto-project-run archive_item.py rewrites both index tables heading counts through sync_heading_counts (queue task ap-sync-heading-counts), with the new unit tests, SKILL and README",
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File C:\\Users\\rumilu\\.claude\\executions\\cov-artifacts\\exec-20261022-count-header\\verify.ps1 -Branch B3 ...",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\cov-artifacts\\exec-20261022-count-header\\verify.ps1"
+                                       },
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "first_red_at":  "2026-10-22T10:27:54Z",
+                                    "green_at":  "2026-10-22T10:27:54Z",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-22T10:27:54Z",
+                                                        "result":  "RED",
+                                                        "note":  "RED: archive_item tests failed. exit=1 ---------------------------------------------------------------------- | Ran 10 tests in 2.133s | System.Management.Automation.RemoteException | FAILED (failures=2)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-22T10:27:54Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN: archive_item tests pass. Ran 10 tests in 2.075s | System.Management.Automation.RemoteException | OK"
+                                                    }
+                                                ]
+                                }
+                  }
+              ]
+}
