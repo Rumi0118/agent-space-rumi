@@ -152,7 +152,7 @@
 | 2026-10-08 | 2026-09-08 新增待辦：`publish` pull 出現 `Cannot rebase onto multiple branches`——已由根因修復解決：backend v2.17.0 起 pull 改為 `git pull --rebase --autostash origin <目前分支>`、push 同樣指定分支名，不再需要手動補 `git push` | [archive/done-pull-rebase-multiple-branches-20260908.md](archive/done-pull-rebase-multiple-branches-20260908.md) |
 | 2026-10-08 | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇 peer noise 檔使 `git pull --rebase origin` 失敗——已解決：backend v2.17.0 pull 加 `--autostash` 與明確分支名（取代舊待辦的「失敗改走 ssh push」，使用者 2026-10-08 裁示），測試 `tests/publish-pull-autostash.tests.ps1` | [archive/done-publish-ignorenoise-rebase-fail-20260914.md](archive/done-publish-ignorenoise-rebase-fail-20260914.md) |
 
-## 待辦索引表（46 項）
+## 待辦索引表（84 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -205,9 +205,41 @@
 | 2026-10-21 | 2026-10-21 新增機制待辦（/auto-project-run 對 v2.19.0 實跑 gate）：backend 升版沒有強制跑 `/sgb-spec-gate`，且 gate 以類別彙總、新增違規（`merge-ff` 未讀 DryRun、無測試標記）不增加計數——加基準比對＋升版規則 | [items/todo-sgb-spec-gate-regression-guard-20261021.md](items/todo-sgb-spec-gate-regression-guard-20261021/item.md) |
 | 2026-10-21 | 2026-10-21 新增機制待辦（/auto-project-run 封存時 helper 報錯，使用者裁示記成待辦）：`archive_item.py` 只認「項目／完成日期／說明」表頭，本專案已完成表是「日期／摘要／檔案」，每次結案都得手動封存 | [items/todo-archive-item-helper-header-mismatch-20261021.md](items/todo-archive-item-helper-header-mismatch-20261021.md) |
 | 2026-10-21 | 2026-10-21 新增待辦（project-run 發現）：backend v2.21.0 `verify-published` 一律失敗，`New-RemoteGitRunner` 的 `GetNewClosure` scriptblock 看不到 `Get-ShQuote`，發布後沒有 backend 認可的驗證路徑，且無測試走到該路徑 | [items/todo-sgb-verify-published-shquote-closure-20261021.md](items/todo-sgb-verify-published-shquote-closure-20261021.md) |
-| 2026-10-22 | 2026-10-22 新增機制待辦（/auto-project-run 第 7 輪盤點）：本檔「## 範疇」節後有 15 筆待辦列落在待辦索引表外；`check-state-items-consistency.ps1 -FixOrphan` 插在「最後一個 item 列」之後，持續把新列加到表外，consistency 只比連結抓不到 | [items/todo-state-pending-rows-outside-pending-table-20261022.md](items/todo-state-pending-rows-outside-pending-table-20261022.md) |
+| 2026-10-22 | 2026-10-22 新增機制待辦（/auto-project-run 第 7 輪盤點）：本檔「## 範疇」節後有 15 筆待辦列落在待辦索引表外；`check-state-items-consistency.ps1 -FixOrphan` 插在「最後一個 item 列」之後，持續把新列加到表外，consistency 只比連結抓不到 | [items/todo-state-pending-rows-outside-pending-table-20261022/item.md](items/todo-state-pending-rows-outside-pending-table-20261022/item.md) |
 | 2026-10-22 | 2026-10-22 新增待辦（/auto-project-run 第 8 輪實際呼叫發現）：backend v2.21.0 `fetch-upstream-ref` 文件寫 local-only 不需遠端身分，但第 534 行補身分預設值先於第 542 行的 local-only 豁免，本機沒有 config.json 就失敗；測試沒從主腳本入口跑過 | [items/todo-sgb-fetch-upstream-ref-requires-identity-config-20261022.md](items/todo-sgb-fetch-upstream-ref-requires-identity-config-20261022.md) |
 | 2026-10-22 | close-check-rumi Intent 2：Jenkins 參數化 job 觸發／輪詢／取 console／copy-job 每次手組 ssh+curl，固化成通用腳本 | [items/todo-solidify-jenkins-build-trigger-poll-20261022.md](items/todo-solidify-jenkins-build-trigger-poll-20261022.md) |
+| 2026-10-08 | 待辦：NAS 上 item 檔「scp 覆蓋 + pathspec commit」固定動作包成 wrapper action | [items/todo-nas-item-file-publish-wrapper-20261008.md](items/todo-nas-item-file-publish-wrapper-20261008.md) |
+| 2026-10-08 | 待辦：manifest 逐項 check＋MISMATCH create 固定動作包成 script | [items/todo-check-all-items-wrapper-20261008.md](items/todo-check-all-items-wrapper-20261008.md) |
+| 2026-10-11 | 待辦：agent-framework 側分支 push＋NAS ff-merge 固定動作包成 action | [items/todo-agent-framework-sidebranch-push-ff-merge-20261011.md](items/todo-agent-framework-sidebranch-push-ff-merge-20261011.md) |
+| 2026-10-16 | 待辦：四個 repo 三層同步檢查＋本機 ff 收斂包成固定腳本 | [items/todo-four-repo-three-layer-sync-script-20261016.md](items/todo-four-repo-three-layer-sync-script-20261016.md) |
+| 2026-10-16 | 待辦：governed asset 發布收尾固定序列（commit --only→sync-upload-ahead→fetch/reset --soft→bootstrap-install→audit log）包成單一 action | [items/todo-governed-asset-publish-closing-sequence-20261016.md](items/todo-governed-asset-publish-closing-sequence-20261016.md) |
+| 2026-10-16 | 待辦：gate reviewer 派工的藏檔／還原與 task-result 抽取包成 action | [items/todo-gate-reviewer-hide-and-task-result-actions-20261016.md](items/todo-gate-reviewer-hide-and-task-result-actions-20261016.md) |
+| 2026-10-16 | 待辦：git-sync-upload-ahead 壓掉本機 commit 訊息並把孤立 CR 變成空行 | [items/todo-upload-ahead-squash-messages-and-lone-cr-20261016.md](items/todo-upload-ahead-squash-messages-and-lone-cr-20261016.md) |
+| 2026-10-16 | 待辦（首要，阻擋 uncheckable 主 item 驗收）：[UNCHECKABLE] 預防規則只在 SKILL 裡，一般 session 看不到；要跨機生效的載入點（2026-10-16 改為做法 D：hook 代替檢查並放行已有 rule 涵蓋的命令，實驗可行） | [items/todo-uncheckable-prevention-rule-cross-machine-placement-20261016.md](items/todo-uncheckable-prevention-rule-cross-machine-placement-20261016.md) |
+| 2026-10-16 | 2026-10-16 新增待辦：兩個重複做的固定動作，不需要 LLM 介入 | [items/todo-publish-changed-files-wrapper-and-allow-rule-sync-20261016.md](items/todo-publish-changed-files-wrapper-and-allow-rule-sync-20261016.md) |
+| 2026-10-16 | todo：backend 寫入前先 -Action read 的基準守衛與「改名＋STATE 編輯」單一 commit 的固定動作 | [items/todo-backend-read-before-write-guard-and-rename-state-one-commit-20261016.md](items/todo-backend-read-before-write-guard-and-rename-state-one-commit-20261016.md) |
+| 2026-10-17 | todo：把「解析 SynoCI log 的失敗項／鎖等待／run 間差異」固化成通用腳本（2026-10-17） | [items/todo-solidify-synoci-log-parse-script-20261017.md](items/todo-solidify-synoci-log-parse-script-20261017.md) |
+| 2026-10-18 | 「把本機 agent-framework 的 commit 發布到 NAS」做成單一腳本動作 | [items/todo-publish-local-framework-commit-via-sync-upload-ahead-20261018.md](items/todo-publish-local-framework-commit-via-sync-upload-ahead-20261018.md) |
+| 2026-10-19 | 2026-10-19 新增待辦：`sync-upload-ahead` 發布每次都要手組 filemap／message／baseline | [items/todo-publish-helper-filemap-message-baseline-20261019.md](items/todo-publish-helper-filemap-message-baseline-20261019.md) |
+| 2026-10-19 | `sync-upload-ahead` 不處理行尾：本機 `core.autocrlf=true` 時，上傳的檔案以 CRLF 進 NAS 倉庫，整檔變成差異 | [items/todo-sync-upload-ahead-eol-20261019.md](items/todo-sync-upload-ahead-eol-20261019.md) |
+| 2026-10-21 | claude-allow-click：新增按鈕截圖為重複的固定流程，且新版「Always allow」圖尚缺 | [items/todo-claude-allow-click-add-button-image-script-20261021.md](items/todo-claude-allow-click-add-button-image-script-20261021.md) |
+| 2026-10-21 | prl lint 加規則：要求純 ASCII 成品的 task.md 不得含非 ASCII 字元 | [items/todo-prl-lint-reject-nonascii-task-when-ascii-product-20261021.md](items/todo-prl-lint-reject-nonascii-task-when-ascii-product-20261021.md) |
+| 2026-10-21 | 2026-10-21 新增待辦：`synology-git-backend.ps1 -Action publish -Paths` 遇到 NAS 工作樹有他人未提交檔時失敗，改成暫時 worktree 推送 | [items/todo-publish-paths-dirty-tree-fallback-20261021.md](items/todo-publish-paths-dirty-tree-fallback-20261021.md) |
+| 2026-10-21 | sgb：NAS working tree 殘留只含 autostash 的 .git/rebase-merge 時，所有發布在 pull --rebase 失敗，修復序列應做成 backend action | [items/todo-sgb-stale-rebase-merge-autostash-recover-20261021.md](items/todo-sgb-stale-rebase-merge-autostash-recover-20261021.md) |
+| 2026-10-21 | synology-git-backend：sync-upload-ahead 遇 baseline guard 拒絕時，應提示「先 read 記錄 baseline」而不是只丟拒絕訊息 | [items/todo-sgb-sync-upload-ahead-auto-read-baseline-20261021.md](items/todo-sgb-sync-upload-ahead-auto-read-baseline-20261021.md) |
+| 2026-10-22 | check-state-items-consistency.ps1 treats a flat `<item>.history.md` as an item (collides with project-run section 12) | [items/todo-fixorphan-flat-history-collides-with-section12-20261022.md](items/todo-fixorphan-flat-history-collides-with-section12-20261022.md) |
+| 2026-10-22 | 「建 execution context／收尾 execution」做成 execute-division 的固定腳本 | [items/todo-execute-division-context-helper-20261022.md](items/todo-execute-division-context-helper-20261022.md) |
+| 2026-10-22 | 文件裡「archive」與「archive-plan」action 名稱混用 | [items/todo-sgb-archive-vs-archive-plan-wording-20261022.md](items/todo-sgb-archive-vs-archive-plan-wording-20261022.md) |
+| 2026-10-22 | Live 測試在 asset 目錄留下 gitignored 的稽核檔 | [items/todo-sgb-live-tests-asset-dir-litter-20261022.md](items/todo-sgb-live-tests-asset-dir-litter-20261022.md) |
+| 2026-10-22 | read -Ref 印出 ref-commit 是 Contract 列出輸出以外的新增 | [items/todo-sgb-read-ref-ref-commit-output-beyond-contract-20261022.md](items/todo-sgb-read-ref-ref-commit-output-beyond-contract-20261022.md) |
+| 2026-10-22 | git-sync-upload-ahead 在本機 clone 的 origin 落後上游時，BaseCommit 是落後的 tip | [items/todo-sgb-wrapper-base-from-lagging-origin-20261022.md](items/todo-sgb-wrapper-base-from-lagging-origin-20261022.md) |
+| 2026-10-22 | synology-agent-script 的 SKILL／README 沒有重述「舊部署複本無法由 repo 強制」 | [items/todo-sgb-wrapper-docs-old-copy-sentence-20261022.md](items/todo-sgb-wrapper-docs-old-copy-sentence-20261022.md) |
+| 2026-10-22 | 上傳 guard 讀共用主樹的 FETCH_HEAD，同儕同時 fetch 會讓它誤判 | [items/todo-sgb-upload-guard-fetch-head-race-20261022.md](items/todo-sgb-upload-guard-fetch-head-race-20261022.md) |
+| 2026-10-22 | close-check-rumi 步驟 5「封存已解決 item＋改 STATE 列＋新增 item」固定動作包成 wrapper | [items/todo-close-check-step5-archive-resolved-item-publish-wrapper-20261022.md](items/todo-close-check-step5-archive-resolved-item-publish-wrapper-20261022.md) |
+| 2026-10-22 | todo：固化「從遠端取一份完整專案新副本」與「baseline 不符時重讀再推」兩個固定動作（2026-10-22） | [items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md](items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md) |
+| 2026-10-22 | todo-baseline-red-cov-asset-set-34-execution-location-20261022 | [todo-baseline-red-cov-asset-set-34-execution-location-20261022](items/todo-baseline-red-cov-asset-set-34-execution-location-20261022.md) |
+| 2026-10-22 | todo-misplaced-wording-in-closeout-and-token-saving-20261022 | [todo-misplaced-wording-in-closeout-and-token-saving-20261022](items/todo-misplaced-wording-in-closeout-and-token-saving-20261022.md) |
+| 2026-10-22 | todo-space-install-orphaned-archive-session-20261022 | [todo-space-install-orphaned-archive-session-20261022](items/todo-space-install-orphaned-archive-session-20261022.md) |
 
 ## Blockers
 
@@ -227,7 +259,7 @@
   `todo-`／`todo-backlog-` 前綴，不重寫內容），並把索引表列從「待辦索引表」移到「已完成索引表」、
   連結目標同步改成 `archive/<原檔名>.md`（2026-09-25 起採用 `archive/` 慣例，取代此前的
   「原地把 `todo-` 改名 `done-`」做法）。
-- 任何流程（`/close-check-rumi` Intent 2、`/project-run` 執行中新開 item、一般 session 記成 item 等）新增 `items/` 下的檔案後、發布前，先對該專案跑 `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath <專案根目錄> -FixOrphan` 補上索引列（冪等，對任一專案通用），再把 item 與 `STATE.md` 同一個 commit 發布；exit 非 0 不發布。
+- 任何流程（`/close-check-rumi` Intent 2、`/project-run` 執行中新開 item、一般 session 記成 item 等）新增 `items/` 下的檔案後、發布前，先對該專案跑 `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath <專案根目錄> -FixOrphan` 補上索引列（冪等，對任一專案通用）：補的列落在「## 待辦索引表」（或對應已完成表）內、照該表的欄位格式（日期／摘要／檔案）產生，找不到表頭＋分隔列時印 `ERROR:`、exit 1 且不改 STATE.md、不猜位置；一致性檢查另對落在表外的 `items/` 列印 `MISPLACED: <路徑>`（exit 1）。再把 item 與 `STATE.md` 同一個 commit 發布；exit 非 0 不發布。
 - 大量瑣碎待辦仍可暫時併入既有 `items/todo-backlog-*.md` 對應子主題檔案，不必每則都獨立成檔，
   除非主題與現有子項明顯不同。
 
@@ -242,32 +274,3 @@
 與退役中舊資產（`synology-git-tools`／`script-steward`／`skills-manager`／`todo-sync` 等）的
 交接紀錄。完整背景與範圍決策見
 [archive/done-architecture-decision-20260902.md](archive/done-architecture-decision-20260902.md)。
-| [待辦：NAS 上 item 檔「scp 覆蓋 + pathspec commit」固定動作包成 wrapper action](items/todo-nas-item-file-publish-wrapper-20261008.md) | pending |
-| [待辦：manifest 逐項 check＋MISMATCH create 固定動作包成 script](items/todo-check-all-items-wrapper-20261008.md) | pending |
-| [待辦：agent-framework 側分支 push＋NAS ff-merge 固定動作包成 action](items/todo-agent-framework-sidebranch-push-ff-merge-20261011.md) | pending |
-| [待辦：四個 repo 三層同步檢查＋本機 ff 收斂包成固定腳本](items/todo-four-repo-three-layer-sync-script-20261016.md) | pending |
-| [待辦：governed asset 發布收尾固定序列（commit --only→sync-upload-ahead→fetch/reset --soft→bootstrap-install→audit log）包成單一 action](items/todo-governed-asset-publish-closing-sequence-20261016.md) | pending |
-| [待辦：gate reviewer 派工的藏檔／還原與 task-result 抽取包成 action](items/todo-gate-reviewer-hide-and-task-result-actions-20261016.md) | pending |
-| [待辦：git-sync-upload-ahead 壓掉本機 commit 訊息並把孤立 CR 變成空行](items/todo-upload-ahead-squash-messages-and-lone-cr-20261016.md) | pending |
-| [待辦（首要，阻擋 uncheckable 主 item 驗收）：[UNCHECKABLE] 預防規則只在 SKILL 裡，一般 session 看不到；要跨機生效的載入點（2026-10-16 改為做法 D：hook 代替檢查並放行已有 rule 涵蓋的命令，實驗可行）](items/todo-uncheckable-prevention-rule-cross-machine-placement-20261016.md) | pending |
-| [todo-publish-changed-files-wrapper-and-allow-rule-sync-20261016](items/todo-publish-changed-files-wrapper-and-allow-rule-sync-20261016.md) | pending |
-| [todo-backend-read-before-write-guard-and-rename-state-one-commit-20261016](items/todo-backend-read-before-write-guard-and-rename-state-one-commit-20261016.md) | pending |
-| [todo-solidify-synoci-log-parse-script-20261017](items/todo-solidify-synoci-log-parse-script-20261017.md) | pending |
-| [todo-publish-local-framework-commit-via-sync-upload-ahead-20261018](items/todo-publish-local-framework-commit-via-sync-upload-ahead-20261018.md) | pending |
-| [todo-publish-helper-filemap-message-baseline-20261019](items/todo-publish-helper-filemap-message-baseline-20261019.md) | pending |
-| [todo-sync-upload-ahead-eol-20261019](items/todo-sync-upload-ahead-eol-20261019.md) | pending |
-| [todo-claude-allow-click-add-button-image-script-20261021](items/todo-claude-allow-click-add-button-image-script-20261021.md) | pending |
-| [prl lint 加規則：要求純 ASCII 成品的 task.md 不得含非 ASCII 字元](items/todo-prl-lint-reject-nonascii-task-when-ascii-product-20261021.md) | pending |
-| [todo-publish-paths-dirty-tree-fallback-20261021](items/todo-publish-paths-dirty-tree-fallback-20261021.md) | pending |
-| [sgb：NAS working tree 殘留只含 autostash 的 .git/rebase-merge 時，所有發布在 pull --rebase 失敗，修復序列應做成 backend action](items/todo-sgb-stale-rebase-merge-autostash-recover-20261021.md) | pending |
-| [synology-git-backend：sync-upload-ahead 遇 baseline guard 拒絕時，應提示「先 read 記錄 baseline」而不是只丟拒絕訊息](items/todo-sgb-sync-upload-ahead-auto-read-baseline-20261021.md) | pending |
-| [todo-fixorphan-flat-history-collides-with-section12-20261022](items/todo-fixorphan-flat-history-collides-with-section12-20261022.md) | pending |
-| [todo-execute-division-context-helper-20261022](items/todo-execute-division-context-helper-20261022.md) | pending |
-| [todo-sgb-archive-vs-archive-plan-wording-20261022](items/todo-sgb-archive-vs-archive-plan-wording-20261022.md) | pending |
-| [todo-sgb-live-tests-asset-dir-litter-20261022](items/todo-sgb-live-tests-asset-dir-litter-20261022.md) | pending |
-| [todo-sgb-read-ref-ref-commit-output-beyond-contract-20261022](items/todo-sgb-read-ref-ref-commit-output-beyond-contract-20261022.md) | pending |
-| [todo-sgb-wrapper-base-from-lagging-origin-20261022](items/todo-sgb-wrapper-base-from-lagging-origin-20261022.md) | pending |
-| [todo-sgb-wrapper-docs-old-copy-sentence-20261022](items/todo-sgb-wrapper-docs-old-copy-sentence-20261022.md) | pending |
-| [todo-sgb-upload-guard-fetch-head-race-20261022](items/todo-sgb-upload-guard-fetch-head-race-20261022.md) | pending |
-| [close-check-rumi 步驟 5「封存已解決 item＋改 STATE 列＋新增 item」固定動作包成 wrapper](items/todo-close-check-step5-archive-resolved-item-publish-wrapper-20261022.md) | pending |
-| [todo：固化「從遠端取一份完整專案新副本」與「baseline 不符時重讀再推」兩個固定動作（2026-10-22）](items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md) | pending |

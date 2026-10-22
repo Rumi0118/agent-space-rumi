@@ -1,0 +1,66 @@
+{
+ "execution_id": "exec-20261022-state-pending-rows-b1",
+ "created_at": "2026-10-22T04:47:00Z",
+ "status": "COMPLETE",
+ "user_prompt": {
+  "raw": "處理 items/todo-state-pending-rows-outside-pending-table-20261022 這一項（見 item Contract）",
+  "captured_at": "2026-10-22T04:47:00Z"
+ },
+ "purposes": [
+  {
+   "slug": "plan-result",
+   "source_path": "item.md#Contract",
+   "content": "- A new self-test `F/skills/project-run/tests/self/self-test-check-state-items-consistency-misplaced.ps1` exits 0 with a `GREEN` line; against the script as it was at agent-framework commit 06b15e2 (taken from `git show 06b15e2:skills/project-run/script/check-state-items-consistency.ps1`) the same test exits non-zero, and both runs are recorded in the item.\n- The new self-test asserts, on a copied fixture, that the changed script prints `MISPLACED: items/<file>` and exits 1 for an `items/` row that sits in a line block with no header and separator row, and does not print it for rows inside a table with a header.\n- The new self-test asserts, on a copied fixture whose table is `日期／摘要／檔案` and which also has a headerless block of rows after it, that `-FixOrphan` puts the new row inside that table (directly after its last data row), with a date cell, a summary cell and the link in the 檔案 column, and a second run changes nothing.\n- The new self-test asserts, on a copied fixture with no table that has a header and separator row, that `-FixOrphan` prints a line starting with `ERROR:`, exits 1, and leaves `STATE.md` byte-for-byte unchanged.\n- `F/skills/project-run/SKILL.md` section 11 states that the consistency script prints `MISPLACED:` for such rows and that `-FixOrphan` inserts into the matching table in its column layout and errors without changing the file when no such table exists, and no pre-existing sentence of `SKILL.md` or `README.md` of `project-run` is contradicted (the final-check agent reads both and answers yes)."
+  }
+ ],
+ "current_item": "b1",
+ "items": [
+  {
+   "id": "b1",
+   "title": "consistency script reports MISPLACED row",
+   "statement": "consistency script reports MISPLACED rows, FixOrphan inserts into the matching header table in its column layout or errors without change; SKILL.md section 11 says so; new self-test GREEN",
+   "source": {
+    "from": "user-prompt",
+    "ref": null
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "execution/verify-b1.ps1 -FwRoot <F>; run-self-tests.ps1 on F/skills/project-run",
+    "artifact": "C:/Users/rumilu/AppData/Local/Temp/wt-sapo/project/synology-agent-script-maintain/items/todo-state-pending-rows-outside-pending-table-20261022/execution/verify-b1.ps1"
+   },
+   "covers": [
+    "plan-result#0",
+    "plan-result#1",
+    "plan-result#2",
+    "plan-result#3",
+    "plan-result#4"
+   ],
+   "allowed_paths": [
+    "C:/Users/rumilu/.claude/agent-framework/skills/project-run/**"
+   ],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-10-22T04:47:28Z",
+      "result": "RED",
+      "note": "run against agent-framework 06b15e2 worktree: 3 RED lines (new self-test missing; SKILL.md section 11 lacks MISPLACED; lacks FixOrphan ERROR rule)"
+     },
+     {
+      "at": "2026-10-22T04:47:28Z",
+      "result": "GREEN",
+      "note": "run against F working tree: GREEN, new self-test GREEN"
+     }
+    ],
+    "first_red_at": "2026-10-22T04:47:28Z",
+    "green_at": "2026-10-22T04:47:28Z"
+   }
+  }
+ ],
+ "log": [
+  {
+   "at": "2026-10-22T04:47:28Z",
+   "event": "COMPLETE"
+  }
+ ]
+}

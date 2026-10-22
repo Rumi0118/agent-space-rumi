@@ -1,0 +1,64 @@
+{
+ "execution_id": "exec-20261022-state-pending-rows-b2",
+ "created_at": "2026-10-22T04:47:00Z",
+ "status": "COMPLETE",
+ "user_prompt": {
+  "raw": "處理 items/todo-state-pending-rows-outside-pending-table-20261022 這一項（見 item Contract）",
+  "captured_at": "2026-10-22T04:47:00Z"
+ },
+ "purposes": [
+  {
+   "slug": "plan-result",
+   "source_path": "item.md#Contract",
+   "content": "- `powershell -NoProfile -File F/skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath P` exits 0 and its output has no `MISPLACED:` line.\n- Every item path listed under `## 搬移清單` of this item appears in `P/STATE.md` exactly once, on a row inside the table under the heading `## 待辦索引表`, with a non-empty date cell and a non-empty summary cell; `P/STATE.md` has no line starting with `|` after the `## 範疇` heading; and the number in the `## 待辦索引表（N 項）` heading equals the data-row count of that table.\n- `P/STATE.md` section `## 新項目記錄方式` still tells the `-FixOrphan` step and now also says the row lands inside `## 待辦索引表`; no other sentence of that section changes meaning."
+  }
+ ],
+ "current_item": "b2",
+ "items": [
+  {
+   "id": "b2",
+   "title": "P/STATE.md has the 27 outside rows insid",
+   "statement": "P/STATE.md has the 27 outside rows inside the pending table with date and summary, heading count matches, recording section says the row lands inside the table; consistency exit 0 without MISPLACED",
+   "source": {
+    "from": "user-prompt",
+    "ref": null
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "execution/verify-b2.ps1 -ProjectRoot P -Script F/.../check-state-items-consistency.ps1",
+    "artifact": "C:/Users/rumilu/AppData/Local/Temp/wt-sapo/project/synology-agent-script-maintain/items/todo-state-pending-rows-outside-pending-table-20261022/execution/verify-b2.ps1"
+   },
+   "covers": [
+    "plan-result#0",
+    "plan-result#1",
+    "plan-result#2"
+   ],
+   "allowed_paths": [
+    "C:/Users/rumilu/AppData/Local/Temp/wt-sapo/project/synology-agent-script-maintain/STATE.md"
+   ],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-10-22T04:47:28Z",
+      "result": "RED",
+      "note": "run against P/STATE.md at HEAD (696c20e content) with the new script: 5 RED lines (consistency exit 1; MISPLACED reported; pipe rows after scope heading; heading says 45 but 51 rows; recording section lacks MISPLACED)"
+     },
+     {
+      "at": "2026-10-22T04:47:28Z",
+      "result": "GREEN",
+      "note": "run against P after move-outside-rows.py and the recording-section edit: GREEN"
+     }
+    ],
+    "first_red_at": "2026-10-22T04:47:28Z",
+    "green_at": "2026-10-22T04:47:28Z"
+   }
+  }
+ ],
+ "log": [
+  {
+   "at": "2026-10-22T04:47:28Z",
+   "event": "COMPLETE"
+  }
+ ]
+}
