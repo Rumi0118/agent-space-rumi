@@ -1615,7 +1615,7 @@ repo（`agent-framework`／`agent-knowledge`／`agent-workspace`）已於先前�
 | [sgb sync-upload-ahead 的 -DryRun 被忽略，實際照樣 commit 並 push](items/close-check-rumi-item-20261021-193000-e5b7-sgb-sync-upload-ahead-dryrun-not-dry.md) | pending |
 | [synocam-web-ui-autotest 第 1 階段已完成，取代 e1a7／f2b8 兩筆待辦；三個 lib 庫仍有未提交變更](items/close-check-rumi-item-20261022-002311-5481-synocam-p1-done-supersedes-e1a7-f2b8-and-lib-uncommitted.md) | pending |
 | [PreToolUse hook 誤擋含 git.synology.inc 字串的本機 Bash 指令（訊息指向已退役的 claude-skills）](items/close-check-rumi-item-20261022-110000-a3c9-pretooluse-hook-false-positive-git-url-in-heredoc.md) | pending |
-| [synocam-web-ui-autotest 第 2 階段（Jenkins 入口）停在設計階段，等使用者決策後由 opus session 接手](items/close-check-rumi-item-20261022-110100-b7d2-synocam-phase2-jenkins-awaiting-decisions.md) | pending |
+| [synocam-web-ui-autotest 第 2 階段（Jenkins 入口）停在設計階段，等使用者決策後由 opus session 接手](archive/close-check-rumi-item-20261022-110100-b7d2-synocam-phase2-jenkins-awaiting-decisions.md) | 已解決（2026-10-22 重驗：reverify RESOLVED，p3-diff.patch 已有 commit；JenkinsScripts 214a55e 已 push、job SynoCam_web_ui_autotest 已建、build #1 入口驗收通過，見 agent-workspace synocam/synocam-web-ui-autotest/runtime/items/todo-phase2-jenkins-entry.md 檔尾；RESUME stale 已轉列該 item 待辦 2） |
 | [NAS 端 agent-space-rumi 有未追蹤的 skill/close-check-rumi-scan/script/__pycache__/](items/close-check-rumi-item-20261022-110200-c4e8-nas-space-rumi-untracked-pycache.md) | pending |
 | [synology-git-backend 沒有把 NAS 主樹快轉到上游的 action，收尾步驟 2 無法完成三層同步](items/close-check-rumi-item-20261022-130500-a1f4-no-backend-action-to-ff-nas-main-tree-to-upstream.md) | pending |
 | [本機暫存 worktree wt-sgbbase／wt-sgbguard 殘留，移除被 hook 擋下](items/close-check-rumi-item-20261022-130600-b2e5-wt-sgbbase-worktree-removal-blocked.md) | pending |
