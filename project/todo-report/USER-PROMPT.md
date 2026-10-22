@@ -20,3 +20,14 @@ https://office.synology.com/oo/r/16StZhR6bze5j8VLapZFkjvJqkWwPDil#heading_id=E3u
 他一個月開一次會
 也是要整理內容
 https://office.synology.com/oo/r/16XFPdwQk3aBKsamjabk8Ax10LFyLFUU#heading_id=2aSrApGEVf
+
+---
+
+這個專案幫我設定
+你要讀取蒐集資料都可以
+你要寫入內容之前都要先整理過跟我確認才行
+
+---
+
+寫回專案可以自己寫
+其他的 office 之類的內容都要整理之後詢問
