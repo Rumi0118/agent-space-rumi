@@ -122,15 +122,33 @@ def rewrite_links_in_tree(root, old_rel, new_rel):
 
 DONE_HEADER = "| \u9805\u76ee | \u5b8c\u6210\u65e5\u671f | \u8aaa\u660e |"
 
+# Archive prefixes of asset-set section 1 (Archive-only prefixes). check_archive_prefixes.py
+# compares this set with the one asset-set currently defines.
+ARCHIVE_PREFIXES = ("done", "dropped", "merged")
+
+
+def retarget(new_rel, prefix):
+    # locate_item always builds archive/done-<slug>; swap in the chosen prefix.
+    return "archive/" + prefix + "-" + new_rel[len("archive/done-"):]
+
 
 def main(argv):
     import datetime
     import sys
-    if len(argv) != 3 or any(c in argv[2] for c in "|\r\n"):
-        sys.stderr.write("usage: archive_item.py <project-root> <slug> <basis (no pipe, one line)>\n")
+    usage = "usage: archive_item.py <project-root> <slug> <basis (no pipe, one line)> [--prefix " + "|".join(ARCHIVE_PREFIXES) + "]\n"
+    prefix = "done"
+    if len(argv) == 5 and argv[3] == "--prefix":
+        prefix = argv[4]
+        argv = argv[:3]
+    if len(argv) != 3 or any(c in argv[2] for c in "|\r\n") or prefix not in ARCHIVE_PREFIXES:
+        sys.stderr.write(usage)
         return 2
     root, slug, basis = argv
     old_rel, new_rel = locate_item(root, slug)
+    new_rel = retarget(new_rel, prefix)
+    if os.path.exists(root + "/" + new_rel):
+        sys.stderr.write("archive target exists: " + new_rel + "\n")
+        return 1
     state_path = root + "/STATE.md"
     with open(state_path, encoding="utf-8", newline="") as fh:
         text = fh.read()

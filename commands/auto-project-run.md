@@ -31,20 +31,23 @@ argument-hint: <專案路徑或其 items 路徑> [額外焦點或結果來源，
 
 ## 1. 盤點
 
-讀 `STATE.md` 與 `items/` 底下每一項（含資料夾形式的 `items/<prefix>-<slug>/item.md`）。逐項對照核心文件與 repo／環境的實際狀態，判定為以下其一：
+讀 `STATE.md` 與 `items/` 底下每一項（含資料夾形式的 `items/<prefix>-<slug>/item.md`）。逐項對照核心文件與 repo／環境的實際狀態，判定為以下其一，每一種對應一個封存前綴（`[[asset-set]]` §1「Archive-only prefixes」）：
 
-- **已完成**：要求的結果已存在於 repo 或環境中。
-- **前提已不成立**：描述的現象已消失、所依賴的機制已退役或被取代。
+- **已完成**（封存為 `done-`）：要求的結果已存在於 repo 或環境中，並有獨立的驗收證據：通過 `/gate-qa`，或沒走 `/gate-qa` 時，在結案依據寫明以什麼驗收代替（例如 `/token-saving-check` 的結果）。沒有驗收證據的，不算已完成，留在待辦。
+- **前提已不成立**（封存為 `dropped-`）：描述的現象已消失、所依賴的機制已退役或被取代，或目標只部分達成而不再繼續。檔內要寫明原因與日期。
+- **併入別的 item**（封存為 `merged-`）：內容已被另一個 item 吸收。檔內要用相對連結指明併入的目標 item。
 - **仍待辦**。
 
-判定依據是實際狀態，不是 item 自己寫的「已完成」。若 item 的 prefix 不是 `todo-`／`done-`（`contract-`、`plan-`、`execute-`、`qa-`），表示 `/project-run` 進行到一半：不封存，列為待辦，並優先考慮接續它。
+`dropped-` 與 `merged-` 都不代表完成，不算已完成的交付物。
+
+判定依據是實際狀態，不是 item 自己寫的「已完成」。若 item 的 prefix 不是 `todo-`／`done-`／`dropped-`／`merged-`（`contract-`、`plan-`、`execute-`、`qa-`），表示 `/project-run` 進行到一半：不封存，列為待辦，並優先考慮接續它。
 
 ## 2. 封存
 
-對「已完成」或「前提已不成立」的項目，依 `[[asset-set]]` project-kind 慣例：
+對判定為「已完成」「前提已不成立」「併入別的 item」的項目，依 `[[asset-set]]` project-kind 慣例。先跑一次 `python3 <agent-space-rumi>/skill/auto-project-run/script/check_archive_prefixes.py`（`<agent-space-rumi>` 為本 command 所在的 agent-space-rumi 根目錄）：exit 0 才往下封存；exit 1（asset-set 的前綴集合已與封存腳本不同）或 exit 3（無法解析）時，不憑猜測封存，把差異記成機制 item（已有就追加），並以 BLOCKED 結束封存這一步。
 
-1. 改名為 `done-<slug>`，移入 `archive/`（檔名不變；資料夾形式整個資料夾一起搬）。
-2. `STATE.md` 對應列移到已完成表，摘要欄補一句結案依據（日期＋證據，例如 commit、檔案路徑、實測結果）。
+1. 依判定結果的前綴，改名為 `<prefix>-<slug>`（`done-`／`dropped-`／`merged-`），移入 `archive/`（檔名不變；資料夾形式整個資料夾一起搬）。可用 `skill/auto-project-run/script/archive_item.py <專案根目錄> <slug> <結案依據> --prefix <done|dropped|merged>`（不給 `--prefix` 就是 `done`）；`dropped-` 與 `merged-` 要先在 item 檔內補上原因與日期、或併入目標的相對連結，再封存。
+2. `STATE.md` 對應列移到已完成表，摘要欄補一句結案依據（日期＋證據，例如 commit、檔案路徑、實測結果；`dropped-` 寫原因，`merged-` 寫併入的 item）。
 3. 封存前、後各跑一次 `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath <專案根目錄>`。這次動作造成的 ORPHANED／DANGLING 要修到沒有；封存前就存在的發現不在這次修，記成一個獨立的 todo item。
 
 判定沒有把握的項目不封存，留在待辦，並在輸出寫明卡在哪裡。

@@ -40,8 +40,8 @@ class ArchiveItemTest(unittest.TestCase):
     def tearDown(self):
         self._tmp.cleanup()
 
-    def run_script(self, slug, basis="basis"):
-        return subprocess.run([sys.executable, "-I", SCRIPT, self.root, slug, basis],
+    def run_script(self, slug, basis="basis", *extra):
+        return subprocess.run([sys.executable, "-I", SCRIPT, self.root, slug, basis] + list(extra),
                               capture_output=True, text=True)
 
     def test_file_form(self):
@@ -92,6 +92,41 @@ class ArchiveItemTest(unittest.TestCase):
         r = subprocess.run([sys.executable, "-I", SCRIPT, self.root, "a", "bad|basis"],
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 2)
+
+    def test_prefix_dropped(self):
+        r = self.run_script("a", "premise gone 2026-10-22", "--prefix", "dropped")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertTrue(os.path.isfile(self.root + "/archive/dropped-a.md"))
+        self.assertFalse(os.path.exists(self.root + "/archive/done-a.md"))
+        state = read(self.root + "/STATE.md")
+        self.assertIn("(archive/dropped-a.md)", state)
+        self.assertNotIn("items/todo-a.md", state)
+        self.assertIn("(dropped-a.md)", read(self.root + "/items/todo-c.md").replace("../archive/", ""))
+
+    def test_prefix_merged_dir_form(self):
+        r = self.run_script("b", "folded into todo-c", "--prefix", "merged")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertTrue(os.path.isfile(self.root + "/archive/merged-b/item.md"))
+        self.assertIn("(archive/merged-b/item.md)", read(self.root + "/STATE.md"))
+
+    def test_prefix_done_explicit(self):
+        r = self.run_script("a", "basis", "--prefix", "done")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertTrue(os.path.isfile(self.root + "/archive/done-a.md"))
+
+    def test_prefix_target_exists(self):
+        write(self.root + "/archive/dropped-a.md", "taken\n")
+        before = read(self.root + "/STATE.md")
+        self.assertNotEqual(self.run_script("a", "basis", "--prefix", "dropped").returncode, 0)
+        self.assertEqual(read(self.root + "/STATE.md"), before)
+        self.assertTrue(os.path.isfile(self.root + "/items/todo-a.md"))
+
+    def test_bad_prefix(self):
+        before = read(self.root + "/STATE.md")
+        for bad in ("execute", "done-x", ""):
+            self.assertEqual(self.run_script("a", "basis", "--prefix", bad).returncode, 2)
+        self.assertEqual(read(self.root + "/STATE.md"), before)
+        self.assertTrue(os.path.isfile(self.root + "/items/todo-a.md"))
 
     def test_script_is_ascii(self):
         with open(SCRIPT, "rb") as fh:
