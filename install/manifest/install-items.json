@@ -65,6 +65,12 @@
       "type": "command",
       "source_subpath": "commands/auto-project-run.md",
       "deploy_target": "commands/auto-project-run.md"
+    },
+    {
+      "id": "memory-consolidate",
+      "type": "command",
+      "source_subpath": "commands/memory-consolidate.md",
+      "deploy_target": "commands/memory-consolidate.md"
     }
   ]
 }
