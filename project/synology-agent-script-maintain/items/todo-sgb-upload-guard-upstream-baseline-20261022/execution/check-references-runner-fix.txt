@@ -1,0 +1,2 @@
+skill/permission-lifecycle/README.md: - �{���X�u���@���A��b�� skill �ؿ��]`hooks/`�B`script/`�B`tests/self/`�^�F�������ơ]`*.jsonl`�B`watermark.json`�B`pending-audit.json`�B`analysis-check-state.json`�B`analysis-reminded-*.flag`�^�T�w���ƥؿ� `$env:PL_DATA_DIR`�]���]�h `~/.claude/hooks/permission-lifecycle/`�^�A���q�}����m���ɡA�]���i git�]`.gitignore` �w�C�^�C
+exit=0

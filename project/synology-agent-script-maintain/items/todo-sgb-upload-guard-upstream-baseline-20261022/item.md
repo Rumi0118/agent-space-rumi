@@ -172,6 +172,12 @@ Live 測試連帶更新：`remove-prune-and-write-verify`（拋棄式 repo 補 o
 
 `check-state-items-consistency.ps1 -ProjectPath project/synology-agent-script-maintain`（2026-10-22，收尾前）：無輸出，exit 0（無 ORPHANED／DANGLING）。
 `check-gate-ready.ps1 -ItemPath <本 item> -RepoRoot . -BaseRef ee0446b`：所有項目 OK，`INVENTORY OK`，exit 0（commit `4728420` 之後執行；之後追加的 commit 仍以收尾時重跑為準，見 Session Log）。
+`check-gate-ready.ps1 -ItemPath <本 item> -RepoRoot . -BaseRef 7abfcbb`（併入他 session 的三個 commit 之後，基底改為併入點 `7abfcbb`，使 inv-4 只看本項改動；用 `ee0446b` 會把他人併入的 4 個檔算成本項改動）：見 Session Log 的最新一行。
+
+runner 修正（commit 見 Session Log）之後的補跑，輸出都在 `execution/`：
+- `check-references.ps1 -RepoRoot . -Paths skill/synology-git-backend/tests/self/upload-guard-runner-scope.ps1,.gitignore`（`check-references-runner-fix.txt`，exit 0）只列出 `skill/permission-lifecycle/README.md`：仍成立（它只說明該 skill 目錄下哪些執行期資料被 `.gitignore` 忽略，本次新增的是 `skill/synology-git-backend/upload-guard-audit.log` 一行，不影響該說明）。
+- `run-self-tests.ps1 -AssetPath skill/synology-git-backend`（`selftest-after3-synology-git-backend.txt`）：`run=27 green=12 red=15`，RED 名稱集合與基準逐字相同（diff 無差異），新增的 `upload-guard-runner-scope.ps1` 為 GREEN。
+- Live `tests/upload-guard.tests.ps1` 在修正後重跑：`[PASS] upload-guard`，exit 0（`green-live-after-runner-fix.txt`）。
 
 ## State Tracker
 
@@ -315,10 +321,11 @@ GREEN synology-git-backend-read-ref-v2200.ps1
 RED synology-git-backend-rebase-continue-v2180.ps1: network/remote command in source ('ssh'); a self-test only reads the local working tree
 GREEN synology-git-backend-spec-gate-no-new.ps1
 GREEN upload-guard-behavior.ps1
+GREEN upload-guard-runner-scope.ps1
 GREEN upload-guard-static.ps1
 GREEN upstream-baseline-behavior.ps1
 GREEN upstream-baseline-static.ps1
-SELF-TESTS: run=26 green=11 red=15
+SELF-TESTS: run=27 green=12 red=15
 ```
 
 run-self-tests（synology-agent-script）：
