@@ -337,6 +337,7 @@
 | [synology-agent-script-maintain 的 STATE.md 仍有 28 列索引在待辦表外，consistency 腳本 exit 1](items/close-check-rumi-item-20261022-133720-eba7-script-maintain-state-28-misplaced-rows.md) | pending |
 | [agent-workspace 有 synocam 他人 WIP 未同步；token-saving 第 2 輪 TS FAIL 三項裁示待定](items/close-check-rumi-item-20261022-134921-a1b2-aw-synocam-wip-skipped-and-token-saving-ts-fail.md) | pending |
 | [本機 agent-framework 與 agent-knowledge 有兩筆 stash，內容與上游相同只差換行格式](items/close-check-rumi-item-20261022-134921-c3d4-local-fw-ak-stash-identical-to-origin.md) | pending |
+| [驗證型 item（R10 準則）Contract 審查第 2 輪被腳本判 STOP，尚未進到驗證](items/close-check-rumi-item-20261022-141500-9d2f-verify-r10-item-contract-review-stop-at-round2.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
