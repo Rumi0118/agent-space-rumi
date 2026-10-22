@@ -334,6 +334,7 @@
 | [contract-review-loop-no-stop-rule 項目未完成：gate-qa 的 qa-19 為 no、R10 無準則涵蓋、§6 規則爭議尚未登記](items/close-check-rumi-item-20261022-130900-f3c9-loop-item-not-done-qa19-r10-dispute-unfiled.md) | pending |
 | [NAS agent-space-rumi 有他人 WIP 未同步（synology-agent-script-maintain 的 STATE.md、shquote item、新 todo item）](archive/close-check-rumi-item-20261022-094500-d3f7-nas-space-rumi-peer-wip-state-and-shquote-item.md) | 已解決（2026-10-22：reverify.py 判 RESOLVED；NAS `git status --short` 已不含 todo-state-pending-rows-outside-pending-table-20261022，peer commit c075639 已提交該批 WIP，屬事實類）|
 | [a1f4／f3c9 的現象已被後續動作改變（merge-ff 用 origin/master 形式可快轉主樹；規則爭議已登記）](items/close-check-rumi-item-20261022-133000-7e3a-a1f4-f3c9-phenomena-superseded-merge-ff-origin-master.md) | pending |
+| [synology-agent-script-maintain 的 STATE.md 仍有 28 列索引在待辦表外，consistency 腳本 exit 1](items/close-check-rumi-item-20261022-133720-eba7-script-maintain-state-28-misplaced-rows.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
