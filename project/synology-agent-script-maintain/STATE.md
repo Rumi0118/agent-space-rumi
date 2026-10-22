@@ -269,3 +269,4 @@
 | [todo-sgb-wrapper-docs-old-copy-sentence-20261022](items/todo-sgb-wrapper-docs-old-copy-sentence-20261022.md) | pending |
 | [todo-sgb-upload-guard-fetch-head-race-20261022](items/todo-sgb-upload-guard-fetch-head-race-20261022.md) | pending |
 | [todo-solidify-jenkins-build-trigger-poll-20261022](items/todo-solidify-jenkins-build-trigger-poll-20261022.md) | pending |
+| [close-check-rumi 步驟 5「封存已解決 item＋改 STATE 列＋新增 item」固定動作包成 wrapper](items/todo-close-check-step5-archive-resolved-item-publish-wrapper-20261022.md) | pending |
