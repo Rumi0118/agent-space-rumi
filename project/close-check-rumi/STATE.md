@@ -352,6 +352,7 @@
 | [2026-10-23 收尾：本機 agent-space-rumi clone 分岔（ahead 1／behind 3），因 /project-run 在本機 clone 提交後經 backend 發布，已備份後對齊](items/close-check-rumi-item-20261023-150500-b7d4-local-space-clone-diverged-1-ahead-publish-then-realign-backup-branch.md) | pending |
 | [2026-10-23 收尾：wiki-ingest 216 份後，agent-knowledge wiki 仍有既有的結構問題待 wiki-lint 處理](items/close-check-rumi-item-20261023-100417-8be2-wiki-ingest-preexisting-lint-issues.md) | pending |
 | [2026-10-23 收尾：本機 C:\AI_cowork 根目錄累積舊 session 殘留，歸屬不明未清](items/close-check-rumi-item-20261023-100442-e25f-aicowork-root-old-leftovers-unowned.md) | pending |
+| [2026-10-23 收尾：project-running-maintain 一致性檢查 5 個 ORPHANED 未對遠端驗證；C:/ClaudeCode/g1 暫存目錄待清](items/close-check-rumi-item-20261023-171500-c5a9-pr-maintain-consistency-5-orphaned-unverified-and-g1-scratch.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
