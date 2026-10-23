@@ -18,3 +18,9 @@ close-session-check 規定「加入待辦」與「動手固化」是兩件事；
 1. 新增 fetch-tree：給 repo 與子目錄，在背景一次抓完整目錄到指定空目錄，處理 CR、不吃 stdin，結束時輸出檔數與總雜湊供核對。
 2. 新增 rebaseline：baseline 不符時重讀遠端到本地、列出與本地差異讓呼叫端決定，不使用強制旗標。
 3. 參考：agent-workspace asset-maintain/token-saving/items/todo-token-saving-slides.md 的 Session Log。
+
+## 追加（2026-10-24，/close-check-rumi 步驟 1 Intent 2）
+
+- 再次發生：2026-10-23 token-saving digest item 的 `/token-saving-check` 重跑，fresh copy 用 synology-git-backend `read` 逐檔取回 139 個檔案（每檔一次 SSH），耗時長；使用者指正「是不是你的做法太直接暴力」。
+- 本次確認的較省做法：在 NAS 端一次打包（例如 `git -C <repo> archive origin/master <subdir> | gzip`，或 `tar czf - <subdir>`），一次 SSH 串流回本機解到空目錄，再對檔數與 commit sha 核對。不需要逐檔 read，也不碰 CR／stdin 問題。
+- 建議下一步第 1 點的 fetch-tree 以此實作：一次打包取回，輸出檔數、來源 commit sha。
