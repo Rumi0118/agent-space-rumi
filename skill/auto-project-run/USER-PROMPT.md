@@ -43,3 +43,13 @@ auto-project-run 是在 /home/jenkins/agent-space-rumi，這邊我個人使用�
 這應該在 auto-project-run 就問清楚
 
 其他符合
+
+---
+
+## 2026-10-24
+
+幫我在 /home/jenkins/agent-space-rumi/commands/auto-project-run.md
+加一個步驟
+處理 ## 2. 封存 和 ## 3. 機制化
+這個時候也做
+把可以一起處理的 item 合併成同一個
