@@ -358,6 +358,7 @@
 | [本機 C:\ClaudeCode\tmp\.trash\ 累積約 20 個被擋刪除的暫存目錄，待清](items/close-check-rumi-item-20261024-014728-15b7-local-trash-dirs-pending-cleanup.md) | pending |
 | [synoagentcli 讀 operations.json 在約 1.38 MB 處 disk I/O error，顯示成「Missing OpenAPI catalog」](items/close-check-rumi-item-20261024-014728-3459-synoagentcli-operations-json-io-error.md) | pending |
 | [reverify.py 對 10 筆既有待辦回報 ERROR（8 筆 git exit 128、2 筆 exit 2），無法機械重驗](items/close-check-rumi-item-20261024-014728-bd06-reverify-error-rows-git-exit128.md) | pending |
+| [2026-10-24 收尾：本機 agent-workspace clone 仍分歧（ahead 13／behind 697）且有未提交 SPEC 修改；local-ai-delegate-setup 安裝 smoke 失敗](items/close-check-rumi-item-20261024-110759-c1ee-local-aw-clone-diverged-behind697-dirty-and-ai-delegate-setup-unreachable.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
