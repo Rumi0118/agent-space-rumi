@@ -355,6 +355,9 @@
 | [2026-10-23 收尾：project-running-maintain 一致性檢查 5 個 ORPHANED 未對遠端驗證；C:/ClaudeCode/g1 暫存目錄待清](items/close-check-rumi-item-20261023-171500-c5a9-pr-maintain-consistency-5-orphaned-unverified-and-g1-scratch.md) | pending |
 | [check-state-items-consistency.ps1 不認得 `runtime/items`、`runtime/archive` 目錄結構](items/close-check-rumi-item-20261024-093000-4b1e-consistency-script-ignores-runtime-items-layout.md) | pending |
 | [auto-project-run 測試在本機 clone 留下 `__pycache__`，讓 `/space-verify` 誤判 DIRTY](items/close-check-rumi-item-20261024-093100-7d2a-pyc-cache-makes-space-verify-dirty.md) | pending |
+| [本機 C:\ClaudeCode\tmp\.trash\ 累積約 20 個被擋刪除的暫存目錄，待清](items/close-check-rumi-item-20261024-014728-15b7-local-trash-dirs-pending-cleanup.md) | pending |
+| [synoagentcli 讀 operations.json 在約 1.38 MB 處 disk I/O error，顯示成「Missing OpenAPI catalog」](items/close-check-rumi-item-20261024-014728-3459-synoagentcli-operations-json-io-error.md) | pending |
+| [reverify.py 對 10 筆既有待辦回報 ERROR（8 筆 git exit 128、2 筆 exit 2），無法機械重驗](items/close-check-rumi-item-20261024-014728-bd06-reverify-error-rows-git-exit128.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
