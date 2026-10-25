@@ -9,6 +9,10 @@
 - 本專案的 item 命名是 `close-check-rumi-item-<時間戳>-<hex>-<slug>.md`，沒有 `todo-` 前綴；STATE「## 待辦」表只有「項目｜狀態」兩欄，封存慣例是把連結改指 `archive/<prefix>-<原檔名>`、狀態欄改「已解決（日期 prefix：依據）」，沒有另外的已完成表。
 - 2026-10-25 這輪要封存 34 個 item，archive_item.py 無法使用，只能另寫一次性腳本處理（加前綴、git mv、改 STATE 列、改 `[[stem]]` 與 `items/` 連結）。
 
+```reverify
+manual: 要在暫存專案用本專案命名與 STATE 格式實跑 archive_item.py，確認連結、[[stem]]、狀態欄都改對；需建暫存副本，非唯讀單一指令
+```
+
 ## 推測的機制缺口
 
 封存工具只支援 asset-set 的 `todo-<slug>` 命名，沒有涵蓋既有專案的其他命名與 STATE 格式，每次封存都要手工或臨時腳本處理，容易漏改連結或計數。

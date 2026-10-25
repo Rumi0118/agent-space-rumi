@@ -6,6 +6,10 @@
 
 2026-10-25 /auto-project-run 範疇檢查時，本專案 items/ 有 49 項不在本專案範圍，移往其他 6 個專案：synocam-web-ui-autotest 14 項、synology-agent-script-maintain 12 項、project-running-maintain 15 項、token-saving 8 項、agent-workspace-maintain 1 項、asset-maintenance 2 項（逐項見各 item 文末「範疇檢查：移出」段）。
 
+```reverify
+manual: 要讀 ~/.claude/commands/close-check-rumi.md 步驟 5，確認寫 item 前是否已先判斷負責專案；屬文件內容判讀，無法以單一指令機械判定
+```
+
 ## 推測的機制缺口
 
 `~/.claude/commands/close-check-rumi.md` 記錄本輪發現的那一步，一律把 item 寫到本專案 items/，沒有先判斷該發現要修改的是哪個專案負責的資產。結果是他案問題在本專案累積，負責的專案看不到，也不會被該專案的 /project-run 處理。

@@ -321,6 +321,7 @@
 | [ollama-runner-directive 項目收尾留下的 TS 既有缺口與 Mac worker 實機跑未完成](items/close-check-rumi-item-20261025-190500-d4f2-ollama-runner-item-ts-findings-and-mac-live-run.md) | pending |
 | [2026-10-25 收尾封存的 ClaudeCode 散檔與 tsrun 暫存的存放位置（資訊）](items/close-check-rumi-item-20261025-190500-e5a7-archived-strays-locations-info.md) | pending |
 | [背景 subagent 派出 reviewer 後常「結束回合等通知」而停擺，需 SendMessage 喚回（project-running-maintain 未記載）](items/close-check-rumi-item-20261025-234440-0b64-subagent-ends-turn-after-reviewer-dispatch-needs-sendmessage-wake.md) | pending |
+| [token-saving digest item 收尾：委派仍不可用、ts-1 歸屬待裁示、trash 20261026 待清（2026-10-26）](items/close-check-rumi-item-20261026-003236-9d59-ts-digest-delegate-down-ts1-ruling-trash.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
