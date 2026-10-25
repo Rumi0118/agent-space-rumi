@@ -362,6 +362,7 @@
 | [local-ai-delegate-setup 仍為 SETUP_STALE：/framework-install 的 smoke 測試失敗，結果為 REFUSED UNREACHABLE（2026-10-24 本輪）](items/close-check-rumi-item-20261024-114900-69b3-ai-delegate-setup-still-unreachable-opencode-smoke.md) | pending |
 | [agent-workspace NAS 端 synocam-web-ui-autotest 有其他 session 正在寫入的未提交內容，本輪跳過未同步（2026-10-24 11:48）](items/close-check-rumi-item-20261024-114900-af1c-aw-synocam-peer-wip-active-1146.md) | pending |
 | [local-ai-delegate-setup 本輪 install 後仍為 SETUP_STALE：smoke 用 opencode/cat-jam-free 仍失敗（2026-10-24 12:06 本輪）](items/close-check-rumi-item-20261024-120649-e4d0-ai-delegate-setup-unreachable-recurs-after-ccd-rerun.md) | pending |
+| [2026-10-25 收尾：本機 agent-workspace clone 仍領先 13／落後 729 且 SPEC 有未提交修改，無法對齊](items/close-check-rumi-item-20261025-090000-d3f1-local-aw-clone-ahead13-behind729-spec-dirty-unalignable.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
