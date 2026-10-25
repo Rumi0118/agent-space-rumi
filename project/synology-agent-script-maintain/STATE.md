@@ -156,7 +156,7 @@
 | 2026-10-08 | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇 peer noise 檔使 `git pull --rebase origin` 失敗——已解決：backend v2.17.0 pull 加 `--autostash` 與明確分支名（取代舊待辦的「失敗改走 ssh push」，使用者 2026-10-08 裁示），測試 `tests/publish-pull-autostash.tests.ps1` | [archive/done-publish-ignorenoise-rebase-fail-20260914.md](archive/done-publish-ignorenoise-rebase-fail-20260914.md) |
 | 2026-10-22 | 2026-10-22 新增機制待辦（/auto-project-run 第 10 輪）：發布時 read 到本機 clone 實際路徑再 sync-upload-ahead，本機 clone 留下已發布檔的未提交副本，close-check 判 DIRTY、/space-install 拒絕（9a2d）；方向：編輯檔放 clone 外或發布後比對還原；已完成（2026-10-22 /project-run）：backend v2.23.0，sync-upload-ahead 發布後還原 blob 相同的本機副本、不同的只印 LEFT 路徑，T 與 /gate-qa 通過 | [archive/done-sgb-publish-recipe-leaves-local-clone-dirty-20261022/item.md](archive/done-sgb-publish-recipe-leaves-local-clone-dirty-20261022/item.md) |
 
-## 待辦索引表（114 項）
+## 待辦索引表（115 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -274,6 +274,7 @@
 | 2026-10-25 | 2026-10-25 自 close-check-rumi 移入（/auto-project-run 範疇檢查）：PreToolUse hook 誤擋含 git.synology.inc 字串的本機 Bash 指令（訊息指向已退役的 claude-skills） | [items/close-check-rumi-item-20261022-110000-a3c9-pretooluse-hook-false-positive-git-url-in-heredoc.md](items/close-check-rumi-item-20261022-110000-a3c9-pretooluse-hook-false-positive-git-url-in-heredoc.md) |
 | 2026-10-25 | 2026-10-25 自 close-check-rumi 移入（/auto-project-run 範疇檢查）：synology-agent-script-maintain 的 STATE.md 仍有 28 列索引在待辦表外，consistency 腳本 exit 1 | [items/close-check-rumi-item-20261022-133720-eba7-script-maintain-state-28-misplaced-rows.md](items/close-check-rumi-item-20261022-133720-eba7-script-maintain-state-28-misplaced-rows.md) |
 | 2026-10-25 | 2026-10-25 /auto-project-run project-running-maintain 發現：本機 clone 的 origin 指向 NAS 主工作樹時，fetch-upstream-ref 回報落後的 sha 為 upstream，與 verify-published 結論矛盾 | [items/todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025.md](items/todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025.md) |
+| 2026-10-25 | 2026-10-25 遠端 project 的 item 結案封存沒有一指令做法，要手動搬＋重寫連結＋補 STATE | [todo-remote-item-archive-one-command-via-backend-20261025](items/todo-remote-item-archive-one-command-via-backend-20261025.md) |
 
 ## Blockers
 
