@@ -156,7 +156,7 @@
 | 2026-10-08 | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇 peer noise 檔使 `git pull --rebase origin` 失敗——已解決：backend v2.17.0 pull 加 `--autostash` 與明確分支名（取代舊待辦的「失敗改走 ssh push」，使用者 2026-10-08 裁示），測試 `tests/publish-pull-autostash.tests.ps1` | [archive/done-publish-ignorenoise-rebase-fail-20260914.md](archive/done-publish-ignorenoise-rebase-fail-20260914.md) |
 | 2026-10-22 | 2026-10-22 新增機制待辦（/auto-project-run 第 10 輪）：發布時 read 到本機 clone 實際路徑再 sync-upload-ahead，本機 clone 留下已發布檔的未提交副本，close-check 判 DIRTY、/space-install 拒絕（9a2d）；方向：編輯檔放 clone 外或發布後比對還原；已完成（2026-10-22 /project-run）：backend v2.23.0，sync-upload-ahead 發布後還原 blob 相同的本機副本、不同的只印 LEFT 路徑，T 與 /gate-qa 通過 | [archive/done-sgb-publish-recipe-leaves-local-clone-dirty-20261022/item.md](archive/done-sgb-publish-recipe-leaves-local-clone-dirty-20261022/item.md) |
 
-## 待辦索引表（100 項）
+## 待辦索引表（101 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -260,6 +260,7 @@
 | 2026-10-24 | 自 project-running-maintain 移入（/auto-project-run 範疇檢查）：synology-git-backend 的 log -Ref 覆寫沒有單獨斷言 | [items/todo-sgb-log-ref-override-no-direct-test.md](items/todo-sgb-log-ref-override-no-direct-test.md) |
 | 2026-10-24 | 自 project-running-maintain 移入（/auto-project-run 範疇檢查）：sgb README 條列與 tests/self 對不上 | [items/todo-sgb-readme-bullet-vs-tests-self-parity.md](items/todo-sgb-readme-bullet-vs-tests-self-parity.md) |
 | 2026-10-25 | 2026-10-25 write-commit：本機檔旁殘留舊 `.basehash` sidecar 時，寫入遠端新路徑被拒 | [todo-write-commit-stale-basehash-sidecar-blocks-new-remote-path-20261025](items/todo-write-commit-stale-basehash-sidecar-blocks-new-remote-path-20261025.md) |
+| 2026-10-25 | 自 project-running-maintain 拆分移入（/auto-project-run 範疇檢查）：新 runner 的讀 repo 外路徑規則讓 synology-agent-script 3 支測試變紅 | [items/todo-sas-tests-self-red-under-outside-repo-rule-20261025.md](items/todo-sas-tests-self-red-under-outside-repo-rule-20261025.md) |
 
 ## Blockers
 
