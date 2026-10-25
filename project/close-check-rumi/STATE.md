@@ -315,6 +315,11 @@
 | [收尾記錄發現時沒有依負責專案分流，他案 item 堆在本專案](items/close-check-rumi-item-20261025-111545-cff3-findings-not-routed-to-owner-project.md) | pending |
 | [項目 2026-10-18 本機暫存待清：project-run 一階段一次審查舊工作目錄（2026-10-25 自 project-running-maintain 移入）](items/close-check-rumi-item-20261018-100000-e5a7-project-run-one-review-superseded-by-v3.md) | pending |
 | [項目 2026-10-23 本機暫存 C:/ClaudeCode/g1 待清（2026-10-25 自 project-running-maintain 移入）](items/close-check-rumi-item-20261023-171500-c5a9-pr-maintain-consistency-5-orphaned-unverified-and-g1-scratch.md) | pending |
+| [agent-workspace 的 NAS 工作區有他人 session 未提交的 wua-cls 內容，本輪未同步](items/close-check-rumi-item-20261025-190500-a1c4-workspace-peer-wip-wua-cls-untracked.md) | pending |
+| [agent-framework 本地 clone 的備份分支 `backup/pre-sync-20261025-182957` 待裁示是否刪除](items/close-check-rumi-item-20261025-190500-b2d8-framework-local-backup-branch-pre-sync.md) | pending |
+| [`local-ai-delegate-setup` 為 SETUP_STALE，`/framework-install` 回 REFUSED: UNREACHABLE](items/close-check-rumi-item-20261025-190500-c3e9-local-ai-delegate-setup-stale-smoke-fails.md) | pending |
+| [ollama-runner-directive 項目收尾留下的 TS 既有缺口與 Mac worker 實機跑未完成](items/close-check-rumi-item-20261025-190500-d4f2-ollama-runner-item-ts-findings-and-mac-live-run.md) | pending |
+| [2026-10-25 收尾封存的 ClaudeCode 散檔與 tsrun 暫存的存放位置（資訊）](items/close-check-rumi-item-20261025-190500-e5a7-archived-strays-locations-info.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
