@@ -19,6 +19,10 @@
 - archive_item.py 增加這種命名的支援，以及「就地改狀態欄」的 STATE 格式；依 auto-project-run SKILL「Provenance and limits」，不手改函式，改 task 後經 /local-item 重新產生。
 - 驗收：在暫存專案用本專案的命名與 STATE 格式跑 archive_item.py，連結、`[[stem]]`、狀態欄都改對；既有 tests 仍全過。
 
+## 更正
+
+- 2026-10-25 更正：「現象」段的 34 個是撰寫時的草稿數字；實際封存 44 個（dropped 23、merged 21），見 agent-space-rumi commit e29eda9。
+
 ## 本地佇列
 
 （2026-10-25 /auto-project-run 加入）

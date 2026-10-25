@@ -16,6 +16,10 @@
 - 這是改 SPEC（核心文件），屬本 item 的工作，要照治理流程確認後才改。
 - 驗收：模擬一輪收尾，發現分屬兩個專案時，item 各自落在負責專案，兩邊 consistency 都無新增 ORPHANED／DANGLING。
 
+## 更正
+
+- 2026-10-25 更正：「現象」段的 49 項是撰寫時的草稿數字；實際移出 52 項（synocam-web-ui-autotest 14、synology-agent-script-maintain 12、project-running-maintain 15、token-saving 8、agent-workspace-maintain 1、asset-maintenance 2），見 agent-space-rumi commit e29eda9、agent-workspace commit 2f5a4df6。
+
 ## 本地佇列
 
 （2026-10-25 /auto-project-run 加入）
