@@ -26,3 +26,17 @@
 manual: unclear condition
 manual: command not allowed
 ```
+
+## 本地佇列
+
+（2026-10-25 /auto-project-run 加入）
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/close-check-rumi/items/close-check-rumi-item-20261008-172000-b7e3-leftover-followups.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ccr-cls-b7e3 | delegate/ccr-cls-b7e3/out/classify.tsv | 待回收 |
+
+## State Tracker
+
+- 2026-10-25：分類 task `ccr-cls-b7e3` 已上本地佇列，回收前不要自行製作。

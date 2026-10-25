@@ -29,3 +29,17 @@ manual: 在 agent-space-rumi clone 根目錄跑 python -B ~/.claude/skills/close
 以下 item 併入本項，已封存為 merged-；本項處理時一併涵蓋：
 
 - [merged-close-check-rumi-item-20261022-155200-55cd-reverify-7-items-machine-specific-paths-unjudgeable.md](../archive/merged-close-check-rumi-item-20261022-155200-55cd-reverify-7-items-machine-specific-paths-unjudgeable.md)：reverify 對 7 個 item 的機器專屬路徑無法判定（同屬 reverify 對錯誤列的處理缺口）
+
+## 本地佇列
+
+（2026-10-25 /auto-project-run 加入）
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/close-check-rumi/items/close-check-rumi-item-20261024-014728-bd06-reverify-error-rows-git-exit128.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ccr-cls-bd06 | delegate/ccr-cls-bd06/out/classify.tsv | 待回收 |
+
+## State Tracker
+
+- 2026-10-25：分類 task `ccr-cls-bd06` 已上本地佇列，回收前不要自行製作。

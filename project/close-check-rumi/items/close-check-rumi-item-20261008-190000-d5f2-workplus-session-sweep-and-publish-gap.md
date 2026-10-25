@@ -14,3 +14,17 @@
 1. 對 `bb2c7b5e`／`d23d7ece` 內非本 session 的三個檔案，請原 session 確認內容；若不當，用 revert commit 處理，不改寫歷史。並建議把步驟 2 改為「NAS 端 working tree 有非本 session 異動時，只 commit 本 session 檔案，其餘列入待辦」。
 2. 在 synology-git-backend 的 publish 流程對 `pull --rebase` 加 `--autostash` 並補測試。
 3. 下次 session 先 `git log -- synology-office/synoagentcli` 驗證 `2848f4f`，若涵蓋則封存該 todo；否則補 `issue create --help` 必填欄位後再結案。
+
+## 本地佇列
+
+（2026-10-25 /auto-project-run 加入）
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/close-check-rumi/items/close-check-rumi-item-20261008-190000-d5f2-workplus-session-sweep-and-publish-gap.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ccr-cls-d5f2 | delegate/ccr-cls-d5f2/out/classify.tsv | 待回收 |
+
+## State Tracker
+
+- 2026-10-25：分類 task `ccr-cls-d5f2` 已上本地佇列，回收前不要自行製作。

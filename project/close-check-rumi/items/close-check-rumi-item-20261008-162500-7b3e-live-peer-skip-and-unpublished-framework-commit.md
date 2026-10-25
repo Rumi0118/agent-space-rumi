@@ -16,3 +16,17 @@
 - 確認 `synology-office/` 作者 session 結束後，在 NAS 端 `git commit --only` 該路徑並 push。
 - 若要保留 asset-set command 的部署檢查：在 NAS 端 agent-framework 以 `git show backup/pre-sync-20261008-163146` 的內容（共 4 個檔案、僅小幅新增）重做一次 commit 並 push，之後重跑 `/framework-verify`；備份分支在重做完成前請勿刪。
 - 決定是否補 M1。
+
+## 本地佇列
+
+（2026-10-25 /auto-project-run 加入）
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/close-check-rumi/items/close-check-rumi-item-20261008-162500-7b3e-live-peer-skip-and-unpublished-framework-commit.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ccr-cls-7b3e | delegate/ccr-cls-7b3e/out/classify.tsv | 待回收 |
+
+## State Tracker
+
+- 2026-10-25：分類 task `ccr-cls-7b3e` 已上本地佇列，回收前不要自行製作。

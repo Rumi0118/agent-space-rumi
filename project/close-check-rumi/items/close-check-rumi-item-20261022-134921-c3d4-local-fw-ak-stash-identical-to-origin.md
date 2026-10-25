@@ -16,3 +16,17 @@ manual: stash 內容與上游相同，可安全丟棄；agent-knowledge 的 stas
 1. 使用者確認後，在兩個 clone 內各跑一次 `git stash list` 核對說明字串，再 `git stash drop`。
 2. 長期方向：本機鏡像應只經 fetch 與 ff-only 更新，避免發布後留下含 CRLF 的工作區副本；可併入既有的 sync 待辦。
 3. 相關：[[close-check-rumi-item-20261022-130700-d1a7-local-fw-orphan-5files-reappear-identical-to-stash]]。
+
+## 本地佇列
+
+（2026-10-25 /auto-project-run 加入）
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/close-check-rumi/items/close-check-rumi-item-20261022-134921-c3d4-local-fw-ak-stash-identical-to-origin.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ccr-cls-c3d4 | delegate/ccr-cls-c3d4/out/classify.tsv | 待回收 |
+
+## State Tracker
+
+- 2026-10-25：分類 task `ccr-cls-c3d4` 已上本地佇列，回收前不要自行製作。

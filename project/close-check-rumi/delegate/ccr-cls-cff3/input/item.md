@@ -1,0 +1,17 @@
+# 收尾記錄發現時沒有依負責專案分流，他案 item 堆在本專案
+
+- 建立：2026-10-25 /auto-project-run（close-check-rumi）
+
+## 現象
+
+2026-10-25 /auto-project-run 範疇檢查時，本專案 items/ 有 49 項不在本專案範圍，移往其他 6 個專案：synocam-web-ui-autotest 14 項、synology-agent-script-maintain 12 項、project-running-maintain 15 項、token-saving 8 項、agent-workspace-maintain 1 項、asset-maintenance 2 項（逐項見各 item 文末「範疇檢查：移出」段）。
+
+## 推測的機制缺口
+
+`~/.claude/commands/close-check-rumi.md` 記錄本輪發現的那一步，一律把 item 寫到本專案 items/，沒有先判斷該發現要修改的是哪個專案負責的資產。結果是他案問題在本專案累積，負責的專案看不到，也不會被該專案的 /project-run 處理。
+
+## 讓問題不再出現的方向
+
+- close-check-rumi.md 寫 item 的那一步改成：先依各專案 STATE「範疇」段／README／TARGET 判斷負責專案，寫到該專案的 items/ 並在其 STATE 加列；判斷不了才寫在本專案，並註明待分流。
+- 這是改 SPEC（核心文件），屬本 item 的工作，要照治理流程確認後才改。
+- 驗收：模擬一輪收尾，發現分屬兩個專案時，item 各自落在負責專案，兩邊 consistency 都無新增 ORPHANED／DANGLING。

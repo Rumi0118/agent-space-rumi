@@ -20,3 +20,17 @@ manual: human judgement
 - [merged-close-check-rumi-item-20261010-032900-a7d3-local-only-commits-backed-up-ps-lint-encoding.md](../archive/merged-close-check-rumi-item-20261010-032900-a7d3-local-only-commits-backed-up-ps-lint-encoding.md)：本機 clone 獨有 4 個 commit（ps-lint-encoding）已建 backup 分支，待判斷去留
 - [merged-close-check-rumi-item-20261014-112600-9e4b-script-maintain-wrapper-contract-backed-up.md](../archive/merged-close-check-rumi-item-20261014-112600-9e4b-script-maintain-wrapper-contract-backed-up.md)：本機 clone 獨有 15 個 commit（script-maintain wrapper contract）已建 backup 分支，待判斷去留
 - [merged-close-check-rumi-item-20261016-161900-6a3f-scope-creep-v11-interrupted-and-framework-backup-synocam-wip.md](../archive/merged-close-check-rumi-item-20261016-161900-6a3f-scope-creep-v11-interrupted-and-framework-backup-synocam-wip.md)：framework 本機獨有 2 commit 的 backup 分支去留；scope-creep 部分已結案、NAS synocam WIP 已消失
+
+## 本地佇列
+
+（2026-10-25 /auto-project-run 加入）
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/close-check-rumi/items/close-check-rumi-item-20261016-092000-5d1c-framework-local-only-694bbb5-backed-up.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ccr-cls-5d1c | delegate/ccr-cls-5d1c/out/classify.tsv | 待回收 |
+
+## State Tracker
+
+- 2026-10-25：分類 task `ccr-cls-5d1c` 已上本地佇列，回收前不要自行製作。

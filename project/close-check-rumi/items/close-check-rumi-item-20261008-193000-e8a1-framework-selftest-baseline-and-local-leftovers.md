@@ -27,3 +27,17 @@
 manual: local path not portable
 manual: command not allowed
 ```
+
+## 本地佇列
+
+（2026-10-25 /auto-project-run 加入）
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/close-check-rumi/items/close-check-rumi-item-20261008-193000-e8a1-framework-selftest-baseline-and-local-leftovers.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ccr-cls-e8a1 | delegate/ccr-cls-e8a1/out/classify.tsv | 待回收 |
+
+## State Tracker
+
+- 2026-10-25：分類 task `ccr-cls-e8a1` 已上本地佇列，回收前不要自行製作。

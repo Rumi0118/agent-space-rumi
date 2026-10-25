@@ -26,3 +26,17 @@ stash 內容是他人 WIP 的備份。確認工作區那份 WIP 已由負責 ses
 2. 用 `git stash show -p stash@{1}` 判斷歸屬後，再決定是否 drop。
 
 機制面的修法另見 agent-space-rumi `project/synology-agent-script-maintain/items/todo-sgb-stale-rebase-merge-autostash-recover-20261021.md`（backend 增加偵測與 recover action）。
+
+## 本地佇列
+
+（2026-10-25 /auto-project-run 加入）
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/close-check-rumi/items/close-check-rumi-item-20261021-154041-9c4f-aw-nas-recovered-autostash-and-stale-rebase-dir-leftover.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ccr-cls-9c4f | delegate/ccr-cls-9c4f/out/classify.tsv | 待回收 |
+
+## State Tracker
+
+- 2026-10-25：分類 task `ccr-cls-9c4f` 已上本地佇列，回收前不要自行製作。

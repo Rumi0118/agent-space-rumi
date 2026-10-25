@@ -18,3 +18,17 @@ still-true-if: nonempty
 ## 建議下一步
 - 使用者確認後，手動清空 `C:\ClaudeCode\tmp\.trash\`，或一次性授權 agent 刪除。
 - 不確定是否零價值的，用 `synology-agent-script archive-move` 封存到 NAS，再清空本機。
+
+## 本地佇列
+
+（2026-10-25 /auto-project-run 加入）
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/close-check-rumi/items/close-check-rumi-item-20261024-014728-15b7-local-trash-dirs-pending-cleanup.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ccr-cls-15b7 | delegate/ccr-cls-15b7/out/classify.tsv | 待回收 |
+
+## State Tracker
+
+- 2026-10-25：分類 task `ccr-cls-15b7` 已上本地佇列，回收前不要自行製作。

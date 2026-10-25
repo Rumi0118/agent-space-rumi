@@ -15,3 +15,17 @@
 - close-check-rumi.md 寫 item 的那一步改成：先依各專案 STATE「範疇」段／README／TARGET 判斷負責專案，寫到該專案的 items/ 並在其 STATE 加列；判斷不了才寫在本專案，並註明待分流。
 - 這是改 SPEC（核心文件），屬本 item 的工作，要照治理流程確認後才改。
 - 驗收：模擬一輪收尾，發現分屬兩個專案時，item 各自落在負責專案，兩邊 consistency 都無新增 ORPHANED／DANGLING。
+
+## 本地佇列
+
+（2026-10-25 /auto-project-run 加入）
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/close-check-rumi/items/close-check-rumi-item-20261025-111545-cff3-findings-not-routed-to-owner-project.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ccr-cls-cff3 | delegate/ccr-cls-cff3/out/classify.tsv | 待回收 |
+
+## State Tracker
+
+- 2026-10-25：分類 task `ccr-cls-cff3` 已上本地佇列，回收前不要自行製作。

@@ -33,3 +33,17 @@ still-true-if: nonempty
 - [merged-close-check-rumi-item-20261018-021900-b6d2-synocam-round-20261018-wip-skipped-and-local-aw-diverged.md](../archive/merged-close-check-rumi-item-20261018-021900-b6d2-synocam-round-20261018-wip-skipped-and-local-aw-diverged.md)：本機 aw clone 分歧且 SPEC 未提交；NAS synocam WIP 部分已消失
 - [merged-close-check-rumi-item-20261018-112100-b7c2-sync-round-20261018-local-af-dirty-aw-diverged-synocam-wip.md](../archive/merged-close-check-rumi-item-20261018-112100-b7c2-sync-round-20261018-local-af-dirty-aw-diverged-synocam-wip.md)：本機 aw clone 分歧；本機 af 10 檔他人修改（同一台機器的 clone 問題）；NAS WIP 部分已消失
 - [merged-close-check-rumi-item-20261016-142427-1811-agent-workspace-local-clone-backup-and-unpublished-run26.md](../archive/merged-close-check-rumi-item-20261016-142427-1811-agent-workspace-local-clone-backup-and-unpublished-run26.md)：本機 aw clone backup 分支 pre-sync-20261016-1400 去留；`.trash/20261016` 在 `C:\ClaudeCode\tmp\.trash` 已不存在
+
+## 本地佇列
+
+（2026-10-25 /auto-project-run 加入）
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/close-check-rumi/items/close-check-rumi-item-20261025-090000-d3f1-local-aw-clone-ahead13-behind729-spec-dirty-unalignable.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ccr-cls-d3f1 | delegate/ccr-cls-d3f1/out/classify.tsv | 待回收 |
+
+## State Tracker
+
+- 2026-10-25：分類 task `ccr-cls-d3f1` 已上本地佇列，回收前不要自行製作。

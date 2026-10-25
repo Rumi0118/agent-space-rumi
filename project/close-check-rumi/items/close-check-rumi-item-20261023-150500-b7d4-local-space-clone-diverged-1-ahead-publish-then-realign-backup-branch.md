@@ -23,3 +23,17 @@ still-true-if: nonempty
 - [merged-close-check-rumi-item-20261023-010000-3f9a-local-space-clone-diverged-5-ahead-realigned-backup-branch.md](../archive/merged-close-check-rumi-item-20261023-010000-3f9a-local-space-clone-diverged-5-ahead-realigned-backup-branch.md)：本機 space clone 5 ahead、對齊後留 backup 分支
 - [merged-close-check-rumi-item-20261020-235000-8c3d-local-space-clone-dirty-blocks-sync.md](../archive/merged-close-check-rumi-item-20261020-235000-8c3d-local-space-clone-dirty-blocks-sync.md)：本機 space clone dirty 擋住同步
 - [merged-close-check-rumi-item-20261021-173500-e4a7-space-local-clone-dirty-install-refused-and-nas-peer-wip.md](../archive/merged-close-check-rumi-item-20261021-173500-e4a7-space-local-clone-dirty-install-refused-and-nas-peer-wip.md)：本機 space clone dirty 使 install 被拒；NAS WIP 部分已消失
+
+## 本地佇列
+
+（2026-10-25 /auto-project-run 加入）
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/close-check-rumi/items/close-check-rumi-item-20261023-150500-b7d4-local-space-clone-diverged-1-ahead-publish-then-realign-backup-branch.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ccr-cls-b7d4 | delegate/ccr-cls-b7d4/out/classify.tsv | 待回收 |
+
+## State Tracker
+
+- 2026-10-25：分類 task `ccr-cls-b7d4` 已上本地佇列，回收前不要自行製作。

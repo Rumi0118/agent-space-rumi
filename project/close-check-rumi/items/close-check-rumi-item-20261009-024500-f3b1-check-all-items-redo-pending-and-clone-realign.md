@@ -21,3 +21,17 @@
 ```reverify
 manual: human judgement
 ```
+
+## 本地佇列
+
+（2026-10-25 /auto-project-run 加入）
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/close-check-rumi/items/close-check-rumi-item-20261009-024500-f3b1-check-all-items-redo-pending-and-clone-realign.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ccr-cls-f3b1 | delegate/ccr-cls-f3b1/out/classify.tsv | 待回收 |
+
+## State Tracker
+
+- 2026-10-25：分類 task `ccr-cls-f3b1` 已上本地佇列，回收前不要自行製作。

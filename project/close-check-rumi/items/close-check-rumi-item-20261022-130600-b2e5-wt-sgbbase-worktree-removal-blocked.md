@@ -12,3 +12,17 @@ manual: local path not portable
 
 ## 建議下一步
 - 下次收尾在確認無其他 session 使用後，`git worktree remove` 兩個目錄；wt-sgbguard 的 `execution/` 證據副本已在上游 archive 內，可一併移除。
+
+## 本地佇列
+
+（2026-10-25 /auto-project-run 加入）
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/close-check-rumi/items/close-check-rumi-item-20261022-130600-b2e5-wt-sgbbase-worktree-removal-blocked.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ccr-cls-b2e5 | delegate/ccr-cls-b2e5/out/classify.tsv | 待回收 |
+
+## State Tracker
+
+- 2026-10-25：分類 task `ccr-cls-b2e5` 已上本地佇列，回收前不要自行製作。

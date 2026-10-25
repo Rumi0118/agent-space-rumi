@@ -18,3 +18,17 @@
 - 使用者 2026-10-25 裁示：封存命名採「原檔名前加前綴」（例如 `dropped-close-check-rumi-item-...md`）。
 - archive_item.py 增加這種命名的支援，以及「就地改狀態欄」的 STATE 格式；依 auto-project-run SKILL「Provenance and limits」，不手改函式，改 task 後經 /local-item 重新產生。
 - 驗收：在暫存專案用本專案的命名與 STATE 格式跑 archive_item.py，連結、`[[stem]]`、狀態欄都改對；既有 tests 仍全過。
+
+## 本地佇列
+
+（2026-10-25 /auto-project-run 加入）
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/close-check-rumi/items/close-check-rumi-item-20261025-111545-f7e9-archive-item-py-unsupported-item-naming.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ccr-cls-f7e9 | delegate/ccr-cls-f7e9/out/classify.tsv | 待回收 |
+
+## State Tracker
+
+- 2026-10-25：分類 task `ccr-cls-f7e9` 已上本地佇列，回收前不要自行製作。

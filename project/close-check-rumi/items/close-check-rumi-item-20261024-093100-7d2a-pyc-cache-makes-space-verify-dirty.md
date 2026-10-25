@@ -15,3 +15,17 @@ still-true-if: empty
 
 ## 建議下一步
 - 在 `agent-space-rumi/.gitignore` 加 `__pycache__/` 與 `*.pyc`，一次 commit 發布；之後各機器 fetch 即可，不必動 `/space-verify`。
+
+## 本地佇列
+
+（2026-10-25 /auto-project-run 加入）
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/close-check-rumi/items/close-check-rumi-item-20261024-093100-7d2a-pyc-cache-makes-space-verify-dirty.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ccr-cls-7d2a | delegate/ccr-cls-7d2a/out/classify.tsv | 待回收 |
+
+## State Tracker
+
+- 2026-10-25：分類 task `ccr-cls-7d2a` 已上本地佇列，回收前不要自行製作。

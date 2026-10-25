@@ -23,3 +23,17 @@ manual: git stash list is not in the check whitelist
 - [merged-close-check-rumi-item-20261021-102000-d5f1-aw-wip-local-diverged-framework-dirty-install-refused.md](../archive/merged-close-check-rumi-item-20261021-102000-d5f1-aw-wip-local-diverged-framework-dirty-install-refused.md)：本機 af clone 同一批 5 檔未提交改動使 install 被拒；aw 部分已由 d3f1 承接、NAS 部分已消失
 - [merged-close-check-rumi-item-20261021-105500-f1a2-local-fw-dirty-gate-and-project-run-edits.md](../archive/merged-close-check-rumi-item-20261021-105500-f1a2-local-fw-dirty-gate-and-project-run-edits.md)：本機 af clone gate／project-run 未提交改動、落後 1 commit
 - [merged-close-check-rumi-item-20261021-122500-b6f3-fw-check-gate-ready-published-fw-dirty-install-refused.md](../archive/merged-close-check-rumi-item-20261021-122500-b6f3-fw-check-gate-ready-published-fw-dirty-install-refused.md)：本機 af clone 同一批 5 檔未提交改動擋住 install；aw 部分已由 d3f1 承接
+
+## 本地佇列
+
+（2026-10-25 /auto-project-run 加入）
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/close-check-rumi/items/close-check-rumi-item-20261022-130700-d1a7-local-fw-orphan-5files-reappear-identical-to-stash.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ccr-cls-d1a7 | delegate/ccr-cls-d1a7/out/classify.tsv | 待回收 |
+
+## State Tracker
+
+- 2026-10-25：分類 task `ccr-cls-d1a7` 已上本地佇列，回收前不要自行製作。

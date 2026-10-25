@@ -14,3 +14,17 @@ manual: local path not portable (C:\AI_cowork 只存在於這台 Windows 機器)
 1. 先逐一查歸屬：`_contract_*` 與 `.staging` 對照相關專案 STATE；`RESUME_dump.md`、`_audit_*` 對照 8 月底的對應 session。
 2. 確認無依賴者用 `synology-agent-script` 的 `archive-move` 處理（壓縮→NAS→雜湊核對→才清空）；兩個檔名異常的檔案可先看內容再決定。
 3. 不用遞迴強制刪除（被 hook 擋，也不留救回路徑）。
+
+## 本地佇列
+
+（2026-10-25 /auto-project-run 加入）
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/close-check-rumi/items/close-check-rumi-item-20261023-100442-e25f-aicowork-root-old-leftovers-unowned.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ccr-cls-e25f | delegate/ccr-cls-e25f/out/classify.tsv | 待回收 |
+
+## State Tracker
+
+- 2026-10-25：分類 task `ccr-cls-e25f` 已上本地佇列，回收前不要自行製作。

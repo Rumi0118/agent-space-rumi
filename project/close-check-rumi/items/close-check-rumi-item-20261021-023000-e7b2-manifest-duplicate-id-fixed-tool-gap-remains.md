@@ -23,3 +23,17 @@ manual: tool gap (no duplicate-id guard) cannot be re-verified mechanically with
 以下 item 併入本項，已封存為 merged-；本項處理時一併涵蓋：
 
 - [merged-close-check-rumi-item-20261020-233844-5e1a-space-manifest-duplicate-id-auto-project-run.md](../archive/merged-close-check-rumi-item-20261020-233844-5e1a-space-manifest-duplicate-id-auto-project-run.md)：space manifest auto-project-run 重複 id（已修，工具缺口由本項承接）
+
+## 本地佇列
+
+（2026-10-25 /auto-project-run 加入）
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/close-check-rumi/items/close-check-rumi-item-20261021-023000-e7b2-manifest-duplicate-id-fixed-tool-gap-remains.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ccr-cls-e7b2 | delegate/ccr-cls-e7b2/out/classify.tsv | 待回收 |
+
+## State Tracker
+
+- 2026-10-25：分類 task `ccr-cls-e7b2` 已上本地佇列，回收前不要自行製作。
