@@ -3,7 +3,7 @@
 ## 現象
 close-check-rumi 步驟 2 時 NAS 工作區狀態：
 - `/home/jenkins/agent-workspace`（HEAD `26ce9db5` = 上游）：synocam-web-ui-autotest 執行期檔案 4 個已修改（`round-20261017c/watchdog.log`、`round-20261018/watchdog.log`、`round-20261020b/items/todo-b-class-criteria-review.md`、`round-20261021a/items/todo-b-class-criteria-diff-r16-vs-todo.md`）與 `round-20261018c`～`round-20261021c` 底下十餘個未追蹤項目（ci.pid、watchdog.log、synoci_run*.log、rc/ 等）。不是本 session 產生，synocam 測試輪次仍可能在跑。
-- `/home/jenkins/agent-space-rumi`（HEAD `d166b0e` = 上游）：`project/close-check-rumi/STATE.md` 已修改（新增 d5f1 一列＋兩列順序調整，最後修改 15:41）、未追蹤 `project/close-check-rumi/items/close-check-rumi-item-20261021-102000-d5f1-aw-wip-local-diverged-framework-dirty-install-refused.md`（10:11）與 `project/synology-agent-script-maintain/items/todo-claude-allow-click-add-button-image-script-20261021.md`（10:11）。歸屬是更早的收尾 session，但 STATE.md 的 15:41 修改歸屬不明，判不準視為可能還在寫。
+- `/home/jenkins/agent-space-rumi`（HEAD `d166b0e` = 上游）：`project/close-check-rumi/STATE.md` 已修改（新增 d5f1 一列＋兩列順序調整，最後修改 15:41）、未追蹤 `project/close-check-rumi/archive/merged-close-check-rumi-item-20261021-102000-d5f1-aw-wip-local-diverged-framework-dirty-install-refused.md`（10:11）與 `project/synology-agent-script-maintain/items/todo-claude-allow-click-add-button-image-script-20261021.md`（10:11）。歸屬是更早的收尾 session，但 STATE.md 的 15:41 修改歸屬不明，判不準視為可能還在寫。
 
 ```reverify
 check: nas git -C /home/jenkins/agent-space-rumi status --short

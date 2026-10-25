@@ -12,3 +12,11 @@
 ```reverify
 manual: human judgement
 ```
+
+## 2026-10-25 /auto-project-run 合併
+
+以下 item 併入本項，已封存為 merged-；本項處理時一併涵蓋：
+
+- [merged-close-check-rumi-item-20261010-032900-a7d3-local-only-commits-backed-up-ps-lint-encoding.md](../archive/merged-close-check-rumi-item-20261010-032900-a7d3-local-only-commits-backed-up-ps-lint-encoding.md)：本機 clone 獨有 4 個 commit（ps-lint-encoding）已建 backup 分支，待判斷去留
+- [merged-close-check-rumi-item-20261014-112600-9e4b-script-maintain-wrapper-contract-backed-up.md](../archive/merged-close-check-rumi-item-20261014-112600-9e4b-script-maintain-wrapper-contract-backed-up.md)：本機 clone 獨有 15 個 commit（script-maintain wrapper contract）已建 backup 分支，待判斷去留
+- [merged-close-check-rumi-item-20261016-161900-6a3f-scope-creep-v11-interrupted-and-framework-backup-synocam-wip.md](../archive/merged-close-check-rumi-item-20261016-161900-6a3f-scope-creep-v11-interrupted-and-framework-backup-synocam-wip.md)：framework 本機獨有 2 commit 的 backup 分支去留；scope-creep 部分已結案、NAS synocam WIP 已消失

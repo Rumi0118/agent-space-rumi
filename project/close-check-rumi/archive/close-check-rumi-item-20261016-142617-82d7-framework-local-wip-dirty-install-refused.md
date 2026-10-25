@@ -7,7 +7,7 @@
   - `?? skills/project-run/tests/self/r9-contract-no-answer-accumulation.ps1`（mtime 2026-10-16 14:24:06）
 - 判斷依據：本 session 未改這些檔；mtime 在檢查前幾分鐘內且兩次檢查之間仍在變動（14:23 → 14:24，期間又多了 `skills/gate/SKILL.md`），視為另一個 session 仍在寫。
 - 結果：`sync-status.ps1` 回報 `DIRTY`；`/framework-install` 依 Install flow 對 `DIRTY` 拒絕執行，未動 clone 與任何部署目標，部署層檢查（deploy-item check）本輪未執行。NAS 端 agent-framework 經 backend status 為乾淨、無未推送 commit。
-- 另觀察（關聯 [[close-check-rumi-item-20261010-032900-a7d3-local-only-commits-backed-up-ps-lint-encoding]]）：該 item 所說的備份分支 `backup/pre-sync-20261010-032504` 已不在 `~/.claude/agent-space-rumi` 的分支清單中，`origin/master` 也找不到 `ps-lint-encoding Contract` commit；本輪保留該 item 未封存。
+- 另觀察（關聯 [[merged-close-check-rumi-item-20261010-032900-a7d3-local-only-commits-backed-up-ps-lint-encoding]]）：該 item 所說的備份分支 `backup/pre-sync-20261010-032504` 已不在 `~/.claude/agent-space-rumi` 的分支清單中，`origin/master` 也找不到 `ps-lint-encoding Contract` commit；本輪保留該 item 未封存。
 - 重驗方式：`git -C ~/.claude/agent-framework status --porcelain` 仍列出上述任一檔即成立；之後 `powershell -NoProfile -File ~/.claude/agent-framework/skills/framework-lifecycle/script/sync-status.ps1` 回 `OK` 即不成立。另 `git -C ~/.claude/agent-space-rumi branch --list 'backup/pre-sync-20261010-*'` 無輸出即上述另觀察仍成立。
 
 ## 為什麼 agent 不能直接處理

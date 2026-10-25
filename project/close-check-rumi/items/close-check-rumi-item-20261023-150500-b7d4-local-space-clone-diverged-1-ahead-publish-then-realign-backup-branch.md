@@ -13,4 +13,13 @@ still-true-if: nonempty
 
 ## 建議下一步
 1. 確認上游 `19202f2` 內容完整後，移除備份分支 `backup/pre-sync-20261023-1`。
-2. 發布流程若在本機 clone 上提交，發布後本機必然分岔；考慮讓 /project-run 的發布步驟改為直接用 `git archive`／暫存 worktree 提交，或發布後自動對齊，從機制上避免。參見 [[close-check-rumi-item-20261023-010000-3f9a-local-space-clone-diverged-5-ahead-realigned-backup-branch]]、[[close-check-rumi-item-20261022-170000-8e5b-local-space-clone-diverged-dirty-realigned-backup-branch]]。
+2. 發布流程若在本機 clone 上提交，發布後本機必然分岔；考慮讓 /project-run 的發布步驟改為直接用 `git archive`／暫存 worktree 提交，或發布後自動對齊，從機制上避免。參見 [[merged-close-check-rumi-item-20261023-010000-3f9a-local-space-clone-diverged-5-ahead-realigned-backup-branch]]、[[merged-close-check-rumi-item-20261022-170000-8e5b-local-space-clone-diverged-dirty-realigned-backup-branch]]。
+
+## 2026-10-25 /auto-project-run 合併
+
+以下 item 併入本項，已封存為 merged-；本項處理時一併涵蓋：
+
+- [merged-close-check-rumi-item-20261022-170000-8e5b-local-space-clone-diverged-dirty-realigned-backup-branch.md](../archive/merged-close-check-rumi-item-20261022-170000-8e5b-local-space-clone-diverged-dirty-realigned-backup-branch.md)：本機 space clone 分歧且 dirty、對齊後留 backup 分支
+- [merged-close-check-rumi-item-20261023-010000-3f9a-local-space-clone-diverged-5-ahead-realigned-backup-branch.md](../archive/merged-close-check-rumi-item-20261023-010000-3f9a-local-space-clone-diverged-5-ahead-realigned-backup-branch.md)：本機 space clone 5 ahead、對齊後留 backup 分支
+- [merged-close-check-rumi-item-20261020-235000-8c3d-local-space-clone-dirty-blocks-sync.md](../archive/merged-close-check-rumi-item-20261020-235000-8c3d-local-space-clone-dirty-blocks-sync.md)：本機 space clone dirty 擋住同步
+- [merged-close-check-rumi-item-20261021-173500-e4a7-space-local-clone-dirty-install-refused-and-nas-peer-wip.md](../archive/merged-close-check-rumi-item-20261021-173500-e4a7-space-local-clone-dirty-install-refused-and-nas-peer-wip.md)：本機 space clone dirty 使 install 被拒；NAS WIP 部分已消失

@@ -16,6 +16,6 @@ still-true-if: nonempty
 本機 clone 是唯讀鏡像但有未提交內容，規則禁止強制清除或覆蓋，也不能自行 install；其中 d3f7 item 與舊平面檔副本是否仍有價值需要使用者確認（d3f7 item 的重驗條件已不成立，疑已解決，但不是由本輪產生，歸屬仍需確認）。NAS agent-workspace 的 WIP 屬 synocam 測試 session，歸屬可由 `git log` 對應但內容是否完整無法確認，判不準視為可能還在寫，不碰。
 
 ## 建議下一步
-- 相關既有項目：[[close-check-rumi-item-20261021-173500-e4a7-space-local-clone-dirty-install-refused-and-nas-peer-wip]]、[[close-check-rumi-item-20261020-235000-8c3d-local-space-clone-dirty-blocks-sync]]、[[close-check-rumi-item-20261022-134921-a1b2-aw-synocam-wip-skipped-and-token-saving-ts-fail]]。
+- 相關既有項目：[[merged-close-check-rumi-item-20261021-173500-e4a7-space-local-clone-dirty-install-refused-and-nas-peer-wip]]、[[merged-close-check-rumi-item-20261020-235000-8c3d-local-space-clone-dirty-blocks-sync]]、[[dropped-close-check-rumi-item-20261022-134921-a1b2-aw-synocam-wip-skipped-and-token-saving-ts-fail]]。
 - 使用者決定本機 6 筆舊修改的去留後（確認上游已含或無價值：用 `archive-move` 封存本機檔再還原乾淨），重跑 `/close-check-rumi`，本機 clone `merge --ff-only` 追平 29 commit 並補跑 `/space-install` 與部署層檢查。
 - synocam 測試 session 結束後由其自行 commit／push；下一輪收尾 NAS agent-workspace 工作樹乾淨時，`pull --ff-only` 追平上游。

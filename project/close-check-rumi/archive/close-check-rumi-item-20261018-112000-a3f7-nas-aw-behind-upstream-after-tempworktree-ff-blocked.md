@@ -3,7 +3,7 @@
 ## 現象
 
 - 2026-10-18 `/close-check-rumi` 步驟 2：本 session 用 `synology-git-backend -Action sync-upload-ahead -TempWorktree` 對 agent-workspace 發布兩次（item 封存紀錄、autocrlf item 補記、wiki-save inbox 筆記）。TempWorktree 模式只推 `HEAD:master` 到上游，不動 NAS 主工作目錄的 master。
-- 結果：`nas-rev-sync -RemoteRoot /home/jenkins/agent-workspace -BranchName master` 回報 `head_sha 6d6854d`、`ahead 0`、`behind 2`，`dirty: true`（dirty 檔全屬他人 synocam WIP，見 [[close-check-rumi-item-20261018-112100-b7c2-sync-round-20261018-local-af-dirty-aw-diverged-synocam-wip]]）。
+- 結果：`nas-rev-sync -RemoteRoot /home/jenkins/agent-workspace -BranchName master` 回報 `head_sha 6d6854d`、`ahead 0`、`behind 2`，`dirty: true`（dirty 檔全屬他人 synocam WIP，見 [[merged-close-check-rumi-item-20261018-112100-b7c2-sync-round-20261018-local-af-dirty-aw-diverged-synocam-wip]]）。
 - 嘗試以原生 ssh 在 NAS 上執行 `git merge --ff-only origin/master` 收斂，被自動模式權限分類器以 Modify Shared Resources 拒絕；`synology-git-backend` 23 個 action 中沒有「只快轉 NAS 主工作目錄」的 action（`publish` 的 pull 會 `--autostash`，會動到他人 WIP，不適用）。
 - 同一時段 agent-space-rumi 原本也落後 1，後來已被其他流程追上（2026-10-18 11:20 重查為 `bd1b6d1`、behind 0），本 item 只針對 agent-workspace。
 - 重驗方式：`powershell -NoProfile -File "<home>\.claude\skills\synology-git-backend\synology-git-backend.ps1" -Action nas-rev-sync -RemoteRoot /home/jenkins/agent-workspace -BranchName master`，`behind` 為 0 即現象不成立。

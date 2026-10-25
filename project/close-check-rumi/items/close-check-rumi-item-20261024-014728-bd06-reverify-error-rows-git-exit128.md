@@ -23,3 +23,9 @@ manual: 在 agent-space-rumi clone 根目錄跑 python -B ~/.claude/skills/close
   - git 類改成在 NAS 端執行（`nas git -C /home/jenkins/<repo> ...`）；
   - exit 2 的查出參數錯在哪裡。
 - 改完跑 `check_block.py` 與 `reverify.py`，確認不再是 ERROR。
+
+## 2026-10-25 /auto-project-run 合併
+
+以下 item 併入本項，已封存為 merged-；本項處理時一併涵蓋：
+
+- [merged-close-check-rumi-item-20261022-155200-55cd-reverify-7-items-machine-specific-paths-unjudgeable.md](../archive/merged-close-check-rumi-item-20261022-155200-55cd-reverify-7-items-machine-specific-paths-unjudgeable.md)：reverify 對 7 個 item 的機器專屬路徑無法判定（同屬 reverify 對錯誤列的處理缺口）

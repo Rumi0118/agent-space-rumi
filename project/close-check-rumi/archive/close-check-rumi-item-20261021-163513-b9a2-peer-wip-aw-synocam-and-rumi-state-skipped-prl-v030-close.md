@@ -3,7 +3,7 @@
 ## 現象
 本輪 /close-check-rumi 步驟 2 開始時，NAS `/home/jenkins/agent-workspace` 與 `/home/jenkins/agent-space-rumi` 都落後上游（2 與 7 個 commit，皆與工作區未提交檔案無重疊），已用 `git merge --ff-only origin/master` 快轉到上游 HEAD（agent-workspace 26ce9db5、agent-space-rumi d166b0e），本機 agent-space-rumi clone 也快轉到 d166b0e。快轉後兩個 NAS 工作區仍有下列未提交內容，非本 session 產生，一律未 commit／未 stash／未 reset：
 - agent-workspace：`synocam/synocam-web-ui-autotest/runtime/` 下多個 round 目錄的 `watchdog.log`、`ci.pid`、`synoci_run*.log`、`rc/` 複本、`__pycache__/`（未追蹤），以及 `round-20261020b/items/todo-b-class-criteria-review.md`、`round-20261021a/items/todo-b-class-criteria-diff-r16-vs-todo.md` 兩個已修改檔（合計 4 個已修改、約 17 個未追蹤路徑）；抽樣 round-20261021c 最後修改 12:22–14:13，仍是當天測試輪次的產物。
-- agent-space-rumi：`project/close-check-rumi/STATE.md`（已修改，最後修改 15:41，內容是索引列重排並新增 3 列）、未追蹤 item `project/close-check-rumi/items/close-check-rumi-item-20261021-102000-d5f1-aw-wip-local-diverged-framework-dirty-install-refused.md`（最後修改 10:11）、未追蹤 `project/synology-agent-script-maintain/items/todo-claude-allow-click-add-button-image-script-20261021.md`（最後修改 10:11）、未追蹤 `skill/close-check-rumi-scan/script/__pycache__/`。
+- agent-space-rumi：`project/close-check-rumi/STATE.md`（已修改，最後修改 15:41，內容是索引列重排並新增 3 列）、未追蹤 item `project/close-check-rumi/archive/merged-close-check-rumi-item-20261021-102000-d5f1-aw-wip-local-diverged-framework-dirty-install-refused.md`（最後修改 10:11）、未追蹤 `project/synology-agent-script-maintain/items/todo-claude-allow-click-add-button-image-script-20261021.md`（最後修改 10:11）、未追蹤 `skill/close-check-rumi-scan/script/__pycache__/`。
 這兩個 repo 本輪因此以「有他人 WIP，未完全同步」計；其餘部分（HEAD 與上游一致）已一致。
 
 ## 為什麼 agent 不能直接處理

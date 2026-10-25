@@ -9,7 +9,7 @@
   - `agent-workspace`：本地獨有 13 個 commit、落後 363 個；已修改 `asset-maintain/project-running-maintain/CONTRACT-PLAN-EXECUTE-QA-SPEC.md`；備份分支 `backup/pre-sync-20261016-1400` 已存在。
   - `agent-space-rumi`：落後 6 個 commit；已修改 `skill/synology-git-backend/` 的 README.md、SKILL.md、USER-PROMPT.md、synology-git-backend.ps1、tests/self/synology-git-backend-rebase-continue-v2180.ps1；未追蹤 `skill/synology-git-backend/tests/merge-ff.tests.ps1`、`tests/self/synology-git-backend-merge-ff-v2190.ps1`、`skill/close-check-rumi-scan/script/__pycache__/`。
 - `agent-knowledge` 本地 clone 乾淨且與 NAS 一致。
-前述 agent-space-rumi 的 NAS 檔案與本地修改，與 [[close-check-rumi-item-20261021-125500-c9e4-local-space-clone-sgb-v2190-peer-wip-active]]、framework 者與 [[close-check-rumi-item-20261021-105500-f1a2-local-fw-dirty-gate-and-project-run-edits]]、aw 者與 [[close-check-rumi-item-20261021-020350-ea86-aw-synocam-wip-and-local-aw-clone-diverged]] 為同一批；本項只補本輪（r19）的最新計數與檔案清單，不重複判斷。
+前述 agent-space-rumi 的 NAS 檔案與本地修改，與 [[close-check-rumi-item-20261021-125500-c9e4-local-space-clone-sgb-v2190-peer-wip-active]]、framework 者與 [[merged-close-check-rumi-item-20261021-105500-f1a2-local-fw-dirty-gate-and-project-run-edits]]、aw 者與 [[merged-close-check-rumi-item-20261021-020350-ea86-aw-synocam-wip-and-local-aw-clone-diverged]] 為同一批；本項只補本輪（r19）的最新計數與檔案清單，不重複判斷。
 
 補記：NAS agent-space-rumi 的 `project/close-check-rumi/STATE.md` 有他人未提交異動，與本項上傳範圍重疊，依規則不碰，因此本項（及 STATE 中尚無索引列的另 6 個 r19 前後 item）的 STATE.md 索引列未補，待該 WIP 的作者 session commit 後以 `check-state-items-consistency.ps1 -FixOrphan` 補列即可；本項檔案本身已落地。
 

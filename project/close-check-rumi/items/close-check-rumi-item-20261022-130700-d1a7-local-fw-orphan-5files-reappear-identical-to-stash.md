@@ -15,3 +15,11 @@ manual: git stash list is not in the check whitelist
 ## 建議下一步
 1. 下次開機或收尾若再看到 framework 本地 clone 出現同樣 5 檔，立刻查 `~/.claude/hooks/background-git-pull` 的 log 與同時段執行的程序，確認是否為還原 stash 的機制。
 2. 確認 stash@{0} 與 patch 檔的內容已全含在上游（`git diff origin/master stash@{0} -- <檔>`）後，`git stash drop` 並刪除 patch 檔。
+
+## 2026-10-25 /auto-project-run 合併
+
+以下 item 併入本項，已封存為 merged-；本項處理時一併涵蓋：
+
+- [merged-close-check-rumi-item-20261021-102000-d5f1-aw-wip-local-diverged-framework-dirty-install-refused.md](../archive/merged-close-check-rumi-item-20261021-102000-d5f1-aw-wip-local-diverged-framework-dirty-install-refused.md)：本機 af clone 同一批 5 檔未提交改動使 install 被拒；aw 部分已由 d3f1 承接、NAS 部分已消失
+- [merged-close-check-rumi-item-20261021-105500-f1a2-local-fw-dirty-gate-and-project-run-edits.md](../archive/merged-close-check-rumi-item-20261021-105500-f1a2-local-fw-dirty-gate-and-project-run-edits.md)：本機 af clone gate／project-run 未提交改動、落後 1 commit
+- [merged-close-check-rumi-item-20261021-122500-b6f3-fw-check-gate-ready-published-fw-dirty-install-refused.md](../archive/merged-close-check-rumi-item-20261021-122500-b6f3-fw-check-gate-ready-published-fw-dirty-install-refused.md)：本機 af clone 同一批 5 檔未提交改動擋住 install；aw 部分已由 d3f1 承接
