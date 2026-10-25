@@ -269,3 +269,7 @@ AC6 要求「腳本寫成前看到測試 RED」的輸出。實作當時的 RED �
 
 - 對 backend v2.19.0（`ba39c05`，新增 `merge-ff`）離線實跑 gate（BaseRef `cd20f30`；前後 `git status --porcelain` 相同）：`mismatches=21`，與 v2.18.1 基準同數；`C02-classified` 25 個 action 全分類（14 mutating），`merge-ff` 併入 `C03-dryrun` 與 `C13-test-markers` 既有行，`C12-base-version` 轉 OK（v2.18.1 → v2.19.0）。gate 本身行為正確，但「新增違規不增加計數」與「升版未跑 gate」記為機制待辦 [[todo-sgb-spec-gate-regression-guard-20261021]]，不擴大本項範圍。
 - 本項仍停在 /gate-qa 第 3 輪前，等 [[todo-gate-qa-non-convergent-open-ended-review]]（agent-workspace，project-running-maintain）。
+
+## 2026-10-25 併入（/auto-project-run）
+
+併入 project-running-maintain 的 `/home/jenkins/agent-workspace/asset-maintain/project-running-maintain/archive/merged-close-check-rumi-item-20261021-023000-c1d8-sgb-spec-gate-qa-round3-paused-awaiting-ruling.md`（第 3 輪 /gate-qa 被中止、待裁示是否重跑）。前置機制 `done-gate-qa-non-convergent-open-ended-review` 已完成（`d2d3350`），選項 (a) 重跑 /gate-qa 已可執行。

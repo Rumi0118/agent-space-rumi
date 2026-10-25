@@ -313,6 +313,8 @@
 | [2026-10-25 收尾：本機 agent-workspace clone 仍領先 13／落後 729 且 SPEC 有未提交修改，無法對齊](items/close-check-rumi-item-20261025-090000-d3f1-local-aw-clone-ahead13-behind729-spec-dirty-unalignable.md) | pending |
 | [archive_item.py 不支援 close-check-rumi-item-* 命名與本專案 STATE 格式](items/close-check-rumi-item-20261025-111545-f7e9-archive-item-py-unsupported-item-naming.md) | pending |
 | [收尾記錄發現時沒有依負責專案分流，他案 item 堆在本專案](items/close-check-rumi-item-20261025-111545-cff3-findings-not-routed-to-owner-project.md) | pending |
+| [項目 2026-10-18 本機暫存待清：project-run 一階段一次審查舊工作目錄（2026-10-25 自 project-running-maintain 移入）](items/close-check-rumi-item-20261018-100000-e5a7-project-run-one-review-superseded-by-v3.md) | pending |
+| [項目 2026-10-23 本機暫存 C:/ClaudeCode/g1 待清（2026-10-25 自 project-running-maintain 移入）](items/close-check-rumi-item-20261023-171500-c5a9-pr-maintain-consistency-5-orphaned-unverified-and-g1-scratch.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
