@@ -1,7 +1,7 @@
 ---
 name: synology-git-backend
 description: PowerShell script asset -- synology-git backend for asset-storage-path. Main entry is `synology-git-backend.ps1`; SKILL.md documents capabilities.
-version: v2.24.0
+version: v2.24.1
 metadata:
   asset_type: script
   asset_class: script
@@ -72,10 +72,11 @@ Pick the one action that matches the situation, from the code and tests (SPEC se
 Rules:
 
 - Out-of-scope dirty files: the default is to stop. Never clean them up and never fold them into the commit.
-- `-IgnoreNoise` and `-Force` are different switches, not synonyms. `-IgnoreNoise` commits only the `-Paths` files and leaves the noise untouched (audit line written); `-Force` only skips the `.basehash` stale-baseline guard after a manual reconciliation. Neither is a general fix for a failure.
+- `-IgnoreNoise` and `-Force` are different switches, not synonyms. `-IgnoreNoise` commits only the `-Paths` files and leaves the noise untouched (audit line written); `-Force`, used only after a manual reconciliation, skips exactly three refusals: the `.basehash` stale-baseline guard, the `move` destination-exists refusal and the `archive-plan` same-day-collision refusal. It does NOT waive the upload-guard (`UPLOAD_BASE_STALE`). Neither is a general fix for a failure.
 - A failed call is diagnosed from its result: `safe_next_action` is the only next step to take. Do not answer a failure with `-Force`, a blind retry, switching to another action, or a wider allow rule.
 - Before any retry, query the current state (the `ALREADY_SYNCED` check and `nas-rev-sync` / `verify-published` do this); a lost response may mean the commit already exists.
-- Report `COMPLETED` only after `verify-published` or `nas-rev-sync` has passed for the topology involved.
+- Retry behaviour of the actions (v2.24.1): every action that can be retried asks the repository first. `revert-and-sync -Count N` treats the top N commits being revert commits as its own earlier work: nothing to push = `ALREADY_SYNCED`, otherwise it only pushes (so it refuses to revert commits that are themselves reverts; to re-apply reverted work, republish the content); a rejected push after the revert is `PARTIAL`, not `FAILED`. `rebase-continue` with no rebase in progress and nothing unpushed, `merge-ff` when HEAD already is the target, and `delete-branch` for a branch already gone on both hops are `ALREADY_SYNCED`. A push whose response was lost is detected (HEAD already an ancestor of the upstream branch) in the detached push and in the `sync-upload-ahead -TempWorktree` push, and is not pushed a second time; the temp-worktree create retry first probes whether the worktree already exists. Tests: `tests/retry-paths-state-first.tests.ps1`.
+- The backend's `status: COMPLETED` is an action status, not your completion claim. It says the action's own steps finished. Report your task done only when the result shows `published: true` AND `verified: true` AND `verify-published` (or `nas-rev-sync` for the NAS tree) has passed for the topology involved. `COMPLETED` with `published: false` means the action finished and nothing was published (a dry-run rehearsal, `merge-ff`, `write`, `archive-plan`, `push-files` without `-Message`, ...). A push whose post-push probe could not confirm the upstream tip is never `COMPLETED`: it is `PARTIAL` with code `PUBLISHED_UNVERIFIED`, and `safe_next_action` is `-Action verify-published`.
 - SPEC baseline version: `v2.17.1` (the SPEC states this as the current baseline; this skill is newer and the SPEC wins over older text).
 
 ## Upstream baseline rule
@@ -131,9 +132,9 @@ Every mutating action (the members of `$mutatingActions` in the script) answers 
 - `BLOCKED` exit 2 (a refusal before anything ran: bad argument, noise, lock timeout, guard).
 - `PARTIAL` exit 3 (a commit exists on the NAS tree but did not reach upstream). `-WarnOnPushFailure` keeps the WARNING lines but no longer turns this into exit 0.
 
-`published` is true only after the push succeeded. `verified` is a post-push probe (upstream branch tip equals the local HEAD); the full two-hop check is `verify-published` / `nas-rev-sync`. `requires_user_authorization` is true only when proceeding needs an explicit opt-in from the caller. `safe_next_action` is the only next step to take.
+`published` is true only after the push succeeded. `verified` is a post-push probe (upstream branch tip equals the local HEAD); the full two-hop check is `verify-published` / `nas-rev-sync`. `COMPLETED` is an action status: with `published: false` nothing was published, and a push with `verified: false` is reported as `PARTIAL` / `PUBLISHED_UNVERIFIED` (see the Rules above for when a caller may report its task done). `requires_user_authorization` is true only when proceeding needs an explicit opt-in from the caller. `safe_next_action` is the only next step to take.
 
-`-DryRun` of a mutating action is, per action, either a rehearsal (the same validations plus read-only probes, a printed plan, no lock, no write, no scp, no commit or push; result `COMPLETED` / `DRYRUN_OK` with empty `side_effects`) or BLOCKED (exit 2, code `DRYRUN_UNSUPPORTED`, because no rehearsal exists). Kind per action:
+`-DryRun` of a mutating action is, per action, either a rehearsal (the same validations plus read-only probes, a printed plan, no lock, no write, no scp, no commit or push; result `COMPLETED` / `DRYRUN_OK` with empty `side_effects` and `published: false`: nothing was published) or BLOCKED (exit 2, code `DRYRUN_UNSUPPORTED`, because no rehearsal exists). Kind per action:
 
 - `write`: BLOCKED
 - `remove`: rehearsal

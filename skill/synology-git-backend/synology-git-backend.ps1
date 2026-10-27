@@ -1,4 +1,4 @@
-# synology-git-backend.ps1  (v2.24.0)
+# synology-git-backend.ps1  (v2.24.1)
 #
 # v2.23.0: after a successful sync-upload-ahead, Restore-PublishedLocalCopies (upstream-baseline.ps1) reverts each FileMap 'local' that is the
 # local clone's own working copy of the published path when its blob equals the published commit's blob (RESTORED: <path>); a copy whose
@@ -47,6 +47,7 @@
 # v2.17.1: documentation only (SKILL.md Bash-tool calling convention); no behavior change.
 # v2.17.0 (publish pull step): `git pull --rebase --autostash origin <current branch>` (branch resolved on the remote, must exist on origin; detached HEAD or branch absent on origin falls back to the bare form with a WARNING); push is by branch name too, so a peer's unstaged/staged changes or a multi-value branch.<n>.merge no longer break publish; an autostash that cannot re-apply leaves the stash and prints a WARNING.
 # v2.16.0 (identity defaults): when -RemoteHost/-Port/-SshUser/-SshKey are omitted they are filled from the backend OWN config %APPDATA%\synology-git-backend\config.json (env SGB_CONFIG_PATH overrides) via identity-defaults.ps1; explicit params win; -RemoteRoot is never defaulted.
+# v2.24.1 (final gate fixes, SPEC sections 3/4/7/8/9): every retry path queries the state first (revert-and-sync detects its own revert commits: ALREADY_SYNCED or push-only; rebase-continue / merge-ff / delete-branch with nothing left to do = ALREADY_SYNCED; the detached push and the temp-worktree create retries probe before the second attempt); a push whose post-push probe did not confirm the upstream tip is PARTIAL / PUBLISHED_UNVERIFIED, never COMPLETED.
 # v2.24.0 (docs + dead code, SPEC section 4/10): removed the dead claude-skills-only code (taxonomy rule engine, auto-skill-sync); the parallel companion publish script is retired to archive/; SKILL.md carries the action-selection table. No change to any action's behaviour.
 # v2.15.0 (sync-upload-ahead -TempWorktree): opt-in detached temp-worktree publish for a dirty NAS main tree; refuses only on scope overlap; the lock stays on the main root; push retries once after fetch+rebase; capability temp-worktree-fallback. Default unchanged.
 # v2.14.1 (publish chunks large -Paths lists): classify/add run in chunks of ~6000 chars and a long commit pathspec goes through --pathspec-from-file, so ~70+ paths no longer overflow the Windows command-line limit.
@@ -493,7 +494,7 @@ if ($Action -eq 'describe') {
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
         capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard')
-        version         = '2.24.0'
+        version         = '2.24.1'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -533,13 +534,14 @@ function Write-SgbResult {
     if (-not $Status) {
         if ($st.Partial)    { $Status = 'PARTIAL';        if (-not $Code) { $Code = 'PUSH_FAILED_COMMIT_KEPT' } }
         elseif ($st.Noop)   { $Status = 'ALREADY_SYNCED'; if (-not $Code) { $Code = 'NOTHING_TO_DO' } }
+        elseif ($st.Published -and -not $st.Verified) { $Status = 'PARTIAL'; if (-not $Code) { $Code = 'PUBLISHED_UNVERIFIED' } }   # v2.24.1: a push the post-push probe did not confirm is not COMPLETED
         else                { $Status = 'COMPLETED';      if (-not $Code) { $Code = 'OK' } }
     }
     if (-not $SafeNext) {
         $SafeNext = switch ($Status) {
-            'COMPLETED'      { if ($st.Published) { 'confirm with -Action verify-published' } else { 'none required; run -Action publish -Paths <the changed paths> to commit and push the pending change' } }
+            'COMPLETED'      { if ($st.Published) { 'confirm with -Action verify-published' } else { 'none required for this action; nothing was published, so do not report the change done. To publish a pending change run -Action publish -Paths <the changed paths>, then -Action verify-published' } }
             'ALREADY_SYNCED' { 'none; the requested state already holds' }
-            'PARTIAL'        { 'the commit is kept on the NAS tree but is not on upstream; re-run the push (-Action publish or nas-commit-native) once upstream accepts pushes, then -Action verify-published' }
+            'PARTIAL'        { if ($st.Published -and -not $st.Verified) { 'the push went out but the upstream tip could not be confirmed; run -Action verify-published (and -Action nas-rev-sync for the NAS tree) and report done only after it passes' } else { 'the commit is kept on the NAS tree but is not on upstream; re-run the push (-Action publish or nas-commit-native) once upstream accepts pushes, then -Action verify-published' } }
             'BLOCKED'        { 'fix the refused precondition named above, then re-run the same command' }
             default          { 'inspect the remote state with -Action status, then retry' }
         }
@@ -1408,9 +1410,17 @@ Options:
             try {
                 Invoke-SSH -RemoteCmd "cd $RemoteRoot && git push origin HEAD:refs/heads/$DetachedPushBranch" -Desc 'push origin (detached)' | Out-Null
             } catch {
+                # v2.24.1 (SPEC section 4): query the state before the second attempt. A push whose response was lost may have landed:
+                # fetch, and when HEAD is already an ancestor of origin/<branch> the commit is upstream -- no rebase, no second push.
+                $dpLanded = $false
+                try { Invoke-SSH -RemoteCmd "cd $RemoteRoot && git fetch -q origin $dpq && git merge-base --is-ancestor HEAD $dpRef" -Desc 'already-upstream probe' | Out-Null; $dpLanded = $true } catch { $dpLanded = $false }
+                if ($dpLanded) {
+                    Write-Output "NOTE: push reported an error ($($_.Exception.Message)) but HEAD is already on origin/$DetachedPushBranch; not pushing again."
+                } else {
                 Write-Output "WARNING: push rejected ($($_.Exception.Message)); fetching + rebasing onto origin/$DetachedPushBranch and retrying once."
                 Invoke-SSH -RemoteCmd "cd $RemoteRoot && git fetch -q origin $dpq && git rebase $dpRef" -Desc 'fetch + rebase (retry)' | Out-Null
                 Invoke-SSH -RemoteCmd "cd $RemoteRoot && git push origin HEAD:refs/heads/$DetachedPushBranch" -Desc 'push origin (detached, retry)' | Out-Null
+                }
             }
             if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $hbRoot -Token $LockToken }
             Write-Output "OK push origin (HEAD:$DetachedPushBranch)"
@@ -2083,7 +2093,11 @@ switch ($Action) {
             $suaSetup = "cd $RemoteRoot && git worktree prune && git fetch -q origin $(Get-ShQuote $suaBranch) && git worktree add -q --detach '$suaWt' $suaRefQ"
             try { Invoke-SSH -RemoteCmd $suaSetup -Desc 'temp-worktree create' | Out-Null }
             catch {
-                if ($_.Exception.Message -match 'lock') { Start-Sleep -Seconds 2; Invoke-SSH -RemoteCmd $suaSetup -Desc 'temp-worktree create (retry)' | Out-Null }
+                # v2.24.1 (SPEC section 4): probe whether the worktree was already created before running the setup again.
+                if ($_.Exception.Message -match 'lock') {
+                    $suaExists = "$(Invoke-SSH-Silent -RemoteCmd "test -e '$suaWt/.git' && echo yes; true" -BestEffort)".Trim()
+                    if ($suaExists -ne 'yes') { Start-Sleep -Seconds 2; Invoke-SSH -RemoteCmd $suaSetup -Desc 'temp-worktree create (retry)' | Out-Null }
+                }
                 else { throw }
             }
             $suaRoot = $suaWt
@@ -2358,11 +2372,40 @@ of the same source was already committed).
             throw "Refusing revert-and-sync: top $Count commits contain merge commit(s): $($merges -join ', '). Resolve manually."
         }
 
+        # v2.24.1 (SPEC section 4, gate sgb-6): query the state BEFORE reverting. When every one of the top N commits is itself a
+        # revert commit (its message says 'This reverts commit <sha>') the revert this call asks for already exists -- a retry after a
+        # lost response -- so it is never reverted again (that would re-apply the reverted work). Already on upstream: ALREADY_SYNCED;
+        # committed on the NAS tree but not pushed: push only.
+        $touchedSet = New-Object 'System.Collections.Generic.HashSet[string]'
+        $rvStop = $false
+        $rvDone = $true
+        foreach ($sha in $shas) {
+            $rvHit = "$(Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git show -s --format=%B $sha | grep -cE '^This reverts commit [0-9a-f]{40}' || true" -BestEffort)".Trim()
+            if ($rvHit -notmatch '^[1-9]') { $rvDone = $false; break }
+        }
+        $rvBranch = ([string](Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git symbolic-ref --short -q HEAD" -BestEffort)).Trim()
+        if ($rvDone) {
+            if (-not $rvBranch) { throw "Refusing revert-and-sync: the NAS main tree is on a detached HEAD, cannot tell whether the existing revert is on upstream." }
+            Write-Output "=== state check: the top $Count commit(s) already are revert commit(s); not reverting again ==="
+            Invoke-SSH -RemoteCmd "cd $RemoteRoot && git fetch -q $UpstreamRemote $(Get-ShQuote $rvBranch)" -Desc 'fetch upstream (state check)' | Out-Null
+            $rvAhead = "$(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git rev-list --count $UpstreamRemote/$(Get-ShQuote $rvBranch)..HEAD" -Desc 'ahead count (state check)')".Trim()
+            if ($rvAhead -eq '0') {
+                $script:SgbState.Noop = $true
+                $script:SgbState.Branch = $rvBranch
+                $script:SgbState.Commit = ([string](Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git rev-parse HEAD" -BestEffort)).Trim()
+                Write-Output "OK revert-and-sync: already reverted and on $UpstreamRemote/$rvBranch; nothing changed."
+                $rvStop = $true
+            }
+            else { Write-Output "=== the revert is committed but $rvAhead commit(s) are not on $UpstreamRemote/$rvBranch; push only ===" }
+        }
+        if ($rvStop) { Write-SgbResult }
+        else {
+
+        if (-not $rvDone) {
         Write-Output "=== commits to revert (newest first) ==="
         $shas | ForEach-Object { Write-Output $_ }
 
         # Collect the set of touched paths BEFORE reverting (union across all N commits).
-        $touchedSet = New-Object 'System.Collections.Generic.HashSet[string]'
         foreach ($sha in $shas) {
             $filesRaw = Invoke-SSH -RemoteCmd "cd $RemoteRoot && git show --name-only --pretty= $sha" -Desc "files in $sha"
             foreach ($f in @($filesRaw)) {
@@ -2378,10 +2421,25 @@ of the same source was already committed).
             if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
         }
 
+        }
+
         Write-Output ""
         Write-Output "=== git push origin (forward-only) ==="
-        Invoke-SSH -RemoteCmd "cd $RemoteRoot && git push origin" -Desc 'push origin'
-        if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
+        # SPEC 4/6: a rejected push after the revert commit exists is the second hop failing -> PARTIAL (the commit is kept), never a
+        # FAILED that invites a blind re-run; the retry finds the revert already committed and only pushes.
+        $rvPushed = $true
+        try {
+            Invoke-SSH -RemoteCmd "cd $RemoteRoot && git push origin" -Desc 'push origin' | Out-Null
+            if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
+        } catch {
+            $rvPushed = $false
+            Write-Output "WARNING: push origin failed -- the revert commit is kept on the NAS tree and is NOT on upstream: $($_.Exception.Message)"
+        }
+        if (-not $rvPushed) {
+            Add-SgbSideEffect "revert commit(s) kept on the NAS tree; push to origin failed"
+            Set-SgbPushState -TreeRoot $RemoteRoot -Branch $rvBranch -Pushed $false
+            Write-SgbResult
+        } else {
 
         Show-ProjectGovernanceReminder -TouchedPaths @($touchedSet)
 
@@ -2402,11 +2460,13 @@ of the same source was already committed).
         foreach ($s in $skipped)   { Write-Output "SKIP: $s" }
 
         Write-Output ""
-        Write-Output "OK revert-and-sync: $($shas.Count) commit(s) reverted; touched paths listed above."
+        Write-Output "OK revert-and-sync: $($shas.Count) commit(s) $(if ($rvDone) { 'already reverted; pushed' } else { 'reverted' }); touched paths listed above."
         Write-Output "Manually re-read any governed files with -Action read to sync their sidecars."
-        Add-SgbSideEffect "reverted $($shas.Count) commit(s) and pushed to origin"
-        Set-SgbPushState -TreeRoot $RemoteRoot -Branch ([string](Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git symbolic-ref --short -q HEAD" -BestEffort)).Trim() -Pushed $true
+        Add-SgbSideEffect "$(if ($rvDone) { 'pushed the existing revert of' } else { 'reverted' }) $($shas.Count) commit(s) and pushed to origin"
+        Set-SgbPushState -TreeRoot $RemoteRoot -Branch $rvBranch -Pushed $true
         Write-SgbResult
+        }
+        }
     }
 
     'publish' {
@@ -2564,6 +2624,7 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
             $o | ForEach-Object { Write-Host "$_" }
             return $c
         }
+        $rcNoop = $false
         if ((Invoke-SSH -RemoteCmd $rcProbe -Desc 'rebase-in-progress probe') -match 'yes') {
             if (-not $Paths) { throw "-Paths required: the comma-separated unmerged paths you resolved (see 'git status' UU lines)." }
             $rcWant = @($Paths.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Sort-Object -Unique)
@@ -2589,13 +2650,25 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
         } else {
             Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git fetch -q $UpstreamRemote $BranchName" -Desc 'fetch for ahead count' | Out-Null
             $rcAhead = "$(Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git rev-list --count $UpstreamRemote/$BranchName..HEAD" -Desc 'ahead count')".Trim()
-            if ($rcAhead -eq '0') { throw "rebase-continue: no rebase in progress in $RemoteRoot and no unpushed commits. Nothing to continue." }
-            Write-Output "No rebase in progress; $rcAhead unpushed commit(s) -> push step."
+            # v2.24.1 (SPEC section 4): no rebase to finish and nothing unpushed = the state this call asks for already holds
+            # (a retry after the earlier run finished and pushed); report ALREADY_SYNCED instead of a refusal.
+            if ($rcAhead -eq '0') { $rcNoop = $true; Write-Output "rebase-continue: no rebase in progress in $RemoteRoot and no unpushed commits; already finished and on $UpstreamRemote/$BranchName." }
+            else { Write-Output "No rebase in progress; $rcAhead unpushed commit(s) -> push step." }
         }
+        if ($rcNoop) {
+            $script:SgbState.Noop = $true
+            $script:SgbState.Branch = $BranchName
+            $script:SgbState.Commit = ([string](Invoke-SSH-Silent -RemoteCmd "cd '$RemoteRoot' && git rev-parse HEAD" -BestEffort)).Trim()
+            Write-SgbResult
+        } else {
         if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
         Write-Output "=== git push $UpstreamRemote $BranchName ==="
         if ((Invoke-RcRaw "cd '$RemoteRoot' && git push $UpstreamRemote $BranchName") -ne 0) {
-            Write-Output "Push rejected; integrating upstream once (same pull step as publish)."
+            Write-Output "Push rejected; checking whether HEAD is already on $UpstreamRemote/$BranchName (a lost response) before integrating."
+            $rcLanded = Invoke-RcRaw "cd '$RemoteRoot' && git fetch -q $UpstreamRemote $BranchName && git merge-base --is-ancestor HEAD $UpstreamRemote/$BranchName"
+            if ($rcLanded -eq 0) {
+                Write-Output "HEAD is already an ancestor of ${UpstreamRemote}/${BranchName} (earlier push landed); no second push."
+            } else {
             Write-Output "=== git pull --rebase $UpstreamRemote $BranchName ==="
             if ((Invoke-RcRaw "cd '$RemoteRoot' && git pull --rebase $UpstreamRemote $BranchName") -ne 0) {
                 $rcNew = Get-RcUnmerged
@@ -2605,11 +2678,13 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
             if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
             Write-Output "=== git push $UpstreamRemote $BranchName ==="
             Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git push $UpstreamRemote $BranchName" -Desc 'push after rebase-continue'
+            }
         }
         Write-Output "OK rebase-continue: rebase finished and pushed. Confirm with -Action verify-published."
         Add-SgbSideEffect "rebase continued and pushed $BranchName to $UpstreamRemote"
         Set-SgbPushState -TreeRoot $RemoteRoot -Branch $BranchName -Pushed $true
         Write-SgbResult
+        }
     }
 
     'merge-ff' {
@@ -2634,6 +2709,16 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
         if ($mfDirty) { throw "merge-ff refused: the NAS main tree has uncommitted changes:`n$mfDirty" }
         Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git merge-base --is-ancestor HEAD '$mfTarget'" -Desc "check $mfTarget descends from HEAD ($mfCur)" | Out-Null
         if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
+        # v2.24.1 (SPEC section 4): HEAD already is the target = the requested state holds (a retry); nothing to fast-forward.
+        $mfBefore = (Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git rev-parse HEAD" -Desc 'rev-parse HEAD (before)').Trim()
+        $mfTargetSha = (Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git rev-parse '$mfTarget^{commit}'" -Desc "rev-parse $mfTarget").Trim()
+        if ($mfBefore -eq $mfTargetSha) {
+            Write-Output "OK merge-ff: $mfCur is already at $mfTarget ($mfBefore); nothing to fast-forward."
+            $script:SgbState.Noop = $true
+            $script:SgbState.Branch = $mfCur
+            $script:SgbState.Commit = $mfBefore
+            Write-SgbResult
+        } else {
         Write-Output "=== git merge --ff-only $mfTarget (on $mfCur) ==="
         Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git merge --ff-only '$mfTarget'" -Desc 'merge --ff-only'
         $mfHead = (Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git rev-parse HEAD" -Desc 'rev-parse HEAD').Trim()
@@ -2642,6 +2727,7 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
         $script:SgbState.Commit = $mfHead
         Add-SgbSideEffect "fast-forwarded $mfCur to $mfTarget on the NAS main tree (not pushed)"
         Write-SgbResult
+        }
     }
 
     'delete-branch' {
@@ -2656,6 +2742,14 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
         # v2.19.0: a side branch that only ever existed on the NAS has nothing to delete on the second hop; skip it
         # instead of failing, so the first-hop `branch -d` (refuses unmerged) can still clear it.
         $dbUp = Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git ls-remote --heads $UpstreamRemote $BranchName" -ZeroExpected
+        # v2.24.1 (SPEC section 4): state first. A branch that is gone on both hops is the requested end state (a retry after a lost response).
+        $dbLocal = ("$(Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && (git rev-parse --verify -q refs/heads/$BranchName >/dev/null && echo yes || echo no)" -ZeroExpected)" -match 'yes')
+        if ((-not $dbUp) -and (-not $dbLocal)) {
+            Write-Output "OK delete-branch: '$BranchName' does not exist on $UpstreamRemote or on the NAS main tree; nothing to delete."
+            $script:SgbState.Noop = $true
+            $script:SgbState.Branch = $BranchName
+            Write-SgbResult
+        } else {
         if ($dbUp) {
             Write-Output "=== git push $UpstreamRemote --delete $BranchName (second hop) ==="
             Invoke-SSH -RemoteCmd "cd $RemoteRoot && git push $UpstreamRemote --delete $BranchName" -Desc 'push --delete'
@@ -2663,16 +2757,21 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
             Write-Output "=== second hop skipped: '$BranchName' does not exist on $UpstreamRemote (NAS-only branch) ==="
         }
         Write-Output ""
-        Write-Output "=== git branch -d $BranchName (first hop, refuses if unmerged) ==="
-        Invoke-SSH -RemoteCmd "cd $RemoteRoot && git branch -d $BranchName" -Desc 'branch -d'
+        if ($dbLocal) {
+            Write-Output "=== git branch -d $BranchName (first hop, refuses if unmerged) ==="
+            Invoke-SSH -RemoteCmd "cd $RemoteRoot && git branch -d $BranchName" -Desc 'branch -d'
+        } else {
+            Write-Output "=== first hop skipped: '$BranchName' is already absent on the NAS main tree ==="
+        }
         Write-Output ""
         Write-Output "OK delete-branch: both hops cleared on the jenkins host."
         Write-Output "Reminder: your OWN dev machine's remote-tracking ref for '$BranchName' is untouched by this."
         Write-Output "Run 'git fetch $UpstreamRemote --prune' on your dev machine to clear it there too."
         if ($dbUp) { Add-SgbSideEffect "deleted branch $BranchName on $UpstreamRemote (second hop)" }
-        Add-SgbSideEffect "deleted branch $BranchName on the NAS main tree (first hop)"
+        if ($dbLocal) { Add-SgbSideEffect "deleted branch $BranchName on the NAS main tree (first hop)" }
         $script:SgbState.Branch = $BranchName
         Write-SgbResult
+        }
     }
 }
 } catch {

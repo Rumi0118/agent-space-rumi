@@ -8,6 +8,9 @@
 #                            quotes gone (found by the b8 real publish: `printf "%s" "$o"` became `printf %s $o`).
 #      SGB_STUB_STDERR       text: an ssh call whose remote command matches SGB_STUB_STDERR_MATCH (default: every call) runs
 #                            normally but first writes this text to its stderr, like a real ssh printing a host-key warning.
+#      SGB_STUB_FAIL_AFTER_MATCH  regex: an ssh whose remote command matches it RUNS to completion (its effect lands) and then reports
+#                            exit 255, like a connection that dropped after the work was done (the "lost response" of SPEC section 4).
+#                            SGB_STUB_FAIL_AFTER_TEXT is the stderr text it prints (default: a connection-timeout line).
 #      The stderr is written by a NATIVE process inside the function, so the caller's `2>$null` / $ErrorActionPreference='Stop'
 #      see it the way they see the real ssh.exe (a Console.Error write would not reproduce the PS 5.1 RemoteException).
 function Add-StubLog([string]$s) { if ($env:SGB_STUB_LOG) { Add-Content -LiteralPath $env:SGB_STUB_LOG -Value ($s -replace "[\r\n]+", ' ') } }
@@ -26,6 +29,10 @@ function ssh {
     [IO.File]::WriteAllText($f, $cmd + "`n", [Text.UTF8Encoding]::new($false))
     try { & $env:SGB_STUB_BASH ($f -replace '\\', '/'); $c = $LASTEXITCODE } finally { Remove-Item -LiteralPath $f -ErrorAction SilentlyContinue }
     $global:LASTEXITCODE = $c
+    if ($env:SGB_STUB_FAIL_AFTER_MATCH -and $cmd -match $env:SGB_STUB_FAIL_AFTER_MATCH) {
+        Write-StubNativeStderr $(if ($env:SGB_STUB_FAIL_AFTER_TEXT) { $env:SGB_STUB_FAIL_AFTER_TEXT } else { 'ssh: connection to stub lost after the command ran' })
+        $global:LASTEXITCODE = 255
+    }
 }
 function scp {
     $a = @($args); $i = 0
