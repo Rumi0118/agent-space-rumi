@@ -377,7 +377,7 @@ AskUserQuestion 回答（逐字）：
 ## State Tracker
 
 - 本地佇列：已回收 0、待回收 0、BLOCKED 1（無法取消）、取消 0；`--handoff` 完成，分類由 `/project-run` 自己做
-- 流程：`/project-run`，Contract 修訂（header、AC24、R1／R2）已 check-contract-ready GREEN 並發布（上游 `0bbcf63`）；重現紀錄已發布到 20261025 item（`fbbfb3b`）；已轉資料夾 item（`158d5e6`）；Contract 審查：舊週期第 2 輪 STOP、已寫交接紀錄；新週期第 1 輪 Q2 否（AC14 無固定起點，已改 v2.23.0）、第 2 輪三題全是，PASS，Contract 定案（25 條驗收、33 列對照）；baseline 已跑完（見 Session Log）；Reuse／Plan／Divide 已寫入下方 `## Plan`；execute-target 已建（target-20261027-sgb-publish-contract）；b1-test-harness COMPLETE 並發布（c203e08）；b2-result-dryrun COMPLETE 並發布（9280778）；下一步：派 b3-retry-hop 給 execute-item；b7 另須處理 README 的 `## Upstream baseline rule` 標題（check-asset-shape 紅，AC15／AC21）
+- 流程：`/project-run`，Contract 修訂（header、AC24、R1／R2）已 check-contract-ready GREEN 並發布（上游 `0bbcf63`）；重現紀錄已發布到 20261025 item（`fbbfb3b`）；已轉資料夾 item（`158d5e6`）；Contract 審查：舊週期第 2 輪 STOP、已寫交接紀錄；新週期第 1 輪 Q2 否（AC14 無固定起點，已改 v2.23.0）、第 2 輪三題全是，PASS，Contract 定案（25 條驗收、33 列對照）；baseline 已跑完（見 Session Log）；Reuse／Plan／Divide 已寫入下方 `## Plan`；execute-target 已建（target-20261027-sgb-publish-contract）；b1-test-harness COMPLETE 並發布（c203e08）；b2-result-dryrun COMPLETE 並發布（9280778）；b3-retry-hop COMPLETE 並發布（4dc762f）；下一步：派 b4-paths-noise-sidecar 給 execute-item；b7 另須處理 README 的 `## Upstream baseline rule` 標題（check-asset-shape 紅，AC15／AC21）
 
 ## Plan（execute-division，2026-10-27）
 
@@ -725,3 +725,9 @@ Script output (exit 0): PASS: round 2, all three questions yes; the Contract is 
   - `tests/run-offline.ps1`：`OFFLINE-TESTS: run=11 green=10 red=1 skipped-live=13`（唯一紅仍是 check-asset-shape 的 README 標題，歸 b7）。tests/self：`run=29 green=14 red=15`，同 baseline。
   - 決定：exit code COMPLETED／ALREADY_SYNCED 0、FAILED 1、BLOCKED 2、PARTIAL 3；`-DryRun` 對 7 個 action 做零副作用預演（remove、move、publish、revert-and-sync、remove-commit、nas-commit-native、fetch-upstream-ref），其餘 8 個回 BLOCKED `DRYRUN_UNSUPPORTED`；`verified` 目前只做推送後 ls-remote 探測，完整檢查留 b6。版本號不動（b7）。
   - 待辦：`baseline-subjects.txt` 檔頭仍寫 v2.19.0／21 mismatches（過時），b7 順手更新。
+
+- 2026-10-27 b3-retry-hop COMPLETE（execute-item）：`_audit.log` 行 `2026-10-27T10:45:10Z	exec-20261027-sgb-publish-contract-b3-retry-hop	COMPLETE	items=94	user_prompt_hash=b3974f42`；執行檔在 `executions/exec-20261027-sgb-publish-contract-b3-retry-hop/`（`b3-gate-before.txt`／`b3-gate-after.txt`／`b3-red-tests.txt`／`b3-runner.txt`／`b3-selftests.txt`）。發布 `4dc762f`（backend、baseline-subjects.txt、retry-idempotent／two-hop-failure 兩個新測試），`verify-published` OK。
+  - spec-gate：`C13-categories` 修前 `no marked test: 4,5`（mismatches=14）、修後 `OK all 8 SPEC section 8 categories have a marked test`（mismatches=13 new=0 stale=0）。
+  - 修前 RED：retry-idempotent 11 FAIL；two-hop-failure 的 publish 推送被拒回 FAILED(exit 1) 而非 PARTIAL(exit 3)。
+  - `tests/run-offline.ps1`：`OFFLINE-TESTS: run=13 green=12 red=1`（紅仍是 check-asset-shape README 標題，歸 b7）。tests/self：`run=29 green=14 red=15`，同 baseline。
+  - 決定：publish／remove-commit commit 前先查狀態（已在 origin 回 ALREADY_SYNCED；已 commit 未推只補 push；remove-commit 只刪未追蹤路徑回 ALREADY_SYNCED，不假 COMPLETED）；publish 推送被拒回 PARTIAL（exit 3、verified=false、唯一 safe_next_action）；只補 push 的條件是有未推 commit 且範圍內路徑與 origin/<branch> 不同。SKILL.md 與版本號不動（b7）。
