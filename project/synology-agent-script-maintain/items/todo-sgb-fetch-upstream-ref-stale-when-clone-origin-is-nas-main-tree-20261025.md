@@ -49,3 +49,9 @@ items/todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261
 照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
 
 本輪步驟 3 已把該重疊 item 併入本項（見上方「合併」段），重疊部分已處理。
+
+## 再現（2026-10-27，/project-run 處理 todo-sgb-publish-contract-spec-20261020）
+
+- 現場：`fetch-upstream-ref` 回報上游是 `20f141e`，`read -Ref origin/master` 讀到的上游實為 `3ba0760`（使用者在派工時指出）。
+- 同一輪對 agent-space-rumi 實測：`read -Ref origin/master` 的 `ref-commit` 是 `750dbd68`，NAS 主工作樹 HEAD 卻停在 `3ba0760`；直接 `write-commit` 被 baseline 守衛拒絕（baseline 是上游的 b5bdd2a1…、NAS 樹檔案是 63478b82…）。用現成的 `merge-ff -BranchName origin/master`（`Updating 3ba0760..750dbd6`）快轉主工作樹後，不帶強制旗標即發布成功（`750dbd6..0bbcf63`）。
+- 結論：同一機制缺口，三種「上游」說法（clone 的 origin＝落後的 NAS 主工作樹、`read -Ref`／`verify-published` 問的真上游、NAS 主工作樹本身）會各給不同 sha；發布時 `-BaseCommit` 一律取 `read -Ref` 印出的 `ref-commit`，且主工作樹落後時先 `merge-ff`。機制修法仍是上面「方向」1～3，不另開 item。
