@@ -1,0 +1,33 @@
+---
+source: STATE.md
+source_heading: "2026-09-11 新增待辦：`synology-git-backend.ps1` 兩項可靠性補強（write 缺遠端校驗、noise-guard 無差別 fail-closed）+ 快取/log 誤寫入唯讀 clone 根因"
+original_date: 2026-09-11
+status: todo
+disposition_note: 根因查證已完成，可靠性強化功能仍待評估
+---
+
+## 2026-09-11 新增待辦：`synology-git-backend.ps1` 兩項可靠性補強（write 缺遠端校驗、noise-guard 無差別 fail-closed）+ 快取/log 誤寫入唯讀 clone 根因
+
+**來源**：`C--ClaudeCode` session，`/close-session-check` 收尾檢查（Intent 1 + Intent 2），使用者指示記錄到本專案。
+
+**根因查證**（已完成，Intent 1 待辦）：`06-utils/claude-tools/synology-git-backend.ps1` 與 `03-skills/tools/synology-git-backend/synology-git-backend.ps1` 兩份副本內容完全相同（`diff` 無差異）。查到兩處把執行期產物寫進 `$PSScriptRoot`（腳本自身所在目錄）的邏輯：
+
+- Line 825：`$cachePath = Join-Path $PSScriptRoot 'auto-sync-cache.json'`
+- Line 1039：`$logPath = if ($AuditLogPath) { $AuditLogPath } else { Join-Path $PSScriptRoot 'publish-ignorenoise-audit.log' }`
+
+當這支腳本是從 claude-skills repo 的 clone 目錄內（而非另一個獨立本機安裝路徑）直接執行時，`$PSScriptRoot` 就會落在被 git 追蹤的 clone 樹裡，導致 `auto-sync-cache.json`、`publish-ignorenoise-audit.log` 這兩個執行期產物直接生成在唯讀 clone 目錄內、弄髒工作樹（見 `claude-fail-count/categories/local-clone-write-bypass.md` 2026-09-11 記錄的現象）。
+
+**建議方向**：兩處都應改成寫到不受版控、與 clone 路徑脫鉤的本機專屬路徑（例如使用者層級的 `%USERPROFILE%\.claude\cache\synology-git-backend\` 或呼叫端可覆寫的環境變數），而不是預設寫死 `$PSScriptRoot`；若要保留「腳本旁自帶快取」的預設行為，至少要能讓呼叫端（尤其是跑在 clone 內的呼叫情境）明確指定替代路徑。
+
+**Feature TODO（Intent 2，consolidation candidate，非 memory）**：同一支腳本另外還缺兩項可靠性能力，本次 session 已第 3+ 次靠人工繞法處理（`924d0b7` 及本 session兩次 push），應該整併成腳本本身的功能改進：
+
+1. **write 後遠端內容校驗**：目前 `write` 動作只要本機端流程沒有拋例外就回報成功（`OK write: ...`），即使呼叫參數因本機殼層路徑轉換（如 `MSYS_NO_PATHCONV` 未設定）被誤轉換、實際沒有寫到正確的遠端路徑，也照樣回報成功（見 `claude-fail-count/categories/tooling-report-false-success.md` 2026-09-11 記錄）。應在 write 完成後，另外對遠端目標路徑做一次獨立讀回/hash 校驗，校驗不吻合時才允許回報成功，否則要讓 `write` 回報失敗而非靜默通過。
+2. **noise-guard 判斷路徑交集，而非無差別 fail-closed**：目前 `publish` 只要工作區有任何未提交變更（不論是否與本次 `-Paths` 有實際路徑重疊）就整個拒絕。已知同一情境重複發生 3 次以上（`claude-fail-count/categories/unnecessary-task-halt.md` 2026-09-06、09-07、09-11 三次記錄），每次都得靠人工改用 pathspec-scoped 手動 `git add -- <path> && git commit -- <path> && git push` 繞過。應讓 `publish` 內建這個「noise 路徑與本次 `-Paths` 有無交集」的判斷：無交集時直接視為安全、繼續執行；只有真正重疊時才 fail-closed 請示使用者。
+
+**待辦動作**：評估是否值得走 `delegation-enhance` 做 Six Dimensions 稽核（頻率、變異度、風險、現有覆蓋、ROI）後再排入實際修改；三項（快取/log 路徑、write 校驗、noise-guard 交集判斷）可歸為同一輪腳本可靠性強化一併處理，不需分三次個別稽核。
+
+**disposition**：待評估（是否修改、優先順序由後續稽核裁決，非本次記錄動作能決定）。
+
+**Priority**：Medium（快取/log 誤寫入已造成唯讀 clone 髒污且需人工 reset 才能修復，屬於會累積、會被多個並行 session 反覆踩到的環境地雷；write 假成功與 noise-guard 過度保守則是效率與可信度問題，非資料遺失風險，但已發生頻率達 3+ 次）。
+
+

@@ -1,0 +1,17 @@
+# 2026-10-25 遠端 project 的 item 結案封存沒有一指令做法，要手動搬＋重寫連結＋補 STATE
+
+## 現象
+- `auto-project-run/script/archive_item.py <project-root> <slug> <basis>` 只能對「本機有完整 project 目錄」的樹運作。agent-workspace 這類專案沒有可寫的本機 clone（本機 clone 是唯讀鏡像），本輪 `/project-run` 結案時只能手動：先把 STATE.md 與被連結的 todo 逐檔 `read` 到暫存樹、對暫存樹跑 `archive_item.py`、再用 backend `move` 搬資料夾、逐檔 `write` 回被重連結的檔與 STATE.md、最後 `publish`。一次結案約 20 個 backend 呼叫。
+- 步驟固定、不需 LLM 判斷，每次 item 結案都會重複。
+
+```reverify
+manual: needs ssh — 需對遠端實際跑 backend move／write／publish 才能重現，無本機可機械判定
+```
+
+## 為什麼 agent 不能直接處理
+修法是在 `synology-git-backend`（共用 backend 腳本）新增一個複合 action，或在 `auto-project-run` 加遠端模式；兩者都屬治理資產／共用腳本，改動須走 `/asset-set` + `/execute-division`，且「放在 backend 還是 auto-project-run」是設計取捨，需維護者裁示。
+
+## 建議下一步
+- 做一個 `archive-item` 複合 action（或 `archive_item.py --remote <RemoteRoot>`）：自動 read 該專案 STATE.md 與引用該 item 的檔、執行既有 archive 規則、`move` 資料夾、寫回重連結檔、`publish`，並以 `verify-published` 結尾。
+- 補 `tests/self` 案例：搬移後 STATE 列、連結重寫、`check-state-items-consistency.ps1` exit 0。
+- 參照：agent-workspace `asset-maintain/token-saving/archive/done-local-acceptance-mechanism/item.md` 為本輪手動結案的實例。

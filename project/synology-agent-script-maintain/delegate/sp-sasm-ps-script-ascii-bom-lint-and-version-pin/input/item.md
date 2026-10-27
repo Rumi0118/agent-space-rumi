@@ -1,0 +1,15 @@
+# todo：PS 腳本非 ASCII／無 BOM 檢查，與版本釘選測試的機械式 bump
+
+來源：2026-10-07 `/close-check-rumi` 步驟 1（Intent 2，固定動作）；對應 project-running-maintain 的 cov-tests item 執行過程。
+
+## 現象
+1. 無 BOM 的 .ps1 內含 CJK 字面，Windows PowerShell 5.1 會以 ANSI 解碼，regex／字串比對靜默失敗或解析錯誤；本輪檢查腳本因此被迫改用 `[char]0x..` 或 `\uXXXX`。
+2. SKILL 版本號 bump（v2.12.1→v2.12.2）時，5 支版本釘選自測腳本需逐支改 regex；用 bash sed 改會吃掉 `\.` 反斜線轉義，悄悄把判定放寬（本輪 QA 才抓到）。
+
+## 為什麼不是 LLM 工作
+兩者皆為固定機械動作：(1) 掃描 .ps1 是否含非 ASCII 位元組且缺 UTF-8 BOM，是純位元組檢查；(2) 版本釘選字串的替換是固定樣式取代，應以腳本保證轉義正確並輸出 diff，不該每次由 LLM 臨場拼 sed／python。
+
+## 建議下一步
+- 在 `synology-agent-script` 加 `ps-lint-encoding` action（掃描指定路徑，列出非 ASCII 且無 BOM 的 .ps1，exit 非 0）。
+- 加 `bump-version-pin` action（輸入舊／新版本，取代指定測試檔內的 `v<old 轉義>` 並印 diff，且驗證取代後 regex 仍含反斜線）。
+- 兩者先寫 RED 測試再實作；與 [[todo-bash-powershell-escaping-20260910]] 互相參照。
