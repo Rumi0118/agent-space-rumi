@@ -1,0 +1,23 @@
+# synology-git-backend 沒有「在 NAS 上執行命令」的動作，專案內的 NAS 端工具只能靠手動或另寫流程跑
+
+來源：2026-10-26 project-run `synocam/synocam-web-ui-autotest` 的 `todo-archive-tooling-runtime-items-layout`（封存工具與一致性檢查支援 runtime/items 結構）分支 6 規劃時發現；該 item 的 Contract 準則 16 要求把這類缺口登記成 item。
+
+現象：本專案的 `STATE.md` 與 item 在 NAS 的 agent-workspace 上，`archive_item.py` 這類工具要對「遠端的專案目錄」執行（改檔、移檔、重寫連結）。目前 `synology-git-backend` 只有 read / write / publish / sync 等檔案與 git 動作，沒有「在 NAS 上執行一條命令並取回輸出」的動作，也沒有「把遠端專案樹取成本機暫存副本、在副本上跑工具、再把變更逐檔寫回」的一條龍動作。agent 只能自己用 read 取檔、本機跑、再逐檔 write，每次都要重組一次流程；NAS 沒有 pwsh，本機沒有該專案的 clone，這條路線沒有被固化。
+
+要做：由規則審查者決定補哪一種：(a) 後端新增「在 NAS 專案樹上執行允許清單內的命令」動作，並限定可執行的腳本與路徑；(b) 新增「取回專案副本、執行工具、寫回差異」的固化腳本，讓一致性檢查與封存工具走同一條路。補上後，`todo-archive-tooling-runtime-items-layout` 驗收實跑時手動組的流程可改用它。
+
+範圍外：不在本次 `todo-archive-tooling-runtime-items-layout` 內修改 `synology-git-backend`；那個 item 只用現有動作（read、write、publish）完成實跑並記錄流程。相關：agent-workspace 的 `synocam/synocam-web-ui-autotest/runtime/items/todo-archive-tooling-runtime-items-layout/item.md`。
+
+## 2026-10-27 移出（/auto-project-run）
+
+原專案：project-running-maintain。本項要修改的是 synology-git-backend（新增 NAS 端命令執行動作或固化流程），屬 synology-agent-script-maintain 的範圍（synology-git-backend 是該專案維護的 asset），移往 `/home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/`。
+
+## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
+
+依 [[simply-check]] 由 fresh 唯讀 subagent 回答，答案行原樣：
+
+```
+items/todo-backend-lacks-nas-command-exec-action.md | simply-1 | no | evidence: item:7; STATE.md:213, STATE.md:255 | deviation: The rule "the rule reviewer decides between (a) and (b)" has no source, and option (b) duplicates the open items for the NAS consistency-check wrapper and the remote item archive, so it should be merged into them.
+```
+
+照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。

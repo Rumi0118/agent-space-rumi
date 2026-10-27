@@ -12,3 +12,7 @@
 影響：本機 clone 無法用 backend 取得剛發布的 commit，`/framework-install` 因 clone `DIRTY` 拒絕，部署副本停在舊版；`merge-ff` 的假成功會讓 agent 誤以為已同步。
 
 要做：查清 fetch-upstream-ref 取的是哪個 origin（疑似讀 NAS 主樹落後的 `origin/master` 追蹤 ref，而 verify-published 直接問上游），讓兩者對同一 commit 結果一致；merge-ff 不能快轉或實際沒移動分支時要失敗，並以本機 `git rev-parse` 實測結果判定，不以輸出文字判定。可能與 [MSYS 路徑轉譯假成功] 同源，先以 git-bash 與 PowerShell 各跑一次比對。
+
+## 併入（2026-10-27）
+
+與 [todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025.md](../items/todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025.md) 是同一個機制缺口，併入該項處理；merge-ff 假成功的要求已追加到該項文末。
