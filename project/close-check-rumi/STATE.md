@@ -328,6 +328,7 @@
 | [封存工具 runtime/items 支援項目：總檢查第 1 輪 FAIL，第 1 輪重做尚未動手（收尾時 session 結束）](items/close-check-rumi-item-20261027-134637-1796-archive-tooling-gate-qa-round1-fail-rework-pending.md) | pending |
 | [README](items/README.md) | pending |
 | [README](archive/README.md) | archived |
+| [2026-10-27 收尾：本機 agent-space-rumi clone 有 8 個本機獨有 commit（todo-report），3 個不在上游，已備份後對齊](items/close-check-rumi-item-20261027-173000-7c1e-local-space-clone-8-ahead-3-non-equivalent-todo-report-backed-up.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
