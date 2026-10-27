@@ -25,6 +25,8 @@
 - WK42 寫進線上週報（2026-10-27）：直接 import md 貼上格式跟 WK41 有落差，使用者要求自動處理。改成整份覆蓋（`tools/gen_wk_docx.py` 以 WK41 段落為樣板產生 WK42 → `tools/splice_week.py` 插在 WK41 前並保留螢光標記 → `office import --conflict-action overwrite`），永久連結不變。驗證：WK42 之前 13 段、WK41 起 3333 段格式與文字 0 差異，comments／bookmarks／media／hyperlinks／highlights 數量不變。
   - 覆蓋前備份：My Drive `Rumi_2026_Weekly_Report_backup_20261027.odoc`（https://office.synology.com/oo/r/1ASE5JJOTmovQACAw5tL9EUmUxP8vYNe ），使用者確認不需要後可刪。
   - My Drive 暫存 odoc（WK42-暫存、WK42-暫存2、wr-fulltest、wr-fulltest2）已刪除。
+- Auto 10/29 會議「Rumi:」四階段寫進線上文件（2026-10-27，使用者要求同樣自動寫、不能改到別人的內容和格式）：`tools/insert_paras.py` 在十月份區塊「上 SNQ Jenkins - Report」後插 4 段，格式照該段；先在 My Drive 試轉驗證，覆蓋前重新匯出確認文件沒人改過（modified_time 不變）再覆蓋。`tools/cmp_docx.py` 驗證：只多這 4 段，其他段落格式 0 差異，6 個表格、10 張圖、5 則註解、33 書籤、165 連結、77 處彩色螢光／底色全同，清單編號定義與頁首頁尾相同。
+  - 覆蓋前備份：My Drive `Auto_meeting_backup_20261027.odoc`（https://office.synology.com/oo/r/1ASEeO3rVTRXiOLQO68TAbpDOJrjBL5Z ），使用者確認不需要後可刪；試轉 odoc 已刪。
 
 ## 待辦
 
@@ -43,9 +45,8 @@
   - SynoCam UI autotest：階段 1、2 Done（44 測項 4 機全綠、上 SNQ Jenkins），階段 3 修 32 個排除測項 Working，階段 4 未開始
 - 已完成（WK42 列入 Completed）：Android VPN plus app 上架後檢查；SynoCam 定版測試 to 新版 synocamlib（Hew & Hall 完成；code review: Hall 還要做）
 - Future Plan：嘗試改用 SQA，取代舊版 jenkins（WK42 無進度）
-- 待使用者確認後貼回 Office：Auto 會議「Rumi:」補充（10/28 14:00 前）
 - Auto 定期會議（Host，見 `meetings/auto-monthly/`）
-  - 2026 十月份：10/29（四）PM 3:00。會議區塊已建好（專案進度表＋個人進度），10/22 匯出時只有 Hew 填了個人進度；「Rumi:」還空著
+  - 2026 十月份：10/29（四）PM 3:00。會議區塊已建好（專案進度表＋個人進度），10/22 匯出時只有 Hew 填了個人進度；「Rumi:」已於 10/27 補上四階段
   - 會前：SNQ 每周報告 10/26 已代為提醒——與會者請在 10/28（三）14:00 前把進度寫進 Automation 會議記錄；我自己的個人進度也要在這之前補上
   - 會後：在「會議討論記錄」寫結論（九月份這一格也是空的）；把 SynoCI 議題整理到週五 10:00 @10B103 的 SynoCam to SynoCI 會議，並在週四下午提醒
   - 開會時間：SNQ 每周報告（團隊共用文件）寫「每個月最後一周的周四 15:00 @10B201」，與九月 9/24、十月 10/29 實際排程相符。仍不一致、待確認：會議文件置頂寫「倒數第二周」，十、九月區塊地點寫 11A102；我的 weekly report 概要寫「週四 AM 10:00 10B204」

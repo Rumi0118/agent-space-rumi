@@ -47,6 +47,8 @@ kind: project
     5. 覆蓋：`office import Rumi_2026_Weekly_Report.docx --parent 926001061303482860 --conflict-action overwrite`。同資料夾同名會覆蓋原 odoc 內容，file_id 與永久連結不變；上傳的 docx 原檔會自動進垃圾桶。
   - 驗證：覆蓋後再 export 成 docx，和步驟 1 的 wr.docx 比：新週次之前、上週標題之後的段落逐段 pPr／rPr 與文字 0 差異；新週次段落與上週樣板比；註解、書籤、圖片、超連結、螢光標記數量相同（WK42：13／3333 段 0 差異，comments 30、bookmarks 55、media 2、hyperlinks 944、highlights 171）。`w:pict` 會變 `w:drawing`，圖片數不變，無害。
   - 驗證通過後刪掉 My Drive 上的暫存 odoc；備份保留到使用者確認不需要。
+  - 多人共用文件（Auto 會議）只插幾段時：用 `tools/insert_paras.py <匯出 docx> <文字檔> <輸出 docx> <區塊標題字> <錨點段落開頭>`，新段落接在錨點後、格式照錨點，其他段落不動。流程：匯出 → 插入 → 用暫存名 import 到 My Drive 試轉、再匯出，跑 `tools/cmp_docx.py` 比對 → 刪試轉檔 → 覆蓋前重新匯出、`drive get` 看 modified_time 沒變（有變就用新匯出重做，避免蓋掉別人剛寫的）→ 備份 → 輸出檔命名成線上文件同名 .docx，`--conflict-action overwrite` 覆蓋 → 再匯出跑 cmp_docx。Auto 會議文件 parent 資料夾 ID：727155303564492049。
+  - `tools/cmp_docx.py <前> <後> <報告>`：依文字對齊段落、列出增刪，對上的段落比樣式／清單層級／縮排／行距與每個 run 的格式、連結網址，另比表格格子、圖片 hash、註解、書籤、連結、彩色螢光數量。合格標準：只有預期的新增段落，format diffs 0，其餘全部相同。
   - My Drive 根目錄 ID 的查法：`drive ls --path /mydrive` 會失敗；改用 `drive recent --limit 100` 找 display_path 以 `/mydrive/` 開頭的檔案，取它的 parent_id。
 
 ## 作業規則
