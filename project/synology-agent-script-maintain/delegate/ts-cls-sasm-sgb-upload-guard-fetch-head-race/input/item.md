@@ -1,0 +1,11 @@
+---
+source: done-sgb-upload-guard-upstream-baseline-20261022 收尾發布（2026-10-22）
+original_date: 2026-10-22
+status: todo
+---
+
+## 上傳 guard 讀共用主樹的 FETCH_HEAD，同儕同時 fetch 會讓它誤判
+
+收尾時對 agent-workspace 做 `sync-upload-ahead -TempWorktree -BaseCommit` 第一次被拒：`upload-guard: ... upstream could not be checked (fail-closed). fetched 'origin' 'master' but FETCH_HEAD is not a commit`，原樣重跑即通過。`Get-UpstreamTip`（`upstream-baseline.ps1`）在共用的 NAS 主樹做 `git fetch -q <remote> <branch>` 再讀 `FETCH_HEAD^{commit}`；FETCH_HEAD 是主樹單一檔，同儕同時 fetch 其他分支或覆寫時，這裡可能讀到空值（目前表現為 fail-closed 拒絕，安全但誤報），也可能讀到別人的 commit（需評估是否會讓比對對錯誤的 tip）。方向：fetch 時用 `git fetch -q <remote> <branch>:refs/sgb/upstream-tip/<unique>` 之類的私有 ref 或 `git ls-remote`／`rev-parse` 取值，不依賴共用 FETCH_HEAD。非本次 Contract 範圍，只記錄。
+
+Linked mechanism item: [done-sgb-upload-guard-upstream-baseline-20261022](../archive/done-sgb-upload-guard-upstream-baseline-20261022/item.md).
