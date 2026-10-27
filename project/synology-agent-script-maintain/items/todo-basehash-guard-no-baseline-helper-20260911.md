@@ -69,3 +69,5 @@ no-baseline helper」同一叢集的具體新實例。**（2026-10-06 更正：�
 的評估範圍不變、仍待辦。
 
 **2026-10-16 追記（/close-check-rumi 步驟 1 Intent 2）**：同一 session 內發布 permission-lifecycle v1.21.0、v1.21.1、v1.21.2 三次到 agent-space-rumi，`synology-git-backend -Action sync-upload-ahead` 三次都因無 `.basehash` 被 baseline guard 擋下，每次都要人工驗證同一組判準（遠端 master == 本機 commit 的 parent，且每個遠端檔 sha256 == parent blob）後請使用者授權強制旗標。這組判準是固定的機械檢查、不需 LLM 判斷，正是本檔「固化成 helper」的對象；`synology-agent-script.ps1 -Action git-sync-upload-ahead`（v1.3.3）已用祖先檢查自動把關，可評估讓 `sync-upload-ahead` 共用同一檢查，或在 command／SKILL 中改指向 `git-sync-upload-ahead`。
+
+**2026-10-27 追記（/close-check-rumi 步驟 1 Intent 2）**：claude-allow-click v1.9.0／v1.10.0 兩次對 agent-knowledge 執行 `push-files`（FileMap 含 main.py、build.ps1、CHANGELOG.md、新 png、dist exe），都因本機檔已先修改、從未 `read` 過而被擋下「no baseline recorded」。修法同本檔四步：把修改後的檔暫存、逐檔 `-Action read` 讀回原路徑登記 baseline、還原修改內容、重跑 `push-files`。每次 5 個檔都要手動重做一輪，且新增檔（遠端還沒有）也要另外判斷怎麼處理。仍屬本檔「固化成 helper」的範圍：建議 `push-files` 提供「NAS HEAD 等於 `-BaseCommit`、且遠端檔 sha256 等於該 commit 的 blob 時，自動登記 baseline」的選項，或提供一個只登記 baseline、不覆寫本機檔的 action。
