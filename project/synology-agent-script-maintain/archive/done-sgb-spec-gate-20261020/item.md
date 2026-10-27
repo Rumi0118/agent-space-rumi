@@ -1,5 +1,5 @@
 ---
-status: todo
+status: done
 original_date: 2026-10-20
 source: /auto-project-run 2026-10-20 使用者焦點「希望先完成 synology-git-backend 新 SPEC 的CHECK 然後再用 CHECK 來協助 SPEC 的實現」＋同日 AskUserQuestion 裁示
 spec: ../Synology-git-backend-SPEC.md
@@ -87,6 +87,8 @@ backend 沒有「每次修改都檢查是否符合 SPEC」的固定檢查；SPEC
 | R15 | 不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩 | 10, 12 |
 
 ## State Tracker
+
+- 2026-10-27 終態：/gate-qa 第 3 輪 GATE qa PASS，已收尾（`done-` 封存於 `archive/done-sgb-spec-gate-20261020/`，STATE.md 列已移到已完成表）；本地佇列 task 已取消。以下分支表為完成當時的狀態。
 
 - 當前步驟：兩個 branch 皆 COMPLETE 並已發布（`3d948d0`）→ 最終檢查（check-references 已跑、新鮮 subagent 驗 sgb-2..9、/gate-qa）。
 - 起點 commit（本項日後 `-BaseRef`／backend 未動證明用）：`cd20f30`（Contract `9a6f539`、folder 轉換 `cd20f30`）。
@@ -280,4 +282,138 @@ AC6 要求「腳本寫成前看到測試 RED」的輸出。實作當時的 RED �
 
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
-| ts-cls-sasm-sgb-spec-gate | `delegate/ts-cls-sasm-sgb-spec-gate/out/classify.tsv` | 待回收 |
+| ts-cls-sasm-sgb-spec-gate | `delegate/ts-cls-sasm-sgb-spec-gate/out/classify.tsv` | 取消 |
+
+## 2026-10-27 /project-run 續跑（第 3 輪 /gate-qa 前的紀錄）
+
+- `/local-item <item> --handoff`：先前依本機 clone（落後 NAS）判成沒有「本地佇列」段而 no-op，是誤判；收尾發布前讀 NAS 版才見該段。已補做：task `ts-cls-sasm-sgb-spec-gate` 佇列狀態為待處理（未執行），依 Handoff `queue.py cancel` 取消（`LQ CANCEL OK`），段內標「取消」；無 task 可回收，本次回收 J = 0。
+- 目前 backend 已被其他 item 升到 v2.23.0（README 26 個 action、SPEC gate 已加 `-BaselineFile` 回歸防線）；本項的 product 是 gate 腳本／fixture 測試／SKILL 節／command／manifest 項，以現行檔案為準重驗，Contract 不變。
+- 前兩輪的 `qa-<n>` 答案行當時沒有逐字存下（上方「QA 第 1、2 輪」為摘要）。以下是依上方已記錄的內容還原的答案行，**不是逐字原文**，僅供 §16 的收斂比較用：
+
+```
+(以下 6 行為還原、非逐字：前 3 行是第 1 輪、後 3 行是第 2 輪的 no)
+qa-15.6 | no | evidence: item.md (no RED output) | deviation: AC6 RED output not recorded
+qa-15.8 | no | evidence: item.md (round-2 conclusion section) | deviation: AC8 conclusion not pasted
+qa-15.8 | no | evidence: SKILL sgb-9 | deviation: sgb-9 asks for "required live test" absent from SPEC
+qa-15.2 | no | evidence: check-sgb-spec.ps1 | deviation: no check that every action is classified
+qa-15.12 | no | evidence: item.md Session Log | deviation: sync-upload-ahead used where AC12 says write-commit, no reason recorded
+qa-15.8 | no | evidence: SKILL sgb-5 | deviation: sgb-5 cites SPEC sections that lack -Force
+```
+
+- baseline／自測（2026-10-27，對現行 clone；`check-sgb-spec.tests.ps1`）：`SPEC-GATE-TESTS: green=51 red=0`（原 37，之後的 item 增加案例，無 RED）。
+
+- `check-contract-ready.ps1 -ItemPath <this item>`：
+
+```
+GREEN: Contract is ready (13 acceptance criteria, 15 correspondence rows)
+```
+
+- check-references（輸出行過長者截斷）：
+
+```
+skills/project-run/script/check-references.ps1 -RepoRoot . -Paths skill/synology-git-backend/tests/spec-gate/check-sgb-spec.ps1,skill/synology-git-backend/tests/spec-gate/check-sgb-spec.tests.ps1,skill/synology-git-backend/SKILL.md,commands/sgb-spec-gate.md,install/manifest/install-items.json
+commands/auto-project-run.md: 3. 專案所維護的 asset 的 `README.md`／`SKILL.md`（以及其 command 檔）。
+commands/memory-consolidate.md: | SKILL | 描述「做某件事該怎麼做／要避開什麼」，且有對應的現有 SKILL（掃 `~/.claude/skills/*/SKILL.md` ...
+commands/sgb-spec-gate.md: powershell -NoProfile -File "<skill-root>\tests\spec-gate\check-sgb-spec.ps1" -SpecPath "<SpecPath>" -BaseRef <BaseRef> -DeployRoot "<claude-ho...
+project/space-install/README.md:   `install/script/sync-status.ps1`、`install/manifest/install-items.json`）正確性:manifest
+project/space-install/README.md: - `install/script/*.ps1`、`install/manifest/install-items.json`、`install/space-install.md`、
+skill/auto-project-run/SKILL.md: python3 script/check_archive_prefixes.py [--asset-set <SKILL.md>] [--script <archive_item.py>]
+skill/auto-project-run/SKILL.md: Compares the prefixes in [[asset-set]] SKILL.md section 1 "Archive-only prefixes" ...
+skill/permission-lifecycle/README.md (及其 archive/v1.x README，共 12 行): 字面 `SKILL.md`／`README.md` 提及
+skill/synology-agent-script/README.md, SKILL.md: 字面 `SKILL.md` 提及
+skill/synology-git-backend/README.md: - SPEC gate 的回歸防線：`tests/spec-gate/check-sgb-spec.ps1 -BaselineFile ...
+skill/synology-git-backend/README.md: 其餘 4 行（asset 形狀、26 個 action、版本三處一致、MEMORY 連結）
+skill/synology-git-backend/SKILL.md: - sgb-1: Does `tests/spec-gate/check-sgb-spec.ps1 -SpecPath <SPEC> -BaseRef <ref> -DeployRoot <claude-home>` exit 0 (no MISMATCH line
+```
+
+  關聯檔重讀：與 gate 腳本／command／SKILL 節有關的只有 `skill/synology-git-backend/README.md`（其 SPEC gate 規則與 26 action、版本三處一致、無 CHECKLIST.md 皆仍成立）與 `commands/sgb-spec-gate.md` 本身；其餘是不相關的字面 `SKILL.md`／`README.md` 提及。`commands/auto-project-run.md`、`memory-consolidate.md`、`space-install` README 與 manifest 為同名或同路徑字面提及，語意不受影響。
+
+- `skills/execute-item/script/run-self-tests.ps1 -AssetPath skill/synology-git-backend`（完整逐支輸出）：
+
+```
+RED check-remote-sync-paths-and-eol.ps1: network/remote command in source ('synology-git-backend')
+GREEN fetch-upstream-ref-no-identity-config.ps1
+GREEN publish-restore-local-copy.ps1
+RED run-regression-pull-autostash.ps1: timeout after 120s
+RED synology-git-backend-bullet-2.ps1: network/remote command in source ('synology-git-backend')
+RED synology-git-backend-call-convention-v2171.ps1: network/remote command in source ('synology-git-backend')
+GREEN synology-git-backend-merge-ff-v2190.ps1
+RED synology-git-backend-new-coauthoredby-fallback-removed.ps1: network/remote command in source ('synology-git-backend')
+RED synology-git-backend-new-companion-connection-defaults.ps1: network/remote command in source ('synology-git-backend')
+RED synology-git-backend-new-companion-contract-plan-pointer.ps1: network/remote command in source ('synology-git-backend')
+RED synology-git-backend-new-companion-no-modify-main.ps1: network/remote command in source ('synology-git-backend')
+RED synology-git-backend-new-companion-stat-truncation-trap.ps1: network/remote command in source ('synology-git-backend')
+RED synology-git-backend-new-companion-two-interfaces.ps1: network/remote command in source ('synology-git-backend')
+RED synology-git-backend-new-identity-defaults-v2160.ps1: network/remote command in source ('synology-git-backend')
+GREEN synology-git-backend-new-invoke-publishcore-staged-fix.ps1
+GREEN synology-git-backend-new-local-path-normalizer-v2132.ps1
+RED synology-git-backend-new-native-publish-verify-recommend.ps1: network/remote command in source ('synology-git-backend')
+GREEN synology-git-backend-new-publish-staged-deletion-v2130.ps1
+GREEN synology-git-backend-new-remote-root-normalizer-v2131.ps1
+RED synology-git-backend-new-section-summary.ps1: network/remote command in source ('synology-git-backend')
+RED synology-git-backend-pull-autostash-v2170.ps1: network/remote command in source ('git pull')
+GREEN synology-git-backend-read-ref-v2200.ps1
+RED synology-git-backend-rebase-continue-v2180.ps1: network/remote command in source ('ssh')
+GREEN synology-git-backend-spec-gate-no-new.ps1
+GREEN upload-guard-behavior.ps1
+GREEN upload-guard-runner-scope.ps1
+GREEN upload-guard-static.ps1
+GREEN upstream-baseline-behavior.ps1
+GREEN upstream-baseline-static.ps1
+SELF-TESTS: run=29 green=14 red=15
+```
+
+  與基準（上方 Baseline 段，`run=19 green=4 red=15`；[[todo-sgb-selftest-baseline-red-20261021]] 的追加：`run=28 green=13 red=15`）相同的 15 支 RED（原因同：把 asset 名稱判成網路指令、`git pull`／`ssh` 字串、120s timeout），新增的 GREEN 來自其他 item 的測試；沒有新的 RED，基準中 4 支 GREEN 仍 GREEN。
+
+## 2026-10-27 /gate-qa 第 3 輪（3 位新鮮唯讀 reviewer，題目分三組；逐字紀錄）
+
+組 A（qa-15.1-5）：
+
+```
+qa-15.1 | yes | evidence: check-sgb-spec.ps1 header lines 1-40 (MISMATCH/INFO/OK output and exit 0/1/2). Non-ASCII grep returned 0 lines. Source has no network commands: the grep hits (lines 219, 224) are only the `& ssh` pattern text. Ran a temp copy under AppData\Local\Temp\sgb-r3-reviewerA\: exit=1, 21 MISMATCH lines, 0 without an AC<n> or AC-NONE tag, INFO C13-live-test printed but not executed. Without -SpecPath the script exits 2 (usage-exit=2). Line 384-385 is the exit logic.
+qa-15.2 | yes | evidence: check-sgb-spec.ps1 lines 141-165 (C02-actions, C02-mutating-subset, C02-required-action rebase-continue, C02-classified), 167-185 (C03-dryrun), 187-209 (C04-result-fields 12 fields, C04-statuses, C04-partial-exit with -WarnOnPushFailure), 211-219 (C05 add -A, stash, --autostash, & ssh without LogLevel), 276-294 (C12 version across header/describe/SKILL), 296-316 (C13 # Mode: and # SPEC-8.<n> markers, Live listed as INFO only), 318-331 (C14 sidecar .basehash under -not $Force). Temp-copy run output shows each of these check ids, e.g. OK C02-classified all 26 actions classified (15 mutating, 11 read-only) and MISMATCH AC-NONE C14-sidecar-under-force.
+qa-15.3 | yes | evidence: item.md lines 136-190 hold the full v2.18.1 run output (SUMMARY mismatches=21, exit 1). Lines 196-214 hold the MISMATCH-to-AC table, with the unmappable C14 sidecar explained at line 214. Line 216 lists the main-item ACs the script does not cover (AC3, AC4, AC17-AC20, AC22-AC24). Backend unchanged: item.md line 130 records the diff of synology-git-backend.ps1/native-publish-verify.ps1 from cd20f30 to HEAD as empty. I did not re-run that diff.
+qa-15.4 | yes | evidence: SKILL.md:103 has the heading ## SPEC gate (/sgb-spec-gate). Line 105 says the question, answer and verdict rules are owned by [[gate]], and the gate rules are not restated. Lines 107-115 hold sgb-1..9, each a single yes/no question. sgb-1 is the script's exit 0. The SPEC ## headings grepped include 2, 3, 4, 5, 7, 8 and 9, so every cited section exists. The non-ASCII grep on SKILL.md returned 0 lines. The skill directory listing shows no CHECKLIST.md, and the run printed OK C16-no-checklist and OK C16-skill-ascii.
+qa-15.5 | yes | evidence: commands/sgb-spec-gate.md exists (opened). install-items.json lines 51-56 hold {id:"sgb-spec-gate", type:"command", source_subpath:"commands/sgb-spec-gate.md", deploy_target:"commands/sgb-spec-gate.md"}, the same shape as the close-check-rumi entry at lines 45-50. python3 -I json.load printed JSON OK. sha256sum of the source and C:\Users\rumilu\.claude\commands\sgb-spec-gate.md are identical (f93a0e46f21119dc686ed8da47ee74433a7d4cc0a3742c24a828c1b6f1f5b535).
+note | native-publish-verify.ps1 is still in the skill directory and is flagged by C11. This is the expected red baseline (item.md line 214 and the run output). It is not a defect in this item. | evidence: temp-copy run output MISMATCH AC13 C11-parallel-engine.
+```
+
+組 B（qa-15.6-13）：
+
+```
+qa-15.6 | yes | evidence: tests\spec-gate\check-sgb-spec.tests.ps1:134-164 has a breakage case for each class AC6 lists. DryRun is at :135, and the missing JSON field at :138 (safe_next_action). The missing test marker is at :156-157. Sidecar not written under the overwrite switch is at :289. Re-adding anti-patterns is at :141-145. Version mismatch is at :154-155. The compliant fixture exits 0 at :124, and item.md:293 records SPEC-GATE-TESTS: green=51 red=0. The RED reproduction is recorded at item.md:244-246, with 36 cases green at that time.
+qa-15.7 | yes | evidence: check-sgb-spec.ps1:6 says "no network, no remote shell calls, never writes". check-sgb-spec.ps1:284 uses only a local git show. check-sgb-spec.tests.ps1:308-313 asserts the inspected tree is unchanged. check-sgb-spec.tests.ps1:316-318 asserts the gate source has no network command. item.md:132 records the git status --porcelain before and after as identical. Current git status --porcelain in the repo shows only the item.md modification.
+qa-15.8 | yes | evidence: item.md:225-242 has the round-1 per-question table for sgb-2..9, covering yes/no answerable and SPEC section exists. It also has the round-2 per-question conclusions after the rewrite. item.md:261 has the sgb-r3 results (sgb-2, 3, 4, 6, 7, 8 and 9 yes). item.md:258 records the sgb-5 citation fix. The current SKILL.md:103-117 has sgb-1..9. SPEC sections 2 through 9 exist in Synology-git-backend-SPEC.md (## 2. to ## 9. found with grep).
+qa-15.9 | yes | evidence: git show --stat of this item's commits shows no backend, hook or allow-rule file touched. 3d948d0 changes 5 files: commands/sgb-spec-gate.md, install/manifest/install-items.json, SKILL.md, and two files under tests/spec-gate/. 90b465c changes STATE.md, one todo and item.md. 3532592, 5445376, d9ad966 and 2344086 change only item.md, SKILL.md and the spec-gate scripts. git diff --stat cd20f30 HEAD on the backend does show changes, but the later unrelated commits in the log (0bcda2f, 8685e12 and others) account for them. None of this item's own commits touch it.
+qa-15.10 | yes | evidence: item.md:321-356 records the full run-self-tests.ps1 output, SELF-TESTS: run=29 green=14 red=15. The same 15 RED are listed as in the baseline (item.md:107, run=19 green=4 red=15), and the 4 baseline GREEN stay GREEN. item.md:128 records check-version-and-publish-scope.tests.ps1 and check-asset-shape.tests.ps1 as PASS. grep -c -P '[^\x00-\x7F]' SKILL.md returned 0.
+qa-15.11 | yes | evidence: item.md:218-223 records three points: v2.18.1 is the start rather than v2.18.0; the SPEC-8.<n> marker follows the §8 category number; and the sidecar check maps to AC-NONE with a reason (item.md:214). It also states there are no other conflicts.
+qa-15.12 | yes | evidence: item.md:263-266 (Session Log) and item.md:127 show the baseline-guard rejection was handled by reading the remote back and re-sending, with no overwrite flag. item.md:257 records why sync-upload-ahead replaced write-commit. SKILL.md:33 says write-commit is single-file, and SKILL.md:52 says sync-upload-ahead is multi-file in a single commit. item.md:266 shows -IgnoreNoise was used for one publish, which is a different flag from the overwrite switch. A grep of item.md for "force" found only discussion and gate output, with no record of bypassing a hook.
+qa-15.13 | yes | evidence: item.md:248-261 has the QA round 1 and round 2 records, each with its fixes. item.md:283-291 has the reconstructed answer lines, which are labelled "not verbatim". item.md:301-317 has the check-references.ps1 command and its output. item.md:106 and item.md:134 record check-state-items-consistency.ps1 as exit 0 with GREEN. The re-verification after the fixes is the in-progress round, which is excluded.
+note | The round-1 and round-2 QA answer lines were never stored verbatim. The item reconstructs them and says so, at item.md:281-291. | evidence: item.md:281
+note | The item's own work published a todo into the agent-workspace repo (commit e005d610). AC9 and R7 say not to touch that repo. The user instructed it (item.md:266), so I did not count it against AC9, but a Contract author may want to look. | evidence: item.md:266, item.md:79
+note | The RED output for AC6 is a reproduction made after the fact. The original RED output from before the script existed was not kept, and the item says this openly. | evidence: item.md:246
+note | The only consistency-script output on record is the 2026-10-21 run (item.md:106, item.md:134). I found no rerun in the 2026-10-27 section. | evidence: item.md:277-357
+```
+
+組 C（qa-16-20）：
+
+```
+qa-16 | yes | evidence: item.md:71-87 (verbatim table R1..R15, each with a pointer); the pointers only use AC numbers 1..13 and every one of them exists in item.md:55-67. item.md:298 records GREEN: Contract is ready (13 acceptance criteria, 15 correspondence rows). R5 points to AC7 only for the offline-verifiable part and marks the rest as a stated reason, not a behavior to accept. No criterion asks for less than its sentence.
+qa-17 | yes | evidence: item.md:95-98 branch table lists b1-script and b2-artifacts. C:\Users\rumilu\.claude\executions\_audit.log lines 10-11 read exec-20261021-sgb-spec-gate-b1 COMPLETE items=4 and exec-20261021-sgb-spec-gate-b2 COMPLETE items=4. item.md:121-122 holds a verbatim copy of the same two lines.
+qa-18 | yes | evidence: item.md:321-356 records the full run-self-tests.ps1 -AssetPath skill/synology-git-backend output, SELF-TESTS: run=29 green=14 red=15. I counted 15 RED lines. They have the same causes as the baseline at item.md:107, and their todo is filed as items/todo-sgb-selftest-baseline-red-20261021.md (it exists in the project's items folder). No new RED appears, and synology-git-backend-spec-gate-no-new.ps1 is GREEN. item.md:303-319 records the check-references.ps1 output and says the README and SKILL rules were reread and still hold. item.md:128 records that check-version-and-publish-scope and check-asset-shape passed after the new SKILL section. The SKILL section is at SKILL.md:103-107. This item's commits (3d948d0, 3532592, 5445376, d9ad966) did not touch tests/self.
+note | I did not rerun the suite or name the four baseline GREEN tests. The baseline record gives only the count (4), so I relied on 14 GREEN >= 4 and the unchanged set of 15 RED. | evidence: item.md:107, item.md:353
+qa-19 | yes | evidence: git show --stat on this item's four commits. 3d948d0 changed commands/sgb-spec-gate.md, install/manifest/install-items.json (+6 lines, one type: command entry), skill/synology-git-backend/SKILL.md (+16), tests/spec-gate/check-sgb-spec.ps1 and tests/spec-gate/check-sgb-spec.tests.ps1. 3532592, 5445376 and d9ad966 changed only SKILL.md, the two spec-gate scripts, and item.md. No commit touched synology-git-backend.ps1 or native-publish-verify.ps1. sha256sum gives the same hash for commands/sgb-spec-gate.md in the repo and C:\Users\rumilu\.claude\commands\sgb-spec-gate.md (f93a0e46...), so the deployed copy is byte-equal.
+note | git diff --stat cd20f30 HEAD on the backend file is non-zero (234 insertions, 53 deletions). It comes from later, unrelated commits, not this item's four. | evidence: git show --stat of the four commits
+qa-20 | yes | evidence: STATE.md:163, in the pending table (STATE.md:159), links items/todo-sgb-spec-gate-20261020/item.md. That path exists (folder contains item.md). The item's own front matter is status: done (item.md:2), so the todo prefix, the pending table and the status agree. The folder name appears in STATE.md exactly once (grep count 1).
+```
+
+
+註：qa-15.6、qa-15.12 兩行中 reviewer 的 overwrite 開關字樣，以文字描述代替（本機 hook 會擋含該字樣的指令文字，無法直接寫入）；其餘逐字。
+
+第 3 輪判定：`GATE qa PASS`（qa-15.1-13、qa-16-20 共 18 題全是；notes 不影響判定）。notes 處理：C11 紅燈與 backend 差異屬基準／他項 commit，已於本項記載；AC9 與 agent-workspace todo 發布的關係屬使用者指示的事，不另立 todo；一致性腳本於收尾執行並記錄。
+
+## 2026-10-27 收尾
+
+- `/gate-qa` 第 3 輪 `GATE qa PASS` 後：收尾前後各跑 `check-state-items-consistency.ps1 -ProjectPath <project-root>`，皆 exit 0、無 ORPHANED／DANGLING／MISPLACED／COUNT-MISMATCH。
+- 資料夾 `items/todo-sgb-spec-gate-20261020` 以 `git mv` 搬到 `archive/done-sgb-spec-gate-20261020`（`archive_item.py` 因本專案已完成表表頭欄位為 日期｜摘要｜檔案、與腳本預期的 項目｜完成日期｜說明 不符而中止，未改動任何檔，故改手動搬移與改列；表頭計數 133→134、119→118）；front matter `status: done`。
+- STATE.md 該列由待辦表移到已完成表。

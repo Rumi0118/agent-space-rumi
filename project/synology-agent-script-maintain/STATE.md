@@ -18,10 +18,11 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（152 項）
+## 已完成索引表（153 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-27 | 2026-10-27 結案（/project-run，gate qa PASS，第 3 輪 18 題全是）：`/sgb-spec-gate` 已建——`check-sgb-spec.ps1`＋fixture 測試（`SPEC-GATE-TESTS green=51 red=0`）、SKILL sgb-1..9 題目節、指令檔＋manifest＋部署副本；對 v2.18.1 產出 mismatches=21 紅燈基準，backend 本體未動 | [archive/done-sgb-spec-gate-20261020/item.md](archive/done-sgb-spec-gate-20261020/item.md) |
 | 2026-10-27 | close-check-rumi d3a8（uncheckable 實作遺留）以替代證據結案：test-deploy 與 execution-log 兩點已由 f899c0b 與設定檢查確認不再成立；第 3 點（驗收 7 重跑）併在 permissions-organize uncheckable item 追蹤 | [archive/done-close-check-rumi-item-20261015-160000-d3a8-uncheckable-followups-testdeploy-duplog.md](archive/done-close-check-rumi-item-20261015-160000-d3a8-uncheckable-followups-testdeploy-duplog.md) |
 | 2026-10-27 | close-check-rumi a7c1（read 用過期主工作樹副本當 baseline）以替代證據結案：synology-git-backend v2.20–v2.22 加入 read -Ref、以上游為 baseline 與上傳守門 | [archive/done-close-check-rumi-item-20261021-155502-a7c1-sgb-read-stale-main-tree-baseline-overwrites-peer.md](archive/done-close-check-rumi-item-20261021-155502-a7c1-sgb-read-stale-main-tree-baseline-overwrites-peer.md) |
 | 2026-10-27 | close-check-rumi c3e8（TempWorktree 後 verify-published 誤判、basehash 過舊）以替代證據結案：synology-git-backend v2.20–v2.22 改以上游為 baseline，不再需要覆寫旗標 | [archive/done-close-check-rumi-item-20261021-171000-c3e8-sgb-tempworktree-verify-published-false-negative.md](archive/done-close-check-rumi-item-20261021-171000-c3e8-sgb-tempworktree-verify-published-false-negative.md) |
@@ -175,11 +176,10 @@
 | 2026-10-08 | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇 peer noise 檔使 `git pull --rebase origin` 失敗——已解決：backend v2.17.0 pull 加 `--autostash` 與明確分支名（取代舊待辦的「失敗改走 ssh push」，使用者 2026-10-08 裁示），測試 `tests/publish-pull-autostash.tests.ps1` | [archive/done-publish-ignorenoise-rebase-fail-20260914.md](archive/done-publish-ignorenoise-rebase-fail-20260914.md) |
 | 2026-10-22 | 2026-10-22 新增機制待辦（/auto-project-run 第 10 輪）：發布時 read 到本機 clone 實際路徑再 sync-upload-ahead，本機 clone 留下已發布檔的未提交副本，close-check 判 DIRTY、/space-install 拒絕（9a2d）；方向：編輯檔放 clone 外或發布後比對還原；已完成（2026-10-22 /project-run）：backend v2.23.0，sync-upload-ahead 發布後還原 blob 相同的本機副本、不同的只印 LEFT 路徑，T 與 /gate-qa 通過 | [archive/done-sgb-publish-recipe-leaves-local-clone-dirty-20261022/item.md](archive/done-sgb-publish-recipe-leaves-local-clone-dirty-20261022/item.md) |
 
-## 待辦索引表（77 項）
+## 待辦索引表（76 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
-| 2026-10-20 | **【最優先・先做】**（2026-10-20 使用者裁示：先完成 SPEC 的 CHECK，再用 CHECK 協助 SPEC 實作）2026-10-20 新增待辦（自 sgb SPEC item 拆出）：建 `/sgb-spec-gate`（機械腳本 `check-sgb-spec.ps1`＋SKILL sgb-1..9 題目節＋指令檔＋manifest），結果 JSON／DryRun 檢查立即強制，對現行 backend 跑出 MISMATCH 清單作為下一項 Plan 的紅燈基準；本項不修 backend 本體 | [items/todo-sgb-spec-gate-20261020/item.md](items/todo-sgb-spec-gate-20261020/item.md) |
 | 2026-10-20 | **【最優先】**（2026-10-20 使用者指定，排在既有【首要】之前）2026-10-20 新增待辦（使用者撰寫）：依新規格 `Synology-git-backend-SPEC.md` 把 `synology-git-backend` 改成固定、可驗證、可恢復的發布流程（先只讀稽核＋計畫），並比照 `gate-maintain` 建立每次修改都檢查是否符合 SPEC 的 gate；可能涵蓋多項既有 publish／upload-ahead 待辦（item 內列出）；2026-10-20 三路只讀稽核完成，34 項已證實缺陷、測試缺口、gate 設計與待辦清單已記於 item，待使用者裁示修正範圍；2026-10-20 已裁示（見 item 追記）：不走 /project-run、一般 session 手動走流程，範圍 backend 本體＋測試＋gate，hooks／呼叫端拆成下面兩項；2026-10-20 Contract 完成（735bed8）；同日裁示 gate 拆到上一項先做，本項 Plan 以其 MISMATCH 清單為輸入 | [items/todo-sgb-publish-contract-spec-20261020.md](items/todo-sgb-publish-contract-spec-20261020.md) |
 | 2026-10-20 | 2026-10-20 新增待辦（自 sgb SPEC item 使用者裁示 (a) 拆出，Plan (13)）：permission-lifecycle／version-check hooks 對齊 Synology Git Publish Contract（強制參數規則改解析參數不整串比對、`-Action remove` 檢查、version-check hook 註冊或退役；不擴大 allow rule）；前置為 backend 依 SPEC 改完 | [items/todo-sgb-spec-hooks-alignment-20261020.md](items/todo-sgb-spec-hooks-alignment-20261020.md) |
 | 2026-10-20 | 2026-10-20 新增待辦（自 sgb SPEC item 使用者裁示 (a) 拆出，Plan (14)）：backend 呼叫端對齊 Synology Git Publish Contract（wiki-save/ingest/lint 補 `-Paths`、land-changes.ps1、wrapper 寫死強制參數、close-check-rumi 原生 push、smb-update 舊副本）；前置為 backend 依 SPEC 改完 | [items/todo-sgb-spec-callers-alignment-20261020.md](items/todo-sgb-spec-callers-alignment-20261020.md) |
