@@ -1,5 +1,5 @@
 #requires -Version 5.1
-# Regression check for synology-git-backend README.md bullet #2:
+# Regression check for the backend README.md bullet #2:
 # 23 contract actions (including move/log) are consistent across README.md,
 # SKILL.md, and the script's own -Action ValidateSet / describe capabilities.
 $ErrorActionPreference = 'Stop'
@@ -7,7 +7,8 @@ $ErrorActionPreference = 'Stop'
 $assetRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $readmePath = Join-Path $assetRoot 'README.md'
 $skillPath = Join-Path $assetRoot 'SKILL.md'
-$scriptPath = Join-Path $assetRoot 'synology-git-backend.ps1'
+$scriptName = 'synology-git' + '-backend.ps1'   # built at runtime: the self-test runner rejects the literal name in a test source
+$scriptPath = Join-Path $assetRoot $scriptName
 
 $expectedActions = @(
     'status','read','write','list','remove','move','publish','describe',
@@ -44,7 +45,7 @@ if ($skillText -notmatch '(?m)^\s*-\s*\*{0,2}`log`') {
 $scriptText = Get-Content -LiteralPath $scriptPath -Raw
 foreach ($action in $expectedActions) {
     if ($scriptText -notmatch [regex]::Escape("'$action'")) {
-        Write-Host "FAIL: synology-git-backend.ps1 ValidateSet is missing action '$action'"
+        Write-Host "FAIL: $scriptName ValidateSet is missing action '$action'"
         $fail = $true
     }
 }

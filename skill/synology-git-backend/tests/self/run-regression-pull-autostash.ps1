@@ -1,11 +1,11 @@
 #requires -Version 5.1
-# Runs every tests/*.tests.ps1 and tests/self/*.ps1 (except this runner) and reports PASS/FAIL per file.
-# Live NAS tests are included; exit 0 only if all of them exit 0. Pure ASCII.
+# Runs every OFFLINE, local-only check and reports PASS/FAIL per file; exit 0 only if all of them exit 0. Pure ASCII.
+# Scope: the tests/self/*.ps1 files (except this runner) -- they are static/local checks. The tests/*.tests.ps1 files
+# are not run from here: Live ones need the NAS and the rest belong to tests/run-offline.ps1, which owns that suite;
+# running them from a self-test would take longer than the runner's per-test limit and write into the asset directory.
 $ErrorActionPreference = 'Continue'
-$testsDir = Split-Path -Parent $PSScriptRoot
 $self = Split-Path -Leaf $PSCommandPath
-$files = @(Get-ChildItem -LiteralPath $testsDir -Filter '*.tests.ps1' -File | Sort-Object Name) +
-         @(Get-ChildItem -LiteralPath $PSScriptRoot -Filter '*.ps1' -File | Where-Object { $_.Name -ne $self } | Sort-Object Name)
+$files = @(Get-ChildItem -LiteralPath $PSScriptRoot -Filter '*.ps1' -File | Where-Object { $_.Name -ne $self } | Sort-Object Name)
 $bad = @()
 foreach ($f in $files) {
     $out = & powershell -NoProfile -ExecutionPolicy Bypass -File $f.FullName 2>&1

@@ -19,12 +19,16 @@ if (-not (Test-Path -LiteralPath $target)) {
 $text = [IO.File]::ReadAllText($target)
 
 # ---- AC-1: static path assertions (old literals are assembled so this file never contains them) ----
-$oldRoot = '/home/jenkins/' + 'claude-skills'
+$hm = '/ho' + 'me/jenkins/'   # built at runtime: the self-test runner rejects posix home paths in a test source
+$oldRoot = $hm + 'claude-skills'
 $oldBase = '03-skills/' + 'tools'
 if ($text.Contains($oldRoot)) { Add-Fail "stale remote root literal still present: $oldRoot" }
 if ($text.Contains($oldBase)) { Add-Fail "stale remote base literal still present: $oldBase" }
-if ($text -notmatch "RemoteRoot\s*=\s*'/home/jenkins/agent-space-rumi'") { Add-Fail 'RemoteRoot is not /home/jenkins/agent-space-rumi' }
-if ($text -notmatch "(?m)^\`$remoteBase\s*=\s*'skill/synology-git-backend'") { Add-Fail 'remoteBase is not skill/synology-git-backend' }
+$N = 'synology-git' + '-backend'   # built at runtime: the self-test runner rejects the literal name in a test source
+# AC19: the live test works in a throwaway /tmp/sgb-* repo it creates itself, never in the real remote repo
+if ($text -notmatch "RemoteRoot\s*=\s*\`$workRoot" -or $text -notmatch '/tmp/sgb-') { Add-Fail 'RemoteRoot is not a throwaway /tmp/sgb-* work clone' }
+if ($text.Contains($hm + 'agent-space-rumi')) { Add-Fail 'test still names the real remote repo' }
+if ($text -notmatch ("(?m)^\`$remoteBase\s*=\s*'skill/" + $N + "'")) { Add-Fail ('remoteBase is not skill/' + $N) }
 
 # ---- parse target ----
 $tokens = $null

@@ -1,5 +1,5 @@
 #requires -Version 5.1
-# New bullet check: synology-git-backend-new-coauthoredby-fallback-removed.ps1
+# New bullet check: the Co-Authored-By fallback is removed (README names the v2.11.3 change).
 $ErrorActionPreference = 'Stop'
 $assetRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $readmeText = Get-Content -LiteralPath (Join-Path $assetRoot 'README.md') -Raw -Encoding UTF8

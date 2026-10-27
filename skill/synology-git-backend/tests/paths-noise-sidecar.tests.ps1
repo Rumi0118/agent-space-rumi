@@ -17,6 +17,10 @@
 #   F1  write -Force: .basehash written with the sha256 of the uploaded file
 #   F2  write-commit -Force: same;  F3 sync-upload-ahead -Force: same
 #   F4  -Force still does not waive the -BaseCommit guard (illegal -BaseCommit is refused, no sidecar)
+#   G1  AC25: write -Force of a new file, sidecar matches the uploaded bytes
+#   G2  AC25: a normal write of the same file right after the forced one is COMPLETED (not refused as stale); sidecar and NAS tree match the new bytes
+#   G3  AC25: two forced uploads then a normal upload: COMPLETED, sidecar follows the last upload
+#   G4  control: a real NAS-side change after a forced upload is still refused as stale by the normal upload
 # ASCII only. Exit: 0 pass, 1 fail
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'fixtures\offline-fixture.ps1')
@@ -174,6 +178,40 @@ try {
     $f5 = Join-Path $fx.Clone 'f5.txt'; [IO.File]::WriteAllText($f5, "plain five`n", $u8)
     $r = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action write -BackendArgs @('-RemotePath', 'f5.txt', '-LocalFile', $f5)
     Check 'F5 write without -Force still writes the sidecar' ((Test-Path -LiteralPath "$f5.basehash") -and ((Get-Content -LiteralPath "$f5.basehash" -Raw).Trim() -eq (Sha256 $f5))) "exit=$($r.ExitCode) $(Txt $r)"
+} finally { Remove-OfflineFixture $fx }
+
+# ---------------- G: forced upload, then normal upload of the same file (AC25) ----------------
+$fx = New-OfflineFixture -SeedFiles @{ 'README.md' = "seed`n" }
+try {
+    $g = Join-Path $fx.Clone 'g.txt'; $gNas = Join-Path $fx.Nas 'g.txt'
+    [IO.File]::WriteAllText($g, "g version one`n", $u8)
+    $r = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action write -BackendArgs @('-RemotePath', 'g.txt', '-LocalFile', $g, '-Force')
+    $res = Get-Result $r
+    Check 'G1 forced upload of g.txt succeeds and the sidecar matches the uploaded file' (($r.ExitCode -eq 0) -and $null -ne $res -and $res.status -eq 'COMPLETED' -and (Test-Path -LiteralPath "$g.basehash") -and ((Get-Content -LiteralPath "$g.basehash" -Raw).Trim() -eq (Sha256 $g))) "exit=$($r.ExitCode) $(Txt $r)"
+
+    [IO.File]::WriteAllText($g, "g version two`n", $u8)
+    $r = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action write -BackendArgs @('-RemotePath', 'g.txt', '-LocalFile', $g)
+    $res = Get-Result $r
+    Check 'G2 normal upload of the same file right after the forced one: COMPLETED, exit 0, not refused as stale' (($r.ExitCode -eq 0) -and $null -ne $res -and $res.status -eq 'COMPLETED' -and ((Txt $r) -notmatch 'Refusing|remote changed|no baseline')) "exit=$($r.ExitCode) $(Txt $r)"
+    Check 'G2 after the normal upload the sidecar matches the new bytes and the NAS tree holds them' ((Test-Path -LiteralPath "$g.basehash") -and ((Get-Content -LiteralPath "$g.basehash" -Raw).Trim() -eq (Sha256 $g)) -and ((Sha256 $gNas) -eq (Sha256 $g))) "sidecar=$(if (Test-Path -LiteralPath "$g.basehash") { (Get-Content -LiteralPath "$g.basehash" -Raw).Trim() })"
+
+    # forced twice in a row, then a normal upload: the sidecar follows the last forced upload
+    [IO.File]::WriteAllText($g, "g version three`n", $u8)
+    $null = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action write -BackendArgs @('-RemotePath', 'g.txt', '-LocalFile', $g, '-Force')
+    [IO.File]::WriteAllText($g, "g version four`n", $u8)
+    $null = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action write -BackendArgs @('-RemotePath', 'g.txt', '-LocalFile', $g, '-Force')
+    [IO.File]::WriteAllText($g, "g version five`n", $u8)
+    $r = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action write -BackendArgs @('-RemotePath', 'g.txt', '-LocalFile', $g)
+    $res = Get-Result $r
+    Check 'G3 two forced uploads then a normal upload: COMPLETED, sidecar matches, NAS tree holds the last bytes' (($r.ExitCode -eq 0) -and $null -ne $res -and $res.status -eq 'COMPLETED' -and ((Get-Content -LiteralPath "$g.basehash" -Raw).Trim() -eq (Sha256 $g)) -and ((Sha256 $gNas) -eq (Sha256 $g))) "exit=$($r.ExitCode) $(Txt $r)"
+
+    # control: a change made on the NAS side after the forced upload is still caught by the normal upload
+    [IO.File]::WriteAllText($g, "g version six`n", $u8)
+    $null = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action write -BackendArgs @('-RemotePath', 'g.txt', '-LocalFile', $g, '-Force')
+    [IO.File]::WriteAllText($gNas, "someone else edited this`n", $u8)
+    [IO.File]::WriteAllText($g, "g version seven`n", $u8)
+    $r = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action write -BackendArgs @('-RemotePath', 'g.txt', '-LocalFile', $g)
+    Check 'G4 control: a real remote change after the forced upload is still refused as stale' (($r.ExitCode -ne 0) -and ((Txt $r) -match 'remote changed since you last read it') -and ([IO.File]::ReadAllText($gNas) -eq "someone else edited this`n")) "exit=$($r.ExitCode) $(Txt $r)"
 } finally { Remove-OfflineFixture $fx }
 
 if ($script:fail -gt 0) { Write-Host "FAILED: $($script:fail)"; exit 1 }

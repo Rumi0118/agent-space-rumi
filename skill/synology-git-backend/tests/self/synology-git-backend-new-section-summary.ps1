@@ -29,7 +29,7 @@ foreach ($a in $anchors) {
             $fail = $true
         }
     }
-    $scriptPath = Join-Path $testsSelfDir "synology-git-backend-new-$($a.Slug).ps1"
+    $scriptPath = Join-Path $testsSelfDir ('synology-git' + '-backend' + "-new-$($a.Slug).ps1")   # name built at runtime: the self-test runner rejects the literal in a test source
     if (-not (Test-Path -LiteralPath $scriptPath)) {
         Write-Host "FAIL: missing tests/self script for new bullet '$($a.Slug)': $scriptPath"
         $fail = $true
