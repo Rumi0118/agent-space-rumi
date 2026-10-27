@@ -36,6 +36,7 @@ kind: project
 - SynoCam UI autotest：NAS `/home/jenkins/agent-workspace/synocam/synocam-web-ui-autotest/STATE.md` 的「主要運作順序」四階段與「階段 item 索引」。
 - Bug Status：使用者手動查 qc-dashboard（https://qc-dashboard.synology.qc/BugPage/Index#165 、 https://qc-dashboard.synology.qc/progress-review/index ），需帳密登入；本機 Browser pane 不能開外部網址，agent 讀不到，數字由使用者提供（2026-10-27 WK42 沿用上週）。
 - 中文輸出：Git Bash console 會把中文印成亂碼，先寫進 UTF-8 檔再用 Read 讀。
+- 寫回線上文件：synoagentcli 沒有編輯既有 Office 文件的指令（office 只有 export／import 成新檔／create-office／spreadsheet），無法直接插入週報段落。做法：把 `reports/` 草稿用 python-markdown 轉成 HTML，使用者在瀏覽器開啟、全選複製，再貼到線上文件最上方（保留標題、清單、連結）。
 
 ## 作業規則
 
