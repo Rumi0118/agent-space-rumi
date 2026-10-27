@@ -18,3 +18,11 @@ status: todo
 **建議下一步**：
 - 讓 `git-sync-upload-ahead` 在 commit message 帶上被上傳的本機 commit 摘要（`git log --format=%h %s origin..HEAD`），或改走 [[todo-agent-framework-sidebranch-push-ff-merge-20261011]] 的側分支 ff-merge，保留原 commit。
 - 正規化行尾時，把孤立的 CR 視為「刪除」而不是「換行」，避免多出空行；也可以在上傳前檢查到孤立 CR 就警告。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-upload-ahead-squash-messages-and-lone-cr-20261016.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-upload-ahead-squash-messages-and-lone-cr | `delegate/ts-cls-sasm-upload-ahead-squash-messages-and-lone-cr/out/classify.tsv` | 待回收 |

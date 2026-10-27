@@ -9,3 +9,11 @@ status: todo
 gate-qa 第二輪 qa-15.7 note：只有 `skill/synology-git-backend/SKILL.md`、`README.md` 寫明已部署複本（v1.6.0）沒有 `-BaseCommit` 且 repo 無法修，並指向 `todo-backend-v2130-other-deployment-copies-sync-20261007`；`skill/synology-agent-script/SKILL.md` 與 README 沒有同句。評估是否要在包裝層文件加一句指向同一 item（Contract 準則 7 已由 backend 文件滿足，不影響本項結果）。
 
 Linked mechanism item: [done-sgb-upload-guard-upstream-baseline-20261022](../archive/done-sgb-upload-guard-upstream-baseline-20261022/item.md).
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-wrapper-docs-old-copy-sentence-20261022.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-sgb-wrapper-docs-old-copy-sentence | `delegate/ts-cls-sasm-sgb-wrapper-docs-old-copy-sentence/out/classify.tsv` | 待回收 |

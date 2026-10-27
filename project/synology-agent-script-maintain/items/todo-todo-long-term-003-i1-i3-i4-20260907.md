@@ -30,3 +30,10 @@ status: todo
 
 ---
 
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-todo-long-term-003-i1-i3-i4-20260907.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-todo-long-term-003-i1-i3-i4 | `delegate/ts-cls-sasm-todo-long-term-003-i1-i3-i4/out/classify.tsv` | 待回收 |

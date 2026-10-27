@@ -28,3 +28,11 @@ status: todo
 
 - 同一部署副本、`-File` 形式、帶 `-BranchName master` 重跑 `verify-published -Commit f33e284 -RemoteRoot /home/jenkins/agent-space-rumi`：`OK`、exit 0（當時主樹 HEAD 與 origin 一致）。
 - 三次成功都在主樹與上游一致時；唯一重現的失敗是緊接 `sync-upload-ahead -TempWorktree` 發布之後（主樹落後上游）。`New-RemoteGitRunner` 對所有路徑都會被呼叫，所以差別可能在主樹落後時 `Test-CommitPublished` 走到的分支／呼叫次數；Plan 時以「TempWorktree 發布後立即 verify-published」為重現條件寫測試。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-verify-published-shquote-closure-20261021.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-sgb-verify-published-shquote-closure | `delegate/ts-cls-sasm-sgb-verify-published-shquote-closure/out/classify.tsv` | 待回收 |

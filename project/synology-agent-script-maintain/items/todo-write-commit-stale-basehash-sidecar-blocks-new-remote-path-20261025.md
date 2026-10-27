@@ -16,3 +16,15 @@ manual: needs ssh — 需實際對遠端執行 write-commit 才能重現
 - 在 `write-commit` 對「遠端檔不存在」的情況，改成警告並忽略 sidecar（新檔本來就不需基底），或把錯誤訊息改成明列「刪除 `<file>.basehash` 後重試」。
 - `verify-published` 無法取得分支名時，訊息加上「detached HEAD，請帶 -BranchName」。
 - 補 `tests/self` 案例各一。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-write-commit-stale-basehash-sidecar-blocks-new-remote-path-20261025.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-write-commit-stale-basehash-sidecar-bloc | `delegate/ts-cls-sasm-write-commit-stale-basehash-sidecar-bloc/out/classify.tsv` | 待回收 |
+
+## 2026-10-27 使用者裁示
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4：同輪對同類裁示題，使用者回答「依照 SPEC 處理」，並指示「不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩」「遇到缺口先自己走現成的工具，不把工作轉給使用者」。本項原寫「需使用者裁示」的下一步，改由 `/project-run` 依 `Synology-git-backend-SPEC.md` 與本專案核心文件自行決定，不再回頭問使用者。

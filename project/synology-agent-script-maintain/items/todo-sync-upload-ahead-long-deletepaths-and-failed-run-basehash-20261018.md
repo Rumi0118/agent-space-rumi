@@ -19,3 +19,11 @@ status: todo
 - `sync-upload-ahead` 的 `git rm` 改用 `--pathspec-from-file`（或比照 `publish` 分批）。
 - `.basehash` 改為 push 成功後才寫入；失敗時保持原值。
 - 相關：從 `core.autocrlf=true` 的本機 clone 複製檔案上傳會把 LF 檔推成 CRLF，見 agent-workspace `asset-maintain/project-running-maintain/items/todo-aw-local-clone-autocrlf-pushes-crlf-into-lf-files.md`；[[todo-upload-ahead-squash-messages-and-lone-cr-20261016]] 是另一個行尾問題。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sync-upload-ahead-long-deletepaths-and-failed-run-basehash-20261018.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-sync-upload-ahead-long-deletepaths-and-f | `delegate/ts-cls-sasm-sync-upload-ahead-long-deletepaths-and-f/out/classify.tsv` | 待回收 |

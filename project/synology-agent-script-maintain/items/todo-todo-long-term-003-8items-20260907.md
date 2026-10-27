@@ -49,3 +49,10 @@ disposition_note: 多數已於README補充，工具層根治仍待辦
   方向：commit 改為 scoped（`git commit -F <msg> -- <paths>`），或修正 WARNING 文字；並讓 `git add` 對已 staged 的刪除路徑容錯。
   成本：1 次 publish 失敗 + 重跑，~600 tokens。
 
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-todo-long-term-003-8items-20260907.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-todo-long-term-003-8items | `delegate/ts-cls-sasm-todo-long-term-003-8items/out/classify.tsv` | 待回收 |

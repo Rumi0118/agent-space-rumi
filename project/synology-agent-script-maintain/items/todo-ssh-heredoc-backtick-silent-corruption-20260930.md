@@ -18,3 +18,15 @@ status: todo
   已驗證的安全替代做法：改用 `Write` 工具在本機寫出乾淨檔案 → `scp` 直接上傳覆蓋目標路徑（不經過任何 shell 對內容的二次解讀）→ `ssh ... "diff <(cat) <remote-path>" < <local-file>`（exit code 0）逐位元組核對兩邊一致。這個「Write 本機 → scp 上傳 → diff 核對」三步驟已在本次執行中對兩個檔案（item 7 補充、item 21 全文）驗證成功，可作為往後任何 session 寫入含反引號多行內容到遠端時的建議標準做法。
 
   建議下一步：這是「不需要 LLM 介入判斷」的固定認知（一個純技術規則：內容含反引號就別用雙引號包住的 ssh heredoc，改用 Write+scp+diff），值得考慮收斂成一句可重複引用的操作準則（例如補進本專案 README 或某個共用 SKILL 的「已知陷阱」清單），但要收斂到哪個共用文件、由誰／哪次執行落地，留給後續認領。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-ssh-heredoc-backtick-silent-corruption-20260930.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-ssh-heredoc-backtick-silent-corruption | `delegate/ts-cls-sasm-ssh-heredoc-backtick-silent-corruption/out/classify.tsv` | 待回收 |
+
+## 2026-10-27 使用者裁示
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4：同輪對同類裁示題，使用者回答「依照 SPEC 處理」，並指示「不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩」「遇到缺口先自己走現成的工具，不把工作轉給使用者」。本項原寫「需使用者裁示」的下一步，改由 `/project-run` 依 `Synology-git-backend-SPEC.md` 與本專案核心文件自行決定，不再回頭問使用者。

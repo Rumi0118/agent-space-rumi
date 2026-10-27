@@ -19,3 +19,11 @@ SKILL.md 的 git-sync-* note 已如實記載兩個限制。
 
 **建議方向**：backend `sync-upload-ahead` 在持鎖後、scp 前自行重做「遠端 HEAD 是否仍等於 wrapper 看到的
 origin ref」與「目標路徑是否 dirty」檢查，任一不符即拒絕；加測試。範圍：`synology-git-backend`。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-upload-ahead-nas-toctou-and-uncommitted-wip-20261007.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-upload-ahead-nas-toctou-and-uncommitted | `delegate/ts-cls-sasm-upload-ahead-nas-toctou-and-uncommitted/out/classify.tsv` | 待回收 |
