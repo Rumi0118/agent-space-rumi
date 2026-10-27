@@ -1,0 +1,77 @@
+# archive_item.py 只認一種 STATE.md 已完成表頭，別的專案封存時直接中斷（機制）
+
+**狀態**：待辦（todo）
+**記錄日期**：2026-10-21
+**來源**：/auto-project-run 2026-10-21 盤點本專案時實際重現
+**Priority**：Medium
+
+## 現象
+
+- `~/.claude/skills/auto-project-run/script/archive_item.py` 的 `DONE_HEADER` 寫死 `| 項目 | 完成日期 | 說明 |`，新列一律加在表尾、格式為 `| [label](target) | date | basis |`。
+- 本專案 STATE.md「已完成索引」表頭是 `| 項目 | 摘要 | 檔案 |`，新列放最上方。2026-10-21 封存 3 項時第一項就 `ValueError: header not found` 中斷（未寫入任何檔案），改由一次性包裝腳本重用 `locate_item`／`remove_pending_row`／`move_item`／`rewrite_links_in_tree`，自行依本專案格式插列完成。
+- 另：`rewrite_links_in_tree` 只改 `](...)` 連結，不改 `[[todo-...]]` 式引用（本專案大量使用）；封存後這類引用仍指向舊名。
+
+## 讓問題不再出現的方向
+
+- 已完成列的位置與格式取自專案本身（例如找 `## 已完成索引` 下第一個表格，依表頭欄位與既有列的排序放新列），而不是寫死一種表頭；找不到時照舊報錯不寫入。
+- 決定 `[[todo-<slug>]]` 引用要不要一併改名（或明定不改、由一致性檢查容許）。
+- 該 skill 的函式由 /project-run-local 產生，依其 README 不手改函式：改 task 後重新產生，main 只做組裝；補 tests 覆蓋「兩種表頭」與「找不到表頭」。
+
+## Done criteria
+
+- 對本專案與 token-saving 兩種 STATE.md 各跑一次 `archive_item.py`（暫存複本），皆封存成功、一致性檢查 exit 0。
+- 已發布，`verify-published` 通過。
+
+## State Tracker
+
+- 目前階段：待辦。
+
+## Session Log
+
+- 2026-10-21：/auto-project-run 機制化步驟開項。
+
+## 2026-10-24 再次重現（/auto-project-run 步驟 2）
+
+- 本專案封存 17 項（1 done、3 dropped、13 merged）時同樣因表頭不同無法直接用 `archive_item.py`，改以包裝腳本 import `locate_item`／`retarget`／`remove_pending_row`／`move_item`／`rewrite_links_in_tree`／`sync_heading_counts`，自行依本專案格式插列，再把新列移到表頂。
+- 新發現：資料夾形式 item 的 STATE 列連到 `items/todo-<slug>/item.md`，比對 `](items/todo-<slug>)` 找不到列；包裝腳本需同時接受 `](old_rel)` 與 `](old_rel/`。修函式時一併納入 tests。
+
+## 2026-10-25 併入（/auto-project-run 步驟 3）
+
+併入 todo-archive-name-double-prefix-done-todo-backend-stale（`/home/jenkins/agent-workspace/asset-maintain/project-running-maintain/archive/merged-archive-name-double-prefix-done-todo-backend-stale.md`）：該項原文寫明「若同類錯誤再出現，併入本項」，同類錯誤已再出現（2026-10-24 封存的 runner 項也是 `done-todo-` 雙前綴）。`archive/` 內目前的雙前綴實例共 6 個：
+
+- `archive/done-todo-backend-stale-nas-main-tree-blocks-read-and-write`
+- `archive/done-todo-contract-review-sticky-stop-bootstrap-deadlock-20261022.md`
+- `archive/done-todo-contract-review-sticky-stop-has-no-takeover-path-20261022`
+- `archive/done-todo-framework-install-cannot-reach-upstream-gate-v1-4-3-nas-master-behind-20261022.md`
+- `archive/done-todo-self-test-runner-reads-outside-repo-false-green`
+- `archive/done-todo-verify-contract-review-loop-product-with-r10-criterion-20261022`
+
+要處理的內容：封存改名一律經過封存腳本（`todo-` 換成前綴，不保留在名稱裡），讓雙前綴不再產生；這 6 個既有實例是否改名、改名時同步改寫指向它們的連結，一併決定。
+
+另外觀察到：照全專案字串取代改寫舊路徑時，會連帶改到已封存 item 內逐字貼入的工具輸出（例如 `DANGLING: items/...`、`EQUAL items/...`），等於竄改證據；本次已手動還原。封存腳本的連結改寫只該動 Markdown 連結，不該動證據段的純文字。
+
+## 2026-10-26 再發生（/auto-project-run 步驟 3）
+
+上游 e1f4b122（手動結案 execute-division 基準線項）又產生 2 個雙前綴實例，archive/ 內 `done-todo-` 共 8 個：
+
+- `archive/done-todo-baseline-red-execute-division-selftests-outside-repo-and-content-20261025`（資料夾形式）
+- `archive/done-todo-delegation-selftests-targets-not-in-repo-20261025.md`
+
+表示結案仍未經過封存腳本；與 `close-check-rumi-item-...` 的「project-run 結案（§9）未指向 archive_item.py」是同一缺口的兩面，修本項時一併讓 §9 指向腳本。
+
+## 2026-10-27 再發生（/auto-project-run）
+
+gate-qa 鏡像 item 結案（上游 fc5f6d83）又產生 `archive/done-todo-gate-qa-local-mirror-lacks-evidence-folder-20261025`，`done-todo-` 雙前綴共 9 個。archive_item.py 現已有 `--rename` 可把既有實例改成 `done-<slug>`（只改連結路徑、不改標籤，見 `todo-archive-item-rename-does-not-rewrite-link-labels`）；是否對 9 個實例執行，仍屬本項待決。
+
+
+同日實跑：對本專案執行 `archive_item.py <root> project-run-state-items-consistency-py-has-no-source-20261027 <basis> --prefix dropped`，rc=1、stderr `done index: header not found`，STATE.md 與 item 均未變動。原因：本專案已完成表欄位是「項目／摘要／檔案」，沒有日期欄，`find_done_header` 需要日期＋項目＋依據三欄才認得，退回內建表頭 `| 項目 | 完成日期 | 說明 |` 也找不到。本輪 5 項封存因此改手動處理（刪待辦列、加已完成列、移檔、改連結）。
+
+## 2026-10-27 移出（/auto-project-run 範疇檢查）
+
+- 原專案：`/home/jenkins/agent-workspace/asset-maintain/project-running-maintain`。
+- 判定依據：auto-project-run 的 command 與 skill（含 archive_item.py）都在 agent-space-rumi；使用者 2026-10-27 回答：「移到 /home/jenkins/agent-space-rumi/project/space-install」。本專案 STATE.md「範疇」段：「本專案僅追蹤『/project-run 流程本身』的治理維護」。
+- 移往：`/home/jenkins/agent-space-rumi/project/space-install`。
+
+## 2026-10-27 相關 item（/auto-project-run 步驟 3）
+
+- project-run §9 結案指向 archive_item.py 的 item：`/home/jenkins/agent-workspace/asset-maintain/project-running-maintain/items/close-check-rumi-item-20261023-131500-7d2e-project-run-closeout-not-using-archive-item-py.md`

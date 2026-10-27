@@ -16,6 +16,10 @@
 | [space-install STATE.md does not register archive/20260930-space-verify-install-publish-session.md](items/todo-space-install-orphaned-archive-session-20261022.md) | pending（2026-10-27 自 synology-agent-script-maintain 移入（/auto-project-run 範疇檢查）） |
 | [`/close-check-rumi` 步驟 3／4 的 verify 每次都要臨時組腳本](items/todo-close-check-verify-one-shot-script-20261019.md) | pending（2026-10-27 自 synology-agent-script-maintain 移入（/auto-project-run 範疇檢查）） |
 | [以 manifest 逐項跑 `deploy-item.ps1 -Op check` 並對 MISMATCH 自動 create 的固定動作包成 script](items/todo-check-all-items-wrapper-20261008.md) | pending（2026-10-27 自 synology-agent-script-maintain 移入（/auto-project-run 範疇檢查，使用者裁示）） |
+| [archive_item.py 的 --rename 只改連結路徑、不改連結標籤文字，改名後 STATE.md 標籤仍是舊名（缺口，待審）](items/todo-archive-item-rename-does-not-rewrite-link-labels.md) | pending（2026-10-27 自 agent-workspace project-running-maintain 移入（/auto-project-run 範疇檢查）） |
+| [archive_item.py 只認一種已完成表頭，本專案封存直接中斷（機制）](items/todo-auto-project-run-archive-item-assumes-one-state-layout.md) | pending（2026-10-27 自 agent-workspace project-running-maintain 移入（/auto-project-run 範疇檢查）） |
+| [/auto-project-run 盤點沒有接手 BLOCKED 的 item](items/todo-auto-project-run-pick-up-blocked.md) | pending（2026-10-27 自 agent-workspace project-running-maintain 移入（/auto-project-run 範疇檢查）） |
+| [/auto-project-run 指令檔步驟 4 的分類格式已過時](items/todo-auto-project-run-step4-classify-format-outdated.md) | pending（2026-10-27 自 agent-workspace project-running-maintain 移入（/auto-project-run 範疇檢查）） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
