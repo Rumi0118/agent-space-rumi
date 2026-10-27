@@ -377,7 +377,7 @@ AskUserQuestion 回答（逐字）：
 ## State Tracker
 
 - 本地佇列：已回收 0、待回收 0、BLOCKED 1（無法取消）、取消 0；`--handoff` 完成，分類由 `/project-run` 自己做
-- 流程：`/project-run`，Contract 修訂（header、AC24、R1／R2）已 check-contract-ready GREEN 並發布（上游 `0bbcf63`）；重現紀錄已發布到 20261025 item（`fbbfb3b`）；已轉資料夾 item（`158d5e6`）；Contract 審查：舊週期第 2 輪 STOP、已寫交接紀錄；新週期第 1 輪 Q2 否（AC14 無固定起點，已改 v2.23.0）、第 2 輪三題全是，PASS，Contract 定案（25 條驗收、33 列對照）；baseline 已跑完（見 Session Log）；Reuse／Plan／Divide 已寫入下方 `## Plan`；execute-target 已建（target-20261027-sgb-publish-contract）；b1-test-harness COMPLETE 並發布（c203e08）；b2-result-dryrun COMPLETE 並發布（9280778）；b3-retry-hop COMPLETE 並發布（4dc762f）；b4-paths-noise-sidecar COMPLETE 並發布（70c6cf5）；b5-ssh-failclosed COMPLETE 並發布（ac9a449）；b6-verify-nasrev COMPLETE 並發布（7a8af96）；b7-docs-retire-version COMPLETE 並發布（6d039e4，版本 v2.24.0）；b8-spec-gate-live COMPLETE 並發布（6dbd463，真實發布驗證恰一筆）；b6r-nasrev-parse（b6 返工，修 nas-rev-sync 的 ls-remote 解析與 0/0 計數）COMPLETE 並發布（edb98c9）；第一次最終檢查 sgb-6／7／8／9 答「否」，已返工為 b9-final-gate-fixes（COMPLETE 並發布 7f32576，版本 v2.24.1）；最終檢查重跑中：check-references、run-offline、run-self-tests 以 record-command 重新記錄；下一步：check-gate-ready、sgb-2..9 fresh subagent、/gate-qa、收尾；b7 另須處理 README 的 `## Upstream baseline rule` 標題（check-asset-shape 紅，AC15／AC21）
+- 流程：`/project-run`，Contract 修訂（header、AC24、R1／R2）已 check-contract-ready GREEN 並發布（上游 `0bbcf63`）；重現紀錄已發布到 20261025 item（`fbbfb3b`）；已轉資料夾 item（`158d5e6`）；Contract 審查：舊週期第 2 輪 STOP、已寫交接紀錄；新週期第 1 輪 Q2 否（AC14 無固定起點，已改 v2.23.0）、第 2 輪三題全是，PASS，Contract 定案（25 條驗收、33 列對照）；baseline 已跑完（見 Session Log）；Reuse／Plan／Divide 已寫入下方 `## Plan`；execute-target 已建（target-20261027-sgb-publish-contract）；b1-test-harness COMPLETE 並發布（c203e08）；b2-result-dryrun COMPLETE 並發布（9280778）；b3-retry-hop COMPLETE 並發布（4dc762f）；b4-paths-noise-sidecar COMPLETE 並發布（70c6cf5）；b5-ssh-failclosed COMPLETE 並發布（ac9a449）；b6-verify-nasrev COMPLETE 並發布（7a8af96）；b7-docs-retire-version COMPLETE 並發布（6d039e4，版本 v2.24.0）；b8-spec-gate-live COMPLETE 並發布（6dbd463，真實發布驗證恰一筆）；b6r-nasrev-parse（b6 返工，修 nas-rev-sync 的 ls-remote 解析與 0/0 計數）COMPLETE 並發布（edb98c9）；第一次最終檢查 sgb-6／7／8／9 答「否」，已返工為 b9-final-gate-fixes（COMPLETE 並發布 7f32576，版本 v2.24.1）；b9 後 check-gate-ready 已 exit 0、fresh sgb-2..9 全是（見「最終檢查第 2 輪」）；下一步：/gate-qa、收尾；b7 另須處理 README 的 `## Upstream baseline rule` 標題（check-asset-shape 紅，AC15／AC21）
 
 | branch | 狀態 | 發布 commit |
 |---|---|---|
@@ -1836,7 +1836,7 @@ Pointers are execution-dir files holding the pre-fix FAIL (RED) output and the p
 | b6 | AC9/AC10: verify-published used a non-ancestor check; nas-rev-sync ran git fetch (not read-only) | merge-base --is-ancestor; read-only nas-rev-sync | verify-nasrev.tests.ps1, nas-rev-sync.tests.ps1 | exec-20261027-sgb-publish-contract-b6-verify-nasrev\b6-red-tests.txt |
 | b7 | AC11-14/21: contradictory docs, dead code, retired companion script referenced, version not bumped | doc fixes, retire native-publish-verify.ps1, v2.24.0 | check-asset-shape.tests.ps1, check-version-and-publish-scope.tests.ps1 | exec-20261027-sgb-publish-contract-b7-docs-retire-version\b7-red-tests.txt ; exec-20261027-sgb-publish-contract-b7-docs-retire-version\b7-red-assetshape.txt |
 | b8 | AC19: Live tests written before b2..b7 changed the contract asserted stale expectations; each FAILED against the real NAS before the test fix. These are TEST defects, not backend defects; no backend file changed in b8. | publish-pull-autostash: test commit message no longer contains the word autostash (it matched the no-autostash assertion); nas-sync-actions: Get-CaseBody takes the longest case body (the case name now occurs in the DryRun switch and the real switch); publish-temp-worktree: scoped worktree counting, comment lines ignored for the T7 taxonomy check, scoped cleanup (another agent's /tmp/sgb-wt-* is not this test's) | publish-pull-autostash, nas-sync-actions, publish-temp-worktree (Live) | exec-20261027-sgb-publish-contract-b8-spec-gate-live\live\publish-pull-autostash-RED-note.txt ; exec-20261027-sgb-publish-contract-b8-spec-gate-live\live\nas-sync-actions-RED-prefix.txt ; exec-20261027-sgb-publish-contract-b8-spec-gate-live\live\publish-temp-worktree-RED-prefix.txt |
-| b6r | AC10 追加：nas-rev-sync 在 PS5.1 下 ssh 剝掉雙引號，upstream_sha 黏上 ref、head==upstream 仍回 behind=1 | 遠端指令改無雙引號；parser 取純 sha、等值回 0／0 | verify-nasrev.tests.ps1 N5–N9、nas-rev-sync.tests.ps1 4b／4c／5 | exec-20261027-sgb-publish-contract-b6r-nasrev-parse6r-red-tests.txt |
+| b6r | AC10 追加：nas-rev-sync 在 PS5.1 下 ssh 剝掉雙引號，upstream_sha 黏上 ref、head==upstream 仍回 behind=1 | 遠端指令改無雙引號；parser 取純 sha、等值回 0／0 | verify-nasrev.tests.ps1 N5–N9、nas-rev-sync.tests.ps1 4b／4c／5 | exec-20261027-sgb-publish-contract-b6r-nasrev-parse\b6r-red-tests.txt |
 
 Post-fix GREEN: bN-runner.txt of b1..b7 (b7 final: run=16 green=16 red=0) and b8 live\*.txt (all exit=0).
 
@@ -1847,6 +1847,26 @@ CONFLICT 1 old item text / old Live test expectations versus SPEC section 8.2 an
 CONFLICT 2 item Audit item 11 / old file comments (the force switch bypasses taxonomy in one place, never in another) versus the SPEC: the SPEC has no taxonomy engine; resolved in b7 (taxonomy retired, v2.24.0). SPEC wins. In b8 the publish-temp-worktree T7 check asserts the retired engine does not return, ignoring comment lines.
 NO-CONFLICT SPEC versus actual architecture: no case found in b8 where the SPEC is contradicted by the NAS / two-hop architecture; all five Live tests pass against the real NAS, so there is no SPEC-vs-architecture evidence to list and no correction is proposed.
 
+
+### 最終檢查第 2 輪：fresh sgb-2..9（b9 後，逐字）
+
+check-sgb-spec.ps1 exit 0、`SUMMARY mismatches=0`；run-offline `20 green 0 red 13 skipped-live` exit 0。
+sgb-2: yes — executions\exec-20261027-sgb-publish-contract-b8-spec-gate-live\ac17-defect-change-test.md 與 exec-20261028-sgb-publish-contract-b9-final-gate-fixes\b9-red-sgb6/7/8.txt 對應 b9-green-*.txt
+sgb-3: yes — SKILL.md:60-75 對照 SPEC action table；`-Force` 只用在 ps1 1507、1769、2112、2236、2284、2523，upload-guard 呼叫不受其控制
+sgb-4: yes — tests\dryrun-contract.tests.ps1:59-109 涵蓋 15 個 mutating action；Invoke-SgbDryRun ps1:1485-1574
+sgb-5: yes — SKILL.md:75-76、122
+sgb-6: yes — synology-git-backend.ps1 1302-1318、1413-1423、1972-1984、2096-2101、2375-2400、2653-2655、2712-2720、2745-2751 先查狀態；retry-paths-state-first.tests.ps1 22 PASS
+sgb-7: yes — tests\permission-hook-call-form.tests.ps1:50-175 對實際 hook 並有反向對照
+sgb-8: yes — SKILL.md:79、135、README.md:37；completed-after-verification.tests.ps1 GREEN
+sgb-9: yes — OFFLINE-TESTS 20/20 exit 0；ac23-b9-run-matrix.md 8 個原 NOT-RUN Live 測試皆 exit 0 PASS
+NOTE: self-tests run=24 green=15 red=9（與 baseline 同，已列範圍外既有紅）。
+NOTE: README.md:13、SKILL.md:27 說 wrapper 一律帶 `-Force`，與 SPEC「只給 safe_next_action」有張力（描述性文字）。
+NOTE: ps1:828、842、854、1509、2238、2291 的錯誤訊息仍寫「pass -Force」。
+NOTE: merge-ff 先檢查髒樹再判已在目標，髒樹重試回 BLOCKED 而非 ALREADY_SYNCED。
+NOTE: revert-and-sync 以「最上面 N 個已是 revert」判定重試，屬有文件說明的啟發式。
+NOTE: permission-hook-call-form 測試在 hook 腳本不存在時只給 NOTE 通過。
+NOTE: ac23-integrity.md 記錄 scope-hash 清單遺失，弱化「設定與 hook 未動」的證明。
+NOTE: 除 AC19 那一筆外未做真實遠端發布驗證。
 
 ### 關聯檢查語意複核（check-references，b9 後重跑：43 路徑，26 檔；b9 前為 41 路徑，24 檔）
 
