@@ -74,7 +74,8 @@ function Invoke-FixtureBackend {
     # Run the backend in a child powershell with the ssh/scp stubs. Returns @{ExitCode; Output}.
     # -BackendArgs: extra backend arguments as tokens, e.g. @('-Paths','a.txt','-Message','m','-DryRun'). A token that
     # starts with '-' is passed as a parameter name, any other token as a single-quoted value.
-    # -Env: extra environment variables for the child (e.g. @{ SGB_STUB_FAIL = 'ssh' }).
+    # -Env: extra environment variables for the child (e.g. @{ SGB_STUB_FAIL = 'ssh' }; SGB_STUB_FAIL_MATCH / SGB_STUB_STDERR /
+    #       SGB_STUB_STDERR_MATCH inject a selective ssh failure or ssh stderr output, see ssh-stub.ps1).
     param(
         [Parameter(Mandatory)]$Fixture,
         [Parameter(Mandatory)][string]$Backend,
@@ -88,13 +89,13 @@ function Invoke-FixtureBackend {
     $line = "& $(& $q $Backend) -Action $Action -RemoteHost nas.test.invalid -Port 22 -SshUser stub -SshKey $(& $q $Fixture.Key) -RemoteRoot $(& $q $Fixture.RemoteRoot) " + ($tokens -join ' ')
     $wrap = Join-Path $Fixture.Root ('wrap-' + [guid]::NewGuid().ToString('N').Substring(0, 6) + '.ps1')
     [IO.File]::WriteAllText($wrap, ". $(& $q $stub)`n$line`nexit `$LASTEXITCODE`n", [Text.UTF8Encoding]::new($true))
-    $names = @('SGB_STUB_BASH', 'SGB_STUB_LOG', 'SGB_STUB_FAIL') + @($Env.Keys)
+    $names = @('SGB_STUB_BASH', 'SGB_STUB_LOG', 'SGB_STUB_FAIL', 'SGB_STUB_FAIL_MATCH', 'SGB_STUB_STDERR', 'SGB_STUB_STDERR_MATCH') + @($Env.Keys)
     $saved = @{}; foreach ($n in $names) { $saved[$n] = [Environment]::GetEnvironmentVariable($n, 'Process') }
     $prev = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
     try {
         $env:SGB_STUB_BASH = Get-OfflineGitBash
         $env:SGB_STUB_LOG = $Fixture.Log
-        [Environment]::SetEnvironmentVariable('SGB_STUB_FAIL', $null, 'Process')
+        foreach ($n in @('SGB_STUB_FAIL', 'SGB_STUB_FAIL_MATCH', 'SGB_STUB_STDERR', 'SGB_STUB_STDERR_MATCH')) { [Environment]::SetEnvironmentVariable($n, $null, 'Process') }
         foreach ($k in $Env.Keys) { [Environment]::SetEnvironmentVariable($k, [string]$Env[$k], 'Process') }
         $out = & powershell -NoProfile -ExecutionPolicy Bypass -File $wrap 2>&1 | ForEach-Object { "$_" }
         $code = $LASTEXITCODE

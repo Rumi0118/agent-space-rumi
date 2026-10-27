@@ -2,7 +2,13 @@
 # that runs the backend: a function wins over an exe in command lookup, so the backend's `& ssh ...` / `& scp ...` run these.
 # ssh: runs the "remote" command with the local Git bash. scp: copies files; remote paths /tmp/<x> map to the temp dir.
 # Env: SGB_STUB_BASH (bash.exe), SGB_STUB_LOG (call log file), SGB_STUB_FAIL (ssh|scp = forced failure, exit 255).
+#      SGB_STUB_FAIL_MATCH   regex: only an ssh whose remote command matches it fails (exit 255, "connection" stderr); the rest run.
+#      SGB_STUB_STDERR       text: an ssh call whose remote command matches SGB_STUB_STDERR_MATCH (default: every call) runs
+#                            normally but first writes this text to its stderr, like a real ssh printing a host-key warning.
+#      The stderr is written by a NATIVE process inside the function, so the caller's `2>$null` / $ErrorActionPreference='Stop'
+#      see it the way they see the real ssh.exe (a Console.Error write would not reproduce the PS 5.1 RemoteException).
 function Add-StubLog([string]$s) { if ($env:SGB_STUB_LOG) { Add-Content -LiteralPath $env:SGB_STUB_LOG -Value ($s -replace "[\r\n]+", ' ') } }
+function Write-StubNativeStderr([string]$s) { $t = ($s -replace '[^A-Za-z0-9 .:_-]', ' '); & cmd.exe /c "echo $t 1>&2"; $null = $LASTEXITCODE }
 function ssh {
     $a = @($args); $i = 0
     while ($i -lt $a.Count -and ([string]$a[$i]).StartsWith('-')) { if (@('-o', '-p', '-i', '-l', '-F') -contains [string]$a[$i]) { $i += 2 } else { $i += 1 } }
@@ -10,6 +16,8 @@ function ssh {
     $cmd = (@($a[$i..($a.Count - 1)]) -join ' ')
     Add-StubLog "ssh $cmd"
     if ($env:SGB_STUB_FAIL -eq 'ssh') { [Console]::Error.WriteLine('ssh stub: forced failure'); $global:LASTEXITCODE = 255; return }
+    if ($env:SGB_STUB_FAIL_MATCH -and $cmd -match $env:SGB_STUB_FAIL_MATCH) { Write-StubNativeStderr 'ssh: connect to host stub port 22: Connection timed out'; $global:LASTEXITCODE = 255; return }
+    if ($env:SGB_STUB_STDERR -and (-not $env:SGB_STUB_STDERR_MATCH -or $cmd -match $env:SGB_STUB_STDERR_MATCH)) { Write-StubNativeStderr $env:SGB_STUB_STDERR }
     $f = Join-Path ([IO.Path]::GetTempPath()) ('sgbstub-' + [guid]::NewGuid().ToString('N') + '.sh')
     [IO.File]::WriteAllText($f, $cmd + "`n", [Text.UTF8Encoding]::new($false))
     try { & $env:SGB_STUB_BASH ($f -replace '\\', '/'); $c = $LASTEXITCODE } finally { Remove-Item -LiteralPath $f -ErrorAction SilentlyContinue }

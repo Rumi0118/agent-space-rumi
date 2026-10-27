@@ -619,8 +619,9 @@ function Write-SgbError {
     $first = ($msg -split "`r?`n")[0]
     Write-Output "FAIL: $first"
     if ($first -ne $msg) { Write-Output $msg }
-    $code = 'ACTION_FAILED'; $status = 'FAILED'; $auth = $false
-    if     ($msg -match '^SSH step failed')                                   { $code = 'SSH_FAILED' }
+    $code = 'ACTION_FAILED'; $status = 'FAILED'; $auth = $false; $safe = ''
+    if     ($msg -match '^SSH connection error')                              { $code = 'SSH_UNREACHABLE'; $safe = 'check connectivity (ssh key / host / network), then re-run the same command; the failed probe changed nothing' }
+    elseif ($msg -match '^SSH step failed')                                   { $code = 'SSH_FAILED' }
     elseif ($msg -match '^SCP|Upload verification failed|Race detected')      { $code = 'SCP_FAILED' }
     elseif ($msg -match 'working tree has changes outside')                   { $status = 'BLOCKED'; $code = 'NOISE_REFUSED'; $auth = $true }
     elseif ($msg -match 'taxonomy|TAXONOMY')                                  { $status = 'BLOCKED'; $code = 'TAXONOMY_REFUSED' }
@@ -628,7 +629,7 @@ function Write-SgbError {
     elseif ($msg -match 'Refusing to (write|overwrite)|upstream baseline')    { $status = 'BLOCKED'; $code = 'BASELINE_REFUSED'; $auth = $true }
     elseif ($msg -match 'required|must not|must be|invalid|illegal|not valid JSON|zero entries|missing') { $status = 'BLOCKED'; $code = 'ARGUMENT_INVALID' }
     elseif ($msg -match 'refus|not found|does not exist|did not match|already exists|nothing to|History too shallow|not allowed') { $status = 'BLOCKED'; $code = 'PRECONDITION_REFUSED' }
-    Write-SgbResult -Status $status -Code $code -NeedsAuth $auth
+    Write-SgbResult -Status $status -Code $code -NeedsAuth $auth -SafeNext $safe
 }
 
 function Set-SgbPushState {
@@ -637,14 +638,14 @@ function Set-SgbPushState {
     param([string]$TreeRoot, [string]$Branch, [bool]$Pushed)
     $st = $script:SgbState
     if ($Branch) { $st.Branch = $Branch }
-    $head = ([string](Invoke-SSH-Silent -RemoteCmd "cd $TreeRoot && git rev-parse HEAD")).Trim()
+    $head = ([string](Invoke-SSH-Silent -RemoteCmd "cd $TreeRoot && git rev-parse HEAD" -BestEffort)).Trim()
     if ($head) { $st.Commit = $head }
     if ($Pushed) {
         $st.Published = $true
         Add-SgbSideEffect "pushed to origin$(if ($Branch) { " ($Branch)" })"
         if ($Branch -and $head) {
             $q = Get-ShQuote $Branch
-            $line = ([string](Invoke-SSH-Silent -RemoteCmd "cd $TreeRoot && git ls-remote origin refs/heads/$q")).Trim()
+            $line = ([string](Invoke-SSH-Silent -RemoteCmd "cd $TreeRoot && git ls-remote origin refs/heads/$q" -BestEffort)).Trim()
             $tip = ($line -split '\s+')[0]
             $st.Verified = ($tip -eq $head)
         }
@@ -725,7 +726,7 @@ function Remove-EmptyParentDirs {
     param([string]$RemoteRoot, [string]$FullPath)
     $cmd = 'r=''' + $RemoteRoot + '''; d=$(dirname ''' + $FullPath + '''); ' +
         'while [ "$d" != "$r" ] && [ "${d#$r/}" != "$d" ] && rmdir "$d" 2>/dev/null; do d=$(dirname "$d"); done; true'
-    Invoke-SSH-Silent -RemoteCmd $cmd | Out-Null
+    Invoke-SSH-Silent -RemoteCmd $cmd -BestEffort | Out-Null
 }
 
 function Test-RemoteUploadVerified {
@@ -738,15 +739,29 @@ function Test-RemoteUploadVerified {
 }
 
 function Invoke-SSH-Silent {
-    # Same as Invoke-SSH but does not throw on non-zero exit; returns empty string.
-    # Used for probes like "does this file exist on remote?".
-    param([string]$RemoteCmd)
+    # Probe: runs a remote command and returns its trimmed stdout. Fail-closed (v2.23.0, SPEC 8.6 / 8.8): a probe whose ssh
+    # itself failed (exit 255: connection / auth / network) is NOT the same as "the thing is absent", so it throws
+    # "SSH connection error (exit N): ..." (Write-SgbError: FAILED SSH_UNREACHABLE) instead of returning an empty string.
+    #   -ZeroExpected  the probe's remote command exits 0 on a healthy host (sha256 hash probe, existence yes/no probe, lock script,
+    #                  git status / diff): ANY non-zero exit is a probe failure, not an answer, so it throws too.
+    #   -BestEffort    cleanup / post-action / informational probe that must never throw (empty string on any failure).
+    # Without a switch, a non-zero exit other than 255 is a legitimate "no result" answer of the remote command (grep no match,
+    # `git symbolic-ref -q` on a detached HEAD) and returns an empty string.
+    param([string]$RemoteCmd, [switch]$ZeroExpected, [switch]$BestEffort)
     $prevEAP = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
     try {
         $out = & ssh -o LogLevel=ERROR -p $Port -i $sshKeyPath "${SshUser}@${RemoteHost}" $RemoteCmd 2>$null
+        $sshCode = $LASTEXITCODE
     } finally { $ErrorActionPreference = $prevEAP }
-    if ($LASTEXITCODE -ne 0) { return '' }
+    $script:SgbLastSshExit = $sshCode
+    if ($sshCode -ne 0) {
+        if (-not $BestEffort -and ($sshCode -eq 255 -or $ZeroExpected)) {
+            $what = (($RemoteCmd -split "`r?`n")[0]); if ($what.Length -gt 80) { $what = $what.Substring(0, 80) + '...' }
+            throw "SSH connection error (exit ${sshCode}): the probe could not be completed, so its answer is unknown (not 'absent'). Probe: $what"
+        }
+        return ''
+    }
     return ($out -join "`n").Trim()
 }
 
@@ -803,7 +818,9 @@ function Get-RemoteFileHash {
     # Returns sha256 hex string, or empty string if file does not exist on remote.
     param([string]$RemoteFullPath)
     $cmd = "sha256sum '$RemoteFullPath' 2>/dev/null | awk '{print `$1}'"
-    return (Invoke-SSH-Silent -RemoteCmd $cmd)
+    # sha256sum on a missing file prints nothing and the pipeline still exits 0, so any ssh failure here (non-zero) is a probe
+    # failure: -ZeroExpected makes it throw instead of reading as "the remote file does not exist" (fail-open overwrite).
+    return (Invoke-SSH-Silent -RemoteCmd $cmd -ZeroExpected)
 }
 
 function Get-CommitMessage {
@@ -1057,7 +1074,8 @@ fi
     $sw = [System.Diagnostics.Stopwatch]::StartNew()
     $attempt = 0
     while ($true) {
-        $result = Invoke-SSH-Silent -RemoteCmd $acquireCmd
+        # ssh failure (exit 255 / any non-zero: the script exits 0 on a healthy host) is a connection error, not a held lock: throw it.
+        $result = Invoke-SSH-Silent -RemoteCmd $acquireCmd -ZeroExpected
         if ($result -like 'ACQUIRED*' -or $result -like 'STOLE_STALE*') {
             return $token
         }
@@ -1092,7 +1110,7 @@ function Update-RemoteLockHeartbeat {
     $sanitized = $RemoteRoot -replace '[^a-zA-Z0-9]', '_'
     $ownerFile = "/tmp/.sgb-lock-$sanitized/owner"
     $cmd = "if [ -f '$ownerFile' ] && [ ""`$(cat '$ownerFile')"" = '$Token' ]; then touch '$ownerFile'; fi"
-    Invoke-SSH-Silent -RemoteCmd $cmd | Out-Null
+    Invoke-SSH-Silent -RemoteCmd $cmd -BestEffort | Out-Null
 }
 
 function Exit-RemoteLock {
@@ -1107,7 +1125,7 @@ function Exit-RemoteLock {
     $lockDir   = "/tmp/.sgb-lock-$sanitized"
     $ownerFile = "$lockDir/owner"
     $cmd = "if [ -f '$ownerFile' ] && [ ""`$(cat '$ownerFile')"" = '$Token' ]; then rm -rf '$lockDir'; fi"
-    Invoke-SSH-Silent -RemoteCmd $cmd | Out-Null
+    Invoke-SSH-Silent -RemoteCmd $cmd -BestEffort | Out-Null
 }
 
 function Test-IsAutoSyncRuntimeArtifact {
@@ -1200,7 +1218,8 @@ function Invoke-AutoSkillSync {
 
             $tmp = [System.IO.Path]::GetTempFileName()
             try {
-                & scp -o LogLevel=ERROR -P $Port -i $sshKeyPath "${SshUser}@${RemoteHost}:${RemoteRoot}/${gitPath}" $tmp 2>$null
+                $syncEAP = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+                try { & scp -o LogLevel=ERROR -P $Port -i $sshKeyPath "${SshUser}@${RemoteHost}:${RemoteRoot}/${gitPath}" $tmp 2>$null } finally { $ErrorActionPreference = $syncEAP }
                 if ($LASTEXITCODE -ne 0 -or -not (Test-Path $tmp) -or (Get-Item $tmp).Length -eq 0) { continue }
                 Copy-Item -Path $tmp -Destination $lf.FullName -Force
                 $newHash = Get-LocalFileHash -FullPath $lf.FullName
@@ -1529,7 +1548,7 @@ Options:
             } else {
                 Write-Output "OK publish: nothing to commit (the content is already in HEAD and on upstream; no commit created, nothing pushed)."
                 $script:SgbState.Noop = $true
-                $script:SgbState.Commit = ([string](Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git rev-parse HEAD")).Trim()
+                $script:SgbState.Commit = ([string](Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git rev-parse HEAD" -BestEffort)).Trim()
                 return
             }
         }
@@ -1550,7 +1569,7 @@ Options:
             Add-SgbSideEffect "commit created in $(if ($DetachedPushBranch) { 'temp worktree' } else { 'NAS working tree' })"
         }
         }  # end of: if (-not $PushOnly)
-        $script:SgbState.Commit = ([string](Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git rev-parse HEAD")).Trim()
+        $script:SgbState.Commit = ([string](Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git rev-parse HEAD" -BestEffort)).Trim()
         if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $hbRoot -Token $LockToken }
 
         # v2.13.0: staged leftovers tied to this call's -Paths scope would make `git pull
@@ -1635,7 +1654,7 @@ Options:
             Write-Output "OK push origin (HEAD:$DetachedPushBranch)"
             Set-SgbPushState -TreeRoot $RemoteRoot -Branch $DetachedPushBranch -Pushed $true
             # v2.21.0: the NAS main tree / local clones now lag upstream; say which sha went out and how to read it back.
-            $pubSha = (@(Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git rev-parse HEAD") | Select-Object -Last 1)
+            $pubSha = (@(Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git rev-parse HEAD" -BestEffort) | Select-Object -Last 1)
             if ($pubSha) { Get-PublishedHint -Sha "$pubSha".Trim() -Branch $DetachedPushBranch | ForEach-Object { Write-Output $_ } }
         } else {
             # v2.23.0: every non-detached push failure is the second hop failing after the first (commit) succeeded -> PARTIAL.
@@ -1673,8 +1692,17 @@ Options:
         throw
     } finally {
         # Cleanup lives inside this script -- callers do not need Remove-Item in the tool call.
+        # v2.23.0 (SPEC 8.8): best-effort and silent. $ErrorActionPreference='Stop' + a native command that writes stderr (ssh
+        # warnings) throws NativeCommandError, which in a finally block would replace the original error or turn a pushed
+        # publish into exit 1. So: lower EAP, -o LogLevel=ERROR, and never let the cleanup throw or touch $script:SgbExit.
         Remove-Item -Path $tmpLocal -Force -ErrorAction SilentlyContinue
-        & ssh -p $Port -i $SshKeyPath "${SshUser}@${RemoteHost}" "rm -f $tmpRemote $tmpRemote.paths" 2>$null | Out-Null
+        $cleanEAP = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try {
+            & ssh -o LogLevel=ERROR -p $Port -i $SshKeyPath "${SshUser}@${RemoteHost}" "rm -f $tmpRemote $tmpRemote.paths" 2>$null | Out-Null
+        } catch {
+            $null = $_   # cleanup is best effort: a leftover temp file is harmless, the publish result stands
+        } finally { $ErrorActionPreference = $cleanEAP }
     }
 }
 
@@ -1908,7 +1936,7 @@ switch ($Action) {
                 Write-Output "OK read -Ref ${Ref}: $RemotePath -> $LocalFile (baseline sha256=$hash recorded)"
                 if ($refCommit) { Write-Output "ref-commit=$refCommit (pass as -BaseCommit when you upload an edit of this file)" }
             } finally {
-                Invoke-SSH-Silent -RemoteCmd "rm -f '$refTmp'" | Out-Null
+                Invoke-SSH-Silent -RemoteCmd "rm -f '$refTmp'" -BestEffort | Out-Null
                 if (Test-Path -LiteralPath $partial) { Remove-Item -LiteralPath $partial -ErrorAction SilentlyContinue }
                 if (-not $refOk) { Remove-Item -LiteralPath "$LocalFile.basehash" -ErrorAction SilentlyContinue }
             }
@@ -2112,7 +2140,7 @@ switch ($Action) {
         # for. Removed to match 'remove''s established, working behavior.
 
         $rcFullPath = "$RemoteRoot/$rcTrimmed"
-        $rcExists = Invoke-SSH-Silent -RemoteCmd "test -e '$rcFullPath' && echo yes || echo no"
+        $rcExists = Invoke-SSH-Silent -RemoteCmd "test -e '$rcFullPath' && echo yes || echo no" -ZeroExpected
         $rcRemoved = $false
         if ($rcExists -ne 'yes') {
             Write-Output "OK remove-commit: $RemotePath (already absent on remote, nothing to do)"
@@ -2377,15 +2405,15 @@ switch ($Action) {
             -SkipRebase:$SkipRebase -LockToken $lockToken -IgnoreNoise:$IgnoreNoise -AuditLogPath $AuditLogPath `
             -WarnOnPushFailure -AllowUnknownPaths
         # v2.23.0: the commit that holds the published blobs; read only after the publish returned (a publish that threw never gets here).
-        $suaSha = ([string](Invoke-SSH-Silent -RemoteCmd "cd $suaRoot && git rev-parse HEAD")).Trim()
+        $suaSha = ([string](Invoke-SSH-Silent -RemoteCmd "cd $suaRoot && git rev-parse HEAD" -ZeroExpected)).Trim()
         } finally {
-            if ($suaWt) { Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && (git worktree remove --force '$suaWt' >/dev/null 2>&1; rm -rf '$suaWt'; git worktree prune)" | Out-Null }
+            if ($suaWt) { Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && (git worktree remove --force '$suaWt' >/dev/null 2>&1; rm -rf '$suaWt'; git worktree prune)" -BestEffort | Out-Null }
         }
 
         # v2.23.0: an uncommitted copy of a published file would keep the local clone DIRTY. Revert it only when its blob equals the published
         # blob (read from the published commit in the NAS repo, never from the local file); a different copy is only printed.
         if ($suaSha -match '^[0-9a-f]{40}$') {
-            Restore-PublishedLocalCopies -Entries $suaItems -GetPublishedBlob { param($p) ([string](Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git rev-parse ${suaSha}:$(Get-ShQuote $p)")).Trim() }
+            Restore-PublishedLocalCopies -Entries $suaItems -GetPublishedBlob { param($p) ([string](Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git rev-parse ${suaSha}:$(Get-ShQuote $p)" -BestEffort)).Trim() }
         } else { Write-Output 'NOTE: published commit sha unknown; local copies were not restored' }
 
         Show-PostCommitReminders
@@ -2407,7 +2435,7 @@ switch ($Action) {
         if (-not $trimmed) { throw "-RemotePath must not be empty or root ('.' / '/') -- refusing to remove RemoteRoot itself." }
 
         $fullPath = "$RemoteRoot/$trimmed"
-        $exists = Invoke-SSH-Silent -RemoteCmd "test -e '$fullPath' && echo yes || echo no"
+        $exists = Invoke-SSH-Silent -RemoteCmd "test -e '$fullPath' && echo yes || echo no" -ZeroExpected
         if ($exists -ne 'yes') {
             Write-Output "OK remove: $RemotePath (already absent on remote, nothing to do)"
             $script:SgbState.Noop = $true
@@ -2450,10 +2478,10 @@ switch ($Action) {
 
         $fullFrom = "$RemoteRoot/$trimmedFrom"
         $fullTo   = "$RemoteRoot/$trimmedTo"
-        $existsFrom = Invoke-SSH-Silent -RemoteCmd "test -e '$fullFrom' && echo yes || echo no"
+        $existsFrom = Invoke-SSH-Silent -RemoteCmd "test -e '$fullFrom' && echo yes || echo no" -ZeroExpected
         if ($existsFrom -ne 'yes') { throw "Refusing move: source does not exist on remote: $fullFrom" }
         if (-not $Force) {
-            $existsTo = Invoke-SSH-Silent -RemoteCmd "test -e '$fullTo' && echo yes || echo no"
+            $existsTo = Invoke-SSH-Silent -RemoteCmd "test -e '$fullTo' && echo yes || echo no" -ZeroExpected
             if ($existsTo -eq 'yes') { throw "Refusing move: destination already exists on remote: $fullTo (pass -Force to overwrite)" }
         }
 
@@ -2641,7 +2669,7 @@ of the same source was already committed).
         Write-Output "OK revert-and-sync: $($shas.Count) commit(s) reverted; touched paths listed above."
         Write-Output "Manually re-read any governed files with -Action read to sync their sidecars."
         Add-SgbSideEffect "reverted $($shas.Count) commit(s) and pushed to origin"
-        Set-SgbPushState -TreeRoot $RemoteRoot -Branch ([string](Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git symbolic-ref --short -q HEAD")).Trim() -Pushed $true
+        Set-SgbPushState -TreeRoot $RemoteRoot -Branch ([string](Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git symbolic-ref --short -q HEAD" -BestEffort)).Trim() -Pushed $true
         Write-SgbResult
     }
 
@@ -2790,7 +2818,7 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
         # Holds the lock.
         if (-not $BranchName) { throw '-BranchName required for rebase-continue. Example: -BranchName master' }
         $rcProbe = 'cd ''' + $RemoteRoot + ''' && for d in rebase-merge rebase-apply; do test -d "$(git rev-parse --git-path $d)" && echo yes; done; true'
-        function Get-RcUnmerged { @(Invoke-SSH-Silent -RemoteCmd "cd '$RemoteRoot' && git diff --name-only --diff-filter=U") | Where-Object { $_ } }
+        function Get-RcUnmerged { @(Invoke-SSH-Silent -RemoteCmd "cd '$RemoteRoot' && git diff --name-only --diff-filter=U" -ZeroExpected) | Where-Object { $_ } }
         function Invoke-RcRaw([string]$Cmd) {
             $prevEAP = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
             try {
@@ -2866,7 +2894,7 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
             throw "merge-ff: '$BranchName' is the current branch; nothing to merge."
         }
         if (-not (Invoke-SSH-Silent -RemoteCmd "cd '$RemoteRoot' && git rev-parse --verify -q '$mfTarget^{commit}'")) { throw "merge-ff: branch '$mfTarget' does not exist in $RemoteRoot." }
-        $mfDirty = Invoke-SSH-Silent -RemoteCmd "cd '$RemoteRoot' && git status --porcelain --untracked-files=no"
+        $mfDirty = Invoke-SSH-Silent -RemoteCmd "cd '$RemoteRoot' && git status --porcelain --untracked-files=no" -ZeroExpected
         if ($mfDirty) { throw "merge-ff refused: the NAS main tree has uncommitted changes:`n$mfDirty" }
         Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git merge-base --is-ancestor HEAD '$mfTarget'" -Desc "check $mfTarget descends from HEAD ($mfCur)" | Out-Null
         if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
@@ -2891,7 +2919,7 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
         if (-not $BranchName) { throw '-BranchName required for delete-branch' }
         # v2.19.0: a side branch that only ever existed on the NAS has nothing to delete on the second hop; skip it
         # instead of failing, so the first-hop `branch -d` (refuses unmerged) can still clear it.
-        $dbUp = Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git ls-remote --heads $UpstreamRemote $BranchName"
+        $dbUp = Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git ls-remote --heads $UpstreamRemote $BranchName" -ZeroExpected
         if ($dbUp) {
             Write-Output "=== git push $UpstreamRemote --delete $BranchName (second hop) ==="
             Invoke-SSH -RemoteCmd "cd $RemoteRoot && git push $UpstreamRemote --delete $BranchName" -Desc 'push --delete'

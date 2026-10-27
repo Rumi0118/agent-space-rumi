@@ -58,8 +58,14 @@ try {
     if (Check12 'BLOCKED (noise)' $res $r) {
         Check 'BLOCKED (noise): BLOCKED, same non-zero exit as the argument case, upstream unchanged' (($r.ExitCode -eq $exits['BLOCKED']) -and $res.status -eq 'BLOCKED' -and ((Up $fx.Upstream @('rev-parse', 'master')).Trim() -eq $before) -and $res.published -eq $false) "exit=$($r.ExitCode) $($r.Output -join ' | ')"
     }
-    # BLOCKED: lock timeout (every ssh fails, so the lock is never acquired)
-    $r = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action remove -BackendArgs @('-RemotePath', 'b.txt', '-LockTimeoutSec', '1') -Env @{ SGB_STUB_FAIL = 'ssh' }
+    # BLOCKED: lock timeout (a live holder owns the remote mutex). An ssh failure is NOT a lock timeout any more (FAILED SSH_UNREACHABLE,
+    # see ssh-failclosed.tests.ps1), so the lock is genuinely held here: the lock dir and a fresh owner file exist on the "remote".
+    $lockDir = '/tmp/.sgb-lock-' + ($fx.RemoteRoot -replace '[^a-zA-Z0-9]', '_')
+    $gb = Get-OfflineGitBash
+    & $gb -c "mkdir -p '$lockDir' && printf holder > '$lockDir/owner'"
+    try {
+        $r = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action remove -BackendArgs @('-RemotePath', 'b.txt', '-LockTimeoutSec', '1')
+    } finally { & $gb -c "rm -r '$lockDir'" }
     $res = Get-Result $r
     if (Check12 'BLOCKED (lock timeout)' $res $r) {
         Check 'BLOCKED (lock timeout): code LOCK_TIMEOUT, BLOCKED, exit equals the BLOCKED exit' (($r.ExitCode -eq $exits['BLOCKED']) -and $res.status -eq 'BLOCKED' -and $res.code -eq 'LOCK_TIMEOUT') "exit=$($r.ExitCode) $($r.Output -join ' | ')"
