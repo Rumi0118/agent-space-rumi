@@ -1,4 +1,6 @@
 # identity-defaults-live.tests.ps1
+# Mode: Live
+# SPEC-8.8  identity defaults resolve to the same connection (read-only against the NAS)
 # Live (read-only) integration tests: backend actions work with ONLY -Action + -RemoteRoot when
 # %APPDATA%\synology-git-backend\config.json exists. SKIP (exit 0) when the config or the NAS is absent.
 # Read-only actions only (list/status/read); nothing is written to the remote.

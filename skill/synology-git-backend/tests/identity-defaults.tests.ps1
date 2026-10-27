@@ -1,4 +1,6 @@
 # identity-defaults.tests.ps1
+# Mode: Offline
+# SPEC-8.8  identity default resolution and error messages
 # Offline unit tests for Resolve-IdentityDefaults (identity-defaults.ps1).
 # Exit: 0 pass, 1 fail
 $ErrorActionPreference = 'Stop'

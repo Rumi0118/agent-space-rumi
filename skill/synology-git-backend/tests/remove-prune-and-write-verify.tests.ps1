@@ -1,4 +1,6 @@
 # remove-prune-and-write-verify.tests.ps1
+# Mode: Live
+# SPEC-8.7  delete of the last file in a directory, write verification
 # Live scenarios (disposable /tmp repo on the NAS) for synology-git-backend v2.14.0:
 #   R1  remove of the only file in a dir prunes the now-empty parent chain, stops at RemoteRoot
 #   R2  remove keeps a parent that still has other content

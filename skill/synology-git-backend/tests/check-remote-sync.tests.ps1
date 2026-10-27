@@ -1,4 +1,6 @@
 # check-remote-sync.tests.ps1
+# Mode: Live
+# SPEC-8.8  local vs remote content parity after publish (reads the NAS)
 # Assert local governed files match remote after publish (sha256 parity).
 # Uses temporary reads without touching sidecars.
 #
@@ -13,7 +15,7 @@ $identity = @{
     RemoteHost = 'rumi725p.synology.me'
     Port       = 23231
     SshUser    = 'root'
-    SshKey     = 'C:\Users\Synology\.ssh\id_ed25519'
+    SshKey     = (Join-Path $env:USERPROFILE '.ssh\id_ed25519')
     RemoteRoot = '/home/jenkins/agent-space-rumi'
 }
 $remoteBase = 'skill/synology-git-backend'

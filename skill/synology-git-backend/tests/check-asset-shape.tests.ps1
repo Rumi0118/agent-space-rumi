@@ -1,4 +1,6 @@
 # check-asset-shape.tests.ps1
+# Mode: Offline
+# SPEC-8.8  asset file-shape and result consistency
 # Verify asset conforms to asset-set v0.9+ functional-kind shape.
 # NOTE: no CJK literals in this script (PS 5.1 CP950 parse hazard).
 #

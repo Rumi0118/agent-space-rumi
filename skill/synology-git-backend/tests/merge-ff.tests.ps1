@@ -1,4 +1,6 @@
 # merge-ff.tests.ps1
+# Mode: Live
+# SPEC-8.6  stale baseline / dirty main tree refusals
 # Live scenarios (disposable /tmp bare+work repos on the NAS, never a real repo) for merge-ff (v2.19.0) and the
 # NAS-only branch case of delete-branch.
 #   M1  clean tree, side branch ahead        -> fast-forwarded, HEAD == side branch, nothing pushed

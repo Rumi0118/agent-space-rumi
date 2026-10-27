@@ -1,4 +1,6 @@
 # publish-dir-prefix-nested.tests.ps1
+# Mode: Live
+# SPEC-8.1  scoped publish with a directory prefix, files outside the scope untouched
 # Live (disposable /tmp repo on the NAS): publish -Paths with a DIRECTORY prefix must recursively
 # cover new files in nested subdirectories (old pitfall: noise-guard refused them).
 # ASCII only. Exit: 0 pass, 1 fail

@@ -1,4 +1,6 @@
 # publish-many-paths.tests.ps1
+# Mode: Live
+# SPEC-8.1  scoped publish with a large path list
 # Live (disposable /tmp repo on the NAS): publish -Paths with a large path list must not exceed the
 # Windows command-line limit (classify step used to build ONE ssh command for all paths).
 # ASCII only. Exit: 0 pass, 1 fail

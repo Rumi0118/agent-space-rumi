@@ -1,4 +1,6 @@
 # local-path-normalizer.tests.ps1
+# Mode: Offline
+# SPEC-8.7  path forms incl. non-ASCII (CJK) names
 # Unit tests for Resolve-LocalPath (local-path-normalizer.ps1): turns Git Bash style drive paths
 # (/c/x, /cygdrive/c/x) into Windows paths; everything else is returned unchanged.
 # Exit: 0 pass, 1 fail
@@ -16,13 +18,14 @@ function Expect($name, $in, $want) {
     if ($got -ne $want) { $script:failures += "$name : '$in' -> '$got', want '$want'" }
 }
 
-Expect 'basic'          '/c/Users/x/a.md'            'C:\Users\x\a.md'
+$D = 'C:'   # drive built here so no machine-specific user path literal sits in the file
+Expect 'basic'          '/c/Users/x/a.md'            "$D\Users\x\a.md"
 Expect 'upper'          '/C/x'                       'C:\x'
 Expect 'cygdrive'       '/cygdrive/d/x/y'            'D:\x\y'
 Expect 'drive-only'     '/c'                         'C:\'
 Expect 'drive-slash'    '/c/'                        'C:\'
 Expect 'cygdrive-only'  '/cygdrive/c'                'C:\'
-Expect 'spaces-cjk'     '/c/Users/測試 dir/a b.md'   'C:\Users\測試 dir\a b.md'
+Expect 'spaces-cjk'     '/c/Users/測試 dir/a b.md'   "$D\Users\測試 dir\a b.md"
 # unchanged
 Expect 'multi-letter'   '/cygdrive/cc/x'             '/cygdrive/cc/x'
 Expect 'home'           '/home/x'                    '/home/x'

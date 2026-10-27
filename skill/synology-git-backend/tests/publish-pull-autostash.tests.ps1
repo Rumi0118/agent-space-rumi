@@ -1,4 +1,6 @@
 # publish-pull-autostash.tests.ps1
+# Mode: Live
+# SPEC-8.6  concurrent peer changes during publish (pull --rebase --autostash)
 # Live scenarios (disposable /tmp bare+work repos on the NAS, never the real
 # agent-space repo) for the publish pull step: `git pull --rebase --autostash
 # origin <branch>` (v2.17.0).

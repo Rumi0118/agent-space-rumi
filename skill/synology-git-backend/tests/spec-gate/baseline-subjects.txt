@@ -42,33 +42,9 @@ C09-dead-claude-skills if ($Action -notin @('rev-parse', 'diff-paths') -and $Rem
 C09-force-contradiction Force
 C11-parallel-engine native-publish-verify.ps1
 C11-parallel-engine-doc docs
-C13-test-markers check-asset-shape.tests.ps1
-C13-test-markers check-remote-sync.tests.ps1
-C13-test-markers check-version-and-publish-scope.tests.ps1
-C13-test-markers hook-version-check.tests.ps1
-C13-test-markers identity-defaults-live.tests.ps1
-C13-test-markers identity-defaults.tests.ps1
-C13-test-markers local-path-normalizer.tests.ps1
-C13-test-markers merge-ff.tests.ps1
-C13-test-markers nas-rev-sync.tests.ps1
-C13-test-markers nas-sync-actions.tests.ps1
-C13-test-markers publish-dir-prefix-nested.tests.ps1
-C13-test-markers publish-many-paths.tests.ps1
-C13-test-markers publish-pull-autostash.tests.ps1
-C13-test-markers publish-staged-deletion.tests.ps1
-C13-test-markers publish-temp-worktree.tests.ps1
-C13-test-markers rebase-continue.tests.ps1
-C13-test-markers remote-root-normalizer.tests.ps1
-C13-test-markers remove-prune-and-write-verify.tests.ps1
-C13-categories 2
 C13-categories 3
 C13-categories 4
 C13-categories 5
-C13-categories 7
-C13-hardcoded-path check-remote-sync.tests.ps1
-C13-hardcoded-path local-path-normalizer.tests.ps1
-C13-hardcoded-path nas-sync-actions.tests.ps1
-C13-offline-runner run-offline
 C14-sidecar-under-force if ($newHash) { Set-Content -Path $baseHashFile -Value $newHash -Encoding ASCII -NoNewline }
 C14-sidecar-under-force if ($newHash) { Set-Content -Path $baseHashFile -Value $newHash -Encoding ASCII -NoNewline } #2
 C14-sidecar-under-force if ($newHash) { Set-Content -Path "$($it.local).basehash" -Value $newHash -Encoding ASCII -NoNewline }

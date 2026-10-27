@@ -1,4 +1,7 @@
 # nas-sync-actions.tests.ps1
+# Mode: Live
+# SPEC-8.8  action registration and result form (static checks) plus one live no-CRLF round trip
+# SPEC-8.7  non-ASCII content through the upload path
 # Branch 3 (nas-side-actions, 2026-10-02) -- verifies the two new NAS-side
 # actions added to synology-git-backend.ps1: nas-commit-native and
 # sync-upload-ahead. Static source-text regex checks against the raw .ps1
@@ -18,7 +21,7 @@
 param([string]$Only = 'all')
 
 $ErrorActionPreference = 'Stop'
-$scriptPath = 'C:\Users\Synology\.claude\agent-space-rumi\skill\synology-git-backend\synology-git-backend.ps1'
+$scriptPath = Join-Path (Split-Path $PSScriptRoot -Parent) 'synology-git-backend.ps1'
 $src = [System.IO.File]::ReadAllText($scriptPath, [System.Text.Encoding]::UTF8)
 
 $script:totalFailures = @()
@@ -172,7 +175,7 @@ if ($Only -eq 'no-crlf-pollution' -or $Only -eq 'all') {
     $RemoteHost = 'rumi725p.synology.me'
     $Port       = 23231
     $SshUser    = 'root'
-    $SshKey     = 'C:\Users\Synology\.ssh\id_ed25519'
+    $SshKey     = Join-Path $env:USERPROFILE '.ssh\id_ed25519'
     $ts         = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
     $testRoot   = "/tmp/sgb-test-$ts"
     $bareRoot   = "$testRoot/bare.git"

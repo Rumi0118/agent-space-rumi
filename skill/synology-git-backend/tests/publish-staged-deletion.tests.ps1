@@ -1,4 +1,6 @@
 # publish-staged-deletion.tests.ps1
+# Mode: Live
+# SPEC-8.7  delete and rename paths
 # Live scenarios (disposable /tmp bare+work repo on the NAS, never the real
 # agent-space repo) for the staged-deletion / rename-old-path handling in
 # Invoke-PublishCore, sync-upload-ahead and remove-commit.

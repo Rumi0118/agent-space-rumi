@@ -1,4 +1,6 @@
 # remote-root-normalizer.tests.ps1
+# Mode: Offline
+# SPEC-8.7  remote root forms, fail-closed values
 # Unit tests for Resolve-RemoteRoot (remote-root-normalizer.ps1): restores a -RemoteRoot that
 # Git Bash (MSYS) rewrote into a Windows path, and fails closed on values it cannot restore.
 # Exit: 0 pass, 1 fail

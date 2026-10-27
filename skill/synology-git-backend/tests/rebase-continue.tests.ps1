@@ -1,4 +1,6 @@
 # rebase-continue.tests.ps1
+# Mode: Live
+# SPEC-8.6  concurrent peer push, conflicting rebase
 # Live scenarios (disposable /tmp bare+work repos on the NAS, never a real repo) for the rebase-continue action (v2.18.0).
 # Each repo is left mid-rebase on c.txt: work commits c.txt, a peer pushes a conflicting c.txt, work runs pull --rebase.
 #   R1  no rebase in progress                  -> refused (exit != 0), nothing pushed

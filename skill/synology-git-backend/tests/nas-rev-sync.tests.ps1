@@ -1,4 +1,6 @@
 # nas-rev-sync.tests.ps1
+# Mode: Offline
+# SPEC-8.8  read-only action and its output parsing
 # Assert synology-git-backend.ps1's nas-rev-sync action is read-only (not in
 # $mutatingActions) and that its output parser classifies dirty/clean,
 # head sha, and ahead/behind counts correctly from canned remote output.

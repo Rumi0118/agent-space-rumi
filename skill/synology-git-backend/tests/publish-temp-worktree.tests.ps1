@@ -1,4 +1,6 @@
 # publish-temp-worktree.tests.ps1
+# Mode: Live
+# SPEC-8.6  concurrent peer dirty tree, main tree left identical
 # Live (disposable /tmp bare + work repo on the NAS): sync-upload-ahead -TempWorktree.
 # Covers AC1 AC2 AC3 AC4 AC5 AC6 AC9 of item todo-publish-fallback-temp-worktree-when-nas-tree-dirty-20261007.
 # Every case asserts the NAS main working tree `git status --porcelain` is identical before and after.

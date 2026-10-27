@@ -1,4 +1,7 @@
 # check-version-and-publish-scope.tests.ps1
+# Mode: Offline
+# SPEC-8.8  header / describe / SKILL version consistency
+# SPEC-8.1  describe capabilities include scoped-add
 # Assert:
 #   (a) synology-git-backend.ps1 header + describe output + SKILL.md frontmatter all agree on the same version
 #   (b) describe capabilities array includes: baseline-guard, taxonomy-rule-engine,

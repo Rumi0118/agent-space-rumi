@@ -1,4 +1,6 @@
 # hook-version-check.tests.ps1
+# Mode: Offline
+# SPEC-8.6  PreToolUse permission hook behaviour (stub mode, no SSH)
 # Verify PreToolUse version-check hook behavior across three scenarios.
 # The hook itself lives at hooks/hook-pretooluse-version-check.ps1.
 # Uses stub mode via env SGB_VERSION_CHECK_STUB to avoid SSH.
