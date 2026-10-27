@@ -571,10 +571,12 @@ function Write-SgbError {
     # Maps a caught error of a mutating action to BLOCKED (a refusal / bad input / lock timeout: nothing ran) or
     # FAILED (the action started and an ssh/scp/git step broke), then reports it through Write-SgbResult.
     param($ErrorRecord)
-    $to  = $ErrorRecord.TargetObject
+    # The local is NOT named $to: PowerShell variable names are case-insensitive, so `$to` would shadow the script's -To parameter and
+    # Get-SgbRequestedPaths (reached through Write-SgbResult by dynamic scope) would report the error text as a requested path.
+    $errTarget = $ErrorRecord.TargetObject
     $msg = if ($ErrorRecord.Exception) { [string]$ErrorRecord.Exception.Message } else { [string]$ErrorRecord }
-    if ($to -is [System.Management.Automation.PSCustomObject] -and $to.Type -eq 'LOCK_TIMEOUT') {
-        Write-Output "FAIL: lock timeout -- the remote mutex is held by $($to.Owner) (age $($to.AgeSec)s)."
+    if ($errTarget -is [System.Management.Automation.PSCustomObject] -and $errTarget.Type -eq 'LOCK_TIMEOUT') {
+        Write-Output "FAIL: lock timeout -- the remote mutex is held by $($errTarget.Owner) (age $($errTarget.AgeSec)s)."
         Write-SgbResult -Status 'BLOCKED' -Code 'LOCK_TIMEOUT' -SafeNext 'wait for the lock holder to finish (or for the lock to go stale), then re-run; raise -LockTimeoutSec if the holder is slow'
         return
     }
