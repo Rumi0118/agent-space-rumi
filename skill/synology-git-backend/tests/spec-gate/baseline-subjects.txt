@@ -16,8 +16,6 @@ C09-dead-claude-skills if ($Action -notin @('rev-parse', 'diff-paths') -and $Rem
 C09-force-contradiction Force
 C11-parallel-engine native-publish-verify.ps1
 C11-parallel-engine-doc docs
-C13-categories 4
-C13-categories 5
 C14-sidecar-under-force if ($newHash) { Set-Content -Path $baseHashFile -Value $newHash -Encoding ASCII -NoNewline }
 C14-sidecar-under-force if ($newHash) { Set-Content -Path $baseHashFile -Value $newHash -Encoding ASCII -NoNewline } #2
 C14-sidecar-under-force if ($newHash) { Set-Content -Path "$($it.local).basehash" -Value $newHash -Encoding ASCII -NoNewline }

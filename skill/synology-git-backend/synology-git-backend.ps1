@@ -1277,6 +1277,42 @@ function Get-ShQuote {
     return "'" + ($Value -replace "'", "'\''") + "'"
 }
 
+function Test-SgbPathsDiffer {
+    # $true when the working tree differs from <Ref> for the given paths (all paths when -ScopeAll). Read-only; throws on a git error.
+    param([string]$RemoteRoot, [string]$Ref, [string[]]$Paths, [bool]$ScopeAll)
+    $rq = Get-ShQuote $Ref
+    $specs = @()
+    if ($ScopeAll) { $specs += '' } else { foreach ($chunk in (Split-PathChunks -Paths $Paths -MaxChars 6000)) { $specs += (' -- ' + (($chunk | ForEach-Object { Get-ShQuote $_ }) -join ' ')) } }
+    foreach ($spec in $specs) {
+        $out = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git diff --quiet $rq$spec; echo sgb-rc=`$?" -Desc 'state probe (diff)') | ForEach-Object { "$_".Trim() } | Where-Object { $_ -like 'sgb-rc=*' } | Select-Object -Last 1
+        if ($out -eq 'sgb-rc=1') { return $true }
+        if ($out -ne 'sgb-rc=0') { throw "state probe: git diff against $Ref failed ($out)" }
+    }
+    return $false
+}
+
+function Get-SgbCommitScopeState {
+    # v2.23.0 (SPEC section 4): what is the state of the requested content BEFORE a commit is attempted? Read-only
+    # (except a fetch of origin/<branch>). NoChange = the working tree already equals HEAD for the scope (a commit would die
+    # with "nothing to commit"). Unpushed = HEAD holds commits that are not on origin/<branch> and touch the scope, so the
+    # right move is push-only. In a detached temp worktree HEAD is the upstream base: never unpushed.
+    param([string]$RemoteRoot, [string[]]$CommitPaths, [bool]$ScopeAll, [string]$DetachedPushBranch)
+    $r = @{ NoChange = $false; Unpushed = $false }
+    if (Test-SgbPathsDiffer -RemoteRoot $RemoteRoot -Ref 'HEAD' -Paths $CommitPaths -ScopeAll $ScopeAll) { return $r }
+    $r.NoChange = $true
+    if ($DetachedPushBranch) { return $r }
+    $br = (@(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git symbolic-ref -q HEAD | sed 's#^refs/heads/##'" -Desc 'current branch') | ForEach-Object { "$_".Trim() } | Where-Object { $_ } | Select-Object -Last 1)
+    if (-not $br) { return $r }
+    $bq = Get-ShQuote $br
+    $on = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git ls-remote --heads origin refs/heads/$bq | wc -l" -Desc 'origin branch probe') | ForEach-Object { "$_".Trim() } | Where-Object { $_ } | Select-Object -Last 1
+    if ($on -notmatch '^[1-9]') { $r.Unpushed = $true; return $r }   # branch never pushed: the content is not on upstream
+    Invoke-SSH -RemoteCmd "cd $RemoteRoot && git fetch -q origin +refs/heads/${bq}:refs/remotes/origin/$bq" -Desc 'fetch origin (state probe)' | Out-Null
+    $ahead = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git rev-list --count refs/remotes/origin/$bq..HEAD" -Desc 'unpushed count') | ForEach-Object { "$_".Trim() } | Where-Object { $_ -match '^\d+$' } | Select-Object -Last 1
+    if ([int]$ahead -le 0) { return $r }
+    $r.Unpushed = $ScopeAll -or (Test-SgbPathsDiffer -RemoteRoot $RemoteRoot -Ref "refs/remotes/origin/$br" -Paths $CommitPaths -ScopeAll $false)
+    return $r
+}
+
 function Invoke-PublishCore {
     # Extracted (v2.7.0) from the 'publish' action body so 'push-files' can
     # reuse the exact same commit+push code path after its own scp phase,
@@ -1299,6 +1335,8 @@ function Invoke-PublishCore {
         [switch]$IgnoreNoise,
         [string]$AuditLogPath,
         [switch]$WarnOnPushFailure,
+        # v2.23.0: the content is already committed in HEAD (retry of a PARTIAL): skip add/commit, only rebase + push.
+        [switch]$PushOnly,
         [switch]$AllowUnknownPaths,
         # v2.15.0 temp-worktree mode: -LockRoot = the MAIN repo root that owns the remote lock (heartbeat path is
         # derived from it); -DetachedPushBranch = push HEAD:<branch> from a detached worktree (no pull --rebase).
@@ -1316,6 +1354,8 @@ function Invoke-PublishCore {
     $tmpRemote = "/tmp/sgb-commit-msg-$procId.txt"
 
     try {
+        $skipCommit = [bool]$PushOnly   # -PushOnly: no status / classify / add / commit, straight to the rebase + push stages
+        if (-not $PushOnly) {
         Write-Output "=== git status (pre-commit) ==="
         # v2.7.0: --untracked-files=all (not the default --short collapse) -- when
         # a scoped commit lands entirely new files inside a brand-new directory,
@@ -1492,8 +1532,27 @@ Options:
             $script:SgbState.Noop = $true
             return
         }
+        # v2.23.0 (SPEC section 4): check the state BEFORE committing. A retry after a lost response finds the content already in
+        # HEAD: `git commit` would exit 1 ("nothing to commit") and surface as a false FAILED, or a duplicate commit would be made.
+        #   no difference to HEAD and nothing unpushed  -> ALREADY_SYNCED (no commit, no push)
+        #   no difference to HEAD but unpushed commits  -> skip the commit, fall through to the push (completes an earlier PARTIAL)
+        $skipCommit = $false
+        $nc = Get-SgbCommitScopeState -RemoteRoot $RemoteRoot -CommitPaths $commitPaths -ScopeAll ($PathList.Count -eq 0) -DetachedPushBranch $DetachedPushBranch
+        if ($nc.NoChange) {
+            if ($nc.Unpushed) {
+                Write-Output "NOTE publish: the content is already committed (HEAD) but not on upstream -- skipping the commit, pushing only (completes an earlier PARTIAL)."
+                $skipCommit = $true
+            } else {
+                Write-Output "OK publish: nothing to commit (the content is already in HEAD and on upstream; no commit created, nothing pushed)."
+                $script:SgbState.Noop = $true
+                $script:SgbState.Commit = ([string](Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git rev-parse HEAD")).Trim()
+                return
+            }
+        }
         $commitPathsArg = if ($PathList.Count -gt 0) { " -- " + (($commitPaths | ForEach-Object { Get-ShQuote $_ }) -join ' ') } else { '' }
-        if ($commitPathsArg.Length -gt 6000) {
+        if ($skipCommit) {
+            $commitPathsArg = ''
+        } elseif ($commitPathsArg.Length -gt 6000) {
             # v2.14.1: too long for one command line -> hand git the pathspecs through a file.
             $psLocal = "$tmpLocal.paths"; $psRemote = "$tmpRemote.paths"
             [System.IO.File]::WriteAllText($psLocal, (($commitPaths -join "`n") + "`n"), [System.Text.UTF8Encoding]::new($false))
@@ -1502,8 +1561,11 @@ Options:
             if ($psScp -ne 0) { throw "SCP pathspec file upload failed (exit $psScp)" }
             $commitPathsArg = " --pathspec-from-file=$psRemote"
         }
-        Invoke-SSH -RemoteCmd "cd $RemoteRoot && git commit -F $tmpRemote$commitPathsArg" -Desc 'git commit'
-        Add-SgbSideEffect "commit created in $(if ($DetachedPushBranch) { 'temp worktree' } else { 'NAS working tree' })"
+        if (-not $skipCommit) {
+            Invoke-SSH -RemoteCmd "cd $RemoteRoot && git commit -F $tmpRemote$commitPathsArg" -Desc 'git commit'
+            Add-SgbSideEffect "commit created in $(if ($DetachedPushBranch) { 'temp worktree' } else { 'NAS working tree' })"
+        }
+        }  # end of: if (-not $PushOnly)
         $script:SgbState.Commit = ([string](Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git rev-parse HEAD")).Trim()
         if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $hbRoot -Token $LockToken }
 
@@ -1586,7 +1648,9 @@ Options:
             # v2.21.0: the NAS main tree / local clones now lag upstream; say which sha went out and how to read it back.
             $pubSha = (@(Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git rev-parse HEAD") | Select-Object -Last 1)
             if ($pubSha) { Get-PublishedHint -Sha "$pubSha".Trim() -Branch $DetachedPushBranch | ForEach-Object { Write-Output $_ } }
-        } elseif ($WarnOnPushFailure) {
+        } else {
+            # v2.23.0: every non-detached push failure is the second hop failing after the first (commit) succeeded -> PARTIAL.
+            # (was: write-commit / remove-commit / nas-commit-native only; plain publish died FAILED with the commit kept.)
             # write-commit only (v2.10.0): by this point the local commit above
             # already succeeded -- a real, permanent state. A push failure here
             # (e.g. upstream unreachable during a maintenance window) does not
@@ -1608,11 +1672,6 @@ Options:
                 # The contract does not let this pass as success: the commit is real but unpublished -> PARTIAL (non-zero exit).
                 Set-SgbPushState -TreeRoot $RemoteRoot -Branch $pullBranch -Pushed $false
             }
-        } else {
-            Invoke-SSH -RemoteCmd "cd $RemoteRoot && git push origin$pushBranchArg" -Desc 'push origin'
-            if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $hbRoot -Token $LockToken }
-            Write-Output "OK push origin"
-            Set-SgbPushState -TreeRoot $RemoteRoot -Branch $pullBranch -Pushed $true
         }
 
         Write-Output ""
@@ -2129,10 +2188,25 @@ switch ($Action) {
         }
         if ($Paths) { $rcPathList += ($Paths.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
 
+        # v2.23.0 (SPEC section 4): nothing pending in the working tree is not yet "synced" -- an earlier call may have committed the
+        # removal locally and failed (or lost the response of) the push. Check HEAD against origin before answering.
+        $rcPushOnly = $false
         if ($rcPathList.Count -eq 0) {
+            $rcState = Get-SgbCommitScopeState -RemoteRoot $RemoteRoot -CommitPaths @($rcTrimmed) -ScopeAll $false -DetachedPushBranch ''
+            $rcPushOnly = [bool]($rcState.NoChange -and $rcState.Unpushed)
+        }
+        if ($rcPushOnly) {
+            Write-Output "NOTE remove-commit: $RemotePath is already removed in HEAD but the removal is not on upstream -- pushing only (completes an earlier PARTIAL)."
+            Invoke-PublishCore -MessageText $rcMsg -PathList @($rcTrimmed) -RemoteRoot $RemoteRoot `
+                -Port $Port -SshUser $SshUser -RemoteHost $RemoteHost -SshKeyPath $sshKeyPath `
+                -SkipRebase:$SkipRebase -LockToken $lockToken -IgnoreNoise:$IgnoreNoise -AuditLogPath $AuditLogPath `
+                -WarnOnPushFailure -PushOnly
+            Show-PostCommitReminders
+        } elseif ($rcPathList.Count -eq 0) {
             Write-Output "OK remove-commit: no pending changes to commit (idempotent no-op, no commit created)."
             if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
-            if (-not $rcRemoved) { $script:SgbState.Noop = $true }
+            # nothing was committed and nothing is unpushed: never COMPLETED (a removed untracked-only path changed no tracked content)
+            $script:SgbState.Noop = $true
         } else {
             Invoke-PublishCore -MessageText $rcMsg -PathList $rcPathList -RemoteRoot $RemoteRoot `
                 -Port $Port -SshUser $SshUser -RemoteHost $RemoteHost -SshKeyPath $sshKeyPath `
