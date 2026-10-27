@@ -377,7 +377,7 @@ AskUserQuestion 回答（逐字）：
 ## State Tracker
 
 - 本地佇列：已回收 0、待回收 0、BLOCKED 1（無法取消）、取消 0；`--handoff` 完成，分類由 `/project-run` 自己做
-- 流程：`/project-run`，Contract 修訂（header、AC24、R1／R2）已 check-contract-ready GREEN 並發布（上游 `0bbcf63`）；重現紀錄已發布到 20261025 item（`fbbfb3b`）；已轉資料夾 item（`158d5e6`）；Contract 審查：舊週期第 2 輪 STOP、已寫交接紀錄；新週期第 1 輪 Q2 否（AC14 無固定起點，已改 v2.23.0）、第 2 輪三題全是，PASS，Contract 定案（25 條驗收、33 列對照）；baseline 已跑完（見 Session Log）；Reuse／Plan／Divide 已寫入下方 `## Plan`；execute-target 已建（target-20261027-sgb-publish-contract）；b1-test-harness COMPLETE 並發布（c203e08）；下一步：派 b2-result-dryrun 給 execute-item；b7 另須處理 README 的 `## Upstream baseline rule` 標題（check-asset-shape 紅，AC15／AC21）
+- 流程：`/project-run`，Contract 修訂（header、AC24、R1／R2）已 check-contract-ready GREEN 並發布（上游 `0bbcf63`）；重現紀錄已發布到 20261025 item（`fbbfb3b`）；已轉資料夾 item（`158d5e6`）；Contract 審查：舊週期第 2 輪 STOP、已寫交接紀錄；新週期第 1 輪 Q2 否（AC14 無固定起點，已改 v2.23.0）、第 2 輪三題全是，PASS，Contract 定案（25 條驗收、33 列對照）；baseline 已跑完（見 Session Log）；Reuse／Plan／Divide 已寫入下方 `## Plan`；execute-target 已建（target-20261027-sgb-publish-contract）；b1-test-harness COMPLETE 並發布（c203e08）；b2-result-dryrun COMPLETE 並發布（9280778）；下一步：派 b3-retry-hop 給 execute-item；b7 另須處理 README 的 `## Upstream baseline rule` 標題（check-asset-shape 紅，AC15／AC21）
 
 ## Plan（execute-division，2026-10-27）
 
@@ -718,3 +718,10 @@ Script output (exit 0): PASS: round 2, all three questions yes; the Contract is 
   - `tests/run-offline.ps1`：`OFFLINE-TESTS: run=9 green=8 red=1 skipped-live=13`。唯一紅是 `check-asset-shape.tests.ps1`（README 有 `## Upstream baseline rule` 標題，asset-set 不允許）；base 上同樣紅，非 b1 造成。AC15／AC21 要求離線測試全 exit 0，此項歸 b7（AC21 明列 check-asset-shape）處理。
   - tests/self：`SELF-TESTS: run=29 green=14 red=15`，仍是 15 支 baseline 紅（`todo-sgb-self-tests-15-red-pre-existing`），未修。
   - 發布經 `sync-upload-ahead -TempWorktree`（上游中途多一個無關 commit ac9d064）；NAS 主工作樹落後，已用 `merge-ff -BranchName origin/master` 快轉，本機 clone 同步到 c203e08。
+
+- 2026-10-27 b2-result-dryrun COMPLETE（execute-item）：`_audit.log` 行 `2026-10-27T10:05:10Z	exec-20261027-sgb-publish-contract-b2-result-dryrun	COMPLETE	items=94	user_prompt_hash=d226713b`；執行檔在 `executions/exec-20261027-sgb-publish-contract-b2-result-dryrun/`（含 `b2-gate-before.txt`／`b2-gate-after.txt`／`b2-red-saved.txt`／`b2-runner.txt`／`b2-selftests.txt`）。發布 `9280778`（5 檔：backend、SKILL.md、dryrun-contract／result-contract 兩個測試、baseline-subjects.txt），`verify-published` OK。
+  - spec-gate：C03-dryrun、C04-result-fields／result-used／statuses／partial-exit 修前 MISMATCH、修後 OK；`C13-categories 3` 由 SPEC-5 測試補上；`SUMMARY mismatches=14 new=0 stale=0`。
+  - 修前 RED：dry-run 測試 40 FAIL／23 PASS；result 測試 12 FAIL／3 PASS。
+  - `tests/run-offline.ps1`：`OFFLINE-TESTS: run=11 green=10 red=1 skipped-live=13`（唯一紅仍是 check-asset-shape 的 README 標題，歸 b7）。tests/self：`run=29 green=14 red=15`，同 baseline。
+  - 決定：exit code COMPLETED／ALREADY_SYNCED 0、FAILED 1、BLOCKED 2、PARTIAL 3；`-DryRun` 對 7 個 action 做零副作用預演（remove、move、publish、revert-and-sync、remove-commit、nas-commit-native、fetch-upstream-ref），其餘 8 個回 BLOCKED `DRYRUN_UNSUPPORTED`；`verified` 目前只做推送後 ls-remote 探測，完整檢查留 b6。版本號不動（b7）。
+  - 待辦：`baseline-subjects.txt` 檔頭仍寫 v2.19.0／21 mismatches（過時），b7 順手更新。
