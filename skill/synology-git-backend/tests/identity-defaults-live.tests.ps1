@@ -8,6 +8,7 @@
 # Read-only actions only (list/status) against the throwaway repo.
 # Exit: 0 pass or skip, 1 fail
 $ErrorActionPreference = 'Stop'
+$sgbAuditLog = Join-Path ([IO.Path]::GetTempPath()) "sgb-live-audit-$PID.log"   # b12: audit logs never go into the asset directory
 $root = Join-Path $PSScriptRoot '..'
 $ps1 = Join-Path $root 'synology-git-backend.ps1'
 . (Join-Path $root 'identity-defaults.ps1')
@@ -34,7 +35,7 @@ function Invoke-NasSsh {
 
 function Invoke-Backend([string[]]$ArgList) {
     $eap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-    $out = & powershell -NoProfile -ExecutionPolicy Bypass -File $ps1 @ArgList 2>&1 | ForEach-Object { "$_" }
+    $out = & powershell -NoProfile -ExecutionPolicy Bypass -File $ps1 @ArgList -AuditLogPath $sgbAuditLog 2>&1 | ForEach-Object { "$_" }
     $code = $LASTEXITCODE; $ErrorActionPreference = $eap
     return @{ code = $code; text = ($out -join "`n") }
 }

@@ -8,6 +8,7 @@
 #   W1  write verifies the uploaded file on the remote (size match) and reports OK
 # ASCII only. Exit: 0 pass, 1 fail
 $ErrorActionPreference = 'Stop'
+$sgbAuditLog = Join-Path ([IO.Path]::GetTempPath()) "sgb-live-audit-$PID.log"   # b12: audit logs never go into the asset directory
 $scriptPath = Join-Path (Split-Path -Parent $PSScriptRoot) 'synology-git-backend.ps1'
 $RemoteHost = 'rumi725p.synology.me'; $Port = 23231; $SshUser = 'root'
 $SshKey = Join-Path $env:USERPROFILE '.ssh\id_ed25519'
@@ -24,7 +25,7 @@ function Invoke-NasSsh([string]$Cmd) {
 }
 function Invoke-Backend([string]$Work, [string[]]$Extra) {
     $p = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-    try { $o = & powershell -NoProfile -ExecutionPolicy Bypass -File $scriptPath -RemoteHost $RemoteHost -Port $Port -SshUser $SshUser -SshKey $SshKey -RemoteRoot $Work @Extra 2>&1; $c = $LASTEXITCODE } finally { $ErrorActionPreference = $p }
+    try { $o = & powershell -NoProfile -ExecutionPolicy Bypass -File $scriptPath -RemoteHost $RemoteHost -Port $Port -SshUser $SshUser -SshKey $SshKey -RemoteRoot $Work -AuditLogPath $sgbAuditLog @Extra 2>&1; $c = $LASTEXITCODE } finally { $ErrorActionPreference = $p }
     return [pscustomobject]@{ Code = $c; Out = (($o | ForEach-Object { "$_" }) -join "`n") }
 }
 try {

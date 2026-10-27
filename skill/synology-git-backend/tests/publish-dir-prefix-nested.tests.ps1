@@ -5,6 +5,7 @@
 # cover new files in nested subdirectories (old pitfall: noise-guard refused them).
 # ASCII only. Exit: 0 pass, 1 fail
 $ErrorActionPreference = 'Stop'
+$sgbAuditLog = Join-Path ([IO.Path]::GetTempPath()) "sgb-live-audit-$PID.log"   # b12: audit logs never go into the asset directory
 $scriptPath = Join-Path (Split-Path -Parent $PSScriptRoot) 'synology-git-backend.ps1'
 $RemoteHost = 'rumi725p.synology.me'; $Port = 23231; $SshUser = 'root'
 $SshKey = Join-Path $env:USERPROFILE '.ssh\id_ed25519'
@@ -24,7 +25,7 @@ try {
     $mk = "mkdir -p '$bare' '$work' && cd '$bare' && git init --bare -q && cd '$work' && git clone -q '$bare' . 2>/dev/null; git config user.email t@t.co && git config user.name t && git checkout -q -B master && mkdir -p evidence && echo seed > evidence/old.txt && git add -A && git commit -q -m seed && git push -q -u origin master && mkdir -p evidence/diffs && echo a > evidence/new1.txt && echo b > evidence/diffs/a.diff && echo c > evidence/diffs/b.diff"
     Invoke-NasSsh $mk | Out-Null
     $p = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-    try { $o = & powershell -NoProfile -ExecutionPolicy Bypass -File $scriptPath -RemoteHost $RemoteHost -Port $Port -SshUser $SshUser -SshKey $SshKey -RemoteRoot $work -Action publish -MessageFile $msg -Paths 'evidence/' 2>&1 } finally { $ErrorActionPreference = $p }
+    try { $o = & powershell -NoProfile -ExecutionPolicy Bypass -File $scriptPath -RemoteHost $RemoteHost -Port $Port -SshUser $SshUser -SshKey $SshKey -RemoteRoot $work -Action publish -MessageFile $msg -Paths 'evidence/' -AuditLogPath $sgbAuditLog 2>&1 } finally { $ErrorActionPreference = $p }
     $out = ($o | ForEach-Object { "$_" }) -join "`n"
     if ($out -match 'refused') { $failures += 'publish refused nested files as noise' }
     $cnt = Invoke-NasSsh "cd '$work' && git ls-tree -r HEAD --name-only | grep -c 'evidence/'"

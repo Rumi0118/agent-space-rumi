@@ -15,6 +15,7 @@
 param([string]$Only = 'all')
 
 $ErrorActionPreference = 'Stop'
+$sgbAuditLog = Join-Path ([IO.Path]::GetTempPath()) "sgb-live-audit-$PID.log"   # b12: audit logs never go into the asset directory
 $scriptPath = Join-Path (Split-Path -Parent $PSScriptRoot) 'synology-git-backend.ps1'
 
 $RemoteHost = 'rumi725p.synology.me'
@@ -50,7 +51,7 @@ function New-Repo([string]$Name, [bool]$Conflict) {
 function Invoke-Backend([string]$Work, [string[]]$Extra) {
     $prev = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
     try {
-        $out = & powershell -NoProfile -ExecutionPolicy Bypass -File $scriptPath -RemoteHost $RemoteHost -Port $Port -SshUser $SshUser -SshKey $SshKey -RemoteRoot $Work @Extra 2>&1
+        $out = & powershell -NoProfile -ExecutionPolicy Bypass -File $scriptPath -RemoteHost $RemoteHost -Port $Port -SshUser $SshUser -SshKey $SshKey -RemoteRoot $Work -AuditLogPath $sgbAuditLog @Extra 2>&1
         $code = $LASTEXITCODE
     } finally { $ErrorActionPreference = $prev }
     return [pscustomobject]@{ Code = $code; Out = (($out | ForEach-Object { "$_" }) -join "`n") }

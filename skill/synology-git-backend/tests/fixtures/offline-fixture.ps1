@@ -86,7 +86,11 @@ function Invoke-FixtureBackend {
     $stub = Join-Path $PSScriptRoot 'ssh-stub.ps1'
     $q = { param($s) "'" + ($s -replace "'", "''") + "'" }
     $tokens = @($BackendArgs | ForEach-Object { if ($_ -match '^-[A-Za-z]') { $_ } else { & $q $_ } })
-    $line = "& $(& $q $Backend) -Action $Action -RemoteHost nas.test.invalid -Port 22 -SshUser stub -SshKey $(& $q $Fixture.Key) -RemoteRoot $(& $q $Fixture.RemoteRoot) " + ($tokens -join ' ')
+    # b12: audit logs go to a per-fixture file (removed with the fixture), never into the asset directory next to the backend;
+    # a caller that passes its own -AuditLogPath keeps it. Without this, every publish/write run appended to the gitignored
+    # ~*-audit.log files in the asset directory, so a concurrent run-self-tests saw the directory change and went RED.
+    $auditArg = if (@($BackendArgs) -contains '-AuditLogPath') { '' } else { " -AuditLogPath $(& $q (Join-Path $Fixture.Root 'audit.log'))" }
+    $line = "& $(& $q $Backend) -Action $Action -RemoteHost nas.test.invalid -Port 22 -SshUser stub -SshKey $(& $q $Fixture.Key) -RemoteRoot $(& $q $Fixture.RemoteRoot)$auditArg " + ($tokens -join ' ')
     $wrap = Join-Path $Fixture.Root ('wrap-' + [guid]::NewGuid().ToString('N').Substring(0, 6) + '.ps1')
     [IO.File]::WriteAllText($wrap, ". $(& $q $stub)`n$line`nexit `$LASTEXITCODE`n", [Text.UTF8Encoding]::new($true))
     $names = @('SGB_STUB_BASH', 'SGB_STUB_LOG', 'SGB_STUB_FAIL', 'SGB_STUB_FAIL_MATCH', 'SGB_STUB_STDERR', 'SGB_STUB_STDERR_MATCH', 'SGB_STUB_FAIL_AFTER_MATCH', 'SGB_STUB_FAIL_AFTER_TEXT') + @($Env.Keys)

@@ -6,6 +6,7 @@
 # Every case asserts the NAS main working tree `git status --porcelain` is identical before and after.
 # ASCII only. Exit: 0 pass, 1 fail
 $ErrorActionPreference = 'Stop'
+$sgbAuditLog = Join-Path ([IO.Path]::GetTempPath()) "sgb-live-audit-$PID.log"   # b12: audit logs never go into the asset directory
 $scriptPath = Join-Path (Split-Path -Parent $PSScriptRoot) 'synology-git-backend.ps1'
 $RemoteHost = 'rumi725p.synology.me'; $Port = 23231; $SshUser = 'root'
 $SshKey = Join-Path $env:USERPROFILE '.ssh\id_ed25519'
@@ -31,8 +32,9 @@ function New-Map($items) {
 }
 function Invoke-Sua([string]$map, [string[]]$extra) {
     $p = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    $sgbAud = if (@($extra) -contains '-AuditLogPath') { @() } else { @('-AuditLogPath', $sgbAuditLog) }
     try {
-        $o = & powershell -NoProfile -ExecutionPolicy Bypass -File $scriptPath -RemoteHost $RemoteHost -Port $Port -SshUser $SshUser -SshKey $SshKey -RemoteRoot $work -Action sync-upload-ahead -FileMapFile $map -MessageFile $msg @extra 2>&1
+        $o = & powershell -NoProfile -ExecutionPolicy Bypass -File $scriptPath -RemoteHost $RemoteHost -Port $Port -SshUser $SshUser -SshKey $SshKey -RemoteRoot $work -Action sync-upload-ahead -FileMapFile $map -MessageFile $msg @sgbAud @extra 2>&1
         $code = $LASTEXITCODE
     } finally { $ErrorActionPreference = $p }
     return [pscustomobject]@{ Code = $code; Out = (($o | ForEach-Object { "$_" }) -join "`n") }

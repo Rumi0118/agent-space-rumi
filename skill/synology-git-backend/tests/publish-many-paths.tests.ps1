@@ -5,6 +5,7 @@
 # Windows command-line limit (classify step used to build ONE ssh command for all paths).
 # ASCII only. Exit: 0 pass, 1 fail
 $ErrorActionPreference = 'Stop'
+$sgbAuditLog = Join-Path ([IO.Path]::GetTempPath()) "sgb-live-audit-$PID.log"   # b12: audit logs never go into the asset directory
 $scriptPath = Join-Path (Split-Path -Parent $PSScriptRoot) 'synology-git-backend.ps1'
 $RemoteHost = 'rumi725p.synology.me'; $Port = 23231; $SshUser = 'root'
 $SshKey = Join-Path $env:USERPROFILE '.ssh\id_ed25519'
@@ -25,7 +26,7 @@ try {
     Invoke-NasSsh $mk | Out-Null
     $paths = (1..$n | ForEach-Object { "some/deeply/nested/directory/for/length/file-with-a-long-name-number-$_.txt" }) -join ','
     $p = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-    try { $o = & powershell -NoProfile -ExecutionPolicy Bypass -File $scriptPath -RemoteHost $RemoteHost -Port $Port -SshUser $SshUser -SshKey $SshKey -RemoteRoot $work -Action publish -MessageFile $msg -Paths $paths 2>&1; $code = $LASTEXITCODE } finally { $ErrorActionPreference = $p }
+    try { $o = & powershell -NoProfile -ExecutionPolicy Bypass -File $scriptPath -RemoteHost $RemoteHost -Port $Port -SshUser $SshUser -SshKey $SshKey -RemoteRoot $work -Action publish -MessageFile $msg -Paths $paths -AuditLogPath $sgbAuditLog 2>&1; $code = $LASTEXITCODE } finally { $ErrorActionPreference = $p }
     $out = ($o | ForEach-Object { "$_" }) -join "`n"
     if ($out -match "too long") { $failures += 'command line too long' }
     $cnt = Invoke-NasSsh "cd '$work' && git ls-tree -r HEAD --name-only | grep -c file-with-a-long-name"

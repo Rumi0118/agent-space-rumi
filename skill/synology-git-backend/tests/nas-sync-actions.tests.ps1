@@ -21,6 +21,7 @@
 param([string]$Only = 'all')
 
 $ErrorActionPreference = 'Stop'
+$sgbAuditLog = Join-Path ([IO.Path]::GetTempPath()) "sgb-live-audit-$PID.log"   # b12: audit logs never go into the asset directory
 $scriptPath = Join-Path (Split-Path $PSScriptRoot -Parent) 'synology-git-backend.ps1'
 $src = [System.IO.File]::ReadAllText($scriptPath, [System.Text.Encoding]::UTF8)
 
@@ -213,7 +214,7 @@ if ($Only -eq 'no-crlf-pollution' -or $Only -eq 'all') {
 
         & powershell -NoProfile -ExecutionPolicy Bypass -File $scriptPath `
             -Action sync-upload-ahead -RemoteHost $RemoteHost -Port $Port -SshUser $SshUser -SshKey $SshKey `
-            -RemoteRoot $workRoot -FileMapFile $fileMapPath -MessageFile $msgPath -Force | Out-Null
+            -RemoteRoot $workRoot -FileMapFile $fileMapPath -MessageFile $msgPath -Force -AuditLogPath $sgbAuditLog | Out-Null
         Assert-Equal 0 $LASTEXITCODE "sync-upload-ahead live invocation against disposable NAS repo must succeed"
 
         $hexDump = Invoke-NasSsh "cd '$workRoot' && git show HEAD:crlf-check.txt | od -An -tx1"

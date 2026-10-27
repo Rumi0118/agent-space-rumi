@@ -13,6 +13,7 @@
 # SPEC-8.1  RR3, RR4: scoped read and scoped write with the main tree HEAD and dirty files left untouched
 # ASCII only. Exit: 0 pass, 1 fail
 $ErrorActionPreference = 'Stop'
+$sgbAuditLog = Join-Path ([IO.Path]::GetTempPath()) "sgb-live-audit-$PID.log"   # b12: audit logs never go into the asset directory
 $scriptPath = Join-Path (Split-Path -Parent $PSScriptRoot) 'synology-git-backend.ps1'
 $RemoteHost = 'rumi725p.synology.me'; $Port = 23231; $SshUser = 'root'
 $SshKey = Join-Path $env:USERPROFILE '.ssh\id_ed25519'
@@ -31,7 +32,7 @@ function Invoke-NasSsh([string]$Cmd) {
 function Invoke-Backend([string[]]$Extra) {
     $p = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
     try {
-        $o = & powershell -NoProfile -ExecutionPolicy Bypass -File $scriptPath -RemoteHost $RemoteHost -Port $Port -SshUser $SshUser -SshKey $SshKey -RemoteRoot $work @Extra 2>&1
+        $o = & powershell -NoProfile -ExecutionPolicy Bypass -File $scriptPath -RemoteHost $RemoteHost -Port $Port -SshUser $SshUser -SshKey $SshKey -RemoteRoot $work -AuditLogPath $sgbAuditLog @Extra 2>&1
         $code = $LASTEXITCODE
     } finally { $ErrorActionPreference = $p }
     return [pscustomobject]@{ Code = $code; Out = (($o | ForEach-Object { "$_" }) -join "`n") }

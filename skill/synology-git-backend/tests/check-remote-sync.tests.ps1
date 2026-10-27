@@ -10,6 +10,7 @@
 # Exit: 0 pass, 1 fail
 
 $ErrorActionPreference = 'Stop'
+$sgbAuditLog = Join-Path ([IO.Path]::GetTempPath()) "sgb-live-audit-$PID.log"   # b12: audit logs never go into the asset directory
 $root = Join-Path $PSScriptRoot '..'
 $backend = Join-Path $root 'synology-git-backend.ps1'
 $failures = @()
@@ -88,7 +89,7 @@ try {
     $ErrorActionPreference = 'Continue'   # native stderr (git progress) must not abort the run
     & powershell -NoProfile -ExecutionPolicy Bypass -File $backend `
         -Action sync-upload-ahead -RemoteHost $identity.RemoteHost -Port $identity.Port -SshUser $identity.SshUser `
-        -SshKey $identity.SshKey -RemoteRoot $identity.RemoteRoot -FileMapFile $fileMapPath -MessageFile $msgPath -Force 2>&1 | Out-Null
+        -SshKey $identity.SshKey -RemoteRoot $identity.RemoteRoot -FileMapFile $fileMapPath -MessageFile $msgPath -Force -AuditLogPath $sgbAuditLog 2>&1 | Out-Null
     $upCode = $LASTEXITCODE
     $ErrorActionPreference = $prevEAP
     if ($upCode -ne 0) { $failures += "publish into the throwaway repo failed (exit $upCode)" }
@@ -105,7 +106,7 @@ try {
             & $backend -Action read `
                 -RemoteHost $identity.RemoteHost -Port $identity.Port -SshUser $identity.SshUser `
                 -SshKey $identity.SshKey -RemoteRoot $identity.RemoteRoot `
-                -RemotePath $t.remote -LocalFile $tmpFile 2>&1 | Out-Null
+                -RemotePath $t.remote -LocalFile $tmpFile -AuditLogPath $sgbAuditLog 2>&1 | Out-Null
         } catch {
             $failures += "read failed for remote $($t.remote): $_"
             continue
