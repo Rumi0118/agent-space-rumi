@@ -1,0 +1,13 @@
+# todo：close-check-rumi 步驟 5「封存已解決 item＋改 STATE 列＋新增 item」固定動作包成 wrapper（2026-10-22）
+
+## 現象
+2026-10-22 `/close-check-rumi` 步驟 5 要把一筆 RESOLVED 的 item 從 `items/` 搬到 `archive/`、把它在 `STATE.md` 的列改指 `archive/` 並標已解決、再新增一筆 item 與其 STATE 列，全部在同一個 commit 發布。本輪是手寫 Python 改 STATE 列（讀檔、assert 該列唯一、換路徑、換狀態欄、在最後一列後插入新列、保留原換行風格），再手組 `fm.json`，用 `synology-git-backend.ps1 -Action sync-upload-ahead -TempWorktree -FileMapFile ... -DeletePaths <舊路徑> -BaseCommit <上游 sha>` 發布。整串不需要 LLM 判斷，每次收尾都會重寫一次。
+- 重驗方式：manual: 需要人確認要不要做成 wrapper action（共享腳本資產）；固化後 `synology-agent-script` 或 `synology-git-backend` 的 action 清單應出現對應 verb（例如 archive-resolved-item）。
+
+## 為什麼 agent 不能直接處理
+這是新增 `synology-agent-script`／`synology-git-backend` 的 action，屬共享腳本資產的設計取捨，需要使用者決定值不值得做；與既有 `todo-archive-item-helper-header-mismatch-20261021`、`todo-nas-item-file-publish-wrapper-20261008` 的範圍要先釐清是否合併。收尾流程不能順手改共享腳本。
+
+## 建議下一步
+1. 先對照上述兩個既有 item，決定合併或獨立。
+2. 若做：輸入為「要封存的 item 路徑、已解決說明、新 item 檔案清單」，輸出為單一 `sync-upload-ahead` 發布，內部自動讀最新上游 sha 當 `-BaseCommit`，並跑 `check-state-items-consistency.ps1 -FixOrphan` 後才發布。
+3. 同時在 `close-check-rumi` 與 `framework-lifecycle` 的說明補上：NAS 主樹快轉用 `merge-ff -BranchName origin/master`（不是 `master`），見 [[close-check-rumi-item-20261022-133000-7e3a-a1f4-f3c9-phenomena-superseded-merge-ff-origin-master]]。
