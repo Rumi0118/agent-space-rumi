@@ -282,7 +282,7 @@
 16. 【/sgb-spec-gate】SKILL 新增 `## SPEC gate (/sgb-spec-gate)` 節（題目 sgb-1..9，英文 ASCII）、機械腳本 `tests/spec-gate/check-sgb-spec.ps1`、`commands/sgb-spec-gate.md`、`install/manifest/install-items.json` 項目、部署副本與來源 byte-equal；結果 JSON 欄位與 DryRun 檢查「立即強制」（缺即 FAIL）；在本次改動上腳本 exit 0，且新鮮 subagent 對 sgb-2..9 答是並附 evidence。證據：腳本輸出＋subagent 逐題答案貼入 item；故意破壞一項（如移除一個 JSON 欄位）時腳本確實 FAIL 的紀錄。
 17. 【治本原則】本次每個改動都對應一個已證實的契約缺陷，且同一改動有新增或修改的測試能重現該缺陷（修前 FAIL、修後 PASS）；不新增平行發布引擎、不新增獨立狀態管理系統、不只改自然語言規則。證據：缺陷↔改動↔測試對照表寫入 item，修前 FAIL 輸出留存。
 18. 【SPEC 優先】item 舊描述與 SPEC 衝突處以 SPEC 為準，衝突點與採用理由記錄於 item；若發現 SPEC 與實際架構衝突，只列證據與最小修正建議，不自行擴大範圍。證據：item 內衝突紀錄（無衝突則明寫無）。
-19. 【live 範圍】live 測試只對 NAS `/tmp/sgb-*` 拋棄式 repo 進行，結束後清理；真實遠端發布驗證只對 `agent-space-rumi` 做且僅一次，並以 `verify-published` 與 `nas-rev-sync` 的輸出佐證；最終回報明寫是否已完成真實發布驗證。證據：live 輸出、發布 commit SHA 與 verify 輸出貼入 item。
+19. 【live 範圍】item 內記錄的 live 測試輸出，其遠端皆為 NAS `/tmp/sgb-*` 拋棄式 repo 且已清理；真實遠端發布驗證只對 `agent-space-rumi` 做，item 內恰有一筆該驗證紀錄（含其 commit SHA 與 `verify-published`、`nas-rev-sync` 的輸出），它在執行階段（某個 branch 內）完成、不是收尾後才發生的事；最終回報明寫是否已完成真實發布驗證。證據：item 內 live 輸出與該筆驗證紀錄；是（恰一筆且對象是 `agent-space-rumi`、其餘 live 遠端都是 `/tmp/sgb-*`）／否。
 20. 【不碰的範圍】未修改 permission-lifecycle hooks、`agent-framework` 下既有呼叫端指令與 `land-changes.ps1`、`synology-agent-script.ps1` wrapper（已拆至 `todo-sgb-spec-hooks-alignment-20261020`、`todo-sgb-spec-callers-alignment-20261020`，兩檔存在）；未動 `agent-framework`／`agent-knowledge`／`agent-workspace` 三個 repo；`agent-workspace` 的 `stash@{0}` 前後不變；未新增或擴大任何 allow rule。證據：實作前後 NAS 對三 repo 的 `git status`／`stash list` 比對、變更檔清單、settings 檔差異為零。
 21. 【既有 skill 規則仍成立】`synology-git-backend` 的 `SKILL.md` 與 `README.md` 既有規則在改動後仍成立（`check-asset-shape`、`call-convention-v2171`、`check-version-and-publish-scope` 等既有測試通過；SKILL 無非 ASCII；不另建 CHECKLIST.md）；`[[asset-set]]` 檔案形狀仍符合。證據：測試輸出。
 22. 【QA】新開的 `qa-coverage-verifier` subagent 逐條驗證本 Contract 全部標準並給出證據，另執行 `check-references.ps1` 與 `check-state-items-consistency.ps1`；所有未通過項修正後重驗，不縮小驗證範圍。證據：QA 報告與兩支腳本輸出貼入 item。
@@ -310,6 +310,19 @@
 | R15 | 不需要使用者介入可以產出符合要求的成果；需要授權時停下來提出明確請求 | 23 |
 | R16 | 不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩 | 21, 23 |
 | R17 | 選這項的原因：使用者指定最優先；它是 19 個症狀 item 的機制源頭，稽核（item A／A2／B／C 節）已完成，可直接進 Contract。 | 範圍外：這是選項理由的說明，非待驗收的行為要求 |
+| R18 | 先閱讀目標專案的 `README.md`，確認完成條件；稽核 `synology-git-backend.ps1`、`SKILL.md`、相關測試、permission hooks、呼叫端及 repo 實際發布拓撲。 | 範圍外：已完成的只讀稽核（本 item 的 A、A2、B、C 節）與 `/project-run` 載入時讀 README 的動作，不是待驗收的成果 |
+| R19 | 特別調查：`sync-upload-ahead -DryRun` 有無預演效果；`publish -Paths`、`-IgnoreNoise`、`-Force` 的範圍與安全差異；非 bare 已 checkout repo 與雙跳發布；hook 與 SKILL 合法呼叫形式是否一致；成功、部分成功、回應遺失與重試是否重複 commit 或錯報成功；是否有可由固定契約取代的重複診斷與人工決策。 | 1-12 |
+| R20 | 先提出已證實的缺陷、對應證據、最小修正方案及驗收測試，再開始修改。 | 17, 24 |
+| R21 | 優先修正既有 action、結果格式、錯誤處理、呼叫契約及測試，只有證明既有能力不足才新增最小必要能力；不得只增加自然語言規則而不測試程式行為；不得另建平行發布引擎或重複狀態管理系統。 | 17 |
+| R22 | 不得把 `-Force` 當通用解法、不得假設 `-DryRun` 有效，也不得為了通過發布而清理、覆寫、stash、reset 或提交其他 Agent 的變更；不得擴大 permission allow rules，權限拒絕時先確認合法呼叫形式及拒絕原因。 | 1, 5, 20, 23 |
+| R23 | 修改後同步更新必要文件與測試，執行相關回歸測試，並以實際證據驗收。 | 11, 15, 21 |
+| R24 | 不要為了驗證而擅自發布到真實遠端、操作其他 Agent 的檔案或執行破壞性動作；需要授權時先停止並提出明確請求。 | 19, 20, 23 |
+| R25 | 完成條件：明確的發布生命週期、action 選擇規則、停止條件及完成條件；Dry-run 真實行為已證實且零副作用；範圍外變更不會被意外提交或修改；權限拒絕及發布失敗不再引發無限嘗試；結果能區分完整成功、已同步、阻擋、失敗及部分成功；重試前先查明實際狀態；關鍵行為有自動化測試，文件、實作及 hooks 一致。 | 1-12 |
+| R26 | 請依照專案既有 Contract → Plan → Execute → QA 流程執行；Contract 與 QA 不可省略，Plan 與 Execute 的工作量依任務複雜度決定。 | 22, 24 |
+| R27 | 先完成只讀稽核及計畫，再依計畫實作。若發現原規格與實際架構衝突，先列出證據與最小修正建議，不得自行擴大範圍。 | 18 |
+| R28 | 最終回報只需包含：已證實的根因、實際修改、測試結果、尚未解決的阻擋，以及是否已完成真實發布驗證。不得把未執行的驗證描述成已通過。 | 19, 23 |
+| R29 | 希望先完成 synology-git-backend 新 SPEC 的CHECK 然後再用 CHECK 來協助 SPEC 的實現 | 16 |
+| R30 | 依照 SPEC 處理；遇到缺口先自己走現成的工具，不把工作轉給使用者。 | 18；其餘為範圍外：這是 `/project-run` 的流程規則（SKILL 的「何時問使用者」節），不是本任務的產出 |
 
 ## 進度紀錄（2026-10-20，一般 session 手動流程，不用 /project-run）
 
@@ -360,7 +373,7 @@ AskUserQuestion 回答（逐字）：
 ## State Tracker
 
 - 本地佇列：已回收 0、待回收 0、BLOCKED 1（無法取消）、取消 0；`--handoff` 完成，分類由 `/project-run` 自己做
-- 流程：`/project-run`，Contract 修訂（header、AC24、R1／R2）已 check-contract-ready GREEN 並發布（上游 `0bbcf63`）；重現紀錄已發布到 20261025 item（`fbbfb3b`）；下一步：轉資料夾 item（單獨 commit）→ Contract 審查 → baseline → execute-division（Plan 要先決定 C14）
+- 流程：`/project-run`，Contract 修訂（header、AC24、R1／R2）已 check-contract-ready GREEN 並發布（上游 `0bbcf63`）；重現紀錄已發布到 20261025 item（`fbbfb3b`）；已轉資料夾 item（`158d5e6`）；Contract 審查第 1 輪 CONTINUE，已補對照表與 AC19；下一步：發布 → 審查第 2 輪 → baseline → execute-division（Plan 要先決定 C14）
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -388,4 +401,29 @@ GREEN: Contract is ready (24 acceptance criteria, 17 correspondence rows)
 ```
 exit=0
 - 2026-10-27 發布前發現本機副本落後上游：上游已有 `## 簡化檢查` 段與「待回收 1」的佇列列，本機副本沒有；以上游為底重套本輪修訂後再發布（backend 的 baseline 守衛攔下直接覆寫）。
-- 2026-10-27 發布 Contract 修訂：NAS 主工作樹落後（HEAD `3ba0760`、上游 `750dbd6`）使 baseline 守衛拒絕；用現成的 `merge-ff -BranchName origin/master` 快轉後，以 `-BaseCommit 750dbd68…`、不帶強制旗標發布，上游 `750dbd6..0bbcf63`。同輪把重現紀錄追記到 [[todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025]] 並發布（`0bbcf63..fbbfb3b`）。
+- 2026-10-27 轉資料夾 item：`items/todo-sgb-publish-contract-spec-20261020/item.md`（純 rename、內容逐字），STATE 連結已更新並發布（`158d5e6`）。注意：`write-commit` 不讀 `-Paths`（只提交 `-RemotePath`），多檔變更改用 `write`／`remove` 後 `publish -Paths`。
+- 2026-10-27 Contract 審查第 1 輪（`check-contract-review.ps1 -Dispatch`／`-AnswerFile`，fresh agent）：Q1 否（對照表漏了原文的調查／完成條件／最終回報等句與 2026-10-20、2026-10-27 的使用者話）、Q2 否（AC19 寫成「要等發布後才成立」）、Q3 是；CONTINUE。已補 R18～R30 並把 AC19 改成總檢查當下可判定的寫法（真實發布驗證在執行階段完成、item 內恰一筆）；`check-contract-ready` GREEN（24 條驗收、30 列對照）；下一步：發布後 `-Dispatch` 第 2 輪。
+NAS 主工作樹落後（HEAD `3ba0760`、上游 `750dbd6`）使 baseline 守衛拒絕；用現成的 `merge-ff -BranchName origin/master` 快轉後，以 `-BaseCommit 750dbd68…`、不帶強制旗標發布，上游 `750dbd6..0bbcf63`。同輪把重現紀錄追記到 [[todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025]] 並發布（`0bbcf63..fbbfb3b`）。
+
+Label: contract-ready-after-review-1
+Recorded command: powershell -NoProfile -Command & 'C:\Users\rumilu\.claude\agent-framework\skills\project-run\script\check-contract-ready.ps1' -ItemPath 'C:\Users\rumilu\.claude\agent-space-rumi\project\synology-agent-script-maintain\items\todo-sgb-publish-contract-spec-20261020\item.md'; exit $LASTEXITCODE
+```text
+GREEN: Contract is ready (24 acceptance criteria, 30 correspondence rows)
+```
+exit=0
+
+
+## Contract review log
+
+Dispatch issued for round 1.
+
+### Contract review round 1
+
+```text
+contract-review-1 | no | evidence: item.md:10-51, item.md:292-312, item.md:333, item.md:358 | deviation: The correspondence table (R1-R17) leaves out sentences of the user's verbatim instruction recorded in the item. It has no row and no out-of-scope mark for the original instruction text at item.md:10-51, one example is item.md:51 final-report sentence. The table also misses the 2026-10-20 instruction at item.md:333 and the 2026-10-27 instructions at item.md:358.
+contract-review-2 | no | evidence: item.md:285, project-run SKILL.md section 15 point 2 | deviation: Criterion 19 can only be true after an outside event. It requires the one real remote publish to agent-space-rumi, with its commit SHA and verify output pasted into the item. Section 15 point 2 says a check that holds only after a publish is never a criterion; it must be recorded as post-closeout verification.
+contract-review-3 | yes | evidence: item.md:277-290 | deviation:
+```
+
+Verdict: CONTINUE (round 1, no on question 1,2)
+Script output (exit 1): CONTINUE: round 1, no on question 1,2; amend the Contract (SKILL section 15 point 6), run check-contract-ready.ps1, commit, then -Dispatch for a new fresh reviewer
