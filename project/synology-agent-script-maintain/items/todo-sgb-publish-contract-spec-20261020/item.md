@@ -377,7 +377,7 @@ AskUserQuestion 回答（逐字）：
 ## State Tracker
 
 - 本地佇列：已回收 0、待回收 0、BLOCKED 1（無法取消）、取消 0；`--handoff` 完成，分類由 `/project-run` 自己做
-- 流程：`/project-run`，Contract 修訂（header、AC24、R1／R2）已 check-contract-ready GREEN 並發布（上游 `0bbcf63`）；重現紀錄已發布到 20261025 item（`fbbfb3b`）；已轉資料夾 item（`158d5e6`）；Contract 審查：舊週期第 2 輪 STOP、已寫交接紀錄；新週期第 1 輪 Q2 否（AC14 無固定起點，已改 v2.23.0）、第 2 輪三題全是，PASS，Contract 定案（25 條驗收、33 列對照）；baseline 已跑完（見 Session Log）；Reuse／Plan／Divide 已寫入下方 `## Plan`；下一步：build-execute-target → 依序派 B1..B8 給 execute-item
+- 流程：`/project-run`，Contract 修訂（header、AC24、R1／R2）已 check-contract-ready GREEN 並發布（上游 `0bbcf63`）；重現紀錄已發布到 20261025 item（`fbbfb3b`）；已轉資料夾 item（`158d5e6`）；Contract 審查：舊週期第 2 輪 STOP、已寫交接紀錄；新週期第 1 輪 Q2 否（AC14 無固定起點，已改 v2.23.0）、第 2 輪三題全是，PASS，Contract 定案（25 條驗收、33 列對照）；baseline 已跑完（見 Session Log）；Reuse／Plan／Divide 已寫入下方 `## Plan`；execute-target 已建（target-20261027-sgb-publish-contract）；b1-test-harness COMPLETE 並發布（c203e08）；下一步：派 b2-result-dryrun 給 execute-item；b7 另須處理 README 的 `## Upstream baseline rule` 標題（check-asset-shape 紅，AC15／AC21）
 
 ## Plan（execute-division，2026-10-27）
 
@@ -712,3 +712,9 @@ contract-review-3 | yes | evidence: item.md:267-290 (each judgment criterion, e.
 
 Verdict: PASS (round 2, all three questions yes)
 Script output (exit 0): PASS: round 2, all three questions yes; the Contract is fixed for the run
+
+- 2026-10-27 b1-test-harness COMPLETE（execute-item）：`_audit.log` 行 `2026-10-27T08:54:00Z	exec-20261027-sgb-publish-contract-b1-test-harness	COMPLETE	items=50	user_prompt_hash=69fb30eb`；執行檔在 `executions/exec-20261027-sgb-publish-contract-b1-test-harness/`。發布 `c203e08`（23 檔，皆在 tests/ 下），`verify-published` OK。
+  - spec-gate：C13-test-markers／C13-hardcoded-path／C13-offline-runner 修前 MISMATCH、修後 OK；C13-categories 仍缺 3、4、5（dry-run／冪等重試／雙跳，待 b2／b3 的行為修好後補離線測試，夾具已備）。baseline-subjects.txt 因此縮 24 行。
+  - `tests/run-offline.ps1`：`OFFLINE-TESTS: run=9 green=8 red=1 skipped-live=13`。唯一紅是 `check-asset-shape.tests.ps1`（README 有 `## Upstream baseline rule` 標題，asset-set 不允許）；base 上同樣紅，非 b1 造成。AC15／AC21 要求離線測試全 exit 0，此項歸 b7（AC21 明列 check-asset-shape）處理。
+  - tests/self：`SELF-TESTS: run=29 green=14 red=15`，仍是 15 支 baseline 紅（`todo-sgb-self-tests-15-red-pre-existing`），未修。
+  - 發布經 `sync-upload-ahead -TempWorktree`（上游中途多一個無關 commit ac9d064）；NAS 主工作樹落後，已用 `merge-ff -BranchName origin/master` 快轉，本機 clone 同步到 c203e08。
