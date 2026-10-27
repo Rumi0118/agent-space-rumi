@@ -377,7 +377,7 @@ AskUserQuestion 回答（逐字）：
 ## State Tracker
 
 - 本地佇列：已回收 0、待回收 0、BLOCKED 1（無法取消）、取消 0；`--handoff` 完成，分類由 `/project-run` 自己做
-- 流程：`/project-run`，Contract 修訂（header、AC24、R1／R2）已 check-contract-ready GREEN 並發布（上游 `0bbcf63`）；重現紀錄已發布到 20261025 item（`fbbfb3b`）；已轉資料夾 item（`158d5e6`）；Contract 審查第 1 輪 CONTINUE（已補對照表與 AC19）；第 2 輪 STOP，已寫交接紀錄並修 Contract（R31～R33、AC19、AC25、R28）；下一步：check-contract-ready → 發布 → -Dispatch 新週期第 1 輪 → baseline → execute-division（C14 對 AC25）
+- 流程：`/project-run`，Contract 修訂（header、AC24、R1／R2）已 check-contract-ready GREEN 並發布（上游 `0bbcf63`）；重現紀錄已發布到 20261025 item（`fbbfb3b`）；已轉資料夾 item（`158d5e6`）；Contract 審查：舊週期第 2 輪 STOP、已寫交接紀錄；新週期第 1 輪 Q2 否（AC14 無固定起點，已改 v2.23.0）、第 2 輪三題全是，PASS，Contract 定案（25 條驗收、33 列對照）；下一步：baseline（run-self-tests、consistency、spec-gate）→ execute-division（C14 對 AC25）
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -484,3 +484,16 @@ contract-review-3 | yes | evidence: item.md:265-290 (every judgment criterion na
 
 Verdict: CONTINUE (round 1, no on question 2)
 Script output (exit 1): CONTINUE: round 1, no on question 2; amend the Contract (SKILL section 15 point 6), run check-contract-ready.ps1, commit, then -Dispatch for a new fresh reviewer
+
+Dispatch issued for round 2.
+
+### Contract review round 2
+
+```text
+contract-review-1 | yes | evidence: item.md:10-51 and item.md:53-57 and item.md:243-253 against table rows R1-R33 at item.md:295-329; R18-R28 cover the original instruction sentences, and R1-R17, R29-R33 cover the later rulings and quotes | deviation:
+contract-review-2 | yes | evidence: item.md:265-291 (script- and test-decidable criteria are written as a named test's or script's result or exit code, e.g. AC1-10, 14, 15, 16, 21, 25; the two count-like criteria, AC15 and AC19, point to text stored in the item itself, and AC14 uses the fixed start point v2.23.0 decided by the gate script's exit 0); project-run SKILL.md section 15 points 2 and 7 | deviation:
+contract-review-3 | yes | evidence: item.md:267-290 (each judgment criterion, e.g. AC11, 12, 17, 18, 20, 22, 23, 24, names the location to look at, such as the SPEC sections, the item's recorded output, NAS git status/stash list comparison or the settings diff, and states what counts as yes) | deviation:
+```
+
+Verdict: PASS (round 2, all three questions yes)
+Script output (exit 0): PASS: round 2, all three questions yes; the Contract is fixed for the run
