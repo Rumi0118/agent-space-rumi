@@ -36,3 +36,37 @@ https://office.synology.com/oo/r/16XFPdwQk3aBKsamjabk8Ax10LFyLFUU#heading_id=2aS
 
 https://office.synology.com/oo/r/18oNmx22pyM2N17QyDUaJV5uJSd71Mad
 這邊是整組的每周報告
+
+---
+
+我需要整理我自己的每周報告
+1. 協助我確認每一項進度，用 ask 詢問我
+2. 協助我整理 auto 29 號會議的進度，用 ask 詢問我
+
+---
+
+（AskUserQuestion 回答）SVS：時程有更動，幫我參考全組週報 和PM表格https://office.synology.com/oo/r/13xdcggllZU3IfRlSVuBk3AO6fLSsFIB#tid=6 這件事情處理方式要記錄下來
+
+---
+
+（AskUserQuestion 回答）VPN plus server：Bug 目前已完成 幫我 bug 確認連結是 https://workplus.synology.inc/key/VPN_PLUS/issues?page=1&sortBy=serialNumber&order=DESC&query=%5B%5B%22category%22,%22Milestone%22%5D,%5B%22operator%22,%22%3D%22%5D,%5B%22value%22,%2214429%22%5D%5D#rid=4448 升級測試連結是 https://qchecker.synology.qc/?report=26749 升級測試還沒跑 另外接下來的問題用中文問我
+
+---
+
+（AskUserQuestion 回答）Mesh：長期任務，沒特別事情不用更新 幫我加一條"協助 Edward 更換 CAP RT6600ax (emmc life low)"
+
+---
+
+（AskUserQuestion 回答）Bug Status：https://qc-dashboard.synology.qc/BugPage/Index#165 https://qc-dashboard.synology.qc/progress-review/index 我自己手動都到這裡查 先嘗試看看這邊可不可行
+
+---
+
+（AskUserQuestion 回答）HW reset：default 值這件事情要等他們處理好才能進行下一步 他們處理會記錄在這裡 https://workplus.synology.inc/key/SNM/issues/307
+
+---
+
+（AskUserQuestion 回答）UI autotest：這邊測項處理進度主要在這裡 /home/jenkins/agent-workspace/synocam/synocam-web-ui-autotest
+
+---
+
+（AskUserQuestion 回答）會議專案進度表：那個表格內部不要動

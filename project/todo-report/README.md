@@ -22,6 +22,21 @@ kind: project
 - SNQ 整組每周報告（週會，每週一 14:00～15:00 @10B101；我是參與者，不是 Host）：從中蒐集指派給我的任務、release 時程與跟我主持的會議有關的提醒，整理進 `STATE.md`。每週一檔 `meetings/snq-weekly/<YYYY-MM-DD>.md`（日期＝週會當天），存該週段落、拿掉截圖
   - 線上文件：https://office.synology.com/oo/r/18oNmx22pyM2N17QyDUaJV5uJSd71Mad ——頂端是常駐資訊（會議時間、時程、各會議 owner），下面每週一段，最新在上，以「==== MM/DD 會議內容結束 ====」分隔；匯出約 1.2 MB，含 base64 截圖
 
+## 週報各項進度的查法
+
+整理每週 report 時，逐項用下列方法查現況，再用 AskUserQuestion（中文）向使用者確認。
+
+- SVS 時程異動：
+  1. 匯出 PM 時程表 https://office.synology.com/oo/r/13xdcggllZU3IfRlSVuBk3AO6fLSsFIB#tid=6 ：`synoagentcli office export --link-id <URL> --format ms --ms-extension xlsx -o <暫存>.xlsx`（`--format xlsx` 無效、不會產檔）。
+  2. 用 openpyxl（`read_only=True, data_only=True`）讀：每週一個分頁（例「Oct 30, 2026 (WIP)」），B 欄 Milestone、C～F 欄 Start／Finish／Owner／Done；最新分頁與前一週分頁逐列比對日期。
+  3. 讀「Notes / Project notes」那一列（延期原因與新舊日期都寫在這），再對照 SNQ 整組每周報告的時程段落。
+  4. 使用者裁示：weekly report 的日期照 PM 表更新（「預定完成日」用 Official Release 1）。
+- VPN Plus server bug：`synoagentcli workplus issue search --project VPN_PLUS --query "Milestone = 14429" --page-size 50`，看每張 status。
+- SynoCam hardware reset：等 RD 處理 default param，進度看 WorkPlus SNM-307（`synoagentcli workplus issue get <URL>`）。
+- SynoCam UI autotest：NAS `/home/jenkins/agent-workspace/synocam/synocam-web-ui-autotest/STATE.md` 的「主要運作順序」四階段與「階段 item 索引」。
+- Bug Status：使用者手動查 qc-dashboard（https://qc-dashboard.synology.qc/BugPage/Index#165 、 https://qc-dashboard.synology.qc/progress-review/index ），需帳密登入；本機 Browser pane 不能開外部網址，agent 讀不到，數字由使用者提供（2026-10-27 WK42 沿用上週）。
+- 中文輸出：Git Bash console 會把中文印成亂碼，先寫進 UTF-8 檔再用 Read 讀。
+
 ## 作業規則
 
 - 讀取、蒐集資料（本機檔案、synoagentcli 匯出線上文件、WorkPlus 等）可以直接做，不必先問

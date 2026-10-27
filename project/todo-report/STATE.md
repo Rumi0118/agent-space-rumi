@@ -16,25 +16,31 @@
 ### 2026-10-27
 
 - 加入 SNQ 整組每周報告（使用者提供連結）：用 synoagentcli 匯出（約 1.2 MB，含 16 張 base64 截圖），最新一週 10/26 段落連同頂端常駐資訊（會議時間、時程連結、各產品會議 owner）存為 `meetings/snq-weekly/2026-10-26.md`，截圖以「(圖片已移除)」取代；整份匯出檔已刪除，未進 repo。
+- WK42 週報：逐項用 AskUserQuestion 跟使用者確認後，草稿寫在 `reports/2026-WK42.md`（線上文件尚無 WK42，待使用者確認後自行貼上）。各項查法記在 README「週報各項進度的查法」。
+  - SVS：PM 表 10/23 與 10/30 (WIP) 分頁日期相同；Project notes 寫 Code Freeze 2 10/21 -> 11/2、因大佈建測試 Release 延後兩週；Official Release 1 為 11/17。
+  - VPN Plus server：milestone 14429 共 5 張全關（3083／3104／3184 Verified、3085 Not a bug、3091 No longer relevant）。
+  - SNM-307「[InHouse] 實作檢查 default param 的架構」：To do，assignee andyhuang。
+  - qc-dashboard：試過在 Browser pane 開，本機 Browser pane 不支援外部網址，改由使用者提供數字。
+- Auto 10/29 會議：「Rumi:」四階段補充草稿寫在 `meetings/auto-monthly/2026-10.md`「2026-10-27 更新」，待使用者確認；專案進度表格不動。
 
 ## 待辦
 
-依線上 weekly report 的 Ongoing Task 分組；細節與連結見 `reports/2026-WK41.md`。
+依線上 weekly report 的 Ongoing Task 分組；細節與連結見最新的 `reports/2026-WK42.md`（草稿）。
 
 - SVS
-  - SVS 9.3.1 + DP 6.3.2（預定完成日 10/20）：DP remote 優先、bug 有空先處理、升級測試
+  - SVS 9.3.1 + DP 6.3.2（預定完成日 11/17，Official Release 1；Code Freeze 2 延到 11/2）：DP remote 優先、bug 有空先處理、升級測試
   - 留意會議記錄有沒有 DP 相關事件
 - SRM
-  - Android VPN plus app：等上架、手機 rolling 到後檢查
-  - Android DS router app：checklist / submit 已送出
-  - VPN plus server：看 bug、升級測試
-  - iOS VPN plus app & DS router app
-  - 同仁家用 mesh 環境問題協助（預定完成日 TBD）
+  - Android DS router app：我的部分已完成，等 PM release
+  - VPN plus server：bug 已完成；升級測試（qchecker report 26749）未開始
+  - iOS VPN plus app & DS router app：未開始
+  - 同仁家用 mesh 環境問題協助（長期，沒事不更新）：協助 Edward 更換 CAP RT6600ax（emmc life low）
 - Autotest
-  - SynoCam hardware reset：把 RD 提供的預設值程式碼／預設值 tree 整理進 script
-  - SynoCam UI autotest：確認多攝影機套用同一套測項（Working）；code review — Hew（SynoCam UI autotest）、AQ（Synocamlib / Synowebapi，Pending）
-  - SynoCam 定版測試 to 新版 synocamlib：新增機型已交接 Hew & Hall（DC500Z、DC800 Done）
-- Future Plan：嘗試改用 SQA，取代舊版 jenkins
+  - SynoCam hardware reset：Pending RD，等 SNM-307 處理完 default param 才能把預設值整理進 script
+  - SynoCam UI autotest：階段 1、2 Done（44 測項 4 機全綠、上 SNQ Jenkins），階段 3 修 32 個排除測項 Working，階段 4 未開始
+- 已完成（WK42 列入 Completed）：Android VPN plus app 上架後檢查；SynoCam 定版測試 to 新版 synocamlib（Hew & Hall 完成）
+- Future Plan：嘗試改用 SQA，取代舊版 jenkins（WK42 無進度）
+- 待使用者確認後貼回 Office：`reports/2026-WK42.md`；Auto 會議「Rumi:」補充（10/28 14:00 前）
 - Auto 定期會議（Host，見 `meetings/auto-monthly/`）
   - 2026 十月份：10/29（四）PM 3:00。會議區塊已建好（專案進度表＋個人進度），10/22 匯出時只有 Hew 填了個人進度；「Rumi:」還空著
   - 會前：SNQ 每周報告 10/26 已代為提醒——與會者請在 10/28（三）14:00 前把進度寫進 Automation 會議記錄；我自己的個人進度也要在這之前補上
