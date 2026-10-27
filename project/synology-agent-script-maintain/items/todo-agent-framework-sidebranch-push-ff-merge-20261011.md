@@ -22,3 +22,9 @@
 ## 追加（2026-10-21，/auto-project-run）
 
 - NAS 端 ff-merge 這一半已有 backend action：`merge-ff`（v2.19.0，`ba39c05`；見 [archive/done-backend-merge-ff-action-20261015.md](../archive/done-backend-merge-ff-action-20261015.md)），刪除 NAS-only 側分支由同版 `delete-branch` 處理。本項剩下的是把「側分支 push → merge-ff → delete-branch」包成單一入口並評估收編 aw-*.sh，仍待辦。
+
+## 2026-10-27 合併進來的 item
+
+2026-10-27 `/auto-project-run` 第 13 輪把同一機制的下列 item 併入本項，已以 merged- 封存：
+
+- [merged-agent-framework-push-sidebranch-bare-name-20261003](../archive/merged-agent-framework-push-sidebranch-bare-name-20261003.md)

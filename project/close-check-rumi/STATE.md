@@ -323,6 +323,7 @@
 | [背景 subagent 派出 reviewer 後常「結束回合等通知」而停擺，需 SendMessage 喚回（project-running-maintain 未記載）](items/close-check-rumi-item-20261025-234440-0b64-subagent-ends-turn-after-reviewer-dispatch-needs-sendmessage-wake.md) | pending |
 | [token-saving digest item 收尾：委派仍不可用、ts-1 歸屬待裁示、trash 20261026 待清（2026-10-26）](items/close-check-rumi-item-20261026-003236-9d59-ts-digest-delegate-down-ts1-ruling-trash.md) | pending |
 | [agent-knowledge 的 verify-published 在別的 session 推送途中暫態失敗，兩種失敗字串都不是真未發布](items/close-check-rumi-item-20261027-095100-93d6-verify-published-transient-fail-during-peer-push.md) | pending |
+| [`/close-check-rumi` 今日已連續執行 9+ 次，步驟 2/3/4 每次重跑整套四 repo 三層同步／verify，缺少短路機制](items/todo-close-check-rumi-redundant-runs-20260930.md) | pending（2026-10-27 自 synology-agent-script-maintain 移入（/auto-project-run 範疇檢查）） |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers

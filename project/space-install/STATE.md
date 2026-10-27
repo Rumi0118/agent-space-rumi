@@ -11,7 +11,11 @@
 
 ## 待辦
 
-- （尚無）
+| 項目 | 狀態 |
+|---|---|
+| [space-install STATE.md does not register archive/20260930-space-verify-install-publish-session.md](items/todo-space-install-orphaned-archive-session-20261022.md) | pending（2026-10-27 自 synology-agent-script-maintain 移入（/auto-project-run 範疇檢查）） |
+| [`/close-check-rumi` 步驟 3／4 的 verify 每次都要臨時組腳本](items/todo-close-check-verify-one-shot-script-20261019.md) | pending（2026-10-27 自 synology-agent-script-maintain 移入（/auto-project-run 範疇檢查）） |
+| [以 manifest 逐項跑 `deploy-item.ps1 -Op check` 並對 MISMATCH 自動 create 的固定動作包成 script](items/todo-check-all-items-wrapper-20261008.md) | pending（2026-10-27 自 synology-agent-script-maintain 移入（/auto-project-run 範疇檢查，使用者裁示）） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 

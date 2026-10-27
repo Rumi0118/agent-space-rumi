@@ -22,3 +22,9 @@ backend 腳本屬治理資產（synology-git-backend），修改要走 asset-set
 ## 追加（2026-10-24，/close-check-rumi）
 
 - 又一次復發：gate-maintain 第 11 輪要發布 agent-framework 5 個檔案。每次發布都要手動做三件事：逐檔 `read -Ref origin/master -LocalFile <base 檔>` 登記 baseline、把改好的版本覆蓋到 base 檔、手寫 map.json。迴圈裡還要加 `</dev/null`，避免 powershell 吃掉 stdin。這些都是不需要 LLM 介入的固定動作，仍建議讓 sync-upload-ahead 自己讀 baseline，或接受「已修改目錄＋路徑清單」。
+
+## 2026-10-27 合併進來的 item
+
+2026-10-27 `/auto-project-run` 第 13 輪把同一機制的下列 item 併入本項，已以 merged- 封存：
+
+- [merged-basehash-guard-no-baseline-helper-20260911](../archive/merged-basehash-guard-no-baseline-helper-20260911.md)

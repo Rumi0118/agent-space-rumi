@@ -13,3 +13,10 @@ status: todo
 **為什麼 agent 不能直接處理**：要改的是 `synology-git-backend` 的行為（上傳前比對遠端 blob 的行尾、或在行尾與遠端慣例不同時拒絕或警告）。這是共用治理工具，改它有取捨：自動轉行尾可能破壞刻意使用 CRLF 的檔案（如 `USER-PROMPT.md`），所以要使用者決定是「警告」、「拒絕」還是「自動依遠端現有行尾轉換」。
 
 **建議下一步**：在 `sync-upload-ahead` 的 baseline 預檢階段，對每個既有檔案比較「遠端 blob 是否含 CR」與「本機檔案是否含 CR」，不一致時先拒絕並列出檔案（零副作用，與現有預檢一致）；新檔案沿用同目錄檔案的慣例或警告。先加預檢拒絕，不做自動轉換。
+
+## 2026-10-27 合併進來的 item
+
+2026-10-27 `/auto-project-run` 第 13 輪把同一機制的下列 item 併入本項，已以 merged- 封存：
+
+- [merged-sgb-publish-lf-normalizes-crlf-files-20261022](../archive/merged-sgb-publish-lf-normalizes-crlf-files-20261022.md)
+- [merged-queue-py-run-all-line-endings-flipped](../archive/merged-queue-py-run-all-line-endings-flipped.md)
