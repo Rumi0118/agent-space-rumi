@@ -377,7 +377,7 @@ AskUserQuestion 回答（逐字）：
 ## State Tracker
 
 - 本地佇列：已回收 0、待回收 0、BLOCKED 1（無法取消）、取消 0；`--handoff` 完成，分類由 `/project-run` 自己做
-- 流程：`/project-run`，Contract 修訂（header、AC24、R1／R2）已 check-contract-ready GREEN 並發布（上游 `0bbcf63`）；重現紀錄已發布到 20261025 item（`fbbfb3b`）；已轉資料夾 item（`158d5e6`）；Contract 審查：舊週期第 2 輪 STOP、已寫交接紀錄；新週期第 1 輪 Q2 否（AC14 無固定起點，已改 v2.23.0）、第 2 輪三題全是，PASS，Contract 定案（25 條驗收、33 列對照）；baseline 已跑完（見 Session Log）；Reuse／Plan／Divide 已寫入下方 `## Plan`；execute-target 已建（target-20261027-sgb-publish-contract）；b1-test-harness COMPLETE 並發布（c203e08）；b2-result-dryrun COMPLETE 並發布（9280778）；b3-retry-hop COMPLETE 並發布（4dc762f）；下一步：派 b4-paths-noise-sidecar 給 execute-item；b7 另須處理 README 的 `## Upstream baseline rule` 標題（check-asset-shape 紅，AC15／AC21）
+- 流程：`/project-run`，Contract 修訂（header、AC24、R1／R2）已 check-contract-ready GREEN 並發布（上游 `0bbcf63`）；重現紀錄已發布到 20261025 item（`fbbfb3b`）；已轉資料夾 item（`158d5e6`）；Contract 審查：舊週期第 2 輪 STOP、已寫交接紀錄；新週期第 1 輪 Q2 否（AC14 無固定起點，已改 v2.23.0）、第 2 輪三題全是，PASS，Contract 定案（25 條驗收、33 列對照）；baseline 已跑完（見 Session Log）；Reuse／Plan／Divide 已寫入下方 `## Plan`；execute-target 已建（target-20261027-sgb-publish-contract）；b1-test-harness COMPLETE 並發布（c203e08）；b2-result-dryrun COMPLETE 並發布（9280778）；b3-retry-hop COMPLETE 並發布（4dc762f）；b4-paths-noise-sidecar COMPLETE 並發布（70c6cf5）；下一步：派 b5-ssh-failclosed 給 execute-item；b7 另須處理 README 的 `## Upstream baseline rule` 標題（check-asset-shape 紅，AC15／AC21）
 
 ## Plan（execute-division，2026-10-27）
 
@@ -731,3 +731,10 @@ Script output (exit 0): PASS: round 2, all three questions yes; the Contract is 
   - 修前 RED：retry-idempotent 11 FAIL；two-hop-failure 的 publish 推送被拒回 FAILED(exit 1) 而非 PARTIAL(exit 3)。
   - `tests/run-offline.ps1`：`OFFLINE-TESTS: run=13 green=12 red=1`（紅仍是 check-asset-shape README 標題，歸 b7）。tests/self：`run=29 green=14 red=15`，同 baseline。
   - 決定：publish／remove-commit commit 前先查狀態（已在 origin 回 ALREADY_SYNCED；已 commit 未推只補 push；remove-commit 只刪未追蹤路徑回 ALREADY_SYNCED，不假 COMPLETED）；publish 推送被拒回 PARTIAL（exit 3、verified=false、唯一 safe_next_action）；只補 push 的條件是有未推 commit 且範圍內路徑與 origin/<branch> 不同。SKILL.md 與版本號不動（b7）。
+
+- 2026-10-27 b4-paths-noise-sidecar COMPLETE（execute-item）：`_audit.log` 行 `2026-10-27T11:43:56Z	exec-20261027-sgb-publish-contract-b4-paths-noise-sidecar	COMPLETE	items=94	user_prompt_hash=dba14eeb`；執行檔在 `executions/exec-20261027-sgb-publish-contract-b4-paths-noise-sidecar/`（`b4-red-tests.txt` 等）。發布 `70c6cf5`（10 檔，277 增／120 刪），`verify-published` OK。
+  - 修前 RED：21 FAIL。spec-gate：`mismatches=13` → `mismatches=9 new=0 stale=0`（剩 9 條屬 b5／b6／b7）；baseline-subjects.txt 剛好縮 10 列。
+  - `tests/run-offline.ps1` 唯一紅仍是 check-asset-shape README 標題（b7）；tests/self 仍 15 支 baseline 紅。
+  - 決定：AC5 `-IgnoreNoise` 髒樹時略過 rebase 並印 NOTE、不 autostash、不建議 stash；上游已前進則回 PARTIAL（exit 3）；乾淨樹用一般 `git pull --rebase`。AC6 空 `-Paths` 回 BLOCKED／ARGUMENT_INVALID（exit 2，含 DryRun 與 nas-commit-native），移除 `git add -A` 後備。AC25 每次成功上傳（含強制旗標）都寫 `.basehash`，`-BaseCommit` 守衛不變。
+  - 未對 NAS 實跑（歸 b8 的 live 驗證）：publish-pull-autostash（P1/P2/P4）、rebase-continue（R5）、nas-sync-actions、publish-staged-deletion 的 Live 測試。
+  - 範圍外後果（AC20 不動）：不帶 `-Paths` 呼叫 `publish`／`nas-commit-native` 的呼叫端（例如 synology-agent-script 的 `git-sync-*`）現在會 BLOCKED；收尾時另開 item 歸檔，不在本輪修。b7 要更新檔頭仍提 autostash／`git add -A` 的註解。
