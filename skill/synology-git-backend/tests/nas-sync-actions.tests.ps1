@@ -103,21 +103,18 @@ if ($Only -eq 'sync-upload-ahead-scp-then-stage' -or $Only -eq 'all') {
     $body = Get-CaseBody -Src $src -CaseName 'sync-upload-ahead'
     Assert-True ($null -ne $body) "sync-upload-ahead case body must exist"
     if ($body) {
-        $idxTaxonomy = $body.IndexOf('Assert-TaxonomyAllowsWrite')
+        $idxTaxonomy = $body.IndexOf('Assert-TaxonomyAllowsWrite')  # retired in v2.24.0: must stay absent
         $idxBaseline = $body.IndexOf('Assert-BaselineAllowsWrite')
         $idxScp      = $body.IndexOf('& scp ')
         $idxGitRm    = $body.IndexOf('git rm')
         $idxCommit   = $body.IndexOf('Invoke-PublishCore -MessageText')
 
-        Assert-True ($idxTaxonomy -ge 0) "sync-upload-ahead must run a taxonomy precheck"
+        Assert-True ($idxTaxonomy -lt 0) "sync-upload-ahead must not call the retired taxonomy precheck (dead code removed in v2.24.0)"
         Assert-True ($idxBaseline -ge 0) "sync-upload-ahead must run a baseline precheck"
         Assert-True ($idxScp -ge 0) "sync-upload-ahead must scp upload entries"
         Assert-True ($idxGitRm -ge 0) "sync-upload-ahead must git rm each -DeletePaths entry"
         Assert-True ($idxCommit -ge 0) "sync-upload-ahead must call Invoke-PublishCore"
 
-        if ($idxTaxonomy -ge 0 -and $idxScp -ge 0) {
-            Assert-True ($idxTaxonomy -lt $idxScp) "ALL taxonomy prechecks must complete before any scp begins"
-        }
         if ($idxBaseline -ge 0 -and $idxScp -ge 0) {
             Assert-True ($idxBaseline -lt $idxScp) "ALL baseline prechecks must complete before any scp begins"
         }
@@ -129,11 +126,11 @@ if ($Only -eq 'sync-upload-ahead-scp-then-stage' -or $Only -eq 'all') {
         }
         Assert-True ($body -match '--ignore-unmatch') "sync-upload-ahead's git rm must use --ignore-unmatch (idempotent-safe without a separate existence check)"
 
-        # Phase-completeness: the taxonomy/baseline precheck loops must each
-        # iterate over every file-map entry BEFORE the scp loop begins at
-        # all -- i.e. two separate foreach loops, not one interleaved loop.
+        # Phase-completeness: the baseline precheck loop must iterate over every
+        # file-map entry BEFORE the scp loop begins at all -- i.e. separate foreach
+        # loops, not one interleaved loop.
         $foreachCount = ([regex]::Matches($body, 'foreach\s*\(\$it in \$suaItems\)')).Count
-        Assert-True ($foreachCount -ge 3) "sync-upload-ahead must have separate foreach loops over file-map entries for taxonomy-precheck, baseline-precheck, and scp (prechecks complete for every entry before any scp begins)"
+        Assert-True ($foreachCount -ge 3) "sync-upload-ahead must have separate foreach loops over file-map entries for local-path resolution, baseline-precheck, and scp (prechecks complete for every entry before any scp begins)"
     }
 }
 

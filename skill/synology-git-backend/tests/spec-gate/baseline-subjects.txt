@@ -1,8 +1,2 @@
-# baseline-subjects.txt: SUBJECT keys the SPEC gate reports on backend v2.19.0 (21 mismatches at the start; sgb-publish-contract b4 removed the 10 C05-stash-advice/autostash/add-all and C14 rows; b5 removed the 2 C05-ssh-loglevel and C06-silent-probe rows). Pure ASCII.
-# Rule: this file may only shrink. Never add a key to hide a new violation; fix the backend instead.
-C09-action-count header
-C09-dead-claude-skills if ($RemoteRoot -ne '/home/jenkins/claude-skills') { return }
-C09-dead-claude-skills if ($Action -notin @('rev-parse', 'diff-paths') -and $RemoteRoot -eq '/home/jenkins/claude-skills') {
-C09-force-contradiction Force
-C11-parallel-engine native-publish-verify.ps1
-C11-parallel-engine-doc docs
+# baseline-subjects.txt: SUBJECT keys the SPEC gate still reports on backend v2.24.0 (0 mismatches; 21 at v2.19.0, sgb-publish-contract b4 removed 10 and b7 removed the last 6: dead claude-skills code, action-count header, force-switch contradiction, retired companion script).
+# Rule: this file may only shrink. Never add a key to hide a new violation; fix the backend instead. It is header-only now: any MISMATCH from the gate is a NEW violation.

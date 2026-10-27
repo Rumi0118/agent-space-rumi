@@ -146,11 +146,11 @@ try {
     if ((Get-MainStatus) -ne $before) { $failures += 'T6 main status changed' }
     Test-NoWtLeft 'T6'
 
-    # T7: taxonomy / lock use the MAIN RemoteRoot (static check -- the taxonomy guard only fires for the claude-skills root, not testable on /tmp)
+    # T7: the lock uses the MAIN RemoteRoot and the taxonomy engine is gone (static check)
     $src = Get-Content -LiteralPath $scriptPath -Raw
     if ($src -notmatch 'temp-worktree-fallback') { $failures += 'T7 capabilities lacks temp-worktree-fallback' }
     if ($src -notmatch '-LockRoot \$RemoteRoot') { $failures += 'T7 Invoke-PublishCore must receive -LockRoot <main root>' }
-    if ($src -notmatch 'Assert-TaxonomyAllowsWrite -RemotePath \$it\.remote -RemoteRoot \$RemoteRoot') { $failures += 'T7 taxonomy must be checked with main RemoteRoot' }
+    if ($src -match 'Assert-TaxonomyAllowsWrite') { $failures += 'T7 the retired taxonomy engine must not come back (v2.24.0)' }
 } finally {
     Invoke-NasSsh "cd '$work' && git worktree prune; rm -rf '$testRoot' /tmp/sgb-wt-*$ts" | Out-Null
     Remove-Item -Recurse -Force $localDir -ErrorAction SilentlyContinue

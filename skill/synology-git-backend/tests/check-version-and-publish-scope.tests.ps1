@@ -4,8 +4,8 @@
 # SPEC-8.1  describe capabilities include scoped-add
 # Assert:
 #   (a) synology-git-backend.ps1 header + describe output + SKILL.md frontmatter all agree on the same version
-#   (b) describe capabilities array includes: baseline-guard, taxonomy-rule-engine,
-#       auto-skill-sync, scoped-add, pretooluse-version-check
+#   (b) describe capabilities array includes: baseline-guard, scoped-add; and no longer lists the
+#       dead taxonomy-rule-engine / auto-skill-sync / pretooluse-version-check (code removed in v2.24.0)
 #   (c) publish -Paths implementation contains `$commitPathsArg` block ensuring
 #       git commit takes only the -Paths scope (v2.1.0 regression protection)
 #
@@ -19,7 +19,8 @@ $failures = @()
 
 $expectedVersion = ([regex]::Match((Get-Content -LiteralPath $skillPath -Raw -Encoding UTF8), '(?m)^version:\s*v(\d+\.\d+\.\d+)\s*$')).Groups[1].Value
 if (-not $expectedVersion) { Write-Host '[FAIL] cannot read SKILL.md version'; exit 1 }
-$requiredCaps = @('baseline-guard','taxonomy-rule-engine','auto-skill-sync','scoped-add','pretooluse-version-check')
+$requiredCaps = @('baseline-guard','scoped-add')
+$retiredCaps = @('taxonomy-rule-engine','auto-skill-sync','pretooluse-version-check')
 
 # (a1) header first-line: `# synology-git-backend.ps1  (vX.Y.Z)`
 $firstLine = (Get-Content -LiteralPath $scriptPath -TotalCount 1)
@@ -43,6 +44,12 @@ if ($sk -notmatch "(?m)^version:\s*v$([regex]::Escape($expectedVersion))\s*$") {
 foreach ($cap in $requiredCaps) {
     if ($body -notmatch [regex]::Escape("'$cap'")) {
         $failures += "describe capabilities missing '$cap'"
+    }
+}
+
+foreach ($cap in $retiredCaps) {
+    if ($body -match [regex]::Escape("'$cap'")) {
+        $failures += "describe capabilities still lists retired '$cap'"
     }
 }
 

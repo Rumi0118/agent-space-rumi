@@ -1,4 +1,4 @@
-# synology-git-backend.ps1  (v2.23.0)
+# synology-git-backend.ps1  (v2.24.0)
 #
 # v2.23.0: after a successful sync-upload-ahead, Restore-PublishedLocalCopies (upstream-baseline.ps1) reverts each FileMap 'local' that is the
 # local clone's own working copy of the published path when its blob equals the published commit's blob (RESTORED: <path>); a copy whose
@@ -47,7 +47,8 @@
 # v2.17.1: documentation only (SKILL.md Bash-tool calling convention); no behavior change.
 # v2.17.0 (publish pull step): `git pull --rebase --autostash origin <current branch>` (branch resolved on the remote, must exist on origin; detached HEAD or branch absent on origin falls back to the bare form with a WARNING); push is by branch name too, so a peer's unstaged/staged changes or a multi-value branch.<n>.merge no longer break publish; an autostash that cannot re-apply leaves the stash and prints a WARNING.
 # v2.16.0 (identity defaults): when -RemoteHost/-Port/-SshUser/-SshKey are omitted they are filled from the backend OWN config %APPDATA%\synology-git-backend\config.json (env SGB_CONFIG_PATH overrides) via identity-defaults.ps1; explicit params win; -RemoteRoot is never defaulted.
-# v2.15.0 (sync-upload-ahead -TempWorktree): opt-in detached temp-worktree publish for a dirty NAS main tree; refuses only on scope overlap; taxonomy/lock stay on the main root; push retries once after fetch+rebase; capability temp-worktree-fallback. Default unchanged.
+# v2.24.0 (docs + dead code, SPEC section 4/10): removed the dead claude-skills-only code (taxonomy rule engine, auto-skill-sync); the parallel companion publish script is retired to archive/; SKILL.md carries the action-selection table. No change to any action's behaviour.
+# v2.15.0 (sync-upload-ahead -TempWorktree): opt-in detached temp-worktree publish for a dirty NAS main tree; refuses only on scope overlap; the lock stays on the main root; push retries once after fetch+rebase; capability temp-worktree-fallback. Default unchanged.
 # v2.14.1 (publish chunks large -Paths lists): classify/add run in chunks of ~6000 chars and a long commit pathspec goes through --pathspec-from-file, so ~70+ paths no longer overflow the Windows command-line limit.
 # v2.14.0 (remove prunes empty parent dirs; write verifies upload): remove/remove-commit rmdir the now-empty parent chain
 # (never above RemoteRoot); write/write-commit confirm the remote file size after scp and fail instead of reporting a false OK.
@@ -150,7 +151,7 @@
 #   interleaving write(A) -> write(B) -> publish(B) -> publish(A) could silently
 #   clobber each other because the baseline check and the commit happened in two
 #   independent script invocations with the remote-lock released in between.
-#   `write-commit` runs taxonomy-check -> baseline-check -> scp -> scoped commit
+#   `write-commit` runs baseline-check -> scp -> scoped commit
 #   -> push as ONE call, added to $mutatingActions so it holds the remote-lock
 #   for the whole sequence. On a baseline mismatch it also downloads the current
 #   remote content to `<LocalFile>.remote-latest` so the caller does not need a
@@ -175,12 +176,11 @@
 #   `git fetch --prune` on their own dev machine.
 #
 # INSTALLATION NOTE (Claude Code users):
-#   This script has 17 Actions x N -RemotePath / -LocalFile / -SshKey variants.
+#   This script has 26 Actions x N -RemotePath / -LocalFile / -SshKey variants.
 #   Without a wildcard allow rule, every distinct invocation triggers a new
 #   permission prompt and the allow list explodes.
-#   See README.md section "Installation -- Claude Code permission rule" for the required
-#   PowerShell(& "...\synology-git-backend.ps1" *) wildcard entry to add to
-#   .claude/settings.local.json before first use.
+#   See SKILL.md ("Call convention") for the PowerShell(& "...\synology-git-backend.ps1" *)
+#   wildcard allow rule to add to .claude/settings.local.json before first use.
 # ==============================================================================
 # synology-git backend implementation of the asset-storage-path SKILL contract.
 # All operations execute on the remote host via SSH to a Jenkins-hosted git
@@ -204,12 +204,11 @@
 #   use forward slashes or escaped backslashes (raw single backslashes are not
 #   valid JSON escapes); parse failure is a fail-closed refusal, not a lenient
 #   reinterpretation.
-#   Batch semantics: two zero-side-effect precheck rounds run over EVERY entry
-#   before any scp happens -- (1) taxonomy (Assert-TaxonomyAllowsWrite, no SSH
-#   write) then (2) baseline-guard (same sidecar/hash comparison as -Action
-#   write, pure SSH read via Get-RemoteFileHash). Any single entry failing
-#   either round refuses the WHOLE batch -- nothing is scp'd. Only once both
-#   rounds pass for all entries does the actual scp phase run. A failure during
+#   Batch semantics: a zero-side-effect precheck round runs over EVERY entry
+#   before any scp happens -- the baseline-guard (same sidecar/hash comparison as
+#   -Action write, pure SSH read via Get-RemoteFileHash). Any single entry failing
+#   it refuses the WHOLE batch -- nothing is scp'd. Only once the precheck
+#   passes for all entries does the actual scp phase run. A failure during
 #   the scp phase itself (extremely rare given the prechecks; treated as a
 #   race) aborts the remaining entries and is reported -- files already scp'd
 #   in that phase are NOT rolled back.
@@ -221,16 +220,14 @@
 #   recursively invokes this script itself, since Enter-RemoteLock has no
 #   reentrancy protection).
 #   push-files is a mutating action: it acquires the same remote mutex lock as
-#   write/publish/remove/archive-plan/revert-and-sync, once, for the whole
-#   batch.
+#   every other mutating action, once, for the whole batch.
 #
 # write-commit -RemotePath X -LocalFile Y -Message/-MessageFile Z (v2.10.0+):
 #   Single-file atomic "check freshness -> write -> commit(+push)" action.
 #   Same input contract as -Action write (-LocalFile holds the FULL new
 #   content, not a diff/patch) plus the same required message args as
 #   -Action publish. Sequence, all inside ONE Enter-RemoteLock hold:
-#     taxonomy check (Assert-TaxonomyAllowsWrite, never bypassable by -Force)
-#     -> baseline check (Assert-BaselineAllowsWrite, -Force bypasses this one)
+#     baseline check (Assert-BaselineAllowsWrite; -Force bypasses it, and only it)
 #     -> mkdir+scp upload -> Invoke-PublishCore scoped single-file commit+push.
 #   This closes the race window that plain write+publish (two independent
 #   script invocations, lock released in between) cannot: two sessions
@@ -254,32 +251,11 @@
 #   -IgnoreNoise are accepted and forwarded to the same Invoke-PublishCore
 #   path -Action publish uses.
 #   write-commit is a mutating action: it acquires the same remote mutex
-#   lock as write/publish/remove/archive-plan/revert-and-sync/push-files.
-#
-# Auto-skill-sync (v1.5.0+, silent, claude-skills repo only):
-#   Every action below except describe/rev-parse/diff-paths first runs a
-#   silent auto-sync check when -RemoteRoot is the claude-skills repo path.
-#   It re-uses rev-parse + a local cache (auto-sync-cache.json, next to this
-#   script) to cheaply detect "did HEAD move since last check" -- if not, it
-#   does nothing further. If HEAD moved, it reads the NAS PUBLISH-record
-#   (same Item<->GitRel mapping asset.ps1's git-drift-status uses) to find
-#   which governed skills/hooks files actually changed, and silently pulls
-#   ONLY the ones with no local divergence (local .basehash sidecar matches
-#   current local content) -- files with local edits, no sidecar, or genuine
-#   conflicts are left untouched, not even mentioned.
-#   Output contract: nothing pulled -> zero extra output, the wrapped action's
-#   own output is completely unchanged. Something pulled -> a short
-#   "[auto-sync] pulled N ..." block is printed before the action's own
-#   output. Any failure inside the auto-sync check (SSH down, NAS unreachable)
-#   is swallowed -- it never blocks or fails the caller's actual request.
-#   Deliberately scoped to RemoteRoot == the claude-skills repo: this keeps
-#   the backend a generic git primitive provider for any other repo that
-#   might use it, rather than hard-wiring skill-sync behavior into every
-#   invocation regardless of which repo is being operated on.
+#   lock as every other mutating action.
 #
 # remove -RemotePath X:
 #   Deletes X from the remote working tree (rm -rf). Does NOT commit/push --
-#   call publish afterward (git add -A will stage the deletion). Refuses to
+#   call publish -Paths afterward (the scoped add stages the deletion). Refuses to
 #   remove RemoteRoot itself or a path containing '..' (guard against wiping
 #   the whole working tree via a bad -RemotePath).
 #
@@ -374,31 +350,15 @@
 #                          to overwrite on mismatch or missing sidecar
 #   -Force              -> skip the guard (use only after manual reconciliation)
 #
-# Taxonomy rule engine (v2.0.0+, RemoteRoot == /home/jenkins/claude-skills only):
-#   Every write first fetches TAXONOMY.rules.json from the remote root and
-#   checks -RemotePath against its allow / deny patterns. Behaviour:
-#     - allow match  -> proceed to baseline guard
-#     - deny match   -> REFUSE with the deny hint
-#     - no match     -> REFUSE with the full allow list printed
-#     - fetch fail   -> REFUSE (fail-closed: broken rules.json cannot allow writes)
-#   Two special paths are exempt (chicken-and-egg): TAXONOMY.md and
-#   TAXONOMY.rules.json themselves. -Force does NOT bypass this check -- it only
-#   bypasses the baseline guard. The intent is to make it impossible for a
-#   caller (or a confused Claude session) to silently create new top-level
-#   directories, typo variants like 09-archived/, or drop SKILL.md at repo root.
-#   Extending the taxonomy is a deliberate two-step: write TAXONOMY.rules.json
-#   (special-path exempt), publish, then the new pattern becomes writable.
-#
 # Caller-friendly params: -Message (raw string) OR -MessageFile (path).
 # The raw-string path writes to a temp file inside this script and cleans up in
 # a finally block, so Claude tool calls do NOT need Remove-Item and cannot trip
 # the permission-lifecycle PreToolUse guard.
 #
 # publish -Paths <comma-separated string, no spaces>:
-#   Scoped stage -- runs "git add -- <path1> <path2> ..." instead of "git add -A".
-#   Use this whenever the caller knows exactly which files it wrote (the normal
-#   case: one or more prior -Action write calls). Falls back to "git add -A"
-#   (with a warning) only when -Paths is omitted.
+#   Scoped stage -- runs "git add -- <path1> <path2> ..." and nothing else.
+#   -Paths is required: with no -Paths, publish refuses (fail-closed) and
+#   stages and commits nothing; there is no "git add -A" fallback.
 #
 #   -Paths is a single STRING (comma-separated), not a PowerShell array. This
 #   is deliberate: when this script is invoked via `-File ... -Paths a b c`
@@ -410,7 +370,7 @@
 #   loses b/two.md pre-v1.3.0, now ends up as one literal path segment):
 #   -Paths 'a/one.md' 'b/two.md'.
 #
-# Remote mutex lock (v2.6.0+, write/remove/publish/archive-plan/revert-and-sync only):
+# Remote mutex lock (v2.6.0+, every mutating action except the local-only fetch-upstream-ref):
 #   Every mutating action SSHes into the same remote working tree and does
 #   scp/git add/commit/pull --rebase/push in place -- with multiple machines
 #   or sessions hitting it concurrently, two SSH sessions can interleave
@@ -532,8 +492,8 @@ if ($Action -eq 'describe') {
     $meta = [ordered]@{
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
-        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','auto-skill-sync','taxonomy-rule-engine','pretooluse-version-check','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard')
-        version         = '2.23.0'
+        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard')
+        version         = '2.24.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -624,7 +584,6 @@ function Write-SgbError {
     elseif ($msg -match '^SSH step failed')                                   { $code = 'SSH_FAILED' }
     elseif ($msg -match '^SCP|Upload verification failed|Race detected')      { $code = 'SCP_FAILED' }
     elseif ($msg -match 'working tree has changes outside')                   { $status = 'BLOCKED'; $code = 'NOISE_REFUSED'; $auth = $true }
-    elseif ($msg -match 'taxonomy|TAXONOMY')                                  { $status = 'BLOCKED'; $code = 'TAXONOMY_REFUSED' }
     elseif ($msg -match 'upload-guard')                                       { $status = 'BLOCKED'; $code = 'UPLOAD_BASE_STALE' }
     elseif ($msg -match 'Refusing to (write|overwrite)|upstream baseline')    { $status = 'BLOCKED'; $code = 'BASELINE_REFUSED'; $auth = $true }
     elseif ($msg -match 'required|must not|must be|invalid|illegal|not valid JSON|zero entries|missing') { $status = 'BLOCKED'; $code = 'ARGUMENT_INVALID' }
@@ -831,77 +790,6 @@ function Get-CommitMessage {
     }
     if ($Message) { return $Message }
     throw "Commit message required. Options: -Message '<short msg>' or -MessageFile <path> (preferred for multi-line / CJK)."
-}
-
-function Assert-TaxonomyAllowsWrite {
-    # v2.0.0+ taxonomy rule engine (only enforced on the claude-skills repo,
-    # which is the only RemoteRoot whose taxonomy this backend knows about).
-    # Fetches TAXONOMY.rules.json fresh via ssh cat, evaluates -RemotePath
-    # against its allow-then-deny lists. Fail-closed: unfetchable / unparseable
-    # rules.json refuses all writes so a broken taxonomy cannot silently open
-    # the gate.
-    param(
-        [string]$RemotePath,
-        [string]$RemoteRoot
-    )
-
-    # Only claude-skills repo has a TAXONOMY. Other repos: no-op (this backend
-    # stays a generic git primitive for any other repo that might use it).
-    if ($RemoteRoot -ne '/home/jenkins/claude-skills') { return }
-
-    # Special-path exemption (chicken-and-egg: updating the rules requires
-    # writing to them).
-    $specialPaths = @('TAXONOMY.md', 'TAXONOMY.rules.json')
-    if ($specialPaths -contains $RemotePath) { return }
-
-    $rulesRaw = Invoke-SSH-Silent -RemoteCmd "cat $RemoteRoot/TAXONOMY.rules.json 2>/dev/null"
-    if (-not $rulesRaw) {
-        throw @"
-Refusing to write $RemotePath : could not fetch TAXONOMY.rules.json (fail-closed).
-  path: $RemoteRoot/TAXONOMY.rules.json
-Cannot evaluate whether this path is allowed. Fix rules.json on remote first,
-or pass -Force to bypass BOTH taxonomy and baseline guards (only for reconciled edits).
-"@
-    }
-    try {
-        $rules = $rulesRaw | ConvertFrom-Json -ErrorAction Stop
-    } catch {
-        throw @"
-Refusing to write $RemotePath : TAXONOMY.rules.json is not valid JSON (fail-closed).
-  parse error: $($_.Exception.Message)
-Fix at $RemoteRoot/TAXONOMY.rules.json before any non-special-path write can proceed.
-"@
-    }
-
-    # allow-first: precise allow patterns can override broader deny patterns
-    # (e.g. `03-skills/<bucket>/index.md` beats a hypothetical broad deny of
-    # flat *.md under 03-skills/<bucket>/).
-    foreach ($a in @($rules.allow)) {
-        if ($RemotePath -cmatch $a.pattern) { return }
-    }
-    # deny: matched -> hint-rich refusal
-    foreach ($d in @($rules.deny)) {
-        if ($RemotePath -cmatch $d.pattern) {
-            throw @"
-Refusing to write $RemotePath : taxonomy deny matched.
-  matched pattern: $($d.pattern)
-  hint:            $($d.hint)
-See TAXONOMY.md for the full taxonomy. -Force does NOT bypass this check
-(taxonomy structure integrity is not a per-file baseline concern).
-"@
-        }
-    }
-    # no allow, no deny -> generic refusal with the full allow catalog
-    $allowSummary = (@($rules.allow) | ForEach-Object { '  ' + $_.pattern + '   ' + $_.desc }) -join "`n"
-    throw @"
-Refusing to write $RemotePath : path is not in the TAXONOMY allow list.
-Allowed patterns:
-$allowSummary
-See TAXONOMY.md for guidance. If this is a legitimate NEW pattern:
-  1) write TAXONOMY.rules.json with the added pattern (special-path exempt)
-  2) publish
-  3) then write your new asset
-"@
 }
 
 function Assert-BaselineAllowsWrite {
@@ -1126,132 +1014,6 @@ function Exit-RemoteLock {
     $ownerFile = "$lockDir/owner"
     $cmd = "if [ -f '$ownerFile' ] && [ ""`$(cat '$ownerFile')"" = '$Token' ]; then rm -rf '$lockDir'; fi"
     Invoke-SSH-Silent -RemoteCmd $cmd -BestEffort | Out-Null
-}
-
-function Test-IsAutoSyncRuntimeArtifact {
-    # Files generated at runtime inside a skill/hook folder (hook execution
-    # logs, daily flags, watermarks) never have a git counterpart by design --
-    # skip them so they never show up as spurious auto-sync candidates.
-    param([string]$FileName)
-    if ($FileName -like '*.jsonl')        { return $true }
-    if ($FileName -like '*.flag')         { return $true }
-    if ($FileName -eq 'watermark.json')          { return $true }
-    if ($FileName -eq 'pending-audit.json')      { return $true }
-    if ($FileName -eq 'analysis-check-state.json') { return $true }
-    return $false
-}
-
-function Invoke-AutoSkillSync {
-    # Silent auto-sync (v1.5.0+): pulls the safe subset of governed
-    # skills/hooks files that drifted behind the claude-skills git repo.
-    # Never overwrites a file with local edits (sidecar mismatch) or one with
-    # no baseline sidecar yet -- those are left completely untouched and
-    # unmentioned. Prints nothing when nothing changed; prints a short
-    # "[auto-sync] pulled N ..." block only when files were actually pulled.
-    # Any exception here is caught by the caller -- this function must never
-    # be the reason a real read/write/publish/etc. call fails.
-    $recordPath = '\\10.17.173.1\File Storage - Rumi\ClaudeConfig\latest\PUBLISH-record-claude-skills-repo.md'
-    if (-not (Test-Path $recordPath)) { return }
-
-    $cachePath = Join-Path $PSScriptRoot 'auto-sync-cache.json'
-    $cache = if (Test-Path $cachePath) {
-        Get-Content $cachePath -Raw | ConvertFrom-Json
-    } else {
-        [pscustomobject]@{ lastKnownHead = $null }
-    }
-
-    $curHead = (Invoke-SSH -RemoteCmd "cd $RemoteRoot && git rev-parse HEAD" -Desc 'auto-sync rev-parse' | Select-Object -Last 1).ToString().Trim()
-
-    # First run ever (no cache yet) -- just record the baseline. Diffing
-    # against "nothing" would mean scanning the whole repo history, which
-    # is not what this cheap check is for.
-    if (-not $cache.lastKnownHead) {
-        [System.IO.File]::WriteAllText($cachePath, (@{ lastKnownHead = $curHead } | ConvertTo-Json), [System.Text.UTF8Encoding]::new($false))
-        return
-    }
-
-    # HEAD hasn't moved since last check -- nothing could have changed.
-    if ($cache.lastKnownHead -eq $curHead) { return }
-
-    # Item ("skills/<name>" / "hooks/<name>") <-> git-relative-path mapping,
-    # read live from the NAS record (same table asset.ps1's git-drift-status
-    # uses) -- Item name does NOT equal GitRel, this lookup is not optional.
-    $content = [System.IO.File]::ReadAllText($recordPath)
-    $itemGitRel = @{}
-    foreach ($line in ($content -split "`r?`n")) {
-        if ($line -match '^\|\s*`((?:skills|hooks)/[^`]+)`\s*\|\s*`([^`]+)`\s*\|') {
-            $itemGitRel[$Matches[1].Trim()] = $Matches[2].Trim()
-        }
-    }
-    if ($itemGitRel.Count -eq 0) { return }
-
-    $quotedPaths = ($itemGitRel.Values | Sort-Object -Unique | ForEach-Object { "'" + ($_ -replace "'", "'\\''") + "'" }) -join ' '
-    $diffCmd = "cd $RemoteRoot && git diff --name-only $($cache.lastKnownHead) $curHead -- $quotedPaths"
-    $changedRaw = Invoke-SSH -RemoteCmd $diffCmd -Desc 'auto-sync diff-paths'
-    $changedFiles = @{}
-    foreach ($f in @($changedRaw)) { if ($f) { $changedFiles[$f.Trim()] = $true } }
-
-    if ($changedFiles.Count -eq 0) {
-        [System.IO.File]::WriteAllText($cachePath, (@{ lastKnownHead = $curHead } | ConvertTo-Json), [System.Text.UTF8Encoding]::new($false))
-        return
-    }
-
-    $pulled = @()
-    foreach ($item in $itemGitRel.Keys) {
-        $localItemPath = Join-Path $env:USERPROFILE (".claude\" + ($item -replace '/', '\'))
-        if (-not (Test-Path $localItemPath)) { continue }
-        $gitRel = $itemGitRel[$item]
-        $localFiles = Get-ChildItem -Path $localItemPath -Recurse -File -ErrorAction SilentlyContinue |
-            Where-Object { $_.Extension -ne '.basehash' -and -not (Test-IsAutoSyncRuntimeArtifact -FileName $_.Name) }
-
-        foreach ($lf in $localFiles) {
-            $relFromItem = $lf.FullName.Substring($localItemPath.Length).TrimStart('\').Replace('\', '/')
-            $gitPath = "$gitRel/$relFromItem"
-            if (-not $changedFiles.ContainsKey($gitPath)) { continue }
-
-            $sidecar = "$($lf.FullName).basehash"
-            if (-not (Test-Path $sidecar)) { continue }  # no baseline yet -- don't touch, needs seeding first
-
-            $localHash = Get-LocalFileHash -FullPath $lf.FullName
-            $baseHash  = (Get-Content -Path $sidecar -Raw).Trim()
-            if ($localHash -ne $baseHash) { continue }  # local also diverged -- genuine conflict, don't touch
-
-            $tmp = [System.IO.Path]::GetTempFileName()
-            try {
-                $syncEAP = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-                try { & scp -o LogLevel=ERROR -P $Port -i $sshKeyPath "${SshUser}@${RemoteHost}:${RemoteRoot}/${gitPath}" $tmp 2>$null } finally { $ErrorActionPreference = $syncEAP }
-                if ($LASTEXITCODE -ne 0 -or -not (Test-Path $tmp) -or (Get-Item $tmp).Length -eq 0) { continue }
-                Copy-Item -Path $tmp -Destination $lf.FullName -Force
-                $newHash = Get-LocalFileHash -FullPath $lf.FullName
-                Set-Content -Path $sidecar -Value $newHash -Encoding ASCII -NoNewline
-                $pulled += "[$item] $relFromItem"
-            } finally {
-                Remove-Item $tmp -Force -ErrorAction SilentlyContinue
-            }
-        }
-    }
-
-    [System.IO.File]::WriteAllText($cachePath, (@{ lastKnownHead = $curHead } | ConvertTo-Json), [System.Text.UTF8Encoding]::new($false))
-
-    if ($pulled.Count -gt 0) {
-        Write-Output "[auto-sync] pulled $($pulled.Count) updated skill file(s):"
-        foreach ($p in $pulled) { Write-Output "  - $p" }
-        Write-Output ""
-    }
-}
-
-# ---- Auto-sync trigger (v1.5.0+) ------------------------------------------------
-# Scoped to the claude-skills repo only -- this backend stays a generic git
-# primitive provider for any other repo that might use it later. rev-parse and
-# diff-paths are excluded because they ARE the primitives this check is built
-# on top of (avoids pointless self-nesting).
-if ($Action -notin @('rev-parse', 'diff-paths') -and $RemoteRoot -eq '/home/jenkins/claude-skills') {
-    try {
-        if (-not $DryRun) { Invoke-AutoSkillSync }
-    } catch {
-        # Auto-sync is a best-effort side task. Its failure must never block
-        # or fail the caller's actual request.
-    }
 }
 
 # v2.13.0 helpers shared by Invoke-PublishCore, remove-commit and sync-upload-ahead.
@@ -1730,7 +1492,6 @@ function Invoke-SgbDryRun {
             $from = $RemotePath.Trim('/'); $dest = $To.Trim('/')
             if (-not $from) { throw "-RemotePath must not be empty or root." }
             if (-not $dest) { throw "-To must not be empty or root." }
-            Assert-TaxonomyAllowsWrite -RemotePath "$dest/" -RemoteRoot $RemoteRoot
             $exFrom = (@(Invoke-SSH -RemoteCmd "test -e '$RemoteRoot/$from' && echo yes || echo no" -Desc 'dry-run source probe') | Select-Object -Last 1)
             if ("$exFrom".Trim() -ne 'yes') { throw "Refusing move: source does not exist on remote: $RemoteRoot/$from" }
             if (-not $Force) {
@@ -1987,13 +1748,6 @@ switch ($Action) {
         if (-not $LocalFile)  { throw "-LocalFile required. Path to local source file to upload." }
         if (-not (Test-Path $LocalFile)) { throw "-LocalFile not found: $LocalFile" }
 
-        # v2.0.0: taxonomy rule engine runs BEFORE the baseline guard and is NOT
-        # bypassable by -Force. Enforces top-level structure, deny hints for
-        # known typos (09-archived/), and refusal for paths outside the allow
-        # list. Two special paths (TAXONOMY.md, TAXONOMY.rules.json) are exempt.
-        # Only enforced when RemoteRoot is the claude-skills repo (see function).
-        Assert-TaxonomyAllowsWrite -RemotePath $RemotePath -RemoteRoot $RemoteRoot
-
         $fullPath     = "$RemoteRoot/$RemotePath"
         $parentDir    = ($fullPath -replace '/[^/]+$', '')
         $baseHashFile = "$LocalFile.basehash"
@@ -2043,9 +1797,6 @@ switch ($Action) {
         if (-not $LocalFile)  { throw "-LocalFile required. Path to local source file to upload (full new content, not a diff)." }
         if (-not (Test-Path $LocalFile)) { throw "-LocalFile not found: $LocalFile" }
         $wcMsg = Get-CommitMessage  # required up front -- this action always commits, unlike write.
-
-        # Taxonomy: identical to 'write', never bypassable by -Force.
-        Assert-TaxonomyAllowsWrite -RemotePath $RemotePath -RemoteRoot $RemoteRoot
 
         $fullPath     = "$RemoteRoot/$RemotePath"
         $parentDir    = ($fullPath -replace '/[^/]+$', '')
@@ -2136,20 +1887,8 @@ switch ($Action) {
 
         $rcMsg = Get-CommitMessage  # required up front -- this action always may commit.
 
-        # No taxonomy-guard and no baseline-guard here by design (D4, revised
-        # during real end-to-end testing 2026-09-07): plain 'remove' never
-        # checked either -- there is no "content" to hash-compare for a
-        # deletion, and taxonomy patterns are write-shape allow-lists (some
-        # trailing-slash-anchored for dirs, some suffix-anchored for files;
-        # 'move' can safely append '/' because its destination is always a
-        # directory, but remove-commit's target may be either a file or a
-        # directory, so there is no single safe normalization). An earlier
-        # draft of this action called Assert-TaxonomyAllowsWrite with the bare
-        # trimmed path anyway; real skills-delete e2e testing against a
-        # directory target (e.g. 03-skills/tools/<skill-name>, no trailing
-        # slash) proved that call always fails taxonomy's directory pattern
-        # match, breaking the one call site (skills-delete) this action exists
-        # for. Removed to match 'remove''s established, working behavior.
+        # No baseline-guard here by design: plain 'remove' never checked one either --
+        # there is no "content" to hash-compare for a deletion.
 
         $rcFullPath = "$RemoteRoot/$rcTrimmed"
         $rcExists = Invoke-SSH-Silent -RemoteCmd "test -e '$rcFullPath' && echo yes || echo no" -ZeroExpected
@@ -2254,9 +1993,9 @@ switch ($Action) {
         # working tree (e.g. left behind by a prior sync step), but ONLY the
         # paths named by -Paths (required; Invoke-PublishCore has no
         # stage-everything fallback any more). No
-        # taxonomy-guard and no baseline-guard here by design, same rationale
+        # baseline-guard here by design, same rationale
         # as remove-commit: there is no single new "content" being written by
-        # THIS call to hash-compare or taxonomy-check against -- whatever is
+        # THIS call to hash-compare against -- whatever is
         # dirty was already written by an earlier call that already passed
         # its own guards. Runs inside the SAME Enter-RemoteLock hold acquired
         # above (added to $mutatingActions).
@@ -2315,16 +2054,9 @@ switch ($Action) {
         $suaDeleteList = @()
         if ($DeletePaths) { $suaDeleteList = @($DeletePaths.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
 
-        # Phase 1: taxonomy precheck over EVERY upload entry -- zero side
-        # effect (no scp). Any single entry failing this refuses the whole
-        # batch before Phase 2 runs.
-        foreach ($it in $suaItems) {
-            Assert-TaxonomyAllowsWrite -RemotePath $it.remote -RemoteRoot $RemoteRoot
-        }
-
         # v2.15.0 opt-in -TempWorktree: publish through a throw-away detached worktree so the NAS main
-        # working tree (shared with peers, possibly dirty / behind origin) is never touched. Taxonomy
-        # (above), the remote lock and its heartbeat stay on the MAIN $RemoteRoot -- they derive their
+        # working tree (shared with peers, possibly dirty / behind origin) is never touched.
+        # the remote lock and its heartbeat stay on the MAIN $RemoteRoot -- they derive their
         # paths from it and would silently no-op if handed the worktree path.
         $suaRoot = $RemoteRoot; $suaBranch = $null; $suaWt = $null; $suaSha = ''
         try {
@@ -2465,8 +2197,8 @@ switch ($Action) {
     }
 
     'move' {
-        # v2.8.0: git mv wrapper, gated by taxonomy on the DESTINATION path (same
-        # contract as 'write' -- structure integrity is not a -Force-bypassable
+        # v2.8.0: git mv wrapper, moves the path with git mv (same
+        # contract as 'write': not a
         # per-file baseline concern). Fixes the 2026-08-26 footgun (git mv failing
         # because the destination's parent dir didn't exist yet) by doing
         # mkdir -p <dest-parent> then git mv in a single SSH round trip.
@@ -2478,15 +2210,6 @@ switch ($Action) {
         $trimmedTo   = $To.Trim('/')
         if (-not $trimmedFrom) { throw "-RemotePath must not be empty or root." }
         if (-not $trimmedTo)   { throw "-To must not be empty or root." }
-
-        # Taxonomy patterns are all trailing-slash-anchored (they describe "this dir and
-        # everything under it", e.g. allow requires .../<project-name>/ ; deny for a loose
-        # bucket-root file requires no further slash after the single segment). 'move'
-        # destinations are directories with the slash stripped by Trim('/') above, which
-        # made a legit two-segment dir destination (bucket/project-name) structurally
-        # indistinguishable from a denied loose file (bucket/README.md) under the deny regex.
-        # Appending '/' here restores that distinction -- see 2026-09-03 14-move-batch failure.
-        Assert-TaxonomyAllowsWrite -RemotePath "$trimmedTo/" -RemoteRoot $RemoteRoot
 
         $fullFrom = "$RemoteRoot/$trimmedFrom"
         $fullTo   = "$RemoteRoot/$trimmedTo"
@@ -2538,9 +2261,6 @@ switch ($Action) {
         $archiveName = "$basename-archived-$today.tar.gz"
         $remotePath  = "08-archive/plans/$archiveName"
         $fullRemote  = "$RemoteRoot/$remotePath"
-
-        # Fail-closed taxonomy check (same as 'write' -- enforces the 08-archive/plans/ pattern).
-        Assert-TaxonomyAllowsWrite -RemotePath $remotePath -RemoteRoot $RemoteRoot
 
         # Refuse if same-day archive of same basename already exists (unless -Force).
         if (-not $Force) {
@@ -2731,12 +2451,6 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
             if (-not $it.local)  { throw "Refusing push-files: entry missing 'local' key: $($it | ConvertTo-Json -Compress)" }
             if (-not $it.remote) { throw "Refusing push-files: entry missing 'remote' key: $($it | ConvertTo-Json -Compress)" }
             if (-not (Test-Path $it.local)) { throw "Refusing push-files: local file not found: $($it.local)" }
-        }
-
-        # Phase 1: taxonomy precheck over EVERY entry -- zero side effect (no scp).
-        # Any single entry failing this refuses the whole batch before Phase 2 runs.
-        foreach ($it in $items) {
-            Assert-TaxonomyAllowsWrite -RemotePath $it.remote -RemoteRoot $RemoteRoot
         }
 
         # Phase 2: baseline-guard precheck over EVERY entry -- also zero side
