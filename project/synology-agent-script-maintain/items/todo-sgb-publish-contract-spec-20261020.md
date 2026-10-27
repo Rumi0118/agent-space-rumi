@@ -360,7 +360,7 @@ AskUserQuestion 回答（逐字）：
 ## State Tracker
 
 - 本地佇列：已回收 0、待回收 0、BLOCKED 1（無法取消）、取消 0；`--handoff` 完成，分類由 `/project-run` 自己做
-- 流程：`/project-run`，Contract 修訂（header、AC24、R1／R2）完成；下一步：check-contract-ready → 發布 → 轉資料夾 item → Contract 審查 → baseline → execute-division
+- 流程：`/project-run`，Contract 修訂（header、AC24、R1／R2）已 check-contract-ready GREEN 並發布（上游 `0bbcf63`）；重現紀錄已發布到 20261025 item（`fbbfb3b`）；下一步：轉資料夾 item（單獨 commit）→ Contract 審查 → baseline → execute-division（Plan 要先決定 C14）
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -388,3 +388,4 @@ GREEN: Contract is ready (24 acceptance criteria, 17 correspondence rows)
 ```
 exit=0
 - 2026-10-27 發布前發現本機副本落後上游：上游已有 `## 簡化檢查` 段與「待回收 1」的佇列列，本機副本沒有；以上游為底重套本輪修訂後再發布（backend 的 baseline 守衛攔下直接覆寫）。
+- 2026-10-27 發布 Contract 修訂：NAS 主工作樹落後（HEAD `3ba0760`、上游 `750dbd6`）使 baseline 守衛拒絕；用現成的 `merge-ff -BranchName origin/master` 快轉後，以 `-BaseCommit 750dbd68…`、不帶強制旗標發布，上游 `750dbd6..0bbcf63`。同輪把重現紀錄追記到 [[todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025]] 並發布（`0bbcf63..fbbfb3b`）。
