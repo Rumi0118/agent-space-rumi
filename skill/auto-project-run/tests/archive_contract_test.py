@@ -15,12 +15,13 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 SCRIPT = os.path.join(HERE, "..", "script", "archive_item.py")
 COMMAND = os.path.join(HERE, "..", "..", "..", "commands", "auto-project-run.md")
 
-# sha256 (first 16 hex) of each generated function's source, taken at aafd189.
+# sha256 (first 16 hex) of each generated function's source, taken at aafd189
+# (append_done_row: the /local-item product ap-append-done-row-by-header-2).
 SIX = {
     "locate_item": "ea85bda3dcae702b",
     "move_item": "4368cb53ffcc8a8e",
     "remove_pending_row": "f3db2a6355108e1c",
-    "append_done_row": "70e26d20f592c59e",
+    "append_done_row": "6fdc508c3e3b5162",
     "rewrite_links": "1c64323df967225e",
     "rewrite_links_in_tree": "1c3c09adde56bda1",
 }

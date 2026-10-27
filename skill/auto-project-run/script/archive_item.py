@@ -52,12 +52,12 @@ def remove_pending_row(text, old_rel):
 
 def append_done_row(text, header, label, target, date, basis):
     lines = text.split('\n')
-    i = None
-    for index, line in enumerate(lines):
-        if line.strip() == header.strip():
+    i = -1
+    for index in range(len(lines)):
+        if lines[index].strip() == header.strip():
             i = index
             break
-    if i is None:
+    if i == -1:
         raise ValueError('header not found')
     j = i
     for index in range(i + 1, len(lines)):
@@ -65,7 +65,28 @@ def append_done_row(text, header, label, target, date, basis):
             j = index
         else:
             break
-    row = '| [`' + label + '`](' + target + ') | ' + date + ' | ' + basis + ' |'
+    cell = header.strip()
+    if cell.startswith('|'):
+        cell = cell[1:]
+    if cell.endswith('|'):
+        cell = cell[:-1]
+    names = [part.strip() for part in cell.split('|')]
+    values = []
+    has_item = False
+    for name in names:
+        lower = name.lower()
+        if name == '\u65e5\u671f' or name == '\u5b8c\u6210\u65e5\u671f':
+            values.append(date)
+        elif name == '\u9805\u76ee' or lower == 'item':
+            has_item = True
+            values.append('[`' + label + '`](' + target + ')')
+        elif name == '\u8aaa\u660e' or name == '\u7d50\u6848\u4f9d\u64da':
+            values.append(basis)
+        else:
+            values.append('')
+    if not has_item:
+        raise ValueError('no item column in header')
+    row = '| ' + ' | '.join(values) + ' |'
     lines.insert(j + 1, row)
     return '\n'.join(lines)
 
@@ -165,41 +186,177 @@ def retarget(new_rel, prefix):
     return "archive/" + prefix + "-" + new_rel[len("archive/done-"):]
 
 
+# Column names of the done-index table (date, item, basis), in either layout.
+DATE_NAMES = ("\u65e5\u671f", "\u5b8c\u6210\u65e5\u671f")
+ITEM_NAMES = ("\u9805\u76ee", "item")
+BASIS_NAMES = ("\u8aaa\u660e", "\u7d50\u6848\u4f9d\u64da")
+
+
+def infer_base(root, text, explicit):
+    # The folder (relative to root) that holds items/ and archive/: "" for a
+    # root-style project, "runtime" and the like otherwise. Fail closed.
+    if explicit is not None:
+        base = explicit.strip("/")
+        if not (os.path.isdir(root + "/" + base + "/items") or os.path.isdir(root + "/" + base + "/archive")):
+            raise ValueError("no items/ or archive/ under base: " + (base or "."))
+        return base
+    found = set()
+    for m in re.finditer(r"\]\(((?:[^)\s/#]+/)*)(?:items|archive)/", text):
+        prefix = m.group(1).rstrip("/")
+        if os.path.isdir(root + "/" + prefix + "/items") or os.path.isdir(root + "/" + prefix + "/archive"):
+            found.add(prefix)
+    if len(found) > 1:
+        raise ValueError("ambiguous base: " + ", ".join(sorted(found)))
+    if found:
+        return found.pop()
+    if os.path.isdir(root + "/items") or os.path.isdir(root + "/archive"):
+        return ""
+    raise ValueError("cannot infer base: no items/ or archive/ found")
+
+
+def table_columns(header):
+    cells = header.strip()
+    if cells.startswith("|"):
+        cells = cells[1:]
+    if cells.endswith("|"):
+        cells = cells[:-1]
+    return [c.strip().lower() for c in cells.split("|")]
+
+
+def find_done_header(text, head):
+    # Header line of the done-index table: the last table with date, item and
+    # basis columns that already has a row linking into <head>archive/, else the
+    # last table with those columns. None when there is no such table.
+    lines = text.split("\n")
+    marker = "](" + head + "archive/"
+    found = None
+    fallback = None
+    i = 0
+    while i + 1 < len(lines):
+        sep = lines[i + 1]
+        if lines[i].lstrip().startswith("|") and re.match(r"^\s*\|[\s:|-]+\|\s*$", sep) and "-" in sep:
+            names = table_columns(lines[i])
+            j = i + 2
+            linked = False
+            while j < len(lines) and lines[j].lstrip().startswith("|"):
+                if marker in lines[j]:
+                    linked = True
+                j += 1
+            if (any(n in DATE_NAMES for n in names) and any(n in ITEM_NAMES for n in names)
+                    and any(n in BASIS_NAMES for n in names)):
+                fallback = lines[i]
+                if linked:
+                    found = lines[i]
+            i = j
+        else:
+            i += 1
+    return found or fallback
+
+
+def locate_rename(work, slug):
+    # done-todo-<slug> -> done-<slug>, a file or a folder, relative to the base folder.
+    file_path = work + "/archive/done-todo-" + slug + ".md"
+    dir_path = work + "/archive/done-todo-" + slug
+    if os.path.isfile(file_path):
+        old_rel = "archive/done-todo-" + slug + ".md"
+        new_rel = "archive/done-" + slug + ".md"
+    elif os.path.isdir(dir_path):
+        old_rel = "archive/done-todo-" + slug
+        new_rel = "archive/done-" + slug
+    else:
+        raise ValueError("archived item not found: done-todo-" + slug)
+    if os.path.exists(work + "/" + new_rel):
+        raise ValueError("rename target exists: " + new_rel)
+    return (old_rel, new_rel)
+
+
+def parse_args(argv):
+    opts = {"prefix": "done", "base": None, "rename": False}
+    pos = []
+    k = 0
+    while k < len(argv):
+        a = argv[k]
+        if a in ("--prefix", "--base"):
+            if k + 1 >= len(argv):
+                return None
+            opts[a[2:]] = argv[k + 1]
+            k += 2
+        elif a == "--rename":
+            opts["rename"] = True
+            k += 1
+        else:
+            pos.append(a)
+            k += 1
+    return pos, opts
+
+
 def main(argv):
     import datetime
     import sys
-    usage = "usage: archive_item.py <project-root> <slug> <basis (no pipe, one line)> [--prefix " + "|".join(ARCHIVE_PREFIXES) + "]\n"
-    prefix = "done"
-    if len(argv) == 5 and argv[3] == "--prefix":
-        prefix = argv[4]
-        argv = argv[:3]
-    if len(argv) != 3 or any(c in argv[2] for c in "|\r\n") or prefix not in ARCHIVE_PREFIXES:
+    usage = ("usage: archive_item.py <project-root> <slug> <basis (no pipe, one line)> [--prefix " + "|".join(ARCHIVE_PREFIXES)
+             + "] [--base <folder>]\n       archive_item.py <project-root> <slug> --rename [--base <folder>]\n")
+    parsed = parse_args(argv)
+    if parsed is None:
         sys.stderr.write(usage)
         return 2
-    root, slug, basis = argv
-    old_rel, new_rel = locate_item(root, slug)
-    new_rel = retarget(new_rel, prefix)
-    if os.path.exists(root + "/" + new_rel):
-        sys.stderr.write("archive target exists: " + new_rel + "\n")
-        return 1
+    pos, opts = parsed
+    prefix = opts["prefix"]
+    rename = opts["rename"]
+    if len(pos) != (2 if rename else 3) or prefix not in ARCHIVE_PREFIXES or (rename and prefix != "done"):
+        sys.stderr.write(usage)
+        return 2
+    if not rename and any(c in pos[2] for c in "|\r\n"):
+        sys.stderr.write(usage)
+        return 2
+    root, slug = pos[0], pos[1]
     state_path = root + "/STATE.md"
     with open(state_path, encoding="utf-8", newline="") as fh:
         text = fh.read()
-    text, removed = remove_pending_row(text, old_rel)
+    try:
+        base = infer_base(root, text, opts["base"])
+    except ValueError as err:
+        sys.stderr.write(str(err) + "\n")
+        return 2
+    head = base + "/" if base else ""
+    work = root + "/" + base if base else root
+    try:
+        if rename:
+            old_rel, new_rel = locate_rename(work, slug)
+        else:
+            old_rel, new_rel = locate_item(work, slug)
+            new_rel = retarget(new_rel, prefix)
+            if os.path.exists(work + "/" + new_rel):
+                raise ValueError("archive target exists: " + new_rel)
+    except ValueError as err:
+        sys.stderr.write(str(err) + "\n")
+        return 1
+    full_old, full_new = head + old_rel, head + new_rel
+    if rename:
+        move_item(work, old_rel, new_rel)
+        changed = rewrite_links_in_tree(root, full_old, full_new)
+        print("RENAMED " + full_old + " -> " + full_new + " files_relinked=" + str(changed))
+        return 0
+    basis = pos[2]
+    text, removed = remove_pending_row(text, full_old)
     if removed == 0:
-        sys.stderr.write("no STATE.md table row links to " + old_rel + "\n")
+        sys.stderr.write("no STATE.md table row links to " + full_old + "\n")
         return 1
     if new_rel.endswith(".md"):
-        label, target = new_rel[len("archive/"):], new_rel
+        label, target = new_rel[len("archive/"):], full_new
     else:
-        label, target = new_rel[len("archive/"):] + "/item.md", new_rel + "/item.md"
-    text = append_done_row(text, DONE_HEADER, label, target, datetime.date.today().isoformat(), basis)
+        label, target = new_rel[len("archive/"):] + "/item.md", full_new + "/item.md"
+    header = find_done_header(text, head) or DONE_HEADER
+    try:
+        text = append_done_row(text, header, label, target, datetime.date.today().isoformat(), basis)
+    except ValueError as err:
+        sys.stderr.write("done index: " + str(err) + "\n")
+        return 1
     text = sync_heading_counts(text)
     with open(state_path, "w", encoding="utf-8", newline="") as fh:
         fh.write(text)
-    move_item(root, old_rel, new_rel)
-    changed = rewrite_links_in_tree(root, old_rel, new_rel)
-    print("ARCHIVED " + old_rel + " -> " + new_rel + " rows_removed=" + str(removed) + " files_relinked=" + str(changed))
+    move_item(work, old_rel, new_rel)
+    changed = rewrite_links_in_tree(root, full_old, full_new)
+    print("ARCHIVED " + full_old + " -> " + full_new + " rows_removed=" + str(removed) + " files_relinked=" + str(changed))
     return 0
 
 
