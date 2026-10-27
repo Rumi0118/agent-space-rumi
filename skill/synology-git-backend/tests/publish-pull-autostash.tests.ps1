@@ -28,7 +28,7 @@ $testRoot   = "/tmp/sgb-pas-$ts"
 $localDir   = Join-Path $env:TEMP "sgb-pas-$ts"
 New-Item -ItemType Directory -Force -Path $localDir | Out-Null
 $msgPath    = Join-Path $localDir 'msg.txt'
-[IO.File]::WriteAllText($msgPath, "test: pull autostash`n`nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>", [Text.UTF8Encoding]::new($false))
+[IO.File]::WriteAllText($msgPath, "test: pull step`n`nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>", [Text.UTF8Encoding]::new($false))
 
 $script:failures = @()
 function Assert-True([bool]$Cond, [string]$Note) { if (-not $Cond) { $script:failures += $Note } }

@@ -40,7 +40,8 @@ function Invoke-Sua([string]$map, [string[]]$extra) {
 function Test-NoWtLeft([string]$name) {
     $n = Invoke-NasSsh "cd '$work' && git worktree list | wc -l"
     if ($n -ne '1') { $script:failures += "$name : git worktree list has $n entries (want 1)" }
-    $d = Invoke-NasSsh "ls -d /tmp/sgb-wt-* 2>/dev/null | wc -l"
+    # only worktrees of THIS test repo: another agent's in-flight /tmp/sgb-wt-* (any repo) must not fail this test
+    $d = Invoke-NasSsh "grep -l -s '$testRoot/' /tmp/sgb-wt-*/.git 2>/dev/null | wc -l"
     if ($d -ne '0') { $script:failures += "$name : /tmp/sgb-wt-* dirs left: $d" }
 }
 function Write-Local([string]$name, [string]$text) { $f = Join-Path $localDir $name; [IO.File]::WriteAllText($f, $text, [Text.UTF8Encoding]::new($false)); return $f }
@@ -150,9 +151,9 @@ try {
     $src = Get-Content -LiteralPath $scriptPath -Raw
     if ($src -notmatch 'temp-worktree-fallback') { $failures += 'T7 capabilities lacks temp-worktree-fallback' }
     if ($src -notmatch '-LockRoot \$RemoteRoot') { $failures += 'T7 Invoke-PublishCore must receive -LockRoot <main root>' }
-    if ($src -match 'Assert-TaxonomyAllowsWrite') { $failures += 'T7 the retired taxonomy engine must not come back (v2.24.0)' }
+    if (($src -split "`n" | Where-Object { $_ -notmatch '^\s*#' }) -match 'Assert-TaxonomyAllowsWrite') { $failures += 'T7 the retired taxonomy engine must not come back (v2.24.0)' }
 } finally {
-    Invoke-NasSsh "cd '$work' && git worktree prune; rm -rf '$testRoot' /tmp/sgb-wt-*$ts" | Out-Null
+    Invoke-NasSsh "cd '$work' && git worktree prune; for g in /tmp/sgb-wt-*/.git; do grep -q '$testRoot/' `$g 2>/dev/null && rm -rf `$(dirname `$g); done; rm -rf '$testRoot'" | Out-Null
     Remove-Item -Recurse -Force $localDir -ErrorAction SilentlyContinue
 }
 if ($failures.Count -gt 0) { $failures | ForEach-Object { Write-Host "[FAIL] $_" }; exit 1 }

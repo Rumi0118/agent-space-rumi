@@ -48,9 +48,13 @@ function Get-CaseBody {
     # remove-commit / push-files), so a bare 4-space `    }` only ever occurs
     # at the case's own close.
     param([string]$Src, [string]$CaseName)
-    $m = [regex]::Match($Src, "(?s)    '" + [regex]::Escape($CaseName) + "' \{(.*?)\r?\n    \}\r?\n")
-    if (-not $m.Success) { return $null }
-    return $m.Groups[1].Value
+    # A case name can occur twice since b2 (the -DryRun preview switch and the real action switch):
+    # take the longest body, which is the real action.
+    $best = $null
+    foreach ($m in [regex]::Matches($Src, "(?s)    '" + [regex]::Escape($CaseName) + "' \{(.*?)\r?\n    \}\r?\n")) {
+        if ($null -eq $best -or $m.Groups[1].Value.Length -gt $best.Length) { $best = $m.Groups[1].Value }
+    }
+    return $best
 }
 
 # =========================================================================
