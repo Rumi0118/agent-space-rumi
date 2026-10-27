@@ -539,12 +539,128 @@ if ($Action -eq 'describe') {
     exit 0
 }
 
+# ---- Mutating actions + the ONE standard result function (SPEC section 6) -------------
+# Every member of $mutatingActions ends in Write-SgbResult (success, no-op, partial, blocked, failed): its last
+# stdout line is the 12-field JSON result and the process exit code follows the status one-to-one:
+# COMPLETED 0, ALREADY_SYNCED 0, FAILED 1, BLOCKED 2, PARTIAL 3. There is no second result-output path.
+$mutatingActions = @('write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue', 'merge-ff', 'fetch-upstream-ref')
+$script:SgbState = @{ Commit = $null; Published = $false; Verified = $false; Noop = $false; Partial = $false; Branch = $null; SideEffects = (New-Object System.Collections.ArrayList) }
+$script:SgbExit = 0
+$script:SgbExitCodes = @{ COMPLETED = 0; ALREADY_SYNCED = 0; FAILED = 1; BLOCKED = 2; PARTIAL = 3 }
+
+function Add-SgbSideEffect {
+    param([string]$Text)
+    [void]$script:SgbState.SideEffects.Add($Text)
+}
+
+function Get-SgbRequestedPaths {
+    $reqs = New-Object System.Collections.ArrayList
+    foreach ($v in @($RemotePath, $To)) { if ($v) { [void]$reqs.Add([string]$v) } }
+    foreach ($csv in @($Paths, $DeletePaths)) {
+        if ($csv) { foreach ($p in ([string]$csv).Split(',')) { $t = $p.Trim(); if ($t) { [void]$reqs.Add($t) } } }
+    }
+    if ($FileMapFile -and (Test-Path -LiteralPath $FileMapFile)) {
+        try { foreach ($e in @([System.IO.File]::ReadAllText($FileMapFile) | ConvertFrom-Json)) { if ($e.remote) { [void]$reqs.Add([string]$e.remote) } } } catch { }
+    }
+    return ,@($reqs | Select-Object -Unique)
+}
+
+function Write-SgbResult {
+    # Prints an optional human line, then the result JSON as the LAST stdout line, and records the exit code
+    # ($script:SgbExit, applied by the script's final `exit`). Status is derived from the recorded state when not given.
+    param([string]$Status, [string]$Code, [string]$Message = '', [string]$SafeNext = '', [bool]$NeedsAuth = $false)
+    $st = $script:SgbState
+    if (-not $Status) {
+        if ($st.Partial)    { $Status = 'PARTIAL';        if (-not $Code) { $Code = 'PUSH_FAILED_COMMIT_KEPT' } }
+        elseif ($st.Noop)   { $Status = 'ALREADY_SYNCED'; if (-not $Code) { $Code = 'NOTHING_TO_DO' } }
+        else                { $Status = 'COMPLETED';      if (-not $Code) { $Code = 'OK' } }
+    }
+    if (-not $SafeNext) {
+        $SafeNext = switch ($Status) {
+            'COMPLETED'      { if ($st.Published) { 'confirm with -Action verify-published' } else { 'none required; run -Action publish to commit and push the pending change' } }
+            'ALREADY_SYNCED' { 'none; the requested state already holds' }
+            'PARTIAL'        { 'the commit is kept on the NAS tree but is not on upstream; re-run the push (-Action publish or nas-commit-native) once upstream accepts pushes, then -Action verify-published' }
+            'BLOCKED'        { 'fix the refused precondition named above, then re-run the same command' }
+            default          { 'inspect the remote state with -Action status, then retry' }
+        }
+    }
+    $script:SgbExit = [int]$script:SgbExitCodes[$Status]
+    if ($Message) { Write-Output "RESULT $Status ${Code}: $Message" }
+    $branchOut = if ($st.Branch) { [string]$st.Branch } elseif ($BranchName) { [string]$BranchName } else { $null }
+    $sideOut = @($st.SideEffects | ForEach-Object { [string]$_ })
+    $result = [ordered]@{
+        status                      = $Status
+        code                        = $Code
+        repo                        = "${RemoteHost}:${RemoteRoot}"
+        branch                      = $branchOut
+        action                      = $Action
+        requested_paths             = (Get-SgbRequestedPaths)
+        commit                      = $st.Commit
+        published                   = [bool]$st.Published
+        verified                    = [bool]$st.Verified
+        side_effects                = $sideOut
+        requires_user_authorization = $NeedsAuth
+        safe_next_action            = $SafeNext
+    }
+    $result | ConvertTo-Json -Compress
+}
+
+function Write-SgbError {
+    # Maps a caught error of a mutating action to BLOCKED (a refusal / bad input / lock timeout: nothing ran) or
+    # FAILED (the action started and an ssh/scp/git step broke), then reports it through Write-SgbResult.
+    param($ErrorRecord)
+    $to  = $ErrorRecord.TargetObject
+    $msg = if ($ErrorRecord.Exception) { [string]$ErrorRecord.Exception.Message } else { [string]$ErrorRecord }
+    if ($to -is [System.Management.Automation.PSCustomObject] -and $to.Type -eq 'LOCK_TIMEOUT') {
+        Write-Output "FAIL: lock timeout -- the remote mutex is held by $($to.Owner) (age $($to.AgeSec)s)."
+        Write-SgbResult -Status 'BLOCKED' -Code 'LOCK_TIMEOUT' -SafeNext 'wait for the lock holder to finish (or for the lock to go stale), then re-run; raise -LockTimeoutSec if the holder is slow'
+        return
+    }
+    $first = ($msg -split "`r?`n")[0]
+    Write-Output "FAIL: $first"
+    if ($first -ne $msg) { Write-Output $msg }
+    $code = 'ACTION_FAILED'; $status = 'FAILED'; $auth = $false
+    if     ($msg -match '^SSH step failed')                                   { $code = 'SSH_FAILED' }
+    elseif ($msg -match '^SCP|Upload verification failed|Race detected')      { $code = 'SCP_FAILED' }
+    elseif ($msg -match 'working tree has changes outside')                   { $status = 'BLOCKED'; $code = 'NOISE_REFUSED'; $auth = $true }
+    elseif ($msg -match 'taxonomy|TAXONOMY')                                  { $status = 'BLOCKED'; $code = 'TAXONOMY_REFUSED' }
+    elseif ($msg -match 'upload-guard')                                       { $status = 'BLOCKED'; $code = 'UPLOAD_BASE_STALE' }
+    elseif ($msg -match 'Refusing to (write|overwrite)|upstream baseline')    { $status = 'BLOCKED'; $code = 'BASELINE_REFUSED'; $auth = $true }
+    elseif ($msg -match 'required|must not|must be|invalid|illegal|not valid JSON|zero entries|missing') { $status = 'BLOCKED'; $code = 'ARGUMENT_INVALID' }
+    elseif ($msg -match 'refus|not found|does not exist|did not match|already exists|nothing to|History too shallow|not allowed') { $status = 'BLOCKED'; $code = 'PRECONDITION_REFUSED' }
+    Write-SgbResult -Status $status -Code $code -NeedsAuth $auth
+}
+
+function Set-SgbPushState {
+    # Records the outcome of the push step in the result state. Pushed=$true -> published, with a read-only post-push
+    # probe (upstream branch tip == local HEAD) for `verified`; Pushed=$false -> the commit is kept but not on upstream (PARTIAL).
+    param([string]$TreeRoot, [string]$Branch, [bool]$Pushed)
+    $st = $script:SgbState
+    if ($Branch) { $st.Branch = $Branch }
+    $head = ([string](Invoke-SSH-Silent -RemoteCmd "cd $TreeRoot && git rev-parse HEAD")).Trim()
+    if ($head) { $st.Commit = $head }
+    if ($Pushed) {
+        $st.Published = $true
+        Add-SgbSideEffect "pushed to origin$(if ($Branch) { " ($Branch)" })"
+        if ($Branch -and $head) {
+            $q = Get-ShQuote $Branch
+            $line = ([string](Invoke-SSH-Silent -RemoteCmd "cd $TreeRoot && git ls-remote origin refs/heads/$q")).Trim()
+            $tip = ($line -split '\s+')[0]
+            $st.Verified = ($tip -eq $head)
+        }
+    } else {
+        $st.Partial = $true
+    }
+}
+
 # ---- Fill unbound connection params from the backend's own config (v2.16.0) ----
 # Reads only %APPDATA%\synology-git-backend\config.json (or $env:SGB_CONFIG_PATH). Explicit params
 # always win; -RemoteRoot is never filled from config.
 # v2.22.1: a local-only action (fetch-upstream-ref, acts on a local clone, needs no remote identity) is recognised before the config is read,
 # so it runs with no config.json and no identity parameter. Every other action still reads the config.
 $localOnlyAction = ($Action -eq 'fetch-upstream-ref')
+# A refusal in the identity / path normalisation below is a BLOCKED result for a mutating action (same exit code as any other BLOCKED).
+try {
 $idBound = @{}
 foreach ($n in 'RemoteHost','Port','SshUser','SshKey') { if ($PSBoundParameters.ContainsKey($n)) { $idBound[$n] = $true } }
 $idFill = if ($localOnlyAction) { @{} } else { Resolve-IdentityDefaults -Bound $idBound -ConfigPath (Get-IdentityConfigPath) }
@@ -571,6 +687,10 @@ $FileMapFile = Resolve-LocalPath $FileMapFile
 $AuditLogPath = Resolve-LocalPath $AuditLogPath
 $sshKeyPath = [Environment]::ExpandEnvironmentVariables($SshKey)
 if (-not (Test-Path $sshKeyPath)) { throw "-SshKey path not found on this machine: $sshKeyPath" }
+} catch {
+    if ($Action -in $mutatingActions) { Write-SgbError -ErrorRecord $_; exit $script:SgbExit }
+    throw
+}
 
 # ---- Helpers -------------------------------------------------------------------
 function Invoke-SSH {
@@ -1108,7 +1228,7 @@ function Invoke-AutoSkillSync {
 # on top of (avoids pointless self-nesting).
 if ($Action -notin @('rev-parse', 'diff-paths') -and $RemoteRoot -eq '/home/jenkins/claude-skills') {
     try {
-        Invoke-AutoSkillSync
+        if (-not $DryRun) { Invoke-AutoSkillSync }
     } catch {
         # Auto-sync is a best-effort side task. Its failure must never block
         # or fail the caller's actual request.
@@ -1369,6 +1489,7 @@ Options:
         if ($scpCode -ne 0) { throw "SCP commit-msg upload failed (exit $scpCode)" }
         if ($PathList.Count -gt 0 -and $commitPaths.Count -eq 0) {
             Write-Output "OK publish: nothing to commit (every -Paths entry was added and then removed again; no commit created)."
+            $script:SgbState.Noop = $true
             return
         }
         $commitPathsArg = if ($PathList.Count -gt 0) { " -- " + (($commitPaths | ForEach-Object { Get-ShQuote $_ }) -join ' ') } else { '' }
@@ -1382,6 +1503,8 @@ Options:
             $commitPathsArg = " --pathspec-from-file=$psRemote"
         }
         Invoke-SSH -RemoteCmd "cd $RemoteRoot && git commit -F $tmpRemote$commitPathsArg" -Desc 'git commit'
+        Add-SgbSideEffect "commit created in $(if ($DetachedPushBranch) { 'temp worktree' } else { 'NAS working tree' })"
+        $script:SgbState.Commit = ([string](Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git rev-parse HEAD")).Trim()
         if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $hbRoot -Token $LockToken }
 
         # v2.13.0: staged leftovers tied to this call's -Paths scope would make `git pull
@@ -1459,6 +1582,7 @@ Options:
             }
             if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $hbRoot -Token $LockToken }
             Write-Output "OK push origin (HEAD:$DetachedPushBranch)"
+            Set-SgbPushState -TreeRoot $RemoteRoot -Branch $DetachedPushBranch -Pushed $true
             # v2.21.0: the NAS main tree / local clones now lag upstream; say which sha went out and how to read it back.
             $pubSha = (@(Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git rev-parse HEAD") | Select-Object -Last 1)
             if ($pubSha) { Get-PublishedHint -Sha "$pubSha".Trim() -Branch $DetachedPushBranch | ForEach-Object { Write-Output $_ } }
@@ -1476,15 +1600,19 @@ Options:
                 Invoke-SSH -RemoteCmd "cd $RemoteRoot && git push origin$pushBranchArg" -Desc 'push origin'
                 if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $hbRoot -Token $LockToken }
                 Write-Output "OK push origin"
+                Set-SgbPushState -TreeRoot $RemoteRoot -Branch $pullBranch -Pushed $true
             } catch {
                 Write-Output "WARNING: push origin failed -- the local commit above already succeeded and is NOT lost or rolled back; it is simply not pushed yet."
                 Write-Output "  error: $($_.Exception.Message)"
                 Write-Output "  no action needed: the next successful push (of any file, by anyone) will carry this commit along too."
+                # The contract does not let this pass as success: the commit is real but unpublished -> PARTIAL (non-zero exit).
+                Set-SgbPushState -TreeRoot $RemoteRoot -Branch $pullBranch -Pushed $false
             }
         } else {
             Invoke-SSH -RemoteCmd "cd $RemoteRoot && git push origin$pushBranchArg" -Desc 'push origin'
             if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $hbRoot -Token $LockToken }
             Write-Output "OK push origin"
+            Set-SgbPushState -TreeRoot $RemoteRoot -Branch $pullBranch -Pushed $true
         }
 
         Write-Output ""
@@ -1502,13 +1630,115 @@ Options:
     }
 }
 
+# ---- -DryRun of a mutating action (SPEC section 5) -------------------------------
+# Each mutating action's -DryRun is EITHER a real rehearsal (same validations, read-only probes of the remote, a printed
+# plan, nothing changed: no lock, no write, no scp, no commit/push) OR BLOCKED (non-zero exit, code DRYRUN_UNSUPPORTED:
+# no rehearsal exists, so the dry run says so instead of pretending). Both answer through Write-SgbResult.
+function Invoke-SgbDryRun {
+    $ro = 'git --no-optional-locks -c core.quotepath=false'
+    switch ([string]$Action) {
+        'remove' {
+            if (-not $RemotePath) { throw "-RemotePath required. Example: -RemotePath old-dir/" }
+            if ($RemotePath -match '\.\.') { throw "-RemotePath must not contain '..': $RemotePath" }
+            $t = $RemotePath.Trim('/')
+            if (-not $t) { throw "-RemotePath must not be empty or root ('.' / '/') -- refusing to remove RemoteRoot itself." }
+            $ex = (@(Invoke-SSH -RemoteCmd "test -e '$RemoteRoot/$t' && echo yes || echo no" -Desc 'dry-run existence probe') | Select-Object -Last 1)
+            if ("$ex".Trim() -eq 'yes') { Write-Output "DRY RUN remove: would remove $t from the NAS working tree. Nothing was changed." }
+            else { Write-Output "DRY RUN remove: $t is already absent on the remote; a real run would be a no-op. Nothing was changed." }
+        }
+        'move' {
+            if (-not $RemotePath) { throw "-RemotePath required (source). Example: -RemotePath old-dir/" }
+            if (-not $To)         { throw "-To required (destination). Example: -To new-dir/" }
+            if ($RemotePath -match '\.\.') { throw "-RemotePath must not contain '..': $RemotePath" }
+            if ($To -match '\.\.')         { throw "-To must not contain '..': $To" }
+            $from = $RemotePath.Trim('/'); $dest = $To.Trim('/')
+            if (-not $from) { throw "-RemotePath must not be empty or root." }
+            if (-not $dest) { throw "-To must not be empty or root." }
+            Assert-TaxonomyAllowsWrite -RemotePath "$dest/" -RemoteRoot $RemoteRoot
+            $exFrom = (@(Invoke-SSH -RemoteCmd "test -e '$RemoteRoot/$from' && echo yes || echo no" -Desc 'dry-run source probe') | Select-Object -Last 1)
+            if ("$exFrom".Trim() -ne 'yes') { throw "Refusing move: source does not exist on remote: $RemoteRoot/$from" }
+            if (-not $Force) {
+                $exTo = (@(Invoke-SSH -RemoteCmd "test -e '$RemoteRoot/$dest' && echo yes || echo no" -Desc 'dry-run destination probe') | Select-Object -Last 1)
+                if ("$exTo".Trim() -eq 'yes') { throw "Refusing move: destination already exists on remote: $RemoteRoot/$dest (pass -Force to overwrite)" }
+            }
+            Write-Output "DRY RUN move: would git mv $from -> $dest in the NAS working tree (staged, not committed). Nothing was changed."
+        }
+        'publish' {
+            $null = Get-CommitMessage
+            $pl = @(); if ($Paths) { $pl = @($Paths.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
+            $rows = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && $ro status --short --untracked-files=all" -Desc 'dry-run status probe') | Where-Object { $_ -and "$_".Trim() -ne '' }
+            $noise = @()
+            if ($pl.Count -gt 0) {
+                foreach ($row in $rows) {
+                    $e = ConvertFrom-PorcelainLine -Line "$row"
+                    if (-not (Test-PathCovered -EntryPath $e.Path -PathList $pl)) { $noise += $e.Path }
+                }
+                if ($noise.Count -gt 0 -and -not $IgnoreNoise) {
+                    throw "publish refused: working tree has changes outside -Paths scope.`nnoise paths:`n  $($noise -join "`n  ")`nPass -IgnoreNoise to commit ONLY the -Paths files, or extend -Paths."
+                }
+            }
+            $n = if ($pl.Count -gt 0) { "the -Paths scope ($($pl -join ', '))" } else { "$(@($rows).Count) pending working-tree change(s)" }
+            Write-Output "DRY RUN publish: would commit $n and push to origin. Nothing was changed."
+            if ($noise.Count -gt 0) { Write-Output "DRY RUN publish: -IgnoreNoise would leave $($noise.Count) path(s) outside the scope untouched." }
+        }
+        'revert-and-sync' {
+            if (-not $Count -or $Count -le 0) { throw "-Count required and must be >= 1." }
+            $shas = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git log --format='%H' -$Count HEAD" -Desc "git log -$Count") | Where-Object { $_ -and "$_".Trim().Length -eq 40 }
+            if (@($shas).Count -lt $Count) { throw "History too shallow: requested $Count commits but only $(@($shas).Count) available." }
+            $merges = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git log --merges --format='%H' -$Count HEAD" -Desc 'detect merges') | Where-Object { $_ -and "$_".Trim().Length -eq 40 }
+            if (@($merges).Count -gt 0) { throw "Refusing revert-and-sync: top $Count commits contain merge commit(s): $($merges -join ', '). Resolve manually." }
+            Write-Output "=== commits to revert (newest first) ==="
+            $shas | ForEach-Object { Write-Output $_ }
+            Write-Output "DRY RUN revert-and-sync: would revert the $(@($shas).Count) commit(s) above and push forward-only. Nothing was changed."
+        }
+        'remove-commit' {
+            if (-not $RemotePath) { throw "-RemotePath required. Example: -RemotePath old-dir/" }
+            if ($RemotePath -match '\.\.') { throw "-RemotePath must not contain '..': $RemotePath" }
+            $t = $RemotePath.Trim('/')
+            if (-not $t) { throw "-RemotePath must not be empty or root ('.' / '/') -- refusing to remove RemoteRoot itself." }
+            $null = Get-CommitMessage
+            $ex = (@(Invoke-SSH -RemoteCmd "test -e '$RemoteRoot/$t' && echo yes || echo no" -Desc 'dry-run existence probe') | Select-Object -Last 1)
+            $rows = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && $ro status --porcelain --untracked-files=all" -Desc 'dry-run status probe') | Where-Object { $_ -and "$_".Trim() -ne '' }
+            if ("$ex".Trim() -eq 'yes') { Write-Output "DRY RUN remove-commit: would remove $t, commit the deletion and push. Nothing was changed." }
+            else { Write-Output "DRY RUN remove-commit: $t is already absent; $(@($rows).Count) other pending change(s) would decide whether a commit is made. Nothing was changed." }
+        }
+        'nas-commit-native' {
+            if (-not $BranchName) { throw "-BranchName required. Example: -BranchName master" }
+            $null = Get-CommitMessage
+            $rows = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && $ro status --porcelain --untracked-files=all" -Desc 'dry-run status probe') | Where-Object { $_ -and "$_".Trim() -ne '' }
+            if (@($rows).Count -eq 0) { Write-Output "DRY RUN nas-commit-native: no pending changes; a real run would be a no-op. Nothing was changed." }
+            else { Write-Output "DRY RUN nas-commit-native: would commit $(@($rows).Count) pending change(s) of the NAS working tree and push. Nothing was changed." }
+        }
+        'fetch-upstream-ref' {
+            $frRepo = if ($LocalRepo) { Resolve-LocalPath $LocalRepo } else { (Get-Location).Path }
+            Write-Output (Invoke-FetchUpstreamRef -Repo $frRepo -Remote $UpstreamRemote -Branch $BranchName -Commit $Commit -DryRun)
+            $script:SgbState.Branch = $BranchName
+        }
+        default {
+            Write-Output "DRY RUN ${Action}: BLOCKED -- this action has no rehearsal; nothing was run and nothing was changed."
+            Write-SgbResult -Status 'BLOCKED' -Code 'DRYRUN_UNSUPPORTED' -SafeNext "no rehearsal exists for $Action; inspect with -Action status / rev-parse / diff-paths, then run it without -DryRun"
+            return
+        }
+    }
+    Write-SgbResult -Status 'COMPLETED' -Code 'DRYRUN_OK' -SafeNext 're-run the same command without -DryRun to apply it'
+}
+
 # ---- Remote lock (v2.6.0+) ------------------------------------------------
 # Acquired before any mutating action; see header doc comment for the contract.
-$mutatingActions = @('write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue', 'merge-ff', 'fetch-upstream-ref')
 $lockToken = $null
+# -DryRun of a mutating action never takes the lock and never mutates: it rehearses or is BLOCKED (see Invoke-SgbDryRun).
+if ($DryRun -and $Action -in $mutatingActions) {
+    try { Invoke-SgbDryRun } catch { Write-SgbError -ErrorRecord $_ }
+    exit $script:SgbExit
+}
 # fetch-upstream-ref writes only a private ref of a LOCAL clone: it holds no remote lock (nothing remote is mutated).
 if ($Action -in $mutatingActions -and -not $localOnlyAction) {
-    $lockToken = Enter-RemoteLock -RemoteRoot $RemoteRoot -LockTimeoutSec $LockTimeoutSec
+    try {
+        $lockToken = Enter-RemoteLock -RemoteRoot $RemoteRoot -LockTimeoutSec $LockTimeoutSec
+    } catch {
+        Write-SgbError -ErrorRecord $_
+        exit $script:SgbExit
+    }
 }
 
 # ---- Actions -------------------------------------------------------------------
@@ -1709,6 +1939,8 @@ switch ($Action) {
         Write-Output ""
         Write-Output "File written to remote repo. To publish (commit + push), run:"
         Write-Output "  synology-git-backend.ps1 -Action publish -Message '<description>' <identity params>"
+        Add-SgbSideEffect "uploaded $RemotePath to the NAS working tree (not committed)"
+        Write-SgbResult
     }
 
     'write-commit' {
@@ -1793,8 +2025,10 @@ switch ($Action) {
             -SkipRebase:$SkipRebase -LockToken $lockToken -IgnoreNoise:$IgnoreNoise -AuditLogPath $AuditLogPath `
             -WarnOnPushFailure
 
+        Add-SgbSideEffect "uploaded $RemotePath to the NAS working tree and committed it"
         Show-PostCommitReminders
         Show-ProjectGovernanceReminder -TouchedPaths $script:SgbLastCommittedPaths
+        Write-SgbResult
     }
 
     'remove-commit' {
@@ -1832,6 +2066,7 @@ switch ($Action) {
 
         $rcFullPath = "$RemoteRoot/$rcTrimmed"
         $rcExists = Invoke-SSH-Silent -RemoteCmd "test -e '$rcFullPath' && echo yes || echo no"
+        $rcRemoved = $false
         if ($rcExists -ne 'yes') {
             Write-Output "OK remove-commit: $RemotePath (already absent on remote, nothing to do)"
         } else {
@@ -1839,6 +2074,8 @@ switch ($Action) {
             Remove-EmptyParentDirs -RemoteRoot $RemoteRoot -FullPath $rcFullPath
             if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
             Write-Output "OK remove-commit: $RemotePath (removed from working tree)"
+            $rcRemoved = $true
+            Add-SgbSideEffect "removed $RemotePath from the NAS working tree"
         }
         Write-Output ""
 
@@ -1895,6 +2132,7 @@ switch ($Action) {
         if ($rcPathList.Count -eq 0) {
             Write-Output "OK remove-commit: no pending changes to commit (idempotent no-op, no commit created)."
             if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
+            if (-not $rcRemoved) { $script:SgbState.Noop = $true }
         } else {
             Invoke-PublishCore -MessageText $rcMsg -PathList $rcPathList -RemoteRoot $RemoteRoot `
                 -Port $Port -SshUser $SshUser -RemoteHost $RemoteHost -SshKeyPath $sshKeyPath `
@@ -1904,6 +2142,7 @@ switch ($Action) {
             Show-PostCommitReminders
             Show-ProjectGovernanceReminder -TouchedPaths $script:SgbLastCommittedPaths
         }
+        Write-SgbResult
     }
 
     'nas-commit-native' {
@@ -1929,6 +2168,7 @@ switch ($Action) {
 
         if ($ncStatusLines.Count -eq 0) {
             Write-Output "OK nas-commit-native: no pending changes to commit (idempotent no-op, no commit created)."
+            $script:SgbState.Noop = $true
         } else {
             Invoke-PublishCore -MessageText $ncMsg -PathList @() -RemoteRoot $RemoteRoot `
                 -Port $Port -SshUser $SshUser -RemoteHost $RemoteHost -SshKeyPath $sshKeyPath `
@@ -1938,6 +2178,7 @@ switch ($Action) {
             Show-PostCommitReminders
             Show-ProjectGovernanceReminder -TouchedPaths $script:SgbLastCommittedPaths
         }
+        Write-SgbResult
     }
 
     'sync-upload-ahead' {
@@ -2051,6 +2292,7 @@ switch ($Action) {
                 if ($newHash) { Set-Content -Path "$($it.local).basehash" -Value $newHash -Encoding ASCII -NoNewline }
             }
             $suaWritten += $it.remote
+            Add-SgbSideEffect "uploaded $($it.remote)"
             Write-Output "OK upload: $($it.remote) (from $($it.local))"
         }
 
@@ -2086,6 +2328,7 @@ switch ($Action) {
 
         Show-PostCommitReminders
         Show-ProjectGovernanceReminder -TouchedPaths $script:SgbLastCommittedPaths
+        Write-SgbResult
     }
 
     'list' {
@@ -2105,15 +2348,18 @@ switch ($Action) {
         $exists = Invoke-SSH-Silent -RemoteCmd "test -e '$fullPath' && echo yes || echo no"
         if ($exists -ne 'yes') {
             Write-Output "OK remove: $RemotePath (already absent on remote, nothing to do)"
+            $script:SgbState.Noop = $true
         } else {
             Invoke-SSH -RemoteCmd "rm -rf '$fullPath'" -Desc "remove $RemotePath" | Out-Null
             Remove-EmptyParentDirs -RemoteRoot $RemoteRoot -FullPath $fullPath
             if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
             Write-Output "OK remove: $RemotePath"
+            Add-SgbSideEffect "removed $trimmed from the NAS working tree (not committed)"
         }
         Write-Output ""
         Write-Output "Path removed from remote working tree. To commit the deletion, run:"
         Write-Output "  synology-git-backend.ps1 -Action publish -Message '<description>' -Paths '$trimmed' <identity params>"
+        Write-SgbResult
     }
 
     'move' {
@@ -2157,6 +2403,8 @@ switch ($Action) {
         Write-Output ""
         Write-Output "Move staged (git mv) on remote working tree but NOT committed. To publish, run:"
         Write-Output "  synology-git-backend.ps1 -Action publish -Message '<description>' <identity params>"
+        Add-SgbSideEffect "moved $trimmedFrom to $trimmedTo in the NAS working tree (staged, not committed)"
+        Write-SgbResult
     }
 
     'archive-plan' {
@@ -2250,6 +2498,9 @@ of the same source was already committed).
         Write-Output ""
         Write-Output "Archive staged on remote but NOT yet committed. Publish with:"
         Write-Output "  synology-git-backend.ps1 -Action publish -MessageFile <msg> -Paths '$remotePath' <identity params>"
+        Add-SgbSideEffect "uploaded $remotePath to the NAS working tree (not committed)"
+        Add-SgbSideEffect "deleted local $LocalFile after archiving"
+        Write-SgbResult
     }
 
     'revert-and-sync' {
@@ -2283,12 +2534,6 @@ of the same source was already committed).
 
         Write-Output "=== commits to revert (newest first) ==="
         $shas | ForEach-Object { Write-Output $_ }
-
-        if ($DryRun) {
-            Write-Output ""
-            Write-Output "DRY RUN: no revert performed. Re-run without -DryRun to apply."
-            return
-        }
 
         # Collect the set of touched paths BEFORE reverting (union across all N commits).
         $touchedSet = New-Object 'System.Collections.Generic.HashSet[string]'
@@ -2333,6 +2578,9 @@ of the same source was already committed).
         Write-Output ""
         Write-Output "OK revert-and-sync: $($shas.Count) commit(s) reverted; touched paths listed above."
         Write-Output "Manually re-read any governed files with -Action read to sync their sidecars."
+        Add-SgbSideEffect "reverted $($shas.Count) commit(s) and pushed to origin"
+        Set-SgbPushState -TreeRoot $RemoteRoot -Branch ([string](Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git symbolic-ref --short -q HEAD")).Trim() -Pushed $true
+        Write-SgbResult
     }
 
     'publish' {
@@ -2350,6 +2598,7 @@ of the same source was already committed).
 
         Show-PostCommitReminders
         Show-ProjectGovernanceReminder -TouchedPaths $script:SgbLastCommittedPaths
+        Write-SgbResult
     }
 
     'push-files' {
@@ -2426,6 +2675,7 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
                 if ($newHash) { Set-Content -Path "$($it.local).basehash" -Value $newHash -Encoding ASCII -NoNewline }
             }
             $writtenPaths += $it.remote
+            Add-SgbSideEffect "uploaded $($it.remote)"
             Write-Output "OK write: $($it.remote) (from $($it.local))"
         }
 
@@ -2442,6 +2692,7 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
             Write-Output "To publish (commit + push), run:"
             Write-Output "  synology-git-backend.ps1 -Action publish -Message '<description>' -Paths '$($writtenPaths -join ',')' <identity params>"
         }
+        Write-SgbResult
     }
 
     'verify-published' {
@@ -2464,6 +2715,9 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
         # -DryRun prints the plan and changes nothing. Holds no remote lock (nothing remote is mutated).
         $frRepo = if ($LocalRepo) { Resolve-LocalPath $LocalRepo } else { (Get-Location).Path }
         Write-Output (Invoke-FetchUpstreamRef -Repo $frRepo -Remote $UpstreamRemote -Branch $BranchName -Commit $Commit -DryRun:$DryRun)
+        Add-SgbSideEffect "fetched $UpstreamRemote/$BranchName into the private ref refs/sgb of $frRepo"
+        $script:SgbState.Branch = $BranchName
+        Write-SgbResult
     }
 
     'rebase-continue' {
@@ -2529,6 +2783,9 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
             Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git push $UpstreamRemote $BranchName" -Desc 'push after rebase-continue'
         }
         Write-Output "OK rebase-continue: rebase finished and pushed. Confirm with -Action verify-published."
+        Add-SgbSideEffect "rebase continued and pushed $BranchName to $UpstreamRemote"
+        Set-SgbPushState -TreeRoot $RemoteRoot -Branch $BranchName -Pushed $true
+        Write-SgbResult
     }
 
     'merge-ff' {
@@ -2557,6 +2814,10 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
         Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git merge --ff-only '$mfTarget'" -Desc 'merge --ff-only'
         $mfHead = (Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git rev-parse HEAD" -Desc 'rev-parse HEAD').Trim()
         Write-Output "OK merge-ff: $mfCur is now at $mfHead (not pushed; use verify-published to compare with upstream)."
+        $script:SgbState.Branch = $mfCur
+        $script:SgbState.Commit = $mfHead
+        Add-SgbSideEffect "fast-forwarded $mfCur to $mfTarget on the NAS main tree (not pushed)"
+        Write-SgbResult
     }
 
     'delete-branch' {
@@ -2584,10 +2845,18 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
         Write-Output "OK delete-branch: both hops cleared on the jenkins host."
         Write-Output "Reminder: your OWN dev machine's remote-tracking ref for '$BranchName' is untouched by this."
         Write-Output "Run 'git fetch $UpstreamRemote --prune' on your dev machine to clear it there too."
+        if ($dbUp) { Add-SgbSideEffect "deleted branch $BranchName on $UpstreamRemote (second hop)" }
+        Add-SgbSideEffect "deleted branch $BranchName on the NAS main tree (first hop)"
+        $script:SgbState.Branch = $BranchName
+        Write-SgbResult
     }
 }
+} catch {
+    # A mutating action reports every failure through the one result function (BLOCKED / FAILED); the rest rethrow as before.
+    if ($Action -in $mutatingActions) { Write-SgbError -ErrorRecord $_ } else { throw }
 } finally {
     if ($lockToken) {
         Exit-RemoteLock -RemoteRoot $RemoteRoot -Token $lockToken
     }
 }
+if ($script:SgbExit) { exit $script:SgbExit }

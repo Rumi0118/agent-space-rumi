@@ -100,6 +100,37 @@ Why: the permission allow rules match the command prefix `powershell -NoProfile 
 
 `-Paths` is a comma-separated string (`"a,b,c"`), never a PowerShell array. `-Message` is raw string; `-MessageFile` reads a file.
 
+## Result contract and -DryRun (SPEC sections 5 and 6)
+
+Every mutating action (the members of `$mutatingActions` in the script) answers through ONE function, `Write-SgbResult`. Its last stdout line is a single JSON object with 12 fields: `status`, `code`, `repo`, `branch`, `action`, `requested_paths`, `commit`, `published`, `verified`, `side_effects`, `requires_user_authorization`, `safe_next_action`. The process exit code follows `status` one-to-one:
+
+- `COMPLETED` exit 0; `ALREADY_SYNCED` exit 0 (the requested state already held, nothing was changed).
+- `FAILED` exit 1 (the action started and a step broke, for example ssh or scp).
+- `BLOCKED` exit 2 (a refusal before anything ran: bad argument, noise, lock timeout, guard).
+- `PARTIAL` exit 3 (a commit exists on the NAS tree but did not reach upstream). `-WarnOnPushFailure` keeps the WARNING lines but no longer turns this into exit 0.
+
+`published` is true only after the push succeeded. `verified` is a post-push probe (upstream branch tip equals the local HEAD); the full two-hop check is `verify-published` / `nas-rev-sync`. `requires_user_authorization` is true only when proceeding needs an explicit opt-in from the caller. `safe_next_action` is the only next step to take.
+
+`-DryRun` of a mutating action is, per action, either a rehearsal (the same validations plus read-only probes, a printed plan, no lock, no write, no scp, no commit or push; result `COMPLETED` / `DRYRUN_OK` with empty `side_effects`) or BLOCKED (exit 2, code `DRYRUN_UNSUPPORTED`, because no rehearsal exists). Kind per action:
+
+- `write`: BLOCKED
+- `remove`: rehearsal
+- `move`: rehearsal
+- `publish`: rehearsal
+- `archive-plan`: BLOCKED
+- `revert-and-sync`: rehearsal
+- `push-files`: BLOCKED
+- `delete-branch`: BLOCKED
+- `write-commit`: BLOCKED
+- `remove-commit`: rehearsal
+- `nas-commit-native`: rehearsal
+- `sync-upload-ahead`: BLOCKED
+- `rebase-continue`: BLOCKED
+- `merge-ff`: BLOCKED
+- `fetch-upstream-ref`: rehearsal
+
+Tests: `tests/dryrun-contract.tests.ps1` (state before and after, per action) and `tests/result-contract.tests.ps1` (all five statuses, exit codes, one result function).
+
 ## SPEC gate (/sgb-spec-gate)
 
 `/sgb-spec-gate` checks this skill against `Synology-git-backend-SPEC.md` (the SPEC; it wins over any older item text). The question, answer and verdict rules are owned by `[[gate]]`; this section only lists the questions. Questions sgb-2..9 are judged from the files named in each question.
