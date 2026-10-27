@@ -13,5 +13,6 @@ kind: functional
 - 7 個函式（locate_item、move_item、remove_pending_row、append_done_row、rewrite_links、rewrite_links_in_tree、sync_heading_counts）由本地或免費模型產出（當時走的 `/project-run-local` 已退役，現行入口是 `/local-item`），呼叫端只寫參數檢查與組裝的 main。
 - 自測 `tests/archive_item_test.py` 覆蓋檔案形式、資料夾形式、重跑已封存 slug、三種失敗情境與表頭計數同步（正確與原本就錯兩種），且全部通過。
 - 封存前綴 `done-`／`dropped-`／`merged-` 依 asset-set §1（v0.27.0「Archive-only prefixes」），用 `--prefix` 指定，預設 `done`，未知前綴以 exit 2 拒絕。
+- 專案的 `items/`、`archive/` 在子資料夾（如 `runtime/`）時，用 `--base <資料夾>` 指定，省略則由 STATE.md 連結推斷；`--rename` 把誤名的 `archive/done-todo-<slug>` 改成 `archive/done-<slug>` 並改寫連結。封存前後的一致性檢查可用 project-run 的 Python 版 `check_state_items_consistency.py`（同樣支援 `--base`）。
 - `script/check_archive_prefixes.py` 是下游偵測漂移的機制：比對 asset-set §1 的前綴集合與 `archive_item.py` 的 `ARCHIVE_PREFIXES`，不一致 exit 1、無法解析 exit 3；`/auto-project-run` 步驟 2 封存前會跑它。
 - 盤點腳本（列出 items 與斷鏈）尚未提供，`commands/auto-project-run.md` 步驟 1 尚未改成呼叫腳本；這兩件另案處理。
