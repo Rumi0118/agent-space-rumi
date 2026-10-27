@@ -377,7 +377,28 @@ AskUserQuestion 回答（逐字）：
 ## State Tracker
 
 - 本地佇列：已回收 0、待回收 0、BLOCKED 1（無法取消）、取消 0；`--handoff` 完成，分類由 `/project-run` 自己做
-- 流程：`/project-run`，Contract 修訂（header、AC24、R1／R2）已 check-contract-ready GREEN 並發布（上游 `0bbcf63`）；重現紀錄已發布到 20261025 item（`fbbfb3b`）；已轉資料夾 item（`158d5e6`）；Contract 審查：舊週期第 2 輪 STOP、已寫交接紀錄；新週期第 1 輪 Q2 否（AC14 無固定起點，已改 v2.23.0）、第 2 輪三題全是，PASS，Contract 定案（25 條驗收、33 列對照）；下一步：baseline（run-self-tests、consistency、spec-gate）→ execute-division（C14 對 AC25）
+- 流程：`/project-run`，Contract 修訂（header、AC24、R1／R2）已 check-contract-ready GREEN 並發布（上游 `0bbcf63`）；重現紀錄已發布到 20261025 item（`fbbfb3b`）；已轉資料夾 item（`158d5e6`）；Contract 審查：舊週期第 2 輪 STOP、已寫交接紀錄；新週期第 1 輪 Q2 否（AC14 無固定起點，已改 v2.23.0）、第 2 輪三題全是，PASS，Contract 定案（25 條驗收、33 列對照）；baseline 已跑完（見 Session Log）；Reuse／Plan／Divide 已寫入下方 `## Plan`；下一步：build-execute-target → 依序派 B1..B8 給 execute-item
+
+## Plan（execute-division，2026-10-27）
+
+**Reuse 決定**：全部沿用既有資產、不新建引擎——`synology-git-backend.ps1` 就地改（AC17）；`tests/spec-gate/check-sgb-spec.ps1` 與 `commands/sgb-spec-gate.md`、manifest 項已存在（baseline C15 全 OK），AC16 只補缺的檢查與破壞驗證；測試沿用 `tests/self` 既有寫法與 `tests/` 目錄；runner 新增一支 `tests/run-offline.ps1`（AC15 要求，既有 `run-self-tests.ps1` 對 15 支 baseline 紅檔永遠紅，已另有 `todo-sgb-selftest-baseline-red-20261021`，不在本項修）。不採用：新發布引擎、新狀態系統、改 wrapper／hooks／呼叫端（AC20）。
+
+**C14 對 AC25 的決定**：`-Force` 上傳成功後也寫 `.basehash`（內容為剛上傳內容的 hash），`-Force` 仍只免 baseline、`-BaseCommit` 守衛不免；由 B4 的離線測試（標 `SPEC-8.6`）證明。
+
+**AC 與 branch 對應**（序列執行，同一支 .ps1 不平行）：
+
+| branch | 內容 | AC |
+|---|---|---|
+| b1-test-harness | 離線測試共用夾具（本機暫存 bare＋non-bare 模擬 NAS／upstream、ssh stub）、`tests/run-offline.ps1`、既有測試加 `# Mode:`／`# SPEC-8.<n>` 標記、寫死 `C:\Users\<name>` 路徑改可攜 | 15 |
+| b2-result-dryrun | 單一結果輸出函式（12 欄 JSON、五種 status、exit 一對一、`-WarnOnPushFailure` 不吞 PARTIAL）；每個 mutating action 的 `-DryRun` 零副作用或 BLOCKED | 1, 2 |
+| b3-retry-hop | 重試前查狀態（ALREADY_SYNCED、只補 push、`remove-commit` 不假 COMPLETED）；雙跳第二跳失敗回 PARTIAL＋唯一 `safe_next_action` | 3, 4 |
+| b4-paths-noise-sidecar | `-IgnoreNoise` 不 autostash 不建議 stash；publish 系缺 `-Paths` fail closed、移除 `git add -A`；`-Force` 上傳後 `.basehash` 一致 | 5, 6, 25 |
+| b5-ssh-failclosed | 探測失敗與不存在可區分（baseline guard、`remove-commit`、取鎖）；`Invoke-PublishCore` finally 的 ssh 加 `LogLevel=ERROR` 且不丟例外 | 7, 8 |
+| b6-verify-nasrev | `verify-published` 改 `merge-base --is-ancestor`；`nas-rev-sync` 真唯讀 | 9, 10 |
+| b7-docs-retire-version | 文件矛盾與死碼、action 選擇表與 SPEC 基準版本、`native-publish-verify.ps1` 退役到 archive、版本 > v2.23.0 且 header／describe／SKILL 一致、SKILL／README 與程式交叉核對 | 11, 12, 13, 14, 21 |
+| b8-spec-gate-live | `/sgb-spec-gate` 補齊與破壞驗證、缺陷↔改動↔測試對照表、衝突紀錄、`/tmp/sgb-*` live 測試與恰一筆 agent-space-rumi 真實發布驗證紀錄、不碰範圍前後比對 | 16, 17, 18, 19, 20, 23 |
+
+AC22、AC24 由總檢查與收尾負責（AC24 已成立：Contract 先於目標檔變更）。
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -429,6 +450,200 @@ Recorded command: powershell -NoProfile -Command & 'C:\Users\rumilu\.claude\agen
 GREEN: Contract is ready (25 acceptance criteria, 33 correspondence rows)
 ```
 exit=0
+
+Label: baseline-self-tests
+Recorded command: powershell -NoProfile -Command & 'C:\Users\rumilu\.claude\agent-framework\skills\execute-item\script\run-self-tests.ps1' -AssetPath 'C:\Users\rumilu\.claude\agent-space-rumi\skill\synology-git-backend'; exit $LASTEXITCODE
+```text
+RED check-remote-sync-paths-and-eol.ps1: network/remote command in source ('synology-git-backend'); a self-test only reads the local working tree
+GREEN fetch-upstream-ref-no-identity-config.ps1
+GREEN publish-restore-local-copy.ps1
+RED run-regression-pull-autostash.ps1: timeout after 120s
+RED synology-git-backend-bullet-2.ps1: network/remote command in source ('synology-git-backend'); a self-test only reads the local working tree
+RED synology-git-backend-call-convention-v2171.ps1: network/remote command in source ('synology-git-backend'); a self-test only reads the local working tree
+GREEN synology-git-backend-merge-ff-v2190.ps1
+RED synology-git-backend-new-coauthoredby-fallback-removed.ps1: network/remote command in source ('synology-git-backend'); a self-test only reads the local working tree
+RED synology-git-backend-new-companion-connection-defaults.ps1: network/remote command in source ('synology-git-backend'); a self-test only reads the local working tree
+RED synology-git-backend-new-companion-contract-plan-pointer.ps1: network/remote command in source ('synology-git-backend'); a self-test only reads the local working tree
+RED synology-git-backend-new-companion-no-modify-main.ps1: network/remote command in source ('synology-git-backend'); a self-test only reads the local working tree
+RED synology-git-backend-new-companion-stat-truncation-trap.ps1: network/remote command in source ('synology-git-backend'); a self-test only reads the local working tree
+RED synology-git-backend-new-companion-two-interfaces.ps1: network/remote command in source ('synology-git-backend'); a self-test only reads the local working tree
+RED synology-git-backend-new-identity-defaults-v2160.ps1: network/remote command in source ('synology-git-backend'); a self-test only reads the local working tree
+GREEN synology-git-backend-new-invoke-publishcore-staged-fix.ps1
+GREEN synology-git-backend-new-local-path-normalizer-v2132.ps1
+RED synology-git-backend-new-native-publish-verify-recommend.ps1: network/remote command in source ('synology-git-backend'); a self-test only reads the local working tree
+GREEN synology-git-backend-new-publish-staged-deletion-v2130.ps1
+GREEN synology-git-backend-new-remote-root-normalizer-v2131.ps1
+RED synology-git-backend-new-section-summary.ps1: network/remote command in source ('synology-git-backend'); a self-test only reads the local working tree
+RED synology-git-backend-pull-autostash-v2170.ps1: network/remote command in source ('git pull'); a self-test only reads the local working tree
+GREEN synology-git-backend-read-ref-v2200.ps1
+RED synology-git-backend-rebase-continue-v2180.ps1: network/remote command in source ('ssh'); a self-test only reads the local working tree
+GREEN synology-git-backend-spec-gate-no-new.ps1
+GREEN upload-guard-behavior.ps1
+GREEN upload-guard-runner-scope.ps1
+GREEN upload-guard-static.ps1
+GREEN upstream-baseline-behavior.ps1
+GREEN upstream-baseline-static.ps1
+SELF-TESTS: run=29 green=14 red=15
+SELF-TESTS-EXIT: 1
+```
+exit=1
+
+Label: baseline-spec-gate
+Recorded command: powershell -NoProfile -Command & 'C:\Users\rumilu\.claude\agent-space-rumi\skill\synology-git-backend\tests\spec-gate\check-sgb-spec.ps1'; exit $LASTEXITCODE
+```text
+USAGE: SPEC file not found: ''
+check-sgb-spec.ps1 -SpecPath <SPEC.md> [-BaseRef <git ref>] [-DeployRoot <dir>] [-SkillRoot <dir>] [-RepoRoot <dir>] [-BaselineFile <subjects.txt>]
+```
+exit=2
+
+Label: baseline-spec-gate-2
+Recorded command: powershell -NoProfile -Command & 'C:\Users\rumilu\.claude\agent-space-rumi\skill\synology-git-backend\tests\spec-gate\check-sgb-spec.ps1' -SpecPath 'C:\Users\rumilu\.claude\agent-space-rumi\project\synology-agent-script-maintain\Synology-git-backend-SPEC.md' -BaselineFile 'C:\Users\rumilu\.claude\agent-space-rumi\skill\synology-git-backend\tests\spec-gate\baseline-subjects.txt'; exit $LASTEXITCODE
+```text
+INFO C02-actions 26 actions in ValidateSet
+OK C02-mutating-subset 15 mutating actions all in ValidateSet
+OK C02-required-action rebase-continue present in ValidateSet and mutatingActions
+OK C02-classified all 26 actions classified (15 mutating, 11 read-only)
+MISMATCH AC1 C03-dryrun mutating actions that never read $DryRun (silently execute): write,remove,move,publish,archive-plan,push-files,delete-branch,write-commit,remove-commit,nas-commit-native,sync-upload-ahead,rebase-continue,merge-ff
+SUBJECT C03-dryrun write
+SUBJECT C03-dryrun remove
+SUBJECT C03-dryrun move
+SUBJECT C03-dryrun publish
+SUBJECT C03-dryrun archive-plan
+SUBJECT C03-dryrun push-files
+SUBJECT C03-dryrun delete-branch
+SUBJECT C03-dryrun write-commit
+SUBJECT C03-dryrun remove-commit
+SUBJECT C03-dryrun nas-commit-native
+SUBJECT C03-dryrun sync-upload-ahead
+SUBJECT C03-dryrun rebase-continue
+SUBJECT C03-dryrun merge-ff
+MISMATCH AC2 C04-result-fields no single function defines all 12 SPEC section 6 fields; fields absent from the whole script: repo,branch,action,requested_paths,published,verified,side_effects,requires_user_authorization,safe_next_action
+SUBJECT C04-result-fields repo
+SUBJECT C04-result-fields branch
+SUBJECT C04-result-fields action
+SUBJECT C04-result-fields requested_paths
+SUBJECT C04-result-fields published
+SUBJECT C04-result-fields verified
+SUBJECT C04-result-fields side_effects
+SUBJECT C04-result-fields requires_user_authorization
+SUBJECT C04-result-fields safe_next_action
+MISMATCH AC2 C04-statuses status values never produced in code: COMPLETED,ALREADY_SYNCED,BLOCKED
+SUBJECT C04-statuses COMPLETED
+SUBJECT C04-statuses ALREADY_SYNCED
+SUBJECT C04-statuses BLOCKED
+MISMATCH AC2 C04-partial-exit -WarnOnPushFailure downgrades a push failure to a warning with exit 0; no structured result function, so PARTIAL (non-zero) is never produced
+SUBJECT C04-partial-exit WarnOnPushFailure
+MISMATCH AC5 C05-stash-advice git stash push/pop/apply text in code (lines 1272,1440)
+SUBJECT C05-stash-advice (a) SSH stash them first: ssh ... 'cd $RemoteRoot && git stash push -u -- <noise-paths>'
+SUBJECT C05-stash-advice Write-Output "WARNING: autostash could not re-apply cleanly after the rebase -- another session's uncommitted changes are kept in the newest 'git stash' entry on the NAS (and may carry conflict markers). The rebase and the commit are fine; resolve with 'git stash pop' there. The push below still runs."
+MISMATCH AC5 C05-autostash command lines that run pull --rebase --autostash (lines 1432,1436,2522)
+SUBJECT C05-autostash Invoke-SSH -RemoteCmd "cd $RemoteRoot && git pull --rebase --autostash origin $pq" -Desc 'pull --rebase'
+SUBJECT C05-autostash Invoke-SSH -RemoteCmd "cd $RemoteRoot && git pull --rebase --autostash origin" -Desc 'pull --rebase'
+SUBJECT C05-autostash if ((Invoke-RcRaw "cd '$RemoteRoot' && git pull --rebase --autostash $UpstreamRemote $BranchName") -ne 0) {
+MISMATCH AC6 C05-add-all unscoped git add -A fallback command (lines 1357)
+SUBJECT C05-add-all Invoke-SSH -RemoteCmd "cd $RemoteRoot && git add -A" -Desc 'git add -A' | Out-Null
+MISMATCH AC8 C05-ssh-loglevel & ssh without -o LogLevel=ERROR (lines 1501)
+SUBJECT C05-ssh-loglevel & ssh -p $Port -i $SshKeyPath "${SshUser}@${RemoteHost}" "rm -f $tmpRemote $tmpRemote.paths" 2>$null | Out-Null
+MISMATCH AC7 C06-silent-probe Invoke-SSH-Silent returns an empty string on ssh failure (failure is indistinguishable from "absent")
+SUBJECT C06-silent-probe Invoke-SSH-Silent
+MISMATCH AC9 C07-verify-published verify-published does not use merge-base --is-ancestor (compares HEADs for equality)
+SUBJECT C07-verify-published verify-published
+MISMATCH AC10 C08-nas-rev-sync nas-rev-sync runs git fetch (updates FETCH_HEAD / remote-tracking refs) although documented read-only
+SUBJECT C08-nas-rev-sync nas-rev-sync
+MISMATCH AC11 C09-action-count header says 17 Actions, ValidateSet has 26
+SUBJECT C09-action-count header
+MISMATCH AC11 C09-dead-claude-skills code branches on the claude-skills repo path, which no longer exists (lines 713,1109)
+SUBJECT C09-dead-claude-skills if ($RemoteRoot -ne '/home/jenkins/claude-skills') { return }
+SUBJECT C09-dead-claude-skills if ($Action -notin @('rev-parse', 'diff-paths') -and $RemoteRoot -eq '/home/jenkins/claude-skills') {
+MISMATCH AC11 C09-force-contradiction script says -Force bypasses taxonomy in one place and never bypasses it in another
+SUBJECT C09-force-contradiction Force
+OK C09-skill-actions every action is listed in SKILL.md
+OK C09-readme-actions every action is listed in README.md
+OK C09-describe-capabilities describe capabilities cover every action
+OK C10-safe-next-action safe_next_action documented
+OK C10-spec-reference SPEC referenced
+INFO C10-force-mention SKILL.md:27 (judge under sgb-5)
+INFO C10-force-mention SKILL.md:35 (judge under sgb-5)
+INFO C10-force-mention SKILL.md:36 (judge under sgb-5)
+INFO C10-force-mention SKILL.md:42 (judge under sgb-5)
+INFO C10-force-mention SKILL.md:47 (judge under sgb-5)
+INFO C10-force-mention SKILL.md:109 (judge under sgb-5)
+INFO C10-force-mention SKILL.md:111 (judge under sgb-5)
+INFO C10-force-mention README.md:8 (judge under sgb-5)
+INFO C10-force-mention README.md:10 (judge under sgb-5)
+INFO C10-force-mention README.md:15 (judge under sgb-5)
+MISMATCH AC13 C11-parallel-engine native-publish-verify.ps1 still sits in the skill directory (parallel publish engine, SPEC section 2.1)
+SUBJECT C11-parallel-engine native-publish-verify.ps1
+MISMATCH AC13 C11-parallel-engine-doc README/SKILL still reference native-publish-verify
+SUBJECT C11-parallel-engine-doc docs
+OK C12-version header, describe and SKILL all 2.23.0
+INFO C12-base-version no -BaseRef given; version-bump rule skipped
+MISMATCH AC15 C13-test-markers test files without '# Mode:' marker: [check-asset-shape.tests.ps1, check-remote-sync.tests.ps1, check-version-and-publish-scope.tests.ps1, hook-version-check.tests.ps1, identity-defaults-live.tests.ps1, identity-defaults.tests.ps1, local-path-normalizer.tests.ps1, merge-ff.tests.ps1, nas-rev-sync.tests.ps1, nas-sync-actions.tests.ps1, publish-dir-prefix-nested.tests.ps1, publish-many-paths.tests.ps1, publish-pull-autostash.tests.ps1, publish-staged-deletion.tests.ps1, publish-temp-worktree.tests.ps1, rebase-continue.tests.ps1, remote-root-normalizer.tests.ps1, remove-prune-and-write-verify.tests.ps1]; without '# SPEC-8.<n>' marker: [check-asset-shape.tests.ps1, check-remote-sync.tests.ps1, check-version-and-publish-scope.tests.ps1, hook-version-check.tests.ps1, identity-defaults-live.tests.ps1, identity-defaults.tests.ps1, local-path-normalizer.tests.ps1, merge-ff.tests.ps1, nas-rev-sync.tests.ps1, nas-sync-actions.tests.ps1, publish-dir-prefix-nested.tests.ps1, publish-many-paths.tests.ps1, publish-pull-autostash.tests.ps1, publish-staged-deletion.tests.ps1, publish-temp-worktree.tests.ps1, rebase-continue.tests.ps1, remote-root-normalizer.tests.ps1, remove-prune-and-write-verify.tests.ps1]
+SUBJECT C13-test-markers check-asset-shape.tests.ps1
+SUBJECT C13-test-markers check-remote-sync.tests.ps1
+SUBJECT C13-test-markers check-version-and-publish-scope.tests.ps1
+SUBJECT C13-test-markers hook-version-check.tests.ps1
+SUBJECT C13-test-markers identity-defaults-live.tests.ps1
+SUBJECT C13-test-markers identity-defaults.tests.ps1
+SUBJECT C13-test-markers local-path-normalizer.tests.ps1
+SUBJECT C13-test-markers merge-ff.tests.ps1
+SUBJECT C13-test-markers nas-rev-sync.tests.ps1
+SUBJECT C13-test-markers nas-sync-actions.tests.ps1
+SUBJECT C13-test-markers publish-dir-prefix-nested.tests.ps1
+SUBJECT C13-test-markers publish-many-paths.tests.ps1
+SUBJECT C13-test-markers publish-pull-autostash.tests.ps1
+SUBJECT C13-test-markers publish-staged-deletion.tests.ps1
+SUBJECT C13-test-markers publish-temp-worktree.tests.ps1
+SUBJECT C13-test-markers rebase-continue.tests.ps1
+SUBJECT C13-test-markers remote-root-normalizer.tests.ps1
+SUBJECT C13-test-markers remove-prune-and-write-verify.tests.ps1
+MISMATCH AC15 C13-categories SPEC section 8 categories with no marked test: 2,3,4,5,7
+SUBJECT C13-categories 2
+SUBJECT C13-categories 3
+SUBJECT C13-categories 4
+SUBJECT C13-categories 5
+SUBJECT C13-categories 7
+MISMATCH AC15 C13-hardcoded-path tests hard-code a C:\Users\<name> path: check-remote-sync.tests.ps1, local-path-normalizer.tests.ps1, nas-sync-actions.tests.ps1
+SUBJECT C13-hardcoded-path check-remote-sync.tests.ps1
+SUBJECT C13-hardcoded-path local-path-normalizer.tests.ps1
+SUBJECT C13-hardcoded-path nas-sync-actions.tests.ps1
+MISMATCH AC15 C13-offline-runner no offline-only test runner (tests\**\run-offline*.ps1)
+SUBJECT C13-offline-runner run-offline
+INFO C13-live-test read-ref.tests.ps1 is Live (not executed by the gate)
+INFO C13-live-test upload-guard.tests.ps1 is Live (not executed by the gate)
+MISMATCH AC-NONE C14-sidecar-under-force baseline sidecar (.basehash) is written only when -not $Force (lines 1705,1780,2051,2426); SPEC section 4/8 cat.6 baseline rule; no main-item AC covers it -> amend the main Contract
+SUBJECT C14-sidecar-under-force if ($newHash) { Set-Content -Path $baseHashFile -Value $newHash -Encoding ASCII -NoNewline }
+SUBJECT C14-sidecar-under-force if ($newHash) { Set-Content -Path $baseHashFile -Value $newHash -Encoding ASCII -NoNewline } #2
+SUBJECT C14-sidecar-under-force if ($newHash) { Set-Content -Path "$($it.local).basehash" -Value $newHash -Encoding ASCII -NoNewline }
+SUBJECT C14-sidecar-under-force if ($newHash) { Set-Content -Path "$($it.local).basehash" -Value $newHash -Encoding ASCII -NoNewline } #2
+OK C15-skill-questions sgb-1..9 all present
+OK C15-command commands\sgb-spec-gate.md present
+OK C15-manifest install-items.json has the type:command entry
+OK C15-deployed-copy deployed command copy is byte-equal to source
+OK C16-skill-ascii SKILL.md is ASCII
+OK C16-no-checklist no CHECKLIST.md
+INFO C17-dynamic AC3 (retry checks state first), AC4 (second hop PARTIAL), AC17-AC20, AC22-AC24 are not statically checkable: judged by tests, sgb-2..9 and QA
+SUMMARY mismatches=21 new=0 stale=0
+```
+exit=1
+
+Label: baseline-consistency
+Recorded command: powershell -NoProfile -Command & 'C:\Users\rumilu\.claude\agent-framework\skills\project-run\script\check-state-items-consistency.ps1' -ProjectPath 'C:\Users\rumilu\.claude\agent-space-rumi\project\synology-agent-script-maintain'; exit $LASTEXITCODE
+```text
+ORPHANED: items/README.md
+ORPHANED: items/todo-backend-fetch-upstream-ref-and-merge-ff-miss-published-commit-20261027.md
+ORPHANED: archive/README.md
+DANGLING: archive/merged-backend-fetch-upstream-ref-and-merge-ff-miss-published-commit-20261027.md
+DANGLING: items/todo-aw-local-clone-autocrlf-pushes-crlf-into-lf-files.md
+DANGLING: items/todo-baseline-red-backend-selftests-network-token-and-autostash-timeout.md
+DANGLING: items/todo-sgb-self-tests-15-red-pre-existing.md
+DANGLING: items/todo-verify-published-default-target-wording-vs-contract-ac2.md
+```
+exit=1
+
+
+
+
 
 
 
