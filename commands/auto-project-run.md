@@ -1,5 +1,5 @@
 ---
-description: 盤點專案 items、把不在本專案負責範圍的 item 移到負責的專案、把已完成的封存到 archive、對待辦項目做 /local-item 的回收與拆分、依收斂效益從未完成項目建議一項，有待確認的落差先用 AskUserQuestion 問清楚，最後產出可複製到其他 session／電腦執行的 /project-run prompt。
+description: 盤點專案 items（含 simply-check 簡化檢查）、把不在本專案負責範圍的 item 移到負責的專案、把已完成的封存到 archive、對待辦項目做 /local-item 的回收與拆分、依收斂效益從未完成項目建議一項，有待確認的落差先用 AskUserQuestion 問清楚，最後產出可複製到其他 session／電腦執行的 /project-run prompt。
 argument-hint: <專案路徑或其 items 路徑> [額外焦點或結果來源，例如「接下來要讓 X 可以能用」、log 路徑]
 ---
 
@@ -55,6 +55,16 @@ argument-hint: <專案路徑或其 items 路徑> [額外焦點或結果來源，
 - **不在範圍內，但不知道該移到哪個專案**（包括只有一部分修改不在範圍內）：當場用 AskUserQuestion 問，題目寫法同步驟 7：講清楚 item 要改什麼、為什麼判定不在本專案範圍；選項列出候選專案，有建議的放第一個並標「（建議）」。拿到回答就照回答移動，並把回答原文以日期標記追加到 item 文末。使用者選擇暫不決定的，item 留在原專案、不移動，本輪也不選它。
 
 已移出的項目不再參與本專案後續的步驟。
+
+### 簡化檢查（[[simply-check]]）
+
+對負責範圍檢查後仍留在本專案的每個待辦項目，依 `[[simply-check]]`（`/home/jenkins/agent-framework/skills/simply-check`）答 `simply-1`（2026-10-27 使用者指示）：
+
+- targets：該 item 檔（資料夾形式為 `item.md`）。
+- sources：步驟 0 的核心運作文件，以及記錄使用者裁示原話的 `USER-PROMPT.md`／item。
+- 由沒參與本輪改動、唯讀的 fresh subagent 回答，只給位置（simply-check 的 `SKILL.md`、targets、sources），不給說明；一個 subagent 可一次答多個 item，每個 item 一行答案。主 session 不自己回答，答案行原樣帶到步驟 8。
+- `yes`：照常往下。
+- `no`：把答案行以日期標記追加到 item 文末（不改原文），照 simply-check「Fixing a no」交由該 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
 
 ## 2. 封存
 
@@ -147,6 +157,7 @@ AskUserQuestion 只用來問真正需要使用者決定的事（範圍、取捨�
 
 1. **核心運作文件**：步驟 0 採用的檔案。
 2. **封存、合併與移出**：封存每項一行，附結案依據；合併的每組一行，寫保留哪一項、併入哪些；移出的每項一行，寫移往的專案與判定依據（沒有合併或移出就寫「無」）。
+   **簡化檢查**：答 `no` 的 item 每項一行，原樣貼答案行；全部 `yes` 就寫「全部 yes（N 項）」。
 3. **新增／連結的機制 item**。
 4. **本地佇列**：每個有動到的 item 一行，寫本次回收（task id、結果、J 加總）、重切、新上佇列的 task，以及不切的理由。
 5. **候選排序**：前三名，每項一句理由（效果／工作量）。

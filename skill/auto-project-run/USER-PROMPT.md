@@ -59,3 +59,11 @@ auto-project-run 是在 /home/jenkins/agent-space-rumi，這邊我個人使用�
 ## 2026-10-27
 
 處理這一項：讓封存工具（archive_item.py）和一致性檢查（check-state-items-consistency.ps1）支援本專案的 runtime/items 結構；Contract 已定案（審查第 3 輪 PASS），baseline 已記，從 execute-division 接續
+
+
+---
+
+## 2026-10-27
+
+幫我在 /auto-project-run 檢查 item 步驟的時候，這邊加要做
+/home/jenkins/agent-framework/skills/simply-check 檢查
