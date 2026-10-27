@@ -277,7 +277,7 @@
 11. 【Plan (10)(12) 文件矛盾與死碼】已修正：檔內 `-Force` 範圍矛盾（原 :637／:663）、檔頭 action 數、SKILL 鎖定清單與程式一致、SKILL 對 version-check hook 的註冊描述與事實一致、README／SKILL 的 MSYS 矛盾、SKILL 對 `synology-agent-script` 呼叫方式的描述、README 的 claude-skills 過時段落；`/home/jenkins/claude-skills` 專屬的 taxonomy／auto-skill-sync 死碼分支已移除且既有測試仍 PASS。證據：逐項 diff＋離線測試輸出＋SKILL／README 與程式交叉 grep。
 12. 【Plan (10) action 選擇表】SKILL／README 含與 SPEC §4 表一致的 action 選擇規則：範圍外髒檔預設停止、`-IgnoreNoise` 與 `-Force` 分開說明且 `-Force` 只用於 baseline、失敗時只給一個 `safe_next_action`、不把 `-Force`／重試／換 action／擴大 allow rule 寫成通用解法、規定 `verify-published`／`nas-rev-sync` 通過才算 COMPLETED；README 記錄 SPEC 基準版本。證據：SKILL／README 對應段落與 SPEC §4、§3、§7 逐項對照。
 13. 【Plan (11) 退役】`native-publish-verify.ps1` 已移入 archive，README／SKILL 不再推薦它（改指 `write-commit`／`verify-published`），skill 目錄內無仍指向它的有效引用，依賴舊內容的 `tests/self` 已同步更新。證據：檔案位置、全目錄 grep、self test 輸出。
-14. 【版本一致】腳本 header、`describe` 輸出、SKILL 版本一致且相對本次起點已遞增；SKILL 與 SPEC 基準版本說明一致。證據：gate 腳本版本檢查輸出。
+14. 【版本一致】腳本 header、`describe` 輸出、SKILL 版本一致且版本號大於固定起點 `v2.23.0`（本次 run 開始時腳本 header 與 SKILL frontmatter 的版本，不隨追記移動；以 gate 腳本版本檢查的 exit 0 為判定）；SKILL 與 SPEC 基準版本說明一致。證據：gate 腳本版本檢查輸出。
 15. 【測試與 runner】新增離線測試覆蓋 SPEC §8 #3、#4、#5、#8；`nas-sync-actions.tests.ps1`、`check-remote-sync.tests.ps1` 的寫死 `C:\Users\<name>` 路徑已改為可攜；每個測試檔標 `# Mode: Offline|Live` 與 `# SPEC-8.<n>`，八類各至少一個；有只跑離線測試的 runner；離線測試與既有 `tests/self` 完整輸出記錄於本 item，全部 exit 0。證據：runner 輸出貼入 item。
 16. 【/sgb-spec-gate】SKILL 新增 `## SPEC gate (/sgb-spec-gate)` 節（題目 sgb-1..9，英文 ASCII）、機械腳本 `tests/spec-gate/check-sgb-spec.ps1`、`commands/sgb-spec-gate.md`、`install/manifest/install-items.json` 項目、部署副本與來源 byte-equal；結果 JSON 欄位與 DryRun 檢查「立即強制」（缺即 FAIL）；在本次改動上腳本 exit 0，且新鮮 subagent 對 sgb-2..9 答是並附 evidence。證據：腳本輸出＋subagent 逐題答案貼入 item；故意破壞一項（如移除一個 JSON 欄位）時腳本確實 FAIL 的紀錄。
 17. 【治本原則】本次每個改動都對應一個已證實的契約缺陷，且同一改動有新增或修改的測試能重現該缺陷（修前 FAIL、修後 PASS）；不新增平行發布引擎、不新增獨立狀態管理系統、不只改自然語言規則。證據：缺陷↔改動↔測試對照表寫入 item，修前 FAIL 輸出留存。
@@ -343,7 +343,7 @@
 
 ## 追記（2026-10-20，另一 session）
 
-- backend 已新增 mutating action `rebase-continue`（v2.18.0，見 [archive/done-backend-rebase-continue-action-20261020.md](../archive/done-backend-rebase-continue-action-20261020.md)），起因是 agent-workspace 主工作樹被 publish 的 `pull --rebase --autostash` 卡在衝突。本 Contract 的 AC1（DryRun）、AC2（單一結果輸出）實作時請一併涵蓋此 action；版本起點因此變為 v2.18.0（AC14 遞增判定以實作當下版本為準）。根因仍由 Plan (4) 處理。
+- backend 已新增 mutating action `rebase-continue`（v2.18.0，見 [archive/done-backend-rebase-continue-action-20261020.md](../archive/done-backend-rebase-continue-action-20261020.md)），起因是 agent-workspace 主工作樹被 publish 的 `pull --rebase --autostash` 卡在衝突。本 Contract 的 AC1（DryRun）、AC2（單一結果輸出）實作時請一併涵蓋此 action；版本起點因此變為 v2.18.0（此句已被 AC14 的固定起點 v2.23.0 取代）。根因仍由 Plan (4) 處理。
 
 ## 追記（2026-10-20，/auto-project-run 第二輪）：先建 CHECK 再實作
 
@@ -423,9 +423,19 @@ GREEN: Contract is ready (25 acceptance criteria, 33 correspondence rows)
 ```
 exit=0
 
+Label: contract-ready-after-review-3
+Recorded command: powershell -NoProfile -Command & 'C:\Users\rumilu\.claude\agent-framework\skills\project-run\script\check-contract-ready.ps1' -ItemPath 'C:\Users\rumilu\.claude\agent-space-rumi\project\synology-agent-script-maintain\items\todo-sgb-publish-contract-spec-20261020\item.md'; exit $LASTEXITCODE
+```text
+GREEN: Contract is ready (25 acceptance criteria, 33 correspondence rows)
+```
+exit=0
 
 
-## 交接紀錄（2026-10-27，Contract 審查第 2 輪 STOP）
+
+
+## 交接紀錄
+
+（2026-10-27，Contract 審查第 2 輪 STOP）
 
 - 各輪結果：第 1 輪 Q1 否（對照表漏原文句）、Q2 否（AC19 寫成發布後才成立）、Q3 是 → CONTINUE；補 R18～R30、改寫 AC19。第 2 輪 Q1 否（沒有 2026-10-20「本機 clone：直接用 backend 寫 NAS」與 2026-10-21 C14 裁示的列）、Q2 否（AC19 結尾「最終回報明寫是否已完成真實發布驗證」在總檢查當下無法判定）、Q3 是 → STOP（no 數 2 未低於前一輪、Q2／Q1 連兩輪同樣原因答否）。
 - 無效的做法：第 1 輪只補了第 1 輪點名的那幾句，沒有把 item 內所有使用者裁示（追記、AskUserQuestion 回答）一次對完，導致第 2 輪又找到新的漏列；AC19 只改掉「發布後才成立」的主體，留了最終回報子句。
@@ -459,3 +469,18 @@ contract-review-3 | yes | evidence: item.md:267-290 | deviation:
 
 Verdict: STOP (round 2, no on question 1,2; (a) the no count (2) is not lower than the previous round's (2); (b) question 2,1 is no two rounds in a row for the same reason)
 Script output (exit 4): STOP: round 2, no on question 1,2; (a) the no count (2) is not lower than the previous round's (2); (b) question 2,1 is no two rounds in a row for the same reason; write the handoff record (SKILL section 16); do not judge this rule not applicable and do not dispatch another round
+
+Takeover cycle 1 started.
+
+Dispatch issued for round 1.
+
+### Contract review round 1
+
+```text
+contract-review-1 | yes | evidence: item.md:10-51 and item.md:53-57 against table rows R1-R33 at item.md:295-329; R18-R28 cover the verbatim instruction sentences, and R29-R33 cover the later user rulings | deviation:
+contract-review-2 | no | evidence: item.md:280 (criterion 14), item.md:346, item.md:363 | deviation: Criterion 14 requires the version to be "incremented relative to this run's starting point", but it gives no fixed base to compare against. The item itself shows the base moving, from v2.17.1 to v2.18.0 (item.md:346) and then to v2.19.0 (item.md:363). The base-ref the gate script takes is never named, and the criterion is not written as the gate script's exit code. A reviewer cannot decide it objectively.
+contract-review-3 | yes | evidence: item.md:265-290 (every judgment criterion names a location such as the SPEC sections, the item's recorded output, or the NAS git status comparison, and states what counts as yes) | deviation:
+```
+
+Verdict: CONTINUE (round 1, no on question 2)
+Script output (exit 1): CONTINUE: round 1, no on question 2; amend the Contract (SKILL section 15 point 6), run check-contract-ready.ps1, commit, then -Dispatch for a new fresh reviewer
