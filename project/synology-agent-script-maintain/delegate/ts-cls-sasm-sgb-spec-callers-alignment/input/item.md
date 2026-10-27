@@ -1,0 +1,18 @@
+---
+status: todo
+original_date: 2026-10-20
+source: todo-sgb-publish-contract-spec-20261020 使用者裁示 (a)（2026-10-20）
+---
+
+# synology-git-backend 呼叫端對齊 Synology Git Publish Contract
+
+從 [[todo-sgb-publish-contract-spec-20261020]] 拆出（該 item 本輪只做 backend 本體＋測試＋gate）。內容即該 item D 節 Plan (14)，證據見 A2 #24～#30：
+
+- `agent-framework/commands/wiki-save.md`、`wiki-ingest.md`、`wiki-lint.md` 的 publish 補 `-Paths`。
+- `agent-folder-index-systematize/script/land-changes.ps1`：`-IgnoreNoise` 改用 `write-commit -IgnoreNoise`；local-clone 模式推到 NAS 非 bare repo 會被拒（2026-10-20 實例，見該 item 追記），改走 backend。
+- `synology-agent-script.ps1` wrapper 停止寫死 `-Force`、移除自行重做的祖先檢查。
+- `close-check-rumi.md:38` 繞過 backend 在 NAS 原生 commit/push。
+- `commands/smb-update.md` 改指 junction 路徑。
+- `todo-command-template-read-edit-write-publish-flow` 不再以 `write -Force` 為範本步驟。
+
+前置：backend 依 SPEC 改完、新的呼叫契約（`-Paths` 必填、結果 JSON）定案後再做；跨 repo 部分依各 repo 規則發布。
