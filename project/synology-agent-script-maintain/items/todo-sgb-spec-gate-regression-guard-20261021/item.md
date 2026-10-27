@@ -99,6 +99,7 @@ spec: ../Synology-git-backend-SPEC.md
 
 - 下一步：發布 b2 → 最終檢查（check-references、check-gate-ready、/gate-qa 由全新 agent）→ 收尾。
 - Blockers：無。
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收
 
 ## Session Log
 
@@ -336,3 +337,13 @@ SELF-TESTS: run=22 green=6 red=16
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-sgb-spec-gate-regression-guard | `delegate/ts-cls-sasm-sgb-spec-gate-regression-guard/out/classify.tsv` | 待回收 |
+
+## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
+
+依 [[simply-check]] 由 fresh 唯讀 subagent 回答，答案行原樣：
+
+```
+items/todo-sgb-spec-gate-regression-guard-20261021/item.md | simply-1 | no | evidence: items/todo-sgb-spec-gate-regression-guard-20261021/item.md:45,47,106,203 | deviation: Thirteen review rounds piled clauses into criteria 8-11 that no SPEC section or user words ask for (the 9 (i)-(iii) commit-history and STATE.md-only-in-two-commits rules, 11's list of bypass exceptions, and the STALE-as-failure exit 4 justified only by the item's own "紅燈只減不增"), and "not checked" notes could replace them, against R9 「不減少該驗證的前題下簡單化」.
+```
+
+照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。

@@ -26,3 +26,17 @@ status: todo
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-upload-ahead-squash-messages-and-lone-cr | `delegate/ts-cls-sasm-upload-ahead-squash-messages-and-lone-cr/out/classify.tsv` | 待回收 |
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收
+
+## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
+
+依 [[simply-check]] 由 fresh 唯讀 subagent 回答，答案行原樣：
+
+```
+items/todo-upload-ahead-squash-messages-and-lone-cr-20261016.md | simply-1 | no | evidence: items/todo-upload-ahead-squash-messages-and-lone-cr-20261016.md:16 | deviation: Sending the decision to the user has no source, and the item has no 2026-10-27 ruling section that would let the SPEC decide instead.
+```
+
+照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。

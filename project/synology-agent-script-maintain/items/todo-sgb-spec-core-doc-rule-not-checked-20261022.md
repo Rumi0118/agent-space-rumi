@@ -21,3 +21,17 @@ source: project-run todo-sgb-publish-recipe-leaves-local-clone-dirty-20261022 �
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-sgb-spec-core-doc-rule-not-checked | `delegate/ts-cls-sasm-sgb-spec-core-doc-rule-not-checked/out/classify.tsv` | 待回收 |
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收
+
+## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
+
+依 [[simply-check]] 由 fresh 唯讀 subagent 回答，答案行原樣：
+
+```
+items/todo-sgb-spec-core-doc-rule-not-checked-20261022.md | simply-1 | no | evidence: items/todo-sgb-spec-core-doc-rule-not-checked-20261022.md:11,15 | deviation: The gate note already says "不算漏掉原話", yet the item still proposes a new SPEC rule plus a check that no SPEC section or user ruling asks for, so deleting the proposal would cover it.
+```
+
+照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。

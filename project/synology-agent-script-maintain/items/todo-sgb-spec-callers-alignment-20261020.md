@@ -24,3 +24,7 @@ source: todo-sgb-publish-contract-spec-20261020 使用者裁示 (a)（2026-10-20
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-sgb-spec-callers-alignment | `delegate/ts-cls-sasm-sgb-spec-callers-alignment/out/classify.tsv` | 待回收 |
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收

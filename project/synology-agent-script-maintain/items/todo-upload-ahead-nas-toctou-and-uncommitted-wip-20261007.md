@@ -27,3 +27,7 @@ origin ref」與「目標路徑是否 dirty」檢查，任一不符即拒絕；�
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-upload-ahead-nas-toctou-and-uncommitted | `delegate/ts-cls-sasm-upload-ahead-nas-toctou-and-uncommitted/out/classify.tsv` | 待回收 |
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收

@@ -16,3 +16,7 @@ gate qa 第 3 輪 note（不影響結果）：`STATE.md` 的 `## 新項目記錄
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-state-new-item-section-count-clause-over | `delegate/ts-cls-sasm-state-new-item-section-count-clause-over/out/classify.tsv` | 待回收 |
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收
