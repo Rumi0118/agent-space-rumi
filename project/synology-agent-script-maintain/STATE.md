@@ -175,7 +175,7 @@
 | 2026-10-08 | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇 peer noise 檔使 `git pull --rebase origin` 失敗——已解決：backend v2.17.0 pull 加 `--autostash` 與明確分支名（取代舊待辦的「失敗改走 ssh push」，使用者 2026-10-08 裁示），測試 `tests/publish-pull-autostash.tests.ps1` | [archive/done-publish-ignorenoise-rebase-fail-20260914.md](archive/done-publish-ignorenoise-rebase-fail-20260914.md) |
 | 2026-10-22 | 2026-10-22 新增機制待辦（/auto-project-run 第 10 輪）：發布時 read 到本機 clone 實際路徑再 sync-upload-ahead，本機 clone 留下已發布檔的未提交副本，close-check 判 DIRTY、/space-install 拒絕（9a2d）；方向：編輯檔放 clone 外或發布後比對還原；已完成（2026-10-22 /project-run）：backend v2.23.0，sync-upload-ahead 發布後還原 blob 相同的本機副本、不同的只印 LEFT 路徑，T 與 /gate-qa 通過 | [archive/done-sgb-publish-recipe-leaves-local-clone-dirty-20261022/item.md](archive/done-sgb-publish-recipe-leaves-local-clone-dirty-20261022/item.md) |
 
-## 待辦索引表（76 項）
+## 待辦索引表（77 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -255,6 +255,7 @@
 | 2026-10-25 | 2026-10-25 遠端 project 的 item 結案封存沒有一指令做法，要手動搬＋重寫連結＋補 STATE | [todo-remote-item-archive-one-command-via-backend-20261025](items/todo-remote-item-archive-one-command-via-backend-20261025.md) |
 | 2026-10-27 | sync-upload-ahead 上傳「由既有遠端檔案衍生」的新本機檔時要手動複製 .basehash | [close-check-rumi-item-20261027-095100-1312-sgb-upload-derived-file-needs-handmade-basehash](items/close-check-rumi-item-20261027-095100-1312-sgb-upload-derived-file-needs-handmade-basehash.md) |
 | 2026-10-27 | 自 project-running-maintain 移入（/auto-project-run 範疇檢查）：synology-git-backend 沒有在 NAS 上執行命令的動作，NAS 端工具只能手動組流程 | [items/todo-backend-lacks-nas-command-exec-action.md](items/todo-backend-lacks-nas-command-exec-action.md) |
+| 2026-10-27 | synology-git-backend：剛發布的 commit，fetch-upstream-ref 找不到（與 verify-published 矛盾）、merge-ff 回報成功卻沒動本機分支，本機 clone 無法同步 | [items/todo-backend-fetch-upstream-ref-and-merge-ff-miss-published-commit-20261027.md](items/todo-backend-fetch-upstream-ref-and-merge-ff-miss-published-commit-20261027.md) |
 
 ## Blockers
 
