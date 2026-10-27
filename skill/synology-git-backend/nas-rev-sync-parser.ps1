@@ -30,6 +30,9 @@ function ConvertTo-RevSyncResult {
     $headLines  = @(Get-Section -Lines $RawLines -StartMarker 'HEAD_START'  -EndMarker 'HEAD_END'  | Where-Object { $_ -ne '' })
     $countLines = @(Get-Section -Lines $RawLines -StartMarker 'COUNT_START' -EndMarker 'COUNT_END' | Where-Object { $_ -ne '' })
 
+    $upLines    = @(Get-Section -Lines $RawLines -StartMarker 'UPSTREAM_START' -EndMarker 'UPSTREAM_END' | Where-Object { $_ -ne '' })
+    $countsUnknown = (@($RawLines | Where-Object { $_ -eq 'COUNT_UNKNOWN' }).Count -gt 0)
+
     $headSha = if ($headLines.Count -gt 0) { $headLines[-1] } else { '' }
 
     $ahead = 0
@@ -37,6 +40,12 @@ function ConvertTo-RevSyncResult {
     if ($countLines.Count -gt 0 -and $countLines[-1] -match '^(\d+)\s+(\d+)$') {
         $ahead  = [int]$Matches[1]
         $behind = [int]$Matches[2]
+    }
+
+    if ($countsUnknown) {
+        # the upstream tip object is not in the NAS repo (nothing was fetched): exact counts are unavailable. Report "not provably current".
+        $ahead = 0
+        $behind = 1
     }
 
     [ordered]@{
@@ -47,5 +56,7 @@ function ConvertTo-RevSyncResult {
         dirty_files     = $dirtyFiles
         ahead           = $ahead
         behind          = $behind
+        upstream_sha    = $(if ($upLines.Count -gt 0) { $upLines[-1] } else { '' })
+        counts_known    = (-not $countsUnknown)
     }
 }

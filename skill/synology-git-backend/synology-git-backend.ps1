@@ -1889,12 +1889,24 @@ switch ($Action) {
         # Read-only: NAS-leg dirty/head/ahead-behind in a single SSH round trip.
         # No lock (not in $mutatingActions) -- this never mutates the remote tree.
         if (-not $BranchName) { throw "-BranchName required. Example: -BranchName master" }
+        # v2.23.0 (SPEC 8.8 / Contract AC10): READ-ONLY for the NAS repo. The upstream tip is read with `git ls-remote`, which
+        # changes no ref, no FETCH_HEAD and fetches no object. Counts are exact when the tip commit is already an object of the
+        # NAS repo; otherwise they are marked unknown (counts_known=false, ahead=0, behind=1: "not provably current").
+        # An unreachable upstream or a missing branch exits non-zero (fail closed), never "0 ahead 0 behind".
+        if ($BranchName -notmatch '^[A-Za-z0-9._/-]+$' -or $BranchName.StartsWith('-')) { throw "invalid -BranchName: '$BranchName'" }
+        if ($UpstreamRemote -notmatch '^[A-Za-z0-9._-]+$') { throw "invalid upstream remote name: '$UpstreamRemote'" }
         $remote = $UpstreamRemote
         $cmd = "cd $RemoteRoot && " +
                "echo DIRTY_START && git status --porcelain && echo DIRTY_END && " +
                "echo HEAD_START && git rev-parse HEAD && echo HEAD_END && " +
-               "git fetch -q $remote $BranchName && " +
-               "echo COUNT_START && git rev-list --left-right --count HEAD...FETCH_HEAD && echo COUNT_END"
+               'o=$(git ls-remote ' + $remote + ' refs/heads/' + $BranchName + ') || exit 1; ' +
+               't=$(printf "%s
+" "$o" | head -n 1 | cut -f1); ' +
+               'test -n "$t" || { echo "upstream has no branch ' + $BranchName + '" >&2; exit 1; }; ' +
+               'echo UPSTREAM_START; echo "$t"; echo UPSTREAM_END; ' +
+               'if git cat-file -e "$t^{commit}" 2>/dev/null; then ' +
+               'echo COUNT_START; git rev-list --left-right --count HEAD..."$t"; echo COUNT_END; ' +
+               'else echo COUNT_UNKNOWN; fi'
         $raw = Invoke-SSH -RemoteCmd $cmd -Desc "nas-rev-sync $BranchName vs $remote"
         $result = ConvertTo-RevSyncResult -RawLines @($raw) -Branch $BranchName -UpstreamRemote $remote
         $result | ConvertTo-Json -Compress
@@ -2790,6 +2802,12 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
         # reported a published commit as unpublished. Now: fetch upstream, then check the commit (-Commit <sha>, default
         # the main tree's HEAD) is in it. A failure names exactly one cause: NOT PUSHED TO UPSTREAM / MAIN TREE LAGS UPSTREAM.
         $vp = Test-CommitPublished -RunGit (New-RemoteGitRunner) -Remote $UpstreamRemote -Branch $BranchName -Commit $Commit
+        # Contract AC9 / SPEC 8.5: the verdict is "the commit is an ancestor of upstream's tip", confirmed here as well, so a later
+        # upstream advance never reads as failure and an unpublished commit never reads as OK. Anything but exit 0 fails closed.
+        if ($vp.Ok) {
+            $vpAnc = & (New-RemoteGitRunner) @('merge-base', '--is-ancestor', $vp.Target, $vp.Tip)
+            if ($vpAnc.Code -ne 0) { throw "verify-published FAILED: NOT PUSHED TO UPSTREAM: git merge-base --is-ancestor $($vp.Target) $($vp.Tip) returned $($vpAnc.Code)." }
+        }
         Write-Output "main tree (jenkins host) HEAD:  $($vp.MainHead)"
         Write-Output "upstream ($UpstreamRemote) tip:  $($vp.Tip)"
         if (-not $vp.Ok) { throw $vp.Message }
