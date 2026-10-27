@@ -36,7 +36,11 @@ kind: project
 - SynoCam UI autotest：NAS `/home/jenkins/agent-workspace/synocam/synocam-web-ui-autotest/STATE.md` 的「主要運作順序」四階段與「階段 item 索引」。
 - Bug Status：使用者手動查 qc-dashboard（https://qc-dashboard.synology.qc/BugPage/Index#165 、 https://qc-dashboard.synology.qc/progress-review/index ），需帳密登入；本機 Browser pane 不能開外部網址，agent 讀不到，數字由使用者提供（2026-10-27 WK42 沿用上週）。
 - 中文輸出：Git Bash console 會把中文印成亂碼，先寫進 UTF-8 檔再用 Read 讀。
-- 寫回線上文件：synoagentcli 沒有編輯既有 Office 文件的指令（office 只有 export／import 成新檔／create-office／spreadsheet），無法直接插入週報段落。做法：把 `reports/` 草稿用 python-markdown 轉成 HTML，使用者在瀏覽器開啟、全選複製，再貼到線上文件最上方（保留標題、清單、連結）。
+- 寫回線上文件：synoagentcli 沒有編輯既有 Office 文件的指令（office 只有 export／import 成新檔／create-office／spreadsheet），無法直接插入週報段落。
+  - 不要用 HTML 複製貼上：使用者回報清單層級／編號跑掉、字型大小不一致。
+  - 做法：草稿（拿掉開頭註解）用 `synoagentcli office import <檔>.md --parent 371535656500863909`（使用者 My Drive 根目錄 ID）轉成暫存 odoc，使用者從暫存文件複製貼到週報，貼完刪除暫存檔（docx 原檔與 odoc 各一）。
+  - 驗證：把暫存 odoc 再 export 成 md，與草稿 diff 應只差檔尾換行。
+  - My Drive 根目錄 ID 的查法：`drive ls --path /mydrive` 會失敗；改用 `drive recent --limit 100` 找 display_path 以 `/mydrive/` 開頭的檔案，取它的 parent_id。
 
 ## 作業規則
 

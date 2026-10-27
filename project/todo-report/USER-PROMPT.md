@@ -87,3 +87,12 @@ code review: Hall 要做
 放回 Ongoing
 
 幫我把內容直接加到 https://office.synology.com/oo/r/16StZhR6bze5j8VLapZFkjvJqkWwPDil
+
+---
+
+這樣貼上去格式整個就不對
+沒有比較省事
+
+---
+
+（AskUserQuestion 回答）轉成暫存 Office 文件；格式問題：清單層級／編號跑掉、字型或大小不一致；暫存位置：https://office.synology.com/?launchApp=SYNO.SDS.Drive.Application&sharing=true#MyDrive
