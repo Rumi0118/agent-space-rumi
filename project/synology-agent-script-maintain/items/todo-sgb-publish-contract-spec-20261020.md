@@ -258,7 +258,7 @@
 
 ## Contract
 
-來源：2026-10-20 使用者派工原文（逐字見下方對照表）＋本 item 〈使用者裁示〉追記＋核心運作文件 `../Synology-git-backend-SPEC.md`（與 item 舊描述衝突時以它為準）。範圍判定：既有專案 `synology-agent-script-maintain`；Tier 1（共用治理資產 `skill/synology-git-backend`，多處呼叫端依賴）。執行方式：一般 session 手動走 Contract → Plan → Execute → 測試 → QA，每步停下回報，不呼叫 `/project-run`。
+來源：2026-10-20 使用者派工原文（逐字見下方對照表）＋本 item 〈使用者裁示〉追記＋核心運作文件 `../Synology-git-backend-SPEC.md`（與 item 舊描述衝突時以它為準）。範圍判定：既有專案 `synology-agent-script-maintain`；Tier 1（共用治理資產 `skill/synology-git-backend`，多處呼叫端依賴）。執行方式：`/project-run` 單線流程（Contract → `execute-division` → `execute-item` → 總檢查）；2026-10-27 使用者以 `/project-run` 呼叫本項，覆蓋 2026-10-20 的「不呼叫 /project-run」。
 
 **目標與產出**：`synology-git-backend` 依 SPEC 成為固定、可驗證、可恢復的發布流程。產出：修改後的 `synology-git-backend.ps1`（Plan (1)～(12)）、新增離線測試（SPEC §8 #3、#4、#5、#8）與離線 runner、`/sgb-spec-gate`（SKILL 題目節＋機械腳本＋指令檔＋manifest 項＋部署副本）、更新的 SKILL／README、退役的 `native-publish-verify.ps1`。
 
@@ -287,14 +287,14 @@
 21. 【既有 skill 規則仍成立】`synology-git-backend` 的 `SKILL.md` 與 `README.md` 既有規則在改動後仍成立（`check-asset-shape`、`call-convention-v2171`、`check-version-and-publish-scope` 等既有測試通過；SKILL 無非 ASCII；不另建 CHECKLIST.md）；`[[asset-set]]` 檔案形狀仍符合。證據：測試輸出。
 22. 【QA】新開的 `qa-coverage-verifier` subagent 逐條驗證本 Contract 全部標準並給出證據，另執行 `check-references.ps1` 與 `check-state-items-consistency.ps1`；所有未通過項修正後重驗，不縮小驗證範圍。證據：QA 報告與兩支腳本輸出貼入 item。
 23. 【誠信與授權】未執行的驗證不描述成已通過；遇需授權事項（含 hook 阻擋）停下提出明確請求，不繞過 hook、不把 `-Force`、重試或換 action 當故障排除手段；寫檔使用 Edit／Write 工具，不改寫命令繞過 permission-lifecycle hook。證據：item 內執行紀錄；無繞過紀錄。
-24. 【流程】依序 Contract → Plan → Execute → 測試 → QA，每步完成即停下回報、不自動重跑、不迴圈；不呼叫 `/project-run`；Contract 寫入本 item `## Contract` 並經 `check-contract-ready.ps1` GREEN 後才修改任何目標檔。證據：各階段回報；本 item 內 GREEN 輸出。
+24. 【流程】Contract 寫入本 item `## Contract` 並 commit 之後才修改任何目標檔。證據：本 item 的 `## Contract` 與其 commit `735bed8`，先於 `skill/synology-git-backend/` 下任何目標檔的變更 commit。
 
 **使用者原文對照表**：
 
 | # | verbatim sentence | pointer |
 |---|---|---|
-| R1 | 不要呼叫 /project-run——使用者原文：「因為 project-run 可能會 loop，先不用 project-run 執行」 | 24 |
-| R2 | 在一般 session 手動依序走 Contract → Plan → Execute → 測試 → QA；每一步做完就停下來回報，不自動重跑、不迴圈。 | 24 |
+| R1 | 不要呼叫 /project-run——使用者原文：「因為 project-run 可能會 loop，先不用 project-run 執行」 | 範圍外：已被後來使用者以 `/project-run` 呼叫本項（且裁示依 SPEC 處理）覆蓋 |
+| R2 | 在一般 session 手動依序走 Contract → Plan → Execute → 測試 → QA；每一步做完就停下來回報，不自動重跑、不迴圈。 | 範圍外：「每步停下回報」已被使用者裁示「中間沒事不要停下來問」與後來的 `/project-run` 呼叫覆蓋；先 Contract 後動目標檔的次序由流程那條驗收標準驗收 |
 | R3 | 處理這一項：讓 synology-git-backend 符合 Synology Git Publish Contract，成為固定、可驗證、可恢復的發布流程。 | 1-12 |
 | R4 | 核心運作文件：…Synology-git-backend-SPEC.md（item 舊描述與它衝突時以它為準） | 12, 14, 18 |
 | R5 | 做 item D 節 Plan (1)～(12)，加上第 5 點的測試（離線測試要補 SPEC §8 的 #3、#4、#5、#8），以及第 6 點的 /sgb-spec-gate。 | 1-16 |
@@ -351,7 +351,7 @@ AskUserQuestion 回答（逐字）：
 
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
-| ts-cls-sasm-sgb-publish-contract-spec | `delegate/ts-cls-sasm-sgb-publish-contract-spec/out/classify.tsv` | 待回收 |
+| ts-cls-sasm-sgb-publish-contract-spec | `delegate/ts-cls-sasm-sgb-publish-contract-spec/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-sgb-publish-contract-spec executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
 
 ## 2026-10-27 使用者裁示
 
@@ -359,7 +359,8 @@ AskUserQuestion 回答（逐字）：
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收
+- 本地佇列：已回收 0、待回收 0、BLOCKED 1（無法取消）、取消 0；`--handoff` 完成，分類由 `/project-run` 自己做
+- 流程：`/project-run`，Contract 修訂（header、AC24、R1／R2）完成；下一步：check-contract-ready → 發布 → 轉資料夾 item → Contract 審查 → baseline → execute-division
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -370,3 +371,20 @@ items/todo-sgb-publish-contract-spec-20261020.md | simply-1 | no | evidence: ite
 ```
 
 照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+
+處理結果（2026-10-27，/project-run）：AC24 已刪掉「不呼叫 /project-run、每步停下回報」與無出處的 `check-contract-ready.ps1` GREEN 閘，只留 SPEC 要求的「Contract 先 commit 才動目標檔」；R1／R2 改標範圍外並寫理由；header 執行方式改為 `/project-run`。未新增機制補償。
+
+## Session Log
+
+- 2026-10-27 collect ts-cls-sasm-sgb-publish-contract-spec BLOCKED secs=288 model=ollama/qwen3.5-9b-16k J=0
+- 2026-10-27 `/local-item --handoff`：無處理中或待處理 task，BLOCKED 的分類 task 不可取消，不再重上佇列；其工作由 `/project-run` 自己做。
+- 2026-10-27 Contract 修訂（使用者指出 AC24 簡化檢查 no）：刪掉被 2026-10-21／2026-10-27 裁示覆蓋的「不呼叫 /project-run、每步停下回報」與無出處的 `check-contract-ready.ps1` GREEN 閘（機械檢查仍照跑，但不是驗收標準）；AC24 只留 SPEC 要求的「Contract 先 commit 才動目標檔」；R1／R2 改標範圍外並寫理由，header 的執行方式改為 `/project-run`。
+- 2026-10-27 本輪現場重現（機制缺口再發）：`fetch-upstream-ref` 回報上游 `20f141e`，`read -Ref` 讀到的上游實為 `3ba0760`。成因同 [[todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025]]（clone 的 origin 是落後的 NAS 主樹，`read -Ref` 問的是真上游）。本輪發布一律以 `read -Ref` 印出的 `ref-commit` 當 `-BaseCommit`；機制本身留在該 item 修，已追記重現。
+
+Label: contract-ready
+Recorded command: powershell -NoProfile -Command & 'C:\Users\rumilu\.claude\agent-framework\skills\project-run\script\check-contract-ready.ps1' -ItemPath 'C:\Users\rumilu\.claude\agent-space-rumi\project\synology-agent-script-maintain\items\todo-sgb-publish-contract-spec-20261020.md'; exit 
+```text
+GREEN: Contract is ready (24 acceptance criteria, 17 correspondence rows)
+```
+exit=0
+- 2026-10-27 發布前發現本機副本落後上游：上游已有 `## 簡化檢查` 段與「待回收 1」的佇列列，本機副本沒有；以上游為底重套本輪修訂後再發布（backend 的 baseline 守衛攔下直接覆寫）。
