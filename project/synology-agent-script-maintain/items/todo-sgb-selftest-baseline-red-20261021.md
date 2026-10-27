@@ -25,3 +25,11 @@ source: /project-run todo-sgb-spec-gate-20261020 baseline (run-self-tests.ps1 on
 ## 追加（2026-10-22，fetch-upstream-ref 項 /gate-qa note）
 
 - 本檔的 run=19 已過時：v2.22.1 修復後同一資產是 run=28 green=13 red=15（其中 T `fetch-upstream-ref-no-identity-config.ps1` GREEN），15 支 RED 沒有增減。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-selftest-baseline-red-20261021.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-sgb-selftest-baseline-red | `delegate/ts-cls-sasm-sgb-selftest-baseline-red/out/classify.tsv` | 待回收 |

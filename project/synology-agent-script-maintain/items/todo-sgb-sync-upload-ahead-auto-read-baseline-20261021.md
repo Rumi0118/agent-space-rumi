@@ -28,3 +28,11 @@ backend 腳本屬治理資產（synology-git-backend），修改要走 asset-set
 2026-10-27 `/auto-project-run` 第 13 輪把同一機制的下列 item 併入本項，已以 merged- 封存：
 
 - [merged-basehash-guard-no-baseline-helper-20260911](../archive/merged-basehash-guard-no-baseline-helper-20260911.md)
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-sync-upload-ahead-auto-read-baseline-20261021.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-sgb-sync-upload-ahead-auto-read-baseline | `delegate/ts-cls-sasm-sgb-sync-upload-ahead-auto-read-baseline/out/classify.tsv` | 待回收 |

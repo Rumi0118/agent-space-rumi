@@ -19,3 +19,11 @@
 1. `fetch-upstream-ref` 先在 NAS 端取得真正上游的 tip（與 `verify-published` 相同），本機 fetch 到的 sha 與它不同時，失敗並印固定字串（例如 `MAIN TREE LAGS UPSTREAM`），或改由 NAS 端的上游 ref 抓取。
 2. 在 SKILL 寫明：主工作樹落後時先 `merge-ff -BranchName origin/master`。
 3. 補 tests/self：clone 的 origin 是落後的中介 repo 時，`fetch-upstream-ref` 不得回報 OK 舊 sha。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-sgb-fetch-upstream-ref-stale-when-clone | `delegate/ts-cls-sasm-sgb-fetch-upstream-ref-stale-when-clone/out/classify.tsv` | 待回收 |

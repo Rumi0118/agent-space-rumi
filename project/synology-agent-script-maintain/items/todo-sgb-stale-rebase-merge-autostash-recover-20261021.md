@@ -21,3 +21,11 @@ manual: 在任一 NAS repo 建立只含 autostash 檔的 .git/rebase-merge 後�
 ## 建議下一步
 
 在 synology-git-backend 新增診斷：偵測「`.git/rebase-merge` 存在但沒有 rebase 進行中（只剩 autostash）」時輸出明確狀態碼；再新增一個需顯式旗標的 recover action，執行上述 1→2→3 並保留 autostash 為具名 stash。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-stale-rebase-merge-autostash-recover-20261021.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-sgb-stale-rebase-merge-autostash-recover | `delegate/ts-cls-sasm-sgb-stale-rebase-merge-autostash-recover/out/classify.tsv` | 待回收 |

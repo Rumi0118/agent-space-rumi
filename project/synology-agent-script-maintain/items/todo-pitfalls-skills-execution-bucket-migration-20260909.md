@@ -17,4 +17,10 @@ status: todo
   **實際情況**：`publish` 內部 `git commit` 成功後、`pull --rebase` 回報「up to date」（實際上已經過時）、`push` 回報 `! [remote rejected] master -> master (failed to update ref)`；但事後用 `-Action rev-parse` 檢查遠端 HEAD，發現寫入的 commit 其實已經在 HEAD 上（推測是 script 內部有重試或對方 session 的推進已包含本次 commit，根因未深究）。
   **修法（中候）**：**`publish` 回報 FAIL 時不要直接假定失敗要重推**——先用 `-Action rev-parse` 或 `-Action read` 核對遠端實際 HEAD/內容是否已包含本次要寫入的改動，確認真失敗後再重試，避免誤判導致重複 commit。與上方 verify-published 的差別：verify-published 是主動確認發布成功，這條是指 publish 回報失敗時的事後核實步驟，兩者不衝突。
 
+## 本地佇列
 
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-pitfalls-skills-execution-bucket-migration-20260909.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-pitfalls-skills-execution-bucket-migrati | `delegate/ts-cls-sasm-pitfalls-skills-execution-bucket-migrati/out/classify.tsv` | 待回收 |

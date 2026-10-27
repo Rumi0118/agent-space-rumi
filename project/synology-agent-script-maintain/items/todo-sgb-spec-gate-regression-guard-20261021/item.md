@@ -328,3 +328,11 @@ SELF-TESTS: run=22 green=6 red=16
 - 但 v2.21.0 是在 SKILL.md 已寫明「發布 `synology-git-backend.ps1` 變更前 gate 不得有 NEW／STALE」之後、gate 仍 exit 3 的狀態下發布的：規則只靠 `run-self-tests.ps1` 的 `synology-git-backend-spec-gate-no-new` 呈現，發布路徑上沒有任何一步會擋。且 no-new 已因 read-ref 那一筆恆 RED，下一筆新違規不會讓任何狀態改變（只是多一行 NEW），等於守門在「已紅」狀態下失效。
 - 對本項的意義：(1) 先讓 gate 回到 new=0（[[todo-sgb-read-ref-test-spec-markers-20261021]]），守門才重新有訊號；(2) 機制缺口第 1 點（升版要求跑 gate）目前只落在文件＋self-test，不在發布路徑上——續跑時於總檢查／收尾評估是否需要把 gate 實跑接到版本發布檢查（例如 `check-version-and-publish-scope`），或另立 item，不在本輪決定。
 - 本項卡住的 Contract 審查迴圈原因已在 agent-workspace `asset-maintain/project-running-maintain/items/todo-contract-review-loop-no-stop-rule-20261021.md` 立項。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-spec-gate-regression-guard-20261021/item.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-sgb-spec-gate-regression-guard | `delegate/ts-cls-sasm-sgb-spec-gate-regression-guard/out/classify.tsv` | 待回收 |

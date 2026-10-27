@@ -13,3 +13,11 @@ fetch-upstream-ref 項的 `/gate-qa` note：修復後那次 `/sgb-spec-gate` 的
 ## 讓問題不再出現的方向
 
 - 記錄用的步驟（或 `check-sgb-spec.ps1` 自己）固定在輸出末尾印結束碼，讓基準與修復後兩份記錄可逐行比對。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-record-exit-code-in-spec-gate-output-20261022.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-sgb-record-exit-code-in-spec-gate-output | `delegate/ts-cls-sasm-sgb-record-exit-code-in-spec-gate-output/out/classify.tsv` | 待回收 |

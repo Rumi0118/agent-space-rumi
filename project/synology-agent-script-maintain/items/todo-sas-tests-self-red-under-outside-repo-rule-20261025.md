@@ -13,3 +13,11 @@
 ## 2026-10-25 自 project-running-maintain 移入（/auto-project-run 範疇檢查）
 
 原 item 同時列了 project-run 4 支與 synology-agent-script 3 支；本專案 `STATE.md`「範疇」段寫明維護 `synology-agent-script`，所以把後者拆成本項移入，project-run 的 4 支留在 project-running-maintain。使用者 2026-10-25 回答原文：「拆開，3 支移過去（建議）」
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sas-tests-self-red-under-outside-repo-rule-20261025.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-sas-tests-self-red-under-outside-repo-ru | `delegate/ts-cls-sasm-sas-tests-self-red-under-outside-repo-ru/out/classify.tsv` | 待回收 |

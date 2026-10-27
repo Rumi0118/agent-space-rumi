@@ -30,4 +30,14 @@ disposition_note: 根因查證已完成，可靠性強化功能仍待評估
 
 **Priority**：Medium（快取/log 誤寫入已造成唯讀 clone 髒污且需人工 reset 才能修復，屬於會累積、會被多個並行 session 反覆踩到的環境地雷；write 假成功與 noise-guard 過度保守則是效率與可信度問題，非資料遺失風險，但已發生頻率達 3+ 次）。
 
+## 本地佇列
 
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-reliability-enhancements-cache-log-path-20260911.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-reliability-enhancements-cache-log-path | `delegate/ts-cls-sasm-reliability-enhancements-cache-log-path/out/classify.tsv` | 待回收 |
+
+## 2026-10-27 使用者裁示
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4：同輪對同類裁示題，使用者回答「依照 SPEC 處理」，並指示「不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩」「遇到缺口先自己走現成的工具，不把工作轉給使用者」。本項原寫「需使用者裁示」的下一步，改由 `/project-run` 依 `Synology-git-backend-SPEC.md` 與本專案核心文件自行決定，不再回頭問使用者。

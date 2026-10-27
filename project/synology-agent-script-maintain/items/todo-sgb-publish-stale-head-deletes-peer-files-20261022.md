@@ -17,3 +17,11 @@ source: project-run todo-state-table-header-count-not-maintained-20261022 publis
 
 - `sync-upload-ahead` 在帶 `-BaseCommit` 時，額外拒絕「`DeletePaths` 裡的檔案在上游 tip 存在且與 `-BaseCommit` 相同，但本次 FileMap 沒有對應的改動意圖」之外的異常大量刪除，或要求呼叫端證明 HEAD 是上游 tip 的後代。
 - 發布腳本的 base 一律取 `read -Ref` 回報的 `ref-commit`，不取本機 `origin/master`。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-publish-stale-head-deletes-peer-files-20261022.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-sgb-publish-stale-head-deletes-peer-file | `delegate/ts-cls-sasm-sgb-publish-stale-head-deletes-peer-file/out/classify.tsv` | 待回收 |

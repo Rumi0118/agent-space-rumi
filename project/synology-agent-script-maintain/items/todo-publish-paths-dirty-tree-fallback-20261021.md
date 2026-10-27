@@ -20,3 +20,11 @@ disposition_note: 未實作，需使用者裁示是否加入工具層
 
 - 與核心文件對照：SPEC §4「範圍外存在 dirty files 時，預設停止，不得自動清理或納入提交」、§2.4 Fail Closed。本項方向（dirty 時自動改走暫時 worktree）屬 SPEC 合規範圍的行為變更，歸 [[todo-sgb-publish-contract-spec-20261020]]（主 item，AC5 反 autostash／stash）處理；`/sgb-spec-gate` 現行 `C05-autostash`、`C05-stash-advice` MISMATCH 即此類。實作前以主 item Plan 決定，不單獨改 backend。
 - 本項在 STATE.md 無索引列（ORPHANED，封存前即存在）；依 /auto-project-run 規則本輪不補，記於 [[todo-item-created-without-state-row-20261021]]。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-publish-paths-dirty-tree-fallback-20261021.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-publish-paths-dirty-tree-fallback | `delegate/ts-cls-sasm-publish-paths-dirty-tree-fallback/out/classify.tsv` | 待回收 |

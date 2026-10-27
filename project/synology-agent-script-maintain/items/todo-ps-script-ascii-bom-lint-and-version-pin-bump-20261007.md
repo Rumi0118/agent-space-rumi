@@ -13,3 +13,11 @@
 - 在 `synology-agent-script` 加 `ps-lint-encoding` action（掃描指定路徑，列出非 ASCII 且無 BOM 的 .ps1，exit 非 0）。
 - 加 `bump-version-pin` action（輸入舊／新版本，取代指定測試檔內的 `v<old 轉義>` 並印 diff，且驗證取代後 regex 仍含反斜線）。
 - 兩者先寫 RED 測試再實作；與 [[todo-bash-powershell-escaping-20260910]] 互相參照。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-ps-script-ascii-bom-lint-and-version-pin-bump-20261007.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-ps-script-ascii-bom-lint-and-version-pin | `delegate/ts-cls-sasm-ps-script-ascii-bom-lint-and-version-pin/out/classify.tsv` | 待回收 |

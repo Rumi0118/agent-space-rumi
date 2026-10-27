@@ -38,3 +38,11 @@ script，介面：
 
 與待辦分類原則一致：見 `synology-agent-script-maintain` 既有的其他「固定動作可自動化」類待辦
 （例如 `items/todo-deploy-item-batch-check-20260930.md`）。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-safe-append-wrapper-20261001.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-safe-append-wrapper | `delegate/ts-cls-sasm-safe-append-wrapper/out/classify.tsv` | 待回收 |

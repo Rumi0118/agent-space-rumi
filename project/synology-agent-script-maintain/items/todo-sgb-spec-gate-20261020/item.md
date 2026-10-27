@@ -273,3 +273,11 @@ AC6 要求「腳本寫成前看到測試 RED」的輸出。實作當時的 RED �
 ## 2026-10-25 併入（/auto-project-run）
 
 併入 project-running-maintain 的 `/home/jenkins/agent-workspace/asset-maintain/project-running-maintain/archive/merged-close-check-rumi-item-20261021-023000-c1d8-sgb-spec-gate-qa-round3-paused-awaiting-ruling.md`（第 3 輪 /gate-qa 被中止、待裁示是否重跑）。前置機制 `done-gate-qa-non-convergent-open-ended-review` 已完成（`d2d3350`），選項 (a) 重跑 /gate-qa 已可執行。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-spec-gate-20261020/item.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-sgb-spec-gate | `delegate/ts-cls-sasm-sgb-spec-gate/out/classify.tsv` | 待回收 |

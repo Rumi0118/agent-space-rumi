@@ -16,3 +16,11 @@ priority: 一般
 **現象**：permission-lifecycle v1.24.0 的 hook 只有在 allow rule 涵蓋每一段命令時才放行。本機為了實測加了 6 條（`Bash(echo *)`、`Bash(date)`、`Bash(date *)`、`Bash(cygpath *)`、`Bash(wc *)`、`Bash(pwd)`），只存在本機 user-wide settings.json；其他電腦部署 hook 後，沒有這些 rule 的命令仍會跳提示。
 **建議**：把「共用的窄 allow rule 清單」放進 agent-space-rumi（例如 install manifest 一個清單檔），由 `ensure-hooks.ps1` 同層的步驟呼叫 `add-rule` 冪等補上；或在主 item 決定哪些 rule 要全機共用後再做。
 重驗方式：`grep -c "Bash(date)" ~/.claude/agent-space-rumi/install/manifest/*.json` 為 0 即成立。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-publish-changed-files-wrapper-and-allow-rule-sync-20261016.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-publish-changed-files-wrapper-and-allow | `delegate/ts-cls-sasm-publish-changed-files-wrapper-and-allow/out/classify.tsv` | 待回收 |

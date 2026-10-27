@@ -344,3 +344,15 @@ AskUserQuestion 回答（逐字）：
 
 - gate 的 `C14-sidecar-under-force`（帶強制旗標上傳時不更新 `.basehash`，下一次正常上傳誤判遠端已變而拒絕、又逼出強制旗標；SPEC §4、§8 第 6 類）目前沒有對應 AC（見 [[todo-sgb-spec-gate-20261020]] 紅燈對照表）。使用者裁示：**留到本項 Plan 再決定**（選項：補一條 AC，或認定非 SPEC 要求而從 gate 拿掉 C14）。本項進 Plan 時必須先處理此題，不得讓 C14 維持無 AC 對應。
 - gate 對 backend v2.19.0（新增 `merge-ff`）實跑仍為 `mismatches=21`；`merge-ff` 併入 C03／C13 既有行。新增違規不增加計數的問題記於 [[todo-sgb-spec-gate-regression-guard-20261021]]。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-publish-contract-spec-20261020.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-sgb-publish-contract-spec | `delegate/ts-cls-sasm-sgb-publish-contract-spec/out/classify.tsv` | 待回收 |
+
+## 2026-10-27 使用者裁示
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4：同輪對同類裁示題，使用者回答「依照 SPEC 處理」，並指示「不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩」「遇到缺口先自己走現成的工具，不把工作轉給使用者」。本項原寫「需使用者裁示」的下一步，改由 `/project-run` 依 `Synology-git-backend-SPEC.md` 與本專案核心文件自行決定，不再回頭問使用者。

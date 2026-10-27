@@ -15,3 +15,15 @@ manual: needs ssh — 需對遠端實際跑 backend move／write／publish 才�
 - 做一個 `archive-item` 複合 action（或 `archive_item.py --remote <RemoteRoot>`）：自動 read 該專案 STATE.md 與引用該 item 的檔、執行既有 archive 規則、`move` 資料夾、寫回重連結檔、`publish`，並以 `verify-published` 結尾。
 - 補 `tests/self` 案例：搬移後 STATE 列、連結重寫、`check-state-items-consistency.ps1` exit 0。
 - 參照：agent-workspace `asset-maintain/token-saving/archive/done-local-acceptance-mechanism/item.md` 為本輪手動結案的實例。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-remote-item-archive-one-command-via-backend-20261025.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-remote-item-archive-one-command-via-back | `delegate/ts-cls-sasm-remote-item-archive-one-command-via-back/out/classify.tsv` | 待回收 |
+
+## 2026-10-27 使用者裁示
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4：同輪對同類裁示題，使用者回答「依照 SPEC 處理」，並指示「不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩」「遇到缺口先自己走現成的工具，不把工作轉給使用者」。本項原寫「需使用者裁示」的下一步，改由 `/project-run` 依 `Synology-git-backend-SPEC.md` 與本專案核心文件自行決定，不再回頭問使用者。

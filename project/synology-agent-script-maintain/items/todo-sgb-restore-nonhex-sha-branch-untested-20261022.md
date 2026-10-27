@@ -13,3 +13,11 @@ source: project-run todo-sgb-publish-recipe-leaves-local-clone-dirty-20261022 �
 ## 讓問題不再出現的方向（待 Plan 決定）
 
 - 在 T 補一個案例，證明非 hex sha 時不呼叫還原、印出 NOTE。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-restore-nonhex-sha-branch-untested-20261022.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-sgb-restore-nonhex-sha-branch-untested | `delegate/ts-cls-sasm-sgb-restore-nonhex-sha-branch-untested/out/classify.tsv` | 待回收 |

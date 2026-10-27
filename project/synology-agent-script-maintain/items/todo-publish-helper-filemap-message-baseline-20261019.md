@@ -44,3 +44,11 @@ status: todo
 **後續（2026-10-21）**：同一天稍後，另一個 session 的發布（agent-workspace `8563a530`）把 NAS 主樹帶到最新，`read` 的 baseline 才和 origin 一致，撤回才得以照一般流程發布（agent-workspace `3fc171d4`）。缺口本身沒有修好：能不能覆寫，取決於有沒有別人剛好同步主樹。驗收條件不變。
 
 **後續（2026-10-21，project-run-local v0.3.0 發布）**：本輪發布 agent-framework 兩個 commit（871d121、8381131）時又手寫了 python 包裝：每個檔先 `read` 取基線、複製成品、組 `-FileMapFile`、`push-files -Message`，刪檔用 `remove-commit -Paths -MessageFile`（一個 commit 一個訊息檔），還要在發布後 `git fetch` + `git reset origin/master` 對齊本機 clone。這就是本項要包的固定流程，驗收條件不變。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-publish-helper-filemap-message-baseline-20261019.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-publish-helper-filemap-message-baseline | `delegate/ts-cls-sasm-publish-helper-filemap-message-baseline/out/classify.tsv` | 待回收 |

@@ -16,3 +16,15 @@ status: todo
   已改名前的舊資產名稱（例如 `synology-git-tools`、`synology-agent-workspace`）或已退役工具名稱
   （`script-steward`、`skills-manager` 等），有命中就標記待覆核，不要求自動修正。
 - 狀態：待評估是否要固化成腳本／checklist 項目，或維持人工每次改名時順手檢查。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-readme-goals-drift-check-20260921.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-readme-goals-drift-check | `delegate/ts-cls-sasm-readme-goals-drift-check/out/classify.tsv` | 待回收 |
+
+## 2026-10-27 使用者裁示
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4：同輪對同類裁示題，使用者回答「依照 SPEC 處理」，並指示「不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩」「遇到缺口先自己走現成的工具，不把工作轉給使用者」。本項原寫「需使用者裁示」的下一步，改由 `/project-run` 依 `Synology-git-backend-SPEC.md` 與本專案核心文件自行決定，不再回頭問使用者。

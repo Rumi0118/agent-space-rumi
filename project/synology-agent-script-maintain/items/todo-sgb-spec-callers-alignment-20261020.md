@@ -16,3 +16,11 @@ source: todo-sgb-publish-contract-spec-20261020 使用者裁示 (a)（2026-10-20
 - `todo-command-template-read-edit-write-publish-flow` 不再以 `write -Force` 為範本步驟。
 
 前置：backend 依 SPEC 改完、新的呼叫契約（`-Paths` 必填、結果 JSON）定案後再做；跨 repo 部分依各 repo 規則發布。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-spec-callers-alignment-20261020.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-sgb-spec-callers-alignment | `delegate/ts-cls-sasm-sgb-spec-callers-alignment/out/classify.tsv` | 待回收 |

@@ -9,3 +9,11 @@ recovery_note: 本檔案原始內容於盤點時發現已從 items/ 遺失（STA
 ## 2026-10-02 新增待辦（`/close-check-rumi` 步驟 1 收尾掃描 Intent 2）：`git-sync-status` 等新動作缺少 4 個目標 repo 的集中設定，每次呼叫都要手動帶 RepoName/ClonePath/RemoteRoot/Branch，建議 consolidate 成設定檔查表模式
 
 （本段為 STATE.md 索引表原文逐字重建，2026-10-06 發現本檔案遺失時僅能以此為準，詳見上方 `recovery_note`。）
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-repo-registry-config-for-sync-actions-20261002.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-repo-registry-config-for-sync-actions | `delegate/ts-cls-sasm-repo-registry-config-for-sync-actions/out/classify.tsv` | 待回收 |

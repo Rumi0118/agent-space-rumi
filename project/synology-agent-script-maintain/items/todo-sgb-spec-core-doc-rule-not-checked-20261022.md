@@ -13,3 +13,11 @@ source: project-run todo-sgb-publish-recipe-leaves-local-clone-dirty-20261022 �
 ## 讓問題不再出現的方向（待 Plan 決定）
 
 - 評估是否要在後續 SPEC 修訂時把 sync-upload-ahead 還原規則寫進 SPEC.md 並加檢查。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-spec-core-doc-rule-not-checked-20261022.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-sgb-spec-core-doc-rule-not-checked | `delegate/ts-cls-sasm-sgb-spec-core-doc-rule-not-checked/out/classify.tsv` | 待回收 |

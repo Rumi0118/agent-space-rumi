@@ -27,3 +27,15 @@ status: todo
 ## 2026-10-22 補充
 
 再次發生：token-saving converge item 第 2 步，agent-framework 共 6 個 commit（c556839、a6d47dd、4c5daf4、cb49748、131f968、e48d6d8）分兩輪發布，又手寫了 `C:\ClaudeCode\_lqi\export_commits.py`（逐 commit 用 `git diff-tree -M` 取改名／刪除、`git show` 匯出 blob、產 filemap／deletes／msg）與 `mk_basehash.py`（補 `.basehash`），再逐 commit 跑 sync-upload-ahead -TempWorktree、merge-ff、verify-published、本機 `reset --hard origin/master`。這兩支腳本可直接當作新 action 的參考實作（已隨本 session 暫存檔封存，見 close-check-rumi 回報）。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-publish-local-framework-commit-via-sync-upload-ahead-20261018.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-publish-local-framework-commit-via-sync | `delegate/ts-cls-sasm-publish-local-framework-commit-via-sync/out/classify.tsv` | 待回收 |
+
+## 2026-10-27 使用者裁示
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4：同輪對同類裁示題，使用者回答「依照 SPEC 處理」，並指示「不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩」「遇到缺口先自己走現成的工具，不把工作轉給使用者」。本項原寫「需使用者裁示」的下一步，改由 `/project-run` 依 `Synology-git-backend-SPEC.md` 與本專案核心文件自行決定，不再回頭問使用者。
