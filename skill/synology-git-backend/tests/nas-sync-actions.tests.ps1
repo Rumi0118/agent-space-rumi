@@ -71,14 +71,13 @@ if ($Only -eq 'nas-commit-native-commit-push-reuses-core' -or $Only -eq 'all') {
     $body = Get-CaseBody -Src $src -CaseName 'nas-commit-native'
     Assert-True ($null -ne $body) "nas-commit-native case body must exist"
     if ($body) {
-        Assert-True ($body -match [regex]::Escape('Invoke-PublishCore') + '.*-PathList @\(\)') "nas-commit-native dirty-path branch must call Invoke-PublishCore with an EMPTY -PathList (triggers internal git add -A, no caller-supplied path list)"
+        Assert-True ($body -match [regex]::Escape('Invoke-PublishCore') + '.*-PathList \$ncPathList') "nas-commit-native dirty-path branch must call Invoke-PublishCore with the caller-supplied -Paths list (-PathList $ncPathList) (scoped, never the stage-everything fallback)"
         $invokeCount = ([regex]::Matches($body, [regex]::Escape('Invoke-PublishCore -MessageText'))).Count
         Assert-Equal 1 $invokeCount "nas-commit-native must call Invoke-PublishCore exactly once"
         Assert-True ($body -notmatch "git commit -F") "nas-commit-native must NOT reimplement commit/push itself -- must go through Invoke-PublishCore only"
     }
-    # Invoke-PublishCore itself must be untouched by this branch's work --
-    # its empty-PathList-triggers-git-add--A fallback already existed.
-    Assert-True ($src -match [regex]::Escape('Invoke-SSH -RemoteCmd "cd $RemoteRoot && git add -A"')) "Invoke-PublishCore's existing git add -A fallback must still be present verbatim (not modified)"
+    # Invoke-PublishCore has no stage-everything fallback any more (b4 / AC6): an empty -Paths is refused up front.
+    Assert-True ($src -notmatch [regex]::Escape('Invoke-SSH -RemoteCmd "cd $RemoteRoot && git add -A"')) "Invoke-PublishCore must not contain the unscoped git add -A fallback"
 }
 
 # =========================================================================

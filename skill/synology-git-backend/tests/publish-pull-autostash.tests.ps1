@@ -1,13 +1,13 @@
 # publish-pull-autostash.tests.ps1
 # Mode: Live
-# SPEC-8.6  concurrent peer changes during publish (pull --rebase --autostash)
+# SPEC-8.2  concurrent peer changes during publish (pull --rebase, never --autostash; sgb-publish-contract b4 / AC5)
 # Live scenarios (disposable /tmp bare+work repos on the NAS, never the real
-# agent-space repo) for the publish pull step: `git pull --rebase --autostash
-# origin <branch>` (v2.17.0).
-#   P1  peer unstaged M on a tracked file + upstream moved -> publish scoped path succeeds, pushed, peer file intact
-#   P2  peer staged D + upstream moved                     -> publish succeeds, pushed, peer deletion still pending (autostash restores it UNSTAGED, ' D')
+# agent-space repo) for the publish pull step: `git pull --rebase origin <branch>`
+# (v2.17.0); with a dirty tracked tree the rebase is skipped and nothing is stashed (b4).
+#   P1  peer unstaged M on a tracked file + upstream moved -> rebase skipped, push rejected (PARTIAL exit 3), peer file intact, no stash
+#   P2  peer staged D + upstream moved                     -> rebase skipped, push rejected (PARTIAL exit 3), peer staged deletion untouched, no stash
 #   P3  branch.master.merge has two values (multi-merge)   -> no "multiple branches" failure
-#   P4  autostash pop conflicts with upstream change       -> WARNING mentioning autostash, commit still pushed
+#   P4  peer change conflicting with upstream              -> no autostash, no stash entry, peer bytes untouched
 #   P5  local branch absent on origin                      -> falls back to bare pull with a WARNING
 #   P6  -SkipRebase                                        -> no pull step at all
 #   P7  -SkipRebase + multi-merge config                   -> push still goes by branch name and succeeds
@@ -79,8 +79,9 @@ try {
         Invoke-NasSsh "cd '$w' && echo dirty > b.txt" | Out-Null
         Add-NewFile $w
         $r = Invoke-Backend $w @('-Action','publish','-MessageFile',$msgPath,'-Paths','n.txt','-IgnoreNoise')
-        Assert-True ($r.Code -eq 0) "P1 publish must succeed (exit $($r.Code)): $(Get-Tail $r.Out)"
-        Assert-True (Test-Pushed $w) 'P1 HEAD must be pushed'
+        Assert-True ($r.Code -eq 3) "P1 must end PARTIAL (exit $($r.Code)): $(Get-Tail $r.Out)"
+        Assert-True ($r.Out -notmatch '(?i)autostash|git stash') 'P1 must not mention autostash or stash'
+        Assert-True ((((Invoke-NasSsh "cd '$w' && git stash list | wc -l") -join '').Trim()) -eq '0') 'P1 must create no stash entry'
         Assert-True ((Get-Content-Remote $w 'b.txt') -eq 'dirty') 'P1 peer unstaged change in b.txt must survive'
     }
     if (Want 'P2') {
@@ -89,10 +90,9 @@ try {
         Invoke-NasSsh "cd '$w' && git rm -q a.txt" | Out-Null
         Add-NewFile $w
         $r = Invoke-Backend $w @('-Action','publish','-MessageFile',$msgPath,'-Paths','n.txt','-IgnoreNoise')
-        Assert-True ($r.Code -eq 0) "P2 publish must succeed (exit $($r.Code)): $(Get-Tail $r.Out)"
-        Assert-True (Test-Pushed $w) 'P2 HEAD must be pushed'
+        Assert-True ($r.Code -eq 3) "P2 must end PARTIAL (exit $($r.Code)): $(Get-Tail $r.Out)"
         $st = (Invoke-NasSsh "cd '$w' && git status --porcelain -- a.txt") -join ''
-        Assert-True ($st -match '^\s?D\s?\s*a\.txt') "P2 peer deletion of a.txt must still be pending (git autostash re-applies it unstaged: ' D'), got [$st]"
+        Assert-True ($st -match '^D\s+a\.txt') "P2 peer deletion of a.txt must still be staged exactly as it was, got [$st]"
         Assert-True ((((Invoke-NasSsh "cd '$w' && test -e a.txt && echo exists || echo gone") -join '')) -eq 'gone') 'P2 a.txt must still be absent from the working tree'
     }
     if (Want 'P3') {
@@ -106,13 +106,14 @@ try {
         Assert-True (Test-Pushed $w) 'P3 HEAD must be pushed'
     }
     if (Want 'P4') {
-        Write-Host '--- P4 autostash pop conflict'
+        Write-Host '--- P4 conflicting peer change, no stash'
         $w = New-Repo 'P4' 'a.txt'
         Invoke-NasSsh "cd '$w' && echo local-dirty > a.txt" | Out-Null
         Add-NewFile $w
         $r = Invoke-Backend $w @('-Action','publish','-MessageFile',$msgPath,'-Paths','n.txt','-IgnoreNoise')
-        Assert-True ($r.Out -match '(?i)WARNING.*autostash') "P4 must warn about the autostash leftover: $(Get-Tail $r.Out)"
-        Assert-True (Test-Pushed $w) 'P4 HEAD must still be pushed'
+        Assert-True ($r.Out -notmatch '(?i)autostash|git stash') "P4 must not mention autostash or stash: $(Get-Tail $r.Out)"
+        Assert-True ((((Invoke-NasSsh "cd '$w' && git stash list | wc -l") -join '').Trim()) -eq '0') 'P4 must create no stash entry'
+        Assert-True ((Get-Content-Remote $w 'a.txt') -eq 'local-dirty') 'P4 peer bytes in a.txt must be untouched'
     }
     if (Want 'P5') {
         Write-Host '--- P5 branch absent on origin'

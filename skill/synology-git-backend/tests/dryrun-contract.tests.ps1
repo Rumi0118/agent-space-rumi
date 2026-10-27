@@ -67,7 +67,7 @@ try {
         'delete-branch'      = @('blocked',   @('-BranchName', 'side'))
         'write-commit'       = @('blocked',   @('-RemotePath', 'a.txt', '-LocalFile', $localA, '-Message', 'dry'))
         'remove-commit'      = @('rehearsal', @('-RemotePath', 'del.txt', '-Message', 'dry'))
-        'nas-commit-native'  = @('rehearsal', @('-BranchName', 'master', '-Message', 'dry'))
+        'nas-commit-native'  = @('rehearsal', @('-BranchName', 'master', '-Message', 'dry', '-Paths', 'a.txt'))
         'sync-upload-ahead'  = @('blocked',   @('-FileMapFile', $map, '-Message', 'dry'))
         'rebase-continue'    = @('blocked',   @('-BranchName', 'master'))
         'merge-ff'           = @('blocked',   @('-BranchName', 'side'))

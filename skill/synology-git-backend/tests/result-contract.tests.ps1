@@ -73,7 +73,7 @@ try {
     # PARTIAL: the commit lands on the NAS tree, the upstream rejects the push (-WarnOnPushFailure used to turn this into exit 0)
     $hook = Join-Path $fx.Upstream 'hooks\pre-receive'
     [IO.File]::WriteAllText($hook, "#!/bin/sh`necho rejected-by-test-hook >&2`nexit 1`n", $u8)
-    $r = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action nas-commit-native -BackendArgs @('-BranchName', 'master', '-Message', 'partial', '-SkipRebase')
+    $r = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action nas-commit-native -BackendArgs @('-BranchName', 'master', '-Message', 'partial', '-SkipRebase', '-Paths', 'b.txt,noise.txt')
     $res = Get-Result $r; $exits['PARTIAL'] = $r.ExitCode
     if (Check12 'PARTIAL' $res $r) {
         $nasHead = (Up $fx.Nas @('rev-parse', 'HEAD')).Trim()

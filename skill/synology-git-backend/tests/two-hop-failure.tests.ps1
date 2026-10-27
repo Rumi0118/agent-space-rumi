@@ -41,7 +41,7 @@ try {
     Check-Partial 'remove-commit' $fx $r $tip
 
     [IO.File]::WriteAllText((Join-Path $fx.Nas 'c.txt'), "C`n", $u8)
-    $r = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action nas-commit-native -BackendArgs @('-BranchName', 'master', '-Message', 'native c', '-SkipRebase')
+    $r = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action nas-commit-native -BackendArgs @('-BranchName', 'master', '-Message', 'native c', '-SkipRebase', '-Paths', 'c.txt')
     Check-Partial 'nas-commit-native' $fx $r $tip
 } finally { Remove-OfflineFixture $fx }
 if ($script:fail -gt 0) { Write-Host "FAILED: $($script:fail)"; exit 1 }

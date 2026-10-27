@@ -204,13 +204,14 @@ try {
     }
 
     if (Want 'S4-addall') {
-        Write-Host '--- S4-addall (no -Paths keeps git add -A and its warning)'
+        Write-Host '--- S4-addall (no -Paths fails closed: BLOCKED, nothing staged, nothing committed)'
         $work = New-Repo 'S4-addall'
         Invoke-NasSsh "cd '$work' && echo m >> a.txt && echo n > new.txt" | Out-Null
         $r = Invoke-Backend $work @('-Action','publish','-MessageFile',$msgPath)
-        Assert-True ($r.Code -eq 0) "S4-addall must succeed: $(Get-ErrHint $r.Out)"
-        Assert-True ($r.Out -match 'staging ALL pending changes') 'S4-addall must keep the add -A warning'
-        Assert-True ((Get-Porcelain $work) -eq '') 'S4-addall must commit everything'
+        Assert-True ($r.Code -ne 0) 'S4-addall must be refused without -Paths'
+        Assert-True ($r.Out -match '-Paths required') 'S4-addall must say -Paths is required'
+        Assert-True ($r.Out -notmatch 'staging ALL pending changes') 'S4-addall must not stage everything'
+        Assert-True ((Get-Porcelain $work) -match 'new\.txt') 'S4-addall must leave the working tree as it was'
     }
 
     if (Want 'S5') {

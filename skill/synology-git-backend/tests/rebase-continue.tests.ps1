@@ -7,7 +7,7 @@
 #   R2  -Paths not equal to the unmerged set   -> refused, rebase still in progress
 #   R3  conflict markers still in the file     -> refused, rebase still in progress
 #   R4  resolved file + exact -Paths           -> rebase finished, HEAD pushed, resolved content on origin
-#   R5  upstream moved while stuck (push rejected) -> integrates once (pull --rebase --autostash), pushes (v2.18.1)
+#   R5  upstream moved while stuck (push rejected) -> integrates once (pull --rebase), pushes (v2.18.1)
 #   R6  no rebase, unpushed commit, no -Paths  -> push step only, HEAD pushed (v2.18.1)
 # Usage: rebase-continue.tests.ps1 [-Only <scenario-prefix>]
 # Exit 0 = all GREEN. ASCII only on purpose.

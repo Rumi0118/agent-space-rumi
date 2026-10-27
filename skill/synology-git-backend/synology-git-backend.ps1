@@ -577,7 +577,7 @@ function Write-SgbResult {
     }
     if (-not $SafeNext) {
         $SafeNext = switch ($Status) {
-            'COMPLETED'      { if ($st.Published) { 'confirm with -Action verify-published' } else { 'none required; run -Action publish to commit and push the pending change' } }
+            'COMPLETED'      { if ($st.Published) { 'confirm with -Action verify-published' } else { 'none required; run -Action publish -Paths <the changed paths> to commit and push the pending change' } }
             'ALREADY_SYNCED' { 'none; the requested state already holds' }
             'PARTIAL'        { 'the commit is kept on the NAS tree but is not on upstream; re-run the push (-Action publish or nas-commit-native) once upstream accepts pushes, then -Action verify-published' }
             'BLOCKED'        { 'fix the refused precondition named above, then re-run the same command' }
@@ -1343,6 +1343,11 @@ function Invoke-PublishCore {
         [string]$LockRoot,
         [string]$DetachedPushBranch
     )
+    # sgb-publish-contract b4 (SPEC section 4, AC6): the publish family is scoped by -Paths and fails closed without it. There is no
+    # "stage everything in the working tree" fallback: another session's dirty files must never ride into this commit.
+    if (@($PathList | Where-Object { $_ -and "$_".Trim() }).Count -eq 0) {
+        throw "-Paths required: name the file(s) this call commits (comma separated, relative to the repo root). Without -Paths nothing is staged or committed."
+    }
     $hbRoot = if ($LockRoot) { $LockRoot } else { $RemoteRoot }
     # v2.11.3: no longer auto-injects a Co-Authored-By trailer here -- a hardcoded
     # model name (previously 'Claude Opus 4.7') goes stale the moment the active
@@ -1375,31 +1380,17 @@ function Invoke-PublishCore {
         # of paths this call is about to git-add" UNCONDITIONALLY (not only
         # inside the PathList-scoped noise-guard branch below), for
         # Show-ProjectGovernanceReminder to consume after this function
-        # returns. Two cases:
+        # returns:
         #   - PathList scoped (Count > 0): the paths actually passed to
         #     `git add -- <PathList>` a few lines down ARE PathList itself --
         #     use it directly, not the raw git-status output (which may
         #     contain unrelated noise from other sessions that this commit
         #     never touches).
-        #   - PathList empty (fallback `git add -A`): there is no explicit
-        #     list, so parse $statusRaw (already fetched above) into
-        #     individual entry paths -- that IS the actual set of paths about
-        #     to be added in this case.
         # Stashed in a script-scope variable (never as a return value --
         # Invoke-PublishCore's Write-Output lines are the caller-visible
         # progress log; capturing a return value here would silently swallow
         # all of them).
-        if ($PathList.Count -gt 0) {
-            $script:SgbLastCommittedPaths = @($PathList)
-        } else {
-            $allEntryPaths = @()
-            foreach ($line in (@($statusRaw) | Where-Object { $_ -and $_.Trim() -ne '' })) {
-                $ep = ($line.Substring(3)).Trim().Trim('"')
-                if ($ep -match '^(.+?)\s+->\s+(.+)$') { $ep = $Matches[2].Trim().Trim('"') }
-                if ($ep) { $allEntryPaths += $ep }
-            }
-            $script:SgbLastCommittedPaths = $allEntryPaths
-        }
+        $script:SgbLastCommittedPaths = @($PathList)
 
         # v2.5.0 publish-noise-guard: if PathList is scoped, refuse any working-tree
         # entry outside that scope. Prevents accidental commit-adjacent behaviour
@@ -1429,11 +1420,10 @@ publish refused: working tree has changes outside -Paths scope.
 noise paths:
   $($noisePaths -join "`n  ")
 Options:
-  (a) SSH stash them first: ssh ... 'cd $RemoteRoot && git stash push -u -- <noise-paths>'
-  (b) Extend -Paths to include them intentionally
-  (c) Resolve them in a separate publish call
-  (d) Pass -IgnoreNoise to commit ONLY the -Paths files and leave the noise
-      untouched (every use is appended to an audit log; this does not stash,
+  (a) Extend -Paths to include them intentionally
+  (b) Resolve them in a separate publish call
+  (c) Pass -IgnoreNoise to commit ONLY the -Paths files and leave the noise
+      untouched (every use is appended to an audit log; this does not move,
       delete, or otherwise touch the noise paths -- they are simply not
       included in this commit's 'git add')
 "@
@@ -1509,12 +1499,6 @@ Options:
             } else {
                 Write-Output "=== git add -- $quotedPaths (skipped: nothing left to add, already fully staged) ==="
             }
-        } else {
-            Write-Output "=== git add -A ==="
-            Write-Output "WARNING: -Paths not supplied -- staging ALL pending changes in the working tree (git add -A)."
-            Write-Output "This can sweep in unrelated edits left by other sessions. Pass -Paths 'file1,file2'"
-            Write-Output "to scope the commit to only what this call wrote."
-            Invoke-SSH -RemoteCmd "cd $RemoteRoot && git add -A" -Desc 'git add -A' | Out-Null
         }
         if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $hbRoot -Token $LockToken }
 
@@ -1537,7 +1521,7 @@ Options:
         #   no difference to HEAD and nothing unpushed  -> ALREADY_SYNCED (no commit, no push)
         #   no difference to HEAD but unpushed commits  -> skip the commit, fall through to the push (completes an earlier PARTIAL)
         $skipCommit = $false
-        $nc = Get-SgbCommitScopeState -RemoteRoot $RemoteRoot -CommitPaths $commitPaths -ScopeAll ($PathList.Count -eq 0) -DetachedPushBranch $DetachedPushBranch
+        $nc = Get-SgbCommitScopeState -RemoteRoot $RemoteRoot -CommitPaths $commitPaths -ScopeAll $false -DetachedPushBranch $DetachedPushBranch
         if ($nc.NoChange) {
             if ($nc.Unpushed) {
                 Write-Output "NOTE publish: the content is already committed (HEAD) but not on upstream -- skipping the commit, pushing only (completes an earlier PARTIAL)."
@@ -1605,24 +1589,29 @@ Options:
             }
         }
         if ($doRebase) {
-            Write-Output ""
-            # v2.17.0: `git pull --rebase --autostash origin <branch>`. The explicit branch removes the
-            # "Cannot rebase onto multiple branches" failure (bare `origin` relies on branch.<n>.merge);
-            # --autostash lets a peer session's unrelated dirty/staged tracked files ride through the
-            # rebase instead of failing it after the commit already landed. Detached HEAD or a branch
-            # that does not exist on origin falls back to the old bare form (with --autostash) + WARNING.
-            $stashBefore = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git stash list | wc -l" -Desc 'stash count (before)') | ForEach-Object { "$_".Trim() } | Where-Object { $_ } | Select-Object -Last 1
-            if ($branchOnOrigin) {
-                Write-Output "=== git pull --rebase --autostash origin $pullBranch ==="
-                Invoke-SSH -RemoteCmd "cd $RemoteRoot && git pull --rebase --autostash origin $pq" -Desc 'pull --rebase'
-            } else {
-                Write-Output "WARNING: falling back to a bare 'git pull --rebase --autostash origin' (current branch is '$pullBranch' (empty = detached HEAD): detached HEAD or not present on origin)."
-                Write-Output "=== git pull --rebase --autostash origin ==="
-                Invoke-SSH -RemoteCmd "cd $RemoteRoot && git pull --rebase --autostash origin" -Desc 'pull --rebase'
+            # AC5: a dirty tracked tree (another session's noise kept by -IgnoreNoise) is never touched: no --autostash,
+            # no stash, no stash advice. `git pull --rebase` would refuse on it ("You have unstaged changes"), so the
+            # rebase is skipped and the push runs as it is; a push the upstream rejects (it moved) ends as PARTIAL with
+            # the commit kept, never as a rebase over (or a stash of) someone else's edits.
+            $dirtyTracked = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git status --porcelain --untracked-files=no" -Desc 'dirty tracked probe') | Where-Object { $_ -and "$_".Trim() -ne '' }
+            if ($dirtyTracked.Count -gt 0) {
+                Write-Output ""
+                Write-Output "NOTE: skipping pull --rebase -- $($dirtyTracked.Count) tracked path(s) outside this call's scope are modified in the working tree and are left exactly as they are. The push below still runs; if upstream moved it is rejected (PARTIAL, the commit is kept) and the caller integrates later."
+                $doRebase = $false
             }
-            $stashAfter = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git stash list | wc -l" -Desc 'stash count (after)') | ForEach-Object { "$_".Trim() } | Where-Object { $_ } | Select-Object -Last 1
-            if ([int]$stashAfter -gt [int]$stashBefore) {
-                Write-Output "WARNING: autostash could not re-apply cleanly after the rebase -- another session's uncommitted changes are kept in the newest 'git stash' entry on the NAS (and may carry conflict markers). The rebase and the commit are fine; resolve with 'git stash pop' there. The push below still runs."
+        }
+        if ($doRebase) {
+            Write-Output ""
+            # v2.17.0: `git pull --rebase origin <branch>`. The explicit branch removes the "Cannot rebase onto multiple
+            # branches" failure (bare `origin` relies on branch.<n>.merge). Detached HEAD or a branch that does not exist
+            # on origin falls back to the bare form + WARNING. The working tree is clean here (checked above).
+            if ($branchOnOrigin) {
+                Write-Output "=== git pull --rebase origin $pullBranch ==="
+                Invoke-SSH -RemoteCmd "cd $RemoteRoot && git pull --rebase origin $pq" -Desc 'pull --rebase'
+            } else {
+                Write-Output "WARNING: falling back to a bare 'git pull --rebase origin' (current branch is '$pullBranch' (empty = detached HEAD): detached HEAD or not present on origin)."
+                Write-Output "=== git pull --rebase origin ==="
+                Invoke-SSH -RemoteCmd "cd $RemoteRoot && git pull --rebase origin" -Desc 'pull --rebase'
             }
             if ($LockToken) { Update-RemoteLockHeartbeat -RemoteRoot $hbRoot -Token $LockToken }
         }
@@ -1725,6 +1714,7 @@ function Invoke-SgbDryRun {
         'publish' {
             $null = Get-CommitMessage
             $pl = @(); if ($Paths) { $pl = @($Paths.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
+            if ($pl.Count -eq 0) { throw "-Paths required: publish commits only the named path(s) (comma separated, relative to the repo root)." }
             $rows = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && $ro status --short --untracked-files=all" -Desc 'dry-run status probe') | Where-Object { $_ -and "$_".Trim() -ne '' }
             $noise = @()
             if ($pl.Count -gt 0) {
@@ -1764,9 +1754,11 @@ function Invoke-SgbDryRun {
         'nas-commit-native' {
             if (-not $BranchName) { throw "-BranchName required. Example: -BranchName master" }
             $null = Get-CommitMessage
+            $ncPl = @(); if ($Paths) { $ncPl = @($Paths.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
+            if ($ncPl.Count -eq 0) { throw "-Paths required: nas-commit-native commits only the named path(s) (comma separated, relative to the repo root)." }
             $rows = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && $ro status --porcelain --untracked-files=all" -Desc 'dry-run status probe') | Where-Object { $_ -and "$_".Trim() -ne '' }
             if (@($rows).Count -eq 0) { Write-Output "DRY RUN nas-commit-native: no pending changes; a real run would be a no-op. Nothing was changed." }
-            else { Write-Output "DRY RUN nas-commit-native: would commit $(@($rows).Count) pending change(s) of the NAS working tree and push. Nothing was changed." }
+            else { Write-Output "DRY RUN nas-commit-native: would commit only the -Paths scope ($($ncPl -join ', ')) of the NAS working tree and push. Nothing was changed." }
         }
         'fetch-upstream-ref' {
             $frRepo = if ($LocalRepo) { Resolve-LocalPath $LocalRepo } else { (Get-Location).Path }
@@ -1987,17 +1979,15 @@ switch ($Action) {
         Test-RemoteUploadVerified -LocalFile $LocalFile -FullPath $fullPath
         if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
 
-        # Refresh sidecar so next round has fresh baseline. Skip on -Force so caller-managed
-        # baseline state is preserved.
-        if (-not $Force) {
-            $newHash = Get-LocalFileHash -FullPath $LocalFile
-            if ($newHash) { Set-Content -Path $baseHashFile -Value $newHash -Encoding ASCII -NoNewline }
-        }
+        # Refresh the sidecar with the hash of what was uploaded, also when the force switch is given (that switch only
+        # waives the baseline check; it must not leave an old sidecar behind that makes the next round look like a conflict).
+        $newHash = Get-LocalFileHash -FullPath $LocalFile
+        if ($newHash) { Set-Content -Path $baseHashFile -Value $newHash -Encoding ASCII -NoNewline }
 
         Write-Output "OK write: $RemotePath (from $LocalFile) [remote size verified]"
         Write-Output ""
         Write-Output "File written to remote repo. To publish (commit + push), run:"
-        Write-Output "  synology-git-backend.ps1 -Action publish -Message '<description>' <identity params>"
+        Write-Output "  synology-git-backend.ps1 -Action publish -Message '<description>' -Paths '$RemotePath' <identity params>"
         Add-SgbSideEffect "uploaded $RemotePath to the NAS working tree (not committed)"
         Write-SgbResult
     }
@@ -2066,10 +2056,8 @@ switch ($Action) {
         Test-RemoteUploadVerified -LocalFile $LocalFile -FullPath $fullPath
         if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
 
-        if (-not $Force) {
-            $newHash = Get-LocalFileHash -FullPath $LocalFile
-            if ($newHash) { Set-Content -Path $baseHashFile -Value $newHash -Encoding ASCII -NoNewline }
-        }
+        $newHash = Get-LocalFileHash -FullPath $LocalFile
+        if ($newHash) { Set-Content -Path $baseHashFile -Value $newHash -Encoding ASCII -NoNewline }
 
         Write-Output "OK write: $RemotePath (from $LocalFile) [remote size verified]"
         Write-Output ""
@@ -2223,10 +2211,9 @@ switch ($Action) {
         # Branch 3 (nas-side-actions, 2026-10-02): NAS-side native commit,
         # mirrors write-commit's mutex/heartbeat structure but skips the scp
         # phase entirely -- commits whatever is ALREADY dirty in the remote
-        # working tree (e.g. left behind by a prior sync step), via
-        # Invoke-PublishCore -PathList @() (empty PathList triggers its
-        # internal `git add -A` fallback -- see Invoke-PublishCore's own
-        # comment; Invoke-PublishCore itself is NOT modified for this). No
+        # working tree (e.g. left behind by a prior sync step), but ONLY the
+        # paths named by -Paths (required; Invoke-PublishCore has no
+        # stage-everything fallback any more). No
         # taxonomy-guard and no baseline-guard here by design, same rationale
         # as remove-commit: there is no single new "content" being written by
         # THIS call to hash-compare or taxonomy-check against -- whatever is
@@ -2235,6 +2222,9 @@ switch ($Action) {
         # above (added to $mutatingActions).
         if (-not $BranchName) { throw "-BranchName required. Example: -BranchName master" }
         $ncMsg = Get-CommitMessage  # required up front -- this action always may commit.
+        # AC6: scoped like publish -- no -Paths, no commit (there is no "commit whatever is dirty" fallback).
+        $ncPathList = @(); if ($Paths) { $ncPathList = @($Paths.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
+        if ($ncPathList.Count -eq 0) { throw "-Paths required: nas-commit-native commits only the named path(s) (comma separated, relative to the repo root); it no longer commits everything that is dirty." }
 
         $ncStatusLines = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && git status --porcelain --untracked-files=all" -Desc 'nas-commit-native status probe') |
             Where-Object { $_ -and $_.Trim() -ne '' }
@@ -2244,7 +2234,7 @@ switch ($Action) {
             Write-Output "OK nas-commit-native: no pending changes to commit (idempotent no-op, no commit created)."
             $script:SgbState.Noop = $true
         } else {
-            Invoke-PublishCore -MessageText $ncMsg -PathList @() -RemoteRoot $RemoteRoot `
+            Invoke-PublishCore -MessageText $ncMsg -PathList $ncPathList -RemoteRoot $RemoteRoot `
                 -Port $Port -SshUser $SshUser -RemoteHost $RemoteHost -SshKeyPath $sshKeyPath `
                 -SkipRebase:$SkipRebase -LockToken $lockToken -IgnoreNoise:$IgnoreNoise -AuditLogPath $AuditLogPath `
                 -WarnOnPushFailure
@@ -2361,10 +2351,8 @@ switch ($Action) {
             }
             if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
 
-            if (-not $Force) {
-                $newHash = Get-LocalFileHash -FullPath $it.local
-                if ($newHash) { Set-Content -Path "$($it.local).basehash" -Value $newHash -Encoding ASCII -NoNewline }
-            }
+            $newHash = Get-LocalFileHash -FullPath $it.local
+            if ($newHash) { Set-Content -Path "$($it.local).basehash" -Value $newHash -Encoding ASCII -NoNewline }
             $suaWritten += $it.remote
             Add-SgbSideEffect "uploaded $($it.remote)"
             Write-Output "OK upload: $($it.remote) (from $($it.local))"
@@ -2476,7 +2464,7 @@ switch ($Action) {
         Write-Output "OK move: $trimmedFrom -> $trimmedTo"
         Write-Output ""
         Write-Output "Move staged (git mv) on remote working tree but NOT committed. To publish, run:"
-        Write-Output "  synology-git-backend.ps1 -Action publish -Message '<description>' <identity params>"
+        Write-Output "  synology-git-backend.ps1 -Action publish -Message '<description>' -Paths '$trimmedFrom,$trimmedTo' <identity params>"
         Add-SgbSideEffect "moved $trimmedFrom to $trimmedTo in the NAS working tree (staged, not committed)"
         Write-SgbResult
     }
@@ -2744,10 +2732,8 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
             }
             if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
 
-            if (-not $Force) {
-                $newHash = Get-LocalFileHash -FullPath $it.local
-                if ($newHash) { Set-Content -Path "$($it.local).basehash" -Value $newHash -Encoding ASCII -NoNewline }
-            }
+            $newHash = Get-LocalFileHash -FullPath $it.local
+            if ($newHash) { Set-Content -Path "$($it.local).basehash" -Value $newHash -Encoding ASCII -NoNewline }
             $writtenPaths += $it.remote
             Add-SgbSideEffect "uploaded $($it.remote)"
             Write-Output "OK write: $($it.remote) (from $($it.local))"
@@ -2846,8 +2832,8 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
         Write-Output "=== git push $UpstreamRemote $BranchName ==="
         if ((Invoke-RcRaw "cd '$RemoteRoot' && git push $UpstreamRemote $BranchName") -ne 0) {
             Write-Output "Push rejected; integrating upstream once (same pull step as publish)."
-            Write-Output "=== git pull --rebase --autostash $UpstreamRemote $BranchName ==="
-            if ((Invoke-RcRaw "cd '$RemoteRoot' && git pull --rebase --autostash $UpstreamRemote $BranchName") -ne 0) {
+            Write-Output "=== git pull --rebase $UpstreamRemote $BranchName ==="
+            if ((Invoke-RcRaw "cd '$RemoteRoot' && git pull --rebase $UpstreamRemote $BranchName") -ne 0) {
                 $rcNew = Get-RcUnmerged
                 if ($rcNew) { throw "rebase-continue: integrating upstream stopped on a conflict. Unmerged: [$($rcNew -join ', ')]. Resolve them with write, then run rebase-continue again with those -Paths." }
                 throw 'rebase-continue: integrating upstream failed (see output above); inspect with status.'
