@@ -16,4 +16,13 @@ recovery_note: 本檔案原始內容於盤點時發現已從 items/ 遺失（STA
 
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
-| ts-cls-sasm-repo-registry-config-for-sync-actions | `delegate/ts-cls-sasm-repo-registry-config-for-sync-actions/out/classify.tsv` | 待回收 |
+| ts-cls-sasm-repo-registry-config-for-sync-actions | `delegate/ts-cls-sasm-repo-registry-config-for-sync-actions/out/classify.tsv` | 已回收 |
+
+## State Tracker
+
+- 本地佇列：已回收 1、待回收 0、BLOCKED 0、取消 0；下一步：無
+
+## Session Log
+
+- 2026-10-27 collect ts-cls-sasm-repo-registry-config-for-sync-actions 已回收 secs=209 model=ollama/qwen3.5-9b-16k J=1272
+- 2026-10-27 /auto-project-run 第 14 輪：ts-cls-sasm-repo-registry-config-for-sync-actions 回收（PASS，操作端重跑 check.sh 通過）；review.tsv 15 列全部退回：14 列是複製標題／歷史文字而非工作，第 2 列「consolidate 成設定檔查表模式」需設計設定檔格式並改 backend 動作，屬 Claude；沒有本地列，不切新 task。

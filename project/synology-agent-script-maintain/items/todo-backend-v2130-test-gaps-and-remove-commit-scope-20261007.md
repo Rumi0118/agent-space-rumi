@@ -23,7 +23,7 @@
 
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
-| ts-cls-sasm-backend-v2130-test-gaps-and-remove-commi | `delegate/ts-cls-sasm-backend-v2130-test-gaps-and-remove-commi/out/classify.tsv` | 待回收 |
+| ts-cls-sasm-backend-v2130-test-gaps-and-remove-commi | `delegate/ts-cls-sasm-backend-v2130-test-gaps-and-remove-commi/out/classify.tsv` | 已回收 |
 
 ## 2026-10-27 使用者裁示
 
@@ -33,3 +33,12 @@
 > 遇到缺口先自己走現成的工具，不把工作轉給使用者
 
 下一步：`/project-run` 依 `Synology-git-backend-SPEC.md` 與本專案核心文件自行決定做法，不再回頭問使用者；在不減少該做的驗證下取最簡單的做法，遇到缺口先用現成工具。
+
+## State Tracker
+
+- 本地佇列：已回收 1、待回收 0、BLOCKED 0、取消 0；下一步：無
+
+## Session Log
+
+- 2026-10-27 collect ts-cls-sasm-backend-v2130-test-gaps-and-remove-commi 已回收 secs=129 model=ollama/qwen3.5-9b-16k J=661
+- 2026-10-27 /auto-project-run 第 14 輪：ts-cls-sasm-backend-v2130-test-gaps-and-remove-commi 回收（PASS，操作端重跑 check.sh 通過）；review.tsv 接受 4 列（F2、F7、rename 偵測、glob 檔名，都歸 keep-claude，由 /project-run 處理）、退回 2 列（「需使用者裁示／逐項提問」已由 2026-10-27「依照 SPEC 處理」取代）；沒有本地列，不切新 task。

@@ -27,3 +27,25 @@
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-sgb-fetch-upstream-ref-stale-when-clone | `delegate/ts-cls-sasm-sgb-fetch-upstream-ref-stale-when-clone/out/classify.tsv` | 待回收 |
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收
+
+## 合併（2026-10-27，/auto-project-run 第 14 輪步驟 3）
+
+併入 [merged-backend-fetch-upstream-ref-and-merge-ff-miss-published-commit-20261027.md](../archive/merged-backend-fetch-upstream-ref-and-merge-ff-miss-published-commit-20261027.md)：同一個機制缺口（fetch-upstream-ref 從落後的 NAS 主工作樹取 upstream，與 verify-published 結論矛盾）在 agent-framework 再次出現。併入項多出一條要處理的內容：
+
+- `merge-ff` 不能快轉、或實際沒移動本機分支時要失敗；以本機 `git rev-parse` 實測判定，不以輸出文字判定（該次輸出 `OK merge-ff: master is now at 7583d76…`，本機仍停在 `33f9de5`、ahead 1 behind 6）。
+
+## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
+
+依 [[simply-check]] 由 fresh 唯讀 subagent 回答，答案行原樣：
+
+```
+items/todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025.md | simply-1 | no | evidence: item:17-21; items/todo-backend-fetch-upstream-ref-and-merge-ff-miss-published-commit-20261027.md:14 | deviation: This is the same fetch-upstream-ref vs verify-published mismatch, from the same lagging-origin cause, that the 2026-10-27 item already tracks, so merging the two replaces this one.
+```
+
+照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+
+本輪步驟 3 已把該重疊 item 併入本項（見上方「合併」段），重疊部分已處理。

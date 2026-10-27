@@ -21,4 +21,25 @@
 
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
-| ts-cls-sasm-four-repo-three-layer-sync-script | `delegate/ts-cls-sasm-four-repo-three-layer-sync-script/out/classify.tsv` | 待回收 |
+| ts-cls-sasm-four-repo-three-layer-sync-script | `delegate/ts-cls-sasm-four-repo-three-layer-sync-script/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-four-repo-three-layer-sync-script executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+| sp-sasm-four-repo-three-layer-sync-script-202610 | `delegate/sp-sasm-four-repo-three-layer-sync-script-202610/out/split.tsv` | 待回收 |
+
+2026-10-27 第 14 輪：ts-cls-sasm-four-repo-three-layer-sync-script BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+
+## Session Log
+
+- 2026-10-27 collect ts-cls-sasm-four-repo-three-layer-sync-script BLOCKED secs=160 model=ollama/qwen3.5-9b-16k J=0
+
+## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
+
+依 [[simply-check]] 由 fresh 唯讀 subagent 回答，答案行原樣：
+
+```
+items/todo-four-repo-three-layer-sync-script-20261016.md | simply-1 | no | evidence: items/todo-four-repo-three-layer-sync-script-20261016.md:6, :8; STATE.md:132; SPEC §4 | deviation: The existing git-sync-status / git-sync-ff / nas-rev-sync actions can do what the proposed sync action does, and "push 仍由人判斷" and "需使用者裁示" have no source.
+```
+
+照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。

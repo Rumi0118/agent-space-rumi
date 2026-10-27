@@ -17,3 +17,17 @@ Linked mechanism item: [done-sgb-upload-guard-upstream-baseline-20261022](../arc
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-sgb-live-tests-asset-dir-litter | `delegate/ts-cls-sasm-sgb-live-tests-asset-dir-litter/out/classify.tsv` | 待回收 |
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收
+
+## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
+
+依 [[simply-check]] 由 fresh 唯讀 subagent 回答，答案行原樣：
+
+```
+items/todo-sgb-live-tests-asset-dir-litter-20261022.md | simply-1 | no | evidence: item:9; items/todo-reliability-enhancements-cache-log-path-20260911.md:16-20 | deviation: Redirecting test audit logs is the same `$PSScriptRoot` audit-log path fix that the reliability item already proposes, so it can be merged there.
+```
+
+照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。

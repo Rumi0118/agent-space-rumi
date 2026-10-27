@@ -1,0 +1,10 @@
+LINT PASS task=ts-cls-sasm-backend-v2130-test-gaps-and-remove-commi
+NOTE results are placed and committed by the caller, never by the executor
+PREFLIGHT PASS executor=mac-mini model=qwen3.5-9b-16k
+ROUND 1 free-models (runner=opencode, models=opencode/big-pickle,opencode/space-bunny-free,opencode/cat-jam-free, stall limit 90s) record=.prl/mac-mini/round-1
+FREE model=opencode/big-pickle secs=94 class=unusable reason=stalled: no log output for 91s (limit 90s)
+FREE model=opencode/space-bunny-free secs=4 class=unusable reason=executor exit code 1 (see run.2.log)
+FREE model=opencode/cat-jam-free secs=3 class=unusable reason=executor exit code 1 (see run.3.log)
+ROUND 1 local-ollama (free models gave: executor exit code 1 (see run.3.log)); queueing for the local model, wait limit 31536000 s
+VERIFY PASS task=ts-cls-sasm-backend-v2130-test-gaps-and-remove-commi executor=mac-mini phase=local
+PRL PASS task=ts-cls-sasm-backend-v2130-test-gaps-and-remove-commi executor=mac-mini phase=local RESULT PASS task=ts-cls-sasm-backend-v2130-test-gaps-and-remove-commi model=ollama/qwen3.5-9b-16k secs=24 reason=ok est-saved=~661tok

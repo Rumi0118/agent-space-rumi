@@ -497,8 +497,29 @@ powershell.exe -NoProfile -Command *)  [exec-log] [log:93x/40v]
 
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
-| ts-cls-sasm-permission-lifecycle-audit-merged-source | `delegate/ts-cls-sasm-permission-lifecycle-audit-merged-source/out/classify.tsv` | 待回收 |
+| ts-cls-sasm-permission-lifecycle-audit-merged-source | `delegate/ts-cls-sasm-permission-lifecycle-audit-merged-source/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-permission-lifecycle-audit-merged-source executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+| sp-sasm-permission-lifecycle-audit-merged-source | `delegate/sp-sasm-permission-lifecycle-audit-merged-source/out/split.tsv` | 待回收 |
+
+2026-10-27 第 14 輪：ts-cls-sasm-permission-lifecycle-audit-merged-source BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
 
 ## 2026-10-27 使用者裁示
 
 2026-10-27 `/auto-project-run` 第 13 輪步驟 4：同輪對同類裁示題，使用者回答「依照 SPEC 處理」，並指示「不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩」「遇到缺口先自己走現成的工具，不把工作轉給使用者」。本項原寫「需使用者裁示」的下一步，改由 `/project-run` 依 `Synology-git-backend-SPEC.md` 與本專案核心文件自行決定，不再回頭問使用者。
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+
+## Session Log
+
+- 2026-10-27 collect ts-cls-sasm-permission-lifecycle-audit-merged-source BLOCKED secs=258 model=ollama/qwen3.5-9b-16k J=0
+
+## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
+
+依 [[simply-check]] 由 fresh 唯讀 subagent 回答，答案行原樣：
+
+```
+items/todo-permission-lifecycle-audit-merged-source-20260925.md | simply-1 | no | evidence: items/todo-permission-lifecycle-audit-merged-source-20260925.md:101, :113, :136, :363, :504 | deviation: The "連續 N 天 Signal B 未清零就升級提醒強度" mechanism and the per-rule user-review gates ("待使用者核准", "需要使用者逐條檢視") have no source, and the line 504 ruling replaces them.
+```
+
+照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。

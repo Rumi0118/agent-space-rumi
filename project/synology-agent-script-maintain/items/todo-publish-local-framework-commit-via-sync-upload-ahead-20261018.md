@@ -34,8 +34,29 @@ status: todo
 
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
-| ts-cls-sasm-publish-local-framework-commit-via-sync | `delegate/ts-cls-sasm-publish-local-framework-commit-via-sync/out/classify.tsv` | 待回收 |
+| ts-cls-sasm-publish-local-framework-commit-via-sync | `delegate/ts-cls-sasm-publish-local-framework-commit-via-sync/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-publish-local-framework-commit-via-sync executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+| sp-sasm-publish-local-framework-commit-via-sync | `delegate/sp-sasm-publish-local-framework-commit-via-sync/out/split.tsv` | 待回收 |
+
+2026-10-27 第 14 輪：ts-cls-sasm-publish-local-framework-commit-via-sync BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
 
 ## 2026-10-27 使用者裁示
 
 2026-10-27 `/auto-project-run` 第 13 輪步驟 4：同輪對同類裁示題，使用者回答「依照 SPEC 處理」，並指示「不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩」「遇到缺口先自己走現成的工具，不把工作轉給使用者」。本項原寫「需使用者裁示」的下一步，改由 `/project-run` 依 `Synology-git-backend-SPEC.md` 與本專案核心文件自行決定，不再回頭問使用者。
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+
+## Session Log
+
+- 2026-10-27 collect ts-cls-sasm-publish-local-framework-commit-via-sync BLOCKED secs=235 model=ollama/qwen3.5-9b-16k J=0
+
+## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
+
+依 [[simply-check]] 由 fresh 唯讀 subagent 回答，答案行原樣：
+
+```
+items/todo-publish-local-framework-commit-via-sync-upload-ahead-20261018.md | simply-1 | no | evidence: item:24; Synology-git-backend-SPEC.md:75 (§4) | deviation: The proposed action still fills in a missing `.basehash` with `read`, but SPEC §4 makes the upload guard depend on `-BaseCommit` and not on `.basehash`, so that step can be deleted.
+```
+
+照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。

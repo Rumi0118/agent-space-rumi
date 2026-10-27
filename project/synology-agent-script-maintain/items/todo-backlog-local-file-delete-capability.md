@@ -25,4 +25,25 @@ status: todo
 
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
-| ts-cls-sasm-backlog-local-file-delete-capability | `delegate/ts-cls-sasm-backlog-local-file-delete-capability/out/classify.tsv` | 待回收 |
+| ts-cls-sasm-backlog-local-file-delete-capability | `delegate/ts-cls-sasm-backlog-local-file-delete-capability/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-backlog-local-file-delete-capability executor=mac-mini reason=same failure: [C2] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+| sp-sasm-backlog-local-file-delete-capability | `delegate/sp-sasm-backlog-local-file-delete-capability/out/split.tsv` | 待回收 |
+
+2026-10-27 第 14 輪：ts-cls-sasm-backlog-local-file-delete-capability BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+
+## Session Log
+
+- 2026-10-27 collect ts-cls-sasm-backlog-local-file-delete-capability BLOCKED secs=154 model=ollama/qwen3.5-9b-16k J=0
+
+## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
+
+依 [[simply-check]] 由 fresh 唯讀 subagent 回答，答案行原樣：
+
+```
+items/todo-backlog-local-file-delete-capability.md | simply-1 | no | evidence: item:17-20; STATE.md:156, STATE.md:87 | deviation: The new delete action and its guard list (refuse repo paths, junction targets and .git) have no source and duplicate the existing done saferm wrapper and archive-move.
+```
+
+照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。

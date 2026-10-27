@@ -11,3 +11,21 @@
 ## 2026-10-27 移出（/auto-project-run）
 
 原專案：project-running-maintain。本項要修改的是 synology-git-backend（新增 NAS 端命令執行動作或固化流程），屬 synology-agent-script-maintain 的範圍（synology-git-backend 是該專案維護的 asset），移往 `/home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/`。
+
+## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
+
+依 [[simply-check]] 由 fresh 唯讀 subagent 回答，答案行原樣：
+
+```
+items/todo-backend-lacks-nas-command-exec-action.md | simply-1 | no | evidence: item:7; STATE.md:213, STATE.md:255 | deviation: The rule "the rule reviewer decides between (a) and (b)" has no source, and option (b) duplicates the open items for the NAS consistency-check wrapper and the remote item archive, so it should be merged into them.
+```
+
+照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 14 輪步驟 4 上佇列（Split 分列）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-backend-lacks-nas-command-exec-action.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| sp-sasm-backend-lacks-nas-command-exec-action | `delegate/sp-sasm-backend-lacks-nas-command-exec-action/out/split.tsv` | 待回收 |

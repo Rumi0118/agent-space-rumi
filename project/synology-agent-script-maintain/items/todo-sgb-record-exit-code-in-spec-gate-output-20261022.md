@@ -21,3 +21,7 @@ fetch-upstream-ref 項的 `/gate-qa` note：修復後那次 `/sgb-spec-gate` 的
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-sgb-record-exit-code-in-spec-gate-output | `delegate/ts-cls-sasm-sgb-record-exit-code-in-spec-gate-output/out/classify.tsv` | 待回收 |
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收

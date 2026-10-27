@@ -29,8 +29,29 @@ manual: memory 與 NAS 暫存目錄現況需人工判斷是否已處理
 
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
-| ts-cls-sasm-close-check-rumi-item-20261021-140158-b7 | `delegate/ts-cls-sasm-close-check-rumi-item-20261021-140158-b7/out/classify.tsv` | 待回收 |
+| ts-cls-sasm-close-check-rumi-item-20261021-140158-b7 | `delegate/ts-cls-sasm-close-check-rumi-item-20261021-140158-b7/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-close-check-rumi-item-20261021-140158-b7 executor=mac-mini reason=retry cap: 3 rounds ran but gave a wrong or failed result; this task has done-criteria=5 expected-output-lines=16; hint: one behavior per task; add the failure reason to task.md, rewrite or split the task ） |
+| sp-sasm-close-check-rumi-item-20261021-140158-b7 | `delegate/sp-sasm-close-check-rumi-item-20261021-140158-b7/out/split.tsv` | 待回收 |
+
+2026-10-27 第 14 輪：ts-cls-sasm-close-check-rumi-item-20261021-140158-b7 BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
 
 ## 2026-10-27 使用者裁示
 
 2026-10-27 `/auto-project-run` 第 13 輪步驟 4：同輪對同類裁示題，使用者回答「依照 SPEC 處理」，並指示「不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩」「遇到缺口先自己走現成的工具，不把工作轉給使用者」。本項原寫「需使用者裁示」的下一步，改由 `/project-run` 依 `Synology-git-backend-SPEC.md` 與本專案核心文件自行決定，不再回頭問使用者。
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+
+## Session Log
+
+- 2026-10-27 collect ts-cls-sasm-close-check-rumi-item-20261021-140158-b7 BLOCKED secs=215 model=ollama/qwen3.5-9b-16k J=0
+
+## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
+
+依 [[simply-check]] 由 fresh 唯讀 subagent 回答，答案行原樣：
+
+```
+items/close-check-rumi-item-20261021-140158-b7d2-prl-crlf-session-backend-stale-and-leftover-dirs.md | simply-1 | no | evidence: item:14(c); STATE.md:68, STATE.md:229 | deviation: Next step (c), a new "push only committed changes" fallback when others have WIP, repeats the existing -TempWorktree path and the open todo-publish-paths-dirty-tree-fallback item, so it should be merged into them.
+```
+
+照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
