@@ -35,6 +35,15 @@ function ConvertTo-RevSyncResult {
 
     $headSha = if ($headLines.Count -gt 0) { $headLines[-1] } else { '' }
 
+    # upstream_sha is the bare tip sha. Older / raw shapes are tolerated: the `git ls-remote` line `<sha><TAB>refs/heads/<b>`, a
+    # space-separated one, or the sha with the ref name glued on (what a quote-stripped ssh command printed, found by the b8 live run).
+    $upstreamSha = ''
+    if ($upLines.Count -gt 0) {
+        $u = ([string]$upLines[-1]).Trim()
+        if ($u -match '^([0-9a-fA-F]{40})') { $upstreamSha = $Matches[1] }
+        else { $upstreamSha = ($u -split '\s+')[0] }
+    }
+
     $ahead = 0
     $behind = 0
     if ($countLines.Count -gt 0 -and $countLines[-1] -match '^(\d+)\s+(\d+)$') {
@@ -42,6 +51,12 @@ function ConvertTo-RevSyncResult {
         $behind = [int]$Matches[2]
     }
 
+    if ($countsUnknown -and $upstreamSha -ne '' -and $upstreamSha -eq $headSha) {
+        # the tip IS the NAS HEAD: its object is local, so the counts are exactly 0/0 and known
+        $countsUnknown = $false
+        $ahead = 0
+        $behind = 0
+    }
     if ($countsUnknown) {
         # the upstream tip object is not in the NAS repo (nothing was fetched): exact counts are unavailable. Report "not provably current".
         $ahead = 0
@@ -56,7 +71,7 @@ function ConvertTo-RevSyncResult {
         dirty_files     = $dirtyFiles
         ahead           = $ahead
         behind          = $behind
-        upstream_sha    = $(if ($upLines.Count -gt 0) { $upLines[-1] } else { '' })
+        upstream_sha    = $upstreamSha
         counts_known    = (-not $countsUnknown)
     }
 }

@@ -1657,16 +1657,20 @@ switch ($Action) {
         if ($BranchName -notmatch '^[A-Za-z0-9._/-]+$' -or $BranchName.StartsWith('-')) { throw "invalid -BranchName: '$BranchName'" }
         if ($UpstreamRemote -notmatch '^[A-Za-z0-9._-]+$') { throw "invalid upstream remote name: '$UpstreamRemote'" }
         $remote = $UpstreamRemote
+        # The command must contain NO double quote and NO newline: Windows PowerShell 5.1 hands a native argument to ssh.exe without
+        # escaping embedded double quotes, so they arrive stripped (b6r: `printf "%s" "$o"` became `printf %s $o` and the sha came back
+        # glued to its ref name). Everything below is therefore quote-free: `set -- $o` splits the ls-remote line
+        # `<sha><TAB>refs/heads/<branch>` on whitespace (the branch name is validated above, so no glob characters), `$1` is the sha.
         $cmd = "cd $RemoteRoot && " +
                "echo DIRTY_START && git status --porcelain && echo DIRTY_END && " +
                "echo HEAD_START && git rev-parse HEAD && echo HEAD_END && " +
                'o=$(git ls-remote ' + $remote + ' refs/heads/' + $BranchName + ') || exit 1; ' +
-               't=$(printf "%s
-" "$o" | head -n 1 | cut -f1); ' +
-               'test -n "$t" || { echo "upstream has no branch ' + $BranchName + '" >&2; exit 1; }; ' +
-               'echo UPSTREAM_START; echo "$t"; echo UPSTREAM_END; ' +
-               'if git cat-file -e "$t^{commit}" 2>/dev/null; then ' +
-               'echo COUNT_START; git rev-list --left-right --count HEAD..."$t"; echo COUNT_END; ' +
+               'set -- $o; t=$1; ' +
+               'case $t in ?*) ;; *) echo upstream has no branch ' + $BranchName + ' >&2; exit 1;; esac; ' +
+               'case $t in *[!0-9a-f]*) echo upstream tip is not a sha >&2; exit 1;; esac; ' +
+               'echo UPSTREAM_START; echo $t; echo UPSTREAM_END; ' +
+               'if git cat-file -e $t''^{commit}'' 2>/dev/null; then ' +
+               'echo COUNT_START; git rev-list --left-right --count HEAD...$t; echo COUNT_END; ' +
                'else echo COUNT_UNKNOWN; fi'
         $raw = Invoke-SSH -RemoteCmd $cmd -Desc "nas-rev-sync $BranchName vs $remote"
         $result = ConvertTo-RevSyncResult -RawLines @($raw) -Branch $BranchName -UpstreamRemote $remote

@@ -3,6 +3,9 @@
 # ssh: runs the "remote" command with the local Git bash. scp: copies files; remote paths /tmp/<x> map to the temp dir.
 # Env: SGB_STUB_BASH (bash.exe), SGB_STUB_LOG (call log file), SGB_STUB_FAIL (ssh|scp = forced failure, exit 255).
 #      SGB_STUB_FAIL_MATCH   regex: only an ssh whose remote command matches it fails (exit 255, "connection" stderr); the rest run.
+#      SGB_STUB_STRIP_DQUOTES=1  drop every double quote from the remote command before running it: Windows PowerShell 5.1 passes
+#                            a native argument without escaping embedded quotes, so the real ssh.exe sends the command with its double
+#                            quotes gone (found by the b8 real publish: `printf "%s" "$o"` became `printf %s $o`).
 #      SGB_STUB_STDERR       text: an ssh call whose remote command matches SGB_STUB_STDERR_MATCH (default: every call) runs
 #                            normally but first writes this text to its stderr, like a real ssh printing a host-key warning.
 #      The stderr is written by a NATIVE process inside the function, so the caller's `2>$null` / $ErrorActionPreference='Stop'
@@ -15,6 +18,7 @@ function ssh {
     $i++   # user@host
     $cmd = (@($a[$i..($a.Count - 1)]) -join ' ')
     Add-StubLog "ssh $cmd"
+    if ($env:SGB_STUB_STRIP_DQUOTES -eq '1') { $cmd = $cmd.Replace('"', '') }
     if ($env:SGB_STUB_FAIL -eq 'ssh') { [Console]::Error.WriteLine('ssh stub: forced failure'); $global:LASTEXITCODE = 255; return }
     if ($env:SGB_STUB_FAIL_MATCH -and $cmd -match $env:SGB_STUB_FAIL_MATCH) { Write-StubNativeStderr 'ssh: connect to host stub port 22: Connection timed out'; $global:LASTEXITCODE = 255; return }
     if ($env:SGB_STUB_STDERR -and (-not $env:SGB_STUB_STDERR_MATCH -or $cmd -match $env:SGB_STUB_STDERR_MATCH)) { Write-StubNativeStderr $env:SGB_STUB_STDERR }

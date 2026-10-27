@@ -66,6 +66,33 @@ if ($failures.Count -eq 0) {
     $r3 = ConvertTo-RevSyncResult -RawLines $raw3 -Branch 'master' -UpstreamRemote 'origin'
     Assert-Equal $r3.ahead  2 'case3 ahead'
     Assert-Equal $r3.behind 5 'case3 behind'
+
+    # Case 4 (b6r): the upstream section is a clean 40-hex sha; the OLD shapes (raw ls-remote line `<sha><TAB>refs/heads/<b>`,
+    # or the glued `<sha>refs/heads/<b>` the b8 live publish printed) parse to just the sha. COUNT_UNKNOWN with upstream == head is
+    # not "unknown": the commit is the tip, so 0/0 and known.
+    $sha = '6dbd463af7fa96241487e2de6446a6afab150374'
+    $other = '1111111111111111111111111111111111111111'
+    $raw4 = @('DIRTY_START','DIRTY_END','HEAD_START',$sha,'HEAD_END','UPSTREAM_START',$sha,'UPSTREAM_END','COUNT_START',"0`t0",'COUNT_END')
+    $r4 = ConvertTo-RevSyncResult -RawLines $raw4 -Branch 'master' -UpstreamRemote 'origin'
+    Assert-Equal $r4.upstream_sha $sha 'case4 upstream_sha (clean)'
+    Assert-Equal $r4.counts_known $true 'case4 counts_known'
+    $raw4b = @('DIRTY_START','DIRTY_END','HEAD_START',$sha,'HEAD_END','UPSTREAM_START',($sha + "`trefs/heads/master"),'UPSTREAM_END','COUNT_START',"0`t0",'COUNT_END')
+    $r4b = ConvertTo-RevSyncResult -RawLines $raw4b -Branch 'master' -UpstreamRemote 'origin'
+    Assert-Equal $r4b.upstream_sha $sha 'case4b upstream_sha (sha TAB ref)'
+    $raw4c = @('DIRTY_START','DIRTY_END','HEAD_START',$sha,'HEAD_END','UPSTREAM_START',($sha + 'refs/heads/master'),'UPSTREAM_END','COUNT_UNKNOWN')
+    $r4c = ConvertTo-RevSyncResult -RawLines $raw4c -Branch 'master' -UpstreamRemote 'origin'
+    Assert-Equal $r4c.upstream_sha $sha 'case4c upstream_sha (glued ref name, the b8 live output)'
+    Assert-Equal $r4c.behind 0 'case4c behind (upstream == head)'
+    Assert-Equal $r4c.ahead 0 'case4c ahead'
+    Assert-Equal $r4c.counts_known $true 'case4c counts_known (upstream == head)'
+
+    # Case 5: tip object really unknown -> counts_known false, ahead 0, behind 1, upstream_sha still just the sha
+    $raw5 = @('DIRTY_START','DIRTY_END','HEAD_START',$sha,'HEAD_END','UPSTREAM_START',($other + "`trefs/heads/master"),'UPSTREAM_END','COUNT_UNKNOWN')
+    $r5 = ConvertTo-RevSyncResult -RawLines $raw5 -Branch 'master' -UpstreamRemote 'origin'
+    Assert-Equal $r5.counts_known $false 'case5 counts_known'
+    Assert-Equal $r5.ahead 0 'case5 ahead'
+    Assert-Equal $r5.behind 1 'case5 behind'
+    Assert-Equal $r5.upstream_sha $other 'case5 upstream_sha'
 }
 
 if ($failures.Count -gt 0) {

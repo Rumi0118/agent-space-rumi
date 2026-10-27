@@ -15,6 +15,12 @@
 #   N2  a FETCH_HEAD that already exists is left untouched
 #   N3  upstream unreachable (ls-remote fails)                       -> non-zero exit, no counts JSON
 #   N4  source: the nas-rev-sync case block runs no `git fetch`
+#   N5  b6r: ssh delivers the remote command with its double quotes stripped (Windows PowerShell 5.1 native-argument rule; stub
+#       SGB_STUB_STRIP_DQUOTES=1) and git ls-remote prints the REAL `<sha><TAB>refs/heads/<branch>` line (N9 proves the format):
+#       head == upstream tip -> ahead 0 behind 0 counts_known true, upstream_sha exactly the 40-hex tip (no ref name glued on)
+#   N6  same transport, NAS one commit ahead of the tip -> ahead 1 behind 0 counts_known true
+#   N7  same transport, tip object truly unknown on the NAS -> counts_known false, ahead 0, behind 1, upstream_sha exactly the tip
+#   N8  the nas-rev-sync remote command text carries no double quote (the stripped form would change its meaning)
 # ASCII only. Exit: 0 pass, 1 fail
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'fixtures\offline-fixture.ps1')
@@ -126,6 +132,7 @@ try {
     $r = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action nas-rev-sync -BackendArgs @('-BranchName', 'master')
     $j = Get-Json $r
     Check 'N1 in sync: exit 0, ahead 0 behind 0, not dirty, head_sha = NAS HEAD' (($r.ExitCode -eq 0) -and $null -ne $j -and $j.ahead -eq 0 -and $j.behind -eq 0 -and $j.dirty -eq $false -and $j.head_sha -eq (Sha $fx.Nas 'HEAD')) "exit=$($r.ExitCode) $(Txt $r)"
+    Check 'N1 in sync: counts_known true and upstream_sha is exactly the 40-hex tip' ($null -ne $j -and $j.counts_known -eq $true -and $j.upstream_sha -eq (Sha $fx.Upstream 'master')) "[$($j.upstream_sha)]"
     Check 'N1 in sync: refs, HEAD and FETCH_HEAD unchanged' ((Get-Snapshot $fx.Nas) -eq $snap) "before=[$snap] after=[$(Get-Snapshot $fx.Nas)]"
 
     [IO.File]::WriteAllText((Join-Path $fx.Nas 'n1.txt'), "n1`n", $u8)
@@ -161,6 +168,45 @@ try {
     $r = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action nas-rev-sync -BackendArgs @('-BranchName', 'no-such-branch')
     $j = Get-Json $r
     Check 'N3 upstream has no such branch: non-zero exit and no counts JSON' (($r.ExitCode -ne 0) -and ($null -eq $j -or $null -eq $j.ahead)) "exit=$($r.ExitCode) $(Txt $r)"
+
+    # ---- N5..N9 (b6r): real ssh transport (double quotes stripped) + real ls-remote line `<sha><TAB>refs/heads/master` ----
+    $strip = @{ SGB_STUB_STRIP_DQUOTES = '1' }
+    $hex40 = '^[0-9a-f]{40}$'
+    Up $fx.Nas @('checkout', '-q', 'master') | Out-Null
+    Up $fx.Nas @('pull', '-q', '--ff-only', 'origin', 'master') | Out-Null
+    $tip = Sha $fx.Upstream 'master'
+    $lsr = (Up $fx.Nas @('ls-remote', 'origin', 'refs/heads/master')).TrimEnd("`r", "`n")
+    Check 'N9 premise: ls-remote prints "<sha><TAB>refs/heads/master" (real format)' ($lsr -eq ($tip + "`trefs/heads/master")) "[$lsr]"
+    $snap = Get-Snapshot $fx.Nas
+    $r = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action nas-rev-sync -BackendArgs @('-BranchName', 'master') -Env $strip
+    $j = Get-Json $r
+    Check 'N5 head == upstream tip: ahead 0 behind 0 counts_known true' (($r.ExitCode -eq 0) -and $null -ne $j -and $j.ahead -eq 0 -and $j.behind -eq 0 -and $j.counts_known -eq $true) "exit=$($r.ExitCode) $(Txt $r)"
+    Check 'N5 head == upstream tip: upstream_sha is exactly the 40-hex tip (no tab / ref name glued on) and equals head_sha' ($null -ne $j -and "$($j.upstream_sha)" -match $hex40 -and $j.upstream_sha -eq $tip -and $j.head_sha -eq $tip) "[$($j.upstream_sha)] tip=$tip"
+    Check 'N5 refs, HEAD and FETCH_HEAD unchanged' ((Get-Snapshot $fx.Nas) -eq $snap) "before=[$snap] after=[$(Get-Snapshot $fx.Nas)]"
+
+    [IO.File]::WriteAllText((Join-Path $fx.Nas 'n6.txt'), "n6`n", $u8)
+    Up $fx.Nas @('add', 'n6.txt') | Out-Null; Up $fx.Nas @('commit', '-q', '-m', 'nas ahead n6') | Out-Null
+    $r = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action nas-rev-sync -BackendArgs @('-BranchName', 'master') -Env $strip
+    $j = Get-Json $r
+    Check 'N6 NAS one ahead of the tip: ahead 1 behind 0 counts_known true, upstream_sha = tip' (($r.ExitCode -eq 0) -and $null -ne $j -and $j.ahead -eq 1 -and $j.behind -eq 0 -and $j.counts_known -eq $true -and $j.upstream_sha -eq $tip) "exit=$($r.ExitCode) $(Txt $r)"
+    Up $fx.Nas @('reset', '-q', '--hard', 'HEAD~1') | Out-Null
+
+    Up $fx.Clone @('pull', '-q', '--ff-only', 'origin', 'master') | Out-Null
+    $peer3 = Push-Upstream $fx 'peer3.txt' "p3`n"
+    $snap = Get-Snapshot $fx.Nas
+    $r = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action nas-rev-sync -BackendArgs @('-BranchName', 'master') -Env $strip
+    $j = Get-Json $r
+    Check 'N7 tip object unknown on the NAS: counts_known false, ahead 0, behind 1, exit 0' (($r.ExitCode -eq 0) -and $null -ne $j -and $j.counts_known -eq $false -and $j.ahead -eq 0 -and $j.behind -eq 1) "exit=$($r.ExitCode) $(Txt $r)"
+    Check 'N7 tip object unknown: upstream_sha is exactly the 40-hex tip (no ref name glued on)' ($null -ne $j -and $j.upstream_sha -eq $peer3 -and "$($j.upstream_sha)" -match $hex40) "[$($j.upstream_sha)] tip=$peer3"
+    Check 'N7 refs, HEAD and FETCH_HEAD unchanged, the tip was not fetched' (((Get-Snapshot $fx.Nas) -eq $snap) -and ((Up $fx.Nas @('cat-file', '-t', $peer3)) -notmatch '^commit')) "before=[$snap] after=[$(Get-Snapshot $fx.Nas)]"
+    $r = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action nas-rev-sync -BackendArgs @('-BranchName', 'master') -Env @{ SGB_STUB_STRIP_DQUOTES = '1'; SGB_STUB_FAIL_MATCH = 'ls-remote' }
+    $j = Get-Json $r
+    Check 'N7 ls-remote fails over the stripped transport: non-zero exit, no counts JSON' (($r.ExitCode -ne 0) -and ($null -eq $j -or $null -eq $j.ahead)) "exit=$($r.ExitCode) $(Txt $r)"
+
+    # N8: the command text that went over ssh (logged before the stub strips anything)
+    $logLines = @(Get-Content -LiteralPath $fx.Log | Where-Object { $_ -match 'DIRTY_START' })
+    Check 'N8 nas-rev-sync ssh command was logged' ($logLines.Count -ge 1) "log=$($fx.Log)"
+    Check 'N8 no double quote in the nas-rev-sync remote command (ssh.exe on PowerShell 5.1 strips it)' (@($logLines | Where-Object { $_ -match '"' }).Count -eq 0) (($logLines | Select-Object -First 1))
 } finally {
     Remove-OfflineFixture $fx
 }
