@@ -16,16 +16,19 @@
 ### 2026-10-27
 
 - 加入 SNQ 整組每周報告（使用者提供連結）：用 synoagentcli 匯出（約 1.2 MB，含 16 張 base64 截圖），最新一週 10/26 段落連同頂端常駐資訊（會議時間、時程連結、各產品會議 owner）存為 `meetings/snq-weekly/2026-10-26.md`，截圖以「(圖片已移除)」取代；整份匯出檔已刪除，未進 repo。
-- WK42 週報：逐項用 AskUserQuestion 跟使用者確認後，草稿寫在 `reports/2026-WK42.md`（線上文件尚無 WK42，待使用者確認後自行貼上）。各項查法記在 README「週報各項進度的查法」。
+- WK42 草稿寫在 `reports/2026-WK42.md`（線上文件尚無 WK42，當時待使用者確認）。各項查法記在 README「週報各項進度的查法」。
   - SVS：PM 表 10/23 與 10/30 (WIP) 分頁日期相同；Project notes 寫 Code Freeze 2 10/21 -> 11/2、因大佈建測試 Release 延後兩週；Official Release 1 為 11/17。
   - VPN Plus server：milestone 14429 共 5 張全關（3083／3104／3184 Verified、3085 Not a bug、3091 No longer relevant）。
   - SNM-307「[InHouse] 實作檢查 default param 的架構」：To do，assignee andyhuang。
   - qc-dashboard：試過在 Browser pane 開，本機 Browser pane 不支援外部網址，改由使用者提供數字。
 - Auto 10/29 會議：「Rumi:」四階段補充草稿寫在 `meetings/auto-monthly/2026-10.md`「2026-10-27 更新」，待使用者確認；專案進度表格不動。
+- WK42 寫進線上週報（2026-10-27）：直接 import md 貼上格式跟 WK41 有落差，使用者要求自動處理。改成整份覆蓋（`tools/gen_wk_docx.py` 以 WK41 段落為樣板產生 WK42 → `tools/splice_week.py` 插在 WK41 前並保留螢光標記 → `office import --conflict-action overwrite`），永久連結不變。驗證：WK42 之前 13 段、WK41 起 3333 段格式與文字 0 差異，comments／bookmarks／media／hyperlinks／highlights 數量不變。
+  - 覆蓋前備份：My Drive `Rumi_2026_Weekly_Report_backup_20261027.odoc`（https://office.synology.com/oo/r/1ASE5JJOTmovQACAw5tL9EUmUxP8vYNe ），使用者確認不需要後可刪。
+  - My Drive 暫存 odoc（WK42-暫存、WK42-暫存2、wr-fulltest、wr-fulltest2）已刪除。
 
 ## 待辦
 
-依線上 weekly report 的 Ongoing Task 分組；細節與連結見最新的 `reports/2026-WK42.md`（草稿）。
+依線上 weekly report 的 Ongoing Task 分組；細節與連結見最新的 `reports/2026-WK42.md`（已寫進線上週報）。
 
 - SVS
   - SVS 9.3.1 + DP 6.3.2（預定完成日 11/17，Official Release 1；Code Freeze 2 延到 11/2）：DP remote 優先、bug 有空先處理、升級測試
@@ -40,7 +43,7 @@
   - SynoCam UI autotest：階段 1、2 Done（44 測項 4 機全綠、上 SNQ Jenkins），階段 3 修 32 個排除測項 Working，階段 4 未開始
 - 已完成（WK42 列入 Completed）：Android VPN plus app 上架後檢查；SynoCam 定版測試 to 新版 synocamlib（Hew & Hall 完成；code review: Hall 還要做）
 - Future Plan：嘗試改用 SQA，取代舊版 jenkins（WK42 無進度）
-- 待使用者確認後貼回 Office：`reports/2026-WK42.md`；Auto 會議「Rumi:」補充（10/28 14:00 前）
+- 待使用者確認後貼回 Office：Auto 會議「Rumi:」補充（10/28 14:00 前）
 - Auto 定期會議（Host，見 `meetings/auto-monthly/`）
   - 2026 十月份：10/29（四）PM 3:00。會議區塊已建好（專案進度表＋個人進度），10/22 匯出時只有 Hew 填了個人進度；「Rumi:」還空著
   - 會前：SNQ 每周報告 10/26 已代為提醒——與會者請在 10/28（三）14:00 前把進度寫進 Automation 會議記錄；我自己的個人進度也要在這之前補上
@@ -57,4 +60,4 @@
 
 - 本機 `backup/todo-report-local-ca98c33` 已多餘（內容已在上游 `4599972`；本機已對齊上游，該 commit 不在本機 master 歷史中），刪除指令 `git branch -D` 被 permission-lifecycle hook 擋下，需使用者手動執行：
   `git -C ~/.claude/agent-space-rumi branch -D backup/todo-report-local-ca98c33`
-- 線上 weekly report 只能讀不能寫：`reports/` 整理好的週報需使用者手動貼回 Synology Office。
+- 線上 weekly report 沒有編輯 API：寫入改用整份覆蓋（見 README「寫回線上文件」）。

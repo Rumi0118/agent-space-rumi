@@ -16,7 +16,7 @@ kind: project
 - Weekly report：每週一檔 `reports/<YYYY>-WK<nn>.md`，週次沿用線上文件自己的 `WKnn[MM/DD~MM/DD]` 編號（不是 ISO 週）；內容由本週完成／進行中的待辦整理而來，段落與線上文件相同：Bug Status／Completed Task／Ongoing Task／Future Plan／心得與分享／Others Note
 - 線上 weekly report 文件（Synology Office）：https://office.synology.com/oo/r/16StZhR6bze5j8VLapZFkjvJqkWwPDil#heading_id=E3uk8VfMDo ——新週次在文件最上方；讀取用 synoagentcli（見 `agent-knowledge/synology-office/synoagentcli`）：
   `synoagentcli office export --link-id <上方 URL> --format md -o <本機暫存路徑>`
-  全文含全年歷史（數百 KB），只把需要的週次段落存進 `reports/`，不存整份匯出檔；寫回線上文件由使用者貼上
+  全文含全年歷史（數百 KB），只把需要的週次段落存進 `reports/`，不存整份匯出檔；寫回線上文件見下方「寫回線上文件」
 - Auto 定期會議（我是 Host，每月一次）：會議前準備當月會議區塊並提醒與會者、會後整理「會議討論記錄」結論、把 SynoCI 相關議題轉到週五的 SynoCam to SynoCI 會議。每月一檔 `meetings/auto-monthly/<YYYY-MM>.md`，存當月段落與我整理的內容；置頂規則存 `meetings/auto-monthly/pinned.md`
   - 線上文件：https://office.synology.com/oo/r/16XFPdwQk3aBKsamjabk8Ax10LFyLFUU#heading_id=2aSrApGEVf ——新月份在置頂／文件區塊下方最上面；同樣用 synoagentcli `office export` 讀取。匯出檔內含 base64 截圖（約 800 KB），存進 repo 前要拿掉圖片
 - SNQ 整組每周報告（週會，每週一 14:00～15:00 @10B101；我是參與者，不是 Host）：從中蒐集指派給我的任務、release 時程與跟我主持的會議有關的提醒，整理進 `STATE.md`。每週一檔 `meetings/snq-weekly/<YYYY-MM-DD>.md`（日期＝週會當天），存該週段落、拿掉截圖
@@ -36,10 +36,17 @@ kind: project
 - SynoCam UI autotest：NAS `/home/jenkins/agent-workspace/synocam/synocam-web-ui-autotest/STATE.md` 的「主要運作順序」四階段與「階段 item 索引」。
 - Bug Status：使用者手動查 qc-dashboard（https://qc-dashboard.synology.qc/BugPage/Index#165 、 https://qc-dashboard.synology.qc/progress-review/index ），需帳密登入；本機 Browser pane 不能開外部網址，agent 讀不到，數字由使用者提供（2026-10-27 WK42 沿用上週）。
 - 中文輸出：Git Bash console 會把中文印成亂碼，先寫進 UTF-8 檔再用 Read 讀。
-- 寫回線上文件：synoagentcli 沒有編輯既有 Office 文件的指令（office 只有 export／import 成新檔／create-office／spreadsheet），無法直接插入週報段落。
+- 寫回線上文件：synoagentcli 沒有編輯既有 Office 文件的指令（office 只有 export／import 成新檔／create-office／spreadsheet），改用「整份覆蓋」自動寫入，不必使用者貼上（使用者要求自動處理、不要人工校對格式）。
   - 不要用 HTML 複製貼上：使用者回報清單層級／編號跑掉、字型大小不一致。
-  - 做法：草稿（拿掉開頭註解）用 `synoagentcli office import <檔>.md --parent 371535656500863909`（使用者 My Drive 根目錄 ID）轉成暫存 odoc，使用者從暫存文件複製貼到週報，貼完刪除暫存檔（docx 原檔與 odoc 各一）。
-  - 驗證：把暫存 odoc 再 export 成 md，與草稿 diff 應只差檔尾換行。
+  - 不要 import md 再貼上：2026-10-27 試過，貼上後跟上週有落差。字一律 12pt，週次標題變成灰色斜體 12pt，段落標題沒有底線、前後多空行，行距單行。每一層清單各自成一個獨立清單，編號樣式跟上週不同。暫存 odoc 由使用者複製貼上的做法也一樣會跑格式。
+  - 做法（2026-10-27 WK42 實際用過）：
+    1. 匯出線上週報：`office export --link-id <週報 URL> --format ms --ms-extension docx -o wr.docx`，解壓到 `x/`。
+    2. 備份：把 wr.docx 改名（例 `Rumi_2026_Weekly_Report_backup_<YYYYMMDD>.docx`）`office import --parent 371535656500863909`（My Drive 根目錄）。
+    3. `python -I tools/gen_wk_docx.py x/ <週報 md，去掉第一行註解> wk.docx`：以上週段落為樣板產生新週次，每段沿用上週對應段落的 pPr（清單 numId／ilvl、行距）與 run 格式。樣板對照表在腳本的 `tmpl`，結構有增減時要改；腳本目前寫死 WK42 的超連結 rel 前綴與 WK41 標題段落編號，下一週要跟著改。
+    4. `python -I tools/splice_week.py wr.docx wk.docx Rumi_2026_Weekly_Report.docx WK43 WK42`：把新週次插在上週標題前（已存在就整段取代），並把 Synology 匯出的螢光筆 `<w:shd w:fill="#fff001"/>` 轉成標準 shd——不轉的話 import 會把全文 171 處螢光標記全部丟掉。
+    5. 覆蓋：`office import Rumi_2026_Weekly_Report.docx --parent 926001061303482860 --conflict-action overwrite`。同資料夾同名會覆蓋原 odoc 內容，file_id 與永久連結不變；上傳的 docx 原檔會自動進垃圾桶。
+  - 驗證：覆蓋後再 export 成 docx，和步驟 1 的 wr.docx 比：新週次之前、上週標題之後的段落逐段 pPr／rPr 與文字 0 差異；新週次段落與上週樣板比；註解、書籤、圖片、超連結、螢光標記數量相同（WK42：13／3333 段 0 差異，comments 30、bookmarks 55、media 2、hyperlinks 944、highlights 171）。`w:pict` 會變 `w:drawing`，圖片數不變，無害。
+  - 驗證通過後刪掉 My Drive 上的暫存 odoc；備份保留到使用者確認不需要。
   - My Drive 根目錄 ID 的查法：`drive ls --path /mydrive` 會失敗；改用 `drive recent --limit 100` 找 display_path 以 `/mydrive/` 開頭的檔案，取它的 parent_id。
 
 ## 作業規則

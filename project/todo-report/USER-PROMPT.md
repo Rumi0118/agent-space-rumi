@@ -96,3 +96,12 @@ code review: Hall 要做
 ---
 
 （AskUserQuestion 回答）轉成暫存 Office 文件；格式問題：清單層級／編號跑掉、字型或大小不一致；暫存位置：https://office.synology.com/?launchApp=SYNO.SDS.Drive.Application&sharing=true#MyDrive
+
+---
+
+貼好了，明顯跟 WK41 有落差
+
+---
+
+想辦法自動處理
+我實在沒有心力在這邊跟你校對格式
