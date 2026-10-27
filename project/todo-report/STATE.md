@@ -11,6 +11,11 @@
 - 讀取結果寫回專案：本機 commit `d83a92b`，以 `-Base 4599972 -Since ca98c33` 增量發布為上游 `0aa21ba`。整份匯出檔（約 326 KB）只暫存在本機，已刪除，未進 repo。
 - 失誤與復原：第一次發布後，想把本機 master 對齊 `origin/master`，但本機 clone 的 origin 是 NAS 主樹，主樹還停在 `3c00012`（落後上游），`git reset --keep origin/master` 誤把本機退回 `3c00012`。事前已建 `backup/todo-report-local-ca98c33`，隨即 reset 回該 branch，內容無遺失。教訓：發布後要先用 `verify-published` 判斷，不能用本機 clone 的 `origin/master` 判斷是否已發布。
 - `fetch-upstream-ref` 對本機 clone 失敗（「not known after fetching origin master」），因為本機 clone 的 origin 是落後的 NAS 主樹，不是上游。
+- 2026-10-27：NAS 主樹已跟上上游（含本專案），本機 clone fast-forward 到 `085d06c`，本機與上游已一致。
+
+### 2026-10-27
+
+- 加入 SNQ 整組每周報告（使用者提供連結）：用 synoagentcli 匯出（約 1.2 MB，含 16 張 base64 截圖），最新一週 10/26 段落連同頂端常駐資訊（會議時間、時程連結、各產品會議 owner）存為 `meetings/snq-weekly/2026-10-26.md`，截圖以「(圖片已移除)」取代；整份匯出檔已刪除，未進 repo。
 
 ## 待辦
 
@@ -31,17 +36,19 @@
   - SynoCam 定版測試 to 新版 synocamlib：新增機型已交接 Hew & Hall（DC500Z、DC800 Done）
 - Future Plan：嘗試改用 SQA，取代舊版 jenkins
 - Auto 定期會議（Host，見 `meetings/auto-monthly/`）
-  - 2026 十月份：10/29（四）PM 3:00 @11A102。會議區塊已建好（專案進度表＋個人進度），目前只有 Hew 填了個人進度；「Rumi:」還空著
-  - 會前：提醒與會者回報 Automation 各週進度、補上自己的個人進度
+  - 2026 十月份：10/29（四）PM 3:00。會議區塊已建好（專案進度表＋個人進度），10/22 匯出時只有 Hew 填了個人進度；「Rumi:」還空著
+  - 會前：SNQ 每周報告 10/26 已代為提醒——與會者請在 10/28（三）14:00 前把進度寫進 Automation 會議記錄；我自己的個人進度也要在這之前補上
   - 會後：在「會議討論記錄」寫結論（九月份這一格也是空的）；把 SynoCI 議題整理到週五 10:00 @10B103 的 SynoCam to SynoCI 會議，並在週四下午提醒
-  - 開會時間不一致，待確認：置頂寫「每個月倒數第二週的週四 PM 3:00 @10B201」，但九月排 9/24、十月排 10/29（都是當月最後一個週四），地點是 11A102；weekly report 概要寫的是「週四 AM 10:00 10B204」（看起來是舊的每週會議時間）
+  - 開會時間：SNQ 每周報告（團隊共用文件）寫「每個月最後一周的周四 15:00 @10B201」，與九月 9/24、十月 10/29 實際排程相符。仍不一致、待確認：會議文件置頂寫「倒數第二周」，十、九月區塊地點寫 11A102；我的 weekly report 概要寫「週四 AM 10:00 10B204」
+- SNQ 每周報告（整組週會，每週一 14:00～15:00 @10B101，見 `meetings/snq-weekly/`）裡指派給我的事
+  - Android DS Router 2.2.0：Submit Check 10/21～10/23；Release 10/27 上架後檢查（備註：無 Release 後 Plan 刪除）
+  - DSM 7.5 Checklist 轉自動化：我是先鋒（見 `meetings/auto-monthly/` 九月份 HS 項目）；10/26 週報提醒各 Team 把所需環境（含陪測，每份一台 NAS）布好，期限 10/21（三）下班前
+  - 我在週報的 owner 身分：「流程優化改善會議」的自動化會議
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
 
-- NAS 主樹 `/home/jenkins/agent-space-rumi` 落後上游（2026-10-22 仍停在 `3c00012`，看不到 `project/todo-report`）。主樹跟上上游後：
-  - 用 `git diff --ignore-space-at-eol HEAD origin/master` 確認本機 `d83a92b` 與上游 `0aa21ba` 內容相同，再把本機 master 對齊 `origin/master`（本機與上游 commit hash 不同，歷史會分岔）。
-- 本機 `backup/todo-report-local-ca98c33` 已多餘（指向的 commit 已在本機 master 歷史中），刪除指令 `git branch -D` 被 permission-lifecycle hook 擋下，需使用者手動執行：
+- 本機 `backup/todo-report-local-ca98c33` 已多餘（內容已在上游 `4599972`；本機已對齊上游，該 commit 不在本機 master 歷史中），刪除指令 `git branch -D` 被 permission-lifecycle hook 擋下，需使用者手動執行：
   `git -C ~/.claude/agent-space-rumi branch -D backup/todo-report-local-ca98c33`
 - 線上 weekly report 只能讀不能寫：`reports/` 整理好的週報需使用者手動貼回 Synology Office。

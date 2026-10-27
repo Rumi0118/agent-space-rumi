@@ -31,3 +31,8 @@ https://office.synology.com/oo/r/16XFPdwQk3aBKsamjabk8Ax10LFyLFUU#heading_id=2aS
 
 寫回專案可以自己寫
 其他的 office 之類的內容都要整理之後詢問
+
+---
+
+https://office.synology.com/oo/r/18oNmx22pyM2N17QyDUaJV5uJSd71Mad
+這邊是整組的每周報告
