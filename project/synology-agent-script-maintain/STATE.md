@@ -177,7 +177,7 @@
 | 2026-10-22 | 2026-10-22 新增機制待辦（/auto-project-run 第 10 輪）：發布時 read 到本機 clone 實際路徑再 sync-upload-ahead，本機 clone 留下已發布檔的未提交副本，close-check 判 DIRTY、/space-install 拒絕（9a2d）；方向：編輯檔放 clone 外或發布後比對還原；已完成（2026-10-22 /project-run）：backend v2.23.0，sync-upload-ahead 發布後還原 blob 相同的本機副本、不同的只印 LEFT 路徑，T 與 /gate-qa 通過 | [archive/done-sgb-publish-recipe-leaves-local-clone-dirty-20261022/item.md](archive/done-sgb-publish-recipe-leaves-local-clone-dirty-20261022/item.md) |
 | 2026-10-27 | 2026-10-27 併入 [todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025](items/todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025.md)（同一機制缺口：fetch-upstream-ref 取落後的 NAS 主工作樹；merge-ff 假成功要求已追加到該項） | [archive/merged-backend-fetch-upstream-ref-and-merge-ff-miss-published-commit-20261027.md](archive/merged-backend-fetch-upstream-ref-and-merge-ff-miss-published-commit-20261027.md) |
 
-## 待辦索引表（79 項）
+## 待辦索引表（80 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -229,6 +229,7 @@
 | 2026-10-19 | `sync-upload-ahead` 不處理行尾：本機 `core.autocrlf=true` 時，上傳的檔案以 CRLF 進 NAS 倉庫，整檔變成差異 | [items/todo-sync-upload-ahead-eol-20261019.md](items/todo-sync-upload-ahead-eol-20261019.md) |
 | 2026-10-21 | 2026-10-21 新增待辦：`synology-git-backend.ps1 -Action publish -Paths` 遇到 NAS 工作樹有他人未提交檔時失敗，改成暫時 worktree 推送 | [items/todo-publish-paths-dirty-tree-fallback-20261021.md](items/todo-publish-paths-dirty-tree-fallback-20261021.md) |
 | 2026-10-21 | sgb：NAS working tree 殘留只含 autostash 的 .git/rebase-merge 時，所有發布在 pull --rebase 失敗，修復序列應做成 backend action | [items/todo-sgb-stale-rebase-merge-autostash-recover-20261021.md](items/todo-sgb-stale-rebase-merge-autostash-recover-20261021.md) |
+| 2026-10-27 | sgb：NAS 主樹殘留停住的 interactive rebase（detached HEAD）時 publish／sync-upload-ahead／merge-ff 全失敗，backend 應偵測並提供還原動作（2026-10-27 自 token-saving 移入，同機制見上一列） | [items/todo-sgb-nas-main-tree-detached-head-blocks-publish.md](items/todo-sgb-nas-main-tree-detached-head-blocks-publish.md) |
 | 2026-10-21 | synology-git-backend：sync-upload-ahead 遇 baseline guard 拒絕時，應提示「先 read 記錄 baseline」而不是只丟拒絕訊息 | [items/todo-sgb-sync-upload-ahead-auto-read-baseline-20261021.md](items/todo-sgb-sync-upload-ahead-auto-read-baseline-20261021.md) |
 | 2026-10-22 | Live 測試在 asset 目錄留下 gitignored 的稽核檔 | [items/todo-sgb-live-tests-asset-dir-litter-20261022.md](items/todo-sgb-live-tests-asset-dir-litter-20261022.md) |
 | 2026-10-22 | read -Ref 印出 ref-commit 是 Contract 列出輸出以外的新增 | [items/todo-sgb-read-ref-ref-commit-output-beyond-contract-20261022.md](items/todo-sgb-read-ref-ref-commit-output-beyond-contract-20261022.md) |
