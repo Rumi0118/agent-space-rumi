@@ -14,3 +14,10 @@ status: todo
   `ssh -i <key> -p <port> root@<host> "cd <repo> && git rm -rf <subdir>"`  
   上游 TODO 已記：`[tooling] synology-git-backend 支援 git mv/rename`（可一併加 remove-dir）。
 
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-pitfalls-20260829.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-pitfalls | `delegate/ts-cls-sasm-pitfalls/out/classify.tsv` | 待回收 |

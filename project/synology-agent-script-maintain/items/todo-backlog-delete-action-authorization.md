@@ -14,3 +14,11 @@ status: todo
   2. 任何刪除動作在**沒有本次授權**時直接拒絕，錯誤訊息要求 agent 回頭問使用者
   3. 授權不得由參數自帶（例如 `-IAmSure`），否則 agent 可以自己填——授權必須來自 session 外部
   4. peer session 的同意**不算**授權（2026-08-30 實際發生：把 peer 的技術放行誤當使用者授權）
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-backlog-delete-action-authorization.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-backlog-delete-action-authorization | `delegate/ts-cls-sasm-backlog-delete-action-authorization/out/classify.tsv` | 待回收 |

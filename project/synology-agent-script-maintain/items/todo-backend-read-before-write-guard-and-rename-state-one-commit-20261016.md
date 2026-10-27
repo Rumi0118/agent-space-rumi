@@ -15,3 +15,11 @@
 
 ## 建議下一步
 新 session 以 /asset-set 開案，先讀 wiki synology-git-backend 條目，再依上述兩點各開 branch。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-backend-read-before-write-guard-and-rename-state-one-commit-20261016.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-backend-read-before-write-guard-and-rena | `delegate/ts-cls-sasm-backend-read-before-write-guard-and-rena/out/classify.tsv` | 待回收 |

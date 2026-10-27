@@ -20,3 +20,19 @@ manual: hook 規則是否仍誤判需讀 hook 原始碼與重現，無法機械�
 - 原專案：`agent-space-rumi/project/close-check-rumi`
 - 判定不在範圍的依據：`~/.claude/commands/close-check-rumi.md`（本專案核心文件）：本專案負責收尾流程、三層同步、本機 clone 與暫存環境；本項要修改的是別的專案所維護的資產；對照 permission-lifecycle hook 的同類 item 已有先例移往該專案（本專案 STATE item 10「已搬移（2026-10-01）至 synology-agent-script-maintain」）；`synology-agent-script-maintain/STATE.md`「範疇」含本機安裝與設定
 - 移往：`agent-space-rumi/project/synology-agent-script-maintain/items/`（檔名不變）
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/close-check-rumi-item-20261022-110000-a3c9-pretooluse-hook-false-positive-git-url-in-heredoc.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-close-check-rumi-item-20261022-110000-a3 | `delegate/ts-cls-sasm-close-check-rumi-item-20261022-110000-a3/out/classify.tsv` | 待回收 |
+
+## 2026-10-27 使用者裁示
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 問「hook 誤擋含 git.synology.inc 字串的本機指令要怎麼做」，使用者回答（逐字）：
+
+> 依照 SPEC 處理
+
+下一步：`/project-run` 依 `Synology-git-backend-SPEC.md` 與本專案核心文件自行決定做法，不再回頭問使用者；在不減少該做的驗證下取最簡單的做法，遇到缺口先用現成工具。

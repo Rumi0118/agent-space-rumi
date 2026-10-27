@@ -18,3 +18,11 @@ status: todo
   2. 拒絕刪除 repo 內路徑、`~/.claude/skills/` 的 junction 目標、以及任何 `.git` 目錄
   3. 先印出將刪除的完整清單（dry-run 語意），確認後才執行
   4. 每次執行寫入 audit log，含呼叫者、路徑、授權來源
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-backlog-local-file-delete-capability.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-backlog-local-file-delete-capability | `delegate/ts-cls-sasm-backlog-local-file-delete-capability/out/classify.tsv` | 待回收 |

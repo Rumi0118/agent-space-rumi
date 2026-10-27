@@ -20,3 +20,11 @@ status: todo
   **修法**：把「讀 → 編輯 → 寫」包成 backend 或 synology-git-tools 的一個動作，由它保換行，
   呼叫端只提供編輯邏輯。**判斷完成的方法**：對一個 CRLF 檔與一個 LF 檔各跑一次編輯，
   `git show --numstat` 與 `--numstat --ignore-all-space` 兩者結果必須相同。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-backlog-backend-roundtrip-breaks-newline.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-backlog-backend-roundtrip-breaks-newline | `delegate/ts-cls-sasm-backlog-backend-roundtrip-breaks-newline/out/classify.tsv` | 待回收 |

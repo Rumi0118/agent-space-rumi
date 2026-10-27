@@ -12,3 +12,15 @@ status: todo
 **為什麼 agent 不能直接處理**：這是「新增 synology-agent-script action 或 project-run script」，屬治理資產變更，需使用者裁示放在哪個資產（synology-agent-script 新 action，或 project-run/script 加 `-RemoteHost` 參數）。
 
 **建議下一步**：新增一個固定入口（輸入：遠端專案路徑；行為：tar 到 `$env:TEMP` 唯一子目錄 → 跑腳本 → 回傳 exit code 與輸出 → 用 `archive-move` 或 `.trash` 清暫存），讓 `/project-run` 與 `/close-check-rumi` 一行呼叫。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-nas-project-consistency-check-wrapper-20261009.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-nas-project-consistency-check-wrapper | `delegate/ts-cls-sasm-nas-project-consistency-check-wrapper/out/classify.tsv` | 待回收 |
+
+## 2026-10-27 使用者裁示
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4：同輪對同類裁示題，使用者回答「依照 SPEC 處理」，並指示「不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩」「遇到缺口先自己走現成的工具，不把工作轉給使用者」。本項原寫「需使用者裁示」的下一步，改由 `/project-run` 依 `Synology-git-backend-SPEC.md` 與本專案核心文件自行決定，不再回頭問使用者。

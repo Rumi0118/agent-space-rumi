@@ -27,3 +27,19 @@ manual: needs ssh
 - 原專案：`agent-space-rumi/project/close-check-rumi`
 - 判定不在範圍的依據：`~/.claude/commands/close-check-rumi.md`（本專案核心文件）：本專案負責收尾流程、三層同步、本機 clone 與暫存環境；本項要修改的是別的專案所維護的資產；對照 `project/synology-agent-script-maintain/STATE.md`「範疇」：該專案維護 synology-agent-script 與 synology-git-backend 的邊界、本機安裝與設定；本項要改的是 synology-git-backend／其 action 或該專案自己的 STATE
 - 移往：`agent-space-rumi/project/synology-agent-script-maintain/items/`（檔名不變）
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/close-check-rumi-item-20261021-004000-a3f7-sgb-contract-session-force-no-basehash-and-live-workspace-run.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-close-check-rumi-item-20261021-004000-a3 | `delegate/ts-cls-sasm-close-check-rumi-item-20261021-004000-a3/out/classify.tsv` | 待回收 |
+
+## 2026-10-27 使用者裁示
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 問「要不要建立本機 identity config」，使用者回答（逐字）：
+
+> 依照 SPEC 處理
+
+下一步：`/project-run` 依 `Synology-git-backend-SPEC.md` 與本專案核心文件自行決定做法，不再回頭問使用者；在不減少該做的驗證下取最簡單的做法，遇到缺口先用現成工具。

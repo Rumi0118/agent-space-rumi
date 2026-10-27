@@ -21,3 +21,11 @@ v2.13.0 只落在 `skill/synology-git-backend/`。其他部署點仍是舊版：
 - 這份複製的上傳（write、write-commit、push-files、sync-upload-ahead、archive）可整檔蓋掉上游已發布的改動，repo 層無法強制，只能靠部署替換或移除；它的 allow rule 仍在，所以不能當作無害。
 - 新版 backend 對舊複製的唯一保證是：呼叫端傳 `-BaseCommit`（包裝層 `git-sync-upload-ahead` v1.3.8 一律傳）時，舊複製會因未知參數失敗（fail-closed）；不傳該參數的直接呼叫沒有保護。
 - 建議下一步新增：此複製取代為 v2.22.0 以上或移除（仍需使用者確認保留／移除）。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-backend-v2130-other-deployment-copies-sync-20261007.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-backend-v2130-other-deployment-copies-sy | `delegate/ts-cls-sasm-backend-v2130-other-deployment-copies-sy/out/classify.tsv` | 待回收 |

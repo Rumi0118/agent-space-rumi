@@ -15,3 +15,11 @@ still-true-if: empty
 ## 建議下一步
 - FileMap 的每個項目新增選用欄位 `baseFrom`（遠端路徑加 commit）：未提供 sidecar 時，由 backend 對該遠端檔在指定 commit 的內容算出基準雜湊；仍不放寬 baseline 比對本身（基準與遠端現況不同照樣拒絕）。
 - 驗收：不手動建 `.basehash`，用 `baseFrom` 發布一個衍生檔成功；基準已被他人改過時仍被拒絕。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/close-check-rumi-item-20261027-095100-1312-sgb-upload-derived-file-needs-handmade-basehash.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-close-check-rumi-item-20261027-095100-13 | `delegate/ts-cls-sasm-close-check-rumi-item-20261027-095100-13/out/classify.tsv` | 待回收 |

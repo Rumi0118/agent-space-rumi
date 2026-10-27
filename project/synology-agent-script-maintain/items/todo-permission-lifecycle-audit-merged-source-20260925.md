@@ -490,3 +490,15 @@ powershell.exe -NoProfile -Command *)  [exec-log] [log:93x/40v]
   - 專案層級 `C:\ClaudeCode\.claude\settings.local.json`：Grep 對 `^\s*"(Bash|Read|Write|Edit|WebFetch|mcp__)` 做行數計數，為 **2583** 條，與 hook 回報的 currentCount 2629 有約 46 條落差（計數當下與 `pending-audit.json` 寫入時間差造成的微幅變動，與歷次已記錄的同一模式一致），與上方歷次（2026-09-21～2026-10-05）已記錄的同一模式一致（逐次工具呼叫各自落地成一次性規則，非使用者層級規則暴增）。
   - 本次僅做診斷與既有機械收尾動作，**未對 `settings.local.json` 本身做任何清理**；是否值得投入時間整併/收斂專案層級規則仍待使用者裁示。
 - 已執行的機械收尾動作（同上方歷次慣例，非判斷性）：`update-watermark`（基準維持使用者層級的 50，日期更新為 2026-10-06）、`clear-audit-flag`（已刪除 `pending-audit.json`）。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-permission-lifecycle-audit-merged-source-20260925.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-permission-lifecycle-audit-merged-source | `delegate/ts-cls-sasm-permission-lifecycle-audit-merged-source/out/classify.tsv` | 待回收 |
+
+## 2026-10-27 使用者裁示
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4：同輪對同類裁示題，使用者回答「依照 SPEC 處理」，並指示「不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩」「遇到缺口先自己走現成的工具，不把工作轉給使用者」。本項原寫「需使用者裁示」的下一步，改由 `/project-run` 依 `Synology-git-backend-SPEC.md` 與本專案核心文件自行決定，不再回頭問使用者。

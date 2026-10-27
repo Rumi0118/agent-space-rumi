@@ -28,3 +28,11 @@
 2026-10-27 `/auto-project-run` 第 13 輪把同一機制的下列 item 併入本項，已以 merged- 封存：
 
 - [merged-agent-framework-push-sidebranch-bare-name-20261003](../archive/merged-agent-framework-push-sidebranch-bare-name-20261003.md)
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-agent-framework-sidebranch-push-ff-merge-20261011.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-agent-framework-sidebranch-push-ff-merge | `delegate/ts-cls-sasm-agent-framework-sidebranch-push-ff-merge/out/classify.tsv` | 待回收 |

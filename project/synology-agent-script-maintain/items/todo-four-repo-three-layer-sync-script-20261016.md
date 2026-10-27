@@ -14,3 +14,11 @@
 2026-10-27 `/auto-project-run` 第 13 輪把同一機制的下列 item 併入本項，已以 merged- 封存：
 
 - [merged-close-check-rumi-item-20261027-095100-46d2-sgb-sync-matrix-four-repo-check-by-hand](../archive/merged-close-check-rumi-item-20261027-095100-46d2-sgb-sync-matrix-four-repo-check-by-hand.md)
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-four-repo-three-layer-sync-script-20261016.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-four-repo-three-layer-sync-script | `delegate/ts-cls-sasm-four-repo-three-layer-sync-script/out/classify.tsv` | 待回收 |

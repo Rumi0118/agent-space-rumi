@@ -59,3 +59,19 @@ PowerShell 展開的變數，外層 Bash 字串一律用單引號；若內容本
 **備註**：本次未測試 2026-09-29 補充的「外層改單引號」解法是否同樣有效，直接採用
 既有 `.ps1` 檔 workaround 收尾；不影響本項「待落實」的 disposition 與 High priority，
 僅追加一次復發紀錄供後續裁決參考（累計四次）。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-bash-powershell-escaping-20260910.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-bash-powershell-escaping | `delegate/ts-cls-sasm-bash-powershell-escaping/out/classify.tsv` | 待回收 |
+
+## 2026-10-27 使用者裁示
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 問「Bash 呼叫 PowerShell 的轉義慣例要怎麼落地」，使用者回答（逐字）：
+
+> 依照 SPEC 處理
+
+下一步：`/project-run` 依 `Synology-git-backend-SPEC.md` 與本專案核心文件自行決定做法，不再回頭問使用者；在不減少該做的驗證下取最簡單的做法，遇到缺口先用現成工具。

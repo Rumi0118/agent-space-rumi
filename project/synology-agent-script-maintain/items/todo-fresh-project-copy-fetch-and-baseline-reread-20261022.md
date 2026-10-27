@@ -24,3 +24,15 @@ close-session-check 規定「加入待辦」與「動手固化」是兩件事；
 - 再次發生：2026-10-23 token-saving digest item 的 `/token-saving-check` 重跑，fresh copy 用 synology-git-backend `read` 逐檔取回 139 個檔案（每檔一次 SSH），耗時長；使用者指正「是不是你的做法太直接暴力」。
 - 本次確認的較省做法：在 NAS 端一次打包（例如 `git -C <repo> archive origin/master <subdir> | gzip`，或 `tar czf - <subdir>`），一次 SSH 串流回本機解到空目錄，再對檔數與 commit sha 核對。不需要逐檔 read，也不碰 CR／stdin 問題。
 - 建議下一步第 1 點的 fetch-tree 以此實作：一次打包取回，輸出檔數、來源 commit sha。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-fresh-project-copy-fetch-and-baseline-re | `delegate/ts-cls-sasm-fresh-project-copy-fetch-and-baseline-re/out/classify.tsv` | 待回收 |
+
+## 2026-10-27 使用者裁示
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4：同輪對同類裁示題，使用者回答「依照 SPEC 處理」，並指示「不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩」「遇到缺口先自己走現成的工具，不把工作轉給使用者」。本項原寫「需使用者裁示」的下一步，改由 `/project-run` 依 `Synology-git-backend-SPEC.md` 與本專案核心文件自行決定，不再回頭問使用者。

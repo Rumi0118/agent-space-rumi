@@ -18,3 +18,15 @@ status: todo
 **建議下一步**：在 synology-agent-script 加兩個 action：
 - `hide-paths -Paths -HoldDir` 加上對應的 `restore-paths`：搬移和還原時核對檔案數與 hash；
 - `task-result -SessionJsonl -TaskId -Out`：只取最長的那段 `<result>`，用 UTF-8 寫出。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-gate-reviewer-hide-and-task-result-actions-20261016.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-gate-reviewer-hide-and-task-result-actio | `delegate/ts-cls-sasm-gate-reviewer-hide-and-task-result-actio/out/classify.tsv` | 待回收 |
+
+## 2026-10-27 使用者裁示
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4：同輪對同類裁示題，使用者回答「依照 SPEC 處理」，並指示「不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩」「遇到缺口先自己走現成的工具，不把工作轉給使用者」。本項原寫「需使用者裁示」的下一步，改由 `/project-run` 依 `Synology-git-backend-SPEC.md` 與本專案核心文件自行決定，不再回頭問使用者。

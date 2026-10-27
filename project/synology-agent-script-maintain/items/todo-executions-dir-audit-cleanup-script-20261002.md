@@ -11,3 +11,11 @@
 ## 建議下一步
 
 寫一個稽核腳本（建議放進 `synology-agent-script` 或等效工具的腳本集合），邏輯為：讀取 `~/.claude/executions/_audit.log` 所有 COMPLETE 紀錄，取出每筆的 `execution_id`，比對 `~/.claude/executions/` 底下對應的 artifacts 目錄（例如 `cov-artifacts/<execution_id>/`、`artifacts/<execution_id>/`）是否仍存在；若存在且已確認無其他路徑引用，才視為可清理候選，依照 `/close-check-rumi` 規則 3（只刪零價值本地檔；有疑慮時用 `archive-move` 而非直接刪除）處理——優先用 `synology-agent-script` 的 `archive-move` action（壓縮→搬到 NAS 網路分享→雜湊核對→核對通過才清空本機），而非直接刪除。本項僅記錄需求，不在本次 session 內實作或執行清理動作。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-executions-dir-audit-cleanup-script-20261002.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-executions-dir-audit-cleanup-script | `delegate/ts-cls-sasm-executions-dir-audit-cleanup-script/out/classify.tsv` | 待回收 |

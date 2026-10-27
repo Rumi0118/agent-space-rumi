@@ -9,3 +9,15 @@ status: todo
   - 範本至少要涵蓋：identity 參數（RemoteHost/Port/SshUser/SshKey/RemoteRoot）依目標 repo 決定、read 階段可批次抓多檔、編輯階段純本機操作、write 用 `-Force`（同一輪內 baseline 未過期時）、publish 的 `-Paths` 必須逐一列出確切檔名、commit message 慣例。
   - 這個 command 本身該怎麼落地（走 asset-set 的 `command` class、放在哪個 repo、是否需要對應的 `SKILL.md`/`README.md`/`USER-PROMPT.md` 三件套）尚待裁決，本項目目前只記錄需求與流程範本內容本身，不代表已經建立成 command。
   - **2026-10-05 補充（第二次佐證，`C--ClaudeCode` session，`agent-workspace/asset-maintain/close-step-maintain` 併入 `asset-maintenance` 任務）**：再次完整示範同一套流程，規模較大——單次 `publish` 一併處理 8 份新檔案（5 份 `archive/done-*.md` + 3 份 `items/todo-*.md`）+ `STATE.md` 更新 + 2 份舊檔刪除（`close-step-maintain/README.md`、`close-step-maintain/STATE.md`），`-Paths` 正確逐一列出 10 個確切檔名（含 2 個刪除路徑），一次 publish 成功（commit `407747c`），未重蹈「目錄前綴不遞迴」陷阱。佐證範本本身已足夠涵蓋「多檔案＋刪除混合」這種較複雜的單次 publish 場景，不需額外補充範本內容；尚未落地成 command 這件事本身未變。
+
+## 本地佇列
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-command-template-read-edit-write-publish-flow-20260923.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| ts-cls-sasm-command-template-read-edit-write-publish | `delegate/ts-cls-sasm-command-template-read-edit-write-publish/out/classify.tsv` | 待回收 |
+
+## 2026-10-27 使用者裁示
+
+2026-10-27 `/auto-project-run` 第 13 輪步驟 4：同輪對同類裁示題，使用者回答「依照 SPEC 處理」，並指示「不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩」「遇到缺口先自己走現成的工具，不把工作轉給使用者」。本項原寫「需使用者裁示」的下一步，改由 `/project-run` 依 `Synology-git-backend-SPEC.md` 與本專案核心文件自行決定，不再回頭問使用者。
