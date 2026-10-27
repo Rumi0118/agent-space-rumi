@@ -70,3 +70,14 @@ https://office.synology.com/oo/r/18oNmx22pyM2N17QyDUaJV5uJSd71Mad
 ---
 
 （AskUserQuestion 回答）會議專案進度表：那個表格內部不要動
+
+---
+
+* 
+
+1. SynoCam 定版測試 to 新版 synocamlib
+
+這邊還有個
+code review: Hall 要做
+
+忘記列

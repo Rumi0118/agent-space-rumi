@@ -38,7 +38,7 @@
 - Autotest
   - SynoCam hardware reset：Pending RD，等 SNM-307 處理完 default param 才能把預設值整理進 script
   - SynoCam UI autotest：階段 1、2 Done（44 測項 4 機全綠、上 SNQ Jenkins），階段 3 修 32 個排除測項 Working，階段 4 未開始
-- 已完成（WK42 列入 Completed）：Android VPN plus app 上架後檢查；SynoCam 定版測試 to 新版 synocamlib（Hew & Hall 完成）
+- 已完成（WK42 列入 Completed）：Android VPN plus app 上架後檢查；SynoCam 定版測試 to 新版 synocamlib（Hew & Hall 完成；code review: Hall 還要做）
 - Future Plan：嘗試改用 SQA，取代舊版 jenkins（WK42 無進度）
 - 待使用者確認後貼回 Office：`reports/2026-WK42.md`；Auto 會議「Rumi:」補充（10/28 14:00 前）
 - Auto 定期會議（Host，見 `meetings/auto-monthly/`）
