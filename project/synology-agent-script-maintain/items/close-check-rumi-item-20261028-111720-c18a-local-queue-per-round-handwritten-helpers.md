@@ -5,7 +5,7 @@
   - `cls7.py`：對每個待辦 item 建 SPEC 3.2「分」的 classify task 目錄（拿掉 Session Log／歷史／simply-check／本地佇列段後截尾到 9000 bytes，寫 `task.md`、`check.sh` C1–C4、`input/item.md`）。
   - `recut7.py`：掃每個 item `## 本地佇列` 段的 BLOCKED 葉節點，複製 `delegate/<id>` 為 `<id>-r7`（不帶 out/、.prl/、result.md、review.tsv、prl-run.log），改 task-id、把 `/tmp` 字樣改寫成 prl lint 能過的說法，附加「Failure reason」段。
   - `reasons7.py`、`sect7.py`、`append_simply.py`：收集失敗原因、改寫 item 段落、把 simply-check 答案行追加到 item 文末。
-- 這些都是不需要 LLM 判斷的固定動作，前幾輪也各自重寫過一次（腳本名帶輪次編號）。腳本已用 `archive-move` 封存到 `\snoopy.synology.com\homes\rumilu\tmp\ClaudeTmp\C--tmp-round7-helpers.zip`（2026-10-28，SHA256 E29B5DB71F64C9C82F837CEF3E78D1A8FE6EC08C451E7DC0A909E86D091C25F3），供實作時參考。
+- 這些都是不需要 LLM 判斷的固定動作，前幾輪也各自重寫過一次（腳本名帶輪次編號）。腳本已用 `archive-move` 封存到 `\\snoopy.synology.com\homes\rumilu\tmp\ClaudeTmp\C--tmp-round7-helpers.zip`（2026-10-28，SHA256 E29B5DB71F64C9C82F837CEF3E78D1A8FE6EC08C451E7DC0A909E86D091C25F3），供實作時參考。
 - 相關：token-saving 的 `todo-local-queue-failure-pattern-feedback`（Stuck 重上佇列）與 `todo-local-dispatch-mechanism`（分派機制）已記錄同一機制缺口的需求面；本項記錄的是「腳本已存在、但沒有落到 local-queue skill」。
 
 ```reverify
