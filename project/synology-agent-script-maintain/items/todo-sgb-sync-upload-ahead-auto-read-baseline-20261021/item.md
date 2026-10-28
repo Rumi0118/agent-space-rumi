@@ -106,8 +106,8 @@ project-run 預期就是 agent 可以互相協助補足各自盲點
 2. 同一個測試：對同樣五種上傳，上游在 `-BaseCommit` 之後改過該檔時（同時本機放一份與遠端目前內容相符的 sidecar，證明 sidecar 不能放行），上傳被拒、輸出以 `upload-guard` 開頭並含上游改過的那一行、結束碼非 0、bare 內容不變。
 3. 同一個測試：一次 `push-files` 與一次 `sync-upload-ahead` 各帶多個既有檔（每次至少 10 個條目，全部無 sidecar、全部帶同一個 `-BaseCommit`）都一次完成，bare 內每個條目都等於上傳內容（涵蓋 publish-helper 要手做大量 .basehash 的症狀）。
 4. 準則 1 到 3 的測試先 RED：測試寫好、`synology-git-backend.ps1` 未改前，`powershell -File tests/sidecar-free-upload.tests.ps1` 的輸出含 `FAIL` 開頭的行且結束碼非 0，以 `script/record-command.ps1` 記在本 item 的 `## Session Log`；看該段，輸出含 `FAIL` 且 `exit=` 非 0 為是。
-5. 既有測試不退步：`tests/upload-guard.tests.ps1`（Live）結束碼 0，`tests/run-offline.ps1` 結束碼 0，兩者都以 `record-command.ps1` 記在 `## Session Log`；不帶 `-BaseCommit` 時 sidecar 守門的既有行為由既有測試維持，本 run 沒有刪除或放寬任何既有測試的斷言。
-6. 版本與文件：`synology-git-backend.ps1` 第 1 行註解與 `version = '2.26.0'`、`SKILL.md` frontmatter `version: v2.26.0`；`SKILL.md` 寫明帶 `-BaseCommit` 時不看 `.basehash` 並列出新測試 `sidecar-free-upload.tests.ps1`；`README.md` 的版本敘述同步；`tests/self` 全部通過：execute-item 的 `skills/execute-item/script/run-self-tests.ps1 -AssetPath <synology-git-backend 根目錄>` 輸出以 `SELF-TESTS-EXIT: 0` 結尾（以 `record-command.ps1` 記在 `## Session Log`）。
+5. 既有測試不退步：`tests/upload-guard.tests.ps1`（Live）結束碼 0，`tests/run-offline.ps1` 結束碼 0，兩者都以 `record-command.ps1` 記在 `## Session Log`；不帶 `-BaseCommit` 時 sidecar 守門的既有行為由既有測試維持；判斷：對本 run 的變更範圍做 `git diff <baseline commit> -- skill/synology-git-backend/tests/`（baseline commit 為 `cc8c182`），既有測試檔的 diff 為空（只多出新測試檔 `sidecar-free-upload.tests.ps1`）為是。
+6. 版本與文件：`synology-git-backend.ps1` 第 1 行註解與 `version = '2.26.0'`、`SKILL.md` frontmatter `version: v2.26.0`；`SKILL.md` 寫明帶 `-BaseCommit` 時不看 `.basehash` 並列出新測試 `sidecar-free-upload.tests.ps1`；`README.md` 寫有 `v2.26.0` 且沒有任何一行把 `v2.25.0` 寫成目前版本（提到 v2.25.0 作為歷史版本的句子不算）；`tests/self` 全部通過：execute-item 的 `skills/execute-item/script/run-self-tests.ps1 -AssetPath <synology-git-backend 根目錄>` 輸出以 `SELF-TESTS-EXIT: 0` 結尾（以 `record-command.ps1` 記在 `## Session Log`）。
 7. 本 item 清理（simply-check 的 no，Fixing a no）：`## 為什麼 agent 不能直接處理` 一節不存在；`## 建議下一步` 與兩段 `## 追加` 不再把 `record-baseline`、`baseFrom` 或「自動 read 補 .basehash」當作現行做法（改寫成已由 SPEC §4 的 `-BaseCommit` 取代）；判斷：開這幾段，看不到 `不在本 session 動手` 字樣、`record-baseline` 只出現在標明「已取代」的句子裡（simply-check 段、使用者原話與本 Contract 對應表內的逐字引文不算）為是。
 8. 使用者本次指令原文（`## 使用者原話（/project-run 2026-10-28，逐字）`）逐字附在 synology-git-backend 資產的 `USER-PROMPT.md` 尾端，且該檔只有附加、沒有改既有行（`git diff` 該檔無刪除行）。判斷：開檔尾含該段原文、diff 無 `-` 開頭的內容行為是。
 9. `PLAN branches=N` 紀錄：看本 item `## Session Log`，有一行 `PLAN branches=N` 記錄 execute-division 切出的 branch 數 N，以 `COMPLETE` 起頭的 execute-item 機器紀錄行數等於 N；改動 `skill/synology-git-backend/SKILL.md` 的 branch，其 COMPLETE 行引用該 SKILL.md 的路徑，且 `PLAN` 記錄註明該 branch 由 /asset-set 與 /execute-division 處理。三者皆成立為是。
@@ -133,3 +133,18 @@ project-run 預期就是 agent 可以互相協助補足各自盲點
 | 13 | 遇到缺口先自己走現成的工具，不把工作轉給使用者 | out of scope：作業原則，由 project-run 流程規範，不是產出 |
 
 **收尾後驗證（不是最終檢查的條件）**：發布 agent-space-rumi（backend `sync-upload-ahead`／`verify-published`）、`/space-install` 與 `/space-verify` 確認本機部署指向新版、用已部署的腳本實際做一次不帶 sidecar 的 `-BaseCommit` 上傳（發布本 item 自己的紀錄）、檢查三個症狀 item（long-deletepaths、todo-long-term-003-i1-i3-i4、write-baseline-third-recurrence）是否仍成立並在各 item 記錄；由主 session 在收尾後執行並把結果記進 item。
+
+## Contract review log
+
+Dispatch issued for round 1.
+
+### Contract review round 1
+
+```text
+contract-review-1 | yes | evidence: item.md `## 使用者原話` lines 82-95 against the 對應表 rows 1-13 (rows 6 and 13 are marked out of scope with reasons; the rest point to criteria 1-11) | deviation:
+contract-review-2 | yes | evidence: item.md criteria 1-3 (decided by the exit code and `PASS` of `tests/sidecar-free-upload.tests.ps1`), criterion 4 (the `FAIL` lines and non-zero `exit=` in `## Session Log`), criteria 5, 6, 10, 11 (script exit codes recorded by `record-command.ps1` in `## Session Log`), criterion 9 (the `PLAN branches=N` line and the `COMPLETE` line count in `## Session Log`) | deviation:
+contract-review-3 | no | evidence: item.md criteria 5 and 6 | deviation: criterion 5 ends with "本 run 沒有刪除或放寬任何既有測試的斷言", which names no place to look (for example a `git diff` of `tests/`) and no rule for what counts as yes. Criterion 6 has the same gap in "`README.md` 的版本敘述同步", which does not say what counts as in sync (for example, it states v2.26.0 and no stale version remains).
+```
+
+Verdict: CONTINUE (round 1, no on question 3)
+Script output (exit 1): CONTINUE: round 1, no on question 3; amend the Contract (SKILL section 15 point 6), run check-contract-ready.ps1, commit, then -Dispatch for a new fresh reviewer
