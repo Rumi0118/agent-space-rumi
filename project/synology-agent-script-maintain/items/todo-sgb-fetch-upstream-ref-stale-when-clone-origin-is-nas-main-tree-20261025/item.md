@@ -666,6 +666,157 @@ exit=0
 ```
 exit=0
 
+Label: gate-round2-check-references-items-dir
+Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\rumilu\.claude\agent-framework\skills\project-run\script\check-references.ps1 -RepoRoot C:/Users/rumilu/.claude/executions/exec-20261028-sgb-real-upstream-tip/wt-r1 -Paths project\synology-agent-script-maintain\items
+```text
+commands/auto-project-run.md: description: 盤點專案 items（含 simply-check 簡化檢查）、把不在本專案負責範圍的 item 移到負責的專案、把已完成的封存到 archive、對待辦項目做 /local-item 的回收與拆分、依收斂效益從未完成項目建議一項，有待確認的落差先用 AskUserQuestion 問清楚，最後產出可複製到其他 session／電腦執行的 /project-run prompt。
+commands/auto-project-run.md: argument-hint: <專案路徑或其 items 路徑> [額外焦點或結果來源，例如「接下來要讓 X 可以能用」、log 路徑]
+commands/auto-project-run.md: - 第一個絕對路徑：目標專案。給的是 `.../items` 時，以其上一層為專案根目錄。
+commands/auto-project-run.md:   - **結果來源**（例如 `/home/jenkins/SynoCam/CIENVS/logs/latest`，或「把問題記錄到 <專案> 裡面 items」）→ 步驟 1 之前先讀該來源，把發現的問題逐條記成 `items/todo-<slug>.md`（已有對應 item 的就補進該 item，不重複開），`STATE.md` 加列。
+commands/auto-project-run.md: 讀 `STATE.md` 與 `items/` 底下每一項（含資料夾形式的 `items/<prefix>-<slug>/item.md`）。逐項對照核心文件與 repo／環境的實際狀態，判定為以下其一，每一種對應一個封存前綴（`[[asset-set]]` §1「Archive-only prefixes」）：
+commands/auto-project-run.md:   2. 把 item 檔（資料夾形式整個資料夾）移到目標專案的 `items/`，檔名不變。目標專案 `STATE.md` 的待辦索引表加一列，原專案 `STATE.md` 刪掉對應列；兩邊表頭有「（N 項）」計數的，照實際列數改。
+commands/auto-project-run.md:   4. 兩個專案都在移動前、後各跑一次 `check-state-items-consistency.ps1`，規則同步驟 2 第 3 點。
+commands/auto-project-run.md: 1. 依判定結果的前綴，改名為 `<prefix>-<slug>`（`done-`／`dropped-`／`merged-`），移入 `archive/`（檔名不變；資料夾形式整個資料夾一起搬）。可用 `skill/auto-project-run/script/archive_item.py <專案根目錄> <slug> <結案依據> --prefix <done|dropped|merged>`（不給 `--prefix` 就是 `done`）；專案的 `items/`、`archive/` 在子資料夾（如 `runtime/`）時加 `--base <資料夾>`（省略則由 STATE.md 連結推斷）；誤封成 `archive/done-todo-<slug>` 的用 `archive_item.py <專案根目錄> <slug> --rename` 改成 `done-<slug>`；`dropped-` 與 `merged-` 要先在 item 檔內補上原因與日期、或併入目標的相對連結，再封存。
+commands/auto-project-run.md: 3. 封存前、後各跑一次 `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath <專案根目錄>`（沒有 PowerShell 時用 `python3 skills/project-run/script/check_state_items_consistency.py <專案根目錄>`；`items/`、`archive/` 在子資料夾時加 `-Base`／`--base <資料夾>`）。這次動作造成的 ORPHANED／DANGLING 要修到沒有；封存前就存在的發現不在這次修，記成一個獨立的 todo item。
+commands/auto-project-run.md: - 還沒有 → 新增 `items/todo-<slug>.md`，寫明：觀察到的現象（列出涵蓋的症狀 item）、推測的機制缺口、讓問題不再出現的方向。`STATE.md` 加一列。
+commands/close-check-rumi.md: 依序執行下列七步。**本 command 只描述流程順序與參數覆蓋，不展開方法細節**——各步驟的方法一律以其委派對象為準。步驟 1 全程只讀；步驟 2 主動把三層拉到完全同步，非只讀；步驟 3、4 在 verify 判定非 `OK`（含 `DIRTY`）時，會接著執行對應的 install 動作把狀態拉齊，並非只讀；步驟 5 無條件執行,將本次執行中遇到的能力外事項記錄成待辦；步驟 5 另會先重驗既有待辦、自行封存現象已不成立者（寫入 `items/`／`archive/`／`STATE.md`）；步驟 6 執行 `/permissions-organize` 稽核並整理 allow rule,非唯讀（會寫入 settings.json）。
+commands/close-check-rumi.md: > 1. Intent 2 中不需要 LLM 介入的固定動作 → 立刻加入待辦存到 `/home/jenkins/agent-space-rumi/project/synology-agent-script-maintain`，不等使用者回覆、這層沒有前提條件。「加入待辦」只是記錄該動作存在，跟「動手解決該動作本身」是兩件事——後者仍需使用者另外裁示，不因為前者已無條件執行而跳過。寫完 item 後、發布前，對該目標專案跑 `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath <目標專案目錄> -FixOrphan`（腳本對任一專案通用），讓 `STATE.md` 有對應索引列，並與新 item 同一個 commit 發布；exit 非 0 不發布。
+commands/close-check-rumi.md: 執行過程中若遇到 agent 沒有能力直接處理的事情（例如：被 hook/自動模式權限分類器擋下、需要人工判斷才能定案的合併衝突或治理資產版本落差、其他 session 併發中尚未完成的工作等），依現象分類，逐項寫成三段式（現象／為什麼 agent 不能直接處理／建議下一步）記錄到 `agent-space-rumi/project/close-check-rumi` 的待辦事項（新 item 檔名為 `items/close-check-rumi-item-<YYYYMMDD-HHMMSS>-<4 位隨機 hex>-<slug>.md`，以時間戳加短 hash 取代「取現有最大編號加 1」，避免併發 session 撞號；舊有數字編號的檔案維持原名；`STATE.md` 索引列由下方腳本新增，不手動編輯（下方「重驗既有待辦」自行封存時，改該 item 自己已解決列者除外）；有既有項目關聯時用 `[[slug]]` 互相參照）。本 command 執行完使用者即關閉視窗、不會回覆，這一步不等待使用者確認、沒有前提條件，記錄內容必須交代完整（現象、原因、建議下一步都要寫清楚），不能只留標題或摘要等使用者事後補完。
+commands/close-check-rumi.md: **重驗既有待辦（先於新增待辦與下方一致性核對）**：進入本步驟時，先對本輪之前就已存在於 `items/` 的每筆待辦，重驗其「現象」是否仍成立；現象已不成立者自行封存，不列入給使用者的待審清單。規則如下：
+commands/close-check-rumi.md: 1. 重驗只限唯讀檢查，一律先跑 `[[close-check-rumi-scan]]` 的 `reverify.py`（對象為 `agent-space-rumi/project/close-check-rumi/items`），Claude 只讀它的結果表，不逐筆讀 item 原文：`RESOLVED` 的 item 才開原文，確認現象屬事實類後再依規則 2 封存；`STILL-TRUE` 保留；`MANUAL`、`NO-BLOCK`、`ERROR` 一律保留。舊 item 沒有 reverify block（`NO-BLOCK`）者，不在本步驟自行推導重驗，保留。
+commands/close-check-rumi.md: 4. 本步驟新寫的 item，其「現象」段須附 `reverify` block（格式與 `manual:` 寫法以 `[[close-check-rumi-scan]]` 為準），不再寫自由文字的 `重驗方式`，供日後腳本重驗使用。新 item 寫完後、進入下方一致性核對前，跑 `[[close-check-rumi-scan]]` 的 `check_block.py`（對象同為 `items` 目錄）：有任何 `FAIL` 的 item 當場補齊 block 再重跑，直到 exit 0 才算本步驟完成；不得以「待辦」或回報帶過。
+commands/close-check-rumi.md: 本步驟執行完畢前，固定對本專案 `STATE.md` 與 `items/`／`archive/` 目錄做一次機械化一致性核對與補列：
+commands/close-check-rumi.md: 1. 執行 `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath <本專案目錄> -FixOrphan`。腳本以檔名為鍵，對每個 ORPHANED 檔案補一列索引（冪等，重複執行不會重複列），並輸出 `FIXED: <path>`；排除 `README.md` 與 `_` 開頭檔案。
+commands/close-check-rumi.md: 回報不得以「待使用者裁示」「待使用者決定」等需要使用者即時回覆才能續行的語氣收尾——本 command 執行完使用者即關閉視窗、不會回覆，任何留待回覆的措辭都會造成資訊遺失。開始彙整本步驟的報告前，先確認本次執行所有需要日後人工判斷的事實都已依步驟 5 落地到檔案（三段式待辦，或對應專案的 `STATE.md`／`items`）；報告只能引用這些已落地檔案的路徑作為佐證，不能把尚未落地的事實直接當作回報內容本身。
+commands/memory-consolidate.md: 同時為每一條 MEMORY（合併重複後）在 `project/memory-consolidate/items/` 建一個 item、更新該專案 `STATE.md` 的 Item 索引（已有同 name 的 item 就更新，不重開）。之後逐件處理：歸位完成的 item 搬 `archive/`。沒有 `--apply` 就停在這裡。
+commands/permissions-organize.md: - `processed this run` = rules removed (project-level cleanup + stale) + allow rules added (including exact literals and wildcard merges) + `accept-pattern` entries + `[NO RULE]` lines closed as retired or as a standing to-do update + `[UNCHECKABLE]` categories given a rewrite suggestion (`cd-git` is one such category). Candidates judged "keep" (for example a `list-stale` hit that was added after the last snapshot) are not items.
+project/close-check-rumi/archive/README.md: 用例：`items/` 完成的項目搬進來；或 Project／子專案收尾時的完整備份（例：`project-running-maintain/archive/`，路徑用日期+描述命名，如 `archive/20260828-contract-check-verification/`）。
+project/memory-consolidate/archive/README.md: 用例：`items/` 完成的項目搬進來；或 Project／子專案收尾時的完整備份（例：`project-running-maintain/archive/`，路徑用日期+描述命名，如 `archive/20260828-contract-check-verification/`）。
+project/space-install/README.md:   `install/script/sync-status.ps1`、`install/manifest/install-items.json`）正確性:manifest
+project/space-install/README.md: - `install/script/*.ps1`、`install/manifest/install-items.json`、`install/space-install.md`、
+project/space-install/archive/README.md: 用例：`items/` 完成的項目搬進來；或 Project／子專案收尾時的完整備份，路徑用日期+描述命名。
+project/synology-agent-script-maintain/README.md: - 進度與待辦透過 `STATE.md` 追蹤（index + `items/*.md` 瘦身結構，依 `[[asset-set]]` 的
+project/synology-agent-script-maintain/README.md:   index + items 整理法），逐項完成後於索引表由待辦移至已完成並補上摘要
+project/synology-agent-script-maintain/archive/README.md: 用例：`items/` 完成的項目搬進來；或 Project／子專案收尾時的完整備份（例：`project-running-maintain/archive/`，路徑用日期+描述命名，如 `archive/20260828-contract-check-verification/`）。
+project/todo-report/README.md: - 待辦事項：項目少時直接寫在 `STATE.md`；變多或單件內容變長時，一件一檔放 `items/todo-<slug>.md`，完成後搬到 `archive/`
+project/todo-report/README.md: - 寫回本專案（STATE／items／reports／meetings 等檔案，含 commit／push）可以直接做，不必先問
+project/todo-report/archive/README.md: 用例：`items/` 完成的項目搬進來；或 Project／子專案收尾時的完整備份（例：`project-running-maintain/archive/`，路徑用日期+描述命名，如 `archive/20260828-contract-check-verification/`）。
+skill/auto-project-run/README.md: - 提供 `script/archive_item.py`：把 Index+items 專案裡一個已完成的 item 封存，並同步 STATE.md 的索引與連結。
+skill/auto-project-run/README.md: - 檔案形式（`items/todo-<slug>.md`）和資料夾形式（`items/todo-<slug>/item.md`）都能封存。
+skill/auto-project-run/README.md: - 找不到 item、封存目標已存在、STATE.md 沒有指向該 item 的列，三種情況都以非 0 結束，且 STATE.md 與 items 不被改動。
+skill/auto-project-run/README.md: - 專案的 `items/`、`archive/` 在子資料夾（如 `runtime/`）時，用 `--base <資料夾>` 指定，省略則由 STATE.md 連結推斷；`--rename` 把誤名的 `archive/done-todo-<slug>` 改成 `archive/done-<slug>` 並改寫連結。封存前後的一致性檢查可用 project-run 的 Python 版 `check_state_items_consistency.py`（同樣支援 `--base`）。
+skill/auto-project-run/README.md: - 盤點腳本（列出 items 與斷鏈）尚未提供，`commands/auto-project-run.md` 步驟 1 尚未改成呼叫腳本；這兩件另案處理。
+skill/auto-project-run/SKILL.md: description: Scripts that take over the purely mechanical steps of /auto-project-run. Currently ships archive_item.py, which archives a finished item of an Index+items project (STATE.md rows, move to archive/, link rewrite) in one call.
+skill/auto-project-run/SKILL.md: - `<project-root>` holds `STATE.md`; the folder holding `items/` and `archive/` is the base (the project root itself, or a sub-folder such as `runtime/`).
+skill/auto-project-run/SKILL.md: - `<slug>` is the item name without the `todo-` prefix (file form `items/todo-<slug>.md` or folder form `items/todo-<slug>/item.md`). Other phase prefixes are not handled.
+skill/auto-project-run/SKILL.md: Run the project's consistency check before and after: `check-state-items-consistency.ps1`, or the Python counterpart `check_state_items_consistency.py <project-root> [--base <folder>]` shipped with [[project-run]] (same findings, no `-FixOrphan`). Both infer the base from the `STATE.md` links the same way as this script.
+skill/close-check-rumi-scan/README.md: - 提供 `script/reverify.py`：讀 close-check-rumi 專案 `items/` 裡每個待辦的 `reverify` block，執行其中的唯讀檢查，每個 item 輸出一列結果。
+skill/close-check-rumi-scan/README.md: - 自測 `tests/reverify_test.py` 覆蓋五種結果、六種 ERROR 情境、存在的路徑、不存在的路徑、`~` 路徑、`grep` 無符合、白名單外指令未被執行、items 與 world 未被改動、參數錯誤，且全部通過。
+skill/close-check-rumi-scan/SKILL.md: description: Read-only re-verification scanner for the pending items of the close-check-rumi project. Ships reverify.py (runs each item's reverify block, one result row per item), check_block.py (gate that reports new items lacking a valid block) and convert_block.py (turns free-text recheck notes into a block without a model writing the block).
+skill/close-check-rumi-scan/SKILL.md: python3 script/reverify.py <items-dir>
+skill/close-check-rumi-scan/SKILL.md: - Reads every `*.md` in `<items-dir>` except `README.md` and names starting with `_`.
+skill/close-check-rumi-scan/SKILL.md: - stdout: one row per item, `RESULT<TAB>name<TAB>detail`, sorted by name. stderr: one summary line `items=N KEY=n ...`.
+skill/close-check-rumi-scan/SKILL.md: python3 script/check_block.py <items-dir> [--from YYYYMMDD-HHMMSS] [--only NAME[,NAME...]]
+skill/close-check-rumi-scan/SKILL.md: The gate for newly written items. It reuses the parser and whitelist of `reverify.py` and executes nothing.
+REFERENCED-FILES:
+commands/auto-project-run.md
+commands/close-check-rumi.md
+commands/memory-consolidate.md
+commands/permissions-organize.md
+project/close-check-rumi/archive/README.md
+project/memory-consolidate/archive/README.md
+project/space-install/archive/README.md
+project/space-install/README.md
+project/synology-agent-script-maintain/archive/README.md
+project/synology-agent-script-maintain/README.md
+project/todo-report/archive/README.md
+project/todo-report/README.md
+skill/auto-project-run/README.md
+skill/auto-project-run/SKILL.md
+skill/close-check-rumi-scan/README.md
+skill/close-check-rumi-scan/SKILL.md
+CHECK-REFERENCES: exit=0 paths=1 files=16
+```
+exit=0
+
+Label: gate-round2-check-references-state
+Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\rumilu\.claude\agent-framework\skills\project-run\script\check-references.ps1 -RepoRoot C:/Users/rumilu/.claude/executions/exec-20261028-sgb-real-upstream-tip/wt-r1 -Paths project\synology-agent-script-maintain\STATE.md
+```text
+commands/auto-project-run.md:   - **結果來源**（例如 `/home/jenkins/SynoCam/CIENVS/logs/latest`，或「把問題記錄到 <專案> 裡面 items」）→ 步驟 1 之前先讀該來源，把發現的問題逐條記成 `items/todo-<slug>.md`（已有對應 item 的就補進該 item，不重複開），`STATE.md` 加列。
+commands/auto-project-run.md: 1. `STATE.md`／`README.md` 明示的核心參照文件（例如 `AGENT-ENVIRONMENT-ARCHITECTURE.md`）。
+commands/auto-project-run.md: 讀 `STATE.md` 與 `items/` 底下每一項（含資料夾形式的 `items/<prefix>-<slug>/item.md`）。逐項對照核心文件與 repo／環境的實際狀態，判定為以下其一，每一種對應一個封存前綴（`[[asset-set]]` §1「Archive-only prefixes」）：
+commands/auto-project-run.md: 對每個仍待辦的項目，檢查它要修改的範圍（會動到的檔案、資產、環境）是不是本專案的負責範圍。負責範圍以步驟 0 的核心文件為準（例如 `STATE.md` 的「範疇」段、`README.md`、`TARGET.md`）。
+commands/auto-project-run.md: - **不在範圍內，且能確定負責的專案**（依據本專案核心文件、或對方專案 `STATE.md` 的「範疇」段／`README.md`）：移到該專案。
+commands/auto-project-run.md:   2. 把 item 檔（資料夾形式整個資料夾）移到目標專案的 `items/`，檔名不變。目標專案 `STATE.md` 的待辦索引表加一列，原專案 `STATE.md` 刪掉對應列；兩邊表頭有「（N 項）」計數的，照實際列數改。
+commands/auto-project-run.md: 1. 依判定結果的前綴，改名為 `<prefix>-<slug>`（`done-`／`dropped-`／`merged-`），移入 `archive/`（檔名不變；資料夾形式整個資料夾一起搬）。可用 `skill/auto-project-run/script/archive_item.py <專案根目錄> <slug> <結案依據> --prefix <done|dropped|merged>`（不給 `--prefix` 就是 `done`）；專案的 `items/`、`archive/` 在子資料夾（如 `runtime/`）時加 `--base <資料夾>`（省略則由 STATE.md 連結推斷）；誤封成 `archive/done-todo-<slug>` 的用 `archive_item.py <專案根目錄> <slug> --rename` 改成 `done-<slug>`；`dropped-` 與 `merged-` 要先在 item 檔內補上原因與日期、或併入目標的相對連結，再封存。
+commands/auto-project-run.md: 2. `STATE.md` 對應列移到已完成表，摘要欄補一句結案依據（日期＋證據，例如 commit、檔案路徑、實測結果；`dropped-` 寫原因，`merged-` 寫併入的 item）。
+commands/auto-project-run.md: - 還沒有 → 新增 `items/todo-<slug>.md`，寫明：觀察到的現象（列出涵蓋的症狀 item）、推測的機制缺口、讓問題不再出現的方向。`STATE.md` 加一列。
+commands/close-check-rumi.md: 依序執行下列七步。**本 command 只描述流程順序與參數覆蓋，不展開方法細節**——各步驟的方法一律以其委派對象為準。步驟 1 全程只讀；步驟 2 主動把三層拉到完全同步，非只讀；步驟 3、4 在 verify 判定非 `OK`（含 `DIRTY`）時，會接著執行對應的 install 動作把狀態拉齊，並非只讀；步驟 5 無條件執行,將本次執行中遇到的能力外事項記錄成待辦；步驟 5 另會先重驗既有待辦、自行封存現象已不成立者（寫入 `items/`／`archive/`／`STATE.md`）；步驟 6 執行 `/permissions-organize` 稽核並整理 allow rule,非唯讀（會寫入 settings.json）。
+commands/close-check-rumi.md: > 1. Intent 2 中不需要 LLM 介入的固定動作 → 立刻加入待辦存到 `/home/jenkins/agent-space-rumi/project/synology-agent-script-maintain`，不等使用者回覆、這層沒有前提條件。「加入待辦」只是記錄該動作存在，跟「動手解決該動作本身」是兩件事——後者仍需使用者另外裁示，不因為前者已無條件執行而跳過。寫完 item 後、發布前，對該目標專案跑 `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath <目標專案目錄> -FixOrphan`（腳本對任一專案通用），讓 `STATE.md` 有對應索引列，並與新 item 同一個 commit 發布；exit 非 0 不發布。
+commands/close-check-rumi.md: 執行過程中若遇到 agent 沒有能力直接處理的事情（例如：被 hook/自動模式權限分類器擋下、需要人工判斷才能定案的合併衝突或治理資產版本落差、其他 session 併發中尚未完成的工作等），依現象分類，逐項寫成三段式（現象／為什麼 agent 不能直接處理／建議下一步）記錄到 `agent-space-rumi/project/close-check-rumi` 的待辦事項（新 item 檔名為 `items/close-check-rumi-item-<YYYYMMDD-HHMMSS>-<4 位隨機 hex>-<slug>.md`，以時間戳加短 hash 取代「取現有最大編號加 1」，避免併發 session 撞號；舊有數字編號的檔案維持原名；`STATE.md` 索引列由下方腳本新增，不手動編輯（下方「重驗既有待辦」自行封存時，改該 item 自己已解決列者除外）；有既有項目關聯時用 `[[slug]]` 互相參照）。本 command 執行完使用者即關閉視窗、不會回覆，這一步不等待使用者確認、沒有前提條件，記錄內容必須交代完整（現象、原因、建議下一步都要寫清楚），不能只留標題或摘要等使用者事後補完。
+commands/close-check-rumi.md: 2. 現象已不成立且屬事實類（不涉及需要使用者價值裁示的取捨）→ 自行 `rename-then-archive`（`git mv` 到 `archive/`），並只修改該 item 自己在 `STATE.md` 的索引列為已解決（連結改指向 `archive/` 下的新路徑）、註明驗證依據與日期（`-FixOrphan` 只補列、不改既有列，故此列由本規則手動改）。封存與其 `STATE.md` 變更在同一個 `--only` commit 發布。
+commands/close-check-rumi.md: 5. 自行封存的 item 於步驟 7 回報時，以其 `STATE.md` 已解決列逐項列出作為佐證。
+commands/close-check-rumi.md: 本步驟執行完畢前，固定對本專案 `STATE.md` 與 `items/`／`archive/` 目錄做一次機械化一致性核對與補列：
+commands/close-check-rumi.md: 回報不得以「待使用者裁示」「待使用者決定」等需要使用者即時回覆才能續行的語氣收尾——本 command 執行完使用者即關閉視窗、不會回覆，任何留待回覆的措辭都會造成資訊遺失。開始彙整本步驟的報告前，先確認本次執行所有需要日後人工判斷的事實都已依步驟 5 落地到檔案（三段式待辦，或對應專案的 `STATE.md`／`items`）；報告只能引用這些已落地檔案的路徑作為佐證，不能把尚未落地的事實直接當作回報內容本身。
+commands/memory-consolidate.md: 同時為每一條 MEMORY（合併重複後）在 `project/memory-consolidate/items/` 建一個 item、更新該專案 `STATE.md` 的 Item 索引（已有同 name 的 item 就更新，不重開）。之後逐件處理：歸位完成的 item 搬 `archive/`。沒有 `--apply` 就停在這裡。
+project/close-check-rumi/items/README.md: 完成後搬到 `../archive/`（不是原地改檔名）；`STATE.md` 只放索引，完整內容放這裡。
+project/close-check-rumi/items/README.md: 項目不多時不必用這個資料夾，直接寫在 `STATE.md` 即可。
+project/memory-consolidate/items/README.md: 完成後搬到 `../archive/`（不是原地改檔名）；`STATE.md` 只放索引，完整內容放這裡。
+project/memory-consolidate/items/README.md: 項目不多時不必用這個資料夾，直接寫在 `STATE.md` 即可。
+project/space-install/items/README.md: 完成後搬到 `../archive/`（不是原地改檔名）；`STATE.md` 只放索引，完整內容放這裡。
+project/space-install/items/README.md: 項目不多時不必用這個資料夾，直接寫在 `STATE.md` 即可。
+project/synology-agent-script-maintain/README.md: - 進度與待辦透過 `STATE.md` 追蹤（index + `items/*.md` 瘦身結構，依 `[[asset-set]]` 的
+project/synology-agent-script-maintain/items/README.md: 完成後搬到 `../archive/`（不是原地改檔名）；`STATE.md` 只放索引，完整內容放這裡。
+project/synology-agent-script-maintain/items/README.md: 項目不多時不必用這個資料夾，直接寫在 `STATE.md` 即可。
+project/todo-report/README.md: - 待辦事項：項目少時直接寫在 `STATE.md`；變多或單件內容變長時，一件一檔放 `items/todo-<slug>.md`，完成後搬到 `archive/`
+project/todo-report/README.md: - SNQ 整組每周報告（週會，每週一 14:00～15:00 @10B101；我是參與者，不是 Host）：從中蒐集指派給我的任務、release 時程與跟我主持的會議有關的提醒，整理進 `STATE.md`。每週一檔 `meetings/snq-weekly/<YYYY-MM-DD>.md`（日期＝週會當天），存該週段落、拿掉截圖
+project/todo-report/README.md: - SynoCam UI autotest：NAS `/home/jenkins/agent-workspace/synocam/synocam-web-ui-autotest/STATE.md` 的「主要運作順序」四階段與「階段 item 索引」。
+project/todo-report/items/README.md: 完成後搬到 `../archive/`（不是原地改檔名）；`STATE.md` 只放索引，完整內容放這裡。
+project/todo-report/items/README.md: 項目不多時不必用這個資料夾，直接寫在 `STATE.md` 即可。
+skill/auto-project-run/README.md: - 提供 `script/archive_item.py`：把 Index+items 專案裡一個已完成的 item 封存，並同步 STATE.md 的索引與連結。
+skill/auto-project-run/README.md: - 一次呼叫完成五件事：STATE.md 待辦列移除、已完成索引加一列、表頭「（N 項）」計數同步、item 搬到 `archive/`（`todo-` 改 `done-`）、全專案內指向舊路徑的連結改寫。
+skill/auto-project-run/README.md: - 搬列後同步改寫 STATE.md 裡表頭「（N 項）」的 N，使它等於該表的資料列數；沒有這種計數的表頭不動（由 `sync_heading_counts` 處理）。
+skill/auto-project-run/README.md: - 找不到 item、封存目標已存在、STATE.md 沒有指向該 item 的列，三種情況都以非 0 結束，且 STATE.md 與 items 不被改動。
+skill/auto-project-run/README.md: - 專案的 `items/`、`archive/` 在子資料夾（如 `runtime/`）時，用 `--base <資料夾>` 指定，省略則由 STATE.md 連結推斷；`--rename` 把誤名的 `archive/done-todo-<slug>` 改成 `archive/done-<slug>` 並改寫連結。封存前後的一致性檢查可用 project-run 的 Python 版 `check_state_items_consistency.py`（同樣支援 `--base`）。
+skill/auto-project-run/SKILL.md: description: Scripts that take over the purely mechanical steps of /auto-project-run. Currently ships archive_item.py, which archives a finished item of an Index+items project (STATE.md rows, move to archive/, link rewrite) in one call.
+skill/auto-project-run/SKILL.md: Deterministic helpers so the agent does not hand-edit STATE.md and move item files itself.
+skill/auto-project-run/SKILL.md: - `<project-root>` holds `STATE.md`; the folder holding `items/` and `archive/` is the base (the project root itself, or a sub-folder such as `runtime/`).
+skill/auto-project-run/SKILL.md: - `--base <folder>` names that folder (relative to `<project-root>`). When omitted it is inferred from the `STATE.md` links; links that point at more than one base are an error rather than a guess.
+skill/auto-project-run/SKILL.md: - `--rename` corrects an item archived under the wrong name `archive/done-todo-<slug>` (file or folder) to `archive/done-<slug>`: it moves it and rewrites every link target to the old path across the project tree (link label text is not changed; STATE.md rows are not added or removed). It takes no `<basis>`, works only with the `done` prefix (anything else exits 2), and prints one `RENAMED ...` line; a missing archived item or an existing corrected name exits 1 with nothing changed.
+skill/auto-project-run/SKILL.md: Effects, in order: remove the pending-table row that links to the item, append a completed-index row dated today, rewrite the number N of every heading count written `(N <U+9805>)` (full-width or ASCII brackets) so that it equals the data-row count of the table under that heading (a heading without such a count is left alone), write STATE.md, move the item to `archive/<prefix>-<slug>` (renaming `todo-` to the chosen prefix), then rewrite every link to the old path across the project tree (`.git` and `.prl` are skipped). Output is one `ARCHIVED ...` line.
+skill/auto-project-run/SKILL.md: Exit codes: 0 done; 1 no STATE.md row links to the item or the retargeted archive path exists (nothing changed); 2 bad arguments, unknown prefix, or a base that cannot be inferred or is ambiguous. A missing item or an existing archive target raises `ValueError` before anything is written.
+skill/auto-project-run/SKILL.md: Run the project's consistency check before and after: `check-state-items-consistency.ps1`, or the Python counterpart `check_state_items_consistency.py <project-root> [--base <folder>]` shipped with [[project-run]] (same findings, no `-FixOrphan`). Both infer the base from the `STATE.md` links the same way as this script.
+skill/close-check-rumi-scan/README.md: - 腳本不封存、不改 STATE.md、不寫任何檔案；封存仍由 `/close-check-rumi` 依自己的規則處理。
+skill/permission-lifecycle/README.md: - 稽核提示與 wildcard 建議統一請 Claude 覆寫更新 `permission-lifecycle-audit` project 的 `STATE.md`（v1.9.0 起，不再累積 TODO 條目）。
+skill/permission-lifecycle/SKILL.md: `hook-session-start.ps1` records one entry per day of the user-wide `~/.claude/settings.json` allow list into `rule-log.jsonl` (the count comes from the shared `Get-PLRuleCount` in `lib-analysis.ps1`, the same function `update-watermark` uses; project-level `settings.local.json` is never counted), and when the rule count grows past the last audit watermark by more than **`$PL_RULE_GROWTH_THRESHOLD` (v1.4.1 = 30)**, it **writes the `pending-audit.json` audit flag** (read by `hook-userpromptsubmit-analysis-check.ps1`, which then asks Claude to update the `permission-lifecycle-audit` project's ([[asset-set]] project kind) `STATE.md` -- as of v1.3.0 it no longer calls the now-deleted `todo-manager.ps1` directly, and as of v1.9.0 it no longer accumulates TODO entries via the `todo-management` SKILL).
+skill/permission-lifecycle/SKILL.md: Whichever signal fires, a reminder is injected: **please have Claude update the `permission-lifecycle-audit` project's `STATE.md`** (an overwrite-in-place record of the current audit state, not accumulated entry by entry); it does not push for adding a rule mid-conversation. After finishing, Signal B requires Claude to delete `pending-audit.json`; the next SessionStart will rewrite it if the threshold is still exceeded.
+skill/permission-lifecycle/SKILL.md: | **Full logic** | 1) dot-source `lib-analysis.ps1` to get `$PL_RULE_GROWTH_THRESHOLD` (v1.4.1 = 30). 2) Compute `currentCount` with `Get-PLRuleCount` (user-wide `~/.claude/settings.json` `permissions.allow` only). 3) If `rule-log.jsonl` hasn't logged an entry today yet (compare the last entry's `date`), append one `{date, ts, count, rules[]}`. 4) Read `count` from `watermark.json` and compute `delta = currentCount - watermark`; if `delta < THRESHOLD`, stop. 5) If `delta >= THRESHOLD` -> overwrite `pending-audit.json` (`{ts, currentCount, watermark, delta, threshold}`), which the UserPromptSubmit hook reads and then asks Claude to update the `permission-lifecycle-audit` project's `STATE.md`. |
+skill/permission-lifecycle/SKILL.md: | **Purpose** | Detect two signals, and inject a reminder asking Claude to update the `permission-lifecycle-audit` project's `STATE.md` (**not** allow-once counting, see below) |
+skill/permission-lifecycle/SKILL.md: | **I/O contract** | Input: UserPromptSubmit's stdin (not parsed by this hook). Output to stdout (gets injected into Claude's context):<br>`[permission-lifecycle] Detected rule-hygiene issues. Please update permission-lifecycle-audit/STATE.md with the following item(s):`<br>followed by one or more `STATE entry / Body` blocks. Signal A's body contains one line per wildcard suggestion, `- Bash(prefix *)  [source]  [log:Nx/Kv]  [rules:M]`, plus indented replaces / destructive-coverage annotations below it. No stdout if nothing fires. |
+skill/synology-git-backend/README.md:   match any files` 中止整個 publish（2026-10-02 close-check-rumi STATE.md 發布時實際踩到，當下
+REFERENCED-FILES:
+commands/auto-project-run.md
+commands/close-check-rumi.md
+commands/memory-consolidate.md
+project/close-check-rumi/items/README.md
+project/memory-consolidate/items/README.md
+project/space-install/items/README.md
+project/synology-agent-script-maintain/items/README.md
+project/synology-agent-script-maintain/README.md
+project/todo-report/items/README.md
+project/todo-report/README.md
+skill/auto-project-run/README.md
+skill/auto-project-run/SKILL.md
+skill/close-check-rumi-scan/README.md
+skill/permission-lifecycle/README.md
+skill/permission-lifecycle/SKILL.md
+skill/synology-git-backend/README.md
+CHECK-REFERENCES: exit=0 paths=1 files=16
+```
+exit=0
+
+
+
 
 
 
@@ -914,3 +1065,7 @@ note | The wrapper `README.md` was not changed, although Contract criterion 8 sa
 - note 行全部另開 todo 並已發布、已入 STATE.md 索引（4bed607）：`todo-sgb-wrapper-readme-lacks-main-tree-lags-20261028.md`、`todo-sgb-lagging-main-tree-not-exercised-on-real-remote-20261028.md`、`todo-sgb-real-upstream-tip-test-name-vs-lagging-label-20261028.md`、`todo-sgb-item-evidence-keeps-only-green-lines-20261028.md`、`todo-sgb-contract-commits-not-ancestors-of-published-history-20261028.md`、`todo-sgb-upload-guard-behavior-crashed-once-under-runner-20261028.md`，以及先前就有的 `todo-synology-agent-script-self-tests-lint-reds-20261028.md`。note 不改判定。
 - 發布紀錄：e2c16e5（rework）、4bed607（todo 與索引）；`verify-published` 皆 OK，NAS 主工作樹以 `merge-ff` 補齊後 `nas-rev-sync` 為 ahead 0／behind 0。
 
+### 第 2 輪前的關聯檔語意（2026-10-28）
+
+- 上面兩筆 `gate-round2-check-references-*` 紀錄涵蓋第 1 輪後新增的路徑（`items/` 資料夾、`STATE.md`）。命中的檔案（`commands/*.md`、各專案 `README.md`、`archive/README.md`、`skill/auto-project-run`、`skill/close-check-rumi-scan` 的 `README.md`／`SKILL.md`）都只是以 `items/`、`STATE.md` 的目錄慣例引用，本次只新增 todo 檔與索引列、把三個連結指向 item 資料夾，慣例本身沒有變動，語意仍成立。
+- `-Paths` 用 `items` 資料夾而不是逐檔，因為舊平檔 `items/todo-sgb-fetch-...-20261025.md` 已由 backend `remove-commit` 刪除，`check-references.ps1` 對不存在的路徑會直接失敗；資料夾路徑讓變更集（含該已刪除路徑）全部被涵蓋。
