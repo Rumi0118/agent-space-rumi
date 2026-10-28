@@ -193,7 +193,7 @@
 | 2026-10-28 | 2026-10-28 併入 [todo-fresh-project-copy-fetch-and-baseline-reread-20261022](items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md) | [archive/merged-nas-project-consistency-check-wrapper-20261009.md](archive/merged-nas-project-consistency-check-wrapper-20261009.md) |
 | 2026-10-28 | README | [README](archive/README.md) |
 
-## 待辦索引表（73 項）
+## 待辦索引表（74 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -270,6 +270,7 @@
 | 2026-10-28 | synology-git-backend 尚未測的探測（退化 -Paths／注入、15 個 action ssh 失敗、permission hook 提示） | [todo-sgb-untested-probes-20261028](items/todo-sgb-untested-probes-20261028.md) |
 | 2026-10-28 | README | [README](items/README.md) |
 | 2026-10-28 | todo-local-classify-task-batch-generator-20261028 | [todo-local-classify-task-batch-generator-20261028](items/todo-local-classify-task-batch-generator-20261028.md) |
+| 2026-10-28 | todo-sgb-sync-upload-ahead-tempworktree-detached-head-no-branch-param-20261028 | [todo-sgb-sync-upload-ahead-tempworktree-detached-head-no-branch-param-20261028](items/todo-sgb-sync-upload-ahead-tempworktree-detached-head-no-branch-param-20261028.md) |
 
 ## Blockers
 
