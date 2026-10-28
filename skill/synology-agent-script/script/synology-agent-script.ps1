@@ -590,7 +590,7 @@ function Get-NasLeg {
         if ($RemoteRoot -match '(?i)^[A-Za-z]:[\\/](Program Files( \(x86\))?[\\/]Git|Git|msys64|msys2|cygwin64|cygwin)[\\/]') {
             [Console]::Error.WriteLine("git-sync: RemoteRoot '$RemoteRoot' is not a POSIX path (Git Bash rewrote it); NAS leg skipped, reporting NAS_UNREACHABLE. Set MSYS_NO_PATHCONV=1 or pass a leading '//' (e.g. //home/jenkins/repo).")
         }
-        return [ordered]@{ reachable = $false; dirty = $false; dirty_files = @(); head_sha = ''; ahead = 0; behind = 0 }
+        return [ordered]@{ reachable = $false; dirty = $false; dirty_files = @(); head_sha = ''; upstream_sha = ''; ahead = 0; behind = 0 }
     }
 
     try {
@@ -601,12 +601,37 @@ function Get-NasLeg {
             dirty       = [bool]$parsed.dirty
             dirty_files = @($parsed.dirty_files)
             head_sha    = [string]$parsed.head_sha
+            upstream_sha = [string]$parsed.upstream_sha
             ahead       = [int]$parsed.ahead
             behind      = [int]$parsed.behind
         }
     } catch {
-        return [ordered]@{ reachable = $false; dirty = $false; dirty_files = @(); head_sha = ''; ahead = 0; behind = 0 }
+        return [ordered]@{ reachable = $false; dirty = $false; dirty_files = @(); head_sha = ''; upstream_sha = ''; ahead = 0; behind = 0 }
     }
+}
+
+function Assert-UploadBaseIsRealTip {
+    # v1.3.9: the upload base (-BaseCommit) comes from the local origin/<branch>. When the clone's origin is the NAS
+    # main tree that ref is only the main tree's copy of upstream and can lag it, so the base is compared with the real
+    # upstream tip the NAS leg reports (nas-rev-sync upstream_sha). A tip that cannot be obtained fails closed.
+    param([string]$BaseCommit, [string]$Branch, $NasLeg)
+
+    $unverifiable = [string]([char]0x4E0A) + [char]0x6E38 + [char]0x7121 + [char]0x6CD5 + [char]0x9A57 + [char]0x8B49
+    $tip = if ($NasLeg -and $NasLeg.reachable) { [string]$NasLeg.upstream_sha } else { '' }
+    if ($tip -notmatch '^[0-9a-f]{40}$') {
+        throw "git-sync-upload-ahead: $unverifiable -- the real upstream tip of $Branch could not be read from the NAS leg; nothing was uploaded."
+    }
+    if ($BaseCommit -eq $tip) { return }
+    $mainHead = [string]$NasLeg.head_sha
+    if ($mainHead -eq $tip) {
+        throw "git-sync-upload-ahead: origin/$Branch ($BaseCommit) is behind the real upstream tip $tip, which the NAS main tree already has; nothing was uploaded. Run git fetch origin, then retry."
+    }
+    $ahead = 0
+    if ($NasLeg.Contains('ahead')) { $ahead = [int]$NasLeg.ahead }
+    if ($ahead -gt 0) {
+        throw "git-sync-upload-ahead: NOT PUSHED TO UPSTREAM -- the NAS main tree holds commits the real upstream tip $tip does not; run verify-published on the main tree before uploading. Nothing was uploaded."
+    }
+    throw "git-sync-upload-ahead: MAIN TREE LAGS UPSTREAM -- origin/$Branch ($BaseCommit) is not the real upstream tip $tip. Run merge-ff -BranchName origin/$Branch, then git fetch origin and retry; nothing was uploaded."
 }
 
 function Get-SyncClassification {
@@ -929,6 +954,7 @@ function Do-GitSyncUploadAhead {
     Push-Location $ClonePath
     try { $baseCommit = ("$(& git rev-parse --verify "origin/$Branch^{commit}")").Trim() } finally { Pop-Location }
     if ($baseCommit -notmatch '^[0-9a-f]{40}$') { throw "git-sync-upload-ahead: cannot resolve origin/$Branch to a commit; nothing was uploaded." }
+    Assert-UploadBaseIsRealTip -BaseCommit $baseCommit -Branch $Branch -NasLeg (Get-NasLeg -RemoteRoot $RemoteRoot -Branch $Branch)
     if (-not $isAncestor) {
         throw "git-sync-upload-ahead: $RepoName ($Branch) has diverged -- origin/$Branch is not an ancestor of HEAD, so uploading would overwrite NAS-side changes. Merge origin/$Branch into the local branch first (git-sync-test-merge / git merge), then retry."
     }

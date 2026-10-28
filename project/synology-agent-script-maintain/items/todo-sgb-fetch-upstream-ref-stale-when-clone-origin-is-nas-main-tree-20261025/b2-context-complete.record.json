@@ -1,0 +1,2359 @@
+{
+    "execution_id":  "exec-20261028-sgb-real-upstream-tip-b2",
+    "created_at":  "2026-10-28T04:24:49Z",
+    "status":  "COMPLETE",
+    "user_prompt":  {
+                        "raw":  "Branch b2-wrapper-base-real-tip of item todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025: wrapper git-sync-upload-ahead takes -BaseCommit from nas-rev-sync upstream_sha, fails with MAIN TREE LAGS UPSTREAM when origin/\u003cbranch\u003e differs; test first (RED)",
+                        "captured_at":  "2026-10-28T04:24:49Z"
+                    },
+    "purposes":  [
+                     {
+                         "slug":  "plan-result",
+                         "source_path":  "item.md#Contract (b2 scope)",
+                         "content":  "Contract (b2 scope: wrapper real tip)\n- Wrapper real tip (Contract 7): git-sync-upload-ahead obtains the real upstream tip from the NAS leg (nas-rev-sync upstream_sha, carried by Get-NasLeg) and compares it with the base taken from origin/\u003cbranch\u003e before the upload; a base that differs fails with MAIN TREE LAGS UPSTREAM plus the merge-ff remedy and nothing is dispatched; a tip that cannot be read fails closed with the unverifiable text. Covered by tests/self/upload-base-real-tip.ps1 and the stub case main-tree-lags-upstream-refused in tests/git-sync-upload-ahead.tests.ps1 (RED before, GREEN after).\n- The v1.3.8 base-commit guard stays: tests/self/upload-guard-wrapper-base-commit.ps1 and the existing stub cases (base-commit-forwarded, diverged-refused, fetch-failed-refused, force-forwarded) stay green."
+                     },
+                     {
+                         "slug":  "synology-agent-script",
+                         "source_path":  "C:/Users/rumilu/.claude/agent-space-rumi/skill/synology-agent-script/README.md",
+                         "content":  "# Purpose\n\n- Provides a single agent CLI entry point for skills-index and project-memory operations on this machine\n- skills-* actions (drift/sync-folder/add/delete/init/show-config) let agents manage the local/remote skill index\n- memory-* actions (read/write/list/find/update-index) manage project memory files under ~/.claude/projects/*/memory/\n- skills-delete performs the asset-set-mandated archive flow (remote tar.gz to 08-archive/skill/, original path removed, committed, pushed) through synology-git-backend.ps1\u0027s `write` (archive upload, independent call) + `remove-commit` (original path removal and commit+push, atomic within a single remote-lock hold) actions -- see SKILL.md \"skills-delete implementation note\" for why write stays a separate call and what the prior three-step (write/remove/publish) design\u0027s failure gap was\n- All actions share a single config file; synology-git-backend.ps1 handles SSH transport\n- describe action returns a JSON manifest listing every available action name\n"
+                     },
+                     {
+                         "slug":  "asset-set",
+                         "source_path":  "C:/Users/rumilu/.claude/agent-framework/skills/asset-set/README.md",
+                         "content":  "# Purpose\r\n\r\n- 定義每一份 asset 由哪幾個檔案組成、各自回答什麼問題\r\n- 取代舊 asset-spec 那種「規則清單 + 流程步驟」的 workflow-driven 思路\r\n- 讓 asset 表現不如預期時，有清楚的維護判斷順序（先 README → 最後 SKILL）\r\n- 提供 agent 累積踩坑經驗的位置（個人 LLM wiki，經 `/wiki-save` 寫入 `inbox/`），避免同一個錯誤在不同 asset 反覆發生\r\n- 明確劃分「使用者主管的檔案」（README / USER-PROMPT / CONTENT / STATE）與「AI 自主的檔案」（SKILL），降低互相干擾\r\n- Functional kind asset 具備 README + USER-PROMPT + SKILL 三份必要檔\r\n- Knowledge kind asset 具備 README + USER-PROMPT + CONTENT 三份必要檔\r\n- Project kind asset 具備 README + USER-PROMPT + STATE 三份必要檔（SKILL 選用）\r\n- 例外：INDEX-fronted 變體改以 INDEX.md 為前置檔，不具備 README.md／USER-PROMPT.md，兩種變體並列有效，非其中一種取代另一種\r\n- README.md 的 frontmatter（若有）`kind` 欄位值為 `functional` / `knowledge` / `project` 之一；無 frontmatter 視為 functional\r\n- README.md 只描述目的、不夾帶操作步驟或方法，以使用者語言撰寫，且為一份 flat 的目的性條目清單（無次段落結構）\r\n- README.md 的條目隨新舊使用者原文重新整理成目的性語句\r\n- README.md 因可讀性理由重新整理時（目的是讓使用者好讀懂，不新增／刪除／改寫既有規則本身），其重整依循 `[[asset-spec-writing]]` 的方法執行\r\n- README.md 的每一條目的性條目可獨立、逐條轉換為一則製作 contract 時所需的驗收標準（單一可判定陳述），不需事先拆分、合併或改寫措辭\r\n- 使用者原文有完整、可追溯的歷史錨點：USER-PROMPT.md 為 append-only 純 append 區，既有內容不修改、不刪減、不改寫措辭；空檔案可接受\r\n- 每份 asset 都具備 USER-PROMPT.md，無論該 asset 目前是否有使用者原文\r\n- 例外：project kind 的 INDEX-fronted 變體（見 SKILL 的 Asset kinds 說明）不具備此檔，屬既定形狀、非缺漏\r\n- USER-PROMPT.md 只累積使用者原文與相關歷史存檔，不做內部分類、不加子段落結構\r\n- 例外：相關歷史存檔（舊版本檔案存檔、外部方法論文件等）本身含 sub-section 者，保留原結構為「存檔原貌」，不視為 USER-PROMPT 的內部分類\r\n- SKILL.md 為英文，frontmatter 帶 `version` 欄位，版本號隨每次更新升版\r\n- SKILL.md 開頭具備 `## Loading` 段，要求動手前先讀 README.md 做自我檢查\r\n- SKILL.md 未夾帶具體路徑或硬編外部 asset 名稱；引用外部標的以抽象方式表示（`[[slug]]` 或 `\u003cplaceholder\u003e`）\r\n- SKILL.md 以 `## Completion` 段落結尾\r\n- 功能型 skill 的 SKILL.md 未夾帶對外的流程步驟或路線指引；流程屬於 slash command / hook / 專屬流程型 asset\r\n- 例外：描述該 skill 自身能力形狀所需的內部運作邏輯（如 sub-mode 路由、Loading 自我檢查步驟）屬於能力描述本身，不算對外流程\r\n- Target 資產類別若有 agent-facing runnable（command 的 `\u003cname\u003e.md`、plugin / cowork-skill / desktop-tool 執行體等）：runnable 未原文抄錄本 asset-set SKILL 已定義的規則，只放自身特有的路線／輸出內容，以英文撰寫；規則呼叫走 delegation（「依已載入的 asset-set 執行 X」）避免升版 drift\r\n- 任一 asset 的 SKILL.md／README.md，除了描述自身特有的能力與流程外，不逐字複製帶入其他 SKILL（不論是 asset-set 本身，或任何其他具體功能性 SKILL）已定義、屬於該其他 SKILL 自身職責範圍的規則或內容；需要引用時一律採抽象引用（`[[slug]]`）而非原文複製重述——本條為一般化規則，涵蓋任意一對 SKILL 之間的重複帶入情況，不限定 asset-set 為唯一被複製來源；與既有「agent-facing runnable 不原文抄錄本 asset-set 規則」一條（狹義、僅限 runnable 對 asset-set 的情境）並存，不互相取代\r\n- desktop-tool 類別的 asset，若有出貨一份使用者可直接下載使用、免建置的獨立成品（如 `.exe` / `.bat` / `.zip`）：該成品存放於 `dist/` 資料夾；`dist/` 只放建置產出，不放原始碼\r\n- 例外：並非每個 desktop-tool asset 都需要 `dist/`（純腳本、無編譯／打包產出者不需要）\r\n- 附掛資源目錄名為單數：`script/` / `hooks/` / `tests/`\r\n- `tests/self/*.ps1` 為 asset 的 regression suite：per README.md bullet 一份、兩方一致，供 [[execute-check]] 於 regression 階段機械執行；由 [[execute-item]] 於實作階段建立與維護（見其 Asset self-test persistence 規則），asset-set 本身不強制產出、只描述其位置與用途\r\n- 附掛的 `.ps1` / `.sh` / `.py` 檔內容為純 ASCII（識別符、字串、註解都不含任何非 ASCII 字元，不只 CJK——PowerShell 5.1 對 BOM-less `.ps1` 用系統 codepage 讀取，非 ASCII byte 可能被靜默誤譯、甚至不拋錯直接損毀內容，而不只是解析失敗）\r\n- 附掛的 `.ps1` / `.sh` / `.py` 檔以環境變數解析 machine-specific 路徑（如 `$env:USERPROFILE`），不夾帶特定機器的絕對使用者路徑，使該 asset 的附掛測試在任何機器上都可解析執行\r\n- Asset 的改動未在 stale baseline 上覆寫：每次改動前的最新遠端版本已納入 diff\r\n- Asset 的每次改動已同步備份到遠端指定位置，且已在本地執行位置就位\r\n- 每一份 asset 的內容依 Command（負責「怎麼運作」）／ Skill（負責「怎麼做、具備什麼能力」）／ Project（負責「現在是什麼狀態」）／ Hook（負責「什麼事情一定要自動檢查」）四類責任邊界清楚切分，目的是讓每一段內容都歸類在它真正應該在的位置，不因為方便或既有慣性而混放\r\n- 重構一組或多個相關 asset 時，除了檢查檔案結構（kind/class/必要檔案/檔名）是否正確，也檢查每一段內容的責任歸屬——是否放在真正負責它的 asset 或檔案裡，而非只因為目前恰好放在那裡就維持原狀不動\r\n- 判斷一段內容的責任歸屬時依序自問：是在描述一次工作怎麼運作（執行順序／操作路線／步驟／呼叫哪些能力／產出）？→ 屬於 command 類別；是在描述 AI 需具備的能力／使用方法／判斷方式／行為規則？→ 屬於 skill 類別（或 functional kind asset 自身 SKILL.md）；是在描述某個實際專案目前的狀態／環境／進度／歷程／特有決策，而非所有同類 asset 都適用的規則？→ 屬於 project kind 的 STATE.md；是需要在特定事件發生時自動被檢查、不依賴 agent 自己記得？→ 屬於 hook 類別；四者皆非時不擅自新增責任類別，先確認是否其實屬於 CONTRACT、asset 結構本身，或 README／USER-PROMPT／CONTENT／STATE 既有角色之一\r\n- 重構過程中發現內容責任放錯位置時，依序完成：判斷真正歸屬 → 搬移到真正負責的 asset／檔案 → 原位置只留必要的引用或委派敘述 → 確認搬移過程未遺失原規則 → 確認未因此產生重複規則；不因為想保持原檔案不變而保留錯誤的責任分配\r\n- 修改既有 asset 的任一類別檔案時，一併確認同一 asset 底下其他 class 相對應必要檔案（依 SKILL「相關資產同步檢查」規則界定，涵蓋 skill／command／hook／project 四類）是否需要同步修改，不因為只改動一種檔案類型就視為完成\r\n- 對 asset 的內容做變更時，一併判斷這份變更的上傳路徑——本機副本是如何取得（直接 git clone，或透過第三方連線複製到本機）、以及變更如何回到遠端——屬於哪一種已知路徑，並依該路徑所需的方式驗證變更確實已抵達遠端；判斷一律依路徑的可觀察特徵進行，不綁定任何單一工具或主機，遇到未知路徑時停下來詢問使用者而非猜測，之後新增其他第三方連線 backend 時檢查邏輯不需修改\r\n- 每次執行 `/asset-set` 時，一併檢查目標內容是否需要交給 `[[asset-refactor]]` 區分（從 project 抽取、新進 skill 重整、舊 skill 職責拆分）；需要就委派，不需要就記錄一行結果，不自行另做區分。\r\n- 退役一個 asset（skill／command／hook／腳本／設定檔）時，在移除退役路徑之前，一併對該路徑跑 `check-references.ps1` 反向引用掃描，結果必須是零筆引用或每一筆都已處理；退役紀錄寫明原能力由誰接手或明確放棄；如實說明掃描只涵蓋 SKILL／README／command，部署副本清理只連結孤兒偵測待辦、不在此重複實作。\r\n- 專案型 item 結案後進 `archive/` 的前綴只有三種：`done-`（通過 /gate-qa；使用者為該專案裁示了別的驗收檢查時，通過該檢查也算，STATE 說明欄寫明是哪個檢查）、`merged-`（併入另一個 item，檔內以相對連結寫明目標）、`dropped-`（前提不成立或只部分達成而不再進行，檔內寫明原因與日期）；`merged-` 與 `dropped-` 都不代表完成，STATE 說明欄寫明併入或放棄\r\n"
+                     }
+                 ],
+    "current_item":  "b2-a",
+    "items":  [
+                  {
+                      "id":  "b2-a",
+                      "title":  "wrapper compares the upload base with the real upstream tip",
+                      "statement":  "tests/self/upload-base-real-tip.ps1, tests/self/upload-guard-wrapper-base-commit.ps1 and the stub cases main-tree-lags-upstream-refused, base-commit-forwarded, diverged-refused, fetch-failed-refused, force-forwarded pass, and the new self test failed before the change (red/upload-base-real-tip.txt EXIT=1)",
+                      "source":  {
+                                     "from":  "user-prompt",
+                                     "ref":  null
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\verify-a.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\verify-a.ps1"
+                                       },
+                      "covers":  [
+                                     "plan-result#0",
+                                     "plan-result#1"
+                                 ],
+                      "allowed_paths":  [
+                                            "skill/synology-agent-script/**",
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\**"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "RED evidence: C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\red\\upload-base-real-tip.txt holds EXIT=1 (the new test run before the implementation) (b2 red)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  "2026-10-28T04:24:53Z",
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-synology-agent-script-0",
+                      "title":  "Coverage: synology-agent-script#0",
+                      "statement":  "The state of the modified asset satisfies the invariant at synology-agent-script#0: \"Provides a single agent CLI entry point for skills-index and project-memory operations on this machine\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "synology-agent-script#0"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-synology-agent-script-0.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-synology-agent-script-0.ps1"
+                                       },
+                      "covers":  [
+                                     "synology-agent-script#0"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-synology-agent-script-0.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-synology-agent-script-1",
+                      "title":  "Coverage: synology-agent-script#1",
+                      "statement":  "The state of the modified asset satisfies the invariant at synology-agent-script#1: \"skills-* actions (drift/sync-folder/add/delete/init/show-config) let agents manage the local/remote skill index\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "synology-agent-script#1"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-synology-agent-script-1.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-synology-agent-script-1.ps1"
+                                       },
+                      "covers":  [
+                                     "synology-agent-script#1"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-synology-agent-script-1.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-synology-agent-script-2",
+                      "title":  "Coverage: synology-agent-script#2",
+                      "statement":  "The state of the modified asset satisfies the invariant at synology-agent-script#2: \"memory-* actions (read/write/list/find/update-index) manage project memory files under ~/.claude/projects/*/memory/\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "synology-agent-script#2"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-synology-agent-script-2.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-synology-agent-script-2.ps1"
+                                       },
+                      "covers":  [
+                                     "synology-agent-script#2"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-synology-agent-script-2.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-synology-agent-script-3",
+                      "title":  "Coverage: synology-agent-script#3",
+                      "statement":  "The state of the modified asset satisfies the invariant at synology-agent-script#3: \"skills-delete performs the asset-set-mandated archive flow (remote tar.gz to 08-archive/skill/, original path removed, committed, pushed) through synology-git-backend.ps1\u0027s `write` (archive upload, independent call) + `remove-commit` (original path removal and commit+push, atomic within a single remote-lock hold) actions -- see SKILL.md \"skills-delete implementation note\" for why write stays a separate call and what the prior three-step (write/remove/publish) design\u0027s failure gap was\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "synology-agent-script#3"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-synology-agent-script-3.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-synology-agent-script-3.ps1"
+                                       },
+                      "covers":  [
+                                     "synology-agent-script#3"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-synology-agent-script-3.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-synology-agent-script-4",
+                      "title":  "Coverage: synology-agent-script#4",
+                      "statement":  "The state of the modified asset satisfies the invariant at synology-agent-script#4: \"All actions share a single config file; synology-git-backend.ps1 handles SSH transport\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "synology-agent-script#4"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-synology-agent-script-4.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-synology-agent-script-4.ps1"
+                                       },
+                      "covers":  [
+                                     "synology-agent-script#4"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-synology-agent-script-4.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-synology-agent-script-5",
+                      "title":  "Coverage: synology-agent-script#5",
+                      "statement":  "The state of the modified asset satisfies the invariant at synology-agent-script#5: \"describe action returns a JSON manifest listing every available action name\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "synology-agent-script#5"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-synology-agent-script-5.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-synology-agent-script-5.ps1"
+                                       },
+                      "covers":  [
+                                     "synology-agent-script#5"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-synology-agent-script-5.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-0",
+                      "title":  "Coverage: asset-set#0",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#0: \"定義每一份 asset 由哪幾個檔案組成、各自回答什麼問題\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#0"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-0.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-0.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#0"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-0.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-1",
+                      "title":  "Coverage: asset-set#1",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#1: \"取代舊 asset-spec 那種「規則清單 + 流程步驟」的 workflow-driven 思路\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#1"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-1.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-1.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#1"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-1.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-2",
+                      "title":  "Coverage: asset-set#2",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#2: \"讓 asset 表現不如預期時，有清楚的維護判斷順序（先 README → 最後 SKILL）\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#2"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-2.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-2.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#2"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-2.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-3",
+                      "title":  "Coverage: asset-set#3",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#3: \"提供 agent 累積踩坑經驗的位置（個人 LLM wiki，經 `/wiki-save` 寫入 `inbox/`），避免同一個錯誤在不同 asset 反覆發生\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#3"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-3.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-3.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#3"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-3.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-4",
+                      "title":  "Coverage: asset-set#4",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#4: \"明確劃分「使用者主管的檔案」（README / USER-PROMPT / CONTENT / STATE）與「AI 自主的檔案」（SKILL），降低互相干擾\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#4"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-4.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-4.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#4"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-4.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-5",
+                      "title":  "Coverage: asset-set#5",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#5: \"Functional kind asset 具備 README + USER-PROMPT + SKILL 三份必要檔\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#5"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-5.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-5.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#5"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-5.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-6",
+                      "title":  "Coverage: asset-set#6",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#6: \"Knowledge kind asset 具備 README + USER-PROMPT + CONTENT 三份必要檔\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#6"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-6.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-6.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#6"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-6.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-7",
+                      "title":  "Coverage: asset-set#7",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#7: \"Project kind asset 具備 README + USER-PROMPT + STATE 三份必要檔（SKILL 選用）\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#7"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-7.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-7.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#7"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-7.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-8",
+                      "title":  "Coverage: asset-set#8",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#8: \"例外：INDEX-fronted 變體改以 INDEX.md 為前置檔，不具備 README.md／USER-PROMPT.md，兩種變體並列有效，非其中一種取代另一種\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#8"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-8.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-8.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#8"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-8.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-9",
+                      "title":  "Coverage: asset-set#9",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#9: \"README.md 的 frontmatter（若有）`kind` 欄位值為 `functional` / `knowledge` / `project` 之一；無 frontmatter 視為 functional\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#9"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-9.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-9.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#9"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-9.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-10",
+                      "title":  "Coverage: asset-set#10",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#10: \"README.md 只描述目的、不夾帶操作步驟或方法，以使用者語言撰寫，且為一份 flat 的目的性條目清單（無次段落結構）\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#10"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-10.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-10.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#10"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-10.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-11",
+                      "title":  "Coverage: asset-set#11",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#11: \"README.md 的條目隨新舊使用者原文重新整理成目的性語句\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#11"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-11.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-11.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#11"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-11.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-12",
+                      "title":  "Coverage: asset-set#12",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#12: \"README.md 因可讀性理由重新整理時（目的是讓使用者好讀懂，不新增／刪除／改寫既有規則本身），其重整依循 `[[asset-spec-writing]]` 的方法執行\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#12"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-12.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-12.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#12"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-12.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-13",
+                      "title":  "Coverage: asset-set#13",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#13: \"README.md 的每一條目的性條目可獨立、逐條轉換為一則製作 contract 時所需的驗收標準（單一可判定陳述），不需事先拆分、合併或改寫措辭\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#13"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-13.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-13.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#13"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-13.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-14",
+                      "title":  "Coverage: asset-set#14",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#14: \"使用者原文有完整、可追溯的歷史錨點：USER-PROMPT.md 為 append-only 純 append 區，既有內容不修改、不刪減、不改寫措辭；空檔案可接受\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#14"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-14.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-14.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#14"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-14.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-15",
+                      "title":  "Coverage: asset-set#15",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#15: \"每份 asset 都具備 USER-PROMPT.md，無論該 asset 目前是否有使用者原文\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#15"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-15.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-15.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#15"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-15.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-16",
+                      "title":  "Coverage: asset-set#16",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#16: \"例外：project kind 的 INDEX-fronted 變體（見 SKILL 的 Asset kinds 說明）不具備此檔，屬既定形狀、非缺漏\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#16"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-16.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-16.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#16"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-16.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-17",
+                      "title":  "Coverage: asset-set#17",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#17: \"USER-PROMPT.md 只累積使用者原文與相關歷史存檔，不做內部分類、不加子段落結構\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#17"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-17.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-17.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#17"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-17.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-18",
+                      "title":  "Coverage: asset-set#18",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#18: \"例外：相關歷史存檔（舊版本檔案存檔、外部方法論文件等）本身含 sub-section 者，保留原結構為「存檔原貌」，不視為 USER-PROMPT 的內部分類\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#18"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-18.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-18.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#18"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-18.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-19",
+                      "title":  "Coverage: asset-set#19",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#19: \"SKILL.md 為英文，frontmatter 帶 `version` 欄位，版本號隨每次更新升版\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#19"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-19.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-19.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#19"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-19.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-20",
+                      "title":  "Coverage: asset-set#20",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#20: \"SKILL.md 開頭具備 `## Loading` 段，要求動手前先讀 README.md 做自我檢查\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#20"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-20.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-20.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#20"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-20.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-21",
+                      "title":  "Coverage: asset-set#21",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#21: \"SKILL.md 未夾帶具體路徑或硬編外部 asset 名稱；引用外部標的以抽象方式表示（`[[slug]]` 或 `\u003cplaceholder\u003e`）\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#21"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-21.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-21.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#21"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-21.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-22",
+                      "title":  "Coverage: asset-set#22",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#22: \"SKILL.md 以 `## Completion` 段落結尾\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#22"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-22.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-22.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#22"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-22.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-23",
+                      "title":  "Coverage: asset-set#23",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#23: \"功能型 skill 的 SKILL.md 未夾帶對外的流程步驟或路線指引；流程屬於 slash command / hook / 專屬流程型 asset\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#23"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-23.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-23.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#23"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-23.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-24",
+                      "title":  "Coverage: asset-set#24",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#24: \"例外：描述該 skill 自身能力形狀所需的內部運作邏輯（如 sub-mode 路由、Loading 自我檢查步驟）屬於能力描述本身，不算對外流程\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#24"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-24.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-24.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#24"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-24.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-25",
+                      "title":  "Coverage: asset-set#25",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#25: \"Target 資產類別若有 agent-facing runnable（command 的 `\u003cname\u003e.md`、plugin / cowork-skill / desktop-tool 執行體等）：runnable 未原文抄錄本 asset-set SKILL 已定義的規則，只放自身特有的路線／輸出內容，以英文撰寫；規則呼叫走 delegation（「依已載入的 asset-set 執行 X」）避免升版 drift\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#25"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-25.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-25.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#25"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-25.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-26",
+                      "title":  "Coverage: asset-set#26",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#26: \"任一 asset 的 SKILL.md／README.md，除了描述自身特有的能力與流程外，不逐字複製帶入其他 SKILL（不論是 asset-set 本身，或任何其他具體功能性 SKILL）已定義、屬於該其他 SKILL 自身職責範圍的規則或內容；需要引用時一律採抽象引用（`[[slug]]`）而非原文複製重述——本條為一般化規則，涵蓋任意一對 SKILL 之間的重複帶入情況，不限定 asset-set 為唯一被複製來源；與既有「agent-facing runnable 不原文抄錄本 asset-set 規則」一條（狹義、僅限 runnable 對 asset-set 的情境）並存，不互相取代\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#26"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-26.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-26.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#26"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-26.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-27",
+                      "title":  "Coverage: asset-set#27",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#27: \"desktop-tool 類別的 asset，若有出貨一份使用者可直接下載使用、免建置的獨立成品（如 `.exe` / `.bat` / `.zip`）：該成品存放於 `dist/` 資料夾；`dist/` 只放建置產出，不放原始碼\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#27"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-27.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-27.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#27"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-27.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-28",
+                      "title":  "Coverage: asset-set#28",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#28: \"例外：並非每個 desktop-tool asset 都需要 `dist/`（純腳本、無編譯／打包產出者不需要）\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#28"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-28.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-28.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#28"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-28.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-29",
+                      "title":  "Coverage: asset-set#29",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#29: \"附掛資源目錄名為單數：`script/` / `hooks/` / `tests/`\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#29"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-29.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-29.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#29"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-29.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-30",
+                      "title":  "Coverage: asset-set#30",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#30: \"`tests/self/*.ps1` 為 asset 的 regression suite：per README.md bullet 一份、兩方一致，供 [[execute-check]] 於 regression 階段機械執行；由 [[execute-item]] 於實作階段建立與維護（見其 Asset self-test persistence 規則），asset-set 本身不強制產出、只描述其位置與用途\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#30"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-30.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-30.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#30"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-30.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-31",
+                      "title":  "Coverage: asset-set#31",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#31: \"附掛的 `.ps1` / `.sh` / `.py` 檔內容為純 ASCII（識別符、字串、註解都不含任何非 ASCII 字元，不只 CJK——PowerShell 5.1 對 BOM-less `.ps1` 用系統 codepage 讀取，非 ASCII byte 可能被靜默誤譯、甚至不拋錯直接損毀內容，而不只是解析失敗）\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#31"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-31.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-31.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#31"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-31.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-32",
+                      "title":  "Coverage: asset-set#32",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#32: \"附掛的 `.ps1` / `.sh` / `.py` 檔以環境變數解析 machine-specific 路徑（如 `$env:USERPROFILE`），不夾帶特定機器的絕對使用者路徑，使該 asset 的附掛測試在任何機器上都可解析執行\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#32"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-32.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-32.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#32"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-32.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-33",
+                      "title":  "Coverage: asset-set#33",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#33: \"Asset 的改動未在 stale baseline 上覆寫：每次改動前的最新遠端版本已納入 diff\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#33"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-33.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-33.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#33"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-33.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-34",
+                      "title":  "Coverage: asset-set#34",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#34: \"Asset 的每次改動已同步備份到遠端指定位置，且已在本地執行位置就位\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#34"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-34.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-34.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#34"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-34.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-35",
+                      "title":  "Coverage: asset-set#35",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#35: \"每一份 asset 的內容依 Command（負責「怎麼運作」）／ Skill（負責「怎麼做、具備什麼能力」）／ Project（負責「現在是什麼狀態」）／ Hook（負責「什麼事情一定要自動檢查」）四類責任邊界清楚切分，目的是讓每一段內容都歸類在它真正應該在的位置，不因為方便或既有慣性而混放\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#35"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-35.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-35.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#35"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-35.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-36",
+                      "title":  "Coverage: asset-set#36",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#36: \"重構一組或多個相關 asset 時，除了檢查檔案結構（kind/class/必要檔案/檔名）是否正確，也檢查每一段內容的責任歸屬——是否放在真正負責它的 asset 或檔案裡，而非只因為目前恰好放在那裡就維持原狀不動\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#36"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-36.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-36.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#36"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-36.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-37",
+                      "title":  "Coverage: asset-set#37",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#37: \"判斷一段內容的責任歸屬時依序自問：是在描述一次工作怎麼運作（執行順序／操作路線／步驟／呼叫哪些能力／產出）？→ 屬於 command 類別；是在描述 AI 需具備的能力／使用方法／判斷方式／行為規則？→ 屬於 skill 類別（或 functional kind asset 自身 SKILL.md）；是在描述某個實際專案目前的狀態／環境／進度／歷程／特有決策，而非所有同類 asset 都適用的規則？→ 屬於 project kind 的 STATE.md；是需要在特定事件發生時自動被檢查、不依賴 agent 自己記得？→ 屬於 hook 類別；四者皆非時不擅自新增責任類別，先確認是否其實屬於 CONTRACT、asset 結構本身，或 README／USER-PROMPT／CONTENT／STATE 既有角色之一\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#37"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-37.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-37.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#37"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-37.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-38",
+                      "title":  "Coverage: asset-set#38",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#38: \"重構過程中發現內容責任放錯位置時，依序完成：判斷真正歸屬 → 搬移到真正負責的 asset／檔案 → 原位置只留必要的引用或委派敘述 → 確認搬移過程未遺失原規則 → 確認未因此產生重複規則；不因為想保持原檔案不變而保留錯誤的責任分配\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#38"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-38.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-38.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#38"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-38.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-39",
+                      "title":  "Coverage: asset-set#39",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#39: \"修改既有 asset 的任一類別檔案時，一併確認同一 asset 底下其他 class 相對應必要檔案（依 SKILL「相關資產同步檢查」規則界定，涵蓋 skill／command／hook／project 四類）是否需要同步修改，不因為只改動一種檔案類型就視為完成\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#39"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-39.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-39.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#39"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-39.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-40",
+                      "title":  "Coverage: asset-set#40",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#40: \"對 asset 的內容做變更時，一併判斷這份變更的上傳路徑——本機副本是如何取得（直接 git clone，或透過第三方連線複製到本機）、以及變更如何回到遠端——屬於哪一種已知路徑，並依該路徑所需的方式驗證變更確實已抵達遠端；判斷一律依路徑的可觀察特徵進行，不綁定任何單一工具或主機，遇到未知路徑時停下來詢問使用者而非猜測，之後新增其他第三方連線 backend 時檢查邏輯不需修改\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#40"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-40.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-40.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#40"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-40.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-41",
+                      "title":  "Coverage: asset-set#41",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#41: \"每次執行 `/asset-set` 時，一併檢查目標內容是否需要交給 `[[asset-refactor]]` 區分（從 project 抽取、新進 skill 重整、舊 skill 職責拆分）；需要就委派，不需要就記錄一行結果，不自行另做區分。\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#41"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-41.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-41.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#41"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-41.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-42",
+                      "title":  "Coverage: asset-set#42",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#42: \"退役一個 asset（skill／command／hook／腳本／設定檔）時，在移除退役路徑之前，一併對該路徑跑 `check-references.ps1` 反向引用掃描，結果必須是零筆引用或每一筆都已處理；退役紀錄寫明原能力由誰接手或明確放棄；如實說明掃描只涵蓋 SKILL／README／command，部署副本清理只連結孤兒偵測待辦、不在此重複實作。\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#42"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-42.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-42.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#42"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-42.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  },
+                  {
+                      "id":  "cov-asset-set-43",
+                      "title":  "Coverage: asset-set#43",
+                      "statement":  "The state of the modified asset satisfies the invariant at asset-set#43: \"專案型 item 結案後進 `archive/` 的前綴只有三種：`done-`（通過 /gate-qa；使用者為該專案裁示了別的驗收檢查時，通過該檢查也算，STATE 說明欄寫明是哪個檢查）、`merged-`（併入另一個 item，檔內以相對連結寫明目標）、`dropped-`（前提不成立或只部分達成而不再進行，檔內寫明原因與日期）；`merged-` 與 `dropped-` 都不代表完成，STATE 說明欄寫明併入或放棄\"",
+                      "source":  {
+                                     "from":  "coverage-pass",
+                                     "ref":  "asset-set#43"
+                                 },
+                      "verification":  {
+                                           "kind":  "script",
+                                           "spec":  "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-43.ps1\"",
+                                           "artifact":  "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-43.ps1"
+                                       },
+                      "covers":  [
+                                     "asset-set#43"
+                                 ],
+                      "allowed_paths":  [
+                                            "C:\\Users\\rumilu\\.claude\\executions\\exec-20261028-sgb-real-upstream-tip-b2\\cov-artifacts\\exec-20261028-sgb-real-upstream-tip-b2\\cov-asset-set-43.ps1"
+                                        ],
+                      "depends_on":  [
+
+                                     ],
+                      "state":  {
+                                    "status":  "GREEN",
+                                    "history":  [
+                                                    {
+                                                        "at":  "2026-10-28T04:24:53Z",
+                                                        "result":  "RED",
+                                                        "note":  "artifact not yet created (RED by absence)"
+                                                    },
+                                                    {
+                                                        "at":  "2026-10-28T04:26:39Z",
+                                                        "result":  "GREEN",
+                                                        "note":  "GREEN run exit=0 (b2 green)"
+                                                    }
+                                                ],
+                                    "first_red_at":  null,
+                                    "green_at":  "2026-10-28T04:26:39Z"
+                                }
+                  }
+              ],
+    "log":  [
+                {
+                    "at":  "2026-10-28T04:24:49Z",
+                    "kind":  "CREATED",
+                    "note":  "b2 design"
+                },
+                {
+                    "at":  "2026-10-28T04:24:51Z",
+                    "kind":  "COVERAGE_PASS",
+                    "ref":  null,
+                    "text":  "Added 50 coverage items (3 purposes)"
+                },
+                {
+                    "at":  "2026-10-28T04:24:52Z",
+                    "kind":  "DESIGN_DONE",
+                    "note":  "b2 design"
+                },
+                {
+                    "at":  "2026-10-28T04:24:53Z",
+                    "kind":  "RED_RECORDED",
+                    "note":  "b2 red"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "b2-a"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-synology-agent-script-0"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-synology-agent-script-1"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-synology-agent-script-2"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-synology-agent-script-3"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-synology-agent-script-4"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-synology-agent-script-5"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-0"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-1"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-2"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-3"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-4"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-5"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-6"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-7"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-8"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-9"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-10"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-11"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-12"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-13"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-14"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-15"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-16"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-17"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-18"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-19"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-20"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-21"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-22"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-23"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-24"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-25"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-26"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-27"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-28"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-29"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-30"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-31"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-32"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-33"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-34"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-35"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-36"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-37"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-38"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-39"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-40"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-41"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-42"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ITEM_GREEN",
+                    "note":  "cov-asset-set-43"
+                },
+                {
+                    "at":  "2026-10-28T04:26:39Z",
+                    "kind":  "ALL_GREEN",
+                    "note":  "b2 green"
+                },
+                {
+                    "at":  "2026-10-28T04:28:10Z",
+                    "kind":  "COMPLETE",
+                    "note":  "b2 complete"
+                }
+            ]
+}

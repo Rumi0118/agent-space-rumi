@@ -78,9 +78,16 @@ function New-StubConfig {
         '    [string]$MessageFile,',
         '    [switch]$Force,',
         '    [string]$BaseCommit,',
-        '    [switch]$TempWorktree',
+        '    [switch]$TempWorktree,',
+        '    [string]$BranchName',
         ')',
         '$ErrorActionPreference = ''Stop''',
+        '# v1.3.9: the wrapper reads the real upstream tip from the NAS leg first. Answered without touching invocations.log / report.json.',
+        'if ($Action -eq ''nas-rev-sync'') {',
+        '    $tipSha = $env:GSUA_STUB_UPSTREAM_SHA',
+        '    Write-Output ((@{ dirty = $false; dirty_files = @(); head_sha = $(if ($env:GSUA_STUB_MAIN_HEAD) { $env:GSUA_STUB_MAIN_HEAD } else { $tipSha }); upstream_sha = $tipSha; ahead = 0; behind = 0; counts_known = $true } | ConvertTo-Json -Compress))',
+        '    exit 0',
+        '}',
         '$captureDir = $env:GSUA_STUB_CAPTURE_DIR',
         'if (-not $captureDir) { Write-Error "GSUA_STUB_CAPTURE_DIR not set"; exit 9 }',
         'New-Item -ItemType Directory -Path $captureDir -Force | Out-Null',
@@ -180,9 +187,22 @@ function Invoke-GitSyncUploadAhead {
                  '-ClonePath',$ClonePath,'-RemoteRoot',$RemoteRoot,'-Branch',$Branch)
     if ($ConfigPath) { $cmdArgs += @('-ConfigPath', $ConfigPath) }
     if ($TempWorktree) { $cmdArgs += '-TempWorktree' }
+    # The stub backend answers nas-rev-sync with this sha as the real upstream tip: what the clone's origin holds for <branch> right now
+    # (the wrapper fetches it itself), unless a case sets GSUA_STUB_UPSTREAM_OVERRIDE (a lagging main tree).
+    $prevTip = $env:GSUA_STUB_UPSTREAM_SHA
+    $mainTip = ''
+    $prevEapTip = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    try {
+        $lsr = (& git -C $ClonePath ls-remote origin "refs/heads/$Branch" 2>$null | Select-Object -First 1)
+        $mainTip = if ($lsr) { ("$lsr" -split '\s+')[0] } else { ("$(& git -C $ClonePath rev-parse --verify "origin/$Branch^{commit}" 2>$null)").Trim() }
+    } finally { $ErrorActionPreference = $prevEapTip }
+    $tipNow = if ($env:GSUA_STUB_UPSTREAM_OVERRIDE) { $env:GSUA_STUB_UPSTREAM_OVERRIDE } else { $mainTip }
+    $prevMain = $env:GSUA_STUB_MAIN_HEAD
+    $env:GSUA_STUB_MAIN_HEAD = $mainTip
+    $env:GSUA_STUB_UPSTREAM_SHA = $tipNow
     $prevEAP = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
-    try { $out = & powershell.exe @cmdArgs 2>&1 } finally { $ErrorActionPreference = $prevEAP }
+    try { $out = & powershell.exe @cmdArgs 2>&1 } finally { $ErrorActionPreference = $prevEAP; $env:GSUA_STUB_UPSTREAM_SHA = $prevTip; $env:GSUA_STUB_MAIN_HEAD = $prevMain }
     return [ordered]@{ out = ($out -join "`n"); exit_code = $LASTEXITCODE }
 }
 
@@ -480,6 +500,44 @@ if ($Only -eq 'diverged-refused' -or $Only -eq 'all') {
         Assert-True (-not (Test-Path (Join-Path $capDir 'invocations.log'))) "backend must NOT be invoked when origin is not an ancestor of HEAD"
     } finally {
         Remove-Item Env:\GSUA_STUB_CAPTURE_DIR -ErrorAction SilentlyContinue
+        Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+
+# =========================================================================
+if ($Only -eq 'main-tree-lags-upstream-refused' -or $Only -eq 'all') {
+    Write-Host "--- main-tree-lags-upstream-refused ---"
+    # v1.3.9: origin/<branch> is only the NAS main tree's copy of upstream. When the real upstream tip (the NAS leg's upstream_sha)
+    # is a different commit, the upload base is stale: refuse with MAIN TREE LAGS UPSTREAM and the merge-ff remedy, before any upload.
+    $fx = New-BareFixture
+    $capDir = Join-Path $fx.tmp 'capture'
+    try {
+        Push-Location $fx.clone
+        try {
+            git config core.autocrlf false
+            [IO.File]::WriteAllText((Join-Path $fx.clone 'keep.txt'), "keep-v2`n", [Text.UTF8Encoding]::new($false))
+            git add -A
+            git commit -q -m "local ahead: fast-forward range, main tree lags upstream"
+        } finally { Pop-Location }
+
+        $env:GSUA_STUB_CAPTURE_DIR = $capDir
+        $env:GSUA_STUB_UPSTREAM_OVERRIDE = ('c' * 40)
+        $cfgPath = New-StubConfig -TmpDir $fx.tmp -CaptureDir $capDir
+        $res = Invoke-GitSyncUploadAhead -ClonePath $fx.clone -ConfigPath $cfgPath
+        Write-Host $res.out
+        Assert-True ($res.exit_code -ne 0) "an upload from a base behind the real upstream tip must exit non-zero"
+        Assert-True ($res.out -match 'MAIN TREE LAGS UPSTREAM') "output must carry the marker MAIN TREE LAGS UPSTREAM -- actual: $($res.out)"
+        Assert-True ($res.out -match 'merge-ff -BranchName origin/master') "output must name the merge-ff remedy -- actual: $($res.out)"
+        Assert-True (-not (Test-Path (Join-Path $capDir 'invocations.log'))) "the upload must NOT be dispatched when the base is behind the real upstream tip"
+
+        # control: the same clone with the real tip equal to the base uploads normally
+        Remove-Item Env:\GSUA_STUB_UPSTREAM_OVERRIDE -ErrorAction SilentlyContinue
+        $res2 = Invoke-GitSyncUploadAhead -ClonePath $fx.clone -ConfigPath $cfgPath
+        Assert-True ($res2.exit_code -eq 0) "control: with the base equal to the real tip the upload must succeed -- actual: $($res2.out)"
+        Assert-True (Test-Path (Join-Path $capDir 'invocations.log')) "control: the upload must be dispatched"
+    } finally {
+        Remove-Item Env:\GSUA_STUB_CAPTURE_DIR -ErrorAction SilentlyContinue
+        Remove-Item Env:\GSUA_STUB_UPSTREAM_OVERRIDE -ErrorAction SilentlyContinue
         Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue
     }
 }
