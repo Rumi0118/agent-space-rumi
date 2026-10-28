@@ -47,3 +47,8 @@ items/close-check-rumi-item-20261027-095100-1312-sgb-upload-derived-file-needs-h
 ```
 
 照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+
+## 再次發生（2026-10-28，/close-check-rumi）
+
+- 2026-10-28 `/auto-project-run` 第 7 輪（token-saving）發布時，帶了 `-BaseCommit fd60482d -TempWorktree`，`sync-upload-ahead` 仍回 `FAIL Refusing to overwrite asset-maintain/token-saving/STATE.md : no baseline recorded for C:/ClaudeCode/apr-ts-20261028/.../STATE.md`。手動對 30 個本機檔寫 `.basehash`（取 `git archive fd60482d` 副本的 sha256）後才發布成功（commit e69f20aa）。
+- 上面 2026-10-27 簡化檢查的答案寫「`-BaseCommit` 可取代 `.basehash`」（SPEC §4，`Synology-git-backend-SPEC.md:75`），與實際行為不符：目前實作在帶 `-BaseCommit` 時仍要求 sidecar。`/project-run` 處理本項時，先確認是實作未照 SPEC §4（修實作，不新增 `baseFrom`），還是 SPEC 描述有誤。
