@@ -283,3 +283,20 @@ Plan QA Gate 使用者裁示（選項原文）：「讓 noise-guard 認得目錄
 > project-run 預期就是 agent 可以互相協助補足各自盲點
 > 不需要使用者介入可以產出符合要求的成果
 > 不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩
+
+2026-10-28（v2.26.0，todo-sgb-sync-upload-ahead-auto-read-baseline-20261021）使用者 `/project-run` 派工原文：
+
+> 先跑 /local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-sync-upload-ahead-auto-read-baseline-20261021.md --handoff
+> 處理這一項：讓 synology-git-backend 的上傳守門照 SPEC §4 以 -BaseCommit 判斷、不再依賴 .basehash sidecar——write／write-commit／push-files／sync-upload-ahead 帶 -BaseCommit 時，缺 sidecar、sidecar 過時或殘留舊 sidecar 都不再被拒；上游在該 commit 之後改過的檔仍被拒並印出差異；文末「2026-10-28 合併」段併入的 4 項（read-before-write、publish-helper、1312 衍生檔、write-commit 殘留 sidecar）一起驗收
+> 核心運作文件：/home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/Synology-git-backend-SPEC.md（§4 上傳守門）與同目錄 TARGET.md，item 舊描述與它衝突時以它為準（例如舊提案的 record-baseline、baseFrom、自動 read 補 .basehash 都建立在 .basehash 上，已不適用）
+> 選這項的原因：它是 baseline-guard 機制 item，併入 4 項，另有 3 個症狀 item 連到它（long-deletepaths 的 .basehash 部分、todo-long-term-003-i1-i3-i4 的 I3、write-baseline-third-recurrence）；10-28 仍需手做 69 個 .basehash，實作與 SPEC §4 不一致；SPEC 已定案，範圍是守門判斷加測試，驗證方式明確
+> item 文末已附本輪 simply-check 答案行（no：line 11 的「asset-set + execute-division、不在本 session 動手」無出處；record-baseline 建立在 .basehash 上），照 simply-check「Fixing a no」處理
+>
+> 記得我們的處理原則
+> 而且我們要處理機制而不是直接處理問題
+> ------------------
+> project-run 預期就是 agent 可以互相協助補足各自盲點
+> 不需要使用者介入可以產出符合要求的成果
+> 不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩
+> 遇到缺口先自己走現成的工具，不把工作轉給使用者
+> ------------------

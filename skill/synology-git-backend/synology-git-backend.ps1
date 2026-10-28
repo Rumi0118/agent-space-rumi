@@ -1,4 +1,8 @@
-# synology-git-backend.ps1  (v2.25.0)
+# synology-git-backend.ps1  (v2.26.0)
+#
+# v2.26.0 (sidecar-free upload): with -BaseCommit, write, write-commit, push-files and sync-upload-ahead (every mode) are judged by the
+# upload guard only (Assert-UploadBasedOnUpstream, SPEC section 4); the .basehash sidecar check (Assert-BaselineAllowsWrite) is skipped, so a
+# missing, stale or leftover sidecar never refuses. Without -BaseCommit the sidecar check is unchanged. Tested by tests/sidecar-free-upload.tests.ps1.
 #
 # v2.23.0: after a successful sync-upload-ahead, Restore-PublishedLocalCopies (upstream-baseline.ps1) reverts each FileMap 'local' that is the
 # local clone's own working copy of the published path when its blob equals the published commit's blob (RESTORED: <path>); a copy whose
@@ -494,7 +498,7 @@ if ($Action -eq 'describe') {
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
         capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard')
-        version         = '2.25.0'
+        version         = '2.26.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -1783,7 +1787,8 @@ switch ($Action) {
         $parentDir    = ($fullPath -replace '/[^/]+$', '')
         $baseHashFile = "$LocalFile.basehash"
 
-        if (-not $Force) {
+        # v2.26.0: with -BaseCommit the upload guard below is the only baseline check; the .basehash sidecar is not consulted.
+        if (-not $Force -and -not $BaseCommit) {
             Assert-BaselineAllowsWrite -RemotePath $RemotePath -LocalFile $LocalFile -RemoteRoot $RemoteRoot
         }
 
@@ -1833,7 +1838,8 @@ switch ($Action) {
         $parentDir    = ($fullPath -replace '/[^/]+$', '')
         $baseHashFile = "$LocalFile.basehash"
 
-        if (-not $Force) {
+        # v2.26.0: with -BaseCommit the upload guard below is the only baseline check; the .basehash sidecar is not consulted.
+        if (-not $Force -and -not $BaseCommit) {
             try {
                 Assert-BaselineAllowsWrite -RemotePath $RemotePath -LocalFile $LocalFile -RemoteRoot $RemoteRoot
             } catch {
@@ -2126,7 +2132,8 @@ switch ($Action) {
         # Phase 2: baseline-guard precheck over EVERY upload entry -- also
         # zero side effect (pure SSH read via Get-RemoteFileHash). Only after
         # BOTH rounds pass for ALL entries does scp begin.
-        if (-not $Force) {
+        # v2.26.0: with -BaseCommit the upload guard below is the only baseline check; the .basehash sidecar is not consulted.
+        if (-not $Force -and -not $BaseCommit) {
             foreach ($it in $suaItems) {
                 Assert-BaselineAllowsWrite -RemotePath $it.remote -LocalFile $it.local -RemoteRoot $suaRoot
             }
@@ -2537,7 +2544,8 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
         # Phase 2: baseline-guard precheck over EVERY entry -- also zero side
         # effect (pure SSH read via Get-RemoteFileHash, same logic as -Action
         # write). Only after BOTH rounds pass for ALL entries does scp begin.
-        if (-not $Force) {
+        # v2.26.0: with -BaseCommit the upload guard below is the only baseline check; the .basehash sidecar is not consulted.
+        if (-not $Force -and -not $BaseCommit) {
             foreach ($it in $items) {
                 Assert-BaselineAllowsWrite -RemotePath $it.remote -LocalFile $it.local -RemoteRoot $RemoteRoot
             }
