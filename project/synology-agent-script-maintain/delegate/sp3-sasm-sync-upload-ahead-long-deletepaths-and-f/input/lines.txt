@@ -1,0 +1,12 @@
+**現象**：
+`publish` 已有 v2.14.1 分批處理，`sync-upload-ahead` 的 `git rm` 沒有分批。
+2. 同一次失敗時，scp 前的 baseline 檢查已通過，本機各檔的 `.basehash` sidecar 已被改寫成新內容的雜湊，但遠端沒有 commit。
+重試時 baseline 檢查會以為遠端已是新內容，只能手動把 sidecar 改回原雜湊。
+3. 當次的繞法：把 `-DeletePaths` 拆成每批 3,500 字元以內、分 3 次呼叫（agent-workspace `143e656`、`0e61143`、`236c366`）。
+**為什麼 agent 不能直接處理**：要改治理資產 `synology-git-backend.ps1` 的行為與版本，屬於本專案的維護工作，需要使用者另外裁示動手。
+**建議下一步**（不需要 LLM 判斷的固定動作）：
+- `sync-upload-ahead` 的 `git rm` 改用 `--pathspec-from-file`（或比照 `publish` 分批）。
+- `.basehash` 改為 push 成功後才寫入；失敗時保持原值。
+[[todo-upload-ahead-squash-messages-and-lone-cr-20261016]] 是另一個行尾問題。
+依 [[simply-check]] 由 fresh 唯讀 subagent 回答，答案行原樣：
+照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。

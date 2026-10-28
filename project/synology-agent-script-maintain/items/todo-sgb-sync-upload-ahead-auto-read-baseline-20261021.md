@@ -36,10 +36,11 @@ backend 腳本屬治理資產（synology-git-backend），修改要走 asset-set
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-sgb-sync-upload-ahead-auto-read-baseline | `delegate/ts-cls-sasm-sgb-sync-upload-ahead-auto-read-baseline/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-sgb-sync-upload-ahead-auto-read-baseline executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+| sp3-sasm-sgb-sync-upload-ahead-auto-read-baseline | `delegate/sp3-sasm-sgb-sync-upload-ahead-auto-read-baseline/out/split.tsv` | 待回收 |
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 0、待回收 1、BLOCKED 1、取消 0；下一步：回收
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -54,3 +55,16 @@ items/todo-sgb-sync-upload-ahead-auto-read-baseline-20261021.md | simply-1 | no 
 ## Session Log
 
 - 2026-10-28 collect ts-cls-sasm-sgb-sync-upload-ahead-auto-read-baseline BLOCKED secs=217 model=ollama/qwen3.5-9b-16k J=0
+- 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-sgb-sync-upload-ahead-auto-read-baseline
+
+## 2026-10-28 /auto-project-run 合併
+
+下列 item 與本項可一起處理，已併入本項（原 item 封存為 `merged-`）：
+- [todo-backend-read-before-write-guard-and-rename-state-one-commit-20261016](../archive/merged-backend-read-before-write-guard-and-rename-state-one-commit-20261016.md)：第 1 點：無 baseline 時被拒（synology-git-backend.ps1:853）；第 2 點 sync-upload-ahead 已能一個 commit 完成
+- [todo-publish-helper-filemap-message-baseline-20261019](../archive/merged-publish-helper-filemap-message-baseline-20261019.md)：2026-10-28 仍需手做 69 個 .basehash
+- [close-check-rumi-item-20261027-095100-1312-sgb-upload-derived-file-needs-handmade-basehash](../archive/merged-close-check-rumi-item-20261027-095100-1312-sgb-upload-derived-file-needs-handmade-basehash.md)：衍生檔上傳要手動複製 .basehash（給了 -BaseCommit 仍因缺 sidecar 被拒，偏離 SPEC §4）
+- [todo-write-commit-stale-basehash-sidecar-blocks-new-remote-path-20261025](../archive/merged-write-commit-stale-basehash-sidecar-blocks-new-remote-path-20261025.md)：殘留舊 .basehash sidecar 時寫入遠端新路徑被拒（synology-git-backend.ps1:840）
+
+## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
+
+simply-1 | no | evidence: items/todo-sgb-sync-upload-ahead-auto-read-baseline-20261021.md:11, :14; Synology-git-backend-SPEC.md:75 | deviation: The line 11 limit "asset-set + execute-division, 不在本 session 動手" has no source. The proposed `record-baseline` action is built on `.basehash`, which SPEC §4 replaced with `-BaseCommit`.

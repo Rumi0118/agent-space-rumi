@@ -1,0 +1,2 @@
+no	piece	class	task
+2	加 `bump-version-pin` action（輸入舊／新版本，取代指定測試檔內的 `v<old 轉義>` 並印 diff，且驗證取代後 regex 仍含反斜線）。	script	加 `bump-version-pin` action（輸入舊／新版本，取代指定測試檔內的 `v<old 轉義>` 並印 diff，且驗證取代後 regex 仍含反斜線）。

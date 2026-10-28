@@ -26,3 +26,8 @@ recovery_note: 本檔案原始內容於盤點時發現已從 items/ 遺失（STA
 
 - 2026-10-27 collect ts-cls-sasm-repo-registry-config-for-sync-actions 已回收 secs=209 model=ollama/qwen3.5-9b-16k J=1272
 - 2026-10-27 /auto-project-run 第 14 輪：ts-cls-sasm-repo-registry-config-for-sync-actions 回收（PASS，操作端重跑 check.sh 通過）；review.tsv 15 列全部退回：14 列是複製標題／歷史文字而非工作，第 2 列「consolidate 成設定檔查表模式」需設計設定檔格式並改 backend 動作，屬 Claude；沒有本地列，不切新 task。
+
+## 2026-10-28 /auto-project-run 合併
+
+下列 item 與本項可一起處理，已併入本項（原 item 封存為 `merged-`）：
+- [todo-four-repo-three-layer-sync-script-20261016](../archive/merged-four-repo-three-layer-sync-script-20261016.md)：四個 repo 三層同步檢查＋本機 ff 收斂（需要 repo 清單，即本項的 registry）

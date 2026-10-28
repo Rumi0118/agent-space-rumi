@@ -1,0 +1,8 @@
+no	file	content	verdict
+1	out/split.tsv	1 | # permission-lifecycle list-stale 把上次每日快照之後才新增的 rule 誤報為 stale | Claude	退回：這是標題行，不是工作
+2	out/split.tsv	2 | — 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動） | 本地	退回：這是 reverify 區塊或移入紀錄（歷史），不是待做工作，標成本地也錯
+3	out/split.tsv	3 | ```reverify | 本地	退回：這是 reverify 區塊或移入紀錄（歷史），不是待做工作，標成本地也錯
+4	out/split.tsv	4 | manual: human judgement | 本地	退回：這是 reverify 區塊或移入紀錄（歷史），不是待做工作，標成本地也錯
+5	out/split.tsv	5 | ## 2026-10-25 /auto-project-run 範疇檢查：移出 | 本地	退回：這是 reverify 區塊或移入紀錄（歷史），不是待做工作，標成本地也錯
+6	out/split.tsv	6 | - 原專案：`agent-space-rumi/project/close-check-rumi` | 本地	退回：這是 reverify 區塊或移入紀錄（歷史），不是待做工作，標成本地也錯
+7	out/split.tsv	7 | - 移往：`agent-space-rumi/project/synology-agent-script-maintain/items/`（檔名不變） | 本地	退回：這是 reverify 區塊或移入紀錄（歷史），不是待做工作，標成本地也錯

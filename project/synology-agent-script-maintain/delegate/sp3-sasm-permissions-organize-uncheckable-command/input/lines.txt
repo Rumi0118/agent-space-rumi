@@ -1,0 +1,40 @@
+[UNCHECKABLE] 涵蓋範圍：也涵蓋 PowerShell".
+4. **English command file.** The whole of `permissions-organize.md` is translated to English (UP-C).
+` at the start.
+- **PowerShell coverage.** `[UNCHECKABLE]` also covers commands run through the PowerShell tool, not only Bash (UP-D).
+- **No allow rules for the class.** `[UNCHECKABLE]` commands never get an allow rule (Item step 2).
+- **Rewrite suggestions.** Suggestions are produced by frequency. They include the Item's four examples:
+- Use Grep or Read for searching.
+- Use absolute paths or `git -C` instead of `cd`.
+- Use `grep -P '\r'` instead of `$'\r'`.
+- **No extra rules.** No rule, threshold, default, hook or class beyond the above is added (UP-A).
+**Behavior (Item)**
+2. The same holds for PowerShell-tool log entries with an uncheckable structure.
+5. The completion-report format in `permissions-organize.md` contains the `[UNCHECKABLE] 處理` line.
+6. The `permission-lifecycle` SKILL.md contains the prevention rule listed in output 3.
+**asset-set / skill checks (the SKILL/README items of the skills named or changed)**
+8. `permission-lifecycle` SKILL.md:
+- It is entirely English (CJK only inside literal quotes or code spans).
+- Its `version` is bumped.
+- It still starts with `## Loading` and ends with `## Completion`.
+- It embeds no concrete path or host.
+- Added rules go to user-wide only.
+- All five audit locations get a report line.
+- The stale-rule criterion is unchanged.
+15. The delivered files match their remote or deployed copies, per asset-set's upload-path check.
+- **Write flows (existing, called or described by the changed files):**
+- Edits to `SKILL.md`, `README.md`, `USER-PROMPT.md`, `tests/self` and the `analyze` code.
+- The upload of the changed assets to the remote.
+- `analyze` itself reads only and writes nothing.
+- 起草者：fresh general-purpose subagent（專為起草，非 qa-coverage-verifier），agent id a5a578b5aa09db092，2026-10-15。
+沒有 history.md，沒有任何舊版 Contract，沒有結論或範圍指示。
+- Dispatch prompt 原文：
+- 主 session 紀錄：Contract 內容未改動，只去掉 harness 加的逐行縮排。
+Tier: 2
+**contract-2：是**
+- item.md:40 也寫明內容是從起草者回覆逐字貼上，只去掉 harness 的逐行縮排。
+- item.md:107 的起草紀錄重複記了 agent id。
+- item.md:127 記錄「Contract 內容未改動」。
+- 限制：agent 的原始回覆文字我看不到，只能採信 item 的紀錄。
+- 同一個 item 另有一份 `history.md`，裡面是被取代的 v5 到 v8 版本。我沒有讀它，因為 section 15 規定被取代的 Contract 不當輸入。
+**contract-3：是**

@@ -7,3 +7,21 @@
 ## 方向
 
 在不改動任何遠端的前提下，找出可重現的落後狀態（例如測試用的拋棄式 clone 作為「主工作樹」，其 origin 指向真 repo），用 backend 走一次真實 `fetch-upstream-ref` 並記錄輸出；或在 SPEC 明寫此案例由離線測試負責。
+
+- 2026-10-28 /auto-project-run 機制化：本項是機制缺口的症狀，機制 item 為 [todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025](todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025/item.md)。
+
+## 本地佇列
+
+2026-10-28 `/auto-project-run` 步驟 4 上佇列（Split）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-lagging-main-tree-not-exercised-on-real-remote-20261028.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| sp3-sasm-sgb-lagging-main-tree-not-exercised-on-r | `delegate/sp3-sasm-sgb-lagging-main-tree-not-exercised-on-r/out/split.tsv` | 待回收 |
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：回收
+- 回收前不要自行製作
+
+## Session Log
+- 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-sgb-lagging-main-tree-not-exercised-on-r

@@ -1,0 +1,24 @@
+# 發布用的 publish.ps1 在 HEAD 不是上游 tip 的後代時仍照 diff 上傳，把 peer 的檔案整批刪掉
+
+## 觀察到的現象
+
+- 2026-10-22 以 `exec-20261022-sgb-upload-guard/publish.ps1`（base = 本機 clone 的 `origin/master`，內容 939a8b6）發布分支 cnt-header（建立於 4657615，落後 15 個 commit）：腳本算出 `git diff base HEAD`，把 base 有而分支沒有的 27 個檔案當成「要刪除」（close-check-rumi 的 5 個 item、整個 project/todo-report、`check_archive_prefixes.py` 等），同時用舊內容覆蓋 `skill/auto-project-run` 的檔案。`sync-upload-ahead -BaseCommit` 的 guard 只比對「上傳的檔案自 base 起上游有沒有改」，沒擋這批刪除與回退，commit 0ed7dab 就推上去了。
+- 腳本裡的祖先檢查（`git merge-base --is-ancestor $base HEAD`，不是後代就 throw）這次沒有擋下，原因待查。
+- 修復：先把 origin/master 併進分支（衝突在 `auto-project-run` 的 SKILL/README/USER-PROMPT/test，兩邊內容保留），再以上游真實 tip 0ed7dab 為 base 用同樣的腳本改成逐檔補傳／補刪，得到 1e349ad、eb1b3e3；修復後上游樹與分支樹只差行尾與檔案模式（見 `todo-sgb-publish-lf-normalizes-crlf-files-20261022`）。
+- 本機 clone 的 `origin` 是 NAS 主樹，它會落後真正的上游（git.synology.inc），所以「本機 origin/master」不能當 base；`read -Ref origin/master` 印出的 `ref-commit` 才是上游 tip。
+
+## 讓問題不再出現的方向（待 Plan 決定）
+
+- `sync-upload-ahead` 在帶 `-BaseCommit` 時，額外拒絕「`DeletePaths` 裡的檔案在上游 tip 存在且與 `-BaseCommit` 相同，但本次 FileMap 沒有對應的改動意圖」之外的異常大量刪除，或要求呼叫端證明 HEAD 是上游 tip 的後代。
+- 發布腳本的 base 一律取 `read -Ref` 回報的 `ref-commit`，不取本機 `origin/master`。
+
+## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
+
+依 [[simply-check]] 由 fresh 唯讀 subagent 回答，答案行原樣：
+
+```
+items/todo-sgb-publish-stale-head-deletes-peer-files-20261022.md | simply-1 | no | evidence: item:18 | deviation: The heuristic "reject abnormally large deletions" has no SPEC or user source and can be replaced by the sourced descendant-of-upstream check (§2.4) and taking the base from `read -Ref` (§4).
+```
+
+照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+

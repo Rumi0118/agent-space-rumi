@@ -30,19 +30,21 @@ v2.13.0 只落在 `skill/synology-git-backend/`。其他部署點仍是舊版：
 |---|---|---|
 | ts-cls-sasm-backend-v2130-other-deployment-copies-sy | `delegate/ts-cls-sasm-backend-v2130-other-deployment-copies-sy/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-backend-v2130-other-deployment-copies-sy executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
 | sp-sasm-backend-v2130-other-deployment-copies-sy | `delegate/sp-sasm-backend-v2130-other-deployment-copies-sy/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp-sasm-backend-v2130-other-deployment-copies-sy executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
-| sp2-sasm-backend-v2130-other-deployment-copies-sy | `delegate/sp2-sasm-backend-v2130-other-deployment-copies-sy/out/split.tsv` | 待回收 |
+| sp2-sasm-backend-v2130-other-deployment-copies-sy | `delegate/sp2-sasm-backend-v2130-other-deployment-copies-sy/out/split.tsv` | 已回收 |
 
 2026-10-27 第 14 輪：ts-cls-sasm-backend-v2130-other-deployment-copies-sy BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 0、BLOCKED 2、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 1、待回收 0、BLOCKED 2、取消 0；下一步：無
 
 ## Session Log
 
 - 2026-10-27 collect ts-cls-sasm-backend-v2130-other-deployment-copies-sy BLOCKED secs=156 model=ollama/qwen3.5-9b-16k J=0
 - 2026-10-28 collect sp-sasm-backend-v2130-other-deployment-copies-sy BLOCKED secs=157 model=ollama/qwen3.5-9b-16k J=0
 - 2026-10-28 /auto-project-run 第 15 輪：sp-sasm-backend-v2130-other-deployment-copies-sy BLOCKED（[C4] 連兩輪 piece 非逐字或超出 6–120 字），加失敗原因與 input/lines.txt 後以 sp2-sasm-backend-v2130-other-deployment-copies-sy 重上佇列
+- 2026-10-28 collect sp2-sasm-backend-v2130-other-deployment-copies-sy 已回收 secs=47 model=opencode/big-pickle J=605
+- 2026-10-28 /auto-project-run 步驟 4：review sp2-sasm-backend-v2130-other-deployment-copies-sy：3 列全接受（皆 Claude），不切
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -53,3 +55,7 @@ items/todo-backend-v2130-other-deployment-copies-sync-20261007.md | simply-1 | n
 ```
 
 照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+
+## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
+
+simply-1 | no | evidence: items/todo-backend-v2130-other-deployment-copies-sync-20261007.md:11, :15, :23; Synology-git-backend-SPEC.md §4 (line 75) | deviation: The stop "向使用者確認保留／移除" for each copy has no source. SPEC §4 already rules that old deployed copies are handled by updating the deployment.

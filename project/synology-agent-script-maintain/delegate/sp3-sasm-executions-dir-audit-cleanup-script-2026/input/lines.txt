@@ -1,0 +1,5 @@
+這是跨 session、長期累積的目錄，不是單一 session 造成。
+若存在且已確認無其他路徑引用，才視為可清理候選，依照 `/close-check-rumi` 規則 3（只刪零價值本地檔；
+本項僅記錄需求，不在本次 session 內實作或執行清理動作。
+依 [[simply-check]] 由 fresh 唯讀 subagent 回答，答案行原樣：
+照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。

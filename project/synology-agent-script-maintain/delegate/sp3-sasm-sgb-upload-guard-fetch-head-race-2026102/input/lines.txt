@@ -1,0 +1,3 @@
+`Get-UpstreamTip`（`upstream-baseline.ps1`）在共用的 NAS 主樹做 `git fetch -q <remote> <branch>` 再讀 `FETCH_HEAD^{commit}`；
+FETCH_HEAD 是主樹單一檔，同儕同時 fetch 其他分支或覆寫時，這裡可能讀到空值（目前表現為 fail-closed 拒絕，安全但誤報），也可能讀到別人的 commit（需評估是否會讓比對對錯誤的 tip）。
+非本次 Contract 範圍，只記錄。

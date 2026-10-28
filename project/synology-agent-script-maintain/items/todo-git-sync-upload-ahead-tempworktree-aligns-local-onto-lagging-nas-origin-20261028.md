@@ -30,3 +30,27 @@ source: /auto-project-run asset-maintenance 2026-10-28 步驟 6 發布時遇到
 - 本 session 在本機 agent-space-rumi commit `9177528`（只改 space-install keeper）後、發布前，另一個 session 用同一 wrapper 發布了自己的 commit（上游 `6ec1d8e`）。wrapper 對齊本機時 `checkout -B` 到 origin，本機 HEAD 變成 `6ec1d8e`，`9177528` 只剩 reflog 可找；接著本 session 跑 `git-sync-upload-ahead` 回 `no locally-ahead commits -- nothing to upload`，沒有任何警告。
 - 處理：`git cherry-pick 9177528` 後重新發布（上游 `07dea2c`），本機與上游 tree 相同後 `git reset --keep origin/master`。
 - 對修正的影響：對齊前要檢查本機有沒有不屬於這次上傳、也不在上游的 commit；有就不對齊、回 `ok:false` 並列出 sha（同一 clone 有多個 session 共用時才會出現，前一段的 merge-ff 修正不能涵蓋這種情況）。
+
+## 2026-10-28 /auto-project-run 合併
+
+下列 item 與本項可一起處理，已併入本項（原 item 封存為 `merged-`）：
+- [todo-diverged-clone-publish-sequence-as-single-action-20261028](../archive/merged-diverged-clone-publish-sequence-as-single-action-20261028.md)：本機 clone 分岔時 fetch→rebase→upload→merge-ff→ff→verify-published 的整串序列
+- [todo-agent-framework-sidebranch-push-ff-merge-20261011](../archive/merged-agent-framework-sidebranch-push-ff-merge-20261011.md)：本機 commit 發布到 NAS 的剩餘部分（NAS 端 merge-ff／delete-branch 已有，v2.19.0）
+- [todo-governed-asset-publish-closing-sequence-20261016](../archive/merged-governed-asset-publish-closing-sequence-20261016.md)：發布收尾步驟 1–3（commit、upload、對齊本機 clone）；步驟 4 bootstrap-install 屬 space-install、步驟 5 屬 execute-division
+- [todo-publish-local-framework-commit-via-sync-upload-ahead-20261018](../archive/merged-publish-local-framework-commit-via-sync-upload-ahead-20261018.md)：本機 agent-framework commit 發布後的 NAS ff／本機 ff／verify 鏈
+
+## 本地佇列
+
+2026-10-28 `/auto-project-run` 步驟 4 上佇列（Split）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| sp3-sasm-git-sync-upload-ahead-tempworktree-align | `delegate/sp3-sasm-git-sync-upload-ahead-tempworktree-align/out/split.tsv` | 待回收 |
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：回收
+- 回收前不要自行製作
+
+## Session Log
+- 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-git-sync-upload-ahead-tempworktree-align

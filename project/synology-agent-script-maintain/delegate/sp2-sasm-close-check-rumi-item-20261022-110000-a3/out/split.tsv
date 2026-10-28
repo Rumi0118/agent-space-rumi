@@ -1,0 +1,3 @@
+no	piece	label
+1	# PreToolUse hook 誤擋含 git.synology.inc 字串的本機 Bash 指令（訊息指向已退役的 claude-skills）	Claude
+2	## 建議下一步	Claude

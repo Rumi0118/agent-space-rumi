@@ -1,0 +1,72 @@
+- 2026-10-21 本輪離線實跑（BaseRef `cd20f30`，執行前後 `git status --porcelain` 相同）：`SUMMARY mismatches=21`，與 v2.18.1 基準**同數**。
+新 action 的違規被併進既有行：`C03-dryrun` 清單多了 `merge-ff`、`C13-test-markers` 多了 `merge-ff.tests.ps1`、`C09-action-count` 變 25；
+新增違規不會讓計數增加。
+- 同類先例：`rebase-continue`（v2.18.0）也是在沒有 gate 的情況下加入（見 [[todo-sgb-spec-gate-20261020]]「觀察到的現象」）。
+1. backend 的修改流程（README／SKILL／版本規則）沒有要求每次升版跑 gate。
+2. gate 以檢查類別彙總，只回 exit 0／1；在主 item 修完之前恆為 1，「比基準更糟」與「維持基準」分不出來。
+- gate 加基準比對（例如 `-BaselineFile`，逐 action／逐檔比對），新出現的違規回不同 exit code 或單獨列 `NEW`；基準檔隨主 item 修正逐步縮小（紅燈只減不增）。
+- backend 升版規則（`check-version-and-publish-scope` 或 SKILL 的版本規則）要求附 gate 實跑且無 `NEW`。
+- 與 [[todo-sgb-publish-contract-spec-20261020]] 的關係：主 item 修完後 gate 會轉 exit 0，那時本項第 2 點自然消失，第 1 點仍需要；
+若主 item Plan 已涵蓋則在此追記後封存。
+來源：2026-10-21 `/project-run` 派工原文（逐字見對照表）＋本 item 前文＋核心文件 `../Synology-git-backend-SPEC.md`、`../STATE.md`。
+範圍判定：既有專案 `synology-agent-script-maintain`，one-shot；
+Tier 1（共用治理資產 `skill/synology-git-backend`，只動 gate 腳本、其測試、SKILL／README／USER-PROMPT、command、tests/self 一支新測試、基準檔）。
+起點 commit：`81d7edb`（本機 clone HEAD，工作樹有他 session 的 WIP，本項只動並只 commit 自己的檔案）。
+**要處理的機制（不是 21 條違規本身）**：gate 以「檢查類別」彙總違規，新增違規（例如新 action 未讀 `$DryRun`）併進既有行、不增加計數，所以「比基準更糟」與「維持基準」分不出來；
+且沒有任何流程在 backend 改動時強制跑 gate。
+本項讓 gate 能逐 subject 比對基準（只減不增），並把「無新增違規」接進既有的強制檢查路徑（`run-self-tests.ps1`，project-run 總檢查的覆蓋底線）。
+本項不修 backend 本體、不修那 21 條違規。
+**目標與產出**：(1) `check-sgb-spec.ps1` 新增 `SUBJECT` 輸出與 `-BaselineFile` 比對（NEW／STALE、新 exit code）；
+(2) 基準檔 `tests/spec-gate/baseline-subjects.txt`；
+(3) fixture 測試擴充；
+(4) `tests/self/synology-git-backend-spec-gate-no-new.ps1`；
+(5) SKILL／README／USER-PROMPT／command 文件與部署副本；
+(6) 本 item 內的 Baseline、RED／GREEN 證據、`## Gate baseline run`。
+**驗收標準（Acceptance Criteria）**：
+1. 【SUBJECT 行】gate 對每一條 `MISMATCH` 另印至少一行 `SUBJECT <check-id> <subject>`（同 check-id）；
+subject 是穩定鍵：逐 action 名、逐欄位名、逐 status 值、逐檔名、逐程式行「去頭尾空白後的文字（相同文字依序加 `#n`）」而非行號，其餘檢查用固定單一字串。
+未帶 `-BaselineFile` 時，原有 `MISMATCH`／`INFO`／`OK` 行與 exit 0／1／2 語意不變。
+2. 【基準比對】`-BaselineFile <path>`（每行 `<check-id> <subject>`，空行與 `#` 開頭行忽略）：本次有、基準無的 subject 印 `NEW <check-id> <subject>`；
+基準有、本次已無的 subject 印 `STALE <check-id> <subject>`。
+exit code：有任何 NEW＝3；
+無 NEW 有 STALE＝4；
+無 NEW 無 STALE 但 MISMATCH 仍在＝1；
+無 MISMATCH 且基準無 STALE＝0；
+基準檔不存在或讀不到＝2。
+證據：fixture 測試案例的 exit code 斷言。
+證據：本 item `## Gate baseline run` 內 v2.19.0 的完整輸出與 exit code；
+`## 總檢查前的記錄` 內最新樹的 gate 輸出與已立項連結。
+(b) 加一個沒有 `# Mode:`／`# SPEC-8.` 標記的新測試檔，得該檔名的 NEW 且 exit 3；
+(c) 修掉基準內的一項違規，得 STALE 且 exit 4；
+(d) 不改動時 exit 1 且無 NEW／STALE；
+(e) 基準檔不存在 exit 2；
+(f) 不帶 `-BaselineFile` 時行為與 exit code 與舊版相同；
+(g) 把含違規的程式行往下位移（前面插空行），不產生 NEW 或 STALE；
+(h) 合規 fixture 搭配只含註解與空白行的空基準檔，無 MISMATCH、NEW、STALE 且 exit 0（準則 2 的 exit 0 分支與空白行／註解行忽略）；
+(i) NEW 與 STALE 同時存在，兩種行都印且 exit 3；
+(j) 已提交的 `baseline-subjects.txt` 為純 ASCII（準則 3）。
+證據：本 item `## RED-GREEN 證據` 的實作前失敗輸出與實作後 `SPEC-GATE-TESTS: ... red=0` 輸出；
+舊有案例全數仍 GREEN。
+來源不含 `run-self-tests.ps1` 判為網路指令的字串（不使 `run-self-tests.ps1` 把它判 RED 而不執行）；
+不改動 asset 目錄內任何檔案。
+實作前（基準檔不存在時）它是 RED，實作後在 v2.19.0 backend 上 GREEN；
+之後樹裡出現基準沒有的 NEW 違規時它轉 RED 並在失敗行指名該 NEW（這正是設計）。
+證據：`run-self-tests.ps1 -AssetPath skill/synology-git-backend` 的逐測試輸出；
+實作前 RED 行；
+v2.19.0 樹上該測試 GREEN 行（b2 w1／w3 記錄）；
+最新樹上它若 RED，失敗行須指名的 NEW 與 gate 輸出一致。
+證據：`## Baseline`（RED 名稱清單）；
+最新樹：`## 總檢查前的記錄` 的 run-self-tests 輸出（含逐行 `GREEN|RED <test>.ps1`）。
+sgb-1..9 題目編號不變且 sgb-1 仍是 gate exit 0；
+SKILL 純 ASCII。
+`README.md` 新增一條目標 bullet，該 bullet 文字同時含字串 `-BaselineFile` 與 `baseline-subjects.txt`（有＝yes，grep 可判）；
+`USER-PROMPT.md` 附加本次使用者原話（yes 條件：Contract 對照表 R1 到 R9 每列的逐字句子都出現在該檔，grep 可判）；
+`commands/sgb-spec-gate.md` 說明 `-BaselineFile` 用法；
+部署副本 `~/.claude/commands/sgb-spec-gate.md` 與來源 byte-equal。
+證據：`grep` 輸出、gate 的 C15／C16 各行為 OK、兩檔 SHA256 相同。
+8. 【離線且不污染】gate 與測試離線（「離線」＝來源不會執行 ssh／scp／curl／git 遠端指令；
+字串只出現在比對用的正規式或 fixture 檔內容中、從不被執行，不算；
+fixture 只用 temp 目錄與本機 git。
+含 origin v2.20.0 的最新樹：該測試可因準則 3 所述、已立項的 NEW 而 RED，只要其 RED 原因行是 `NEW C13-test-markers ...` 而不是網路字串或逾時；
+該 runner 對含網路字串的來源判 RED 並附原因〕，輸出見 `tests-green-run.txt`、`b2-w3-green.txt` 與 `## 總檢查前的記錄` 的 run-self-tests 輸出）；
+證據：前後兩份 `git status --porcelain` 輸出逐字記於本 item `## 總檢查前的記錄` 的「不污染前後比對」小節，且其 diff 為空（該小節在總檢查前寫入）。

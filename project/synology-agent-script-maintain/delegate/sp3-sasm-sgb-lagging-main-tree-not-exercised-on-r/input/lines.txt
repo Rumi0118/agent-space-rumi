@@ -1,0 +1,3 @@
+真實 SSH 路徑偵測「落後」只靠 `fetch-upstream-ref-real-tip.ps1` 的靜態原始碼比對與離線三層 repo 案例（qa-15.1、qa-15.12 的 note）。
+在不改動任何遠端的前提下，找出可重現的落後狀態（例如測試用的拋棄式 clone 作為「主工作樹」，其 origin 指向真 repo），用 backend 走一次真實 `fetch-upstream-ref` 並記錄輸出；
+或在 SPEC 明寫此案例由離線測試負責。

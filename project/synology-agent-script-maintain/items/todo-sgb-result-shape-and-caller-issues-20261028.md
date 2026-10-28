@@ -23,3 +23,25 @@ items/todo-sgb-result-shape-and-caller-issues-20261028.md | simply-1 | no | evid
 ```
 
 照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+
+- 2026-10-28 /auto-project-run 機制化：本項是機制缺口的症狀，機制 item 為 [todo-sgb-spec-callers-alignment-20261020](todo-sgb-spec-callers-alignment-20261020.md)。
+
+## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
+
+simply-1 | no | evidence: item:11, item:13, item:15; Synology-git-backend-SPEC.md §6 | deviation: `requested_paths` traces to SPEC §6. The speculative "可能有 PS5.1 引號被吃掉的問題（逐一盤點）" has no source. The wiki-save/ingest/lint bullet only points at todo-sgb-spec-callers-alignment-20261020 and can be deleted.
+
+## 本地佇列
+
+2026-10-28 `/auto-project-run` 步驟 4 上佇列（Split）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-result-shape-and-caller-issues-20261028.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| sp3-sasm-sgb-result-shape-and-caller-issues-20261 | `delegate/sp3-sasm-sgb-result-shape-and-caller-issues-20261/out/split.tsv` | 待回收 |
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：回收
+- 回收前不要自行製作
+
+## Session Log
+- 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-sgb-result-shape-and-caller-issues-20261

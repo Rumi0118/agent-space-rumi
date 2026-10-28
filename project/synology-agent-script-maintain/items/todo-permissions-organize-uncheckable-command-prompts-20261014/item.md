@@ -238,9 +238,10 @@ GATE contract PASS
 |---|---|---|
 | ts-cls-sasm-permissions-organize-uncheckable-command | `delegate/ts-cls-sasm-permissions-organize-uncheckable-command/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-permissions-organize-uncheckable-command executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-3/), rewrite or split the task and put it back on the queue） |
 | sp-sasm-permissions-organize-uncheckable-command | `delegate/sp-sasm-permissions-organize-uncheckable-command/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp-sasm-permissions-organize-uncheckable-command executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
-| sp2-sasm-permissions-organize-uncheckable-command | `delegate/sp2-sasm-permissions-organize-uncheckable-command/out/split.tsv` | 待回收 |
+| sp2-sasm-permissions-organize-uncheckable-command | `delegate/sp2-sasm-permissions-organize-uncheckable-command/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp2-sasm-permissions-organize-uncheckable-command executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
 
 2026-10-27 第 14 輪：ts-cls-sasm-permissions-organize-uncheckable-command BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
+| sp3-sasm-permissions-organize-uncheckable-command | `delegate/sp3-sasm-permissions-organize-uncheckable-command/out/split.tsv` | 待回收 |
 
 ## 2026-10-27 使用者裁示
 
@@ -248,13 +249,15 @@ GATE contract PASS
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 0、BLOCKED 2、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 0、待回收 1、BLOCKED 3、取消 0；下一步：回收
 
 ## Session Log
 
 - 2026-10-27 collect ts-cls-sasm-permissions-organize-uncheckable-command BLOCKED secs=299 model=ollama/qwen3.5-9b-16k J=0
 - 2026-10-28 collect sp-sasm-permissions-organize-uncheckable-command BLOCKED secs=202 model=ollama/qwen3.5-9b-16k J=0
 - 2026-10-28 /auto-project-run 第 15 輪：sp-sasm-permissions-organize-uncheckable-command BLOCKED（[C4] 連兩輪 piece 非逐字或超出 6–120 字），加失敗原因與 input/lines.txt 後以 sp2-sasm-permissions-organize-uncheckable-command 重上佇列
+- 2026-10-28 collect sp2-sasm-permissions-organize-uncheckable-command BLOCKED secs=279 model=ollama/qwen3.5-9b-16k J=0
+- 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-permissions-organize-uncheckable-command
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -265,3 +268,7 @@ items/todo-permissions-organize-uncheckable-command-prompts-20261014/item.md | s
 ```
 
 照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+
+## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
+
+simply-1 | no | evidence: items/todo-permissions-organize-uncheckable-command-prompts-20261014/item.md:5, :10, :230, :247; STATE.md:32 | deviation: Line 230 still holds the "待使用者裁示" stop on where the prevention rule goes. The 2026-10-27 ruling at line 247 replaces it, and STATE.md:32 has already closed that question. The "首要" priority at lines 5 and 10 cites a 2026-10-14 instruction that USER-PROMPT.md does not hold word for word.

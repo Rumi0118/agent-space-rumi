@@ -33,7 +33,7 @@ close-session-check 規定「加入待辦」與「動手固化」是兩件事；
 |---|---|---|
 | ts-cls-sasm-fresh-project-copy-fetch-and-baseline-re | `delegate/ts-cls-sasm-fresh-project-copy-fetch-and-baseline-re/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-fresh-project-copy-fetch-and-baseline-re executor=mac-mini reason=same failure: [C2] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
 | sp-sasm-fresh-project-copy-fetch-and-baseline-re | `delegate/sp-sasm-fresh-project-copy-fetch-and-baseline-re/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp-sasm-fresh-project-copy-fetch-and-baseline-re executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
-| sp2-sasm-fresh-project-copy-fetch-and-baseline-re | `delegate/sp2-sasm-fresh-project-copy-fetch-and-baseline-re/out/split.tsv` | 待回收 |
+| sp2-sasm-fresh-project-copy-fetch-and-baseline-re | `delegate/sp2-sasm-fresh-project-copy-fetch-and-baseline-re/out/split.tsv` | 已回收 |
 
 2026-10-27 第 14 輪：ts-cls-sasm-fresh-project-copy-fetch-and-baseline-re BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
 
@@ -43,13 +43,15 @@ close-session-check 規定「加入待辦」與「動手固化」是兩件事；
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 0、BLOCKED 2、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 1、待回收 0、BLOCKED 2、取消 0；下一步：無
 
 ## Session Log
 
 - 2026-10-27 collect ts-cls-sasm-fresh-project-copy-fetch-and-baseline-re BLOCKED secs=182 model=ollama/qwen3.5-9b-16k J=0
 - 2026-10-28 collect sp-sasm-fresh-project-copy-fetch-and-baseline-re BLOCKED secs=147 model=ollama/qwen3.5-9b-16k J=0
 - 2026-10-28 /auto-project-run 第 15 輪：sp-sasm-fresh-project-copy-fetch-and-baseline-re BLOCKED（[C4] 連兩輪 piece 非逐字或超出 6–120 字），加失敗原因與 input/lines.txt 後以 sp2-sasm-fresh-project-copy-fetch-and-baseline-re 重上佇列
+- 2026-10-28 collect sp2-sasm-fresh-project-copy-fetch-and-baseline-re 已回收 secs=100 model=opencode/big-pickle J=956
+- 2026-10-28 /auto-project-run 步驟 4：review sp2-sasm-fresh-project-copy-fetch-and-baseline-re：2 列接受（Claude），不切
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -72,3 +74,7 @@ items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md | simply-1 |
 - `/auto-project-run` 第 15 輪發布 `STATE.md` 時遇到 `UPLOAD_BASE_STALE`（另一個 session 的 f4b383d 新增了 README 索引列與一個新 item）。處理方式與本 item「rebaseline」所述相同、全程手動：重讀遠端 `STATE.md`，用 `git merge-file -p 我的版本 基準 遠端版本` 三方合併，保留自己的標題、重算各表項數，並補回合併時掉的 `archive/README.md` 列，再以 f4b383d 當 `-BaseCommit` 重發。
 - 同一輪 agent-workspace 發布遇 `LOCK_TIMEOUT`（鎖由 10401-DT-010 持有），加 `-LockTimeoutSec 400` 重跑才成功。
 - 純文字表格檔（如 `STATE.md`）的合併衝突仍須人判斷，故 rebaseline 只負責「重讀遠端、列出差異」這個固定部分，合併結果仍由呼叫端確認。
+
+## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
+
+simply-1 | no | evidence: items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md:15, :19, :42, :74; SPEC §4 | deviation: The existing `-BaseCommit` guard already rejects and prints the upstream changes, and `read -Ref` can re-read, so the proposed `rebaseline` verb can be replaced. The line 15 limit that waits for a user ruling is replaced by the line 42 ruling.

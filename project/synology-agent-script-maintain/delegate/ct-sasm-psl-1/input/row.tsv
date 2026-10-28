@@ -1,0 +1,2 @@
+no	piece	class	task
+1	在 `synology-agent-script` 加 `ps-lint-encoding` action（掃描指定路徑，列出非 ASCII 且無 BOM 的 .ps1，exit 非 0）。	script	在 `synology-agent-script` 加 `ps-lint-encoding` action（掃描指定路徑，列出非 ASCII 且無 BOM 的 .ps1，exit 非 0）。

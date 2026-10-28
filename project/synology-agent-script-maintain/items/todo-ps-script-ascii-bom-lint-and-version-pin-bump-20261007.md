@@ -22,16 +22,20 @@
 |---|---|---|
 | ts-cls-sasm-ps-script-ascii-bom-lint-and-version-pin | `delegate/ts-cls-sasm-ps-script-ascii-bom-lint-and-version-pin/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-ps-script-ascii-bom-lint-and-version-pin executor=mac-mini reason=same failure: [C2] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
 | sp-sasm-ps-script-ascii-bom-lint-and-version-pin | `delegate/sp-sasm-ps-script-ascii-bom-lint-and-version-pin/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp-sasm-ps-script-ascii-bom-lint-and-version-pin executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
-| sp2-sasm-ps-script-ascii-bom-lint-and-version-pin | `delegate/sp2-sasm-ps-script-ascii-bom-lint-and-version-pin/out/split.tsv` | 待回收 |
+| sp2-sasm-ps-script-ascii-bom-lint-and-version-pin | `delegate/sp2-sasm-ps-script-ascii-bom-lint-and-version-pin/out/split.tsv` | 已回收 |
 
 2026-10-27 第 14 輪：ts-cls-sasm-ps-script-ascii-bom-lint-and-version-pin BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
+| ct-sasm-psl-1 | `delegate/ct-sasm-psl-1/out/task/` | 待回收 |
+| ct-sasm-psl-2 | `delegate/ct-sasm-psl-2/out/task/` | 待回收 |
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 0、BLOCKED 2、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 1、待回收 2、BLOCKED 2、取消 0；下一步：回收
 
 ## Session Log
 
 - 2026-10-27 collect ts-cls-sasm-ps-script-ascii-bom-lint-and-version-pin BLOCKED secs=160 model=ollama/qwen3.5-9b-16k J=0
 - 2026-10-28 collect sp-sasm-ps-script-ascii-bom-lint-and-version-pin BLOCKED secs=143 model=ollama/qwen3.5-9b-16k J=0
 - 2026-10-28 /auto-project-run 第 15 輪：sp-sasm-ps-script-ascii-bom-lint-and-version-pin BLOCKED（[C4] 連兩輪 piece 非逐字或超出 6–120 字），加失敗原因與 input/lines.txt 後以 sp2-sasm-ps-script-ascii-bom-lint-and-version-pin 重上佇列
+- 2026-10-28 collect sp2-sasm-ps-script-ascii-bom-lint-and-version-pin 已回收 secs=127 model=ollama/qwen3.5-9b-16k J=582
+- 2026-10-28 /auto-project-run 步驟 4：review sp2-sasm-ps-script-ascii-bom-lint-and-version-pin：3 列接受；本地列 1、2 切成 ct-sasm-psl-1、ct-sasm-psl-2

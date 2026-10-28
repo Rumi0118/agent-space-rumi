@@ -41,3 +41,13 @@ items/todo-backend-lacks-nas-command-exec-action.md | simply-1 | no | evidence: 
 ## 分類檢查（2026-10-28，/auto-project-run 第 15 輪）
 
 sp-sasm-backend-lacks-nas-command-exec-action 的 split.tsv 8 列，Claude 逐列對照原文，全部退回（review.tsv：`delegate/sp-sasm-backend-lacks-nas-command-exec-action/review.tsv`，review-check OK accepted=0 rejected=8）：第 1–4 列要改 backend 動作並依 SPEC 設計，是判斷工作，應為 Claude；第 5 列只說明補上後的用途；第 6–8 列是 simply-check 修正原則。本項無可切的本地列。
+
+## 2026-10-28 /auto-project-run 合併
+
+下列 item 與本項可一起處理，已併入本項（原 item 封存為 `merged-`）：
+- [todo-remote-item-archive-one-command-via-backend-20261025](../archive/merged-remote-item-archive-one-command-via-backend-20261025.md)：遠端專案 item 封存一指令（拉樹→跑 archive_item.py→寫回）
+- [todo-remote-run-workscript-nonbare-push-20260911](../archive/merged-remote-run-workscript-nonbare-push-20260911.md)：待辦 1 remote-run 腳本（待辦 2 non-bare push 限制已記於 sgb README.md:44）
+
+## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
+
+simply-1 | no | evidence: item:7; STATE.md:262 (todo-remote-item-archive-one-command-via-backend-20261025); items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md | deviation: "由規則審查者決定補哪一種" has no source and was overridden by the 2026-10-27 ruling 「依照 SPEC 處理」 recorded in sibling items. Option (b) duplicates the remote-item-archive and fresh-project-copy items, so merging replaces it. The earlier no was never fixed.

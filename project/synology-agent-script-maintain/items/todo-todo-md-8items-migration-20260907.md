@@ -29,10 +29,11 @@ status: todo
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-todo-md-8items-migration | `delegate/ts-cls-sasm-todo-md-8items-migration/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-todo-md-8items-migration executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+| sp3-sasm-todo-md-8items-migration-20260907 | `delegate/sp3-sasm-todo-md-8items-migration-20260907/out/split.tsv` | 待回收 |
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 0、待回收 1、BLOCKED 1、取消 0；下一步：回收
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -47,3 +48,8 @@ items/todo-todo-md-8items-migration-20260907.md | simply-1 | no | evidence: item
 ## Session Log
 
 - 2026-10-28 collect ts-cls-sasm-todo-md-8items-migration BLOCKED secs=200 model=ollama/qwen3.5-9b-16k J=0
+- 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-todo-md-8items-migration-20260907
+
+## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
+
+simply-1 | no | evidence: items/todo-todo-md-8items-migration-20260907.md:14, :18 | deviation: Two limits have no SPEC or user-ruling source: "需要正式走 asset-set + execute-division" and the 500/200-line output cap for the new git-history actions.

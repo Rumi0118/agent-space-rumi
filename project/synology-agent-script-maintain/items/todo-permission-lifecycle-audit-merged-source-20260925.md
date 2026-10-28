@@ -499,7 +499,7 @@ powershell.exe -NoProfile -Command *)  [exec-log] [log:93x/40v]
 |---|---|---|
 | ts-cls-sasm-permission-lifecycle-audit-merged-source | `delegate/ts-cls-sasm-permission-lifecycle-audit-merged-source/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-permission-lifecycle-audit-merged-source executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
 | sp-sasm-permission-lifecycle-audit-merged-source | `delegate/sp-sasm-permission-lifecycle-audit-merged-source/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp-sasm-permission-lifecycle-audit-merged-source executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
-| sp2-sasm-permission-lifecycle-audit-merged-source | `delegate/sp2-sasm-permission-lifecycle-audit-merged-source/out/split.tsv` | 待回收 |
+| sp2-sasm-permission-lifecycle-audit-merged-source | `delegate/sp2-sasm-permission-lifecycle-audit-merged-source/out/split.tsv` | 已回收 |
 
 2026-10-27 第 14 輪：ts-cls-sasm-permission-lifecycle-audit-merged-source BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
 
@@ -509,13 +509,15 @@ powershell.exe -NoProfile -Command *)  [exec-log] [log:93x/40v]
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 0、BLOCKED 2、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 1、待回收 0、BLOCKED 2、取消 0；下一步：無
 
 ## Session Log
 
 - 2026-10-27 collect ts-cls-sasm-permission-lifecycle-audit-merged-source BLOCKED secs=258 model=ollama/qwen3.5-9b-16k J=0
 - 2026-10-28 collect sp-sasm-permission-lifecycle-audit-merged-source BLOCKED secs=283 model=ollama/qwen3.5-9b-16k J=0
 - 2026-10-28 /auto-project-run 第 15 輪：sp-sasm-permission-lifecycle-audit-merged-source BLOCKED（[C4] 連兩輪 piece 非逐字或超出 6–120 字），加失敗原因與 input/lines.txt 後以 sp2-sasm-permission-lifecycle-audit-merged-source 重上佇列
+- 2026-10-28 collect sp2-sasm-permission-lifecycle-audit-merged-source 已回收 secs=133 model=opencode/big-pickle J=4714
+- 2026-10-28 /auto-project-run 步驟 4：review sp2-sasm-permission-lifecycle-audit-merged-source：2 列接受（Claude），不切
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -526,3 +528,17 @@ items/todo-permission-lifecycle-audit-merged-source-20260925.md | simply-1 | no 
 ```
 
 照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+
+## 2026-10-28 /auto-project-run 合併
+
+下列 item 與本項可一起處理，已併入本項（原 item 封存為 `merged-`）：
+- [todo-publish-changed-files-wrapper-and-allow-rule-sync-20261016](../archive/merged-publish-changed-files-wrapper-and-allow-rule-sync-20261016.md)：B：跨機 allow rule 同步（TARGET 方向一）；A 已由 git-sync-upload-ahead／push-files 涵蓋，剩餘部分見 todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028
+
+## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
+
+simply-1 | no | evidence: items/todo-permission-lifecycle-audit-merged-source-20260925.md:44, :98-101, :113, :508 | deviation: These have no source: the "連續 N 天 Signal B 未清零就升級提醒強度" mechanism, and the per-rule user gates ("經使用者核准", "待使用者核准", "待使用者裁示"). The 2026-10-27 ruling at line 508 replaces them.
+
+## 2026-10-28 /auto-project-run 使用者裁示
+
+- 問：約 10 條高頻 exec-log allow rule（如 `Bash(ls *)`、`Bash(mkdir -p *)`）上次被 auto mode Self-Modification 分類器擋下，要不要加？
+- 答（原文選項）：「交 project-run 套用（建議）」——由本項的 `/project-run` 依 permission-lifecycle 流程套用，寫入 settings 時由使用者當場按允許，不繞過分類器。

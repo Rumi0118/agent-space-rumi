@@ -36,4 +36,4 @@ merge 失敗。
 
 ## 2026-10-27 合併
 
-2026-10-27 `/auto-project-run` 第 13 輪：本項與 [todo-agent-framework-sidebranch-push-ff-merge-20261011](../items/todo-agent-framework-sidebranch-push-ff-merge-20261011.md) 是同一個機制，合併過去，後續在該 item 追蹤。
+2026-10-27 `/auto-project-run` 第 13 輪：本項與 [todo-agent-framework-sidebranch-push-ff-merge-20261011](merged-agent-framework-sidebranch-push-ff-merge-20261011.md) 是同一個機制，合併過去，後續在該 item 追蹤。

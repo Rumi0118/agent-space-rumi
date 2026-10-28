@@ -19,4 +19,4 @@ still-true-if: empty
 
 ## 2026-10-27 合併
 
-2026-10-27 `/auto-project-run` 第 13 輪：本項與 [todo-four-repo-three-layer-sync-script-20261016](../items/todo-four-repo-three-layer-sync-script-20261016.md) 是同一個機制，合併過去，後續在該 item 追蹤。
+2026-10-27 `/auto-project-run` 第 13 輪：本項與 [todo-four-repo-three-layer-sync-script-20261016](merged-four-repo-three-layer-sync-script-20261016.md) 是同一個機制，合併過去，後續在該 item 追蹤。

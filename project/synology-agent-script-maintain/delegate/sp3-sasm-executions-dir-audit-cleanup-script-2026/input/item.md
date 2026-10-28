@@ -1,0 +1,24 @@
+# 新增待辦（2026-10-02）
+
+## 現象
+
+`C:\Users\User\.claude\executions\` 累積了大量歷史 `execute-item` 執行產物（透過 Glob `**/*` 粗估共 1292 個檔案），包含各次 `exec-YYYYMMDD-<slug>` 的 coverage artifacts（`.ps1` 驗證腳本、`.bullet.txt` coverage 擷取檔）、`compliance-manifest.md`、以及頂層 `ei-meta-process.log`／`ei-meta-coverage.log` 等。這是跨 session、長期累積的目錄，不是單一 session 造成。
+
+## 為什麼不能直接處理
+
+無法僅憑檔案存在與否判斷哪些已經可以安全刪除——`[[execute-item]]` 的 completion 流程在每次執行完成（COMPLETE）時只會刪除該次的 Execution Context 檔案本身並在 `_audit.log` append 一行稽核紀錄，不會自動清理對應的 artifacts 目錄。要安全判斷「哪些 artifacts 目錄已經完成且可清理」，必須把 `_audit.log` 裡的 COMPLETE 紀錄（含 `execution_id`）逐一比對實際 artifacts 目錄是否仍被其他地方引用或仍在使用中，這類交叉比對不適合臨時用 Bash 手動掃，需要一個專用腳本做系統性比對，不應該憑單次 session 的片面判斷就動手刪除或搬移。
+
+## 建議下一步
+
+寫一個稽核腳本（建議放進 `synology-agent-script` 或等效工具的腳本集合），邏輯為：讀取 `~/.claude/executions/_audit.log` 所有 COMPLETE 紀錄，取出每筆的 `execution_id`，比對 `~/.claude/executions/` 底下對應的 artifacts 目錄（例如 `cov-artifacts/<execution_id>/`、`artifacts/<execution_id>/`）是否仍存在；若存在且已確認無其他路徑引用，才視為可清理候選，依照 `/close-check-rumi` 規則 3（只刪零價值本地檔；有疑慮時用 `archive-move` 而非直接刪除）處理——優先用 `synology-agent-script` 的 `archive-move` action（壓縮→搬到 NAS 網路分享→雜湊核對→核對通過才清空本機），而非直接刪除。本項僅記錄需求，不在本次 session 內實作或執行清理動作。
+
+## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
+
+依 [[simply-check]] 由 fresh 唯讀 subagent 回答，答案行原樣：
+
+```
+items/todo-executions-dir-audit-cleanup-script-20261002.md | simply-1 | no | evidence: items/todo-executions-dir-audit-cleanup-script-20261002.md:13 | deviation: The deletion limit cites close-check-rumi rule 3, which is not a named source, and the old "不在本次 session 內實作" limit can be deleted under the 2026-10-27 ruling.
+```
+
+照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+

@@ -7,3 +7,21 @@
 ## 方向
 
 以 runner 重跑多次重現；若是平行 PowerShell／暫存目錄競爭，讓測試的暫存路徑唯一化；若無法重現，記錄為偶發並留觀察。
+
+- 2026-10-28 /auto-project-run 機制化：本項是機制缺口的症狀，機制 item 為 [todo-synology-agent-script-self-tests-lint-reds-20261028](todo-synology-agent-script-self-tests-lint-reds-20261028.md)。
+
+## 本地佇列
+
+2026-10-28 `/auto-project-run` 步驟 4 上佇列（Split）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-upload-guard-behavior-crashed-once-under-runner-20261028.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| sp3-sasm-sgb-upload-guard-behavior-crashed-once-u | `delegate/sp3-sasm-sgb-upload-guard-behavior-crashed-once-u/out/split.tsv` | 待回收 |
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：回收
+- 回收前不要自行製作
+
+## Session Log
+- 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-sgb-upload-guard-behavior-crashed-once-u

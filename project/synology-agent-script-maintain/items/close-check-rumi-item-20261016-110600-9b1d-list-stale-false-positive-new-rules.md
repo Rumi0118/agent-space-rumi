@@ -28,19 +28,22 @@ manual: human judgement
 |---|---|---|
 | ts-cls-sasm-close-check-rumi-item-20261016-110600-9b | `delegate/ts-cls-sasm-close-check-rumi-item-20261016-110600-9b/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-close-check-rumi-item-20261016-110600-9b executor=mac-mini reason=same failure: [C2][C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
 | sp-sasm-close-check-rumi-item-20261016-110600-9b | `delegate/sp-sasm-close-check-rumi-item-20261016-110600-9b/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp-sasm-close-check-rumi-item-20261016-110600-9b executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
-| sp2-sasm-close-check-rumi-item-20261016-110600-9b | `delegate/sp2-sasm-close-check-rumi-item-20261016-110600-9b/out/split.tsv` | 待回收 |
+| sp2-sasm-close-check-rumi-item-20261016-110600-9b | `delegate/sp2-sasm-close-check-rumi-item-20261016-110600-9b/out/split.tsv` | 已回收 |
 
 2026-10-27 第 14 輪：ts-cls-sasm-close-check-rumi-item-20261016-110600-9b BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
+| sp3-sasm-close-check-rumi-item-20261016-110600-9b | `delegate/sp3-sasm-close-check-rumi-item-20261016-110600-9b/out/split.tsv` | 待回收 |
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 0、BLOCKED 2、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 1、待回收 1、BLOCKED 2、取消 0；下一步：回收
 
 ## Session Log
 
 - 2026-10-27 collect ts-cls-sasm-close-check-rumi-item-20261016-110600-9b BLOCKED secs=194 model=ollama/qwen3.5-9b-16k J=0
 - 2026-10-28 collect sp-sasm-close-check-rumi-item-20261016-110600-9b BLOCKED secs=187 model=ollama/qwen3.5-9b-16k J=0
 - 2026-10-28 /auto-project-run 第 15 輪：sp-sasm-close-check-rumi-item-20261016-110600-9b BLOCKED（[C4] 連兩輪 piece 非逐字或超出 6–120 字），加失敗原因與 input/lines.txt 後以 sp2-sasm-close-check-rumi-item-20261016-110600-9b 重上佇列
+- 2026-10-28 collect sp2-sasm-close-check-rumi-item-20261016-110600-9b 已回收 secs=27 model=opencode/big-pickle J=677
+- 2026-10-28 /auto-project-run 步驟 4：review sp2-sasm-close-check-rumi-item-20261016-110600-9b：7 列全退回（標題、reverify 區塊、移入紀錄標成本地）→ 改任務後重上 sp3-sasm-close-check-rumi-item-20261016-110600-9b
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -51,3 +54,9 @@ items/close-check-rumi-item-20261016-110600-9b1d-list-stale-false-positive-new-r
 ```
 
 照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+
+- 2026-10-28 /auto-project-run 機制化：本項是機制缺口的症狀，機制 item 為 [todo-permission-lifecycle-audit-merged-source-20260925](todo-permission-lifecycle-audit-merged-source-20260925.md)。
+
+## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
+
+simply-1 | no | evidence: items/close-check-rumi-item-20261016-110600-9b1d-list-stale-false-positive-new-rules.md:7; STATE.md:34; SPEC §4 | deviation: The blocker "the baseline guard needs the user to authorize the force flag, and the user is offline" has no source. STATE.md:34 records standing authorization, and SPEC §4 says the upload guard ignores `-Force`.

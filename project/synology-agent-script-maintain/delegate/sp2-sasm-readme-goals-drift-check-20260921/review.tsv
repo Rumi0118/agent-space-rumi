@@ -1,0 +1,3 @@
+no	file	content	verdict
+1	out/split.tsv	1 | - 建議（機械式檢查，不需要 LLM 介入判斷細節，只需執行）：每次對本專案做「資產改名」或 | 本地	
+2	out/split.tsv	2 | - 狀態：待評估是否要固化成腳本／checklist 項目，或維持人工每次改名時順手檢查。 | Claude	

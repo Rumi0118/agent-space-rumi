@@ -22,3 +22,4 @@ kind: project
   manifest 項目）
 - 不含 `agent-framework` 的 `framework-install`/`framework-verify`（那組由
   `agent-workspace-maintain` 專案負責，見該專案 `README.md`）
+- `commands/auto-project-run.md`（`/auto-project-run` 指令檔）及其機械步驟腳本 `skill/auto-project-run/`（2026-10-28 使用者裁示納入）

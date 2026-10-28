@@ -1,0 +1,11 @@
+# permission-lifecycle／version-check hooks 對齊 Synology Git Publish Contract
+
+從 [[todo-sgb-publish-contract-spec-20261020]] 拆出（該 item 本輪只做 backend 本體＋測試＋gate）。內容即該 item D 節 Plan (13)，證據見 A2 #19～#23：
+
+- permission-lifecycle `hook-pretooluse-block.ps1` 的 `-Force` 規則改為解析參數，不再整串文字比對（唯讀 grep 提到 `-Force` 被擋、`//home/...` 不吃豁免、第二個 `-Force` token 疑似誤擋；2026-10-20 寫 item 的 heredoc 也被擋）。
+- `-Action remove` 納入檢查，或修正 `space-install.md:37` 的描述。
+- version-check hook：決定註冊並修 fail-open，或退役。
+- 不擴大 allow rule。
+
+前置：先等 backend 依 SPEC 改完（呼叫形式定案）再做，避免對齊到舊形式。
+

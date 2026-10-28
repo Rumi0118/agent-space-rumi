@@ -1,0 +1,50 @@
+---
+task-id: sp3-sasm-sgb-lagging-main-tree-not-exercised-on-r
+runner: ollama
+model: -
+timeout-sec: 900
+allowed-write: out/, result.md
+expected-output-lines: 16
+---
+## Goal
+Write out/split.tsv: one row for each piece of work the item in input/item.md still asks for.
+## Input
+- input/item.md: the item (Chinese text).
+- input/lines.txt: the lines of input/item.md that may name work (6 to 120 characters, headings, metadata, code blocks and history removed), one per line.
+## Steps
+1. Read input/item.md.
+2. Write one row for each piece of work the item still asks for; do not list its done criteria or its history. At most 15 rows.
+3. Copy `piece` as one whole line of input/lines.txt, character for character: no added or removed characters, no backticks, no translation, no shortening.
+4. Set `label` to `本地` when a script or a local model can do it and the result can be checked by a script; otherwise set it to `Claude`.
+## Output format
+- out/split.tsv: UTF-8, tab separated, first line exactly `no<TAB>piece<TAB>label`, then one line per piece; no = 1, 2, 3 in order. Every line has exactly 3 fields.
+Example:
+```
+no	piece	label
+1	bytes and lines of each item	本地
+2	update the command step 1 text	Claude
+```
+## Done criteria
+- [C1] out/split.tsv exists and its first line is exactly the header.
+- [C2] 1 to 15 data lines, each with exactly 3 tab separated fields, no = 1, 2, 3 in order.
+- [C3] label is 本地 or Claude.
+- [C4] every piece is 6 to 120 characters and appears exactly in input/item.md.
+## Result file
+Write result.md exactly like this:
+```
+---
+task-id: sp3-sasm-sgb-lagging-main-tree-not-exercised-on-r
+status: done
+model: <model-id>
+started: <time>
+finished: <time>
+---
+## Summary
+At most 20 lines.
+## Output
+- out/split.tsv
+## Problems
+- None, or list them
+```
+## On failure
+If you cannot do it, write result.md with status: failed and the reason. Do not guess, do not widen scope. Write only under out/ and result.md.

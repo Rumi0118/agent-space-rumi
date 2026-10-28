@@ -1,0 +1,3 @@
+no	file	content	verdict
+1	out/split.tsv	1 | check: nas grep -F BaseFrom /home/jenkins/agent-space-rumi/skill/synology-git-backend/synology-git-backend.ps1 | 本地	
+2	out/split.tsv	2 | - 驗收：不手動建 `.basehash`，用 `baseFrom` 發布一個衍生檔成功；基準已被他人改過時仍被拒絕。 | Claude	

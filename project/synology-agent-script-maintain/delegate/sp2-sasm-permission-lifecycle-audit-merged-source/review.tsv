@@ -1,0 +1,3 @@
+no	file	content	verdict
+1	out/split.tsv	1 | 結案待辦（heredoc quote-stripping 修復、Edit/Write path-cluster 重新設計、方向一跨機同步機制等）， | Claude	接受
+2	out/split.tsv	2 | - Signal A（wildcard consolidation candidates）：2026-09-07 稽核發現至少 5 個「existing-rules」型（規則數已足夠、不需人工判斷即可套用）候選長期未套用： | Claude	接受

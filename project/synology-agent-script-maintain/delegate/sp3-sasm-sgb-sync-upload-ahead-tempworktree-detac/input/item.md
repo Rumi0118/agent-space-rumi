@@ -1,0 +1,29 @@
+# sync-upload-ahead -TempWorktree 遇到 NAS 主樹 detached HEAD 只能拒絕，沒有參數可指定要發布的分支
+
+## 現象
+
+2026-10-27 發布 agent-workspace 的 project-running-maintain 變更（最後落地 commit `7242959`）時，NAS 主工作樹 `/home/jenkins/agent-workspace` 處於 detached HEAD，而且有別的 session 留下的 UU 衝突。`sync-upload-ahead -TempWorktree` 回報：
+
+```
+sync-upload-ahead -TempWorktree refused: the NAS main tree is on a detached HEAD, cannot tell which branch to publish t...
+```
+
+這個 action 沒有 `-BranchName`（或同義）參數，呼叫端無法明講「發布到 master」。結果只能等別的 session 把主樹整理好，才能發布。`-TempWorktree` 的發布本來就在一次性 worktree 裡從 `origin/<branch>` 起算，不需要主樹的 HEAD，所以這個拒絕擋到的其實是一個可以安全發布的情況。
+
+## 為什麼不能直接處理
+
+這要改 `synology-git-backend.ps1` 的 action 介面：新增參數、加測試、更新 SKILL、SPEC 與版本號。依本專案規則，這類修改要走 /project-run 加 gate，不能在收尾時順手修改。
+
+## 建議下一步
+
+為 `sync-upload-ahead -TempWorktree` 新增 opt-in 的 `-BranchName <branch>`。只有主樹是 detached HEAD 時，才用它決定 worktree 的起點與 push 目標；主樹在某個分支上時，如果 `-BranchName` 和該分支不一致，就拒絕。
+
+測試用 live NAS 拋棄式 repo 做出 detached HEAD 加上無關 UU 檔的情境，驗證兩件事：
+
+- 指定 `-BranchName master` 後可以發布，而且主樹的 HEAD、index 和 UU 檔都沒有被動到。
+- 沒有指定 `-BranchName` 時，維持現在的拒絕訊息。
+
+```reverify
+manual: 檢查 synology-git-backend.ps1 的 sync-upload-ahead 是否已有可在 detached HEAD 主樹下指定發布分支的參數；有則現象不成立
+```
+

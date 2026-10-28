@@ -28,6 +28,7 @@ status: todo
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-sync-upload-ahead-eol | `delegate/ts-cls-sasm-sync-upload-ahead-eol/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-sync-upload-ahead-eol executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+| sp3-sasm-sync-upload-ahead-eol-20261019 | `delegate/sp3-sasm-sync-upload-ahead-eol-20261019/out/split.tsv` | 待回收 |
 
 ## 2026-10-27 使用者裁示
 
@@ -35,11 +36,12 @@ status: todo
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 0、待回收 1、BLOCKED 1、取消 0；下一步：回收
 
 ## Session Log
 
 - 2026-10-28 collect ts-cls-sasm-sync-upload-ahead-eol BLOCKED secs=233 model=ollama/qwen3.5-9b-16k J=0
+- 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-sync-upload-ahead-eol-20261019
 
 ## 合併（2026-10-28，/auto-project-run 第 15 輪）
 
@@ -47,3 +49,13 @@ status: todo
 
 - [merged-aw-local-clone-autocrlf-pushes-crlf-into-lf-files](../archive/merged-aw-local-clone-autocrlf-pushes-crlf-into-lf-files.md)：agent-workspace 本機 clone autocrlf 把 CRLF 推進 LF 檔：sync-upload-ahead 比對上游 blob 行尾，拒絕或正規化
 - [merged-backlog-backend-roundtrip-breaks-newline](../archive/merged-backlog-backend-roundtrip-breaks-newline.md)：backend 讀改寫來回破壞換行：同一行尾比對處理，不另開 read-edit-write 動作
+
+## 2026-10-28 /auto-project-run 合併
+
+下列 item 與本項可一起處理，已併入本項（原 item 封存為 `merged-`）：
+- [todo-upload-ahead-squash-messages-and-lone-cr-20261016](../archive/merged-upload-ahead-squash-messages-and-lone-cr-20261016.md)：孤立 CR 被轉成空行（synology-agent-script.ps1:985）；commit 訊息保留部分已在程式碼內（:994,1001）但無驗收
+- [close-check-rumi-item-20261028-153500-c4e1-git-sync-upload-ahead-strips-cr-rewrites-crlf-files](../archive/merged-close-check-rumi-item-20261028-153500-c4e1-git-sync-upload-ahead-strips-cr-rewrites-crlf-files.md)：git-sync-upload-ahead 上傳前去掉 CR，CRLF 檔整檔改寫
+
+## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
+
+simply-1 | no | evidence: items/todo-sync-upload-ahead-eol-20261019.md:13, :34 | deviation: The line 13 limit that the user must choose between warn, reject and auto-convert is replaced by the 2026-10-27 ruling at line 34, so it can be deleted.

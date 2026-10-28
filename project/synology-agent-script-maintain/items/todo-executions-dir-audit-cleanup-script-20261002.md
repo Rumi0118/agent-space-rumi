@@ -20,19 +20,22 @@
 |---|---|---|
 | ts-cls-sasm-executions-dir-audit-cleanup-script | `delegate/ts-cls-sasm-executions-dir-audit-cleanup-script/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-executions-dir-audit-cleanup-script executor=mac-mini reason=same failure: [C2][C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
 | sp-sasm-executions-dir-audit-cleanup-script-2026 | `delegate/sp-sasm-executions-dir-audit-cleanup-script-2026/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp-sasm-executions-dir-audit-cleanup-script-2026 executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
-| sp2-sasm-executions-dir-audit-cleanup-script-2026 | `delegate/sp2-sasm-executions-dir-audit-cleanup-script-2026/out/split.tsv` | 待回收 |
+| sp2-sasm-executions-dir-audit-cleanup-script-2026 | `delegate/sp2-sasm-executions-dir-audit-cleanup-script-2026/out/split.tsv` | 已回收 |
 
 2026-10-27 第 14 輪：ts-cls-sasm-executions-dir-audit-cleanup-script BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
+| sp3-sasm-executions-dir-audit-cleanup-script-2026 | `delegate/sp3-sasm-executions-dir-audit-cleanup-script-2026/out/split.tsv` | 待回收 |
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 0、BLOCKED 2、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 1、待回收 1、BLOCKED 2、取消 0；下一步：回收
 
 ## Session Log
 
 - 2026-10-27 collect ts-cls-sasm-executions-dir-audit-cleanup-script BLOCKED secs=158 model=ollama/qwen3.5-9b-16k J=0
 - 2026-10-28 collect sp-sasm-executions-dir-audit-cleanup-script-2026 BLOCKED secs=150 model=ollama/qwen3.5-9b-16k J=0
 - 2026-10-28 /auto-project-run 第 15 輪：sp-sasm-executions-dir-audit-cleanup-script-2026 BLOCKED（[C4] 連兩輪 piece 非逐字或超出 6–120 字），加失敗原因與 input/lines.txt 後以 sp2-sasm-executions-dir-audit-cleanup-script-2026 重上佇列
+- 2026-10-28 collect sp2-sasm-executions-dir-audit-cleanup-script-2026 已回收 secs=72 model=opencode/big-pickle J=417
+- 2026-10-28 /auto-project-run 步驟 4：review sp2-sasm-executions-dir-audit-cleanup-script-2026：3 列全退回（標題行標成本地）→ 改任務後重上 sp3-sasm-executions-dir-audit-cleanup-script-2026
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -43,3 +46,7 @@ items/todo-executions-dir-audit-cleanup-script-20261002.md | simply-1 | no | evi
 ```
 
 照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+
+## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
+
+simply-1 | no | evidence: items/todo-executions-dir-audit-cleanup-script-20261002.md:9, :13 | deviation: The deletion limit cites close-check-rumi rule 3, which is not a named source. The "不應憑單次 session…" and "不在本次 session 內實作" limits have no SPEC or user-ruling source.

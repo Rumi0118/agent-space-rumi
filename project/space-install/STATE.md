@@ -20,6 +20,7 @@
 | [archive_item.py 只認一種已完成表頭，本專案封存直接中斷（機制）](items/todo-auto-project-run-archive-item-assumes-one-state-layout.md) | pending（2026-10-27 自 agent-workspace project-running-maintain 移入（/auto-project-run 範疇檢查）） |
 | [/auto-project-run 盤點沒有接手 BLOCKED 的 item](items/todo-auto-project-run-pick-up-blocked.md) | pending（2026-10-27 自 agent-workspace project-running-maintain 移入（/auto-project-run 範疇檢查）） |
 | [/auto-project-run 指令檔步驟 4 的分類格式已過時](items/todo-auto-project-run-step4-classify-format-outdated.md) | pending（2026-10-27 自 agent-workspace project-running-maintain 移入（/auto-project-run 範疇檢查）） |
+| [/auto-project-run 步驟 4 批次產生本地 AI 分類 task 並上佇列的固定機械步驟](items/todo-local-classify-task-batch-generator-20261028.md) | pending（2026-10-28 自 synology-agent-script-maintain 移入（/auto-project-run 負責範圍檢查，使用者裁示）） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 

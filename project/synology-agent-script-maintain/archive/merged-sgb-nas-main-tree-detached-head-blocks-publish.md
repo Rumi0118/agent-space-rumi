@@ -53,4 +53,4 @@ items/todo-sgb-nas-main-tree-detached-head-blocks-publish.md | simply-1 | no | e
 
 ## 封存（2026-10-28，/auto-project-run 第 15 輪）
 
-併入 [todo-sgb-stale-rebase-merge-autostash-recover-20261021](../items/todo-sgb-stale-rebase-merge-autostash-recover-20261021.md)：NAS 主工作樹 detached HEAD 擋住發布：偵測並 reattach 到分支（與殘留 .git/rebase-merge 同屬「NAS 主工作樹異常狀態自動偵測與復原」）。
+併入 [todo-sgb-stale-rebase-merge-autostash-recover-20261021](merged-sgb-stale-rebase-merge-autostash-recover-20261021.md)：NAS 主工作樹 detached HEAD 擋住發布：偵測並 reattach 到分支（與殘留 .git/rebase-merge 同屬「NAS 主工作樹異常狀態自動偵測與復原」）。

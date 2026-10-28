@@ -1,0 +1,6 @@
+它們不存在於任何舊快照，是因為「快照早於新增」而非「長期未使用」。
+本輪人工判斷全部保留（未移除），v1.21.2 command 的計數規則也已明文「list-stale 命中但為快照後新增者判為 keep、不計入處理數」，但腳本本身仍會誤報，每次都要人工比對 rule-log。
+本輪 /close-check-rumi 使用者不在線、無法授權。
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+依 [[simply-check]] 由 fresh 唯讀 subagent 回答，答案行原樣：
+照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。

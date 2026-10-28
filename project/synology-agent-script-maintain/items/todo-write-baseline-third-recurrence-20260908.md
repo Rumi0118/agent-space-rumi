@@ -37,6 +37,7 @@ disposition_note: README已補，工具層根治方向仍待評估
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-write-baseline-third-recurrence | `delegate/ts-cls-sasm-write-baseline-third-recurrence/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-write-baseline-third-recurrence executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+| sp3-sasm-write-baseline-third-recurrence-20260908 | `delegate/sp3-sasm-write-baseline-third-recurrence-20260908/out/split.tsv` | 待回收 |
 
 ## 2026-10-27 使用者裁示
 
@@ -44,7 +45,7 @@ disposition_note: README已補，工具層根治方向仍待評估
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 0、待回收 1、BLOCKED 1、取消 0；下一步：回收
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -59,3 +60,15 @@ items/todo-write-baseline-third-recurrence-20260908.md | simply-1 | no | evidenc
 ## Session Log
 
 - 2026-10-28 collect ts-cls-sasm-write-baseline-third-recurrence BLOCKED secs=227 model=ollama/qwen3.5-9b-16k J=0
+- 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-write-baseline-third-recurrence-20260908
+
+## 2026-10-28 /auto-project-run 合併
+
+下列 item 與本項可一起處理，已併入本項（原 item 封存為 `merged-`）：
+- [todo-pitfalls-skills-execution-bucket-migration-20260909](../archive/merged-pitfalls-skills-execution-bucket-migration-20260909.md)：(1) 空 hash 即本項方向 D；(2) 已由 guarded-replace 涵蓋；(3) 已由 SPEC §3 狀態優先重試與 PARTIAL 涵蓋
+
+- 2026-10-28 /auto-project-run 機制化：本項是機制缺口的症狀，機制 item 為 [todo-sgb-sync-upload-ahead-auto-read-baseline-20261021](todo-sgb-sync-upload-ahead-auto-read-baseline-20261021.md)。
+
+## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
+
+simply-1 | no | evidence: items/todo-write-baseline-third-recurrence-20260908.md:20, :25; Synology-git-backend-SPEC.md §4 | deviation: Direction C relaxes the baseline to a local-vs-remote sha256 match. It has no source and goes against SPEC §4's baseline guard. The "待使用者裁示" stop at line 25 is replaced by the ruling at line 43.

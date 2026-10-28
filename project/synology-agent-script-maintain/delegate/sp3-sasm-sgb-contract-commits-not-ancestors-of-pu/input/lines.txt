@@ -1,0 +1,3 @@
+qa-15.15 的 note）。
+「Contract 先於變更」只在本機 log 成立。
+決定「Contract 先於變更」的證據來源：本機 log、或發布時各自獨立發布 Contract commit；屬 project-run／發布契約的設計題，不在本次範圍。

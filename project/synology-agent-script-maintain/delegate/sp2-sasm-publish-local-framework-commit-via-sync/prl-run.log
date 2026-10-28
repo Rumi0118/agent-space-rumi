@@ -1,0 +1,6 @@
+LINT PASS task=sp2-sasm-publish-local-framework-commit-via-sync
+NOTE results are placed and committed by the caller, never by the executor
+PREFLIGHT PASS executor=mac-mini model=qwen3.5-9b-16k
+ROUND 1 free-models (runner=opencode, models=opencode/big-pickle,opencode/space-bunny-free,opencode/cat-jam-free, stall limit 90s) record=.prl/mac-mini/round-1
+VERIFY PASS task=sp2-sasm-publish-local-framework-commit-via-sync executor=mac-mini phase=free
+PRL PASS task=sp2-sasm-publish-local-framework-commit-via-sync executor=mac-mini phase=free RESULT PASS task=sp2-sasm-publish-local-framework-commit-via-sync model=opencode/big-pickle secs=89 reason=ok est-saved=~890tok

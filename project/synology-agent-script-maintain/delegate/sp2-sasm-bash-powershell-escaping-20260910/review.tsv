@@ -1,0 +1,3 @@
+no	file	content	verdict
+1	out/split.tsv	1 | **disposition**：待評估（是否擴展本專案範圍需要人工判斷，非本次記錄本身能決定）。 | Claude	
+2	out/split.tsv	2 | 標註的「反覆復發」門檻，建議加速裁決是否擴展本專案範圍——具體建議收斂成一條可直接套用的規則寫進 | Claude	

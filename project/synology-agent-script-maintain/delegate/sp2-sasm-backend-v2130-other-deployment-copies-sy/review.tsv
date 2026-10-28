@@ -1,0 +1,4 @@
+no	file	content	verdict
+1	out/split.tsv	1 | 1. 只需處理 `06-utils` 與本機 runtime 兩處（claude-skills 已排除）：確認現況與版本，向使用者確認保留／移除。 | Claude	接受
+2	out/split.tsv	2 | 2. 保留者同步到 v2.13.0；README 對齊 `.basehash` 現況。 | Claude	接受
+3	out/split.tsv	3 | - 建議下一步新增：此複製取代為 v2.22.0 以上或移除（仍需使用者確認保留／移除）。 | Claude	接受

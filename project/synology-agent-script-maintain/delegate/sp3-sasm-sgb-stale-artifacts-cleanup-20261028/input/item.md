@@ -1,0 +1,18 @@
+# synology-git-backend 周邊過時產物清理（allow rule、wiki 頁、.basehash、agent-knowledge 被刪檔）
+
+從 [[done-sgb-publish-contract-spec-20261020]] 收尾拆出（不影響該 item 的 DONE 判定）：
+
+- QA F8：`settings.local.json` 過時 allow rule、過時 wiki 頁面（改規則檔走 permission-lifecycle，需授權）。
+- QA F9：各處殘留的 stale `.basehash`、`*.remote-latest`。
+- `agent-knowledge` clone 有 3 個 tracked 檔被刪（`utils/claude-allow-click`），原因未歸屬；追查為何反覆出現 tracked 檔被刪。
+
+## 簡化檢查（2026-10-28，/auto-project-run 第 15 輪）
+
+依 [[simply-check]] 由 fresh 唯讀 subagent 回答，答案行原樣：
+
+```
+items/todo-sgb-stale-artifacts-cleanup-20261028.md | simply-1 | no | evidence: items/todo-sgb-stale-artifacts-cleanup-20261028.md:13; TARGET.md 三個問題、三個 asset | deviation: Tracing why tracked files keep getting deleted from the `agent-knowledge` clone (`utils/claude-allow-click`) is outside the three assets TARGET.md assigns to this project. No SPEC section or user ruling covers it.
+```
+
+照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+

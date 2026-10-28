@@ -25,10 +25,11 @@ source: project-run todo-state-table-header-count-not-maintained-20261022 publis
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-sgb-publish-stale-head-deletes-peer-file | `delegate/ts-cls-sasm-sgb-publish-stale-head-deletes-peer-file/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-sgb-publish-stale-head-deletes-peer-file executor=mac-mini reason=same failure: [C2][C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+| sp3-sasm-sgb-publish-stale-head-deletes-peer-file | `delegate/sp3-sasm-sgb-publish-stale-head-deletes-peer-file/out/split.tsv` | 待回收 |
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 0、待回收 1、BLOCKED 1、取消 0；下一步：回收
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -43,3 +44,10 @@ items/todo-sgb-publish-stale-head-deletes-peer-files-20261022.md | simply-1 | no
 ## Session Log
 
 - 2026-10-28 collect ts-cls-sasm-sgb-publish-stale-head-deletes-peer-file BLOCKED secs=226 model=ollama/qwen3.5-9b-16k J=0
+
+- 2026-10-28 /auto-project-run 機制化：本項是機制缺口的症狀，機制 item 為 [todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025](todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025/item.md)。
+- 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-sgb-publish-stale-head-deletes-peer-file
+
+## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
+
+simply-1 | no | evidence: items/todo-sgb-publish-stale-head-deletes-peer-files-20261022.md:18-19; SPEC §2.4, §4 | deviation: The "reject abnormally large deletions" heuristic has no source. The sourced descendant-of-upstream check and taking the base from `read -Ref` can replace it.

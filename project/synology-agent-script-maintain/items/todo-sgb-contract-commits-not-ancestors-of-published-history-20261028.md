@@ -7,3 +7,21 @@
 ## 方向
 
 決定「Contract 先於變更」的證據來源：本機 log、或發布時各自獨立發布 Contract commit；屬 project-run／發布契約的設計題，不在本次範圍。
+
+- 2026-10-28 /auto-project-run 機制化：本項是機制缺口的症狀，機制 item 為 [todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025](todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025/item.md)。
+
+## 本地佇列
+
+2026-10-28 `/auto-project-run` 步驟 4 上佇列（Split）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-contract-commits-not-ancestors-of-published-history-20261028.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| sp3-sasm-sgb-contract-commits-not-ancestors-of-pu | `delegate/sp3-sasm-sgb-contract-commits-not-ancestors-of-pu/out/split.tsv` | 待回收 |
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：回收
+- 回收前不要自行製作
+
+## Session Log
+- 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-sgb-contract-commits-not-ancestors-of-pu

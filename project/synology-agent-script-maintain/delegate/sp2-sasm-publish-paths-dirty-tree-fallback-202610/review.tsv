@@ -1,0 +1,4 @@
+no	file	content	verdict
+1	out/split.tsv	1 | `synology-git-backend.ps1 -Action publish -Paths` 遇到 NAS 工作樹有他人未提交檔時失敗，改成暫時 worktree 推送 | Claude	
+2	out/split.tsv	2 | 修改 `synology-git-backend.ps1` 是治理資產變更，需使用者裁示；且 stash／autostash 會動到他人檔案，不能當作替代。 | Claude	
+3	out/split.tsv	3 | 本項在 STATE.md 無索引列（ORPHANED，封存前即存在）；依 /auto-project-run 規則本輪不補，記於 [[todo-item-created-without-state-row-20261021]]。 | Claude	

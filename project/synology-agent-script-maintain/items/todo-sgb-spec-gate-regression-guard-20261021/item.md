@@ -99,7 +99,7 @@ spec: ../Synology-git-backend-SPEC.md
 
 - 下一步：發布 b2 → 最終檢查（check-references、check-gate-ready、/gate-qa 由全新 agent）→ 收尾。
 - Blockers：無。
-- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 0、待回收 1、BLOCKED 1、取消 0；下一步：回收
 
 ## Session Log
 
@@ -230,6 +230,7 @@ Plan／Divide：b2 = 新 `tests/self` 測試（讓 `run-self-tests.ps1` 在 back
 - 事故記錄：b2 w1 開發中，自寫的暫存函式名 `Rd` 是 `Remove-Item` 的別名，誤刪本機 `SKILL.md`；以 `git checkout` 還原後重做本項對 SKILL.md 的兩段編輯，內容經 w2 驗證。已避免再用別名命名函式。
 - Target diff（agent-space-rumi 本機 clone）：`skill/synology-git-backend/tests/self/synology-git-backend-spec-gate-no-new.ps1`（新）、`skill/synology-git-backend/SKILL.md`、`README.md`、`USER-PROMPT.md`、`commands/sgb-spec-gate.md`；部署副本 `~/.claude/commands/sgb-spec-gate.md`（SHA256 與來源相同）。
 - 2026-10-28 collect ts-cls-sasm-sgb-spec-gate-regression-guard BLOCKED secs=253 model=ollama/qwen3.5-9b-16k J=0
+- 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-sgb-spec-gate-regression-guard-20261021
 
 ## Gate baseline run
 
@@ -338,6 +339,7 @@ SELF-TESTS: run=22 green=6 red=16
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-sgb-spec-gate-regression-guard | `delegate/ts-cls-sasm-sgb-spec-gate-regression-guard/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-sgb-spec-gate-regression-guard executor=mac-mini reason=same failure: [C2] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+| sp3-sasm-sgb-spec-gate-regression-guard-20261021 | `delegate/sp3-sasm-sgb-spec-gate-regression-guard-20261021/out/split.tsv` | 待回收 |
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -348,3 +350,7 @@ items/todo-sgb-spec-gate-regression-guard-20261021/item.md | simply-1 | no | evi
 ```
 
 照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+
+## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
+
+simply-1 | no | evidence: items/todo-sgb-spec-gate-regression-guard-20261021/item.md:44, :45, :47, :107 | deviation: Review rounds piled clauses into criteria 8-11 that no SPEC section or user words ask for: the 9 (i)-(iii) commit-history and STATE.md-only-in-two-commits rules, and 11's list of bypass exceptions. Exit 4 (STALE counts as failure) is justified only by the item's own "紅燈只減不增". "Not checked" notes could replace all of these, against R9 「不減少該驗證的前題下簡單化」.

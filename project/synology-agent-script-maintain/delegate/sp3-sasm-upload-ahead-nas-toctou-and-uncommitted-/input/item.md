@@ -1,0 +1,15 @@
+## `git-sync-upload-ahead` 祖先檢查的兩個已知缺口（backend 層）
+
+**來源**：Force 修復項的 QA（qa-coverage-verifier）M-2。路徑 A（fetch 失敗 fail-open）已於該項修掉；下列
+兩個屬 backend `sync-upload-ahead` 層，Contract 明訂不改 backend，故另立：
+
+- **B（TOCTOU）**：祖先檢查在 wrapper 端做，與 backend 取得 NAS 鎖並 scp 之間沒有鎖；檢查通過後若 peer
+  推了新 commit，強制上傳仍可能以舊內容覆蓋。
+- **C（未提交 WIP）**：檢查只看 `origin/<branch>`，看不到 NAS 工作樹同一路徑上尚未 commit 的變更；Force 後
+  會被直接覆蓋。
+
+SKILL.md 的 git-sync-* note 已如實記載兩個限制。
+
+**建議方向**：backend `sync-upload-ahead` 在持鎖後、scp 前自行重做「遠端 HEAD 是否仍等於 wrapper 看到的
+origin ref」與「目標路徑是否 dirty」檢查，任一不符即拒絕；加測試。範圍：`synology-git-backend`。
+

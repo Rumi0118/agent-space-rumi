@@ -1,0 +1,3 @@
+no	piece	label
+1	- `hide-paths -Paths -HoldDir` 加上對應的 `restore-paths`：搬移和還原時核對檔案數與 hash；	Claude
+2	- `task-result -SessionJsonl -TaskId -Out`：只取最長的那段 `<result>`，用 UTF-8 寫出。	Claude

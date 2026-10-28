@@ -32,3 +32,7 @@ source: todo-sgb-publish-contract-spec-20261020 使用者裁示 (a)（2026-10-20
 ## Session Log
 
 - 2026-10-28 collect ts-cls-sasm-sgb-spec-callers-alignment 已回收 secs=145 model=ollama/qwen3.5-9b-16k J=889
+
+## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
+
+simply-1 | no | evidence: items/todo-sgb-spec-callers-alignment-20261020.md:18; STATE.md:179; Synology-git-backend-SPEC.md §2.1, §3, §4 | deviation: The prerequisite "backend 依 SPEC 改完、新的呼叫契約（-Paths 必填、結果 JSON）定案後再做" is already met (STATE.md:179), so deleting it loses nothing. The six caller fixes trace to SPEC §2.1, §3 and §4.

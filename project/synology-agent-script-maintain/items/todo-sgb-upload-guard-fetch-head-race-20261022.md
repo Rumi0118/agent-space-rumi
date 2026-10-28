@@ -17,11 +17,15 @@ Linked mechanism item: [done-sgb-upload-guard-upstream-baseline-20261022](../arc
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-sgb-upload-guard-fetch-head-race | `delegate/ts-cls-sasm-sgb-upload-guard-fetch-head-race/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-sgb-upload-guard-fetch-head-race executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+| sp3-sasm-sgb-upload-guard-fetch-head-race-2026102 | `delegate/sp3-sasm-sgb-upload-guard-fetch-head-race-2026102/out/split.tsv` | 待回收 |
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 0、待回收 1、BLOCKED 1、取消 0；下一步：回收
 
 ## Session Log
 
 - 2026-10-28 collect ts-cls-sasm-sgb-upload-guard-fetch-head-race BLOCKED secs=162 model=ollama/qwen3.5-9b-16k J=0
+
+- 2026-10-28 /auto-project-run 機制化：本項是機制缺口的症狀，機制 item 為 [todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025](todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025/item.md)。
+- 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-sgb-upload-guard-fetch-head-race-2026102

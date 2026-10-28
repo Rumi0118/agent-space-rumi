@@ -31,9 +31,10 @@ manual: memory 與 NAS 暫存目錄現況需人工判斷是否已處理
 |---|---|---|
 | ts-cls-sasm-close-check-rumi-item-20261021-140158-b7 | `delegate/ts-cls-sasm-close-check-rumi-item-20261021-140158-b7/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-close-check-rumi-item-20261021-140158-b7 executor=mac-mini reason=retry cap: 3 rounds ran but gave a wrong or failed result; this task has done-criteria=5 expected-output-lines=16; hint: one behavior per task; add the failure reason to task.md, rewrite or split the task ） |
 | sp-sasm-close-check-rumi-item-20261021-140158-b7 | `delegate/sp-sasm-close-check-rumi-item-20261021-140158-b7/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp-sasm-close-check-rumi-item-20261021-140158-b7 executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
-| sp2-sasm-close-check-rumi-item-20261021-140158-b7 | `delegate/sp2-sasm-close-check-rumi-item-20261021-140158-b7/out/split.tsv` | 待回收 |
+| sp2-sasm-close-check-rumi-item-20261021-140158-b7 | `delegate/sp2-sasm-close-check-rumi-item-20261021-140158-b7/out/split.tsv` | 已回收 |
 
 2026-10-27 第 14 輪：ts-cls-sasm-close-check-rumi-item-20261021-140158-b7 BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
+| sp3-sasm-close-check-rumi-item-20261021-140158-b7 | `delegate/sp3-sasm-close-check-rumi-item-20261021-140158-b7/out/split.tsv` | 待回收 |
 
 ## 2026-10-27 使用者裁示
 
@@ -41,13 +42,15 @@ manual: memory 與 NAS 暫存目錄現況需人工判斷是否已處理
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 0、BLOCKED 2、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 1、待回收 1、BLOCKED 2、取消 0；下一步：回收
 
 ## Session Log
 
 - 2026-10-27 collect ts-cls-sasm-close-check-rumi-item-20261021-140158-b7 BLOCKED secs=215 model=ollama/qwen3.5-9b-16k J=0
 - 2026-10-28 collect sp-sasm-close-check-rumi-item-20261021-140158-b7 BLOCKED secs=144 model=ollama/qwen3.5-9b-16k J=0
 - 2026-10-28 /auto-project-run 第 15 輪：sp-sasm-close-check-rumi-item-20261021-140158-b7 BLOCKED（[C4] 連兩輪 piece 非逐字或超出 6–120 字），加失敗原因與 input/lines.txt 後以 sp2-sasm-close-check-rumi-item-20261021-140158-b7 重上佇列
+- 2026-10-28 collect sp2-sasm-close-check-rumi-item-20261021-140158-b7 已回收 secs=175 model=opencode/big-pickle J=717
+- 2026-10-28 /auto-project-run 步驟 4：review sp2-sasm-close-check-rumi-item-20261021-140158-b7：列 1 退回（刪除 NAS 暫存目錄標成本地）、列 2 接受 → 重上 sp3-sasm-close-check-rumi-item-20261021-140158-b7
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -58,3 +61,7 @@ items/close-check-rumi-item-20261021-140158-b7d2-prl-crlf-session-backend-stale-
 ```
 
 照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+
+## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
+
+simply-1 | no | evidence: item:14 (c); STATE.md:68, STATE.md:242 (items/todo-publish-paths-dirty-tree-fallback-20261021.md) | deviation: Next step (c), a new "push only committed changes" fallback when others have WIP, repeats the existing -TempWorktree path and the open todo-publish-paths-dirty-tree-fallback item, so merging it into that item replaces it. The 2026-10-27 merge fix was not applied, so line 14 still has it.

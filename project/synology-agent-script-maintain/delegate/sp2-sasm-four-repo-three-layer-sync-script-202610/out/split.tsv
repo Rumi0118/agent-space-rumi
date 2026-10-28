@@ -1,0 +1,3 @@
+no	piece	label
+1	重驗方式：`ls ~/.claude/scripts/synology-git-backend/` 是否已有四 repo 同步檢查 action。	本地
+2	**建議下一步**：在 synology-agent-script 新增 action，輸入 repo 清單，輸出每層 HEAD、ahead/behind、NAS 髒檔清單，本機純落後時自動 ff-only；push 仍由人判斷。	本地

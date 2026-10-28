@@ -33,16 +33,26 @@ manual: human judgement
 |---|---|---|
 | ts-cls-sasm-close-check-rumi-item-20261020-235000-9e | `delegate/ts-cls-sasm-close-check-rumi-item-20261020-235000-9e/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-close-check-rumi-item-20261020-235000-9e executor=mac-mini reason=same failure: [C2][C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
 | sp-sasm-close-check-rumi-item-20261020-235000-9e | `delegate/sp-sasm-close-check-rumi-item-20261020-235000-9e/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp-sasm-close-check-rumi-item-20261020-235000-9e executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
-| sp2-sasm-close-check-rumi-item-20261020-235000-9e | `delegate/sp2-sasm-close-check-rumi-item-20261020-235000-9e/out/split.tsv` | 待回收 |
+| sp2-sasm-close-check-rumi-item-20261020-235000-9e | `delegate/sp2-sasm-close-check-rumi-item-20261020-235000-9e/out/split.tsv` | 已回收 |
 
 2026-10-27 第 14 輪：ts-cls-sasm-close-check-rumi-item-20261020-235000-9e BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 0、BLOCKED 2、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 1、待回收 0、BLOCKED 2、取消 0；下一步：無
 
 ## Session Log
 
 - 2026-10-27 collect ts-cls-sasm-close-check-rumi-item-20261020-235000-9e BLOCKED secs=174 model=ollama/qwen3.5-9b-16k J=0
 - 2026-10-28 collect sp-sasm-close-check-rumi-item-20261020-235000-9e BLOCKED secs=171 model=ollama/qwen3.5-9b-16k J=0
 - 2026-10-28 /auto-project-run 第 15 輪：sp-sasm-close-check-rumi-item-20261020-235000-9e BLOCKED（[C4] 連兩輪 piece 非逐字或超出 6–120 字），加失敗原因與 input/lines.txt 後以 sp2-sasm-close-check-rumi-item-20261020-235000-9e 重上佇列
+- 2026-10-28 collect sp2-sasm-close-check-rumi-item-20261020-235000-9e 已回收 secs=49 model=opencode/big-pickle J=773
+
+- 2026-10-28 /auto-project-run 機制化：本項是機制缺口的症狀，機制 item 為 [todo-upload-ahead-nas-toctou-and-uncommitted-wip-20261007](todo-upload-ahead-nas-toctou-and-uncommitted-wip-20261007.md)。
+- 2026-10-28 /auto-project-run 步驟 4：review sp2-sasm-close-check-rumi-item-20261020-235000-9e：1 列接受（Claude），不切
+
+## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
+
+simply-1 | no | evidence: items/close-check-rumi-item-20261020-235000-9e4f-sgb-sync-upload-ahead-leaves-uncommitted-on-noise.md:10, :13; SPEC §2.4, §4, §6 | deviation: The per-failure "可直接複製的恢復指令" can be merged into the SPEC §6 `safe_next_action` field. The "-TempWorktree 對自己上傳的殘留不誤判為 overlap" exemption has no source and goes against SPEC §4 / §2.4 (stop by default on out-of-scope dirty files). Line 10 hands the item to the contract-spec item, which is already done.
+
+- 2026-10-28 再現（/auto-project-run synology-agent-script-maintain 移出 c18a 到 agent-workspace token-saving）：`sync-upload-ahead -BaseCommit 4d224c5b` 已 scp 兩檔後才因 synocam runtime 噪音（另一 session 的 `round-20261028*/ci.pid` 等）回 `NOISE_REFUSED`，`side_effects` 列出兩檔已上傳、`requires_user_authorization:true`；照 SKILL 恢復步驟 `publish -IgnoreNoise -Paths <兩檔>` 收尾（b09b6791，verified）。

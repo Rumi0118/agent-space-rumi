@@ -1,0 +1,8 @@
+`sync-upload-ahead -BaseCommit` 的 guard 只比對「上傳的檔案自 base 起上游有沒有改」，沒擋這批刪除與回退，commit 0ed7dab 就推上去了。
+- 腳本裡的祖先檢查（`git merge-base --is-ancestor $base HEAD`，不是後代就 throw）這次沒有擋下，原因待查。
+修復後上游樹與分支樹只差行尾與檔案模式（見 `todo-sgb-publish-lf-normalizes-crlf-files-20261022`）。
+- 本機 clone 的 `origin` 是 NAS 主樹，它會落後真正的上游（git.synology.inc），所以「本機 origin/master」不能當 base；
+`read -Ref origin/master` 印出的 `ref-commit` 才是上游 tip。
+- 發布腳本的 base 一律取 `read -Ref` 回報的 `ref-commit`，不取本機 `origin/master`。
+依 [[simply-check]] 由 fresh 唯讀 subagent 回答，答案行原樣：
+照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。

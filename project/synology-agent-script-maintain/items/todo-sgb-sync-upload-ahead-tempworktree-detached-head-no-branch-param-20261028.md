@@ -32,3 +32,28 @@ sync-upload-ahead -TempWorktree refused: the NAS main tree is on a detached HEAD
 ```reverify
 manual: 檢查 synology-git-backend.ps1 的 sync-upload-ahead 是否已有可在 detached HEAD 主樹下指定發布分支的參數；有則現象不成立
 ```
+
+## 2026-10-28 /auto-project-run 合併
+
+下列 item 與本項可一起處理，已併入本項（原 item 封存為 `merged-`）：
+- [todo-sgb-stale-rebase-merge-autostash-recover-20261021](../archive/merged-sgb-stale-rebase-merge-autostash-recover-20261021.md)：rebase-merge 殘留的成因（--autostash）已移除；剩下 detached HEAD 情境與本項重疊
+
+## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
+
+simply-1 | no | evidence: item:25-30; Synology-git-backend-SPEC.md §2.4, §2.5, §4 action table | deviation: The new opt-in `-BranchName` parameter points to no SPEC section or user ruling. Refusing on a detached main tree is the SPEC §2.4 fail-closed behaviour, not a proven contract defect (§2.5), and existing actions in the §4 table (`push-files`, or `merge-ff` once the tree is fixed) can be used instead of a new parameter.
+
+## 本地佇列
+
+2026-10-28 `/auto-project-run` 步驟 4 上佇列（Split）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-sync-upload-ahead-tempworktree-detached-head-no-branch-param-20261028.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| sp3-sasm-sgb-sync-upload-ahead-tempworktree-detac | `delegate/sp3-sasm-sgb-sync-upload-ahead-tempworktree-detac/out/split.tsv` | 待回收 |
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：回收
+- 回收前不要自行製作
+
+## Session Log
+- 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-sgb-sync-upload-ahead-tempworktree-detac

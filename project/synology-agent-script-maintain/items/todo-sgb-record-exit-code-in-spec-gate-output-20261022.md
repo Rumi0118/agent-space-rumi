@@ -21,11 +21,15 @@ fetch-upstream-ref 項的 `/gate-qa` note：修復後那次 `/sgb-spec-gate` 的
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-sgb-record-exit-code-in-spec-gate-output | `delegate/ts-cls-sasm-sgb-record-exit-code-in-spec-gate-output/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-sgb-record-exit-code-in-spec-gate-output executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+| sp3-sasm-sgb-record-exit-code-in-spec-gate-output | `delegate/sp3-sasm-sgb-record-exit-code-in-spec-gate-output/out/split.tsv` | 待回收 |
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 0、待回收 1、BLOCKED 1、取消 0；下一步：回收
 
 ## Session Log
 
 - 2026-10-28 collect ts-cls-sasm-sgb-record-exit-code-in-spec-gate-output BLOCKED secs=142 model=ollama/qwen3.5-9b-16k J=0
+
+- 2026-10-28 /auto-project-run 機制化：本項是機制缺口的症狀，機制 item 為 [todo-sgb-spec-gate-regression-guard-20261021](todo-sgb-spec-gate-regression-guard-20261021/item.md)。
+- 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-sgb-record-exit-code-in-spec-gate-output

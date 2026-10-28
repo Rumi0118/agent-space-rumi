@@ -87,3 +87,5 @@ gate-qa 鏡像 item 結案（上游 fc5f6d83）又產生 `archive/done-todo-gate
 - asset-maintenance 的待辦列已全部改成 markdown 連結（`done-state-index-link-format-vs-consistency-check`），`archive_item.py` 找得到待辦列，但更新已完成表時回 `done index: header not found`（表頭 `| 項目 | 檔案 |`）。重現：`python -I <archive_item.py> <只含 STATE.md、items/、archive/ 的複本> mid-orphan-pages test-only --prefix done` → exit=1。
 - 驗收已併入上方 Done criteria（第三種版面）。
 - 原 item：`/home/jenkins/agent-workspace/asset-maintain/asset-maintenance/archive/merged-archive-item-two-column-done-table.md`。
+
+- 2026-10-28 再現（/auto-project-run synology-agent-script-maintain）：該專案已完成表頭是 `| 日期 | 摘要 | 檔案 |`，`archive_item.py` 對 36 個 item 全部回 `done index: header not found`（exit 1，未改動）；本輪改以其 `remove_pending_row`／`sync_heading_counts`／`move_item`／`rewrite_links_in_tree` 加自寫完成列組合封存。另：`remove_pending_row` 掃整份 STATE.md，已完成表裡若有文字連結指向同一 item 會被一起刪（本輪 `todo-sgb-stale-rebase-merge-autostash-recover-20261021` 撞到，得 2 列），呼叫端需限定在待辦表。

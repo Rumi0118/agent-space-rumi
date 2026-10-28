@@ -1,0 +1,12 @@
+LINT PASS task=sp2-sasm-close-check-rumi-item-20261022-110000-a3
+NOTE results are placed and committed by the caller, never by the executor
+PREFLIGHT PASS executor=mac-mini model=qwen3.5-9b-16k
+ROUND 1 free-models (runner=opencode, models=opencode/big-pickle,opencode/space-bunny-free,opencode/cat-jam-free, stall limit 90s) record=.prl/mac-mini/round-1
+FREE model=opencode/big-pickle secs=46 class=wrong reason=check.sh failed (see delegate-report.txt)
+FREE model=opencode/space-bunny-free secs=3 class=unusable reason=executor exit code 1 (see run.2.log)
+FREE model=opencode/cat-jam-free secs=4 class=unusable reason=executor exit code 1 (see run.3.log)
+ROUND 1 local-ollama (free models gave: executor exit code 1 (see run.3.log)); queueing for the local model, wait limit 31536000 s
+WRONG round 1 ended without a passing product: check.sh failed (see delegate-report.txt) failed=[C4] (kept in .prl/mac-mini/round-1)
+ROUND 2 free-models (runner=opencode, models=opencode/big-pickle, stall limit 90s) record=.prl/mac-mini/round-2
+VERIFY PASS task=sp2-sasm-close-check-rumi-item-20261022-110000-a3 executor=mac-mini phase=free
+PRL PASS task=sp2-sasm-close-check-rumi-item-20261022-110000-a3 executor=mac-mini phase=free RESULT PASS task=sp2-sasm-close-check-rumi-item-20261022-110000-a3 model=opencode/big-pickle secs=210 reason=ok est-saved=~655tok

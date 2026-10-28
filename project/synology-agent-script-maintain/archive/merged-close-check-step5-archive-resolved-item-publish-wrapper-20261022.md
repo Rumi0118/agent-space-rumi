@@ -48,4 +48,4 @@ items/todo-close-check-step5-archive-resolved-item-publish-wrapper-20261022.md |
 
 ## 封存（2026-10-28，/auto-project-run 第 15 輪）
 
-併入 [todo-remote-item-archive-one-command-via-backend-20261025](../items/todo-remote-item-archive-one-command-via-backend-20261025.md)：close-check 第 5 步封存已解決 item 的發布：用同一條「遠端 item 一次封存」動作完成，不另寫 wrapper。
+併入 [todo-remote-item-archive-one-command-via-backend-20261025](merged-remote-item-archive-one-command-via-backend-20261025.md)：close-check 第 5 步封存已解決 item 的發布：用同一條「遠端 item 一次封存」動作完成，不另寫 wrapper。

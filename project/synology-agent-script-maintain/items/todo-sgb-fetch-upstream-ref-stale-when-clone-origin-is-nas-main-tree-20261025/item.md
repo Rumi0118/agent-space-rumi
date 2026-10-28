@@ -98,7 +98,7 @@
 | b3-docs-versions | COMPLETE | `b3-context-complete.record.json` | exec-20261028-sgb-real-upstream-tip-b3 | 83 全 GREEN，audit 行已寫入 |
 
 - 2026-10-28 基準線（Contract commit 之後、第一個 branch 之前）：backend `tests/run-offline.ps1` -> `OFFLINE-TESTS: run=21 green=21 red=0 skipped-live=13`、`OFFLINE-TESTS-EXIT: 0`；backend `run-self-tests.ps1` -> `SELF-TESTS: run=24 green=24 red=0`、`SELF-TESTS-EXIT: 0`；`check-sgb-spec.ps1 -SpecPath Synology-git-backend-SPEC.md` -> `SUMMARY mismatches=0`；wrapper `run-self-tests.ps1` -> `SELF-TESTS: run=14 green=8 red=6`、`SELF-TESTS-EXIT: 1`（原本就紅，不是本次造成：nas-leg-msys-warning、ps1-ascii-and-portability、readme-shared-config-backend-transport、skill-md-seven-classifications、synology-git-backend-invariants-reverified 等是 runner 的 lint 擋「讀 repo 外路徑／原始碼含 SSH、git fetch 字樣」，另開 todo、不擋 COMPLETE；本次在 wrapper 新增的測試要通過這個 lint，所以不讀 repo 外路徑、原始碼不寫 ssh／git fetch 字樣）。
-- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；已交接（`/local-item --handoff`），之後由 `/project-run` 自己做這些工作。
+- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
 - 另開 todo：`items/todo-synology-agent-script-self-tests-lint-reds-20261028.md`（wrapper 6 項原本就紅）。
 
 ## 合併（2026-10-27，/auto-project-run 第 14 輪步驟 3）

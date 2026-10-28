@@ -1,0 +1,3 @@
+no	file	content	verdict
+1	out/split.tsv	1 | 3. NAS `/home/jenkins/prl-pub`、`/home/jenkins/prl-pub2` 為本次發布暫存目錄，因 hook 擋遞迴強制刪除未能清除。 | 本地	退回：這是刪除 NAS 暫存目錄，屬不可逆動作，local-queue 硬限制不交腳本決定
+2	out/split.tsv	2 | manual: memory 與 NAS 暫存目錄現況需人工判斷是否已處理 | Claude	接受
