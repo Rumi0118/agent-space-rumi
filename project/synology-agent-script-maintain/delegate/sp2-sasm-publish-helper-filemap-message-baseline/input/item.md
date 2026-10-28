@@ -1,0 +1,46 @@
+---
+source: close-check-rumi Intent 2
+original_date: 2026-10-19
+status: todo
+---
+
+## 2026-10-19 新增待辦：`sync-upload-ahead` 發布每次都要手組 filemap／message／baseline
+
+**現象**：
+- 發布到 NAS 倉庫（尤其有他人 WIP 要用 `-TempWorktree`）時，每次都要：寫 `-FileMapFile`、寫 `-MessageFile`、對已存在檔案先做 baseline 讀取、路徑避開反斜線陷阱、發布後在 NAS 端補 `git merge --ff-only origin/master`。2026-10-19 單一 session 內做了多次，每次都是同一套步驟。
+- 重驗方式：`ls ~/.claude/skills/synology-git-backend/script/` 看是否已有把「檔案清單＋訊息＋baseline＋發布後 ff」包成單一指令的腳本；沒有即現象成立。
+
+**為什麼是固定動作（不需 LLM）**：輸入只有「檔案清單、訊息、目標 repo」，其餘步驟固定，成功與否可用 exit code 判斷。
+
+**建議下一步**：
+- 新增包裝腳本（例如 `publish-files.ps1 -Repo <name> -Files <list> -Message <text> [-TempWorktree]`），內建 baseline 讀取、正斜線正規化、發布後的 NAS 端 ff。
+- 與 [[todo-upload-ahead-squash-messages-and-lone-cr-20261016]]、[[todo-upload-ahead-nas-toctou-and-uncommitted-wip-20261007]] 同一個腳本一起處理較合理。
+
+## 追記（2026-10-21）：`-TempWorktree` 發布後，自己剛發布的檔案無法再正常覆寫
+
+**現象**：
+- agent-workspace 5202dc0c 用 `sync-upload-ahead -TempWorktree` 發布了 `asset-maintain/project-running-maintain/items/todo-asset-set-tests-self-hardcoded-mirrors-path.md`（origin 版本 sha256 4e5143a6…）。
+- 同一 session 要撤回這次追加，先 `-Action read -LocalFile` 取 baseline，讀到的是 NAS 主樹的舊版（ca907633…），因為 `-TempWorktree` 發布後 NAS 主樹仍落後 origin。
+- 接著寫回時被拒：「remote changed since you last read it」。只剩 `-Force` 或手改 `.basehash` 能過，兩者都不允許。撤回因此卡住，記在 agent-workspace d778d242 的 `todo-self-tests-not-run-fail-closed-anywhere/item.md` 交接段。
+
+**缺口**：`read` 取 baseline 的來源（NAS 主樹）和寫入比對的來源（origin）在 `-TempWorktree` 發布後不一致，agent 沒有合法的方式覆寫自己剛發布的檔案。
+
+**方向**：二選一或都做——`read` 新增從 origin/master 讀取並記 baseline 的選項；或 `sync-upload-ahead -TempWorktree` 發布成功後，NAS 主樹沒有本地改動時自動 `git merge --ff-only origin/master`（即本 item 原「發布後的 NAS 端 ff」）。
+
+**驗收**：重現上述順序（TempWorktree 發布 → read → 改寫 → 發布）不需 `-Force` 即成功；tests 涵蓋此情境。
+
+## 追記（2026-10-21，close-check-rumi Intent 2）：發布後本機 Windows clone 對齊與「baseline 讀回再還原」也是固定動作
+
+**現象**：
+- 2026-10-21 單一 session 發布 agent-workspace／agent-space-rumi 約 6 次，每次發布後本機 clone 都落後遠端，要手動 `git fetch` → `git reset -q origin/master`（必要時再 path-scoped checkout）；遇「本地檔無 baseline」被拒時，又要手動做「核對遠端 sha＝編輯前版本 → 備份自己的修改 → `read` 遠端到 LocalFile → 還原修改 → 重送」。兩段都是同一套步驟，不需 LLM 判斷，成功可用 sha 比對與 exit code 判斷。
+- 他人 WIP 在同一 repo 時，`sync-upload-ahead` 在 commit 階段被噪音擋下，需手動改用 `-IgnoreNoise` 重送。
+- 重驗方式：`grep -n "reset -q origin\|read-then-restore\|restore-baseline" ~/.claude/skills/synology-git-backend/synology-git-backend.ps1`；沒有命中即現象成立。
+
+**建議下一步**（併入本 item 的包裝腳本範圍，不另開 item）：
+- 發布成功後自動對齊本機 clone（`fetch` + `reset -q origin/<branch>`，工作區有未提交異動時只報告不動）。
+- 新增 `-Action restore-baseline`（或在寫入前自動執行）：驗證遠端 sha 等於編輯前版本後，自動「備份→read→還原→重送」，不經 `-Force`。
+- 寫入被他人噪音擋下時，提示並支援以 `-IgnoreNoise` 只送自己的路徑。
+
+**後續（2026-10-21）**：同一天稍後，另一個 session 的發布（agent-workspace `8563a530`）把 NAS 主樹帶到最新，`read` 的 baseline 才和 origin 一致，撤回才得以照一般流程發布（agent-workspace `3fc171d4`）。缺口本身沒有修好：能不能覆寫，取決於有沒有別人剛好同步主樹。驗收條件不變。
+
+**後續（2026-10-21，project-run-local v0.3.0 發布）**：本輪發布 agent-framework 兩個 commit（871d121、8381131）時又手寫了 python 包裝：每個檔先 `read` 取基線、複製成品、組 `-FileMapFile`、`push-files -Message`，刪檔用 `remove-commit -Paths -MessageFile`（一個 commit 一個訊息檔），還要在發布後 `git fetch` + `git reset origin/master` 對齊本機 clone。這就是本項要包的固定流程，驗收條件不變。

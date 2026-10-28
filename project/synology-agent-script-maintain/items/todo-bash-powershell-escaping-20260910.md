@@ -67,7 +67,8 @@ PowerShell 展開的變數，外層 Bash 字串一律用單引號；若內容本
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-bash-powershell-escaping | `delegate/ts-cls-sasm-bash-powershell-escaping/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-bash-powershell-escaping executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
-| sp-sasm-bash-powershell-escaping-20260910 | `delegate/sp-sasm-bash-powershell-escaping-20260910/out/split.tsv` | 待回收 |
+| sp-sasm-bash-powershell-escaping-20260910 | `delegate/sp-sasm-bash-powershell-escaping-20260910/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp-sasm-bash-powershell-escaping-20260910 executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+| sp2-sasm-bash-powershell-escaping-20260910 | `delegate/sp2-sasm-bash-powershell-escaping-20260910/out/split.tsv` | 待回收 |
 
 2026-10-27 第 14 輪：ts-cls-sasm-bash-powershell-escaping BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
 
@@ -81,11 +82,13 @@ PowerShell 展開的變數，外層 Bash 字串一律用單引號；若內容本
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 0、待回收 0、BLOCKED 2、取消 0；下一步：處理 BLOCKED
 
 ## Session Log
 
 - 2026-10-27 collect ts-cls-sasm-bash-powershell-escaping BLOCKED secs=174 model=ollama/qwen3.5-9b-16k J=0
+- 2026-10-28 collect sp-sasm-bash-powershell-escaping-20260910 BLOCKED secs=176 model=ollama/qwen3.5-9b-16k J=0
+- 2026-10-28 /auto-project-run 第 15 輪：sp-sasm-bash-powershell-escaping-20260910 BLOCKED（[C4] 連兩輪 piece 非逐字或超出 6–120 字），加失敗原因與 input/lines.txt 後以 sp2-sasm-bash-powershell-escaping-20260910 重上佇列
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 

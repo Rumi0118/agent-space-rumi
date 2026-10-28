@@ -28,4 +28,16 @@ items/todo-backend-lacks-nas-command-exec-action.md | simply-1 | no | evidence: 
 
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
-| sp-sasm-backend-lacks-nas-command-exec-action | `delegate/sp-sasm-backend-lacks-nas-command-exec-action/out/split.tsv` | 待回收 |
+| sp-sasm-backend-lacks-nas-command-exec-action | `delegate/sp-sasm-backend-lacks-nas-command-exec-action/out/split.tsv` | 已回收 |
+
+## State Tracker
+
+- 本地佇列：已回收 1、待回收 0、BLOCKED 0、取消 0；下一步：無
+
+## Session Log
+
+- 2026-10-28 collect sp-sasm-backend-lacks-nas-command-exec-action 已回收 secs=133 model=ollama/qwen3.5-9b-16k J=710
+
+## 分類檢查（2026-10-28，/auto-project-run 第 15 輪）
+
+sp-sasm-backend-lacks-nas-command-exec-action 的 split.tsv 8 列，Claude 逐列對照原文，全部退回（review.tsv：`delegate/sp-sasm-backend-lacks-nas-command-exec-action/review.tsv`，review-check OK accepted=0 rejected=8）：第 1–4 列要改 backend 動作並依 SPEC 設計，是判斷工作，應為 Claude；第 5 列只說明補上後的用途；第 6–8 列是 simply-check 修正原則。本項無可切的本地列。

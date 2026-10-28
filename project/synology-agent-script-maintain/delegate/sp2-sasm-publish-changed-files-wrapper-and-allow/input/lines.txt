@@ -1,0 +1,9 @@
+source: close-check-rumi (close-session-check Intent 2)
+original_date: 2026-10-16
+status: todo
+priority: 一般
+## 2026-10-16 新增待辦：兩個重複做的固定動作，不需要 LLM 介入
+### A. 「write 多檔 + publish + 本機對齊 origin」包成單一動作
+重驗方式：`ls ~/.claude/scripts/synology-git-backend/` 與 `synology-agent-script` 的 action 清單中仍沒有此類單一 action 即成立。
+### B. allow rule 不隨 `/space-install` 同步到其他電腦
+重驗方式：`grep -c "Bash(date)" ~/.claude/agent-space-rumi/install/manifest/*.json` 為 0 即成立。

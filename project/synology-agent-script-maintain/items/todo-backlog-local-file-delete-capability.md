@@ -26,17 +26,20 @@ status: todo
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-backlog-local-file-delete-capability | `delegate/ts-cls-sasm-backlog-local-file-delete-capability/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-backlog-local-file-delete-capability executor=mac-mini reason=same failure: [C2] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
-| sp-sasm-backlog-local-file-delete-capability | `delegate/sp-sasm-backlog-local-file-delete-capability/out/split.tsv` | 待回收 |
+| sp-sasm-backlog-local-file-delete-capability | `delegate/sp-sasm-backlog-local-file-delete-capability/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp-sasm-backlog-local-file-delete-capability executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+| sp2-sasm-backlog-local-file-delete-capability | `delegate/sp2-sasm-backlog-local-file-delete-capability/out/split.tsv` | 待回收 |
 
 2026-10-27 第 14 輪：ts-cls-sasm-backlog-local-file-delete-capability BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 0、待回收 0、BLOCKED 2、取消 0；下一步：處理 BLOCKED
 
 ## Session Log
 
 - 2026-10-27 collect ts-cls-sasm-backlog-local-file-delete-capability BLOCKED secs=154 model=ollama/qwen3.5-9b-16k J=0
+- 2026-10-28 collect sp-sasm-backlog-local-file-delete-capability BLOCKED secs=160 model=ollama/qwen3.5-9b-16k J=0
+- 2026-10-28 /auto-project-run 第 15 輪：sp-sasm-backlog-local-file-delete-capability BLOCKED（[C4] 連兩輪 piece 非逐字或超出 6–120 字），加失敗原因與 input/lines.txt 後以 sp2-sasm-backlog-local-file-delete-capability 重上佇列
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 

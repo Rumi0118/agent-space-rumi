@@ -1,0 +1,17 @@
+source: close-check-rumi Intent 2
+original_date: 2026-10-19
+status: todo
+## 2026-10-19 新增待辦：`sync-upload-ahead` 發布每次都要手組 filemap／message／baseline
+**現象**：
+- 重驗方式：`ls ~/.claude/skills/synology-git-backend/script/` 看是否已有把「檔案清單＋訊息＋baseline＋發布後 ff」包成單一指令的腳本；沒有即現象成立。
+**為什麼是固定動作（不需 LLM）**：輸入只有「檔案清單、訊息、目標 repo」，其餘步驟固定，成功與否可用 exit code 判斷。
+**建議下一步**：
+## 追記（2026-10-21）：`-TempWorktree` 發布後，自己剛發布的檔案無法再正常覆寫
+**缺口**：`read` 取 baseline 的來源（NAS 主樹）和寫入比對的來源（origin）在 `-TempWorktree` 發布後不一致，agent 沒有合法的方式覆寫自己剛發布的檔案。
+**驗收**：重現上述順序（TempWorktree 發布 → read → 改寫 → 發布）不需 `-Force` 即成功；tests 涵蓋此情境。
+## 追記（2026-10-21，close-check-rumi Intent 2）：發布後本機 Windows clone 對齊與「baseline 讀回再還原」也是固定動作
+- 他人 WIP 在同一 repo 時，`sync-upload-ahead` 在 commit 階段被噪音擋下，需手動改用 `-IgnoreNoise` 重送。
+**建議下一步**（併入本 item 的包裝腳本範圍，不另開 item）：
+- 發布成功後自動對齊本機 clone（`fetch` + `reset -q origin/<branch>`，工作區有未提交異動時只報告不動）。
+- 新增 `-Action restore-baseline`（或在寫入前自動執行）：驗證遠端 sha 等於編輯前版本後，自動「備份→read→還原→重送」，不經 `-Force`。
+- 寫入被他人噪音擋下時，提示並支援以 `-IgnoreNoise` 只送自己的路徑。

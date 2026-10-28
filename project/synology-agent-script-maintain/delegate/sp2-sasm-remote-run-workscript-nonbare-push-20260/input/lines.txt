@@ -1,0 +1,20 @@
+source: STATE.md
+source_heading: "2026-09-11 新增待辦（兩則）：scp+ssh 腳本執行模式建議固化為 work-script、rumi725p non-bare-repo push 限制補記"
+original_date: 2026-09-11
+status: todo
+## 2026-09-11 新增待辦（兩則）：scp+ssh 腳本執行模式建議固化為 work-script、rumi725p non-bare-repo push 限制補記
+### 待辦一：「本機寫 script 檔 → scp 到 /tmp → ssh 執行 bash」建議固化成可重用 work-script
+**建議方向**：評估固化成一支小型 work-script，介面比照：
+remote-run.sh <本機script路徑> [--host rumi725p.synology.me] [--port 23231] [--remote-dir /tmp]
+內部固定完成「scp 上傳 → ssh 執行 → 印出遠端 stdout/stderr → 清理 /tmp 暫存檔」四步，取代每次手動組 scp+ssh 兩段呼叫。
+**disposition**：待評估（是否固化需 Six Dimensions 稽核裁決，非本次記錄動作本身能決定）。
+**Priority**：Low-Medium（純屬效率優化，非事故性缺陷；但巢狀 quoting 失敗本 session 內即重複發生多次，長期發生頻率可觀）。
+### 待辦二：補記 rumi725p 是 non-bare repo 且 checked-out `master` 分支，無法被直接 `git push` 進去
+**disposition**：待補記（本次僅記錄現象與已驗證的解法，是否需要調整既有工具/文件由後續處理者裁決）。
+**Priority**：Medium（屬於會被其他機器/使用者重複踩到的環境限制，一旦漏未記載會導致下次又浪費一輪 push 失敗排查）。
+### 2026-09-30 補充：第二次復發（`agent-space-rumi` repo，同一 host 不同 repo 路徑）
+remote: error: refusing to update checked out branch: refs/heads/master
+remote: error: By default, updating the current branch in a non-bare repository
+! [remote rejected] master -> master (branch is currently checked out)
+error: failed to push some refs to 'ssh://rumi725p.synology.me:23231/home/jenkins/agent-space-rumi'
+**Priority**：Medium（環境限制本身已記錄過一次仍未固化，第二次獨立復發印證了「待辦一」work-script 固化的 ROI 在上升）。

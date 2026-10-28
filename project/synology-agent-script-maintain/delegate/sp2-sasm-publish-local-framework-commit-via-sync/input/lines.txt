@@ -1,0 +1,14 @@
+source: close-check-rumi 收尾（Intent 2，2026-10-18 local-ai-delegate v0.7.0 發布）
+original_date: 2026-10-18
+status: todo
+## 「把本機 agent-framework 的 commit 發布到 NAS」做成單一腳本動作
+1. 用 `git show <commit>:<path>` 匯出每個檔案的 LF blob（clone 是 `core.autocrlf=true`，直接上傳工作區檔案會帶 CRLF）。
+2. 組 `-FileMapFile`（`{local, remote}` JSON）與訊息檔。
+3. 對每個已追蹤檔案先 `read` 一次建立 `.basehash`，否則 baseline guard 回「no baseline recorded」；讀完再把內容還原。
+4. 不帶 `-Force` 上傳（`-Force` 會被 PreToolUse hook 擋下，需要使用者明確授權，不能拿來繞）。
+5. 驗證 NAS HEAD 與檔案雜湊，再 `fetch` + `merge --ff-only` 對齊本機。
+這次 7 個檔案前後重做了兩輪，共多花約十來次工具呼叫，並在 heredoc 內寫 `\n`／`\0` 被轉義弄壞腳本。
+重驗方式：`ls ~/.claude/skills/synology-git-backend/` 與 `synology-agent-script` 的 action 清單中仍沒有「發布本機 commit」這類單一 action 即成立。
+**建議下一步**：
+- 與 [[todo-publish-changed-files-wrapper-and-allow-rule-sync-20261016]] 的 A 項合併設計，避免做出兩個相近的 action。
+## 2026-10-22 補充

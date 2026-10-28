@@ -1,0 +1,6 @@
+status: todo
+# 2026-09-21 新增待辦：資產改名／STATE.md 重整後，README.md「目標」節未同步更新的風險
+- 本次（2026-09-21）修正 `synology-agent-script-maintain/README.md` 時發現：其「目標」節仍描述
+- 根因：資產改名（`synology-git-tools`→`synology-agent-workspace`→`synology-agent-script`）與
+- 建議（機械式檢查，不需要 LLM 介入判斷細節，只需執行）：每次對本專案做「資產改名」或
+- 狀態：待評估是否要固化成腳本／checklist 項目，或維持人工每次改名時順手檢查。

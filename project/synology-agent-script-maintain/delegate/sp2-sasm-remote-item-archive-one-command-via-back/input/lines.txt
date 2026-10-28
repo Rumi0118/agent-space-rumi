@@ -1,0 +1,8 @@
+# 2026-10-25 遠端 project 的 item 結案封存沒有一指令做法，要手動搬＋重寫連結＋補 STATE
+- 步驟固定、不需 LLM 判斷，每次 item 結案都會重複。
+```reverify
+manual: needs ssh — 需對遠端實際跑 backend move／write／publish 才能重現，無本機可機械判定
+## 為什麼 agent 不能直接處理
+## 建議下一步
+- 補 `tests/self` 案例：搬移後 STATE 列、連結重寫、`check-state-items-consistency.ps1` exit 0。
+- 參照：agent-workspace `asset-maintain/token-saving/archive/done-local-acceptance-mechanism/item.md` 為本輪手動結案的實例。

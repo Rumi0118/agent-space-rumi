@@ -1,0 +1,8 @@
+source: STATE.md
+original_date: 2026-09-11
+status: todo
+disposition_note: 根因查證已完成，可靠性強化功能仍待評估
+## 2026-09-11 新增待辦：`synology-git-backend.ps1` 兩項可靠性補強（write 缺遠端校驗、noise-guard 無差別 fail-closed）+ 快取/log 誤寫入唯讀 clone 根因
+**來源**：`C--ClaudeCode` session，`/close-session-check` 收尾檢查（Intent 1 + Intent 2），使用者指示記錄到本專案。
+- Line 825：`$cachePath = Join-Path $PSScriptRoot 'auto-sync-cache.json'`
+**disposition**：待評估（是否修改、優先順序由後續稽核裁決，非本次記錄動作能決定）。

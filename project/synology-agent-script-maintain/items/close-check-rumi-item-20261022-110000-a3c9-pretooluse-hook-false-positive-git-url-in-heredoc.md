@@ -28,7 +28,8 @@ manual: hook 規則是否仍誤判需讀 hook 原始碼與重現，無法機械�
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-close-check-rumi-item-20261022-110000-a3 | `delegate/ts-cls-sasm-close-check-rumi-item-20261022-110000-a3/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-close-check-rumi-item-20261022-110000-a3 executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
-| sp-sasm-close-check-rumi-item-20261022-110000-a3 | `delegate/sp-sasm-close-check-rumi-item-20261022-110000-a3/out/split.tsv` | 待回收 |
+| sp-sasm-close-check-rumi-item-20261022-110000-a3 | `delegate/sp-sasm-close-check-rumi-item-20261022-110000-a3/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp-sasm-close-check-rumi-item-20261022-110000-a3 executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+| sp2-sasm-close-check-rumi-item-20261022-110000-a3 | `delegate/sp2-sasm-close-check-rumi-item-20261022-110000-a3/out/split.tsv` | 待回收 |
 
 2026-10-27 第 14 輪：ts-cls-sasm-close-check-rumi-item-20261022-110000-a3 BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
 
@@ -42,8 +43,10 @@ manual: hook 規則是否仍誤判需讀 hook 原始碼與重現，無法機械�
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 0、待回收 0、BLOCKED 2、取消 0；下一步：處理 BLOCKED
 
 ## Session Log
 
 - 2026-10-27 collect ts-cls-sasm-close-check-rumi-item-20261022-110000-a3 BLOCKED secs=188 model=ollama/qwen3.5-9b-16k J=0
+- 2026-10-28 collect sp-sasm-close-check-rumi-item-20261022-110000-a3 BLOCKED secs=142 model=ollama/qwen3.5-9b-16k J=0
+- 2026-10-28 /auto-project-run 第 15 輪：sp-sasm-close-check-rumi-item-20261022-110000-a3 BLOCKED（[C4] 連兩輪 piece 非逐字或超出 6–120 字），加失敗原因與 input/lines.txt 後以 sp2-sasm-close-check-rumi-item-20261022-110000-a3 重上佇列

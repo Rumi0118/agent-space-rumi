@@ -32,7 +32,8 @@ close-session-check 規定「加入待辦」與「動手固化」是兩件事；
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-fresh-project-copy-fetch-and-baseline-re | `delegate/ts-cls-sasm-fresh-project-copy-fetch-and-baseline-re/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-fresh-project-copy-fetch-and-baseline-re executor=mac-mini reason=same failure: [C2] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
-| sp-sasm-fresh-project-copy-fetch-and-baseline-re | `delegate/sp-sasm-fresh-project-copy-fetch-and-baseline-re/out/split.tsv` | 待回收 |
+| sp-sasm-fresh-project-copy-fetch-and-baseline-re | `delegate/sp-sasm-fresh-project-copy-fetch-and-baseline-re/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp-sasm-fresh-project-copy-fetch-and-baseline-re executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+| sp2-sasm-fresh-project-copy-fetch-and-baseline-re | `delegate/sp2-sasm-fresh-project-copy-fetch-and-baseline-re/out/split.tsv` | 待回收 |
 
 2026-10-27 第 14 輪：ts-cls-sasm-fresh-project-copy-fetch-and-baseline-re BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
 
@@ -42,11 +43,13 @@ close-session-check 規定「加入待辦」與「動手固化」是兩件事；
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 0、待回收 0、BLOCKED 2、取消 0；下一步：處理 BLOCKED
 
 ## Session Log
 
 - 2026-10-27 collect ts-cls-sasm-fresh-project-copy-fetch-and-baseline-re BLOCKED secs=182 model=ollama/qwen3.5-9b-16k J=0
+- 2026-10-28 collect sp-sasm-fresh-project-copy-fetch-and-baseline-re BLOCKED secs=147 model=ollama/qwen3.5-9b-16k J=0
+- 2026-10-28 /auto-project-run 第 15 輪：sp-sasm-fresh-project-copy-fetch-and-baseline-re BLOCKED（[C4] 連兩輪 piece 非逐字或超出 6–120 字），加失敗原因與 input/lines.txt 後以 sp2-sasm-fresh-project-copy-fetch-and-baseline-re 重上佇列
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -57,3 +60,9 @@ items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md | simply-1 |
 ```
 
 照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+
+## 合併（2026-10-28，/auto-project-run 第 15 輪）
+
+以下 item 與本項為同一機制缺口，修好本項就一起解決，併入本項處理：
+
+- [merged-nas-project-consistency-check-wrapper-20261009](../archive/merged-nas-project-consistency-check-wrapper-20261009.md)：NAS 專案一致性檢查入口：與 fresh project copy 的取回專案副本／重讀基準同一條路，一致性檢查在取回的副本上跑

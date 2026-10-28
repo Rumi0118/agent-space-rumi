@@ -1,0 +1,10 @@
+source: close-check-rumi session 2026-10-21
+source_heading: "publish -Paths 在 NAS 工作樹有他人未提交檔時 pull --rebase 失敗，只能手動繞過"
+original_date: 2026-10-21
+status: todo
+disposition_note: 未實作，需使用者裁示是否加入工具層
+## 2026-10-21 新增待辦：`synology-git-backend.ps1 -Action publish -Paths` 遇到 NAS 工作樹有他人未提交檔時失敗，改成暫時 worktree 推送
+**來源**：本 session（token-saving `todo-reverify-remote-ssh-checks` 收尾）`/close-check-rumi` Intent 2，固定動作、不需 LLM 判斷。
+**為什麼 agent 不能直接處理**：修改 `synology-git-backend.ps1` 是治理資產變更，需使用者裁示；且 stash／autostash 會動到他人檔案，不能當作替代。
+## 追加（2026-10-21，/auto-project-run）
+- 本項在 STATE.md 無索引列（ORPHANED，封存前即存在）；依 /auto-project-run 規則本輪不補，記於 [[todo-item-created-without-state-row-20261021]]。
