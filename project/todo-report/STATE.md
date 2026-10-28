@@ -18,7 +18,7 @@
 - 使用者提供 SRM 時程表（2026_Router Schedule Overview，週報 SRM 標題後「時程」連結），查法記進 README。VPN plus server 預定完成日 10/29 與時程表 VPNPlus 1.4.12 Rolling Release 起日一致（10_23、10_30 分頁相同）；[Android] DS Router 2.2.0 已從 10_30 分頁消失（10_23 為 Rolling Release 10/27～10/29）。
 - 本機 `reports/2026-WK42.md` 依線上週報同步：使用者自行改了 SRM（Android 兩項移到 Completed、VPN plus server 加 Client 升級測試 26762、升級測試都 Done、加時程連結、iOS 與 SRM 1.4 為 TBD）、階段 4 Working、週次日期等。
 - 線上週報 WK42 的「iOS VPN plus app & DS router app - TBD」拆成「iOS VPN plus app - (預定完成日：11/18)」「iOS DS router app - (預定完成日：12/08)」（使用者要求，日期取 SRM 時程表 Rolling Release）。用新工具 `tools/replace_para.py` 換段、格式照原段；My Drive 試轉驗證後刪除試轉檔，覆蓋前 modified_time 未變，覆蓋後 `cmp_docx.py`：只有這段被換成兩段，format diffs 0，comments 30、bookmarks 55、media 2、hyperlinks 945、colored shd 170 全同。
-  - 覆蓋前備份：My Drive `Rumi_2026_Weekly_Report_backup_20261028.odoc`（https://office.synology.com/oo/r/1ATGh6HLFtVg4dMLGQeAkVPy9w7FJR1t ），使用者確認不需要後可刪。
+  - 覆蓋前備份：My Drive `Rumi_2026_Weekly_Report_backup_20261028.odoc`（https://office.synology.com/oo/r/1ATGh6HLFtVg4dMLGQeAkVPy9w7FJR1t ），2026-10-28 使用者確認後已刪。
 - 本機 openpyxl 安裝壞掉（缺 `__init__.py`），`python -m pip install --force-reinstall --no-deps openpyxl==3.1.5` 修好。
 
 ### 2026-10-27
@@ -31,10 +31,10 @@
   - qc-dashboard：試過在 Browser pane 開，本機 Browser pane 不支援外部網址，改由使用者提供數字。
 - Auto 10/29 會議：「Rumi:」四階段補充草稿寫在 `meetings/auto-monthly/2026-10.md`「2026-10-27 更新」，待使用者確認；專案進度表格不動。
 - WK42 寫進線上週報（2026-10-27）：直接 import md 貼上格式跟 WK41 有落差，使用者要求自動處理。改成整份覆蓋（`tools/gen_wk_docx.py` 以 WK41 段落為樣板產生 WK42 → `tools/splice_week.py` 插在 WK41 前並保留螢光標記 → `office import --conflict-action overwrite`），永久連結不變。驗證：WK42 之前 13 段、WK41 起 3333 段格式與文字 0 差異，comments／bookmarks／media／hyperlinks／highlights 數量不變。
-  - 覆蓋前備份：My Drive `Rumi_2026_Weekly_Report_backup_20261027.odoc`（https://office.synology.com/oo/r/1ASE5JJOTmovQACAw5tL9EUmUxP8vYNe ），使用者確認不需要後可刪。
+  - 覆蓋前備份：My Drive `Rumi_2026_Weekly_Report_backup_20261027.odoc`（https://office.synology.com/oo/r/1ASE5JJOTmovQACAw5tL9EUmUxP8vYNe ），2026-10-28 使用者確認後已刪。
   - My Drive 暫存 odoc（WK42-暫存、WK42-暫存2、wr-fulltest、wr-fulltest2）已刪除。
 - Auto 10/29 會議「Rumi:」四階段寫進線上文件（2026-10-27，使用者要求同樣自動寫、不能改到別人的內容和格式）：`tools/insert_paras.py` 在十月份區塊「上 SNQ Jenkins - Report」後插 4 段，格式照該段；先在 My Drive 試轉驗證，覆蓋前重新匯出確認文件沒人改過（modified_time 不變）再覆蓋。`tools/cmp_docx.py` 驗證：只多這 4 段，其他段落格式 0 差異，6 個表格、10 張圖、5 則註解、33 書籤、165 連結、77 處彩色螢光／底色全同，清單編號定義與頁首頁尾相同。
-  - 覆蓋前備份：My Drive `Auto_meeting_backup_20261027.odoc`（https://office.synology.com/oo/r/1ASEeO3rVTRXiOLQO68TAbpDOJrjBL5Z ），使用者確認不需要後可刪；試轉 odoc 已刪。
+  - 覆蓋前備份：My Drive `Auto_meeting_backup_20261027.odoc`（https://office.synology.com/oo/r/1ASEeO3rVTRXiOLQO68TAbpDOJrjBL5Z ），2026-10-28 使用者確認後已刪；試轉 odoc 已刪。
 
 ## 待辦
 
