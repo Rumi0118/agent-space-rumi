@@ -1,0 +1,5 @@
+source: STATE.md
+source_heading: "待辦 (sub-item: lines 94-102)"
+original_date: n/a
+status: todo
+- [ ] **刪除動作一律需要使用者一次性授權**（適用既有的 `skills-delete` / `todo-delete`，

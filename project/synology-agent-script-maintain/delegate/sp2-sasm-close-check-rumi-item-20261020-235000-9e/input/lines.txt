@@ -1,0 +1,12 @@
+# synology-git-backend：sync-upload-ahead 遇 publish-noise 拒絕時，已上傳的檔案留在 NAS 工作樹且沒有恢復路徑
+2. 改用 `-TempWorktree` 重試被拒：那些已上傳的檔案與上傳範圍重疊，視為 dirty overlap，回 `Nothing was uploaded`。等於第一次失敗後，兩種模式都不能直接重試。
+3. 實際恢復方式是改用 `publish -IgnoreNoise -Paths <同一份清單>`（檔案已在 NAS 工作樹）才提交成功。
+## 為什麼 agent 不能直接處理
+## 建議下一步
+- 在 SKILL.md 的 `sync-upload-ahead` 條目補記目前的恢復步驟（`publish -IgnoreNoise -Paths <清單>`）。
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+```reverify
+manual: human judgement
+## 2026-10-25 /auto-project-run 範疇檢查：移出
+- 原專案：`agent-space-rumi/project/close-check-rumi`
+- 移往：`agent-space-rumi/project/synology-agent-script-maintain/items/`（檔名不變）

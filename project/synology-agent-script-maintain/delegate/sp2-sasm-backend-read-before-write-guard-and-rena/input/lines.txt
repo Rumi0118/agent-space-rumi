@@ -1,0 +1,8 @@
+# todo：backend 寫入前先 -Action read 的基準守衛與「改名＋STATE 編輯」單一 commit 的固定動作
+來源：2026-10-16 `/close-check-rumi` 步驟 1 Intent 2（不需 LLM 介入的固定動作，只記錄、未動手）。
+3. 與 [[todo-publish-changed-files-wrapper-and-allow-rule-sync-20261016]] 相關，可併案處理。
+## 重驗方式
+## 為什麼 agent 不能直接處理
+修改 synology-git-backend 腳本屬 governed asset，須走 asset-set＋execute-division；且本 command 收尾階段不可擅自改共用腳本。
+## 建議下一步
+新 session 以 /asset-set 開案，先讀 wiki synology-git-backend 條目，再依上述兩點各開 branch。

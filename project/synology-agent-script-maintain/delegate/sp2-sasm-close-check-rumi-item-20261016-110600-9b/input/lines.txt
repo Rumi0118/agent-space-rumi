@@ -1,0 +1,7 @@
+# permission-lifecycle list-stale 把上次每日快照之後才新增的 rule 誤報為 stale
+— 2026-10-21 補 reverify block，由本地 AI 轉換（原文未動）
+```reverify
+manual: human judgement
+## 2026-10-25 /auto-project-run 範疇檢查：移出
+- 原專案：`agent-space-rumi/project/close-check-rumi`
+- 移往：`agent-space-rumi/project/synology-agent-script-maintain/items/`（檔名不變）

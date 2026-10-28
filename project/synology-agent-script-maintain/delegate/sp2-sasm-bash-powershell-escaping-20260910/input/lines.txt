@@ -1,0 +1,35 @@
+source: STATE.md
+source_heading: "2026-09-10 新增待辦：Bash 工具呼叫 PowerShell/cmd 時字串轉義規則會破壞 `$var` 插值與反斜線路徑，尚待評估是否收斂進本專案"
+original_date: 2026-09-10
+status: todo
+## 2026-09-10 新增待辦：Bash 工具呼叫 PowerShell/cmd 時字串轉義規則會破壞 `$var` 插值與反斜線路徑，尚待評估是否收斂進本專案
+**來源**：`C--ClaudeCode` session 處理另一項任務時，兩次踩到 Bash 工具呼叫 Windows 直譯器的字串轉義問題，使用者指示記錄到本專案待辦。
+**disposition**：待評估（是否擴展本專案範圍需要人工判斷，非本次記錄本身能決定）。
+## 2026-09-29 補充：第三次復發，且抓到互補的另一個具體 workaround
+**情境**：`C--ClaudeCode` session 安裝 `agent-framework` 時，用 Bash 工具跑
+`powershell.exe -NoProfile -Command "& '$env:USERPROFILE\...\sync-status.ps1'"`——
+外層 Bash 用**雙引號**包住整串，導致 `$env:USERPROFILE` 先被 Bash 自己當成（不存在的）
+Bash 變數展開成空字串，PowerShell 收到的是一條斷頭路徑，回報
+`CommandNotFoundException`（路徑變成 `:USERPROFILE\...`）。
+**與 2026-09-10 記錄的差異**：當時的现象是「`$var` 插值被剝除」，並列了「先寫成 `.ps1` 檔用
+`-File` 呼叫」這個 workaround；這次額外定位出**另一個更輕量、不需要額外寫檔的解法**——
+把外層 Bash 字串改成**單引號**（`powershell.exe -NoProfile -Command '& "$env:USERPROFILE\...\...ps1"'`），
+Bash 單引號內不做任何變數展開，`$env:USERPROFILE` 會原封不動傳給 PowerShell，由 PowerShell
+自己展開，即可正確解析。也就是說：只要 PowerShell 那段內容本身不需要 Bash 端插入任何
+Bash 變數，外層一律用單引號包住，內層再用雙引號給 PowerShell 自己的字串/路徑用，就能避開這整類
+問題，不必每次都繞去寫暫存 `.ps1` 檔。
+**待辦動作更新**：累計已達三次獨立情境（2026-09-10 兩次、2026-09-29 一次），符合原 disposition
+標註的「反覆復發」門檻，建議加速裁決是否擴展本專案範圍——具體建議收斂成一條可直接套用的規則寫進
+README／SKILL 層級：「Bash 呼叫 `powershell.exe -Command` 時，若內容含 `$env:` 或其他只該由
+PowerShell 展開的變數，外層 Bash 字串一律用單引號；若內容本身需要 Bash 端插值，才改用寫暫存
+`.ps1` 檔＋`-File` 呼叫的既有 workaround。」
+**Priority**：調升為 High（三次復發，且已有現成的完整規則可直接寫入文件，不再是「待評估」而是「待落實」）。
+## 2026-10-04 補充：第四次復發（`/close-check-rumi` 步驟 4）
+**情境**：執行 `/space-verify`／`/space-install` 時，用 Bash 工具跑
+`powershell -NoProfile -Command "... \"$env:USERPROFILE\...\" ..."`（外層雙引號），
+`$env:USERPROFILE` 又一次被 Bash 剝成空字串，PowerShell 收到斷頭路徑，回報
+`NOT_INSTALLED`／`不支援的本機路徑格式` 錯誤結果。本次改回 2026-09-10 記錄的
+「先寫暫存 `.ps1` 檔＋`-File` 呼叫」workaround 後正常執行。
+**備註**：本次未測試 2026-09-29 補充的「外層改單引號」解法是否同樣有效，直接採用
+既有 `.ps1` 檔 workaround 收尾；不影響本項「待落實」的 disposition 與 High priority，
+僅追加一次復發紀錄供後續裁決參考（累計四次）。

@@ -1,0 +1,11 @@
+# 待辦：agent-framework 本機 commit 經側分支推上 NAS 並 fast-forward 的固定動作包成 action
+**狀態**：pending
+**記錄日期**：2026-10-11（/close-check-rumi 收尾要求 1：Intent 2 不需 LLM 介入的固定動作）
+重驗方式：`grep -n "sidebranch\|ff-merge" ~/.claude/skills/synology-agent-script/SKILL.md` 有對應 action 即已解決。
+## 為什麼 agent 不能直接處理
+新增 action 屬 synology-agent-script 資產變更，需走 project-run；本次僅記錄動作存在。
+## 建議下一步
+在 synology-agent-script 新增 action（例如 `af-push -Branch master`），內含 NAS 端 dirty 檢查、ff-only 失敗即停、刪除側分支；之後一併評估收編 aw-*.sh。
+## 追加（2026-10-21，/auto-project-run）
+## 2026-10-27 合併進來的 item
+2026-10-27 `/auto-project-run` 第 13 輪把同一機制的下列 item 併入本項，已以 merged- 封存：

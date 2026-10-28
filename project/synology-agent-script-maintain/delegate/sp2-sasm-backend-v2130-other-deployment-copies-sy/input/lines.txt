@@ -1,0 +1,9 @@
+# todo：`synology-git-backend` v2.13.0 的其他部署副本尚未同步
+來源：2026-10-07 `/project-run` 修復 backend（v2.13.0）後。
+## 為什麼 agent 不能直接處理
+治理資產，須走 `/asset-set` + `/execute-division`。哪些副本仍在使用、哪些該移除，需使用者確認。
+## 建議下一步
+1. 只需處理 `06-utils` 與本機 runtime 兩處（claude-skills 已排除）：確認現況與版本，向使用者確認保留／移除。
+2. 保留者同步到 v2.13.0；README 對齊 `.basehash` 現況。
+## 追加 2026-10-22（來自 done-sgb-upload-guard-upstream-baseline-20261022）
+- 建議下一步新增：此複製取代為 v2.22.0 以上或移除（仍需使用者確認保留／移除）。

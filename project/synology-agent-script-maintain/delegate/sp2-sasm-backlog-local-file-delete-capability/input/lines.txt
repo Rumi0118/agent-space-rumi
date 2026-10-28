@@ -1,0 +1,5 @@
+source: STATE.md
+source_heading: "待辦 (sub-item: lines 80-92)"
+original_date: n/a
+status: todo
+- [ ] **新增本機檔案／目錄刪除能力**：`synology-git-tools` 目前的 ValidateSet 只涵蓋

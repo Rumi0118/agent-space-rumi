@@ -1,0 +1,6 @@
+no	piece	label
+1	backend 是否已讓 sync-upload-ahead 支援真正的 dry-run	本地
+2	讀 synology-git-backend SKILL／測試判斷	本地
+3	每個宣稱 dry-run 的 action 都要有前後狀態比對測試	本地
+4	補前後狀態比對測試	本地
+5	check-state-items-consistency.ps1 -FixOrphan	本地
