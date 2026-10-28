@@ -340,6 +340,7 @@
 | [本機 agent-space-rumi clone DIVERGED（本地獨有 7 commit，疑為併發 session 的 Contract review），本輪未對齊](items/close-check-rumi-item-20261028-111500-3ea9-local-space-clone-diverged-7-ahead-concurrent-contract-review.md) | pending |
 | [本機 agent-framework clone 因 execute-item hook 執行期 log 未追蹤而 DIRTY，`/framework-install` 拒絕](items/close-check-rumi-item-20261028-111501-0df4-local-fw-clone-dirty-execute-item-hook-logs.md) | pending |
 | [本機 agent-knowledge clone 有 3 個追蹤檔被刪除（utils/claude-allow-click），工作區不乾淨](items/close-check-rumi-item-20261028-111502-e015-local-knowledge-clone-claude-allow-click-deleted.md) | pending |
+| [archive-move 遇到超過 260 字元的路徑會壓縮失敗：本輪 scratch 已改搬到 .trash\20261028](items/close-check-rumi-item-20261028-112000-7c41-archive-move-fails-on-long-paths-scratch-moved-to-trash.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
