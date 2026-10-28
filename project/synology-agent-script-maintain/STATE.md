@@ -193,7 +193,7 @@
 | 2026-10-28 | 2026-10-28 併入 [todo-fresh-project-copy-fetch-and-baseline-reread-20261022](items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md) | [archive/merged-nas-project-consistency-check-wrapper-20261009.md](archive/merged-nas-project-consistency-check-wrapper-20261009.md) |
 | 2026-10-28 | README | [README](archive/README.md) |
 
-## 待辦索引表（75 項）
+## 待辦索引表（82 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -272,6 +272,13 @@
 | 2026-10-28 | todo-local-classify-task-batch-generator-20261028 | [todo-local-classify-task-batch-generator-20261028](items/todo-local-classify-task-batch-generator-20261028.md) |
 | 2026-10-28 | todo-sgb-sync-upload-ahead-tempworktree-detached-head-no-branch-param-20261028 | [todo-sgb-sync-upload-ahead-tempworktree-detached-head-no-branch-param-20261028](items/todo-sgb-sync-upload-ahead-tempworktree-detached-head-no-branch-param-20261028.md) |
 | 2026-10-28 | /auto-project-run 步驟 4 每輪都手寫一次性 helper 腳本（classify 建 task、Stuck 重上佇列） | [close-check-rumi-item-20261028-111720-c18a-local-queue-per-round-handwritten-helpers](items/close-check-rumi-item-20261028-111720-c18a-local-queue-per-round-handwritten-helpers.md) |
+| 2026-10-28 | 發布流程重寫歷史，Contract commit 在上游歷史裡不是各 branch commit 的祖先 | [todo-sgb-contract-commits-not-ancestors-of-published-history-20261028](items/todo-sgb-contract-commits-not-ancestors-of-published-history-20261028.md) |
+| 2026-10-28 | 這類 item 的紀錄只留 runner 的 GREEN 行，沒有各測試自己的完整輸出 | [todo-sgb-item-evidence-keeps-only-green-lines-20261028](items/todo-sgb-item-evidence-keeps-only-green-lines-20261028.md) |
+| 2026-10-28 | fetch-upstream-ref 偵測落後 NAS 主工作樹的案例只有離線測試，沒有在真實遠端跑過 | [todo-sgb-lagging-main-tree-not-exercised-on-real-remote-20261028](items/todo-sgb-lagging-main-tree-not-exercised-on-real-remote-20261028.md) |
+| 2026-10-28 | fetch-upstream-ref-real-tip 測試檔名與 Contract 寫的「名稱含 lagging」不一致 | [todo-sgb-real-upstream-tip-test-name-vs-lagging-label-20261028](items/todo-sgb-real-upstream-tip-test-name-vs-lagging-label-20261028.md) |
+| 2026-10-28 | upload-guard-behavior.ps1 在 run-self-tests 下曾崩潰一次（exit -1073741819），單獨跑 3 次皆通過 | [todo-sgb-upload-guard-behavior-crashed-once-under-runner-20261028](items/todo-sgb-upload-guard-behavior-crashed-once-under-runner-20261028.md) |
+| 2026-10-28 | synology-agent-script 的 README 沒寫 MAIN TREE LAGS UPSTREAM 與 git-sync-upload-ahead 的上游 tip 規則 | [todo-sgb-wrapper-readme-lacks-main-tree-lags-20261028](items/todo-sgb-wrapper-readme-lacks-main-tree-lags-20261028.md) |
+| 2026-10-28 | synology-agent-script 的 tests/self 有 6 項原本就紅（runner lint 擋讀 repo 外路徑／原始碼含 ssh、git fetch 字樣） | [todo-synology-agent-script-self-tests-lint-reds-20261028](items/todo-synology-agent-script-self-tests-lint-reds-20261028.md) |
 
 ## Blockers
 
