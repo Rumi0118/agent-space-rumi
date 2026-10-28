@@ -332,6 +332,7 @@
 | [close-check-rumi 專案 items/、archive/ 內的 README.md 在一致性檢查移除排除規則（v3.10.4）後被報 ORPHANED（缺口，待處理）](items/todo-readme-in-items-archive-reported-orphaned-after-exclusion-removal-20261027.md) | pending（2026-10-27 自 agent-workspace project-running-maintain 移入（/auto-project-run 範疇檢查）） |
 | [synocam-web-ui-autotest 第 3 階段 project-run 中斷：NAS 測試 repo dev 的 42 個 commit 未推上游、svs 0005 修法尚未經 CI 驗證](items/close-check-rumi-item-20261028-120000-4a7c-synocam-p3-dev-unpublished-run-interrupted.md) | pending |
 | [synocam 第 3 階段 project-run 的本機暫存目錄 C:\AI_cowork\tmp-pr 未上遠端、agent-workspace round-20261027a 內殘留未追蹤 ci.pid](items/close-check-rumi-item-20261028-120500-9be1-synocam-p3-local-scratch-not-on-remote.md) | pending |
+| [2026-10-28 收尾搬進 trash 的兩批目錄尚未清空（本機 C:\ClaudeCode\tmp\.trash\20261028、NAS /tmp/.trash/20261028）](items/close-check-rumi-item-20261028-101331-77c4-trash-20261028-cleanup.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
