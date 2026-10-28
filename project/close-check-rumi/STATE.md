@@ -346,6 +346,7 @@
 | [本機 agent-space-rumi clone 本地獨有 14 commit：已建備份分支並對齊 origin/master（d93662d）](items/close-check-rumi-item-20261028-135500-62db-local-space-clone-realigned-backup-pre-sync-20261028-134900.md) | pending |
 | [token-saving `todo-local-queue-failure-pattern-feedback` 的 /gate-qa 非收斂停止，以及兩個記錄工具的缺口](items/close-check-rumi-item-20261028-153500-d2a9-token-saving-failure-pattern-gate-nonconvergence-and-record-tool-gaps.md) | pending |
 | [本機 agent-workspace clone 因 state-link-rewrite 發布流程累積多個 backup/pre-sync 分支](items/close-check-rumi-item-20261028-160900-b3c7-local-aw-clone-pre-sync-backup-branches-from-state-link-rewrite-run.md) | pending |
+| [本機 agent-space-rumi clone 本地獨有 3 commit（todo-report，內容已在上游）：已建備份分支並對齊 origin/master](items/close-check-rumi-item-20261028-232900-6e1b-local-space-clone-3-ahead-equivalent-todo-report-backup-pre-sync-232853.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
