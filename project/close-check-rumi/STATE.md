@@ -344,6 +344,7 @@
 | [permission-lifecycle 的 execution-log 自 2026-10-28 10:14 起停止寫入，本輪 /permissions-organize 審核窗口無資料](items/close-check-rumi-item-20261028-113217-213f-permission-lifecycle-logs-silent-since-1014.md) | pending |
 | [/space-verify 步驟 1：以 `powershell -File` 帶 `-IgnorePatterns @(...)` 陣列時 sync-status 誤回 UNREACHABLE](items/close-check-rumi-item-20261028-121500-5e3a-space-verify-sync-status-ignorepatterns-array-reports-unreachable.md) | pending |
 | [本機 agent-space-rumi clone 本地獨有 14 commit：已建備份分支並對齊 origin/master（d93662d）](items/close-check-rumi-item-20261028-135500-62db-local-space-clone-realigned-backup-pre-sync-20261028-134900.md) | pending |
+| [token-saving `todo-local-queue-failure-pattern-feedback` 的 /gate-qa 非收斂停止，以及兩個記錄工具的缺口](items/close-check-rumi-item-20261028-153500-d2a9-token-saving-failure-pattern-gate-nonconvergence-and-record-tool-gaps.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
