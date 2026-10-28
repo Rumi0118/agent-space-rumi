@@ -193,7 +193,7 @@
 | 2026-10-28 | 2026-10-28 併入 [todo-fresh-project-copy-fetch-and-baseline-reread-20261022](items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md) | [archive/merged-nas-project-consistency-check-wrapper-20261009.md](archive/merged-nas-project-consistency-check-wrapper-20261009.md) |
 | 2026-10-28 | README | [README](archive/README.md) |
 
-## 待辦索引表（83 項）
+## 待辦索引表（84 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -280,6 +280,7 @@
 | 2026-10-28 | synology-agent-script 的 README 沒寫 MAIN TREE LAGS UPSTREAM 與 git-sync-upload-ahead 的上游 tip 規則 | [todo-sgb-wrapper-readme-lacks-main-tree-lags-20261028](items/todo-sgb-wrapper-readme-lacks-main-tree-lags-20261028.md) |
 | 2026-10-28 | synology-agent-script 的 tests/self 有 6 項原本就紅（runner lint 擋讀 repo 外路徑／原始碼含 ssh、git fetch 字樣） | [todo-synology-agent-script-self-tests-lint-reds-20261028](items/todo-synology-agent-script-self-tests-lint-reds-20261028.md) |
 | 2026-10-28 | project-run 開始前沒有固定動作對 NAS 三個 repo 取 git status / git log -1 快照，Contract 指定的前後比對缺證據 | [todo-sgb-pre-run-nas-repo-snapshot-script-20261028](items/todo-sgb-pre-run-nas-repo-snapshot-script-20261028.md) |
+| 2026-10-28 | 2026-10-28 自 asset-maintenance 移入（/auto-project-run 負責範圍檢查）：`skills-add`／`skills-sync-folder`／`skills-init`／`skills-show-config` 仍委派已消失的 `skillsManagerPath`（第六案 F5） | [todo-skill-sync-orphan-verbs-f5](items/todo-skill-sync-orphan-verbs-f5.md) |
 
 ## Blockers
 

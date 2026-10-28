@@ -75,3 +75,9 @@ gate-qa 鏡像 item 結案（上游 fc5f6d83）又產生 `archive/done-todo-gate
 ## 2026-10-27 相關 item（/auto-project-run 步驟 3）
 
 - project-run §9 結案指向 archive_item.py 的 item：`/home/jenkins/agent-workspace/asset-maintain/project-running-maintain/items/close-check-rumi-item-20261023-131500-7d2e-project-run-closeout-not-using-archive-item-py.md`
+
+## 2026-10-28 再次發生（/auto-project-run asset-maintenance）
+
+- `/home/jenkins/agent-workspace/asset-maintain/asset-maintenance`：已完成表的表頭是 `| 項目 | 檔案 |`，`archive_item.py` 寫死 `| 項目 | 完成日期 | 說明 |`，回 `done index: header not found`。
+- 同專案的待辦列多數用反引號寫路徑（不是 markdown 連結），`archive_item.py` 回 `No STATE.md table row links…`。
+- 本輪改用一次性腳本封存 13 項；封存前、後的一致性檢查都沒有新增發現。
