@@ -67,7 +67,7 @@ items/todo-write-baseline-third-recurrence-20260908.md | simply-1 | no | evidenc
 下列 item 與本項可一起處理，已併入本項（原 item 封存為 `merged-`）：
 - [todo-pitfalls-skills-execution-bucket-migration-20260909](../archive/merged-pitfalls-skills-execution-bucket-migration-20260909.md)：(1) 空 hash 即本項方向 D；(2) 已由 guarded-replace 涵蓋；(3) 已由 SPEC §3 狀態優先重試與 PARTIAL 涵蓋
 
-- 2026-10-28 /auto-project-run 機制化：本項是機制缺口的症狀，機制 item 為 [todo-sgb-sync-upload-ahead-auto-read-baseline-20261021](todo-sgb-sync-upload-ahead-auto-read-baseline-20261021.md)。
+- 2026-10-28 /auto-project-run 機制化：本項是機制缺口的症狀，機制 item 為 [todo-sgb-sync-upload-ahead-auto-read-baseline-20261021](todo-sgb-sync-upload-ahead-auto-read-baseline-20261021/item.md)。
 
 ## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
 

@@ -261,7 +261,7 @@
 | 2026-10-22 | 2026-10-22 新增待辦（/gate-qa note）：spec-gate 記錄輸出沒有結束碼行 | [items/todo-sgb-record-exit-code-in-spec-gate-output-20261022.md](items/todo-sgb-record-exit-code-in-spec-gate-output-20261022.md) |
 | 2026-10-21 | 2026-10-21 新增機制待辦（/auto-project-run 對 v2.19.0 實跑 gate）：backend 升版沒有強制跑 `/sgb-spec-gate`，且 gate 以類別彙總、新增違規（`merge-ff` 未讀 DryRun、無測試標記）不增加計數——加基準比對＋升版規則 | [items/todo-sgb-spec-gate-regression-guard-20261021.md](items/todo-sgb-spec-gate-regression-guard-20261021/item.md) |
 | 2026-10-19 | `sync-upload-ahead` 不處理行尾：本機 `core.autocrlf=true` 時，上傳的檔案以 CRLF 進 NAS 倉庫，整檔變成差異 | [items/todo-sync-upload-ahead-eol-20261019.md](items/todo-sync-upload-ahead-eol-20261019.md) |
-| 2026-10-21 | synology-git-backend：sync-upload-ahead 遇 baseline guard 拒絕時，應提示「先 read 記錄 baseline」而不是只丟拒絕訊息 | [items/todo-sgb-sync-upload-ahead-auto-read-baseline-20261021.md](items/todo-sgb-sync-upload-ahead-auto-read-baseline-20261021.md) |
+| 2026-10-21 | synology-git-backend：sync-upload-ahead 遇 baseline guard 拒絕時，應提示「先 read 記錄 baseline」而不是只丟拒絕訊息 | [items/todo-sgb-sync-upload-ahead-auto-read-baseline-20261021/item.md](items/todo-sgb-sync-upload-ahead-auto-read-baseline-20261021/item.md) |
 | 2026-10-22 | 上傳 guard 讀共用主樹的 FETCH_HEAD，同儕同時 fetch 會讓它誤判 | [items/todo-sgb-upload-guard-fetch-head-race-20261022.md](items/todo-sgb-upload-guard-fetch-head-race-20261022.md) |
 | 2026-10-22 | todo：固化「從遠端取一份完整專案新副本」與「baseline 不符時重讀再推」兩個固定動作（2026-10-22） | [items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md](items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md) |
 | 2026-10-22 | todo-sgb-publish-stale-head-deletes-peer-files-20261022 | [todo-sgb-publish-stale-head-deletes-peer-files-20261022](items/todo-sgb-publish-stale-head-deletes-peer-files-20261022.md) |

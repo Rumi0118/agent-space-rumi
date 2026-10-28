@@ -56,7 +56,7 @@ items/todo-todo-long-term-003-i1-i3-i4-20260907.md | simply-1 | no | evidence: i
 
 - 2026-10-28 collect ts-cls-sasm-todo-long-term-003-i1-i3-i4 已回收 secs=143 model=ollama/qwen3.5-9b-16k J=1705
 
-- 2026-10-28 /auto-project-run 機制化：本項是機制缺口的症狀，機制 item 為 [todo-sgb-sync-upload-ahead-auto-read-baseline-20261021](todo-sgb-sync-upload-ahead-auto-read-baseline-20261021.md)。
+- 2026-10-28 /auto-project-run 機制化：本項是機制缺口的症狀，機制 item 為 [todo-sgb-sync-upload-ahead-auto-read-baseline-20261021](todo-sgb-sync-upload-ahead-auto-read-baseline-20261021/item.md)。
 
 ## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
 
