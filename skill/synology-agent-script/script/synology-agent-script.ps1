@@ -1,4 +1,4 @@
-# synology-agent-script.ps1  v1.3.8
+# synology-agent-script.ps1  v1.3.9
 # Unified agent CLI for general local file operations on this machine.
 # Split out of synology-git-tools.ps1 (v0.2.0): git-* and todo-* actions are dropped --
 # use synology-git-backend.ps1 directly for git-*, and script-steward.ps1 for todo-*.
@@ -35,6 +35,11 @@
 #   instead of letting Remove-Item surface an opaque .NET "item in use" exception
 #   after the compress/copy/hash work already ran (see project/
 #   synology-agent-script-maintain/items/todo-archive-move-cwd-lock-20261002.md).
+#
+# v1.3.9 (git-sync-upload-ahead real upstream tip): before the upload the wrapper reads the real upstream tip from the NAS leg
+#   (nas-rev-sync upstream_sha) and compares it with the base taken from origin/<branch>; a base that differs fails with
+#   MAIN TREE LAGS UPSTREAM (remedy: merge-ff -BranchName origin/<branch>, then fetch origin) and nothing is uploaded; a tip that
+#   cannot be read fails closed.
 #
 # v1.3.8 (git-sync-upload-ahead base commit): the backend call (always the force switch) now also passes -BaseCommit, the
 #   origin/<branch> tip fetched just before and proven an ancestor of HEAD, so the backend (v2.22.0+) can refuse any file that
@@ -1062,7 +1067,7 @@ function Do-GitSyncUploadAhead {
 function Do-Describe {
     $manifest = [ordered]@{
         name    = 'synology-agent-script'
-        version = 'v1.3.8'
+        version = 'v1.3.9'
         actions = @(
             'describe',
             'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',

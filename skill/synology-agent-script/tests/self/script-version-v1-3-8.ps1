@@ -13,7 +13,7 @@
     }
 # Regression check: synology-agent-script.ps1's header version comment, its
 # 'describe' action's JSON version field, and SKILL.md's frontmatter version all
-# read v1.3.8, and SKILL.md's git-sync-* implementation note documents that
+# read the same version, at least v1.3.8, and SKILL.md's git-sync-* implementation note documents that
 # git-sync-upload-ahead always passes -Force to the backend (with the reason
 # and the ancestor check that replaces the baseline guard). Portable: resolves
 # paths via $PSScriptRoot rather than a hardcoded machine path.
@@ -34,19 +34,20 @@ $lines = Get-Content -LiteralPath $scriptPath
 $skill = Get-Content -Raw -LiteralPath $skillPath
 $failures = @()
 
-if ($lines[0] -notmatch 'synology-agent-script\.ps1\s+v1.3.8') {
-    $failures += "header version comment (line 1) is not v1.3.8 -- got: $($lines[0])"
+$headV = [regex]::Match($lines[0], 'synology-agent-script\.ps1\s+v(\d+\.\d+\.\d+)')
+if (-not $headV.Success -or [version]$headV.Groups[1].Value -lt [version]'1.3.8') {
+    $failures += "header version comment (line 1) is not v1.3.8 or later -- got: $($lines[0])"
 }
 
 $describeVersionLine = $lines | Where-Object { $_ -match "version\s*=\s*'v[\d.]+'" } | Select-Object -First 1
 if (-not $describeVersionLine) {
     $failures += "could not locate describe action's version = '...' line"
-} elseif ($describeVersionLine -notmatch "version\s*=\s*'v1.3.8'") {
-    $failures += "describe action's version field is not v1.3.8 -- got: $describeVersionLine"
+} elseif ($headV.Success -and $describeVersionLine -notmatch ("version\s*=\s*'v" + [regex]::Escape($headV.Groups[1].Value) + "'")) {
+    $failures += "describe action's version field differs from the header version -- got: $describeVersionLine"
 }
 
-if ($skill -notmatch '(?m)^version:\s*v1.3.8\s*$') {
-    $failures += "SKILL.md frontmatter version is not v1.3.8"
+if (-not $headV.Success -or $skill -notmatch ('(?m)^version:\s*v' + [regex]::Escape($headV.Groups[1].Value) + '\s*$')) {
+    $failures += "SKILL.md frontmatter version differs from the header version"
 }
 
 if ([IO.File]::ReadAllBytes($skillPath) | Where-Object { $_ -gt 127 } | Select-Object -First 1) {

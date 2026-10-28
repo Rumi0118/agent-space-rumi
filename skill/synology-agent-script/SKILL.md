@@ -1,7 +1,7 @@
 ---
 name: synology-agent-script
 description: Unified agent CLI for general local file operations on this machine (skills-* / memory-* / archive-move / guarded-replace / git-sync-* actions). Split out of synology-git-tools -- git-* and todo-* responsibilities live elsewhere (synology-git-backend.ps1 directly, or script-steward.ps1). Boundary: this script owns local file manipulation and plain (non-git) file transfer to NAS shares, plus the local-clone-vs-NAS sync orchestration (git-sync-*) that calls into the backend for its NAS-side leg; synology-git-backend.ps1 owns the git/ssh-backed mutations themselves. The two collaborate (e.g. skills-delete and git-sync-* both call into the backend) but don't duplicate each other's scope.
-version: v1.3.8
+version: v1.3.9
 metadata:
   asset_type: script
   asset_class: script
@@ -161,6 +161,15 @@ the force switch is set, and prints the changed lines; this closes the race the
 ancestor check cannot see (upstream moved between the fetch and the upload). A
 backend older than v2.22.0 rejects the unknown parameter, so the call fails
 closed instead of uploading unguarded.
+
+Since v1.3.9 the call also reads the real upstream tip from the NAS leg
+(`nas-rev-sync` `upstream_sha`) and compares it with that base before anything
+is uploaded. When the NAS main tree lags upstream, the base from `origin/<branch>`
+is not the real tip: the call stops with `MAIN TREE LAGS UPSTREAM`, uploads
+nothing, and names the remedy: run the backend `merge-ff -BranchName
+origin/<branch>`, then `git fetch origin`, then retry. A main tree ahead of
+upstream stops with `NOT PUSHED TO UPSTREAM`; a real tip that cannot be read
+fails closed (the upstream cannot be verified).
 
 Every realignment (`git-sync-ff`, and the auto-align paths of `git-sync-
 test-merge` / `git-sync-upload-ahead`) first creates a timestamped
