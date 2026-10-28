@@ -76,3 +76,8 @@ items/todo-publish-helper-filemap-message-baseline-20261019.md | simply-1 | no |
 ```
 
 照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+
+## 追記（2026-10-28，close-check-rumi Intent 2）：整個專案目錄發布又手寫一次
+
+- `/auto-project-run` 第 15 輪把整個專案工作副本發回 agent-space-rumi（219 檔上傳、15 檔刪除），又手寫了一次 `mkmap.py`（工作副本對快照做目錄差異 → 切成 4 份 `-FileMapFile` ＋ `-DeletePaths` 清單），並替 69 個既有檔逐一補寫 `.basehash`（內容是快照位元組的 sha256），才通過 baseline 防護；發布結果 bdac6cb／c4e0ffb／91aa182／629e312，`verify-published` 通過。
+- 只記錄再次發生的事實；修法方向沿用上方 simply-check 結論（不新增 wrapper，用既有 `read -Ref`／`-BaseCommit` 防護能做到的方式處理），與 [[close-check-rumi-item-20261027-095100-1312-sgb-upload-derived-file-needs-handmade-basehash]]（`baseFrom`）一起看。

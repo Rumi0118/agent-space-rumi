@@ -66,3 +66,9 @@ items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md | simply-1 |
 以下 item 與本項為同一機制缺口，修好本項就一起解決，併入本項處理：
 
 - [merged-nas-project-consistency-check-wrapper-20261009](../archive/merged-nas-project-consistency-check-wrapper-20261009.md)：NAS 專案一致性檢查入口：與 fresh project copy 的取回專案副本／重讀基準同一條路，一致性檢查在取回的副本上跑
+
+## 追記（2026-10-28，close-check-rumi Intent 2）：baseline 過期後的三方合併又手做一次
+
+- `/auto-project-run` 第 15 輪發布 `STATE.md` 時遇到 `UPLOAD_BASE_STALE`（另一個 session 的 f4b383d 新增了 README 索引列與一個新 item）。處理方式與本 item「rebaseline」所述相同、全程手動：重讀遠端 `STATE.md`，用 `git merge-file -p 我的版本 基準 遠端版本` 三方合併，保留自己的標題、重算各表項數，並補回合併時掉的 `archive/README.md` 列，再以 f4b383d 當 `-BaseCommit` 重發。
+- 同一輪 agent-workspace 發布遇 `LOCK_TIMEOUT`（鎖由 10401-DT-010 持有），加 `-LockTimeoutSec 400` 重跑才成功。
+- 純文字表格檔（如 `STATE.md`）的合併衝突仍須人判斷，故 rebaseline 只負責「重讀遠端、列出差異」這個固定部分，合併結果仍由呼叫端確認。
