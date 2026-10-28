@@ -26,3 +26,8 @@ still-true-if: contains round-20261028a
    - `ci.pid` 兩個檔都是零價值暫存，刪除。
 3. 下一次 `/close-check-rumi` 跑本 item 的 reverify。顯示 RESOLVED（`git status` 不再出現 `round-20261028a`）時，同時確認 `round-20261027a/ci.pid` 也已處理，再封存本 item。
 4. 相關：[[close-check-rumi-item-20261028-120500-9be1-synocam-p3-local-scratch-not-on-remote]]、[[close-check-rumi-item-20261028-150000-a3f7-step4-drift-gate-qa21-stop-and-unfiled-gate-notes]]（同一批 synocam WIP 的先前紀錄）。
+
+## 再次觀察（2026-10-28 11:27，/close-check-rumi 第二次執行）
+- NAS `agent-workspace` 的 `git status --short` 仍只有同兩筆未追蹤：`round-20261027a/ci.pid`（mtime 2026-10-27 20:14:36）、`round-20261028a/`。
+- `round-20261028a/synoci_run52.log` 已長到約 710 KB（mtime 11:27:35），`watchdog.log` mtime 11:24:08；pid 6736（docker run）與 pid 6920（watchdog.sh）仍在執行。
+- 本輪 agent-workspace HEAD `e73d8833` 已與上游一致；上述 WIP 照「他人併發未提交內容一律不碰」跳過，本 repo 仍以「有他人 WIP，未完全同步」計。上方 reverify block 與建議下一步不變。
