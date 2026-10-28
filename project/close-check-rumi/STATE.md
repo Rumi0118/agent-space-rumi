@@ -335,6 +335,8 @@
 | [2026-10-28 收尾搬進 trash 的兩批目錄尚未清空（本機 C:\ClaudeCode\tmp\.trash\20261028、NAS /tmp/.trash/20261028）](items/close-check-rumi-item-20261028-101331-77c4-trash-20261028-cleanup.md) | pending |
 | [token-saving 的 step4-vs-spec-3-2-drift 在 /gate-qa 第 4 輪因 qa-21 no 非收斂停止、gate notes 未個別開 todo、agent-workspace 有 synocam 他人 WIP 未同步](items/close-check-rumi-item-20261028-150000-a3f7-step4-drift-gate-qa21-stop-and-unfiled-gate-notes.md) | pending |
 | [agent-workspace 有 synocam phase3 CI run52 進行中的未追蹤檔，本輪 /close-check-rumi 步驟 2 跳過未同步](items/close-check-rumi-item-20261028-104611-6704-synocam-p3-ci-run52-live-wip.md) | pending |
+| [sync-upload-ahead 被 NOISE_REFUSED 拒絕時，檔案已經上傳到 NAS 主工作樹，留下未追蹤殘檔](items/close-check-rumi-item-20261028-110007-6014-sync-upload-ahead-noise-refused-leaves-uploaded-file.md) | pending |
+| [agent-framework 本機 clone 與 NAS 分岔 1/1（8765c3e 與 0acad43 tree 相同）：已備份並對齊](items/close-check-rumi-item-20261028-110007-8551-framework-local-recommit-identical-tree-backed-up.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
