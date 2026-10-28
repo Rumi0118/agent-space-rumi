@@ -623,11 +623,26 @@ function Set-SgbPushState {
 # v2.22.1: a local-only action (fetch-upstream-ref, acts on a local clone, needs no remote identity) is recognised before the config is read,
 # so it runs with no config.json and no identity parameter. Every other action still reads the config.
 $localOnlyAction = ($Action -eq 'fetch-upstream-ref')
+# v2.25.0: fetch-upstream-ref also runs NAS-capable when -RemoteRoot is given and the identity resolves (key file present); then it can read
+# the real upstream tip when the clone's origin is the NAS main tree. Otherwise it stays local-only exactly as in v2.22.1.
+$script:SgbNasCapable = $false
+if ($localOnlyAction -and $RemoteRoot) {
+    try {
+        $nb = @{}
+        foreach ($n in 'RemoteHost','Port','SshUser','SshKey') { if ($PSBoundParameters.ContainsKey($n)) { $nb[$n] = $true } }
+        $nf = Resolve-IdentityDefaults -Bound $nb -ConfigPath (Get-IdentityConfigPath)
+        $nh = if ($nf.ContainsKey('RemoteHost')) { $nf['RemoteHost'] } else { $RemoteHost }
+        $np = if ($nf.ContainsKey('Port')) { [int]$nf['Port'] } else { $Port }
+        $nu = if ($nf.ContainsKey('SshUser')) { $nf['SshUser'] } else { $SshUser }
+        $nk = if ($nf.ContainsKey('SshKey')) { $nf['SshKey'] } else { $SshKey }
+        if ($nh -and $np -and $nu -and $nk -and (Test-Path -LiteralPath ([Environment]::ExpandEnvironmentVariables((Resolve-LocalPath $nk))))) { $script:SgbNasCapable = $true }
+    } catch { $script:SgbNasCapable = $false }
+}
 # A refusal in the identity / path normalisation below is a BLOCKED result for a mutating action (same exit code as any other BLOCKED).
 try {
 $idBound = @{}
 foreach ($n in 'RemoteHost','Port','SshUser','SshKey') { if ($PSBoundParameters.ContainsKey($n)) { $idBound[$n] = $true } }
-$idFill = if ($localOnlyAction) { @{} } else { Resolve-IdentityDefaults -Bound $idBound -ConfigPath (Get-IdentityConfigPath) }
+$idFill = if ($localOnlyAction -and -not $script:SgbNasCapable) { @{} } else { Resolve-IdentityDefaults -Bound $idBound -ConfigPath (Get-IdentityConfigPath) }
 if ($idFill.ContainsKey('RemoteHost')) { $RemoteHost = $idFill['RemoteHost'] }
 if ($idFill.ContainsKey('Port'))       { $Port       = [int]$idFill['Port'] }
 if ($idFill.ContainsKey('SshUser'))    { $SshUser    = $idFill['SshUser'] }
@@ -635,7 +650,7 @@ if ($idFill.ContainsKey('SshKey'))     { $SshKey     = $idFill['SshKey'] }
 
 # ---- Validate identity params (all remaining actions require them) -------------
 $missing = @()
-if ($localOnlyAction) { $RemoteHost = 'local'; $Port = 1; $SshKey = $PSCommandPath; $RemoteRoot = '/local-only' }
+if ($localOnlyAction -and -not $script:SgbNasCapable) { $RemoteHost = 'local'; $Port = 1; $SshKey = $PSCommandPath; $RemoteRoot = '/local-only' }
 if (-not $RemoteHost) { $missing += 'RemoteHost' }
 if (-not $Port)       { $missing += 'Port' }
 if (-not $SshKey)     { $missing += 'SshKey' }
@@ -2600,7 +2615,14 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
         # working files, index, HEAD or branches. -Commit <sha> also checks that commit is in the fetched history.
         # -DryRun prints the plan and changes nothing. Holds no remote lock (nothing remote is mutated).
         $frRepo = if ($LocalRepo) { Resolve-LocalPath $LocalRepo } else { (Get-Location).Path }
-        Write-Output (Invoke-FetchUpstreamRef -Repo $frRepo -Remote $UpstreamRemote -Branch $BranchName -Commit $Commit -DryRun:$DryRun)
+        # v2.25.0: when the clone's origin IS the NAS main tree, the fetched tip is only hop 1 and can lag the real upstream; the real
+        # tip is read on the NAS side (New-RemoteGitRunner) and compared, a lagging main tree is reported as MAIN TREE LAGS UPSTREAM.
+        $frArgs = @{}
+        if ($script:SgbNasCapable -and -not $DryRun) {
+            $frOrigin = (& git -C $frRepo remote get-url $UpstreamRemote 2>$null)
+            if ($LASTEXITCODE -eq 0 -and (Test-OriginIsNasMainTree -Url "$frOrigin".Trim() -RemoteHost $RemoteHost -Port $Port -RemoteRoot $RemoteRoot)) { $frArgs['GetNasRunGit'] = (New-RemoteGitRunner) }
+        }
+        Write-Output (Invoke-FetchUpstreamRef -Repo $frRepo -Remote $UpstreamRemote -Branch $BranchName -Commit $Commit -DryRun:$DryRun @frArgs)
         Add-SgbSideEffect "fetched $UpstreamRemote/$BranchName into the private ref refs/sgb of $frRepo"
         $script:SgbState.Branch = $BranchName
         Write-SgbResult
@@ -2722,9 +2744,8 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
             Write-SgbResult
         } else {
         Write-Output "=== git merge --ff-only $mfTarget (on $mfCur) ==="
-        Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git merge --ff-only '$mfTarget'" -Desc 'merge --ff-only'
-        $mfHead = (Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git rev-parse HEAD" -Desc 'rev-parse HEAD').Trim()
-        Write-Output "OK merge-ff: $mfCur is now at $mfHead (not pushed; use verify-published to compare with upstream)."
+        Write-Output (Invoke-FastForwardVerified -RunGit (New-RemoteGitRunner) -Branch $mfCur -TargetSha $mfTargetSha -Remote $UpstreamRemote)
+        $mfHead = $mfTargetSha
         $script:SgbState.Branch = $mfCur
         $script:SgbState.Commit = $mfHead
         Add-SgbSideEffect "fast-forwarded $mfCur to $mfTarget on the NAS main tree (not pushed)"

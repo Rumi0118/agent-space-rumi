@@ -1,4 +1,4 @@
-# upstream-baseline.ps1 (v2.22.0)
+# upstream-baseline.ps1 (v2.25.0)
 # Dot-sourced by synology-git-backend.ps1. Pure functions, no ssh of their own: every git call goes through a
 # -RunGit scriptblock that takes an argument array and returns @{ Code = <int>; Out = <string> }, so the same logic
 # runs against the NAS main tree (via the backend's ssh runner) and against a temporary local repo in tests.
@@ -112,11 +112,30 @@ function Invoke-UpstreamDiffPaths {
     return "$($o.Out)".TrimEnd()
 }
 
+function Test-OriginIsNasMainTree {
+    # Is <Url> the NAS main tree (host, port and repo path as the backend is configured)? Accepts ssh://user@host:port/path and
+    # scp-like user@host:path (port 22). A trailing slash and a .git suffix on the path are ignored. Anything else (a local
+    # path, https, another host, port or path) is not the main tree.
+    param([string]$Url, [string]$RemoteHost, [int]$Port, [string]$RemoteRoot)
+    if (-not $Url -or -not $RemoteHost -or -not $RemoteRoot) { return $false }
+    $h = ''; $p = 22; $path = ''
+    if ($Url -match '^ssh://(?:[^@/]+@)?([^:/]+)(?::(\d+))?(/.*)$') {
+        $h = $Matches[1]; if ($Matches[2]) { $p = [int]$Matches[2] }; $path = $Matches[3]
+    } elseif ($Url -match '^[^@/\\:]+@([^:/\\]+):(?!//)(.*)$') {
+        $h = $Matches[1]; $path = $Matches[2]
+    } else { return $false }
+    $norm = { param($x) $y = "$x".TrimEnd('/'); if ($y.EndsWith('.git')) { $y = $y.Substring(0, $y.Length - 4) }; $y.TrimEnd('/') }
+    return ($h -ieq $RemoteHost -and $p -eq $Port -and (& $norm $path) -ceq (& $norm $RemoteRoot))
+}
+
 function Invoke-FetchUpstreamRef {
     # Fetch the upstream tip into a private ref refs/sgb/upstream/<remote>/<branch> of a local clone. A private ref
     # outside refs/heads: working files, index, HEAD and every branch stay untouched. With -Commit it also checks the
     # commit is part of that tip's history. -DryRun reports the plan and changes nothing.
-    param([string]$Repo, [string]$Remote = 'origin', [string]$Branch, [string]$Commit, [switch]$DryRun)
+    # -GetNasRunGit (a runner on the NAS main tree) is given when the clone's origin IS that main tree: the tip fetched from it
+    # is then only hop 1 and can lag the real upstream. The real tip is read through the runner (Get-UpstreamTip) and compared;
+    # anything but equal fails closed, deletes the private ref and prints no OK line.
+    param([string]$Repo, [string]$Remote = 'origin', [string]$Branch, [string]$Commit, [switch]$DryRun, [scriptblock]$GetNasRunGit)
     if (-not $Repo -or -not (Test-Path -LiteralPath $Repo)) { throw "-LocalRepo not found: $Repo" }
     $run = { param($a) $ErrorActionPreference = 'Continue'; $o = & git -C $Repo @a 2>&1; [pscustomobject]@{ Code = $LASTEXITCODE; Out = (($o | ForEach-Object { "$_" }) -join "`n") } }.GetNewClosure()
     $top = & $run @('rev-parse', '--git-dir')
@@ -147,7 +166,37 @@ function Invoke-FetchUpstreamRef {
         $a = & $run @('merge-base', '--is-ancestor', "$($c.Out)".Trim(), $sha)
         if ($a.Code -ne 0) { throw "fetch-upstream-ref: commit $Commit is not in $priv ($sha) -- NOT PUSHED TO UPSTREAM." }
     }
+    if ($GetNasRunGit) {
+        $fail = {
+            param($m)
+            [void](& $run @('update-ref', '-d', $priv))
+            throw $m
+        }
+        $unv = -join ([char[]](0x4E0A, 0x6E38, 0x7121, 0x6CD5, 0x9A57, 0x8B49))
+        $tip = $null
+        try { $tip = Get-UpstreamTip -RunGit $GetNasRunGit -Remote $Remote -Branch $Branch } catch { & $fail "fetch-upstream-ref: $unv -- the NAS main tree could not read the real upstream tip of '$Remote' '$Branch', so $sha cannot be trusted. $($_.Exception.Message)" }
+        if ($tip.Sha -ne $sha) {
+            $a = & $GetNasRunGit @('merge-base', '--is-ancestor', $sha, $tip.Sha)
+            if ($a.Code -eq 0) {
+                & $fail "fetch-upstream-ref: MAIN TREE LAGS UPSTREAM -- the clone's origin is the NAS main tree, which is at $sha while the real upstream tip of '$Remote' '$Branch' is $($tip.Sha). Fast-forward it with: merge-ff -BranchName $Remote/$Branch, then git fetch $Remote and run fetch-upstream-ref again."
+            }
+            & $fail "fetch-upstream-ref: NOT PUSHED TO UPSTREAM -- the NAS main tree tip $sha of '$Branch' is not the real upstream tip $($tip.Sha) and is not behind it (it is ahead or has diverged). Compare with verify-published."
+        }
+    }
     return "OK fetch-upstream-ref: $priv -> $sha. Read published content with: git show ${priv}:<path> (no checkout needed)."
+}
+
+function Invoke-FastForwardVerified {
+    # merge-ff core: `git merge --ff-only <TargetSha>` through -RunGit (the NAS main tree), then read HEAD back. A merge that
+    # exits 0 but leaves HEAD elsewhere is a failure with no OK line. The text says only the NAS main tree moved.
+    param([scriptblock]$RunGit, [string]$Branch, [string]$TargetSha, [string]$Remote = 'origin')
+    if ($TargetSha -notmatch '^[0-9a-f]{40}$') { throw "merge-ff: target is not a full commit sha: '$TargetSha'" }
+    $m = & $RunGit @('merge', '--ff-only', $TargetSha)
+    if ($m.Code -ne 0) { throw "merge-ff: git merge --ff-only $TargetSha failed. $($m.Out)" }
+    $h = & $RunGit @('rev-parse', 'HEAD')
+    $head = "$($h.Out)".Trim()
+    if ($h.Code -ne 0 -or $head -ne $TargetSha) { throw "merge-ff: HEAD is '$head' after merge --ff-only but the target is $TargetSha; not reporting success." }
+    return "OK merge-ff: the NAS main tree was fast-forwarded: $Branch is now at $head (not pushed; use verify-published to compare with upstream). The local clone is untouched: run git fetch $Remote to update its $Remote/<branch>."
 }
 
 function Get-PublishedHint {
