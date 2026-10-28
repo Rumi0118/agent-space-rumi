@@ -302,7 +302,7 @@
 | [2026-10-23 收尾：本機 agent-workspace clone 分岔且有未提交異動，無法自動對齊](archive/merged-close-check-rumi-item-20261023-120000-4d6c-local-aw-clone-diverged-dirty-13-ahead-593-behind-backup-0023.md) | 已解決（2026-10-25 merged：併入 [[close-check-rumi-item-20261025-090000-d3f1-local-aw-clone-ahead13-behind729-spec-dirty-unalignable]]：本機 aw clone 分歧且 dirty、backup 分支 0023） |
 | [2026-10-23 收尾：本機 agent-space-rumi clone 分岔（ahead 1／behind 3），因 /project-run 在本機 clone 提交後經 backend 發布，已備份後對齊](items/close-check-rumi-item-20261023-150500-b7d4-local-space-clone-diverged-1-ahead-publish-then-realign-backup-branch.md) | pending |
 | [2026-10-23 收尾：本機 C:\AI_cowork 根目錄累積舊 session 殘留，歸屬不明未清](items/close-check-rumi-item-20261023-100442-e25f-aicowork-root-old-leftovers-unowned.md) | pending |
-| [auto-project-run 測試在本機 clone 留下 `__pycache__`，讓 `/space-verify` 誤判 DIRTY](items/close-check-rumi-item-20261024-093100-7d2a-pyc-cache-makes-space-verify-dirty.md) | pending |
+| [auto-project-run 測試在本機 clone 留下 `__pycache__`，讓 `/space-verify` 誤判 DIRTY](archive/close-check-rumi-item-20261024-093100-7d2a-pyc-cache-makes-space-verify-dirty.md) | 已解決（2026-10-29：reverify.py RESOLVED，NAS `agent-space-rumi/.gitignore` 第 14 行已有 `__pycache__/`；/close-check-rumi 步驟 5 自行封存） |
 | [本機 C:\ClaudeCode\tmp\.trash\ 累積約 20 個被擋刪除的暫存目錄，待清](items/close-check-rumi-item-20261024-014728-15b7-local-trash-dirs-pending-cleanup.md) | pending |
 | [synoagentcli 讀 operations.json 在約 1.38 MB 處 disk I/O error，顯示成「Missing OpenAPI catalog」](items/close-check-rumi-item-20261024-014728-3459-synoagentcli-operations-json-io-error.md) | pending |
 | [reverify.py 對 10 筆既有待辦回報 ERROR（8 筆 git exit 128、2 筆 exit 2），無法機械重驗](items/close-check-rumi-item-20261024-014728-bd06-reverify-error-rows-git-exit128.md) | pending |
@@ -347,6 +347,7 @@
 | [token-saving `todo-local-queue-failure-pattern-feedback` 的 /gate-qa 非收斂停止，以及兩個記錄工具的缺口](items/close-check-rumi-item-20261028-153500-d2a9-token-saving-failure-pattern-gate-nonconvergence-and-record-tool-gaps.md) | pending |
 | [本機 agent-workspace clone 因 state-link-rewrite 發布流程累積多個 backup/pre-sync 分支](items/close-check-rumi-item-20261028-160900-b3c7-local-aw-clone-pre-sync-backup-branches-from-state-link-rewrite-run.md) | pending |
 | [本機 agent-space-rumi clone 本地獨有 3 commit（todo-report，內容已在上游）：已建備份分支並對齊 origin/master](items/close-check-rumi-item-20261028-232900-6e1b-local-space-clone-3-ahead-equivalent-todo-report-backup-pre-sync-232853.md) | pending |
+| [本機 agent-space-rumi clone 被另一個 session 的 /project-run 寫入中：space-verify DIRTY、space-install 拒絕、本機落後 NAS 2 個 commit](items/close-check-rumi-item-20261029-000500-b31e-local-space-clone-dirty-by-peer-project-run.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers

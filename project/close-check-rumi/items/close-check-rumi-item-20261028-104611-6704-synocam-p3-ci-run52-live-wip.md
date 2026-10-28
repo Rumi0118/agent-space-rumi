@@ -31,3 +31,7 @@ still-true-if: contains round-20261028a
 - NAS `agent-workspace` 的 `git status --short` 仍只有同兩筆未追蹤：`round-20261027a/ci.pid`（mtime 2026-10-27 20:14:36）、`round-20261028a/`。
 - `round-20261028a/synoci_run52.log` 已長到約 710 KB（mtime 11:27:35），`watchdog.log` mtime 11:24:08；pid 6736（docker run）與 pid 6920（watchdog.sh）仍在執行。
 - 本輪 agent-workspace HEAD `e73d8833` 已與上游一致；上述 WIP 照「他人併發未提交內容一律不碰」跳過，本 repo 仍以「有他人 WIP，未完全同步」計。上方 reverify block 與建議下一步不變。
+
+## 2026-10-29 /close-check-rumi 步驟 2 補記
+
+- NAS agent-workspace 未追蹤的 `synocam/synocam-web-ui-autotest/runtime/round-*/ci.pid` 已增為 7 個（`round-20261027a`、`round-20261028a`～`e`、`round-20261028g`），最新一個 mtime 2026-10-28 18:24；NAS 上查不到相關執行中程序。本輪照「他人併發未提交內容一律不碰」跳過，其餘部分已快轉到上游 `de6892a6`。
