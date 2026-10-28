@@ -19,7 +19,7 @@
 
 ## Done criteria
 
-- 對本專案與 token-saving 兩種 STATE.md 各跑一次 `archive_item.py`（暫存複本），皆封存成功、一致性檢查 exit 0。
+- 對本專案、token-saving、asset-maintenance（已完成表 `| 項目 | 檔案 |`）三種 STATE.md 各跑一次 `archive_item.py`（暫存複本），皆封存成功、一致性檢查 exit 0。
 - 已發布，`verify-published` 通過。
 
 ## State Tracker
@@ -81,3 +81,9 @@ gate-qa 鏡像 item 結案（上游 fc5f6d83）又產生 `archive/done-todo-gate
 - `/home/jenkins/agent-workspace/asset-maintain/asset-maintenance`：已完成表的表頭是 `| 項目 | 檔案 |`，`archive_item.py` 寫死 `| 項目 | 完成日期 | 說明 |`，回 `done index: header not found`。
 - 同專案的待辦列多數用反引號寫路徑（不是 markdown 連結），`archive_item.py` 回 `No STATE.md table row links…`。
 - 本輪改用一次性腳本封存 13 項；封存前、後的一致性檢查都沒有新增發現。
+
+## 2026-10-28 待辦列改成連結後仍卡已完成表（/auto-project-run asset-maintenance 步驟 3 合併）
+
+- asset-maintenance 的待辦列已全部改成 markdown 連結（`done-state-index-link-format-vs-consistency-check`），`archive_item.py` 找得到待辦列，但更新已完成表時回 `done index: header not found`（表頭 `| 項目 | 檔案 |`）。重現：`python -I <archive_item.py> <只含 STATE.md、items/、archive/ 的複本> mid-orphan-pages test-only --prefix done` → exit=1。
+- 驗收已併入上方 Done criteria（第三種版面）。
+- 原 item：`/home/jenkins/agent-workspace/asset-maintain/asset-maintenance/archive/merged-archive-item-two-column-done-table.md`。
