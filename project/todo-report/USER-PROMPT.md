@@ -110,3 +110,12 @@ code review: Hall 要做
 
 Auto 會議也用同樣方式自動寫進去
 記得不要改到原本的其他人的內容和格式
+
+---
+
+https://office.synology.com/oo/r/19kPh4Za5Blci7sAYoBMbmuAhr3SEqXb#tid=18
+這邊是 SRM 相關的時程
+我有記錄到下面這個位置
+
+* SRM - [時程](https://office.synology.com/oo/r/19kPh4Za5Blci7sAYoBMbmuAhr3SEqXb#tid=18)
+   1. VPN plus server - (預定完成日：10/29)

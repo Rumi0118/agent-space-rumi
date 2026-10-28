@@ -31,6 +31,10 @@ kind: project
   2. 用 openpyxl（`read_only=True, data_only=True`）讀：每週一個分頁（例「Oct 30, 2026 (WIP)」），B 欄 Milestone、C～F 欄 Start／Finish／Owner／Done；最新分頁與前一週分頁逐列比對日期。
   3. 讀「Notes / Project notes」那一列（延期原因與新舊日期都寫在這），再對照 SNQ 整組每周報告的時程段落。
   4. 使用者裁示：weekly report 的日期照 PM 表更新（「預定完成日」用 Official Release 1）。
+- SRM 時程（週報 SRM 標題後的「時程」連結）：
+  1. 匯出 2026_Router Schedule Overview https://office.synology.com/oo/r/19kPh4Za5Blci7sAYoBMbmuAhr3SEqXb#tid=18 ：`synoagentcli office export --link-id <URL> --format ms --ms-extension xlsx -o <暫存>.xlsx`。
+  2. 每週一個分頁（例「10_30」「10_23」，最新在專案分頁之後的第一個）。第 1 列是各產品名稱（例「VPNPlus 1.4.12」「[iPhone] Synology VPN Plus 1.1.0」「[iPhone] DS Router 2.2.0」），每個產品佔 5 欄 Start／Finish／Owner／Result／Remark；第 3 列 WorkPlus Milestone 連結（用 openpyxl 非 read_only 讀 `cell.hyperlink.target`）；A 欄 Stage、B 欄 Item。已上架的產品會從新分頁消失。
+  3. 對照方式：VPN plus server＝VPNPlus 1.4.12（milestone 14429），「預定完成日」用 Official release / Rolling Release 的 Start；iOS VPN plus app＝[iPhone] Synology VPN Plus 1.1.0（VPNPLUS_I 14471），iOS DS router app＝[iPhone] DS Router 2.2.0（DSROUTER_I 14472）。最新分頁與前一週分頁逐列比對日期。
 - VPN Plus server bug：`synoagentcli workplus issue search --project VPN_PLUS --query "Milestone = 14429" --page-size 50`，看每張 status。
 - SynoCam hardware reset：等 RD 處理 default param，進度看 WorkPlus SNM-307（`synoagentcli workplus issue get <URL>`）。
 - SynoCam UI autotest：NAS `/home/jenkins/agent-workspace/synocam/synocam-web-ui-autotest/STATE.md` 的「主要運作順序」四階段與「階段 item 索引」。

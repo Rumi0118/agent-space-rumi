@@ -13,6 +13,12 @@
 - `fetch-upstream-ref` 對本機 clone 失敗（「not known after fetching origin master」），因為本機 clone 的 origin 是落後的 NAS 主樹，不是上游。
 - 2026-10-27：NAS 主樹已跟上上游（含本專案），本機 clone fast-forward 到 `085d06c`，本機與上游已一致。
 
+### 2026-10-28
+
+- 使用者提供 SRM 時程表（2026_Router Schedule Overview，週報 SRM 標題後「時程」連結），查法記進 README。VPN plus server 預定完成日 10/29 與時程表 VPNPlus 1.4.12 Rolling Release 起日一致（10_23、10_30 分頁相同）；[Android] DS Router 2.2.0 已從 10_30 分頁消失（10_23 為 Rolling Release 10/27～10/29）。
+- 本機 `reports/2026-WK42.md` 依線上週報同步：使用者自行改了 SRM（Android 兩項移到 Completed、VPN plus server 加 Client 升級測試 26762、升級測試都 Done、加時程連結、iOS 與 SRM 1.4 為 TBD）、階段 4 Working、週次日期等。
+- 本機 openpyxl 安裝壞掉（缺 `__init__.py`），`python -m pip install --force-reinstall --no-deps openpyxl==3.1.5` 修好。
+
 ### 2026-10-27
 
 - 加入 SNQ 整組每周報告（使用者提供連結）：用 synoagentcli 匯出（約 1.2 MB，含 16 張 base64 截圖），最新一週 10/26 段落連同頂端常駐資訊（會議時間、時程連結、各產品會議 owner）存為 `meetings/snq-weekly/2026-10-26.md`，截圖以「(圖片已移除)」取代；整份匯出檔已刪除，未進 repo。
@@ -35,15 +41,15 @@
 - SVS
   - SVS 9.3.1 + DP 6.3.2（預定完成日 11/17，Official Release 1；Code Freeze 2 延到 11/2）：DP remote 優先、bug 有空先處理、升級測試
   - 留意會議記錄有沒有 DP 相關事件
-- SRM
-  - Android DS router app：我的部分已完成，等 PM release
-  - VPN plus server：bug 已完成；升級測試（qchecker report 26749）未開始
-  - iOS VPN plus app & DS router app：未開始
+- SRM（時程：2026_Router Schedule Overview，查法見 README）
+  - VPN plus server（VPNPlus 1.4.12，預定完成日 10/29＝時程表 Rolling Release 10/29～11/12）：bug、Server 升級測試（26749）、Client 升級測試（26762）都 Done
+  - iOS VPN plus app & DS router app：週報寫 TBD。時程表 10_30 分頁：iPhone VPN Plus 1.1.0 Verify 11/9～11/11、Checklist 11/11～11/12、Rolling Release 11/18；iPhone DS Router 2.2.0 Verify 11/18～11/24、Checklist 11/25～12/1、Rolling Release 12/8
+  - SRM 1.4：週報寫 TBD；時程表沒有這個產品（只有 (Draft) SRM 1.3.2 nano4）
   - 同仁家用 mesh 環境問題協助（長期，沒事不更新）：協助 Edward 更換 CAP RT6600ax（emmc life low）
 - Autotest
   - SynoCam hardware reset：Pending RD，等 SNM-307 處理完 default param 才能把預設值整理進 script
-  - SynoCam UI autotest：階段 1、2 Done（44 測項 4 機全綠、上 SNQ Jenkins），階段 3 修 32 個排除測項 Working，階段 4 未開始
-- 已完成（WK42 列入 Completed）：Android VPN plus app 上架後檢查；SynoCam 定版測試 to 新版 synocamlib（Hew & Hall 完成；code review: Hall 還要做）
+  - SynoCam UI autotest：階段 1、2 Done（44 測項 4 機全綠、上 SNQ Jenkins），階段 3 修 32 個排除測項 Working，階段 4 Working
+- 已完成（WK42 列入 Completed）：Android VPN plus app 上架後檢查；Android DS router app checklist／submit 與上架後檢查；SynoCam 定版測試 to 新版 synocamlib（Hew & Hall 完成；code review: Hall 還要做）
 - Future Plan：嘗試改用 SQA，取代舊版 jenkins（WK42 無進度）
 - Auto 定期會議（Host，見 `meetings/auto-monthly/`）
   - 2026 十月份：10/29（四）PM 3:00。會議區塊已建好（專案進度表＋個人進度），10/22 匯出時只有 Hew 填了個人進度；「Rumi:」已於 10/27 補上四階段
@@ -51,7 +57,7 @@
   - 會後：在「會議討論記錄」寫結論（九月份這一格也是空的）；把 SynoCI 議題整理到週五 10:00 @10B103 的 SynoCam to SynoCI 會議，並在週四下午提醒
   - 開會時間：SNQ 每周報告（團隊共用文件）寫「每個月最後一周的周四 15:00 @10B201」，與九月 9/24、十月 10/29 實際排程相符。仍不一致、待確認：會議文件置頂寫「倒數第二周」，十、九月區塊地點寫 11A102；我的 weekly report 概要寫「週四 AM 10:00 10B204」
 - SNQ 每周報告（整組週會，每週一 14:00～15:00 @10B101，見 `meetings/snq-weekly/`）裡指派給我的事
-  - Android DS Router 2.2.0：Submit Check 10/21～10/23；Release 10/27 上架後檢查（備註：無 Release 後 Plan 刪除）
+  - Android DS Router 2.2.0：Submit Check 10/21～10/23；Release 10/27 上架後檢查（備註：無 Release 後 Plan 刪除）——WK42 兩項都 Done
   - DSM 7.5 Checklist 轉自動化：我是先鋒（見 `meetings/auto-monthly/` 九月份 HS 項目）；10/26 週報提醒各 Team 把所需環境（含陪測，每份一台 NAS）布好，期限 10/21（三）下班前
   - 我在週報的 owner 身分：「流程優化改善會議」的自動化會議
 
