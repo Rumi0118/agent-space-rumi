@@ -18,7 +18,7 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（155 項）
+## 已完成索引表（156 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -177,8 +177,9 @@
 | 2026-10-22 | 2026-10-22 新增機制待辦（/auto-project-run 第 10 輪）：發布時 read 到本機 clone 實際路徑再 sync-upload-ahead，本機 clone 留下已發布檔的未提交副本，close-check 判 DIRTY、/space-install 拒絕（9a2d）；方向：編輯檔放 clone 外或發布後比對還原；已完成（2026-10-22 /project-run）：backend v2.23.0，sync-upload-ahead 發布後還原 blob 相同的本機副本、不同的只印 LEFT 路徑，T 與 /gate-qa 通過 | [archive/done-sgb-publish-recipe-leaves-local-clone-dirty-20261022/item.md](archive/done-sgb-publish-recipe-leaves-local-clone-dirty-20261022/item.md) |
 | 2026-10-27 | 2026-10-27 併入 [todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025](items/todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025.md)（同一機制缺口：fetch-upstream-ref 取落後的 NAS 主工作樹；merge-ff 假成功要求已追加到該項） | [archive/merged-backend-fetch-upstream-ref-and-merge-ff-miss-published-commit-20261027.md](archive/merged-backend-fetch-upstream-ref-and-merge-ff-miss-published-commit-20261027.md) |
 | 2026-10-28 | 2026-10-28 結案（/project-run，gate qa 第 3 輪全是＝PASS）：synology-git-backend v2.24.1 依 Synology Git Publish Contract 對齊（AC1–AC25，13 個 branch 皆有機器 COMPLETE 紀錄，產品 tip `01a9539`）；備註與 QA 報告 F2–F12 另開 7 個 todo item（`items/todo-*-20261028.md`） | [archive/done-sgb-publish-contract-spec-20261020/item.md](archive/done-sgb-publish-contract-spec-20261020/item.md) |
+| 2026-10-28 | README | [README](archive/README.md) |
 
-## 待辦索引表（86 項）
+## 待辦索引表（88 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -268,6 +269,8 @@
 | 2026-10-28 | synology-git-backend 結果形狀與呼叫端問題（requested_paths、temp worktree、merge-ff、wrapper） | [todo-sgb-result-shape-and-caller-issues-20261028](items/todo-sgb-result-shape-and-caller-issues-20261028.md) |
 | 2026-10-28 | synology-git-backend 周邊過時產物清理（allow rule、wiki 頁、.basehash、agent-knowledge 被刪檔） | [todo-sgb-stale-artifacts-cleanup-20261028](items/todo-sgb-stale-artifacts-cleanup-20261028.md) |
 | 2026-10-28 | synology-git-backend 尚未測的探測（退化 -Paths／注入、15 個 action ssh 失敗、permission hook 提示） | [todo-sgb-untested-probes-20261028](items/todo-sgb-untested-probes-20261028.md) |
+| 2026-10-28 | README | [README](items/README.md) |
+| 2026-10-28 | todo-local-classify-task-batch-generator-20261028 | [todo-local-classify-task-batch-generator-20261028](items/todo-local-classify-task-batch-generator-20261028.md) |
 
 ## Blockers
 
