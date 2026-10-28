@@ -18,7 +18,7 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（154 項）
+## 已完成索引表（155 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -176,12 +176,12 @@
 | 2026-10-08 | 2026-09-14 新增待辦：`publish -Paths <scope> -IgnoreNoise` 遇 peer noise 檔使 `git pull --rebase origin` 失敗——已解決：backend v2.17.0 pull 加 `--autostash` 與明確分支名（取代舊待辦的「失敗改走 ssh push」，使用者 2026-10-08 裁示），測試 `tests/publish-pull-autostash.tests.ps1` | [archive/done-publish-ignorenoise-rebase-fail-20260914.md](archive/done-publish-ignorenoise-rebase-fail-20260914.md) |
 | 2026-10-22 | 2026-10-22 新增機制待辦（/auto-project-run 第 10 輪）：發布時 read 到本機 clone 實際路徑再 sync-upload-ahead，本機 clone 留下已發布檔的未提交副本，close-check 判 DIRTY、/space-install 拒絕（9a2d）；方向：編輯檔放 clone 外或發布後比對還原；已完成（2026-10-22 /project-run）：backend v2.23.0，sync-upload-ahead 發布後還原 blob 相同的本機副本、不同的只印 LEFT 路徑，T 與 /gate-qa 通過 | [archive/done-sgb-publish-recipe-leaves-local-clone-dirty-20261022/item.md](archive/done-sgb-publish-recipe-leaves-local-clone-dirty-20261022/item.md) |
 | 2026-10-27 | 2026-10-27 併入 [todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025](items/todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025.md)（同一機制缺口：fetch-upstream-ref 取落後的 NAS 主工作樹；merge-ff 假成功要求已追加到該項） | [archive/merged-backend-fetch-upstream-ref-and-merge-ff-miss-published-commit-20261027.md](archive/merged-backend-fetch-upstream-ref-and-merge-ff-miss-published-commit-20261027.md) |
+| 2026-10-28 | 2026-10-28 結案（/project-run，gate qa 第 3 輪全是＝PASS）：synology-git-backend v2.24.1 依 Synology Git Publish Contract 對齊（AC1–AC25，13 個 branch 皆有機器 COMPLETE 紀錄，產品 tip `01a9539`）；備註與 QA 報告 F2–F12 另開 7 個 todo item（`items/todo-*-20261028.md`） | [archive/done-sgb-publish-contract-spec-20261020/item.md](archive/done-sgb-publish-contract-spec-20261020/item.md) |
 
-## 待辦索引表（80 項）
+## 待辦索引表（86 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
-| 2026-10-20 | **【最優先】**（2026-10-20 使用者指定，排在既有【首要】之前）2026-10-20 新增待辦（使用者撰寫）：依新規格 `Synology-git-backend-SPEC.md` 把 `synology-git-backend` 改成固定、可驗證、可恢復的發布流程（先只讀稽核＋計畫），並比照 `gate-maintain` 建立每次修改都檢查是否符合 SPEC 的 gate；可能涵蓋多項既有 publish／upload-ahead 待辦（item 內列出）；2026-10-20 三路只讀稽核完成，34 項已證實缺陷、測試缺口、gate 設計與待辦清單已記於 item，待使用者裁示修正範圍；2026-10-20 已裁示（見 item 追記）：不走 /project-run、一般 session 手動走流程，範圍 backend 本體＋測試＋gate，hooks／呼叫端拆成下面兩項；2026-10-20 Contract 完成（735bed8）；同日裁示 gate 拆到上一項先做，本項 Plan 以其 MISMATCH 清單為輸入 | [items/todo-sgb-publish-contract-spec-20261020/item.md](items/todo-sgb-publish-contract-spec-20261020/item.md) |
 | 2026-10-20 | 2026-10-20 新增待辦（自 sgb SPEC item 使用者裁示 (a) 拆出，Plan (13)）：permission-lifecycle／version-check hooks 對齊 Synology Git Publish Contract（強制參數規則改解析參數不整串比對、`-Action remove` 檢查、version-check hook 註冊或退役；不擴大 allow rule）；前置為 backend 依 SPEC 改完 | [items/todo-sgb-spec-hooks-alignment-20261020.md](items/todo-sgb-spec-hooks-alignment-20261020.md) |
 | 2026-10-20 | 2026-10-20 新增待辦（自 sgb SPEC item 使用者裁示 (a) 拆出，Plan (14)）：backend 呼叫端對齊 Synology Git Publish Contract（wiki-save/ingest/lint 補 `-Paths`、land-changes.ps1、wrapper 寫死強制參數、close-check-rumi 原生 push、smb-update 舊副本）；前置為 backend 依 SPEC 改完 | [items/todo-sgb-spec-callers-alignment-20261020.md](items/todo-sgb-spec-callers-alignment-20261020.md) |
 | 2026-10-14 | **【首要】** 2026-10-14 新增待辦（使用者指定首要處理）：`/permissions-organize` 只處理缺 rule 的提示，處理不到「命令結構無法事先檢查」類提示（變數、`$'…'` 跳脫字元、`cd X;` 複合命令；加 allow rule 也擋不掉），目標是避免 allow 請求一直跳出來；要讓 analyze 新增 `[UNCHECKABLE]` 分類、`/permissions-organize` 補處置步驟與回報列、agent 規則從源頭預防。2026-10-16：步驟 1–3 已交付（v1.23.0）；驗收未達成（預防規則上線後 [UNCHECKABLE] 41.9% → 56.5%，規則在 SKILL 裡一般 session 看不到），待使用者裁示預防規則落點 | [items/todo-permissions-organize-uncheckable-command-prompts-20261014.md](items/todo-permissions-organize-uncheckable-command-prompts-20261014/item.md) |
@@ -261,6 +261,13 @@
 | 2026-10-27 | 2026-10-27 自 agent-workspace project-running-maintain 移入（/auto-project-run 範疇檢查）：backend tests/self 基準線 16 項紅（網路字樣判紅、autostash timeout、規格閘 NEW） | [items/todo-baseline-red-backend-selftests-network-token-and-autostash-timeout.md](items/todo-baseline-red-backend-selftests-network-token-and-autostash-timeout.md) |
 | 2026-10-27 | 2026-10-27 自 agent-workspace project-running-maintain 移入（/auto-project-run 範疇檢查）：synology-git-backend 的 tests/self 有 15 支在 runner 下本來就紅 | [items/todo-sgb-self-tests-15-red-pre-existing.md](items/todo-sgb-self-tests-15-red-pre-existing.md) |
 | 2026-10-27 | 2026-10-27 自 agent-workspace project-running-maintain 移入（/auto-project-run 範疇檢查）：verify-published 未指定 -Commit 時的比對對象：註解（repo 自己的 HEAD）與 Contract 字面（上游 HEAD）有落差 | [items/todo-verify-published-default-target-wording-vs-contract-ac2.md](items/todo-verify-published-default-target-wording-vs-contract-ac2.md) |
+| 2026-10-28 | check-state-items-consistency 對 items/README.md、archive/README.md 的 ORPHANED 誤報 | [todo-check-state-items-readme-false-positive-20261028](items/todo-check-state-items-readme-false-positive-20261028.md) |
+| 2026-10-28 | synology-git-backend Contract 內未編列對照列的本文句（L10／L14／L16） | [todo-sgb-contract-unrowed-sentences-20261028](items/todo-sgb-contract-unrowed-sentences-20261028.md) |
+| 2026-10-28 | synology-git-backend 文件與訊息字面對齊（-Force、safe_next_action、autostash 歷史、AC6、--stat 陷阱） | [todo-sgb-docs-messages-wording-20261028](items/todo-sgb-docs-messages-wording-20261028.md) |
+| 2026-10-28 | synology-git-backend gate 證據強度補強（AC19／AC20／AC24、F3、歷史答案文字） | [todo-sgb-gate-evidence-strength-20261028](items/todo-sgb-gate-evidence-strength-20261028.md) |
+| 2026-10-28 | synology-git-backend 結果形狀與呼叫端問題（requested_paths、temp worktree、merge-ff、wrapper） | [todo-sgb-result-shape-and-caller-issues-20261028](items/todo-sgb-result-shape-and-caller-issues-20261028.md) |
+| 2026-10-28 | synology-git-backend 周邊過時產物清理（allow rule、wiki 頁、.basehash、agent-knowledge 被刪檔） | [todo-sgb-stale-artifacts-cleanup-20261028](items/todo-sgb-stale-artifacts-cleanup-20261028.md) |
+| 2026-10-28 | synology-git-backend 尚未測的探測（退化 -Paths／注入、15 個 action ssh 失敗、permission hook 提示） | [todo-sgb-untested-probes-20261028](items/todo-sgb-untested-probes-20261028.md) |
 
 ## Blockers
 
