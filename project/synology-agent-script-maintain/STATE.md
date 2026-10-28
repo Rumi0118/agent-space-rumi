@@ -193,7 +193,7 @@
 | 2026-10-28 | 2026-10-28 併入 [todo-fresh-project-copy-fetch-and-baseline-reread-20261022](items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md) | [archive/merged-nas-project-consistency-check-wrapper-20261009.md](archive/merged-nas-project-consistency-check-wrapper-20261009.md) |
 | 2026-10-28 | README | [README](archive/README.md) |
 
-## 待辦索引表（82 項）
+## 待辦索引表（83 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -279,6 +279,7 @@
 | 2026-10-28 | upload-guard-behavior.ps1 在 run-self-tests 下曾崩潰一次（exit -1073741819），單獨跑 3 次皆通過 | [todo-sgb-upload-guard-behavior-crashed-once-under-runner-20261028](items/todo-sgb-upload-guard-behavior-crashed-once-under-runner-20261028.md) |
 | 2026-10-28 | synology-agent-script 的 README 沒寫 MAIN TREE LAGS UPSTREAM 與 git-sync-upload-ahead 的上游 tip 規則 | [todo-sgb-wrapper-readme-lacks-main-tree-lags-20261028](items/todo-sgb-wrapper-readme-lacks-main-tree-lags-20261028.md) |
 | 2026-10-28 | synology-agent-script 的 tests/self 有 6 項原本就紅（runner lint 擋讀 repo 外路徑／原始碼含 ssh、git fetch 字樣） | [todo-synology-agent-script-self-tests-lint-reds-20261028](items/todo-synology-agent-script-self-tests-lint-reds-20261028.md) |
+| 2026-10-28 | project-run 開始前沒有固定動作對 NAS 三個 repo 取 git status / git log -1 快照，Contract 指定的前後比對缺證據 | [todo-sgb-pre-run-nas-repo-snapshot-script-20261028](items/todo-sgb-pre-run-nas-repo-snapshot-script-20261028.md) |
 
 ## Blockers
 

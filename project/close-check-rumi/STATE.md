@@ -337,12 +337,13 @@
 | [agent-workspace 有 synocam phase3 CI run52 進行中的未追蹤檔，本輪 /close-check-rumi 步驟 2 跳過未同步](items/close-check-rumi-item-20261028-104611-6704-synocam-p3-ci-run52-live-wip.md) | pending |
 | [sync-upload-ahead 被 NOISE_REFUSED 拒絕時，檔案已經上傳到 NAS 主工作樹，留下未追蹤殘檔](items/close-check-rumi-item-20261028-110007-6014-sync-upload-ahead-noise-refused-leaves-uploaded-file.md) | pending |
 | [agent-framework 本機 clone 與 NAS 分岔 1/1（8765c3e 與 0acad43 tree 相同）：已備份並對齊](items/close-check-rumi-item-20261028-110007-8551-framework-local-recommit-identical-tree-backed-up.md) | pending |
-| [本機 agent-space-rumi clone DIVERGED（本地獨有 7 commit，疑為併發 session 的 Contract review），本輪未對齊](items/close-check-rumi-item-20261028-111500-3ea9-local-space-clone-diverged-7-ahead-concurrent-contract-review.md) | pending |
+| [本機 agent-space-rumi clone DIVERGED（本地獨有 7 commit，疑為併發 session 的 Contract review），本輪未對齊](archive/close-check-rumi-item-20261028-111500-3ea9-local-space-clone-diverged-7-ahead-concurrent-contract-review.md) | 已解決（2026-10-28：reverify.py 判 RESOLVED；本機 master == origin/master d93662d，舊 HEAD 225838d 由備份分支 backup/pre-sync-20261028-134900 保留，見 close-check-rumi-item-20261028-135500-62db） |
 | [本機 agent-framework clone 因 execute-item hook 執行期 log 未追蹤而 DIRTY，`/framework-install` 拒絕](items/close-check-rumi-item-20261028-111501-0df4-local-fw-clone-dirty-execute-item-hook-logs.md) | pending |
 | [本機 agent-knowledge clone 有 3 個追蹤檔被刪除（utils/claude-allow-click），工作區不乾淨](items/close-check-rumi-item-20261028-111502-e015-local-knowledge-clone-claude-allow-click-deleted.md) | pending |
 | [archive-move 遇到超過 260 字元的路徑會壓縮失敗：本輪 scratch 已改搬到 .trash\20261028](items/close-check-rumi-item-20261028-112000-7c41-archive-move-fails-on-long-paths-scratch-moved-to-trash.md) | pending |
 | [permission-lifecycle 的 execution-log 自 2026-10-28 10:14 起停止寫入，本輪 /permissions-organize 審核窗口無資料](items/close-check-rumi-item-20261028-113217-213f-permission-lifecycle-logs-silent-since-1014.md) | pending |
 | [/space-verify 步驟 1：以 `powershell -File` 帶 `-IgnorePatterns @(...)` 陣列時 sync-status 誤回 UNREACHABLE](items/close-check-rumi-item-20261028-121500-5e3a-space-verify-sync-status-ignorepatterns-array-reports-unreachable.md) | pending |
+| [本機 agent-space-rumi clone 本地獨有 14 commit：已建備份分支並對齊 origin/master（d93662d）](items/close-check-rumi-item-20261028-135500-62db-local-space-clone-realigned-backup-pre-sync-20261028-134900.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
