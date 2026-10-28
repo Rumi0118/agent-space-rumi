@@ -17,6 +17,8 @@
 
 - 使用者提供 SRM 時程表（2026_Router Schedule Overview，週報 SRM 標題後「時程」連結），查法記進 README。VPN plus server 預定完成日 10/29 與時程表 VPNPlus 1.4.12 Rolling Release 起日一致（10_23、10_30 分頁相同）；[Android] DS Router 2.2.0 已從 10_30 分頁消失（10_23 為 Rolling Release 10/27～10/29）。
 - 本機 `reports/2026-WK42.md` 依線上週報同步：使用者自行改了 SRM（Android 兩項移到 Completed、VPN plus server 加 Client 升級測試 26762、升級測試都 Done、加時程連結、iOS 與 SRM 1.4 為 TBD）、階段 4 Working、週次日期等。
+- 線上週報 WK42 的「iOS VPN plus app & DS router app - TBD」拆成「iOS VPN plus app - (預定完成日：11/18)」「iOS DS router app - (預定完成日：12/08)」（使用者要求，日期取 SRM 時程表 Rolling Release）。用新工具 `tools/replace_para.py` 換段、格式照原段；My Drive 試轉驗證後刪除試轉檔，覆蓋前 modified_time 未變，覆蓋後 `cmp_docx.py`：只有這段被換成兩段，format diffs 0，comments 30、bookmarks 55、media 2、hyperlinks 945、colored shd 170 全同。
+  - 覆蓋前備份：My Drive `Rumi_2026_Weekly_Report_backup_20261028.odoc`（https://office.synology.com/oo/r/1ATGh6HLFtVg4dMLGQeAkVPy9w7FJR1t ），使用者確認不需要後可刪。
 - 本機 openpyxl 安裝壞掉（缺 `__init__.py`），`python -m pip install --force-reinstall --no-deps openpyxl==3.1.5` 修好。
 
 ### 2026-10-27
@@ -43,7 +45,8 @@
   - 留意會議記錄有沒有 DP 相關事件
 - SRM（時程：2026_Router Schedule Overview，查法見 README）
   - VPN plus server（VPNPlus 1.4.12，預定完成日 10/29＝時程表 Rolling Release 10/29～11/12）：bug、Server 升級測試（26749）、Client 升級測試（26762）都 Done
-  - iOS VPN plus app & DS router app：週報寫 TBD。時程表 10_30 分頁：iPhone VPN Plus 1.1.0 Verify 11/9～11/11、Checklist 11/11～11/12、Rolling Release 11/18；iPhone DS Router 2.2.0 Verify 11/18～11/24、Checklist 11/25～12/1、Rolling Release 12/8
+  - iOS VPN plus app（[iPhone] Synology VPN Plus 1.1.0，預定完成日 11/18＝Rolling Release）：Verify 11/9～11/11、Checklist 11/11～11/12
+  - iOS DS router app（[iPhone] DS Router 2.2.0，預定完成日 12/08＝Rolling Release）：Verify 11/18～11/24、Checklist 11/25～12/1
   - SRM 1.4：週報寫 TBD；時程表沒有這個產品（只有 (Draft) SRM 1.3.2 nano4）
   - 同仁家用 mesh 環境問題協助（長期，沒事不更新）：協助 Edward 更換 CAP RT6600ax（emmc life low）
 - Autotest

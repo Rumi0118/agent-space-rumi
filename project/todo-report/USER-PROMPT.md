@@ -119,3 +119,7 @@ https://office.synology.com/oo/r/19kPh4Za5Blci7sAYoBMbmuAhr3SEqXb#tid=18
 
 * SRM - [時程](https://office.synology.com/oo/r/19kPh4Za5Blci7sAYoBMbmuAhr3SEqXb#tid=18)
    1. VPN plus server - (預定完成日：10/29)
+
+---
+
+iOS 幫我把 VPN 和 DS router 分開並填上 release 的時間
