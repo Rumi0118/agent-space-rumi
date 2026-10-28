@@ -19,10 +19,11 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（215 項）
+## 已完成索引表（216 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-29 | 2026-10-29 /gate-qa 全部 yes（第 1 輪，2 個 branch，synology-git-backend v2.26.0：帶 -BaseCommit 時上傳守門不看 .basehash）；收尾後驗證已記在 item 的「收尾後驗證」 | [archive/done-sgb-sync-upload-ahead-auto-read-baseline-20261021/item.md](archive/done-sgb-sync-upload-ahead-auto-read-baseline-20261021/item.md) |
 | 2026-10-28 | 2026-10-28 dropped：simply-check 判定整項限制或機制沒有 SPEC 章節或使用者原話出處，使用者裁示全部封存 dropped | [archive/dropped-sgb-pre-run-nas-repo-snapshot-script-20261028.md](archive/dropped-sgb-pre-run-nas-repo-snapshot-script-20261028.md) |
 | 2026-10-28 | 2026-10-28 dropped：simply-check 判定整項限制或機制沒有 SPEC 章節或使用者原話出處，使用者裁示全部封存 dropped | [archive/dropped-sgb-item-evidence-keeps-only-green-lines-20261028.md](archive/dropped-sgb-item-evidence-keeps-only-green-lines-20261028.md) |
 | 2026-10-28 | 2026-10-28 dropped：simply-check 判定整項限制或機制沒有 SPEC 章節或使用者原話出處，使用者裁示全部封存 dropped | [archive/dropped-sgb-wrapper-readme-lacks-main-tree-lags-20261028.md](archive/dropped-sgb-wrapper-readme-lacks-main-tree-lags-20261028.md) |
@@ -239,7 +240,7 @@
 | 2026-10-28 | 2026-10-28 併入 [todo-fresh-project-copy-fetch-and-baseline-reread-20261022](items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md) | [archive/merged-nas-project-consistency-check-wrapper-20261009.md](archive/merged-nas-project-consistency-check-wrapper-20261009.md) |
 | 2026-10-28 | README | [README](archive/README.md) |
 
-## 待辦索引表（41 項）
+## 待辦索引表（42 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -261,7 +262,8 @@
 | 2026-10-22 | 2026-10-22 新增待辦（/gate-qa note）：spec-gate 記錄輸出沒有結束碼行 | [items/todo-sgb-record-exit-code-in-spec-gate-output-20261022.md](items/todo-sgb-record-exit-code-in-spec-gate-output-20261022.md) |
 | 2026-10-21 | 2026-10-21 新增機制待辦（/auto-project-run 對 v2.19.0 實跑 gate）：backend 升版沒有強制跑 `/sgb-spec-gate`，且 gate 以類別彙總、新增違規（`merge-ff` 未讀 DryRun、無測試標記）不增加計數——加基準比對＋升版規則 | [items/todo-sgb-spec-gate-regression-guard-20261021.md](items/todo-sgb-spec-gate-regression-guard-20261021/item.md) |
 | 2026-10-19 | `sync-upload-ahead` 不處理行尾：本機 `core.autocrlf=true` 時，上傳的檔案以 CRLF 進 NAS 倉庫，整檔變成差異 | [items/todo-sync-upload-ahead-eol-20261019.md](items/todo-sync-upload-ahead-eol-20261019.md) |
-| 2026-10-21 | synology-git-backend：sync-upload-ahead 遇 baseline guard 拒絕時，應提示「先 read 記錄 baseline」而不是只丟拒絕訊息 | [items/todo-sgb-sync-upload-ahead-auto-read-baseline-20261021/item.md](items/todo-sgb-sync-upload-ahead-auto-read-baseline-20261021/item.md) |
+| synology-git-backend SKILL.md 本來就有具體路徑與外部名稱（asset-set §4） | 2026-10-29 /gate-qa note，非本 run 造成 | [items/todo-sgb-skill-hardcoded-paths-asset-set-section-4-20261029.md](items/todo-sgb-skill-hardcoded-paths-asset-set-section-4-20261029.md) |
+| synology-git-backend v2.26.0 的 sidecar-free 行為只有 Live 測試，tests/self 沒有對應檢查 | 2026-10-29 /gate-qa note | [items/todo-sgb-sidecar-free-upload-tests-self-regression-20261029.md](items/todo-sgb-sidecar-free-upload-tests-self-regression-20261029.md) |
 | 2026-10-22 | 上傳 guard 讀共用主樹的 FETCH_HEAD，同儕同時 fetch 會讓它誤判 | [items/todo-sgb-upload-guard-fetch-head-race-20261022.md](items/todo-sgb-upload-guard-fetch-head-race-20261022.md) |
 | 2026-10-22 | todo：固化「從遠端取一份完整專案新副本」與「baseline 不符時重讀再推」兩個固定動作（2026-10-22） | [items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md](items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md) |
 | 2026-10-22 | todo-sgb-publish-stale-head-deletes-peer-files-20261022 | [todo-sgb-publish-stale-head-deletes-peer-files-20261022](items/todo-sgb-publish-stale-head-deletes-peer-files-20261022.md) |

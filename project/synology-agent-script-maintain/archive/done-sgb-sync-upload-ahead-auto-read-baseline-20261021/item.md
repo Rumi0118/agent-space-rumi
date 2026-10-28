@@ -24,7 +24,7 @@ manual: needs a live sync-upload-ahead call against a file with no baseline; no 
 
 2026-10-27 `/auto-project-run` 第 13 輪把同一機制的下列 item 併入本項，已以 merged- 封存：
 
-- [merged-basehash-guard-no-baseline-helper-20260911](../archive/merged-basehash-guard-no-baseline-helper-20260911.md)
+- [merged-basehash-guard-no-baseline-helper-20260911](../../archive/merged-basehash-guard-no-baseline-helper-20260911.md)
 
 ## 本地佇列
 
@@ -44,7 +44,7 @@ manual: needs a live sync-upload-ahead call against a file with no baseline; no 
 | sgb-sidecar-free-guard | COMPLETE | agent-space-rumi `b3bed5e`（發布時不帶 `-Force`、不帶 .basehash，6 個檔一次完成） |
 | sgb-docs-version-item | COMPLETE | agent-space-rumi `b3bed5e`（發布時不帶 `-Force`、不帶 .basehash，6 個檔一次完成） |
 
-- 目前步驟：兩個 branch 都 COMPLETE 並發布（`b3bed5e`）、check-gate-ready exit 0；下一步派 fresh reviewer 跑 /gate-qa。
+- 目前步驟：/gate-qa PASS、收尾後驗證已記；closeout：封存為 `done-`。
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -943,10 +943,10 @@ exit=0
 ## 2026-10-28 /auto-project-run 合併
 
 下列 item 與本項可一起處理，已併入本項（原 item 封存為 `merged-`）：
-- [todo-backend-read-before-write-guard-and-rename-state-one-commit-20261016](../archive/merged-backend-read-before-write-guard-and-rename-state-one-commit-20261016.md)：第 1 點：無 baseline 時被拒（synology-git-backend.ps1:853）；第 2 點 sync-upload-ahead 已能一個 commit 完成
-- [todo-publish-helper-filemap-message-baseline-20261019](../archive/merged-publish-helper-filemap-message-baseline-20261019.md)：2026-10-28 仍需手做 69 個 .basehash
-- [close-check-rumi-item-20261027-095100-1312-sgb-upload-derived-file-needs-handmade-basehash](../archive/merged-close-check-rumi-item-20261027-095100-1312-sgb-upload-derived-file-needs-handmade-basehash.md)：衍生檔上傳要手動複製 .basehash（給了 -BaseCommit 仍因缺 sidecar 被拒，偏離 SPEC §4）
-- [todo-write-commit-stale-basehash-sidecar-blocks-new-remote-path-20261025](../archive/merged-write-commit-stale-basehash-sidecar-blocks-new-remote-path-20261025.md)：殘留舊 .basehash sidecar 時寫入遠端新路徑被拒（synology-git-backend.ps1:840）
+- [todo-backend-read-before-write-guard-and-rename-state-one-commit-20261016](../../archive/merged-backend-read-before-write-guard-and-rename-state-one-commit-20261016.md)：第 1 點：無 baseline 時被拒（synology-git-backend.ps1:853）；第 2 點 sync-upload-ahead 已能一個 commit 完成
+- [todo-publish-helper-filemap-message-baseline-20261019](../../archive/merged-publish-helper-filemap-message-baseline-20261019.md)：2026-10-28 仍需手做 69 個 .basehash
+- [close-check-rumi-item-20261027-095100-1312-sgb-upload-derived-file-needs-handmade-basehash](../../archive/merged-close-check-rumi-item-20261027-095100-1312-sgb-upload-derived-file-needs-handmade-basehash.md)：衍生檔上傳要手動複製 .basehash（給了 -BaseCommit 仍因缺 sidecar 被拒，偏離 SPEC §4）
+- [todo-write-commit-stale-basehash-sidecar-blocks-new-remote-path-20261025](../../archive/merged-write-commit-stale-basehash-sidecar-blocks-new-remote-path-20261025.md)：殘留舊 .basehash sidecar 時寫入遠端新路徑被拒（synology-git-backend.ps1:840）
 
 ## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
 
@@ -1040,3 +1040,48 @@ contract-review-3 | yes | evidence: item.md criteria 5, 6, 7, 8, 9 and 10 each n
 
 Verdict: PASS (round 2, all three questions yes)
 Script output (exit 0): PASS: round 2, all three questions yes; the Contract is fixed for the run
+
+## Final check records
+
+### /gate-qa 第 1 輪（2026-10-29，四位 fresh reviewer 分組作答；evidence 為縮短版，note 保留原意）
+
+```text
+qa-15.1 | yes | evidence: tests/sidecar-free-upload.tests.ps1 S1/S2/S3 over write, write-commit, push-files, sync-upload-ahead, sync-upload-ahead -TempWorktree, no -Force, base = current bare tip; Session Log "GREEN (criteria 1 to 3), second run" PASS exit=0; diff lines 98-129 show `if (-not $Force -and -not $BaseCommit)` at all four sites | deviation:
+qa-15.2 | yes | evidence: R block of the test (peer commit moves docs/r-<act>.md after the base; sidecar of the old copy placed; all five actions refused with upload-guard and the upstream line peer-v2, bare unchanged); RED run shows 2.25.0 failing, GREEN run PASS | deviation:
+qa-15.3 | yes | evidence: M1 (push-files, 12 files) and M2 (sync-upload-ahead, 12 files) check all 12 bare files; RED run refused both on 2.25.0; GREEN second run PASS | deviation:
+qa-15.4 | yes | evidence: Session Log "RED (criterion 4)" has many `FAIL` lines and exit=1 | deviation:
+qa-15.5 | yes | evidence: Live upload-guard.tests.ps1 `[PASS] upload-guard` exit=0; run-offline rerun run=21 green=21 red=0 EXIT 0; tests diff against cc8c182 empty, only the new test untracked | deviation:
+note | the first run-offline.ps1 run was RED on completed-after-verification D3 and was fixed by rewording the SKILL.md bullet; both runs are recorded in the Session Log, final state green | evidence: item.md Session Log, "criterion 5" runs of run-offline.ps1
+note | the `write` action only reaches the NAS main tree, so the test checks the main-tree copy for it rather than the bare; the criterion wording says bare | evidence: tests/sidecar-free-upload.tests.ps1 `Get-Uploaded`
+note | the rejection check matches `upload-guard` anywhere in the output, not only at the start as the criterion words it | evidence: tests/sidecar-free-upload.tests.ps1 line 133
+qa-15.6 | yes | evidence: ps1 line 1 `(v2.26.0)` and line 501 `version = '2.26.0'`; SKILL.md `version: v2.26.0` and the Sidecar-free upload bullet; README.md line 13 states v2.26.0 as current and v2.25.0 only as 前一版; run-self-tests ends `SELF-TESTS: run=28 green=28 red=0` / `SELF-TESTS-EXIT: 0` |
+qa-15.7 | yes | evidence: no `## 為什麼 agent 不能直接處理` section; record-baseline/baseFrom/自動 read appear only on line 11, in a sentence marked 已取代; `不在本 session 動手` only in the simply-check section, the verbatim quotes and the Contract |
+qa-15.8 | yes | evidence: tail of USER-PROMPT.md holds the 2026-10-28 section, all 13 non-blank verbatim lines present; the diff hunk `@@ -283,3 +283,20 @@` has no `-` content lines |
+note | The tail section of USER-PROMPT.md was not checked for being unaltered beyond the line-containment test; the diff shows only added lines at line 283 onward | evidence: agent-space-rumi-diff.patch, USER-PROMPT.md hunk
+qa-15.9 | yes | evidence: `PLAN branches=2` names the SKILL.md branch as handled by /asset-set and /execute-division; two COMPLETE records (timestamp-first lines; judged against the Contract's intent, not its wording); _audit.log has the same two | deviation:
+qa-15.10 | yes | evidence: `CHECK-REFERENCES: exit=0 paths=6 files=24` with 24 REFERENCED-FILES and one 語意仍成立 line per file; second check-gate-ready `INVENTORY OK` exit=0 | deviation:
+qa-15.11 | yes | evidence: recorded `queue.py list --item` output exit=0 shows sp3-sasm-sgb-sync-upload-ahead-auto-read-baseline status 取消, the other task is BLOCKED, none 待處理 or 處理中; 本地佇列 table row 取消 | deviation:
+qa-16 | yes | evidence: 使用者原話 against the 13-row correspondence table; rows 6 and 13 out of scope with reasons; check-contract-ready GREEN (11 criteria, 13 rows); Contract review round 2 PASS | deviation:
+qa-17 | yes | evidence: branch table lists sgb-sidecar-free-guard and sgb-docs-version-item; _audit.log has COMPLETE for both and no others | deviation:
+qa-18 | yes | evidence: asset-set SKILL sections 3, 4, 5 and Completion against the changed SKILL.md/README.md/USER-PROMPT.md: file shape, English-only new bullet, USER-PROMPT diff append-only with 0 `-` content lines, version bumps, Completion block; RED run, GREEN rerun, offline rerun after the bullet was reworded, run-self-tests 28/28 EXIT 0, check-references exit=0 and check-gate-ready INVENTORY OK all recorded on the final state | deviation:
+qa-19 | yes | evidence: agent-space-rumi-diff.patch (5 files: the ps1 with `-not $BaseCommit` at the four sidecar checks plus version strings, the new test, SKILL.md, README.md, USER-PROMPT.md) against Contract outputs (a) to (c); existing test files unchanged; item-folder conversion touches only the item and its links | deviation:
+qa-20 | yes | evidence: STATE.md:264 row under `## 待辦索引表（41 項）` links items/todo-sgb-sync-upload-ahead-auto-read-baseline-20261021/item.md; the path exists and the todo- prefix matches the pending status; inv-8 OK | deviation:
+qa-21 | yes | evidence: diff shows no test edited or removed and no existing assertion changed; offline skipped-live 14 against baseline 13 (the extra skip is the new Live test); the only new mechanism is the Contract-required test | deviation:
+note | The new README bullet for v2.26.0 has no `tests/self` regression check; the behaviour is covered by the live `tests/sidecar-free-upload.tests.ps1`, which `run-offline` lists as SKIP-LIVE. | evidence: diff file list; item Session Log; run-self-tests run=28.
+note | `SKILL.md` already held concrete paths and external names before this run (`C:\ClaudeCode\work-script\` at line 192, `git.synology.inc` at line 45, `$env:USERPROFILE\.claude\skills\...` at lines 95-113), which asset-set §4 forbids. The run added none; the new bullet is clean. | evidence: skill/synology-git-backend/SKILL.md lines 45, 95-113, 192; diff hunk for SKILL.md.
+note | The item's `## 2026-10-27 合併進來的 item` section (line 27) still links `../archive/merged-basehash-guard-no-baseline-helper-20260911.md`; after the flat-to-folder conversion that resolves to `items/archive/` and is stale (it should be `../../archive/`). | evidence: items/todo-sgb-sync-upload-ahead-auto-read-baseline-20261021/item.md line 27.
+```
+
+GATE qa PASS（全部 yes）
+
+note 處置：
+- 第三條 note（合併段的相對連結因資料夾轉換而失效）是本 run 轉換造成的，已在 closeout 前修成 `../../archive/`。
+- 第二條 note（SKILL.md 本來就有的具體路徑）與第一條 note（新行為只有 Live 測試、`tests/self` 沒有對應檢查）不影響本次結果，各開一個 todo item 記錄（見 `## Session Log` 的 closeout 紀錄），不在本 run 做。
+- 其餘 note 為已知（`write` 只到 NAS 主樹所以測試看主樹；測試用 `upload-guard` 出現在輸出任何位置；USER-PROMPT 只檢查附加）。
+
+## 收尾後驗證（2026-10-29，/gate-qa PASS 之後，不是最終檢查的條件）
+
+- 發布：agent-space-rumi `b3bed5e`（產品）、`57b8daf`（item 紀錄）都在 origin/master（`verify-published` OK）。發布本身就是實機驗證：這次發布 6 個既有檔（backend、新測試、SKILL.md、README.md、USER-PROMPT.md、item），沒有 `-Force`、沒有任何 `.basehash`，`sync-upload-ahead -TempWorktree` 一次完成。
+- `/space-verify`：同步層 `OK`（帶 `-IgnorePatterns`），部署層 12 項中 11 項 `OK`、1 項 `auto-project-run-command` `MISMATCH`（本機部署的 command 檔比剛 pull 下來的 clone 舊，與本 run 的改動無關）；以 `deploy-item.ps1 -Op create -ItemId auto-project-run-command` 重新部署後 `-Op check` 為 `OK`；hook 註冊三項全部 `REGISTERED`。已部署的 `synology-git-backend` 是指向本機 clone 的 junction，header 為 v2.26.0。
+- 三個症狀 item（long-deletepaths、todo-long-term-003-i1-i3-i4、write-baseline-third-recurrence）：各追加一行紀錄，說明「缺／過時／殘留 sidecar 被拒」已由 v2.26.0 處理，其餘部分與狀態不變。
+- gate note：SKILL.md 本來就有具體路徑、新行為缺 `tests/self` 檢查，各開一個 todo item 並加 STATE 列；合併段連結因資料夾轉換失效的已在本 run 修正。

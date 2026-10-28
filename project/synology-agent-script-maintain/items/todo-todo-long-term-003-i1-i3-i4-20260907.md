@@ -56,8 +56,10 @@ items/todo-todo-long-term-003-i1-i3-i4-20260907.md | simply-1 | no | evidence: i
 
 - 2026-10-28 collect ts-cls-sasm-todo-long-term-003-i1-i3-i4 已回收 secs=143 model=ollama/qwen3.5-9b-16k J=1705
 
-- 2026-10-28 /auto-project-run 機制化：本項是機制缺口的症狀，機制 item 為 [todo-sgb-sync-upload-ahead-auto-read-baseline-20261021](todo-sgb-sync-upload-ahead-auto-read-baseline-20261021/item.md)。
+- 2026-10-28 /auto-project-run 機制化：本項是機制缺口的症狀，機制 item 為 [todo-sgb-sync-upload-ahead-auto-read-baseline-20261021](../archive/done-sgb-sync-upload-ahead-auto-read-baseline-20261021/item.md)。
 
 ## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
 
 simply-1 | no | evidence: items/todo-todo-long-term-003-i1-i3-i4-20260907.md:24; Synology-git-backend-SPEC.md §4 | deviation: The proposed `-AllowNew` flag or `create` action that skips the baseline check has no source. It goes against SPEC §4's upload baseline guard.
+
+- 2026-10-29（/project-run todo-sgb-sync-upload-ahead-auto-read-baseline-20261021 收尾後驗證）：本項涉及的「缺 sidecar／sidecar 過時／殘留舊 sidecar 而被拒」已由 synology-git-backend v2.26.0 處理：帶 `-BaseCommit` 時上傳守門只看上游、不看 `.basehash`（Live 測試 `tests/sidecar-free-upload.tests.ps1` PASS；本輪發布 6 個檔一次完成、沒有 `-Force`、沒有 .basehash）。本項其餘部分不屬該機制，狀態不變，仍待各自處理。

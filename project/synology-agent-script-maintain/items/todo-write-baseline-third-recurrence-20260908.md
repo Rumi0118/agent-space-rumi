@@ -67,8 +67,10 @@ items/todo-write-baseline-third-recurrence-20260908.md | simply-1 | no | evidenc
 下列 item 與本項可一起處理，已併入本項（原 item 封存為 `merged-`）：
 - [todo-pitfalls-skills-execution-bucket-migration-20260909](../archive/merged-pitfalls-skills-execution-bucket-migration-20260909.md)：(1) 空 hash 即本項方向 D；(2) 已由 guarded-replace 涵蓋；(3) 已由 SPEC §3 狀態優先重試與 PARTIAL 涵蓋
 
-- 2026-10-28 /auto-project-run 機制化：本項是機制缺口的症狀，機制 item 為 [todo-sgb-sync-upload-ahead-auto-read-baseline-20261021](todo-sgb-sync-upload-ahead-auto-read-baseline-20261021/item.md)。
+- 2026-10-28 /auto-project-run 機制化：本項是機制缺口的症狀，機制 item 為 [todo-sgb-sync-upload-ahead-auto-read-baseline-20261021](../archive/done-sgb-sync-upload-ahead-auto-read-baseline-20261021/item.md)。
 
 ## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
 
 simply-1 | no | evidence: items/todo-write-baseline-third-recurrence-20260908.md:20, :25; Synology-git-backend-SPEC.md §4 | deviation: Direction C relaxes the baseline to a local-vs-remote sha256 match. It has no source and goes against SPEC §4's baseline guard. The "待使用者裁示" stop at line 25 is replaced by the ruling at line 43.
+
+- 2026-10-29（/project-run todo-sgb-sync-upload-ahead-auto-read-baseline-20261021 收尾後驗證）：本項涉及的「缺 sidecar／sidecar 過時／殘留舊 sidecar 而被拒」已由 synology-git-backend v2.26.0 處理：帶 `-BaseCommit` 時上傳守門只看上游、不看 `.basehash`（Live 測試 `tests/sidecar-free-upload.tests.ps1` PASS；本輪發布 6 個檔一次完成、沒有 `-Force`、沒有 .basehash）。本項其餘部分不屬該機制，狀態不變，仍待各自處理。
