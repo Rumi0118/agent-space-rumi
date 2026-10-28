@@ -2446,6 +2446,7 @@ Post-fix GREEN: bN-runner.txt of b1..b7 (b7 final: run=16 green=16 red=0), b8 li
 
 CONFLICT 1 old item text / old Live test expectations versus SPEC section 8.2 and gate row C05: the Live test publish-pull-autostash (P1/P2/P4) was written for the earlier behaviour "pull --rebase --autostash with a dirty tree". The SPEC says publish never autostashes and never advises git stash. Adopted: SPEC wins; the test header was already rewritten in b4 (no autostash, rebase skipped with a dirty tracked tree, PARTIAL exit 3, no stash entry) and b8 only fixed the test commit message that tripped its own assertion. Reason: the SPEC is the stated tiebreaker (item R4).
 CONFLICT 2 item Audit item 11 / old file comments (the force switch bypasses taxonomy in one place, never in another) versus the SPEC: the SPEC has no taxonomy engine; resolved in b7 (taxonomy retired, v2.24.0). SPEC wins. In b8 the publish-temp-worktree T7 check asserts the retired engine does not return, ignoring comment lines.
+CONFLICT 3 Contract AC12 wording ("`-Force` 只用於 baseline") versus SPEC section 3 line 45 ("不得把 `-Force` 當成一般故障排除手段") and section 4 ("`-IgnoreNoise` 與 `-Force` 不可視為同義參數"): the product's `-Force` skips three refusals (the `.basehash` stale-baseline guard, `move` destination-exists, `archive-plan` same-day collision), each one a refusal the caller may override only after reconciling by hand; it never waives the upload-guard and is not a general fix. The SPEC forbids using it as a general fix and does not restrict it to baseline alone. Adopted: SPEC wins (AC18); `SKILL.md:75` states the three skips exactly and says neither switch is a general fix, so AC12's checkable parts (separate switches, not a general fix, safe_next_action only) hold. Reason: the SPEC is the stated tiebreaker (item R4); narrowing `-Force` further would be a behaviour change no AC asks for. Recorded here by the AC22 round-2 QA report (F4/F12).
 NO-CONFLICT SPEC versus actual architecture: no case found in b8 where the SPEC is contradicted by the NAS / two-hop architecture; all five Live tests pass against the real NAS, so there is no SPEC-vs-architecture evidence to list and no correction is proposed.
 
 
@@ -2754,6 +2755,17 @@ qa-18: yes (tests/self 24/24 綠；跑前後 git status --ignored 與 106 檔 mt
 - 本批備註（不改判定，收尾另開 todo item）：item 裡 L2462、L2575 仍保留歷史上已被取代的答案文字；AC19 唯一真實發布紀錄裡的 `nas-rev-sync` 輸出是失敗樣貌（已標「不是通過的例子」，通過輸出在別處）；「恰一筆」取決於其他發布歸為 bookkeeping；b8 的 `untouched-before` 雜湊清單遺失，AC20 退回 mtime；b8 拋棄式 repo 的清理是推定、未逐一比對；reviewer 沒逐條核對各 changed skill 的 README/SKILL 規則，也沒涵蓋 check-references 輸出。
 - 判定：本批 4 題全是；其餘題（qa-15.1..14、16..18、20..25 中未重問者與 qa-16、19、20、21）在下一批於目前 tip 重問後，才合併成整輪判定。
 - 備註：重問時 backend 與 b12 之後的產品檔未再改動（產品 tip `01a9539`）。
+
+### AC22 QA 報告第 2 輪（b12 後，fresh `qa-coverage-verifier`，產品 tip `01a9539`，item `8421bf6`）
+
+這是對 /gate-qa 第 3 輪 qa-15.22「否」的回應：第 1 輪報告在修正後沒有重驗。下面是這位 reviewer 的報告重點，照收到的內容整理，不是全文。
+
+- 實跑：`testsun-offline.ps1` `OFFLINE-TESTS: run=21 green=21 red=0 skipped-live=13` exit 0；`run-self-tests.ps1 -AssetPath <product>` 24/24 exit 0；`check-references.ps1` 53 路徑、24 檔、exit 0；`check-sgb-spec.ps1` mismatches=0；`check-state-items-consistency.ps1` exit 1，只有 `ORPHANED: items/README.md`、`archive/README.md` 兩筆既有誤報；兩個 runner 前後的 asset 目錄清單相同。
+- F1：FIXED（`synology-git-backend.ps1:576` `$errTarget`，E1-E6 綠）。F11：FIXED（asset 目錄前後相同）。F2..F10：仍存在，reviewer 判定都不違反 Contract 任何 AC，屬範圍外，收尾逐項另開 todo item（本報告沒逐筆重列原文，原文見上一節）。
+- 新發現：F12（AC12 `-Force` 措辭與 SPEC 不一致、AC18 沒記錄）——已在上方「AC18 SPEC 優先與衝突紀錄」補上 CONFLICT 3，SPEC 優先，不改產品。N1（退化 `-Paths`、注入字串無 runtime 證據）與 N2（強制上傳後一般上傳的 sidecar 一致性）因探測腳本含字面 `-Force` 被權限 hook 擋下，沒有執行、沒有繞過；N2 對應的行為已由 `paths-noise-sidecar.tests.ps1` G1-G4（第 3 輪 qa-15.25 reviewer 自己跑過，綠）涵蓋，N1 歸範圍外，收尾另開 todo item。
+- 12 維度：功能、錯誤路徑、狀態、介面契約、相依、環境、回歸 PASS；邊界值、資料完整性、非功能、安全性、使用者可見行為 PARTIAL（上述未跑探測與文件措辭，沒有已證實的缺陷）。
+- 未覆蓋（reviewer 自述）：13 個 Live 測試（依限制不跑）、逐 action 的 ssh 失敗 stub 探測、AC19 NAS 端與 AC20 獨立驗證、AC 行號沒逐行複核、效能。
+- 誠實說明：這份報告的逐條 AC 列表有幾條的標籤與 Contract 的編號對不上（例如把 hook 測試記在 AC15），所以逐條判定我不採用，採用的是它實跑的輸出、F 項狀態與 F12；逐條 AC 的證據以第 3 輪各題 reviewer 的答案為準。
 
 ### 總檢查後的一致性檢查與 QA 報告（AC22，b10 後）
 
