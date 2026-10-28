@@ -41,10 +41,10 @@ manual: needs a live sync-upload-ahead call against a file with no baseline; no 
 
 | branch | 狀態 | commit |
 |---|---|---|
-| sgb-sidecar-free-guard | COMPLETE | agent-space-rumi（本機工作樹，待發布） |
-| sgb-docs-version-item | COMPLETE | agent-space-rumi（本機工作樹，待發布） |
+| sgb-sidecar-free-guard | COMPLETE | agent-space-rumi `b3bed5e`（發布時不帶 `-Force`、不帶 .basehash，6 個檔一次完成） |
+| sgb-docs-version-item | COMPLETE | agent-space-rumi `b3bed5e`（發布時不帶 `-Force`、不帶 .basehash，6 個檔一次完成） |
 
-- 目前步驟：兩個 branch 都 COMPLETE；下一步 check-gate-ready，再 /gate-qa。
+- 目前步驟：兩個 branch 都 COMPLETE 並發布（`b3bed5e`）、check-gate-ready exit 0；下一步派 fresh reviewer 跑 /gate-qa。
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
