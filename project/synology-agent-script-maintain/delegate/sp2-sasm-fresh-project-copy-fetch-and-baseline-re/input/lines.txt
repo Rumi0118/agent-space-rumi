@@ -1,0 +1,14 @@
+# todo：固化「從遠端取一份完整專案新副本」與「baseline 不符時重讀再推」兩個固定動作（2026-10-22）
+token-saving-check（2026-10-22 兩輪）每輪都要把 NAS 專案完整抓成新的暫存副本，全程用 synology-git-backend.ps1 的 list 加逐檔 read 手寫迴圈組成，反覆踩到同樣的坑：
+- list 輸出每行帶 CR，不用 tr -d 去掉 CR，檔名就對不上，部分檔案抓不到。
+- 迴圈裡呼叫 powershell 會吃掉迴圈的 stdin，只處理第一個檔案；要改用 fd 3 並加 </dev/null。
+- 完整副本約 3 分鐘，要放背景；半套副本會讓檢查誤報 MISMATCH（缺 archive/TASK-FORMAT.md）。
+- push-files 遇 baseline hash 不符被擋，強制旗標會被 hook 擋下；實際做法是重新 read 遠端版本到本地路徑、補回自己的改動、再正常推。每次都手動重做。
+```reverify
+## 為什麼 agent 不能直接處理
+## 建議下一步
+1. 新增 fetch-tree：給 repo 與子目錄，在背景一次抓完整目錄到指定空目錄，處理 CR、不吃 stdin，結束時輸出檔數與總雜湊供核對。
+2. 新增 rebaseline：baseline 不符時重讀遠端到本地、列出與本地差異讓呼叫端決定，不使用強制旗標。
+3. 參考：agent-workspace asset-maintain/token-saving/items/todo-token-saving-slides.md 的 Session Log。
+## 追加（2026-10-24，/close-check-rumi 步驟 1 Intent 2）
+- 建議下一步第 1 點的 fetch-tree 以此實作：一次打包取回，輸出檔數、來源 commit sha。

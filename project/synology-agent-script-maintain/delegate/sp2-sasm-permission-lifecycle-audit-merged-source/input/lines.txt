@@ -1,0 +1,11 @@
+2026-09-25 整併記錄：本檔逐字保留原 `permission-lifecycle-audit/STATE.md`（332 行，`# 現況`／
+`# 待辦`／`# Blockers`（無）／`# 歷史存底` 四節）全文，不拆分、不摘要、不改寫內容本身。整併理由見
+`README.md` 對應 bullet 與 `07-plans/permission-lifecycle-audit-merge-into-synology-agent-script-maintain/`
+Contract：`permission-lifecycle-audit` 稽核對象是 `permission-lifecycle` SKILL（allow 彈跳視窗），
+併入本專案是因為使用者的目標是把「需要 allow 彈跳視窗」的操作步驟集中到 `synology-agent-script`，
+使 allow rule 只要允許 `synology-agent-script` 就能涵蓋大部分範圍，故在此一併追蹤。內容中仍有未
+結案待辦（heredoc quote-stripping 修復、Edit/Write path-cluster 重新設計、方向一跨機同步機制等），
+故歸類為待辦而非已完成。
+以下為原檔逐字內容：
+- Signal A（wildcard consolidation candidates）：2026-09-07 稽核發現至少 5 個「existing-rules」型（規則數已足夠、不需人工判斷即可套用）候選長期未套用：
+- permission-lifecycle SKILL（Outcome B）已改接本 STATE.md 作為稽核記錄目標，新信號將以「更新現況」方式覆寫，不再累積新條目到 TODO.md。

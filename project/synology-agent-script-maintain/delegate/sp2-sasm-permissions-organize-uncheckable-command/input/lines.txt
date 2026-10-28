@@ -1,0 +1,53 @@
+source: user-request
+original_date: 2026-10-14
+status: todo
+priority: 首要
+## 2026-10-14 新增待辦（使用者指定首要處理）：`/permissions-organize` 要能涵蓋「命令結構無法事先檢查」類的 allow 提示
+**Priority**：**首要**（使用者 2026-10-14 明確指定優先於本專案其他待辦處理）。
+**目標**：讓 allow 請求不再一直跳出來。
+**現象**：Bash 命令會因為兩種原因跳出 allow 提示，`/permissions-organize` 目前只處理得到第一種：
+1. 沒有對應的 allow rule：analyze 會標成 `[NO RULE]`，可以補 rule 或寫成待辦。
+2. 命令結構本身無法事先檢查，這是 Claude Code 內建檢查，**任何 allow rule 都擋不掉**。2026-10-14 在 `/c/ClaudeCode/pr-run-tmp/qa7` QA 作業中實際看到的兩種訊息：
+**建議下一步**：
+2. **處置**：在 `/permissions-organize` 加一段專門處理 `[UNCHECKABLE]`。這類不加 rule，而是依頻率產出改寫建議，例如：
+4. **驗收**：重跑一次 QA 類工作流程，`[UNCHECKABLE]` 計數明顯下降，`/permissions-organize` 回報有列出該分類的處理結果。
+## Contract
+### Goal
+### Outputs that must exist
+4. **English command file.** The whole of `permissions-organize.md` is translated to English (UP-C).
+### Necessary conditions
+- **PowerShell coverage.** `[UNCHECKABLE]` also covers commands run through the PowerShell tool, not only Bash (UP-D).
+- **No allow rules for the class.** `[UNCHECKABLE]` commands never get an allow rule (Item step 2).
+- **Rewrite suggestions.** Suggestions are produced by frequency. They include the Item's four examples:
+- **No extra rules.** No rule, threshold, default, hook or class beyond the above is added (UP-A).
+### Acceptance criteria (each checkable against the finished product)
+**Behavior (Item)**
+2. The same holds for PowerShell-tool log entries with an uncheckable structure.
+5. The completion-report format in `permissions-organize.md` contains the `[UNCHECKABLE] 處理` line.
+6. The `permission-lifecycle` SKILL.md contains the prevention rule listed in output 3.
+**asset-set / skill checks (the SKILL/README items of the skills named or changed)**
+8. `permission-lifecycle` SKILL.md:
+15. The delivered files match their remote or deployed copies, per asset-set's upload-path check.
+### Write flows and remote-side checks this change touches
+- **Write flows (existing, called or described by the changed files):**
+### Adjacent observations
+## 起草紀錄 (v9)
+- 起草者：fresh general-purpose subagent（專為起草，非 qa-coverage-verifier），agent id a5a578b5aa09db092，2026-10-15。
+- Dispatch prompt 原文：
+Locations (read these yourself):
+- Project USER-PROMPT.md: C:\Users\rumilu\.claude\agent-space-rumi\project\synology-agent-script-maintain\USER-PROMPT.md
+- SPEC: C:\ClaudeCode\agent-workspace\asset-maintain\project-running-maintain\CONTRACT-PLAN-EXECUTE-QA-SPEC.md
+- permissions-organize command: C:\Users\rumilu\.claude\commands\permissions-organize.md
+- gate SKILL: C:\Users\rumilu\.claude\skills\gate\SKILL.md
+- 主 session 紀錄：Contract 內容未改動，只去掉 harness 加的逐行縮排。
+## Tier
+Tier: 2
+## Gate contract (v9)
+**contract-2：是**
+- item.md:40 也寫明內容是從起草者回覆逐字貼上，只去掉 harness 的逐行縮排。
+- item.md:107 的起草紀錄重複記了 agent id。
+- item.md:127 記錄「Contract 內容未改動」。
+- 限制：agent 的原始回覆文字我看不到，只能採信 item 的紀錄。
+- 同一個 item 另有一份 `history.md`，裡面是被取代的 v5 到 v8 版本。我沒有讀它，因為 section 15 規定被取代的 Contract 不當輸入。
+**contract-3：是**
+- permission-lifecycle 是被改的 skill，asset-set 是它套用的 skill。Contract 對照 asset-set 的檢查項如下：

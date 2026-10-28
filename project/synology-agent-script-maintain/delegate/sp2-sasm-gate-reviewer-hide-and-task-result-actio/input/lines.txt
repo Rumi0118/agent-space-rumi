@@ -1,0 +1,10 @@
+source: close-check-rumi 收尾（session be23d32d，todo-gate-maintain-loop-prone-question-check 第 1–4 輪）
+original_date: 2026-10-16
+status: todo
+## gate reviewer 派工的兩個固定動作包成 action
+**現象**：跑 `/gate-maintain`（以及 `/gate-*`）派局外 reviewer 時，每一輪都手寫同樣兩段：
+重驗方式：在 `synology-agent-script` 的 SKILL.md 用 grep 搜 `hold`／`task-result` 這類 action 名稱；沒有對應 action，現象就仍成立。
+**為什麼 agent 不能直接處理**：要在 synology-agent-script 新增 action，屬於改動治理資產，需要使用者裁示範圍和命名；收尾流程只能記錄。
+**建議下一步**：在 synology-agent-script 加兩個 action：
+- `hide-paths -Paths -HoldDir` 加上對應的 `restore-paths`：搬移和還原時核對檔案數與 hash；
+- `task-result -SessionJsonl -TaskId -Out`：只取最長的那段 `<result>`，用 UTF-8 寫出。

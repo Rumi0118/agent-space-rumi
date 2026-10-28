@@ -1,0 +1,8 @@
+# sync-upload-ahead 上傳「由既有遠端檔案衍生」的新本機檔時要手動複製 .basehash
+- 這是不需要判斷的固定動作：本機檔是從哪個遠端檔、哪個 commit 讀出再修改的，呼叫端早就知道（`read` 已回傳 ref-commit 與雜湊），卻要手動搬 sidecar。
+```reverify
+check: nas grep -F BaseFrom /home/jenkins/agent-space-rumi/skill/synology-git-backend/synology-git-backend.ps1
+still-true-if: empty
+## 為什麼 agent 不能直接處理
+## 建議下一步
+- 驗收：不手動建 `.basehash`，用 `baseFrom` 發布一個衍生檔成功；基準已被他人改過時仍被拒絕。

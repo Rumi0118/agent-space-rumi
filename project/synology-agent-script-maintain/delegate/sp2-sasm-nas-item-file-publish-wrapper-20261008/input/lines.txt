@@ -1,0 +1,3 @@
+# 待辦：NAS 上 item 檔「scp 覆蓋 + pathspec commit」固定動作包成 wrapper action
+## 為什麼不能直接處理
+## 建議下一步

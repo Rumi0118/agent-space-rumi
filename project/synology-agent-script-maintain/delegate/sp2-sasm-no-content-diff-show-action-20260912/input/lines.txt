@@ -1,0 +1,5 @@
+source: STATE.md
+original_date: 2026-09-12
+status: todo
+**來源**：`C--ClaudeCode` session，`/close-session-check` 收尾檢查（Intent 2：token-saving opportunities），使用者指示記錄到本專案。
+**disposition**：待評估（是否固化為新 action 需 Six Dimensions 稽核裁決，非本次記錄動作本身能決定）。

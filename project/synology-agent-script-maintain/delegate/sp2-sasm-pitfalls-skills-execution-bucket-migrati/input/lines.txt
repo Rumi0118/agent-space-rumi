@@ -1,0 +1,5 @@
+source: STATE.md
+source_heading: "踩雷 / 工具限制（2026-09-09，skills-execution-bucket-migration 執行過程發現）"
+original_date: 2026-09-09
+status: todo
+## 踩雷 / 工具限制（2026-09-09，skills-execution-bucket-migration 執行過程發現）
