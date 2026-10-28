@@ -55,11 +55,11 @@ disposition_note: 多數已於README補充，工具層根治仍待辦
 
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
-| ts-cls-sasm-todo-long-term-003-8items | `delegate/ts-cls-sasm-todo-long-term-003-8items/out/classify.tsv` | 待回收 |
+| ts-cls-sasm-todo-long-term-003-8items | `delegate/ts-cls-sasm-todo-long-term-003-8items/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-todo-long-term-003-8items executor=mac-mini reason=same failure: [C2] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收
+- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -70,3 +70,7 @@ items/todo-todo-long-term-003-8items-20260907.md | simply-1 | no | evidence: ite
 ```
 
 照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+
+## Session Log
+
+- 2026-10-28 collect ts-cls-sasm-todo-long-term-003-8items BLOCKED secs=191 model=ollama/qwen3.5-9b-16k J=0

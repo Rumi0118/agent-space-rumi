@@ -20,11 +20,11 @@
 
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
-| ts-cls-sasm-sas-tests-self-red-under-outside-repo-ru | `delegate/ts-cls-sasm-sas-tests-self-red-under-outside-repo-ru/out/classify.tsv` | 待回收 |
+| ts-cls-sasm-sas-tests-self-red-under-outside-repo-ru | `delegate/ts-cls-sasm-sas-tests-self-red-under-outside-repo-ru/out/classify.tsv` | 已回收 |
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收
+- 本地佇列：已回收 1、待回收 0、BLOCKED 0、取消 0；下一步：無
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -35,3 +35,7 @@ items/todo-sas-tests-self-red-under-outside-repo-rule-20261025.md | simply-1 | n
 ```
 
 照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+
+## Session Log
+
+- 2026-10-28 collect ts-cls-sasm-sas-tests-self-red-under-outside-repo-ru 已回收 secs=203 model=ollama/qwen3.5-9b-16k J=931

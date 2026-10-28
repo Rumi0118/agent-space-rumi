@@ -23,7 +23,7 @@ manual: needs ssh — 需實際對遠端執行 write-commit 才能重現
 
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
-| ts-cls-sasm-write-commit-stale-basehash-sidecar-bloc | `delegate/ts-cls-sasm-write-commit-stale-basehash-sidecar-bloc/out/classify.tsv` | 待回收 |
+| ts-cls-sasm-write-commit-stale-basehash-sidecar-bloc | `delegate/ts-cls-sasm-write-commit-stale-basehash-sidecar-bloc/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-write-commit-stale-basehash-sidecar-bloc executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
 
 ## 2026-10-27 使用者裁示
 
@@ -31,4 +31,8 @@ manual: needs ssh — 需實際對遠端執行 write-commit 才能重現
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收
+- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+
+## Session Log
+
+- 2026-10-28 collect ts-cls-sasm-write-commit-stale-basehash-sidecar-bloc BLOCKED secs=166 model=ollama/qwen3.5-9b-16k J=0

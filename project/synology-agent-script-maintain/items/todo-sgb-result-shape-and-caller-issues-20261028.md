@@ -13,3 +13,13 @@ source: [[done-sgb-publish-contract-spec-20261020]] /project-run /gate-qa 第 3 
 - 其他以雙引號組遠端命令的地方可能有 PS5.1 引號被吃掉的問題（逐一盤點）。
 - F7：`nas-rev-sync` 在 stub backend 下的 `counts_known`；F2：wrapper `Invoke-Backend` 對非 0 exit 直接 throw。
 - wiki-save／ingest／lint 的 `-Paths` 部分已在 [[todo-sgb-spec-callers-alignment-20261020]]。
+
+## 簡化檢查（2026-10-28，/auto-project-run 第 15 輪）
+
+依 [[simply-check]] 由 fresh 唯讀 subagent 回答，答案行原樣：
+
+```
+items/todo-sgb-result-shape-and-caller-issues-20261028.md | simply-1 | no | evidence: items/todo-sgb-result-shape-and-caller-issues-20261028.md:13,15; Synology-git-backend-SPEC.md §6 | deviation: `requested_paths` traces to SPEC §6. The speculative "可能有 PS5.1 引號被吃掉的問題（逐一盤點）" has no source. The wiki-save/ingest/lint bullet only points at todo-sgb-spec-callers-alignment-20261020 and could be deleted.
+```
+
+照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。

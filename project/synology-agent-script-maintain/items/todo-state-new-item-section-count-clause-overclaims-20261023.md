@@ -15,8 +15,12 @@ gate qa 第 3 輪 note（不影響結果）：`STATE.md` 的 `## 新項目記錄
 
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
-| ts-cls-sasm-state-new-item-section-count-clause-over | `delegate/ts-cls-sasm-state-new-item-section-count-clause-over/out/classify.tsv` | 待回收 |
+| ts-cls-sasm-state-new-item-section-count-clause-over | `delegate/ts-cls-sasm-state-new-item-section-count-clause-over/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-state-new-item-section-count-clause-over executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收
+- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+
+## Session Log
+
+- 2026-10-28 collect ts-cls-sasm-state-new-item-section-count-clause-over BLOCKED secs=160 model=ollama/qwen3.5-9b-16k J=0

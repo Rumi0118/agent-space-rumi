@@ -99,7 +99,7 @@ spec: ../Synology-git-backend-SPEC.md
 
 - 下一步：發布 b2 → 最終檢查（check-references、check-gate-ready、/gate-qa 由全新 agent）→ 收尾。
 - Blockers：無。
-- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收
+- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
 
 ## Session Log
 
@@ -229,6 +229,7 @@ Plan／Divide：b2 = 新 `tests/self` 測試（讓 `run-self-tests.ps1` 在 back
 - COMPLETE 記錄：`2026-10-21T08:38:25Z	exec-20261021-sgb-gate-baseline-b2	COMPLETE	items=3	user_prompt_hash=162d870f`
 - 事故記錄：b2 w1 開發中，自寫的暫存函式名 `Rd` 是 `Remove-Item` 的別名，誤刪本機 `SKILL.md`；以 `git checkout` 還原後重做本項對 SKILL.md 的兩段編輯，內容經 w2 驗證。已避免再用別名命名函式。
 - Target diff（agent-space-rumi 本機 clone）：`skill/synology-git-backend/tests/self/synology-git-backend-spec-gate-no-new.ps1`（新）、`skill/synology-git-backend/SKILL.md`、`README.md`、`USER-PROMPT.md`、`commands/sgb-spec-gate.md`；部署副本 `~/.claude/commands/sgb-spec-gate.md`（SHA256 與來源相同）。
+- 2026-10-28 collect ts-cls-sasm-sgb-spec-gate-regression-guard BLOCKED secs=253 model=ollama/qwen3.5-9b-16k J=0
 
 ## Gate baseline run
 
@@ -336,7 +337,7 @@ SELF-TESTS: run=22 green=6 red=16
 
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
-| ts-cls-sasm-sgb-spec-gate-regression-guard | `delegate/ts-cls-sasm-sgb-spec-gate-regression-guard/out/classify.tsv` | 待回收 |
+| ts-cls-sasm-sgb-spec-gate-regression-guard | `delegate/ts-cls-sasm-sgb-spec-gate-regression-guard/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-sgb-spec-gate-regression-guard executor=mac-mini reason=same failure: [C2] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 

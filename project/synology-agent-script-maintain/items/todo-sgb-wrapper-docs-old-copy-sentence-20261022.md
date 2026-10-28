@@ -16,11 +16,11 @@ Linked mechanism item: [done-sgb-upload-guard-upstream-baseline-20261022](../arc
 
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
-| ts-cls-sasm-sgb-wrapper-docs-old-copy-sentence | `delegate/ts-cls-sasm-sgb-wrapper-docs-old-copy-sentence/out/classify.tsv` | 待回收 |
+| ts-cls-sasm-sgb-wrapper-docs-old-copy-sentence | `delegate/ts-cls-sasm-sgb-wrapper-docs-old-copy-sentence/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-sgb-wrapper-docs-old-copy-sentence executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收
+- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -31,3 +31,7 @@ items/todo-sgb-wrapper-docs-old-copy-sentence-20261022.md | simply-1 | no | evid
 ```
 
 照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+
+## Session Log
+
+- 2026-10-28 collect ts-cls-sasm-sgb-wrapper-docs-old-copy-sentence BLOCKED secs=147 model=ollama/qwen3.5-9b-16k J=0

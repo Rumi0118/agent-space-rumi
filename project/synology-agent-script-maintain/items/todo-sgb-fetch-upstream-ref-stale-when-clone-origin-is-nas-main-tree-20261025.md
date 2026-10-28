@@ -26,11 +26,11 @@
 
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
-| ts-cls-sasm-sgb-fetch-upstream-ref-stale-when-clone | `delegate/ts-cls-sasm-sgb-fetch-upstream-ref-stale-when-clone/out/classify.tsv` | 待回收 |
+| ts-cls-sasm-sgb-fetch-upstream-ref-stale-when-clone | `delegate/ts-cls-sasm-sgb-fetch-upstream-ref-stale-when-clone/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-sgb-fetch-upstream-ref-stale-when-clone executor=mac-mini reason=retry cap: 3 rounds ran but gave a wrong or failed result; this task has done-criteria=5 expected-output-lines=16; hint: one behavior per task; add the failure reason to task.md, rewrite or split the task a） |
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收
+- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
 
 ## 合併（2026-10-27，/auto-project-run 第 14 輪步驟 3）
 
@@ -55,3 +55,23 @@ items/todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261
 - 現場：`fetch-upstream-ref` 回報上游是 `20f141e`，`read -Ref origin/master` 讀到的上游實為 `3ba0760`（使用者在派工時指出）。
 - 同一輪對 agent-space-rumi 實測：`read -Ref origin/master` 的 `ref-commit` 是 `750dbd68`，NAS 主工作樹 HEAD 卻停在 `3ba0760`；直接 `write-commit` 被 baseline 守衛拒絕（baseline 是上游的 b5bdd2a1…、NAS 樹檔案是 63478b82…）。用現成的 `merge-ff -BranchName origin/master`（`Updating 3ba0760..750dbd6`）快轉主工作樹後，不帶強制旗標即發布成功（`750dbd6..0bbcf63`）。
 - 結論：同一機制缺口，三種「上游」說法（clone 的 origin＝落後的 NAS 主工作樹、`read -Ref`／`verify-published` 問的真上游、NAS 主工作樹本身）會各給不同 sha；發布時 `-BaseCommit` 一律取 `read -Ref` 印出的 `ref-commit`，且主工作樹落後時先 `merge-ff`。機制修法仍是上面「方向」1～3，不另開 item。
+
+## Session Log
+
+- 2026-10-28 collect ts-cls-sasm-sgb-fetch-upstream-ref-stale-when-clone BLOCKED secs=183 model=ollama/qwen3.5-9b-16k J=0
+
+## 簡化檢查（2026-10-28，/auto-project-run 第 15 輪）
+
+依 [[simply-check]] 由 fresh 唯讀 subagent 回答，答案行原樣：
+
+```
+items/todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025.md | simply-1 | no | evidence: items/todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025.md:8,15,17-21; items/todo-sgb-wrapper-base-from-lagging-origin-20261022.md (body: "評估由 backend 提供「取得真上游 tip」的動作") | deviation: Directions 1-3 (get the real upstream tip, the `MAIN TREE LAGS UPSTREAM` failure string, a tests/self case) come from the same root cause as the open wrapper-base-from-lagging-origin item, a local clone whose origin is the lagging NAS main tree. That item asks for the same real-upstream-tip action, so the two could be merged.
+```
+
+照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+
+## 合併（2026-10-28，/auto-project-run 第 15 輪）
+
+以下 item 與本項為同一機制缺口，修好本項就一起解決，併入本項處理：
+
+- [merged-sgb-wrapper-base-from-lagging-origin-20261022](../archive/merged-sgb-wrapper-base-from-lagging-origin-20261022.md)：wrapper 從落後的 origin 取 base：由 backend 提供「取得真上游 tip」動作（read -Ref 的 ref-commit），同一根因

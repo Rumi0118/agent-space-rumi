@@ -13,3 +13,13 @@ source: [[done-sgb-publish-contract-spec-20261020]] /project-run /gate-qa 第 3 
 - AC6 字面 vs 範圍限定的 `git add -A -- <paths>`（讓 Contract 字面與實作一致）。
 - companion 退役後遺失的 `--stat`／`--numstat` 截斷陷阱說明，補回 SKILL。
 完成條件：上述各處字面與 SPEC 一致，`tests/self` 與 `check-sgb-spec.ps1` 仍綠。
+
+## 簡化檢查（2026-10-28，/auto-project-run 第 15 輪）
+
+依 [[simply-check]] 由 fresh 唯讀 subagent 回答，答案行原樣：
+
+```
+items/todo-sgb-docs-messages-wording-20261028.md | simply-1 | no | evidence: items/todo-sgb-docs-messages-wording-20261028.md:13,14-15; Synology-git-backend-SPEC.md §4, §6, §8 | deviation: The `-Force`, `safe_next_action` and autostash bullets trace to SPEC §4, §6 and §8. "AC6 字面…讓 Contract 字面與實作一致" rewrites a closed Contract and has no source. The completion condition "`tests/self`…仍綠" conflicts with the known 15-red tests/self baseline.
+```
+
+照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。

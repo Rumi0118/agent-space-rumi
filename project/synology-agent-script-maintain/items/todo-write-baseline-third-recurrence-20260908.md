@@ -36,7 +36,7 @@ disposition_note: README已補，工具層根治方向仍待評估
 
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
-| ts-cls-sasm-write-baseline-third-recurrence | `delegate/ts-cls-sasm-write-baseline-third-recurrence/out/classify.tsv` | 待回收 |
+| ts-cls-sasm-write-baseline-third-recurrence | `delegate/ts-cls-sasm-write-baseline-third-recurrence/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-write-baseline-third-recurrence executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
 
 ## 2026-10-27 使用者裁示
 
@@ -44,7 +44,7 @@ disposition_note: README已補，工具層根治方向仍待評估
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收
+- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -55,3 +55,7 @@ items/todo-write-baseline-third-recurrence-20260908.md | simply-1 | no | evidenc
 ```
 
 照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+
+## Session Log
+
+- 2026-10-28 collect ts-cls-sasm-write-baseline-third-recurrence BLOCKED secs=227 model=ollama/qwen3.5-9b-16k J=0

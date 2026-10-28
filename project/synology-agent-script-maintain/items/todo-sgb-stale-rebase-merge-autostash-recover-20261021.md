@@ -28,11 +28,11 @@ manual: 在任一 NAS repo 建立只含 autostash 檔的 .git/rebase-merge 後�
 
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
-| ts-cls-sasm-sgb-stale-rebase-merge-autostash-recover | `delegate/ts-cls-sasm-sgb-stale-rebase-merge-autostash-recover/out/classify.tsv` | 待回收 |
+| ts-cls-sasm-sgb-stale-rebase-merge-autostash-recover | `delegate/ts-cls-sasm-sgb-stale-rebase-merge-autostash-recover/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-sgb-stale-rebase-merge-autostash-recover executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收
+- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -43,3 +43,13 @@ items/todo-sgb-stale-rebase-merge-autostash-recover-20261021.md | simply-1 | no 
 ```
 
 照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+
+## Session Log
+
+- 2026-10-28 collect ts-cls-sasm-sgb-stale-rebase-merge-autostash-recover BLOCKED secs=180 model=ollama/qwen3.5-9b-16k J=0
+
+## 合併（2026-10-28，/auto-project-run 第 15 輪）
+
+以下 item 與本項為同一機制缺口，修好本項就一起解決，併入本項處理：
+
+- [merged-sgb-nas-main-tree-detached-head-blocks-publish](../archive/merged-sgb-nas-main-tree-detached-head-blocks-publish.md)：NAS 主工作樹 detached HEAD 擋住發布：偵測並 reattach 到分支（與殘留 .git/rebase-merge 同屬「NAS 主工作樹異常狀態自動偵測與復原」）

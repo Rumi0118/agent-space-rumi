@@ -32,8 +32,16 @@ source: /project-run todo-sgb-spec-gate-20261020 baseline (run-self-tests.ps1 on
 
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
-| ts-cls-sasm-sgb-selftest-baseline-red | `delegate/ts-cls-sasm-sgb-selftest-baseline-red/out/classify.tsv` | 待回收 |
+| ts-cls-sasm-sgb-selftest-baseline-red | `delegate/ts-cls-sasm-sgb-selftest-baseline-red/out/classify.tsv` | 已回收 |
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收
+- 本地佇列：已回收 1、待回收 0、BLOCKED 0、取消 0；下一步：無
+
+## Session Log
+
+- 2026-10-28 collect ts-cls-sasm-sgb-selftest-baseline-red 已回收 secs=159 model=ollama/qwen3.5-9b-16k J=1242
+
+## 連結（2026-10-28，/auto-project-run 第 15 輪）
+
+同症狀的 [done-baseline-red-backend-selftests-network-token-and-autostash-timeout](../archive/done-baseline-red-backend-selftests-network-token-and-autostash-timeout.md) 與 [done-sgb-self-tests-15-red-pre-existing](../archive/done-sgb-self-tests-15-red-pre-existing.md) 已依 done-sgb-publish-contract-spec-20261020 qa-15.15（tests/self 24/24）封存；本項保留處理「基線紅燈不再無人追蹤」的機制。

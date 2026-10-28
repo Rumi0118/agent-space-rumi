@@ -14,3 +14,13 @@ source: [[done-sgb-publish-contract-spec-20261020]] /project-run /gate-qa 第 3 
 - AC24：字面（「735bed8 早於任何目標檔 commit」）不成立，改為以最後 Contract commit 判斷。
 - 歷史被取代的答案文字（原 item L2462、L2575）加明確「已取代」標記或移到附錄。
 - sgb-2..9 fresh 答案停在 b9，b11／b12 後重問。
+
+## 簡化檢查（2026-10-28，/auto-project-run 第 15 輪）
+
+依 [[simply-check]] 由 fresh 唯讀 subagent 回答，答案行原樣：
+
+```
+items/todo-sgb-gate-evidence-strength-20261028.md | simply-1 | no | evidence: items/todo-sgb-gate-evidence-strength-20261028.md:11-16; STATE.md:179 | deviation: Every bullet strengthens evidence for an item that already passed /gate-qa and is DONE: the F3 passing sample, the AC19/AC20/AC24 redefinitions, the "已取代" marks, and re-asking sgb-2..9. None points to a SPEC section or user ruling, and a "not checked" note would replace them.
+```
+
+照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。

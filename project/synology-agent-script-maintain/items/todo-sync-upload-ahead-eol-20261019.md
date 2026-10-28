@@ -27,7 +27,7 @@ status: todo
 
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
-| ts-cls-sasm-sync-upload-ahead-eol | `delegate/ts-cls-sasm-sync-upload-ahead-eol/out/classify.tsv` | 待回收 |
+| ts-cls-sasm-sync-upload-ahead-eol | `delegate/ts-cls-sasm-sync-upload-ahead-eol/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-sync-upload-ahead-eol executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
 
 ## 2026-10-27 使用者裁示
 
@@ -35,4 +35,15 @@ status: todo
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收
+- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+
+## Session Log
+
+- 2026-10-28 collect ts-cls-sasm-sync-upload-ahead-eol BLOCKED secs=233 model=ollama/qwen3.5-9b-16k J=0
+
+## 合併（2026-10-28，/auto-project-run 第 15 輪）
+
+以下 item 與本項為同一機制缺口，修好本項就一起解決，併入本項處理：
+
+- [merged-aw-local-clone-autocrlf-pushes-crlf-into-lf-files](../archive/merged-aw-local-clone-autocrlf-pushes-crlf-into-lf-files.md)：agent-workspace 本機 clone autocrlf 把 CRLF 推進 LF 檔：sync-upload-ahead 比對上游 blob 行尾，拒絕或正規化
+- [merged-backlog-backend-roundtrip-breaks-newline](../archive/merged-backlog-backend-roundtrip-breaks-newline.md)：backend 讀改寫來回破壞換行：同一行尾比對處理，不另開 read-edit-write 動作
