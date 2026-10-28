@@ -20,3 +20,5 @@ status: todo
 1. 定一份正式的分類 task 範本（task.md、check.sh、classes.md），放在負責的資產裡。
 2. 做一個入口，輸入是專案路徑與 task-id 前綴，行為是對每個待辦 item 產生 task 目錄、跑 `prl.sh lint`、`queue.py add`，再追加本地佇列段；已在佇列上的就跳過，重跑不會重複。
 3. 驗收：用一個暫存專案（3 個 item）跑兩次，第一次 3 個 `LQ ADD OK`、第二次 0 個；item 的本地佇列段只出現一次；consistency 沒有新增 ORPHANED。
+
+- 2026-10-28 再現（/auto-project-run synocam-web-ui-autotest 第 11 輪）：又手寫 `mk_cls_r11.py`（依 `delegate/wua-cls-ccr-004000` 範本建 3 個 task 目錄，輸入為行號格式 `input/lines.txt`）與 `sec_r11.py`（追加 `## 本地佇列` 段）。範本有兩種輸入格式（`input/item.md` 原文片段版、`input/lines.txt` 行號版），入口需支援或定案擇一。另：`queue.py add` 在 Git Bash + `MSYS_NO_PATHCONV=1` 下須傳 `C:/...` 形式路徑。
