@@ -377,7 +377,7 @@ AskUserQuestion 回答（逐字）：
 ## State Tracker
 
 - 本地佇列：已回收 0、待回收 0、BLOCKED 1（無法取消）、取消 0；`--handoff` 完成，分類由 `/project-run` 自己做
-- 流程：`/project-run`，Contract 修訂（header、AC24、R1／R2）已 check-contract-ready GREEN 並發布（上游 `0bbcf63`）；重現紀錄已發布到 20261025 item（`fbbfb3b`）；已轉資料夾 item（`158d5e6`）；Contract 審查：舊週期第 2 輪 STOP、已寫交接紀錄；新週期第 1 輪 Q2 否（AC14 無固定起點，已改 v2.23.0）、第 2 輪三題全是，PASS，Contract 定案（25 條驗收、33 列對照）；baseline 已跑完（見 Session Log）；Reuse／Plan／Divide 已寫入下方 `## Plan`；execute-target 已建（target-20261027-sgb-publish-contract）；b1-test-harness COMPLETE 並發布（c203e08）；b2-result-dryrun COMPLETE 並發布（9280778）；b3-retry-hop COMPLETE 並發布（4dc762f）；b4-paths-noise-sidecar COMPLETE 並發布（70c6cf5）；b5-ssh-failclosed COMPLETE 並發布（ac9a449）；b6-verify-nasrev COMPLETE 並發布（7a8af96）；b7-docs-retire-version COMPLETE 並發布（6d039e4，版本 v2.24.0）；b8-spec-gate-live COMPLETE 並發布（6dbd463，真實發布驗證恰一筆）；b6r-nasrev-parse（b6 返工，修 nas-rev-sync 的 ls-remote 解析與 0/0 計數）COMPLETE 並發布（edb98c9）；第一次最終檢查 sgb-6／7／8／9 答「否」，已返工為 b9-final-gate-fixes（COMPLETE 並發布 7f32576，版本 v2.24.1）；b9 後 check-gate-ready 已 exit 0、fresh sgb-2..9 全是（見「最終檢查第 2 輪」）；/gate-qa 第 1 輪判定 FAIL（qa-15.15、qa-15.19、qa-15.22、qa-15.25、qa-17 答「否」，答案逐字見 Session Log「/gate-qa 第 1 輪」），已返工為 b10-gate-fixes（COMPLETE 並發布 b43a304，版本維持 v2.24.1）並補上 b6r／b9／b10 的真實 COMPLETE 紀錄（見「返工紀錄（b10）」）；下一步：check-gate-ready exit 0 後，對失敗的題目重跑 /gate-qa，通過再收尾（b7 的 README 標題問題已解，check-asset-shape 綠）
+- 流程：`/project-run`，Contract 修訂（header、AC24、R1／R2）已 check-contract-ready GREEN 並發布（上游 `0bbcf63`）；重現紀錄已發布到 20261025 item（`fbbfb3b`）；已轉資料夾 item（`158d5e6`）；Contract 審查：舊週期第 2 輪 STOP、已寫交接紀錄；新週期第 1 輪 Q2 否（AC14 無固定起點，已改 v2.23.0）、第 2 輪三題全是，PASS，Contract 定案（25 條驗收、33 列對照）；baseline 已跑完（見 Session Log）；Reuse／Plan／Divide 已寫入下方 `## Plan`；execute-target 已建（target-20261027-sgb-publish-contract）；b1-test-harness COMPLETE 並發布（c203e08）；b2-result-dryrun COMPLETE 並發布（9280778）；b3-retry-hop COMPLETE 並發布（4dc762f）；b4-paths-noise-sidecar COMPLETE 並發布（70c6cf5）；b5-ssh-failclosed COMPLETE 並發布（ac9a449）；b6-verify-nasrev COMPLETE 並發布（7a8af96）；b7-docs-retire-version COMPLETE 並發布（6d039e4，版本 v2.24.0）；b8-spec-gate-live COMPLETE 並發布（6dbd463，真實發布驗證恰一筆）；b6r-nasrev-parse（b6 返工，修 nas-rev-sync 的 ls-remote 解析與 0/0 計數）COMPLETE 並發布（edb98c9）；第一次最終檢查 sgb-6／7／8／9 答「否」，已返工為 b9-final-gate-fixes（COMPLETE 並發布 7f32576，版本 v2.24.1）；b9 後 check-gate-ready 已 exit 0、fresh sgb-2..9 全是（見「最終檢查第 2 輪」）；/gate-qa 第 1 輪判定 FAIL（qa-15.15、qa-15.19、qa-15.22、qa-15.25、qa-17 答「否」，答案逐字見 Session Log「/gate-qa 第 1 輪」），已返工為 b10-gate-fixes（COMPLETE 並發布 b43a304，版本維持 v2.24.1）並補上 b6r／b9／b10 的真實 COMPLETE 紀錄（見「返工紀錄（b10）」）；b11、b12 返工後 /gate-qa 第 2 輪 FAIL（qa-15.19、qa-17、qa-18 否）；b12 返工（COMPLETE 並發布 01a9539）；第 3 輪第一批 qa-15.15／15.19／17／18 全是；下一步：其餘題在目前 tip 重問，全是才收尾（b7 的 README 標題問題已解，check-asset-shape 綠）
 
 | branch | 狀態 | 發布 commit |
 |---|---|---|
@@ -2739,6 +2739,21 @@ qa-21: yes
 - audit 行（`_audit.log` 第 40 行，欄位以 tab 分隔，`date -u` 實時、`user_prompt.raw` sha1 前 8 碼）：`2026-10-27T23:22:03Z	exec-20261028-sgb-publish-contract-b12-regression-test-isolation	COMPLETE	items=83	user_prompt_hash=19ff37af`。執行檔在 `executions/exec-20261028-sgb-publish-contract-b12-regression-test-isolation/`。
 - 偏離：(a) 沒有再加第二個 DESIGN_DONE 步驟；(b) b12 的 execute-item context（83 項，含 b12-a、b12-b）是在工作完成後才建立，不是先建 context 再做；cycle 項目的 RED 是對修前樹（`sgb-b12-pre-1061`）與修前證據（`redview\`）跑的，不是在實作前即時跑；(c) 本機 clone 的 `git pull --ff-only` 先被一個與上游位元組相同的未追蹤檔 `tests/audit-isolation.tests.ps1` 擋住，已移到執行目錄（`audit-isolation.tests.ps1.local-pre-pull`，`cmp` 相同）後 pull 成功；(d) 發布仍是 `sync-upload-ahead -TempWorktree`，NAS 主工作樹落後上游，已 `merge-ff origin/master` 快轉；(e) FileMap 模式的成功結果 `requested_paths` 是一個以空白連接的字串，不是陣列，這是既有行為（b11 已記為範圍外），未改；(f) 未執行本輪的 /gate-qa（不在本任務範圍）。
 - 範圍外紀錄（project-run 第 6 節）：`check-state-items-consistency.ps1` 的 `ORPHANED: items/README.md`、`archive/README.md` 仍是腳本既有誤報；F2、F3 等 QA 報告項與 Contract 措辭缺口（L10／L14／L16）已登記、未修。
+
+### /gate-qa 第 3 輪（b12 返工後；先重問失敗與受影響的題，結果待全部題答完）
+
+題目同前。本輪第一批由沒參與執行的 fresh reviewer 作答，只重問第 2 輪答「否」的題與 b12 直接影響的題（qa-15.15、qa-15.19、qa-17、qa-18）。答案行是 reviewer 結論行原樣（不是全文；我有保留各回答的證據條列的重點，下面照收到的寫）。
+
+```text
+qa-15.15: yes (run-self-tests.ps1 -AssetPath <product>: SELF-TESTS: run=24 green=24 red=0, SELF-TESTS-EXIT: 0; tests\run-offline.ps1: OFFLINE-TESTS: run=21 green=21 red=0 skipped-live=13, OFFLINE-TESTS-EXIT: 0; reviewer 自己單獨跑兩個 runner)
+qa-15.19: yes (13 個 Live 測試皆用 /tmp/sgb-* 拋棄式 root；記錄的 Live 輸出無 agent-space-rumi；恰一筆真實發布 6dbd463)
+qa-17: yes (13 個 branch 都有 _audit.log 真實行與 context-complete.record.json，hash 與 items 重算相符，時間戳不在未來)
+qa-18: yes (tests/self 24/24 綠；跑前後 git status --ignored 與 106 檔 mtime/size 清單相同；check-sgb-spec mismatches=0；SKILL.md 無非 ASCII)
+```
+
+- 本批備註（不改判定，收尾另開 todo item）：item 裡 L2462、L2575 仍保留歷史上已被取代的答案文字；AC19 唯一真實發布紀錄裡的 `nas-rev-sync` 輸出是失敗樣貌（已標「不是通過的例子」，通過輸出在別處）；「恰一筆」取決於其他發布歸為 bookkeeping；b8 的 `untouched-before` 雜湊清單遺失，AC20 退回 mtime；b8 拋棄式 repo 的清理是推定、未逐一比對；reviewer 沒逐條核對各 changed skill 的 README/SKILL 規則，也沒涵蓋 check-references 輸出。
+- 判定：本批 4 題全是；其餘題（qa-15.1..14、16..18、20..25 中未重問者與 qa-16、19、20、21）在下一批於目前 tip 重問後，才合併成整輪判定。
+- 備註：重問時 backend 與 b12 之後的產品檔未再改動（產品 tip `01a9539`）。
 
 ### 總檢查後的一致性檢查與 QA 報告（AC22，b10 後）
 
