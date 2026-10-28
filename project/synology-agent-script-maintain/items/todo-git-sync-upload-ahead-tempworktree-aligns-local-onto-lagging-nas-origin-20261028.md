@@ -24,3 +24,9 @@ source: /auto-project-run asset-maintenance 2026-10-28 步驟 6 發布時遇到
 `-TempWorktree` 路徑在對齊前先讓 NAS 主樹跟上上游（backend `merge-ff -BranchName origin/<branch>`，主樹 dirty 被拒時改用 `fetch-upstream-ref` 的上游 tip），或直接對齊到 backend 回報的 `PUBLISHED sha`；對齊後 `head_sha` 必須等於上游新 tip，不等就回 `ok:false` 並說明。測試用 live NAS 拋棄式 repo：TempWorktree 發布後本機 HEAD＝上游 tip、`head_sha` 同值；主樹 dirty 無法快轉時不退回本機、回報原因。
 
 這要改 wrapper 行為、加測試、更新 SKILL 與版本號，走 /project-run 加 gate。
+
+## 2026-10-28 再次發生：別的 session 發布時把本 session 未發布的 commit 丟掉
+
+- 本 session 在本機 agent-space-rumi commit `9177528`（只改 space-install keeper）後、發布前，另一個 session 用同一 wrapper 發布了自己的 commit（上游 `6ec1d8e`）。wrapper 對齊本機時 `checkout -B` 到 origin，本機 HEAD 變成 `6ec1d8e`，`9177528` 只剩 reflog 可找；接著本 session 跑 `git-sync-upload-ahead` 回 `no locally-ahead commits -- nothing to upload`，沒有任何警告。
+- 處理：`git cherry-pick 9177528` 後重新發布（上游 `07dea2c`），本機與上游 tree 相同後 `git reset --keep origin/master`。
+- 對修正的影響：對齊前要檢查本機有沒有不屬於這次上傳、也不在上游的 commit；有就不對齊、回 `ok:false` 並列出 sha（同一 clone 有多個 session 共用時才會出現，前一段的 merge-ff 修正不能涵蓋這種情況）。
