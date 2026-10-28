@@ -334,6 +334,7 @@
 | [synocam 第 3 階段 project-run 的本機暫存目錄 C:\AI_cowork\tmp-pr 未上遠端、agent-workspace round-20261027a 內殘留未追蹤 ci.pid](items/close-check-rumi-item-20261028-120500-9be1-synocam-p3-local-scratch-not-on-remote.md) | pending |
 | [2026-10-28 收尾搬進 trash 的兩批目錄尚未清空（本機 C:\ClaudeCode\tmp\.trash\20261028、NAS /tmp/.trash/20261028）](items/close-check-rumi-item-20261028-101331-77c4-trash-20261028-cleanup.md) | pending |
 | [token-saving 的 step4-vs-spec-3-2-drift 在 /gate-qa 第 4 輪因 qa-21 no 非收斂停止、gate notes 未個別開 todo、agent-workspace 有 synocam 他人 WIP 未同步](items/close-check-rumi-item-20261028-150000-a3f7-step4-drift-gate-qa21-stop-and-unfiled-gate-notes.md) | pending |
+| [agent-workspace 有 synocam phase3 CI run52 進行中的未追蹤檔，本輪 /close-check-rumi 步驟 2 跳過未同步](items/close-check-rumi-item-20261028-104611-6704-synocam-p3-ci-run52-live-wip.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
