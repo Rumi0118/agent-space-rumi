@@ -11,3 +11,4 @@ skill/permission-lifecycle/whitelist-log.jsonl
 skill/permission-lifecycle/pending-audit.json
 skill/permission-lifecycle/analysis-check-state.json
 skill/permission-lifecycle/analysis-reminded-*.flag
+__pycache__/
