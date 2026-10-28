@@ -239,7 +239,7 @@
 | 2026-10-28 | 2026-10-28 併入 [todo-fresh-project-copy-fetch-and-baseline-reread-20261022](items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md) | [archive/merged-nas-project-consistency-check-wrapper-20261009.md](archive/merged-nas-project-consistency-check-wrapper-20261009.md) |
 | 2026-10-28 | README | [README](archive/README.md) |
 
-## 待辦索引表（39 項）
+## 待辦索引表（41 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -282,6 +282,8 @@
 | 2026-10-28 | synology-agent-script 的 tests/self 有 6 項原本就紅（runner lint 擋讀 repo 外路徑／原始碼含 ssh、git fetch 字樣） | [todo-synology-agent-script-self-tests-lint-reds-20261028](items/todo-synology-agent-script-self-tests-lint-reds-20261028.md) |
 | 2026-10-28 | 2026-10-28 自 asset-maintenance 移入（/auto-project-run 負責範圍檢查）：`skills-add`／`skills-sync-folder`／`skills-init`／`skills-show-config` 仍委派已消失的 `skillsManagerPath`（第六案 F5） | [todo-skill-sync-orphan-verbs-f5](items/todo-skill-sync-orphan-verbs-f5.md) |
 | 2026-10-28 | `git-sync-upload-ahead -TempWorktree` 發布成功後把本機 clone 對齊到落後上游的 NAS origin，本機退回推送前、`head_sha` 回報舊 tip | [todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028](items/todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028.md) |
+| 2026-10-28 | auto-project-run 的 archive_item.py 不能封存非 `todo-` 前綴的 item（如 close-check-rumi-item-*） | [todo-archive-item-non-todo-prefix-items-20261028](items/todo-archive-item-non-todo-prefix-items-20261028.md) |
+| 2026-10-28 | 沒有本機 clone 的 repo：快照 → 改 → 依差異建 filemap → sync-upload-ahead 每次手做 | [todo-snapshot-edit-publish-helper-20261028](items/todo-snapshot-edit-publish-helper-20261028.md) |
 
 ## Blockers
 
