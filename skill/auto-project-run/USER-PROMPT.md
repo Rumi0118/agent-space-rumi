@@ -67,3 +67,10 @@ auto-project-run 是在 /home/jenkins/agent-space-rumi，這邊我個人使用�
 
 幫我在 /auto-project-run 檢查 item 步驟的時候，這邊加要做
 /home/jenkins/agent-framework/skills/simply-check 檢查
+
+---
+
+## 2026-10-28
+
+幫我修改一下 auto-project-run
+裡面 /project-run prompt 要處理的那一個就不要再等本地AI了，效率差
