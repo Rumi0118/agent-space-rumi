@@ -83,3 +83,8 @@ simply-1 | no | evidence: items/todo-fresh-project-copy-fetch-and-baseline-rerea
 
 下列 item 與本項可一起處理，已併入本項（原 item 封存為 `merged-`）：
 - [todo-snapshot-edit-publish-helper-20261028](../archive/merged-snapshot-edit-publish-helper-20261028.md)：沒有本機 clone 時「取快照→改→發布」的 helper（打包、orig diff、filemap、刪除清單）；其中 BASELINE_REFUSED→-Force 一步已由 v2.26.0 解決，不再需要
+
+## 追加（2026-10-29，/close-check-rumi 步驟 1 Intent 2）
+
+- 再次發生：project-running-maintain 的 `/auto-project-run` review 整輪在本機快照 `C:\tmp\prm1029\asset-maintain`（另做 `git init` 只為追差異）上改檔，發布 4 次，每次都手寫同一串：`git status --porcelain -uall` → Python 組 FileMap JSON（local／remote 對應）→ 寫 MessageFile → `sync-upload-ahead -TempWorktree -BaseCommit <上次 commit>` → `verify-published` → 快照 commit。單次 27～143 個檔案。
+- 固化方向同建議下一步：給快照目錄與遠端子目錄，自動依差異產 FileMap／DeletePaths、帶上次發布的 commit 當 BaseCommit，發布後自動 verify-published 並把快照標為已發布。
