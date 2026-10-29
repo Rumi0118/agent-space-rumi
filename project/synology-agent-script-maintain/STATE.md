@@ -244,7 +244,7 @@
 | 2026-10-28 | README | [README](archive/README.md) |
 | 2026-10-29 | git-sync-upload-ahead v1.4.0：NAS 主樹落後上游與本機分岔都由 wrapper 自己走完（merge-ff、rebase、verify-published），結尾對齊到已發布上游 tip，併入 4 項一併驗收（/gate-qa PASS 2026-10-29） | [archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md](archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md) |
 
-## 待辦索引表（48 項）
+## 待辦索引表（51 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -296,6 +296,9 @@
 | 2026-10-29 | 【高優先權】git-sync-upload-ahead 仍把 origin（NAS 主樹）當上游代理，主樹一壞就沒出路；上傳基底與對齊改取真實上游 tip；處理前先過 simply-check | [todo-sgb-wrapper-trusts-origin-as-upstream-20261029](items/todo-sgb-wrapper-trusts-origin-as-upstream-20261029.md) |
 | 2026-10-29 | 這台機器沒有 synology-git-backend 的 `%APPDATA%\synology-git-backend\config.json`，每次呼叫都要手帶 host／port／key | [todo-git-backend-identity-config-missing-on-this-machine-20261029](items/todo-git-backend-identity-config-missing-on-this-machine-20261029.md) |
 | 2026-10-29 | todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029 | [todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029](items/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029.md) |
+| 2026-10-29 | 一致性檢查殘留 findings 與 NAS clone 分歧（wiki-deploy-gap 收尾後遺留） | [todo-consistency-leftovers-and-nas-clone-divergence](items/todo-consistency-leftovers-and-nas-clone-divergence.md) |
+| 2026-10-29 | synology-git-backend 的 version-check hook 因缺 identity.local.json 永遠 fail-open | [todo-sgb-version-check-hook-always-failopen](items/todo-sgb-version-check-hook-always-failopen.md) |
+| 2026-10-29 | 退役 ~/.claude/scripts 內舊版 synology-git-backend 副本 | [todo-synology-git-backend-legacy-copy-retire](items/todo-synology-git-backend-legacy-copy-retire.md) |
 
 ## Blockers
 
