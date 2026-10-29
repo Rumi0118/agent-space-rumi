@@ -54,7 +54,7 @@
 - [feedback-check-skill-before-improvising-infra-commands](feedback_check_skill_before_improvising_infra_commands.md) — 跑 SynoCI/SSH 等基礎設施操作前先查領域 SKILL 索引，不要憑 handoff 片段記憶盲試
 - [project-execute-core-ecc-build-status](project_execute_core_ecc_build_status.md) — execute-core/ECC Phase-0+1 已完成，43/43 測試 PASS，SHADOW 模式，接手入口與已知缺口
 - [feedback-auto-mode-classifier-blocks-hook-guard-content](feedback_auto_mode_classifier_blocks_hook_guard_content.md) — auto-mode 分類器擋守門程式碼內容（不只擋路徑）、拒絕自我授權編輯；改在 scratchpad 建好讓使用者自己複製
-- [PreToolUse hook dispatch broken](project_pretooluse_hook_dispatch_broken.md) — 根因：Cowork settingSources 排除 "user"；已鏡射 hook 進 C:\AI_cowork\.claude\settings.local.json（永久），治本需回報 Anthropic
+- [PreToolUse hook dispatch broken](project_pretooluse_hook_dispatch_broken.md) — 根因：Cowork settingSources 排除 "user"；專案層鏡射自 2026-10-17 起指向已搬走的舊路徑（失效），見 close-check-rumi item 213f
 - [feedback-use-script-steward-for-git-not-raw-backend](feedback_use_script_steward_for_git_not_raw_backend.md) — 【已失效 2026-09-12】script-steward 已退役；Synology git 直呼 synology-git-backend.ps1，查 DELEGATION-INDEX 後端對照表；含 publish rebase 被他人變更擋住的正解
 - [feedback-recheck-delegation-before-manual-ops](feedback_recheck_delegation_before_manual_ops.md) — 寫完 delegation 教訓後要當下每步套用，不是記完就忘；已知會被 hook 擋的操作類別直接跳過嘗試
 - [feedback-confirm-ci-host-before-diagnosing](feedback_confirm_ci_host_before_diagnosing.md) — 診斷 CI/Jenkins 問題前先確認確切目標主機，不用 memory 舊記錄假設；公用機器改給診斷清單不自己動手

@@ -8,6 +8,8 @@
 
 > 2026-10-29 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-10-29T14:07:13+0800 重新快照，71 檔，內容與 10:59 快照相同（只有既有 2 處 `[REDACTED]`），本表 10401 部分不需變動。
 
+> 2026-10-29 補註（/close-check-rumi 步驟 2）：10206-DT-016 於 2026-10-29T22:23:52+0800 重新快照，88 檔（檔案數不變），其中 5 檔內容較 12:08 快照更新（`C--AI-cowork/` 的 `MEMORY.md`、`feedback_poka_slides_skill_gate.md`、`feedback_todo_related_material_upload.md`、`project_pretooluse_hook_dispatch_broken.md`、`reference_synology_git_backend_tool.md`），無機密（redacted=0）。本表 10206 部分以舊快照產生，執行 `--apply` 前需重跑不帶參數的 `/memory-consolidate` 再核對這 5 條。
+
 ## 計畫表
 
 ### A. 跨機合併條目（11 條）

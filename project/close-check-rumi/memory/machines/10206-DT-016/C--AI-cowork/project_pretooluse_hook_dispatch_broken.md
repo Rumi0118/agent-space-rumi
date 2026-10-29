@@ -59,3 +59,7 @@ Anthropic。
   排除 user` 條目，commit `081be45`；第三個子項已勾選，commit `7dcd08a`。
 - `01-intro/execute-core-deploy.md` 新增 D2.5 — VERIFY HOOK DISPATCH 一節（liveness-hook 對照驗證法 +
   project-local 鏡射 fallback），並更新「確認」checklist 與「已知限制」，commit `88ed6a7`。
+
+## 2026-10-29 更新：鏡射路徑已失效
+
+`C:\AI_cowork\.claude\settings.local.json` 的 PreToolUse 鏡射仍指向 `~/.claude/hooks/permission-lifecycle/hook-pretooluse-block.ps1`，該檔 2026-10-17 已被 `/space-install` 收進資料目錄 `archive/`；現行程式碼在 `~/.claude/skills/permission-lifecycle/hooks/`。本機 execution-log 停在 2026-10-28 09:52。上面「已鏡射（永久）」不再成立，追蹤於 close-check-rumi item `close-check-rumi-item-20261028-113217-213f-permission-lifecycle-logs-silent-since-1014`。
