@@ -367,9 +367,12 @@
 | [w/install/manifest/install-items.json 只出現在本機鏡像、不在上游](items/close-check-rumi-item-20261029-140006-a1c6-install-items-json-only-in-mirror.md) | pending |
 | [多台機器同時上傳 MEMORY 快照，PLAN.md 的 upload-guard 一再 UPLOAD_BASE_STALE，加上遠端 lock 競爭](items/close-check-rumi-item-20261029-153500-e7b4-concurrent-machines-upload-guard-stale-and-lock-contention-on-memory-plan.md) | pending |
 | [本機 agent-workspace clone（C:/ClaudeCode/agent-workspace）有他 session 正在寫的 WIP，本輪未對齊 NAS](archive/close-check-rumi-item-20261029-115100-3004-local-aw-clone-peer-project-run-wip-not-synced.md) | 已解決（2026-10-29 重驗：reverify RESOLVED；該 session 已於 15aaff00 發布 item.md，本機 clone `merge --ff-only` 到 a1cebb7a，與 NAS 一致；殘留 `*.basehash` 另記 [[close-check-rumi-item-20261029-122500-9e41-local-aw-clone-peer-basehash-leftovers]]） |
-| [本機 agent-workspace clone 留有他 session 的兩個 `*.basehash` 未追蹤檔](items/close-check-rumi-item-20261029-122500-9e41-local-aw-clone-peer-basehash-leftovers.md) | pending |
+| [本機 agent-workspace clone 留有他 session 的兩個 `*.basehash` 未追蹤檔](archive/close-check-rumi-item-20261029-122500-9e41-local-aw-clone-peer-basehash-leftovers.md) | 已解決（2026-10-29 重驗：reverify RESOLVED，`git status --porcelain` 已無 .basehash；該 session 已結束並已清除） |
 | [MEMORY 歸類計畫表已產生，待使用者確認後另行執行 `/memory-consolidate --apply`](items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md) | pending |
 | [/close-check-rumi 收尾掃描做成唯讀腳本（四個 repo 三層狀態＋本機殘留＋重複待辦草稿）](items/todo-close-check-rumi-scan-scripts.md) | 待處理（2026-10-29 自 agent-workspace token-saving 移入（/auto-project-run 負責範圍檢查，使用者裁示）） |
+| [framework-verify：`local-ai-delegate-setup` 為 SETUP_STALE，`/framework-install` 重跑 setup 後 smoke task 仍失敗](items/close-check-rumi-item-20261029-143000-c1d1-local-ai-delegate-setup-stale-smoke-fails.md) | pending |
+| [project-run `todo-framework-lifecycle-selftest-baseline-reds-20261029` 以 NON-CONVERGENCE 停止：產品已發布，只差 item 的決定記錄表](items/close-check-rumi-item-20261029-143100-c1d2-selftest-baseline-reds-nonconvergence-qa21-decision-table.md) | pending |
+| [selftest-baseline-reds 這輪 project-run 留下的幾個小缺口（工具／文件／測試殘留）](items/close-check-rumi-item-20261029-143200-c1d3-selftest-run-leftover-notes-tooling-gaps.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
