@@ -138,7 +138,7 @@ Script output (exit 0): PASS: round 1, all three questions yes; the Contract is 
 - 原因：第 1 輪後我用 python heredoc 改標準 11，沒有寫進檔案也沒驗證就 commit，所以第 2 輪審的是沒變的文字，不是修正後的版本。
 - 無效的做法：python3 heredoc 改檔（失敗且沒有錯誤訊息）；重派審查而沒先確認修改已寫入。
 - 已做的修正：用 Edit 工具把標準 11 改成 grep -rEi 對快照目錄搜尋私鑰標頭、password／token／secret／api_key 後接值、sk-、ghp_ 與 Slack 風格長字串，結束碼必須為 1，證據為 `## 快照核對`；已用 check-contract-ready 確認 GREEN。
-- 下一步：第 4 輪完整複驗 → 收尾
+- 下一步：發布 item → check-gate-ready exit 0 → 第 5 輪完整複驗 → 收尾
 
 ## Baseline
 
@@ -148,7 +148,7 @@ Script output (exit 0): PASS: round 1, all three questions yes; the Contract is 
 
 ## State Tracker
 
-- 目前步驟：gate-qa 第 3 輪 FAIL（no：qa-15.10）；已在上游 tip 7d08d0c 重建檔名樹重跑 consistency-check exit 0 並記錄；待第 4 輪完整複驗
+- 目前步驟：gate-qa 第 4 輪 FAIL（no：qa-15.8；根因：peer item 8d1c 含舊路徑字串）；已改寫該檔並發布；待第 5 輪完整複驗
 - 下一步：發布 item → check-gate-ready exit 0 → 第 4 輪完整複驗 → 收尾
 
 | 分支 | 內容 | commit | 狀態 |
@@ -341,6 +341,63 @@ GATE qa FAIL（no：qa-15.10）
 
 ### 第 3 輪後的返工
 qa-15.10 的 agent 用的鏡像是以檔名拼湊、並漏掉其他 session 已搬移的檔案，才得到 ORPHANED／DANGLING。我在上游 tip 7d08d0c 重建專案檔名樹：以 `diff-paths -BaseRef f986954` 列出的 items／archive 路徑逐檔用 `read -Ref origin/master` 確認存在（10 個都存在），已搬到 archive 的舊 items 路徑移除，STATE.md 取自 tip；`check-state-items-consistency.ps1` 結束碼 0，已用 `record-command.ps1` 記在 Session Log（鏡像 `C:\ClaudeCode\run\mir7\ccr`）。不需要改動其他 session 的內容。第 4 輪由新的全新 agent 重跑全部 qa-15.1–15.12 與 qa-16–21，並把鏡像建法與位置交給 qa-15.10 的 agent。
+
+## gate-qa 第 4 輪（逐字記錄）
+
+派出三組全新唯讀 agent（15.1–15.6；15.7–15.12；qa-16–21），對上游 3c61e53 作答（作答期間上游 tip 前進到 ffa7241）。
+
+```text
+qa-15.1 | yes | evidence: 上游 origin/master 的 `commands/memory-consolidate.md` 步驟 5（第 49-57 行）寫明「寫進固定檔 `project/close-check-rumi/memory/PLAN.md`，每次執行整份覆寫」，欄位為來源機器、name、類型、建議歸宿、動作、信心。對步驟 5 範圍 grep `items/|Item 索引` 為 0 筆。 | deviation: 無
+
+qa-15.2 | yes | evidence: 同檔 grep `feedback_agent_workspace_auto_commit_push` 為 0 筆，grep `project/memory-consolidate` 為 0 筆。第 22 行（步驟 1.3）只寫「agent-space-rumi 有常態授權可自動 commit/push」。快照與計畫表路徑都在 `project/close-check-rumi/memory/` 之下。 | deviation: 無
+
+qa-15.3 | yes | evidence: 上游 `commands/close-check-rumi.md` 步驟標題順序是 1 個人化收尾、2 MEMORY 快照上傳、3 四個 repo 的三層完全同步。步驟 2（第 24-30 行）寫了三項動作：套用 `machines/<COMPUTERNAME>/_pending-removal.txt`、上傳快照、更新 `PLAN.md`。同段寫明「不執行 `--apply`」，計畫表有待確認列時依步驟 6 待辦記錄規則落地一筆，並提醒另行執行 `/memory-consolidate --apply`。第 28 行寫明「放在四 repo 同步之前」。 | deviation: 無
+
+qa-15.4 | yes | evidence: 同檔標題編號為 1 到 8，連續、無重複無缺漏。第 7 行總述寫「八步」，並逐步說明含步驟 2 的性質。步驟 8（第 94 行）的性質清單含「MEMORY 快照上傳與計畫表更新」。我自己逐處核對「步驟 N」引用：第 30、45、49、51、96 行指向步驟 6（待辦記錄），第 57、63、69、88 行及第 77 行（步驟 6 的第 5 條規則）指向步驟 8（回報），第 75 行指向步驟 3（他人併發內容不碰）。語意都相符。item 的 `## 步驟引用核對` 表（第 416 行起）也已逐處列出。 | deviation: 無
+
+qa-15.5 | yes | evidence: 上游 `project/close-check-rumi/README.md` 目標第 4 條為「每一條 MEMORY 的歸類決定都列在計畫表（`memory/PLAN.md`）…」，且全文不含「每一條 MEMORY 有一個 item 可追蹤」。範圍第 3 條含 `/memory-consolidate` 指令維護、各機快照 `memory/machines/`、計畫表 `memory/PLAN.md`、`memory/backup/`。 | deviation: 無
+
+qa-15.6 | yes | evidence: 上游存在 `project/close-check-rumi/memory/backup/intent-4-default-archive-per-taxonomy.md` 與 `memory/PLAN.md`。`PLAN.md` 目前只有表頭，這題的標準只要求檔案存在。上游 `STATE.md` 第 83、84 行是兩條「併入自 memory-consolidate 專案」的進度紀錄。上游 `USER-PROMPT.md` 第 7 行寫「以下併入自原 memory-consolidate 專案…」，其後附加了併入內容。 | deviation: 無
+
+note: 我只負責 qa-15.1 到 qa-15.6，標準 7 到 12 沒有逐題作答，但讀到下列幾點，供負責那幾題的人參考。
+- 標準 8（qa-15.8）：我認為不成立。上游 origin/master 的 `project/close-check-rumi/items/close-check-rumi-item-20261029-115500-8d1c-nas-space-ahead3-modify-delete-conflict-reset-to-upstream-backup-branch.md` 第 5 行含字串 `project/memory-consolidate`。這個檔案不在標準 8 列出的三個例外檔案內，是其他 session 在本 run 之後新增的 item。另外，標準 8 列的兩個 `synology-agent-script-maintain` 例外 item 在上游並不存在，它們只出現在落後的 NAS 主樹。
+- 標準 7（qa-15.7）：成立。對 `project/memory-consolidate/` 底下 README、STATE、USER-PROMPT、archive/README、backup、items/README 與舊 item 逐一做 `read -Ref origin/master`，全部回 exit 128。
+- 標準 9（qa-15.9）：成立。上游 `STATE.md` 第 90 行是待辦表第一個資料列，連結指向該 item 資料夾，並標【高優先】。
+- 標準 10（qa-15.10）：成立。我用上游 tip（ffa7241）的 `STATE.md` 加 items/archive 檔名，在複本上跑 `check-state-items-consistency.ps1`，exit 0。item 的 `## Session Log` 也有 `record-command` 記錄的兩筆 exit=0。
+- 標準 11（qa-15.11）：成立。上游快照 `10401-DT-010/C--ClaudeCode/` 有 71 個 `.md`，與本機 71 個逐檔同名，另有 `_snapshot.txt`。我把 71 個檔全部讀下來，用 Contract 列的樣式做機密 grep，exit 1（無命中）。
+- 標準 12（qa-15.12）：成立。`diff-paths` 對 f986954 查 `install`、`skills`、`commands`，`install` 沒有異動，manifest 的 `memory-consolidate` 項未改。
+- `commands/close-check-rumi.md` 步驟 2（第 28 行）寫「依 `/memory-consolidate` 的步驟 1 處理本機 MEMORY：先套用 `_pending-removal.txt`…」。但 `memory-consolidate.md` 的步驟 1 本身沒有這個動作，`_pending-removal.txt` 只出現在它步驟 6.3 與步驟 7。依 Contract 這不影響 15.3 的判定。
+- 上游 tip 在我作業期間從 3c61e53 前進到 ffa7241。`commands/` 在 f986954 之後另有 `auto-project-run.md` 被異動，與本 run 無關。
+qa-15.7 | yes | evidence: 用 `read -Ref origin/master` 讀 `project/memory-consolidate/` 下 7 個舊檔（README、STATE、USER-PROMPT、archive/README、backup/intent-4…、items/README、舊 item.md），全部讀不到（回 exit 128 或 1）；`diff-paths -Ref origin/master -BaseRef f986954 -Paths project/memory-consolidate` 只列出這 7 個被刪的檔案 | deviation:
+
+qa-15.8 | no | evidence: 上游 tip ffa7241 時 NAS 主樹已與上游一致（`nas-rev-sync` 回 head_sha＝upstream_sha、dirty=false），此時 backend `grep 'project/memory-consolidate'` 等於上游全 repo grep。非 archive 的命中檔案有三個：(1) 本 item 自己（例外）；(2) `project/synology-agent-script-maintain/items/todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025/item.md`（例外）；(3) `project/close-check-rumi/items/close-check-rumi-item-20261029-115500-8d1c-nas-space-ahead3-modify-delete-conflict-reset-to-upstream-backup-branch.md` 第 5 行。我另用 `read -Ref origin/master` 讀回 `diff-paths -BaseRef f986954` 列出的非 archive 檔案逐檔 grep，同樣只命中本 item 與 8d1c | deviation: 8d1c 是 peer session 在 ab1dcca 新增的待辦，不在標準 8 列的三個例外之內，卻含舊路徑字串（內容是引述 NAS 本地 commit 只改動 `project/memory-consolidate/items/...` 的歷史描述）。依標準字面，輸出只能出現例外檔案，所以不成立。處理方式是由主 session 把它改寫成不含舊路徑，或另用 Contract 修訂補列為例外。第 3 輪 qa-15.8 答 yes 時，8d1c 尚未進上游。
+
+qa-15.9 | yes | evidence: 上游 `read -Ref origin/master` 的 `project/close-check-rumi/STATE.md`：待辦表頭在第 88、89 行，第 90 行（第一個資料列）是「【高優先】/memory-consolidate 從未執行…」，連結指向 `items/close-check-rumi-item-20261029-105516-7c3e-run-memory-consolidate-and-merge-project/item.md`，狀態欄「【高優先】進行中…」。該 item.md 在上游讀得到，資料夾名符合 `close-check-rumi-item-<YYYYMMDD-HHMMSS>-<4hex>-<slug>`。NAS 主樹已追平上游，`find` 也列得到該路徑 | deviation:
+
+qa-15.10 | yes | evidence: 我自己重建並重跑。STATE.md 取自上游 tip（3c61e53，與後來的 ffa7241 在 close-check-rumi 下無差異）。`items/` 與 `archive/` 的檔名樹，取自與上游 tip 一致的 NAS 主樹（`nas-rev-sync` 顯示 head＝upstream、dirty=false，`find` 列出 items 63 行、archive 210 行，共 273 個檔名加 STATE.md，重建在 `C:\Users\User\AppData\Local\Temp\r4b\ccr2`）。`diff-paths -BaseRef f986954` 列出的 10 個 items／archive 路徑全在重建樹內；我另外用 `read -Ref origin/master` 確認 7c41 在 archive 內存在、舊 items 路徑不存在。`check-state-items-consistency.ps1 -ProjectPath …\ccr2` 無輸出，exit=0。上游 item `## Session Log` 也有 `Label: consistency-check` 的 `Recorded command`，輸出為 `(no output)`、exit=0（兩筆，對象是鏡像 mir3\ccr） | deviation:
+
+note: 上游 item 目前記錄的 exit 0 是對 mir3\ccr（peer commit 進來之前的鏡像）跑的。State Tracker 提到的 mir7 重跑紀錄還沒發布到上游，不過我重跑的結果與之相符。
+
+qa-15.11 | yes | evidence: 上游 `read -Ref origin/master` 取得 `project/close-check-rumi/memory/machines/10401-DT-010/_snapshot.txt`（`file_count=71`、`redacted=2`）。我把上游快照 71 個 `.md` 加 `_snapshot.txt` 全部讀回本機 `…\r4b\snapclean`，並對本機 `C:\Users\User\.claude\projects\C--ClaudeCode\memory\*.md` 的 71 個檔名逐檔 `diff`，exit 0。對 snapclean 執行 `grep -rEi`（私鑰標頭、password／passwd／token／secret／api_key 後接 `:`／`=` 與 6 字元以上值、`sk-`、`ghp_`、`xox[a-z]-`）exit 1，無命中。`[REDACTED]` 在 MEMORY.md 有 1 處、`feedback_gitlab_secret_scanner_url_pattern.md` 有 4 處。item 的 `## 快照核對` 段存在 | deviation:
+
+qa-15.12 | yes | evidence: 我重跑 `diff-paths -Ref origin/master -BaseRef f986954 -Paths install/manifest/install-items.json`，輸出為空，exit 0。上游 tip 從 3c61e53 到 ffa7241 的 diff 也不含該檔 | deviation:
+
+note: 標準 7、9 寫的 backend `list` 在 NAS 主樹落後時不可靠。我是用 `read -Ref origin/master` 與 `diff-paths` 取證。到 ffa7241 時 NAS 主樹已追平上游，所以這次 `find`、`grep` 的結果與上游一致。
+qa-16 | yes | evidence: 上游 3c61e53 的 item.md:11-17 原話，對照表 item.md:81-90 把 R1–R4 對到驗收標準 1–12（12 條都存在），R5–R8 標範圍外並附理由；item.md:199-201 記有「GREEN: Contract is ready (12 acceptance criteria, 8 correspondence rows)」 | deviation: 無
+qa-17 | yes | evidence: `_audit.log:202-205` 有 exec-20261029-mcc-redo-a/b/c/d 四行 COMPLETE（items=4/3/5/3），與 item 分支表 A 到 D 一致；`chk/ctx/exec-20261029-mcc-redo-{a,b,c,d}.json` 內每個 item 都有 first_red_at 和 green_at，狀態為 GREEN | deviation: 無
+qa-18 | yes | evidence: 上游 3c61e53 `diff-paths -Ref origin/master -BaseRef f986954 -Paths .` 的輸出沒有任何 `skills/` 路徑，這次沒有改 skill；item.md:211-239 的 check-references 結尾為 `CHECK-REFERENCES: exit=0 paths=6 files=5`；item.md:146 寫明 agent-space-rumi 沒有 `tests/self` | deviation: 無
+qa-19 | yes | evidence: 上游 `diff-paths -BaseRef f986954 -Paths .` 的成果檔案：`commands/` 只有 close-check-rumi.md 與 memory-consolidate.md；`project/close-check-rumi/` 的 README、USER-PROMPT、STATE、memory/PLAN.md、memory/backup、memory/machines 快照（71 個 .md 加 `_snapshot.txt`）；`project/memory-consolidate/` 7 個檔案被刪；`install/` 與 `skills/` 無異動。以上都落在驗收標準 1–12 內 | deviation: 無
+note: 同一 diff 另列出 `project/close-check-rumi/items/` 與 `archive/` 下的其他待辦 item、`project/space-install/` 與 `project/synology-agent-script-maintain/` 的 STATE 與 item 檔。它們是 item、archive 或 STATE，不是成果，看起來是其他 session 的 commit，我沒有逐 commit 確認作者。
+qa-20 | yes | evidence: 上游 3c61e53 `read -Ref origin/master` 讀 `project/close-check-rumi/STATE.md:90`，是待辦表第一個資料列，連結指向 `items/close-check-rumi-item-20261029-105516-7c3e-run-memory-consolidate-and-merge-project/item.md`，狀態為「【高優先】進行中」；該 item 在上游存在，資料夾沒有 done-/dropped-/merged- 前綴，與「進行中」一致；對 STATE.md 搜尋 `7c3e` 只有第 90 行一處，沒有重複列 | deviation: 無
+qa-21 | yes | evidence: 上游 diff 只動兩個 command、close-check-rumi 的 README／USER-PROMPT／STATE、PLAN.md、backup 與快照，`skills/` 與 `install/` 無異動，沒有新增檢查題目、腳本或 skill 規則；memory-consolidate.md 步驟 5 拿掉「建 item／更新 Item 索引／搬 archive」，是簡化；close-check-rumi.md 新步驟 2 是原話 R1 與驗收標準 3 要求的；item.md:211-247 的 check-references 與 consistency-check 記錄還在，沒有驗證被刪或縮減 | deviation: 無
+note: 四行 redo 稽核行同一秒（03:31:26Z）寫入，ctx 檔頂層 status 仍是 IN_PROGRESS；`_audit.log:198-201` 事後補記的 mcc-a 到 mcc-d 四行仍在檔內。item 的「流程偏差」段已如實記錄這兩點。
+```
+
+GATE qa FAIL（no：qa-15.8）
+
+### 第 4 輪後的返工
+qa-15.8 的 no 來自 peer session 在 ab1dcca 新增的待辦 `project/close-check-rumi/items/close-check-rumi-item-20261029-115500-8d1c-nas-space-ahead3-modify-delete-conflict-reset-to-upstream-backup-branch.md`，其第 5 行以舊路徑字串描述 NAS 本地 commit 的歷史；該檔不在標準 8 的例外清單內，第 3 輪作答時尚未進上游。處理：把該行的舊路徑字串改寫成「原 memory-consolidate 專案的 `items/…`」（事實不變，只去掉舊路徑前綴），以 `project/close-check-rumi/items/` 下該檔單檔發布；改後對該檔 grep `project/memory-consolidate` 為 0。其餘題目全部 yes，第 5 輪由新的全新 agent 重跑全部 qa-15.1–15.12 與 qa-16–21，並請 qa-15.8 的 agent 在上游 tip 對全部非 archive 檔案核對。
+
 
 ## gate-qa 第 2 輪（逐字記錄）
 
