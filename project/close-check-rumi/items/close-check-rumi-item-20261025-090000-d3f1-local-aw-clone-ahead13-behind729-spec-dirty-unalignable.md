@@ -47,3 +47,8 @@ still-true-if: nonempty
 ## State Tracker
 
 - 2026-10-25：分類 task `ccr-cls-d3f1` 已上本地佇列，回收前不要自行製作。
+
+## 2026-10-29 22:40 追加（10401-DT-010 /close-check-rumi 步驟 3）
+
+- 本機 clone 現況 `master...origin/master [ahead 13, behind 1190]`，未提交修改仍只有 `asset-maintain/project-running-maintain/CONTRACT-PLAN-EXECUTE-QA-SPEC.md`（19 增 23 刪，mtime 2026-10-17 13:48）。獨有 commit 首尾為 `b47c9b64`、`28ed9f08`（最新 commit 時間 2026-10-16 17:18）。
+- 工作區不乾淨，依步驟 3 不建備份分支、不 `checkout -B`，`git merge --ff-only` 失敗後停下。NAS 主樹本輪已 `merge-ff` 到上游 `231ac359`。

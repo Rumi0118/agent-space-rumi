@@ -23,3 +23,8 @@ still-true-if: contains ci.pid
 - 未追蹤檔增加：除原 7 個 `ci.pid` 外，又多 `round-20261029a/ci.pid`、`round-20261029b/ci.pid`，以及整個 `round-20261029c/`（內含 `ci.pid`、`rc/`、`synoci_run61.log`、`watchdog.log`）。
 - `round-20261029c/` 有 run61 的 log，可能是正在跑的 CI；本輪無法確認已結束，照「他人併發未提交內容一律不碰」跳過，不 commit、不刪。
 - NAS 主樹本輪已 `merge-ff` 到上游 `a1cebb7`，除上述未追蹤檔外與上游一致。
+
+## 2026-10-29 22:40 追加（10401-DT-010 /close-check-rumi 步驟 3）
+
+- 未追蹤檔再增加：`round-20261027a`～`round-20261029b` 共 9 個 `ci.pid`，加上整個 `round-20261029c/` 與新出現的整個 `round-20261029d/`。`round-20261029d/` 是本輪新出現的，可能仍在跑，照「他人併發未提交內容一律不碰」跳過。
+- NAS 主樹本輪已 `merge-ff` 到上游 `231ac359`，untracked 檔未受影響；除上述檔案外與上游一致。
