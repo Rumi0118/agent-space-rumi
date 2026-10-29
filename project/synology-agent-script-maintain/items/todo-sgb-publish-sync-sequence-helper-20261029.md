@@ -1,0 +1,18 @@
+# 發布後要手動接 merge-ff 與本機 clone 對齊，每次都是同一串固定動作
+
+## 現象
+2026-10-29 兩個 /project-run 每次發布都重複同一串：`sync-upload-ahead -TempWorktree -BaseCommit <本機 HEAD>`（手寫 map.json 與訊息檔）→ `merge-ff -BranchName origin/master` → 本機 clone `git checkout -- <路徑>`、`git pull --ff-only`；本機有新增檔還要先刪掉再 pull。session 裡寫了 `pubfiles.ps1` 才不用每次手寫 map，但它不在任何資產內。
+
+```reverify
+manual: 需要重現該情境，無機械檢查
+```
+
+## 為什麼 agent 不能直接處理
+這串動作不需要 LLM 判斷，但現有 `git-sync-upload-ahead` 會去 CR、不支援 `-NoForce`／agent-space-rumi 這類 backend-only repo 的 clone 對齊。
+
+## 建議下一步
+在 synology-agent-script（或 backend）加一個動詞：給路徑清單與訊息，做發布＋merge-ff＋本機 clone 對齊，帶 `-BaseCommit` 時不帶 `-Force`；走 /asset-set + /execute-division。
+
+## State Tracker
+
+- 2026-10-29：建立（/close-check-rumi 步驟 1 Intent 2），未開始。
