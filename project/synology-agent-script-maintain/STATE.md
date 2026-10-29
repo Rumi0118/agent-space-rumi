@@ -244,7 +244,7 @@
 | 2026-10-28 | README | [README](archive/README.md) |
 | 2026-10-29 | git-sync-upload-ahead v1.4.0：NAS 主樹落後上游與本機分岔都由 wrapper 自己走完（merge-ff、rebase、verify-published），結尾對齊到已發布上游 tip，併入 4 項一併驗收（/gate-qa PASS 2026-10-29） | [archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md](archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md) |
 
-## 待辦索引表（43 項）
+## 待辦索引表（46 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -291,6 +291,9 @@
 | 2026-10-29 | 發布後要手動接 merge-ff 與本機 clone 對齊，每次都是同一串固定動作 | [todo-sgb-publish-sync-sequence-helper-20261029](items/todo-sgb-publish-sync-sequence-helper-20261029.md) |
 | 2026-10-29 | 收尾時「單檔上傳＋STATE 補列」固定動作寫成 helper script | [todo-closeout-upload-helper-script-20261029](items/todo-closeout-upload-helper-script-20261029.md) |
 | 2026-10-29 | todo-sgb-skill-wrapper-no-longer-refuses-on-lag-20261029 | [todo-sgb-skill-wrapper-no-longer-refuses-on-lag-20261029](items/todo-sgb-skill-wrapper-no-longer-refuses-on-lag-20261029.md) |
+| 2026-10-29 | todo-sgb-no-action-to-realign-diverged-main-tree-20261029 | [todo-sgb-no-action-to-realign-diverged-main-tree-20261029](items/todo-sgb-no-action-to-realign-diverged-main-tree-20261029.md) |
+| 2026-10-29 | todo-sgb-prepublish-secret-scan-in-flow-20261029 | [todo-sgb-prepublish-secret-scan-in-flow-20261029](items/todo-sgb-prepublish-secret-scan-in-flow-20261029.md) |
+| 2026-10-29 | todo-sgb-wrapper-trusts-origin-as-upstream-20261029 | [todo-sgb-wrapper-trusts-origin-as-upstream-20261029](items/todo-sgb-wrapper-trusts-origin-as-upstream-20261029.md) |
 
 ## Blockers
 
