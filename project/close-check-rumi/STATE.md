@@ -373,6 +373,7 @@
 | [framework-verify：`local-ai-delegate-setup` 為 SETUP_STALE，`/framework-install` 重跑 setup 後 smoke task 仍失敗](items/close-check-rumi-item-20261029-143000-c1d1-local-ai-delegate-setup-stale-smoke-fails.md) | pending |
 | [project-run `todo-framework-lifecycle-selftest-baseline-reds-20261029` 以 NON-CONVERGENCE 停止：產品已發布，只差 item 的決定記錄表](items/close-check-rumi-item-20261029-143100-c1d2-selftest-baseline-reds-nonconvergence-qa21-decision-table.md) | pending |
 | [selftest-baseline-reds 這輪 project-run 留下的幾個小缺口（工具／文件／測試殘留）](items/close-check-rumi-item-20261029-143200-c1d3-selftest-run-leftover-notes-tooling-gaps.md) | pending |
+| [agent-workspace 本地 clone 出現 NAS 沒有的 commit e38909f9，已備份到分支並對齊](items/close-check-rumi-item-20261029-231600-c1d4-local-aw-clone-unique-commit-backed-up.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
