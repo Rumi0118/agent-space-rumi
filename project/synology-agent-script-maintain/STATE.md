@@ -244,7 +244,7 @@
 | 2026-10-28 | README | [README](archive/README.md) |
 | 2026-10-29 | git-sync-upload-ahead v1.4.0：NAS 主樹落後上游與本機分岔都由 wrapper 自己走完（merge-ff、rebase、verify-published），結尾對齊到已發布上游 tip，併入 4 項一併驗收（/gate-qa PASS 2026-10-29） | [archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md](archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md) |
 
-## 待辦索引表（53 項）
+## 待辦索引表（54 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -301,6 +301,7 @@
 | 2026-10-29 | 退役 ~/.claude/scripts 內舊版 synology-git-backend 副本 | [todo-synology-git-backend-legacy-copy-retire](items/todo-synology-git-backend-legacy-copy-retire.md) |
 | 2026-10-29 | 固定動作：寫入既有檔再發布要手動串 aside 備份→read→還原→write→publish→fetch/reset，應包成單一 action | [todo-sgb-multi-file-write-remove-publish-single-action-20261029](items/todo-sgb-multi-file-write-remove-publish-single-action-20261029.md) |
 | 2026-10-29 | /auto-project-run run 模式沒寫 Contract、沒跑 gate-qa 就在 agent-framework／agent-knowledge 本機 commit，留下未 push 的 commit 擋住 /framework-install（agent-workspace-maintain review 發現） | [items/todo-auto-project-run-run-mode-skips-contract-gate-20261029.md](items/todo-auto-project-run-run-mode-skips-contract-gate-20261029.md) |
+| 2026-10-29 | `/framework-verify`／`/space-verify` 的「逐項 check」缺批次腳本，每次由 agent 手拼 shell 迴圈 | [todo-deploy-item-check-all-manifest-items-20261029](items/todo-deploy-item-check-all-manifest-items-20261029.md) |
 
 ## Blockers
 

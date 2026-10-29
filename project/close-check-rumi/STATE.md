@@ -374,6 +374,9 @@
 | [project-run `todo-framework-lifecycle-selftest-baseline-reds-20261029` 以 NON-CONVERGENCE 停止：產品已發布，只差 item 的決定記錄表](items/close-check-rumi-item-20261029-143100-c1d2-selftest-baseline-reds-nonconvergence-qa21-decision-table.md) | pending |
 | [selftest-baseline-reds 這輪 project-run 留下的幾個小缺口（工具／文件／測試殘留）](items/close-check-rumi-item-20261029-143200-c1d3-selftest-run-leftover-notes-tooling-gaps.md) | pending |
 | [agent-workspace 本地 clone 出現 NAS 沒有的 commit e38909f9，已備份到分支並對齊](items/close-check-rumi-item-20261029-231600-c1d4-local-aw-clone-unique-commit-backed-up.md) | pending |
+| [autoCompactWindow 已寫入 settings.json 且 verify 為 OK，但本 session 實際仍用 1M 視窗、97% 才 auto-compact](items/close-check-rumi-item-20261029-223500-a7f3-autocompact-200k-set-but-not-effective-in-session.md) | pending |
+| [agent-workspace NAS 工作樹有 12 個未追蹤項目（`home/` 與 11 個 `ci.pid`），本輪因歸屬不明未處理](items/close-check-rumi-item-20261029-223600-5c1e-agent-workspace-nas-untracked-wip-skipped.md) | pending |
+| [`check-state-items-consistency.ps1 -FixOrphan` 無法處理 close-check-rumi `STATE.md` 的待辦索引表（標題列沒有連結欄），收尾時只能手動補列](items/close-check-rumi-item-20261029-223700-d2b8-fixorphan-no-link-column-in-state-table.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成

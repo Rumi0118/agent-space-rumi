@@ -21,6 +21,10 @@ UNREACHABLE
 manual: 需要重跑 setup.sh（連線到 snq@10.17.54.20 並跑 smoke task），不在 reverify 白名單內；重驗時跑 /framework-verify，看 local-ai-delegate-setup 是否為 OK。
 ```
 
+## 追記（2026-10-29 22:00～22:25，另一台 10206-DT-016 的 `/framework-install`）
+
+原文是 `cat-jam-free` 5 秒 exit 1；這台機器 `agent-framework` pull 後（`skills/local-ai-delegate/config/defaults.env` 已被更新），模型已換成 `opencode/big-pickle`，現象變成**逾時而非 exit 1**：連續三次重跑 `deploy-item.ps1 -Op create -ItemId local-ai-delegate-setup`，每次都是 `connection ok: snq@10.17.54.20`，接著 `smoke did not pass (exit 1): RESULT FAIL task=setup-smoke model=opencode/big-pickle secs=182~185 reason=timeout 180s`，最後 `REFUSED: UNREACHABLE`。三次耗時幾乎一樣，不像偶發的網路問題。使用者在這台機器上表示「先不用」調查，所以只留這筆記錄；`local-ai-delegate-setup` 仍為 `SETUP_STALE`，其餘 45 項 `OK`。
+
 ## 為什麼 agent 不能直接處理
 
 - 失敗點在遠端執行端（Mac mini 上的 opencode 與免費模型 `cat-jam-free`）的內部行為；本機只看得到 exit code 1，看不到原因（`run.3.log` 已隨暫存目錄清掉）。
