@@ -7,7 +7,7 @@ argument-hint: [--collect-only | --apply]（預設：收集＋產出歸類計畫
 
 目的：每台電腦的 MEMORY 不同步，造成行為落差。本 command 把所有機器的 MEMORY 匯集到同一處、判斷每一條該歸到哪個 SKILL 或專案，讓「規則」住在會同步的資產裡，MEMORY 只留真正個人／機器專屬的事實。
 
-匯集點：agent-space-rumi 的 `project/memory-consolidate/machines/<COMPUTERNAME>/`（遠端 `/home/jenkins/agent-space-rumi/project/memory-consolidate/machines/`）。這是唯一跨機共享的通道，因為各機的 MEMORY 目錄本身不同步。
+匯集點：agent-space-rumi 的 `project/close-check-rumi/memory/machines/<COMPUTERNAME>/`（遠端 `/home/jenkins/agent-space-rumi/project/close-check-rumi/memory/machines/`）。這是唯一跨機共享的通道，因為各機的 MEMORY 目錄本身不同步。
 
 ## 模式
 
@@ -18,8 +18,8 @@ argument-hint: [--collect-only | --apply]（預設：收集＋產出歸類計畫
 ## 1. 上傳本機快照
 
 1. 列舉本機所有 `~/.claude/projects/*/memory/`（含 `MEMORY.md` 與各 `*.md`），略過空目錄。
-2. 複製到本機 clone：`~/.claude/agent-space-rumi/project/memory-consolidate/machines/<COMPUTERNAME>/<project-dir-name>/`。整個機器目錄以本次快照覆蓋；本機已不存在的檔案從快照移除。每台機器另寫 `machines/<COMPUTERNAME>/_snapshot.txt`，記錄時間與檔案數。
-3. 以 `synology-git-backend` 發布這些路徑（agent-space-rumi 允許自動 commit/push，流程見 `~/.claude/projects/C--ClaudeCode/memory/feedback_agent_workspace_auto_commit_push.md`）。只 commit 自己的路徑。
+2. 複製到本機 clone：`~/.claude/agent-space-rumi/project/close-check-rumi/memory/machines/<COMPUTERNAME>/<project-dir-name>/`。整個機器目錄以本次快照覆蓋；本機已不存在的檔案從快照移除。每台機器另寫 `machines/<COMPUTERNAME>/_snapshot.txt`，記錄時間與檔案數。
+3. 以 `synology-git-backend` 發布這些路徑（agent-space-rumi 有常態授權可自動 commit/push）。只 commit 自己的路徑。
 
 ## 2. 取得其他機器的快照
 
@@ -46,16 +46,16 @@ fetch／對齊本機 clone 到上游最新（`fetch-upstream-ref` 或 `read -Ref
 
 判斷不了的不要猜，歸「待你決定」。引用具體檔案、函式、指令的條目，歸類前先驗證它還存在。
 
-## 5. 輸出計畫並建立 item
+## 5. 輸出計畫表
 
-輸出一張表，每條一列：來源機器（幾台）、name、類型、建議歸宿（具體到檔案路徑與要插入的位置）、動作、信心（高／中／低）。表後附：
+輸出一張表，每條（合併重複後）一列：來源機器（幾台）、name、類型、建議歸宿（具體到檔案路徑與要插入的位置）、動作、信心（高／中／低）。同一份表寫進固定檔 `project/close-check-rumi/memory/PLAN.md`，每次執行整份覆寫。表後附：
 
 - 衝突清單
 - 缺快照機器
 - 「待你決定」清單
 - 預期異動的檔案總數
 
-同時為每一條 MEMORY（合併重複後）在 `project/memory-consolidate/items/` 建一個 item、更新該專案 `STATE.md` 的 Item 索引（已有同 name 的 item 就更新，不重開）。之後逐件處理：歸位完成的 item 搬 `archive/`。沒有 `--apply` 就停在這裡。
+沒有 `--apply` 就停在這裡。
 
 ## 6. 套用（僅 `--apply`，且使用者確認後）
 

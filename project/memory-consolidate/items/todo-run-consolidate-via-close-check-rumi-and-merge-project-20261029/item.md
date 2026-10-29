@@ -139,3 +139,39 @@ Script output (exit 0): PASS: round 1, all three questions yes; the Contract is 
 - 無效的做法：python3 heredoc 改檔（失敗且沒有錯誤訊息）；重派審查而沒先確認修改已寫入。
 - 已做的修正：用 Edit 工具把標準 11 改成 grep -rEi 對快照目錄搜尋私鑰標頭、password／token／secret／api_key 後接值、sk-、ghp_ 與 Slack 風格長字串，結束碼必須為 1，證據為 `## 快照核對`；已用 check-contract-ready 確認 GREEN。
 - 下一步：commit 修正後的 Contract（base 657e136c6a2857081c7155f2d007cd862d1b8108），用 -Dispatch 另起新週期，派新的 fresh 審查者審修正後版本；改檔後一律用 grep 驗證寫入。
+
+## Baseline
+
+- check-state-items-consistency.ps1 on a mirror of NAS project/close-check-rumi (STATE.md plus items/archive names): no output, exit 0.
+- run-self-tests.ps1: not applicable (agent-space-rumi has no tests/self).
+- Note: NAS main tree of agent-space-rumi holds 3 local commits that the secret scanner declined (ahead 3, behind 1); all publishes in this run use sync-upload-ahead -TempWorktree. Follow-up to file as separate item.
+
+## State Tracker
+
+- 目前步驟：Contract 審查 PASS、baseline 完成，準備 execute-division
+- 下一步：切 branch 並逐一 execute-item
+
+## Session Log
+
+- 2026-10-29 Contract commit bb22430; 轉資料夾 c3e7dfb; 修正標準 11 後發布 113718a; 審查 PASS 發布 f986954 (本 item 已含上方 Contract review log)
+- PROJECT-RUN-MARK: start at=2026-10-29T10:47:37+08:00
+
+## 步驟引用核對
+
+`commands/close-check-rumi.md` 新版標題：1 個人化 session 收尾檢查、2 MEMORY 快照上傳、3 四個 repo 的三層完全同步、4 agent-framework 部署驗證、5 agent-space-rumi 部署驗證、6 待辦分類記錄、7 permission allow rule 稽核整理、8 回報（連續 1 到 8）。
+
+| 行 | 引用 | 指向的步驟標題 | 語意相符 |
+|---|---|---|---|
+| 7 | 開頭「八步」與步驟 1 到 7 的性質說明 | 各步驟 | 是（含新步驟 2；步驟 3 同步、4/5 verify 後 install、6 待辦、7 permissions） |
+| 30 | 步驟 6 的待辦記錄規則 | 6 待辦分類記錄 | 是 |
+| 45 | 依步驟 6 落地成待辦 | 6 待辦分類記錄 | 是 |
+| 49 | 依步驟 6 落地成待辦 | 6 待辦分類記錄 | 是 |
+| 51 | 於步驟 6 記錄待辦 | 6 待辦分類記錄 | 是 |
+| 57 | 納入步驟 8 的回報 | 8 回報 | 是 |
+| 63 | 納入步驟 8 的回報 | 8 回報 | 是 |
+| 69 | 等待步驟 8 轉述 | 8 回報 | 是 |
+| 75 | 沿用步驟 3 的「他人併發未提交內容一律不碰」 | 3 四個 repo 的三層完全同步 | 是 |
+| 77 | 於步驟 8 回報 | 8 回報 | 是 |
+| 88 | 納入步驟 8 的回報 | 8 回報 | 是 |
+| 94 | 報告涵蓋「每一個已執行的步驟」，性質清單加入 MEMORY 快照上傳 | 8 回報 | 是 |
+| 96 | 依步驟 6 落地到檔案 | 6 待辦分類記錄 | 是 |
