@@ -59,3 +59,12 @@ status: todo
 ## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
 
 simply-1 | no | evidence: items/todo-sync-upload-ahead-eol-20261019.md:13, :34 | deviation: The line 13 limit that the user must choose between warn, reject and auto-convert is replaced by the 2026-10-27 ruling at line 34, so it can be deleted.
+
+## 2026-10-29 再現（/auto-project-run agent-workspace-maintain review 發布）
+
+本機 commit `41f465a0` 經 `git-sync-upload-ahead` 發布為 agent-workspace `e98dd454` 後，兩檔與本機 blob 不同：
+
+- `asset-maintain/agent-workspace-maintain/items/todo-01intro-install-update-repair-triad/item.md`：整檔行尾改變（`--ignore-cr-at-eol` 下無差異）。
+- `asset-maintain/agent-workspace-maintain/items/todo-framework-lifecycle-selftest-baseline-reds-20261029/item.md`：第 822 行 gate 紀錄裡的字面 CR（`tr -cd "<CR>"`）變成真正換行，該行斷成兩行；這是他 session 的 gate 輸出，內容實際被改動。未再上傳修正（同一路徑會再改一次）。
+
+重驗：`git -C C:/ClaudeCode/agent-workspace diff --ignore-cr-at-eol --stat 41f465a0 e98dd454 -- asset-maintain/agent-workspace-maintain`（本機分支 `backup/pre-sync-20261029-apr` 保留 `41f465a0`）。
