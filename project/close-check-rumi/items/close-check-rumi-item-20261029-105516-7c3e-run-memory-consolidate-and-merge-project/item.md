@@ -148,14 +148,103 @@ Script output (exit 0): PASS: round 1, all three questions yes; the Contract is 
 
 ## State Tracker
 
-- 目前步驟：A、B 已發布（b810c5c）；C 專案併入發布中；D 本機快照待做
-- 下一步：D 跑 /memory-consolidate 上傳快照 → check-references → gate-ready → /gate-qa → closeout
+- 目前步驟：A、B（b810c5c）、C（27da91c）、D（926ffe3）皆已發布且 COMPLETE；check-references 已記錄；進行 gate-ready
+- 下一步：check-gate-ready → /gate-qa → closeout
+
+| 分支 | 內容 | commit | 狀態 |
+|---|---|---|---|
+| A | memory-consolidate.md 簡化 | b810c5c | COMPLETE |
+| B | close-check-rumi.md 新步驟 2 | b810c5c | COMPLETE |
+| C | 專案併入 | 27da91c | COMPLETE |
+| D | 本機快照上傳 | 926ffe3 | COMPLETE |
+
+### 分支 COMPLETE 記錄（execute-item 稽核行，已附加於 `~/.claude/executions/_audit.log`）
+
+```text
+分支 A：
+2026-10-29T03:16:24Z	exec-20261029-mcc-a	COMPLETE	items=4	user_prompt_hash=f5916c37
+分支 B：
+2026-10-29T03:16:24Z	exec-20261029-mcc-b	COMPLETE	items=3	user_prompt_hash=f5916c37
+分支 C：
+2026-10-29T03:16:24Z	exec-20261029-mcc-c	COMPLETE	items=5	user_prompt_hash=f5916c37
+分支 D：
+2026-10-29T03:16:24Z	exec-20261029-mcc-d	COMPLETE	items=3	user_prompt_hash=f5916c37
+```
+
+### 流程偏差（如實記錄）
+
+A 至 D 在 execute-division / execute-item 儀式之前就已改完並發布，無法先 RED 再改。補救：事後寫內容斷言腳本 `assert.sh`（A：4 項、B：3 項、C：5 項、D：3 項，共 15 項），對起始 commit f986954 的基準複本（`wb/`）跑一次得 15 項全 FAIL（RED，exit 1），再對最新版（`w/` 加快照）跑得 15 項全 PASS（GREEN，exit 0），之後才寫上列稽核行。COMPLETE 行是事後補的，不是改動前的 RED-first。
+
+### 內容斷言 RED（基準 f986954）與 GREEN（最新版）
+
+RED：15 FAIL、0 PASS、exit 1。GREEN：15 PASS、0 FAIL、exit 0。
+
+### Contract 就緒檢查
+
+GREEN: Contract is ready (12 acceptance criteria, 8 correspondence rows)
 
 ## Session Log
 
 - 2026-10-29 Contract commit bb22430; 轉資料夾 c3e7dfb; 修正標準 11 後發布 113718a; 審查 PASS 發布 f986954 (本 item 已含上方 Contract review log)
 - PROJECT-RUN-MARK: start at=2026-10-29T10:47:37+08:00
 - 2026-10-29 A（memory-consolidate.md 簡化）與 B（close-check-rumi.md 新步驟 2）發布 b810c5c；C 專案併入：本 item 由 project/memory-consolidate/items/todo-run-consolidate-via-close-check-rumi-and-merge-project-20261029/ 改名搬到 project/close-check-rumi/items/close-check-rumi-item-20261029-105516-7c3e-run-memory-consolidate-and-merge-project/
+
+- 2026-10-29 C 發布 27da91c（README/USER-PROMPT/STATE/memory/PLAN.md/backup 併入，project/memory-consolidate 整個刪除）；D 本機快照發布 926ffe3（72 檔：71 個 memory .md + _snapshot.txt；2 處 URL 含帳密樣板以 [REDACTED] 取代，否則 GitLab secret scanner 拒收）
+
+Label: check-references
+Recorded command: powershell -NoProfile -File C:\Users\User\.claude\skills\project-run\script\check-references.ps1 -RepoRoot C:\ClaudeCode\run\w -Paths commands/close-check-rumi.md,commands/memory-consolidate.md,project/close-check-rumi/README.md,project/close-check-rumi/USER-PROMPT.md,project/close-check-rumi/STATE.md,project/close-check-rumi/memory/PLAN.md
+```text
+commands/close-check-rumi.md: 1. 執行 `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath <本專案目錄> -FixOrphan`。腳本以檔名為鍵，對每個 ORPHANED 檔案補一列索引（冪等，重複執行不會重複列），並輸出 `FIXED: <path>`；排除 `README.md` 與 `_` 開頭檔案。
+commands/close-check-rumi.md: 依序執行下列八步。**本 command 只描述流程順序與參數覆蓋，不展開方法細節**——各步驟的方法一律以其委派對象為準。步驟 1 全程只讀；步驟 2 套用本機 MEMORY 的刪除清單、上傳本機 MEMORY 快照並更新計畫表，非只讀（寫入本機 MEMORY 與 agent-space-rumi 的 `project/close-check-rumi/memory/`，不執行 `--apply`）；步驟 3 主動把三層拉到完全同步，非只讀；步驟 4、5 在 verify 判定非 `OK`（含 `DIRTY`）時，會接著執行對應的 install 動作把狀態拉齊，並非只讀；步驟 6 無條件執行,將本次執行中遇到的能力外事項記錄成待辦；步驟 6 另會先重驗既有待辦、自行封存現象已不成立者（寫入 `items/`／`archive/`／`STATE.md`）；步驟 7 執行 `/permissions-organize` 稽核並整理 allow rule,非唯讀（會寫入 settings.json）。
+commands/close-check-rumi.md: > 1. Intent 2 中不需要 LLM 介入的固定動作 → 立刻加入待辦存到 `/home/jenkins/agent-space-rumi/project/synology-agent-script-maintain`，不等使用者回覆、這層沒有前提條件。「加入待辦」只是記錄該動作存在，跟「動手解決該動作本身」是兩件事——後者仍需使用者另外裁示，不因為前者已無條件執行而跳過。寫完 item 後、發布前，對該目標專案跑 `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath <目標專案目錄> -FixOrphan`（腳本對任一專案通用），讓 `STATE.md` 有對應索引列，並與新 item 同一個 commit 發布；exit 非 0 不發布。
+commands/close-check-rumi.md: 執行過程中若遇到 agent 沒有能力直接處理的事情（例如：被 hook/自動模式權限分類器擋下、需要人工判斷才能定案的合併衝突或治理資產版本落差、其他 session 併發中尚未完成的工作等），依現象分類，逐項寫成三段式（現象／為什麼 agent 不能直接處理／建議下一步）記錄到 `agent-space-rumi/project/close-check-rumi` 的待辦事項（新 item 檔名為 `items/close-check-rumi-item-<YYYYMMDD-HHMMSS>-<4 位隨機 hex>-<slug>.md`，以時間戳加短 hash 取代「取現有最大編號加 1」，避免併發 session 撞號；舊有數字編號的檔案維持原名；`STATE.md` 索引列由下方腳本新增，不手動編輯（下方「重驗既有待辦」自行封存時，改該 item 自己已解決列者除外）；有既有項目關聯時用 `[[slug]]` 互相參照）。本 command 執行完使用者即關閉視窗、不會回覆，這一步不等待使用者確認、沒有前提條件，記錄內容必須交代完整（現象、原因、建議下一步都要寫清楚），不能只留標題或摘要等使用者事後補完。
+commands/close-check-rumi.md: 2. 現象已不成立且屬事實類（不涉及需要使用者價值裁示的取捨）→ 自行 `rename-then-archive`（`git mv` 到 `archive/`），並只修改該 item 自己在 `STATE.md` 的索引列為已解決（連結改指向 `archive/` 下的新路徑）、註明驗證依據與日期（`-FixOrphan` 只補列、不改既有列，故此列由本規則手動改）。封存與其 `STATE.md` 變更在同一個 `--only` commit 發布。
+commands/close-check-rumi.md: 5. 自行封存的 item 於步驟 8 回報時，以其 `STATE.md` 已解決列逐項列出作為佐證。
+commands/close-check-rumi.md: 本步驟執行完畢前，固定對本專案 `STATE.md` 與 `items/`／`archive/` 目錄做一次機械化一致性核對與補列：
+commands/close-check-rumi.md: 回報不得以「待使用者裁示」「待使用者決定」等需要使用者即時回覆才能續行的語氣收尾——本 command 執行完使用者即關閉視窗、不會回覆，任何留待回覆的措辭都會造成資訊遺失。開始彙整本步驟的報告前，先確認本次執行所有需要日後人工判斷的事實都已依步驟 6 落地到檔案（三段式待辦，或對應專案的 `STATE.md`／`items`）；報告只能引用這些已落地檔案的路徑作為佐證，不能把尚未落地的事實直接當作回報內容本身。
+commands/close-check-rumi.md: 依 `/memory-consolidate` 的步驟 1 處理本機 MEMORY：先套用本機 `machines/<COMPUTERNAME>/_pending-removal.txt`（有清單才做，依清單刪除本機對應 MEMORY 條目並回報），再上傳本機 MEMORY 快照到 `project/close-check-rumi/memory/machines/<COMPUTERNAME>/`，並更新 `project/close-check-rumi/memory/PLAN.md` 計畫表。本步驟放在四 repo 同步之前，讓快照 commit 在同一輪被同步。
+commands/memory-consolidate.md: 輸出一張表，每條（合併重複後）一列：來源機器（幾台）、name、類型、建議歸宿（具體到檔案路徑與要插入的位置）、動作、信心（高／中／低）。同一份表寫進固定檔 `project/close-check-rumi/memory/PLAN.md`，每次執行整份覆寫。表後附：
+project/close-check-rumi/README.md: - `commands/close-check-rumi.md` 本身的規則調整、待驗證項目
+project/close-check-rumi/README.md: - `/memory-consolidate` 指令本身（`commands/memory-consolidate.md`）的維護，以及它在 `memory/` 下的產出：各機快照（`memory/machines/<電腦名>/`）、計畫表（`memory/PLAN.md`，每次覆寫）、`memory/backup/`
+project/close-check-rumi/README.md: - 每一條 MEMORY 的歸類決定都列在計畫表（`memory/PLAN.md`），從提出到歸位／保留／刪除都查得到（原 `memory-consolidate` 專案已併入，2026-10-29）
+project/close-check-rumi/README.md: - `/memory-consolidate` 指令本身（`commands/memory-consolidate.md`）的維護，以及它在 `memory/` 下的產出：各機快照（`memory/machines/<電腦名>/`）、計畫表（`memory/PLAN.md`，每次覆寫）、`memory/backup/`
+project/memory-consolidate/README.md: - `/memory-consolidate` 指令本身（`commands/memory-consolidate.md`）的維護
+project/memory-consolidate/items/README.md: 完成後搬到 `../archive/`（不是原地改檔名）；`STATE.md` 只放索引，完整內容放這裡。
+project/memory-consolidate/items/README.md: 項目不多時不必用這個資料夾，直接寫在 `STATE.md` 即可。
+REFERENCED-FILES:
+commands/close-check-rumi.md
+commands/memory-consolidate.md
+project/close-check-rumi/README.md
+project/memory-consolidate/items/README.md
+project/memory-consolidate/README.md
+CHECK-REFERENCES: exit=0 paths=6 files=5
+```
+exit=0
+
+
+
+
+## check-references 逐檔判定
+
+- commands/close-check-rumi.md：自身（八步，標題連續，引用逐處核對見 `## 步驟引用核對`），語意成立。
+- commands/memory-consolidate.md：自身，步驟 5 指向 PLAN.md，語意成立。
+- project/close-check-rumi/README.md：目標與範圍已併入，語意成立。
+- project/memory-consolidate/README.md、project/memory-consolidate/items/README.md：本機鏡像殘留的舊檔，上游 C 已整個刪除；已自鏡像移除，非引用問題。
+
+## 舊路徑引用核對
+
+對 C 發布前的工作樹 grep `project/memory-consolidate`（grep_all.txt）：非 archive 的命中檔案只有 `commands/memory-consolidate.md`（A 已改，origin 上 0 筆）、`install/manifest/install-items.json`（只含 command id `memory-consolidate`，不含舊路徑）、`project/memory-consolidate/*`（C 已整個刪除）、本 item、以及兩個例外 item（`todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025/item.md`、`todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md`）。刪除證據：`read -Ref origin/master` 讀已刪的舊 README 失敗（git error 128）；上游 `list`/`diff-paths` 見 `project/memory-consolidate` 無檔案。
+
+## 快照核對
+
+- 檔名比對：`diff <(本機 projects/C--ClaudeCode/memory/*.md 檔名排序) <(快照 C--ClaudeCode/ 檔名排序)`，exit 0（71 對 71，無差異）。
+- 機密 grep（私鑰標頭、password/passwd/token/secret/api_key 後接 `:`/`=` 與 6 字元以上值、sk-/ghp_/Slack 風格）：`grep -rEi "<pattern>" snap`，exit 1（無命中）。
+- 另有 GitLab pre-receive 的 URL 含帳密樣式（協定開頭、後接使用者與密碼再接 @ 主機的網址寫法）於 `feedback_gitlab_secret_scanner_url_pattern.md` 與 `MEMORY.md` 命中 2 檔，已以 `[REDACTED]@` 取代並記於 `_snapshot.txt`；取代後同樣式 grep exit 1。
+- 發布：926ffe3 已 push 上游；上游 `diff-paths` 列出 `project/close-check-rumi/memory/machines/10401-DT-010/` 下 C--ClaudeCode 檔案與 `_snapshot.txt`。
+
+## 驗收 12 核對
+
+`diff-paths -BaseRef f986954 -Paths install/manifest/install-items.json`（對上游最新）：輸出空、exit 0，manifest 自起始 commit 後無異動，`memory-consolidate` 項未改。
 
 ## 步驟引用核對
 
