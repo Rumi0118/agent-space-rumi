@@ -34,10 +34,10 @@ source: /auto-project-run asset-maintenance 2026-10-28 步驟 6 發布時遇到
 ## 2026-10-28 /auto-project-run 合併
 
 下列 item 與本項可一起處理，已併入本項（原 item 封存為 `merged-`）：
-- [todo-diverged-clone-publish-sequence-as-single-action-20261028](../archive/merged-diverged-clone-publish-sequence-as-single-action-20261028.md)：本機 clone 分岔時 fetch→rebase→upload→merge-ff→ff→verify-published 的整串序列
-- [todo-agent-framework-sidebranch-push-ff-merge-20261011](../archive/merged-agent-framework-sidebranch-push-ff-merge-20261011.md)：本機 commit 發布到 NAS 的剩餘部分（NAS 端 merge-ff／delete-branch 已有，v2.19.0）
-- [todo-governed-asset-publish-closing-sequence-20261016](../archive/merged-governed-asset-publish-closing-sequence-20261016.md)：發布收尾步驟 1–3（commit、upload、對齊本機 clone）；步驟 4 bootstrap-install 屬 space-install、步驟 5 屬 execute-division
-- [todo-publish-local-framework-commit-via-sync-upload-ahead-20261018](../archive/merged-publish-local-framework-commit-via-sync-upload-ahead-20261018.md)：本機 agent-framework commit 發布後的 NAS ff／本機 ff／verify 鏈
+- [todo-diverged-clone-publish-sequence-as-single-action-20261028](../merged-diverged-clone-publish-sequence-as-single-action-20261028.md)：本機 clone 分岔時 fetch→rebase→upload→merge-ff→ff→verify-published 的整串序列
+- [todo-agent-framework-sidebranch-push-ff-merge-20261011](../merged-agent-framework-sidebranch-push-ff-merge-20261011.md)：本機 commit 發布到 NAS 的剩餘部分（NAS 端 merge-ff／delete-branch 已有，v2.19.0）
+- [todo-governed-asset-publish-closing-sequence-20261016](../merged-governed-asset-publish-closing-sequence-20261016.md)：發布收尾步驟 1–3（commit、upload、對齊本機 clone）；步驟 4 bootstrap-install 屬 space-install、步驟 5 屬 execute-division
+- [todo-publish-local-framework-commit-via-sync-upload-ahead-20261018](../merged-publish-local-framework-commit-via-sync-upload-ahead-20261018.md)：本機 agent-framework commit 發布後的 NAS ff／本機 ff／verify 鏈
 
 ## 使用者原話（2026-10-29 /project-run，逐字）
 
@@ -116,70 +116,15 @@ project-run 預期就是 agent 可以互相協助補足各自盲點
 
 ## State Tracker
 
-- 目前步驟：branch publish-chain 已 COMPLETE（2026-10-29），下一步是 check-gate-ready 與 /gate-qa
+- 目前步驟：DONE（2026-10-29）：branch publish-chain COMPLETE，/gate-qa 第 1 輪 `GATE qa PASS`，已封存為 `archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/`
 - 本地佇列：已回收 0、待回收 0、BLOCKED 0、取消 1（與本 run 無關）
 
 | branch | 範圍 | 狀態 |
 |---|---|---|
-| publish-chain | wrapper 修法＋tests＋self test＋SKILL/README/USER-PROMPT＋v1.4.0（標準 1 到 11） | COMPLETE（2026-10-29T02:31:01Z，execute-item exec-20261029-sas-publish-chain，items=7） |
+| publish-chain | wrapper 修法＋tests＋self test＋SKILL/README/USER-PROMPT＋v1.4.0（標準 1 到 11） | COMPLETE（2026-10-29T02:31:01Z，execute-item exec-20261029-sas-publish-chain，items=7）；/gate-qa PASS |
 
-- 下一步：check-gate-ready.ps1 到 exit 0 → /gate-qa → 收尾
+- 收尾後驗證（不是驗收標準）：見 Session Log「收尾後驗證」
 
-## Session Log` 的 baseline 區塊）為 GREEN 的 self-test 仍為 GREEN（基準線原本 RED 的 lint 類測試已另開 item `todo-synology-agent-script-self-tests-lint-reds-20261028`，不在本 run 修）；`upload-ahead-publish-chain.ps1` 以 AST／文字檢查：新 helper 存在並接在 Do-GitSyncUploadAhead 的上傳呼叫前後正確位置、`describe` 的 `actions` 清單與 v1.3.9 相同（沒有新增 action）、wrapper 標頭版本、`describe` 版本、SKILL.md frontmatter 版本三者同為 `v1.4.0`、SKILL.md 含 `merge-ff`、`verify-published`、`rebase`、`unpublished-local-commits`、`main-tree-not-fast-forwarded`、`published_sha` 字樣。
-8. 在 agent-space-rumi repo 根目錄執行 `git diff --quiet a363697e94e2bd2747a752bc464cb530d18fb68e..HEAD -- skill/synology-git-backend`，結束碼 0（backend 本體與其 SKILL 未被更動；SPEC §2.1、TARGET 分工）；且執行 `git diff --quiet a363697e94e2bd2747a752bc464cb530d18fb68e..HEAD -- skill project ':(exclude)skill/synology-agent-script' ':(exclude)project/synology-agent-script-maintain'`，結束碼 0（§2.4：不碰 peer 的檔案、沒有範圍外的改動）。
-9. wrapper 原始碼中，新增的 git 與 backend 呼叫只有：`git fetch`、`git rebase`（含 `--abort`）、`git branch`（備份）、`git checkout -B`（沿用既有 `New-SyncBackupBranch`）、`git rev-list`／`rev-parse`／`merge-base`，以及 backend 動作 `nas-rev-sync`、`merge-ff`、`sync-upload-ahead`、`verify-published`；沒有 `reset`、`stash`、`clean`、`push --force`、`-Force` 之外新增的強制旗標、原生 `ssh`／`scp`。證據：`tests/self/upload-ahead-publish-chain.ps1` 對這些字串的 AST 檢查為 `GREEN`。
-10. 本 item `## 併入項目對照` 一節有 4 列，各列指出該併入 item 的需求句、對應的 wrapper 行為、對應的測試案例名稱（須是標準 1 到 5 或標準 6 列的案例名）；是的條件：4 列都有這三欄且測試案例名在 `tests/git-sync-upload-ahead.tests.ps1` 中存在。
-11. `skill/synology-agent-script/USER-PROMPT.md` 末尾附有本 item 的 `## 使用者原話（2026-10-29 /project-run，逐字）` 區塊內容（逐字相同）。
-12. 本 item 的 `## Session Log` 於 `start` 標記之後沒有任何對使用者的提問，且每個標準 1 到 11 的結果都已記錄；是的條件：Session Log 沒有 AskUserQuestion 呼叫記錄與「請使用者」字樣的轉交。
-
-**使用者原話對照表**
-
-| # | verbatim sentence | pointer |
-|---|---|---|
-| 1 | 處理這一項：讓 synology-agent-script 的 git-sync-upload-ahead 發布本機 commit 時，NAS 主工作樹落後上游（MAIN TREE LAGS UPSTREAM）或本機 clone 分岔都能用現有 backend 動作（fetch-upstream-ref、merge-ff、sync-upload-ahead、verify-published）一次走完並在結尾把本機對齊到已發布的 sha、head_sha 回報新 tip，不再把本機對齊到落後的 NAS origin | 1 to 7 |
-| 2 | 文末「2026-10-28 合併」段併入的 4 項（diverged-clone 序列、agent-framework 側分支、governed-asset 收尾 1–3、本機 framework commit 發布鏈）一起驗收 | 2, 3, 10 |
-| 3 | 核心運作文件：Synology-git-backend-SPEC.md（§2.1 不另做平行 wrapper、§2.4 不重設或丟棄他人變更、§3 VERIFY、§4 動作表）與同目錄 TARGET.md，item 舊描述與它衝突時以它為準 | 3, 5, 8, 9 |
-| 4 | （只在 synology-agent-script 串接既有 backend 動作，不新增 backend 平行流程；遇到 peer 的未提交檔照 §2.4 停下回報） | 5, 7, 8, 9 |
-| 5 | 選這項的原因：它是發布流程的機制 item，併入 4 項；2026-10-28 發布本專案時實際撞到 MAIN TREE LAGS，只能手動 merge-ff、合併上游再重試，每次發布都可能遇到；修法只需串接既有 backend 動作，驗證可用 verify-published 與 head_sha 比對 | 1, 3 |
-| 6 | 本地佇列已於 2026-10-29 撤下（task 已取消），不需要再跑 /local-item --handoff | out of scope：陳述現況、沒有要做的事 |
-| 7 | 記得我們的處理原則 | 8, 9, 11 |
-| 8 | 而且我們要處理機制而不是直接處理問題 | 1, 7, 9 |
-| 9 | project-run 預期就是 agent 可以互相協助補足各自盲點 | 12 |
-| 10 | 不需要使用者介入可以產出符合要求的成果 | 12 |
-| 11 | 不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩 | 7, 9 |
-| 12 | 遇到缺口先自己走現成的工具，不把工作轉給使用者 | 5, 9, 12 |
-
-**收尾後驗證（不是驗收標準）**：本 run 收尾後，主 session 用修好的 wrapper 發布本 run 的成果，結果記進 item：`verify-published -Commit <sha>` 通過、`head_sha` 等於上游新 tip。使用者原話中「用 verify-published 與 head_sha 比對」的實機部分屬此項（標準 1、3 以夾具測試判定）。`done-` 前綴、`STATE.md` 移動、封存同屬收尾，不列為標準。
-
-## 併入項目對照
-
-| 併入 item | 需求句 | wrapper 行為（v1.4.0，只串接既有 backend 動作） | 測試案例 |
-|---|---|---|---|
-| diverged-clone-publish-sequence-as-single-action-20261028 | 本機 clone 分歧時 fetch→rebase→upload→merge-ff→ff→verify-published 的整串固定序列做成單一入口，並自動沿用已設定的身分 | `git-sync-upload-ahead` 內部依序做：`Resolve-LaggingMainTree`（NAS 主樹落後就 `merge-ff -BranchName origin/<branch>` ＋ fetch）、`Invoke-DivergedRebase`（備份分支 `backup/pre-rebase-*` 後 rebase）、上傳、`Complete-UploadAlignment`（`merge-ff`、fetch、`verify-published -Commit <sha>`、對齊本機）；身分由 `Invoke-Backend` 從 config 帶入，呼叫端一行即可 | lagging-main-tree-merge-ff、diverged-rebase-publish、align-to-published-tip、diverged-refused |
-| agent-framework-sidebranch-push-ff-merge-20261011 | 本機 commit 發布到 NAS 的剩餘部分（NAS 端 merge-ff／delete-branch 已有 v2.19.0） | 本機 commit 一律走 `sync-upload-ahead` 直接進上游，不經側分支，所以沒有側分支需要 merge-ff／delete-branch；NAS 主樹落後由同一入口以既有 `merge-ff` 追上；NAS 端 dirty 時 merge-ff 被拒就停下回報、不重設不清理 | align-to-published-tip、merge-ff-refused-stops、local-align-after-success |
-| governed-asset-publish-closing-sequence-20261016 | 發布收尾步驟 1–3：commit、upload、把本機 clone 對齊 NAS 產生的 commit（原手動 `git fetch` ＋ `reset --soft`） | 上傳後以 `checkout -B <branch> origin/<branch>` 對齊到已驗證的上游 tip（先建 `backup/pre-sync-*`，不用 reset），`head_sha` 回報該 tip；本機有不在這次上傳範圍的 commit 就拒絕對齊並列出 sha | filemap-and-delete-dispatch、local-align-after-success、align-to-published-tip、unpublished-local-commit-kept |
-| publish-local-framework-commit-via-sync-upload-ahead-20261018 | 本機 agent-framework commit 發布後的 NAS ff／本機 ff／verify 鏈（LF blob、filemap／訊息檔、多 commit 範圍、改名與刪除、上傳基底） | LF blob 由釘住的 HEAD sha 以 `git show <sha>:<path>` 取出、filemap／訊息檔自動組、多 commit 範圍以 `origin/<branch>..HEAD` 一次上傳、改名視為刪除加新增；上傳基底用 `-BaseCommit`（SPEC §4，不靠 `.basehash`）；發布後的 NAS ff／本機 ff／`verify-published` 由 `Complete-UploadAlignment` 一次走完 | git-show-lf-normalization、trailing-blank-lines-preserved、filemap-and-delete-dispatch、base-commit-forwarded、align-to-published-tip |
-
-另有實機案例 `e2e-tempworktree-lag-heal`（真 NAS 拋棄式 repo，`-TempWorktree`、NAS 主樹落後上游、主樹有 peer 的未追蹤檔）：發布後 NAS 主樹、本機 HEAD、`head_sha` 都等於新上游 tip，peer 的檔案原樣保留。
-
-## 本地佇列
-
-2026-10-28 `/auto-project-run` 步驟 4 上佇列（Split）。2026-10-29 `/auto-project-run` 選定本項交 `/project-run`，本地佇列已撤下（sp3-sasm-git-sync-upload-ahead-tempworktree-align 以 `queue.py cancel` 取消），不再等本地 AI，由 `/project-run` 自己做。
-
-| task id | 產出路徑 | 狀態 |
-|---|---|---|
-| sp3-sasm-git-sync-upload-ahead-tempworktree-align | `delegate/sp3-sasm-git-sync-upload-ahead-tempworktree-align/out/split.tsv` | 取消 |
-
-## State Tracker
-
-- 目前步驟：Contract 已寫、等 commit 與 Contract 審查（2026-10-29 /project-run）
-- 本地佇列：已回收 0、待回收 0、BLOCKED 0、取消 1（與本 run 無關）
-
-| branch | 範圍 | 狀態 |
-|---|---|---|
-| publish-chain | wrapper 修法＋tests＋self test＋SKILL/README/USER-PROMPT＋v1.4.0（標準 1 到 11） | pending |
-
-- 下一步：Contract commit → Contract 審查 → 基準線 → branch publish-chain
 
 ## Session Log
 - 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-git-sync-upload-ahead-tempworktree-align
@@ -1095,6 +1040,57 @@ exit=0
 
 - 2026-10-29 branch publish-chain 發布（用 v1.4.0 wrapper 自己發布，`git-sync-upload-ahead -TempWorktree`）：第一次呼叫在 rebase 衝突時照設計拒絕並 abort、本機不變（上游已有 peer 的 4 個 commit，`project/synology-agent-script-maintain/STATE.md` 同一表尾衝突）；我手動 `git rebase origin/master` 保留雙方列、`-FixOrphan` 修表頭計數後，第二次呼叫一次走完：`{"ok":true,...,"head_sha":"4af714e2e8fd579e787acfab66b6f3ce9c7c903f","published_sha":"4af714e2e8fd579e787acfab66b6f3ce9c7c903f","upstream_tip":"4af714e2e8fd579e787acfab66b6f3ce9c7c903f","verified":true}`，上游 `127198c..4af714e`
 - 2026-10-29 Contract 修正（SKILL §15 第 6 點）：標準 8 的 `git diff` 比較基底由 `a363697...` 改為發布前後兩個固定 hash（`127198cf...` 到 `4af714e2...`）。原因：發布時上游已含 peer 在本 run 期間發布的 commit（memory-consolidate、close-check-rumi 專案），以 `a363697` 為基底會把 peer 的合法變更算成本 run 的範圍外改動；兩個固定 hash 加路徑範圍仍是客觀可判定。只改證據基底，標準本意（backend 未動、無範圍外改動）不變；`it-6.ps1` 與上面的 `criterion 8` 紀錄同步改用新基底並 GREEN
+
+### 總檢查（/gate-qa）第 1 輪（2026-10-29），三組 fresh 唯讀 subagent 的答案行與 note 行原樣
+
+```text
+qa-15.1 | yes | evidence: item.md Session Log, `GREEN git-sync-upload-ahead.tests.ps1 -Only lagging-main-tree-merge-ff` (exit 0, ok:true, upstream_tip equals head_sha), and my own re-run of the test (exit 0) | deviation:
+qa-15.2 | yes | evidence: item.md Session Log, `GREEN ... diverged-rebase-publish` (ok:true, head_sha equals upstream_tip); the RED-first record shows a failure on the old wrapper; my re-run exit 0 | deviation:
+qa-15.3 | yes | evidence: item.md Session Log, `GREEN ... align-to-published-tip` (head_sha, published_sha and upstream_tip identical, verified:true); my re-run exit 0 | deviation:
+qa-15.4 | yes | evidence: item.md Session Log, `GREEN ... unpublished-local-commit-kept` (ok:false, reason unpublished-local-commits, the extra commit sha listed, no backup branch); my re-run exit 0 | deviation:
+qa-15.5 | yes | evidence: item.md Session Log, `GREEN ... merge-ff-refused-stops` (pre-upload throw carrying the refusal; post-upload reason main-tree-not-fast-forwarded); my re-run exit 0 | deviation:
+qa-15.6 | yes | evidence: item.md Session Log, `GREEN it-6` case lines (11 offline cases, all exit 0, including diverged-refused); my re-run of the 10 listed cases, all exit 0 | deviation:
+qa-15.7 | yes | evidence: item.md Session Log, `self-tests after the change` (upload-ahead-publish-chain.ps1 GREEN; the 9 baseline GREEN tests still GREEN; the 6 RED lint tests were RED in the baseline too); my re-run of tests/self/upload-ahead-publish-chain.ps1 printed PASS, exit 0 | deviation:
+note | The item.md file is malformed. Its Contract, correspondence table and State Tracker appear twice, once with the old criterion 8 baseline a363697 and a stale tracker saying "pending". The authoritative first copy matches the check-contract-ready GREEN output. This does not affect criteria 1-7. | evidence: item.md lines 60-96 against lines 128-182
+note | I did not read the SKILL.md or wrapper text, so the AST checks inside the chain self-test are accepted as run (my re-run printed PASS) rather than read by me. | evidence: skill/synology-agent-script/tests/self/upload-ahead-publish-chain.ps1
+qa-15.8 | yes | evidence: both `git diff --quiet 127198c..4af714e` commands re-run in the repo, exit 0 (backend path; skill/project minus the two excluded paths). The same are recorded in the item Session Log, labels "criterion 8 (backend untouched)" and "criterion 8 (no out-of-scope change)", exit=0. |
+qa-15.9 | yes | evidence: `tests/self/upload-ahead-publish-chain.ps1` re-run prints PASS, and the item records `GREEN upload-ahead-publish-chain.ps1`. In the diff 127198c..4af714e of `script/synology-agent-script.ps1`, the only added lines matching reset/stash/clean/push/ssh/scp are two comment lines (they say "never reset, stashed or cleaned"). The ssh/scp calls at lines 303-338 predate this run. |
+qa-15.10 | yes | evidence: the item `## 併入項目對照` has 4 rows, each with a requirement sentence, wrapper behaviour and test cases. Every named case appears in `tests/git-sync-upload-ahead.tests.ps1` (grep counts 3 or more each). |
+qa-15.11 | yes | evidence: the tail of `skill/synology-agent-script/USER-PROMPT.md` carries the `## 使用者原話（2026-10-29 /project-run，逐字）` block, text identical to the item's block (lines 44-58). The item records it-7 GREEN. |
+qa-15.12 | yes | evidence: the item grep for AskUserQuestion / 請使用者 hits only the criterion 12 wording and a quoted backend README line inside the check-references output, so no question or handoff to the user after the start mark (line 1129 `start`). Line 855 records the results of criteria 1-11. |
+note | the item.md has a stale duplicated Contract fragment (about lines 128-183, the old a363697 base for criterion 8) and a long run of blank lines after the check-references output (about lines 817-846). It does not change the criteria above, but it can confuse a reader. | evidence: C:\Users\Synology\.claude\agent-space-rumi\project\synology-agent-script-maintain\items\todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028\item.md:128-183
+qa-16 | yes | evidence: item.md verbatim block (lines 45-56, 12 sentences) against the correspondence table (12 rows; row 6 marked out of scope with a reason; every pointer names criteria 1-12 that exist); `contract-ready-final` record `GREEN: Contract is ready (12 acceptance criteria, 12 correspondence rows)`; `## Contract review log` round 2, all three questions yes
+qa-17 | yes | evidence: item.md State Tracker row `publish-chain`, COMPLETE with exec id `exec-20261029-sas-publish-chain` (items=7); `C:\Users\Synology\.claude\execution-contexts\_audit.log` line `2026-10-29T02:31:01Z exec-20261029-sas-publish-chain COMPLETE items=7 user_prompt_hash=15fc771b`; `completed/exec-20261029-sas-publish-chain.COMPLETE.json` exists. It is the only branch the run dispatched.
+qa-18 | yes | evidence: `git diff 127198c..912fa4c` touches one skill, `skill/synology-agent-script`. SKILL.md frontmatter, wrapper header and describe all say v1.4.0, and the added SKILL.md text has no non-ASCII bytes. README.md has the new bullet, and USER-PROMPT.md was empty before and the verbatim block was appended. Every changed script, test and fixture file has zero non-ASCII bytes. item.md has `check-references (all changed paths, final)` exit=0 and `self-tests after the change` (run=16 green=10 red=6). The 6 RED are the same 6 as the baseline record, and `todo-synology-agent-script-self-tests-lint-reds-20261028.md` is filed in items/. `upload-ahead-publish-chain.ps1` is GREEN.
+qa-19 | yes | evidence: `git diff --stat 127198c 912fa4c` lists only `skill/synology-agent-script/{README.md,SKILL.md,USER-PROMPT.md,script/synology-agent-script.ps1,tests/fixtures/stub-backend-chain.ps1,tests/git-sync-upload-ahead.tests.ps1,tests/self/upload-ahead-publish-chain.ps1}`, plus `project/synology-agent-script-maintain/` (STATE.md, the item rename, and the new todo `todo-sgb-skill-wrapper-no-longer-refuses-on-lag-20261029.md`). Nothing under `skill/synology-git-backend`. The product changes match the Contract's scope.
+qa-20 | yes | evidence: `project/synology-agent-script-maintain/STATE.md` line 287 sits in the pending table (header 44 項) and links `items/todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md`, which exists. The prefix is `todo-`, so a pending row is correct. `check-state-items-consistency.ps1` run on the project: exit 0, no output. The new todo item filed by the run also has a row.
+qa-21 | yes | evidence: all 11 baseline offline cases are kept. `diverged-refused` was rewritten rather than dropped: it now asserts non-zero exit, the diverge, rebase and merge wording, no backend call, HEAD unchanged, a clean tree with no rebase left over, and a separate dirty-tree case. Criterion 8 was amended to the fixed pair 127198c..4af714e, but `git diff --stat 127198c 912fa4c` shows no out-of-scope path either way, so nothing was narrowed. The added test cases, `stub-backend-chain.ps1`, `upload-ahead-publish-chain.ps1` and the 4-row item table are all named by the Contract's deliverables (the fixture file is not listed by name; it serves the Contract's offline test cases). No new checklist question, rule or script was added outside the Contract.
+note | item.md lines 128-183 hold a stale duplicate of the Contract tail (criteria 7-12, the correspondence table, 併入項目對照, State Tracker). It still shows criterion 8 with the old base a363697 and an old "pending" State Tracker, which contradicts the amended criterion 8 and the current tracker | evidence: item.md lines 128-183, compared with lines 60-126 and 1097. It is an item record, not the product, and does not affect any answer above.
+```
+
+GATE qa PASS
+
+- 2026-10-29 note 處理：三組都指出本 item 檔案內有一段重複的 Contract 尾巴與舊 State Tracker（原因：我記錄 State Tracker 時用字串位置切段，誤把 Contract 標準 7 內的 `## Session Log` 字樣當成章節標題，複製出 56 行）。這是本 item 自己的記錄瑕疵、不是成品，已直接把重複的 56 行刪除，Contract 本文與第一份 State Tracker 沒動，`check-contract-ready.ps1` 仍 GREEN；note 到此結案，不另開 item。check-references 輸出後的空白行是 record-command 的輸出，不是成品，不處理。另一條 note（reviewer 未讀 SKILL／wrapper 文字、接受 chain 自測的結果）是對自己作答範圍的說明，不涉及要求，結案。
+
+Label: closeout step 1: consistency before closeout
+Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\Synology\.claude\skills\project-run\script\check-state-items-consistency.ps1 -ProjectPath C:\Users\Synology\.claude\agent-space-rumi\project\synology-agent-script-maintain
+```text
+(no output)
+```
+exit=0
+
+Label: closeout step 3: consistency after closeout
+Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\Synology\.claude\skills\project-run\script\check-state-items-consistency.ps1 -ProjectPath C:\Users\Synology\.claude\agent-space-rumi\project\synology-agent-script-maintain
+```text
+(no output)
+```
+exit=0
+
+
+
+- 2026-10-29 收尾後驗證（不是驗收標準）：成品 commit `4af714e`（wrapper v1.4.0 等）與 `912fa4c`（criterion 8 修正）已用 v1.4.0 wrapper 自己發布，兩次結果 JSON 都是 `ok:true`、`verified:true`、`head_sha` ＝ `published_sha` ＝ `upstream_tip`（見上面「branch publish-chain 發布」與其後那次），也就是使用者原話的「用 verify-published 與 head_sha 比對」已實測通過。
+- 2026-10-29 收尾 commit（gate-qa PASS 記錄、封存為 `done-`、STATE 搬移）本機 `d59133c`（rebase 後 `95c7afd`）還沒發布：再跑 `git-sync-upload-ahead -TempWorktree` 時 wrapper 以 `NOT PUSHED TO UPSTREAM` 拒絕、沒上傳任何東西、本機沒動；`nas-rev-sync` 顯示 NAS 主樹 HEAD `0e2bfdd` 對上游 `b810c5c` 是 ahead 3 / behind 3（另一個 session 在 `project-run` 項目上重寫了歷史：上游掃描器擋下 secret 字樣後改寫 commit），NAS 主樹有上游沒有的 commit。這是 peer 的未發布狀態，SPEC §2.4 不重設、不丟棄他人變更，所以不動 NAS 主樹、不繞過 wrapper 的守門直接呼叫 backend 上傳；等 peer 把 NAS 主樹處理完（上游與主樹一致）後，本機執行 `git-sync-upload-ahead -TempWorktree`（wrapper 會自動 rebase 並完成整串）即可發布這兩個收尾 commit，不需要使用者動手。
+- PROJECT-RUN-MARK: end kind=DONE at=2026-10-29T10:55:34+08:00
 
 ## Contract review log
 

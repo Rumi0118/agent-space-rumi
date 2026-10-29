@@ -67,4 +67,4 @@ items/todo-publish-local-framework-commit-via-sync-upload-ahead-20261018.md | si
 
 ## 2026-10-28 /auto-project-run：併入
 
-本項內容已併入 [todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028](../items/todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028.md)：本機 agent-framework commit 發布後的 NAS ff／本機 ff／verify 鏈。
+本項內容已併入 [todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028](../archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md)：本機 agent-framework commit 發布後的 NAS ff／本機 ff／verify 鏈。

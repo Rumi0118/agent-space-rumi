@@ -24,4 +24,4 @@ wrapper 的 `git-sync-upload-ahead -TempWorktree` 發布後 NAS 主樹與本機�
 
 ## 2026-10-28 /auto-project-run：併入
 
-本項內容已併入 [todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028](../items/todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028.md)：本機 clone 分岔時 fetch→rebase→upload→merge-ff→ff→verify-published 的整串序列。
+本項內容已併入 [todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028](../archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md)：本機 clone 分岔時 fetch→rebase→upload→merge-ff→ff→verify-published 的整串序列。

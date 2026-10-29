@@ -19,7 +19,7 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（219 項）
+## 已完成索引表（220 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -242,8 +242,9 @@
 | 2026-10-28 | 2026-10-28 併入 [todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025](items/todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025/item.md) | [archive/merged-sgb-wrapper-base-from-lagging-origin-20261022.md](archive/merged-sgb-wrapper-base-from-lagging-origin-20261022.md) |
 | 2026-10-28 | 2026-10-28 併入 [todo-fresh-project-copy-fetch-and-baseline-reread-20261022](items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md) | [archive/merged-nas-project-consistency-check-wrapper-20261009.md](archive/merged-nas-project-consistency-check-wrapper-20261009.md) |
 | 2026-10-28 | README | [README](archive/README.md) |
+| 2026-10-29 | git-sync-upload-ahead v1.4.0：NAS 主樹落後上游與本機分岔都由 wrapper 自己走完（merge-ff、rebase、verify-published），結尾對齊到已發布上游 tip，併入 4 項一併驗收（/gate-qa PASS 2026-10-29） | [archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md](archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md) |
 
-## 待辦索引表（44 項）
+## 待辦索引表（43 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -284,7 +285,6 @@
 | 2026-10-28 | upload-guard-behavior.ps1 在 run-self-tests 下曾崩潰一次（exit -1073741819），單獨跑 3 次皆通過 | [todo-sgb-upload-guard-behavior-crashed-once-under-runner-20261028](items/todo-sgb-upload-guard-behavior-crashed-once-under-runner-20261028.md) |
 | 2026-10-28 | synology-agent-script 的 tests/self 有 6 項原本就紅（runner lint 擋讀 repo 外路徑／原始碼含 ssh、git fetch 字樣） | [todo-synology-agent-script-self-tests-lint-reds-20261028](items/todo-synology-agent-script-self-tests-lint-reds-20261028.md) |
 | 2026-10-28 | 2026-10-28 自 asset-maintenance 移入（/auto-project-run 負責範圍檢查）：`skills-add`／`skills-sync-folder`／`skills-init`／`skills-show-config` 仍委派已消失的 `skillsManagerPath`（第六案 F5） | [todo-skill-sync-orphan-verbs-f5](items/todo-skill-sync-orphan-verbs-f5.md) |
-| 2026-10-28 | `git-sync-upload-ahead -TempWorktree` 發布成功後把本機 clone 對齊到落後上游的 NAS origin，本機退回推送前、`head_sha` 回報舊 tip | [todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028](items/todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md) |
 | 2026-10-29 | archive_item.py 在 synology-agent-script-maintain 找不到已完成表標頭 | [todo-archive-item-py-done-index-header-not-found-20261029](items/todo-archive-item-py-done-index-header-not-found-20261029.md) |
 | 2026-10-29 | record-command.ps1 的參數被 PowerShell 縮寫吃掉，輸出中文變成 ?? | [todo-record-command-param-abbrev-and-console-encoding-20261029](items/todo-record-command-param-abbrev-and-console-encoding-20261029.md) |
 | 2026-10-29 | 被中斷的 backend 呼叫留下的遠端鎖要等約 10 分鐘才會失效 | [todo-sgb-lock-left-by-killed-call-blocks-publish-10min-20261029](items/todo-sgb-lock-left-by-killed-call-blocks-publish-10min-20261029.md) |

@@ -56,4 +56,4 @@ items/todo-governed-asset-publish-closing-sequence-20261016.md | simply-1 | no |
 
 ## 2026-10-28 /auto-project-run：併入
 
-本項內容已併入 [todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028](../items/todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028.md)：發布收尾步驟 1–3（commit、upload、對齊本機 clone）；步驟 4 bootstrap-install 屬 space-install、步驟 5 屬 execute-division。
+本項內容已併入 [todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028](../archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md)：發布收尾步驟 1–3（commit、upload、對齊本機 clone）；步驟 4 bootstrap-install 屬 space-install、步驟 5 屬 execute-division。

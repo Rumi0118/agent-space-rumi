@@ -64,4 +64,4 @@ items/todo-agent-framework-sidebranch-push-ff-merge-20261011.md | simply-1 | no 
 
 ## 2026-10-28 /auto-project-run：併入
 
-本項內容已併入 [todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028](../items/todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028.md)：本機 commit 發布到 NAS 的剩餘部分（NAS 端 merge-ff／delete-branch 已有，v2.19.0）。
+本項內容已併入 [todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028](../archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md)：本機 commit 發布到 NAS 的剩餘部分（NAS 端 merge-ff／delete-branch 已有，v2.19.0）。
