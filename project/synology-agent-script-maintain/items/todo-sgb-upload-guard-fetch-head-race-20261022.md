@@ -29,3 +29,10 @@ Linked mechanism item: [done-sgb-upload-guard-upstream-baseline-20261022](../arc
 
 - 2026-10-28 /auto-project-run 機制化：本項是機制缺口的症狀，機制 item 為 [todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025](todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025/item.md)。
 - 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-sgb-upload-guard-fetch-head-race-2026102
+
+## 2026-10-29 再現（/close-check-rumi 收尾，agent-space-rumi）
+
+同一天對 agent-space-rumi 跑 `synology-agent-script -Action git-sync-upload-ahead` 兩次遇到 `fetched 'origin' 'master' but FETCH_HEAD is not a commit`：
+1. 第一次在上傳前被擋成 `BLOCKED UPLOAD_BASE_STALE`，沒有上傳（安全的誤報）。
+2. 原樣重跑時已推上 upstream（`0dbe319..ffa7241`），但 wrapper 收尾的 verify-published 又撞到同一錯誤，回報 `ok:false reason:verify-published-failed`，本機 clone 沒有對齊。改跑 backend `verify-published -Commit ffa7241…` 獨立確認為 OK。
+新增情境：誤報不只發生在上傳前的 guard，也會發生在推送後的驗證，讓呼叫端誤以為沒發布。修正方向不變（不讀共用 FETCH_HEAD）。

@@ -17,3 +17,9 @@ still-true-if: contains ci.pid
 ## 建議下一步
 1. 負責 `todo-phase3-fix-failing` 的 session 收尾時，把 7 個 `ci.pid` 刪除（零價值暫存），並在 CI 腳本結束時自行清除 pid 檔，避免每輪都留一個。
 2. 刪除並發布後，下一次 `/close-check-rumi` 的 reverify 會回報 RESOLVED，屆時一併封存本 item 與 [[close-check-rumi-item-20261028-104611-6704-synocam-p3-ci-run52-live-wip]]。
+
+## 2026-10-29 12:17 追加（/close-check-rumi 步驟 3）
+
+- 未追蹤檔增加：除原 7 個 `ci.pid` 外，又多 `round-20261029a/ci.pid`、`round-20261029b/ci.pid`，以及整個 `round-20261029c/`（內含 `ci.pid`、`rc/`、`synoci_run61.log`、`watchdog.log`）。
+- `round-20261029c/` 有 run61 的 log，可能是正在跑的 CI；本輪無法確認已結束，照「他人併發未提交內容一律不碰」跳過，不 commit、不刪。
+- NAS 主樹本輪已 `merge-ff` 到上游 `a1cebb7`，除上述未追蹤檔外與上游一致。

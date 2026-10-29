@@ -489,3 +489,9 @@ read -Ref origin/master the two synology-agent-script-maintain exception items -
 | 88 | 納入步驟 8 的回報 | 8 回報 | 是 |
 | 94 | 報告涵蓋「每一個已執行的步驟」，性質清單加入 MEMORY 快照上傳 | 8 回報 | 是 |
 | 96 | 依步驟 6 落地到檔案 | 6 待辦分類記錄 | 是 |
+
+## 2026-10-29 12:10 追加（/close-check-rumi 步驟 2，機器 10206-DT-016）
+
+- 本機快照已上傳：`memory/machines/10206-DT-016/`（88 檔，C--AI-cowork 86＋C--Users-Synology 2，無需遮蔽），發布於 `0d0f0cc`。本機沒有 `_pending-removal.txt`。
+- `memory/PLAN.md` 補「快照涵蓋」段：已收集 10401-DT-010、10206-DT-016；其餘兩台缺快照。
+- 歸類表仍未產生：收尾只做步驟 1，不跑步驟 3～5 的歸類判斷。下一步仍是另開 session 跑不帶參數的 `/memory-consolidate` 產生計畫表，其餘兩台各跑 `--collect-only`。
