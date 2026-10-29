@@ -243,7 +243,7 @@
 | 2026-10-28 | 2026-10-28 併入 [todo-fresh-project-copy-fetch-and-baseline-reread-20261022](items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md) | [archive/merged-nas-project-consistency-check-wrapper-20261009.md](archive/merged-nas-project-consistency-check-wrapper-20261009.md) |
 | 2026-10-28 | README | [README](archive/README.md) |
 
-## 待辦索引表（42 項）
+## 待辦索引表（43 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -289,6 +289,7 @@
 | 2026-10-29 | record-command.ps1 的參數被 PowerShell 縮寫吃掉，輸出中文變成 ?? | [todo-record-command-param-abbrev-and-console-encoding-20261029](items/todo-record-command-param-abbrev-and-console-encoding-20261029.md) |
 | 2026-10-29 | 被中斷的 backend 呼叫留下的遠端鎖要等約 10 分鐘才會失效 | [todo-sgb-lock-left-by-killed-call-blocks-publish-10min-20261029](items/todo-sgb-lock-left-by-killed-call-blocks-publish-10min-20261029.md) |
 | 2026-10-29 | 發布後要手動接 merge-ff 與本機 clone 對齊，每次都是同一串固定動作 | [todo-sgb-publish-sync-sequence-helper-20261029](items/todo-sgb-publish-sync-sequence-helper-20261029.md) |
+| 2026-10-29 | 收尾時「單檔上傳＋STATE 補列」固定動作寫成 helper script | [todo-closeout-upload-helper-script-20261029](items/todo-closeout-upload-helper-script-20261029.md) |
 
 ## Blockers
 
