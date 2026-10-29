@@ -1,10 +1,11 @@
 ---
 status: todo
+priority: high
 original_date: 2026-10-29
 source: /project-run 2026-10-29（另一個 agent 的 commit 被上游 secret 掃描擋下）
 ---
 
-# 發布前沒有本機 secret 字樣檢查，commit 被上游擋下後才改寫歷史，造成主樹分岔
+# 【高優先權】發布前沒有本機 secret 字樣檢查，commit 被上游擋下後才改寫歷史，造成主樹分岔
 
 ## 現象
 

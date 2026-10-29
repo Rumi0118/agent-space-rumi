@@ -1,10 +1,11 @@
 ---
 status: todo
+priority: high
 original_date: 2026-10-29
 source: /project-run 2026-10-29（git-sync-upload-ahead v1.4.0 的設計限制）
 ---
 
-# git-sync-upload-ahead 仍把本機 clone 的 origin（NAS 主樹）當真實上游的代理，主樹一壞整串流程就沒有出路
+# 【高優先權】git-sync-upload-ahead 仍把本機 clone 的 origin（NAS 主樹）當真實上游的代理，主樹一壞整串流程就沒有出路
 
 ## 現象
 

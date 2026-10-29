@@ -291,9 +291,9 @@
 | 2026-10-29 | 發布後要手動接 merge-ff 與本機 clone 對齊，每次都是同一串固定動作 | [todo-sgb-publish-sync-sequence-helper-20261029](items/todo-sgb-publish-sync-sequence-helper-20261029.md) |
 | 2026-10-29 | 收尾時「單檔上傳＋STATE 補列」固定動作寫成 helper script | [todo-closeout-upload-helper-script-20261029](items/todo-closeout-upload-helper-script-20261029.md) |
 | 2026-10-29 | todo-sgb-skill-wrapper-no-longer-refuses-on-lag-20261029 | [todo-sgb-skill-wrapper-no-longer-refuses-on-lag-20261029](items/todo-sgb-skill-wrapper-no-longer-refuses-on-lag-20261029.md) |
-| 2026-10-29 | todo-sgb-no-action-to-realign-diverged-main-tree-20261029 | [todo-sgb-no-action-to-realign-diverged-main-tree-20261029](items/todo-sgb-no-action-to-realign-diverged-main-tree-20261029.md) |
-| 2026-10-29 | todo-sgb-prepublish-secret-scan-in-flow-20261029 | [todo-sgb-prepublish-secret-scan-in-flow-20261029](items/todo-sgb-prepublish-secret-scan-in-flow-20261029.md) |
-| 2026-10-29 | todo-sgb-wrapper-trusts-origin-as-upstream-20261029 | [todo-sgb-wrapper-trusts-origin-as-upstream-20261029](items/todo-sgb-wrapper-trusts-origin-as-upstream-20261029.md) |
+| 2026-10-29 | 【高優先權】NAS 主樹與上游分岔（帶已被上游取代的 commit）時沒有 backend 動作能對齊；處理前先過 simply-check | [todo-sgb-no-action-to-realign-diverged-main-tree-20261029](items/todo-sgb-no-action-to-realign-diverged-main-tree-20261029.md) |
+| 2026-10-29 | 【高優先權】發布前沒有本機 secret 字樣檢查，被上游擋下後改寫歷史造成主樹分岔；處理前先過 simply-check | [todo-sgb-prepublish-secret-scan-in-flow-20261029](items/todo-sgb-prepublish-secret-scan-in-flow-20261029.md) |
+| 2026-10-29 | 【高優先權】git-sync-upload-ahead 仍把 origin（NAS 主樹）當上游代理，主樹一壞就沒出路；上傳基底與對齊改取真實上游 tip；處理前先過 simply-check | [todo-sgb-wrapper-trusts-origin-as-upstream-20261029](items/todo-sgb-wrapper-trusts-origin-as-upstream-20261029.md) |
 
 ## Blockers
 

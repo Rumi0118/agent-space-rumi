@@ -1,10 +1,11 @@
 ---
 status: todo
+priority: high
 original_date: 2026-10-29
 source: /project-run 2026-10-29（git-sync-upload-ahead v1.4.0 收尾發布時撞到）
 ---
 
-# NAS 主樹與上游分岔（帶已被上游改寫取代的 commit）時，沒有現成 backend 動作能對齊，只能卡著
+# 【高優先權】NAS 主樹與上游分岔（帶已被上游改寫取代的 commit）時，沒有現成 backend 動作能對齊，只能卡著
 
 ## 現象
 
