@@ -1,0 +1,75 @@
+# Memory Index
+
+
+- [NAS 讀寫一律走 synology-git-backend，不可自行改走原生 ssh](feedback_nas_rw_must_use_backend_not_native_ssh.md) — 2026-10-14 旁支對話繞過 wrapper 直接 ssh 推 commit；wrapper 出錯要停下回報缺口，不是繞過；2026-10-20 補：不可問使用者能否允許原生 ssh，要記 item＋補 wrapper 完成
+- [原生 ssh publish 流程（已降級，僅使用者當下明確同意才可用）](reference_agent_workspace_native_ssh_publish_recipe.md) — 預設不可用；預設走 synology-git-backend
+- [完工回報要簡短，剩餘待辦存item不要用文字攤開](feedback_status_update_brevity_file_dont_narrate.md) — 收尾回報1-3句就好；發現的次要問題/待決定事項直接寫item+登記STATE.md，不要在對話裡列點說明
+- [Perl 漏 use utf8 導致 CJK 字面比對靜默失敗](feedback_perl_missing_use_utf8_silent_regex_mismatch.md) — 讀 UTF-8 解碼檔案內容後，script 原始碼若沒加 use utf8，CJK 字面常數是未解碼位元組，比對/正則悄悄不 match 且無錯誤
+- [close-check-rumi 裁示標準：同步目標達成即可，不深究過程瑕疵](feedback_close_check_rumi_sync_goal_overrides_process_nitpick.md) — 過程面爭點（夾帶異動、分類器不一致）以四repo三層同步達成與否為準；最終狀態爭點不適用
+
+- [使用者分階段澄清別第一輪就簡化動筆](feedback_dont_oversimplify_user_tiered_clarifications.md) — 糾正舊誤記時常分多則訊息才講完整分級模型，第一輪摘要版寫入永久文件前先確認是否完整
+- [synology-git-backend -Paths 參數型別因 instance 而異](feedback_synology_git_backend_paths_param_type_varies_by_instance.md) — agent-space-rumi 這份是單一逗號分隔字串非陣列，呼叫前用 Select-String 查原始碼確認型別
+- [清理決策預設：刪除有疑慮就改搬移後壓縮](feedback_cleanup_decision_default_delete_or_archive_move.md) — 確定無用才刪除；有疑慮不必問使用者，直接用 archive-move 搬移後壓縮
+- [使用者說「搬移」別反覆用「刪除」當框架語言](feedback_dont_frame_move_as_deletion.md) — 搬移後本機不留副本是語意自帶結果，非獨立刪除功能；糾正時先假設自己用詞錯，不可怪使用者措辭
+- [permission-lifecycle heredoc 字面關鍵字誤判](feedback_permission_lifecycle_heredoc_keyword_false_positive.md) — 描述性文字提到 git branch -D／-Force 等字眼也會被整個攔截，非真的執行；改用 Write 工具繞過
+- [close-check-rumi 待辦分類步驟無條件執行、不算待決定](feedback_close_check_rumi_step6_non_blocking_report.md) — 2026-10-01更新：步驟6要涵蓋每個已執行步驟(含步驟5)，但步驟5待辦記錄仍不進「N項待決定」收尾句
+- [synology-git-backend write-commit -Message 中文會亂碼](feedback_synology_git_backend_writecommit_message_non_ascii_corruption.md) — 檔案內容不受影響，commit message 本身改用英文描述
+- [git commit 不帶 pathspec 會夾帶別人已 staged 的 index 內容](feedback_git_commit_no_pathspec_includes_preexisting_staged_index.md) — 自己只 git add 自己的檔案不夠，commit 要帶 -- <path> 才安全
+- [agent-space-rumi 本機 clone 不能直接 push](feedback_agent_space_rumi_nas_repo_push_topology.md) — origin 指向 NAS working tree 本身，發布一律走 synology-git-backend publish
+- [publish -Paths 搬檔要新舊路徑一起送](feedback_synology_git_backend_publish_paths_rename_two_halves.md) — move 後 publish 分兩次送會讓半個 rename 卡 index，擋住下次 pull --rebase
+- [synology-agent-script-maintain 正確位置](reference_asset_storage_path_synology-agent-script-maintain.md) — 在 agent-workspace 非 claude-skills，2026-09-29 被使用者明確更正過
+- [背景/跨機 agent 完成回報需真實查證](feedback_verify_subagent_spawn_claims.md) — 自述（含 Contract 自己的 Evidence）不可照單全收，用 diff-paths^/grep/list 對真實現況
+- [自己前幾輪的「已完成」敘述也要查證](feedback_verify_own_prior_turn_citations.md) — 誤引鏈路不是背景 agent 幻覺，是自己轉述時簡化記錯，需回溯原始文字
+- [寫 wiki/記憶不重複敘述已記載內容](feedback_dont_restate_info_already_documented_elsewhere.md) — 工具自身 help/error 訊息或既有另一則記憶已講過的細節，只點名來源，不要整段複製
+- [Synology git 中介主機連線資訊](reference_synology_git_connection.md) — host/port/key/同步工具路徑（repo 根目錄已變，見三 repo 拆分記錄）
+- [asset-storage-path: claude-skills-repo（已過時）](reference_asset_storage_path_claude-skills-repo.md) — repo 已拆分為 agent-framework/agent-knowledge/agent-workspace
+- [asset-storage-path: synology-git-backend-script](reference_asset_storage_path_synology-git-backend-script.md) — synology-git-backend.ps1 本機路徑登記（backend script slug）
+- [TODO 同步目標（已退休）](reference_todo_sync_target.md) — todo-management SKILL 已退役，見 reference_asset_maintain_todo_location.md
+- [claude-skills 已拆分為三 repo](reference_agent_workspace_three_repo_split.md) — 三repo各自獨立；00-SNQ-wiki拆兩半：inbox在agent-workspace，已ingest的wiki/entity在agent-knowledge（2026-10-03更正）
+- [現行 TODO 追蹤位置與格式](reference_asset_maintain_todo_location.md) — per-project index+items 結構，位於 agent-workspace/asset-maintain/<project>/
+- [避免背景 .ps1 builder script](feedback_avoid_background_ps1_builder_scripts.md) — 別寫獨立 ps1 組 JSON 再呼叫，容易逾時進背景且無可靠通知
+- [跨機接力 PLAN doc handoff](reference_cross_machine_plan_doc_handoff.md) — 大型多階段 impl 用 shared repo `06-plans/*.md` 帶 §2 State Tracker + §3 Session Log 接力
+- [TODO 相關資料要一併上傳](feedback_todo_related_material_upload.md) — 加 TODO 時若原文引用了 plan/evidence/draft 本機路徑，必須同時上傳到 git，不要只推條目
+- [抽象 I/O 需真實 backend 整合測](feedback_abstract_io_needs_real_backend_integration_test.md) — SKILL 含 backend abstraction 時只 mock 一個 backend 過關會漏 latent bug（觀察 G）
+- [PS wrapper 需 Out-Null 隔離 noisy child stdout](feedback_ps_wrapper_outnull_noisy_child_output.md) — PS 函式內呼叫 noisy child script 且函式 return 值時必須 pipe Out-Null（觀察 H）
+- [PS 變數不跨 tool call 存活](feedback_ps_variable_cross_toolcall.md) — read-modify-write 必須在單次 PS 呼叫完成，否則 $var 後次為 null（觀察 O）
+- [asset-storage-path: asset-script（已退休）](reference_asset_storage_path_asset-script.md) — script-steward.ps1 已退休，見 synology-git-tools
+- [synology-git-tools script 路徑（已退休）](reference_synology_git_tools_script.md) — 2026-09-04 起改用 synology-agent-workspace，見 reference_synology_agent_workspace_config_paths.md
+- [asset-storage-path: todo-management-remote（已退休）](reference_asset_storage_path_todo-management-remote.md) — todo-management SKILL 已退役，見 reference_asset_maintain_todo_location.md
+- [asset-storage-path: asset-memory-script（已退休）](reference_asset_storage_path_asset_memory_script.md) — memory-* 已併入 synology-git-tools
+- [Script API 需提供 inline body param](feedback_script_api_inline_body_param.md) — 接受文字 payload 的 PS script 必須同時有 -Body（inline）和 -BodyFile，file-only 強迫多一次 Write（觀察 R）
+- [Wrapper 必須覆蓋 agent 語意需求](feedback_wrapper_must_cover_agent_needs.md) — wrapper 缺 action 會逼 agent 繞過去打 backend，觸發獨立 allow 檢查、破壞單一入口（觀察 S）
+- [synology-git-backend 遠端路徑](reference_synology-git-backend_remote_path.md) — 遠端 claude-skills repo 路徑：`06-utils/claude-tools/`（2026-08-15 從 03-skills/tools/synology-git-backend 遷移）
+- [E9 檔名修錯對象](feedback_misread_filename_as_drive_rename.md) — 「檔名不太對 請參考其他的檔案」是指 E9 路徑文字，不是要 rename Drive 檔案
+- [別為了 push 成功去動別人的東西](feedback_dont_force_push_others_dirty_tree.md) — publish 卡在別人 dirty tree 的 pull-rebase 時，push 本身不需要乾淨 tree，直接 git push origin 完成自己該推的，不 add all、不碰別人檔案（已被提醒 10+ 次，內含一次記錯方向又被糾正的過程）
+- [PS ConvertTo-Json -Depth 會異常掛住](feedback_ps_convertto_json_depth_hang.md) — 巢狀 hashtable+長字串組 JSON 時 -Depth 10 這類偏大值會卡死，拿掉或降低就正常，跟內容無關（觀察 U）
+- [PS Get-Content -Raw 的 ETS 包裝陷阱](feedback_ps_getcontent_raw_ets_wrapper.md) — 字串仍帶 ETS 屬性，直接 ConvertTo-Json 會變成 {"value":...} 包裝，需顯式 [string](...) cast（觀察 V）
+- [CP 關鍵字比對別逼使用者重打第三次](feedback_cp_keyword_match_user_friction.md) — 使用者已用不同措辭清楚同意兩次卻因缺精確字面詞被打回會引發反感，第三次該由 agent 自己補關鍵字（觀察 W）
+- [agent-workspace／agent-space-rumi commit push 常態授權](feedback_todo_add_still_needs_commit_push_authorization.md) — 2026-10-14 起流程要求就自動走 synology-git-backend 完成不再問；其他 repo 仍需授權
+- [DS916+ SSH 連線資訊](reference_ds916_ssh_connection.md) — host/port/user/sudo 模式/config 路徑，read-only 政策
+- [CONTRACT enforcement plan：QA 稽核立場](feedback_contract_enforcement_qa_audit_stance.md) — 處理此 plan 時固定 QA 角色，不可跳過/簡化驗證，agent 易漂回 develop 心態需反覆自我提醒
+- [別碰其他 session 正在進行的 commit](feedback_dont_touch_other_sessions_commit.md) — push 被別人未解決的舊 commit 卡住時不可自己改/rebase 繞過，留給對方或使用者處理；補充：修自己的卡住 commit 若夾帶別人 commit 被連帶 rebase+push，要老實回報
+- [GitLab secret scanner 擋 URL 樣板](feedback_gitlab_secret_scanner_url_pattern.md) — git.synology.inc pre-receive hook 連佔位符 URL（[REDACTED]@host）都擋，文件要改用文字描述
+- [git-publish 需先 status 再帶 -Paths](feedback_git_publish_requires_paths_scope.md) — script 已印警告仍放行 git add -A，夾帶別人未 commit 變更一起 push，publish 前必查 status + 限定 -Paths
+- [/close Intent4 三分法＋收尾接續/wiki-save](feedback_close_intent4_archive_then_delete_local.md) — 有價值預設依taxonomy封存是個人MEMORY既定做法；收尾直接執行/wiki-save不用先判斷有沒有價值，wiki-save自己會判斷
+- [synology-agent-workspace config 路徑](reference_synology_agent_workspace_config_paths.md) — 本機 skillsManagerPath/synologyGitBackendPath 正確值，遷移後 config.json 預設值對不上實際安裝位置
+- [git-write/git-remove 不會自動 publish](feedback_git_write_remove_not_auto_published.md) — execute-item 標記 git-backed 分支 COMPLETE 前必須額外 publish 並確認 status 乾淨，否則遠端留 dirty tree 造成後續 pull 衝突
+- [AskUserQuestion 要口語簡短](feedback_askuserquestion_plain_language.md) — 選項/問題別塞術語堆疊，先用大白話講清楚問題再問
+- [asset-storage-path: permission-lifecycle-hook-script](reference_asset_storage_path_permission-lifecycle-hook-script.md) — hook 實體安裝路徑 `~/.claude/hooks/permission-lifecycle`，含 hooks/script 子結構
+- [規則暴增真兇是專案層級 settings.local.json](project_permission_bloat_source_project_local_json.md) — delta 異常大時先分別數 user-wide vs 專案層級，別急著查 user-wide stale
+- [synology-git-backend write 需先用 -LocalFile read 登記 baseline](feedback_synology_git_backend_read_localfile_baseline.md) — 參數是 -LocalFile 不是 -LocalPath；shell redirect 讀取不會登記 baseline，write 會被拒
+- [publish -Paths 目錄尾斜線不遞迴收巢狀子目錄](feedback_synology_git_backend_publish_paths_no_recursive_glob.md) — 含子目錄的新增內容要逐檔展開路徑清單，不能用目錄前綴
+- [SendMessage 缺失/QA subagent resume 觀察集散地](reference_project_running_maintain_sendmessage_fallback.md) — 這類觀察歸屬 `project-running-maintain` 專案，寫新記錄前先去那邊查，不要在本機重複記
+- [別憑 slug 名稱字面猜規則方向](feedback_dont_infer_rule_direction_from_slug_name.md) — 用 slug 下指示寫 MEMORY 前要先讀來源全文，slug 可能記的是「已被推翻」而非「default」
+- [git push refspec 誤用 + 共用 worktree 並發](feedback_git_push_refspec_ambiguity_and_shared_worktree_race.md) — claude-skills repo：`git push origin <name>` 沒帶冒號會誤打同名本地分支；該 repo 多 session 共用同一份 working tree，push 被拒要先 fetch 比對分清楚是指令錯還是正常並發
+- [ARGUMENTS/SKILL 規則要逐字照做不可重新詮釋觸發時機](feedback_follow_argument_ruleset_literally_not_reinterpreted.md) — 「完成X後/無條件/必須」等字眼不可自行加前提延後執行，偏離會被使用者直接質問
+- [asset-storage-path: executions-dir](reference_asset_storage_path_executions-dir.md) — execute-item 的 Execution Context 目錄，`~/.claude/executions`（非 execution-context，已用 _audit.log 既存內容驗證）
+- [-Force 授權真正關鍵字是「允許」](feedback_permission_lifecycle_force_keyword_yunxu.md) — 不是「強制」；且要使用者直接打字，AskUserQuestion 答案不算數
+- [agent-space-rumi 新機器 bootstrap repo](project_agent_space_rumi_bootstrap.md) — bootstrap-install.ps1 clone 階段有 2>&1+Stop 導致 clone 中止的已知 bug，附 workaround
+- [搬移指令前先查目的地別假設是空的](feedback_verify_destination_before_move_not_assume_empty.md) — 可能前一 session 已搬過，只是刪除收尾被分類器擋下，誤判會造成重複項目
+- [synology-git-backend move 後 rename 兩半無法同次 publish](feedback_synology_git_backend_publish_paths_rename_two_halves.md) — 舊路徑父目錄已空時 git add 直接 fatal，需分兩次 publish 或直接 ssh 補 commit（2026-10-02 更新修正舊版錯誤建議）
+- [agent-framework push 側分支 merge 要用裸名稱](feedback_agent_framework_push_sidebranch_bare_name.md) — NAS 主機 origin 指向外部上游，側分支落地為本地分支非 origin/ 命名空間，merge 誤加 origin/ 前綴會失敗；免 ssh 現成路徑 git-sync-upload-ahead（會壓成單一 sync commit）
+- [別用「我接著做」結束回合](feedback_dont_end_turn_with_promise_of_next_action.md) — 沒有 tool call 的承諾＝停下，使用者曾質問；下一步明確就直接呼叫
+
+- [project-run 規則不寫進記憶](feedback_no_project_run_rules_in_memory.md) — 只寫 SKILL／SPEC／PRM item，避免各機器記憶不同造成不同結果
+- [backend baseline sidecar 綁本機 LocalFile 路徑](feedback_synology_git_backend_baseline_sidecar_bound_to_local_path.md) — 上傳來源須是當初 read 的檔；遷新遠端路徑用無 sidecar 的新複本
