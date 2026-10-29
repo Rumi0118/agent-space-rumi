@@ -80,11 +80,14 @@
   不穩定這個底層排查太瑣碎，不值得花力氣處理，直接封存，移至 `archive/`，待裁示項目由 5 項
   降為 4 項（38、39、52、53）。
 - 2026-10-07（同日第二輪，`C:\ClaudeCode` 機器，接在 synology-agent-script upload-ahead Force 修復之後）：步驟 1 wiki-save 三則筆記已發布到 agent-workspace（`172e6d2`）；步驟 2 `agent-framework` 三層收斂於 `30784eb`、`agent-space-rumi` 三層收斂於其後的新 HEAD、`agent-knowledge` NAS↔上游一致，`agent-workspace` NAS HEAD＝上游但 NAS 工作樹仍有 9 檔殘留異動＋`stash@{0}`，僅補寫 item 75 補充段落，未新增 item；步驟 3 `/framework-verify` 發現 `wiki-save-command`、`qa-coverage-verifier` 兩項 MISMATCH，`/framework-install` 後全數 `OK`；步驟 4 `/space-verify` 全 `OK`；步驟 6 `/permissions-organize` 無 stale rule、`[NO RULE]` 高頻 pattern 與 item 76 同一批（未新增規則），watermark 更新為 53、audit flag 已清。
+- 2026-10-22（併入自 memory-consolidate 專案）：`/memory-consolidate` 指令已建立並部署項目登記進 manifest；原 `personal-memory` 專案併入，`items/intent-4-default-archive-per-taxonomy.md` 移為 `backup/` 下的備份。
+- 2026-10-29（併入自 memory-consolidate 專案）：使用者裁示 `/memory-consolidate` 併入 `/close-check-rumi` 步驟 2、專案併入本專案、計畫改成一張表（`memory/PLAN.md`）不再每則一個 item；`memory-consolidate` 專案目錄移除，`backup/` 移為 `memory/backup/`。Blockers 原記載：其他三台電腦要先各跑一次 `/space-install` 取得指令，再跑 `/close-check-rumi`（步驟 2 會上傳快照）。
 
 ## 待辦
 
 | 項目 | 狀態 |
 |---|---|
+| [【高優先】/memory-consolidate 從未執行：併入 /close-check-rumi 步驟、專案併入 close-check-rumi，開始實際收集四台 MEMORY](items/close-check-rumi-item-20261029-105516-7c3e-run-memory-consolidate-and-merge-project/item.md) | 【高優先】進行中（2026-10-29 使用者指定高優先；/project-run 執行中） |
 | [封存 quiet-sprouting-magpie plan 的 publish 被自動模式分類器擋下，需要使用者一次性授權](archive/close-check-rumi-item-1-blocked-archive-publish.md) | 已解決（2026-10-03：使用者授權刪除本機來源檔，publish＋刪除兩半部均已完成，項目結案並移至 archive/） |
 | [確認 sync-status.ps1 hardcoded-remoteurl 舊項目是否已被 commit a6b80f3 解決並正式關閉](archive/close-check-rumi-item-2-confirm-close-sync-status-todo.md) | 已解決（2026-10-01：使用者授權正式關閉，`agent-workspace-maintain` 待辦已改名 `items/done-framework-lifecycle-sync-status-hardcoded-remoteurl.md` 並 push，commit `e5425be`/`00f0c7d`） |
 | [wiki-save 資產部署層與治理層版本不同步](archive/close-check-rumi-item-3-wiki-save-version-mismatch.md) | 已解決（2026-10-01：經 item 5 最新補記確認 `C:\Users\Synology\...` 的 agent-framework HEAD 已追上 origin、原 3 個 AD 檔案已不存在，問題已解除） |
