@@ -8,7 +8,7 @@ function Need([string]$escaped, [string]$label) {
     if (-not $cmd.Contains($n)) { Write-Output ('RED: commands/auto-project-run.md missing: ' + $label); exit 1 }
 }
 Need '### \u7c21\u5316\u6aa2\u67e5\uff08\[\[simply-check]]\uff09' 'simply-check section in step 1'
-Need '/home/jenkins/agent-framework/skills/simply-check' 'points at the shared simply-check asset'
+Need 'agent-framework/skills/simply-check' 'points at the shared simply-check asset'
 Need 'fresh subagent \u56de\u7b54' 'answered by a fresh subagent'
 Need '\u4e3b session \u4e0d\u81ea\u5df1\u56de\u7b54' 'main session does not answer'
 Need '\u7167 simply-check\u300cFixing a no\u300d' 'no is fixed per simply-check'
