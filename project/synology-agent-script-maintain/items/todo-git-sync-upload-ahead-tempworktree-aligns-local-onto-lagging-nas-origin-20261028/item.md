@@ -70,7 +70,7 @@ project-run 預期就是 agent 可以互相協助補足各自盲點
 5. 同一支測試 `-Only merge-ff-refused-stops` 結束碼 0：backend `merge-ff` 因 NAS 主樹有 peer 未提交的 tracked 檔而結束碼非 0 時，wrapper 不重設、不 stash、不清理；上傳前遇到則不上傳並丟出含原因的錯誤，上傳後遇到則回 `ok:false`、`reason` 為 `main-tree-not-fast-forwarded`；兩種情況本機 HEAD 都不變。
 6. 同一支測試以下既有離線案例各自 `-Only` 執行結束碼皆 0（與基準線相比沒有新增紅）：`git-show-lf-normalization`、`trailing-blank-lines-preserved`、`filemap-and-delete-dispatch`、`local-align-after-success`、`dirty-worktree-aborts`、`force-forwarded`、`tempworktree-forwarded`、`base-commit-forwarded`、`diverged-refused`、`fetch-failed-refused`；其中 `diverged-refused` 若因新行為（可 rebase 的分岔改為自動 rebase）需改寫，改寫後仍須斷言「rebase 衝突或工作樹 dirty 時拒絕且不上傳」。
 7. `run-self-tests.ps1 -AssetPath skill/synology-agent-script`（execute-item 的腳本）的輸出中，`tests/self/upload-ahead-publish-chain.ps1` 為 `GREEN`，且每個在基準線（記錄於本 item `## Session Log` 的 baseline 區塊）為 GREEN 的 self-test 仍為 GREEN（基準線原本 RED 的 lint 類測試已另開 item `todo-synology-agent-script-self-tests-lint-reds-20261028`，不在本 run 修）；`upload-ahead-publish-chain.ps1` 以 AST／文字檢查：新 helper 存在並接在 Do-GitSyncUploadAhead 的上傳呼叫前後正確位置、`describe` 的 `actions` 清單與 v1.3.9 相同（沒有新增 action）、wrapper 標頭版本、`describe` 版本、SKILL.md frontmatter 版本三者同為 `v1.4.0`、SKILL.md 含 `merge-ff`、`verify-published`、`rebase`、`unpublished-local-commits`、`main-tree-not-fast-forwarded`、`published_sha` 字樣。
-8. 在 agent-space-rumi repo 根目錄執行 `git diff --quiet a363697e94e2bd2747a752bc464cb530d18fb68e..HEAD -- skill/synology-git-backend`，結束碼 0（backend 本體與其 SKILL 未被更動；SPEC §2.1、TARGET 分工）；且執行 `git diff --quiet a363697e94e2bd2747a752bc464cb530d18fb68e..HEAD -- skill project ':(exclude)skill/synology-agent-script' ':(exclude)project/synology-agent-script-maintain'`，結束碼 0（§2.4：不碰 peer 的檔案、沒有範圍外的改動）。
+8. 在 agent-space-rumi repo 根目錄執行 `git diff --quiet 127198cf5df0f8bd9039386f3a036d21429820cc..4af714e2e8fd579e787acfab66b6f3ce9c7c903f -- skill/synology-git-backend`，結束碼 0（backend 本體與其 SKILL 未被更動；SPEC §2.1、TARGET 分工）；且執行 `git diff --quiet 127198cf5df0f8bd9039386f3a036d21429820cc..4af714e2e8fd579e787acfab66b6f3ce9c7c903f -- skill project ':(exclude)skill/synology-agent-script' ':(exclude)project/synology-agent-script-maintain'`，結束碼 0（§2.4：不碰 peer 的檔案、沒有範圍外的改動）。兩個 hash 是這次發布的前後：前者是發布前的上游 tip（含 peer 在本 run 期間已發布的 commit），後者是本 run 發布的 commit。
 9. wrapper 原始碼中，新增的 git 與 backend 呼叫只有：`git fetch`、`git rebase`（含 `--abort`）、`git branch`（備份）、`git checkout -B`（沿用既有 `New-SyncBackupBranch`）、`git rev-list`／`rev-parse`／`merge-base`，以及 backend 動作 `nas-rev-sync`、`merge-ff`、`sync-upload-ahead`、`verify-published`；沒有 `reset`、`stash`、`clean`、`push --force`、`-Force` 之外新增的強制旗標、原生 `ssh`／`scp`。證據：`tests/self/upload-ahead-publish-chain.ps1` 對這些字串的 AST 檢查為 `GREEN`。
 10. 本 item `## 併入項目對照` 一節有 4 列，各列指出該併入 item 的需求句、對應的 wrapper 行為、對應的測試案例名稱（須是標準 1 到 5 或標準 6 列的案例名）；是的條件：4 列都有這三欄且測試案例名在 `tests/git-sync-upload-ahead.tests.ps1` 中存在。
 11. `skill/synology-agent-script/USER-PROMPT.md` 末尾附有本 item 的 `## 使用者原話（2026-10-29 /project-run，逐字）` 區塊內容（逐字相同）。
@@ -1037,6 +1037,64 @@ exit=0
 
 
 - 2026-10-29 關聯檢查（最終，上面 `check-references (all changed paths, final)` 紀錄，`CHECK-REFERENCES: exit=0 paths=10 files=28`；`-Paths` 為所有仍存在的變更路徑，被改名的舊 item 路徑已不存在故不能傳）新增的 8 個檔案逐檔結論：project/close-check-rumi/items/README.md、project/memory-consolidate/items/README.md、project/space-install/items/README.md、project/synology-agent-script-maintain/items/README.md、project/todo-report/items/README.md、project/space-install/README.md、project/synology-agent-script-maintain/README.md、project/todo-report/README.md、skill/auto-project-run/README.md：命中的只是 `README.md`／`STATE.md` 的通用說明或 items 索引說明，與 git-sync-upload-ahead 的行為無關，語意仍成立；其餘 20 檔的結論見上一條
+
+Label: criterion 8 (backend untouched)
+Recorded command: git -C C:\Users\Synology\.claude\agent-space-rumi diff --quiet 127198cf5df0f8bd9039386f3a036d21429820cc..4af714e2e8fd579e787acfab66b6f3ce9c7c903f -- skill/synology-git-backend
+```text
+(no output)
+```
+exit=0
+
+Label: criterion 8 (no out-of-scope change)
+Recorded command: git -C C:\Users\Synology\.claude\agent-space-rumi diff --quiet 127198cf5df0f8bd9039386f3a036d21429820cc..4af714e2e8fd579e787acfab66b6f3ce9c7c903f -- skill project :(exclude)skill/synology-agent-script :(exclude)project/synology-agent-script-maintain
+```text
+(no output)
+```
+exit=0
+
+Label: GREEN it-6 after the criterion 8 base amendment
+Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\Synology\.claude\execution-contexts\feat-artifacts\exec-20261029-sas-publish-chain\it-6.ps1
+```text
+GREEN archive-move-cwd-guard.ps1
+GREEN archive-move-dest-config.ps1
+GREEN get-config-backfills-missing-fields.ps1
+RED local-readme-matches-remote-noop-confirmed.ps1: network/remote command in source ('ssh'); a self-test only reads the local working tree
+RED nas-leg-msys-warning.ps1: reads outside the repo ('C:/Program'); a self-test only reads files committed inside the repo
+GREEN nas-unreachable-classification.ps1
+RED ps1-ascii-and-portability.ps1: reads outside the repo ('C:\\\\Users\\\\[A-Za-z0-9_'); a self-test only reads files committed inside the repo
+GREEN readme-describe-manifest-actions.ps1
+RED readme-shared-config-backend-transport.ps1: network/remote command in source ('SSH'); a self-test only reads the local working tree
+GREEN readme-skills-actions-and-delete-archive.ps1
+GREEN script-version-v1-3-8.ps1
+RED skill-md-seven-classifications.ps1: reads outside the repo ('C:\\\\Users\\\\[A-Za-z0-9_'); a self-test only reads files committed inside the repo
+RED synology-git-backend-invariants-reverified.ps1: network/remote command in source ('git fetch'); a self-test only reads the local working tree
+GREEN upload-ahead-publish-chain.ps1
+GREEN upload-base-real-tip.ps1
+GREEN upload-guard-wrapper-base-commit.ps1
+SELF-TESTS: run=16 green=10 red=6
+SELF-TESTS-EXIT: 1
+case git-show-lf-normalization exit 0
+case trailing-blank-lines-preserved exit 0
+case filemap-and-delete-dispatch exit 0
+case local-align-after-success exit 0
+case dirty-worktree-aborts exit 0
+case force-forwarded exit 0
+case tempworktree-forwarded exit 0
+case base-commit-forwarded exit 0
+case diverged-refused exit 0
+case fetch-failed-refused exit 0
+case main-tree-lags-upstream-refused exit 0
+backend untouched (git diff --quiet exit 0)
+no out-of-scope change (git diff --quiet exit 0)
+IT-6 GREEN
+```
+exit=0
+
+
+
+
+- 2026-10-29 branch publish-chain 發布（用 v1.4.0 wrapper 自己發布，`git-sync-upload-ahead -TempWorktree`）：第一次呼叫在 rebase 衝突時照設計拒絕並 abort、本機不變（上游已有 peer 的 4 個 commit，`project/synology-agent-script-maintain/STATE.md` 同一表尾衝突）；我手動 `git rebase origin/master` 保留雙方列、`-FixOrphan` 修表頭計數後，第二次呼叫一次走完：`{"ok":true,...,"head_sha":"4af714e2e8fd579e787acfab66b6f3ce9c7c903f","published_sha":"4af714e2e8fd579e787acfab66b6f3ce9c7c903f","upstream_tip":"4af714e2e8fd579e787acfab66b6f3ce9c7c903f","verified":true}`，上游 `127198c..4af714e`
+- 2026-10-29 Contract 修正（SKILL §15 第 6 點）：標準 8 的 `git diff` 比較基底由 `a363697...` 改為發布前後兩個固定 hash（`127198cf...` 到 `4af714e2...`）。原因：發布時上游已含 peer 在本 run 期間發布的 commit（memory-consolidate、close-check-rumi 專案），以 `a363697` 為基底會把 peer 的合法變更算成本 run 的範圍外改動；兩個固定 hash 加路徑範圍仍是客觀可判定。只改證據基底，標準本意（backend 未動、無範圍外改動）不變；`it-6.ps1` 與上面的 `criterion 8` 紀錄同步改用新基底並 GREEN
 
 ## Contract review log
 
