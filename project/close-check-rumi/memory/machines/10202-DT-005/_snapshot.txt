@@ -1,0 +1,5 @@
+machine=10202-DT-005
+snapshot_at=2026-10-29T12:15:19+0800
+file_count=11
+projects=C--ClaudeCode
+redacted=0

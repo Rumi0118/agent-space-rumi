@@ -1,0 +1,10 @@
+- [SSH 遠端主機連線資訊](reference_remote_git_host.md) — rumi725p.synology.me:23231，root 無密碼登入，Synology NAS
+- [TODO 同步目標](reference_todo_sync_target.md) — remote-git，遠端路徑 /home/jenkins/claude-skills/TODO.md
+- [asset-storage-path SKILL](reference_asset_storage_path.md) — 取代 asset-local-path，資產抽象路徑解析，可插拔 backend
+- [synology-git-backend-script 本機位置](reference_asset_storage_path_synology-git-backend-script.md) — ~/.claude/scripts/synology-git-backend/synology-git-backend.ps1
+- [claude-skills-repo 遠端位置](reference_asset_storage_path_claude-skills-repo.md) — rumi725p.synology.me:23231，/home/jenkins/claude-skills，synology-git backend
+- [synology-git-backend-tool 安裝資訊](reference_synology_git_backend_tool.md) — v1.6.0，安裝路徑、allow rule、安裝日期 2026-08-07
+- [reference-sync-tool 首選同步工具](reference_sync_tool.md) — synology-git-backend.ps1 為當前首選 Synology git 工具
+- [agent-workspace/agent-space-rumi 自動 commit/push](feedback_agent_workspace_auto_commit_push.md) — 限這兩個 repo，自動 commit，push 走 synology-git-backend，不必詢問
+- [兩套測試環境完全分開](feedback_two_test_environments.md) — 網段、Jenkins 主機、攝影機都不同；涉及 Jenkins/攝影機先分清屬哪套
+- [依 SPEC 決定，不整批問使用者](feedback_decide_by_spec_not_user.md) — 需裁示的設計取捨依 SPEC 自行決定，不減驗證下簡單化
