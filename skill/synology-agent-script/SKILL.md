@@ -1,7 +1,7 @@
 ---
 name: synology-agent-script
 description: Unified agent CLI for general local file operations on this machine (skills-* / memory-* / archive-move / guarded-replace / git-sync-* actions). Split out of synology-git-tools -- git-* and todo-* responsibilities live elsewhere (synology-git-backend.ps1 directly, or script-steward.ps1). Boundary: this script owns local file manipulation and plain (non-git) file transfer to NAS shares, plus the local-clone-vs-NAS sync orchestration (git-sync-*) that calls into the backend for its NAS-side leg; synology-git-backend.ps1 owns the git/ssh-backed mutations themselves. The two collaborate (e.g. skills-delete and git-sync-* both call into the backend) but don't duplicate each other's scope.
-version: v1.3.9
+version: v1.4.0
 metadata:
   asset_type: script
   asset_class: script
@@ -146,10 +146,12 @@ never be satisfied and protects nothing here. An ancestor check replaces it:
 the action first fetches `origin/<branch>` (a failed fetch is fail-closed: it
 refuses before any backend call, because a stale ref would make the check
 unreliable), then runs `git merge-base --is-ancestor origin/<branch> HEAD`; if
-`origin/<branch>` is not an ancestor of HEAD (the clone has DIVERGED), it
-refuses and tells the caller to merge `origin/<branch>` first (`git merge`;
-`git-sync-test-merge` only previews it), so a forced upload does not overwrite
-NAS-side commits the clone has not seen. The guard has known limits: it does
+`origin/<branch>` is not an ancestor of HEAD (the clone has DIVERGED), it does
+not upload over the NAS-side commits the clone has not seen: since v1.4.0 a
+diverged clone with a clean working tree is rebased onto `origin/<branch>`
+first (see below), and only a dirty tree or a conflicting rebase refuses (merge
+`origin/<branch>` yourself with `git merge`; `git-sync-test-merge` only
+previews it). The guard has known limits: it does
 not lock the NAS between the check and the upload, and it only sees committed
 NAS state, so uncommitted changes in the NAS working tree for the same path are
 not detected.
@@ -165,11 +167,54 @@ closed instead of uploading unguarded.
 Since v1.3.9 the call also reads the real upstream tip from the NAS leg
 (`nas-rev-sync` `upstream_sha`) and compares it with that base before anything
 is uploaded. When the NAS main tree lags upstream, the base from `origin/<branch>`
-is not the real tip: the call stops with `MAIN TREE LAGS UPSTREAM`, uploads
-nothing, and names the remedy: run the backend `merge-ff -BranchName
-origin/<branch>`, then `git fetch origin`, then retry. A main tree ahead of
-upstream stops with `NOT PUSHED TO UPSTREAM`; a real tip that cannot be read
-fails closed (the upstream cannot be verified).
+is not the real tip: that case is handled by the v1.4.0 chain below (v1.3.9
+only stopped with `MAIN TREE LAGS UPSTREAM` and named the remedy). A main tree
+ahead of upstream stops with `NOT PUSHED TO UPSTREAM`; a real tip that cannot
+be read fails closed (the upstream cannot be verified).
+
+Since v1.4.0 `git-sync-upload-ahead` walks the whole publish chain itself,
+using only existing backend actions (`nas-rev-sync`, `merge-ff`,
+`sync-upload-ahead`, `verify-published`) and non-destructive git commands; no
+action was added and the backend is unchanged. In order:
+
+1. Before the upload: when the NAS leg shows the NAS main tree (the clone's
+   `origin`) strictly behind the real upstream tip (`MAIN TREE LAGS UPSTREAM`),
+   run the backend `merge-ff -BranchName origin/<branch>` (fast-forward only,
+   no push) and `git fetch origin`, so `origin/<branch>` is the real tip and
+   the `-BaseCommit` above is right. If the backend refuses (for example
+   another session's uncommitted tracked files on the NAS main tree), nothing
+   is uploaded, nothing is reset, stashed or cleaned, and the error carries the
+   refusal text.
+2. A diverged clone (`origin/<branch>` not an ancestor of HEAD) with a clean
+   working tree gets a `backup/pre-rebase-<yyyyMMdd-HHmmss>` branch at its HEAD
+   and its commits are rebased onto `origin/<branch>`; only its own commits'
+   files are uploaded. A dirty working tree is not rebased and a conflicting
+   rebase is aborted; both refuse with the local branch unchanged and nothing
+   uploaded.
+3. The upload reads each file from the HEAD sha taken just before it
+   (`git show <sha>:<path>`), not from whatever HEAD is later.
+4. After the upload: if the NAS main tree still lags (always after
+   `-TempWorktree`), `merge-ff -BranchName origin/<branch>` again and fetch;
+   the published commit (the backend's `PUBLISHED sha:`, else the origin tip)
+   must be on `origin/<branch>`, and the backend `verify-published -Commit
+   <sha>` must confirm it on upstream.
+5. Only then is the local clone aligned (backup `backup/pre-sync-*`, then
+   `checkout -B <branch> origin/<branch>`), and only with a clean working tree
+   and no local commit outside this upload. The result JSON reports `head_sha`
+   (the new upstream tip), `upstream_tip`, `published_sha` and `verified:true`.
+
+A failed alignment returns `ok:false` with a `reason` and leaves the local
+clone untouched: `main-tree-not-fast-forwarded` (the backend refused
+`merge-ff`; the upload itself is already published), `verify-published-failed`,
+`published-not-on-origin`, `dirty-worktree` (as before, exit 0),
+`unpublished-local-commits` (another session's commits in the same clone,
+listed by sha in `unpublished_commits`, which aligning would drop) and
+`head-not-upstream-tip`. Every `ok:false` except `dirty-worktree` exits 1.
+Tests: `tests/git-sync-upload-ahead.tests.ps1 -Only
+lagging-main-tree-merge-ff | diverged-rebase-publish | align-to-published-tip |
+unpublished-local-commit-kept | merge-ff-refused-stops | diverged-refused`
+(offline, `tests/fixtures/stub-backend-chain.ps1` models upstream, the NAS main
+tree and the clone with bare repos) and `tests/self/upload-ahead-publish-chain.ps1`.
 
 Every realignment (`git-sync-ff`, and the auto-align paths of `git-sync-
 test-merge` / `git-sync-upload-ahead`) first creates a timestamped

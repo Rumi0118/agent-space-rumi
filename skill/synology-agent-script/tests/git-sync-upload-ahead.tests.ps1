@@ -16,6 +16,8 @@
 #               filemap-and-delete-dispatch |
 #               local-align-after-success | dirty-worktree-aborts |
 #               force-forwarded | tempworktree-forwarded | base-commit-forwarded | diverged-refused | fetch-failed-refused |
+#               main-tree-lags-upstream-refused | lagging-main-tree-merge-ff | diverged-rebase-publish | align-to-published-tip |
+#               unpublished-local-commit-kept | merge-ff-refused-stops | e2e-tempworktree-lag-heal |
 #               end-to-end-disposable-repo-lf-roundtrip |
 #               e2e-modify-tracked-file | all
 #        (default: all)
@@ -79,15 +81,25 @@ function New-StubConfig {
         '    [switch]$Force,',
         '    [string]$BaseCommit,',
         '    [switch]$TempWorktree,',
-        '    [string]$BranchName',
+        '    [string]$BranchName,',
+        '    [string]$Commit',
         ')',
         '$ErrorActionPreference = ''Stop''',
         '# v1.3.9: the wrapper reads the real upstream tip from the NAS leg first. Answered without touching invocations.log / report.json.',
+        '# v1.4.0: the wrapper reads it again after the upload, so with GSUA_STUB_LIVE_ORIGIN (the clone''s origin, a bare repo that stands for both',
+        '# the main tree and upstream) the answer follows that repo live; GSUA_STUB_UPSTREAM_OVERRIDE still pins a lagging main tree.',
         'if ($Action -eq ''nas-rev-sync'') {',
         '    $tipSha = $env:GSUA_STUB_UPSTREAM_SHA',
-        '    Write-Output ((@{ dirty = $false; dirty_files = @(); head_sha = $(if ($env:GSUA_STUB_MAIN_HEAD) { $env:GSUA_STUB_MAIN_HEAD } else { $tipSha }); upstream_sha = $tipSha; ahead = 0; behind = 0; counts_known = $true } | ConvertTo-Json -Compress))',
+        '    $headSha = $(if ($env:GSUA_STUB_MAIN_HEAD) { $env:GSUA_STUB_MAIN_HEAD } else { $tipSha })',
+        '    if ($env:GSUA_STUB_LIVE_ORIGIN -and -not $env:GSUA_STUB_UPSTREAM_OVERRIDE) {',
+        '        $lsr = (& git ls-remote $env:GSUA_STUB_LIVE_ORIGIN refs/heads/master 2>$null | Select-Object -First 1)',
+        '        if ($lsr) { $tipSha = ("$lsr" -split ''\s+'')[0]; $headSha = $tipSha }',
+        '    }',
+        '    Write-Output ((@{ dirty = $false; dirty_files = @(); head_sha = $headSha; upstream_sha = $tipSha; ahead = 0; behind = 0; counts_known = $true } | ConvertTo-Json -Compress))',
         '    exit 0',
         '}',
+        '# v1.4.0: merge-ff (the wrapper heals a lagging main tree) and verify-published are answered without touching invocations.log.',
+        'if ($Action -eq ''merge-ff'' -or $Action -eq ''verify-published'') { exit 0 }',
         '$captureDir = $env:GSUA_STUB_CAPTURE_DIR',
         'if (-not $captureDir) { Write-Error "GSUA_STUB_CAPTURE_DIR not set"; exit 9 }',
         'New-Item -ItemType Directory -Path $captureDir -Force | Out-Null',
@@ -197,12 +209,23 @@ function Invoke-GitSyncUploadAhead {
         $mainTip = if ($lsr) { ("$lsr" -split '\s+')[0] } else { ("$(& git -C $ClonePath rev-parse --verify "origin/$Branch^{commit}" 2>$null)").Trim() }
     } finally { $ErrorActionPreference = $prevEapTip }
     $tipNow = if ($env:GSUA_STUB_UPSTREAM_OVERRIDE) { $env:GSUA_STUB_UPSTREAM_OVERRIDE } else { $mainTip }
+    # v1.4.0: the wrapper only aligns onto an origin that holds the published commit, so the stub backend simulates the NAS side of the upload
+    # (pushes the clone's HEAD into origin) unless a case sets its own GSUA_STUB_PUSH_* values.
+    $savedPush = @{}
+    foreach ($pn in @('GSUA_STUB_PUSH_SOURCE', 'GSUA_STUB_PUSH_TARGET', 'GSUA_STUB_PUSH_BRANCH')) { $savedPush[$pn] = [Environment]::GetEnvironmentVariable($pn) }
+    if (-not $env:GSUA_STUB_PUSH_SOURCE) {
+        $env:GSUA_STUB_PUSH_SOURCE = $ClonePath
+        $env:GSUA_STUB_PUSH_TARGET = ("$(& git -C $ClonePath remote get-url origin 2>$null)").Trim()
+        $env:GSUA_STUB_PUSH_BRANCH = $Branch
+    }
+    $prevLive = $env:GSUA_STUB_LIVE_ORIGIN
+    $env:GSUA_STUB_LIVE_ORIGIN = ("$(& git -C $ClonePath remote get-url origin 2>$null)").Trim()
     $prevMain = $env:GSUA_STUB_MAIN_HEAD
     $env:GSUA_STUB_MAIN_HEAD = $mainTip
     $env:GSUA_STUB_UPSTREAM_SHA = $tipNow
     $prevEAP = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
-    try { $out = & powershell.exe @cmdArgs 2>&1 } finally { $ErrorActionPreference = $prevEAP; $env:GSUA_STUB_UPSTREAM_SHA = $prevTip; $env:GSUA_STUB_MAIN_HEAD = $prevMain }
+    try { $out = & powershell.exe @cmdArgs 2>&1 } finally { $ErrorActionPreference = $prevEAP; $env:GSUA_STUB_UPSTREAM_SHA = $prevTip; $env:GSUA_STUB_MAIN_HEAD = $prevMain; $env:GSUA_STUB_LIVE_ORIGIN = $prevLive; foreach ($pn in $savedPush.Keys) { [Environment]::SetEnvironmentVariable($pn, $savedPush[$pn]) } }
     return [ordered]@{ out = ($out -join "`n"); exit_code = $LASTEXITCODE }
 }
 
@@ -469,11 +492,55 @@ if ($Only -eq 'diverged-refused' -or $Only -eq 'all') {
     Write-Host "--- diverged-refused ---"
     # Because the backend is always called with -Force, the baseline guard no
     # longer protects against uploading old content over NAS-only changes.
-    # The action must refuse when origin/<branch> is not an ancestor of HEAD.
+    # v1.4.0: a diverged clone is rebased onto origin/<branch> when that is clean (see diverged-rebase-publish); what stays refused, with
+    # nothing uploaded and HEAD where it was: (a) the rebase conflicts (aborted), (b) the working tree is dirty (not rebased at all).
     $fx = New-BareFixture
     $capDir = Join-Path $fx.tmp 'capture'
     try {
-        # A second writer advances the NAS branch with a commit the clone lacks.
+        # A second writer advances the NAS branch with a commit that edits keep.txt, which the clone edits too: the rebase conflicts.
+        Push-Location $fx.seed
+        try {
+            [IO.File]::WriteAllText((Join-Path $fx.seed 'keep.txt'), "keep-nas`n", [Text.UTF8Encoding]::new($false))
+            git add -A
+            git commit -q -m "nas-side commit the clone does not have"
+            Invoke-GitQuiet @('push', '-q', 'origin', 'HEAD:master')
+        } finally { Pop-Location }
+
+        $headBefore = ''
+        Push-Location $fx.clone
+        try {
+            git config core.autocrlf false
+            [IO.File]::WriteAllText((Join-Path $fx.clone 'keep.txt'), "keep-v2`n", [Text.UTF8Encoding]::new($false))
+            git add -A
+            git commit -q -m "local ahead: diverged from origin"
+            $headBefore = (& git rev-parse HEAD | Select-Object -Last 1)
+        } finally { Pop-Location }
+
+        $env:GSUA_STUB_CAPTURE_DIR = $capDir
+        $cfgPath = New-StubConfig -TmpDir $fx.tmp -CaptureDir $capDir
+        $res = Invoke-GitSyncUploadAhead -ClonePath $fx.clone -ConfigPath $cfgPath
+        Write-Host $res.out
+        Assert-True ($res.exit_code -ne 0) "diverged upload with a rebase conflict must exit non-zero"
+        Assert-True ($res.out -match '(?i)diverge') "output must say the branch has diverged -- actual: $($res.out)"
+        Assert-True ($res.out -match '(?i)rebas') "output must say the rebase conflicted -- actual: $($res.out)"
+        Assert-True ($res.out -match '(?i)merge') "output must tell the caller to merge first -- actual: $($res.out)"
+        Assert-True (-not (Test-Path (Join-Path $capDir 'invocations.log'))) "backend must NOT be invoked when the rebase conflicted"
+        Push-Location $fx.clone
+        try {
+            Assert-Equal $headBefore ((& git rev-parse HEAD | Select-Object -Last 1)) "HEAD must be unchanged after the aborted rebase"
+            $st = @(& git status --porcelain | Where-Object { $_ -ne '' })
+            Assert-True ($st.Count -eq 0) "working tree must be clean after the aborted rebase -- $($st -join ',')"
+            Assert-True (-not (Test-Path (Join-Path $fx.clone '.git\rebase-merge')) -and -not (Test-Path (Join-Path $fx.clone '.git\rebase-apply'))) "no rebase may be left in progress"
+        } finally { Pop-Location }
+    } finally {
+        Remove-Item Env:\GSUA_STUB_CAPTURE_DIR -ErrorAction SilentlyContinue
+        Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue
+    }
+
+    # (b) dirty working tree: a clean-looking rebase is still not attempted
+    $fx = New-BareFixture
+    $capDir = Join-Path $fx.tmp 'capture'
+    try {
         Push-Location $fx.seed
         try {
             [IO.File]::WriteAllText((Join-Path $fx.seed 'nas-only.txt'), "nas-only`n", [Text.UTF8Encoding]::new($false))
@@ -481,23 +548,31 @@ if ($Only -eq 'diverged-refused' -or $Only -eq 'all') {
             git commit -q -m "nas-side commit the clone does not have"
             Invoke-GitQuiet @('push', '-q', 'origin', 'HEAD:master')
         } finally { Pop-Location }
-
+        $headBefore = ''
         Push-Location $fx.clone
         try {
             git config core.autocrlf false
             [IO.File]::WriteAllText((Join-Path $fx.clone 'keep.txt'), "keep-v2`n", [Text.UTF8Encoding]::new($false))
             git add -A
             git commit -q -m "local ahead: diverged from origin"
+            $headBefore = (& git rev-parse HEAD | Select-Object -Last 1)
+            Add-Content -Path (Join-Path $fx.clone 'gone.txt') -Value 'uncommitted-edit' -Encoding ASCII
         } finally { Pop-Location }
-
         $env:GSUA_STUB_CAPTURE_DIR = $capDir
         $cfgPath = New-StubConfig -TmpDir $fx.tmp -CaptureDir $capDir
         $res = Invoke-GitSyncUploadAhead -ClonePath $fx.clone -ConfigPath $cfgPath
         Write-Host $res.out
-        Assert-True ($res.exit_code -ne 0) "diverged upload must exit non-zero"
+        Assert-True ($res.exit_code -ne 0) "diverged upload with a dirty working tree must exit non-zero"
         Assert-True ($res.out -match '(?i)diverge') "output must say the branch has diverged -- actual: $($res.out)"
-        Assert-True ($res.out -match '(?i)merge') "output must tell the caller to merge first -- actual: $($res.out)"
-        Assert-True (-not (Test-Path (Join-Path $capDir 'invocations.log'))) "backend must NOT be invoked when origin is not an ancestor of HEAD"
+        Assert-True ($res.out -match 'gone\.txt') "output must list the dirty file -- actual: $($res.out)"
+        Assert-True (-not (Test-Path (Join-Path $capDir 'invocations.log'))) "backend must NOT be invoked when the diverged clone is dirty"
+        Push-Location $fx.clone
+        try {
+            Assert-Equal $headBefore ((& git rev-parse HEAD | Select-Object -Last 1)) "HEAD must be unchanged"
+            $bk = @(& git branch --list 'backup/*' | Where-Object { $_ -ne '' })
+            Assert-True ($bk.Count -eq 0) "no backup branch may be created when nothing is rebased -- $($bk -join ',')"
+            Assert-True ((Get-Content (Join-Path $fx.clone 'gone.txt') -Raw) -match 'uncommitted-edit') "the uncommitted edit must still be there"
+        } finally { Pop-Location }
     } finally {
         Remove-Item Env:\GSUA_STUB_CAPTURE_DIR -ErrorAction SilentlyContinue
         Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue
@@ -668,6 +743,274 @@ if ($Only -eq 'dirty-worktree-aborts' -or $Only -eq 'all') {
 }
 
 # =========================================================================
+# v1.4.0 publish-chain cases. Topology: upstream.git (true upstream) <- nas.git (the NAS main tree, the clone's origin) <- clone.
+# The stub backend is tests/fixtures/stub-backend-chain.ps1 (nas-rev-sync / merge-ff / sync-upload-ahead / verify-published against the two bare repos).
+
+function New-ChainFixture {
+    $tmp = New-TempDir
+    $up = Join-Path $tmp 'upstream.git'
+    $nas = Join-Path $tmp 'nas.git'
+    $seed = Join-Path $tmp 'seed'
+    $clone = Join-Path $tmp 'clone'
+    Invoke-GitQuiet @('init', '-q', '--bare', $up)
+    Invoke-GitQuiet @('init', '-q', '-b', 'master', $seed)
+    Push-Location $seed
+    try {
+        git config core.autocrlf false
+        git config user.email test@example.com
+        git config user.name test
+        [IO.File]::WriteAllText((Join-Path $seed 'keep.txt'), "keep`n", [Text.UTF8Encoding]::new($false))
+        [IO.File]::WriteAllText((Join-Path $seed 'gone.txt'), "gone`n", [Text.UTF8Encoding]::new($false))
+        git add -A
+        git commit -q -m init
+        git remote add origin $up
+        Invoke-GitQuiet @('push', '-q', 'origin', 'HEAD:master')
+    } finally { Pop-Location }
+    Invoke-GitQuiet @('clone', '-q', '--bare', $up, $nas)
+    Invoke-GitQuiet @('clone', '-q', $nas, $clone)
+    Push-Location $clone
+    try {
+        git config user.email test@example.com
+        git config user.name test
+        git config core.autocrlf false
+        Invoke-GitQuiet @('checkout', '-q', '-B', 'master')
+        Invoke-GitQuiet @('checkout', '-f', 'HEAD', '--', '.')
+    } finally { Pop-Location }
+    return [ordered]@{ tmp = $tmp; up = $up; nas = $nas; seed = $seed; clone = $clone }
+}
+
+function Add-UpstreamCommit {
+    # A peer publishes straight to upstream: the NAS main tree (nas.git) does not move, so it lags.
+    param($Fx, [string]$File, [string]$Text)
+    Push-Location $Fx.seed
+    try {
+        [IO.File]::WriteAllText((Join-Path $Fx.seed $File), $Text, [Text.UTF8Encoding]::new($false))
+        git add -A
+        git commit -q -m "peer: $File"
+        Invoke-GitQuiet @('push', '-q', 'origin', 'HEAD:master')
+    } finally { Pop-Location }
+}
+
+function Add-LocalCommit {
+    param($Fx, [string]$File, [string]$Text, [string]$Message = 'local ahead')
+    Push-Location $Fx.clone
+    try {
+        [IO.File]::WriteAllText((Join-Path $Fx.clone $File), $Text, [Text.UTF8Encoding]::new($false))
+        git add -A
+        git commit -q -m $Message
+    } finally { Pop-Location }
+}
+
+function Get-GitOut {
+    param([string]$Repo, [string[]]$GitArgs)
+    $prevEAP = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try { $o = & git -C $Repo @GitArgs 2>$null } finally { $ErrorActionPreference = $prevEAP }
+    return (@($o) -join "`n").Trim()
+}
+
+function New-ChainConfig {
+    param($Fx)
+    $stubSrc = Join-Path $PSScriptRoot 'fixtures\stub-backend-chain.ps1'
+    $stubPath = Join-Path $Fx.tmp 'stub-backend-chain.ps1'
+    Copy-Item -LiteralPath $stubSrc -Destination $stubPath -Force
+    $cfg = [ordered]@{
+        remoteHost = 'stub-host'; port = 1; sshUser = 'stub'; sshKey = 'stub-key'; remoteRoot = '/stub/root'
+        remoteSkillsPrefix = '03-skills'; localSkillsDir = $Fx.tmp; synologyGitBackendPath = $stubPath; skillsManagerPath = $stubPath
+    }
+    $cfgPath = Join-Path $Fx.tmp 'config.json'
+    [IO.File]::WriteAllText($cfgPath, ($cfg | ConvertTo-Json), [Text.UTF8Encoding]::new($false))
+    return $cfgPath
+}
+
+function Invoke-ChainWrapper {
+    # Runs the wrapper against the chain fixture. Returns out, exit_code, json (the last JSON line of the output, or $null) and the
+    # stub's actions.log lines (one per backend call).
+    param($Fx, [string]$ConfigPath, [switch]$TempWorktree, [hashtable]$StubEnv = @{})
+    $capDir = Join-Path $Fx.tmp 'capture'
+    $names = @('GSUA_STUB_NAS_GIT', 'GSUA_STUB_UPSTREAM_GIT', 'GSUA_STUB_CAPTURE_DIR') + @($StubEnv.Keys)
+    $saved = @{}
+    foreach ($n in $names) { $saved[$n] = [Environment]::GetEnvironmentVariable($n) }
+    [Environment]::SetEnvironmentVariable('GSUA_STUB_NAS_GIT', $Fx.nas)
+    [Environment]::SetEnvironmentVariable('GSUA_STUB_UPSTREAM_GIT', $Fx.up)
+    [Environment]::SetEnvironmentVariable('GSUA_STUB_CAPTURE_DIR', $capDir)
+    foreach ($k in $StubEnv.Keys) { [Environment]::SetEnvironmentVariable($k, [string]$StubEnv[$k]) }
+    $cmdArgs = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $scriptPath, '-Action', 'git-sync-upload-ahead', '-RepoName', 'fixture-repo',
+                 '-ClonePath', $Fx.clone, '-RemoteRoot', '/stub/root', '-Branch', 'master', '-ConfigPath', $ConfigPath)
+    if ($TempWorktree) { $cmdArgs += '-TempWorktree' }
+    $prevEAP = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try { $out = @(& powershell.exe @cmdArgs 2>&1); $code = $LASTEXITCODE } finally {
+        $ErrorActionPreference = $prevEAP
+        foreach ($n in $names) { [Environment]::SetEnvironmentVariable($n, $saved[$n]) }
+    }
+    $lines = @($out | ForEach-Object { "$_" })
+    $json = $null
+    foreach ($l in $lines) { if ($l.TrimStart().StartsWith('{')) { try { $json = $l | ConvertFrom-Json } catch { } } }
+    $actions = @()
+    $logPath = Join-Path $capDir 'actions.log'
+    if (Test-Path $logPath) { $actions = @(Get-Content -LiteralPath $logPath) }
+    return [ordered]@{ out = ($lines -join "`n"); exit_code = $code; json = $json; actions = $actions }
+}
+
+function Get-ActionIndex {
+    param($Actions, [string]$Name)
+    for ($i = 0; $i -lt $Actions.Count; $i++) { if ($Actions[$i] -like "$Name|*") { return $i } }
+    return -1
+}
+
+# =========================================================================
+if ($Only -eq 'lagging-main-tree-merge-ff' -or $Only -eq 'all') {
+    Write-Host "--- lagging-main-tree-merge-ff ---"
+    # The NAS main tree lags upstream (a peer published straight to upstream). The clone already holds the upstream tip locally, so its
+    # own commit is a pure fast-forward range once the main tree is caught up. The wrapper must run merge-ff -BranchName origin/<branch>
+    # itself before the upload, and upload with -BaseCommit equal to the real upstream tip.
+    $fx = New-ChainFixture
+    try {
+        Add-UpstreamCommit -Fx $fx -File 'peer.txt' -Text "peer`n"
+        Invoke-GitQuiet @('-C', $fx.clone, 'fetch', '-q', $fx.up, 'master')
+        Invoke-GitQuiet @('-C', $fx.clone, 'merge', '-q', '--ff-only', 'FETCH_HEAD')
+        Add-LocalCommit -Fx $fx -File 'keep.txt' -Text "keep-v2`n" -Message 'local ahead: keep v2'
+        $upTipBefore = Get-GitOut $fx.up @('rev-parse', 'master')
+        $cfg = New-ChainConfig -Fx $fx
+        $r = Invoke-ChainWrapper -Fx $fx -ConfigPath $cfg
+        Write-Host $r.out
+        Assert-Equal 0 $r.exit_code "lagging main tree: the wrapper must finish by itself -- output: $($r.out)"
+        Assert-True ($null -ne $r.json -and $r.json.ok -eq $true) "lagging main tree: result must be ok:true -- output: $($r.out)"
+        $iFf = Get-ActionIndex $r.actions 'merge-ff'
+        $iUp = Get-ActionIndex $r.actions 'sync-upload-ahead'
+        Assert-True ($iFf -ge 0) "lagging main tree: the wrapper must call the backend merge-ff -- actions: $($r.actions -join ' ; ')"
+        Assert-True ($iUp -ge 0 -and $iFf -ge 0 -and $iFf -lt $iUp) "lagging main tree: merge-ff must run before the upload -- actions: $($r.actions -join ' ; ')"
+        if ($iFf -ge 0) { Assert-True ($r.actions[$iFf] -match '\|branch=origin/master\|') "merge-ff must be called with -BranchName origin/master -- $($r.actions[$iFf])" }
+        if ($iUp -ge 0) { Assert-True ($r.actions[$iUp] -match "base=$upTipBefore\|") "the upload base must be the real upstream tip $upTipBefore -- $($r.actions[$iUp])" }
+        if ($r.json) { Assert-True (@($r.json.uploaded).Count -eq 1 -and @($r.json.uploaded)[0] -eq 'keep.txt') "only the local commit's file is uploaded -- uploaded: $(@($r.json.uploaded) -join ',')" }
+    } finally { Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue }
+}
+
+# =========================================================================
+if ($Only -eq 'diverged-rebase-publish' -or $Only -eq 'all') {
+    Write-Host "--- diverged-rebase-publish ---"
+    # origin/<branch> (the main tree, in sync with upstream) holds a commit the clone lacks while the clone holds its own: diverged.
+    # Clean working tree: the wrapper backs up, rebases the local commit onto origin/<branch>, uploads only its own files and ends aligned.
+    $fx = New-ChainFixture
+    try {
+        Add-LocalCommit -Fx $fx -File 'keep.txt' -Text "keep-v2`n" -Message 'local ahead: keep v2'
+        Add-UpstreamCommit -Fx $fx -File 'peer.txt' -Text "peer`n"
+        Invoke-GitQuiet @('--git-dir', $fx.nas, 'fetch', '-q', $fx.up, 'refs/heads/master:refs/heads/master')
+        $cfg = New-ChainConfig -Fx $fx
+        $r = Invoke-ChainWrapper -Fx $fx -ConfigPath $cfg
+        Write-Host $r.out
+        Assert-Equal 0 $r.exit_code "diverged clone: the wrapper must finish by itself -- output: $($r.out)"
+        Assert-True ($null -ne $r.json -and $r.json.ok -eq $true) "diverged clone: result must be ok:true -- output: $($r.out)"
+        $backups = @((Get-GitOut $fx.clone @('branch', '--list', 'backup/pre-rebase-*')) -split "`n" | Where-Object { $_.Trim() })
+        Assert-True ($backups.Count -ge 1) "a backup/pre-rebase-* branch must exist after the rebase"
+        if ($r.json) {
+            Assert-True (@($r.json.uploaded).Count -eq 1 -and @($r.json.uploaded)[0] -eq 'keep.txt') "only the local commit's file is uploaded, not the peer's -- uploaded: $(@($r.json.uploaded) -join ',')"
+            $upTip = Get-GitOut $fx.up @('rev-parse', 'master')
+            Assert-Equal $upTip $r.json.head_sha "head_sha must be the new upstream tip"
+            Assert-Equal $upTip (Get-GitOut $fx.clone @('rev-parse', 'HEAD')) "local HEAD must be the new upstream tip"
+            Assert-Equal "keep-v2" (Get-GitOut $fx.up @('show', 'master:keep.txt')) "upstream must hold the local commit's keep.txt"
+            Assert-Equal "peer" (Get-GitOut $fx.up @('show', 'master:peer.txt')) "upstream must still hold the peer's peer.txt"
+        }
+    } finally { Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue }
+}
+
+# =========================================================================
+if ($Only -eq 'align-to-published-tip' -or $Only -eq 'all') {
+    Write-Host "--- align-to-published-tip ---"
+    # -TempWorktree publishes to upstream only; the NAS main tree then lags and origin/<branch> is the pre-publish tip. The wrapper must
+    # catch the main tree up (merge-ff), verify the published commit on upstream (verify-published -Commit), align the local clone onto
+    # it and report head_sha = the new upstream tip -- never the lagging origin.
+    $fx = New-ChainFixture
+    try {
+        Add-LocalCommit -Fx $fx -File 'keep.txt' -Text "keep-v2`n" -Message 'local ahead: keep v2'
+        $oldTip = Get-GitOut $fx.up @('rev-parse', 'master')
+        $cfg = New-ChainConfig -Fx $fx
+        $r = Invoke-ChainWrapper -Fx $fx -ConfigPath $cfg -TempWorktree
+        Write-Host $r.out
+        Assert-Equal 0 $r.exit_code "align: the wrapper must finish by itself -- output: $($r.out)"
+        Assert-True ($null -ne $r.json -and $r.json.ok -eq $true) "align: result must be ok:true -- output: $($r.out)"
+        $upTip = Get-GitOut $fx.up @('rev-parse', 'master')
+        Assert-True ($upTip -ne $oldTip) "the upload must have moved upstream"
+        $iUp = Get-ActionIndex $r.actions 'sync-upload-ahead'
+        $iFf = Get-ActionIndex $r.actions 'merge-ff'
+        $iVp = Get-ActionIndex $r.actions 'verify-published'
+        Assert-True ($iUp -ge 0 -and $iFf -gt $iUp -and $iVp -gt $iFf) "order must be sync-upload-ahead, merge-ff, verify-published -- actions: $($r.actions -join ' ; ')"
+        if ($iVp -ge 0) { Assert-True ($r.actions[$iVp] -match "commit=$upTip\|") "verify-published must be called with -Commit <published sha> -- $($r.actions[$iVp])" }
+        Assert-Equal $upTip (Get-GitOut $fx.clone @('rev-parse', 'HEAD')) "local HEAD must be the new upstream tip"
+        Assert-Equal $upTip (Get-GitOut $fx.clone @('rev-parse', 'origin/master')) "origin/master must be the new upstream tip"
+        if ($r.json) {
+            Assert-Equal $upTip $r.json.head_sha "head_sha must be the new upstream tip, not the lagging origin ($oldTip)"
+            Assert-Equal $upTip $r.json.upstream_tip "upstream_tip must be the new upstream tip"
+            Assert-Equal $upTip $r.json.published_sha "published_sha must be the published commit"
+            Assert-True ($r.json.verified -eq $true) "verified must be true"
+        }
+    } finally { Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue }
+}
+
+# =========================================================================
+if ($Only -eq 'unpublished-local-commit-kept' -or $Only -eq 'all') {
+    Write-Host "--- unpublished-local-commit-kept ---"
+    # Another session commits in the same clone while the upload runs. Aligning would drop that commit; the wrapper must refuse to align,
+    # list its sha and leave HEAD where it is.
+    $fx = New-ChainFixture
+    try {
+        Add-LocalCommit -Fx $fx -File 'keep.txt' -Text "keep-v2`n" -Message 'local ahead: keep v2'
+        $cfg = New-ChainConfig -Fx $fx
+        $r = Invoke-ChainWrapper -Fx $fx -ConfigPath $cfg -TempWorktree -StubEnv @{ GSUA_STUB_COMMIT_CLONE = $fx.clone }
+        Write-Host $r.out
+        $peerSha = Get-GitOut $fx.clone @('rev-parse', 'HEAD')
+        Assert-True ((Get-GitOut $fx.clone @('log', '-1', '--format=%s')) -match 'peer commit made while the upload ran') "fixture: the stub must have made the extra commit"
+        Assert-True ($null -ne $r.json -and $r.json.ok -eq $false) "result must be ok:false -- output: $($r.out)"
+        if ($r.json) {
+            Assert-Equal 'unpublished-local-commits' $r.json.reason "reason"
+            Assert-True (@($r.json.unpublished_commits) -contains $peerSha) "the extra commit $peerSha must be listed -- $(@($r.json.unpublished_commits) -join ',')"
+        }
+        Assert-Equal $peerSha (Get-GitOut $fx.clone @('rev-parse', 'HEAD')) "local HEAD must be unchanged (no checkout -B)"
+        $backups = @((Get-GitOut $fx.clone @('branch', '--list', 'backup/pre-sync-*')) -split "`n" | Where-Object { $_.Trim() })
+        Assert-True ($backups.Count -eq 0) "no backup/pre-sync-* branch may be created when the alignment is refused"
+    } finally { Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue }
+}
+
+# =========================================================================
+if ($Only -eq 'merge-ff-refused-stops' -or $Only -eq 'all') {
+    Write-Host "--- merge-ff-refused-stops ---"
+    # The backend refuses merge-ff (another session's uncommitted tracked files on the NAS main tree). The wrapper must not reset, stash or
+    # clean anything: before the upload it stops without uploading; after the upload it reports ok:false main-tree-not-fast-forwarded.
+    $fx = New-ChainFixture
+    try {
+        Add-UpstreamCommit -Fx $fx -File 'peer.txt' -Text "peer`n"
+        Invoke-GitQuiet @('-C', $fx.clone, 'fetch', '-q', $fx.up, 'master')
+        Invoke-GitQuiet @('-C', $fx.clone, 'merge', '-q', '--ff-only', 'FETCH_HEAD')
+        Add-LocalCommit -Fx $fx -File 'keep.txt' -Text "keep-v2`n" -Message 'local ahead: keep v2'
+        $headBefore = Get-GitOut $fx.clone @('rev-parse', 'HEAD')
+        $cfg = New-ChainConfig -Fx $fx
+        $r = Invoke-ChainWrapper -Fx $fx -ConfigPath $cfg -StubEnv @{ GSUA_STUB_MERGEFF_FAIL = '1' }
+        Write-Host $r.out
+        Assert-True ($r.exit_code -ne 0) "pre-upload refusal must exit non-zero"
+        Assert-True ($r.out -match 'MAIN TREE LAGS UPSTREAM') "pre-upload refusal must name MAIN TREE LAGS UPSTREAM -- $($r.out)"
+        Assert-True ($r.out -match 'refused') "pre-upload refusal must carry the backend's refusal text -- $($r.out)"
+        Assert-True ((Get-ActionIndex $r.actions 'sync-upload-ahead') -lt 0) "nothing may be uploaded when merge-ff was refused -- actions: $($r.actions -join ' ; ')"
+        Assert-Equal $headBefore (Get-GitOut $fx.clone @('rev-parse', 'HEAD')) "pre-upload refusal: local HEAD must be unchanged"
+    } finally { Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue }
+
+    $fx = New-ChainFixture
+    try {
+        Add-LocalCommit -Fx $fx -File 'keep.txt' -Text "keep-v2`n" -Message 'local ahead: keep v2'
+        $headBefore = Get-GitOut $fx.clone @('rev-parse', 'HEAD')
+        $cfg = New-ChainConfig -Fx $fx
+        $r = Invoke-ChainWrapper -Fx $fx -ConfigPath $cfg -TempWorktree -StubEnv @{ GSUA_STUB_MERGEFF_FAIL = '1' }
+        Write-Host $r.out
+        Assert-True ((Get-ActionIndex $r.actions 'sync-upload-ahead') -ge 0) "post-upload case: the upload itself must have run"
+        Assert-True ($null -ne $r.json -and $r.json.ok -eq $false) "post-upload refusal: result must be ok:false -- $($r.out)"
+        if ($r.json) { Assert-Equal 'main-tree-not-fast-forwarded' $r.json.reason "post-upload refusal reason" }
+        Assert-Equal $headBefore (Get-GitOut $fx.clone @('rev-parse', 'HEAD')) "post-upload refusal: local HEAD must be unchanged"
+        $backups = @((Get-GitOut $fx.clone @('branch', '--list', 'backup/pre-sync-*')) -split "`n" | Where-Object { $_.Trim() })
+        Assert-True ($backups.Count -eq 0) "post-upload refusal: no backup/pre-sync-* branch may be created"
+    } finally { Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue }
+}
+
+# =========================================================================
 if ($Only -eq 'end-to-end-disposable-repo-lf-roundtrip' -or $Only -eq 'all') {
     Write-Host "--- end-to-end-disposable-repo-lf-roundtrip (live SSH, disposable NAS repo) ---"
     $RemoteHostName = 'rumi725p.synology.me'
@@ -812,6 +1155,67 @@ if ($Only -eq 'e2e-modify-tracked-file' -or $Only -eq 'all') {
     } finally {
         Invoke-NasSshMod "rm -rf '$testRoot'" | Out-Null
         $lsCheck = Invoke-NasSshMod "test -e '$testRoot' && echo STILL_EXISTS || echo GONE"
+        Assert-True (($lsCheck -join '') -match 'GONE') "disposable NAS test root must be confirmed removed after cleanup -- actual: $lsCheck"
+        Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+
+# =========================================================================
+if ($Only -eq 'e2e-tempworktree-lag-heal' -or $Only -eq 'all') {
+    Write-Host "--- e2e-tempworktree-lag-heal (live SSH, disposable NAS repo) ---"
+    # The incident this chain exists for: -TempWorktree publishes to upstream only, so the NAS main tree lags it. An untracked file in
+    # the main tree forces the temp-worktree path (the main tree is dirty but not on an uploaded path). After the call the main tree,
+    # the local clone and the result's head_sha must all be the new upstream tip.
+    $RemoteHostName = 'rumi725p.synology.me'
+    $Port    = 23231
+    $SshUser = 'root'
+    $SshKey  = 'C:\Users\Synology\.ssh\id_ed25519'
+    $ts      = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+    $testRoot = "/tmp/gsua-e2e-lag-$ts"
+
+    function Invoke-NasSshLag {
+        param([string]$Cmd)
+        $prevEAP = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try { $out = & ssh -o LogLevel=ERROR -o StrictHostKeyChecking=accept-new -p $Port -i $SshKey "$SshUser@$RemoteHostName" $Cmd } finally { $ErrorActionPreference = $prevEAP }
+        return $out
+    }
+
+    $tmp = New-TempDir
+    $clone = Join-Path $tmp 'clone'
+    try {
+        Invoke-NasSshLag "mkdir -p '$testRoot' && cd '$testRoot' && git init -q --bare origin.git && git clone -q '$testRoot/origin.git' work && cd work && git config user.email t@t.co && git config user.name t && printf 'seed\n' > seed.txt && git add -A && git commit -q -m seed && git push -q origin master && printf 'peer wip\n' > peer-wip.txt" | Out-Null
+        Invoke-GitQuiet @('clone', '-q', '-b', 'master', "ssh://$SshUser@${RemoteHostName}:$Port$testRoot/work", $clone)
+        Assert-True (Test-Path (Join-Path $clone '.git')) "local clone of the disposable NAS repo must succeed"
+        if (Test-Path (Join-Path $clone '.git')) {
+            Push-Location $clone
+            try {
+                git config user.email test@example.com
+                git config user.name test
+                git config core.autocrlf false
+                [IO.File]::WriteAllText((Join-Path $clone 'seed.txt'), "seed`nlag-heal`n", [Text.UTF8Encoding]::new($false))
+                git add -A
+                git commit -q -m "local ahead: modify seed.txt"
+            } finally { Pop-Location }
+
+            $res = Invoke-GitSyncUploadAhead -ClonePath $clone -RemoteRoot "$testRoot/work" -Branch 'master' -TempWorktree
+            Write-Host $res.out
+            Assert-Equal 0 $res.exit_code "live -TempWorktree publish with a lagging main tree must finish by itself -- output: $($res.out)"
+            $upTip = (Invoke-NasSshLag "cd '$testRoot/origin.git' && git rev-parse master" | Select-Object -Last 1)
+            $mainHead = (Invoke-NasSshLag "cd '$testRoot/work' && git rev-parse HEAD" | Select-Object -Last 1)
+            $localHead = (& git -C $clone rev-parse HEAD | Select-Object -Last 1)
+            $json = $null
+            foreach ($l in ($res.out -split "`n")) { if ($l.TrimStart().StartsWith('{')) { try { $json = $l | ConvertFrom-Json } catch { } } }
+            Assert-True ($null -ne $json -and $json.ok -eq $true) "result must be ok:true -- output: $($res.out)"
+            Assert-Equal $upTip $mainHead "the NAS main tree must have been caught up to the upstream tip"
+            Assert-Equal $upTip $localHead "local HEAD must be the upstream tip"
+            if ($json) { Assert-Equal $upTip $json.head_sha "head_sha must be the new upstream tip" }
+            $peerWip = (Invoke-NasSshLag "cd '$testRoot/work' && cat peer-wip.txt" | Select-Object -Last 1)
+            Assert-Equal 'peer wip' $peerWip "the peer's untracked file on the main tree must be left alone"
+        }
+    } finally {
+        Invoke-NasSshLag "rm -rf '$testRoot'" | Out-Null
+        $lsCheck = Invoke-NasSshLag "test -e '$testRoot' && echo STILL_EXISTS || echo GONE"
         Assert-True (($lsCheck -join '') -match 'GONE') "disposable NAS test root must be confirmed removed after cleanup -- actual: $lsCheck"
         Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
     }

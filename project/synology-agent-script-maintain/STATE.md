@@ -243,7 +243,7 @@
 | 2026-10-28 | 2026-10-28 併入 [todo-fresh-project-copy-fetch-and-baseline-reread-20261022](items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md) | [archive/merged-nas-project-consistency-check-wrapper-20261009.md](archive/merged-nas-project-consistency-check-wrapper-20261009.md) |
 | 2026-10-28 | README | [README](archive/README.md) |
 
-## 待辦索引表（43 項）
+## 待辦索引表（44 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -284,12 +284,13 @@
 | 2026-10-28 | upload-guard-behavior.ps1 在 run-self-tests 下曾崩潰一次（exit -1073741819），單獨跑 3 次皆通過 | [todo-sgb-upload-guard-behavior-crashed-once-under-runner-20261028](items/todo-sgb-upload-guard-behavior-crashed-once-under-runner-20261028.md) |
 | 2026-10-28 | synology-agent-script 的 tests/self 有 6 項原本就紅（runner lint 擋讀 repo 外路徑／原始碼含 ssh、git fetch 字樣） | [todo-synology-agent-script-self-tests-lint-reds-20261028](items/todo-synology-agent-script-self-tests-lint-reds-20261028.md) |
 | 2026-10-28 | 2026-10-28 自 asset-maintenance 移入（/auto-project-run 負責範圍檢查）：`skills-add`／`skills-sync-folder`／`skills-init`／`skills-show-config` 仍委派已消失的 `skillsManagerPath`（第六案 F5） | [todo-skill-sync-orphan-verbs-f5](items/todo-skill-sync-orphan-verbs-f5.md) |
-| 2026-10-28 | `git-sync-upload-ahead -TempWorktree` 發布成功後把本機 clone 對齊到落後上游的 NAS origin，本機退回推送前、`head_sha` 回報舊 tip | [todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028](items/todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028.md) |
+| 2026-10-28 | `git-sync-upload-ahead -TempWorktree` 發布成功後把本機 clone 對齊到落後上游的 NAS origin，本機退回推送前、`head_sha` 回報舊 tip | [todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028](items/todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md) |
 | 2026-10-29 | archive_item.py 在 synology-agent-script-maintain 找不到已完成表標頭 | [todo-archive-item-py-done-index-header-not-found-20261029](items/todo-archive-item-py-done-index-header-not-found-20261029.md) |
 | 2026-10-29 | record-command.ps1 的參數被 PowerShell 縮寫吃掉，輸出中文變成 ?? | [todo-record-command-param-abbrev-and-console-encoding-20261029](items/todo-record-command-param-abbrev-and-console-encoding-20261029.md) |
 | 2026-10-29 | 被中斷的 backend 呼叫留下的遠端鎖要等約 10 分鐘才會失效 | [todo-sgb-lock-left-by-killed-call-blocks-publish-10min-20261029](items/todo-sgb-lock-left-by-killed-call-blocks-publish-10min-20261029.md) |
 | 2026-10-29 | 發布後要手動接 merge-ff 與本機 clone 對齊，每次都是同一串固定動作 | [todo-sgb-publish-sync-sequence-helper-20261029](items/todo-sgb-publish-sync-sequence-helper-20261029.md) |
 | 2026-10-29 | 收尾時「單檔上傳＋STATE 補列」固定動作寫成 helper script | [todo-closeout-upload-helper-script-20261029](items/todo-closeout-upload-helper-script-20261029.md) |
+| 2026-10-29 | todo-sgb-skill-wrapper-no-longer-refuses-on-lag-20261029 | [todo-sgb-skill-wrapper-no-longer-refuses-on-lag-20261029](items/todo-sgb-skill-wrapper-no-longer-refuses-on-lag-20261029.md) |
 
 ## Blockers
 

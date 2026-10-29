@@ -1,4 +1,4 @@
-# synology-agent-script.ps1  v1.3.9
+# synology-agent-script.ps1  v1.4.0
 # Unified agent CLI for general local file operations on this machine.
 # Split out of synology-git-tools.ps1 (v0.2.0): git-* and todo-* actions are dropped --
 # use synology-git-backend.ps1 directly for git-*, and script-steward.ps1 for todo-*.
@@ -214,8 +214,16 @@ function Invoke-Backend {
         RemoteRoot = $cfg.remoteRoot
     }
     foreach ($k in $BackendArgs.Keys) { $merged[$k] = $BackendArgs[$k] }
-    & $sgb @merged
-    if ($LASTEXITCODE -ne 0) { throw "synology-git-backend failed (exit $LASTEXITCODE)" }
+    $backendOut = & $sgb @merged
+    $backendExit = $LASTEXITCODE
+    if ($backendExit -ne 0) {
+        # v1.4.0: the refusal text of the backend (for example a merge-ff refused on a dirty main tree) is the reason the caller reports.
+        $why = (@($backendOut) | ForEach-Object { "$_" } | Where-Object { $_.Trim() -ne '' }) -join ' | '
+        if ($why.Length -gt 600) { $why = $why.Substring(0, 600) + '...' }
+        $suffix = if ($why) { ": $why" } else { '' }
+        throw "synology-git-backend failed (exit $backendExit)$suffix"
+    }
+    $backendOut
 }
 
 # -- memory helpers ---------------------------------------------------------------
@@ -902,7 +910,7 @@ function Get-AheadFileClassification {
 
         $aheadCommits = @(& git rev-list "origin/$Branch..HEAD" | Where-Object { $_ -ne '' })
         if ($aheadCommits.Count -eq 0) {
-            return [ordered]@{ has_ahead = $false; uploads = @(); deletes = @() }
+            return [ordered]@{ has_ahead = $false; uploads = @(); deletes = @(); commits = @() }
         }
 
         $nameStatus = @(& git diff --no-renames --name-status "origin/$Branch..HEAD" | Where-Object { $_ -ne '' })
@@ -913,8 +921,152 @@ function Get-AheadFileClassification {
                 if ($Matches[1] -eq 'D') { $deletes += $Matches[2] } else { $uploads += $Matches[2] }
             }
         }
-        return [ordered]@{ has_ahead = $true; uploads = $uploads; deletes = $deletes }
+        return [ordered]@{ has_ahead = $true; uploads = $uploads; deletes = $deletes; commits = @($aheadCommits) }
     } finally { Pop-Location }
+}
+
+function Invoke-GitIn {
+    # Runs git in $Repo, never throws; returns Out (string lines, stderr included) and Code.
+    param([string]$Repo, [string[]]$GitArgs)
+    $prevEAP = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try { $out = @(& git -C $Repo @GitArgs 2>&1); $code = $LASTEXITCODE } finally { $ErrorActionPreference = $prevEAP }
+    return [pscustomobject]@{ Out = @($out | ForEach-Object { "$_" }); Code = $code }
+}
+
+function Resolve-LaggingMainTree {
+    # v1.4.0: the NAS main tree is the clone's origin. After a -TempWorktree publish (and after a peer's one) it lags the real upstream,
+    # so origin/<branch> is not the real tip. When the NAS leg shows the main tree strictly behind upstream, catch it up with the
+    # backend's merge-ff -BranchName origin/<branch> (fast-forward only, no push) and fetch it again. A main tree that cannot be
+    # fast-forwarded (peer files uncommitted, refused by the backend) is reported, never reset, stashed or cleaned (SPEC 2.4).
+    # Returns ok / changed / leg / message; never throws.
+    param([string]$ClonePath, [string]$Branch, [string]$RemoteRoot, $NasLeg)
+
+    $sha = '^[0-9a-f]{40}$'
+    $tip = if ($NasLeg -and $NasLeg.reachable) { [string]$NasLeg.upstream_sha } else { '' }
+    $mainHead = if ($NasLeg -and $NasLeg.reachable) { [string]$NasLeg.head_sha } else { '' }
+    $ahead = 0
+    if ($NasLeg -and $NasLeg.Contains('ahead')) { $ahead = [int]$NasLeg.ahead }
+    if ($tip -notmatch $sha -or $mainHead -notmatch $sha -or $mainHead -eq $tip -or $ahead -gt 0) {
+        return [ordered]@{ ok = $true; changed = $false; leg = $NasLeg; message = '' }
+    }
+    try {
+        Invoke-Backend @{ Action = 'merge-ff'; BranchName = "origin/$Branch"; RemoteRoot = $RemoteRoot } | Out-Null
+    } catch {
+        return [ordered]@{ ok = $false; changed = $false; leg = $NasLeg; message = "main-tree-not-fast-forwarded -- MAIN TREE LAGS UPSTREAM ($mainHead is behind the real upstream tip $tip) and the backend refused merge-ff -BranchName origin/$Branch, so the NAS main tree could not be caught up. Resolve what the refusal names (for example another session's uncommitted tracked files on the NAS main tree), then retry. Refusal: $($_.Exception.Message)" }
+    }
+    $fetch = Invoke-GitIn -Repo $ClonePath -GitArgs @('fetch', '-q', 'origin', $Branch)
+    if ($fetch.Code -ne 0) {
+        return [ordered]@{ ok = $false; changed = $false; leg = $NasLeg; message = "main-tree-not-fast-forwarded -- git fetch origin $Branch failed (exit $($fetch.Code)) after the NAS main tree was fast-forwarded: $($fetch.Out -join ' ')" }
+    }
+    return [ordered]@{ ok = $true; changed = $true; leg = (Get-NasLeg -RemoteRoot $RemoteRoot -Branch $Branch); message = '' }
+}
+
+function Invoke-DivergedRebase {
+    # v1.4.0: the clone has diverged from origin/<branch> (its own commits plus commits it lacks). With a clean working tree the
+    # local commits are rebased onto origin/<branch> so they can be uploaded; a backup branch keeps the pre-rebase HEAD. A dirty tree
+    # or a conflicting rebase refuses (rebase aborted, the local branch is exactly as before) and nothing is uploaded.
+    param([string]$ClonePath, [string]$Branch, [string]$RepoName)
+
+    $dirty = @((Invoke-GitIn -Repo $ClonePath -GitArgs @('status', '--porcelain')).Out | Where-Object { $_ -ne '' })
+    if ($dirty.Count -gt 0) {
+        throw "git-sync-upload-ahead: $RepoName ($Branch) has diverged -- origin/$Branch is not an ancestor of HEAD, and the local working tree is dirty ($($dirty -join ', ')), so the local commits cannot be rebased onto origin/$Branch. Nothing was uploaded. Clean the working tree, or merge origin/$Branch into the local branch first (git merge), then retry."
+    }
+    $head = ((Invoke-GitIn -Repo $ClonePath -GitArgs @('rev-parse', 'HEAD')).Out | Select-Object -Last 1).Trim()
+    $stamp = (Get-Date).ToUniversalTime().ToString('yyyyMMdd-HHmmss')
+    $backup = "backup/pre-rebase-$stamp"
+    $mk = Invoke-GitIn -Repo $ClonePath -GitArgs @('branch', $backup, $head)
+    if ($mk.Code -ne 0) { throw "git-sync-upload-ahead: cannot create the backup branch $backup before rebasing; nothing was uploaded: $($mk.Out -join ' ')" }
+    $rb = Invoke-GitIn -Repo $ClonePath -GitArgs @('rebase', "origin/$Branch")
+    if ($rb.Code -ne 0) {
+        $null = Invoke-GitIn -Repo $ClonePath -GitArgs @('rebase', '--abort')
+        throw "git-sync-upload-ahead: $RepoName ($Branch) has diverged and rebasing the local commits onto origin/$Branch conflicted; the rebase was aborted and the local branch is unchanged (backup $backup). Nothing was uploaded. Merge origin/$Branch into the local branch yourself (git merge origin/$Branch), resolve it, then retry."
+    }
+    return $backup
+}
+
+function Complete-UploadAlignment {
+    # v1.4.0: after the backend upload, bring everything to the published state and only then align the local clone:
+    #   1. NAS main tree caught up when it lags upstream (merge-ff), origin fetched again
+    #   2. the published commit (the backend's PUBLISHED sha, else the origin tip) is on origin/<branch>
+    #   3. backend verify-published confirms it on upstream
+    #   4. a dirty working tree and local commits that were not part of this upload block the alignment (nothing is discarded)
+    #   5. local branch aligned onto origin/<branch> (backup branch first); head_sha must equal that tip
+    # Returns an ordered result with ok; a failure names reason and leaves the local clone untouched.
+    param(
+        [string]$ClonePath, [string]$Branch, [string]$RemoteRoot, [string]$RepoName,
+        $Classification, [string]$BackendText, [string]$BaseCommit, [string]$HeadAtStart, [string[]]$UploadedShas
+    )
+
+    $pubSeen = ''
+    function New-Fail([string]$reason, [string]$message, [hashtable]$extra) {
+        $r = [ordered]@{ ok = $false; repo_name = $RepoName; branch = $Branch; reason = $reason; published_sha = $pubSeen; message = "git-sync-upload-ahead: upload to NAS succeeded, but $message -- local clone left untouched, no backup branch created, no checkout -B performed." }
+        if ($extra) { foreach ($k in $extra.Keys) { $r[$k] = $extra[$k] } }
+        return $r
+    }
+
+    $pm = [regex]::Matches($BackendText, 'PUBLISHED sha:\s*([0-9a-f]{40})')
+    $pubFromBackend = if ($pm.Count -gt 0) { $pm[$pm.Count - 1].Groups[1].Value } else { '' }
+    $pubSeen = $pubFromBackend
+
+    $leg = Get-NasLeg -RemoteRoot $RemoteRoot -Branch $Branch
+    $lag = Resolve-LaggingMainTree -ClonePath $ClonePath -Branch $Branch -RemoteRoot $RemoteRoot -NasLeg $leg
+    if (-not $lag.ok) { return (New-Fail 'main-tree-not-fast-forwarded' $lag.message $null) }
+    $fetch = Invoke-GitIn -Repo $ClonePath -GitArgs @('fetch', '-q', 'origin', $Branch)
+    if ($fetch.Code -ne 0) { return (New-Fail 'fetch-failed' "git fetch origin $Branch failed (exit $($fetch.Code)): $($fetch.Out -join ' ')" $null) }
+
+    $tip = ((Invoke-GitIn -Repo $ClonePath -GitArgs @('rev-parse', '--verify', "origin/$Branch^{commit}")).Out | Select-Object -Last 1).Trim()
+    if ($tip -notmatch '^[0-9a-f]{40}$') { return (New-Fail 'published-not-on-origin' "origin/$Branch cannot be resolved to a commit" $null) }
+    $published = if ($pubFromBackend) { $pubFromBackend } else { $tip }
+    $pubSeen = $published
+
+    # the uploaded content is on origin: the published commit is in origin/<branch>; without a PUBLISHED line the tip moved past the base;
+    # or the upstream tree already is the uploaded tree
+    $landed = $false
+    if ($pubFromBackend) { $landed = ((Invoke-GitIn -Repo $ClonePath -GitArgs @('merge-base', '--is-ancestor', $published, "origin/$Branch")).Code -eq 0) }
+    else { $landed = ($tip -ne $BaseCommit) }
+    if (-not $landed) {
+        $tipTree = ((Invoke-GitIn -Repo $ClonePath -GitArgs @('rev-parse', "origin/$Branch^{tree}")).Out | Select-Object -Last 1).Trim()
+        $headTree = ((Invoke-GitIn -Repo $ClonePath -GitArgs @('rev-parse', "$HeadAtStart^{tree}")).Out | Select-Object -Last 1).Trim()
+        if ($tipTree -and $tipTree -eq $headTree) { $landed = $true }
+    }
+    if (-not $landed) { return (New-Fail 'published-not-on-origin' "origin/$Branch ($tip) does not contain the published commit $published even after the NAS main tree was caught up" @{ upstream_tip = $tip }) }
+
+    try { Invoke-Backend @{ Action = 'verify-published'; Commit = $published; BranchName = $Branch; RemoteRoot = $RemoteRoot } | Out-Null }
+    catch { return (New-Fail 'verify-published-failed' "verify-published did not confirm $published on upstream ($($_.Exception.Message))" @{ upstream_tip = $tip }) }
+
+    $dirtyFiles = @((Invoke-GitIn -Repo $ClonePath -GitArgs @('status', '--porcelain')).Out | Where-Object { $_ -ne '' })
+    if ($dirtyFiles.Count -gt 0) {
+        $r = New-Fail 'dirty-worktree' 'local working tree is dirty' @{ dirty_files = $dirtyFiles; upstream_tip = $tip }
+        $r['message'] = "git-sync-upload-ahead: upload to NAS succeeded, but local working tree is dirty -- stopping before local alignment, no backup branch created, no checkout -B performed. Dirty files: $($dirtyFiles -join ', ')"
+        return $r
+    }
+
+    $localOnly = @((Invoke-GitIn -Repo $ClonePath -GitArgs @('rev-list', "origin/$Branch..HEAD")).Out | Where-Object { $_ -match '^[0-9a-f]{40}$' })
+    $extras = @($localOnly | Where-Object { $UploadedShas -notcontains $_ })
+    if ($extras.Count -gt 0) {
+        return (New-Fail 'unpublished-local-commits' "the local clone holds $($extras.Count) commit(s) that were not part of this upload and are not on origin/${Branch}: $($extras -join ', '). Aligning would drop them" @{ unpublished_commits = $extras; upstream_tip = $tip })
+    }
+
+    $preSyncHead = ((Invoke-GitIn -Repo $ClonePath -GitArgs @('rev-parse', 'HEAD')).Out | Select-Object -Last 1).Trim()
+    $backup = New-SyncBackupBranch -ClonePath $ClonePath -AtCommit $preSyncHead -TargetRef "origin/$Branch" -Branch $Branch
+    $headNow = ((Invoke-GitIn -Repo $ClonePath -GitArgs @('rev-parse', 'HEAD')).Out | Select-Object -Last 1).Trim()
+    if ($headNow -ne $tip) {
+        return [ordered]@{ ok = $false; repo_name = $RepoName; branch = $Branch; reason = 'head-not-upstream-tip'; published_sha = $published; upstream_tip = $tip; head_sha = $headNow; backup_branch = $backup.backup_branch; message = "git-sync-upload-ahead: local HEAD $headNow is not the upstream tip $tip after alignment (backup $($backup.backup_branch))" }
+    }
+    return [ordered]@{
+        ok            = $true
+        repo_name     = $RepoName
+        branch        = $Branch
+        uploaded      = $Classification.uploads
+        deleted       = $Classification.deletes
+        backup_branch = $backup.backup_branch
+        head_sha      = $headNow
+        published_sha = $published
+        upstream_tip  = $tip
+        verified      = $true
+        message       = "git-sync-upload-ahead: uploaded $($Classification.uploads.Count) file(s), deleted $($Classification.deletes.Count) file(s) for $RepoName ($Branch); published $published verified on upstream; local backed up to $($backup.backup_branch) and aligned onto origin/$Branch ($tip)"
+    }
 }
 
 function Do-GitSyncUploadAhead {
@@ -924,8 +1076,8 @@ function Do-GitSyncUploadAhead {
     # the now-updated origin ref -- unless the working tree is dirty, in
     # which case we stop and report without touching anything.
     #
-    # Upload content is always read via `git show HEAD:<path>` (the
-    # committed blob), never the checked-out working-tree file --
+    # Upload content is always read via `git show <HEAD sha>:<path>` (the
+    # committed blob, pinned to the HEAD sha taken before the upload), never the checked-out working-tree file --
     # core.autocrlf can silently convert the working-tree copy to CRLF on
     # checkout even when the blob itself is pure LF, and reading the
     # working tree here would re-introduce exactly that CRLF pollution into
@@ -942,27 +1094,50 @@ function Do-GitSyncUploadAhead {
         return
     }
 
+    # v1.4.0: the NAS main tree (this clone's origin) can lag the real upstream (after a -TempWorktree publish, or a peer's). Catch it up
+    # with the backend's merge-ff first, so origin/<branch> is the real tip and the upload base below is right; a refusal stops here.
+    $nasLeg = Get-NasLeg -RemoteRoot $RemoteRoot -Branch $Branch
+    $lag = Resolve-LaggingMainTree -ClonePath $ClonePath -Branch $Branch -RemoteRoot $RemoteRoot -NasLeg $nasLeg
+    if (-not $lag.ok) { throw "git-sync-upload-ahead: $($lag.message) Nothing was uploaded; the local clone is unchanged." }
+    if ($lag.changed) {
+        $nasLeg = $lag.leg
+        $classification = Get-AheadFileClassification -ClonePath $ClonePath -Branch $Branch
+        if (-not $classification.has_ahead) {
+            Write-Output "git-sync-upload-ahead: $RepoName ($Branch) has no locally-ahead commits after the NAS main tree was caught up to upstream -- nothing to upload"
+            return
+        }
+    }
+
     # The backend is always called with -Force (see below), so its baseline
     # guard no longer stops an upload that would overwrite NAS-only changes.
     # Refuse unless origin/<branch> is an ancestor of HEAD (pure fast-forward
     # range); Get-AheadFileClassification only counts commits and diffs the two
-    # tips, which is wrong when the branches have diverged.
-    Push-Location $ClonePath
-    try {
-        $prevEAP = $ErrorActionPreference
-        $ErrorActionPreference = 'Continue'
-        try { & git merge-base --is-ancestor "origin/$Branch" HEAD 2>&1 | Out-Null } finally { $ErrorActionPreference = $prevEAP }
-        $isAncestor = ($LASTEXITCODE -eq 0)
-    } finally { Pop-Location }
+    # tips, which is wrong when the branches have diverged. v1.4.0: a diverged
+    # clone with a clean working tree is rebased onto origin/<branch> first
+    # (backup branch, aborted on conflict) instead of being refused outright.
+    $isAncestor = ((Invoke-GitIn -Repo $ClonePath -GitArgs @('merge-base', '--is-ancestor', "origin/$Branch", 'HEAD')).Code -eq 0)
+    if (-not $isAncestor) {
+        $null = Invoke-DivergedRebase -ClonePath $ClonePath -Branch $Branch -RepoName $RepoName
+        $classification = Get-AheadFileClassification -ClonePath $ClonePath -Branch $Branch
+        if (-not $classification.has_ahead) {
+            Write-Output "git-sync-upload-ahead: $RepoName ($Branch) has no locally-ahead commits after rebasing onto origin/$Branch -- nothing to upload"
+            return
+        }
+        $isAncestor = ((Invoke-GitIn -Repo $ClonePath -GitArgs @('merge-base', '--is-ancestor', "origin/$Branch", 'HEAD')).Code -eq 0)
+    }
     # v1.3.8: the commit the uploaded files were edited from. origin/<branch> was just fetched and is an ancestor of
     # HEAD, so it is the merge-base; the backend refuses any file upstream changed after this commit.
     Push-Location $ClonePath
     try { $baseCommit = ("$(& git rev-parse --verify "origin/$Branch^{commit}")").Trim() } finally { Pop-Location }
     if ($baseCommit -notmatch '^[0-9a-f]{40}$') { throw "git-sync-upload-ahead: cannot resolve origin/$Branch to a commit; nothing was uploaded." }
-    Assert-UploadBaseIsRealTip -BaseCommit $baseCommit -Branch $Branch -NasLeg (Get-NasLeg -RemoteRoot $RemoteRoot -Branch $Branch)
+    Assert-UploadBaseIsRealTip -BaseCommit $baseCommit -Branch $Branch -NasLeg $nasLeg
     if (-not $isAncestor) {
         throw "git-sync-upload-ahead: $RepoName ($Branch) has diverged -- origin/$Branch is not an ancestor of HEAD, so uploading would overwrite NAS-side changes. Merge origin/$Branch into the local branch first (git-sync-test-merge / git merge), then retry."
     }
+    # v1.4.0: what this upload covers; the alignment after the upload refuses to drop any other local commit.
+    $headAtStart = ((Invoke-GitIn -Repo $ClonePath -GitArgs @('rev-parse', 'HEAD')).Out | Select-Object -Last 1).Trim()
+    $uploadedShas = @($classification.commits)
+    $backendText = ''
 
     $tempDir = Join-Path ([IO.Path]::GetTempPath()) ("gsua-upload-" + [Guid]::NewGuid().ToString('N'))
     New-Item -ItemType Directory -Path $tempDir | Out-Null
@@ -977,8 +1152,8 @@ function Do-GitSyncUploadAhead {
                 $blobTmp = Join-Path $tempDir ([Guid]::NewGuid().ToString('N') + '.blob')
                 $prevEAP = $ErrorActionPreference
                 $ErrorActionPreference = 'Continue'
-                try { & cmd.exe /c "git show `"HEAD:$path`" > `"$blobTmp`" 2>NUL" } finally { $ErrorActionPreference = $prevEAP }
-                if ($LASTEXITCODE -ne 0) { throw "git-sync-upload-ahead: git show HEAD:$path failed" }
+                try { & cmd.exe /c "git show `"${headAtStart}:$path`" > `"$blobTmp`" 2>NUL" } finally { $ErrorActionPreference = $prevEAP }
+                if ($LASTEXITCODE -ne 0) { throw "git-sync-upload-ahead: git show ${headAtStart}:$path failed" }
 
                 $content = [Text.UTF8Encoding]::new($false).GetString([IO.File]::ReadAllBytes($blobTmp))
                 Remove-Item -LiteralPath $blobTmp -Force -ErrorAction SilentlyContinue
@@ -991,7 +1166,7 @@ function Do-GitSyncUploadAhead {
                 $fileMap += [ordered]@{ local = $localTempPath.Replace('\', '/'); remote = $path }
             }
 
-            $subjects = @(& git log --format=%s "origin/$Branch..HEAD" | Where-Object { $_ -ne '' })
+            $subjects = @(& git log --format=%s "origin/$Branch..$headAtStart" | Where-Object { $_ -ne '' })
         } finally { Pop-Location }
 
         $fileMapFile = Join-Path $tempDir 'filemap.json'
@@ -1017,49 +1192,18 @@ function Do-GitSyncUploadAhead {
         if ($TempWorktree) { $backendArgs['TempWorktree'] = $true }
         if ($classification.deletes.Count -gt 0) { $backendArgs['DeletePaths'] = ($classification.deletes -join ',') }
 
-        Invoke-Backend $backendArgs | Out-Null
+        $backendText = (@(Invoke-Backend $backendArgs) | ForEach-Object { "$_" }) -join "`n"
     } finally {
         if ($env:GSUA_KEEP_UPLOAD_TMP) { Write-Host "DEBUG tempDir kept: $tempDir" } else { Remove-Item $tempDir -Recurse -Force -ErrorAction SilentlyContinue }
     }
 
-    # Upload succeeded on the NAS side. Re-fetch and, only if the working
-    # tree is clean, back up + align the local clone onto the now-updated
-    # origin ref. A dirty tree is reported and left completely untouched.
-    Push-Location $ClonePath
-    try {
-        $prevEAP = $ErrorActionPreference
-        $ErrorActionPreference = 'Continue'
-        try { & git fetch -q origin $Branch 2>&1 | Out-Null } finally { $ErrorActionPreference = $prevEAP }
-
-        $dirtyFiles = @(& git status --porcelain | Where-Object { $_ -ne '' })
-        if ($dirtyFiles.Count -gt 0) {
-            $result = [ordered]@{
-                ok          = $false
-                repo_name   = $RepoName
-                branch      = $Branch
-                reason      = 'dirty-worktree'
-                dirty_files = $dirtyFiles
-                message     = "git-sync-upload-ahead: upload to NAS succeeded, but local working tree is dirty -- stopping before local alignment, no backup branch created, no checkout -B performed. Dirty files: $($dirtyFiles -join ', ')"
-            }
-            Write-Output ($result | ConvertTo-Json -Compress -Depth 5)
-            return
-        }
-
-        $preSyncHead = (& git rev-parse HEAD | Select-Object -Last 1)
-        $backup = New-SyncBackupBranch -ClonePath $ClonePath -AtCommit $preSyncHead -TargetRef "origin/$Branch" -Branch $Branch
-
-        $result = [ordered]@{
-            ok            = $true
-            repo_name     = $RepoName
-            branch        = $Branch
-            uploaded      = $classification.uploads
-            deleted       = $classification.deletes
-            backup_branch = $backup.backup_branch
-            head_sha      = (& git rev-parse HEAD | Select-Object -Last 1)
-            message       = "git-sync-upload-ahead: uploaded $($classification.uploads.Count) file(s), deleted $($classification.deletes.Count) file(s) for $RepoName ($Branch); local backed up to $($backup.backup_branch) and aligned onto origin/$Branch"
-        }
-        Write-Output ($result | ConvertTo-Json -Compress -Depth 5)
-    } finally { Pop-Location }
+    # Upload succeeded on the NAS side. v1.4.0: catch the NAS main tree up if it lags, verify the published commit on upstream, and only
+    # then (clean working tree, no other local commits) back up and align the local clone onto origin/<branch>, the published tip.
+    $result = Complete-UploadAlignment -ClonePath $ClonePath -Branch $Branch -RemoteRoot $RemoteRoot -RepoName $RepoName `
+        -Classification $classification -BackendText $backendText -BaseCommit $baseCommit -HeadAtStart $headAtStart -UploadedShas $uploadedShas
+    Write-Output ($result | ConvertTo-Json -Compress -Depth 5)
+    # a dirty working tree keeps its long-standing exit 0; every other failed alignment is a failed publish for the caller's exit code
+    if (-not $result.ok -and $result.reason -ne 'dirty-worktree') { exit 1 }
 }
 
 # -- describe ------------------------------------------------------------------------
@@ -1067,7 +1211,7 @@ function Do-GitSyncUploadAhead {
 function Do-Describe {
     $manifest = [ordered]@{
         name    = 'synology-agent-script'
-        version = 'v1.3.9'
+        version = 'v1.4.0'
         actions = @(
             'describe',
             'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',
