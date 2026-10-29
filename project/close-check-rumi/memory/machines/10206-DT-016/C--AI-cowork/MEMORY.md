@@ -1,0 +1,84 @@
+- [No process log](feedback_no_process_log.md) — 不再建議/建立 project_process_log.md，用戶已廢除此慣例（2026-08-07）
+- [Contract review literal convention check](feedback_contract_review_literal_convention_check.md) — Contract 引用外部慣例檔（如檔名格式）要實際 grep 核對，不能只目測；4 輪審核仍漏掉的教訓
+- [project-srm-1-3-update](project_srm_1_3_update.md) — SRM 1.3 降 flaky 專案 pointer；權威進度見遠端 RESUME.md，本機只留入口
+- [feedback-project-env-rules-go-to-project-content](feedback_project_env_rules_go_to_project_content.md) — 專案/機器專屬操作準則寫進遠端專案內容，不存本機 MEMORY（不跨機同步）
+- [SKILL creation workflow](workflow_skill_creation.md) — pointer only, full SOP now lives in skill `meta-create-skill`
+- [SKILL execution discipline](workflow_skill_execution_discipline.md) — follow existing SKILL's SOP literally, don't silently re-derive; flag deviations explicitly
+- [Retrospective review after task segments](workflow_retrospective_review.md) — proactively self-critique for gaps/better solutions/better process after each task
+- [Check taxonomy before Skill/Subagent/Plugin work](feedback_skill_taxonomy_check.md) — always cross-check `meta-skill-taxonomy` § 4 first, don't rely on a single meta-* SOP alone
+- [Target spec iteration](workflow_target_spec_iteration.md) — user's verbatim rule: don't delete/re-add when fixing a flawed rule/design, write the desired properties as a spec first, classify existing state against it, iterate toward the spec instead of oscillating
+- [Permission rule path format on Windows](feedback_permission_path_format_windows.md) — Read/Edit/Write path rules need Windows backslash format (`C:\\...`), NOT Git Bash `//c/...`; silently never matches, restart doesn't help
+- [feedback-delete-no-archive](feedback_delete_no_archive.md) — 刪除檔案不建 archive 副本，直接完整刪除，git history 是唯一救回路徑
+- [project-script-adoption-cleanup](project_script_adoption_cleanup.md) — 固化 script 採用後清理舊 auto-allow 規則的判斷邏輯
+- [feedback-bash-tool-for-scripts](feedback_bash_tool_for_scripts.md) — 呼叫固化 script 時用 PowerShell 工具（`.ps1` 原生），不用 Bash 工具，才能命中 auto-allow 規則
+- [GitLab via Jenkins only](feedback_gitlab_via_jenkins.md) — GitLab git ops must go through DS725+ SSH, never direct from Windows
+- [Wiki textarea 注入用 local HTTP listener](feedback_wiki_inject_via_local_http.md) — PowerShell 起 HTTP listener + browser fetch，比 base64 chunk 更穩定
+- [reference-sync-tool](reference_sync_tool.md) — 本機當前選用的同步工具 (synology-git-backend)，及其 read/write/publish 命令模板；2026-10-02 路徑隨新四庫架構搬動
+- [reference-synology-git-backend-tool](reference_synology_git_backend_tool.md) — synology-git-backend.ps1 v2.11.3，本機 junction 已搬到 skills/synology-git-backend；舊 junction/hook 殘留已於 2026-10-02 修復，全域 PowerShell(*) blanket allow
+- [TODO 同步目標](reference_todo_sync_target.md) — 【2026-10-02 改寫】claude-skills 退役後無全域 TODO.md，新模型是 per-project STATE.md；同步 SOP 抽象步驟仍有效
+- [permission-lifecycle 安裝位置](reference_permission_lifecycle_install.md) — 本機三支 hook 的絕對路徑；v1.4.1 起 script 用 $PSScriptRoot 自動 self-derive，settings.json 這邊指路徑就好
+- [feedback-plan-stale-halt](feedback_plan_stale_halt.md) — 發現 plan / SOP 已 stale 或執行時超出草案範圍 → 停下重規劃，不即興修草案繼續
+- [reference-qa-wiki-ai-notes-project-path](reference_qa_wiki_ai_notes_project_path.md) — qa-wiki-ai-notes 專案本機路徑 pointer；先讀 MAP.md 定位，別直接讀 build/
+- [feedback-follow-handoff-entry-flow](feedback_follow_handoff_entry_flow.md) — 接手/續做既有專案時要嚴格走入口機制（讀 MEMORY → Read handoff），不因當前 context 還在就 skip
+- [feedback-check-hooks-before-skill-delete](feedback_check_hooks_before_skill_delete.md) — 廢除 SKILL 前先 grep settings.json 找 hook；hook 實體位置可能在 work-script/ 而非 skills/；先更 settings 再刪 script
+- [feedback-auto-allow-management](feedback_auto_allow_management.md) — 自動允許規則的完整管理生命週期：新增/評估/累積建議/寫法偏好/整併審核
+- [reference-synocam-test-env](reference_synocam_test_env.md) — rumi725p Jenkins CI master SSH、三產品目錄結構、SSH 操作限制；專案專屬 IP/帳密已搬到各專案 runtime/ENV.md
+- [reference-srm-vpn-plus-test-env](reference_srm_vpn_plus_test_env.md) — SRM VPN Plus Server 測試環境（Rumi916p）SSH、Rumi.sh QC3 工具、第 53 項 PPTP/L2TP 流程
+- [feedback-active-monitoring](feedback_active_monitoring.md) — 背景任務跑起來時要主動追蹤進度（定期讀 log/output），不是被動等背景通知
+- [feedback-no-parallel-connection-during-test](feedback_no_parallel_connection_during_test.md) — 背景互動測試 session 跑起來時，不要對同一台受測機另開第二條連線，會打斷
+- [feedback-auto-allow-own-creations](feedback_auto_allow_own_creations.md) — Claude 自建路徑主動加 allow rule；含 Bash/PS namespace 分離、多行 wildcard 失效、專案全允許 precedent
+- [feedback-poka-chrome](feedback_poka_chrome.md) — Poka `extension_not_connected` 先開 Chrome，通常就解，不必立刻 wake_up 或重新配對
+- [feedback-batch-edits](feedback_batch_edits.md) — 同檔多處改用多次 Edit 分開處理，不整合成 Write（用戶不接受組合等待）
+- [feedback-skill-maintenance](feedback_skill_maintenance.md) — 加內容到 SKILL 前，評估是否過大、需要拆分或改為引用
+- [feedback-skill-placement](feedback_skill_placement.md) — 加內容到 SKILL 前，先確認最適合的 SKILL 位置再寫入
+- [synocam-hw-reset project](reference_synocam_hw_reset_project.md) — 攝影機硬體 Reset 驗證 package；接手入口路徑已雙重過時（claude-skills 已退役），動手前先 SSH 現查新位置
+- [project-synocam-skills](project_synocam_skills.md) — synocam SKILL 分工權威 → 一律查 `synocam-lib` SKILL，不維護本地清單
+- [feedback-todo-related-material-upload](feedback_todo_related_material_upload.md) - TODO 原文引用的檔案必須已在共用 remote repo，不能只有本機路徑
+- [feedback-ps1-splat-hashtable-for-named](feedback_ps1_splat_hashtable_for_named.md) - PowerShell array splat 是 positional-only，不解 -Name Value；要命名綁定一律用 hashtable splat
+- [feedback-force-workflow-state-outside-target](feedback_force_workflow_state_outside_target.md) - force-workflow SKILL 用自己 workflow 修自己時，state 檔與 archive 位置若與 target 同目錄會在 atomic swap 時被消滅；state ...
+- [feedback-robocopy-mir-hook-false-positive](feedback_robocopy_mir_hook_false_positive.md) - robocopy /MIR flag 觸發 permission-lifecycle PreToolUse hook 誤判為刪除 /MIR 系統路徑；改用 /E /PURGE 組合等價繞過
+- [feedback-changelog-declared-vs-actual-drift](feedback_changelog_declared_vs_actual_drift.md) - CHANGELOG.md 宣告 Removed / Moved 要當下實際執行；只寫沒動手會造成本機/遠端 drift、下次 promote 再帶回；session 收尾要交叉核對
+- [feedback-synology-git-backend-publish-staged-pickup](feedback_synology_git_backend_publish_staged_pickup.md) - synology-git-backend publish 會把 remote 端所有 staged 變更帶進 commit，不只是 push-files 送上的檔案
+- [feedback-asset-changes-follow-current-asset-set-spec](feedback_asset_changes_follow_current_asset_set_spec.md) — 改 asset 前先讀當前 asset-set 契約/規格，不憑記憶裡的舊檔案清單假設（KNOWLEDGE.md/PURPOSE.md 已退役的教訓）
+- [feedback-direct-factual-answer-first](feedback_direct_factual_answer_first.md) — 被問「有沒有/是不是」→ 第一句直接給答案，不先鋪陳或讀檔；不確定就說「讓我確認」
+- [feedback-synology-git-backend-first-upload-no-guard](feedback_synology_git_backend_first_upload_no_guard.md) - write baseline guard 只保護 overwrite；first-upload（遠端不存在）直接放行，批次上傳前需手動確認遠端狀態
+- [feedback-hard-contract-over-soft-reminder](feedback_hard_contract_over_soft_reminder.md) — Sonnet 反覆同樣錯誤時走契約層硬拒絕，不靠 SKILL/文字提示（會 drift）
+- [feedback-rules-in-data-not-in-code](feedback_rules_in_data_not_in_code.md) — 規則清單放 data 檔（JSON/YAML），code 只放檢查引擎；改規則不用改 code
+- [feedback-plan-archive-on-completion](feedback_plan_archive_on_completion.md) — EnterPlanMode plan 檔完成後 tar.gz 上 08-archive/plans/，刪本機；不留 07-plans/（那是進行中）
+- [feedback-log-first-fix-on-confirmed-cause](feedback_log_first_fix_on_confirmed_cause.md) — 遇到 flake / 難重現的 bug 不要用推測修：先加 LOG / forensic dump，真的再遇到、DIAG 確認機制之後才動 code
+- [feedback-skip-doomed-file-reads](feedback_skip_doomed_file_reads.md) — 重構/遷移類任務規劃時，即將刪除的檔案不預先讀進 context（除非其內容決定新結構）；規劃期的效率鐵則
+- [feedback-replace-all-for-repetitive-substitutions](feedback_replace_all_for_repetitive_substitutions.md) — 同 pattern 在單檔多處要一致替換 → 第一手就用 Edit replace_all，不逐個 Edit
+- [feedback-remote-path-verify-before-read](feedback_remote_path_verify_before_read.md) — 遠端 skill/asset 路徑動作前先 SSH ls/find 確認，不假設 asset-set class table 一定準（skills-manage vs behaviors 分類撞過）
+- [feedback-poka-slides-skill-gate](feedback_poka_slides_skill_gate.md) — 用 poka mcp `slides_*` tools 前先 `Skill poka:slides` 一次；否則第一支 tool 會被 PreToolUse gate 擋住
+- [feedback-ps1-utf8-json-read](feedback_ps1_utf8_json_read.md) — PS 5.1 `Get-Content -Raw` 讀 BOM-less UTF-8 + CJK JSON 會截斷；改用 `[IO.File]::ReadAllText(path, [Text.Encoding]::UTF8)`
+- [feedback-check-skill-before-improvising-infra-commands](feedback_check_skill_before_improvising_infra_commands.md) — 跑 SynoCI/SSH 等基礎設施操作前先查領域 SKILL 索引，不要憑 handoff 片段記憶盲試
+- [project-execute-core-ecc-build-status](project_execute_core_ecc_build_status.md) — execute-core/ECC Phase-0+1 已完成，43/43 測試 PASS，SHADOW 模式，接手入口與已知缺口
+- [feedback-auto-mode-classifier-blocks-hook-guard-content](feedback_auto_mode_classifier_blocks_hook_guard_content.md) — auto-mode 分類器擋守門程式碼內容（不只擋路徑）、拒絕自我授權編輯；改在 scratchpad 建好讓使用者自己複製
+- [PreToolUse hook dispatch broken](project_pretooluse_hook_dispatch_broken.md) — 根因：Cowork settingSources 排除 "user"；已鏡射 hook 進 C:\AI_cowork\.claude\settings.local.json（永久），治本需回報 Anthropic
+- [feedback-use-script-steward-for-git-not-raw-backend](feedback_use_script_steward_for_git_not_raw_backend.md) — 【已失效 2026-09-12】script-steward 已退役；Synology git 直呼 synology-git-backend.ps1，查 DELEGATION-INDEX 後端對照表；含 publish rebase 被他人變更擋住的正解
+- [feedback-recheck-delegation-before-manual-ops](feedback_recheck_delegation_before_manual_ops.md) — 寫完 delegation 教訓後要當下每步套用，不是記完就忘；已知會被 hook 擋的操作類別直接跳過嘗試
+- [feedback-confirm-ci-host-before-diagnosing](feedback_confirm_ci_host_before_diagnosing.md) — 診斷 CI/Jenkins 問題前先確認確切目標主機，不用 memory 舊記錄假設；公用機器改給診斷清單不自己動手
+- [SNQ-lab-info project](project_snq_lab_info.md) — 純環境資訊庫 program，收錄 SNQSynoCamCI/SNQ-Auto-1515p 機器連線資訊，供多 program 共用
+- [reference-srm-webapi-deploy-source](reference_srm_webapi_deploy_source.md) — SRM webapi/deploy source repo 路徑、SSH、正確 branch 是 build_test_network 非 master
+- [MSYS pathconv breaks git-backend write/publish](feedback_synology_git_backend_msys_pathconv.md) — Git Bash 呼叫 synology-git-backend.ps1 需先設 MSYS_NO_PATHCONV=1，否則 write/publish 靜默失效
+- [project-jenkinsscripts-mail-migration](project_jenkinsscripts_mail_migration.md) — emailext→AAQ Sendmail 遷移已完成 4 個 job，均待實際 build 驗證寄信
+- [feedback-close-session-check-intent4-and-wiki-save](feedback_close_session_check_intent4_and_wiki_save.md) — Intent 4 順位：封存(TAXONOMY)→刪除本地；擋下才移 tmp；四個 Intent 都處理完後自動接 /wiki-save
+- [intent-4-default-archive-per-taxonomy](feedback_intent4_default_archive_per_taxonomy.md) — archive-plan 只上傳 tarball，還要另外 remove remote 原始檔、一起 publish 才算封存完成
+- [git-backend baseline 不跨 session](feedback_git_backend_baseline_lost_after_compaction.md) — `no baseline recorded` 時先用遠端 git log/status 驗明出處再 -Force，不盲目 -Force
+- [wiki-save 全對話範圍](feedback_wiki_save_full_conversation_scope.md) — /wiki-save 要回顧整個對話串，不只挑最近一段或收尾當下狀態
+- [feedback-rm-hook-granularity](feedback_rm_hook_granularity.md) — permission-lifecycle 對刪除的攔截顆粒度：逐檔 rm -f 可過，萬用字元/複合指令/rmdir 一律擋
+- [feedback-no-self-granted-rule-exceptions](feedback_no_self_granted_rule_exceptions.md) — 使用者下絕對式規則時不要自己判斷加例外，即使標「判斷非規則」也要先問不要先做
+- [project-synocam-svs-camera-api-mismatch-handoff](project_synocam_svs_camera_api_mismatch_handoff.md) — synocam-web-ui-autotest svs 修復專案換機交接 pointer；2 個 commit 尚未 push 是最高風險項
+- [feedback-git-backend-publish-ignorenoise-rebase-gap](feedback_git_backend_publish_ignorenoise_rebase_gap.md) — publish -IgnoreNoise 後內建 pull --rebase 仍會被雜訊檔卡住，繞法是手動 SSH push
+- [feedback-verify-no-concurrent-writer-before-scratch-cleanup](feedback_verify_no_concurrent_writer_before_scratch_cleanup.md) — Intent 4 批次刪除 scratch 目錄前要重新 ls 拿最新快照，防誤刪並行 process 剛寫入的內容
+- [reference-claude-skills-repo-git-topology](reference_claude_skills_repo_git_topology.md) — 【已退役】claude-skills repo 已清空，純歷史案例參考；新四庫是乾淨 origin/master 直接追蹤，無此拓樸問題
+- [feedback-no-ai-commit-synocam-source-repos](feedback_no_ai_commit_synocam_source_repos.md) — 公司規定：AI 禁止 commit python-synocamlib/synowebapi/synodeploy，一律先在 DS725+ 改好交使用者自行提交
+- [feedback-no-overclaim-workaround-as-root-fix](feedback_no_overclaim_workaround_as_root_fix.md) — 加 retry 等容錯手法只是 workaround，回報用詞不能講得像已解決根因
+- [feedback-synocam-tests-must-be-model-generic](feedback_synocam_tests_must_be_model_generic.md) — synocam 測項要通用於 10 款機型；四台只是樣本，不為特定機型設計/放寬，前置狀態由測項自己確立
+- [feedback-auto-publish-agent-workspace-only](feedback_auto_publish_agent_workspace_only.md) — 用戶要求 commit/push 時只有 agent-workspace 直接 publish 不再問；其他 repo 照舊先確認
+- [feedback-dont-bounce-work-as-decision](feedback_dont_bounce_work_as_decision.md) — 查因／修測試失敗是自己的工作，決定清單只列真正只有使用者能決定的事
+- [feedback-result-check-fail-must-be-scheduled](feedback_result_check_fail_must_be_scheduled.md) — 成果檢查 FAIL 不可「沿用／未重判」帶過，必須排進某輪修正並重判
+- [feedback-rule-objection-as-item-not-ask-bypass](feedback_rule_objection_as_item_not_ask_bypass.md) — 對規則有意見另開 item 待審查，不向使用者提出授權跳過/降級規則的選項
+- [feedback-close-check-mirror-sync-after-push](feedback_close_check_mirror_sync_after_push.md) — 本機鏡像等 NAS push 定案後才 fetch；NAS 無 pwsh；ssh 內 STATE 路徑用絕對路徑
+- [synoagentcli shell 特殊字元](feedback_synoagentcli_shell_special_chars.md) — shell=True 時 <>&|^% 要用 JSON \u 轉義
+- [feedback-ssh-heredoc-and-nas-script-locality](feedback_ssh_heredoc_and_nas_script_locality.md) — ssh 內 heredoc 要引號；reverify.py 在本機跑；NAS 無 pwsh 要在副本跑 consistency 腳本

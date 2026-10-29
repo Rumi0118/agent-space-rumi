@@ -1,0 +1,5 @@
+machine=10206-DT-016
+snapshot_at=2026-10-29T12:08:18+0800
+file_count=88
+projects=C--AI-cowork,C--Users-Synology
+redacted=0
