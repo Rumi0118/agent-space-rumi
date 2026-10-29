@@ -73,3 +73,4 @@
 
 - [project-run 規則不寫進記憶](feedback_no_project_run_rules_in_memory.md) — 只寫 SKILL／SPEC／PRM item，避免各機器記憶不同造成不同結果
 - [backend baseline sidecar 綁本機 LocalFile 路徑](feedback_synology_git_backend_baseline_sidecar_bound_to_local_path.md) — 上傳來源須是當初 read 的檔；遷新遠端路徑用無 sidecar 的新複本
+- [auto-project-run --run 必須迴圈到沒有可跑 item](feedback_auto_project_run_run_mode_must_loop_until_empty.md) — 單項 BLOCKED／DONE 後要 run-6、run-7 接著做下一項，不可 wrap_up 收尾（2026-10-29 被連續質問）

@@ -8,6 +8,8 @@
 
 > 2026-10-29 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-10-29T14:07:13+0800 重新快照，71 檔，內容與 10:59 快照相同（只有既有 2 處 `[REDACTED]`），本表 10401 部分不需變動。
 
+> 2026-10-30 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-10-30T00:49+0800 重新快照，72 檔（較上次 +1：`feedback_auto_project_run_run_mode_must_loop_until_empty.md`，內容規定 auto-project-run --run 的流程，依「project-run 規則不寫進記憶」應於 --apply 時歸入 `auto-project-run` command／SKILL 後從 MEMORY 移除；`MEMORY.md` 索引多該一行），其餘內容不變，仍只有既有 2 處 `[REDACTED]`。本表 10401 部分執行 --apply 前需重跑不帶參數的 `/memory-consolidate` 納入該條。
+
 > 2026-10-29 補註（/close-check-rumi 步驟 2）：10206-DT-016 於 2026-10-29T22:23:52+0800 重新快照，88 檔（檔案數不變），其中 5 檔內容較 12:08 快照更新（`C--AI-cowork/` 的 `MEMORY.md`、`feedback_poka_slides_skill_gate.md`、`feedback_todo_related_material_upload.md`、`project_pretooluse_hook_dispatch_broken.md`、`reference_synology_git_backend_tool.md`），無機密（redacted=0）。本表 10206 部分以舊快照產生，執行 `--apply` 前需重跑不帶參數的 `/memory-consolidate` 再核對這 5 條。
 
 ## 計畫表
