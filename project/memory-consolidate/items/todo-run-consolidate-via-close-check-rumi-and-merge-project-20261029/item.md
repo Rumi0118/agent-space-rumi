@@ -69,7 +69,7 @@
 8. repo 內非 `archive/` 的檔案沒有指向 `project/memory-consolidate` 的引用，唯一例外是下列三個檔案內的字串：本 item 自己（使用者原話與 Plan 的引文）、`project/synology-agent-script-maintain/items/` 下兩個 item 內他們各自當時 `check-references` 的歷史輸出引文（那是其他 session 的工具輸出紀錄，改了會變成假紀錄）。證據：backend `grep` 的輸出存進本 item 的 `## 舊路徑引用核對`；判定：輸出的檔案只出現上述例外檔案。
 9. 本 item 位於 `project/close-check-rumi/items/`，檔名符合 `close-check-rumi-item-<YYYYMMDD-HHMMSS>-<4hex>-<slug>`，且 `project/close-check-rumi/STATE.md` 待辦表第一個資料列為此 item 並標【高優先】。證據：STATE.md 待辦表與 `list` 輸出。
 10. `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath <close-check-rumi 專案根目錄>` 結束碼為 0（結果記錄在本 item 的 `## Session Log`，由 `record-command.ps1` 寫入）。
-11. 本機（`COMPUTERNAME`）的快照已在 `project/close-check-rumi/memory/machines/<COMPUTERNAME>/` 下並已 publish：有 `_snapshot.txt`，且本機每一個 MEMORY `.md` 檔在快照目錄都有同名檔；快照內的機密值已以 `[REDACTED]` 取代。證據：本 item 的 `## 快照核對`（本機檔名清單與快照檔名清單逐檔比對的腳本輸出，結束碼 0）。
+11. 本機（`COMPUTERNAME`）的快照已在 `project/close-check-rumi/memory/machines/<COMPUTERNAME>/` 下並已 publish：有 `_snapshot.txt`，且本機每一個 MEMORY `.md` 檔在快照目錄都有同名檔；快照內不含明文機密：對快照目錄執行 grep -rEi 搜尋私鑰標頭（BEGIN ... PRIVATE KEY）、password／passwd／token／secret／api_key 後接 `:` 或 `=` 再接 6 字元以上的值、以及 sk-、ghp_ 開頭或 Slack 風格（x、o、x 加一個字母再接連字號）的長字串，結束碼必須為 1（無命中；原本命中的行已被 `[REDACTED]` 取代）。證據：本 item 的 `## 快照核對`（本機檔名清單與快照檔名清單逐檔比對的腳本輸出結束碼 0，加上該 grep 指令與其結束碼 1）。
 12. `install/manifest/install-items.json` 的 `memory-consolidate` 項沒有被改。證據：`diff-paths` 對起始 commit 該路徑無異動。
 
 ### 收尾後驗證（不列為驗收標準）
@@ -92,3 +92,35 @@
 ## Contract review log
 
 Dispatch issued for round 1.
+
+### Contract review round 1
+
+```text
+contract-review-1 | yes | evidence: C:\ClaudeCode\run\item.md (原話 block and 對照表: R1 to 4 map to criteria 1-12, R5 to 8 out of scope with reasons) | deviation:
+contract-review-2 | no | evidence: C:\ClaudeCode\run\item.md 驗收標準 11 | deviation: Criterion 11 says secret values in the snapshot are replaced with [REDACTED], but the only stated evidence is a filename-list comparison; no script, grep pattern or secret definition decides whether any secret remains.
+contract-review-3 | no | evidence: C:\ClaudeCode\run\item.md 驗收標準 11 | deviation: Criterion 11's redaction clause names no place to look and no rule for what counts as yes.
+```
+
+Verdict: CONTINUE (round 1, no on question 2,3)
+Script output (exit 1): CONTINUE: round 1, no on question 2,3; amend the Contract (SKILL section 15 point 6), run check-contract-ready.ps1, commit, then -Dispatch for a new fresh reviewer
+
+Dispatch issued for round 2.
+
+### Contract review round 2
+
+```text
+contract-review-1 | yes | evidence: C:\ClaudeCode\run\item.md (原話區塊、對照表 R1 至 R8，對應驗收標準 1 至 12，R5 至 R8 為範圍外且附理由) | deviation:
+contract-review-2 | no | evidence: C:\ClaudeCode\run\item.md 驗收標準 11 | deviation: 標準 11 的 [REDACTED] 子句沒有腳本、grep 或機密定義可判定快照是否殘留機密（與第 1 輪相同；該輪的修改當時未寫入檔案）。
+contract-review-3 | no | evidence: C:\ClaudeCode\run\item.md 驗收標準 11 | deviation: 標準 11 的 [REDACTED] 子句沒有寫去哪裡看，也沒有寫什麼算「是」。
+```
+
+Verdict: STOP (round 2, no on question 2,3; (a) the no count (2) is not lower than the previous round's (2); (b) question 2,3 is no two rounds in a row for the same reason)
+Script output (exit 4): STOP: round 2, no on question 2,3; (a) the no count (2) is not lower than the previous round's (2); (b) question 2,3 is no two rounds in a row for the same reason; write the handoff record (SKILL section 16); do not judge this rule not applicable and do not dispatch another round
+
+## Handoff record
+
+- 第 1、2 輪結果：兩輪都是第 1 題 yes、第 2、3 題 no，原因同為驗收標準 11 的 [REDACTED] 子句無客觀判定方式。
+- 原因：第 1 輪後我用 python heredoc 改標準 11，沒有寫進檔案也沒驗證就 commit，所以第 2 輪審的是沒變的文字，不是修正後的版本。
+- 無效的做法：python3 heredoc 改檔（失敗且沒有錯誤訊息）；重派審查而沒先確認修改已寫入。
+- 已做的修正：用 Edit 工具把標準 11 改成 grep -rEi 對快照目錄搜尋私鑰標頭、password／token／secret／api_key 後接值、sk-、ghp_ 與 Slack 風格長字串，結束碼必須為 1，證據為 `## 快照核對`；已用 check-contract-ready 確認 GREEN。
+- 下一步：commit 修正後的 Contract（base 657e136c6a2857081c7155f2d007cd862d1b8108），用 -Dispatch 另起新週期，派新的 fresh 審查者審修正後版本；改檔後一律用 grep 驗證寫入。
