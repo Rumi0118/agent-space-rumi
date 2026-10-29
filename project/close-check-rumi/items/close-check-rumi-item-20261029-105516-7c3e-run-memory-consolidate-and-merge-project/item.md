@@ -148,8 +148,8 @@ Script output (exit 0): PASS: round 1, all three questions yes; the Contract is 
 
 ## State Tracker
 
-- 目前步驟：gate-qa 第 1 輪 FAIL（no：qa-17、qa-15.8、qa-15.10）；依 project-run 第 16 節返工，已完成：(1) 對 A 至 D 重走 execute-item 真正的 RED→GREEN→COMPLETE（`exec-20261029-mcc-redo-a/b/c/d`），(2) 補記 check-state-items-consistency 的 record-command（exit 0），(3) 修正 `USER-PROMPT.md` 第 17 行的舊路徑字串；待發布與重派第 2 輪
-- 下一步：發布 → 舊路徑 backend 讀取證據 → check-gate-ready exit 0 → 全新 fresh agent 重跑完整 qa-15.1 至 15.12、qa-16 至 21 → 收尾
+- 目前步驟：gate-qa 第 2 輪 FAIL（no：qa-15.6、qa-15.9、qa-20；根因：860f8da 以舊底稿覆寫上游 STATE.md）；已在 41c41c6 補回；待第 3 輪由新 agent 完整複驗
+- 下一步：發布 item → check-gate-ready exit 0 → 第 3 輪完整複驗 → 收尾
 
 | 分支 | 內容 | commit | 狀態 |
 |---|---|---|---|
@@ -298,6 +298,42 @@ qa-15.12 | yes | evidence: `diff-paths -BaseRef f986954 -Paths install/manifest/
 ```
 
 GATE qa FAIL（no：qa-17、qa-15.8、qa-15.10）
+
+## gate-qa 第 2 輪（逐字記錄）
+
+派出三組全新唯讀 agent（15.1–15.6；15.7–15.12；qa-16–21），對上游 440d8bd 作答。原因：第 1 輪返工發布（9223e4e）之後，另一個 session 的 commit 860f8da 以舊底稿覆寫 `project/close-check-rumi/STATE.md`，把本 item 的列與兩行進度紀錄刪掉。
+
+```text
+qa-15.1 | yes | evidence: 上游 origin/master 讀 commands/memory-consolidate.md:49-58，步驟 5 含 `PLAN.md`（每次整份覆寫）、欄位來源機器／name／類型／建議歸宿／動作／信心；步驟 5 範圍內 grep 無 `items/`、`Item 索引`、建 item、搬 archive | deviation: 無
+qa-15.2 | yes | evidence: 上游同檔 grep -c `feedback_agent_workspace_auto_commit_push` 得 0、grep -c `project/memory-consolidate` 得 0；第 22 行 1.3 只寫「agent-space-rumi 有常態授權可自動 commit/push」；第 10、21、51 行路徑都在 `project/close-check-rumi/memory/` 下 | deviation: 無
+qa-15.3 | yes | evidence: 上游 commands/close-check-rumi.md 標題順序 `## 2. MEMORY 快照上傳`（第 24 行）在 `## 3. 四個 repo 的三層完全同步`（第 32 行）之前；第 28-30 行全文寫到套用 `_pending-removal.txt`、上傳快照、更新 PLAN.md、不執行 `--apply`、有待確認列依步驟 6 落地一筆待辦並提醒另跑 `/memory-consolidate --apply` | deviation: 無
+qa-15.4 | yes | evidence: 上游同檔標題 1 到 8 連續（第 9、24、32、53、59、65、84、90 行）；第 7 行總述「八步」並含步驟 2 的性質；第 94 行步驟 8 涵蓋所有已執行步驟；「步驟 N」引用（第 30、45、49、51、57、63、69、75、77、88、96 行等）指向 6、8、3 皆語意相符；item.md `## 步驟引用核對` 存在 | deviation: 無
+qa-15.5 | yes | evidence: 上游 project/close-check-rumi/README.md 目標第 4 條含「每一條 MEMORY 的歸類決定都列在計畫表」；全文無「每一條 MEMORY 有一個 item 可追蹤」；範圍含 `/memory-consolidate` 指令維護、快照（`memory/machines/<電腦名>/`）、計畫表（`memory/PLAN.md`）、`memory/backup/` | deviation: 無
+qa-15.6 | no | evidence: 讀 `-Ref origin/master`（現行 tip 440d8bdb96d9）：memory/PLAN.md 與 memory/backup/intent-4-default-archive-per-taxonomy.md 存在；USER-PROMPT.md 有「以下併入自原 memory-consolidate 專案」；但 project/close-check-rumi/STATE.md（1643 行）grep `併入自 memory-consolidate` 得 0、grep `7c3e` 得 0。同一檔在 9223e4e 與 d229306 各有 2 處「併入自 memory-consolidate 專案」進度紀錄（第 83、84 行）與 1 處 `7c3e` 列（第 90 行）。diff 9223e4e 對 440d8bd，進度紀錄兩行和第 90 行高優先列在 tip 都被刪掉 | deviation: 標準 6 要求 memory-consolidate STATE 的進度紀錄已併入 close-check-rumi/STATE.md，現行 origin/master 上該紀錄不存在，疑似 9223e4e 之後的其他 commit 覆寫了 STATE.md
+note: 同一原因使標準 9（STATE.md 待辦表第一個資料列為本 item 並標【高優先】）在現行 origin/master tip 也不成立；那題不是我負責的，但值得負責 qa-15.9 的人在 tip 重驗。
+qa-15.7 | yes | evidence: 對上游 origin/master（tip 440d8bd）用 `read -Ref origin/master` 讀 `project/memory-consolidate/README.md` 與 `STATE.md`，都回 `fatal: Not a valid object name`。`diff-paths -BaseRef f986954 -Paths project/memory-consolidate` 只列出 7 個檔案，且都是被刪的檔案（README、STATE、USER-PROMPT、archive/README、backup/intent-4…、items/README、舊 item.md） | deviation: 無
+qa-15.8 | yes | evidence: 上游 tip 讀回 `USER-PROMPT.md`、`commands/memory-consolidate.md`、`commands/close-check-rumi.md`、`install/manifest/install-items.json`、`STATE.md` 五個檔案，各自 `grep -c "project/memory-consolidate"` 都是 0。item `## 舊路徑引用核對` 有 9223e4e 的 grep 輸出（chk/grep_up.txt），兩個例外 item 在上游讀不到（exit 128） | deviation: 無
+note: 標準 8 寫的 backend `grep` 搜的是落後的 NAS 主樹，item 改用 `read -Ref` 逐檔讀再 grep。我只抽查了 5 個候選檔案，沒有對上游全 repo 全量 grep。
+qa-15.9 | no | evidence: 上游 tip 440d8bd 的 `project/close-check-rumi/STATE.md`（讀到 1643 行）用 `grep -c 7c3e` 得 0，待辦表沒有本 item 的列。9223e4e 的 STATE.md（1648 行）有該列，在第 90 行。`diff` 顯示 440d8bd 少了第 83、84 行（併入自 memory-consolidate 專案的兩條進度紀錄）與第 90 行（本 item 的【高優先】列）。`diff-paths -BaseRef 9223e4e` 顯示 STATE.md 之後又被改過，與另一個 7b3e 的 item 同時出現 | deviation: 上游現況的待辦表第一個資料列不是本 item，也沒有【高優先】標示，違反標準 9。看起來是之後某個 session 從舊底稿覆寫 STATE.md 所致。檔名格式本身符合，但 item.md 在上游仍存在。這同時讓標準 6 的「STATE 進度紀錄已併入」在上游 tip 不成立（不在我負責的題目內）。
+qa-15.10 | yes | evidence: item.md 第 241-246 行有 `Label: consistency-check`，Recorded command 為 `check-state-items-consistency.ps1 -ProjectPath C:\ClaudeCode\run\mir3\ccr`，輸出為空、exit=0，記在 `## Session Log`。該鏡像有 STATE.md、items（61 個）與 archive（205 個） | deviation: 無
+note: 該記錄是對發布當時（9223e4e 前後）的鏡像跑的，我沒有重跑。上游 tip 的 STATE.md 已經變動，所以 tip 上這個腳本是否仍 exit 0 沒有證據。
+qa-15.11 | yes | evidence: 上游 `read -Ref origin/master` 讀 `project/close-check-rumi/memory/machines/10401-DT-010/_snapshot.txt` 成功，內容為 `file_count=71`、`projects=C--ClaudeCode`、`redacted=2`。item `## 快照核對` 記有 71 對 71 檔名 diff exit 0，以及機密 grep exit 1 | deviation: 無
+note: 檔名比對與機密 grep 我沒有重跑，是引用 item 記錄的輸出。
+qa-15.12 | yes | evidence: `diff-paths -Ref origin/master -BaseRef f986954 -Paths install/manifest/install-items.json` 輸出為空，exit=0（我自己重跑）。上游 `read` 該檔成功，且不含舊路徑 | deviation: 無
+qa-16 | yes | evidence: item.md:11-25 原話共 8 句（含 USER-PROMPT.md:22-25 的 R5 至 R8）；對照表 item.md:81-90，R1 至 R4 對到驗收標準 1 至 12，R5 至 R8 標範圍外並附理由；`Contract 就緒檢查` 記錄「GREEN: Contract is ready (12 acceptance criteria, 8 correspondence rows)」 | deviation: 無
+qa-17 | yes | evidence: `_audit.log:202-205` 有 exec-20261029-mcc-redo-a/b/c/d 四行 COMPLETE（items=4/3/5/3，user_prompt_hash=acd3a79f），與 item.md 分支表（A 至 D 均 COMPLETE）和 item 內抄錄的行一致；`chk\ctx\exec-20261029-mcc-redo-*.json` 有各分支 Context，內含 RED、GREEN 歷史 | deviation: 無
+note: 四行 redo 稽核行是自製 `redo.py` 手動寫出的，不是 execute-item 的 verify 迴圈寫的（四行時間戳同為 03:31:26Z）。`_audit.log:198-201` 那四行事後補記的 mcc-a 至 mcc-d 仍留在檔內。item.md 的「流程偏差」段已如實揭露這兩點。
+qa-18 | yes | evidence: 對上游 origin/master 用 backend `diff-paths -BaseRef f986954 -Paths skills`，輸出為空，本次沒有改任何 skill；item.md 內 check-references 記錄結尾為 `CHECK-REFERENCES: exit=0 paths=6 files=5`；agent-space-rumi 沒有 `tests/self`（Baseline 段：run-self-tests.ps1 not applicable） | deviation: 無
+qa-19 | yes | evidence: 對上游 `diff-paths -BaseRef f986954`：`commands` 下只有 close-check-rumi.md 與 memory-consolidate.md；`install` 與 `skills` 無異動；`project/memory-consolidate/` 下 7 個檔案被移除；`project/close-check-rumi` 下有 README.md、STATE.md、USER-PROMPT.md、memory/machines 的快照，以及 items/ 下 item 與其他 session 另外登記的 5 個待辦。以上都落在 Contract 驗收標準 1 至 12 範圍內，待辦 item 不算成果 | deviation: 無
+note: 上游 origin/master tip 440d8bd 的 `project/close-check-rumi/STATE.md` 沒有 Contract 要求併入的兩行「併入自 memory-consolidate 專案」進度紀錄，疑似被後續 peer commit 蓋掉。這件事屬於驗收標準 6、9 的範圍，不屬於 qa-19。
+qa-20 | no | evidence: 用 backend `read -Ref origin/master` 讀 `project/close-check-rumi/STATE.md`（ref-commit 440d8bdb96d90e258623516db1cd32b56620575f）。`grep -c "105516\|run-memory-consolidate"` 得 0；`grep "7c3e"` 在該檔也找不到；待辦表第 86 行起第一列是 archive/close-check-rumi-item-1-blocked-archive-publish.md。同一 tip 上 item.md 存在。本機鏡像 STATE.md:90 有該列，但鏡像落後上游，不能代表上游 | deviation: 上游 STATE.md 沒有這個 item 的索引列。item 存在於上游，但 `STATE.md` 沒有對應的列，屬缺列，與 Contract 驗收標準 9 一致不成立。
+qa-21 | yes | evidence: 上游 diff 只動 memory-consolidate.md 與 close-check-rumi.md 兩個 command、close-check-rumi 的 README、USER-PROMPT 與 STATE，加上快照。步驟 5 拿掉「建 item／更新 Item 索引／搬 archive」，屬於簡化；新增的 close-check-rumi 步驟 2 是使用者原話 R1 與標準 3 明確要求的；沒有新增 checklist 題目、腳本或 skill 規則（`skills` 與 `install` 的 diff-paths 為空）；item.md 的 check-references 與 consistency-check 記錄完整，沒有刪減任何驗證 | deviation: 無
+```
+
+GATE qa FAIL（no：qa-15.6、qa-15.9、qa-20；同一根因：上游 STATE.md 被 860f8da 以舊底稿覆寫）
+
+### 第 2 輪後的返工
+以 tip（860f8da 加 440d8bd）的 STATE.md 為底，只補回被刪的兩行進度紀錄與本 item 的【高優先】列，保留 860f8da 新增的 7b3e 列，發布為 41c41c6。不動其他 session 的內容。第 3 輪由新的全新 agent 重跑全部 qa-15.1–15.12 與 qa-16–21。
 
 ## check-references 逐檔判定
 
