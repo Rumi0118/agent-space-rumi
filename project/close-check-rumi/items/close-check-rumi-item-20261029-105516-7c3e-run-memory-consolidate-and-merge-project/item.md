@@ -148,13 +148,14 @@ Script output (exit 0): PASS: round 1, all three questions yes; the Contract is 
 
 ## State Tracker
 
-- 目前步驟：Contract 審查 PASS、baseline 完成，準備 execute-division
-- 下一步：切 branch 並逐一 execute-item
+- 目前步驟：A、B 已發布（b810c5c）；C 專案併入發布中；D 本機快照待做
+- 下一步：D 跑 /memory-consolidate 上傳快照 → check-references → gate-ready → /gate-qa → closeout
 
 ## Session Log
 
 - 2026-10-29 Contract commit bb22430; 轉資料夾 c3e7dfb; 修正標準 11 後發布 113718a; 審查 PASS 發布 f986954 (本 item 已含上方 Contract review log)
 - PROJECT-RUN-MARK: start at=2026-10-29T10:47:37+08:00
+- 2026-10-29 A（memory-consolidate.md 簡化）與 B（close-check-rumi.md 新步驟 2）發布 b810c5c；C 專案併入：本 item 由 project/memory-consolidate/items/todo-run-consolidate-via-close-check-rumi-and-merge-project-20261029/ 改名搬到 project/close-check-rumi/items/close-check-rumi-item-20261029-105516-7c3e-run-memory-consolidate-and-merge-project/
 
 ## 步驟引用核對
 
