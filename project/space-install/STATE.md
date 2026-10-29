@@ -22,6 +22,7 @@
 | [/auto-project-run 指令檔步驟 4 的分類格式已過時](items/todo-auto-project-run-step4-classify-format-outdated.md) | pending（2026-10-27 自 agent-workspace project-running-maintain 移入（/auto-project-run 範疇檢查）） |
 | [/auto-project-run 步驟 4 批次產生本地 AI 分類 task 並上佇列的固定機械步驟](items/todo-local-classify-task-batch-generator-20261028.md) | pending（2026-10-28 自 synology-agent-script-maintain 移入（/auto-project-run 負責範圍檢查，使用者裁示）） |
 | [archive_item.py 不接受非 `todo-` 前綴的 item（close-check-rumi-item-* 等）](items/todo-archive-item-non-todo-prefix-items-20261028.md) | pending（2026-10-29 自 synology-agent-script-maintain 移入（/auto-project-run 負責範圍檢查，依 README 範圍 2026-10-28 使用者裁示）） |
+| [/auto-project-run 產出的 /project-run prompt 太長，內容應記回 item](items/todo-auto-project-run-prompt-too-long-record-into-item-20261029.md) | pending（2026-10-29 使用者指示） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
