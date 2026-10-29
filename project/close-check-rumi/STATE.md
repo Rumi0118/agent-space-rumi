@@ -359,7 +359,6 @@
 | [NAS 端 agent-space-rumi 領先 3 個 commit 與上游重整衝突（modify/delete），已備份分支後對齊上游，需確認內容是否已在上游](items/close-check-rumi-item-20261029-115500-8d1c-nas-space-ahead3-modify-delete-conflict-reset-to-upstream-backup-branch.md) | pending |
 | [/project-run 指定的 item `todo-auto-project-run-prompt-too-long-record-into-item-20261029.md` 在四個 repo 都不存在，run 未開始](archive/close-check-rumi-item-20261029-115600-2f4a-project-run-item-prompt-too-long-never-published.md) | 已解決（2026-10-29 重驗：item 已於 133694b 發布到 `project/space-install/items/`，verify-published 通過） |
 | [archive-move 遇到超過 260 字元的路徑會壓縮失敗：本輪 scratch 已改搬到 .trash\20261028](archive/done-close-check-rumi-item-20261028-112000-7c41-archive-move-fails-on-long-paths-scratch-moved-to-trash.md) | archived |
-| [本機 agent-workspace clone（C:/ClaudeCode/agent-workspace）有他 session 正在寫的 WIP，本輪未對齊 NAS](items/close-check-rumi-item-20261029-115100-3004-local-aw-clone-peer-project-run-wip-not-synced.md) | pending |
 | [gate-qa 第 5 輪 note：redo 的稽核行是補寫、且寫在同一秒](items/close-check-rumi-item-20261029-140001-a1c1-redo-audit-lines-written-same-second-retroactively.md) | pending |
 | [close-check-rumi.md 步驟 2 引用 /memory-consolidate 步驟 1 但 _pending-removal.txt 不在該步驟，核對表漏列此跨檔引用](items/close-check-rumi-item-20261029-140002-a1c2-close-check-rumi-step2-memory-consolidate-step1-ref-and-ref-table-gap.md) | pending |
 | [backend 的 list/grep/find 只在 NAS 主工作樹與上游同步時才等於上游，且沒有全庫上游 grep](items/close-check-rumi-item-20261029-140003-a1c3-backend-list-grep-find-equal-upstream-only-when-nas-synced.md) | pending |
@@ -367,6 +366,9 @@
 | [gate 的 diff 清單混入他人 item、archive、STATE 與他機快照（非產品）](items/close-check-rumi-item-20261029-140005-a1c5-gate-diff-includes-peer-items-archive-state-and-other-machine-snapshots.md) | pending |
 | [w/install/manifest/install-items.json 只出現在本機鏡像、不在上游](items/close-check-rumi-item-20261029-140006-a1c6-install-items-json-only-in-mirror.md) | pending |
 | [多台機器同時上傳 MEMORY 快照，PLAN.md 的 upload-guard 一再 UPLOAD_BASE_STALE，加上遠端 lock 競爭](items/close-check-rumi-item-20261029-153500-e7b4-concurrent-machines-upload-guard-stale-and-lock-contention-on-memory-plan.md) | pending |
+| [本機 agent-workspace clone（C:/ClaudeCode/agent-workspace）有他 session 正在寫的 WIP，本輪未對齊 NAS](archive/close-check-rumi-item-20261029-115100-3004-local-aw-clone-peer-project-run-wip-not-synced.md) | 已解決（2026-10-29 重驗：reverify RESOLVED；該 session 已於 15aaff00 發布 item.md，本機 clone `merge --ff-only` 到 a1cebb7a，與 NAS 一致；殘留 `*.basehash` 另記 [[close-check-rumi-item-20261029-122500-9e41-local-aw-clone-peer-basehash-leftovers]]） |
+| [本機 agent-workspace clone 留有他 session 的兩個 `*.basehash` 未追蹤檔](items/close-check-rumi-item-20261029-122500-9e41-local-aw-clone-peer-basehash-leftovers.md) | pending |
+| [MEMORY 歸類計畫表已產生，待使用者確認後另行執行 `/memory-consolidate --apply`](items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成

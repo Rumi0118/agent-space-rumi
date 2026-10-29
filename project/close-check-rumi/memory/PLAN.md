@@ -1,17 +1,225 @@
 # MEMORY 歸類計畫表
 
-尚未產生。由 `/memory-consolidate` 步驟 5 每次執行時覆寫；欄位：來源機器、name、類型、建議歸宿、動作、信心。
+產生日期 2026-10-29。涵蓋三台機器：10202-DT-005（快照 2026-10-29T12:15:19+0800，11 檔，C--ClaudeCode）、10206-DT-016（快照 2026-10-29T12:08:18+0800，88 檔，C--AI-cowork／C--Users-Synology）、10401-DT-010（快照 2026-10-29T10:59:03+0800，71 檔，C--ClaudeCode，含 2 處 `[REDACTED]`）。
+
+路徑簡寫：`~` = `C:\Users\rumilu\.claude`；`ASR` = `~/agent-space-rumi`；`AW` = `C:\ClaudeCode\agent-workspace`；`WIKI` = `~/agent-knowledge/00-SNQ-wiki/wiki`（wiki 一律走 `/wiki-save`，本 command 不直接寫）；`SGB` = `~/skills/synology-git-backend/SKILL.md`；`CCR` = `ASR/commands/close-check-rumi.md`（`~/commands/` 下同名檔為部署副本）。機器簡寫：10202 / 10206 / 10401。
+
+> 2026-10-29 13:58 補註：本表產生後（12:32），10202-DT-007 的快照（12:11:39，70 檔，commit `7eee94b`）才上傳，本表**未涵蓋**該機條目；執行 `--apply` 前需重跑不帶參數的 `/memory-consolidate` 把它併入。追蹤於 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md`。
+
+## 計畫表
+
+### A. 跨機合併條目（11 條）
 
 | 來源機器 | name | 類型 | 建議歸宿 | 動作 | 信心 |
 |---|---|---|---|---|---|
+| 10202、10206（C--AI-cowork、C--Users-Synology）、10401（3 台 4 檔） | reference-todo-sync-target | reference | 過期：todo-management SKILL 已不存在，claude-skills repo 已退役；各版內容衝突見 C1 | 三台皆刪除 | 高 |
+| 10202、10206（2 台） | reference-sync-tool | reference | 過期：已由 SGB SKILL 取代（v1.6.0 與四庫命令模板皆舊）；衝突見 C2 | 刪除 | 高 |
+| 10202、10206（2 台） | reference-synology-git-backend-tool | reference | 過期：版本 v1.6.0／v2.11.3 皆舊，現況以 SGB SKILL 為準；衝突見 C3 | 刪除 | 高 |
+| 10202、10401（2 台） | reference-asset-storage-path-claude-skills-repo | reference | 過期：claude-skills repo 已退役 | 刪除 | 高 |
+| 10202、10401（2 台） | reference-asset-storage-path-synology-git-backend-script | reference | 過期：腳本位置以 SGB SKILL 為準；同時從 SGB「## Related MEMORY slugs」段移除此 slug；衝突見 C4 | 刪除＋改 SGB 一行 | 中 |
+| 10202（reference-remote-git-host）、10401（reference-synology-git-connection）（2 台） | 遠端 git 主機連線資訊（rumi725p.synology.me:23231） | reference | 專案：`AW/test-environment-maintain/jenkins-maintain/runtime/ENV.md` 新增「Synology git 主機」段（該檔已提及 rumi725p 2 處，併入既有段落）；只寫主機、port、帳號、用途，不寫 key 內容；去掉 claude-skills 與 v1.6.0 tools 路徑等過時句 | 合併寫入後刪除 | 中 |
+| 10202（feedback-agent-workspace-auto-commit-push）、10401（feedback-todo-add-still-needs-commit-push-authorization）、10206（feedback-auto-publish-agent-workspace-only）（3 台） | 自動 commit／push 授權範圍 | feedback | 待你決定（衝突 C5）。建議以「agent-workspace＋agent-space-rumi 兩庫」版留在 MEMORY，或寫入全域 CLAUDE.md | 待定 | — |
+| 10206、10401（2 台） | feedback-todo-related-material-upload | feedback | SKILL（command）：`CCR` 「## 6 待辦分類記錄」（第 65 行）段末加一條「待辦相關資料一併上傳」 | 併入後刪除 | 中 |
+| 10206（feedback-close-session-check-intent4-and-wiki-save）、10401（feedback-close-session-intent4-cleanup-routine）（2 台） | Intent 4 處理順位＋收尾接 /wiki-save | feedback | SKILL（command）：`CCR` 「## 1 個人化收尾」（第 9 行）段內新增條列 | 合併併入後刪除 | 中 |
+| 10206（feedback-synology-git-backend-publish-staged-pickup）、10401（git-publish-requires-paths-scope）（2 台） | publish 必帶 -Paths 限縮範圍（避免 add -A 夾帶他人 staged） | feedback | wiki：`WIKI/concept/nas-peer-wip-publish-patterns.md`；SGB How to invoke 段目前沒寫 add -A 夾帶問題 | 走 /wiki-save 後刪除 | 中 |
+| 10206（reference-permission-lifecycle-install）、10401（reference-asset-storage-path-permission-lifecycle-hook-script）（2 台） | permission-lifecycle hook 安裝路徑 | reference | 過期：`~/skills/permission-lifecycle/SKILL.md` From-Zero Install 段（第 355 行）已涵蓋 | 刪除 | 中 |
 
-## 快照涵蓋（2026-10-29 /close-check-rumi 步驟 2 更新）
+### B. 10202-DT-005 單獨條目（3 條）
 
-| 機器 | 快照時間 | 檔案數 | 狀態 |
-|---|---|---|---|
-| 10401-DT-010 | 2026-10-29T10:59:03+0800 | 71 | 已收集 |
-| 10206-DT-016 | 2026-10-29T12:08:18+0800 | 88 | 已收集 |
-| 10202-DT-007 | 2026-10-29T12:11:39+0800 | 70 | 已收集 |
-| 其餘兩台 | — | — | 缺快照，需在該機跑 `/memory-consolidate --collect-only` |
+| 來源機器 | name | 類型 | 建議歸宿 | 動作 | 信心 |
+|---|---|---|---|---|---|
+| 10202 | feedback-decide-by-spec-not-user | feedback | SKILL：`~/skills/project-run/SKILL.md` §6 When to ask the user（第 73 行）段末 | 併入後刪除 | 中 |
+| 10202 | feedback-two-test-environments | feedback | 專案：`AW/test-environment-maintain/snq-lab-info/ENV.md` 開頭說明段後新增「兩套測試環境」段（網段、Jenkins 主機、攝影機分屬）；備選 `WIKI/entity/jenkins-ci-infrastructure.md` | 寫入後刪除 | 中 |
+| 10202 | reference-asset-storage-path | reference | 過期：asset-storage-path SKILL 本機已不存在 | 刪除 | 高 |
 
-歸類表（上表）尚未產生：要跑不帶參數的 `/memory-consolidate`（步驟 3～5）才會填入，追蹤於 `items/close-check-rumi-item-20261029-105516-7c3e-run-memory-consolidate-and-merge-project/item.md`。
+### C. 10206-DT-016 單獨條目（77 條）
+
+| 來源機器 | name | 類型 | 建議歸宿 | 動作 | 信心 |
+|---|---|---|---|---|---|
+| 10206 | workflow-skill-creation | feedback | 過期：meta-create-skill SKILL 已不存在，改由 asset-set 規範 | 刪除 | 高 |
+| 10206 | feedback-skill-taxonomy-check | feedback | 過期：meta-skill-taxonomy SKILL 已不存在 | 刪除 | 高 |
+| 10206 | project-synocam-skills | project | 過期：synocam-lib SKILL 已不存在 | 刪除 | 高 |
+| 10206 | feedback-force-workflow-state-outside-target | feedback | 過期：force-workflow 已不存在 | 刪除 | 高 |
+| 10206 | project-execute-core-ecc-build-status | project | 過期：execute-core-ecc 已廢除（wiki entity/execute-core-ecc 有記錄） | 刪除 | 高 |
+| 10206 | feedback-use-script-steward-for-git-not-raw-backend | feedback | 過期：條目內文已自標失效，script-steward 本機不存在 | 刪除 | 高 |
+| 10206 | reference-claude-skills-repo-git-topology | reference | 過期：claude-skills 已退役 | 刪除 | 高 |
+| 10206 | feedback-synology-git-backend-msys-pathconv | feedback | 過期：SGB v2.13.1／v2.13.2 已自動還原 MSYS 路徑 | 刪除 | 高 |
+| 10206 | feedback-git-backend-publish-ignorenoise-rebase-gap | feedback | 過期：SGB v2.17 已改為不 stash、跳過 rebase，且 SKILL 明文禁止手動 ssh push | 刪除 | 高 |
+| 10206 | project-snq-lab-info | project | 過期：舊 pointer，專案已在 `AW/test-environment-maintain/snq-lab-info/` | 刪除 | 高 |
+| 10206 | project-srm-1-3-update | project | 過期：舊 pointer，專案已在 `AW/srm/srm-1.3-update/`（INDEX.md、runtime/RESUME.md） | 刪除 | 高 |
+| 10206 | feedback-no-process-log | feedback | 過期：與現行專案結構不符（vpn-plus 專案仍有 PROCESS_LOG，規則已不一致） | 刪除 | 中 |
+| 10206 | feedback-recheck-delegation-before-manual-ops | feedback | 過期：引用的委派機制已由 local-queue／project-run §7 取代 | 刪除 | 中 |
+| 10206 | feedback-check-skill-before-improvising-infra-commands | feedback | 過期：引用的工具 SKILL（synology-git-tools 等）已不存在；原則已在 asset-set 載入規則 | 刪除 | 中 |
+| 10206 | feedback-synology-git-backend-first-upload-no-guard | feedback | 過期：SGB v2.22 已有 upload guard `-BaseCommit` | 刪除 | 中 |
+| 10206 | feedback-changelog-declared-vs-actual-drift | feedback | 過期：asset-set 規定不另設 CHANGELOG（第 190、293 行） | 刪除 | 中 |
+| 10206 | feedback-remote-path-verify-before-read | feedback | 過期：條目路徑屬 claude-skills 時代 | 刪除 | 中 |
+| 10206 | feedback-plan-archive-on-completion | feedback | 過期：引用的 08-archive 已不存在（agent-workspace 只有 00-archived） | 刪除 | 中 |
+| 10206 | reference-synocam-hw-reset-project | reference | 過期：舊 pointer，`AW/synocam/synocam-hw-reset/INDEX.md` 已存在 | 刪除 | 中 |
+| 10206 | feedback-permission-path-format-windows | feedback | SKILL：`~/skills/permission-lifecycle/SKILL.md` Limitations（第 469 行） | 併入後刪除 | 中 |
+| 10206 | project-script-adoption-cleanup | project | SKILL：permission-lifecycle §D Cleanup-direction（第 282 行） | 併入後刪除 | 中 |
+| 10206 | feedback-auto-allow-own-creations | feedback | SKILL：permission-lifecycle §C-2（第 117 行） | 併入後刪除 | 中 |
+| 10206 | feedback-robocopy-mir-hook-false-positive | feedback | SKILL：permission-lifecycle Command-line patterns to avoid（第 456 行） | 併入後刪除 | 中 |
+| 10206 | feedback-rm-hook-granularity | feedback | SKILL：permission-lifecycle Command-line patterns to avoid（第 456 行） | 併入後刪除 | 中 |
+| 10206 | feedback-check-hooks-before-skill-delete | feedback | SKILL：`~/skills/asset-set/SKILL.md` §10 | 併入後刪除 | 中 |
+| 10206 | feedback-skill-placement | feedback | SKILL：asset-set §7 | 併入後刪除 | 中 |
+| 10206 | feedback-asset-changes-follow-current-asset-set-spec | feedback | SKILL：asset-set Loading 段 | 併入後刪除 | 中 |
+| 10206 | feedback-skill-maintenance | feedback | SKILL：`~/skills/asset-refactor/SKILL.md`（拆分前置檢查段） | 併入後刪除 | 中 |
+| 10206 | feedback-skip-doomed-file-reads | feedback | SKILL：asset-refactor（同上段） | 併入後刪除 | 中 |
+| 10206 | feedback-contract-review-literal-convention-check | feedback | SKILL：`~/skills/contract-check/SKILL.md` 檢查項段 | 併入後刪除 | 中 |
+| 10206 | feedback-wiki-save-full-conversation-scope | feedback | SKILL：`~/skills/wiki-save/SKILL.md` Overview | 併入後刪除 | 高 |
+| 10206 | feedback-verify-no-concurrent-writer-before-scratch-cleanup | feedback | SKILL：`~/skills/close-session-check/SKILL.md` 「### Intent 4 — Local leftover to clean」（第 74 行） | 併入後刪除 | 中 |
+| 10206 | feedback-dont-bounce-work-as-decision | feedback | SKILL：project-run §6（第 73 行）；§6 已有 never hand work to user，併入前核對是否重複 | 併入或確認已涵蓋後刪除 | 中 |
+| 10206 | feedback-rule-objection-as-item-not-ask-bypass | feedback | SKILL：project-run §6（已含 rule disputes，可能已涵蓋，套用前核對） | 併入或確認已涵蓋後刪除 | 中 |
+| 10206 | feedback-result-check-fail-must-be-scheduled | feedback | SKILL：project-run §13 Final-check discipline（第 137 行） | 併入後刪除 | 中 |
+| 10206 | feedback-close-check-mirror-sync-after-push | feedback | SKILL（command）：`CCR` 「## 3 四 repo 三層同步」（第 32 行） | 併入後刪除 | 高 |
+| 10206 | feedback-ssh-heredoc-and-nas-script-locality | feedback | 第 2～4 點 → SKILL：`~/skills/close-check-rumi-scan/SKILL.md`；第 1 點（ssh heredoc）→ wiki `WIKI/concept/remote-ssh-operation-pitfalls.md` | 拆分歸位後刪除 | 中 |
+| 10206 | feedback-synocam-tests-must-be-model-generic | feedback | 專案：`AW/synocam/synocam-web-ui-autotest/TARGET.md` 規則段 | 寫入後刪除 | 高 |
+| 10206 | project-synocam-svs-camera-api-mismatch-handoff | project | 專案：`AW/synocam/synocam-web-ui-autotest/STATE.md`（需核對 handoff 是否仍未處理） | 寫入後刪除 | 低 |
+| 10206 | reference-synocam-test-env | reference | 專案：`AW/test-environment-maintain/jenkins-maintain/runtime/ENV.md` | 寫入後刪除 | 中 |
+| 10206 | reference-srm-vpn-plus-test-env | reference | 專案：`AW/srm/vpn-plus-server-upgrade-test/INDEX.md` 環境段（該專案無 runtime/ENV.md）；不帶任何密碼 | 寫入後刪除 | 中 |
+| 10206 | project-jenkinsscripts-mail-migration | project | 專案：`AW/test-environment-maintain/jenkins-maintain/INDEX.md` | 寫入後刪除 | 中 |
+| 10206 | feedback-ps1-splat-hashtable-for-named | feedback | wiki：`WIKI/concept/powershell-5.1-gotchas.md` | 走 /wiki-save 後刪除 | 高 |
+| 10206 | feedback-ps1-utf8-json-read | feedback | wiki：powershell-5.1-gotchas | 走 /wiki-save 後刪除 | 高 |
+| 10206 | feedback-poka-slides-skill-gate | feedback | wiki：`WIKI/entity/poka-slides.md` | 走 /wiki-save 後刪除 | 高 |
+| 10206 | feedback-poka-chrome | feedback | wiki：poka-slides | 走 /wiki-save 後刪除 | 中 |
+| 10206 | feedback-auto-mode-classifier-blocks-hook-guard-content | feedback | wiki：`WIKI/concept/permission-hook-and-classifier-blocks.md` | 走 /wiki-save 後刪除 | 高 |
+| 10206 | feedback-no-parallel-connection-during-test | feedback | wiki：`WIKI/concept/remote-ssh-operation-pitfalls.md` | 走 /wiki-save 後刪除 | 中 |
+| 10206 | feedback-synoagentcli-shell-special-chars | feedback | wiki：`WIKI/entity/synoagentcli.md` | 走 /wiki-save 後刪除 | 高 |
+| 10206 | feedback-gitlab-via-jenkins | feedback | wiki：`WIKI/entity/jenkins-ci-infrastructure.md` | 走 /wiki-save 後刪除 | 中 |
+| 10206 | feedback-confirm-ci-host-before-diagnosing | feedback | wiki：jenkins-ci-infrastructure | 走 /wiki-save 後刪除 | 中 |
+| 10206 | feedback-wiki-inject-via-local-http | feedback | wiki：`WIKI/concept/claude-browser-remote-ui-automation.md` | 走 /wiki-save 後刪除 | 中 |
+| 10206 | feedback-git-backend-baseline-lost-after-compaction | feedback | wiki：`WIKI/concept/sgb-upload-baseline-guard.md` | 走 /wiki-save 後刪除 | 中 |
+| 10206 | feedback-hard-contract-over-soft-reminder | feedback | wiki：`WIKI/concept/governed-asset-discipline.md` | 走 /wiki-save 後刪除 | 中 |
+| 10206 | feedback-no-ai-commit-synocam-source-repos | feedback | wiki：`WIKI/entity/synocamlib.md`（公司規定） | 走 /wiki-save 後刪除 | 中 |
+| 10206 | reference-srm-webapi-deploy-source | reference | wiki：`WIKI/entity/srm.md` | 走 /wiki-save 後刪除 | 中 |
+| 10206 | workflow-skill-execution-discipline | feedback | 留在 MEMORY（個人偏好） | 保留 | 中 |
+| 10206 | workflow-retrospective-review | feedback | 留在 MEMORY（個人偏好） | 保留 | 中 |
+| 10206 | workflow-target-spec-iteration | feedback | 留在 MEMORY（個人偏好） | 保留 | 中 |
+| 10206 | feedback-project-env-rules-go-to-project-content | feedback | 留在 MEMORY（個人偏好） | 保留 | 中 |
+| 10206 | feedback-plan-stale-halt | feedback | 留在 MEMORY（個人偏好） | 保留 | 中 |
+| 10206 | feedback-follow-handoff-entry-flow | feedback | 留在 MEMORY（個人偏好） | 保留 | 中 |
+| 10206 | feedback-active-monitoring | feedback | 留在 MEMORY（個人偏好） | 保留 | 中 |
+| 10206 | feedback-batch-edits | feedback | 留在 MEMORY（個人偏好） | 保留 | 中 |
+| 10206 | feedback-direct-factual-answer-first | feedback | 留在 MEMORY（個人偏好） | 保留 | 高 |
+| 10206 | feedback-rules-in-data-not-in-code | feedback | 留在 MEMORY（個人偏好） | 保留 | 中 |
+| 10206 | feedback-log-first-fix-on-confirmed-cause | feedback | 留在 MEMORY（個人偏好） | 保留 | 中 |
+| 10206 | feedback-replace-all-for-repetitive-substitutions | feedback | 留在 MEMORY（個人偏好） | 保留 | 中 |
+| 10206 | feedback-no-self-granted-rule-exceptions | feedback | 留在 MEMORY（個人偏好） | 保留 | 中 |
+| 10206 | feedback-no-overclaim-workaround-as-root-fix | feedback | 留在 MEMORY（個人偏好） | 保留 | 中 |
+| 10206 | feedback-wait-for-full-requirements | feedback | 留在 MEMORY（個人偏好） | 保留 | 高 |
+| 10206 | reference-qa-wiki-ai-notes-project-path | reference | 留在 MEMORY（機器專屬：10206-DT-016 本機路徑） | 保留並註明機器 | 中 |
+| 10206 | project-pretooluse-hook-dispatch-broken | project | 留在 MEMORY（機器專屬：10206-DT-016 的 hook 狀態） | 保留並註明機器 | 中 |
+| 10206 | feedback-delete-no-archive | feedback | 待你決定（衝突 C6） | 待定 | — |
+| 10206 | feedback-bash-tool-for-scripts | feedback | 待你決定：引用 10206 本機路徑，本機無法驗證 | 待定 | — |
+| 10206 | feedback-auto-allow-management | feedback | 待你決定：約 15KB、含多條規則，可能與 permission-lifecycle §C 大量重疊，需逐條拆 | 待定 | — |
+| 10206 | feedback-intent4-default-archive-per-taxonomy | feedback | 待你決定：`ASR/project/close-check-rumi/memory/backup/` 已有全文備份，是否仍需歸位 | 待定 | — |
+
+### D. 10401-DT-010 單獨條目（61 條）
+
+| 來源機器 | name | 類型 | 建議歸宿 | 動作 | 信心 |
+|---|---|---|---|---|---|
+| 10401 | feedback-cp-keyword-match-user-friction | feedback | 過期：force-workflow 已不存在 | 刪除 | 高 |
+| 10401 | feedback-git-push-refspec-ambiguity-and-shared-worktree-race | feedback | 過期：claude-skills 時代的推送方式；SGB 已禁止手動 push | 刪除 | 高 |
+| 10401 | synology-git-backend-paths-param-type-varies-by-instance | feedback | 過期：SGB How to invoke 段已明文 `-Paths` 為逗號分隔字串 | 刪除 | 高 |
+| 10401 | feedback-synology-git-backend-publish-paths-rename-two-halves | feedback | 過期：SGB v2.13.0 已處理 rename 兩半 | 刪除 | 高 |
+| 10401 | reference-asset-storage-path-asset-script | reference | 過期：asset-storage-path 已不存在 | 刪除 | 高 |
+| 10401 | reference-asset-storage-path-asset-memory-script | reference | 過期：同上 | 刪除 | 高 |
+| 10401 | reference-asset-storage-path-todo-management-remote | reference | 過期：todo-management 已不存在 | 刪除 | 高 |
+| 10401 | reference-synology-git-backend-remote-path | reference | 過期：路徑以 SGB SKILL 與 identity-defaults config 為準 | 刪除 | 高 |
+| 10401 | reference-synology-agent-workspace-config-paths | reference | 過期：synology-agent-workspace SKILL 已不存在 | 刪除 | 高 |
+| 10401 | reference-synology-git-tools-script | reference | 過期：synology-git-tools 已不存在（已拆為 synology-agent-script） | 刪除 | 高 |
+| 10401 | feedback-synology-git-backend-publish-paths-no-recursive-glob | feedback | 過期：SGB v2.13.0 noise-guard 已改為目錄前綴感知；條目引用的 `02-project/...` 遠端路徑屬舊結構。套用前可用巢狀目錄實測一次 | 刪除 | 中 |
+| 10401 | dont-force-push-others-dirty-tree | feedback | 過期：被 SGB 規則與 feedback-nas-rw-must-use-backend-not-native-ssh 取代 | 刪除 | 中 |
+| 10401 | git-write-remove-not-auto-published | feedback | 過期：現已有 write-commit（v2.10）、remove-commit 等含 commit 的 action | 刪除 | 中 |
+| 10401 | synology-git-backend-baseline-sidecar-bound-to-local-path | feedback | 過期：SGB v2.26 帶 `-BaseCommit` 時不看 sidecar | 刪除 | 中 |
+| 10401 | project-agent-space-rumi-bootstrap | project | 過期：`bootstrap-install.ps1` 的 2>&1 bug 已修（第 61～87 行註解） | 刪除 | 中 |
+| 10401 | reference-agent-workspace-native-ssh-publish-recipe | reference | 過期：wiki `concept/native-ssh-publish-flow` 已涵蓋 | 刪除 | 中 |
+| 10401 | reference-asset-maintain-todo-location | reference | 過期：舊 TODO 位置，現由各專案 STATE.md 承接 | 刪除 | 中 |
+| 10401 | asset-storage-path-synology-agent-script-maintain | reference | 過期：專案已在 `ASR/project/synology-agent-script-maintain/` | 刪除 | 中 |
+| 10401 | reference-project-running-maintain-sendmessage-fallback | reference | 過期：專案已在 `AW/asset-maintain/project-running-maintain/`（README、STATE） | 刪除 | 中 |
+| 10401 | feedback-permission-lifecycle-force-keyword-yunxu | feedback | SKILL：permission-lifecycle §B（第 39 行） | 併入後刪除 | 中 |
+| 10401 | permission-lifecycle-heredoc-keyword-false-positive | feedback | SKILL：permission-lifecycle Command-line patterns to avoid（第 456 行） | 併入後刪除 | 中 |
+| 10401 | project-permission-bloat-source-project-local-json | project | SKILL：permission-lifecycle §C-3（第 169 行） | 併入後刪除 | 中 |
+| 10401 | feedback-nas-rw-must-use-backend-not-native-ssh | feedback | SKILL：SGB How to invoke 段（與 v2.17 「Do not work around … manual ssh」同段） | 併入後刪除 | 中 |
+| 10401 | feedback-close-check-rumi-step6-non-blocking-report | feedback | SKILL（command）：`CCR` 「## 6 待辦分類記錄」（第 65 行） | 併入後刪除 | 高 |
+| 10401 | feedback-close-check-rumi-sync-goal-overrides-process-nitpick | feedback | SKILL（command）：`CCR` 「## 3」（第 32 行）與「## 8 回報」（第 90 行） | 併入後刪除 | 高 |
+| 10401 | feedback-dont-restate-info-already-documented-elsewhere | feedback | SKILL：`~/skills/wiki-save/SKILL.md` Overview | 併入後刪除 | 中 |
+| 10401 | verify-subagent-spawn-claims | feedback | SKILL：project-run §7 Delegation（第 92 行） | 併入後刪除 | 中 |
+| 10401 | feedback-abstract-io-needs-real-backend-integration-test | feedback | SKILL：`~/skills/execute-item/SKILL.md` verify 段 | 併入後刪除 | 低 |
+| 10401 | reference-asset-storage-path-executions-dir | reference | SKILL：execute-item（`~/.claude/executions` 存在，但 SKILL 內未提及 executions） | 併入後刪除 | 中 |
+| 10401 | feedback-script-api-inline-body-param | feedback | 專案：`ASR/project/synology-agent-script-maintain/README.md` 設計規則段 | 寫入後刪除 | 中 |
+| 10401 | feedback-wrapper-must-cover-agent-needs | feedback | 專案：同上 README.md | 寫入後刪除 | 中 |
+| 10401 | reference-ds916-ssh-connection | reference | 專案：`AW/test-environment-maintain/snq-lab-info/ENV.md` 新增 DS916 段（目前檔內無 DS916）；不寫 key；`~/.claude/tools/ds916-config.sh` 路徑屬 10401 機器專屬，註明機器名 | 寫入後刪除 | 中 |
+| 10401 | feedback-ps-convertto-json-depth-hang | feedback | wiki：`WIKI/concept/powershell-5.1-gotchas.md` | 走 /wiki-save 後刪除 | 高 |
+| 10401 | feedback-ps-getcontent-raw-ets-wrapper | feedback | wiki：powershell-5.1-gotchas | 走 /wiki-save 後刪除 | 高 |
+| 10401 | feedback-ps-wrapper-outnull-noisy-child-output | feedback | wiki：powershell-5.1-gotchas | 走 /wiki-save 後刪除 | 高 |
+| 10401 | feedback-ps-variable-cross-toolcall | feedback | wiki：powershell-5.1-gotchas | 走 /wiki-save 後刪除 | 中 |
+| 10401 | feedback-agent-framework-push-sidebranch-bare-name | feedback | wiki：`WIKI/concept/remote-git-backend-conventions.md` | 走 /wiki-save 後刪除 | 中 |
+| 10401 | feedback-gitlab-secret-scanner-url-pattern | feedback | wiki：remote-git-backend-conventions。快照此檔已 `[REDACTED]`，寫 wiki 時只寫 URL 樣式，不寫帳密 | 走 /wiki-save 後刪除 | 中 |
+| 10401 | reference-agent-workspace-three-repo-split | reference | wiki：remote-git-backend-conventions | 走 /wiki-save 後刪除 | 中 |
+| 10401 | feedback-synology-git-backend-writecommit-message-non-ascii-corruption | feedback | wiki：remote-git-backend-conventions（wiki 無 SGB 專頁） | 走 /wiki-save 後刪除 | 中 |
+| 10401 | feedback-agent-space-rumi-nas-repo-push-topology | feedback | wiki：`WIKI/entity/agent-space-rumi.md` | 走 /wiki-save 後刪除 | 中 |
+| 10401 | dont-touch-other-sessions-commit | feedback | wiki：`WIKI/concept/cross-session-coordination.md` | 走 /wiki-save 後刪除 | 中 |
+| 10401 | reference-cross-machine-plan-doc-handoff | reference | wiki：cross-session-coordination | 走 /wiki-save 後刪除 | 低 |
+| 10401 | feedback-git-commit-no-pathspec-includes-preexisting-staged-index | feedback | wiki：`WIKI/concept/nas-peer-wip-publish-patterns.md` | 走 /wiki-save 後刪除 | 中 |
+| 10401 | synology-git-backend-read-localfile-baseline | feedback | wiki：`WIKI/concept/sgb-upload-baseline-guard.md` | 走 /wiki-save 後刪除 | 中 |
+| 10401 | feedback-perl-missing-use-utf8-silent-regex-mismatch | feedback | wiki：新頁（建議 `concept/perl-utf8-pitfalls`） | 走 /wiki-save 後刪除 | 中 |
+| 10401 | feedback-synology-drive-rename-osheet-extension | feedback | wiki：新頁（建議 `entity/synology-drive` 或 `concept/synology-drive-rename-pitfalls`） | 走 /wiki-save 後刪除 | 中 |
+| 10401 | feedback-askuserquestion-plain-language | feedback | 留在 MEMORY（個人偏好） | 保留 | 高 |
+| 10401 | feedback-dont-end-turn-with-promise-of-next-action | feedback | 留在 MEMORY（個人偏好） | 保留 | 高 |
+| 10401 | feedback-status-update-brevity-file-dont-narrate | feedback | 留在 MEMORY（個人偏好） | 保留 | 高 |
+| 10401 | no-project-run-rules-in-memory | feedback | 留在 MEMORY（個人偏好） | 保留 | 高 |
+| 10401 | feedback-avoid-background-ps1-builder-scripts | feedback | 留在 MEMORY（個人偏好） | 保留 | 中 |
+| 10401 | dont-frame-move-as-deletion | feedback | 留在 MEMORY（個人偏好） | 保留 | 中 |
+| 10401 | dont-infer-rule-direction-from-slug-name | feedback | 留在 MEMORY（個人偏好） | 保留 | 中 |
+| 10401 | dont-oversimplify-user-tiered-clarifications | feedback | 留在 MEMORY（個人偏好） | 保留 | 中 |
+| 10401 | follow-argument-ruleset-literally-not-reinterpreted | feedback | 留在 MEMORY（個人偏好） | 保留 | 中 |
+| 10401 | feedback-verify-destination-before-move-not-assume-empty | feedback | 留在 MEMORY（個人偏好） | 保留 | 中 |
+| 10401 | verify-own-prior-turn-citations-not-just-subagent-claims | feedback | 留在 MEMORY（個人偏好） | 保留 | 中 |
+| 10401 | cleanup-decision-default-delete-or-archive-move | feedback | 待你決定（衝突 C6） | 待定 | — |
+| 10401 | contract-enforcement-qa-audit-stance | feedback | 待你決定：無法確認所指 plan 是否仍在進行 | 待定 | — |
+| 10401 | misread-filename-as-drive-rename | feedback | 待你決定：無法判斷屬哪個專案 | 待定 | — |
+
+## 衝突清單（6 個）
+
+- **C1 reference-todo-sync-target**：
+  - 10202（modified 2026-07-30）：TODO 同步目標為 remote-git `/home/jenkins/claude-skills/TODO.md`。
+  - 10206 C--AI-cowork 版：已改用各專案 STATE.md。
+  - 10206 C--Users-Synology 版（2026-08-03 舊版）：仍指 claude-skills TODO。
+  - 10401 版：標示已退休。
+  - 處理：四版都指向已退役機制，建議全數刪除，不需擇一。
+- **C2 reference-sync-tool**：10202（2026-08-07）記 v1.6.0、`~/.claude/scripts/synology-git-backend/` 路徑；10206（2026-10-02）記四庫命令模板。兩版都已被 SGB SKILL 取代，建議都刪。
+- **C3 reference-synology-git-backend-tool**：10202（2026-08-07）記 v1.6.0；10206 記 v2.11.3、skills junction。現行版本以 SGB SKILL 為準，建議都刪。
+- **C4 reference-asset-storage-path-synology-git-backend-script**：10202（2026-08-07）指 `~/.claude/scripts/synology-git-backend/`（本機該目錄仍在，為 v1.6.0 舊檔，日期 Aug 7）；10401（2026-10-03）指 `~/.claude/skills/synology-git-backend/` symlink。建議都刪，另由你決定本機舊 `scripts/synology-git-backend/` 目錄是否清除（不在本計畫範圍）。
+- **C5 自動 commit／push 授權範圍**：10202（2026-10-22）與 10401（2026-10-14）涵蓋 agent-workspace＋agent-space-rumi 兩庫；10206（2026-10-08）只限 agent-workspace。範圍不同，不自行擇一。
+- **C6 清理預設動作**：10206 feedback-delete-no-archive 主張直接刪除、不封存；10401 cleanup-decision-default-delete-or-archive-move 主張依情況刪除或封存搬移。方向矛盾，不自行擇一。
+
+## 缺快照機器
+
+- 三台已涵蓋機器（10202-DT-005、10206-DT-016、10401-DT-010）快照皆為 2026-10-29，未超過 14 天。
+- command 描述為四台電腦，第四台機器名稱未知、`machines/` 下無其快照：**未涵蓋**。請到該機器執行 `/memory-consolidate --collect-only`。
+
+## 待你決定清單（8 條＋1 項範圍外議題）
+
+1. 自動 commit／push 授權範圍（C5）：採兩庫版或一庫版；放 MEMORY 或全域 CLAUDE.md。
+2. feedback-delete-no-archive（10206）與 3. cleanup-decision-default-delete-or-archive-move（10401）（C6）：清理預設採哪一方向；決定後另一條刪除，留下的一條建議併入 `~/skills/close-session-check/SKILL.md` Intent 4。
+4. feedback-bash-tool-for-scripts（10206）：引用 10206 本機路徑，請在 10206 上確認是否仍有效。
+5. feedback-auto-allow-management（10206）：約 15KB 多條規則，是否逐條拆入 permission-lifecycle §C，或整條保留。
+6. feedback-intent4-default-archive-per-taxonomy（10206）：backup 已有全文，是否直接刪除。
+7. contract-enforcement-qa-audit-stance（10401）：所指 plan 是否仍在進行。
+8. misread-filename-as-drive-rename（10401）：屬哪個專案。
+9. （範圍外）跨機共通的個人偏好（C、D 兩節「留在 MEMORY」共 28 條）是否改放全域 `~/CLAUDE.md`，讓四台一致；本 command 不改 CLAUDE.md，只列出供你決定。
+
+## 統計
+
+- 合併後條目：152（A 11、B 3、C 77、D 61）。
+- 各歸宿條數：過期 45、SKILL（含 command `CCR`）31、wiki 30、留在 MEMORY 28（其中機器專屬 2）、專案 10、新 SKILL 0、待你決定 8。
+- 衝突：6（C1～C6）。
+
+## 預期異動的檔案總數：約 168
+
+- SKILL／command 檔 10：permission-lifecycle、asset-set、asset-refactor、contract-check、wiki-save、close-session-check、project-run、close-check-rumi-scan、synology-git-backend、execute-item 各 SKILL.md，以及 `CCR`。
+- 專案檔 7：jenkins-maintain `runtime/ENV.md`、`INDEX.md`；snq-lab-info `ENV.md`；synocam-web-ui-autotest `TARGET.md`、`STATE.md`；vpn-plus-server-upgrade-test `INDEX.md`；synology-agent-script-maintain `README.md`。
+- wiki 頁 17（經 /wiki-save）：既有 15 頁（powershell-5.1-gotchas、poka-slides、permission-hook-and-classifier-blocks、remote-ssh-operation-pitfalls、synoagentcli、jenkins-ci-infrastructure、claude-browser-remote-ui-automation、sgb-upload-baseline-guard、governed-asset-discipline、synocamlib、srm、nas-peer-wip-publish-patterns、remote-git-backend-conventions、agent-space-rumi、cross-session-coordination）＋新頁 2。
+- MEMORY 檔 132：10202 刪 9＋`MEMORY.md` 1；10206 刪 64＋`MEMORY.md` 2；10401 刪 55＋`MEMORY.md` 1（待你決定的條目暫不計入刪除）。
+- `_pending-removal.txt` 2：本機以外兩台各一（實際是哪兩台取決於在哪台執行 `--apply`）。
