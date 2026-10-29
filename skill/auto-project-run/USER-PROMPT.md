@@ -74,3 +74,28 @@ auto-project-run 是在 /home/jenkins/agent-space-rumi，這邊我個人使用�
 
 幫我修改一下 auto-project-run
 裡面 /project-run prompt 要處理的那一個就不要再等本地AI了，效率差
+
+---
+
+## 2026-10-29
+
+我想要修改 /home/jenkins/agent-space-rumi/commands/auto-project-run.md 的使用方法
+我預期會這樣用
+
+1. 我會開 Opus 來做整理和裁決，有問題 agent 用 ask 逐條問我，結果紀錄回 item
+2. 我會開 sonnet 用來執行，我希望他是直接一項一項逐項自己跑，只有在完全沒有項目可以跑的時候才會 stop，遇到問題就是紀錄回 ITEM 等我裁決，然後接著做下一項
+
+（設計確認）同一支 command＋模式參數；Sonnet 先跑沒有佇列 task 的；Opus 結束時：
+都記錄到 item 裡面
+這樣 sonnet 跑到那個項目直接讀 item 就可以自己處理
+這樣可以不需要再貼 prompt 這個溝通步驟
+
+---
+
+## 2026-10-29（結構分離）
+
+/home/jenkins/agent-space-rumi/commands/auto-project-run.md 
+現在裡面步驟很多
+會需要分離一下
+那些是 run 需要做的步驟
+那些是 review 需要做的步驟
