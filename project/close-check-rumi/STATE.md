@@ -374,6 +374,10 @@
 | [project-run `todo-framework-lifecycle-selftest-baseline-reds-20261029` 以 NON-CONVERGENCE 停止：產品已發布，只差 item 的決定記錄表](items/close-check-rumi-item-20261029-143100-c1d2-selftest-baseline-reds-nonconvergence-qa21-decision-table.md) | pending |
 | [selftest-baseline-reds 這輪 project-run 留下的幾個小缺口（工具／文件／測試殘留）](items/close-check-rumi-item-20261029-143200-c1d3-selftest-run-leftover-notes-tooling-gaps.md) | pending |
 | [agent-workspace 本地 clone 出現 NAS 沒有的 commit e38909f9，已備份到分支並對齊](items/close-check-rumi-item-20261029-231600-c1d4-local-aw-clone-unique-commit-backed-up.md) | pending |
+| [agent-workspace 本地 clone 有未提交異動且 ahead 13／behind 1339，步驟 3 未能對齊](items/close-check-rumi-item-20261030-013000-a1b2-local-aw-clone-dirty-ahead13-behind1339-not-aligned.md) | pending |
+| [NAS agent-workspace 有他人未追蹤檔案，步驟 3 依規則跳過](items/close-check-rumi-item-20261030-013100-c3d4-nas-agent-workspace-untracked-wip-skipped-20261030.md) | pending |
+| [agent-framework 本地獨有 9 個 commit 已備份到分支，需決定是否經 NAS 重做](items/close-check-rumi-item-20261030-013200-e5f6-framework-backup-pre-sync-20261030-005111-9-local-only-commits.md) | pending |
+| [local-ai-delegate-setup smoke 測試逾時 180s（UNREACHABLE）](items/close-check-rumi-item-20261030-013300-a7b8-local-ai-delegate-setup-smoke-timeout-180s.md) | pending |
 | [autoCompactWindow 已寫入 settings.json 且 verify 為 OK，但本 session 實際仍用 1M 視窗、97% 才 auto-compact](items/close-check-rumi-item-20261029-223500-a7f3-autocompact-200k-set-but-not-effective-in-session.md) | pending |
 | [agent-workspace NAS 工作樹有 12 個未追蹤項目（`home/` 與 11 個 `ci.pid`），本輪因歸屬不明未處理](items/close-check-rumi-item-20261029-223600-5c1e-agent-workspace-nas-untracked-wip-skipped.md) | pending |
 | [`check-state-items-consistency.ps1 -FixOrphan` 無法處理 close-check-rumi `STATE.md` 的待辦索引表（標題列沒有連結欄），收尾時只能手動補列](items/close-check-rumi-item-20261029-223700-d2b8-fixorphan-no-link-column-in-state-table.md) | pending |
