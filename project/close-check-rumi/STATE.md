@@ -343,7 +343,6 @@
 | [本機 agent-space-rumi clone DIVERGED（本地獨有 7 commit，疑為併發 session 的 Contract review），本輪未對齊](archive/close-check-rumi-item-20261028-111500-3ea9-local-space-clone-diverged-7-ahead-concurrent-contract-review.md) | 已解決（2026-10-28：reverify.py 判 RESOLVED；本機 master == origin/master d93662d，舊 HEAD 225838d 由備份分支 backup/pre-sync-20261028-134900 保留，見 close-check-rumi-item-20261028-135500-62db） |
 | [本機 agent-framework clone 因 execute-item hook 執行期 log 未追蹤而 DIRTY，`/framework-install` 拒絕](items/close-check-rumi-item-20261028-111501-0df4-local-fw-clone-dirty-execute-item-hook-logs.md) | pending |
 | [本機 agent-knowledge clone 有 3 個追蹤檔被刪除（utils/claude-allow-click），工作區不乾淨](items/close-check-rumi-item-20261028-111502-e015-local-knowledge-clone-claude-allow-click-deleted.md) | pending |
-| [archive-move 遇到超過 260 字元的路徑會壓縮失敗：本輪 scratch 已改搬到 .trash\20261028](items/close-check-rumi-item-20261028-112000-7c41-archive-move-fails-on-long-paths-scratch-moved-to-trash.md) | pending |
 | [permission-lifecycle 的 execution-log 自 2026-10-28 10:14 起停止寫入，本輪 /permissions-organize 審核窗口無資料](items/close-check-rumi-item-20261028-113217-213f-permission-lifecycle-logs-silent-since-1014.md) | pending |
 | [/space-verify 步驟 1：以 `powershell -File` 帶 `-IgnorePatterns @(...)` 陣列時 sync-status 誤回 UNREACHABLE](items/close-check-rumi-item-20261028-121500-5e3a-space-verify-sync-status-ignorepatterns-array-reports-unreachable.md) | pending |
 | [本機 agent-space-rumi clone 本地獨有 14 commit：已建備份分支並對齊 origin/master（d93662d）](items/close-check-rumi-item-20261028-135500-62db-local-space-clone-realigned-backup-pre-sync-20261028-134900.md) | pending |
@@ -355,6 +354,12 @@
 | [agent-workspace 有 7 個 synocam runtime `ci.pid` 未追蹤檔，CI 程序已不在跑，本輪步驟 2 仍跳過未清](items/close-check-rumi-item-20261029-094500-a8c2-aw-nas-7-ci-pid-untracked-no-process-running.md) | pending |
 | [本機 agent-knowledge clone 仍有 3 個 `utils/claude-allow-click` 追蹤檔被刪（2026-10-29 再次觀察）](items/close-check-rumi-item-20261029-094501-f4d7-local-knowledge-clone-allow-click-deletions-still-present.md) | pending |
 | [2026-10-29 步驟 2：agent-space-rumi 的 NAS 主樹與上游分岔、agent-framework／agent-workspace 的 NAS 端有他人未提交異動，三層無法完全同步](items/close-check-rumi-item-20261029-110500-7b3e-three-layer-sync-incomplete-rumi-main-tree-diverged.md) | pending |
+| [project-run 結案 item 的產出 commit 沒有發布，只留在兩個 backup 分支；qa-18 缺口也尚未補](items/close-check-rumi-item-20261029-113000-5a3e-run-closeout-commits-unpublished-in-backup-branches-qa18-gap.md) | pending |
+| [NAS 端 agent-workspace 比上游多 1 個他 session 的 commit，且有 synocam 未追蹤 WIP，本輪未同步](items/close-check-rumi-item-20261029-113100-6c8b-nas-aw-peer-commit-15a9de5d-and-ci-pid-wip-not-synced.md) | pending |
+| [NAS 端 agent-space-rumi 與上游分岔（ahead 3 / behind 4），皆為他 session 的 commit，本輪未動](items/close-check-rumi-item-20261029-113200-7d9f-nas-space-repo-diverged-ahead3-behind4-peer-commits.md) | pending |
+| [NAS 端 agent-space-rumi 領先 3 個 commit 與上游重整衝突（modify/delete），已備份分支後對齊上游，需確認內容是否已在上游](items/close-check-rumi-item-20261029-115500-8d1c-nas-space-ahead3-modify-delete-conflict-reset-to-upstream-backup-branch.md) | pending |
+| [/project-run 指定的 item `todo-auto-project-run-prompt-too-long-record-into-item-20261029.md` 在四個 repo 都不存在，run 未開始](items/close-check-rumi-item-20261029-115600-2f4a-project-run-item-prompt-too-long-never-published.md) | pending |
+| [archive-move 遇到超過 260 字元的路徑會壓縮失敗：本輪 scratch 已改搬到 .trash\20261028](archive/done-close-check-rumi-item-20261028-112000-7c41-archive-move-fails-on-long-paths-scratch-moved-to-trash.md) | archived |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
