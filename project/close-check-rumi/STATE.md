@@ -369,6 +369,7 @@
 | [本機 agent-workspace clone（C:/ClaudeCode/agent-workspace）有他 session 正在寫的 WIP，本輪未對齊 NAS](archive/close-check-rumi-item-20261029-115100-3004-local-aw-clone-peer-project-run-wip-not-synced.md) | 已解決（2026-10-29 重驗：reverify RESOLVED；該 session 已於 15aaff00 發布 item.md，本機 clone `merge --ff-only` 到 a1cebb7a，與 NAS 一致；殘留 `*.basehash` 另記 [[close-check-rumi-item-20261029-122500-9e41-local-aw-clone-peer-basehash-leftovers]]） |
 | [本機 agent-workspace clone 留有他 session 的兩個 `*.basehash` 未追蹤檔](items/close-check-rumi-item-20261029-122500-9e41-local-aw-clone-peer-basehash-leftovers.md) | pending |
 | [MEMORY 歸類計畫表已產生，待使用者確認後另行執行 `/memory-consolidate --apply`](items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md) | pending |
+| [/close-check-rumi 收尾掃描做成唯讀腳本（四個 repo 三層狀態＋本機殘留＋重複待辦草稿）](items/todo-close-check-rumi-scan-scripts.md) | 待處理（2026-10-29 自 agent-workspace token-saving 移入（/auto-project-run 負責範圍檢查，使用者裁示）） |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
