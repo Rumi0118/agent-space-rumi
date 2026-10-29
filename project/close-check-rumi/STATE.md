@@ -366,6 +366,7 @@
 | [gate 用的 ctx 副本頂層狀態仍為 IN_PROGRESS](items/close-check-rumi-item-20261029-140004-a1c4-ctx-copies-top-level-status-still-in-progress.md) | pending |
 | [gate 的 diff 清單混入他人 item、archive、STATE 與他機快照（非產品）](items/close-check-rumi-item-20261029-140005-a1c5-gate-diff-includes-peer-items-archive-state-and-other-machine-snapshots.md) | pending |
 | [w/install/manifest/install-items.json 只出現在本機鏡像、不在上游](items/close-check-rumi-item-20261029-140006-a1c6-install-items-json-only-in-mirror.md) | pending |
+| [多台機器同時上傳 MEMORY 快照，PLAN.md 的 upload-guard 一再 UPLOAD_BASE_STALE，加上遠端 lock 競爭](items/close-check-rumi-item-20261029-153500-e7b4-concurrent-machines-upload-guard-stale-and-lock-contention-on-memory-plan.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
