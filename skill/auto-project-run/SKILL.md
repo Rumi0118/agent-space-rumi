@@ -42,7 +42,7 @@ Compares the prefixes in [[asset-set]] SKILL.md section 1 "Archive-only prefixes
 
 ## Provenance and limits
 
-- The seven functions (the six original ones plus sync_heading_counts, produced by the queue task ap-sync-heading-counts) were produced by local or free models through the then-current /project-run-local, which is now retired and replaced by /local-item (one task, one behavior, one top-level function each); the caller-written main only checks arguments and assembles them. Do not hand-patch the functions; fix the task and regenerate it through /local-item.
+- The seven functions (the six original ones plus sync_heading_counts, produced by the queue task ap-sync-heading-counts) were produced by local or free models through the then-current /project-run-local, which is now retired and replaced by /local-item (one task, one behavior, one top-level function each); the caller-written main only checks arguments and assembles them.
 - Python 3 standard library only, pure ASCII, forward-slash relative paths.
 - Not provided yet: the inventory script and the command-file change that calls these scripts.
 

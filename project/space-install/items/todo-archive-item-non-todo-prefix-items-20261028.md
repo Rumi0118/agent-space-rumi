@@ -11,11 +11,11 @@ still-true-if: equals 0
 
 ## 為什麼 agent 不能直接處理
 
-`archive_item.py` 的函式依 SKILL「Provenance and limits」不得手改，要修 task 再經 `/local-item` 重新產生；同時要決定封存後的檔名規則（`<prefix>-close-check-rumi-item-...` 是否沿用），屬 auto-project-run 資產的設計與治理流程。
+`archive_item.py` 要決定封存後的檔名規則（`<prefix>-close-check-rumi-item-...` 是否沿用），屬 auto-project-run 資產的設計與治理流程。
 
 ## 建議下一步
 
-- 開 task 讓 `locate_item` 也接受 `items/<任意名稱>.md`（明確給完整檔名時），封存為 `archive/<prefix>-<原檔名>`；經 `/local-item` 重新產生，`tests/archive_item_test.py` 補一個非 `todo-` 前綴案例。
+- 開 task 讓 `locate_item` 也接受 `items/<任意名稱>.md`（明確給完整檔名時），封存為 `archive/<prefix>-<原檔名>`；`tests/archive_item_test.py` 補一個非 `todo-` 前綴案例。
 - 關聯：wiki inbox `session-20261028-234527-auto-project-run-r8-r9-pitfalls.md`。
 
 ## 2026-10-29 /auto-project-run 負責範圍檢查：移出

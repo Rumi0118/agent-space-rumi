@@ -16,5 +16,5 @@
 ## 讓問題不再出現的方向
 
 - 使用者 2026-10-25 裁示：封存命名採「原檔名前加前綴」（例如 `dropped-close-check-rumi-item-...md`）。
-- archive_item.py 增加這種命名的支援，以及「就地改狀態欄」的 STATE 格式；依 auto-project-run SKILL「Provenance and limits」，不手改函式，改 task 後經 /local-item 重新產生。
+- archive_item.py 增加這種命名的支援，以及「就地改狀態欄」的 STATE 格式。
 - 驗收：在暫存專案用本專案的命名與 STATE 格式跑 archive_item.py，連結、`[[stem]]`、狀態欄都改對；既有 tests 仍全過。
