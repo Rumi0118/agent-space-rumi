@@ -348,6 +348,7 @@
 | [本機 agent-workspace clone 因 state-link-rewrite 發布流程累積多個 backup/pre-sync 分支](items/close-check-rumi-item-20261028-160900-b3c7-local-aw-clone-pre-sync-backup-branches-from-state-link-rewrite-run.md) | pending |
 | [本機 agent-space-rumi clone 本地獨有 3 commit（todo-report，內容已在上游）：已建備份分支並對齊 origin/master](items/close-check-rumi-item-20261028-232900-6e1b-local-space-clone-3-ahead-equivalent-todo-report-backup-pre-sync-232853.md) | pending |
 | [本機 agent-space-rumi clone 被另一個 session 的 /project-run 寫入中：space-verify DIRTY、space-install 拒絕、本機落後 NAS 2 個 commit](items/close-check-rumi-item-20261029-000500-b31e-local-space-clone-dirty-by-peer-project-run.md) | pending |
+| [本機 agent-space-rumi clone 有 34 個 item 被改寫「本地佇列」狀態行，來源是別的 session 的 /local-item collect](items/close-check-rumi-item-20261029-095000-c7e2-local-space-clone-34-items-state-tracker-rewritten-by-peer-collect.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## Blockers
