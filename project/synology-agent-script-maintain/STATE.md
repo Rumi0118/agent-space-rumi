@@ -19,10 +19,13 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（216 項）
+## 已完成索引表（219 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-29 | 2026-10-29 merged：併入 todo-fresh-project-copy-fetch-and-baseline-reread-20261022（沒有本機 clone 時「取快照→改→發布」的 helper） | [archive/merged-snapshot-edit-publish-helper-20261028.md](archive/merged-snapshot-edit-publish-helper-20261028.md) |
+| 2026-10-29 | 2026-10-29 dropped：「no baseline recorded」只在不帶 -BaseCommit 時出現，backend v2.26.0（b3bed5e）上傳守門只以 -BaseCommit 判斷、帶 base 時不讀 .basehash sidecar，驗收見 archive/done-sgb-sync-upload-ahead-auto-read-baseline-20261021 /gate-qa PASS；方向 C 無出處、方向 A（-LocalPath 別名）無 SPEC 出處 | [archive/dropped-write-baseline-third-recurrence-20260908.md](archive/dropped-write-baseline-third-recurrence-20260908.md) |
+| 2026-10-29 | 2026-10-29 dropped：I1 隨 script-steward 退役不成立；I3 的 read 取 hash、路徑綁 baseline、新檔被擋已由 backend v2.26.0（b3bed5e）上傳守門只以 -BaseCommit 判斷、帶 base 時不讀 .basehash sidecar，驗收見 archive/done-sgb-sync-upload-ahead-auto-read-baseline-20261021 /gate-qa PASS；I4 覆寫已由 v2.22.0 上傳守門處理 | [archive/dropped-todo-long-term-003-i1-i3-i4-20260907.md](archive/dropped-todo-long-term-003-i1-i3-i4-20260907.md) |
 | 2026-10-29 | 2026-10-29 /gate-qa 全部 yes（第 1 輪，2 個 branch，synology-git-backend v2.26.0：帶 -BaseCommit 時上傳守門不看 .basehash）；收尾後驗證已記在 item 的「收尾後驗證」 | [archive/done-sgb-sync-upload-ahead-auto-read-baseline-20261021/item.md](archive/done-sgb-sync-upload-ahead-auto-read-baseline-20261021/item.md) |
 | 2026-10-28 | 2026-10-28 dropped：simply-check 判定整項限制或機制沒有 SPEC 章節或使用者原話出處，使用者裁示全部封存 dropped | [archive/dropped-sgb-pre-run-nas-repo-snapshot-script-20261028.md](archive/dropped-sgb-pre-run-nas-repo-snapshot-script-20261028.md) |
 | 2026-10-28 | 2026-10-28 dropped：simply-check 判定整項限制或機制沒有 SPEC 章節或使用者原話出處，使用者裁示全部封存 dropped | [archive/dropped-sgb-item-evidence-keeps-only-green-lines-20261028.md](archive/dropped-sgb-item-evidence-keeps-only-green-lines-20261028.md) |
@@ -240,7 +243,7 @@
 | 2026-10-28 | 2026-10-28 併入 [todo-fresh-project-copy-fetch-and-baseline-reread-20261022](items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md) | [archive/merged-nas-project-consistency-check-wrapper-20261009.md](archive/merged-nas-project-consistency-check-wrapper-20261009.md) |
 | 2026-10-28 | README | [README](archive/README.md) |
 
-## 待辦索引表（46 項）
+## 待辦索引表（42 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -253,9 +256,7 @@
 | 2026-10-02 | 2026-10-02 新增待辦：`~/.claude/executions/` 累積 1292 個歷史 `execute-item` 執行產物，需要稽核腳本比對 `_audit.log` COMPLETE 紀錄以判斷安全可清理範圍，不應憑單次 session 片面判斷手動刪除；來源 `/close-check-rumi` 本輪 Intent 2 掃描 | [items/todo-executions-dir-audit-cleanup-script-20261002.md](items/todo-executions-dir-audit-cleanup-script-20261002.md) |
 | 2026-10-02 | 2026-10-02 新增待辦（`/close-check-rumi` 步驟 1 收尾掃描 Intent 2）：`git-sync-status` 等新動作缺少 4 個目標 repo 的集中設定，每次呼叫都要手動帶 RepoName/ClonePath/RemoteRoot/Branch，建議 consolidate 成設定檔查表模式 | [items/todo-repo-registry-config-for-sync-actions-20261002.md](items/todo-repo-registry-config-for-sync-actions-20261002.md) |
 | 2026-09-07 | 2026-09-07 — `07-plans/TODO.md` [tooling]/[maintenance] 8 項遷入（含 3 項與既有記錄部分重疊，附核對結果） | [items/todo-todo-md-8items-migration-20260907.md](items/todo-todo-md-8items-migration-20260907.md) |
-| 2026-09-07 | 2026-09-07 — `07-plans/TODO/todo-long-term-003.md`（919 行大檔）分類遷入：I1/I3/I4 | [items/todo-todo-long-term-003-i1-i3-i4-20260907.md](items/todo-todo-long-term-003-i1-i3-i4-20260907.md) |
 | 2026-09-07 | 2026-09-07 — `07-plans/TODO/todo-long-term-003.md` 稽核發現的 8 項未落地案件遷入（來源：`07-plans/20260907-todo-long-term-003-archive-verify` 稽核 finding，Contract：`07-plans/20260907-todo-003-finding-migration/20260907-todo-003-finding-migration.md`） | [items/todo-todo-long-term-003-8items-20260907.md](items/todo-todo-long-term-003-8items-20260907.md) |
-| 2026-09-08 | 2026-09-08 新增待辦：`synology-git-backend.ps1` write/baseline 呼叫慣例第三次踩坑，評估是否可從工具層根治（延續上方 J1） | [items/todo-write-baseline-third-recurrence-20260908.md](items/todo-write-baseline-third-recurrence-20260908.md) |
 | — | 刪除動作一律需要使用者一次性授權 | [items/todo-backlog-delete-action-authorization.md](items/todo-backlog-delete-action-authorization.md) |
 | 2026-09-25 | 2026-09-25 整併自 `permission-lifecycle-audit` 專案的 STATE.md 全文（332 行，逐字保留，未拆分未摘要），仍含多項未結案待辦（heredoc quote-stripping 修復、PowerShell 變數賦值前綴 wildcard 盲點、Edit/Write path-cluster 暫存目錄重新設計、`/close` 移除 `permission-cross-machine-sync` 依賴、`rm -rf` §B 硬擋 fallback 設計、hooks/script 子目錄遷移未收尾、SKILL.md 版本落後等），故歸類待辦而非已完成；2026-09-26 補充一次新的 watermark 觸發訊號（allow rule delta 1901，總數 1951）；2026-10-01 補充 watermark 觸發訊號（delta 3037，總數 3106，已執行第 C 節診斷並 update-watermark/clear-audit-flag）；2026-10-01 另補充 heredoc quote-stripping 項目（第(2)項）的兩次新觸發實例（原記錄於 `close-check-rumi` 專案 item 16，確認同一根因後搬移整併，未另立新檔案）；2026-10-02 再補充一次 watermark 觸發訊號（delta 3466，總數 3509，根因同為專案層級 `C:\ClaudeCode\.claude\settings.local.json` 膨脹，使用者層級 43 條本身乾淨，已執行 update-watermark/clear-audit-flag）；2026-10-03 本輪 `/close-check-rumi` 執行中又補充一次 watermark 觸發訊號（delta 3475，總數 3518，根因同上，已執行 update-watermark/clear-audit-flag）；2026-10-04 再補充一次 watermark 觸發訊號（delta 2451，總數 2501，根因同上，已執行 update-watermark/clear-audit-flag；本次並澄清本項目本身即為 `permission-lifecycle-audit` 現行落腳處，撤銷一度誤判的「位置未定」分支記錄）；2026-10-05 補充 watermark 觸發訊號（delta 2944，總數 2983，根因同上，已執行 update-watermark/clear-audit-flag）；2026-10-06 再補充一次 watermark 觸發訊號（delta 2579，總數 2629，根因同上，已執行 update-watermark/clear-audit-flag），詳見連結檔案 | [items/todo-permission-lifecycle-audit-merged-source-20260925.md](items/todo-permission-lifecycle-audit-merged-source-20260925.md) |
 | 2026-10-07 | 2026-10-07 新增待辦（索引補登，由 `check-state-items-consistency.ps1` 的 ORPHANED 掃描發現原檔缺索引列）：PS 腳本非 ASCII／無 BOM 檢查，與版本釘選自測的機械式 bump（`/close-check-rumi` 步驟 1 發現） | [items/todo-ps-script-ascii-bom-lint-and-version-pin-bump-20261007.md](items/todo-ps-script-ascii-bom-lint-and-version-pin-bump-20261007.md) |
@@ -284,8 +285,6 @@
 | 2026-10-28 | synology-agent-script 的 tests/self 有 6 項原本就紅（runner lint 擋讀 repo 外路徑／原始碼含 ssh、git fetch 字樣） | [todo-synology-agent-script-self-tests-lint-reds-20261028](items/todo-synology-agent-script-self-tests-lint-reds-20261028.md) |
 | 2026-10-28 | 2026-10-28 自 asset-maintenance 移入（/auto-project-run 負責範圍檢查）：`skills-add`／`skills-sync-folder`／`skills-init`／`skills-show-config` 仍委派已消失的 `skillsManagerPath`（第六案 F5） | [todo-skill-sync-orphan-verbs-f5](items/todo-skill-sync-orphan-verbs-f5.md) |
 | 2026-10-28 | `git-sync-upload-ahead -TempWorktree` 發布成功後把本機 clone 對齊到落後上游的 NAS origin，本機退回推送前、`head_sha` 回報舊 tip | [todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028](items/todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028.md) |
-| 2026-10-28 | auto-project-run 的 archive_item.py 不能封存非 `todo-` 前綴的 item（如 close-check-rumi-item-*） | [todo-archive-item-non-todo-prefix-items-20261028](items/todo-archive-item-non-todo-prefix-items-20261028.md) |
-| 2026-10-28 | 沒有本機 clone 的 repo：快照 → 改 → 依差異建 filemap → sync-upload-ahead 每次手做 | [todo-snapshot-edit-publish-helper-20261028](items/todo-snapshot-edit-publish-helper-20261028.md) |
 | 2026-10-29 | archive_item.py 在 synology-agent-script-maintain 找不到已完成表標頭 | [todo-archive-item-py-done-index-header-not-found-20261029](items/todo-archive-item-py-done-index-header-not-found-20261029.md) |
 | 2026-10-29 | record-command.ps1 的參數被 PowerShell 縮寫吃掉，輸出中文變成 ?? | [todo-record-command-param-abbrev-and-console-encoding-20261029](items/todo-record-command-param-abbrev-and-console-encoding-20261029.md) |
 | 2026-10-29 | 被中斷的 backend 呼叫留下的遠端鎖要等約 10 分鐘才會失效 | [todo-sgb-lock-left-by-killed-call-blocks-publish-10min-20261029](items/todo-sgb-lock-left-by-killed-call-blocks-publish-10min-20261029.md) |

@@ -933,12 +933,7 @@ Recorded command: powershell C:/tmp/sgb/ql.ps1
 {"id": "sp3-sasm-sgb-sync-upload-ahead-auto-read-baseline", "item": "/home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-sync-upload-ahead-auto-read-baseline-20261021.md", "by": "claude-apr-20261028", "deps": "", "status": "取消", "machine": "", "start": "", "secs": "", "model": "", "saved": "", "summary": ""}
 ```
 exit=0
-
-
-
-
-
-
+- PROJECT-RUN-MARK: end kind=DONE at=2026-10-29T01:14:19+08:00
 
 ## 2026-10-28 /auto-project-run 合併
 

@@ -1,0 +1,2 @@
+來源：2026-10-29 `todo-sgb-sync-upload-ahead-auto-read-baseline-20261021` 的 /gate-qa qa-21 note。
+要做：在 `tests/self/` 加一個不連 NAS 的靜態檢查（四個上傳動作的守門呼叫都帶 `-not $BaseCommit` 條件），走 /asset-set + /execute-division。

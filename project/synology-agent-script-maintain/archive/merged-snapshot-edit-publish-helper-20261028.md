@@ -25,3 +25,7 @@ manual: needs a check that synology-agent-script or synology-git-backend gained 
 - 新增一個 action，例如 `git-snapshot-get <repo> <路徑> <dest>`（記下 sha、建 `orig/`）與 `git-snapshot-publish <dest> -Message`（自動比對建 filemap／刪除清單、檢查上游自快照後沒動、帶 `-BaseCommit` 發布並驗證）。
 - 決定第 5 步的 `-Force` 是否改由 action 內部以「上游自快照後未動」自動成立，並寫進 Synology-git-backend-SPEC。
 - 關聯：wiki inbox `session-20261028-234527-auto-project-run-r8-r9-pitfalls.md`（agent-workspace `b3e1103f`）。
+
+## 2026-10-29 /auto-project-run：併入
+
+本項內容已併入 [todo-fresh-project-copy-fetch-and-baseline-reread-20261022](../items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md)：沒有本機 clone 時「取快照→改→發布」的 helper（打包、orig diff、filemap、刪除清單）；其中 BASELINE_REFUSED→-Force 一步已由 v2.26.0 解決，不再需要。

@@ -43,7 +43,7 @@ close-session-check 規定「加入待辦」與「動手固化」是兩件事；
 
 ## State Tracker
 
-- 本地佇列：已回收 1、待回收 0、BLOCKED 2、取消 0；下一步：無
+- 本地佇列：已回收 1、待回收 0、BLOCKED 2、取消 0；下一步：處理 BLOCKED
 
 ## Session Log
 
@@ -78,3 +78,8 @@ items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md | simply-1 |
 ## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
 
 simply-1 | no | evidence: items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md:15, :19, :42, :74; SPEC §4 | deviation: The existing `-BaseCommit` guard already rejects and prints the upstream changes, and `read -Ref` can re-read, so the proposed `rebaseline` verb can be replaced. The line 15 limit that waits for a user ruling is replaced by the line 42 ruling.
+
+## 2026-10-29 /auto-project-run 合併
+
+下列 item 與本項可一起處理，已併入本項（原 item 封存為 `merged-`）：
+- [todo-snapshot-edit-publish-helper-20261028](../archive/merged-snapshot-edit-publish-helper-20261028.md)：沒有本機 clone 時「取快照→改→發布」的 helper（打包、orig diff、filemap、刪除清單）；其中 BASELINE_REFUSED→-Force 一步已由 v2.26.0 解決，不再需要

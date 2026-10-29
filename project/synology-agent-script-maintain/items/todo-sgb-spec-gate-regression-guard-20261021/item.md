@@ -99,7 +99,7 @@ spec: ../Synology-git-backend-SPEC.md
 
 - 下一步：發布 b2 → 最終檢查（check-references、check-gate-ready、/gate-qa 由全新 agent）→ 收尾。
 - Blockers：無。
-- 本地佇列：已回收 0、待回收 1、BLOCKED 1、取消 0；下一步：回收
+- 本地佇列：已回收 0、待回收 1、BLOCKED 1、取消 0；下一步：處理 BLOCKED
 
 ## Session Log
 

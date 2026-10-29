@@ -63,3 +63,7 @@ items/todo-todo-long-term-003-i1-i3-i4-20260907.md | simply-1 | no | evidence: i
 simply-1 | no | evidence: items/todo-todo-long-term-003-i1-i3-i4-20260907.md:24; Synology-git-backend-SPEC.md §4 | deviation: The proposed `-AllowNew` flag or `create` action that skips the baseline check has no source. It goes against SPEC §4's upload baseline guard.
 
 - 2026-10-29（/project-run todo-sgb-sync-upload-ahead-auto-read-baseline-20261021 收尾後驗證）：本項涉及的「缺 sidecar／sidecar 過時／殘留舊 sidecar 而被拒」已由 synology-git-backend v2.26.0 處理：帶 `-BaseCommit` 時上傳守門只看上游、不看 `.basehash`（Live 測試 `tests/sidecar-free-upload.tests.ps1` PASS；本輪發布 6 個檔一次完成、沒有 `-Force`、沒有 .basehash）。本項其餘部分不屬該機制，狀態不變，仍待各自處理。
+
+## 2026-10-29 /auto-project-run：前提已不成立
+
+前提已不成立：I1 隨 script-steward 退役而不成立；I3 三個痛點在呼叫端帶 `-BaseCommit` 時不再發生（synology-git-backend.ps1:2134 帶 base 時跳過 sidecar；新檔不需 base，ps1:852），backend v2.26.0（b3bed5e）上傳守門只以 -BaseCommit 判斷、帶 base 時不讀 .basehash sidecar，驗收見 archive/done-sgb-sync-upload-ahead-auto-read-baseline-20261021 /gate-qa PASS；I4 的覆寫風險由 v2.22.0 上傳守門處理（archive/done-sgb-upload-guard-upstream-baseline-20261022）。

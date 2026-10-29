@@ -52,7 +52,7 @@ simply-1 | no | evidence: item:25-30; Synology-git-backend-SPEC.md §2.4, §2.5,
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：回收
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收
 - 回收前不要自行製作
 
 ## Session Log

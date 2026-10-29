@@ -52,4 +52,4 @@ items/todo-pitfalls-skills-execution-bucket-migration-20260909.md | simply-1 | n
 
 ## 2026-10-28 /auto-project-run：併入
 
-本項內容已併入 [todo-write-baseline-third-recurrence-20260908](../items/todo-write-baseline-third-recurrence-20260908.md)：(1) 空 hash 即本項方向 D；(2) 已由 guarded-replace 涵蓋；(3) 已由 SPEC §3 狀態優先重試與 PARTIAL 涵蓋。
+本項內容已併入 [todo-write-baseline-third-recurrence-20260908](dropped-write-baseline-third-recurrence-20260908.md)：(1) 空 hash 即本項方向 D；(2) 已由 guarded-replace 涵蓋；(3) 已由 SPEC §3 狀態優先重試與 PARTIAL 涵蓋。

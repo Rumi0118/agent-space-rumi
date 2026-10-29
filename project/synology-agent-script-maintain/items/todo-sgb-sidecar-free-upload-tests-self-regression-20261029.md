@@ -5,3 +5,24 @@
 ## State Tracker
 
 - 2026-10-29：建立，未開始。
+
+## 2026-10-29 /auto-project-run 簡化檢查（simply-check）
+
+simply-1 | no | evidence: items/todo-sgb-sidecar-free-upload-tests-self-regression-20261029.md:3 (source is a /gate-qa qa-21 note; it says the live test tests/sidecar-free-upload.tests.ps1 already covers the behavior); Synology-git-backend-SPEC.md §4 line 75 and §8 item 6 ask for the behavior and a baseline test, not an offline duplicate | deviation: the new offline static check in tests/self/ (that every upload guard call carries `-not $BaseCommit`) has no SPEC section or user words behind it. A "live-only, not checked offline" note could replace it, because the existing live test already does the verification the SPEC asks for. The "走 /asset-set + /execute-division" route also has no source.
+
+## 本地佇列
+
+2026-10-29 `/auto-project-run` 步驟 4 上佇列（Split）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-sidecar-free-upload-tests-self-regression-20261029.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| sp3-sasm-sgb-sidecar-free-upload-tests-self-regre | `delegate/sp3-sasm-sgb-sidecar-free-upload-tests-self-regre/out/split.tsv` | 待回收 |
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：回收
+- 回收前不要自行製作
+
+## Session Log
+
+- 2026-10-29 /auto-project-run 步驟 4：上佇列 sp3-sasm-sgb-sidecar-free-upload-tests-self-regre

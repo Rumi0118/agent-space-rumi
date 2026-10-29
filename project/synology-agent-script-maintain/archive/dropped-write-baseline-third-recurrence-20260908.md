@@ -37,7 +37,7 @@ disposition_note: README已補，工具層根治方向仍待評估
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-write-baseline-third-recurrence | `delegate/ts-cls-sasm-write-baseline-third-recurrence/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-write-baseline-third-recurrence executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
-| sp3-sasm-write-baseline-third-recurrence-20260908 | `delegate/sp3-sasm-write-baseline-third-recurrence-20260908/out/split.tsv` | 待回收 |
+| sp3-sasm-write-baseline-third-recurrence-20260908 | `delegate/sp3-sasm-write-baseline-third-recurrence-20260908/out/split.tsv` | 取消 |
 
 ## 2026-10-27 使用者裁示
 
@@ -45,7 +45,7 @@ disposition_note: README已補，工具層根治方向仍待評估
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 1、取消 0；下一步：回收
+- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 1；下一步：無
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -74,3 +74,8 @@ items/todo-write-baseline-third-recurrence-20260908.md | simply-1 | no | evidenc
 simply-1 | no | evidence: items/todo-write-baseline-third-recurrence-20260908.md:20, :25; Synology-git-backend-SPEC.md §4 | deviation: Direction C relaxes the baseline to a local-vs-remote sha256 match. It has no source and goes against SPEC §4's baseline guard. The "待使用者裁示" stop at line 25 is replaced by the ruling at line 43.
 
 - 2026-10-29（/project-run todo-sgb-sync-upload-ahead-auto-read-baseline-20261021 收尾後驗證）：本項涉及的「缺 sidecar／sidecar 過時／殘留舊 sidecar 而被拒」已由 synology-git-backend v2.26.0 處理：帶 `-BaseCommit` 時上傳守門只看上游、不看 `.basehash`（Live 測試 `tests/sidecar-free-upload.tests.ps1` PASS；本輪發布 6 個檔一次完成、沒有 `-Force`、沒有 .basehash）。本項其餘部分不屬該機制，狀態不變，仍待各自處理。
+
+## 2026-10-29 /auto-project-run：前提已不成立
+
+前提已不成立：「no baseline recorded」只在不帶 `-BaseCommit` 時出現（synology-git-backend.ps1:2134、:855-865），backend v2.26.0（b3bed5e）上傳守門只以 -BaseCommit 判斷、帶 base 時不讀 .basehash sidecar，驗收見 archive/done-sgb-sync-upload-ahead-auto-read-baseline-20261021 /gate-qa PASS；方向 D 的 sha256 空值在帶 base 時改用 git blob sha（ps1:777-778）而不再走到；方向 C 違反 SPEC §4（simply-check 2026-10-28）；方向 A（`-LocalPath` 別名）沒有 SPEC 或使用者原話出處。本項 2026-10-28 併入的 pitfalls 三點同樣隨之不成立或已由他處涵蓋。
+- 2026-10-29 /auto-project-run：本項 dropped，`queue.py cancel` 取消 sp3-sasm-write-baseline-third-recurrence-20260908。

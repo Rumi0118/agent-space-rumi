@@ -20,7 +20,7 @@ gate qa 第 3 輪 note（不影響結果）：`STATE.md` 的 `## 新項目記錄
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 1、取消 0；下一步：回收
+- 本地佇列：已回收 0、待回收 1、BLOCKED 1、取消 0；下一步：處理 BLOCKED
 
 ## Session Log
 

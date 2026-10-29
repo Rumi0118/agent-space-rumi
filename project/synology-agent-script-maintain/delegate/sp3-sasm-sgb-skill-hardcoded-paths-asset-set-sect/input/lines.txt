@@ -1,0 +1,3 @@
+來源：2026-10-29 `todo-sgb-sync-upload-ahead-auto-read-baseline-20261021` 的 /gate-qa qa-21 note。
+本 run 沒有新增任何一處。
+要做：依 asset-set §4 改成抽象寫法（`[[slug]]` 或佔位符），走 /asset-set + /execute-division。

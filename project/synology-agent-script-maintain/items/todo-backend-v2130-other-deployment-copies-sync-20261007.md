@@ -36,7 +36,7 @@ v2.13.0 只落在 `skill/synology-git-backend/`。其他部署點仍是舊版：
 
 ## State Tracker
 
-- 本地佇列：已回收 1、待回收 0、BLOCKED 2、取消 0；下一步：無
+- 本地佇列：已回收 1、待回收 0、BLOCKED 2、取消 0；下一步：處理 BLOCKED
 
 ## Session Log
 

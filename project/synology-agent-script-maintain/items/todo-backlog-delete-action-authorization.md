@@ -29,7 +29,7 @@ status: todo
 
 ## State Tracker
 
-- 本地佇列：已回收 1、待回收 0、BLOCKED 2、取消 0；下一步：無
+- 本地佇列：已回收 1、待回收 0、BLOCKED 2、取消 0；下一步：處理 BLOCKED
 
 ## Session Log
 

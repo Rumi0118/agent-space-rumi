@@ -249,7 +249,7 @@ GATE contract PASS
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 3、取消 0；下一步：回收
+- 本地佇列：已回收 0、待回收 1、BLOCKED 3、取消 0；下一步：處理 BLOCKED
 
 ## Session Log
 

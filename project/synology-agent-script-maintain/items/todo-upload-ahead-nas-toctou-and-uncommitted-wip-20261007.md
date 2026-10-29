@@ -31,7 +31,7 @@ origin ref」與「目標路徑是否 dirty」檢查，任一不符即拒絕；�
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 1、取消 0；下一步：回收
+- 本地佇列：已回收 0、待回收 1、BLOCKED 1、取消 0；下一步：處理 BLOCKED
 
 ## Session Log
 

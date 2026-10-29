@@ -41,16 +41,16 @@ source: /auto-project-run asset-maintenance 2026-10-28 步驟 6 發布時遇到
 
 ## 本地佇列
 
-2026-10-28 `/auto-project-run` 步驟 4 上佇列（Split）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028.md --handoff`。
+2026-10-28 `/auto-project-run` 步驟 4 上佇列（Split）。2026-10-29 `/auto-project-run` 選定本項交 `/project-run`，本地佇列已撤下（sp3-sasm-git-sync-upload-ahead-tempworktree-align 以 `queue.py cancel` 取消），不再等本地 AI，由 `/project-run` 自己做。
 
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
-| sp3-sasm-git-sync-upload-ahead-tempworktree-align | `delegate/sp3-sasm-git-sync-upload-ahead-tempworktree-align/out/split.tsv` | 待回收 |
+| sp3-sasm-git-sync-upload-ahead-tempworktree-align | `delegate/sp3-sasm-git-sync-upload-ahead-tempworktree-align/out/split.tsv` | 取消 |
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：回收
-- 回收前不要自行製作
+- 本地佇列：已回收 0、待回收 0、BLOCKED 0、取消 1；下一步：無
 
 ## Session Log
 - 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-git-sync-upload-ahead-tempworktree-align
+- 2026-10-29 /auto-project-run 步驟 5：選定本項，撤下本地佇列（取消 sp3-sasm-git-sync-upload-ahead-tempworktree-align）

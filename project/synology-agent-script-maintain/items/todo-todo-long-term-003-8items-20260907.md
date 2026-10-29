@@ -60,7 +60,7 @@ disposition_note: 多數已於README補充，工具層根治仍待辦
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 1、取消 0；下一步：回收
+- 本地佇列：已回收 0、待回收 1、BLOCKED 1、取消 0；下一步：處理 BLOCKED
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 

@@ -5,3 +5,24 @@
 ## State Tracker
 
 - 2026-10-29：建立，未開始。
+
+## 2026-10-29 /auto-project-run 簡化檢查（simply-check）
+
+simply-1 | no | evidence: items/todo-sgb-skill-hardcoded-paths-asset-set-section-4-20261029.md:3 (rule cited only as "asset-set §4", source is a /gate-qa note); README.md:15 cites [[asset-set]] only for the index + items structure; Synology-git-backend-SPEC.md §8 line 128 asks only that the SKILL be kept in sync; the item records no user ruling words | deviation: the requirement to rewrite the paths and host name in SKILL.md (lines 45, 95-113, 192) as `[[slug]]` or placeholders points only to asset-set §4. That is not one of the named sources (SPEC section or user ruling words), so the limit has no source here.
+
+## 本地佇列
+
+2026-10-29 `/auto-project-run` 步驟 4 上佇列（Split）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-skill-hardcoded-paths-asset-set-section-4-20261029.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| sp3-sasm-sgb-skill-hardcoded-paths-asset-set-sect | `delegate/sp3-sasm-sgb-skill-hardcoded-paths-asset-set-sect/out/split.tsv` | 待回收 |
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：回收
+- 回收前不要自行製作
+
+## Session Log
+
+- 2026-10-29 /auto-project-run 步驟 4：上佇列 sp3-sasm-sgb-skill-hardcoded-paths-asset-set-sect

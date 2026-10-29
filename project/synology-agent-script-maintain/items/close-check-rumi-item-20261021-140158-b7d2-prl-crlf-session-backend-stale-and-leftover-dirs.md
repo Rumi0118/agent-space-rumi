@@ -42,7 +42,7 @@ manual: memory 與 NAS 暫存目錄現況需人工判斷是否已處理
 
 ## State Tracker
 
-- 本地佇列：已回收 1、待回收 1、BLOCKED 2、取消 0；下一步：回收
+- 本地佇列：已回收 1、待回收 1、BLOCKED 2、取消 0；下一步：處理 BLOCKED
 
 ## Session Log
 
