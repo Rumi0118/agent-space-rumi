@@ -13,7 +13,7 @@
 
 ### Item 索引
 
-- （尚無）
+- [【高優先】/memory-consolidate 從未執行：併入 /close-check-rumi 步驟、專案併入 close-check-rumi，開始實際收集四台 MEMORY](items/todo-run-consolidate-via-close-check-rumi-and-merge-project-20261029.md)（2026-10-29 使用者指定高優先）
 
 ## Blockers
 
