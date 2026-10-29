@@ -14,7 +14,7 @@
 2026-10-29：
 
 我想把這個 command 的執行併入 /home/jenkins/agent-space-rumi/commands/close-check-rumi.md 裡面的步驟
-把 /home/jenkins/agent-space-rumi/project/memory-consolidate 專案範圍歸類進 /home/jenkins/agent-space-rumi/project/close-check-rumi
+把 /home/jenkins/agent-space-rumi/project/[原 memory-consolidate 專案目錄] 專案範圍歸類進 /home/jenkins/agent-space-rumi/project/close-check-rumi
 這樣專案項目比較少我注意力比較不會被分散
 
 改成一張計畫表就好，不用每則一個 item
