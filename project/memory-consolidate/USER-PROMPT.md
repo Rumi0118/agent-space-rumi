@@ -2,3 +2,18 @@
 他會檢查所有機器內的 MEMORY，然後想辦法把所有 MEMORY 規則歸類回 SKILL 或者專案。因為我有四台電腦，每台 MEMORY 不同步做事會有落差，感覺困擾。
 
 幫我 push 到 NAS，然後幫我把這件事情記錄成專案（/home/jenkins/agent-workspace/_template、/home/jenkins/agent-space-rumi/project），之後就用一件一件待辦 ITEM 來分類這些 MEMORY。
+
+---
+
+2026-10-29：
+
+我想把這個 command 的執行併入 /home/jenkins/agent-space-rumi/commands/close-check-rumi.md 裡面的步驟
+把 /home/jenkins/agent-space-rumi/project/memory-consolidate 專案範圍歸類進 /home/jenkins/agent-space-rumi/project/close-check-rumi
+這樣專案項目比較少我注意力比較不會被分散
+
+改成一張計畫表就好，不用每則一個 item
+
+剛刪掉的兩則記憶，要同步到其他三台電腦刪除。
+這件事情很難驗證
+就不寫了
+等各機器跑到 close-check-rumi 應該就會處理到了

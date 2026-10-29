@@ -14,20 +14,39 @@
 > 把 /home/jenkins/agent-space-rumi/project/memory-consolidate 專案範圍歸類進 /home/jenkins/agent-space-rumi/project/close-check-rumi
 > 這樣專案項目比較少我注意力比較不會被分散
 
-## 要做的事
+> 改成一張計畫表就好，不用每則一個 item
 
-1. `commands/close-check-rumi.md` 加一個步驟執行 `/memory-consolidate`（每次收尾至少上傳本機快照＝`--collect-only` 的效果，並套用本機的 `_pending-removal.txt`；歸類計畫與套用的時機由該步驟定義）。
-2. `project/memory-consolidate/` 併入 `project/close-check-rumi/`：README 目標／範圍、STATE、`backup/`、本 item 搬過去；`commands/memory-consolidate.md`、manifest、各處引用 `project/memory-consolidate` 的路徑一併更新（`machines/` 快照路徑也改到 close-check-rumi 底下）。
-3. 本機已刪的上述兩則記憶，寫進另外三台的 `_pending-removal.txt`（這兩則在其他機器若存在，一併刪除）。
-4. 四台各跑一次（經 /close-check-rumi），產出歸類計畫給使用者確認。
+## Plan
 
-## 執行前要先處理的 command 缺口
+### A. `/memory-consolidate` 簡化（`commands/memory-consolidate.md`）
 
-- 步驟 1.3 引用 `~/.claude/projects/C--ClaudeCode/memory/feedback_agent_workspace_auto_commit_push.md`，該檔已不存在；改成只寫「agent-space-rumi 有常態授權」。
-- 步驟 5「每條 MEMORY 一個 item」：出處是使用者 2026-10-22 原話（USER-PROMPT.md「之後就用一件一件待辦 ITEM 來分類這些 MEMORY」），本機約 70 則、四台合計可能上百個 item。是否改成一張計畫表，由使用者決定，不自行簡化。
+1. 步驟 5：拿掉「每條 MEMORY 建一個 item、更新 STATE Item 索引、逐件搬 archive」，改成只輸出一張計畫表（每則一列，欄位維持現有：來源機器、name、類型、建議歸宿、動作、信心），寫進一個固定檔（例如 `project/close-check-rumi/memory/PLAN.md`），每次執行覆寫。衝突、缺快照、待你決定、預期異動數照舊附在表後。
+2. 步驟 1.3：刪掉已不存在的 `feedback_agent_workspace_auto_commit_push.md` 引用，只寫「agent-space-rumi 有常態授權」。
+3. 所有 `project/memory-consolidate/` 路徑改為併入後的新路徑（見 C）。
+
+### B. 併入 `/close-check-rumi`（`commands/close-check-rumi.md`）
+
+1. 新增一個步驟執行 `/memory-consolidate`，放在步驟 2（四 repo 三層同步）之前，讓快照 commit 在同一輪被同步；後面步驟順延，文內所有「步驟 N」引用一併改號。
+2. 這個步驟只做不需要使用者回覆的部分：套用本機 `_pending-removal.txt` → 上傳本機快照 → 更新計畫表。`--apply`（寫入歸宿、刪 MEMORY）需要使用者確認計畫，不在收尾中執行；計畫表有待確認列時，依收尾步驟的待辦記錄規則落地一筆，提醒使用者另跑 `/memory-consolidate --apply`。
+3. 開頭的步驟總述與步驟 7 回報的涵蓋範圍同步更新。
+
+### C. 專案併入（`project/memory-consolidate/` → `project/close-check-rumi/`）
+
+1. `README.md` 目標與範圍併入 close-check-rumi README：目標第 3 條「每一條 MEMORY 有一個 item 可追蹤」改為「每一條 MEMORY 的歸類決定都列在計畫表」；範圍加上 `/memory-consolidate` 指令維護、快照、計畫表、`backup/`。
+2. 檔案搬到 `project/close-check-rumi/memory/`：`machines/`（尚無）、`backup/`、計畫表；`STATE.md` 的進度紀錄併入 close-check-rumi STATE；`USER-PROMPT.md` 內容附加到 close-check-rumi USER-PROMPT（註明來源專案）。
+3. 本 item 改名為 close-check-rumi 命名規則（`items/close-check-rumi-item-<YYYYMMDD-HHMMSS>-<4hex>-<slug>.md`）搬到 close-check-rumi，並在其 STATE 待辦表最上方列為【高優先】。
+4. `project/memory-consolidate/` 整個移除。manifest 的 `memory-consolidate` command 項不變（command 路徑沒動）。
+5. repo 內非 archive 檔案中指向 `project/memory-consolidate` 的引用全部改到新路徑；`archive/` 下的歷史紀錄不改。
+
+### D. 執行
+
+1. 在本機（10401-DT-010，C--ClaudeCode）跑一次 `/memory-consolidate`，上傳快照。
+2. 其他三台下次跑 `/close-check-rumi` 時就會上傳快照；本機已刪的兩則若在其他機器也有，由計畫表的歸類（過期／刪除）處理，不另寫跨機刪除清單（使用者 2026-10-29：「這件事情很難驗證／就不寫了／等各機器跑到 close-check-rumi 應該就會處理到了」）。四台到齊後產出計畫表給使用者確認，再跑 `--apply`。
 
 ## Done criteria
 
-1. `/close-check-rumi` 的步驟含執行 `/memory-consolidate`，`project/memory-consolidate/` 已不存在、內容在 `project/close-check-rumi/` 下，repo 內不再有指向舊路徑的引用。
-2. 四台電腦的快照都在 `machines/` 下，且日期不超過 14 天。
-3. 上述兩則已刪記憶在其他三台已刪除或確認不存在。
+1. `commands/memory-consolidate.md` 步驟 5 只產一張計畫表，不建 item；不再引用不存在的記憶檔。
+2. `commands/close-check-rumi.md` 有執行 `/memory-consolidate`（套用刪除清單、上傳快照、更新計畫表）的步驟，位於四 repo 同步之前，全文步驟編號與引用一致。
+3. `project/memory-consolidate/` 不存在；內容在 `project/close-check-rumi/` 下；repo 內非 archive 檔案沒有指向舊路徑的引用；close-check-rumi 的一致性檢查 exit 0。
+4. 本機快照已在 `machines/` 下。
+5. （跨機，本 run 範圍外，可在結案後由各機收尾自然完成）四台快照到齊、計畫表交使用者確認。
