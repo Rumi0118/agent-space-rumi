@@ -310,6 +310,19 @@ GATE qa FAIL（no：qa-17、qa-15.8、qa-15.10）
 
 對 C 發布前的工作樹 grep `project/memory-consolidate`（grep_all.txt）：非 archive 的命中檔案只有 `commands/memory-consolidate.md`（A 已改，origin 上 0 筆）、`install/manifest/install-items.json`（只含 command id `memory-consolidate`，不含舊路徑）、`project/memory-consolidate/*`（C 已整個刪除）、本 item、以及兩個例外 item（`todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025/item.md`、`todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md`）。刪除證據：`read -Ref origin/master` 讀已刪的舊 README 失敗（git error 128）；上游 `list`/`diff-paths` 見 `project/memory-consolidate` 無檔案。
 
+### 發布後（上游 9223e4e）的核對（第 1 輪 qa-15.8 返工）
+
+backend `grep` 只能搜 NAS 主工作樹，而該樹落後上游（ahead 3 declined、behind 1），搜出的是舊內容（`commands/memory-consolidate.md` 舊版與本 item 自己），不能當上游證據；所以改用 `read -Ref origin/master` 把候選檔案逐一讀到本機再 grep。`USER-PROMPT.md` 第 17 行的舊路徑已改為「[原 memory-consolidate 專案目錄]」並在 9223e4e 發布。原始輸出（chk/grep_up.txt）：
+
+```text
+grep -rn 'project/memory-consolidate' over files read at origin/master (9223e4e) ; files: commands/memory-consolidate.md commands/close-check-rumi.md project/close-check-rumi/{USER-PROMPT,README,STATE}.md install/manifest/install-items.json
+grep: no match (0 lines of output)
+read -Ref origin/master project/memory-consolidate/README.md -> SSH step failed (exit 128)
+read -Ref origin/master the two synology-agent-script-maintain exception items -> SSH step failed (exit 128) (not in upstream)
+```
+
+判定：上游上沒有任何非 archive 檔案含 `project/memory-consolidate`；兩個例外 item 在上游根本不存在（只存在於落後的 NAS 主工作樹），所以標準 8 的例外檔案只剩本 item 自己的引文。
+
 ## 快照核對
 
 - 檔名比對：`diff <(本機 projects/C--ClaudeCode/memory/*.md 檔名排序) <(快照 C--ClaudeCode/ 檔名排序)`，exit 0（71 對 71，無差異）。
