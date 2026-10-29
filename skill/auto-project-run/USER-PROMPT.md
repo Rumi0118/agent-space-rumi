@@ -99,3 +99,16 @@ auto-project-run 是在 /home/jenkins/agent-space-rumi，這邊我個人使用�
 會需要分離一下
 那些是 run 需要做的步驟
 那些是 review 需要做的步驟
+
+---
+
+## 2026-10-29（run 跑一項就停）
+
+我執行了
+/auto-project-run /home/jenkins/agent-space-rumi/project/memory-consolidate --run
+
+我預期他會一直跑下去
+結果他跑了一項就停下來了
+我該怎麼辦
+
+（確認修法）好 現在改
