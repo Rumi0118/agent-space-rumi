@@ -11,6 +11,7 @@
 |---|---|---|---|
 | 10401-DT-010 | 2026-10-29T10:59:03+0800 | 71 | 已收集 |
 | 10206-DT-016 | 2026-10-29T12:08:18+0800 | 88 | 已收集 |
+| 10202-DT-007 | 2026-10-29T12:11:39+0800 | 70 | 已收集 |
 | 其餘兩台 | — | — | 缺快照，需在該機跑 `/memory-consolidate --collect-only` |
 
 歸類表（上表）尚未產生：要跑不帶參數的 `/memory-consolidate`（步驟 3～5）才會填入，追蹤於 `items/close-check-rumi-item-20261029-105516-7c3e-run-memory-consolidate-and-merge-project/item.md`。

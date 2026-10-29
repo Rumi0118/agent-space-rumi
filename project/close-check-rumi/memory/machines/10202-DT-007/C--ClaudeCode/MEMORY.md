@@ -1,0 +1,26 @@
+- [Hide PS console when launching WPF GUI](feedback_hide_ps_console_when_launching_gui.md) — 開 WPF GUI 用 `powershell` 一定要 `-WindowStyle Hidden`；GUI 驗收要程式化按主按鈕、等 async 跑完、才截圖，不能只開起來就交件。
+- [GUI 驗收要一次跑完不要一步一問](feedback_gui_verify_end_to_end_not_screenshot.md) — 建完 GUI 自己把每顆按鈕跑完、截圖、清單交件；不要問「要不要繼續」把驗收工作丟給使用者。
+- [Governed asset 改動要走 asset-set + execute-division](feedback_governed_asset_edit_via_asset_set_execute_division.md) — 動 SKILL.md/KNOWLEDGE.md/CHANGELOG.md 這種 governed asset 一律走 /asset-set + /execute-division，不能直接 Edit 完 push；同一輪內的「順手追加一筆」也不例外。
+- [Governed asset 的 KNOWLEDGE.md 新內容一律進 wiki](feedback_asset_set_knowledge_md_frozen_no_new_entries.md) — v0.8.0 起新 caveat 一律進 LLM wiki；asset-set 自己的 KNOWLEDGE.md 已於 v0.9.3（2026-08-28）整檔刪除、5 條遷入 wiki，不再是有效目標。
+- [貼上文件的 frontmatter 是 destination 不是新 asset](feedback_pasted_frontmatter_is_destination_not_new_asset.md) — 使用者說「改 X / rewrite X」時貼上的文件 frontmatter 描述 X 的新樣貌，不是要開 sibling asset；動手前先確認 destination。
+- [Governed asset 修法選項永遠不含「直接動手改」](feedback_never_offer_direct_governed_asset_edit_as_option.md) — 提 SKILL.md / KNOWLEDGE.md 等治理檔的修法選項時，「直接動手改」這個選項永遠不要擺，只提治理流程；連當「快路徑」提也不行。
+- [Claude Code hook command 不會展開 %USERPROFILE% 等 cmd 環境變數](reference_claude_code_hook_command_env_expansion.md) — hook command 是 powershell.exe 直接執行，非 cmd.exe，寫絕對路徑；Windows 上還要加 `-ExecutionPolicy Bypass` 否則 unsigned .ps1 靜默失敗。
+- [其他 session 的併發改動不要管](feedback_ignore_peer_session_changes_outside_my_task.md) — 共用 repo 上 peer session 的 staged rename／檔案編輯，不影響本任務就一句帶過繼續做；commit 用 `--only -- <paths>` 只帶自己的，發布走 backend publish。
+- [護欄擋下時要授權不是繞過](feedback_blocked_command_needs_user_authorization_not_workaround.md) — hook 擋下指令時停下來要一次性授權，不換 shell／換工具達成同樣的破壞性效果；擋下是預期行為。
+- [peer 放行不是使用者授權](feedback_peer_review_signoff_is_not_user_authorization.md) — peer 說「技術上沒問題照跑」只是審核通過；含對外或不可逆動作的計畫仍需使用者裁示，轉述的指示也不算。
+- [預設用中文回覆](feedback_respond_in_chinese_default.md) — 使用者訊息是中文就整段回覆用中文，即使剛在處理大量英文程式碼/錯誤訊息/commit message 也不要被拖著切回英文。
+- [one-shot (done) 標記前先問是否要走治理流程](feedback_close_one_shot_ambiguity_ask_before_acting.md) — claude-skills repo 的 02-project/one-shot/ 標記 (done) 有正式程序（close-one-shot.md + PENDING 逐項裁示），使用者說「標記 (done)」不代表要跳過裁示，先問清楚。
+- [synology-git-backend 路徑與連線參數](reference_synology_git_backend_identity_location.md) — 腳本在 `~/.claude/skills/synology-git-backend/`（space-install 已部署的 junction，舊 work-script 路徑已失效）；RemoteHost/Port/SshKey 參數在另一個 project（C--Users-Synology）的 MEMORY。
+- [close-session-check Intent 4 清理三段式](feedback_close_session_intent4_cleanup_routine.md) — 三段式清理＋remote 已有 commit≠無價值；給了判準就要套用下結論不能問回去；wiki-save 完成要附發布證據。
+- [共用 SKILL 不能拿來修個人習慣缺失](feedback_shared_skill_not_for_personal_habit_fix.md) — Intent 2 觀察到「規則存在但執行時沒套用」，路由到 claude-fail-count 記教訓，不要提案改共用 close-session-check 等 SKILL.md 本體。
+- [/wiki-save 一律整個對話串四段皆備](feedback_wiki_save_full_conversation_scope.md) — 不論直接呼叫或被 close-session-check 等 Completion 步驟間接觸發，都要濃縮整段對話四段，不能只交付觸發它的單一觀察。
+- [claude-skills 上游回滾到 rumilu/claude-skills.git](project_rumilu_claude_skills_rollback.md) — 2026-09-21 hop-2 從 snq/agent-workspace 改回 rumilu，只留 master；repo 內文件尚未同步。
+- [snq/agent-workspace 重新設計只留 master](project_snq_agent_workspace_single_master_branch.md) — 使用者已定案：不做 per-person branch，日後重新搬遷時預設單一 master。
+- [agent-framework Install 實機測試不在本機做](project_framework_install_test_separate_machine.md) — 本機正用於框架建構本身，真的切 junction 部署測試使用者要用另一台電腦做。
+- [多個需要手動操作要一次整合問完](feedback_consolidate_blocked_asks_into_one.md) — hook 擋下等需要使用者動手的步驟若不只一條，一次列清單問完，不要逐條擋、逐條問。
+- [存檔+加ref 的最小指令不要自行加分析備註](feedback_dont_editorialize_simple_save_requests.md) — 交付內容只含原文+必要 metadata 一行，不要加「待裁決」欄位或交叉比對分析段落把簡單存檔搞複雜。
+- [agent-workspace／agent-space-rumi 發布常駐授權](feedback_auto_publish_workspace_space_rumi.md) — 這兩個 repo 有要求 commit/push 時走 synology-git-backend 直接發布（含強制旗標，核對判準後），不要再問；hook v1.22.0 已放行。
+- [本地佇列分派要掃全部 item、判斷也交本地 AI](feedback_local_queue_dispatch_scan_all_items.md) — 步驟 4／local-item 逐項掃所有待辦，判斷與切交本地 AI、Claude 只檢查；不得以「只有幾行」不切；「都沒有」須為 0。
+- [做法不是目標，不要卡自己](feedback_method_is_not_a_gate.md) — 工具失敗換同等來源繼續、不停下整輪；遠端大量檔案一次打包取回，不逐檔 SSH。
+- [agent-knowledge repo 的 synology-git-backend 連線參數](reference_agent_knowledge_synology_git_backend_identity.md) — RemoteRoot /home/jenkins/agent-knowledge，host/port/user/key 同 claude-skills/agent-framework；本機無 local clone。
+- [臨時展開的專案工作要當下開 item](feedback_adhoc_work_needs_item_record.md) — 裝模型／跑對照／停 Worker 這類不在既有 item 範圍的工作，同意後先開 item 寫 State Tracker 再動手；腳本結果放進專案不放本機暫存。

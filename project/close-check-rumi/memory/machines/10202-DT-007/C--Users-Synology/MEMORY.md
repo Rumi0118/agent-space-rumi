@@ -1,0 +1,40 @@
+# Memory Index
+
+- [主 session 讀不到自己的 token spend](feedback_token_spend_not_self_observable.md) — 量 token 節省類需求要靠外部 monitor；不要在 spec 寫要主模型自檢
+- [TODO 有 collector 就 append 別開新 category](feedback_todo_collector_priority.md) — 使用者的 `[長期任務] XX 收集` 條目是綜合收集點；`/close` 寫 TODO 前先 grep collector，命中就走 todo-append-body
+- [claude-skills commit-push 坑](reference_synology_git_commit_gotchas.md) — Remove-Item guard、BOM、長 ssh 塊拆分規則；正確 pattern 範例
+- [ssh commit 段落不接 cleanup](feedback_split_ssh_commit_from_cleanup.md) — ssh commit-push 那塊 PowerShell tool call 不要接 Remove-Item，會被 guard 攔然後整段中止
+- [開始任務前先查現成 SKILL](workflow_check_existing_skill_before_synology_task.md) — 開始任何 claude-skills repo 相關工作前先查有沒有可參照的既有 SKILL，不要重新嘗試
+- [來源字串不是隱私](feedback_recorded_origin_not_sensitive.md) — 資產 PURPOSE 裡逐字保留的來源字串（如 ADHD 概念來源）照常存與分享，別當敏感內容排除
+- [permission-lifecycle 加入的 allow rule](reference_allow_rules_added_by_lifecycle.md) — 透過 permission-lifecycle 分析後加進 settings.json 的 blanket rule 及 rationale，稽核前先讀
+- [TODO.md 同步目標](reference_todo_sync_target.md) — todo-management SKILL 讀取的目標定義（remote-git → claude-skills repo `/home/jenkins/claude-skills/TODO.md`）
+- [COWORK SKILL 定義](reference_cowork_skill_definition.md) — 指桌面版 Claude App Settings → Skills 頁面的 SKILL；與 Claude Code CLI 本地 skill 是完全不同的機制
+- [claude-usage-monitor 改手動 refresh](project_claude_usage_monitor_manual_refresh.md) — Navigation 需真實接管滑鼠，不能背景自動排程；Sprint 6 改設計成使用者手動點擊才觸發
+- [permission-lifecycle hook script 本機路徑](reference_asset_storage_path_permission_lifecycle_hook_script.md) — slug `permission-lifecycle-hook-script` → `C:\ClaudeCode\work-script\permission-lifecycle`
+- [synology-git-backend script 本機路徑](reference_asset_storage_path_synology_git_backend_script.md) — slug `synology-git-backend-script` → `C:\Users\Synology\.claude\skills\synology-git-backend\`（2026-09-07 起改 clone+Junction，舊 work-script 路徑已失效）
+- [claude-skills-repo 遠端登記](reference_asset_storage_path_claude_skills_repo.md) — slug `claude-skills-repo` → backend `synology-git`，identity 從舊 reference_claude_skills_host 遷入；供 consumer 對 claude-skills repo 做遠端 read/write/publish/list
+- [todo-management-remote 遠端登記](reference_asset_storage_path_todo_management_remote.md) — slug `todo-management-remote` → backend `synology-git`，Remote Path `TODO.md`；供 todo-manager.ps1 v4+ 讀 identity 呼叫 backend
+- [我的工具查 AppData 可能是沙盒舊視圖](feedback_agent_sandbox_stale_appdata_view.md) — 這台機器上驗證「檔案剛剛是否真的被寫入」不可只信自己工具，要請使用者用 Explorer 交叉確認
+- [MEMORY / 資產遷移要「轉移 + 刪舊」](feedback_migration_transfer_then_delete.md) — schema 升級不用 rename，改做讀舊→建新格式→驗證→刪舊，避免孤兒殘留
+- [含 CJK 的 .ps1 必須有 UTF-8 BOM](feedback_ps1_utf8_bom_required.md) — CP950 環境無 BOM 會把 UTF-8 CJK 解成亂碼致 parse fail；用 `UTF8Encoding.new($true)` 或事後重寫加 BOM
+- [backend publish 改用 -Paths scoped add](feedback_synology_git_backend_publish_stages_all.md) — v1.1.0+ 傳 `-Paths` 只 stage 指定檔；不傳才 fallback 回舊版 `git add -A`（會捲入別 session 變更）
+- [SKILL 內文不寫死 script 引用](feedback_skill_body_no_hardcoded_script_refs.md) — 需引用實體 script 時走 slug（`[[reference-asset-storage-path-<slug>]]`）由 asset-storage-path §A resolve，不寫死檔名或絕對路徑
+- [staging = target 全複製 + overlay](feedback_staging_promote_needs_full_target_copy.md) — atomic swap 型 promote：staging 空目錄起手會摧毀所有未 declared 檔；必先 Copy target/* → staging 再改
+- [promote 後 write 到 remote 用 -Force](feedback_backend_baseline_needs_force_post_promote.md) — staging→target 促銷後 local 無 .basehash，backend baseline-guard 攔；此情境 -Force 是正確用法、不是繞開
+- [Consumer 引用契約而非實作](feedback_consumer_ref_contract_not_impl.md) — Consumer SKILL 一律指契約層 SKILL（[[asset-storage-path]]），不並列或指 backend 實作
+- [permission-lifecycle .ps1 兩處同步](feedback_permission_lifecycle_dual_location_sync.md) — SKILL 位置和 live hook 位置是分離副本；只改 SKILL 位置 settings.json 不生效；Step 11 必寫兩處、Step 12 必跑 live hook
+- [退役前先 grep 全 repo](feedback_retirement_grep_full_repo.md) — 退役 / 改名任務第一步永遠是 ssh grep -rn 掃全 repo，別憑印象估範圍
+- [todo-manager -Match 比對行為](feedback_todo_manager_match_behavior.md) — complete -Match 對摘要整行 substring match；要用中文原文片段，不能用概念關鍵字
+- [script-steward 本機路徑](reference_asset_storage_path_script_steward_script.md) — slug `script-steward-script` → `C:\ClaudeCode\work-script\script-steward\script-steward.ps1`；統一 agent-facing script，flat namespace `<domain>-<verb>`
+- [backend 加能力 consumer 沒跟上](feedback_backend_contract_capability_lag.md) — backend script 新增契約能力（如 -Paths）不會自動 propagate 到既有 consumer wrapper，需在 backend CHANGELOG 列 consumer 清單手動稽核
+- [force-workflow post-record 改 draft 會 drift](feedback_force_workflow_post_record_draft_drift.md) — step-done 記入 state 後 draft 檔再改，state 快照與 disk 現況不同步；currentStep 只能前進不能回改，補救走 disk-為準 + audit_notes 註記或 -Action reset
+- [PowerShell 對原生命令 stderr wrap 成 error](feedback_noisy_stderr_treated_as_error_in_powershell.md) — ssh 的 warning、robocopy 的 exit 1-3、git 的一般訊息，在 $ErrorActionPreference='Stop' 或 2>&1 下都會中斷後續 statement；chain 時需 try/catch 或改 Continue
+- [backend publish 撞 pull-rebase dirty file](feedback_backend_publish_pull_rebase_dirty_file.md) — 遠端有他 session 未 commit M 檔會停在 pull-rebase；commit 已建、push 未完成，手動 stash+push 補救
+- [CHANGELOG vs frontmatter version drift](feedback_changelog_frontmatter_version_drift.md) — SKILL 資產常見 drift：CHANGELOG 新版段跟 SKILL.md frontmatter version 未同步；workflow step 5/7/11 需檢查一致性
+- [Edit 撞全形/半形 unicode 差](feedback_edit_fullwidth_halfwidth_char.md) — old_string 撞「String not found」第一嫌疑：`：` vs `:` / `。` vs `.` / `，` vs `,` 差異；中文段 Edit 前先 Read 複製實際內容
+- [QA mode 必先計畫再動手](feedback_qa_mode_plan_before_action.md) — QA mode 啟用時，non-trivial 動作前必給 QA 三段式（下一步/假設/預期驗證）等背書；本 session 使用者兩次點名此違規
+- [ask-chatgpt-web script 本機路徑](reference_asset_storage_path_ask_chatgpt_web_script.md) — slug `ask-chatgpt-web-script` -> `C:\ClaudeCode\work-script\ask-gpt\`（ask-gpt.ps1 入口；v2.0.0 起改名為 ask-chatgpt-web）；PASS/FAIL 兩態輸出
+- [Write tool 對 CJK md 檔輸出 mojibake](feedback_write_tool_cjk_md_shipping_mojibake.md) — Windows CP950 環境 Write tool 產出的 CJK 是 UTF-8-valid 亂碼；authoring 後需 byte-verify、修改用 PowerShell IO.File.WriteAllText
+- [todo-management SKILL 遠端備份位置](reference_todo_management_skill_backup.md) — synology-git claude-skills-repo `03-skills/behaviors/todo-management/`；4 檔核心；.basehash 不推
+- [/close asset canonical 位置](reference_asset_storage_path_close_canonical.md) — slug `close-canonical` → `C:\ClaudeCode\work-script\close\`；deploy 到 `~/.claude/commands/close.md`；remote `04-commands/close/`
+- [範圍縮小不能用選單帶過](feedback_scope_narrowing_not_a_casual_choice.md) — QA scope/coverage 縮小要嘛維持原範圍、要嘛具體理由+證據，不可包成 AskUserQuestion 選項讓使用者輕鬆點選
