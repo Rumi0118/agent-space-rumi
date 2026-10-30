@@ -65,6 +65,53 @@ run-3 寫進 item 的撤下標記沒有失效條件。`/project-run` 沒跑到 D
 
    Task 檔還在 agent-workspace-maintain 的 `delegate/<task-id>/`，失敗原因在各 item 的 Session Log。
 
+## Contract
+
+目標：`/auto-project-run` run 模式 run-3 寫進 item 的撤下標記只對當次 `/project-run` 有效；沒做到 DONE 時標記被清掉、item 回到待辦，下一輪 review-4 照常收、切、把 BLOCKED 的 task 依 Stuck 再上佇列（使用者 2026-10-30 原話：「這不對，還是都要上佇列，等真的 project 實作到那一項再去停止」）。
+
+必須存在的成果：
+
+- `commands/auto-project-run.md` 的 run-3、run-5、review-4 三段改完。
+- `skill/auto-project-run/USER-PROMPT.md` 追加本項使用者原話。
+- local-queue SKILL Handoff 段的修改需求，已在維護它的專案（`token-saving`，agent-workspace）另開 item，連結寫回本項。
+
+驗收標準：
+
+1. `commands/auto-project-run.md` 的 run-3 段（`## run-3` 到下一個 `## `）含「本輪 run 撤下」且不含「不收回」；證據：對該段的 `grep` 結束碼，記在 `## Session Log`。
+2. run-5 段寫明：結果不是 DONE（未收斂停止、BLOCKED、加了待裁決）時，刪掉「本輪 run 撤下」標記、item 回到待辦；證據：run-5 段含「刪掉」「本輪 run 撤下」「回到待辦」三詞，由總檢查 agent 讀 run-5 段判斷是否說的是這件事。
+3. review-4 段寫明：item 內「不再重上佇列」「已交 /project-run 自做」這類字樣不是跳過的理由，且「只做收、不切」的情況除既有的「等使用者裁示」外，只有 prefix 為 `contract-`／`plan-`／`execute-`／`qa-` 與 item 已封存兩種；證據：review-4 段含「不是跳過的理由」與「已封存」兩詞，由總檢查 agent 讀該段判斷。
+4. `skill/auto-project-run/USER-PROMPT.md` 末段以 2026-10-30 日期標記追加，且本項「使用者原話」段每一行引文都逐字出現在該檔；證據：逐行 `grep -F` 結束碼全為 0，記在 `## Session Log`。
+5. 對 `commands/auto-project-run.md` 跑 `/simply-check`，run-3、run-5、review-4 三段本次新增或改寫的句子：每句都指向本項「使用者原話」段，且沒有新增補償機制；證據：simply-check 的逐題答案行記在 `## Session Log`，只評這三段。
+6. 在 agent-workspace 的 `asset-maintain/token-saving/items/` 有一個 todo item 寫明 local-queue SKILL Handoff 段要補「取消只對當次 `/project-run` 有效、item 沒做完就回到待辦」，`STATE.md` 有它的索引列，且本項 `## 範圍外另開 item` 段有指向它的連結；證據：該 item 路徑存在、`check-state-items-consistency.ps1 -ProjectPath` 對 token-saving 沒有本次造成的 ORPHANED／DANGLING、本項該段的連結。
+
+使用者原話對照表：
+
+| # | verbatim sentence | pointer |
+|---|---|---|
+| 1 | 10 個 item 的 task 收回時都是 BLOCKED，已經從佇列撤下（purge）。 | 範圍外：當輪的現況陳述，本項不改任何 task；那些 item 實際重新上佇列要等下一輪 review，見收尾後驗證 |
+| 2 | 這 10 個 item 都已交給 /project-run 自己做，所以沒有重新上佇列，也沒有切新的 task。 | 範圍外：現況陳述；造成它的機制由本項的修改修掉，實際重新上佇列見收尾後驗證 |
+| 3 | 各 task 的狀態寫在各 item 的 Session Log。 | 範圍外：現況陳述，不要求任何改動 |
+| 4 | 這不對，還是都要上佇列，等真的 project 實作到那一項再去停止 | 1 to 3 |
+| 5 | 機制該怎麼改 | 1 to 6 |
+| 6 | 對 要照這樣做 | 1 to 6 |
+| 7 | 記錄成 ITEM | 範圍外：本 item 在 /project-run 開跑前已建立；local-queue 部分的另開 item 見驗收標準 6 |
+| 8 | 給我 prompt | 範圍外：該 prompt 在開跑前已給出，是本 run 的輸入 |
+
+收尾後驗證（不是驗收標準；收尾後由主 session 執行並記進 item）：下一輪 `/auto-project-run /home/jenkins/agent-workspace/asset-maintain/agent-workspace-maintain` 的 review-4 要把本項「建議下一步」第 4 點列的 10 個 item 依 Stuck 寫明失敗原因、換新 task id 重新上佇列，不因 item 內舊標記跳過。理由：要等下一輪 run 才成立。
+
+## 範圍外另開 item
+
+（待 local-queue SKILL Handoff 段的 item 建好後寫入連結。）
+
 ## State Tracker
 
 - 目前階段：已記錄，待 /project-run。
+
+## Session Log
+
+Label: contract-ready
+Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/Synology/.claude/skills/project-run/script/check-contract-ready.ps1 -ItemPath C:/Users/Synology/.claude/agent-space-rumi/project/space-install/items/todo-auto-project-run-queue-withdraw-only-for-current-run-20261030.md
+```text
+GREEN: Contract is ready (6 acceptance criteria, 8 correspondence rows)
+```
+exit=0
