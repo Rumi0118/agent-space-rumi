@@ -89,3 +89,8 @@ gate-qa 鏡像 item 結案（上游 fc5f6d83）又產生 `archive/done-todo-gate
 - 原 item：`/home/jenkins/agent-workspace/asset-maintain/asset-maintenance/archive/merged-archive-item-two-column-done-table.md`。
 
 - 2026-10-28 再現（/auto-project-run synology-agent-script-maintain）：該專案已完成表頭是 `| 日期 | 摘要 | 檔案 |`，`archive_item.py` 對 36 個 item 全部回 `done index: header not found`（exit 1，未改動）；本輪改以其 `remove_pending_row`／`sync_heading_counts`／`move_item`／`rewrite_links_in_tree` 加自寫完成列組合封存。另：`remove_pending_row` 掃整份 STATE.md，已完成表裡若有文字連結指向同一 item 會被一起刪（本輪 `todo-sgb-stale-rebase-merge-autostash-recover-20261021` 撞到，得 2 列），呼叫端需限定在待辦表。
+
+## 2026-10-30 併入（asset-maintenance /auto-project-run review-3）
+
+- 併入 asset-maintenance `archive/merged-archive-item-two-column-done-index-20261030.md`（NAS：`/home/jenkins/agent-workspace/asset-maintain/asset-maintenance/archive/merged-archive-item-two-column-done-index-20261030.md`）：2026-10-30 asset-maintenance review 封存 4 項時，`archive_item.py` 對其 `| 項目 | 檔案 |` 已完成表仍回 `done index: header not found`，改以手動「刪待辦列、在已完成表末加兩欄列、改名、補封存段」完成。
+- 該項要處理的內容已在上方 Done criteria（第三種版面）：找得到兩欄表頭、新列沿用該表欄數、三欄表行為不變，tests 補兩欄表案例。
