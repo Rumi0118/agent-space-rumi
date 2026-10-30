@@ -381,7 +381,7 @@
 | [autoCompactWindow 已寫入 settings.json 且 verify 為 OK，但本 session 實際仍用 1M 視窗、97% 才 auto-compact](items/close-check-rumi-item-20261029-223500-a7f3-autocompact-200k-set-but-not-effective-in-session.md) | pending |
 | [agent-workspace NAS 工作樹有 12 個未追蹤項目（`home/` 與 11 個 `ci.pid`），本輪因歸屬不明未處理](items/close-check-rumi-item-20261029-223600-5c1e-agent-workspace-nas-untracked-wip-skipped.md) | pending |
 | [`check-state-items-consistency.ps1 -FixOrphan` 無法處理 close-check-rumi `STATE.md` 的待辦索引表（標題列沒有連結欄），收尾時只能手動補列](items/close-check-rumi-item-20261029-223700-d2b8-fixorphan-no-link-column-in-state-table.md) | pending |
-| [本輪 `/wiki-save` 筆記已上傳到 agent-workspace NAS 工作樹但無法 commit（有他人 WIP 擋住，只剩 `-IgnoreNoise` 一條路）](items/close-check-rumi-item-20261029-224500-e5a9-wiki-save-note-blocked-by-noise-guard.md) | pending |
+| [本輪 `/wiki-save` 筆記已上傳到 agent-workspace NAS 工作樹但無法 commit（有他人 WIP 擋住，只剩 `-IgnoreNoise` 一條路）](archive/close-check-rumi-item-20261029-224500-e5a9-wiki-save-note-blocked-by-noise-guard.md) | 已解決（2026-10-30 重驗：reverify RESOLVED，NAS agent-workspace `00-SNQ-wiki/inbox` 已無未追蹤檔；該筆記已於 NAS commit 4ba76421 提交，push 待辦見 [[close-check-rumi-item-20261030-190155-c42b-aw-nas-ahead17-behind48-wiki-note-commit-4ba76421-unpushed]]） |
 | [NAS agent-workspace 主 tree 有 2 個未推送本機 commit（含他人 WIP），且本機 framework clone 有 3 個本機獨有 commit 已備份](items/close-check-rumi-item-20261030-113500-4b1c-nas-aw-two-unpushed-local-commits-and-framework-backup-branch.md) | pending |
 | [local-ai-delegate v0.10.0 已實作並驗證，但未發布；agent-framework 本機 clone 因此是 DIRTY](items/close-check-rumi-item-20261030-112928-0514-local-ai-delegate-v0100-unpublished-framework-clone-dirty.md) | pending |
 | [執行端（Mac mini）殘留卡住的 opencode run 孤兒行程，未經同意未清除](items/close-check-rumi-item-20261030-112929-562b-executor-orphan-opencode-run-processes.md) | pending |
@@ -390,9 +390,11 @@
 | [agent-space-rumi 本機 clone DIRTY：auto-project-run 4 個他人檔案未發布，/space-install 拒絕](items/close-check-rumi-item-20261030-114600-b2c4-space-clone-dirty-4-files-not-mine-install-refused.md) | pending |
 | [NAS 端他人 WIP 未同步：agent-workspace 4 個未 push commit、agent-space-rumi 未追蹤 tarball](items/close-check-rumi-item-20261030-114700-c3d5-nas-peer-wip-aw-unpushed-commits-and-space-tarball.md) | pending |
 | [agent-workspace-maintain run 模式收尾：9 項待裁決、3 項未跑，需 Opus review 輪](items/close-check-rumi-item-20261030-123000-d4e6-aw-maintain-run-9-pending-3-unrun-needs-review.md) | pending |
-| [步驟 4 再次確認：framework 本機 clone DIRTY，/framework-install 拒絕](items/close-check-rumi-item-20261030-123100-e7a1-framework-install-refused-dirty-lad-v0100-still-unpublished.md) | pending |
+| [步驟 4 再次確認：framework 本機 clone DIRTY，/framework-install 拒絕](archive/close-check-rumi-item-20261030-123100-e7a1-framework-install-refused-dirty-lad-v0100-still-unpublished.md) | 已解決（2026-10-30 重驗：reverify RESOLVED，本機 agent-framework clone `git status --short` 已無 local-ai-delegate 異動，sync-status=OK，/framework-install 本輪已執行） |
 | [asset-maintenance /auto-project-run review-4 沒切本地 task、cov-23 PASS 未回收](items/close-check-rumi-item-20261030-155000-cd11-asset-maintenance-review4-cut-skipped-cov23-pass-uncollected.md) | pending |
 | [NAS agent-workspace 仍與上游分岔（7 個獨有 commit），有他人 WIP](items/close-check-rumi-item-20261030-155100-e0c4-aw-nas-diverged-7-unique-commits-peer-wip-20261030-1544.md) | pending |
+| [agent-workspace NAS 與上游分歧（ahead 17 / behind 48），本輪 wiki 筆記 commit 4ba76421 未 push](items/close-check-rumi-item-20261030-190155-c42b-aw-nas-ahead17-behind48-wiki-note-commit-4ba76421-unpushed.md) | pending |
+| [本機 agent-knowledge clone 的 wiki index.md／log.md 混入工具呼叫殘字，導致 /framework-install 拒絕 agent-knowledge-clone](items/close-check-rumi-item-20261030-190155-c37d-local-knowledge-clone-wiki-index-log-stray-tool-markup.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
