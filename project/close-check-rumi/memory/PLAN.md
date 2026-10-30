@@ -229,3 +229,5 @@
 - wiki 頁 17（經 /wiki-save）：既有 15 頁（powershell-5.1-gotchas、poka-slides、permission-hook-and-classifier-blocks、remote-ssh-operation-pitfalls、synoagentcli、jenkins-ci-infrastructure、claude-browser-remote-ui-automation、sgb-upload-baseline-guard、governed-asset-discipline、synocamlib、srm、nas-peer-wip-publish-patterns、remote-git-backend-conventions、agent-space-rumi、cross-session-coordination）＋新頁 2。
 - MEMORY 檔 132：10202 刪 9＋`MEMORY.md` 1；10206 刪 64＋`MEMORY.md` 2；10401 刪 55＋`MEMORY.md` 1（待你決定的條目暫不計入刪除）。
 - `_pending-removal.txt` 2：本機以外兩台各一（實際是哪兩台取決於在哪台執行 `--apply`）。
+
+> 2026-10-30 補註（/close-check-rumi 步驟 2，10202-DT-005）：本機於 2026-10-30T11:18:42+0800 重新快照，11 檔，內容與 2026-10-29T12:15:19 快照逐檔相同，本表 10202-DT-005 部分不需變動；仍待 `--apply` 前重跑計畫（見 memory-plan-awaiting-apply item）。
