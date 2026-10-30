@@ -391,6 +391,8 @@
 | [NAS 端他人 WIP 未同步：agent-workspace 4 個未 push commit、agent-space-rumi 未追蹤 tarball](items/close-check-rumi-item-20261030-114700-c3d5-nas-peer-wip-aw-unpushed-commits-and-space-tarball.md) | pending |
 | [agent-workspace-maintain run 模式收尾：9 項待裁決、3 項未跑，需 Opus review 輪](items/close-check-rumi-item-20261030-123000-d4e6-aw-maintain-run-9-pending-3-unrun-needs-review.md) | pending |
 | [步驟 4 再次確認：framework 本機 clone DIRTY，/framework-install 拒絕](items/close-check-rumi-item-20261030-123100-e7a1-framework-install-refused-dirty-lad-v0100-still-unpublished.md) | pending |
+| [asset-maintenance /auto-project-run review-4 沒切本地 task、cov-23 PASS 未回收](items/close-check-rumi-item-20261030-155000-cd11-asset-maintenance-review4-cut-skipped-cov23-pass-uncollected.md) | pending |
+| [NAS agent-workspace 仍與上游分岔（7 個獨有 commit），有他人 WIP](items/close-check-rumi-item-20261030-155100-e0c4-aw-nas-diverged-7-unique-commits-peer-wip-20261030-1544.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
