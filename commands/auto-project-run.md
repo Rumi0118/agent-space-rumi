@@ -22,6 +22,7 @@ argument-hint: <專案路徑或其 items 路徑> [--run] [額外焦點或結果�
 
 - 第一個絕對路徑：目標專案。給的是 `.../items` 時，以其上一層為專案根目錄。
 - `--run`（可省略）：run 模式；省略就是 review 模式。
+- `--one`（只跟 `--run` 一起用，由 `skill/auto-project-run/script/run_loop.py` 帶入）：只處理一項就結束，見 run 模式「--one」。
 - 其餘文字（可省略）：
   - **選題焦點**（例如「接下來要讓 project-run 可以能用」）→ review-5 排序與 run-2 選題都只在與焦點相關的項目中選。
   - **結果來源**（例如 `/home/jenkins/SynoCam/CIENVS/logs/latest`，或「把問題記錄到 <專案> 裡面 items」）→ 只在 review 模式處理：review-1 之前先讀該來源，把發現的問題逐條記成 `items/todo-<slug>.md`（已有對應 item 的就補進該 item，不重複開），`STATE.md` 加列。
@@ -216,7 +217,7 @@ review-0～review-6 記下的「待你確認的落差」（含 review-1 收到�
 5. **候選排序**：前三名，每項一句理由（效果／工作量）。
 6. **已確認的落差**：每項一行，寫問題與使用者的回答，以及因此做的調整（沒有就寫「無」）。
 7. **執行指示**：本輪寫入或更新 `## 執行指示` 的 item 每項一行；沒寫的待辦 item 每項一行寫原因（例如使用者暫不決定）。
-8. **下一步**：可跑的 item 有幾項；有的話給一行可複製的指令 `/auto-project-run <專案 NAS 絕對路徑> --run`（開 Sonnet 執行），沒有就寫「目前沒有可跑的 item」。
+8. **下一步**：可跑的 item 有幾項；有的話給一個可複製的 bash 區塊 `python3 ~/.claude/skills/auto-project-run/script/run_loop.py <專案 NAS 絕對路徑>`（每個 item 開一個新的 Sonnet process，用法見 `skill/auto-project-run/SKILL.md`），沒有就寫「目前沒有可跑的 item」。
 
 # run 模式（逐項執行，--run，給 Sonnet）
 
@@ -234,6 +235,13 @@ project-run 預期就是 agent 可以互相協助補足各自盲點
 遇到缺口先自己走現成的工具，不把工作轉給使用者
 ------------------
 ```
+
+## --one（由 run_loop.py 呼叫）
+
+帶 `--one` 時，每個 process 只處理一項，處理完就結束，下一項由 `run_loop.py` 開新的 process，上一項的內容不留在 context（2026-10-30 使用者指示，原文見 `skill/auto-project-run/USER-PROMPT.md`）：
+
+- run-1 為 `RUNNABLE-COUNT 0` 時，最後一行輸出 `AUTO-RUN-ONE NONE` 後結束。
+- 否則照 run-2～run-6 處理一項，不做 run-7、run-8；最後一行輸出 `AUTO-RUN-ONE <DONE|RULING|BLOCKED> <item NAS 路徑>` 後結束（RULING＝記了待裁決）。
 
 ## run-1 列可跑的 item
 

@@ -1,7 +1,7 @@
 ---
 name: auto-project-run
-description: Scripts that take over the purely mechanical steps of /auto-project-run. Currently ships archive_item.py, which archives a finished item of an Index+items project (STATE.md rows, move to archive/, link rewrite) in one call, and list_runnable.py, which lists the runnable items for run mode step run-1.
-version: v0.3.0
+description: Scripts that take over the purely mechanical steps of /auto-project-run. Currently ships archive_item.py, which archives a finished item of an Index+items project (STATE.md rows, move to archive/, link rewrite) in one call, list_runnable.py, which lists the runnable items for run mode step run-1, and run_loop.py, which runs run mode one item per fresh claude process.
+version: v0.4.0
 metadata:
   asset_type: script
   asset_class: skill
@@ -54,6 +54,17 @@ Run mode step run-1. Read-only. Walks `items/` (base inferred from `STATE.md` li
 
 Output: `RUNNABLE <path>` or `SKIP <reason> <path>` per item, then `RUNNABLE-COUNT <N>`. Exit 0; 2 on bad arguments or a base that cannot be inferred.
 
+## run_loop.py
+
+```
+python3 script/run_loop.py <project NAS path> [--model sonnet] [--claude <exe>] [--log-dir <dir>] [-- <extra claude args>]
+```
+
+- Outer loop for run mode. Each round starts a new `claude -p "/auto-project-run <project> --run --one" --model <model>` process, so nothing from the previous item stays in context.
+- Reads the last line matching `AUTO-RUN-ONE (DONE|RULING|BLOCKED|NONE) [<item>]` in the process output. Prints `ITEM <n> <kind> <item>` and starts the next round; on `NONE` prints `LOOP-END none-runnable runs=<n>` and exits 0.
+- Stops with exit 1 on a non-zero exit code or no result line (`LOOP-STOP no-result`), a result without an item (`LOOP-STOP no-item`), or the same item twice (`LOOP-STOP repeated <item>`).
+- `--log-dir` keeps each round's full output as `run-<n>.log`. Tools that need permission are refused in `-p` mode; pass them after `--`, e.g. `-- --permission-mode auto`.
+
 ## Provenance and limits
 
 - The seven functions (the six original ones plus sync_heading_counts, produced by the queue task ap-sync-heading-counts) were produced by local or free models through the then-current /project-run-local, which is now retired and replaced by /local-item (one task, one behavior, one top-level function each); the caller-written main only checks arguments and assembles them.
@@ -62,7 +73,7 @@ Output: `RUNNABLE <path>` or `SKIP <reason> <path>` per item, then `RUNNABLE-COU
 
 ## Tests
 
-`python3 tests/archive_item_test.py`, `python3 tests/check_archive_prefixes_test.py` and `python3 tests/list_runnable_test.py` (unittest, builds a throwaway project in a temp directory).
+`python3 tests/archive_item_test.py`, `python3 tests/check_archive_prefixes_test.py`, `python3 tests/list_runnable_test.py` and `python3 tests/run_loop_test.py` (unittest, builds a throwaway project in a temp directory).
 
 ## Completion
 
