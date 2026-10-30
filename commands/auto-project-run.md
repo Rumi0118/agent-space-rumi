@@ -220,7 +220,7 @@ review-0～review-6 記下的「待你確認的落差」（含 review-1 收到�
 
 # run 模式（逐項執行，--run，給 Sonnet）
 
-只依 item 裡的 `## 執行指示` 自己處理，**不使用 AskUserQuestion**，也不做 review 的任何步驟（不封存、不機制化、不切本地 task、不寫執行指示）。只有在沒有可跑的 item 時才停。
+只依 item 裡的 `## 執行指示` 自己處理，**不使用 AskUserQuestion**，也不做 review 的任何步驟（不封存、不機制化、不切本地 task、不寫執行指示）。
 
 處理原則（使用者原話）：
 
@@ -237,7 +237,7 @@ project-run 預期就是 agent 可以互相協助補足各自盲點
 
 ## run-1 列可跑的 item
 
-讀 `STATE.md` 與 `items/`，列出「可跑的 item」（定義見共用「item 內的交接段」）。本 session 已處理過的 item 不再列入。列表是空的就跳到 run-8。
+跑 `python3 skill/auto-project-run/script/list_runnable.py <專案根目錄> [--base <資料夾>]`，它依共用「item 內的交接段」的定義逐項判定（輸出格式見 `skill/auto-project-run/SKILL.md`）。處理過的 item 會因封存或新增 `- [ ]` 待裁決而不再列入。`RUNNABLE-COUNT 0` 就跳到 run-8，否則從 `RUNNABLE` 裡選（2026-10-30 使用者裁示「先改機制／提案 1 照你說的方式修改」，原文見 `skill/auto-project-run/USER-PROMPT.md`）。
 
 ## run-2 選一項
 
@@ -271,13 +271,13 @@ project-run 預期就是 agent 可以互相協助補足各自盲點
 
 ## run-7 下一項
 
-回到 run-1 重新列表（前一項的結果可能解鎖或新增其他 item）。run-6 完成後的下一個動作就是 run-1 的列表，中間不結束回合；只有 run-1 列表為空才進 run-8。
+回到 run-1 重新列表（前一項的結果可能解鎖或新增其他 item）。run-6 完成後的下一個動作就是 run-1 的列表，中間不結束回合。
 
 ## run-8 輸出
 
-沒有可跑的 item 時才結束。輸出：
+輸出：
 
 - 本 session 處理的 item 每項一行：結果（DONE／待裁決／BLOCKED）、commit。
 - 本 session 新增的待裁決條目每條一行。
-- 沒跑的待辦 item 每項一行寫原因（沒有執行指示／有未裁決條目）。
+- 沒跑的待辦 item：run-1 腳本最近一次輸出的 `SKIP` 行。
 - 有待裁決或沒有執行指示的 item 時，提示開 Opus 跑 `/auto-project-run <專案 NAS 絕對路徑>`（review 模式）。

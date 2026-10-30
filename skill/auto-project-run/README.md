@@ -15,4 +15,5 @@ kind: functional
 - 封存前綴 `done-`／`dropped-`／`merged-` 依 asset-set §1（v0.27.0「Archive-only prefixes」），用 `--prefix` 指定，預設 `done`，未知前綴以 exit 2 拒絕。
 - 專案的 `items/`、`archive/` 在子資料夾（如 `runtime/`）時，用 `--base <資料夾>` 指定，省略則由 STATE.md 連結推斷；`--rename` 把誤名的 `archive/done-todo-<slug>` 改成 `archive/done-<slug>` 並改寫連結。封存前後的一致性檢查可用 project-run 的 Python 版 `check_state_items_consistency.py`（同樣支援 `--base`）。
 - `script/check_archive_prefixes.py` 是下游偵測漂移的機制：比對 asset-set §1 的前綴集合與 `archive_item.py` 的 `ARCHIVE_PREFIXES`，不一致 exit 1、無法解析 exit 3；`/auto-project-run` 步驟 2 封存前會跑它。
+- `script/list_runnable.py` 是 run 模式 run-1 的列表：依 item 內的交接段判定每個待辦 item 是 `RUNNABLE` 或 `SKIP no-instruction|open-ruling`，最後印 `RUNNABLE-COUNT <N>`；只有 0 才能進 run-8，讓「還有可跑的 item 卻收尾」被腳本輸出擋住。自測 `tests/list_runnable_test.py` 全部通過。
 - 盤點腳本（列出 items 與斷鏈）尚未提供，`commands/auto-project-run.md` 步驟 1 尚未改成呼叫腳本；這兩件另案處理。

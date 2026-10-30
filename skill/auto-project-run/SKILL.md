@@ -1,7 +1,7 @@
 ---
 name: auto-project-run
-description: Scripts that take over the purely mechanical steps of /auto-project-run. Currently ships archive_item.py, which archives a finished item of an Index+items project (STATE.md rows, move to archive/, link rewrite) in one call.
-version: v0.2.2
+description: Scripts that take over the purely mechanical steps of /auto-project-run. Currently ships archive_item.py, which archives a finished item of an Index+items project (STATE.md rows, move to archive/, link rewrite) in one call, and list_runnable.py, which lists the runnable items for run mode step run-1.
+version: v0.3.0
 metadata:
   asset_type: script
   asset_class: skill
@@ -40,6 +40,20 @@ python3 script/check_archive_prefixes.py [--asset-set <SKILL.md>] [--script <arc
 
 Compares the prefixes in [[asset-set]] SKILL.md section 1 "Archive-only prefixes" (default: the installed [[asset-set]] SKILL.md) with `ARCHIVE_PREFIXES` in `archive_item.py`. Exit 0 `OK:`; 1 `DRIFT:` (sets differ); 3 `CANNOT PARSE:`. `/auto-project-run` step 2 runs it before archiving. Upstream: [[asset-set]] v0.27.0 section 1.
 
+## list_runnable.py
+
+```
+python3 script/list_runnable.py <project-root> [--base <folder>]
+```
+
+Run mode step run-1. Read-only. Walks `items/` (base inferred from `STATE.md` links the same way as `archive_item.py`, or given by `--base`), takes every file-form `<prefix>-x.md` and folder-form `<prefix>-x/item.md` whose prefix is `todo-`, `contract-`, `plan-`, `execute-` or `qa-`, and classifies it by the item handoff sections defined in `commands/auto-project-run.md`:
+
+- `open-ruling`: a `- [ ]` line under a `## <U+5F85><U+88C1><U+6C7A>` heading.
+- `no-instruction`: no `## <U+57F7><U+884C><U+6307><U+793A>` heading with a segment title (a `#` heading line inside it, any level) lacking `<U+53D6><U+4EE3>`.
+- otherwise runnable.
+
+Output: `RUNNABLE <path>` or `SKIP <reason> <path>` per item, then `RUNNABLE-COUNT <N>`. Exit 0; 2 on bad arguments or a base that cannot be inferred.
+
 ## Provenance and limits
 
 - The seven functions (the six original ones plus sync_heading_counts, produced by the queue task ap-sync-heading-counts) were produced by local or free models through the then-current /project-run-local, which is now retired and replaced by /local-item (one task, one behavior, one top-level function each); the caller-written main only checks arguments and assembles them.
@@ -48,7 +62,7 @@ Compares the prefixes in [[asset-set]] SKILL.md section 1 "Archive-only prefixes
 
 ## Tests
 
-`python3 tests/archive_item_test.py` and `python3 tests/check_archive_prefixes_test.py` (unittest, builds a throwaway project in a temp directory).
+`python3 tests/archive_item_test.py`, `python3 tests/check_archive_prefixes_test.py` and `python3 tests/list_runnable_test.py` (unittest, builds a throwaway project in a temp directory).
 
 ## Completion
 

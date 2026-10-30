@@ -112,3 +112,15 @@ auto-project-run 是在 /home/jenkins/agent-space-rumi，這邊我個人使用�
 我該怎麼辦
 
 （確認修法）好 現在改
+
+---
+
+## 2026-10-30（run 跳過可跑 item 的機制）
+
+根據 /home/jenkins/agent-framework/commands/simply-check.md 原則
+上面這個問題怎麼調整比較好
+
+（確認修法）先改機制
+提案 1 照你說的方式修改
+
+（提案 1 內容：在 run-8 前加一道腳本檢查。列出可跑的 item，扣掉本 session 已處理的，若還有剩，就拒絕輸出 run-8（印出剩餘清單並要求回 run-1）。採用的方式：不另加關卡，把 run-1 的列表改成腳本，run-8 只能在腳本輸出 0 項後進入；並刪掉「本 session 已處理過的 item 不再列入」。）
