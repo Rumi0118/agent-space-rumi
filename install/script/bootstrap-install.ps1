@@ -34,6 +34,7 @@ param(
     [string]$HomeRoot = "$env:USERPROFILE\.claude",
     [string]$DeployItemScript = '',
     [string]$SyncStatusScript = '',
+    [string]$RestorePublishedScript = '',
     [string[]]$IgnorePatterns = @(
         '*.basehash',
         'skill/synology-git-backend/publish-ignorenoise-audit.log',
@@ -51,6 +52,9 @@ if ([string]::IsNullOrWhiteSpace($DeployItemScript)) {
 }
 if ([string]::IsNullOrWhiteSpace($SyncStatusScript)) {
     $SyncStatusScript = Join-Path $HomeRoot 'agent-framework\skills\framework-lifecycle\script\sync-status.ps1'
+}
+if ([string]::IsNullOrWhiteSpace($RestorePublishedScript)) {
+    $RestorePublishedScript = Join-Path $HomeRoot 'agent-framework\skills\framework-lifecycle\script\restore-published.ps1'
 }
 
 function Write-Step([string]$Message) {
@@ -107,6 +111,19 @@ if (-not (Test-Path -LiteralPath $ClonePath)) {
     }
     $state = (& $SyncStatusScript -ClonePath $ClonePath -RemoteUrl $RemoteUrl -Branch $Branch -IgnorePatterns $IgnorePatterns | Select-Object -Last 1).ToString().Trim()
     Write-Step "sync-status: $state"
+    # framework-lifecycle Install flow step 3: a DIRTY clone whose every change
+    # is already on the remote (e.g. a publish wrote the remote and the same
+    # local files without moving HEAD) is restored and then pulled below; any
+    # unpublished change keeps the refusal, with the helper's per-path list.
+    if ($state -eq 'DIRTY' -and (Test-Path -LiteralPath $RestorePublishedScript)) {
+        $restoreOut = @(& $RestorePublishedScript -ClonePath $ClonePath -RemoteUrl $RemoteUrl -Branch $Branch -IgnorePatterns $IgnorePatterns)
+        $restoreExit = $LASTEXITCODE
+        $restoreOut | ForEach-Object { Write-Output "$_" }
+        if ($restoreExit -eq 0) {
+            $state = (& $SyncStatusScript -ClonePath $ClonePath -RemoteUrl $RemoteUrl -Branch $Branch -IgnorePatterns $IgnorePatterns | Select-Object -Last 1).ToString().Trim()
+            Write-Step "sync-status after restore-published: $state"
+        }
+    }
     switch ($state) {
         'OUT_OF_DATE' {
             $pullExit = Invoke-GitNative @('-C', $ClonePath, 'pull', '--ff-only')

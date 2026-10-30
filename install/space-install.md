@@ -18,7 +18,7 @@ argument-hint: （無需參數；只有 CONFLICT/SOURCE_MISSING 需要停下來�
 powershell -NoProfile -File "$env:USERPROFILE\.claude\agent-space-rumi\install\script\bootstrap-install.ps1"
 ```
 
-若 `$env:USERPROFILE\.claude\agent-space-rumi` 完全不存在（全新機器），腳本會先自動 clone，再繼續走部署檢查；若已存在，直接走 sync-status 分流（`DIRTY`/`UNREACHABLE` 會拒絕並中止，不動任何部署目標）。
+若 `$env:USERPROFILE\.claude\agent-space-rumi` 完全不存在（全新機器），腳本會先自動 clone，再繼續走部署檢查；若已存在，直接走 sync-status 分流（`DIRTY` 時先跑 framework-lifecycle 的 `restore-published.ps1` 逐檔和遠端比對：改動全都是遠端已有的內容就還原後 pull 繼續；有真的沒發布的改動才拒絕，輸出會列出每個檔案的 `PUBLISHED`／`UNPUBLISHED`。`UNREACHABLE`／`DIVERGED` 會拒絕並中止，不動任何部署目標）。
 
 ## Hook 註冊（bootstrap 內建）
 
