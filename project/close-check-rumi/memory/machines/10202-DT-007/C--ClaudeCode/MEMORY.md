@@ -24,3 +24,4 @@
 - [做法不是目標，不要卡自己](feedback_method_is_not_a_gate.md) — 工具失敗換同等來源繼續、不停下整輪；遠端大量檔案一次打包取回，不逐檔 SSH。
 - [agent-knowledge repo 的 synology-git-backend 連線參數](reference_agent_knowledge_synology_git_backend_identity.md) — RemoteRoot /home/jenkins/agent-knowledge，host/port/user/key 同 claude-skills/agent-framework；本機無 local clone。
 - [臨時展開的專案工作要當下開 item](feedback_adhoc_work_needs_item_record.md) — 裝模型／跑對照／停 Worker 這類不在既有 item 範圍的工作，同意後先開 item 寫 State Tracker 再動手；腳本結果放進專案不放本機暫存。
+- [sgb：TempWorktree 後 write-commit 會 rebase 衝突](reference_sgb_writecommit_after_tempworktree_needs_mergeff.md) — 先 merge-ff；卡住用 write + rebase-continue；record-command 的 -ItemPath 參數撞名要包 bash -c。

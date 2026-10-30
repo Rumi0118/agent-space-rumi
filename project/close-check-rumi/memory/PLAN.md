@@ -12,6 +12,8 @@
 
 > 2026-10-29 補註（/close-check-rumi 步驟 2）：10206-DT-016 於 2026-10-29T22:23:52+0800 重新快照，88 檔（檔案數不變），其中 5 檔內容較 12:08 快照更新（`C--AI-cowork/` 的 `MEMORY.md`、`feedback_poka_slides_skill_gate.md`、`feedback_todo_related_material_upload.md`、`project_pretooluse_hook_dispatch_broken.md`、`reference_synology_git_backend_tool.md`），無機密（redacted=0）。本表 10206 部分以舊快照產生，執行 `--apply` 前需重跑不帶參數的 `/memory-consolidate` 再核對這 5 條。
 
+> 2026-10-30 補註（/close-check-rumi 步驟 2）：10202-DT-007 於 2026-10-30T11:23:55+0800 重新快照，71 檔（較 2026-10-29T12:11:39 快照 +1：`C--ClaudeCode/reference_sgb_writecommit_after_tempworktree_needs_mergeff.md`，synology-git-backend 用 -TempWorktree 發布後 write-commit 會 rebase 衝突、需先 merge-ff 的操作踩雷，依歸類判準應於 --apply 時歸入 `synology-git-backend` SKILL 或 wiki 後從 MEMORY 移除；`C--ClaudeCode/MEMORY.md` 索引多該一行），其餘內容不變，無機密（redacted=0）。本表本來就未涵蓋 10202-DT-007（見上方 13:58 補註），執行 --apply 前需重跑不帶參數的 `/memory-consolidate` 併入。
+
 ## 計畫表
 
 ### A. 跨機合併條目（11 條）
