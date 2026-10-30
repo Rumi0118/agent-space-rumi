@@ -386,6 +386,9 @@
 | [local-ai-delegate v0.10.0 已實作並驗證，但未發布；agent-framework 本機 clone 因此是 DIRTY](items/close-check-rumi-item-20261030-112928-0514-local-ai-delegate-v0100-unpublished-framework-clone-dirty.md) | pending |
 | [執行端（Mac mini）殘留卡住的 opencode run 孤兒行程，未經同意未清除](items/close-check-rumi-item-20261030-112929-562b-executor-orphan-opencode-run-processes.md) | pending |
 | [NAS agent-workspace 與上游分歧（ahead 3／behind 4），有他人 WIP，本 session 的 wiki 筆記 commit 未推上上游](items/close-check-rumi-item-20261030-112930-4f2f-agent-workspace-nas-diverged-peer-wip-unpushed-wiki-note.md) | pending |
+| [agent-framework 本機 clone DIRTY：local-queue 3 個檔案未發布，/framework-install 拒絕](items/close-check-rumi-item-20261030-114500-a1f3-framework-clone-dirty-3-local-queue-files-unpublished.md) | pending |
+| [agent-space-rumi 本機 clone DIRTY：auto-project-run 4 個他人檔案未發布，/space-install 拒絕](items/close-check-rumi-item-20261030-114600-b2c4-space-clone-dirty-4-files-not-mine-install-refused.md) | pending |
+| [NAS 端他人 WIP 未同步：agent-workspace 4 個未 push commit、agent-space-rumi 未追蹤 tarball](items/close-check-rumi-item-20261030-114700-c3d5-nas-peer-wip-aw-unpushed-commits-and-space-tarball.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
