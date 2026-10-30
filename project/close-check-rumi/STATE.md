@@ -389,6 +389,8 @@
 | [agent-framework 本機 clone DIRTY：local-queue 3 個檔案未發布，/framework-install 拒絕](items/close-check-rumi-item-20261030-114500-a1f3-framework-clone-dirty-3-local-queue-files-unpublished.md) | pending |
 | [agent-space-rumi 本機 clone DIRTY：auto-project-run 4 個他人檔案未發布，/space-install 拒絕](items/close-check-rumi-item-20261030-114600-b2c4-space-clone-dirty-4-files-not-mine-install-refused.md) | pending |
 | [NAS 端他人 WIP 未同步：agent-workspace 4 個未 push commit、agent-space-rumi 未追蹤 tarball](items/close-check-rumi-item-20261030-114700-c3d5-nas-peer-wip-aw-unpushed-commits-and-space-tarball.md) | pending |
+| [agent-workspace-maintain run 模式收尾：9 項待裁決、3 項未跑，需 Opus review 輪](items/close-check-rumi-item-20261030-123000-d4e6-aw-maintain-run-9-pending-3-unrun-needs-review.md) | pending |
+| [步驟 4 再次確認：framework 本機 clone DIRTY，/framework-install 拒絕](items/close-check-rumi-item-20261030-123100-e7a1-framework-install-refused-dirty-lad-v0100-still-unpublished.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
