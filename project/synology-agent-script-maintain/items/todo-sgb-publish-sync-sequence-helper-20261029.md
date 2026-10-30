@@ -16,3 +16,4 @@ manual: 需要重現該情境，無機械檢查
 ## State Tracker
 
 - 2026-10-29：建立（/close-check-rumi 步驟 1 Intent 2），未開始。
+- 2026-10-30（/close-check-rumi 步驟 1 Intent 2）：再次發生且造成實害。`sync-upload-ahead -TempWorktree` 發布 agent-space-rumi commit 9006e68（published、verified 皆 true）後沒有接 `merge-ff -BranchName origin/master`，NAS 主樹停在舊 commit；另一個 session 的 `/project-run` 在 NAS `items/`、`archive/` 與本機 clone fetch 後的 `origin/master` 都找不到新 item，回頭問使用者。補跑 `merge-ff` 後才找得到。本次只記錄、不動手；建議下一步不變，另加一項：在新動詞做好之前，`sync-upload-ahead -TempWorktree` 成功時於輸出加一行提醒「NAS 主樹落後上游，請接 merge-ff」。
