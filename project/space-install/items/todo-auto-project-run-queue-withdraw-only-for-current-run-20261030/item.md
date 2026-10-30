@@ -101,11 +101,11 @@ run-3 寫進 item 的撤下標記沒有失效條件。`/project-run` 沒跑到 D
 
 ## 範圍外另開 item
 
-（待 local-queue SKILL Handoff 段的 item 建好後寫入連結。）
+- local-queue SKILL Handoff 段補「取消只對當次 /project-run 有效、item 沒做完就回到待辦」：agent-workspace `asset-maintain/token-saving/items/todo-local-queue-handoff-cancel-only-for-current-run-20261030.md`（upstream commit 13227326，STATE.md 已有索引列）。
 
 ## State Tracker
 
-- 目前階段：Dispatch；branch 1、2 COMPLETE，branch 3 未開始。
+- 目前階段：Dispatch；branch 1、2 COMPLETE，branch 1、2、3 全 COMPLETE（branch 3 內容 publish 於 13227326）。
 - Reuse 決定（2026-10-30）：延伸既有 `commands/auto-project-run.md` 與 `skill/auto-project-run/USER-PROMPT.md`，不新增 asset。
 - Plan／切法：3 個 branch（execute-target `target-20261030-auto-project-run-withdraw`，baseline ref a7264ac）。
 - 分支表：
@@ -114,8 +114,8 @@ run-3 寫進 item 的撤下標記沒有失效條件。`/project-run` 沒跑到 D
 |---|---|---|
 | cmd-run3-run5-review4 | 改 run-3、run-5、review-4（標準 1、2、3、5） | COMPLETE |
 | user-prompt-append | USER-PROMPT.md 追加原話（標準 4） | COMPLETE |
-| file-token-saving-item | token-saving 另開 item（標準 6） | 待做 |
-- 下一步：commit + publish branch 1、2，再做 branch 3。
+| file-token-saving-item | token-saving 另開 item（標準 6） | COMPLETE |
+- 下一步：跑 check-b3.py → ctxop green → 自我測試、check-references、check-gate-ready、/gate-qa、收尾。
 
 ## Session Log
 
@@ -170,12 +170,84 @@ Label: branch-complete-lines
 ```text
 2026-10-30T08:02:21Z	exec-20261030-withdraw-cmd-run3-run5-review4	COMPLETE	items=1	user_prompt_hash=cdf8c472
 2026-10-30T08:03:55Z	exec-20261030-withdraw-user-prompt-append	COMPLETE	items=1	user_prompt_hash=cdf8c472
+2026-10-30T16:34:23Z	exec-20261030-withdraw-file-token-saving-item	COMPLETE	items=1	user_prompt_hash=cdf8c472
 ```
 
 Label: simply-check (criterion 5, fresh read-only agent)
 ```text
 simply-1 | yes | evidence: item.md:11-17 (使用者原話) 加上 item.md:38-47 (修改方向 1-3)，USER-PROMPT.md:154-167 | deviation: 無（agent 註記：review-4「item 已封存」項可能多餘，判為有出處）
 ```
+
+Label: crit-6-consistency
+Recorded command: bash -- C:/ClaudeCode/work-pr/crit6.sh
+```text
+ORPHANED: items/README.md
+ORPHANED: archive/done-python-bytecode-cache-left-in-worktrees-20261029.md
+DANGLING: items/todo-python-bytecode-cache-left-in-worktrees-20261029.md
+check exit=1 (stub tree = upstream 13227326 file list + STATE.md; main-tree lag shows as the two unrelated python-bytecode lines and README)
+grep new item filename in output: exit=1 (expect 1 = not named)
+```
+exit=0
+
+Label: self-tests
+Recorded command: bash -- C:/ClaudeCode/work-pr/st.sh
+```text
+GREEN self-test-item-scope-ownership.ps1
+GREEN self-test-no-ask-allow-violation.ps1
+GREEN self-test-simply-check-in-inventory.ps1
+GREEN self-test-spec-change-asked-one-by-one.ps1
+SELF-TESTS: run=4 green=4 red=0
+SELF-TESTS-EXIT: 0
+```
+exit=0
+
+Label: check-references
+Recorded command: bash -- C:/ClaudeCode/work-pr/cr.sh
+```text
+commands/auto-project-run.md: - sources:review-0 ???????,???????????? `USER-PROMPT.md`/item?
+commands/auto-project-run.md: - `no`:???????????? item ??(????),? simply-check?Fixing a no???? item ? `/project-run` ??:?????????,????????????????? `USER-PROMPT.md`,????????
+commands/auto-project-run.md: ? `python3 skill/auto-project-run/script/list_runnable.py <?????> [--base <???>]`,?????item ?????????????(????? `skill/auto-project-run/SKILL.md`)????? item ??????? `- [ ]` ?????????`RUNNABLE-COUNT 0` ??? run-8,??? `RUNNABLE` ??(2026-10-30 ??????????/?? 1 ?????????,??? `skill/auto-project-run/USER-PROMPT.md`)?
+project/space-install/README.md: - `commands/auto-project-run.md`(`/auto-project-run` ???)???????? `skill/auto-project-run/`(2026-10-28 ???????)
+skill/auto-project-run/README.md: - ????(?? items ???)????,`commands/auto-project-run.md` ?? 1 ????????;????????
+skill/auto-project-run/SKILL.md: Run mode step run-1. Read-only. Walks `items/` (base inferred from `STATE.md` links the same way as `archive_item.py`, or given by `--base`), takes every file-form `<prefix>-x.md` and folder-form `<prefix>-x/item.md` whose prefix is `todo-`, `contract-`, `plan-`, `execute-` or `qa-`, and classifies it by the item handoff sections defined in `commands/auto-project-run.md`:
+skill/auto-project-run/SKILL.md: 6. If the user's original text prompted this update, append it verbatim to `USER-PROMPT.md`.
+skill/close-check-rumi-scan/SKILL.md: 6. If the user's original text prompted this update, append it verbatim to `USER-PROMPT.md`.
+skill/permission-lifecycle/README.md: - ? asset ? asset-set ??? functional kind,??????? `README.md`/`USER-PROMPT.md`/`SKILL.md`(2026-09-30 ????);?? `CHANGELOG.md`/`PURPOSE.md` ?????(2026-09-30),??????? `SKILL.md` frontmatter + git history,???? CHANGELOG;????????? `USER-PROMPT.md`????????????/???????????????? `SKILL.md`,???????????(PS ???? CJK ???? `WriteAllText`+UTF8 no BOM,?? `Set-Content` ? CP950 ?? mojibake)????? LLM wiki `inbox/session-20260930-162258-permission-lifecycle-encoding-caveat.md`?
+skill/permission-lifecycle/SKILL.md: 5. If the user's original text prompted this update, append it verbatim to `USER-PROMPT.md`.
+skill/synology-agent-script/SKILL.md: 6. If the user's original text prompted this update, append it verbatim to `USER-PROMPT.md`.
+skill/synology-git-backend/README.md: - ?????? [[asset-set]] v0.9+ functional-kind ??(README.md / USER-PROMPT.md / SKILL.md),??? CHANGELOG.md / CHECKLIST.md / PURPOSE.md / KNOWLEDGE.md(git history ? audit trail;caveat ????? LLM wiki,asset-set v0.8.0 ? KNOWLEDGE.md ??)
+skill/synology-git-backend/SKILL.md: 5. If the user's original text prompted this update, append it verbatim to `USER-PROMPT.md`.
+REFERENCED-FILES:
+commands/auto-project-run.md
+project/space-install/README.md
+skill/auto-project-run/README.md
+skill/auto-project-run/SKILL.md
+skill/close-check-rumi-scan/SKILL.md
+skill/permission-lifecycle/README.md
+skill/permission-lifecycle/SKILL.md
+skill/synology-agent-script/SKILL.md
+skill/synology-git-backend/README.md
+skill/synology-git-backend/SKILL.md
+CHECK-REFERENCES: exit=0 paths=2 files=10
+```
+exit=0
+
+Label: check-references-per-file (semantics after this change)
+```text
+commands/auto-project-run.md: 本變更的目標檔；run-3／run-5／review-4 已改，其餘段落未動，語意成立。
+project/space-install/README.md: 只說明該指令與腳本納入本專案範圍，未提撤下標記，語意成立。
+skill/auto-project-run/README.md: 只說盤點腳本尚未提供，未提撤下標記，語意成立。
+skill/auto-project-run/SKILL.md: 描述 run-1 腳本分類與 USER-PROMPT 追加規則，未提撤下標記，語意成立。
+skill/close-check-rumi-scan、permission-lifecycle、synology-agent-script、synology-git-backend 的 SKILL／README: 只是通則「使用者原話追加到 USER-PROMPT.md」的同句式，與本變更無關，語意成立。
+```
+
+Label: baseline-reds-filed
+```text
+ORPHANED: archive/20260930-space-verify-install-publish-session.md -> 已有 items/todo-space-install-orphaned-archive-session-20261022.md 追蹤（待辦表第 1 列）。
+ORPHANED: items/README.md、archive/README.md -> project-run README 2026-10-27 記載：v3.10.4 起 README.md 不再排除，下游專案的 README 被報 ORPHANED 已另開 item 記在 project-running-maintain。
+本次變更未新增任何 ORPHANED／DANGLING／MISPLACED／COUNT-MISMATCH（criterion 6 的 token-saving 一致性檢查見 crit-6-consistency）。
+```
+
 
 ## Contract review log
 
