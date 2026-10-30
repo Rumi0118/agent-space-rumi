@@ -135,3 +135,16 @@ auto-project-run 是在 /home/jenkins/agent-space-rumi，這邊我個人使用�
 類似這樣的處理會不會有幫助
 
 （確認修法）先做 方案 A：外層用腳本跑迴圈，每個 item 開一個新 process 就好
+
+## 2026-10-30
+
+```
+結果他還是做了一項就停下來了
+```
+
+```
+把 run_loop.py 退掉
+revert 到原本的方式
+```
+
+（run_loop.py 以巢狀 `claude -p` 開 process，在桌面 app 由 host 管理登入的環境下回 Not logged in，無法使用；撤回後 run 模式回到對話內 run-7 迴圈。）
