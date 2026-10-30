@@ -16,6 +16,8 @@
 
 > 2026-10-30 補註（/close-check-rumi 步驟 2）：10206-DT-016 於 2026-10-30T18:58+0800 重新快照，90 檔（較 2026-10-29T22:23:52 快照 +2：`C--AI-cowork/feedback_agent_repos_push_via_backend_lf.md`（四庫遠端非 bare、本機 git push 被拒，改用 synology-git-backend write+publish 並上傳 LF blob，依歸類判準應於 --apply 時歸入 `synology-git-backend` SKILL 後從 MEMORY 移除）、`C--AI-cowork/reference_ssh_dpapi_cred_store.md`（本機 DPAPI SSH 憑證檔位置與已存項目，屬機器專屬事實，留在 MEMORY）；`MEMORY.md` 索引多這兩行；另 2 檔只差檔尾換行、1 檔編碼差異，內容不變）。本次快照統一轉成 LF，無機密（redacted=0）。本表 10206 部分執行 --apply 前需重跑不帶參數的 `/memory-consolidate` 納入這 2 條。
 
+> 2026-10-31 補註（/close-check-rumi 步驟 2）：10202-DT-007 於 2026-10-31T00:30:14+0800 重新快照，71 檔，內容與 2026-10-30T11:23:55 快照逐檔 md5 相同（只更新 `_snapshot.txt` 時間戳），無 `_pending-removal.txt`，無機密（redacted=0）。本表 10202-DT-007 部分維持上方 13:58 補註的狀態：執行 --apply 前需重跑不帶參數的 `/memory-consolidate` 併入。
+
 ## 計畫表
 
 ### A. 跨機合併條目（11 條）
