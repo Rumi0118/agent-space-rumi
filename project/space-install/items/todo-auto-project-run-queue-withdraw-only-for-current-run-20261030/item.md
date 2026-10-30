@@ -130,3 +130,16 @@ contract-review-3 | yes | evidence: item file, 驗收標準 2, 3 and 5 | deviati
 
 Verdict: CONTINUE (round 1, no on question 2)
 Script output (exit 1): CONTINUE: round 1, no on question 2; amend the Contract (SKILL section 15 point 6), run check-contract-ready.ps1, commit, then -Dispatch for a new fresh reviewer
+
+Dispatch issued for round 2.
+
+### Contract review round 2
+
+```text
+contract-review-1 | yes | evidence: item file, 使用者原話 section against 對照表 rows 1-8 | deviation:
+contract-review-2 | yes | evidence: item file, 驗收標準 1, 4, 6 grep exit codes; 2, 3, 5 named section and words | deviation:
+contract-review-3 | yes | evidence: item file, 驗收標準 2, 3, 5 name the section to read and what counts as yes | deviation:
+```
+
+Verdict: PASS (round 2, all three questions yes)
+Script output (exit 0): PASS: round 2, all three questions yes; the Contract is fixed for the run
