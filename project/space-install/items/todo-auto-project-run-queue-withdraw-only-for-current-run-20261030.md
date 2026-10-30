@@ -82,7 +82,7 @@ run-3 寫進 item 的撤下標記沒有失效條件。`/project-run` 沒跑到 D
 3. review-4 段寫明：item 內「不再重上佇列」「已交 /project-run 自做」這類字樣不是跳過的理由，且「只做收、不切」的情況除既有的「等使用者裁示」外，只有 prefix 為 `contract-`／`plan-`／`execute-`／`qa-` 與 item 已封存兩種；證據：review-4 段含「不是跳過的理由」與「已封存」兩詞，由總檢查 agent 讀該段判斷。
 4. `skill/auto-project-run/USER-PROMPT.md` 末段以 2026-10-30 日期標記追加，且本項「使用者原話」段每一行引文都逐字出現在該檔；證據：逐行 `grep -F` 結束碼全為 0，記在 `## Session Log`。
 5. 對 `commands/auto-project-run.md` 跑 `/simply-check`，run-3、run-5、review-4 三段本次新增或改寫的句子：每句都指向本項「使用者原話」段，且沒有新增補償機制；證據：simply-check 的逐題答案行記在 `## Session Log`，只評這三段。
-6. 在 agent-workspace 的 `asset-maintain/token-saving/items/` 有一個 todo item 寫明 local-queue SKILL Handoff 段要補「取消只對當次 `/project-run` 有效、item 沒做完就回到待辦」，`STATE.md` 有它的索引列，且本項 `## 範圍外另開 item` 段有指向它的連結；證據：該 item 路徑存在、`check-state-items-consistency.ps1 -ProjectPath` 對 token-saving 沒有本次造成的 ORPHANED／DANGLING、本項該段的連結。
+6. 在 agent-workspace 的 `asset-maintain/token-saving/items/` 有一個 todo item 寫明 local-queue SKILL Handoff 段要補「取消只對當次 `/project-run` 有效、item 沒做完就回到待辦」，`STATE.md` 有它的索引列，且本項 `## 範圍外另開 item` 段有指向它的連結；證據：`check-state-items-consistency.ps1 -ProjectPath <token-saving 根目錄>` 的輸出沒有任何一行 ORPHANED、DANGLING、MISPLACED、COUNT-MISMATCH 點名這個新 item（以 `grep` 該 item 檔名的結束碼 1 判定，輸出記在 `## Session Log`），且本項 `## 範圍外另開 item` 段有指向它的連結。
 
 使用者原話對照表：
 
@@ -115,3 +115,18 @@ Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/S
 GREEN: Contract is ready (6 acceptance criteria, 8 correspondence rows)
 ```
 exit=0
+
+## Contract review log
+
+Dispatch issued for round 1.
+
+### Contract review round 1
+
+```text
+contract-review-1 | yes | evidence: item file, 使用者原話 section against the 對照表 | deviation:
+contract-review-2 | no | evidence: item file, 驗收標準 6 | deviation: criterion 6 cannot be decided objectively: the clause about no ORPHANED/DANGLING caused by this change names no baseline and not the script exit code
+contract-review-3 | yes | evidence: item file, 驗收標準 2, 3 and 5 | deviation:
+```
+
+Verdict: CONTINUE (round 1, no on question 2)
+Script output (exit 1): CONTINUE: round 1, no on question 2; amend the Contract (SKILL section 15 point 6), run check-contract-ready.ps1, commit, then -Dispatch for a new fresh reviewer
