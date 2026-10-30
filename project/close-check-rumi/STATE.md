@@ -382,6 +382,7 @@
 | [agent-workspace NAS 工作樹有 12 個未追蹤項目（`home/` 與 11 個 `ci.pid`），本輪因歸屬不明未處理](items/close-check-rumi-item-20261029-223600-5c1e-agent-workspace-nas-untracked-wip-skipped.md) | pending |
 | [`check-state-items-consistency.ps1 -FixOrphan` 無法處理 close-check-rumi `STATE.md` 的待辦索引表（標題列沒有連結欄），收尾時只能手動補列](items/close-check-rumi-item-20261029-223700-d2b8-fixorphan-no-link-column-in-state-table.md) | pending |
 | [本輪 `/wiki-save` 筆記已上傳到 agent-workspace NAS 工作樹但無法 commit（有他人 WIP 擋住，只剩 `-IgnoreNoise` 一條路）](items/close-check-rumi-item-20261029-224500-e5a9-wiki-save-note-blocked-by-noise-guard.md) | pending |
+| [NAS agent-workspace 主 tree 有 2 個未推送本機 commit（含他人 WIP），且本機 framework clone 有 3 個本機獨有 commit 已備份](items/close-check-rumi-item-20261030-113500-4b1c-nas-aw-two-unpushed-local-commits-and-framework-backup-branch.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
