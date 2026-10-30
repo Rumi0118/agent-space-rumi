@@ -383,6 +383,9 @@
 | [`check-state-items-consistency.ps1 -FixOrphan` 無法處理 close-check-rumi `STATE.md` 的待辦索引表（標題列沒有連結欄），收尾時只能手動補列](items/close-check-rumi-item-20261029-223700-d2b8-fixorphan-no-link-column-in-state-table.md) | pending |
 | [本輪 `/wiki-save` 筆記已上傳到 agent-workspace NAS 工作樹但無法 commit（有他人 WIP 擋住，只剩 `-IgnoreNoise` 一條路）](items/close-check-rumi-item-20261029-224500-e5a9-wiki-save-note-blocked-by-noise-guard.md) | pending |
 | [NAS agent-workspace 主 tree 有 2 個未推送本機 commit（含他人 WIP），且本機 framework clone 有 3 個本機獨有 commit 已備份](items/close-check-rumi-item-20261030-113500-4b1c-nas-aw-two-unpushed-local-commits-and-framework-backup-branch.md) | pending |
+| [local-ai-delegate v0.10.0 已實作並驗證，但未發布；agent-framework 本機 clone 因此是 DIRTY](items/close-check-rumi-item-20261030-112928-0514-local-ai-delegate-v0100-unpublished-framework-clone-dirty.md) | pending |
+| [執行端（Mac mini）殘留卡住的 opencode run 孤兒行程，未經同意未清除](items/close-check-rumi-item-20261030-112929-562b-executor-orphan-opencode-run-processes.md) | pending |
+| [NAS agent-workspace 與上游分歧（ahead 3／behind 4），有他人 WIP，本 session 的 wiki 筆記 commit 未推上上游](items/close-check-rumi-item-20261030-112930-4f2f-agent-workspace-nas-diverged-peer-wip-unpushed-wiki-note.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
