@@ -148,3 +148,20 @@ revert 到原本的方式
 ```
 
 （run_loop.py 以巢狀 `claude -p` 開 process，在桌面 app 由 host 管理登入的環境下回 Not logged in，無法使用；撤回後 run 模式回到對話內 run-7 迴圈。）
+
+---
+
+## 2026-10-30（本地佇列撤下只對本輪有效）
+
+> 10 個 item 的 task 收回時都是 BLOCKED，已經從佇列撤下（purge）。這 10 個 item 都已交給 /project-run 自己做，所以沒有重新上佇列，也沒有切新的 task。各 task 的狀態寫在各 item 的 Session Log。
+>
+> 這不對，還是都要上佇列，等真的 project 實作到那一項再去停止
+> 機制該怎麼改
+
+（第一段是 Claude 的結語，使用者引用後回覆；對 Claude 提出的修改方向回答：）
+
+> 對 要照這樣做
+> 記錄成 ITEM
+> 給我 prompt
+
+（採用的方式：run-3 的撤下只對本輪 `/project-run` 有效，標記寫「本輪 run 撤下（日期）」；run-5 結果不是 DONE 時刪掉標記、item 回到待辦；review-4 明寫舊標記字樣不是跳過的理由。）

@@ -105,7 +105,17 @@ run-3 寫進 item 的撤下標記沒有失效條件。`/project-run` 沒跑到 D
 
 ## State Tracker
 
-- 目前階段：已記錄，待 /project-run。
+- 目前階段：Dispatch；branch 1、2 COMPLETE，branch 3 未開始。
+- Reuse 決定（2026-10-30）：延伸既有 `commands/auto-project-run.md` 與 `skill/auto-project-run/USER-PROMPT.md`，不新增 asset。
+- Plan／切法：3 個 branch（execute-target `target-20261030-auto-project-run-withdraw`，baseline ref a7264ac）。
+- 分支表：
+
+| branch | 內容 | 狀態 |
+|---|---|---|
+| cmd-run3-run5-review4 | 改 run-3、run-5、review-4（標準 1、2、3、5） | COMPLETE |
+| user-prompt-append | USER-PROMPT.md 追加原話（標準 4） | COMPLETE |
+| file-token-saving-item | token-saving 另開 item（標準 6） | 待做 |
+- 下一步：commit + publish branch 1、2，再做 branch 3。
 
 ## Session Log
 
@@ -115,6 +125,57 @@ Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/S
 GREEN: Contract is ready (6 acceptance criteria, 8 correspondence rows)
 ```
 exit=0
+- PROJECT-RUN-MARK: start at=2026-10-30T15:55:56+08:00
+
+Label: baseline-self-tests
+Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/Synology/.claude/skills/execute-item/script/run-self-tests.ps1 -AssetPath C:/Users/Synology/.claude/agent-space-rumi/skill/auto-project-run
+```text
+GREEN self-test-item-scope-ownership.ps1
+GREEN self-test-no-ask-allow-violation.ps1
+GREEN self-test-simply-check-in-inventory.ps1
+GREEN self-test-spec-change-asked-one-by-one.ps1
+SELF-TESTS: run=4 green=4 red=0
+SELF-TESTS-EXIT: 0
+```
+exit=0
+
+Label: baseline-consistency
+Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/Synology/.claude/skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath C:/Users/Synology/.claude/agent-space-rumi/project/space-install
+```text
+ORPHANED: items/README.md
+ORPHANED: archive/20260930-space-verify-install-publish-session.md
+ORPHANED: archive/README.md
+```
+exit=1
+
+Label: crit-1-and-4-greps
+Recorded command: bash -- C:/ClaudeCode/work-pr/crit.sh
+```text
+== criterion 1 (run-3 section)
+2
+grep 本輪 run 撤下 exit=0
+grep 不收回 exit=1 (expect 1)
+== criterion 4 (per-line grep -F)
+exit=0 | 10 個 item 的 task 收回時
+exit=0 | 這不對，還是都要上佇
+exit=0 | 機制該怎麼改
+exit=0 | 對 要照這樣做
+exit=0 | 記錄成 ITEM
+exit=0 | 給我 prompt
+```
+exit=0
+
+
+Label: branch-complete-lines
+```text
+2026-10-30T08:02:21Z	exec-20261030-withdraw-cmd-run3-run5-review4	COMPLETE	items=1	user_prompt_hash=cdf8c472
+2026-10-30T08:03:55Z	exec-20261030-withdraw-user-prompt-append	COMPLETE	items=1	user_prompt_hash=cdf8c472
+```
+
+Label: simply-check (criterion 5, fresh read-only agent)
+```text
+simply-1 | yes | evidence: item.md:11-17 (使用者原話) 加上 item.md:38-47 (修改方向 1-3)，USER-PROMPT.md:154-167 | deviation: 無（agent 註記：review-4「item 已封存」項可能多餘，判為有出處）
+```
 
 ## Contract review log
 

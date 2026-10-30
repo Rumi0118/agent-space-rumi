@@ -173,6 +173,9 @@ item 的下一步要等使用者裁示（例如是否補走治理流程）時，
 
 - item 的下一步仍要等使用者裁示（使用者在上面的提問中選擇暫不決定）。
 - item 的 prefix 是 `contract-`／`plan-`／`execute-`／`qa-`，表示 `/project-run` 正在處理它。
+- item 已封存。
+
+item 內「不再重上佇列」「已交 /project-run 自做」這類字樣不是跳過的理由；task 一直留在佇列上，要等 run 模式真的輪到那一項才在 run-3 停掉（2026-10-30 使用者：「這不對，還是都要上佇列，等真的 project 實作到那一項再去停止」）。
 
 這一步只把量大、可機械驗收的工作交給本地佇列，並把已通過驗收的結果收回 item，**不算執行 item**：不做 Contract／Plan／Execute／QA。本地 AI 真的辦不到的，Claude 才動手幫它。Claude 檢查時判斷不了的列，不上佇列，記成「待你確認的落差」。
 
@@ -250,8 +253,8 @@ project-run 預期就是 agent 可以互相協助補足各自盲點
 
 - 已 `PASS` 的依 `[[local-queue]]` 的 Collect 回收（操作端重跑該 task 的 `check.sh`，通過才寫回 item）。
 - 還在 `待處理` 的用 `queue.py cancel` 取消，段內標「取消」。
-- 還在 `處理中` 的不等它跑完，段內標「不等，/project-run 自做」。之後跑完的結果不收回這個 item。
-- 刪掉段內「執行 `/project-run` 前先跑 `/local-item … --handoff`」與「回收前不要自行製作」這類句子，改寫一行日期標記說明已撤下。之後由 `/project-run` 自己做這些工作。
+- 還在 `處理中` 的不等它跑完，段內標「本輪 run 撤下（日期）」。
+- 刪掉段內「執行 `/project-run` 前先跑 `/local-item … --handoff`」與「回收前不要自行製作」這類句子，改寫一行「本輪 run 撤下（日期）」的日期標記。撤下只對這一次 `/project-run` 有效，標記不寫沒有期限的句子（2026-10-30 使用者：「這不對，還是都要上佇列，等真的 project 實作到那一項再去停止」）。之後由 `/project-run` 自己做這些工作。
 
 ## run-4 跑 /project-run
 
@@ -261,6 +264,7 @@ project-run 預期就是 agent 可以互相協助補足各自盲點
 
 - DONE：照 `/project-run` 的收尾做完。
 - 未收斂停止或 BLOCKED：`/project-run` 寫的交接紀錄照留，另在 `## 待裁決` 加一條，寫明卡在哪、要使用者決定什麼、可能的處理方式。
+- 結果不是 DONE（未收斂停止、BLOCKED、加了待裁決）時，刪掉 run-3 寫的「本輪 run 撤下」標記，item 回到待辦；下一輪 review-4 照常收、切，失敗的 task 依 Stuck 再上佇列（2026-10-30 使用者：「這不對，還是都要上佇列，等真的 project 實作到那一項再去停止」）。
 - 執行中發現的範圍外需求，照 `/project-run` 記成獨立 item；新 item 沒有執行指示，本輪不跑。
 - 卡在工具或規則限制時，照共用「卡在工具或規則限制時」的 run 做法。
 - 不論結果是哪一種，`/project-run` 的收尾輸出只代表這一項結束，不是本 session 結束：不呼叫 wrap_up、不輸出總結，接著做 run-6（2026-10-29 使用者回報：跑了一項就停下來）。
