@@ -1,7 +1,7 @@
 """Contract checks for the archive-prefix mechanism (stdlib only, pure ASCII).
 
 Locks (1) the stdlib-only / ASCII rules of archive_item.py, and (2) the wording of
-commands/auto-project-run.md steps 1 and 2 (three prefixes, drift check)."""
+commands/auto-project-run.md steps review-1 and review-2 (three prefixes, drift check)."""
 import ast
 import os
 import re
@@ -23,7 +23,7 @@ def read(path):
 
 
 def section(text, n):
-    m = re.search(r"(?ms)^## %d\. .*?(?=^## \d+\. |\Z)" % n, text)
+    m = re.search(r"(?ms)^## review-%d .*?(?=^## review-\d+ |^## run-|\Z)" % n, text)
     return m.group(0) if m else ""
 
 
