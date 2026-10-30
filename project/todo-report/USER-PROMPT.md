@@ -127,3 +127,11 @@ iOS 幫我把 VPN 和 DS router 分開並填上 release 的時間
 ---
 
 備份都可以刪了
+
+---
+
+用 ASK 協助我整理我的 report
+
+---
+
+（AskUserQuestion 回答）週次：更新 WK42；Bug Status：我剛剛手動改好了；VPN plus server：已上架 已完成上架後檢查 → 移到 Completed；UI autotest：加上測項完成數目就可以 → 階段 3＋階段 4 都寫；其他：Others 加績效事項

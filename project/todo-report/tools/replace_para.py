@@ -1,5 +1,5 @@
-# 用法: python -I replace_para.py <線上文件匯出 docx> <新段落文字檔，一行一段，UTF-8> <輸出 docx> <起點段落開頭 如 WK42[> <終點段落開頭 如 WK41[> <要換掉的段落全文>
-# 在起點段落與終點段落之間，找全文等於指定文字的唯一段落，換成文字檔裡的各行；每行用 Tab 切成多個 run，
+# 用法: python -I replace_para.py <線上文件匯出 docx> <新段落文字檔，一行一段，UTF-8> <輸出 docx> <起點段落開頭 如 WK42[> <終點段落開頭 如 WK41[> <要換掉的段落全文> [第幾個同文段落，從 1 起]
+# 在起點段落與終點段落之間，找全文等於指定文字的唯一段落（有給第 7 個參數時取區間內第 n 個），換成文字檔裡的各行；每行用 Tab 切成多個 run，
 # 第 i 個 run 沿用原段落第 i 個 run 的 rPr（超過就用最後一個），pPr（清單層級、行距）照原段落。
 # 其他段落一字不動；只把 <w:shd w:fill="#RRGGBB"/>（Synology 匯出的螢光筆格式，import 會丟掉）轉成標準 OOXML shd。
 import re, sys, zipfile
@@ -14,8 +14,13 @@ s = [k for k in range(len(sp)) if txt(k).startswith(start)]
 assert len(s) == 1, ('start', s)
 e = next(k for k in range(s[0] + 1, len(sp)) if txt(k).startswith(end))
 ak = [k for k in range(s[0] + 1, e) if txt(k) == old]
-assert len(ak) == 1, ('old', ak)
-k = ak[0]
+nth = int(sys.argv[7]) if len(sys.argv) > 7 else 0
+if nth:
+    assert len(ak) >= nth, ('old', ak)
+    k = ak[nth - 1]
+else:
+    assert len(ak) == 1, ('old', ak)
+    k = ak[0]
 p = d[sp[k][0]:sp[k][1]]
 ppr = re.search(r'<w:pPr>.*?</w:pPr>', p, re.S).group(0)
 rprs = re.findall(r'<w:r>(<w:rPr/>|<w:rPr>.*?</w:rPr>)', p, re.S)
