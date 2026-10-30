@@ -203,6 +203,7 @@ exit=0
 
 Label: check-references
 Recorded command: bash -- C:/ClaudeCode/work-pr/cr.sh
+Wrapper cr.sh content (the command actually run): powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/Synology/.claude/skills/project-run/script/check-references.ps1 -RepoRoot C:/Users/Synology/.claude/agent-space-rumi -Paths commands/auto-project-run.md,skill/auto-project-run/USER-PROMPT.md
 ```text
 commands/auto-project-run.md: - sources:review-0 ???????,???????????? `USER-PROMPT.md`/item?
 commands/auto-project-run.md: - `no`:???????????? item ??(????),? simply-check?Fixing a no???? item ? `/project-run` ??:?????????,????????????????? `USER-PROMPT.md`,????????
@@ -240,6 +241,8 @@ skill/auto-project-run/README.md: 只說盤點腳本尚未提供，未提撤下�
 skill/auto-project-run/SKILL.md: 描述 run-1 腳本分類與 USER-PROMPT 追加規則，未提撤下標記，語意成立。
 skill/close-check-rumi-scan、permission-lifecycle、synology-agent-script、synology-git-backend 的 SKILL／README: 只是通則「使用者原話追加到 USER-PROMPT.md」的同句式，與本變更無關，語意成立。
 ```
+
+Baseline result (before the first branch, ref a7264ac): SELF-TESTS: run=4 green=4 red=0; check-state-items-consistency: 3 pre-existing ORPHANED, none caused by this run.
 
 Label: baseline-reds-filed
 ```text
