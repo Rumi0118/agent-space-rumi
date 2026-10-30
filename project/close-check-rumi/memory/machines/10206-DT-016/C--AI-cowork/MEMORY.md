@@ -82,3 +82,5 @@
 - [feedback-close-check-mirror-sync-after-push](feedback_close_check_mirror_sync_after_push.md) — 本機鏡像等 NAS push 定案後才 fetch；NAS 無 pwsh；ssh 內 STATE 路徑用絕對路徑
 - [synoagentcli shell 特殊字元](feedback_synoagentcli_shell_special_chars.md) — shell=True 時 <>&|^% 要用 JSON \u 轉義
 - [feedback-ssh-heredoc-and-nas-script-locality](feedback_ssh_heredoc_and_nas_script_locality.md) — ssh 內 heredoc 要引號；reverify.py 在本機跑；NAS 無 pwsh 要在副本跑 consistency 腳本
+- [feedback-agent-repos-push-via-backend-lf](feedback_agent_repos_push_via_backend_lf.md) — 四庫遠端非 bare，git push 被拒；用 backend write(-BaseCommit)+publish，上傳 LF blob 防 CRLF churn
+- [reference-ssh-dpapi-cred-store](reference_ssh_dpapi_cred_store.md) — 本機 DPAPI SSH 憑證檔在 C:\ssh-creds（需 -StorePath），已存 rumi1622/admin1
