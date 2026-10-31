@@ -396,6 +396,8 @@
 | [agent-workspace NAS 與上游分歧（ahead 17 / behind 48），本輪 wiki 筆記 commit 4ba76421 未 push](items/close-check-rumi-item-20261030-190155-c42b-aw-nas-ahead17-behind48-wiki-note-commit-4ba76421-unpushed.md) | pending |
 | [本機 agent-knowledge clone 的 wiki index.md／log.md 混入工具呼叫殘字，導致 /framework-install 拒絕 agent-knowledge-clone](archive/close-check-rumi-item-20261030-190155-c37d-local-knowledge-clone-wiki-index-log-stray-tool-markup.md) | 已解決（2026-10-31 重驗：reverify RESOLVED，本機 agent-knowledge clone `git status --short 00-SNQ-wiki` 已為空、HEAD=origin/master=0987490 三層一致） |
 | [agent-workspace NAS 主樹分岔擴大到 ahead 19／behind 49：token-saving session 00:29–00:30 新增兩筆未推送 commit，synocam fisheye probe WIP 仍在寫](items/close-check-rumi-item-20261031-003513-2334-aw-nas-ahead19-behind49-token-saving-commits-and-synocam-wip.md) | pending |
+| [agent-framework 本地 clone 有未提交的 local-ai-delegate v0.10.0 改動，NAS 端沒有，framework-verify 長期 DIRTY、framework-install 拒絕執行](items/close-check-rumi-item-20261031-135200-f7a3-fw-local-clone-dirty-local-ai-delegate-v0100-uncommitted.md) | pending |
+| [agent-workspace NAS 主樹 ahead 22／behind 57：本輪已補發 4 份 wiki inbox 筆記，剩下的獨有 commit 與 peer WIP 仍擋住對齊](items/close-check-rumi-item-20261031-135300-9e2d-aw-nas-ahead22-behind57-inbox-notes-published-remaining-token-saving-commits.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成

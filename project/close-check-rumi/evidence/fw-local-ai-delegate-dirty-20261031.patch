@@ -1,0 +1,142 @@
+diff --git a/skills/local-ai-delegate/README.md b/skills/local-ai-delegate/README.md
+index fee9a97..86bd008 100644
+--- a/skills/local-ai-delegate/README.md
++++ b/skills/local-ai-delegate/README.md
+@@ -17,7 +17,7 @@
+ - 腳本附離線自測（不連網、不需要執行端），涵蓋參數與連線值缺失、frontmatter 解析、範圍外檔案檢查與上述三項修正，通過才印 PASS。
+ - 寫 check.sh 的任務有固定範本：輸入只給做事任務的 Goal／Output format／Done criteria（不給產出）、check.sh 在任務目錄執行且 exit 0 才通過、Claude 抽查需對一個好樣本與一個壞樣本各跑一次。
+ - 新 session 不寫死機器路徑也找得到執行端 client 筆記：SKILL 以 `[[local-ai-delegate-client]]` 指向 wiki index 的條目，缺筆記或本機尚未完成設定時停下回報。
+-- 這台機器的設定由本 SKILL 自帶的設定腳本完成（缺金鑰才產生、不覆寫；BatchMode 測連線；跑 smoke），由 /framework-install 執行，結果只有 OK／NEEDS_AUTH／UNREACHABLE 三種；NEEDS_AUTH 時印出 pubkey 與處理方式、不擋其他項目；驗證狀態以 SKILL 版本為 key，升版就重跑 smoke；每台 PC 各自一把金鑰。
++- 這台機器的設定由本 SKILL 自帶的設定腳本完成（缺金鑰才產生、不覆寫；BatchMode 測連線；跑 smoke，smoke 用本地模型（ollama runner），不受免費額度影響），由 /framework-install 執行，結果只有 OK／NEEDS_AUTH／UNREACHABLE 三種；NEEDS_AUTH 時印出 pubkey 與處理方式、不擋其他項目；驗證狀態以 SKILL 版本為 key，升版就重跑 smoke；每台 PC 各自一把金鑰。
+ - Plan 分段表的委派欄位與 `batch.sh` 批次執行已退役：SKILL 對應章節標為 retired、不再是入口；腳本保留並仍由離線自測涵蓋。
+ - 多台操作端共用同一執行端時，遠端工作目錄含來源機器名，同 task-id 不互蓋；本地模型（ollama）任務在執行端加鎖，同一時間只跑一個，鎖有等待上限與過期清除。
+ - 委派失敗（含執行端忙碌、卡死、逾時）時不由 Claude 接手：佇列路徑把該 task 標 BLOCKED，失敗原因加進 task 再上佇列；ollama 任務遇忙碌最多等 180 秒就改走 opencode 模型，不排隊。
+diff --git a/skills/local-ai-delegate/SKILL.md b/skills/local-ai-delegate/SKILL.md
+index 93d3384..bd230df 100644
+--- a/skills/local-ai-delegate/SKILL.md
++++ b/skills/local-ai-delegate/SKILL.md
+@@ -1,7 +1,7 @@
+ ---
+ name: local-ai-delegate
+ description: Hand low-level, context-heavy, mechanically checkable work (big-file classify/split/summarize, run a script and fetch its output, plain-text transforms) to a local or free model on a remote executor, so the main model spends tokens only on planning and final judgement. Use when planning or executing a project segment that is large in input/output but simple in judgement.
+-version: v0.9.4
++version: v0.10.0
+ ---
+ 
+ # local-ai-delegate
+@@ -80,14 +80,14 @@ The saving is a rough estimate: `(input bytes + output bytes - result.md bytes -
+ 
+ The connection values ship with this skill in its defaults file (`config/defaults.env`, next to `script/`): host, remote PATH line, default model order and the key path (`~/` means the home directory). Nothing needs to be exported or written into settings for a normal run. Precedence for each value: environment variable, then the defaults file. A missing defaults file is an explicit failure (`RESULT FAIL`, exit 2, no executor contact). To change a default, edit the defaults file through the normal asset flow; to override it for one call or one machine, set the variable.
+ 
+-The one machine-specific prerequisite is the private key at the path named in the defaults file (one key per client machine, registered on the executor). Machine setup is supplied by this skill itself: `script/setup.sh`, which `/framework-install` runs (once, and again after every version bump of this skill). It creates the key only when it is missing (an existing key is never touched), tests the connection with BatchMode, runs one small smoke task and prints exactly one final state: `OK`, `NEEDS_AUTH` (the executor refused the key: the public key and what to do with it are printed above the state) or `UNREACHABLE`. Until `/framework-verify` shows this machine's setup as `OK`, do not delegate: if setup is not `OK`, or the defaults file is missing, tell the user and stop until setup is fixed, and do not guess connection values. The wiki index entry `[[local-ai-delegate-client]]` lists the executor-side notes if more background is needed.
++The one machine-specific prerequisite is the private key at the path named in the defaults file (one key per client machine, registered on the executor). Machine setup is supplied by this skill itself: `script/setup.sh`, which `/framework-install` runs (once, and again after every version bump of this skill). It creates the key only when it is missing (an existing key is never touched), tests the connection with BatchMode, runs one small smoke task (`runner: ollama`, the executor's local model, so a used-up free opencode quota cannot fail it) and prints exactly one final state: `OK`, `NEEDS_AUTH` (the executor refused the key: the public key and what to do with it are printed above the state) or `UNREACHABLE`. Until `/framework-verify` shows this machine's setup as `OK`, do not delegate: if setup is not `OK`, or the defaults file is missing, tell the user and stop until setup is fixed, and do not guess connection values. The wiki index entry `[[local-ai-delegate-client]]` lists the executor-side notes if more background is needed.
+ 
+ | Variable | Meaning | Default |
+ |---|---|---|
+ | `DELEGATE_HOST` | `user@host` of the executor | defaults file |
+ | `DELEGATE_KEY` | private key used for ssh/scp | defaults file |
+ | `DELEGATE_REMOTE_PATH` | shell line that puts the runner CLIs on PATH in a non-interactive ssh session | defaults file |
+-| `DELEGATE_MODELS` | comma-separated default model order, used only when `task.md` has no `model`; also the models a busy `ollama` task moves to | defaults file |
++| `DELEGATE_MODELS` | comma-separated default model order, used only when `task.md` has no `model`; also the models a busy `ollama` task moves to; holds opencode free models only (each has its own free quota), never a local model, which would run without the ollama lock | defaults file |
+ | `DELEGATE_DEFAULTS_FILE` | use another defaults file | `config/defaults.env` |
+ | `DELEGATE_OLLAMA_MODEL` | local model used by runner `ollama` | script default |
+ | `DELEGATE_CLIENT_NAME` | name of this client machine, written into the remote work directory name | hostname |
+diff --git a/skills/local-ai-delegate/USER-PROMPT.md b/skills/local-ai-delegate/USER-PROMPT.md
+index 2d1b00e..1629bd7 100644
+--- a/skills/local-ai-delegate/USER-PROMPT.md
++++ b/skills/local-ai-delegate/USER-PROMPT.md
+@@ -140,3 +140,17 @@ A、B 照這樣做，C 改 item 對齊 SPEC
+ ## 2026-10-29 使用者裁示（來源：agent-workspace asset-maintain/token-saving 專案 todo-free-models-unusable-fallback-all-to-9b，逐字）
+ 
+ > 只做方向 3（建議）
++
++## 2026-10-30 使用者原話與裁示（local-ai-delegate-setup 因 opencode 免費額度用完回 UNREACHABLE）
++
++> 改成用本地模型就不會有額度問題了吧
++
++> 走 /asset-set + /execute-division，把 local-ai-delegate 的 setup.sh smoke 改用 runner: ollama，並調整預設模型順序
++
++> 裁示（選項）：免費多個在前、本地墊底（建議）
++
++> 我 GOOGLE 查 opencode 免費模型有很多個
++> 先不說幾個可用
++> 光熱門就超過三個，為什麼到你手上變這麼少
++
++> 裁示（選項）：5 個可用的、不含本地（建議）
+diff --git a/skills/local-ai-delegate/config/defaults.env b/skills/local-ai-delegate/config/defaults.env
+index fc765cd..04c7af7 100644
+--- a/skills/local-ai-delegate/config/defaults.env
++++ b/skills/local-ai-delegate/config/defaults.env
+@@ -6,6 +6,8 @@
+ DELEGATE_HOST=snq@10.17.54.20
+ DELEGATE_KEY=~/.ssh/id_ed25519_macmini
+ DELEGATE_REMOTE_PATH=export PATH=$HOME/.opencode/bin:/usr/local/bin:$PATH
+-DELEGATE_MODELS=opencode/big-pickle
++# Several free opencode models, because each model has its own free quota. No local model here: a local model in
++# this list would run without the executor's ollama lock; runner ollama and the local round of the queue engine use it.
++DELEGATE_MODELS=opencode/flint-40b-free,opencode/beam-free,opencode/nemotron-3.5-super-vl-free,opencode/deepseek-v4.1-flash-free,opencode/glm-5.3-flash-free
+ # Bytes per token for the rough "Claude tokens saved" estimate in the usage report (about 4 for mixed text).
+ DELEGATE_BYTES_PER_TOKEN=4
+diff --git a/skills/local-ai-delegate/script/setup.sh b/skills/local-ai-delegate/script/setup.sh
+index 227acd3..5d961c3 100755
+--- a/skills/local-ai-delegate/script/setup.sh
++++ b/skills/local-ai-delegate/script/setup.sh
+@@ -3,13 +3,15 @@
+ # usage: setup.sh            (no arguments; connection values come from config/defaults.env or the DELEGATE_* variables)
+ # Steps: create this machine's key only when it is missing (an existing key is never touched), test the
+ # connection with BatchMode, run one small smoke task through delegate.sh and require RESULT PASS.
++# The smoke task uses runner ollama (the executor's local model), so a used-up free opencode quota cannot fail it.
+ # The LAST line printed is exactly one state; every earlier line is diagnostics:
+ #   OK            connection works and the smoke task passed
+ #   NEEDS_AUTH    the executor refused the key: the public key and an instruction are printed above the state
+ #   UNREACHABLE   no connection, or the smoke task did not pass; the reason is printed above the state
+ # exit: 0 for OK, 1 for the other two states, 2 for a defaults/usage problem (state UNREACHABLE is still printed)
+ # Env: DELEGATE_DEFAULTS_FILE (another defaults file), DELEGATE_CLIENT_NAME (machine name shown in the instruction),
+-#      SETUP_SSH_TIMEOUT_SEC (ssh connect limit, default 10), SETUP_SMOKE_TIMEOUT_SEC (smoke task limit, default 180)
++#      SETUP_SSH_TIMEOUT_SEC (ssh connect limit, default 10), SETUP_SMOKE_TIMEOUT_SEC (smoke task limit, default 420:
++#      up to 180 s waiting for the executor's ollama lock plus a run on the opencode models when the lock stays busy)
+ set -u
+ SELF_DIR=$(cd "$(dirname "$0")" && pwd)
+ DEFAULTS_FILE="${DELEGATE_DEFAULTS_FILE:-$SELF_DIR/../config/defaults.env}"
+@@ -22,9 +24,9 @@ case "$KEY" in "~/"*) KEY="$HOME/${KEY#"~/"}";; esac
+ [ -n "$HOST" ] && [ -n "$KEY" ] || { say "DELEGATE_HOST and DELEGATE_KEY must be set (environment variable or defaults file)"; finish UNREACHABLE 2; }
+ CLIENT=$(printf '%s' "${DELEGATE_CLIENT_NAME:-$(hostname 2>/dev/null)}" | tr -c 'A-Za-z0-9._-' '_' | cut -c1-40)
+ [ -n "$CLIENT" ] || CLIENT=client
+-CTMO="${SETUP_SSH_TIMEOUT_SEC:-10}"; STMO="${SETUP_SMOKE_TIMEOUT_SEC:-180}"
++CTMO="${SETUP_SSH_TIMEOUT_SEC:-10}"; STMO="${SETUP_SMOKE_TIMEOUT_SEC:-420}"
+ case "$CTMO" in ''|*[!0-9]*) CTMO=10;; esac
+-case "$STMO" in ''|*[!0-9]*) STMO=180;; esac
++case "$STMO" in ''|*[!0-9]*) STMO=420;; esac
+ 
+ # 1. key: create only when the private key file does not exist; a missing public half is derived, never the private half
+ if [ ! -e "$KEY" ]; then
+@@ -59,7 +61,7 @@ mkdir -p "$T/input"; echo "ready" > "$T/input/word.txt"
+ cat > "$T/task.md" <<EOF
+ ---
+ task-id: setup-smoke
+-runner: opencode
++runner: ollama
+ timeout-sec: $STMO
+ allowed-write: out/, result.md
+ ---
+diff --git a/skills/local-ai-delegate/tests/lib/setup-offline.sh b/skills/local-ai-delegate/tests/lib/setup-offline.sh
+index 6f5208d..63a7b2d 100755
+--- a/skills/local-ai-delegate/tests/lib/setup-offline.sh
++++ b/skills/local-ai-delegate/tests/lib/setup-offline.sh
+@@ -17,6 +17,7 @@ cp "$SKILL/script/setup.sh" "$T/skill/script/setup.sh"
+ cat > "$T/skill/script/delegate.sh" <<'EOF'
+ #!/bin/bash
+ echo x >> "$STUB/delegate.calls"
++cp "$1/task.md" "$STUB/smoke-task.md"
+ case "${STUB_DELEGATE:-pass}" in
+   pass) echo "RESULT PASS task=setup-smoke model=m secs=1 reason=ok"; exit 0;;
+   fail) echo "TAKEOVER task=setup-smoke reason=boom"; echo "RESULT FAIL task=setup-smoke model=m secs=1 reason=boom"; exit 1;;
+@@ -51,6 +52,8 @@ cmp_eq "exactly one state line" "$(nstates)" 1
+ grep -q 'BatchMode=yes' "$T/ssh.calls" && ok "connection test uses BatchMode=yes" || bad "BatchMode" "$(cat "$T/ssh.calls")"
+ grep -q 'ConnectTimeout=' "$T/ssh.calls" && ok "connection test has a time limit" || bad "ConnectTimeout" "$(cat "$T/ssh.calls")"
+ cmp_eq "smoke ran once" "$(wc -l < "$T/delegate.calls" | tr -d ' ')" 1
++grep -qx 'runner: ollama' "$T/smoke-task.md" && ok "smoke task uses runner ollama" || bad "smoke runner" "$(grep runner "$T/smoke-task.md")"
++grep -qx 'timeout-sec: 420' "$T/smoke-task.md" && ok "smoke limit defaults to 420" || bad "smoke limit" "$(grep timeout-sec "$T/smoke-task.md")"
+ 
+ # 2 rerun with the key present -> key files untouched (hash and mtime)
+ h1=$(cksum "$KEY" "$KEY.pub"); m1=$(stat -c %Y "$KEY" "$KEY.pub" 2>/dev/null || stat -f %m "$KEY" "$KEY.pub")
