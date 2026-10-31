@@ -105,7 +105,7 @@ run-3 寫進 item 的撤下標記沒有失效條件。`/project-run` 沒跑到 D
 
 ## State Tracker
 
-- 目前階段：Dispatch；branch 1、2 COMPLETE，branch 1、2、3 全 COMPLETE（branch 3 內容 publish 於 13227326）。
+- 目前階段：Closeout；branch 1、2、3 全 COMPLETE，check-gate-ready 與 /gate-qa round 1 均通過（GATE qa PASS）。
 - Reuse 決定（2026-10-30）：延伸既有 `commands/auto-project-run.md` 與 `skill/auto-project-run/USER-PROMPT.md`，不新增 asset。
 - Plan／切法：3 個 branch（execute-target `target-20261030-auto-project-run-withdraw`，baseline ref a7264ac）。
 - 分支表：
@@ -115,7 +115,7 @@ run-3 寫進 item 的撤下標記沒有失效條件。`/project-run` 沒跑到 D
 | cmd-run3-run5-review4 | 改 run-3、run-5、review-4（標準 1、2、3、5） | COMPLETE |
 | user-prompt-append | USER-PROMPT.md 追加原話（標準 4） | COMPLETE |
 | file-token-saving-item | token-saving 另開 item（標準 6） | COMPLETE |
-- 下一步：跑 check-b3.py → ctxop green → 自我測試、check-references、check-gate-ready、/gate-qa、收尾。
+- 下一步：closeout（check-state-items-consistency 前後各一次、改名 done- 移入 archive/、STATE 列移到已完成、收尾後驗證記錄、run-mark end、發布）。
 
 ## Session Log
 
@@ -252,6 +252,35 @@ ORPHANED: items/README.md、archive/README.md -> project-run README 2026-10-27 �
 ```
 
 
+Label: gate-qa round 1 (fresh read-only subagents, groups 15.1-15.3 / 15.4-15.6 / qa-16..21)
+```text
+qa-15.1 | yes | evidence: commands/auto-project-run.md:250-257 (run-3 段含「本輪 run 撤下」於 256、257 行，全段無「不收回」); item.md Session Log `crit-1-and-4-greps`（grep 本輪 run 撤下 exit=0，grep 不收回 exit=1，與預期相符） | deviation:
+
+qa-15.2 | yes | evidence: commands/auto-project-run.md:267（「結果不是 DONE（未收斂停止、BLOCKED、加了待裁決）時，刪掉 run-3 寫的『本輪 run 撤下』標記，item 回到待辦；下一輪 review-4 照常收、切，失敗的 task 依 Stuck 再上佇列」，含「刪掉」「本輪 run 撤下」「回到待辦」三詞，說的正是此事） | deviation:
+
+qa-15.3 | yes | evidence: commands/auto-project-run.md:172-178（review-4 段）。174 行是既有的「等使用者裁示」，175 行是 prefix 為 `contract-`／`plan-`／`execute-`／`qa-`，176 行是「item 已封存」，這三項之外沒有別的不切情況。178 行寫明「『不再重上佇列』『已交 /project-run 自做』這類字樣不是跳過的理由」，兩詞「不是跳過的理由」「已封存」俱在 | deviation:
+
+qa-15.4 | yes | evidence: `skill/auto-project-run/USER-PROMPT.md:154-167` (the file ends there; `## 2026-10-30（本地佇列撤下只對本輪有效）` is the last section and holds the six quote lines). item.md Session Log `crit-1-and-4-greps` records exit=0 on all six per-line `grep -F`. `C:/ClaudeCode/work-pr/crit.sh` extracts every `&gt; ` line of the item's 使用者原話 section and runs `grep -qF` on the whole line; only the printed label is truncated. | deviation:
+
+qa-15.5 | yes | evidence: item.md Session Log `simply-check (criterion 5…)`: `simply-1 | yes`, citing item.md:11-17 and 38-47 and USER-PROMPT.md:154-167. `git diff a7264ac HEAD -- commands/auto-project-run.md` shows the changes are limited to run-3, run-5 and review-4. Each added sentence repeats the user's words or restates 修改方向 1-3, and none adds a new mechanism. | deviation:
+
+qa-15.6 | yes | evidence: item.md:104 links to `todo-local-queue-handoff-cancel-only-for-current-run-20261030.md` (upstream 13227326). The local copy `C:/ClaudeCode/work-pr/todo-local-queue-handoff-cancel-only-for-current-run-20261030.md` has the "要改什麼" section, which names the Handoff-section addition: cancelling applies only to the current `/project-run`, and an unfinished item returns to the to-do list. `C:/ClaudeCode/work-pr/ts-STATE-new.md:144` has its STATE.md index row. Session Log `crit-6-consistency` records no ORPHANED/DANGLING/MISPLACED/COUNT-MISMATCH line naming the item, and the grep for its filename exits 1. | deviation:
+
+note | The criterion 6 consistency check ran against a stub tree built from the upstream file list plus STATE.md, because the main tree lags upstream. I could not open the NAS upstream copy. I used the local work-pr copies of the item and the STATE.md rows, plus the item's recorded stub-tree output. | evidence: item.md `crit-6-consistency` block; `C:/ClaudeCode/work-pr/crit6.sh`
+
+qa-16 | yes | evidence: item.md:9-17 (verbatim words) against the correspondence table at item.md:89-98; check-contract-ready output "GREEN: Contract is ready (6 acceptance criteria, 8 correspondence rows)" at item.md:125. Rows 1-3, 7 and 8 are out-of-scope marks with reasons. Row 4 maps to criteria 1-3, and rows 5 and 6 map to criteria 1-6. | deviation:
+qa-17 | yes | evidence: branch table item.md:113-117 lists 3 branches. `_audit.log` has COMPLETE lines for exec-20261030-withdraw-cmd-run3-run5-review4, -user-prompt-append and -file-token-saving-item. The three `completed/exec-20261030-withdraw-*.COMPLETE.json` files exist. | deviation:
+qa-18 | yes | evidence: This run changed `commands/auto-project-run.md` and `skill/auto-project-run/USER-PROMPT.md`. The USER-PROMPT.md diff is a dated verbatim append (USER-PROMPT.md:152-167). `SKILL.md`, `README.md` and `tests/self` contain no withdraw or cancel wording that the change contradicts. Recorded outputs: self-tests run=4 green=4 red=0 (item.md:199) and check-references exit=0 with per-file semantics notes (item.md:232, 236-243). | deviation:
+qa-19 | yes | evidence: `git diff a7264ac HEAD` for `commands/auto-project-run.md` shows only the run-3, run-5 and review-4 hunks. Those are Contract deliverables 1 and criteria 1-3. The USER-PROMPT.md diff is only the 2026-10-30 append (criterion 4). | deviation:
+note | The `tests/archive_contract_test.py` diff in the range comes from commit 861620a (2026-10-31 00:38), another session's change, so it is not this run's diff. | evidence: `git log a7264ac..HEAD -- skill/auto-project-run`
+qa-20 | yes | evidence: `project/space-install/STATE.md:28` has a row linking `items/todo-auto-project-run-queue-withdraw-only-for-current-run-20261030/item.md` with status "pending", which matches the `todo-` prefix. That `item.md` exists. | deviation:
+qa-21 | yes | evidence: The diff adds only one bullet and two sentences, all cited to the user's words, and no script, question or record. No verification was dropped. The recorded baseline and post-change self-tests are both 4/4 green (item.md:133-137, 199). The simply-check answer is "simply-1 | yes" (item.md:178). | deviation:
+note | The review-4 bullet "item 已封存" may be redundant. The Contract criterion 3 requires it, so it has a source. | evidence: item.md:82, 178
+```
+GATE qa PASS (round 1, all yes: qa-15.1..15.6, qa-16..21)
+Note disposition (notes never change the verdict): the criterion-6 stub-tree note, the 861620a peer-commit note and the "item 已封存" redundancy note each state either a verification caveat already recorded in `crit-6-consistency`, another session's commit, or a clause that already has a source (Contract criterion 3); none names work this run owes, so no todo item was filed.
+- PROJECT-RUN-MARK: end kind=DONE at=2026-10-31T13:27:54+08:00
+
 ## Contract review log
 
 Dispatch issued for round 1.
@@ -279,3 +308,9 @@ contract-review-3 | yes | evidence: item file, 驗收標準 2, 3, 5 name the sec
 
 Verdict: PASS (round 2, all three questions yes)
 Script output (exit 0): PASS: round 2, all three questions yes; the Contract is fixed for the run
+
+### closeout（2026-10-31）
+- archive_item.py 對本專案 STATE 版面失敗（`done index: header not found`，已有 todo-auto-project-run-archive-item-assumes-one-state-layout），改手動：items/todo- 改名 done- 移入 archive/，STATE 新增「已完成」表並移列、連結改指 archive/done-.../item.md。
+- 收尾後 check-state-items-consistency exit=1，僅 3 條收尾前即有且已追蹤的 ORPHANED（items/README.md、archive/20260930-space-verify-install-publish-session.md、archive/README.md），本 run 未新增 ORPHANED/DANGLING。
+- 收尾後驗證（待主 session 於下次 review-4 後記錄）：對 agent-workspace-maintain 的下一次 review-4 須依 Stuck 以新 task id 重新上佇列這 10 個 item：todo-01intro-install-update-repair-triad、todo-framework-lifecycle-selftest-baseline-reds-20261029、todo-state-md-format-leftovers-20261029、todo-framework-commands-stale-background-git-pull-ref、todo-deploy-item-batch-check-20260930、todo-install-direction-item6-third-party-fetch-backup、todo-deployed-commands-drift-install-blocked-by-dirty-clone、todo-deployed-copy-orphan-detection-20261019、todo-framework-lifecycle-clone-guard-hook-not-registered、todo-project-systematize-skill-extraction-planning-command。
+- State Tracker：DONE。
