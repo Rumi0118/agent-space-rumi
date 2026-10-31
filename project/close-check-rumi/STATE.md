@@ -400,6 +400,7 @@
 | [agent-workspace NAS 主樹 ahead 22／behind 57：本輪已補發 4 份 wiki inbox 筆記，剩下的獨有 commit 與 peer WIP 仍擋住對齊](items/close-check-rumi-item-20261031-135300-9e2d-aw-nas-ahead22-behind57-inbox-notes-published-remaining-token-saving-commits.md) | pending |
 | [agent-framework 本機 clone 有未提交的 local-queue v0.8.4（--max-minutes）改動，NAS／origin 沒有，framework-install 拒絕執行](items/close-check-rumi-item-20261031-151500-b4e1-fw-local-clone-local-queue-v084-max-minutes-unpublished.md) | pending |
 | [asset-maintenance 的 `/auto-project-run --run` 因配額 429 中斷：8be2 的 gate 與結案未做、另 3 項未跑](items/close-check-rumi-item-20261031-135623-c98a-asset-maintenance-run-interrupted-8be2-gate-and-3-items-unrun.md) | pending |
+| [agent-space-rumi 本機 clone 有他 session 未提交的 item 封存異動，space-verify 判 DIRTY、space-install 本輪未執行](items/close-check-rumi-item-20261031-160000-c7a3-space-clone-dirty-concurrent-archive-wip-space-install-skipped.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
