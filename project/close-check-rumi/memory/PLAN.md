@@ -237,3 +237,5 @@
 - `_pending-removal.txt` 2：本機以外兩台各一（實際是哪兩台取決於在哪台執行 `--apply`）。
 
 > 2026-10-30 補註（/close-check-rumi 步驟 2，10202-DT-005）：本機於 2026-10-30T11:18:42+0800 重新快照，11 檔，內容與 2026-10-29T12:15:19 快照逐檔相同，本表 10202-DT-005 部分不需變動；仍待 `--apply` 前重跑計畫（見 memory-plan-awaiting-apply item）。
+
+> 2026-10-31 補註（/close-check-rumi 步驟 2）：10202-DT-007 於 2026-10-31T13:34:39+0800 重新快照，71 檔，內容與 2026-10-31T00:30:14 快照逐檔相同（diff 只差 .basehash 旁檔，不納入快照），只更新 `_snapshot.txt` 時間；本表歸類不變，仍待 `--apply`，追蹤於 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md`。
