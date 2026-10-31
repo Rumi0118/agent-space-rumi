@@ -312,7 +312,7 @@
 | [local-ai-delegate-setup 仍為 SETUP_STALE：/framework-install 的 smoke 測試失敗，結果為 REFUSED UNREACHABLE（2026-10-24 本輪）](archive/dropped-close-check-rumi-item-20261024-114900-69b3-ai-delegate-setup-still-unreachable-opencode-smoke.md) | 已解決（2026-10-25 dropped：2026-10-25 在 `C:\Users\Synology` 執行 `deploy-item.ps1 -Op check -ItemId local-ai-delegate-setup` 回 `OK`，delegate setup 無法連線的現象已消失） |
 | [agent-workspace NAS 端 synocam-web-ui-autotest 有其他 session 正在寫入的未提交內容，本輪跳過未同步（2026-10-24 11:48）](archive/dropped-close-check-rumi-item-20261024-114900-af1c-aw-synocam-peer-wip-active-1146.md) | 已解決（2026-10-25 dropped：2026-10-25 實測 NAS `/home/jenkins/agent-workspace`、`/home/jenkins/agent-space-rumi` 的 `git status -sb` 皆為 `## master...origin/master`，無未提交異動、無未推 commit，item 記載的 NAS 他人 WIP／未推 commit／落後現象已不存在） |
 | [local-ai-delegate-setup 本輪 install 後仍為 SETUP_STALE：smoke 用 opencode/cat-jam-free 仍失敗（2026-10-24 12:06 本輪）](archive/dropped-close-check-rumi-item-20261024-120649-e4d0-ai-delegate-setup-unreachable-recurs-after-ccd-rerun.md) | 已解決（2026-10-25 dropped：2026-10-25 在 `C:\Users\Synology` 執行 `deploy-item.ps1 -Op check -ItemId local-ai-delegate-setup` 回 `OK`，delegate setup 無法連線的現象已消失） |
-| [2026-10-25 收尾：本機 agent-workspace clone 仍領先 13／落後 729 且 SPEC 有未提交修改，無法對齊](items/close-check-rumi-item-20261025-090000-d3f1-local-aw-clone-ahead13-behind729-spec-dirty-unalignable.md) | pending |
+| [2026-10-25 收尾：本機 agent-workspace clone 仍領先 13／落後 729 且 SPEC 有未提交修改，無法對齊](archive/dropped-close-check-rumi-item-20261025-090000-d3f1-local-aw-clone-ahead13-behind729-spec-dirty-unalignable.md) | 已解決（2026-10-31 dropped：本機 aw clone 已於 2026-10-31 乾淨對齊（備份分支 backup/pre-sync-20261031-close），重驗 git status --porcelain 為空） |
 | [archive_item.py 不支援 close-check-rumi-item-* 命名與本專案 STATE 格式](items/close-check-rumi-item-20261025-111545-f7e9-archive-item-py-unsupported-item-naming.md) | pending |
 | [收尾記錄發現時沒有依負責專案分流，他案 item 堆在本專案](items/close-check-rumi-item-20261025-111545-cff3-findings-not-routed-to-owner-project.md) | pending |
 | [項目 2026-10-18 本機暫存待清：project-run 一階段一次審查舊工作目錄（2026-10-25 自 project-running-maintain 移入）](items/close-check-rumi-item-20261018-100000-e5a7-project-run-one-review-superseded-by-v3.md) | pending |
@@ -374,7 +374,7 @@
 | [project-run `todo-framework-lifecycle-selftest-baseline-reds-20261029` 以 NON-CONVERGENCE 停止：產品已發布，只差 item 的決定記錄表](items/close-check-rumi-item-20261029-143100-c1d2-selftest-baseline-reds-nonconvergence-qa21-decision-table.md) | pending |
 | [selftest-baseline-reds 這輪 project-run 留下的幾個小缺口（工具／文件／測試殘留）](items/close-check-rumi-item-20261029-143200-c1d3-selftest-run-leftover-notes-tooling-gaps.md) | pending |
 | [agent-workspace 本地 clone 出現 NAS 沒有的 commit e38909f9，已備份到分支並對齊](items/close-check-rumi-item-20261029-231600-c1d4-local-aw-clone-unique-commit-backed-up.md) | pending |
-| [agent-workspace 本地 clone 有未提交異動且 ahead 13／behind 1339，步驟 3 未能對齊](items/close-check-rumi-item-20261030-013000-a1b2-local-aw-clone-dirty-ahead13-behind1339-not-aligned.md) | pending |
+| [agent-workspace 本地 clone 有未提交異動且 ahead 13／behind 1339，步驟 3 未能對齊](archive/dropped-close-check-rumi-item-20261030-013000-a1b2-local-aw-clone-dirty-ahead13-behind1339-not-aligned.md) | 已解決（2026-10-31 dropped：本機 aw clone 已於 2026-10-31 乾淨對齊，重驗 git status --porcelain 為空） |
 | [NAS agent-workspace 有他人未追蹤檔案，步驟 3 依規則跳過](items/close-check-rumi-item-20261030-013100-c3d4-nas-agent-workspace-untracked-wip-skipped-20261030.md) | pending |
 | [agent-framework 本地獨有 9 個 commit 已備份到分支，需決定是否經 NAS 重做](items/close-check-rumi-item-20261030-013200-e5f6-framework-backup-pre-sync-20261030-005111-9-local-only-commits.md) | pending |
 | [local-ai-delegate-setup smoke 測試逾時 180s（UNREACHABLE）](items/close-check-rumi-item-20261030-013300-a7b8-local-ai-delegate-setup-smoke-timeout-180s.md) | pending |
@@ -387,7 +387,7 @@
 | [執行端（Mac mini）殘留卡住的 opencode run 孤兒行程，未經同意未清除](items/close-check-rumi-item-20261030-112929-562b-executor-orphan-opencode-run-processes.md) | pending |
 | [NAS agent-workspace 與上游分歧（ahead 3／behind 4），有他人 WIP，本 session 的 wiki 筆記 commit 未推上上游](items/close-check-rumi-item-20261030-112930-4f2f-agent-workspace-nas-diverged-peer-wip-unpushed-wiki-note.md) | pending |
 | [agent-framework 本機 clone DIRTY：local-queue 3 個檔案未發布，/framework-install 拒絕](items/close-check-rumi-item-20261030-114500-a1f3-framework-clone-dirty-3-local-queue-files-unpublished.md) | pending |
-| [agent-space-rumi 本機 clone DIRTY：auto-project-run 4 個他人檔案未發布，/space-install 拒絕](items/close-check-rumi-item-20261030-114600-b2c4-space-clone-dirty-4-files-not-mine-install-refused.md) | pending |
+| [agent-space-rumi 本機 clone DIRTY：auto-project-run 4 個他人檔案未發布，/space-install 拒絕](archive/dropped-close-check-rumi-item-20261030-114600-b2c4-space-clone-dirty-4-files-not-mine-install-refused.md) | 已解決（2026-10-31 dropped：本機 space clone 已於 2026-10-31 快轉到 8c27a1f 且乾淨，space-install 已補部署兩個 command，重驗 git status 無 auto-project-run 髒檔） |
 | [NAS 端他人 WIP 未同步：agent-workspace 4 個未 push commit、agent-space-rumi 未追蹤 tarball](items/close-check-rumi-item-20261030-114700-c3d5-nas-peer-wip-aw-unpushed-commits-and-space-tarball.md) | pending |
 | [agent-workspace-maintain run 模式收尾：9 項待裁決、3 項未跑，需 Opus review 輪](items/close-check-rumi-item-20261030-123000-d4e6-aw-maintain-run-9-pending-3-unrun-needs-review.md) | pending |
 | [步驟 4 再次確認：framework 本機 clone DIRTY，/framework-install 拒絕](archive/close-check-rumi-item-20261030-123100-e7a1-framework-install-refused-dirty-lad-v0100-still-unpublished.md) | 已解決（2026-10-30 重驗：reverify RESOLVED，本機 agent-framework clone `git status --short` 已無 local-ai-delegate 異動，sync-status=OK，/framework-install 本輪已執行） |
@@ -398,6 +398,7 @@
 | [agent-workspace NAS 主樹分岔擴大到 ahead 19／behind 49：token-saving session 00:29–00:30 新增兩筆未推送 commit，synocam fisheye probe WIP 仍在寫](items/close-check-rumi-item-20261031-003513-2334-aw-nas-ahead19-behind49-token-saving-commits-and-synocam-wip.md) | pending |
 | [agent-framework 本地 clone 有未提交的 local-ai-delegate v0.10.0 改動，NAS 端沒有，framework-verify 長期 DIRTY、framework-install 拒絕執行](items/close-check-rumi-item-20261031-135200-f7a3-fw-local-clone-dirty-local-ai-delegate-v0100-uncommitted.md) | pending |
 | [agent-workspace NAS 主樹 ahead 22／behind 57：本輪已補發 4 份 wiki inbox 筆記，剩下的獨有 commit 與 peer WIP 仍擋住對齊](items/close-check-rumi-item-20261031-135300-9e2d-aw-nas-ahead22-behind57-inbox-notes-published-remaining-token-saving-commits.md) | pending |
+| [agent-framework 本機 clone 有未提交的 local-queue v0.8.4（--max-minutes）改動，NAS／origin 沒有，framework-install 拒絕執行](items/close-check-rumi-item-20261031-151500-b4e1-fw-local-clone-local-queue-v084-max-minutes-unpublished.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成

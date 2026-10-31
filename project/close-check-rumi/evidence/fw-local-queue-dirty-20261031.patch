@@ -1,0 +1,318 @@
+diff --git a/skills/local-queue/SKILL.md b/skills/local-queue/SKILL.md
+index ca8ddcf..71dc11b 100644
+--- a/skills/local-queue/SKILL.md
++++ b/skills/local-queue/SKILL.md
+@@ -1,7 +1,7 @@
+ ---
+ name: local-queue
+ description: The queue spreadsheet (queue / input / output sheets) that local-model tasks go through, the local worker that takes them off it and runs them with the local-project-run engine without Claude, and the /local-item method -- how the local model splits an item into rows and cuts each row into a queued task while Claude only accepts or rejects, how results are collected and re-checked into the item, how a failed task goes back on the queue, how an item is handed over to /project-run, and how a finished item is cleaned up.
+-version: v0.8.3
++version: v0.8.4
+ ---
+ 
+ # local-queue
+@@ -45,14 +45,14 @@ Output: one line `LQ INIT OK` / `LQ ADD OK task= files= rows=` / `LQ PULL OK tas
+ 
+ ## Worker
+ 
+-`python3 script/queue.py work [--once] [--max-tasks N] [--poll SEC]` runs on the local-model executor itself ([[local-ai-delegate]]'s executor machine). One task at a time:
++`python3 script/queue.py work [--once] [--max-tasks N] [--max-minutes N] [--poll SEC]` runs on the local-model executor itself ([[local-ai-delegate]]'s executor machine). One task at a time:
+ 
+ 1. Mark every waiting task with a `BLOCKED` dependency (transitively) `BLOCKED`, summary `依賴 <id> BLOCKED`; such a task is never run and does not count toward `--max-tasks`.
+ 2. Pick the first queue row with status `待處理` whose deps all have status `PASS`. `取消` rows are never taken.
+-3. Write E-G (`處理中`, machine, start), `pull` the task into `<work-dir>/<task-id>` (`<task-id>.N` if taken), run the [[local-project-run]] engine's `prl.sh run` on it.
++3. Write E-G (`處理中`, machine, start), `pull` the task into `<work-dir>/<task-id>` (`<task-id>.N` if taken). Before any model runs, read its `task.md`: a line starting `NEEDS-DECISION:` marks it `BLOCKED` with summary `需要決策: <text>`; an output path under `## 輸出格式` / `## Output format` (the first word or backticked path containing `/`) that is absolute, contains `..`, or is not equal to or under a front matter `allowed-write` prefix marks it `BLOCKED` with summary `越權路徑: <path>`. Neither calls `prl.sh`. Otherwise run the [[local-project-run]] engine's `prl.sh run` on it.
+ 4. Append to the output sheet: on PASS every file under `out/`, always `prl-run.log` (last 200 lines), and on `BLOCKED` also `prl-failure.txt`: the report only the executor holds (`prl-blocked.txt`, every round's `record.txt` and the newest round's `delegate-report.txt`, which carries the actual `check.sh` messages; all of them stay under the task's `.prl/` on the executor). Then write E-K: `PASS` / `BLOCKED`, machine, start, secs, model and J = the integer of `est-saved-claude-tokens` from the newest `delegate-usage.txt`, stored in the sheet as a number (JSON `42`, not the text `"42"`), so the stats sheet can `SUM` it without `VALUE()` (empty when absent), summary = last log line.
+ 
+-Without `--once` it polls every `--poll` seconds (default 300, i.e. every 5 minutes) when nothing is ready. Prints `LQ WORK START machine= pid=`, `LQ TASK START|PASS|BLOCKED task=`, `LQ WORK END tasks=N`.
++`--max-minutes N` (integer >= 1, otherwise exit 2) takes no new task once N minutes (`LQ_MINUTE_SECONDS` seconds each, default 60) have passed since the worker started; the running task finishes, then it prints `LQ WORK STOP reason=max-minutes tasks=N` and exits 0. Without `--once` it polls every `--poll` seconds (default 300, i.e. every 5 minutes) when nothing is ready. Prints `LQ WORK START machine= pid=`, `LQ TASK START|PASS|BLOCKED task=`, `LQ WORK END tasks=N`.
+ 
+ Recovery (the worker keeps going unless it says why it stopped):
+ 
+diff --git a/skills/local-queue/script/queue.py b/skills/local-queue/script/queue.py
+index 2701c03..393ab29 100755
+--- a/skills/local-queue/script/queue.py
++++ b/skills/local-queue/script/queue.py
+@@ -5,7 +5,7 @@ Usage:
+   queue.py init
+   queue.py add <task-dir> --item <item-NAS-path> --by <name> [--deps id1,id2]
+   queue.py pull <task-id> <dest-dir> [--output]
+-  queue.py work [--once] [--max-tasks N] [--poll SEC]
++  queue.py work [--once] [--max-tasks N] [--max-minutes N] [--poll SEC]
+   queue.py cancel <task-id>
+   queue.py list --item <item-NAS-path>
+   queue.py purge --item <item-NAS-path>
+@@ -18,6 +18,7 @@ sys.dont_write_bytecode = True
+ import glob
+ import json
+ import os
++import posixpath
+ import re
+ import shutil
+ import socket
+@@ -406,6 +407,60 @@ def output_rows(task_id, task_dir, log_text, passed):
+     return rows
+ 
+ 
++NEEDS_DECISION = "\u9700\u8981\u6c7a\u7b56"  # needs a decision
++OUT_OF_SCOPE = "\u8d8a\u6b0a\u8def\u5f91"  # path outside allowed-write
++OUTPUT_HEADS = ("## \u8f38\u51fa\u683c\u5f0f", "## Output format")
++
++
++def out_of_scope(path, prefixes):
++    """True when a path is absolute, climbs with .., or is neither equal to nor under any allowed prefix."""
++    if path.startswith("/") or ".." in path.replace("\\", "/").split("/"):
++        return True
++    path = posixpath.normpath(path.replace("\\", "/"))
++    for pre in prefixes:
++        pre = posixpath.normpath(pre) if pre else ""
++        if pre and (path == pre or path.startswith(pre + "/")):
++            return False
++    return True
++
++
++def triage_task(dest):
++    """Reason to BLOCK a pulled task without calling a model, or None: a NEEDS-DECISION: line, or an output path
++    listed under the output-format heading that falls outside front matter allowed-write."""
++    path = os.path.join(dest, "task.md")
++    if not os.path.isfile(path):
++        return None
++    with open(path, encoding="utf-8", errors="replace") as f:
++        lines = f.read().replace("\r", "").split("\n")
++    for l in lines:
++        if l.startswith("NEEDS-DECISION:"):
++            return "%s: %s" % (NEEDS_DECISION, l[len("NEEDS-DECISION:"):].strip()[:200])
++    prefixes = []
++    for l in lines:
++        if l.startswith("allowed-write:"):
++            prefixes = [x.strip() for x in l[len("allowed-write:"):].split(",") if x.strip()]
++            break
++    if not prefixes:
++        return None
++    inside = False
++    for l in lines:
++        if l.startswith("## "):
++            inside = l.strip() in OUTPUT_HEADS
++            continue
++        m = re.match(r"\s*(?:[-*]|\d+[.)])\s+(.*)", l)
++        if not inside or not m:
++            continue
++        body = m.group(1)
++        t = re.search(r"`([^`]*/[^`]*)`", body)
++        cand = t.group(1) if t else None
++        if cand is None:
++            w = body.split()[0].strip(":,;") if body.split() else ""
++            cand = w if "/" in w else None
++        if cand and out_of_scope(cand, prefixes):
++            return "%s: %s" % (OUT_OF_SCOPE, cand)
++    return None
++
++
+ def run_task(sheet, task_id, machine, work_root):
+     start = time.strftime("%Y-%m-%d %H:%M:%S")
+     t0 = time.time()
+@@ -418,14 +473,21 @@ def run_task(sheet, task_id, machine, work_root):
+         dest = os.path.join(work_root, "%s.%d" % (task_id, n))
+     try:
+         pull(sheet, task_id, dest)
++        why = triage_task(dest)
++        if why:
++            log_text, rc = "BLOCKED " + why + "\n", 1
++            print("LQ TASK BLOCKED task=%s %s" % (task_id, why), flush=True)
++            raise StopIteration
+         prl = os.environ.get("LQ_PRL") or os.path.join(SKILLS, "local-project-run", "script", "prl.sh")
+         env = dict(os.environ)
+         # The executor is this machine: ssh/scp to it become local calls.
+         env["PATH"] = os.path.join(HERE, "shim") + os.pathsep + env.get("PATH", "")
+-        p = subprocess.run(["bash", prl, "run", dest], stdin=subprocess.DEVNULL,
++        p = subprocess.run([shutil.which("bash") or "bash", prl, "run", dest], stdin=subprocess.DEVNULL,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
+         log_text = p.stdout.decode("utf-8", "replace")
+         rc = p.returncode
++    except StopIteration:
++        pass  # triage blocked it; log_text and rc are set
+     except SystemExit:
+         log_text, rc = "LQ ERROR " + LAST_ERROR[0] + "\n", 1
+     with open(dest + ".prl-run.log", "w", encoding="utf-8") as f:
+@@ -433,7 +495,7 @@ def run_task(sheet, task_id, machine, work_root):
+     lines = [l for l in log_text.splitlines() if l.strip()]
+     summary = (lines[-1] if lines else "no output")[:300]
+     passed = rc == 0 and summary.startswith("PRL PASS")
+-    model, saved = usage_fields(dest)
++    model, saved = usage_fields(dest) if os.path.isdir(dest) else ("", "")
+     append_rows(sheet, "%s!A:C" % SHEET_OUTPUT, output_rows(task_id, dest, "\n".join(lines[-200:]) + "\n", passed))
+     result = STATUS_PASS if passed else STATUS_BLOCKED
+     set_row(sheet, task_id, "E", [result, machine, start, str(int(time.time() - t0)), model, saved, summary])
+@@ -473,11 +535,12 @@ def reclaim_stale(sheet, machine):
+             print("LQ TASK REQUEUED task=%s" % r[0], flush=True)
+ 
+ 
+-def work(sheet, once, max_tasks, poll):
++def work(sheet, once, max_tasks, poll, max_minutes=None):
+     """Take waiting tasks whose deps passed, run each with prl.sh, write results back. One at a time.
+     Cancelled tasks are never taken; tasks with a BLOCKED dependency are marked BLOCKED.
+     A failed table call is retried (LQ_RETRY_MAX attempts, LQ_RETRY_WAIT seconds doubling); when it keeps
+-    failing the worker stops with LQ WORK STOP and the reason, exit 3."""
++    failing the worker stops with LQ WORK STOP and the reason, exit 3. With max_minutes the worker takes no new
++    task once that many minutes (env LQ_MINUTE_SECONDS seconds each, default 60) have passed since it started."""
+     machine = os.environ.get("LQ_MACHINE") or socket.gethostname()
+     work_root = os.path.abspath(os.environ.get("LQ_WORK_DIR") or os.path.join(SKILLS, "..", "work"))
+     os.makedirs(work_root, exist_ok=True)
+@@ -486,9 +549,15 @@ def work(sheet, once, max_tasks, poll):
+     RETRY["wait"] = float(os.environ.get("LQ_RETRY_WAIT", "10"))
+     print("LQ WORK START machine=%s pid=%d" % (machine, os.getpid()), flush=True)
+     done = 0
++    t_start = time.time()
++    unit = float(os.environ.get("LQ_MINUTE_SECONDS", "60"))
+     try:
+         reclaim_stale(sheet, machine)
+         while max_tasks is None or done < max_tasks:
++            if max_minutes is not None and time.time() - t_start >= max_minutes * unit:
++                print("LQ WORK STOP reason=max-minutes tasks=%d" % done, flush=True)
++                lock.close()
++                return
+             block_failed_deps(sheet, queue_rows(sheet))
+             task_id = next_ready(queue_rows(sheet))
+             if not task_id:
+@@ -646,7 +715,7 @@ def run_check(script, cwd, shim):
+     env["PYTHONIOENCODING"] = "utf-8"
+     env["PATH"] = shim + os.pathsep + env.get("PATH", "")
+     try:
+-        p = subprocess.run(["bash", norm.replace(chr(92), "/")], cwd=cwd, stdin=subprocess.DEVNULL,
++        p = subprocess.run([shutil.which("bash") or "bash", norm.replace(chr(92), "/")], cwd=cwd, stdin=subprocess.DEVNULL,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
+     finally:
+         os.remove(norm)
+@@ -921,7 +990,7 @@ def collect(sheet, item, item_file, project):
+ def main(argv):
+     if not argv or argv[0] not in ("init", "add", "pull", "work", "cancel", "list", "purge", "collect", "review-check"):
+         die("usage: queue.py init | add <task-dir> --item <path> --by <name> [--deps a,b]"
+-            " | pull <task-id> <dest-dir> [--output] | work [--once] [--max-tasks N] [--poll SEC]"
++            " | pull <task-id> <dest-dir> [--output] | work [--once] [--max-tasks N] [--max-minutes N] [--poll SEC]"
+             " | cancel <task-id> | list --item <path> | purge --item <path>"
+             " | collect --item <path> [--item-file <file>] [--project <dir>]"
+             " | review-check <review.tsv>", 2)
+@@ -952,7 +1021,7 @@ def main(argv):
+     if argv[0] == "init":
+         return init(sheet)
+     if argv[0] == "work":
+-        once, max_tasks, poll = False, None, 300
++        once, max_tasks, poll, max_minutes = False, None, 300, None
+         rest = argv[1:]
+         while rest:
+             k = rest.pop(0)
+@@ -964,9 +1033,11 @@ def main(argv):
+                     max_tasks = v
+                 else:
+                     poll = v
++            elif k == "--max-minutes" and rest and rest[0].isdigit() and int(rest[0]) >= 1:
++                max_minutes = int(rest.pop(0))
+             else:
+                 die("bad work option: " + k, 2)
+-        return work(sheet, once, max_tasks, poll)
++        return work(sheet, once, max_tasks, poll, max_minutes)
+     if argv[0] == "pull":
+         if len(argv) not in (3, 4) or (len(argv) == 4 and argv[3] != "--output"):
+             die("pull needs <task-id> <dest-dir> [--output]", 2)
+diff --git a/skills/local-queue/tests/run-all.sh b/skills/local-queue/tests/run-all.sh
+index baae9b9..59a501b 100755
+--- a/skills/local-queue/tests/run-all.sh
++++ b/skills/local-queue/tests/run-all.sh
+@@ -82,7 +82,7 @@ assert q["w4"][4] == "BLOCKED" and not q["w4"][5], q["w4"]  # a dep is BLOCKED:
+ assert q["w4"][10] == "\u4f9d\u8cf4 w3-bad BLOCKED", q["w4"]
+ assert db[names[0]][0][9] == "\u7701\u4e0b token\uff08\u4f30\uff09", db[names[0]][0]
+ w1 = q["w1"]
+-assert w1[5] == "testbox" and w1[6] and w1[7].isdigit() and w1[8] == "fake/m" and w1[9] == "42", w1
++assert w1[5] == "testbox" and w1[6] and w1[7].isdigit() and w1[8] == "fake/m" and w1[9] == 42, w1
+ assert w1[10].startswith("PRL PASS"), w1
+ out = db[names[2]]
+ files = [(r[0], r[1]) for r in out[1:]]
+@@ -91,6 +91,70 @@ assert ("w3-bad", "prl-run.log") in files and ("w3-bad", "out/r.txt") not in fil
+ assert [r[2] for r in out if r[:2] == ["w1", "out/r.txt"]] == ["hello w1\n"], out
+ EOF
+ 
++# ---- worker autonomy (LAR): --max-minutes; NEEDS-DECISION and out-of-scope paths never reach the model ----
++# Runs in a subshell so its stub DB, work dir and prl stay out of the tests after it.
++(
++# Each test gets its own stub DB and work dir; the fake prl.sh appends every call to $LAR_CALLS.
++cat > "$T/lar-prl.sh" <<'EOS'
++#!/bin/bash
++d="$2"; id=$(sed -n 's/^task-id: //p' "$d/task.md")
++echo "$id" >> "$LAR_CALLS"
++case "$id" in *slow*) sleep 2 ;; esac
++mkdir -p "$d/out"; printf 'x\n' > "$d/out/a.txt"
++echo "PRL PASS task=$id executor=x phase=local"
++EOS
++export LQ_PRL="$T/lar-prl.sh" LAR_CALLS="$T/lar-calls"
++lar_db() {
++  export LQ_STUB_DB="$T/$1.json" LQ_WORK_DIR="$T/work-$1" LQ_RETRY_MAX=5 LQ_RETRY_WAIT=0
++  unset LQ_STUB_FAIL; rm -f "$LQ_STUB_DB" "$LQ_STUB_DB.fail" "$LQ_STUB_DB.log" "$LAR_CALLS"
++  "$PY" "$Q" init </dev/null >/dev/null || fail "init-$1"
++}
++lar_add() {  # lar_add <id> <extra front matter line> <body>
++  mkdir -p "$T/$1"
++  printf -- '---\ntask-id: %s\nallowed-write: out/, result.md\n%s\n---\n## Goal\nx\n%s\n' "$1" "$2" "$3" > "$T/$1/task.md"
++  printf 'exit 0\n' > "$T/$1/check.sh"
++  "$PY" "$Q" add "$T/$1" --item /x --by y </dev/null >/dev/null || fail "lar-add-$1"
++}
++lar_check() {  # lar_check <id> <status> <summary substring, \u escapes ok>; exit 0 when it matches
++  "$PY" - "$LQ_STUB_DB" "$1" "$2" "$3" <<'EOF'
++import json, sys
++db = json.load(open(sys.argv[1], encoding="utf-8")); n = list(db)
++row = ([r for r in db[n[0]] if r and r[0] == sys.argv[2]][0] + [""] * 11)[:11]
++want = sys.argv[4].encode().decode("unicode_escape")
++sys.exit(0 if row[4] == sys.argv[3].encode().decode("unicode_escape") and want in row[10] else 1)
++EOF
++}
++lar_db lar-mm
++lar_add lar-slow-1 "" ""
++lar_add lar-slow-2 "" ""
++LQ_MINUTE_SECONDS=1 "$PY" "$Q" work --max-minutes 1 --poll 1 </dev/null > "$T/w.out"; rc=$?
++[ "$rc" = 0 ] && grep -q '^LQ WORK STOP reason=max-minutes' "$T/w.out" || fail lar-maxmin-stop
++lar_check lar-slow-1 PASS "PRL PASS" && lar_check lar-slow-2 '\u5f85\u8655\u7406' "" || fail lar-maxmin-stop
++"$PY" "$Q" work --max-minutes abc </dev/null >/dev/null 2>&1; [ "$?" = 2 ] || fail lar-maxmin-bad-arg
++"$PY" "$Q" work --max-minutes 0 </dev/null >/dev/null 2>&1; [ "$?" = 2 ] || fail lar-maxmin-bad-arg
++
++lar_db lar-nd
++lar_add lar-nd-1 "NEEDS-DECISION: pick a or b" ""
++"$PY" "$Q" work --once </dev/null > "$T/w.out" || fail lar-needs-decision
++lar_check lar-nd-1 BLOCKED '\u9700\u8981\u6c7a\u7b56' || fail lar-needs-decision
++[ -e "$LAR_CALLS" ] && fail lar-needs-decision
++
++lar_db lar-os
++lar_add lar-os-1 "" "## Output format
++- \`../evil.txt\` the file"
++lar_add lar-os-2 "" "## Output format
++- /etc/x the file"
++"$PY" "$Q" work --once </dev/null > "$T/w.out" || fail lar-out-of-scope
++lar_check lar-os-1 BLOCKED '\u8d8a\u6b0a' && lar_check lar-os-2 BLOCKED '\u8d8a\u6b0a' || fail lar-out-of-scope
++[ -e "$LAR_CALLS" ] && fail lar-out-of-scope
++
++lar_db lar-in
++lar_add lar-in-1 "" "## Output format
++- \`out/a.txt\` the file"
++"$PY" "$Q" work --once </dev/null > "$T/w.out" || fail lar-in-scope-runs
++lar_check lar-in-1 PASS "PRL PASS" && [ "$(grep -c '' "$LAR_CALLS")" = 1 ] || fail lar-in-scope-runs
++) || exit 1
++
+ # ---- cancel cascades to waiting dependents; worker skips cancelled; list; pull --output; purge ----
+ for t in c1 c2 c3 c4; do mk $t; done
+ "$PY" "$Q" add "$T/c1" --item /x/c --by y </dev/null >/dev/null || fail add-c1
+@@ -561,7 +625,7 @@ done
+ for h in '^### Four classes' '^### Cutting tasks' '^### Re-cut' 'Claude writes `check.sh`'; do
+   grep -q "$h" "$SK" && fail "skill-old-method $h"
+ done
+-grep -q '^version: v0.8.0' "$SK" || fail skill-version
++grep -q "^version: v0.8.4" "$SK" || fail skill-version
+ # LQF-docs-follow-code: SKILL.md, README.md and commands/local-item.md state what the failure report and Stuck do.
+ LQF_STUCK=$(sed -n '/^### Stuck/,/^### Hard limits/p' "$SK")
+ for w in 'prl-failure.txt' '## Failure reason' 'back to Cut' 'no limit' 'shape.md'; do
+@@ -599,7 +663,7 @@ echo "$ST" | grep -Eiq 'local AI|local model|truly cannot|Claude steps in|Claude
+ echo "$ST" | grep -Eiq 'failed rewrites|after (one|two|three|[0-9])|twice|does not count|at most' && fail stuck-no-count
+ grep -q 'pull <task-id> <dest-dir> --output' "$SK" || fail skill-missing-pull-output
+ grep -q 'local-project-run/script local-project-run/config' "$HERE/../script/worker-ctl.sh" || fail worker-ctl-parts
+-grep -q 'once, max_tasks, poll = False, None, 300' "$HERE/../script/queue.py" || fail poll-default-300
++grep -q 'once, max_tasks, poll, max_minutes = False, None, 300, None' "$HERE/../script/queue.py" || fail poll-default-300
+ grep -q 'default 300' "$SK" || fail skill-poll-default
+ sed -n '/^### Collect/,/^### Handoff/p' "$SK" | grep -q 'State Tracker' || fail collect-state-tracker
+ grep -rq 'project-run-local' "$HERE/../SKILL.md" "$HERE/../README.md" "$HERE/../script" && fail old-engine-name
