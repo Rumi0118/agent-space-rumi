@@ -18,6 +18,8 @@
 
 > 2026-10-31 補註（/close-check-rumi 步驟 2）：10202-DT-007 於 2026-10-31T00:30:14+0800 重新快照，71 檔，內容與 2026-10-30T11:23:55 快照逐檔 md5 相同（只更新 `_snapshot.txt` 時間戳），無 `_pending-removal.txt`，無機密（redacted=0）。本表 10202-DT-007 部分維持上方 13:58 補註的狀態：執行 --apply 前需重跑不帶參數的 `/memory-consolidate` 併入。
 
+> 2026-10-31 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-10-31T13:45:56+0800 重新快照（commit `8c27a1f`），72 檔，與 2026-10-30T00:49 快照相比內容相同，只差 `[REDACTED]` 取代字樣（`MEMORY.md`、`feedback_gitlab_secret_scanner_url_pattern.md` 兩處改為保留 `scheme://` 前綴），無 `_pending-removal.txt`。本表 10401 部分維持 2026-10-30 補註的狀態：執行 --apply 前需重跑不帶參數的 `/memory-consolidate`。
+
 ## 計畫表
 
 ### A. 跨機合併條目（11 條）
