@@ -34,6 +34,7 @@
 
 | 項目 | 狀態 |
 |---|---|
+| [/auto-project-run run 模式的待裁決沒有要求附「已試」與「出處」（機制）](archive/done-auto-project-run-pending-ruling-needs-tried-and-source-20261102.md) | done（2026-11-02，SIMPLY PASS；使用者裁示以 /simply-check 代替 gate-qa） |
 | [/auto-project-run 撤下本地佇列的標記沒有失效條件，BLOCKED task 不再上佇列（機制）](archive/done-auto-project-run-queue-withdraw-only-for-current-run-20261030/item.md) | done（2026-10-31，gate-qa PASS round 1） |
 
 ## Blockers

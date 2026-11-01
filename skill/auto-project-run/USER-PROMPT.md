@@ -165,3 +165,23 @@ revert 到原本的方式
 > 給我 prompt
 
 （採用的方式：run-3 的撤下只對本輪 `/project-run` 有效，標記寫「本輪 run 撤下（日期）」；run-5 結果不是 DONE 時刪掉標記、item 回到待辦；review-4 明寫舊標記字樣不是跳過的理由。）
+
+---
+
+## 2026-11-02（待裁決要附已試與出處）
+
+（使用者引用 Claude 對 2026-11-01 run 模式寫下 4 條待裁決的檢討：沒試現成工具就寫待裁決、推翻 item 已裁決的「每次都查」、處理方式新增機制、同一段待裁決貼到多個 item；並附 5 條機制提案。使用者回覆：）
+
+> 我現在是要建立機制
+> 你處理方向不要錯誤
+> 這個幫我在 /home/jenkins/agent-space-rumi/project/space-install
+> 加一個 item 然後解決他
+> 記得參照下面方式處理，不要把機制變複雜
+> /home/jenkins/agent-framework/commands/simply-check.md
+> 先整理狀況在一開始先把需要確認的用 ASK 問我
+
+（Claude 提出最小改法：只改 `commands/auto-project-run.md`，待裁決格式加「已試」「出處」兩欄、不得與已裁決矛盾；review-1 收待裁決時，缺這兩項或與已裁決矛盾的條目不問，改成 `- [x]` 寫「無效待裁決」。不採腳本、subagent、跨 item 比對。使用者在 AskUserQuestion 的回答：）
+
+> 機制範圍：照最小改法（建議）
+> 既有 4 條：交給下一輪 review（建議）
+> 執行流程：改完跑 /simply-check 就收
