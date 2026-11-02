@@ -6,10 +6,11 @@
 
 - 上游 agent-workspace `backup/pre-sync-20261103-013500`（168a92ed）：NAS 主樹上 191 檔他人 WIP（主要是 synocam、token-saving），其中 12 檔與當時上游內容衝突。
 - 本地 agent-framework（10202-DT-007 clone，未推上游）`backup/pre-sync-20261103-014349`（54f490a）與 `backup/pre-sync-20261103-015241`（f20bcab）：他人 session 直接在本地 clone 做的 commit「project-run b5」，16 檔，兩個分支內容相同。
+- 上游 agent-framework `backup/pre-sync-20261103-021608`（4ad6337）：02:08 出現在 NAS 主樹、未提交的 `skills/local-ai-delegate/{SKILL.md,USER-PROMPT.md,config/defaults.env}` 修改（3 檔 +26/-3，`DELEGATE_MODELS` 改為多個 opencode 免費模型、USER-PROMPT 追加原話）。02:16 收尾複查時發現，備份後已還原 NAS 主樹；檔案另複製一份在 NAS `/tmp/git-fix-20261103/fw-20261103-021608/`。可能與 [[close-check-rumi-item-20261031-135200-f7a3-fw-local-clone-dirty-local-ai-delegate-v0100-uncommitted]] 是同一份工作。
 - 本地 agent-workspace clone 有一個空的 `backup/pre-sync-20261103-014349`（33abf9a3，與當時 HEAD 同內容），`git branch -D` 被 permission hook 擋下未刪。
 
 ```reverify
-manual: 上游 agent-workspace `git ls-remote origin 'refs/heads/backup/pre-sync-20261103-013500'` 已無結果（已合併後刪除）；10202-DT-007 上 `git -C ~/.claude/agent-framework branch --list 'backup/pre-sync-20261103-*'` 與 `git -C ~/.claude/agent-workspace branch --list 'backup/pre-sync-20261103-*'` 都為空
+manual: 上游 agent-workspace `git ls-remote origin 'refs/heads/backup/pre-sync-20261103-013500'` 與上游 agent-framework `git ls-remote origin 'refs/heads/backup/pre-sync-20261103-021608'` 都已無結果（已合併後刪除）；10202-DT-007 上 `git -C ~/.claude/agent-framework branch --list 'backup/pre-sync-20261103-*'` 與 `git -C ~/.claude/agent-workspace branch --list 'backup/pre-sync-20261103-*'` 都為空
 ```
 
 ## 為什麼 agent 不能直接處理
@@ -21,6 +22,7 @@ manual: 上游 agent-workspace `git ls-remote origin 'refs/heads/backup/pre-sync
 ## 建議下一步
 
 1. 在 NAS agent-workspace 查看 `git diff origin/master...backup/pre-sync-20261103-013500 --stat`，挑出仍要的檔案合回主線，處理完刪掉上游分支。
-2. 在 10202-DT-007 確認 project-run b5（f20bcab）是否已由原 session 另外發布；未發布就走 `synology-agent-script` `git-sync-upload-ahead`，之後刪除兩個本地 backup 分支。
-3. 使用者手動執行 `git -C ~/.claude/agent-workspace branch -D backup/pre-sync-20261103-014349`。
-4. 相關：[[todo-git-fix-snapshot-backup-branch-20261103]]（備份 plumbing 待腳本化）。
+2. 在 NAS agent-framework 用 `git diff origin/master backup/pre-sync-20261103-021608` 檢視 local-ai-delegate 修改，由原 session 或使用者決定發布或捨棄，處理完刪掉上游分支。
+3. 在 10202-DT-007 確認 project-run b5（f20bcab）是否已由原 session 另外發布；未發布就走 `synology-agent-script` `git-sync-upload-ahead`，之後刪除兩個本地 backup 分支。
+4. 使用者手動執行 `git -C ~/.claude/agent-workspace branch -D backup/pre-sync-20261103-014349`。
+5. 相關：[[todo-git-fix-snapshot-backup-branch-20261103]]（備份 plumbing 待腳本化）。
