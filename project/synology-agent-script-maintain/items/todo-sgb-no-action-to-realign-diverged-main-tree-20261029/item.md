@@ -69,6 +69,15 @@ source: /project-run 2026-10-29（git-sync-upload-ahead v1.4.0 收尾發布時�
 | 10 | 發布前沒有在本機掃 secret 字樣，commit 被上游擋下才改寫歷史，是這次分岔的起因（見 `[[todo-sgb-wrapper-trusts-origin-as-upstream-20261029]]` 同批 item）。 | 範圍外：根因陳述，「建議下一步」只要求對齊動作，不要求掃描機制 |
 | 11 | 結果：asset-maintenance 的 review 寫入（STATE.md、6 個 tracked item 為 ` M`，其餘 59 檔為 `??`）留在 agent-workspace NAS 主樹，沒有 commit，review-6 以 BLOCKED 結束。 | 範圍外：現況陳述；其中「未追蹤檔不被動作吃掉」見 4 |
 
+## State Tracker
+- Current step: branch b1 COMPLETE; next commit + publish, then the section 3 association check, after-change regression, `check-gate-ready.ps1`, `/gate-qa`.
+- Next step: commit and publish b1, run `check-references.ps1`, after-change `run-self-tests.ps1` and `run-offline.ps1`, then `check-gate-ready.ps1 -BaseRef 47ffb8f`.
+- Blockers: none.
+
+| branch | status | commit |
+|---|---|---|
+| b1 | COMPLETE (execute-item exec-20261102-sgb-realign-main-tree-b1) | PENDING-SHA |
+
 ## Session Log
 
 - 2026-11-02 /simply-check（fresh 唯讀 subagent，依 `[[simply-check]]`）答案行原樣：
@@ -170,7 +179,138 @@ Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/r
 ```
 exit=0
 
+Label: branch-behavior
+Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/rumilu/.claude/agent-space-rumi/skill/synology-git-backend/tests/self/realign-main-tree-behavior.ps1
+```text
+PASS: realign-main-tree proof behaves
+```
+exit=0
 
+Label: branch-static-v2270
+Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/rumilu/.claude/agent-space-rumi/skill/synology-git-backend/tests/self/synology-git-backend-realign-main-tree-v2270.ps1
+```text
+PASS: realign-main-tree registered and documented, v2.27.0
+```
+exit=0
+
+Label: branch-version
+Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/rumilu/.claude/agent-space-rumi/skill/synology-git-backend/tests/self/version-above-baseline.ps1
+```text
+PASS: backend 2.27.0, wrapper 1.4.0, all versions consistent
+```
+exit=0
+
+Label: branch-dryrun-contract
+Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/rumilu/.claude/agent-space-rumi/skill/synology-git-backend/tests/dryrun-contract.tests.ps1
+```text
+PASS table covers every $mutatingActions member
+PASS write (blocked): state before == after (NAS tree/index/refs, upstream refs, clone, lock)
+PASS write (blocked): no write-type remote command and no scp
+PASS write (blocked): last output line is JSON with all 12 fields
+PASS write (blocked): result action is write
+PASS write: blocked exits non-zero, BLOCKED, DRYRUN_UNSUPPORTED, names a safe next action
+PASS remove (rehearsal): state before == after (NAS tree/index/refs, upstream refs, clone, lock)
+PASS remove (rehearsal): no write-type remote command and no scp
+PASS remove (rehearsal): last output line is JSON with all 12 fields
+PASS remove (rehearsal): result action is remove
+PASS remove: rehearsal exits 0, COMPLETED, DRYRUN_OK, nothing published, no side effects, no commit
+PASS remove: rehearsal prints the plan (DRY RUN)
+PASS move (rehearsal): state before == after (NAS tree/index/refs, upstream refs, clone, lock)
+PASS move (rehearsal): no write-type remote command and no scp
+PASS move (rehearsal): last output line is JSON with all 12 fields
+PASS move (rehearsal): result action is move
+PASS move: rehearsal exits 0, COMPLETED, DRYRUN_OK, nothing published, no side effects, no commit
+PASS move: rehearsal prints the plan (DRY RUN)
+PASS publish (rehearsal): state before == after (NAS tree/index/refs, upstream refs, clone, lock)
+PASS publish (rehearsal): no write-type remote command and no scp
+PASS publish (rehearsal): last output line is JSON with all 12 fields
+PASS publish (rehearsal): result action is publish
+PASS publish: rehearsal exits 0, COMPLETED, DRYRUN_OK, nothing published, no side effects, no commit
+PASS publish: rehearsal prints the plan (DRY RUN)
+PASS archive-plan (blocked): state before == after (NAS tree/index/refs, upstream refs, clone, lock)
+PASS archive-plan (blocked): no write-type remote command and no scp
+PASS archive-plan (blocked): last output line is JSON with all 12 fields
+PASS archive-plan (blocked): result action is archive-plan
+PASS archive-plan: blocked exits non-zero, BLOCKED, DRYRUN_UNSUPPORTED, names a safe next action
+PASS revert-and-sync (rehearsal): state before == after (NAS tree/index/refs, upstream refs, clone, lock)
+PASS revert-and-sync (rehearsal): no write-type remote command and no scp
+PASS revert-and-sync (rehearsal): last output line is JSON with all 12 fields
+PASS revert-and-sync (rehearsal): result action is revert-and-sync
+PASS revert-and-sync: rehearsal exits 0, COMPLETED, DRYRUN_OK, nothing published, no side effects, no commit
+PASS revert-and-sync: rehearsal prints the plan (DRY RUN)
+PASS push-files (blocked): state before == after (NAS tree/index/refs, upstream refs, clone, lock)
+PASS push-files (blocked): no write-type remote command and no scp
+PASS push-files (blocked): last output line is JSON with all 12 fields
+PASS push-files (blocked): result action is push-files
+PASS push-files: blocked exits non-zero, BLOCKED, DRYRUN_UNSUPPORTED, names a safe next action
+PASS delete-branch (blocked): state before == after (NAS tree/index/refs, upstream refs, clone, lock)
+PASS delete-branch (blocked): no write-type remote command and no scp
+PASS delete-branch (blocked): last output line is JSON with all 12 fields
+PASS delete-branch (blocked): result action is delete-branch
+PASS delete-branch: blocked exits non-zero, BLOCKED, DRYRUN_UNSUPPORTED, names a safe next action
+PASS write-commit (blocked): state before == after (NAS tree/index/refs, upstream refs, clone, lock)
+PASS write-commit (blocked): no write-type remote command and no scp
+PASS write-commit (blocked): last output line is JSON with all 12 fields
+PASS write-commit (blocked): result action is write-commit
+PASS write-commit: blocked exits non-zero, BLOCKED, DRYRUN_UNSUPPORTED, names a safe next action
+PASS remove-commit (rehearsal): state before == after (NAS tree/index/refs, upstream refs, clone, lock)
+PASS remove-commit (rehearsal): no write-type remote command and no scp
+PASS remove-commit (rehearsal): last output line is JSON with all 12 fields
+PASS remove-commit (rehearsal): result action is remove-commit
+PASS remove-commit: rehearsal exits 0, COMPLETED, DRYRUN_OK, nothing published, no side effects, no commit
+PASS remove-commit: rehearsal prints the plan (DRY RUN)
+PASS nas-commit-native (rehearsal): state before == after (NAS tree/index/refs, upstream refs, clone, lock)
+PASS nas-commit-native (rehearsal): no write-type remote command and no scp
+PASS nas-commit-native (rehearsal): last output line is JSON with all 12 fields
+PASS nas-commit-native (rehearsal): result action is nas-commit-native
+PASS nas-commit-native: rehearsal exits 0, COMPLETED, DRYRUN_OK, nothing published, no side effects, no commit
+PASS nas-commit-native: rehearsal prints the plan (DRY RUN)
+PASS sync-upload-ahead (blocked): state before == after (NAS tree/index/refs, upstream refs, clone, lock)
+PASS sync-upload-ahead (blocked): no write-type remote command and no scp
+PASS sync-upload-ahead (blocked): last output line is JSON with all 12 fields
+PASS sync-upload-ahead (blocked): result action is sync-upload-ahead
+PASS sync-upload-ahead: blocked exits non-zero, BLOCKED, DRYRUN_UNSUPPORTED, names a safe next action
+PASS rebase-continue (blocked): state before == after (NAS tree/index/refs, upstream refs, clone, lock)
+PASS rebase-continue (blocked): no write-type remote command and no scp
+PASS rebase-continue (blocked): last output line is JSON with all 12 fields
+PASS rebase-continue (blocked): result action is rebase-continue
+PASS rebase-continue: blocked exits non-zero, BLOCKED, DRYRUN_UNSUPPORTED, names a safe next action
+PASS merge-ff (blocked): state before == after (NAS tree/index/refs, upstream refs, clone, lock)
+PASS merge-ff (blocked): no write-type remote command and no scp
+PASS merge-ff (blocked): last output line is JSON with all 12 fields
+PASS merge-ff (blocked): result action is merge-ff
+PASS merge-ff: blocked exits non-zero, BLOCKED, DRYRUN_UNSUPPORTED, names a safe next action
+PASS realign-main-tree (blocked): state before == after (NAS tree/index/refs, upstream refs, clone, lock)
+PASS realign-main-tree (blocked): no write-type remote command and no scp
+PASS realign-main-tree (blocked): last output line is JSON with all 12 fields
+PASS realign-main-tree (blocked): result action is realign-main-tree
+PASS realign-main-tree: blocked exits non-zero, BLOCKED, DRYRUN_UNSUPPORTED, names a safe next action
+PASS fetch-upstream-ref (rehearsal): state before == after (NAS tree/index/refs, upstream refs, clone, lock)
+PASS fetch-upstream-ref (rehearsal): no write-type remote command and no scp
+PASS fetch-upstream-ref (rehearsal): last output line is JSON with all 12 fields
+PASS fetch-upstream-ref (rehearsal): result action is fetch-upstream-ref
+PASS fetch-upstream-ref: rehearsal exits 0, COMPLETED, DRYRUN_OK, nothing published, no side effects, no commit
+PASS fetch-upstream-ref: rehearsal prints the plan (DRY RUN)
+PASS control: a real remove changes the snapshot (the comparison can discriminate)
+PASS
+```
+exit=0
+
+Label: branch-live-rm
+Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/rumilu/.claude/agent-space-rumi/skill/synology-git-backend/tests/realign-main-tree.tests.ps1
+```text
+--- RM1 superseded local commits
+--- RM2 unsuperseded local commit
+--- RM3 detached HEAD
+--- RM4 dirty tracked file
+--- RM5 untracked file preserved
+--- RM6 already at upstream tip
+GREEN: all scenarios passed
+```
+exit=0
+- 2026-11-02 execute-division (inside /project-run, nobody asked): Reuse: no existing asset covers it; the action extends `synology-git-backend.ps1` (SPEC 2 principle 1) and its pure proof function lives in the existing `upstream-baseline.ps1`. Plan and Divide: the work is one unit, so one branch `b1` (execute-target baseline `47ffb8f`): action + proof function + three tests + SKILL/README/SPEC sync. Dispatch: b1 goes to execute-item, context `exec-20261102-sgb-realign-main-tree-b1`, 39 items = `b1` (covers plan-result#0..7, verified by `verify.ps1`) plus 38 README bullet coverage items from the Coverage pass (checked by `verify-readme.ps1`; only README bullets 2 and 10, the action count and the version sync, may change and must name `realign-main-tree`).
+- 2026-11-02 RED/GREEN honesty note: the implementation and its tests were written before the execute-item context, so the item-level RED is shown afterwards: `verify.ps1` on a git worktree of `47ffb8f` (no implementation) printed 9 `RED:` lines and exited 1 (missing tests, header and describe not 2.27.0, SKILL.md version, SKILL.md and README lacking `realign-main-tree`, SPEC row missing), and `verify-readme.ps1 -Index 2` and `-Index 10` exited 1 on that tree; the 36 other coverage items had their artifact absent before creation (structural RED). The behavior test itself was seen RED (CommandNotFound) before the proof function existed, see the record above. On the working tree `verify.ps1` printed GREEN (exit 0) and all 38 `cov` scripts exited 0.
+- Machine COMPLETE record (~/.claude/executions/_audit.log): 2026-11-02T10:45:00Z	exec-20261102-sgb-realign-main-tree-b1	COMPLETE	items=39	user_prompt_hash=ba1cad0b
 
 ## Contract review log
 

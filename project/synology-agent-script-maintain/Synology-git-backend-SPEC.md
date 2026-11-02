@@ -67,6 +67,7 @@
 | 範圍外變更阻擋 scoped publish | 先檢查 `-IgnoreNoise` 的適用條件 |
 | 驗證第二跳 | `verify-published` |
 | 檢查 NAS 工作樹與同步狀態 | `nas-rev-sync` |
+| NAS 主工作樹與上游分歧（HEAD 有上游沒有的 commit） | `realign-main-tree` |
 
 以上為選擇指引，正式契約以實際實作及測試為準。
 

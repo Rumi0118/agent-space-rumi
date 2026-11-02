@@ -1,4 +1,4 @@
-# synology-git-backend.ps1  (v2.26.0)
+# synology-git-backend.ps1  (v2.27.0)
 #
 # v2.26.0 (sidecar-free upload): with -BaseCommit, write, write-commit, push-files and sync-upload-ahead (every mode) are judged by the
 # upload guard only (Assert-UploadBasedOnUpstream, SPEC section 4); the .basehash sidecar check (Assert-BaselineAllowsWrite) is skipped, so a
@@ -443,7 +443,7 @@
 
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref')]
+    [ValidateSet('status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref','realign-main-tree')]
     [string]$Action,
 
     # Connection identity (mandatory except when Action = describe)
@@ -497,8 +497,8 @@ if ($Action -eq 'describe') {
     $meta = [ordered]@{
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
-        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard')
-        version         = '2.26.0'
+        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard')
+        version         = '2.27.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -508,7 +508,7 @@ if ($Action -eq 'describe') {
 # Every member of $mutatingActions ends in Write-SgbResult (success, no-op, partial, blocked, failed): its last
 # stdout line is the 12-field JSON result and the process exit code follows the status one-to-one:
 # COMPLETED 0, ALREADY_SYNCED 0, FAILED 1, BLOCKED 2, PARTIAL 3. There is no second result-output path.
-$mutatingActions = @('write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue', 'merge-ff', 'fetch-upstream-ref')
+$mutatingActions = @('write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue', 'merge-ff', 'fetch-upstream-ref', 'realign-main-tree')
 $script:SgbState = @{ Commit = $null; Published = $false; Verified = $false; Noop = $false; Partial = $false; Branch = $null; SideEffects = (New-Object System.Collections.ArrayList) }
 $script:SgbExit = 0
 $script:SgbExitCodes = @{ COMPLETED = 0; ALREADY_SYNCED = 0; FAILED = 1; BLOCKED = 2; PARTIAL = 3 }
@@ -2758,6 +2758,44 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
         $script:SgbState.Commit = $mfHead
         Add-SgbSideEffect "fast-forwarded $mfCur to $mfTarget on the NAS main tree (not pushed)"
         Write-SgbResult
+        }
+    }
+
+    'realign-main-tree' {
+        # v2.27.0: align a diverged NAS main tree (HEAD has commits upstream does not) to the freshly fetched upstream tip,
+        # but only when every path each <tip>..HEAD commit touched already has the identical blob at the tip. Otherwise it
+        # stops and lists commit / path / kind; HEAD, index, working files and branches stay as they were. Needs a clean
+        # tracked tree and a branch checkout; untracked files are kept. Holds the lock. No -DryRun rehearsal (BLOCKED).
+        $rmCur = Invoke-SSH-Silent -RemoteCmd "cd '$RemoteRoot' && git symbolic-ref --short -q HEAD"
+        if (-not $rmCur) { throw 'realign-main-tree refused: the NAS main tree is on a detached HEAD.' }
+        $rmDirty = Invoke-SSH-Silent -RemoteCmd "cd '$RemoteRoot' && git status --porcelain --untracked-files=no" -ZeroExpected
+        if ($rmDirty) { throw "realign-main-tree refused: the NAS main tree has uncommitted changes:`n$rmDirty" }
+        $rmRun = New-RemoteGitRunner
+        $rmTip = Get-UpstreamTip -RunGit $rmRun -Remote $UpstreamRemote -Branch $rmCur
+        if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
+        $rmOld = (Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git rev-parse HEAD" -Desc 'rev-parse HEAD (before)').Trim()
+        $script:SgbState.Branch = $rmCur
+        if ($rmOld -eq $rmTip.Sha) {
+            Write-Output "OK realign-main-tree: $rmCur is already at upstream $($rmTip.Sha); nothing to align."
+            $script:SgbState.Noop = $true
+            $script:SgbState.Commit = $rmOld
+            Write-SgbResult
+        } else {
+            $rmProof = Test-CommitsSupersededByUpstream -RunGit $rmRun -Head $rmOld -Tip $rmTip.Sha
+            if (-not $rmProof.Ok) {
+                Write-Output "realign-main-tree refused: $(@($rmProof.Diffs).Count) path(s) in local-only commits differ from upstream $($rmTip.Sha); nothing was changed."
+                foreach ($d in $rmProof.Diffs) { Write-Output "  $($d.Commit) $($d.Path) [$($d.Kind)]" }
+                Write-SgbResult -Status 'BLOCKED' -Code 'LOCAL_COMMITS_NOT_SUPERSEDED' -SafeNext 'publish or discard-by-decision the listed local-only changes yourself (they are not on upstream), then re-run realign-main-tree'
+            } else {
+                Write-Output "=== align $rmCur from $rmOld to upstream $($rmTip.Sha) ($($rmProof.CommitCount) local-only commit(s) proven superseded) ==="
+                Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git checkout -q -B '$rmCur' $($rmTip.Sha)" -Desc "align $rmCur to upstream tip" | Out-Null
+                $rmNow = (Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git rev-parse HEAD" -Desc 'rev-parse HEAD (after)').Trim()
+                if ($rmNow -ne $rmTip.Sha) { throw "realign-main-tree: HEAD is $rmNow after the alignment, expected $($rmTip.Sha)." }
+                Write-Output "OK realign-main-tree: $rmCur was $rmOld, is now $rmNow (upstream tip). Nothing was pushed."
+                $script:SgbState.Commit = $rmNow
+                Add-SgbSideEffect "aligned $rmCur on the NAS main tree from $rmOld to upstream $rmNow (old HEAD stays reachable by sha)"
+                Write-SgbResult
+            }
         }
     }
 

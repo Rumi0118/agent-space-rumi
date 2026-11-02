@@ -1,4 +1,4 @@
-# upstream-baseline.ps1 (v2.25.0)
+# upstream-baseline.ps1 (v2.27.0)
 # Dot-sourced by synology-git-backend.ps1. Pure functions, no ssh of their own: every git call goes through a
 # -RunGit scriptblock that takes an argument array and returns @{ Code = <int>; Out = <string> }, so the same logic
 # runs against the NAS main tree (via the backend's ssh runner) and against a temporary local repo in tests.
@@ -301,4 +301,30 @@ function Restore-PublishedLocalCopies {
             Write-Output "RESTORED: $rel"
         }
     } finally { $ErrorActionPreference = $prevEAP }
+}
+
+function Test-CommitsSupersededByUpstream {
+    # realign-main-tree proof: for every commit in <Tip>..<Head>, every path it touched must have the same blob at
+    # <Tip> (or be absent at both). Returns Ok, CommitCount and Diffs (Commit, Path, Kind). Reads only; never writes.
+    param([scriptblock]$RunGit, [string]$Head, [string]$Tip)
+    foreach ($s in @($Head, $Tip)) { if ($s -notmatch '^[0-9a-f]{40}$') { throw "not a full commit sha: '$s'" } }
+    $l = & $RunGit @('rev-list', '--reverse', "$Tip..$Head")
+    if ($l.Code -ne 0) { throw "git rev-list failed: $($l.Out)" }
+    $commits = @("$($l.Out)" -split "`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+    $diffs = @()
+    foreach ($c in $commits) {
+        $t = & $RunGit @('-c', 'core.quotepath=false', 'diff-tree', '--no-commit-id', '--name-only', '-r', '--no-renames', '--root', '-m', $c)
+        if ($t.Code -ne 0) { throw "git diff-tree failed for ${c}: $($t.Out)" }
+        $paths = @("$($t.Out)" -split "`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Select-Object -Unique)
+        foreach ($p in $paths) {
+            $cb = & $RunGit @('rev-parse', '--verify', '-q', "${c}:$p")
+            $tb = & $RunGit @('rev-parse', '--verify', '-q', "${Tip}:$p")
+            $cs = if ($cb.Code -eq 0) { "$($cb.Out)".Trim() } else { $null }
+            $ts = if ($tb.Code -eq 0) { "$($tb.Out)".Trim() } else { $null }
+            if ($cs -eq $ts) { continue }
+            $kind = if (-not $cs) { 'deleted-in-commit-but-present-at-tip' } elseif (-not $ts) { 'missing-at-tip' } else { 'content-differs' }
+            $diffs += [pscustomobject]@{ Commit = $c; Path = $p; Kind = $kind }
+        }
+    }
+    return [pscustomobject]@{ Ok = ($diffs.Count -eq 0); CommitCount = $commits.Count; Diffs = $diffs }
 }

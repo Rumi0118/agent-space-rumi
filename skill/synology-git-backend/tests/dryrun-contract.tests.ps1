@@ -71,6 +71,7 @@ try {
         'sync-upload-ahead'  = @('blocked',   @('-FileMapFile', $map, '-Message', 'dry'))
         'rebase-continue'    = @('blocked',   @('-BranchName', 'master'))
         'merge-ff'           = @('blocked',   @('-BranchName', 'side'))
+        'realign-main-tree'  = @('blocked',   @())
         'fetch-upstream-ref' = @('rehearsal', @('-LocalRepo', $fx.Clone, '-BranchName', 'master'))
     }
     # the table must cover exactly the backend's $mutatingActions

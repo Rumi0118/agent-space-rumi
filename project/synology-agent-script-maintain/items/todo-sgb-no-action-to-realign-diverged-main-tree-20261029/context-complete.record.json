@@ -1,0 +1,1535 @@
+{
+ "execution_id": "exec-20261102-sgb-realign-main-tree-b1",
+ "created_at": "2026-11-02T10:30:00Z",
+ "status": "COMPLETE",
+ "user_prompt": {
+  "raw": "item todo-sgb-no-action-to-realign-diverged-main-tree-20261029 (verbatim instruction in item.md)",
+  "captured_at": "2026-11-02T10:30:00Z"
+ },
+ "purposes": [
+  {
+   "slug": "plan-result",
+   "source_path": "item.md#Contract",
+   "content": "- `realign-main-tree` 已登記在 `[ValidateSet]`、`$mutatingActions`、`describe` 的 `capabilities`，且有對應的 action 區塊；evidence：`tests/self/synology-git-backend-realign-main-tree-v2270.ps1` 的結束碼 0，記在 `## Session Log`。\n- 證明通過時對齊：每個 `<上游 tip>..HEAD` 的 commit 所動到的每個路徑，在該 commit 的 blob 與上游 tip 的 blob 相同（兩邊都不存在也算相同）、主樹已追蹤檔乾淨，動作才把主樹目前分支與已追蹤工作檔移到上游 tip、印出對齊前的 HEAD sha、結束碼 0；evidence：`tests/self/realign-main-tree-behavior.ps1`（臨時 git repo、本機 bare 上游，含 ahead 3／behind 4 且 3 個 commit 被上游改寫取代的分岔案例，該檔結束碼 0 即所有案例通過）的結束碼 0，與 `tests/realign-main-tree.tests.ps1`（場景 RM1 至 RM6 全部通過時結束碼才為 0）的結束碼 0，記在 `## Session Log`。\n- 證明不通過時停下：任一 commit 動到的任一路徑，其 blob 與上游 tip 不同時，動作以非 0 結束、輸出逐條列出 commit sha、路徑與差異種類，主樹 HEAD、index、工作檔與所有分支在動作前後逐一相同；evidence：同上兩支測試檔（`tests/self/realign-main-tree-behavior.ps1` 含未取代案例、`tests/realign-main-tree.tests.ps1` 含 RM2；各檔任一案例失敗結束碼即非 0）的結束碼 0，測試內以前後 `rev-parse HEAD`、`git status --porcelain` 與 `git diff` 比對。\n- 拒絕與保留：HEAD 為 detached、或已追蹤檔有未提交修改時拒絕、不動任何東西；主樹的未追蹤檔在成功對齊後仍在原處、內容不變；evidence：`tests/realign-main-tree.tests.ps1`（內含場景 RM3 detached、RM4 已追蹤檔髒、RM5 未追蹤檔保留，任一失敗結束碼即非 0）的結束碼 0。\n- 重試先查狀態（SPEC §3、§7）：HEAD 已等於上游 tip 時回 `ALREADY_SYNCED`、不做任何寫入；evidence：`tests/realign-main-tree.tests.ps1`（內含場景 RM6，任一場景失敗結束碼即非 0）的結束碼 0。\n- `-DryRun` 依 SPEC §5：`realign-main-tree -DryRun` 以非 0 結束並回 `DRYRUN_UNSUPPORTED` BLOCKED、零副作用，且不取遠端鎖、不 fetch；evidence：`tests/dryrun-contract.tests.ps1` 的結束碼 0（該測試對 `$mutatingActions` 每個成員驗證 `-DryRun`，新動作在內），記在 `## Session Log`。\n- 文件同步（SPEC §8）：SKILL.md 與 README.md 各自記載 `realign-main-tree`、v2.27.0、`27 contract actions`／`27 個契約動作`與兩支新測試檔名；SPEC §4 表格有一列以 `realign-main-tree` 為「優先評估的既有 action」；header、`describe` 的 `version`、SKILL.md frontmatter 三處皆 v2.27.0；evidence：`tests/self/synology-git-backend-realign-main-tree-v2270.ps1` 與 `tests/self/version-above-baseline.ps1` 的結束碼 0。\n- 回歸：本次造成的紅為零；evidence：改前改後各跑一次 `run-self-tests.ps1` 對 `skill/synology-git-backend` 的 `SELF-TESTS-EXIT:` 行，與 `tests/run-offline.ps1` 的結束碼，改前就紅的另開 todo、記在 `## Session Log`。"
+  },
+  {
+   "slug": "synology-git-backend",
+   "source_path": "C:/Users/rumilu/.claude/agent-space-rumi/skill/synology-git-backend/README.md",
+   "content": "# synology-git-backend\n\n- 這是 script 資產（class: script），主體是 `synology-git-backend.ps1`，透過 SSH 對 Jenkins host 上的 git working tree 做遠端 git 操作，服務 `asset-storage-path` SKILL 的 synology-git backend 契約\n- 資產骨架符合 [[asset-set]] v0.9+ functional-kind 三檔（README.md / USER-PROMPT.md / SKILL.md），不保留 CHANGELOG.md / CHECKLIST.md / PURPOSE.md / KNOWLEDGE.md（git history 是 audit trail；caveat 一律進個人 LLM wiki，asset-set v0.8.0 起 KNOWLEDGE.md 退役）\n- `synology-git-backend.ps1` 提供 26 個契約動作（status / read / write / list / remove / move / publish / describe / rev-parse / diff-paths / find / grep / log / archive-plan / revert-and-sync / push-files / verify-published / delete-branch / write-commit / remove-commit / nas-rev-sync / nas-commit-native / sync-upload-ahead / rebase-continue / merge-ff / fetch-upstream-ref），寫入類動作全部帶 baseline-guard（`remove`/`remove-commit`/`nas-commit-native` 除外——刪除操作、以及直接 commit 既有 dirty 內容的操作，沒有單一「新內容」blob 可比對雜湊，語意由 SKILL.md 定義）\n- 新增 `write-commit` 動作（v2.10.0+）：單檔「baseline 新鮮度檢查→scp→scoped commit→push」原子動作，全程持有同一把 remote-mutex，消除既有 write 與 publish 分兩次獨立呼叫時、兩個 session 交錯編輯同一檔案互相覆蓋的競爭窗口；baseline 不符時額外把當下 remote 內容下載到 `<LocalFile>.remote-latest` 供直接讀取，不自動 merge、不自動重試；push 步驟（非 `pull --rebase` 步驟）失敗只印警告，本地 commit 已成立不受影響\n- 新增 `remove-commit` 動作（v2.11.0+）：單路徑「確認存在（已不存在則 idempotent 成功）→ git rm →（可選 `-Paths` 併入同批已寫入路徑）→ scoped commit → push」原子動作，全程持有同一把 remote-mutex，消除既有 `remove` 與 `publish` 分兩次獨立呼叫時、中途中斷導致「已刪除但未 commit」中間態的風險；沒有待 commit 變更時直接回報 idempotent no-op，不產生空 commit；push 步驟失敗同樣只印警告不回滾。設計 Contract 見 `07-plans/skills-delete-atomic-remove-commit/skills-delete-atomic-remove-commit.md`\n- publish -Paths 精準 scope（v2.1.0+）：`git commit -F msg -- <paths>` 只 commit 指定路徑，不會誤帶走 remote index 上其他 staged 檔\n- publish 新增 `-IgnoreNoise` partial-force（v2.9.0+）：caller 明確表態時，noise-guard 從硬性拒絕降級為只 commit `-Paths` 指定範圍、noise 保持不動；每次使用寫入一筆稽核紀錄（呼叫者/路徑/時間），不帶旗標時行為不變\n- 新增 `verify-published` 動作（v2.9.0+，v2.21.0 改為以上游為基準）：這條 repo 是兩跳鏡像（本機 → jenkins host → 真上游 `git.synology.inc`），本動作 fetch 上游後檢查 commit（預設為主樹 HEAD，或 `-Commit <sha>`）是否在上游裡，不在即回報失敗（`NOT PUSHED TO UPSTREAM` 或 `MAIN TREE LAGS UPSTREAM`），補上先前只驗證得到第一跳的缺口\n- 新增 `delete-branch` 動作（v2.9.0+）：一次處理分支刪除的兩跳（`push --delete` 清第二跳、`branch -d` 清第一跳），並提醒呼叫端自己的開發機仍需 `git fetch --prune`\n- `hooks/hook-pretooluse-version-check.ps1`（PreToolUse version-check hook）保留在資產內並附測試 `tests/hook-version-check.tests.ps1`，但目前未在 `~/.claude/settings.json` 註冊，不會被呼叫；它讀 `auto-sync-cache.json`，屬選用\n- Header 版本、`describe` 輸出的 `version`、SKILL.md frontmatter `version` 三處必須一致；三者目前已一併收斂到 v2.26.0（v2.26.0：帶 `-BaseCommit` 時上傳守門只看上游、不再看 `.basehash` sidecar，缺 sidecar、sidecar 過時或殘留舊 sidecar 都不再被拒，新測試 `tests/sidecar-free-upload.tests.ps1`；前一版 v2.25.0 讓 `fetch-upstream-ref` 與 `merge-ff` 取得真正的上游 tip：NAS 主工作樹落後時報 `MAIN TREE LAGS UPSTREAM`，`merge-ff` 以 HEAD 實測核對；前一版 v2.24.1 為 SPEC gate 最終修正：所有重試路徑先查狀態再動作（revert-and-sync、rebase-continue、merge-ff、delete-branch 無事可做回 ALREADY_SYNCED，detached push 與 temp-worktree 建立重試先探測），push 後探測未確認上游 tip 的發布回 PARTIAL / PUBLISHED_UNVERIFIED 而非 COMPLETED，SKILL.md 的 `-Force` 與 COMPLETED 敘述更正，新增 permission hook 呼叫形式測試；v2.24.0 為文件與死碼清理：移除只作用於舊 claude-skills repo 的 taxonomy rule engine 與 auto-skill-sync 死碼、companion 腳本退役移入 `archive/`、SKILL.md 新增 action 選擇表，各 action 行為不變；publish 的 pull 步驟自 AC5 起不再使用 `--autostash`（下列 v2.17.0／v2.18.1 為當時的歷史描述）；v2.23.0 在 `sync-upload-ahead` 發布成功後，對 FileMap 的 `local` 若是本機 clone 內該已發布路徑的工作副本且 blob 與發布 commit 相同就還原（印 `RESTORED:`），blob 不同只印 `LEFT:` 不動，發布流程不再在 clone 留下已發布檔的未提交副本，測試 `tests/self/publish-restore-local-copy.ps1`；v2.22.1 修正 `fetch-upstream-ref` 在沒有 config.json、不帶身分參數時仍先讀身分設定而失敗：local-only 判斷移到讀 config 之前，其他 action 行為不變，測試 `tests/self/fetch-upstream-ref-no-identity-config.ps1`；v2.22.0 新增 Upload guard（見下一條）；v2.21.0 新增 Upstream baseline rule（見下一條）；v2.20.0 新增 `read -Ref`：`-Action read -Ref <ref>` 讀取該 ref 已 commit 的內容並登記同一基準的 baseline，詳見下一條；v2.19.0 新增 `merge-ff`：NAS 主工作樹乾淨時，用 `git merge --ff-only` 把 NAS 側分支（裸名稱）或剛 fetch 的上游（`origin/<目前分支>`）快轉進目前分支，不 push；髒樹、detached HEAD、分支不存在、非 HEAD 後代一律拒絕；`delete-branch` 遇到上游沒有的 NAS 專屬分支時略過第二跳、仍刪本地；測試 `tests/merge-ff.tests.ps1`（live NAS 拋棄式 repo）；v2.18.1 為 `rebase-continue` 推送補強：卡住期間上游前進導致 push 被拒時，照 publish 的 pull 步驟（`pull --rebase --autostash`）整合一次再推，整合又衝突就停在 rebase 中並列出未合併檔，改好後再跑一次；已無 rebase 但有未推 commit 時直接走推送段、不需 `-Paths`；測試 `tests/rebase-continue.tests.ps1` R5／R6；v2.18.0 新增 `rebase-continue`：NAS 主工作樹停在 rebase 衝突時，先用 `write` 把衝突檔改好，再用本動作收尾；`-Paths` 必須剛好等於未合併檔清單、檔內不得殘留衝突標記，才會 `git add`＋`rebase --continue`＋依分支名 push，取代「請使用者允許原生 ssh」；測試 `tests/rebase-continue.tests.ps1`（live NAS 拋棄式 repo）；v2.17.1 為純文件：SKILL.md 新增 Bash 工具呼叫慣例——一律以 `powershell -NoProfile -File \"<入口>\" -Action ...` 直接呼叫入口，不用變數前綴＋`-Command \"& $backend\"`、不加 `export MSYS_NO_PATHCONV` 前綴，才會命中既有 `-File` allow rule，不新增任何 allow rule；測試 `tests/self/synology-git-backend-call-convention-v2171.ps1`；v2.17.0 為 publish 的 pull 步驟改成 `git pull --rebase --autostash origin <目前分支>`：peer session 的 unstaged／staged 髒檔不再造成 `cannot pull with rebase: You have unstaged changes`，多值 `branch.<n>.merge` 不再出現 `Cannot rebase onto multiple branches`；push 同樣指定分支名（含 `-SkipRebase`／staged 殘留而跳過 rebase 時，只要分支存在於 origin）；detached HEAD 或分支不在 origin 時退回不帶分支名的 `--autostash` 並印 WARNING；autostash 無法乾淨還原時保留 stash 並印 WARNING、commit 仍會推送；peer 原本已 staged 的變更經 autostash 還原後變成 unstaged（內容與刪除都保留，只是 index 狀態需重新 add）；`-SkipRebase` 不跑 pull 的行為不變；測試 `tests/publish-pull-autostash.tests.ps1`（live NAS 拋棄式 repo）；v2.16.0 新增連線參數預設身分：`-RemoteHost`/`-Port`/`-SshUser`/`-SshKey` 省略時由 `identity-defaults.ps1` 的 `Resolve-IdentityDefaults` 從 backend 自己的 `%APPDATA%\\synology-git-backend\\config.json`（`remoteHost`/`port`/`sshUser`/`sshKey`；環境變數 `SGB_CONFIG_PATH` 可覆寫路徑）補齊，只讀這一份檔、不讀其他資產的 config；顯式參數永遠優先；`-RemoteRoot` 永遠不從 config 補、仍須明示；config 不存在或缺欄位時報錯並點名欄位與預期路徑；測試 `tests/identity-defaults.tests.ps1`（離線）與 `tests/identity-defaults-live.tests.ps1`（live，在 NAS 的 /tmp/sgb-* 拋棄式 repo 內執行、結束即移除，NAS 不可達時 SKIP）；v2.15.0（v2.15.0 新增 opt-in `sync-upload-ahead -TempWorktree`：NAS 主工作樹有無關髒改動時改走一次性 detached worktree 發布；僅在髒檔與上傳/刪除範圍重疊時拒絕；`-SkipRebase` 在此模式無效、NAS 本地分支會落後 origin 直到下次 pull（`read`/`verify-published`/`diff-paths`/`nas-rev-sync` 在此之前看到舊內容）、dirty probe 與建 worktree 之間有 TOCTOU 視窗、與 peer 共用 `.git` 的 ref/worktree 鎖仍可能衝突；稽核寫入 `publish-tempworktree-audit.log` 或 `-AuditLogPath`；wrapper 一律傳 `-Force`；預設行為不變；v2.14.1 為 publish 大量 `-Paths` 分塊；v2.14.0 為 `remove`/`remove-commit` 順手清掉變空的父目錄、`write`/`write-commit` 上傳後驗證遠端檔案大小；v2.12.0 新增 `nas-rev-sync`/`nas-commit-native`/`sync-upload-ahead` 三個動作時 bump；v2.13.0 為 publish 已 staged 刪除／rename 舊路徑修復；v2.13.1 為 Git Bash `-RemoteRoot` 路徑被 MSYS 改寫的自動還原；v2.13.2 為 Git Bash 本機路徑參數 `/c/...` 自動轉 `C:\\...`）\n- v2.26.0 的上傳守門以 `-BaseCommit` 為唯一判斷（SPEC 第 4 節）：`write`、`write-commit`、`push-files`、`sync-upload-ahead`（含 `-TempWorktree`）帶 `-BaseCommit` 時不再看 `.basehash` sidecar；上游自該 commit 之後改過的檔仍被拒並印出差異。不帶 `-BaseCommit` 時 sidecar 檢查維持原樣。\n- v2.22.0 新增 Upload guard：整檔上傳會取代上游那一份，所以 `write`、`write-commit`、`push-files`、`sync-upload-ahead`（含 `-TempWorktree`）、`archive-plan` 都要以 `-BaseCommit <sha>` 宣告檔案的編輯起點 commit（`read -Ref` 印出的 sha，或自己 clone 裡 `git merge-base <上游> HEAD`）。上傳前 backend 先 fetch 上游；檔案已在上游、上傳內容又不是上游本身的內容時，沒有 `-BaseCommit` 或上游自該 commit 起改過該檔就拒絕，訊息以 `upload-guard` 開頭並印出上游改過的行，請 `read -Ref` 後把自己的改動疊上去再上傳；新檔（上游沒有）不需基底。此檢查不受強制旗標影響，也不依賴 `.basehash`（`.basehash` 只證明最後一次讀取，不證明編輯起點）。每次呼叫寫一行 audit（`[upload-guard]`、action、force、base、上游 sha、root、path、result）到腳本旁的 `upload-guard-audit.log` 或 `-AuditLogPath`。舊版 backend 不認得 `-BaseCommit` 會因未知參數而拒絕（fail closed）；已部署的舊副本（例如 `~/.claude/scripts/synology-git-backend/` 的 v1.6.0）無法由本 repo 改正，要靠部署更新（已記於 `todo-backend-v2130-other-deployment-copies-sync-20261007`）。wrapper `git-sync-upload-ahead`（v1.3.8）自己帶 `-BaseCommit`。測試 `tests/self/upload-guard-behavior.ps1`、`tests/self/upload-guard-static.ps1` 與 live `tests/upload-guard.tests.ps1`\n- v2.21.0 新增 Upstream baseline rule：判斷「已發布」「變更了哪些路徑」「改動前基準」一律以上游 commit（fetch 後的 `<upstream remote>/<branch>`，或指定 sha）為基準，不用 NAS 主樹或本機 clone 的工作檔——`sync-upload-ahead -TempWorktree` 之後兩者都會落後上游，peer 未提交的檔案也使它們不可信。(1) `verify-published -Commit <sha>`（`-Commit` 可省略）先 fetch 上游，再檢查該 commit（預設為主樹 HEAD）是否在上游裡，主樹落後不再把已發布的 commit 判成失敗；失敗訊息只有兩種固定字串之一：`NOT PUSHED TO UPSTREAM`（上游沒有該 commit、第二跳未到）或 `MAIN TREE LAGS UPSTREAM`（主樹落後且不認得該 commit，請查 sha）；連不到上游同樣失敗（fail closed）。(2) `rev-parse`／`log`／`diff-paths` 預設以剛 fetch 的上游 tip 為基準，`-Ref <ref|sha>` 可覆寫（`-Ref HEAD` 明確要主樹）。(3) 新動作 `fetch-upstream-ref [-LocalRepo <clone>] [-BranchName <b>] [-Commit <sha>] [-DryRun]` 只作用於本機 clone（不需遠端身分、不取遠端鎖）：把上游 tip 抓進私有 ref `refs/sgb/upstream/<remote>/<branch>`，工作檔、index、HEAD、分支都不動；`-DryRun` 只印計畫。clone 的 `origin` 若是 NAS 主樹（v2.25.0），會先在 NAS 端讀真正上游的 tip 並與抓到的 tip 比對：主樹落後時以非 0 結束並印 `MAIN TREE LAGS UPSTREAM` 與補救 `merge-ff -BranchName origin/<branch>`（再 `git fetch origin`），私有 ref 不留落後的 sha；主樹領先時印 `NOT PUSHED TO UPSTREAM`；讀不到真 tip 時 fail closed。(4) `-TempWorktree` 發布成功後印出 `PUBLISHED sha: <sha>` 與後續動作提示。實作在 `upstream-baseline.ps1`；測試 `tests/self/upstream-baseline-behavior.ps1`（臨時 git repo、本機 bare 上游）與 `tests/self/upstream-baseline-static.ps1`\n- v2.20.0 新增 `read -Ref`：NAS 主工作樹落後上游、又因 peer 未提交的追蹤檔讓 `merge-ff` 被拒時，`-Action read -Ref <ref> -RemotePath <p> -LocalFile <f>`（例如 `-Ref origin/master`；ref 以上游名開頭時先 fetch）取回該 ref 已 commit 的內容並登記該內容的 sha256 baseline，與 `sync-upload-ahead -TempWorktree` 比對的基準相同，之後寫入即可成功；只讀主樹、不動 peer 的檔案；`-LocalFile` 必填、ref／路徑字元檢查、任何失敗都不留下載檔與 `.basehash`（fail closed）；一般 `read` 行為不變；`-TempWorktree` 寫入因 baseline 被拒時，訊息會點名 `read -Ref`；測試 `tests/read-ref.tests.ps1`（live NAS 拋棄式 repo）與 `tests/self/synology-git-backend-read-ref-v2200.ps1`（靜態）\n- v2.13.1 新增 `remote-root-normalizer.ps1`（純函式 `Resolve-RemoteRoot`，由主腳本 dot-source，同 `nas-rev-sync-parser.ps1` 模式）；單元測試 `tests/remote-root-normalizer.tests.ps1`\n- v2.14.0：`remove`/`remove-commit` 刪除後以 `rmdir` 往上清掉變空的父目錄（git 不追蹤空目錄；不會越過 RemoteRoot、非空目錄不動）；`write`/`write-commit` scp 後以 `stat` 驗證遠端檔案存在且位元組數相符，不符就失敗而非回報假的 `OK write`。測試：`tests/remove-prune-and-write-verify.tests.ps1`（live，拋棄式 /tmp repo）。\n- v2.13.2 新增 `local-path-normalizer.ps1`（純函式 `Resolve-LocalPath`，主腳本進入點對 `-LocalFile`/`-MessageFile`/`-SshKey`/`-FileMapFile`/`-AuditLogPath` 及 FileMap 各筆 `local` 套用；`/c/x`、`/cygdrive/c/x` → `C:\\x`，單字母開頭一律視為磁碟機（行為變更：`/c/x` 不再代表當前磁碟機的 `\\c\\x`），轉換時 stderr 印 `[local-path] converted ...`；其餘路徑原樣）；單元測試 `tests/local-path-normalizer.tests.ps1`\n- `publish`/`write-commit` 共用的 `Invoke-PublishCore`，`-Paths` 指定的路徑若已全部 staged（例如\n  `git mv` 後的舊路徑半邊），過去會在 `git add -- <Paths>` 這步直接 `fatal: pathspec ... did not\n  match any files` 中止整個 publish（2026-10-02 close-check-rumi STATE.md 發布時實際踩到，當下\n  改用原生 ssh 手動 commit+push 繞過）。v2.11.4 修正：`git add` 前先用同樣 scope 的\n  `git status --porcelain` 探測，探測結果為空（代表這批路徑已完全 staged、沒有待加入的工作區異動）\n  就略過 `git add` 直接進 commit 步驟，不再誤判為失敗；`git commit -- <Paths>` 本來就會從 index\n  撈已 staged 的內容，這段邏輯本輪未變動\n- `describe` 輸出的 `capabilities` 陣列須與腳本實際能力一致（本輪新增 `remove-commit`）\n- 移除內部 commit 訊息準備邏輯裡寫死的 `Co-Authored-By: Claude Opus 4.7` fallback（v2.11.3+）：原邏輯只要呼叫端訊息沒帶 `Co-Authored-By:` 就自動補上這行，型號寫死且從未隨模型更新（追溯至初次批次匯入 commit `78ae3d3`，2026-09-29 即存在），實際造成近期一筆 commit（`1b59cdb`）署名與當下 session 真實使用的模型不符；修正後腳本不再自動補 trailer，完全交由呼叫端依自己 session 當下的 attribution 慣例把正確 trailer 寫進 `-Message`\n- v2.13.0 擴充 v2.11.4 的 `Invoke-PublishCore` `git add` 修復：每個 `-Paths` 項目先分類（工作區／index／HEAD），只有工作區或 index 有的才進 `git add -A`，已 staged 的刪除（`git mv` 舊路徑、`git rm`）只留在 commit pathspec，加了又刪的路徑從 commit 範圍剔除，全部剔除則印 `nothing to commit` 直接結束；publish-noise-guard 認得目錄前綴，rename 列的新路徑在 `-Paths` 內時自動把舊路徑併入並印 NOTE，不再需要 `-IgnoreNoise`；commit 後若仍有與 `-Paths` 相關的 staged 殘留則警告並跳過 `pull --rebase`（防禦性，實務難觸發，僅靜態驗證），不相關的 staged 路徑不處理；`-Paths` 內有工作區／index／HEAD 皆不存在的項目時，在 stage 任何東西之前就報 `did not match any files`（不留半 staged 狀態）；`sync-upload-ahead` 傳 `-AllowUnknownPaths`，已不存在的 `-DeletePaths` 項目只印 NOTE 略過（冪等）；非 ASCII 路徑以 `core.quotepath=false` 比對；`remove-commit` 探測完整 `git status --porcelain`、保留 rename 兩半（`-RemotePath` 範圍外的 rename 新路徑會一併進同一個 commit）；`sync-upload-ahead` 的 `git rm` 改用單引號跳脫。過去的手動繞法（`git reset -q -- <舊路徑>`、`nas-commit-native` 補提交）不再需要。實機測試：`tests/publish-staged-deletion.tests.ps1`\n- MEMORY `[[reference-asset-storage-path-synology-git-backend-script]]` 是本機安裝路徑的權威來源；原本記載在此的兩筆舊 MEMORY slug 經 2026-10-02 全文搜尋確認已不存在、已從 SKILL.md 的 Related MEMORY slugs 表移除（細節見 SKILL.md 同表下方附註）；呼叫慣例請見本檔下方「呼叫慣例與已知陷阱」一節\n- 本資產完成一輪更新後，須用 backend 的 `sync-upload-ahead -TempWorktree`（帶 `-BaseCommit`）把變更過的 `skill/synology-git-backend/` 路徑發布到 agent-space-rumi repo，再依序 `verify-published`、`merge-ff -BranchName origin/master`，最後在本機 clone 跑 `git pull --ff-only`；本機 `.basehash` sidecar 同步 refresh\n\n- SPEC gate 的回歸防線：`tests/spec-gate/check-sgb-spec.ps1 -BaselineFile tests/spec-gate/baseline-subjects.txt` 把違規逐項（SUBJECT 內容鍵）與已提交的基準比對，新增違規為 `NEW`（exit 3）、基準已不再出現的為 `STALE`（exit 4）；基準檔只減不增，由 `tests/self/synology-git-backend-spec-gate-no-new.ps1` 經 `run-self-tests.ps1` 強制。\n\n- SPEC 基準版本：`Synology-git-backend-SPEC.md` 目前記載的基準版本是 `v2.17.1`；本資產目前為 v2.26.0，SPEC 與較舊的 item 文字衝突時以 SPEC 為準\n\n- Action 選擇與阻擋處理（SPEC 第 4 節；表格與完整規則在 SKILL.md「Action selection」）：單檔更新用 `write`、單檔上傳＋提交＋發布用 `write-commit`、單路徑刪除並發布用 `remove-commit`、多檔批次發布用 `push-files`、多檔上傳 NAS 成單一 commit 用 `sync-upload-ahead`、提交遠端既有的指定路徑用 `publish -Paths`、驗證第二跳用 `verify-published`、檢查 NAS 工作樹用 `nas-rev-sync`；範圍外 dirty files 預設停止，`-IgnoreNoise` 與 `-Force` 是不同的旗標、都不是一般故障排除手段，失敗時只照結果的 `safe_next_action` 做下一步，不改用 `-Force`、盲目重試、換 action 或加寬 allow rule；呼叫端只在結果 `published: true` 且 `verified: true`、並且 `verify-published`（NAS 工作樹用 `nas-rev-sync`）通過後才可回報任務完成；後端結果的 `status: COMPLETED` 是 action status（該 action 自己的步驟做完），不是呼叫端的 completion claim：`COMPLETED` 且 `published: false` 表示什麼都沒發布（dry-run rehearsal、`merge-ff`、`write` 等），push 後探測未確認上游 tip 則回 `PARTIAL` / `PUBLISHED_UNVERIFIED`；`-Force` 只跳過三個拒絕（`.basehash` 基準檢查、`move` 目的地已存在、`archive-plan` 同日碰撞），不豁免 upload-guard\n\n- **呼叫慣例與已知陷阱**\n\n- backend 對 remote 做 `write`/`publish`/`write-commit`/`remove-commit`/`push-files` 等 mutate 後，本機這份 clone 的分支指標不會自動跟著移動；要在本機再做 `git status`/`diff`/`log` 等核對前，須先 `git fetch && git pull --ff-only`\n- `write` 動作只支援 `-LocalFile`（從本機檔案讀內容上傳），不支援 `-Body`/`-BodyFile` 這類直接塞字串的參數\n- 用 Git-Bash（MSYS）呼叫本工具時，`-RemoteRoot /home/x` 會被 MSYS 改寫成 `C:/Program Files/Git/home/x`；v2.13.1 起腳本進入點以 `Resolve-RemoteRoot`（`remote-root-normalizer.ps1`）自動還原已知 MSYS 前綴（Git／msys64／cygwin），`//home/x` 亦等價。還原不了的值（含 `/tmp/x` 被轉成使用者 Temp 目錄、其他磁碟機路徑、相對路徑、UNC、`~`）一律在連線前 fail-closed 並提示改用 `//tmp/...` 或設 `MSYS2_ARG_CONV_EXCL='*'`。不需要另外設 `MSYS_NO_PATHCONV`。（v2.13.2 起 `-LocalFile`/`-MessageFile`/`-SshKey`/`-FileMapFile`/`-AuditLogPath` 若收到 Git Bash 形式的 `/c/...` 會由 `Resolve-LocalPath` 自動轉成 `C:\\...`，不再需要為這些參數設定上述變數）\n- 本機 `agent-space-rumi` clone 對 NAS 上的 `/home/jenkins/agent-space-rumi` 是唯讀消費端（non-bare + `denyCurrentBranch`），不能從這裡直接 `git push`；所有寫入一律經本 backend 腳本發布，發布後在本機 clone 只做 `git pull --ff-only`\n- `-Paths` 多檔案一律是逗號分隔的單一字串（`\"a,b,c\"`），不接受 PowerShell 陣列\n- `diff-paths` 的 `-Paths` 是必填參數；不給就直接報錯，不會退化成「列出 `-BaseRef` 之後所有變動路徑」的全庫掃描行為——呼叫前要先知道要查哪些具體路徑\n- `-LocalFile` 一律用原生 Windows 絕對路徑（例如 `C:\\...`），不要用 Bash 風格的 `/tmp/...` 路徑——否則本機雜湊計算對不上，`.basehash` sidecar 不會正確寫入\n- Git Bash 呼叫本工具不需要 `export MSYS_NO_PATHCONV=1`／`MSYS2_ARG_CONV_EXCL='*'` 前綴（SKILL.md「呼叫慣例」）：`-RemoteRoot` 被 MSYS 改寫時由 `Resolve-RemoteRoot` 自動還原（v2.13.1+），本機路徑參數 `-LocalFile`/`-MessageFile`/`-SshKey`/`-FileMapFile`/`-AuditLogPath` 若收到 `/c/...` 由 `Resolve-LocalPath` 自動轉成 `C:\\...`（v2.13.2+）；只有 `/tmp` 開頭的 `-RemoteRoot` 要寫成 `//tmp/...`\n- tar 封存陷阱：組 `tar -czf` 等指令時不要用 Windows 絕對路徑（例如 `C:\\...`）當輸出或參照路徑，MSYS 版 tar 會把磁碟機字母誤判為遠端 host 前綴而失敗（`tar (child): Cannot connect to C: resolve failed`）；改用先 `cd` 到來源目錄、以 POSIX 風格相對路徑組指令\n- **`git-read` 落地的 CJK 檔案用 `Get-Content` 檢視會顯示 mojibake（純顯示層問題，檔案本身完好）**：這是本機 PowerShell console 用系統 codepage（本機 CP950）輸出中文內容造成的顯示失真，不是 `git-read` 寫壞了檔案——檔案落地後仍是正確的 UTF-8。看到亂碼時不要誤判成內容損毀而重新處理，改用 Read 工具或其他明確以 UTF-8 解碼的方式（例如 `Get-Content -Encoding UTF8`）檢視即可看到正確內容。（與 `ps1-cjk-anchor-mojibake` 是不同案例：那條是 `.ps1` 腳本內 CJK 字面值在**解析期**被誤譯，屬真實內容損毀；這條純屬**顯示層**失真，兩者修法不同，不要混記。）\n"
+  }
+ ],
+ "current_item": null,
+ "items": [
+  {
+   "id": "b1",
+   "title": "realign-main-tree action",
+   "statement": "synology-git-backend.ps1 gains realign-main-tree (v2.27.0): per-commit per-file proof then realign; tests, SKILL/README/SPEC synced",
+   "source": {
+    "from": "user-prompt",
+    "ref": null
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "executions/exec-20261102-sgb-realign-main-tree-b1/verify.ps1",
+    "artifact": "executions/exec-20261102-sgb-realign-main-tree-b1/verify.ps1"
+   },
+   "covers": [
+    "plan-result#0",
+    "plan-result#1",
+    "plan-result#2",
+    "plan-result#3",
+    "plan-result#4",
+    "plan-result#5",
+    "plan-result#6",
+    "plan-result#7"
+   ],
+   "allowed_paths": [
+    "skill/synology-git-backend/synology-git-backend.ps1",
+    "skill/synology-git-backend/upstream-baseline.ps1",
+    "skill/synology-git-backend/SKILL.md",
+    "skill/synology-git-backend/README.md",
+    "skill/synology-git-backend/tests/dryrun-contract.tests.ps1",
+    "skill/synology-git-backend/tests/realign-main-tree.tests.ps1",
+    "skill/synology-git-backend/tests/self/realign-main-tree-behavior.ps1",
+    "skill/synology-git-backend/tests/self/synology-git-backend-realign-main-tree-v2270.ps1",
+    "project/synology-agent-script-maintain/Synology-git-backend-SPEC.md"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "verify.ps1 on a 47ffb8f worktree (implementation absent): 9 RED lines (missing tests, version not 2.27.0, docs/SPEC rows missing)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify.ps1 on the working tree: GREEN (4 offline tests exit 0, version x3, docs, SPEC row, allowed paths); Live RM1-RM6 recorded in item"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-0",
+   "title": "Coverage: synology-git-backend#0",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#0: \"這是 script 資產（class: script），主體是 `synology-git-backend.ps1`，透過 SSH 對 Jenkins host 上的 git working tree 做遠端 git 操作，服務 `asset-storage-path` SKILL 的 synology-git backend 契約\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#0"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-0.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-0.ps1"
+   },
+   "covers": [
+    "synology-git-backend#0"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-0.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 0 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-1",
+   "title": "Coverage: synology-git-backend#1",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#1: \"資產骨架符合 [[asset-set]] v0.9+ functional-kind 三檔（README.md / USER-PROMPT.md / SKILL.md），不保留 CHANGELOG.md / CHECKLIST.md / PURPOSE.md / KNOWLEDGE.md（git history 是 audit trail；caveat 一律進個人 LLM wiki，asset-set v0.8.0 起 KNOWLEDGE.md 退役）\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#1"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-1.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-1.ps1"
+   },
+   "covers": [
+    "synology-git-backend#1"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-1.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 1 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-2",
+   "title": "Coverage: synology-git-backend#2",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#2: \"`synology-git-backend.ps1` 提供 26 個契約動作（status / read / write / list / remove / move / publish / describe / rev-parse / diff-paths / find / grep / log / archive-plan / revert-and-sync / push-files / verify-published / delete-branch / write-commit / remove-commit / nas-rev-sync / nas-commit-native / sync-upload-ahead / rebase-continue / merge-ff / fetch-upstream-ref），寫入類動作全部帶 baseline-guard（`remove`/`remove-commit`/`nas-commit-native` 除外——刪除操作、以及直接 commit 既有 dirty 內容的操作，沒有單一「新內容」blob 可比對雜湊，語意由 SKILL.md 定義）\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#2"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-2.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-2.ps1"
+   },
+   "covers": [
+    "synology-git-backend#2"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-2.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 2 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-3",
+   "title": "Coverage: synology-git-backend#3",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#3: \"新增 `write-commit` 動作（v2.10.0+）：單檔「baseline 新鮮度檢查→scp→scoped commit→push」原子動作，全程持有同一把 remote-mutex，消除既有 write 與 publish 分兩次獨立呼叫時、兩個 session 交錯編輯同一檔案互相覆蓋的競爭窗口；baseline 不符時額外把當下 remote 內容下載到 `<LocalFile>.remote-latest` 供直接讀取，不自動 merge、不自動重試；push 步驟（非 `pull --rebase` 步驟）失敗只印警告，本地 commit 已成立不受影響\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#3"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-3.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-3.ps1"
+   },
+   "covers": [
+    "synology-git-backend#3"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-3.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 3 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-4",
+   "title": "Coverage: synology-git-backend#4",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#4: \"新增 `remove-commit` 動作（v2.11.0+）：單路徑「確認存在（已不存在則 idempotent 成功）→ git rm →（可選 `-Paths` 併入同批已寫入路徑）→ scoped commit → push」原子動作，全程持有同一把 remote-mutex，消除既有 `remove` 與 `publish` 分兩次獨立呼叫時、中途中斷導致「已刪除但未 commit」中間態的風險；沒有待 commit 變更時直接回報 idempotent no-op，不產生空 commit；push 步驟失敗同樣只印警告不回滾。設計 Contract 見 `07-plans/skills-delete-atomic-remove-commit/skills-delete-atomic-remove-commit.md`\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#4"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-4.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-4.ps1"
+   },
+   "covers": [
+    "synology-git-backend#4"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-4.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 4 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-5",
+   "title": "Coverage: synology-git-backend#5",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#5: \"publish -Paths 精準 scope（v2.1.0+）：`git commit -F msg -- <paths>` 只 commit 指定路徑，不會誤帶走 remote index 上其他 staged 檔\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#5"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-5.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-5.ps1"
+   },
+   "covers": [
+    "synology-git-backend#5"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-5.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 5 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-6",
+   "title": "Coverage: synology-git-backend#6",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#6: \"publish 新增 `-IgnoreNoise` partial-force（v2.9.0+）：caller 明確表態時，noise-guard 從硬性拒絕降級為只 commit `-Paths` 指定範圍、noise 保持不動；每次使用寫入一筆稽核紀錄（呼叫者/路徑/時間），不帶旗標時行為不變\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#6"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-6.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-6.ps1"
+   },
+   "covers": [
+    "synology-git-backend#6"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-6.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 6 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-7",
+   "title": "Coverage: synology-git-backend#7",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#7: \"新增 `verify-published` 動作（v2.9.0+，v2.21.0 改為以上游為基準）：這條 repo 是兩跳鏡像（本機 → jenkins host → 真上游 `git.synology.inc`），本動作 fetch 上游後檢查 commit（預設為主樹 HEAD，或 `-Commit <sha>`）是否在上游裡，不在即回報失敗（`NOT PUSHED TO UPSTREAM` 或 `MAIN TREE LAGS UPSTREAM`），補上先前只驗證得到第一跳的缺口\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#7"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-7.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-7.ps1"
+   },
+   "covers": [
+    "synology-git-backend#7"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-7.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 7 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-8",
+   "title": "Coverage: synology-git-backend#8",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#8: \"新增 `delete-branch` 動作（v2.9.0+）：一次處理分支刪除的兩跳（`push --delete` 清第二跳、`branch -d` 清第一跳），並提醒呼叫端自己的開發機仍需 `git fetch --prune`\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#8"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-8.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-8.ps1"
+   },
+   "covers": [
+    "synology-git-backend#8"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-8.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 8 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-9",
+   "title": "Coverage: synology-git-backend#9",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#9: \"`hooks/hook-pretooluse-version-check.ps1`（PreToolUse version-check hook）保留在資產內並附測試 `tests/hook-version-check.tests.ps1`，但目前未在 `~/.claude/settings.json` 註冊，不會被呼叫；它讀 `auto-sync-cache.json`，屬選用\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#9"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-9.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-9.ps1"
+   },
+   "covers": [
+    "synology-git-backend#9"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-9.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 9 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-10",
+   "title": "Coverage: synology-git-backend#10",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#10: \"Header 版本、`describe` 輸出的 `version`、SKILL.md frontmatter `version` 三處必須一致；三者目前已一併收斂到 v2.26.0（v2.26.0：帶 `-BaseCommit` 時上傳守門只看上游、不再看 `.basehash` sidecar，缺 sidecar、sidecar 過時或殘留舊 sidecar 都不再被拒，新測試 `tests/sidecar-free-upload.tests.ps1`；前一版 v2.25.0 讓 `fetch-upstream-ref` 與 `merge-ff` 取得真正的上游 tip：NAS 主工作樹落後時報 `MAIN TREE LAGS UPSTREAM`，`merge-ff` 以 HEAD 實測核對；前一版 v2.24.1 為 SPEC gate 最終修正：所有重試路徑先查狀態再動作（revert-and-sync、rebase-continue、merge-ff、delete-branch 無事可做回 ALREADY_SYNCED，detached push 與 temp-worktree 建立重試先探測），push 後探測未確認上游 tip 的發布回 PARTIAL / PUBLISHED_UNVERIFIED 而非 COMPLETED，SKILL.md 的 `-Force` 與 COMPLETED 敘述更正，新增 permission hook 呼叫形式測試；v2.24.0 為文件與死碼清理：移除只作用於舊 claude-skills repo 的 taxonomy rule engine 與 auto-skill-sync 死碼、companion 腳本退役移入 `archive/`、SKILL.md 新增 action 選擇表，各 action 行為不變；publish 的 pull 步驟自 AC5 起不再使用 `--autostash`（下列 v2.17.0／v2.18.1 為當時的歷史描述）；v2.23.0 在 `sync-upload-ahead` 發布成功後，對 FileMap 的 `local` 若是本機 clone 內該已發布路徑的工作副本且 blob 與發布 commit 相同就還原（印 `RESTORED:`），blob 不同只印 `LEFT:` 不動，發布流程不再在 clone 留下已發布檔的未提交副本，測試 `tests/self/publish-restore-local-copy.ps1`；v2.22.1 修正 `fetch-upstream-ref` 在沒有 config.json、不帶身分參數時仍先讀身分設定而失敗：local-only 判斷移到讀 config 之前，其他 action 行為不變，測試 `tests/self/fetch-upstream-ref-no-identity-config.ps1`；v2.22.0 新增 Upload guard（見下一條）；v2.21.0 新增 Upstream baseline rule（見下一條）；v2.20.0 新增 `read -Ref`：`-Action read -Ref <ref>` 讀取該 ref 已 commit 的內容並登記同一基準的 baseline，詳見下一條；v2.19.0 新增 `merge-ff`：NAS 主工作樹乾淨時，用 `git merge --ff-only` 把 NAS 側分支（裸名稱）或剛 fetch 的上游（`origin/<目前分支>`）快轉進目前分支，不 push；髒樹、detached HEAD、分支不存在、非 HEAD 後代一律拒絕；`delete-branch` 遇到上游沒有的 NAS 專屬分支時略過第二跳、仍刪本地；測試 `tests/merge-ff.tests.ps1`（live NAS 拋棄式 repo）；v2.18.1 為 `rebase-continue` 推送補強：卡住期間上游前進導致 push 被拒時，照 publish 的 pull 步驟（`pull --rebase --autostash`）整合一次再推，整合又衝突就停在 rebase 中並列出未合併檔，改好後再跑一次；已無 rebase 但有未推 commit 時直接走推送段、不需 `-Paths`；測試 `tests/rebase-continue.tests.ps1` R5／R6；v2.18.0 新增 `rebase-continue`：NAS 主工作樹停在 rebase 衝突時，先用 `write` 把衝突檔改好，再用本動作收尾；`-Paths` 必須剛好等於未合併檔清單、檔內不得殘留衝突標記，才會 `git add`＋`rebase --continue`＋依分支名 push，取代「請使用者允許原生 ssh」；測試 `tests/rebase-continue.tests.ps1`（live NAS 拋棄式 repo）；v2.17.1 為純文件：SKILL.md 新增 Bash 工具呼叫慣例——一律以 `powershell -NoProfile -File \"<入口>\" -Action ...` 直接呼叫入口，不用變數前綴＋`-Command \"& $backend\"`、不加 `export MSYS_NO_PATHCONV` 前綴，才會命中既有 `-File` allow rule，不新增任何 allow rule；測試 `tests/self/synology-git-backend-call-convention-v2171.ps1`；v2.17.0 為 publish 的 pull 步驟改成 `git pull --rebase --autostash origin <目前分支>`：peer session 的 unstaged／staged 髒檔不再造成 `cannot pull with rebase: You have unstaged changes`，多值 `branch.<n>.merge` 不再出現 `Cannot rebase onto multiple branches`；push 同樣指定分支名（含 `-SkipRebase`／staged 殘留而跳過 rebase 時，只要分支存在於 origin）；detached HEAD 或分支不在 origin 時退回不帶分支名的 `--autostash` 並印 WARNING；autostash 無法乾淨還原時保留 stash 並印 WARNING、commit 仍會推送；peer 原本已 staged 的變更經 autostash 還原後變成 unstaged（內容與刪除都保留，只是 index 狀態需重新 add）；`-SkipRebase` 不跑 pull 的行為不變；測試 `tests/publish-pull-autostash.tests.ps1`（live NAS 拋棄式 repo）；v2.16.0 新增連線參數預設身分：`-RemoteHost`/`-Port`/`-SshUser`/`-SshKey` 省略時由 `identity-defaults.ps1` 的 `Resolve-IdentityDefaults` 從 backend 自己的 `%APPDATA%\\synology-git-backend\\config.json`（`remoteHost`/`port`/`sshUser`/`sshKey`；環境變數 `SGB_CONFIG_PATH` 可覆寫路徑）補齊，只讀這一份檔、不讀其他資產的 config；顯式參數永遠優先；`-RemoteRoot` 永遠不從 config 補、仍須明示；config 不存在或缺欄位時報錯並點名欄位與預期路徑；測試 `tests/identity-defaults.tests.ps1`（離線）與 `tests/identity-defaults-live.tests.ps1`（live，在 NAS 的 /tmp/sgb-* 拋棄式 repo 內執行、結束即移除，NAS 不可達時 SKIP）；v2.15.0（v2.15.0 新增 opt-in `sync-upload-ahead -TempWorktree`：NAS 主工作樹有無關髒改動時改走一次性 detached worktree 發布；僅在髒檔與上傳/刪除範圍重疊時拒絕；`-SkipRebase` 在此模式無效、NAS 本地分支會落後 origin 直到下次 pull（`read`/`verify-published`/`diff-paths`/`nas-rev-sync` 在此之前看到舊內容）、dirty probe 與建 worktree 之間有 TOCTOU 視窗、與 peer 共用 `.git` 的 ref/worktree 鎖仍可能衝突；稽核寫入 `publish-tempworktree-audit.log` 或 `-AuditLogPath`；wrapper 一律傳 `-Force`；預設行為不變；v2.14.1 為 publish 大量 `-Paths` 分塊；v2.14.0 為 `remove`/`remove-commit` 順手清掉變空的父目錄、`write`/`write-commit` 上傳後驗證遠端檔案大小；v2.12.0 新增 `nas-rev-sync`/`nas-commit-native`/`sync-upload-ahead` 三個動作時 bump；v2.13.0 為 publish 已 staged 刪除／rename 舊路徑修復；v2.13.1 為 Git Bash `-RemoteRoot` 路徑被 MSYS 改寫的自動還原；v2.13.2 為 Git Bash 本機路徑參數 `/c/...` 自動轉 `C:\\...`）\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#10"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-10.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-10.ps1"
+   },
+   "covers": [
+    "synology-git-backend#10"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-10.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 10 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-11",
+   "title": "Coverage: synology-git-backend#11",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#11: \"v2.26.0 的上傳守門以 `-BaseCommit` 為唯一判斷（SPEC 第 4 節）：`write`、`write-commit`、`push-files`、`sync-upload-ahead`（含 `-TempWorktree`）帶 `-BaseCommit` 時不再看 `.basehash` sidecar；上游自該 commit 之後改過的檔仍被拒並印出差異。不帶 `-BaseCommit` 時 sidecar 檢查維持原樣。\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#11"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-11.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-11.ps1"
+   },
+   "covers": [
+    "synology-git-backend#11"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-11.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 11 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-12",
+   "title": "Coverage: synology-git-backend#12",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#12: \"v2.22.0 新增 Upload guard：整檔上傳會取代上游那一份，所以 `write`、`write-commit`、`push-files`、`sync-upload-ahead`（含 `-TempWorktree`）、`archive-plan` 都要以 `-BaseCommit <sha>` 宣告檔案的編輯起點 commit（`read -Ref` 印出的 sha，或自己 clone 裡 `git merge-base <上游> HEAD`）。上傳前 backend 先 fetch 上游；檔案已在上游、上傳內容又不是上游本身的內容時，沒有 `-BaseCommit` 或上游自該 commit 起改過該檔就拒絕，訊息以 `upload-guard` 開頭並印出上游改過的行，請 `read -Ref` 後把自己的改動疊上去再上傳；新檔（上游沒有）不需基底。此檢查不受強制旗標影響，也不依賴 `.basehash`（`.basehash` 只證明最後一次讀取，不證明編輯起點）。每次呼叫寫一行 audit（`[upload-guard]`、action、force、base、上游 sha、root、path、result）到腳本旁的 `upload-guard-audit.log` 或 `-AuditLogPath`。舊版 backend 不認得 `-BaseCommit` 會因未知參數而拒絕（fail closed）；已部署的舊副本（例如 `~/.claude/scripts/synology-git-backend/` 的 v1.6.0）無法由本 repo 改正，要靠部署更新（已記於 `todo-backend-v2130-other-deployment-copies-sync-20261007`）。wrapper `git-sync-upload-ahead`（v1.3.8）自己帶 `-BaseCommit`。測試 `tests/self/upload-guard-behavior.ps1`、`tests/self/upload-guard-static.ps1` 與 live `tests/upload-guard.tests.ps1`\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#12"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-12.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-12.ps1"
+   },
+   "covers": [
+    "synology-git-backend#12"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-12.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 12 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-13",
+   "title": "Coverage: synology-git-backend#13",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#13: \"v2.21.0 新增 Upstream baseline rule：判斷「已發布」「變更了哪些路徑」「改動前基準」一律以上游 commit（fetch 後的 `<upstream remote>/<branch>`，或指定 sha）為基準，不用 NAS 主樹或本機 clone 的工作檔——`sync-upload-ahead -TempWorktree` 之後兩者都會落後上游，peer 未提交的檔案也使它們不可信。(1) `verify-published -Commit <sha>`（`-Commit` 可省略）先 fetch 上游，再檢查該 commit（預設為主樹 HEAD）是否在上游裡，主樹落後不再把已發布的 commit 判成失敗；失敗訊息只有兩種固定字串之一：`NOT PUSHED TO UPSTREAM`（上游沒有該 commit、第二跳未到）或 `MAIN TREE LAGS UPSTREAM`（主樹落後且不認得該 commit，請查 sha）；連不到上游同樣失敗（fail closed）。(2) `rev-parse`／`log`／`diff-paths` 預設以剛 fetch 的上游 tip 為基準，`-Ref <ref|sha>` 可覆寫（`-Ref HEAD` 明確要主樹）。(3) 新動作 `fetch-upstream-ref [-LocalRepo <clone>] [-BranchName <b>] [-Commit <sha>] [-DryRun]` 只作用於本機 clone（不需遠端身分、不取遠端鎖）：把上游 tip 抓進私有 ref `refs/sgb/upstream/<remote>/<branch>`，工作檔、index、HEAD、分支都不動；`-DryRun` 只印計畫。clone 的 `origin` 若是 NAS 主樹（v2.25.0），會先在 NAS 端讀真正上游的 tip 並與抓到的 tip 比對：主樹落後時以非 0 結束並印 `MAIN TREE LAGS UPSTREAM` 與補救 `merge-ff -BranchName origin/<branch>`（再 `git fetch origin`），私有 ref 不留落後的 sha；主樹領先時印 `NOT PUSHED TO UPSTREAM`；讀不到真 tip 時 fail closed。(4) `-TempWorktree` 發布成功後印出 `PUBLISHED sha: <sha>` 與後續動作提示。實作在 `upstream-baseline.ps1`；測試 `tests/self/upstream-baseline-behavior.ps1`（臨時 git repo、本機 bare 上游）與 `tests/self/upstream-baseline-static.ps1`\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#13"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-13.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-13.ps1"
+   },
+   "covers": [
+    "synology-git-backend#13"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-13.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 13 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-14",
+   "title": "Coverage: synology-git-backend#14",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#14: \"v2.20.0 新增 `read -Ref`：NAS 主工作樹落後上游、又因 peer 未提交的追蹤檔讓 `merge-ff` 被拒時，`-Action read -Ref <ref> -RemotePath <p> -LocalFile <f>`（例如 `-Ref origin/master`；ref 以上游名開頭時先 fetch）取回該 ref 已 commit 的內容並登記該內容的 sha256 baseline，與 `sync-upload-ahead -TempWorktree` 比對的基準相同，之後寫入即可成功；只讀主樹、不動 peer 的檔案；`-LocalFile` 必填、ref／路徑字元檢查、任何失敗都不留下載檔與 `.basehash`（fail closed）；一般 `read` 行為不變；`-TempWorktree` 寫入因 baseline 被拒時，訊息會點名 `read -Ref`；測試 `tests/read-ref.tests.ps1`（live NAS 拋棄式 repo）與 `tests/self/synology-git-backend-read-ref-v2200.ps1`（靜態）\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#14"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-14.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-14.ps1"
+   },
+   "covers": [
+    "synology-git-backend#14"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-14.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 14 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-15",
+   "title": "Coverage: synology-git-backend#15",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#15: \"v2.13.1 新增 `remote-root-normalizer.ps1`（純函式 `Resolve-RemoteRoot`，由主腳本 dot-source，同 `nas-rev-sync-parser.ps1` 模式）；單元測試 `tests/remote-root-normalizer.tests.ps1`\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#15"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-15.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-15.ps1"
+   },
+   "covers": [
+    "synology-git-backend#15"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-15.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 15 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-16",
+   "title": "Coverage: synology-git-backend#16",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#16: \"v2.14.0：`remove`/`remove-commit` 刪除後以 `rmdir` 往上清掉變空的父目錄（git 不追蹤空目錄；不會越過 RemoteRoot、非空目錄不動）；`write`/`write-commit` scp 後以 `stat` 驗證遠端檔案存在且位元組數相符，不符就失敗而非回報假的 `OK write`。測試：`tests/remove-prune-and-write-verify.tests.ps1`（live，拋棄式 /tmp repo）。\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#16"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-16.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-16.ps1"
+   },
+   "covers": [
+    "synology-git-backend#16"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-16.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 16 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-17",
+   "title": "Coverage: synology-git-backend#17",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#17: \"v2.13.2 新增 `local-path-normalizer.ps1`（純函式 `Resolve-LocalPath`，主腳本進入點對 `-LocalFile`/`-MessageFile`/`-SshKey`/`-FileMapFile`/`-AuditLogPath` 及 FileMap 各筆 `local` 套用；`/c/x`、`/cygdrive/c/x` → `C:\\x`，單字母開頭一律視為磁碟機（行為變更：`/c/x` 不再代表當前磁碟機的 `\\c\\x`），轉換時 stderr 印 `[local-path] converted ...`；其餘路徑原樣）；單元測試 `tests/local-path-normalizer.tests.ps1`\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#17"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-17.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-17.ps1"
+   },
+   "covers": [
+    "synology-git-backend#17"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-17.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 17 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-18",
+   "title": "Coverage: synology-git-backend#18",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#18: \"`publish`/`write-commit` 共用的 `Invoke-PublishCore`，`-Paths` 指定的路徑若已全部 staged（例如\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#18"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-18.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-18.ps1"
+   },
+   "covers": [
+    "synology-git-backend#18"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-18.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 18 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-19",
+   "title": "Coverage: synology-git-backend#19",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#19: \"`describe` 輸出的 `capabilities` 陣列須與腳本實際能力一致（本輪新增 `remove-commit`）\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#19"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-19.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-19.ps1"
+   },
+   "covers": [
+    "synology-git-backend#19"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-19.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 19 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-20",
+   "title": "Coverage: synology-git-backend#20",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#20: \"移除內部 commit 訊息準備邏輯裡寫死的 `Co-Authored-By: Claude Opus 4.7` fallback（v2.11.3+）：原邏輯只要呼叫端訊息沒帶 `Co-Authored-By:` 就自動補上這行，型號寫死且從未隨模型更新（追溯至初次批次匯入 commit `78ae3d3`，2026-09-29 即存在），實際造成近期一筆 commit（`1b59cdb`）署名與當下 session 真實使用的模型不符；修正後腳本不再自動補 trailer，完全交由呼叫端依自己 session 當下的 attribution 慣例把正確 trailer 寫進 `-Message`\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#20"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-20.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-20.ps1"
+   },
+   "covers": [
+    "synology-git-backend#20"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-20.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 20 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-21",
+   "title": "Coverage: synology-git-backend#21",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#21: \"v2.13.0 擴充 v2.11.4 的 `Invoke-PublishCore` `git add` 修復：每個 `-Paths` 項目先分類（工作區／index／HEAD），只有工作區或 index 有的才進 `git add -A`，已 staged 的刪除（`git mv` 舊路徑、`git rm`）只留在 commit pathspec，加了又刪的路徑從 commit 範圍剔除，全部剔除則印 `nothing to commit` 直接結束；publish-noise-guard 認得目錄前綴，rename 列的新路徑在 `-Paths` 內時自動把舊路徑併入並印 NOTE，不再需要 `-IgnoreNoise`；commit 後若仍有與 `-Paths` 相關的 staged 殘留則警告並跳過 `pull --rebase`（防禦性，實務難觸發，僅靜態驗證），不相關的 staged 路徑不處理；`-Paths` 內有工作區／index／HEAD 皆不存在的項目時，在 stage 任何東西之前就報 `did not match any files`（不留半 staged 狀態）；`sync-upload-ahead` 傳 `-AllowUnknownPaths`，已不存在的 `-DeletePaths` 項目只印 NOTE 略過（冪等）；非 ASCII 路徑以 `core.quotepath=false` 比對；`remove-commit` 探測完整 `git status --porcelain`、保留 rename 兩半（`-RemotePath` 範圍外的 rename 新路徑會一併進同一個 commit）；`sync-upload-ahead` 的 `git rm` 改用單引號跳脫。過去的手動繞法（`git reset -q -- <舊路徑>`、`nas-commit-native` 補提交）不再需要。實機測試：`tests/publish-staged-deletion.tests.ps1`\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#21"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-21.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-21.ps1"
+   },
+   "covers": [
+    "synology-git-backend#21"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-21.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 21 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-22",
+   "title": "Coverage: synology-git-backend#22",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#22: \"MEMORY `[[reference-asset-storage-path-synology-git-backend-script]]` 是本機安裝路徑的權威來源；原本記載在此的兩筆舊 MEMORY slug 經 2026-10-02 全文搜尋確認已不存在、已從 SKILL.md 的 Related MEMORY slugs 表移除（細節見 SKILL.md 同表下方附註）；呼叫慣例請見本檔下方「呼叫慣例與已知陷阱」一節\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#22"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-22.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-22.ps1"
+   },
+   "covers": [
+    "synology-git-backend#22"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-22.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 22 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-23",
+   "title": "Coverage: synology-git-backend#23",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#23: \"本資產完成一輪更新後，須用 backend 的 `sync-upload-ahead -TempWorktree`（帶 `-BaseCommit`）把變更過的 `skill/synology-git-backend/` 路徑發布到 agent-space-rumi repo，再依序 `verify-published`、`merge-ff -BranchName origin/master`，最後在本機 clone 跑 `git pull --ff-only`；本機 `.basehash` sidecar 同步 refresh\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#23"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-23.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-23.ps1"
+   },
+   "covers": [
+    "synology-git-backend#23"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-23.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 23 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-24",
+   "title": "Coverage: synology-git-backend#24",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#24: \"SPEC gate 的回歸防線：`tests/spec-gate/check-sgb-spec.ps1 -BaselineFile tests/spec-gate/baseline-subjects.txt` 把違規逐項（SUBJECT 內容鍵）與已提交的基準比對，新增違規為 `NEW`（exit 3）、基準已不再出現的為 `STALE`（exit 4）；基準檔只減不增，由 `tests/self/synology-git-backend-spec-gate-no-new.ps1` 經 `run-self-tests.ps1` 強制。\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#24"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-24.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-24.ps1"
+   },
+   "covers": [
+    "synology-git-backend#24"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-24.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 24 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-25",
+   "title": "Coverage: synology-git-backend#25",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#25: \"SPEC 基準版本：`Synology-git-backend-SPEC.md` 目前記載的基準版本是 `v2.17.1`；本資產目前為 v2.26.0，SPEC 與較舊的 item 文字衝突時以 SPEC 為準\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#25"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-25.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-25.ps1"
+   },
+   "covers": [
+    "synology-git-backend#25"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-25.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 25 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-26",
+   "title": "Coverage: synology-git-backend#26",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#26: \"Action 選擇與阻擋處理（SPEC 第 4 節；表格與完整規則在 SKILL.md「Action selection」）：單檔更新用 `write`、單檔上傳＋提交＋發布用 `write-commit`、單路徑刪除並發布用 `remove-commit`、多檔批次發布用 `push-files`、多檔上傳 NAS 成單一 commit 用 `sync-upload-ahead`、提交遠端既有的指定路徑用 `publish -Paths`、驗證第二跳用 `verify-published`、檢查 NAS 工作樹用 `nas-rev-sync`；範圍外 dirty files 預設停止，`-IgnoreNoise` 與 `-Force` 是不同的旗標、都不是一般故障排除手段，失敗時只照結果的 `safe_next_action` 做下一步，不改用 `-Force`、盲目重試、換 action 或加寬 allow rule；呼叫端只在結果 `published: true` 且 `verified: true`、並且 `verify-published`（NAS 工作樹用 `nas-rev-sync`）通過後才可回報任務完成；後端結果的 `status: COMPLETED` 是 action status（該 action 自己的步驟做完），不是呼叫端的 completion claim：`COMPLETED` 且 `published: false` 表示什麼都沒發布（dry-run rehearsal、`merge-ff`、`write` 等），push 後探測未確認上游 tip 則回 `PARTIAL` / `PUBLISHED_UNVERIFIED`；`-Force` 只跳過三個拒絕（`.basehash` 基準檢查、`move` 目的地已存在、`archive-plan` 同日碰撞），不豁免 upload-guard\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#26"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-26.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-26.ps1"
+   },
+   "covers": [
+    "synology-git-backend#26"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-26.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 26 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-27",
+   "title": "Coverage: synology-git-backend#27",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#27: \"**呼叫慣例與已知陷阱**\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#27"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-27.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-27.ps1"
+   },
+   "covers": [
+    "synology-git-backend#27"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-27.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 27 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-28",
+   "title": "Coverage: synology-git-backend#28",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#28: \"backend 對 remote 做 `write`/`publish`/`write-commit`/`remove-commit`/`push-files` 等 mutate 後，本機這份 clone 的分支指標不會自動跟著移動；要在本機再做 `git status`/`diff`/`log` 等核對前，須先 `git fetch && git pull --ff-only`\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#28"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-28.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-28.ps1"
+   },
+   "covers": [
+    "synology-git-backend#28"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-28.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 28 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-29",
+   "title": "Coverage: synology-git-backend#29",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#29: \"`write` 動作只支援 `-LocalFile`（從本機檔案讀內容上傳），不支援 `-Body`/`-BodyFile` 這類直接塞字串的參數\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#29"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-29.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-29.ps1"
+   },
+   "covers": [
+    "synology-git-backend#29"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-29.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 29 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-30",
+   "title": "Coverage: synology-git-backend#30",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#30: \"用 Git-Bash（MSYS）呼叫本工具時，`-RemoteRoot /home/x` 會被 MSYS 改寫成 `C:/Program Files/Git/home/x`；v2.13.1 起腳本進入點以 `Resolve-RemoteRoot`（`remote-root-normalizer.ps1`）自動還原已知 MSYS 前綴（Git／msys64／cygwin），`//home/x` 亦等價。還原不了的值（含 `/tmp/x` 被轉成使用者 Temp 目錄、其他磁碟機路徑、相對路徑、UNC、`~`）一律在連線前 fail-closed 並提示改用 `//tmp/...` 或設 `MSYS2_ARG_CONV_EXCL='*'`。不需要另外設 `MSYS_NO_PATHCONV`。（v2.13.2 起 `-LocalFile`/`-MessageFile`/`-SshKey`/`-FileMapFile`/`-AuditLogPath` 若收到 Git Bash 形式的 `/c/...` 會由 `Resolve-LocalPath` 自動轉成 `C:\\...`，不再需要為這些參數設定上述變數）\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#30"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-30.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-30.ps1"
+   },
+   "covers": [
+    "synology-git-backend#30"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-30.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 30 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-31",
+   "title": "Coverage: synology-git-backend#31",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#31: \"本機 `agent-space-rumi` clone 對 NAS 上的 `/home/jenkins/agent-space-rumi` 是唯讀消費端（non-bare + `denyCurrentBranch`），不能從這裡直接 `git push`；所有寫入一律經本 backend 腳本發布，發布後在本機 clone 只做 `git pull --ff-only`\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#31"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-31.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-31.ps1"
+   },
+   "covers": [
+    "synology-git-backend#31"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-31.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 31 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-32",
+   "title": "Coverage: synology-git-backend#32",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#32: \"`-Paths` 多檔案一律是逗號分隔的單一字串（`\"a,b,c\"`），不接受 PowerShell 陣列\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#32"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-32.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-32.ps1"
+   },
+   "covers": [
+    "synology-git-backend#32"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-32.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 32 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-33",
+   "title": "Coverage: synology-git-backend#33",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#33: \"`diff-paths` 的 `-Paths` 是必填參數；不給就直接報錯，不會退化成「列出 `-BaseRef` 之後所有變動路徑」的全庫掃描行為——呼叫前要先知道要查哪些具體路徑\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#33"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-33.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-33.ps1"
+   },
+   "covers": [
+    "synology-git-backend#33"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-33.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 33 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-34",
+   "title": "Coverage: synology-git-backend#34",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#34: \"`-LocalFile` 一律用原生 Windows 絕對路徑（例如 `C:\\...`），不要用 Bash 風格的 `/tmp/...` 路徑——否則本機雜湊計算對不上，`.basehash` sidecar 不會正確寫入\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#34"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-34.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-34.ps1"
+   },
+   "covers": [
+    "synology-git-backend#34"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-34.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 34 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-35",
+   "title": "Coverage: synology-git-backend#35",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#35: \"Git Bash 呼叫本工具不需要 `export MSYS_NO_PATHCONV=1`／`MSYS2_ARG_CONV_EXCL='*'` 前綴（SKILL.md「呼叫慣例」）：`-RemoteRoot` 被 MSYS 改寫時由 `Resolve-RemoteRoot` 自動還原（v2.13.1+），本機路徑參數 `-LocalFile`/`-MessageFile`/`-SshKey`/`-FileMapFile`/`-AuditLogPath` 若收到 `/c/...` 由 `Resolve-LocalPath` 自動轉成 `C:\\...`（v2.13.2+）；只有 `/tmp` 開頭的 `-RemoteRoot` 要寫成 `//tmp/...`\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#35"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-35.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-35.ps1"
+   },
+   "covers": [
+    "synology-git-backend#35"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-35.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 35 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-36",
+   "title": "Coverage: synology-git-backend#36",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#36: \"tar 封存陷阱：組 `tar -czf` 等指令時不要用 Windows 絕對路徑（例如 `C:\\...`）當輸出或參照路徑，MSYS 版 tar 會把磁碟機字母誤判為遠端 host 前綴而失敗（`tar (child): Cannot connect to C: resolve failed`）；改用先 `cd` 到來源目錄、以 POSIX 風格相對路徑組指令\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#36"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-36.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-36.ps1"
+   },
+   "covers": [
+    "synology-git-backend#36"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-36.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 36 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  },
+  {
+   "id": "cov-synology-git-backend-37",
+   "title": "Coverage: synology-git-backend#37",
+   "statement": "The state of the modified asset satisfies the invariant at synology-git-backend#37: \"**`git-read` 落地的 CJK 檔案用 `Get-Content` 檢視會顯示 mojibake（純顯示層問題，檔案本身完好）**：這是本機 PowerShell console 用系統 codepage（本機 CP950）輸出中文內容造成的顯示失真，不是 `git-read` 寫壞了檔案——檔案落地後仍是正確的 UTF-8。看到亂碼時不要誤判成內容損毀而重新處理，改用 Read 工具或其他明確以 UTF-8 解碼的方式（例如 `Get-Content -Encoding UTF8`）檢視即可看到正確內容。（與 `ps1-cjk-anchor-mojibake` 是不同案例：那條是 `.ps1` 腳本內 CJK 字面值在**解析期**被誤譯，屬真實內容損毀；這條純屬**顯示層**失真，兩者修法不同，不要混記。）\"",
+   "source": {
+    "from": "coverage-pass",
+    "ref": "synology-git-backend#37"
+   },
+   "verification": {
+    "kind": "script",
+    "spec": "powershell -NoProfile -File \"C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-37.ps1\"",
+    "artifact": "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-37.ps1"
+   },
+   "covers": [
+    "synology-git-backend#37"
+   ],
+   "allowed_paths": [
+    "C:\\Users\\rumilu\\.claude\\executions\\exec-20261102-sgb-realign-main-tree-b1\\cov\\cov-synology-git-backend-37.ps1"
+   ],
+   "depends_on": [],
+   "state": {
+    "status": "GREEN",
+    "history": [
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "RED",
+      "note": "artifact absent before creation (structural RED)"
+     },
+     {
+      "at": "2026-11-02T10:45:00Z",
+      "result": "GREEN",
+      "note": "verify-readme.ps1 -Index 37 against the 47ffb8f README: GREEN"
+     }
+    ],
+    "first_red_at": "2026-11-02T10:45:00Z",
+    "green_at": "2026-11-02T10:45:00Z"
+   }
+  }
+ ],
+ "log": [
+  {
+   "at": "2026-11-02T13:58:26Z",
+   "kind": "COVERAGE_PASS",
+   "ref": null,
+   "text": "Added 38 coverage items (2 purposes)"
+  },
+  {
+   "at": "2026-11-02T10:45:00Z",
+   "kind": "COVERAGE_PASS",
+   "ref": null,
+   "text": "Added 38 coverage items (2 purposes)"
+  }
+ ]
+}
