@@ -68,3 +68,9 @@ simply-1 | no | evidence: items/todo-sync-upload-ahead-eol-20261019.md:13, :34 |
 - `asset-maintain/agent-workspace-maintain/items/todo-framework-lifecycle-selftest-baseline-reds-20261029/item.md`：第 822 行 gate 紀錄裡的字面 CR（`tr -cd "<CR>"`）變成真正換行，該行斷成兩行；這是他 session 的 gate 輸出，內容實際被改動。未再上傳修正（同一路徑會再改一次）。
 
 重驗：`git -C C:/ClaudeCode/agent-workspace diff --ignore-cr-at-eol --stat 41f465a0 e98dd454 -- asset-maintain/agent-workspace-maintain`（本機分支 `backup/pre-sync-20261029-apr` 保留 `41f465a0`）。
+
+## 2026-11-01 再次發生（/auto-project-run token-saving review 發布）
+
+- 現象：用 `synology-git-backend.ps1 -Action sync-upload-ahead -TempWorktree -BaseCommit <sha>` 發布 agent-workspace 時，FileMap 的 `local` 指向本機 `core.autocrlf=true` worktree 的工作目錄檔，83 個 LF 檔（含 bash 的 `check.sh`）以 CRLF 進 upstream，commit `3607e1e5`。
+- 修復：從 commit 用 `git show HEAD:<path>` 匯出 LF blob 到暫存目錄，FileMap 改指向它們，以 `-BaseCommit 3607e1e5` 重傳，得 `1dd711f9`；`verify-published` OK、tree 與本機 commit 一致。
+- 固定動作（不需 LLM）：「給定 base..HEAD，產出 FileMap（指向 `git show` 匯出的 blob）＋ DeletePaths」是可腳本化的一步；本項修 `sync-upload-ahead` 時可一併提供（例如 local 為 clone 內追蹤檔時直接取 HEAD blob），或作為 wrapper 的前置 action。
