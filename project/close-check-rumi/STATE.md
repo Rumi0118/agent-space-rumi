@@ -404,12 +404,13 @@
 | [agent-workspace NAS 主樹 ahead 24／behind 80：新增兩筆獨有 commit 都已有上游對應，synocam peer WIP 仍擋住對齊](items/close-check-rumi-item-20261102-111518-2ee5-aw-nas-ahead24-behind80-synocam-wip-blocks-realign.md) | pending |
 | [本地 clone 的備份分支 backup/pre-sync-20261102-110252 留有 NAS 沒有的 commit（agent-framework 2 筆、agent-workspace 22 筆）](items/close-check-rumi-item-20261102-113500-c1d4-backup-branches-hold-unpublished-local-commits.md) | pending |
 | [token-saving 的兩個 run 模式 item 在收尾時未完成（offline-selftest 超過 120 秒、queue CR 比對的後續）](items/close-check-rumi-item-20261102-113600-e8b2-token-saving-run-items-unfinished-after-closeout.md) | pending |
-| [本機 agent-knowledge clone 的 utils/claude-allow-click 三個檔案第三次被刪（本次已還原，原因仍不明）](items/close-check-rumi-item-20261102-113700-f9a6-local-knowledge-clone-claude-allow-click-deleted-again.md) | pending |
 | [2026-11-02 token-saving review 收尾留下的分支與 .trash 目錄，刪除被 hook 擋，待人工清理](items/close-check-rumi-item-20261102-112221-573c-session-leftover-branches-and-trash-20261102.md) | pending |
 | [三個本機 clone 的獨有 commit 只存在備份分支，尚未決定是否經 NAS 端重做發布](items/close-check-rumi-item-20261102-234500-e1a1-backup-branches-hold-local-only-commits-pending-decision.md) | pending |
 | [NAS 端 agent-workspace 有他人 WIP 且與上游 ahead 24／behind 94，本輪未同步](items/close-check-rumi-item-20261102-234500-e2b2-nas-aw-peer-wip-ahead24-behind94-not-synced.md) | pending |
 | [agent-framework 本機 clone 因 __pycache__ 判 DIRTY、/framework-install 拒絕；local-ai-delegate-setup 為 SETUP_STALE](items/close-check-rumi-item-20261102-234500-e3c3-framework-clone-pycache-dirty-and-local-ai-delegate-setup-stale.md) | pending |
 | [project-run item「auto-project-run 機制歸 agent-framework」NON-CONVERGENCE，後續工作待接手](items/close-check-rumi-item-20261102-234500-e4d4-project-run-mechanisms-item-non-convergence-handoff.md) | pending |
+| [本機 agent-space-rumi clone 有他人進行中的 synology-git-backend 改動與 3 個本地獨有 commit，space-verify DIRTY、space-install 拒絕](items/close-check-rumi-item-20261103-002006-a22c-local-space-clone-peer-sgb-wip-diverged.md) | pending |
+| [本 session 的 asset-maintenance review 產出留在 NAS agent-workspace 主樹未發布（主樹與上游分歧且有他人 synocam WIP）](items/close-check-rumi-item-20261103-002007-3fcc-asset-maintenance-review-output-unpublished-on-nas-aw.md) | pending |
 | [本機 agent-framework 領先 9 筆、agent-workspace 領先 54 筆未發布 commit，兩個 clone 都有 dirty 內容，無法對齊 NAS](archive/close-check-rumi-item-20261102-155807-a2b4-local-fw-aw-clones-ahead-unpublished-and-dirty.md) | 已解決（2026-11-02：reverify.py 判 RESOLVED；本機 clone 已於 close-check-rumi 步驟 3 對齊 NAS，獨有內容改存備份分支並由新待辦追蹤） |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
@@ -419,6 +420,7 @@
 |---|---|---|
 | [本機 agent-knowledge clone 有 3 個追蹤檔被刪除（utils/claude-allow-click），工作區不乾淨](archive/close-check-rumi-item-20261028-111502-e015-local-knowledge-clone-claude-allow-click-deleted.md) | 2026-11-02 | 現象已不成立：本機 agent-knowledge clone 已還原，`git status --porcelain` 無 claude-allow-click（reverify RESOLVED）；後續追蹤見 f9a6
 | [本機 agent-knowledge clone 仍有 3 個 `utils/claude-allow-click` 追蹤檔被刪（2026-10-29 再次觀察）](archive/close-check-rumi-item-20261029-094501-f4d7-local-knowledge-clone-allow-click-deletions-still-present.md) | 2026-11-02 | 現象已不成立：本機 agent-knowledge clone 已還原，`git status --porcelain` 無 claude-allow-click（reverify RESOLVED）；後續追蹤見 f9a6
+| [本機 agent-knowledge clone 的 utils/claude-allow-click 三個檔案第三次被刪（本次已還原，原因仍不明）](archive/close-check-rumi-item-20261102-113700-f9a6-local-knowledge-clone-claude-allow-click-deleted-again.md) | 2026-11-03 | 現象已不成立：本機 agent-knowledge clone `git status --porcelain` 無 claude-allow-click（reverify RESOLVED，2026-11-03）；若再發生另開 item
 | [`done-close-check-rumi-item-20261029-105516-7c3e-run-memory-consolidate-and-merge-project/item.md`](archive/done-close-check-rumi-item-20261029-105516-7c3e-run-memory-consolidate-and-merge-project/item.md) | 2026-10-29 | gate-qa 第 5 輪 PASS，12 條 Contract 全成立；併入 close-check-rumi 步驟與專案，已完成 |
 
 ## Blockers
