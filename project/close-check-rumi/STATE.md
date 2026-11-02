@@ -398,7 +398,7 @@
 | [agent-workspace NAS 主樹 ahead 22／behind 57：本輪已補發 4 份 wiki inbox 筆記，剩下的獨有 commit 與 peer WIP 仍擋住對齊](items/close-check-rumi-item-20261031-135300-9e2d-aw-nas-ahead22-behind57-inbox-notes-published-remaining-token-saving-commits.md) | pending |
 | [agent-framework 本機 clone 有未提交的 local-queue v0.8.4（--max-minutes）改動，NAS／origin 沒有，framework-install 拒絕執行](items/close-check-rumi-item-20261031-151500-b4e1-fw-local-clone-local-queue-v084-max-minutes-unpublished.md) | pending |
 | [asset-maintenance 的 `/auto-project-run --run` 因配額 429 中斷：8be2 的 gate 與結案未做、另 3 項未跑](items/close-check-rumi-item-20261031-135623-c98a-asset-maintenance-run-interrupted-8be2-gate-and-3-items-unrun.md) | pending |
-| [agent-space-rumi 本機 clone 有他 session 未提交的 item 封存異動，space-verify 判 DIRTY、space-install 本輪未執行](items/close-check-rumi-item-20261031-160000-c7a3-space-clone-dirty-concurrent-archive-wip-space-install-skipped.md) | pending |
+| [agent-space-rumi 本機 clone 有他 session 未提交的 item 封存異動，space-verify 判 DIRTY、space-install 本輪未執行](archive/close-check-rumi-item-20261031-160000-c7a3-space-clone-dirty-concurrent-archive-wip-space-install-skipped.md) | 已解決（2026-11-02 重驗：reverify RESOLVED，本機 agent-space-rumi clone `git status --porcelain` 已無 project/close-check-rumi 異動，HEAD=origin/master=e5ed00b 三層一致） |
 | [agent-workspace-maintain 的 4 條待裁決是 agent 自己發明的阻礙（違反 simply-check），需撤回並讓 4 項回到可跑](items/close-check-rumi-item-20261102-101500-d7e1-aw-maintain-4-unsourced-pending-rulings-need-retraction.md) | pending |
 | [agent-framework 與 agent-workspace 本地 clone 有未發布的本地 commit（NAS 缺口），收尾未對齊](items/close-check-rumi-item-20261102-193000-a3f9-local-commits-ahead-of-nas-need-nas-side-publish.md) | pending |
 | [agent-workspace NAS 主樹 ahead 24／behind 80：新增兩筆獨有 commit 都已有上游對應，synocam peer WIP 仍擋住對齊](items/close-check-rumi-item-20261102-111518-2ee5-aw-nas-ahead24-behind80-synocam-wip-blocks-realign.md) | pending |
@@ -406,6 +406,7 @@
 | [token-saving 的兩個 run 模式 item 在收尾時未完成（offline-selftest 超過 120 秒、queue CR 比對的後續）](items/close-check-rumi-item-20261102-113600-e8b2-token-saving-run-items-unfinished-after-closeout.md) | pending |
 | [本機 agent-knowledge clone 的 utils/claude-allow-click 三個檔案第三次被刪（本次已還原，原因仍不明）](items/close-check-rumi-item-20261102-113700-f9a6-local-knowledge-clone-claude-allow-click-deleted-again.md) | pending |
 | [2026-11-02 token-saving review 收尾留下的分支與 .trash 目錄，刪除被 hook 擋，待人工清理](items/close-check-rumi-item-20261102-112221-573c-session-leftover-branches-and-trash-20261102.md) | pending |
+| [本機 agent-framework 領先 9 筆、agent-workspace 領先 54 筆未發布 commit，兩個 clone 都有 dirty 內容，無法對齊 NAS](items/close-check-rumi-item-20261102-155807-a2b4-local-fw-aw-clones-ahead-unpublished-and-dirty.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
