@@ -245,7 +245,7 @@
 | 2026-10-28 | README | [README](archive/README.md) |
 | 2026-10-29 | git-sync-upload-ahead v1.4.0：NAS 主樹落後上游與本機分岔都由 wrapper 自己走完（merge-ff、rebase、verify-published），結尾對齊到已發布上游 tip，併入 4 項一併驗收（/gate-qa PASS 2026-10-29） | [archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md](archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md) |
 
-## 待辦索引表（58 項）
+## 待辦索引表（59 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -305,6 +305,7 @@
 | 2026-10-30 | 執行端 opencode 免費模型可用性探測缺固定腳本，每次由 agent 手拼 ssh 迴圈 | [todo-opencode-free-model-probe-script-20261030](items/todo-opencode-free-model-probe-script-20261030.md) |
 | 2026-10-30 | 發布 helper 每次由 agent 手寫 PowerShell（FileMap／LF／BaseCommit），應固化成 backend 的一個 action | [todo-publish-helper-sync-upload-ahead-lf-normalize-20261030](items/todo-publish-helper-sync-upload-ahead-lf-normalize-20261030.md) |
 | 2026-11-02 | todo-classify-task-builder-numbered-lines-20261102 | [todo-classify-task-builder-numbered-lines-20261102](items/todo-classify-task-builder-numbered-lines-20261102.md) |
+| 2026-11-02 | synology-git-backend 收到反斜線路徑參數時只印 banner、不報錯，應固定正規化或明確失敗 | [todo-sgb-backslash-path-args-silent-banner-only-20261102](items/todo-sgb-backslash-path-args-silent-banner-only-20261102.md) |
 | 2026-11-02 | git-bash 沒有可用的 python3，每次要手動接 shim 加 PYTHONHOME | [todo-gitbash-python3-shim-pythonhome-20261102](items/todo-gitbash-python3-shim-pythonhome-20261102.md) |
 | 2026-11-02 | push-files 留在分岔 NAS 主樹的未提交修改擋住 TempWorktree 與 realign-main-tree，沒有 action 能發布或收回（asset-maintenance review 寫入卡住） | [todo-sgb-push-files-leftovers-block-tempworktree-realign-20261102](items/todo-sgb-push-files-leftovers-block-tempworktree-realign-20261102.md) |
 
