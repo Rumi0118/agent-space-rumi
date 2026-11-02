@@ -421,6 +421,7 @@
 | [git-fix 2026-11-03 留下的 backup/pre-sync 分支待原 session 或使用者合併](items/close-check-rumi-item-20261103-020218-3f90-git-fix-backup-branches-await-merge.md) | pending |
 | [agent-framework 的 project-run b5 成果只存在本機備份分支，NAS／上游都沒有](items/close-check-rumi-item-20261103-020229-926c-fw-project-run-b5-commit-only-on-local-backup-branch.md) | pending |
 | [guide-agents-to-done item 的 /project-run 停在 b5：有 start 標記沒有 end，item 沒記 b5](items/close-check-rumi-item-20261103-020229-93bc-guide-agents-item-run-open-b5-unrecorded.md) | pending |
+| [agent-framework 的 local-ai-delegate v0.10.0 改動被收進本機 wip 分支，NAS 工作樹同時有他人的 v0.9.7 未提交改動，兩份都未發布](items/close-check-rumi-item-20261103-021800-c5d2-lad-v0100-moved-to-wip-branch-nas-peer-v097-wip-both-unpublished.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
