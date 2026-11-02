@@ -84,7 +84,7 @@
 - 2026-10-29（併入自 memory-consolidate 專案）：使用者裁示 `/memory-consolidate` 併入 `/close-check-rumi` 步驟 2、專案併入本專案、計畫改成一張表（`memory/PLAN.md`）不再每則一個 item；`memory-consolidate` 專案目錄移除，`backup/` 移為 `memory/backup/`。Blockers 原記載：其他三台電腦要先各跑一次 `/space-install` 取得指令，再跑 `/close-check-rumi`（步驟 2 會上傳快照）。
 
 ## 待辦
-| 項目 | 狀態 |
+
 | 項目 | 狀態 |
 |---|---|
 | [封存 quiet-sprouting-magpie plan 的 publish 被自動模式分類器擋下，需要使用者一次性授權](archive/close-check-rumi-item-1-blocked-archive-publish.md) | 已解決（2026-10-03：使用者授權刪除本機來源檔，publish＋刪除兩半部均已完成，項目結案並移至 archive/） |
@@ -412,6 +412,10 @@
 | [本機 agent-space-rumi clone 有他人進行中的 synology-git-backend 改動與 3 個本地獨有 commit，space-verify DIRTY、space-install 拒絕](items/close-check-rumi-item-20261103-002006-a22c-local-space-clone-peer-sgb-wip-diverged.md) | pending |
 | [本 session 的 asset-maintenance review 產出留在 NAS agent-workspace 主樹未發布（主樹與上游分歧且有他人 synocam WIP）](items/close-check-rumi-item-20261103-002007-3fcc-asset-maintenance-review-output-unpublished-on-nas-aw.md) | pending |
 | [本機 agent-framework 領先 9 筆、agent-workspace 領先 54 筆未發布 commit，兩個 clone 都有 dirty 內容，無法對齊 NAS](archive/close-check-rumi-item-20261102-155807-a2b4-local-fw-aw-clones-ahead-unpublished-and-dirty.md) | 已解決（2026-11-02：reverify.py 判 RESOLVED；本機 clone 已於 close-check-rumi 步驟 3 對齊 NAS，獨有內容改存備份分支並由新待辦追蹤） |
+| [agent-workspace NAS 主樹 ahead 26／behind 102，60 筆他人 WIP 未提交，本輪只以臨時 worktree 推上自己的 4 檔，未完全同步](items/close-check-rumi-item-20261103-002001-22a9-aw-nas-ahead26-behind102-peer-wip-60-not-synced.md) | pending |
+| [本機 agent-knowledge clone 的 wiki index.md／log.md 有 `</content></invoke>` 殘渣未提交改動，framework-install 對 agent-knowledge-clone 回 REFUSED: DIRTY](items/close-check-rumi-item-20261103-002001-0c4e-local-knowledge-clone-content-invoke-residue-dirty.md) | pending |
+| [synology-agent-script archive-move 因本機 config `archiveShareRoot` 為空而失敗，`rc20261030` 改移到 .trash\20261103](items/close-check-rumi-item-20261103-002001-5a4b-archive-move-archivesharerooot-empty-rc20261030-in-trash.md) | pending |
+| [f7a3 的 reverify 已判 RESOLVED，但 local-ai-delegate v0.10.0 改動從未發布，只剩 evidence patch，需裁示是否重做](items/close-check-rumi-item-20261103-002001-1d03-f7a3-reverify-resolved-but-local-ai-delegate-patch-unpublished.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
