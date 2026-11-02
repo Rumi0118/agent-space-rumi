@@ -405,6 +405,7 @@
 | [本地 clone 的備份分支 backup/pre-sync-20261102-110252 留有 NAS 沒有的 commit（agent-framework 2 筆、agent-workspace 22 筆）](items/close-check-rumi-item-20261102-113500-c1d4-backup-branches-hold-unpublished-local-commits.md) | pending |
 | [token-saving 的兩個 run 模式 item 在收尾時未完成（offline-selftest 超過 120 秒、queue CR 比對的後續）](items/close-check-rumi-item-20261102-113600-e8b2-token-saving-run-items-unfinished-after-closeout.md) | pending |
 | [本機 agent-knowledge clone 的 utils/claude-allow-click 三個檔案第三次被刪（本次已還原，原因仍不明）](items/close-check-rumi-item-20261102-113700-f9a6-local-knowledge-clone-claude-allow-click-deleted-again.md) | pending |
+| [2026-11-02 token-saving review 收尾留下的分支與 .trash 目錄，刪除被 hook 擋，待人工清理](items/close-check-rumi-item-20261102-112221-573c-session-leftover-branches-and-trash-20261102.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
