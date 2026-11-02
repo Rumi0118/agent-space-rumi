@@ -71,6 +71,18 @@
       "type": "command",
       "source_subpath": "commands/memory-consolidate.md",
       "deploy_target": "commands/memory-consolidate.md"
+    },
+    {
+      "id": "git-fix",
+      "type": "skill",
+      "source_subpath": "skill/git-fix",
+      "deploy_target": "skills/git-fix"
+    },
+    {
+      "id": "git-fix-command",
+      "type": "command",
+      "source_subpath": "commands/git-fix.md",
+      "deploy_target": "commands/git-fix.md"
     }
   ]
 }
