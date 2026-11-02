@@ -403,6 +403,7 @@
 | [agent-space-rumi 本機 clone 有他 session 未提交的 item 封存異動，space-verify 判 DIRTY、space-install 本輪未執行](items/close-check-rumi-item-20261031-160000-c7a3-space-clone-dirty-concurrent-archive-wip-space-install-skipped.md) | pending |
 | [agent-workspace-maintain 的 4 條待裁決是 agent 自己發明的阻礙（違反 simply-check），需撤回並讓 4 項回到可跑](items/close-check-rumi-item-20261102-101500-d7e1-aw-maintain-4-unsourced-pending-rulings-need-retraction.md) | pending |
 | [agent-framework 與 agent-workspace 本地 clone 有未發布的本地 commit（NAS 缺口），收尾未對齊](items/close-check-rumi-item-20261102-193000-a3f9-local-commits-ahead-of-nas-need-nas-side-publish.md) | pending |
+| [agent-workspace NAS 主樹 ahead 24／behind 80：新增兩筆獨有 commit 都已有上游對應，synocam peer WIP 仍擋住對齊](items/close-check-rumi-item-20261102-111518-2ee5-aw-nas-ahead24-behind80-synocam-wip-blocks-realign.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
