@@ -45,10 +45,10 @@ source: /project-run 2026-10-29（git-sync-upload-ahead v1.4.0 收尾發布時�
 驗收標準：
 
 1. `realign-main-tree` 已登記在 `[ValidateSet]`、`$mutatingActions`、`describe` 的 `capabilities`，且有對應的 action 區塊；evidence：`tests/self/synology-git-backend-realign-main-tree-v2270.ps1` 的結束碼 0，記在 `## Session Log`。
-2. 證明通過時對齊：每個 `<上游 tip>..HEAD` 的 commit 所動到的每個路徑，在該 commit 的 blob 與上游 tip 的 blob 相同（兩邊都不存在也算相同）、主樹已追蹤檔乾淨，動作才把主樹目前分支與已追蹤工作檔移到上游 tip、印出對齊前的 HEAD sha、結束碼 0；evidence：`tests/self/realign-main-tree-behavior.ps1`（臨時 git repo、本機 bare 上游，含 ahead 3／behind 4 且 3 個 commit 被上游改寫取代的分岔案例）的結束碼 0，與 `tests/realign-main-tree.tests.ps1` 場景 RM1 的結束碼 0，記在 `## Session Log`。
-3. 證明不通過時停下：任一 commit 動到的任一路徑，其 blob 與上游 tip 不同時，動作以非 0 結束、輸出逐條列出 commit sha、路徑與差異種類，主樹 HEAD、index、工作檔與所有分支在動作前後逐一相同；evidence：同上兩支測試的場景（behavior 的未取代案例、Live 的 RM2）結束碼 0，測試內以前後 `rev-parse HEAD`、`git status --porcelain` 與 `git diff` 比對。
-4. 拒絕與保留：HEAD 為 detached、或已追蹤檔有未提交修改時拒絕、不動任何東西；主樹的未追蹤檔在成功對齊後仍在原處、內容不變；evidence：Live 測試場景 RM3（detached）、RM4（已追蹤檔髒）、RM5（未追蹤檔保留）的結束碼 0。
-5. 重試先查狀態（SPEC §3、§7）：HEAD 已等於上游 tip 時回 `ALREADY_SYNCED`、不做任何寫入；evidence：Live 測試場景 RM6 的結束碼 0。
+2. 證明通過時對齊：每個 `<上游 tip>..HEAD` 的 commit 所動到的每個路徑，在該 commit 的 blob 與上游 tip 的 blob 相同（兩邊都不存在也算相同）、主樹已追蹤檔乾淨，動作才把主樹目前分支與已追蹤工作檔移到上游 tip、印出對齊前的 HEAD sha、結束碼 0；evidence：`tests/self/realign-main-tree-behavior.ps1`（臨時 git repo、本機 bare 上游，含 ahead 3／behind 4 且 3 個 commit 被上游改寫取代的分岔案例，該檔結束碼 0 即所有案例通過）的結束碼 0，與 `tests/realign-main-tree.tests.ps1`（場景 RM1 至 RM6 全部通過時結束碼才為 0）的結束碼 0，記在 `## Session Log`。
+3. 證明不通過時停下：任一 commit 動到的任一路徑，其 blob 與上游 tip 不同時，動作以非 0 結束、輸出逐條列出 commit sha、路徑與差異種類，主樹 HEAD、index、工作檔與所有分支在動作前後逐一相同；evidence：同上兩支測試檔（`tests/self/realign-main-tree-behavior.ps1` 含未取代案例、`tests/realign-main-tree.tests.ps1` 含 RM2；各檔任一案例失敗結束碼即非 0）的結束碼 0，測試內以前後 `rev-parse HEAD`、`git status --porcelain` 與 `git diff` 比對。
+4. 拒絕與保留：HEAD 為 detached、或已追蹤檔有未提交修改時拒絕、不動任何東西；主樹的未追蹤檔在成功對齊後仍在原處、內容不變；evidence：`tests/realign-main-tree.tests.ps1`（內含場景 RM3 detached、RM4 已追蹤檔髒、RM5 未追蹤檔保留，任一失敗結束碼即非 0）的結束碼 0。
+5. 重試先查狀態（SPEC §3、§7）：HEAD 已等於上游 tip 時回 `ALREADY_SYNCED`、不做任何寫入；evidence：`tests/realign-main-tree.tests.ps1`（內含場景 RM6，任一場景失敗結束碼即非 0）的結束碼 0。
 6. `-DryRun` 依 SPEC §5：`realign-main-tree -DryRun` 以非 0 結束並回 `DRYRUN_UNSUPPORTED` BLOCKED、零副作用，且不取遠端鎖、不 fetch；evidence：`tests/dryrun-contract.tests.ps1` 的結束碼 0（該測試對 `$mutatingActions` 每個成員驗證 `-DryRun`，新動作在內），記在 `## Session Log`。
 7. 文件同步（SPEC §8）：SKILL.md 與 README.md 各自記載 `realign-main-tree`、v2.27.0、`27 contract actions`／`27 個契約動作`與兩支新測試檔名；SPEC §4 表格有一列以 `realign-main-tree` 為「優先評估的既有 action」；header、`describe` 的 `version`、SKILL.md frontmatter 三處皆 v2.27.0；evidence：`tests/self/synology-git-backend-realign-main-tree-v2270.ps1` 與 `tests/self/version-above-baseline.ps1` 的結束碼 0。
 8. 回歸：本次造成的紅為零；evidence：改前改後各跑一次 `run-self-tests.ps1` 對 `skill/synology-git-backend` 的 `SELF-TESTS-EXIT:` 行，與 `tests/run-offline.ps1` 的結束碼，改前就紅的另開 todo、記在 `## Session Log`。
@@ -81,3 +81,32 @@ Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/r
 GREEN: Contract is ready (8 acceptance criteria, 11 correspondence rows)
 ```
 exit=0
+
+## Contract review log
+
+Dispatch issued for round 1.
+
+### Contract review round 1
+
+```text
+contract-review-1 | yes | evidence: item `## Contract` correspondence table rows 1-11 (items\todo-sgb-no-action-to-realign-diverged-main-tree-20261029.md lines 56-70) against the item body lines 8-33 | deviation:
+contract-review-2 | no | evidence: item `## Contract` criteria 3, 4, 5 (lines 49-51) and project-run SKILL.md section 15 point 2 (line 159) | deviation: Criteria 3, 4 and 5 are written as the exit code of a single scenario (Live "RM2", "RM3", "RM4", "RM5", "RM6"). They name no test file for the Live test, and a scenario has no exit code of its own apart from its test file's. Criterion 3 has the same problem with the "behavior 的未取代案例". The reviewer cannot tell which script's exit code decides these. Criterion 2 names `tests/realign-main-tree.tests.ps1` for RM1, but the same scenario-exit-code wording applies. Fix: name the test file and use that file's exit code, or write what the scenario's PASS line looks like and where it is stored.
+contract-review-3 | yes | evidence: item `## Contract` criteria 1-8 (lines 47-54); every criterion is decided by a script or test result, so there is no separate judgment criterion | deviation:
+```
+
+Verdict: CONTINUE (round 1, no on question 2)
+Script output (exit 1): CONTINUE: round 1, no on question 2; amend the Contract (SKILL section 15 point 6), run check-contract-ready.ps1, commit, then -Dispatch for a new fresh reviewer
+
+Dispatch issued for round 2.
+
+### Contract review round 2
+
+```text
+contract-review-1 | yes | evidence: item `## Contract` correspondence table rows 1-11 (lines 56-70) against the item body lines 8-33 and the 2026-10-29 simply-check instruction at lines 23-25; every product sentence maps to criteria 1-8, and the process and narrative sentences (rows 7-11) are marked out of scope with reasons | deviation:
+contract-review-2 | yes | evidence: item `## Contract` criteria 1-8 (lines 47-54) against project-run SKILL.md section 15 point 2 (line 159) and point 7 (line 164); each criterion is decided by the exit code of a named test file (criteria 1 to 7) or by the `SELF-TESTS-EXIT:` line and `tests/run-offline.ps1` exit code recorded in `## Session Log` (criterion 8), and the counts inside criteria 2 and 7 are checked inside those tests | deviation:
+contract-review-3 | yes | evidence: item `## Contract` criteria 1-8 (lines 47-54); every criterion is decided by a script or test result, so there is no separate judgment criterion | deviation:
+```
+
+Verdict: PASS (round 2, all three questions yes)
+Script output (exit 0): PASS: round 2, all three questions yes; the Contract is fixed for the run
+Contract hash at PASS: cb9fa65be24964e9
