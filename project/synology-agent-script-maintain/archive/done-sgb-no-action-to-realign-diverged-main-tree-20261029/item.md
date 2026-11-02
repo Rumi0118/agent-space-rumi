@@ -70,8 +70,8 @@ source: /project-run 2026-10-29（git-sync-upload-ahead v1.4.0 收尾發布時�
 | 11 | 結果：asset-maintenance 的 review 寫入（STATE.md、6 個 tracked item 為 ` M`，其餘 59 檔為 `??`）留在 agent-workspace NAS 主樹，沒有 commit，review-6 以 BLOCKED 結束。 | 範圍外：現況陳述；其中「未追蹤檔不被動作吃掉」見 4 |
 
 ## State Tracker
-- Current step: branch b1 COMPLETE; next commit + publish, then the section 3 association check, after-change regression, `check-gate-ready.ps1`, `/gate-qa`.
-- Next step: commit and publish b1, run `check-references.ps1`, after-change `run-self-tests.ps1` and `run-offline.ps1`, then `check-gate-ready.ps1 -BaseRef 47ffb8f`.
+- Current step: /gate-qa round 1 returned all yes (GATE qa PASS); closeout (section 9) in progress.
+- Next step: consistency check, rename to done-, archive, STATE row to completed, rerun consistency, `run-mark.ps1 -Event end -Kind DONE`.
 - Blockers: none.
 
 | branch | status | commit |
@@ -754,3 +754,38 @@ contract-review-3 | yes | evidence: item `## Contract` criteria 1-8 (lines 47-54
 Verdict: PASS (round 2, all three questions yes)
 Script output (exit 0): PASS: round 2, all three questions yes; the Contract is fixed for the run
 Contract hash at PASS: cb9fa65be24964e9
+
+## Final check log
+
+### gate-qa round 1 (2026-11-02)
+
+```text
+qa-15.1 | yes | evidence: Session Log label branch-static-v2270 (exit=0); synology-git-backend.ps1 ValidateSet line 446, describe capabilities line 500, $mutatingActions line 511, action block line 2764 |
+qa-15.2 | yes | evidence: Session Log branch-behavior (exit=0), branch-live-rm (RM1-RM6 GREEN, exit=0); tests/realign-main-tree.tests.ps1:71-78 |
+qa-15.3 | yes | evidence: branch-behavior and branch-live-rm exit-0 records; RM2 tests/realign-main-tree.tests.ps1:80-89; BLOCKED LOCAL_COMMITS_NOT_SUPERSEDED at synology-git-backend.ps1:2786-2788 |
+qa-15.4 | yes | evidence: branch-live-rm RM3 detached HEAD, RM4 dirty tracked, RM5 untracked preserved, RM6 already at tip; synology-git-backend.ps1:2770, 2772 |
+qa-15.5 | yes | evidence: tests/realign-main-tree.tests.ps1 RM6 lines 123-131 (ALREADY_SYNCED, HEAD unchanged); branch-live-rm exit=0; synology-git-backend.ps1:2779 |
+qa-15.6 | yes | evidence: Session Log branch-dryrun-contract (exit=0): DRYRUN_UNSUPPORTED, state before == after, no write-type remote command; synology-git-backend.ps1:511, :1601 before lock :1606 |
+qa-15.7 | yes | evidence: v2270 static test PASS and version-above-baseline.ps1 PASS (2.27.0); SKILL.md:4,20,24,54; README 27 contract actions; SPEC section 4 row line 70 |
+qa-15.8 | yes | evidence: baseline-self-tests 28/28 exit 0, baseline-offline exit 0; after-self-tests-clean 30/30 exit 0, after-run-offline-clean exit 0 |
+qa-16 | yes | evidence: item.md lines 56-70 correspondence table (11 rows), Session Log contract-ready record, Contract review round 2 question 1 yes; verbatim lines 1-33 have no deleted lines in git diff 47ffb8f HEAD |
+qa-17 | yes | evidence: State Tracker branch b1, exec-20261102-sgb-realign-main-tree-b1; ~/.claude/executions/_audit.log line 55 COMPLETE items=39 |
+qa-18 | yes | evidence: SKILL.md version v2.27.0 consistent with ps1 header and describe; references and references-full exit=0; after-self-tests-clean run=30 green=30 red=0, SELF-TESTS-EXIT: 0 |
+qa-19 | yes | evidence: git diff --name-only 47ffb8f HEAD lists 11 files, all Contract outcomes |
+qa-20 | yes | evidence: STATE.md line 294 links items/todo-sgb-no-action-to-realign-diverged-main-tree-20261029/item.md; folder prefix todo-, status todo |
+qa-21 | yes | evidence: git diff --stat 47ffb8f HEAD: only one-for-one replacements and additions required by the Contract; no new gate question, record format or rule |
+```
+
+Notes (do not change the verdict):
+- qa-15.1-15.4 reviewer: the Live RM1-RM6 and dryrun-contract records predate commit 2b7bdde, which only changed comments, two test comment lines and one static-test line; behavior and static tests were rerun GREEN afterwards (after-self-tests-clean).
+- qa-15.6 reviewer: no -DryRun test line names "no fetch" explicitly; it is covered by the "no write-type remote command" assertion and the -DryRun check running before the lock.
+- qa-15.8 reviewer: the after-self-tests-rerun reds were attributed to two concurrent run-offline processes by this run; the clean rerun is green.
+
+GATE qa PASS
+
+## Closeout (2026-11-02)
+
+- check-state-items-consistency.ps1 before closeout: no findings, exit 0.
+- Renamed to done-, moved to archive/, STATE.md row moved to completed (completed 220 -> 221, pending 58 -> 57).
+- check-state-items-consistency.ps1 after closeout: no findings, exit 0.
+- The three gate-qa notes describe no gap against any requirement; no separate todo item was filed for them.

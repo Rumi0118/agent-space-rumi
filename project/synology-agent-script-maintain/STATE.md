@@ -19,10 +19,11 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（220 項）
+## 已完成索引表（221 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-11-02 | 2026-11-02 `/project-run` 完成：backend v2.27.0 新增 `realign-main-tree`（NAS 主樹 HEAD 有上游沒有的 commit 時，逐 commit 逐檔證明內容已在上游 tip 才對齊，否則 BLOCKED `LOCAL_COMMITS_NOT_SUPERSEDED` 並列出差異；`-DryRun` 為 BLOCKED `DRYRUN_UNSUPPORTED`），Contract 審查 2 輪 PASS，simply-check 結果為 no、已刪無出處部分，/gate-qa 全部 yes | [archive/done-sgb-no-action-to-realign-diverged-main-tree-20261029/item.md](archive/done-sgb-no-action-to-realign-diverged-main-tree-20261029/item.md) |
 | 2026-10-29 | 2026-10-29 merged：併入 todo-fresh-project-copy-fetch-and-baseline-reread-20261022（沒有本機 clone 時「取快照→改→發布」的 helper） | [archive/merged-snapshot-edit-publish-helper-20261028.md](archive/merged-snapshot-edit-publish-helper-20261028.md) |
 | 2026-10-29 | 2026-10-29 dropped：「no baseline recorded」只在不帶 -BaseCommit 時出現，backend v2.26.0（b3bed5e）上傳守門只以 -BaseCommit 判斷、帶 base 時不讀 .basehash sidecar，驗收見 archive/done-sgb-sync-upload-ahead-auto-read-baseline-20261021 /gate-qa PASS；方向 C 無出處、方向 A（-LocalPath 別名）無 SPEC 出處 | [archive/dropped-write-baseline-third-recurrence-20260908.md](archive/dropped-write-baseline-third-recurrence-20260908.md) |
 | 2026-10-29 | 2026-10-29 dropped：I1 隨 script-steward 退役不成立；I3 的 read 取 hash、路徑綁 baseline、新檔被擋已由 backend v2.26.0（b3bed5e）上傳守門只以 -BaseCommit 判斷、帶 base 時不讀 .basehash sidecar，驗收見 archive/done-sgb-sync-upload-ahead-auto-read-baseline-20261021 /gate-qa PASS；I4 覆寫已由 v2.22.0 上傳守門處理 | [archive/dropped-todo-long-term-003-i1-i3-i4-20260907.md](archive/dropped-todo-long-term-003-i1-i3-i4-20260907.md) |
@@ -244,7 +245,7 @@
 | 2026-10-28 | README | [README](archive/README.md) |
 | 2026-10-29 | git-sync-upload-ahead v1.4.0：NAS 主樹落後上游與本機分岔都由 wrapper 自己走完（merge-ff、rebase、verify-published），結尾對齊到已發布上游 tip，併入 4 項一併驗收（/gate-qa PASS 2026-10-29） | [archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md](archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md) |
 
-## 待辦索引表（58 項）
+## 待辦索引表（57 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -291,7 +292,6 @@
 | 2026-10-29 | 發布後要手動接 merge-ff 與本機 clone 對齊，每次都是同一串固定動作 | [todo-sgb-publish-sync-sequence-helper-20261029](items/todo-sgb-publish-sync-sequence-helper-20261029.md) |
 | 2026-10-29 | 收尾時「單檔上傳＋STATE 補列」固定動作寫成 helper script | [todo-closeout-upload-helper-script-20261029](items/todo-closeout-upload-helper-script-20261029.md) |
 | 2026-10-29 | todo-sgb-skill-wrapper-no-longer-refuses-on-lag-20261029 | [todo-sgb-skill-wrapper-no-longer-refuses-on-lag-20261029](items/todo-sgb-skill-wrapper-no-longer-refuses-on-lag-20261029.md) |
-| 2026-10-29 | 【高優先權】NAS 主樹與上游分岔（帶已被上游取代的 commit）時沒有 backend 動作能對齊；處理前先過 simply-check | [todo-sgb-no-action-to-realign-diverged-main-tree-20261029](items/todo-sgb-no-action-to-realign-diverged-main-tree-20261029/item.md) |
 | 2026-10-29 | 【高優先權】發布前沒有本機 secret 字樣檢查，被上游擋下後改寫歷史造成主樹分岔；處理前先過 simply-check | [todo-sgb-prepublish-secret-scan-in-flow-20261029](items/todo-sgb-prepublish-secret-scan-in-flow-20261029.md) |
 | 2026-10-29 | 【高優先權】git-sync-upload-ahead 仍把 origin（NAS 主樹）當上游代理，主樹一壞就沒出路；上傳基底與對齊改取真實上游 tip；處理前先過 simply-check | [todo-sgb-wrapper-trusts-origin-as-upstream-20261029](items/todo-sgb-wrapper-trusts-origin-as-upstream-20261029.md) |
 | 2026-10-29 | 這台機器沒有 synology-git-backend 的 `%APPDATA%\synology-git-backend\config.json`，每次呼叫都要手帶 host／port／key | [todo-git-backend-identity-config-missing-on-this-machine-20261029](items/todo-git-backend-identity-config-missing-on-this-machine-20261029.md) |
