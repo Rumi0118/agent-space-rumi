@@ -249,3 +249,5 @@
 > 2026-11-02 補註（/close-check-rumi 步驟 2，第二次）：10202-DT-007 於 2026-11-02T11:09:57+0800 重新快照，71 檔，內容與 2026-11-02T00:21:29 快照逐檔相同（只更新 _snapshot.txt 時間戳），無 _pending-removal.txt，無機密（redacted=0）；計畫表無新增待確認列，不另落地待辦。
 
 > 2026-11-02 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-11-02T15:54:33+0800 重新快照，73 檔（較 2026-10-31T13:45:56 快照 +1：`feedback_spec_no_history.md`，SPEC 只寫現行規則、歷程放 item／USER-PROMPT，依歸類判準應於 --apply 時歸入 asset-set SKILL 後從 MEMORY 移除；`MEMORY.md` 索引多該一行），其餘內容不變，仍只有既有 2 處 `[REDACTED]`。本表 10401 部分執行 --apply 前需重跑不帶參數的 `/memory-consolidate` 納入該條。
+
+> 2026-11-02 補註（/close-check-rumi 步驟 2，第二次）：10401-DT-010 於 2026-11-02T23:38:24+0800 重新快照，73 檔，內容與 15:54:33 快照逐檔相同（只更新 _snapshot.txt 時間戳），無 _pending-removal.txt，無機密新增（仍只有既有 2 處 [REDACTED]）；計畫表無新增待確認列。
