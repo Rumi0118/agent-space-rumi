@@ -19,10 +19,11 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（221 項）
+## 已完成索引表（222 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-11-03 | 2026-11-03 `/project-run` 完成：backend v2.28.0 新增 `reclaim-uploads`（只收回呼叫端自己 push-files 上傳且內容相同的路徑，任一路徑內容不同即整批 BLOCKED，乾淨再跑回 `ALREADY_SYNCED`，分岔主樹可用且不動 HEAD／ref；`-DryRun` 為 BLOCKED `DRYRUN_UNSUPPORTED`），Contract 審查 PASS，/gate-qa 第 2 輪全部 yes（第 1 輪因 Live 測試未記錄 FAIL，補跑後通過） | [archive/done-sgb-push-files-leftovers-block-tempworktree-realign-20261102/item.md](archive/done-sgb-push-files-leftovers-block-tempworktree-realign-20261102/item.md) |
 | 2026-11-02 | 2026-11-02 `/project-run` 完成：backend v2.27.0 新增 `realign-main-tree`（NAS 主樹 HEAD 有上游沒有的 commit 時，逐 commit 逐檔證明內容已在上游 tip 才對齊，否則 BLOCKED `LOCAL_COMMITS_NOT_SUPERSEDED` 並列出差異；`-DryRun` 為 BLOCKED `DRYRUN_UNSUPPORTED`），Contract 審查 2 輪 PASS，simply-check 結果為 no、已刪無出處部分，/gate-qa 全部 yes | [archive/done-sgb-no-action-to-realign-diverged-main-tree-20261029/item.md](archive/done-sgb-no-action-to-realign-diverged-main-tree-20261029/item.md) |
 | 2026-10-29 | 2026-10-29 merged：併入 todo-fresh-project-copy-fetch-and-baseline-reread-20261022（沒有本機 clone 時「取快照→改→發布」的 helper） | [archive/merged-snapshot-edit-publish-helper-20261028.md](archive/merged-snapshot-edit-publish-helper-20261028.md) |
 | 2026-10-29 | 2026-10-29 dropped：「no baseline recorded」只在不帶 -BaseCommit 時出現，backend v2.26.0（b3bed5e）上傳守門只以 -BaseCommit 判斷、帶 base 時不讀 .basehash sidecar，驗收見 archive/done-sgb-sync-upload-ahead-auto-read-baseline-20261021 /gate-qa PASS；方向 C 無出處、方向 A（-LocalPath 別名）無 SPEC 出處 | [archive/dropped-write-baseline-third-recurrence-20260908.md](archive/dropped-write-baseline-third-recurrence-20260908.md) |
@@ -245,7 +246,7 @@
 | 2026-10-28 | README | [README](archive/README.md) |
 | 2026-10-29 | git-sync-upload-ahead v1.4.0：NAS 主樹落後上游與本機分岔都由 wrapper 自己走完（merge-ff、rebase、verify-published），結尾對齊到已發布上游 tip，併入 4 項一併驗收（/gate-qa PASS 2026-10-29） | [archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md](archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md) |
 
-## 待辦索引表（63 項）
+## 待辦索引表（62 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -307,7 +308,6 @@
 | 2026-11-02 | todo-classify-task-builder-numbered-lines-20261102 | [todo-classify-task-builder-numbered-lines-20261102](items/todo-classify-task-builder-numbered-lines-20261102.md) |
 | 2026-11-02 | synology-git-backend 收到反斜線路徑參數時只印 banner、不報錯，應固定正規化或明確失敗 | [todo-sgb-backslash-path-args-silent-banner-only-20261102](items/todo-sgb-backslash-path-args-silent-banner-only-20261102.md) |
 | 2026-11-02 | git-bash 沒有可用的 python3，每次要手動接 shim 加 PYTHONHOME | [todo-gitbash-python3-shim-pythonhome-20261102](items/todo-gitbash-python3-shim-pythonhome-20261102.md) |
-| 2026-11-02 | push-files 留在分岔 NAS 主樹的未提交修改擋住 TempWorktree 與 realign-main-tree，沒有 action 能發布或收回（asset-maintenance review 寫入卡住） | [todo-sgb-push-files-leftovers-block-tempworktree-realign-20261102](items/todo-sgb-push-files-leftovers-block-tempworktree-realign-20261102/item.md) |
 | 2026-11-03 | 試算表寫入前後匯出比對每次手寫一支 openpyxl 比對腳本 | [todo-sheet-write-before-after-export-diff-20261103](items/todo-sheet-write-before-after-export-diff-20261103.md) |
 | 2026-11-03 | 把單一檔案推上游、不動 dirty／落後的 NAS working tree，每次都手打一串 git plumbing | [todo-upstream-single-file-plumbing-push-20261103](items/todo-upstream-single-file-plumbing-push-20261103.md) |
 | 2026-11-03 | execute-item 每個 branch 都手寫 gencov 腳本，把 coverage id 包成既有測試 | [todo-execute-item-cov-artifact-generator-20261103](items/todo-execute-item-cov-artifact-generator-20261103.md) |

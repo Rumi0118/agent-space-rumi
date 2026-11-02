@@ -1,0 +1,8 @@
+--- RC1 own tracked residue
+--- RC2 foreign content refused
+--- RC3 already clean
+--- RC4 mixed batch
+--- RC5 own untracked and staged new files
+--- RC6 diverged main tree, peer dirty file preserved
+GREEN: all scenarios passed
+LIVE-EXIT: 0

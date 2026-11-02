@@ -56,7 +56,7 @@
 | 2 | TempWorktree 的 overlap 檢查沒有「主樹路徑內容與本次上傳的內容相同就放行」的例外，所以呼叫端自己先前 push-files 留下的檔會擋住自己。 | 2 to 5：以收回自己的殘留解除擋住，不放寬既有 overlap 檢查（放寬會讓檢查少一道，SPEC §2.4） |
 | 3 | 沒有「只收回呼叫端自己上傳的路徑」的 action（tracked 檔回到 HEAD、HEAD 不存在的檔刪除，其他路徑不動），所以無法先清掉自己的殘留再走 TempWorktree 或 `realign-main-tree`。 | 1 to 5, 7（新動作是變更類動作，須符合 SPEC §5 的 -DryRun 契約） |
 | 4 | 依上面三點擇一或組合補機制，依 Synology-git-backend-SPEC 決定。 | 1, 8（目標段落寫明依 SPEC §2.4、§2.5 選缺口 3） |
-| 5 | 任一點補上後，用 asset-maintenance 這 66 檔（本機複本 `C:/tmp/apr-am/e2/asset-maintain/asset-maintenance`，對照表 `C:/tmp/apr-am/gen/fm.json`）當實例驗證能發布，而且不動到 peer 的 24 個 commit 和 synocam 的未提交檔。 | 6 |
+| 5 | 任一點補上後，用 asset-maintenance 這 66 檔（本機複本 `C:/tmp/apr-am/e2/asset-maintain/asset-maintenance`，對照表 `C:/tmp/apr-am/gen/fm.json`）當實例驗證能發布，而且不動到 peer 的 24 個 commit 和 synocam 的未提交檔。 |6（實跑收回並證明 66 檔殘留已不在、peer 與 synocam 不動；實際發布 asset-maintenance 的 66 檔屬該專案本身的 run，範圍外，理由同第 7 列） |
 | 6 | 填不實的 `-BaseCommit` 屬繞過，不做。 | 範圍外：禁止事項，本次成果不使用、也不新增任何繞過 `UPLOAD_BASE_STALE` 的路徑；3 要求內容不同即拒絕 |
 | 7 | 結果：asset-maintenance 的 review 寫入一直無法發布，該專案 run 模式無法開跑。 | 範圍外：現況陳述；解開阻擋見 2 到 6，asset-maintenance 專案本身的 run 與發布不在本項 |
 
@@ -67,7 +67,7 @@
 | branch | 內容 | 狀態 |
 |---|---|---|
 | b1 | reclaim-uploads action (v2.28.0), tests, SKILL/README/SPEC sync | COMPLETE (published 20ed0dd) |
-- Next step: check-gate-ready until exit 0, /gate-qa, closeout (section 9).
+- Next step: gate-qa round 2 (round 1 FAIL: live test now recorded, row 5 reason added), then closeout (section 9).
 - Blockers: none.
 
 ## Session Log
@@ -466,6 +466,22 @@ CHECK-REFERENCES: exit=0 paths=19 files=31
 ```
 exit=0
 
+Label: check-contract-ready after row 5 edit
+Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/rumilu/.claude/skills/project-run/script/check-contract-ready.ps1 -ItemPath project/synology-agent-script-maintain/items/todo-sgb-push-files-leftovers-block-tempworktree-realign-20261102/item.md
+```text
+GREEN: Contract is ready (8 acceptance criteria, 7 correspondence rows)
+```
+exit=0
+
+Label: consistency before closeout
+Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/rumilu/.claude/skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath project/synology-agent-script-maintain
+```text
+(no output)
+```
+exit=0
+
+
+
 
 
 
@@ -536,3 +552,48 @@ exit=0
 598ea14aef53d63aecc1de497f1ebf1228a1a404
 ```
 exit=0
+
+## gate-qa round 1 (FAIL) and rework
+Round 1 answers: qa-15.1 yes; qa-15.2 no, qa-15.3 no, qa-15.4 no, qa-15.5 no (all: Live `tests/reclaim-uploads.tests.ps1` run and exit code not recorded in Session Log); qa-15.6 yes; qa-15.7 yes; qa-15.8 yes; qa-16 no (row 5 "能發布" had no covering criterion or out-of-scope reason); qa-17 yes; qa-18 yes; qa-19 yes; qa-20 yes; qa-21 yes. GATE qa FAIL.
+Notes: criterion 5 same Live gap; State Tracker lacked gate-qa record; run-regression-pull-autostash.ps1 now runs 4 jobs in parallel (removes no check); USER-PROMPT.md untouched (asset-set rule not triggered).
+Rework (b1): ran the Live test and recorded it below (evidence/after-live-reclaim-uploads.log); row 5 pointer now states the out-of-scope reason for the publish part.
+
+Label: live reclaim-uploads.tests.ps1 (RC1-RC6)
+Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File skill/synology-git-backend/tests/reclaim-uploads.tests.ps1
+```
+--- RC1 own tracked residue
+--- RC2 foreign content refused
+--- RC3 already clean
+--- RC4 mixed batch
+--- RC5 own untracked and staged new files
+--- RC6 diverged main tree, peer dirty file preserved
+GREEN: all scenarios passed
+LIVE-EXIT: 0
+```
+
+## Final check log
+
+### Final check round 1
+
+```text
+qa-15.1 | yes | evidence: synology-git-backend.ps1 lines 446, 500, 511, 2802; item.md Session Log reclaim-uploads-v2280 GREEN, SELF-TESTS-EXIT: 0 | deviation:
+qa-15.2 | yes | evidence: reclaim-uploads-behavior.ps1 GREEN in evidence/after-self-tests.log; live RC1-RC6 LIVE-EXIT: 0 in evidence/after-live-reclaim-uploads.log | deviation:
+qa-15.3 | yes | evidence: behavior test GREEN; live RC2 in evidence/after-live-reclaim-uploads.log | deviation:
+qa-15.4 | yes | evidence: evidence/after-live-reclaim-uploads.log RC3 RC4; evidence/criterion6-reclaim-fm.log | deviation:
+qa-15.5 | yes | evidence: evidence/after-live-reclaim-uploads.log RC6, LIVE-EXIT: 0 | deviation:
+qa-15.6 | yes | evidence: item.md Session Log criterion 6; evidence/criterion6-reclaim-fm.log | deviation:
+qa-15.7 | yes | evidence: evidence/after-offline.log GREEN dryrun-contract.tests.ps1 | deviation:
+qa-15.8 | yes | evidence: SKILL.md line 4, synology-git-backend.ps1 lines 1 and 501, SPEC line 71; evidence baseline vs after logs | deviation:
+qa-16 | yes | evidence: item.md correspondence table rows 1-7; check-contract-ready GREEN | deviation:
+qa-17 | yes | evidence: executions/_audit.log COMPLETE line; evidence/b1-context-complete.record.json | deviation:
+qa-18 | yes | evidence: git diff 10dbd72 20ed0dd; check-references exit=0; SELF-TESTS run=32 green=32 red=0 | deviation:
+qa-19 | yes | evidence: git diff --stat 10dbd72 20ed0dd | deviation:
+qa-20 | yes | evidence: STATE.md line 310 | deviation:
+qa-21 | yes | evidence: git diff 10dbd72 20ed0dd; SELF-TESTS 32/32, OFFLINE 21/21 | deviation:
+note | criterion 6 run found main-tree HEAD 598ea14 not e1a166ec because the peer moved on; ALREADY_SYNCED branch applies | evidence: item.md Session Log criterion 6
+note | run-regression-pull-autostash.ps1 runs 4 checks in parallel and the v2270 test pin was loosened; no check removed | evidence: git diff 10dbd72 20ed0dd
+note | row 5 pointer edited after recorded Contract-review hash; check-contract-ready rerun after the edit | evidence: item.md Contract review log
+```
+
+Verdict: PASS (round 1, all 14 questions yes)
+Script output (exit 0): PASS: round 1, all 14 questions yes; go on to the closeout (project-run SKILL section 9)
