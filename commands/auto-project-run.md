@@ -9,8 +9,8 @@ argument-hint: <專案路徑或其 items 路徑> [--run] [額外焦點或結果�
 
 | 模式 | 怎麼叫 | 給誰 | 做的步驟 | 不做 |
 |---|---|---|---|---|
-| **review**（整理裁決） | `/auto-project-run <專案>` | Opus | review-0 定位核心文件 → review-1 盤點 → review-2 封存 → review-3 機制化 → review-4 本地佇列 → review-5 排序並寫執行指示 → review-6 發布 → review-7 逐條確認落差 → review-8 輸出 | 不執行 item（不做 Contract／Plan／Execute／QA），不產出要貼的 prompt |
-| **run**（逐項執行） | `/auto-project-run <專案> --run` | Sonnet | run-1 列可跑的 item → run-2 選一項 → run-3 撤下本地佇列 → run-4 跑 `/project-run` → run-5 處理結果 → run-6 發布 → run-7 回 run-1 → run-8 輸出 | 不用 AskUserQuestion；不做 review 的任何步驟（不封存、不機制化、不切本地 task、不寫執行指示） |
+| **review**（整理裁決） | `/auto-project-run <專案>` | Opus | review-0 定位核心文件 → review-1 盤點 → review-2 封存 → review-3 機制化 → review-4 本地佇列 → review-5 排序並寫執行指示 → review-6 發布 → review-7 逐條確認落差 → review-8 輸出 | 不做 Contract／Plan／Execute／QA（item 的工作由 review-4 的本地佇列 task 做），不產出要貼的 prompt |
+| **run**（逐項執行） | `/auto-project-run <專案> --run` | Sonnet | run-1 列可跑的 item → run-2 選一項 → run-3 回收本地佇列 → run-4 跑 `/project-run` → run-5 處理結果 → run-6 發布 → run-7 回 run-1 → run-8 輸出 | 不用 AskUserQuestion；不做 review 的任何步驟（不封存、不機制化、不切本地 task、不寫執行指示） |
 
 兩個模式只透過 item 交接（見「item 內的交接段」）：需要使用者決定的事都在 review 問清楚，run 不必停下來問；run 遇到要使用者決定的事，記回 item 的 `## 待裁決`，留給下一輪 review 問。
 
@@ -158,16 +158,17 @@ AskUserQuestion 只用來問真正需要使用者決定的事（範圍、取捨�
 
 開始前先跑 `[[local-queue]]` 的 `worker-ctl.sh status`；Worker 沒在跑就 `worker-ctl.sh start`（2026-10-23 使用者裁示）。
 
-對每個仍待辦的項目（含 review-3 新增的機制 item），依 `[[local-queue]]` SKILL「/local-item method」做一般模式的「收 → 報 → 切」，等同對該 item 跑 `/local-item <item NAS 路徑>`：
+對每個仍待辦的項目（含 review-3 新增的機制 item），依 `[[local-queue]]` SKILL「/local-item method」做一般模式的「收 → 報 → 分 → 切」，等同對該 item 跑 `/local-item <item NAS 路徑>`：
 
 - **收**：item 有 `## 本地佇列` 段時，依 Collect 回收佇列狀態為 `PASS` 的 `待回收` task（操作端重跑該 task 的 `check.sh`，通過才寫回 item 並 commit）；`BLOCKED` 的依 Stuck 把失敗原因加進 task.md 再上佇列（沒有次數上限）。段內已沒有待處理或處理中的 task 時，依 Finish 收尾。
 - **報**：每個 task 的狀態與本次回收的 J 加總寫進 item 的 Session Log，並帶到 review-8 輸出。
 - **切**：判斷和切都交給本地 AI，Claude 只做檢查（2026-10-23 使用者裁示：「你乾脆連判斷跟切的動作都交給本地AI / 你做檢查就好」）。Claude 不自行判斷哪些 item 能切，也不得以「只有幾行」「省下的不抵維護成本」為由略過。
-  1. 分類：每個待辦 item 上一個本地 AI 分類 task，照 SPEC 3.2「分」：輸入 item 原文，超過大小上限時拿掉 Session Log／歷史段後截尾；輸出 `out/classify.tsv`（no／piece／label），label 只有「本地」或「Claude」，check.sh 驗格式，並驗 piece 是否逐字出自原文。item 已有分類 task 在佇列上、還沒回收的，不重上。
-  2. 檢查分類：回收後，Claude 逐列對照原文檢查 label。分錯的列記進 item，並列入 review-8 輸出。
+  1. 分列：每個待辦 item 上一個本地 AI 分列 task，照 `[[local-queue]]` SKILL〈Split〉與 SPEC 3.2「分」：輸入 item 原文，超過大小上限時拿掉 Session Log／歷史段後截尾；輸出 `out/split.tsv`（no／piece／label／step），把工作拆到底，label 只有「本地」（腳本或本地模型做得到、結果能用腳本驗）或「決定」（只剩一個要人回答的問題，step 寫成問句）；check.sh 驗格式，並驗 piece 是否逐字出自原文。item 已有分列 task 在佇列上、還沒回收的，不重上（2026-11-02 使用者：「最終目標是讓本地佇列能獨自完成 item」；要走 `/project-run` 的 item「也套用」）。
+  2. 檢查分列：回收後，Claude 逐列對照原文檢查 label；「決定」列裡還有本地做得到的工作，就依 Stuck 退回重上佇列。分錯的列記進 item，並列入 review-8 輸出。
   3. 切：被接受的「本地」列，再上一個本地 AI task 寫 task 目錄（task.md、check.sh、假資料，附參考實作與故意寫錯的實作）。回收後，Claude 驗 `prl.sh lint` 是否 `LINT PASS`，以及 check.sh 對參考實作是否 rc=0、對錯誤實作是否 rc≠0；通過就 `add` 上佇列，寫進 `## 本地佇列` 段。
+  4. 回答決定列：Claude 回答被接受的「決定」列；只有使用者能裁示的，照下一段用 AskUserQuestion 問。答案原文寫進 item 該列問題下，再上一個分列 task，答案要做的事就成為「本地」列。
 
-item 的下一步要等使用者裁示（例如是否補走治理流程）時，先做完所有 item 的「收」，再把這類裁示用 AskUserQuestion 逐條問（一次一題，題目寫法同 review-7），拿到回答就把回答原文以日期標記追加到該 item 文末，並依回答對該 item 做「切」。使用者選擇暫不決定的，該 item 只做「收」。
+item 的下一步要等使用者裁示（例如是否補走治理流程）時，先做完所有 item 的「收」，再把這類裁示用 AskUserQuestion 逐條問（一次一題，題目寫法同 review-7），拿到回答就把回答原文以日期標記追加到該 item 文末，並依回答對該 item 再做「分」。使用者選擇暫不決定的，該 item 只做「收」。
 
 以下情況只做「收」，不切新 task：
 
@@ -175,9 +176,9 @@ item 的下一步要等使用者裁示（例如是否補走治理流程）時，
 - item 的 prefix 是 `contract-`／`plan-`／`execute-`／`qa-`，表示 `/project-run` 正在處理它。
 - item 已封存。
 
-item 內「不再重上佇列」「已交 /project-run 自做」這類字樣不是跳過的理由；task 一直留在佇列上，要等 run 模式真的輪到那一項才在 run-3 停掉（2026-10-30 使用者：「這不對，還是都要上佇列，等真的 project 實作到那一項再去停止」）。
+item 內「不再重上佇列」「已交 /project-run 自做」這類字樣不是跳過的理由；task 一直留在佇列上做完，run 模式不撤下（2026-10-30 使用者：「這不對，還是都要上佇列，等真的 project 實作到那一項再去停止」；2026-11-02 使用者裁示本地佇列先把工作做完，`/project-run` 只做 Contract 與 gate）。
 
-這一步只把量大、可機械驗收的工作交給本地佇列，並把已通過驗收的結果收回 item，**不算執行 item**：不做 Contract／Plan／Execute／QA。本地 AI 真的辦不到的，Claude 才動手幫它。Claude 檢查時判斷不了的列，不上佇列，記成「待你確認的落差」。
+這一步就是在執行 item 的工作：本地 task 做 item 的工作，Claude 回答決定列、檢查產出，最終驗收（Contract 與 gate）由 run 模式的 `/project-run` 做（2026-11-02 使用者：「最終目標是讓本地佇列能獨自完成 item」；要走 `/project-run` 的 item「也套用」）。本地 AI 真的辦不到的，Claude 才動手幫它。Claude 檢查時判斷不了的列，不上佇列，記成「待你確認的落差」。
 
 ## review-5 排序並寫執行指示
 
@@ -185,7 +186,7 @@ item 內「不再重上佇列」「已交 /project-run 自做」這類字樣不�
 
 對每個判斷得了目標、且沒有未裁決落差的待辦 item，照「item 內的交接段」寫 `## 執行指示`（目標、核心運作文件、附帶規則、本輪的裁決原文），讓 run 模式讀 item 就能自己處理。還有未裁決落差的 item，等 review-7 問完再寫；使用者選擇暫不決定的，不寫，該 item 不會被 run 模式選到。
 
-本地佇列的 task 在這一步不撤下；由 run 模式輪到該 item 時處理（run-3）。
+本地佇列的 task 不撤下；run 模式只選本地佇列已做完的 item（run-2）。
 
 item 的舊描述與核心文件衝突時，以核心文件為準，並把修正後的理解寫進執行指示。懷疑是核心文件本身錯了（不是 item 過時）時，不自行改寫核心文件，也不據此寫執行指示，列進「待你確認的落差」。
 
@@ -215,7 +216,7 @@ review-0～review-6 記下的「待你確認的落差」（含 review-1 收到�
 2. **封存、合併與移出**：封存每項一行，附結案依據；合併的每組一行，寫保留哪一項、併入哪些；移出的每項一行，寫移往的專案與判定依據（沒有合併或移出就寫「無」）。
    **簡化檢查**：答 `no` 的 item 每項一行，原樣貼答案行；全部 `yes` 就寫「全部 yes（N 項）」。
 3. **新增／連結的機制 item**。
-4. **本地佇列**：每個有動到的 item 一行，寫本次回收（task id、結果、J 加總）、失敗後再上佇列的 task、新上佇列的 task，以及不切的理由。
+4. **本地佇列**：每個有動到的 item 一行，寫「本地 已回收 N／`本地` 列 M，`決定` K 列（已答 k）」、本次回收（task id、結果、J 加總）、失敗後再上佇列的 task、新上佇列的 task，以及不切的理由。
 5. **候選排序**：前三名，每項一句理由（效果／工作量）。
 6. **已確認的落差**：每項一行，寫問題與使用者的回答，以及因此做的調整（沒有就寫「無」）。
 7. **執行指示**：本輪寫入或更新 `## 執行指示` 的 item 每項一行；沒寫的待辦 item 每項一行寫原因（例如使用者暫不決定）。
@@ -245,16 +246,11 @@ project-run 預期就是 agent 可以互相協助補足各自盲點
 ## run-2 選一項
 
 - prefix 是 `contract-`／`plan-`／`execute-`／`qa-`（`/project-run` 進行到一半）的先接續。
-- 其餘依共用「排序考量」排序；`## 本地佇列` 段還有 `待處理`／`處理中` task 的 item 排到最後，讓本地 AI 先跑完（2026-10-29 使用者裁示）。
+- 其餘依共用「排序考量」排序。`## 本地佇列` 段還有 `待處理`／`處理中` task、或分列表還有沒回答的「決定」列的 item，本輪不選，不等也不撤，留給本地佇列做完（2026-10-28 使用者：「/project-run prompt 要處理的那一個就不要再等本地AI了，效率差」；2026-10-29 使用者裁示讓本地 AI 先跑完；2026-11-02 使用者裁示「也套用」：本地佇列先把工作做完，`/project-run` 只做 Contract 與 gate）。
 
-## run-3 撤下本地佇列
+## run-3 回收本地佇列
 
-選定的 item 若 `## 本地佇列` 段還有 task，就撤下，不等（2026-10-28 使用者指示：「/project-run prompt 要處理的那一個就不要再等本地AI了，效率差」）：
-
-- 已 `PASS` 的依 `[[local-queue]]` 的 Collect 回收（操作端重跑該 task 的 `check.sh`，通過才寫回 item）。
-- 還在 `待處理` 的用 `queue.py cancel` 取消，段內標「取消」。
-- 還在 `處理中` 的不等它跑完，段內標「本輪 run 撤下（日期）」。
-- 刪掉段內「執行 `/project-run` 前先跑 `/local-item … --handoff`」與「回收前不要自行製作」這類句子，改寫一行「本輪 run 撤下（日期）」的日期標記。撤下只對這一次 `/project-run` 有效，標記不寫沒有期限的句子（2026-10-30 使用者：「這不對，還是都要上佇列，等真的 project 實作到那一項再去停止」）。之後由 `/project-run` 自己做這些工作。
+選定的 item 依 `[[local-queue]]` 的 Collect 回收已 `PASS`、還沒回收的 task（操作端重跑該 task 的 `check.sh`，通過才寫回 item）。`/project-run` 用回收的成果寫 Contract、跑 gate，不重做本地佇列已做完的工作（2026-11-02 使用者裁示「也套用」）。
 
 ## run-4 跑 /project-run
 
@@ -264,7 +260,7 @@ project-run 預期就是 agent 可以互相協助補足各自盲點
 
 - DONE：照 `/project-run` 的收尾做完。
 - 未收斂停止或 BLOCKED：`/project-run` 寫的交接紀錄照留，另在 `## 待裁決` 加一條，寫明卡在哪、要使用者決定什麼、可能的處理方式。
-- 結果不是 DONE（未收斂停止、BLOCKED、加了待裁決）時，刪掉 run-3 寫的「本輪 run 撤下」標記，item 回到待辦；下一輪 review-4 照常收、切，失敗的 task 依 Stuck 再上佇列（2026-10-30 使用者：「這不對，還是都要上佇列，等真的 project 實作到那一項再去停止」）。
+- 結果不是 DONE（未收斂停止、BLOCKED、加了待裁決）時，item 回到待辦；下一輪 review-4 照常收、分、切，失敗的 task 依 Stuck 再上佇列。
 - 執行中發現的範圍外需求，照 `/project-run` 記成獨立 item；新 item 沒有執行指示，本輪不跑。
 - 卡在工具或規則限制時，照共用「卡在工具或規則限制時」的 run 做法。
 - 不論結果是哪一種，`/project-run` 的收尾輸出只代表這一項結束，不是本 session 結束：不呼叫 wrap_up、不輸出總結，接著做 run-6（2026-10-29 使用者回報：跑了一項就停下來）。
