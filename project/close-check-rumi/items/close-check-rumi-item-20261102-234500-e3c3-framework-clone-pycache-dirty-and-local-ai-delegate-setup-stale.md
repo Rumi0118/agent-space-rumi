@@ -16,3 +16,7 @@ still-true-if: contains __pycache__
 ## 建議下一步
 
 以 `/asset-set` 流程在 agent-framework 加 `.gitignore` 排除 `__pycache__`（經 NAS 端發布）；之後跑 `/framework-install`，並處理 `local-ai-delegate-setup`。
+
+## 2026-11-03 追加
+- __pycache__ DIRTY 已清除（移至 C:/ClaudeCode/tmp/.trash/20261102）。
+- SETUP_STALE 重跑兩次皆失敗：連線 OK，但 setup-smoke 用 opencode/big-pickle 逾時 180s（182s、185s）。原因在執行端模型回應過慢，非本機設定；建議下一步：換 smoke 模型或調高逾時後重跑 deploy-item.ps1 -Op create -ItemId local-ai-delegate-setup。
