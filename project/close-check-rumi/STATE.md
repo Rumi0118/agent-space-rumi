@@ -420,8 +420,11 @@
 | [dc44 補充：10202-DT-007 上 reverify.py 對 0c4e、1d03 也誤判 RESOLVED（他機本機路徑 check）](items/close-check-rumi-item-20261103-013137-16a7-reverify-local-path-checks-false-resolved-on-other-machine.md) | pending |
 | [git-fix 2026-11-03 留下的 backup/pre-sync 分支待原 session 或使用者合併](items/close-check-rumi-item-20261103-020218-3f90-git-fix-backup-branches-await-merge.md) | pending |
 | [agent-framework 的 project-run b5 成果只存在本機備份分支，NAS／上游都沒有](items/close-check-rumi-item-20261103-020229-926c-fw-project-run-b5-commit-only-on-local-backup-branch.md) | pending |
-| [guide-agents-to-done item 的 /project-run 停在 b5：有 start 標記沒有 end，item 沒記 b5](items/close-check-rumi-item-20261103-020229-93bc-guide-agents-item-run-open-b5-unrecorded.md) | pending |
+| [guide-agents-to-done item 的 /project-run 停在 b5：有 start 標記沒有 end，item 沒記 b5](archive/close-check-rumi-item-20261103-020229-93bc-guide-agents-item-run-open-b5-unrecorded.md) | 已解決（2026-11-03：reverify 重驗 RESOLVED，目標 item 的 Session Log／執行指示已記載 b5 COMPLETE 與未上傳狀況；b5 commit 未上傳另見 926c） |
 | [agent-framework 的 local-ai-delegate v0.10.0 改動被收進本機 wip 分支，NAS 工作樹同時有他人的 v0.9.7 未提交改動，兩份都未發布](archive/close-check-rumi-item-20261103-021800-c5d2-lad-v0100-moved-to-wip-branch-nas-peer-v097-wip-both-unpublished.md) | 已解決（2026-11-03：上游 agent-framework f3493ae 已發布 local-ai-delegate v0.9.7，DELEGATE_MODELS 改為 5 個免費 opencode 模型；本機 wip/local-ai-delegate-v0100-20261103 已刪，framework-verify 45/45 OK；c5d2 所稱 NAS 上他人的 v0.9.7 WIP 即本次發布的改動） |
+| [本機 agent-space-rumi clone 有另一個 session 的未提交 WIP，收尾未碰](items/close-check-rumi-item-20261103-033000-8d2f-local-space-clone-peer-wip-uncommitted-not-touched.md) | pending |
+| [/space-install 的 bootstrap 因本機 clone DIRTY 未執行，授權規則步驟也沒補](items/close-check-rumi-item-20261103-033100-9e3a-space-install-bootstrap-skipped-dirty-clone-allow-rules-not-run.md) | pending |
+| [memory 計畫表待 /memory-consolidate --apply；asset-maintenance 的 run 模式被 14 項待處理佇列 task 擋住](items/close-check-rumi-item-20261103-033200-af41-memory-plan-awaiting-apply-and-amaint-queue-blocked.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
