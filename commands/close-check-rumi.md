@@ -4,7 +4,7 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 
 # /close-check-rumi
 
-依序執行下列八步。**本 command 只描述流程順序與參數覆蓋，不展開方法細節**——各步驟的方法一律以其委派對象為準。步驟 1 全程只讀；步驟 2 套用本機 MEMORY 的刪除清單、上傳本機 MEMORY 快照並更新計畫表，非只讀（寫入本機 MEMORY 與 agent-space-rumi 的 `project/close-check-rumi/memory/`，不執行 `--apply`）；步驟 3 主動把三層拉到完全同步，非只讀；步驟 4、5 在 verify 判定非 `OK`（含 `DIRTY`）時，會接著執行對應的 install 動作把狀態拉齊，並非只讀；步驟 6 無條件執行,將本次執行中遇到的能力外事項記錄成待辦；步驟 6 另會先重驗既有待辦、自行封存現象已不成立者（寫入 `items/`／`archive/`／`STATE.md`）；步驟 7 執行 `/permissions-organize` 稽核並整理 allow rule,非唯讀（會寫入 settings.json）。
+依序執行下列八步。**本 command 只描述流程順序與參數覆蓋，不展開方法細節**——各步驟的方法一律以其委派對象為準。步驟 1 全程只讀；步驟 2 套用本機 MEMORY 的刪除清單、上傳本機 MEMORY 快照並更新計畫表，非只讀（寫入本機 MEMORY 與 agent-space-rumi 的 `project/close-check-rumi/memory/`，不執行 `--apply`）；步驟 3 依 `/git-fix` 主動把三層拉到完全同步，非只讀；步驟 4、5 依 `/git-fix` 在 verify 判定非 `OK`（含 `DIRTY`）時，接著把狀態拉齊，並非只讀；步驟 6 無條件執行,將本次執行中遇到的能力外事項記錄成待辦；步驟 6 另會先重驗既有待辦、自行封存現象已不成立者（寫入 `items/`／`archive/`／`STATE.md`）；步驟 7 執行 `/permissions-organize` 稽核並整理 allow rule,非唯讀（會寫入 settings.json）。
 
 ## 1. 個人化 session 收尾檢查
 
@@ -33,34 +33,26 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 
 本 command 執行完使用者即關閉視窗、不會回覆，本步驟需自行判斷完成、不等使用者確認。
 
-對下列四個 repo，把「本地 Windows clone（若存在）／NAS 端 working tree／上游 `git.synology.inc`」三層主動拉到完全同步，不只是檢查回報：
+執行 `/git-fix` 的 Part A，對下列四個 repo 把「本地 Windows clone（若存在）／NAS 端 working tree／上游 `git.synology.inc`」三層主動拉到完全同步（處理方針、他人 WIP 不碰的規則、完成標準一律以 SKILL `git-fix` 為準，本步驟不重述）：
 
 - `/home/jenkins/agent-framework`
 - `/home/jenkins/agent-knowledge`
 - `/home/jenkins/agent-workspace`
 - `/home/jenkins/agent-space-rumi`
 
-處理原則：
-
-- **他人併發未提交內容一律不碰（優先於下列所有原則）**：NAS 端的未提交異動逐檔判斷，只有「確認沒問題」的檔案才可 commit——即確認為本 session 自己寫的，或能由 `git log`／STATE／item 對應出作者 session 已結束且內容完整（非半寫入）。凡別的 session 很可能還在寫的檔案（近期 mtime、他機近期 commit、相關程序如測試仍在執行、無法確認歸屬）一律跳過：不 commit、不 push 該檔案、不 stash／checkout／reset、不 `pull --rebase`（autostash 會動到它們），只記錄並依步驟 6 落地成待辦（現象寫明檔案清單、最後修改時間與判斷依據）。判定不到時視為「可能還在寫」。該 repo 本輪以「有他人 WIP，未完全同步」計。
-- NAS 端有未提交異動且已逐檔確認沒問題 → 在 NAS 端原生 `git commit -m <msg> --only -- <確認的路徑>` 只 commit 這些檔案，再 `push` 到上游，不透過 `synology-git-backend.ps1` wrapper（透過本機 git-bash 呼叫已知有假成功風險）；工作區有被跳過的他人 WIP 時不用 `pull --rebase`，push 被拒就跳過並記錄。
-- 本地 clone 純落後 NAS（本地無未提交/未追蹤異動）→ `fetch` 後用 `git merge --ff-only` 收斂；若本地有未提交/未追蹤內容導致無法快轉，不強制清除，列出本地異動檔案清單與落後的 commit 數/摘要，停下回報供使用者決定。
-- **本地 clone 是唯讀鏡像**：本地 Windows clone 無法直接 push（origin 指向 NAS 自己 checkout 中的 working tree，會被拒絕），所有修改一律在 NAS 端做、由 NAS 端唯一一次 commit+push；本步驟對本地 clone **只做 `fetch` 並對齊到 NAS 現況，不測試合併、不 commit**。
-- 本地 clone 出現 NAS 沒有的內容（本地獨有 commit，含 `DIVERGED`）屬於違反上條的異常：工作區乾淨時，先建立時間戳記備份分支（例如 `backup/pre-sync-<YYYYMMDD-HHMMSS>`）保留這批內容，再用 `git checkout -B <branch> origin/<branch>` 對齊到 NAS 現況，**不做 `merge --no-commit` 測試合併，也不自動把本地獨有內容發布到 NAS**；並依步驟 6 落地成待辦，寫明備份分支名稱與獨有 commit 摘要，由使用者日後裁示該內容是否需經 NAS 端重做。若本地工作區有未提交異動導致無法對齊，不強制覆蓋，列出檔案清單停下回報。
-
-四個 repo 都確認三層 HEAD 一致、`git status` 全乾淨才算完成；没有本地 clone 的 repo 只需 NAS↔上游兩層一致即可。（被上條跳過的他人 WIP 不算 dirty，該 repo 其餘部分仍須一致，並於步驟 6 記錄待辦。）
+被跳過的他人 WIP、本地獨有內容（備份分支）等 `/git-fix` 回報的遺留事項，依步驟 6 落地成待辦。
 
 ## 4. agent-framework 部署驗證
 
 本 command 執行完使用者即關閉視窗、不會回覆，本步驟需自行判斷完成、不等使用者確認。
 
-先執行 `/framework-verify`。若結果非 `OK`（含 `DIRTY`），接著執行 `/framework-install` 把 agent-framework 拉齊，再把 install 的結果一併納入步驟 8 的回報。
+執行 `/git-fix` 的 Part B 處理 agent-framework（先 `/framework-verify`，非 `OK`（含 `DIRTY`）時依 `/git-fix` 方針修復並重跑 verify），把結果一併納入步驟 8 的回報。
 
 ## 5. agent-space-rumi 部署驗證
 
 本 command 執行完使用者即關閉視窗、不會回覆，本步驟需自行判斷完成、不等使用者確認。
 
-先執行 `/space-verify`。若結果非 `OK`（含 `DIRTY`），接著執行 `/space-install` 把 agent-space-rumi 拉齊，再把 install 的結果一併納入步驟 8 的回報。
+執行 `/git-fix` 的 Part B 處理 agent-space-rumi（先 `/space-verify`，非 `OK`（含 `DIRTY`）時依 `/git-fix` 方針修復並重跑 verify），把結果一併納入步驟 8 的回報。
 
 ## 6. 待辦分類記錄
 
