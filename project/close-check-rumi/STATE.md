@@ -85,7 +85,7 @@
 
 ## 待辦
 
-| 項目 | 狀態 |
+| 連結 | 狀態 |
 |---|---|
 | [封存 quiet-sprouting-magpie plan 的 publish 被自動模式分類器擋下，需要使用者一次性授權](archive/close-check-rumi-item-1-blocked-archive-publish.md) | 已解決（2026-10-03：使用者授權刪除本機來源檔，publish＋刪除兩半部均已完成，項目結案並移至 archive/） |
 | [確認 sync-status.ps1 hardcoded-remoteurl 舊項目是否已被 commit a6b80f3 解決並正式關閉](archive/close-check-rumi-item-2-confirm-close-sync-status-todo.md) | 已解決（2026-10-01：使用者授權正式關閉，`agent-workspace-maintain` 待辦已改名 `items/done-framework-lifecycle-sync-status-hardcoded-remoteurl.md` 並 push，commit `e5425be`/`00f0c7d`） |
@@ -416,6 +416,7 @@
 | [本機 agent-knowledge clone 的 wiki index.md／log.md 有 `</content></invoke>` 殘渣未提交改動，framework-install 對 agent-knowledge-clone 回 REFUSED: DIRTY](items/close-check-rumi-item-20261103-002001-0c4e-local-knowledge-clone-content-invoke-residue-dirty.md) | pending |
 | [synology-agent-script archive-move 因本機 config `archiveShareRoot` 為空而失敗，`rc20261030` 改移到 .trash\20261103](items/close-check-rumi-item-20261103-002001-5a4b-archive-move-archivesharerooot-empty-rc20261030-in-trash.md) | pending |
 | [f7a3 的 reverify 已判 RESOLVED，但 local-ai-delegate v0.10.0 改動從未發布，只剩 evidence patch，需裁示是否重做](items/close-check-rumi-item-20261103-002001-1d03-f7a3-reverify-resolved-but-local-ai-delegate-patch-unpublished.md) | pending |
+| [reverify.py 在別台機器重驗「機器專屬路徑」的 item，誤判 RESOLVED（5a4b 案例）](items/close-check-rumi-item-20261103-012943-dc44-reverify-machine-local-path-false-resolved-on-other-machine.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
