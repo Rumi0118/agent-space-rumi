@@ -15,9 +15,11 @@
 - `sync-status.ps1` 回 `DIRTY`，`/framework-install` 依規則拒絕執行；`clean-runtime.ps1` 回 `CLEANED: 0`（沒有可清的執行期檔案，髒的是真改動）。
 - 已把完整 diff 備份到 `project/close-check-rumi/evidence/fw-local-ai-delegate-dirty-20261031.patch`，本輪沒有改動或還原 clone。
 
+**2026-11-03 更新（10202-DT-007，`/git-fix` A-7）**：`restore-published.ps1` 判定這 6 檔為 `UNPUBLISHED`；作者 session 已結束，依 git-fix A-7 以 pathspec commit 移到本機 clone 的 side branch `wip/local-ai-delegate-v0100-20261103`（commit `ec76a4c`），master 已快轉到 `07b8c8e` 並與 NAS／上游一致、工作區乾淨，framework-verify 45/45 OK。上游 `local-ai-delegate` 仍是 v0.9.6，這批 v0.10.0 改動**仍未發布**，只是從工作區搬到 wip branch 保存。
+
 ```reverify
-check: git -C C:/Users/Synology/.claude/agent-framework status --porcelain
-still-true-if: contains skills/local-ai-delegate
+check: git -C C:/Users/Synology/.claude/agent-framework branch --list wip/local-ai-delegate-v0100-20261103
+still-true-if: contains wip/local-ai-delegate-v0100-20261103
 ```
 
 ## 為什麼 agent 不能直接處理
@@ -28,6 +30,6 @@ still-true-if: contains skills/local-ai-delegate
 
 ## 建議下一步
 
-1. 用 `/asset-set` + `/execute-division`，把 `evidence/fw-local-ai-delegate-dirty-20261031.patch` 的內容在 NAS 端重做：先讓 `tests/self` 跑過，再 commit／push 到 agent-framework 上游。
-2. 發布後在本地 clone 做 `git fetch`，備份後 `git checkout -- skills/local-ai-delegate` 還原（此時上游已含相同內容），再跑 `/framework-install` 讓 verify 回 `OK`。
-3. 若決定不要這批改動，才可直接還原本地 clone，並封存本 item。
+1. 用 `/asset-set` + `/execute-division`，以 wip branch `wip/local-ai-delegate-v0100-20261103`（`ec76a4c`，或 `evidence/fw-local-ai-delegate-dirty-20261031.patch`）為依據，在 NAS 端重做（注意上游已從 v0.9.4 前進到 v0.9.6，要先合併差異）：先讓 `tests/self` 跑過，再 commit／push 到 agent-framework 上游。
+2. 發布後在本機 clone `git fetch` + `merge --ff-only`，確認內容已含在上游後 `git branch -D wip/local-ai-delegate-v0100-20261103`，再跑 `/framework-verify` 確認 `OK`；此時重驗會自然 RESOLVED。
+3. 若決定不要這批改動，直接刪除該 wip branch，並封存本 item。
