@@ -21,3 +21,7 @@ still-true-if: contains asset-maintain
 - agent-workspace NAS 主樹 HEAD 77905975，相對 origin/master 領先 26、落後 106；工作樹仍有約 60 個他人 session 的未提交／未追蹤檔，依 /git-fix 規則未碰。
 - 本機 clone 另有未追蹤的 project-running-maintain/delegate/prm-cls-* 目錄，屬他人進行中內容，同樣未動。
 - 建議下一步不變：待其他 session 結束後，由持有者提交並以暫存 worktree 路線對齊。
+
+## 2026-11-03 01:47 追加（/close-check-rumi 步驟 3，第二輪）
+- agent-framework 本機 clone 領先 NAS／上游 1 個 commit：f20bcab（project-run b5，01:44 提交），屬另一個正在進行 /project-run 的 session，未發布；依 /git-fix 規則未碰（未 push、未 reset）。framework-verify 因此為 LOCAL_AHEAD，部署層逐項檢查被略過。
+- 建議下一步：該 session 結束時自行以 git-sync-upload-ahead 發布；發布後重跑 /framework-verify 確認 OK。
