@@ -18,7 +18,7 @@ source: /project-run 2026-10-29（git-sync-upload-ahead v1.4.0 收尾發布時�
 
 ## 建議下一步
 
-在 backend 現有動作內補：主樹 HEAD 的每個不在上游的 commit，其 tree 內容都能在上游找到（逐檔比對）才允許把主樹對齊上游，否則停下列出差異；先做 `-DryRun`。走 `/project-run` 前先過 simply-check。
+在 `synology-git-backend.ps1` 內補一個動作（SPEC §2.1 單一引擎；SPEC §4 補一列，SPEC §8 要求同步實作、SKILL、測試）：主樹 HEAD 的每個不在上游的 commit，其 tree 內容都能在上游找到（逐檔比對）才允許把主樹對齊上游，否則停下列出差異（SPEC §2.4、§4「預設停止」）。若提供 `-DryRun`，須依 SPEC §5 證明零副作用。走 `/project-run` 前先過 simply-check。
 
 ## 處理前要先過 simply-check
 
@@ -31,4 +31,53 @@ source: /project-run 2026-10-29（git-sync-upload-ahead v1.4.0 收尾發布時�
 - 改走 `sync-upload-ahead -TempWorktree`：它的 overlap 檢查（`synology-git-backend.ps1` 約 2103–2110 行）會把「這次自己 push-files 傳進主樹的檔」也當成重疊而拒絕，沒有「內容與上傳檔相同就放行」的例外。
 - 想先把主樹還原：`read -Ref HEAD` 取回 NAS HEAD 版本後 `write -BaseCommit e1a166ec`，被 upload guard 以 `UPLOAD_BASE_STALE` 拒絕（上游在 e1a166ec 之後改過 STATE.md）。guard 只以上游為準，backend 沒有「把主樹工作檔還原成 HEAD」的動作。改填不實的 `-BaseCommit` 屬於繞過，不做。
 - 結果：asset-maintenance 的 review 寫入（STATE.md、6 個 tracked item 為 ` M`，其餘 59 檔為 `??`）留在 agent-workspace NAS 主樹，沒有 commit，review-6 以 BLOCKED 結束。完整內容的本機複本在 `C:/tmp/apr-am/e2/asset-maintain/asset-maintenance`（10202-DT-005），檔案對照表在 `C:/tmp/apr-am/gen/fm.json`。
-- 補機制時一併考慮：(1) 主樹 diverged 時，`push-files` 應在上傳前就拒絕，或直接改走 TempWorktree，不要留下無法 commit 的上傳；(2) TempWorktree 的 overlap 對「內容與本次上傳相同」的路徑放行；(3) 提供只還原呼叫端自己上傳路徑的動作，例如回到 HEAD，或對 HEAD 不存在的檔刪除。
+
+## Contract
+
+目標：`synology-git-backend.ps1` 新增動作 `realign-main-tree`。NAS 主樹 HEAD 帶有不在上游的 commit（分岔，或單純領先）時，它逐 commit、逐檔證明那些 commit 動到的每個檔，內容都已在上游 tip；全部證明了才把主樹對齊上游 tip，任何一檔沒證明就停下並列出差異。不丟棄任何尚未進上游的內容（SPEC §2.4）；`-DryRun` 沒有零副作用的預演可做，依 SPEC §5 以 BLOCKED 回答。
+
+必須存在的成果：
+
+- `skill/synology-git-backend/synology-git-backend.ps1` 的 `realign-main-tree` 動作（含登記、版本 v2.27.0）。
+- 證明邏輯與其本機（臨時 git repo）行為測試、NAS 拋棄式 repo 的 Live 測試、靜態自我測試。
+- `skill/synology-git-backend/SKILL.md`、`README.md` 與 `Synology-git-backend-SPEC.md` §4 同步補上本動作。
+
+驗收標準：
+
+1. `realign-main-tree` 已登記在 `[ValidateSet]`、`$mutatingActions`、`describe` 的 `capabilities`，且有對應的 action 區塊；evidence：`tests/self/synology-git-backend-realign-main-tree-v2270.ps1` 的結束碼 0，記在 `## Session Log`。
+2. 證明通過時對齊：每個 `<上游 tip>..HEAD` 的 commit 所動到的每個路徑，在該 commit 的 blob 與上游 tip 的 blob 相同（兩邊都不存在也算相同）、主樹已追蹤檔乾淨，動作才把主樹目前分支與已追蹤工作檔移到上游 tip、印出對齊前的 HEAD sha、結束碼 0；evidence：`tests/self/realign-main-tree-behavior.ps1`（臨時 git repo、本機 bare 上游，含 ahead 3／behind 4 且 3 個 commit 被上游改寫取代的分岔案例）的結束碼 0，與 `tests/realign-main-tree.tests.ps1` 場景 RM1 的結束碼 0，記在 `## Session Log`。
+3. 證明不通過時停下：任一 commit 動到的任一路徑，其 blob 與上游 tip 不同時，動作以非 0 結束、輸出逐條列出 commit sha、路徑與差異種類，主樹 HEAD、index、工作檔與所有分支在動作前後逐一相同；evidence：同上兩支測試的場景（behavior 的未取代案例、Live 的 RM2）結束碼 0，測試內以前後 `rev-parse HEAD`、`git status --porcelain` 與 `git diff` 比對。
+4. 拒絕與保留：HEAD 為 detached、或已追蹤檔有未提交修改時拒絕、不動任何東西；主樹的未追蹤檔在成功對齊後仍在原處、內容不變；evidence：Live 測試場景 RM3（detached）、RM4（已追蹤檔髒）、RM5（未追蹤檔保留）的結束碼 0。
+5. 重試先查狀態（SPEC §3、§7）：HEAD 已等於上游 tip 時回 `ALREADY_SYNCED`、不做任何寫入；evidence：Live 測試場景 RM6 的結束碼 0。
+6. `-DryRun` 依 SPEC §5：`realign-main-tree -DryRun` 以非 0 結束並回 `DRYRUN_UNSUPPORTED` BLOCKED、零副作用，且不取遠端鎖、不 fetch；evidence：`tests/dryrun-contract.tests.ps1` 的結束碼 0（該測試對 `$mutatingActions` 每個成員驗證 `-DryRun`，新動作在內），記在 `## Session Log`。
+7. 文件同步（SPEC §8）：SKILL.md 與 README.md 各自記載 `realign-main-tree`、v2.27.0、`27 contract actions`／`27 個契約動作`與兩支新測試檔名；SPEC §4 表格有一列以 `realign-main-tree` 為「優先評估的既有 action」；header、`describe` 的 `version`、SKILL.md frontmatter 三處皆 v2.27.0；evidence：`tests/self/synology-git-backend-realign-main-tree-v2270.ps1` 與 `tests/self/version-above-baseline.ps1` 的結束碼 0。
+8. 回歸：本次造成的紅為零；evidence：改前改後各跑一次 `run-self-tests.ps1` 對 `skill/synology-git-backend` 的 `SELF-TESTS-EXIT:` 行，與 `tests/run-offline.ps1` 的結束碼，改前就紅的另開 todo、記在 `## Session Log`。
+
+使用者原話對照表：
+
+| # | verbatim sentence | pointer |
+|---|---|---|
+| 1 | `merge-ff` 只收快轉所以不能用；backend 沒有「確認這些 commit 的內容已被上游取代後把主樹對齊上游」的動作。 | 1 to 3 |
+| 2 | SPEC §2.4 不准丟棄他人變更，所以需要一個「先證明內容已在上游、才對齊」的動作，而不是 reset。 | 2 to 4 |
+| 3 | 主樹被當成會直接 commit 的地方，但沒有機制阻止或事後收拾； | 1 to 5 |
+| 4 | 在 `synology-git-backend.ps1` 內補一個動作（SPEC §2.1 單一引擎；SPEC §4 補一列，SPEC §8 要求同步實作、SKILL、測試） | 1, 7, 8 |
+| 5 | 主樹 HEAD 的每個不在上游的 commit，其 tree 內容都能在上游找到（逐檔比對）才允許把主樹對齊上游，否則停下列出差異（SPEC §2.4、§4「預設停止」）。 | 2, 3 |
+| 6 | 若提供 `-DryRun`，須依 SPEC §5 證明零副作用。 | 6 |
+| 7 | 走 `/project-run` 前先過 simply-check。 | 範圍外：已在開跑前完成，答案行與處理記在本項 Session Log |
+| 8 | 檢查結果記進本 item 的 Session Log，再走 `/project-run`。 | 範圍外：已在開跑前完成，答案行與處理記在本項 Session Log |
+| 9 | `no` 的部分先刪掉或補出處，不新增機制補償（`[[simply-check]]` Fixing a no）。 | 範圍外：已在開跑前依此刪除三點，記在本項 Session Log；本項成果不新增該次刪除掉的機制 |
+| 10 | 發布前沒有在本機掃 secret 字樣，commit 被上游擋下才改寫歷史，是這次分岔的起因（見 `[[todo-sgb-wrapper-trusts-origin-as-upstream-20261029]]` 同批 item）。 | 範圍外：根因陳述，「建議下一步」只要求對齊動作，不要求掃描機制 |
+| 11 | 結果：asset-maintenance 的 review 寫入（STATE.md、6 個 tracked item 為 ` M`，其餘 59 檔為 `??`）留在 agent-workspace NAS 主樹，沒有 commit，review-6 以 BLOCKED 結束。 | 範圍外：現況陳述；其中「未追蹤檔不被動作吃掉」見 4 |
+
+## Session Log
+
+- 2026-11-02 /simply-check（fresh 唯讀 subagent，依 `[[simply-check]]`）答案行原樣：
+  `simply-1 | no | evidence: item lines 21 and 34 against SPEC §2 principle 4 (line 16), §3 BLOCKED/PREFLIGHT (lines 28, 31-38), §4 line 73, §5 (lines 77-88) | deviation: (a) 「補機制時一併考慮」(1) push-files 提前拒絕或改走 TempWorktree、(2) TempWorktree overlap 對內容相同路徑放行、(3) 只還原呼叫端自己上傳路徑的新動作：無 SPEC 章節或使用者原話出處；(b)「先做 -DryRun」的先後順序無出處（SPEC §5 只要求 dry-run 若提供則零副作用）；(c) 2026-10-29 simply-check 指示只在本 item 內。存續且有出處的部分：證明內容已在上游才對齊的動作（SPEC §2.4）、停下列出差異（§3 BLOCKED）、逐 commit tree 比對作為證明步驟（§2.2）`
+- 處理（依 `[[simply-check]]` Fixing a no，只刪不補機制）：刪除「補機制時一併考慮」(1)(2)(3) 三點；「先做 -DryRun」改為「若提供 -DryRun 須依 SPEC §5 證明零副作用」；「在 backend 現有動作內補」改為在 `synology-git-backend.ps1` 補一個動作並補 SPEC §4 一列（該動作本身在 SPEC §4 沒有列，補列以 SPEC §8 為出處）。(c) 為使用者指示記在本 item 本文，不另補機制。
+
+Label: contract-ready
+Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/rumilu/.claude/skills/project-run/script/check-contract-ready.ps1 -ItemPath C:/Users/rumilu/.claude/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-no-action-to-realign-diverged-main-tree-20261029.md
+```text
+GREEN: Contract is ready (8 acceptance criteria, 11 correspondence rows)
+```
+exit=0
