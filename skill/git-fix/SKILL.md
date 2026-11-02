@@ -1,7 +1,7 @@
 ---
 name: git-fix
-description: Repair a DIRTY / out-of-date / diverged agent git clone by following the /framework-install procedure, then judge success by re-running /framework-verify. Covers untracked runtime junk, other sessions' WIP, unpublished edits, and per-item setup refusals.
-version: v0.1.0
+description: Bring the four agent repos (agent-framework, agent-knowledge, agent-workspace, agent-space-rumi) to full three-layer sync (local clone / NAS working tree / upstream git.synology.inc), never touching other sessions' WIP, then repair the deploy layer via the /framework-install procedure and judge by re-running verify.
+version: v0.2.0
 metadata:
   asset_type: skill
   asset_class: skill
@@ -12,45 +12,38 @@ metadata:
 
 ## Loading
 
-Read `README.md` first to confirm the goal. Method details of each step are owned by agent-framework's `framework-lifecycle` skill (`## Install flow`); this file records the order and the judgment calls only.
+Read `README.md` first to confirm the goal: four repos, three layers, fully synced. Deploy-layer method details belong to agent-framework's `framework-lifecycle` skill (`## Install flow`); this file records the order and the judgment calls.
 
-## Scripts (agent-framework `skills/framework-lifecycle/script/`)
+NAS access: `ssh -p 23231 -i ~/.ssh/id_ed25519 root@rumi725p.synology.me`, repos at `/home/jenkins/<repo>`. Local clones live under `~/.claude/<repo>`.
 
-`clean-runtime.ps1 -ClonePath`, `sync-status.ps1`, `restore-published.ps1 -ClonePath`, `deploy-item.ps1 -Op check|create -ItemId <id>`.
+## Part A. Three-layer sync (per repo)
 
-## Order
+1. **Look first**: on the NAS tree run `git fetch origin`, then `git status --porcelain`, `git rev-list --left-right --count HEAD...origin/<branch>`. On the local clone run `git status --porcelain` and `git fetch`.
+2. **Whose is each uncommitted NAS file** (decide per file; only "confirmed fine" files are committed):
+   - Confirmed this session's own, or traceable through `git log` / STATE / items to an author session that has ended with complete content -> commit it.
+   - Recent `mtime` (minutes), another machine's recent commit, a related process (tests) still running, or ownership unclear -> another session's WIP. Do not commit, push, stash, checkout, reset or `pull --rebase` (autostash would touch it). Record file list, last-modified time and the basis (see Leftovers). Unsure counts as "may still be writing". The repo is then "has others' WIP, not fully synced".
+3. **NAS commit and push**: native on the NAS, `git commit -m <msg> --only -- <confirmed paths>`, then `git push` upstream. Do not go through the `synology-git-backend.ps1` wrapper for this (git-bash calls have a false-success risk). With skipped WIP present, never `pull --rebase`; if push is rejected (non-fast-forward), use the temp-worktree route: `git worktree add --detach <tmp> origin/<branch>`, apply or cherry-pick only your commit there, `git push origin HEAD:<branch>`, remove the temp worktree, then confirm with `git ls-remote origin <branch>`.
+4. **Local clone purely behind the NAS** (no local changes): `git fetch` then `git merge --ff-only`. If the NAS tree has not yet taken the upstream commit, fetch the NAS's remote ref (`git fetch origin refs/remotes/origin/<branch>:refs/remotes/nasup/<branch>`) and ff-merge that. If local uncommitted or untracked content blocks the fast-forward, do not force: list the changed files and the commits behind, report.
+5. **Local clone has content the NAS lacks** (local-only commits, `DIVERGED`) is an anomaly: when the work tree is clean, first create `backup/pre-sync-<YYYYMMDD-HHMMSS>`, then `git checkout -B <branch> origin/<branch>` to align. No `merge --no-commit` trial, never publish the local-only content to the NAS by yourself; record an item naming the backup branch and the commits. Dirty work tree -> do not overwrite, list files, report.
+6. **Untracked runtime junk** in a clone: for agent-framework run `clean-runtime.ps1 -ClonePath <clone>` (hook logs). Anything else (for example `__pycache__`): move it to `C:\ClaudeCode\tmp\.trash\<YYYYMMDD>\` (hooks block `rm -rf` and `find -delete`); do not delete.
+7. **`restore-published.ps1 -ClonePath <clone>`** (framework-lifecycle script) for a `DIRTY` framework clone: exit 0 -> already upstream, restored, re-check; exit 1 -> `UNPUBLISHED` files, apply step 2's ownership judgment (own -> side branch `wip/<topic>-<yyyyMMdd>` with a pathspec commit; others' -> untouched); exit 2 -> refuse.
+8. **Done** when all four repos show HEAD equal on every existing layer and a clean `git status` (skipped others' WIP excepted and recorded).
 
-1. `clean-runtime.ps1 -ClonePath <clone>`: removes untracked hook logs (`allow-log.jsonl`, `deny-log.jsonl`) so they do not make the clone `DIRTY`.
-2. `sync-status.ps1`, then branch on the state:
-   - `OK` -> leave the clone alone.
-   - `OUT_OF_DATE` -> `git pull --ff-only`.
-   - `DIRTY` -> `restore-published.ps1 -ClonePath <clone>`, quote its output verbatim:
-     - exit 0 -> everything was already upstream and is restored; rerun `sync-status.ps1`.
-     - exit 1 -> `UNPUBLISHED` files exist. First decide whose they are (below). Yours: commit them to a side branch `wip/<topic>-<yyyyMMdd>` with a pathspec, switch back, report the branch. Someone else's: leave untouched.
-     - exit 2 -> refuse; touch nothing.
-   - Untracked junk that is not a hook log (for example `__pycache__`): move it to `C:\ClaudeCode\tmp\.trash\<YYYYMMDD>\` (hooks block `rm -rf` and `find -delete`); do not delete.
-   - `UNREACHABLE` -> refuse and report the reason.
-   - `DIVERGED` -> fetch, check that every file in the extra remote commits already exists locally; all present -> `git merge -s ours origin/<branch>`; any missing -> refuse and list the files.
-   - `LOCAL_AHEAD` -> publish through `synology-agent-script` `git-sync-upload-ahead`, then rerun `sync-status.ps1`.
-3. Redeploy every manifest item whose `deploy-item.ps1 -Op check` is not `OK`: `-Op create -ItemId <id>`. Never force-overwrite; `CONFLICT` needs the user's explicit consent.
-   - `type: skill-setup` (`SETUP_NEEDED` / `SETUP_STALE`) -> `-Op create`; a smoke test can take 180s+, so run it with a long timeout.
-   - `REFUSED: UNREACHABLE` / `NEEDS_AUTH` is a per-item refusal: quote the output, continue with the other items.
-4. Rerun `/framework-verify` (or `/space-verify` for agent-space-rumi). That result, not steps 1-3, decides success.
+## Part B. Deploy layer (agent-framework and agent-space-rumi)
 
-## Whose is the dirty file
+After Part A, per `/framework-install` (framework) or `/space-install` (space):
 
-Check `mtime` against the current time and `git log` / STATE / items for an owner. Modified within the last few minutes, related processes still running, or ownership unclear -> treat as another session's WIP: do not restore, stash, checkout or rebase; report the file list and judgment basis. Only content confirmed as this session's own is committed.
-
-## Publishing a note or fix
-
-The local clone's origin is the NAS working tree, so it cannot push. When the NAS tree is dirty or diverged (other sessions' WIP), push one commit like this on the NAS host: `git fetch origin`, `git worktree add --detach <tmp> origin/master`, apply the change there, `git add` + `git commit --only -- <paths>`, `git push origin HEAD:master`, `git worktree remove` the temp tree. Confirm with `git ls-remote origin master` on the NAS.
+1. `sync-status.ps1` should be `OK` (`OUT_OF_DATE` -> `pull --ff-only`; `LOCAL_AHEAD` -> `synology-agent-script` `git-sync-upload-ahead`; `DIVERGED` -> only when every extra remote file already exists locally, `git merge -s ours origin/<branch>`, else refuse and list files; `UNREACHABLE` -> refuse and report).
+2. For each manifest item whose `deploy-item.ps1 -Op check -ItemId <id>` is not `OK`, run `-Op create -ItemId <id>` (space: add `-ManifestPath` and `-ClonePath` of agent-space-rumi). Never force-overwrite; `CONFLICT` needs the user's explicit consent.
+3. `type: skill-setup` (`SETUP_NEEDED` / `SETUP_STALE`): same `-Op create`; the smoke test can take 180s+, use a long timeout. `REFUSED: UNREACHABLE` / `NEEDS_AUTH` is a per-item refusal: quote the output, continue.
+4. Rerun `/framework-verify` / `/space-verify`. That result decides success, not steps 1-3.
 
 ## Leftovers
 
-Anything not fixed (setup smoke timeout, other sessions' WIP, a diverged repo) is written as a three-part item (phenomenon / why the agent cannot handle it / suggested next step) in the owning project's `items/`, with its `STATE.md` row.
+Anything not fixed (others' WIP, a diverged repo with backup branch, a setup smoke timeout) becomes a three-part item (phenomenon / why the agent cannot handle it / suggested next step) in the owning project's `items/` with its `STATE.md` row; publish it through Part A step 3.
 
 ## Completion
 
 1. Read `README.md`.
-2. Follow Order; judge by the final verify.
-3. Report briefly in the user's language: what is `OK`, what is still not and why, where it is recorded.
+2. Run Part A for all four repos, then Part B.
+3. Report briefly in the user's language: per repo whether three layers match, what is still not and why, where it is recorded.

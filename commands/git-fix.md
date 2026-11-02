@@ -1,13 +1,14 @@
 ---
-description: 把 DIRTY／落後／分歧的 agent git clone 依 /framework-install 流程修回 OK（他人 WIP 不碰），最後以 verify 結果為準。
-argument-hint: "[clone 路徑，預設 ~/.claude/agent-framework]"
+description: 把四個 repo（agent-framework／agent-knowledge／agent-workspace／agent-space-rumi）的本地 clone／NAS／上游三層拉到完全同步（他人 WIP 不碰），再依 /framework-install 流程拉齊部署層。
+argument-hint: "[只處理的 repo 名稱，預設四個全做]"
 ---
 
 # /git-fix
 
-載入 SKILL `git-fix`，對 `$ARGUMENTS` 指定的 clone（未指定則 `~/.claude/agent-framework`）依其 `## Order` 執行：clean-runtime -> sync-status 分流 -> 重新部署非 OK 項目 -> 重跑 verify。
+載入 SKILL `git-fix`，對四個 repo（或 `$ARGUMENTS` 指定的）執行 Part A 三層同步，再對 agent-framework、agent-space-rumi 執行 Part B 部署層修復並重跑 verify。
 
-- 他人 WIP 不還原、不 stash、不 rebase，只記錄。
+- 目標是三層 HEAD 一致、`git status` 乾淨；他人 WIP 不 commit、不 push、不還原、不 stash、不 rebase，只記錄。
+- NAS 端原生 commit + push；本地 clone 只 fetch 並對齊 NAS，不從本地 push。
 - 不強制覆蓋；`REFUSED:` 原樣回報後繼續下一項。
 - 修不好的事項寫成待辦 item。
-- 完成後簡短回報：哪些已 `OK`、哪些仍不是及原因、記在哪裡。
+- 完成後簡短回報：每個 repo 三層是否一致、仍不一致的原因、記在哪裡。
