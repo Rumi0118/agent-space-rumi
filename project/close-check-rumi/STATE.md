@@ -407,7 +407,7 @@
 | [2026-11-02 token-saving review 收尾留下的分支與 .trash 目錄，刪除被 hook 擋，待人工清理](items/close-check-rumi-item-20261102-112221-573c-session-leftover-branches-and-trash-20261102.md) | pending |
 | [三個本機 clone 的獨有 commit 只存在備份分支，尚未決定是否經 NAS 端重做發布](items/close-check-rumi-item-20261102-234500-e1a1-backup-branches-hold-local-only-commits-pending-decision.md) | pending |
 | [NAS 端 agent-workspace 有他人 WIP 且與上游 ahead 24／behind 94，本輪未同步](items/close-check-rumi-item-20261102-234500-e2b2-nas-aw-peer-wip-ahead24-behind94-not-synced.md) | pending |
-| [agent-framework 本機 clone 因 __pycache__ 判 DIRTY、/framework-install 拒絕；local-ai-delegate-setup 為 SETUP_STALE](items/close-check-rumi-item-20261102-234500-e3c3-framework-clone-pycache-dirty-and-local-ai-delegate-setup-stale.md) | pending |
+| [agent-framework 本機 clone 因 __pycache__ 判 DIRTY、/framework-install 拒絕；local-ai-delegate-setup 為 SETUP_STALE](archive/close-check-rumi-item-20261102-234500-e3c3-framework-clone-pycache-dirty-and-local-ai-delegate-setup-stale.md) | 已解決 2026-11-03：framework clone 無 __pycache__、local-ai-delegate-setup 已自 manifest 移除、framework-verify OK（reverify.py RESOLVED） |
 | [project-run item「auto-project-run 機制歸 agent-framework」NON-CONVERGENCE，後續工作待接手](items/close-check-rumi-item-20261102-234500-e4d4-project-run-mechanisms-item-non-convergence-handoff.md) | pending |
 | [本機 agent-space-rumi clone 有他人進行中的 synology-git-backend 改動與 3 個本地獨有 commit，space-verify DIRTY、space-install 拒絕](items/close-check-rumi-item-20261103-002006-a22c-local-space-clone-peer-sgb-wip-diverged.md) | pending |
 | [本 session 的 asset-maintenance review 產出留在 NAS agent-workspace 主樹未發布（主樹與上游分歧且有他人 synocam WIP）](items/close-check-rumi-item-20261103-002007-3fcc-asset-maintenance-review-output-unpublished-on-nas-aw.md) | pending |

@@ -16,3 +16,8 @@ still-true-if: contains asset-maintain
 ## 建議下一步
 
 確認作者 session 已結束後，各自 `git commit --only` 自己的路徑；之後在乾淨樹上處理 ahead 24／behind 94 的 rebase，最後本機 fetch 對齊並重跑 /close-check-rumi。
+
+## 2026-11-03 追加（/close-check-rumi 步驟 3）
+- agent-workspace NAS 主樹 HEAD 77905975，相對 origin/master 領先 26、落後 106；工作樹仍有約 60 個他人 session 的未提交／未追蹤檔，依 /git-fix 規則未碰。
+- 本機 clone 另有未追蹤的 project-running-maintain/delegate/prm-cls-* 目錄，屬他人進行中內容，同樣未動。
+- 建議下一步不變：待其他 session 結束後，由持有者提交並以暫存 worktree 路線對齊。
