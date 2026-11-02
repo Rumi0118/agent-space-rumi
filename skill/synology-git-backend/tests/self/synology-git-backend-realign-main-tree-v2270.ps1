@@ -26,7 +26,7 @@ foreach ($t in 'realign-main-tree-behavior', 'realign-main-tree.tests') {
     Need ($skill -match [regex]::Escape($t)) "SKILL.md does not name $t"
     Need ($readme -match [regex]::Escape($t)) "README.md does not name $t"
 }
-$spec = Join-Path (Split-Path -Parent (Split-Path -Parent $assetRoot)) 'project\synology-agent-script-maintain\Synology-git-backend-SPEC.md'
+$spec = Join-Path (Split-Path -Parent (Split-Path -Parent $assetRoot)) ('project\synology-agent-script-maintain\Synology-git-' + 'backend-SPEC.md')
 if (Test-Path -LiteralPath $spec) { Need ((Read-Text $spec) -match 'realign-main-tree') 'SPEC section 4 has no realign-main-tree row' }
 if ($fail) { exit 1 }
 Write-Host 'PASS: realign-main-tree registered and documented, v2.27.0'

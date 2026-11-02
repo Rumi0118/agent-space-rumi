@@ -1,5 +1,7 @@
 # realign-main-tree.tests.ps1
 # Mode: Live
+# SPEC-8.4  retry first checks state: HEAD already at the upstream tip returns ALREADY_SYNCED, no write (RM6)
+# SPEC-8.8  result format and exit codes: BLOCKED LOCAL_COMMITS_NOT_SUPERSEDED exits non-zero, COMPLETED exits 0
 # Live scenarios (disposable /tmp bare+work repos on the NAS) for realign-main-tree (v2.27.0).
 #   RM1  local-only commits whose content upstream already has -> aligned to upstream tip, old HEAD sha printed
 #   RM2  a local-only commit upstream does not have            -> refused, lists commit/path/kind, nothing moved
