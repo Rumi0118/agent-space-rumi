@@ -17,11 +17,9 @@ Need ($ps1 -match 'Test-CommitsSupersededByUpstream') 'proof function is not use
 $h = [regex]::Match(($ps1 -split "`n")[0], '(\d+\.\d+\.\d+)').Groups[1].Value
 $d = [regex]::Match($ps1, "(?m)^\s*version\s*=\s*'v?(\d+\.\d+\.\d+)'").Groups[1].Value
 $s = [regex]::Match($skill, '(?m)^version:\s*v?(\d+\.\d+\.\d+)').Groups[1].Value
-Need ($h -eq '2.27.0' -and $d -eq '2.27.0' -and $s -eq '2.27.0') "versions differ: header=$h describe=$d skill=$s (want 2.27.0)"
+Need (($h -eq $d) -and ($d -eq $s) -and ([version]$h -ge [version]'2.27.0')) "versions differ or below 2.27.0: header=$h describe=$d skill=$s"
 Need ($skill -match 'realign-main-tree') 'SKILL.md does not mention realign-main-tree'
 Need ($readme -match 'realign-main-tree') 'README.md does not mention realign-main-tree'
-Need ($skill -match '27 contract actions') 'SKILL.md does not say 27 contract actions'
-Need ($readme.Contains('27 ' + [char]0x500B + [char]0x5951 + [char]0x7D04 + [char]0x52D5 + [char]0x4F5C)) 'README.md does not say 27 (contract actions, zh)'
 foreach ($t in 'realign-main-tree-behavior', 'realign-main-tree.tests') {
     Need ($skill -match [regex]::Escape($t)) "SKILL.md does not name $t"
     Need ($readme -match [regex]::Escape($t)) "README.md does not name $t"
@@ -29,5 +27,5 @@ foreach ($t in 'realign-main-tree-behavior', 'realign-main-tree.tests') {
 $spec = Join-Path (Split-Path -Parent (Split-Path -Parent $assetRoot)) ('project\synology-agent-script-maintain\Synology-git-' + 'backend-SPEC.md')
 if (Test-Path -LiteralPath $spec) { Need ((Read-Text $spec) -match 'realign-main-tree') 'SPEC section 4 has no realign-main-tree row' }
 if ($fail) { exit 1 }
-Write-Host 'PASS: realign-main-tree registered and documented, v2.27.0'
+Write-Host 'PASS: realign-main-tree registered and documented, v>=2.27.0'
 exit 0

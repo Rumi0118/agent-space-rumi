@@ -307,7 +307,7 @@
 | 2026-11-02 | todo-classify-task-builder-numbered-lines-20261102 | [todo-classify-task-builder-numbered-lines-20261102](items/todo-classify-task-builder-numbered-lines-20261102.md) |
 | 2026-11-02 | synology-git-backend 收到反斜線路徑參數時只印 banner、不報錯，應固定正規化或明確失敗 | [todo-sgb-backslash-path-args-silent-banner-only-20261102](items/todo-sgb-backslash-path-args-silent-banner-only-20261102.md) |
 | 2026-11-02 | git-bash 沒有可用的 python3，每次要手動接 shim 加 PYTHONHOME | [todo-gitbash-python3-shim-pythonhome-20261102](items/todo-gitbash-python3-shim-pythonhome-20261102.md) |
-| 2026-11-02 | push-files 留在分岔 NAS 主樹的未提交修改擋住 TempWorktree 與 realign-main-tree，沒有 action 能發布或收回（asset-maintenance review 寫入卡住） | [todo-sgb-push-files-leftovers-block-tempworktree-realign-20261102](items/todo-sgb-push-files-leftovers-block-tempworktree-realign-20261102.md) |
+| 2026-11-02 | push-files 留在分岔 NAS 主樹的未提交修改擋住 TempWorktree 與 realign-main-tree，沒有 action 能發布或收回（asset-maintenance review 寫入卡住） | [todo-sgb-push-files-leftovers-block-tempworktree-realign-20261102](items/todo-sgb-push-files-leftovers-block-tempworktree-realign-20261102/item.md) |
 | 2026-11-03 | 試算表寫入前後匯出比對每次手寫一支 openpyxl 比對腳本 | [todo-sheet-write-before-after-export-diff-20261103](items/todo-sheet-write-before-after-export-diff-20261103.md) |
 | 2026-11-03 | 把單一檔案推上游、不動 dirty／落後的 NAS working tree，每次都手打一串 git plumbing | [todo-upstream-single-file-plumbing-push-20261103](items/todo-upstream-single-file-plumbing-push-20261103.md) |
 | 2026-11-03 | execute-item 每個 branch 都手寫 gencov 腳本，把 coverage id 包成既有測試 | [todo-execute-item-cov-artifact-generator-20261103](items/todo-execute-item-cov-artifact-generator-20261103.md) |

@@ -7,11 +7,20 @@ $ErrorActionPreference = 'Continue'
 $self = Split-Path -Leaf $PSCommandPath
 $files = @(Get-ChildItem -LiteralPath $PSScriptRoot -Filter '*.ps1' -File | Where-Object { $_.Name -ne $self } | Sort-Object Name)
 $bad = @()
+# Checks run 4 at a time (each is independent and writes only to its own temp dir); results are printed in file order.
+$jobs = @()
 foreach ($f in $files) {
-    $out = & powershell -NoProfile -ExecutionPolicy Bypass -File $f.FullName 2>&1
-    $code = $LASTEXITCODE
-    if ($code -eq 0) { Write-Host "PASS  $($f.Name)" }
-    else { Write-Host "FAIL  $($f.Name) (exit $code)"; ($out | Select-Object -Last 4) | ForEach-Object { Write-Host "      $_" }; $bad += $f.Name }
+    while (@($jobs | Where-Object { $_.State -eq 'Running' }).Count -ge 4) { Start-Sleep -Milliseconds 200 }
+    $jobs += Start-Job -ArgumentList $f.FullName -ScriptBlock {
+        param($path)
+        $out = & powershell -NoProfile -ExecutionPolicy Bypass -File $path 2>&1
+        [pscustomobject]@{ Code = $LASTEXITCODE; Tail = @($out | Select-Object -Last 4 | ForEach-Object { "$_" }) }
+    }
+}
+for ($i = 0; $i -lt $files.Count; $i++) {
+    $res = Receive-Job -Job $jobs[$i] -Wait -AutoRemoveJob
+    if ($res.Code -eq 0) { Write-Host "PASS  $($files[$i].Name)" }
+    else { Write-Host "FAIL  $($files[$i].Name) (exit $($res.Code))"; $res.Tail | ForEach-Object { Write-Host "      $_" }; $bad += $files[$i].Name }
 }
 Write-Host ("{0} file(s), {1} failed" -f $files.Count, $bad.Count)
 if ($bad.Count -gt 0) { exit 1 }

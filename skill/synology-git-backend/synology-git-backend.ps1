@@ -1,4 +1,4 @@
-# synology-git-backend.ps1  (v2.27.0)
+# synology-git-backend.ps1  (v2.28.0)
 #
 # v2.26.0 (sidecar-free upload): with -BaseCommit, write, write-commit, push-files and sync-upload-ahead (every mode) are judged by the
 # upload guard only (Assert-UploadBasedOnUpstream, SPEC section 4); the .basehash sidecar check (Assert-BaselineAllowsWrite) is skipped, so a
@@ -181,7 +181,7 @@
 #   `git fetch --prune` on their own dev machine.
 #
 # INSTALLATION NOTE (Claude Code users):
-#   This script has 27 Actions x N -RemotePath / -LocalFile / -SshKey variants.
+#   This script has 28 Actions x N -RemotePath / -LocalFile / -SshKey variants.
 #   Without a wildcard allow rule, every distinct invocation triggers a new
 #   permission prompt and the allow list explodes.
 #   See SKILL.md ("Call convention") for the PowerShell(& "...\synology-git-backend.ps1" *)
@@ -443,7 +443,7 @@
 
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref','realign-main-tree')]
+    [ValidateSet('status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref','realign-main-tree','reclaim-uploads')]
     [string]$Action,
 
     # Connection identity (mandatory except when Action = describe)
@@ -497,8 +497,8 @@ if ($Action -eq 'describe') {
     $meta = [ordered]@{
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
-        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard')
-        version         = '2.27.0'
+        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard')
+        version         = '2.28.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -508,7 +508,7 @@ if ($Action -eq 'describe') {
 # Every member of $mutatingActions ends in Write-SgbResult (success, no-op, partial, blocked, failed): its last
 # stdout line is the 12-field JSON result and the process exit code follows the status one-to-one:
 # COMPLETED 0, ALREADY_SYNCED 0, FAILED 1, BLOCKED 2, PARTIAL 3. There is no second result-output path.
-$mutatingActions = @('write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue', 'merge-ff', 'fetch-upstream-ref', 'realign-main-tree')
+$mutatingActions = @('write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue', 'merge-ff', 'fetch-upstream-ref', 'realign-main-tree', 'reclaim-uploads')
 $script:SgbState = @{ Commit = $null; Published = $false; Verified = $false; Noop = $false; Partial = $false; Branch = $null; SideEffects = (New-Object System.Collections.ArrayList) }
 $script:SgbExit = 0
 $script:SgbExitCodes = @{ COMPLETED = 0; ALREADY_SYNCED = 0; FAILED = 1; BLOCKED = 2; PARTIAL = 3 }
@@ -2796,6 +2796,46 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
                 Add-SgbSideEffect "aligned $rmCur on the NAS main tree from $rmOld to upstream $rmNow (old HEAD stays reachable by sha)"
                 Write-SgbResult
             }
+        }
+    }
+
+    'reclaim-uploads' {
+        # v2.28.0: undo what push-files left in the NAS main tree. Takes the same -FileMapFile as push-files; for each entry
+        # the NAS path is reverted (tracked: back to HEAD; new: removed) ONLY when its working copy is byte-identical to the
+        # caller's local file, i.e. provably the caller's own upload. If any path cannot be proven the caller's, nothing is
+        # touched (BLOCKED RECLAIM_FOREIGN_CHANGES). HEAD, branches and refs never move; other paths are never touched.
+        # Already-clean paths are a no-op (ALREADY_SYNCED). Holds the lock. No -DryRun rehearsal (BLOCKED).
+        if (-not $FileMapFile) { throw "-FileMapFile required. Path to a local JSON file: [ { `"local`": `"C:/tmp/a.md`", `"remote`": `"docs/a.md`" } ]" }
+        if (-not (Test-Path $FileMapFile)) { throw "-FileMapFile not found: $FileMapFile" }
+        try { $ruMap = [System.IO.File]::ReadAllText($FileMapFile, [System.Text.Encoding]::UTF8) | ConvertFrom-Json -ErrorAction Stop }
+        catch { throw "Refusing reclaim-uploads: $FileMapFile is not valid JSON (fail-closed): $($_.Exception.Message)" }
+        $ruItems = @($ruMap)
+        if ($ruItems.Count -eq 0) { throw "Refusing reclaim-uploads: $FileMapFile parsed to zero entries." }
+        $ruEntries = @()
+        foreach ($it in $ruItems) {
+            if (-not $it.local)  { throw "Refusing reclaim-uploads: entry missing 'local' key: $($it | ConvertTo-Json -Compress)" }
+            if (-not $it.remote) { throw "Refusing reclaim-uploads: entry missing 'remote' key: $($it | ConvertTo-Json -Compress)" }
+            $ruLocal = Resolve-LocalPath ([string]$it.local)
+            if (-not (Test-Path $ruLocal)) { throw "Refusing reclaim-uploads: local file not found: $ruLocal" }
+            $ruEntries += [pscustomobject]@{ remote = ([string]$it.remote); blob = (Get-GitBlobSha -Bytes ([System.IO.File]::ReadAllBytes($ruLocal))) }
+        }
+        $ruCur = Invoke-SSH-Silent -RemoteCmd "cd '$RemoteRoot' && git symbolic-ref --short -q HEAD" -ZeroExpected
+        if ($ruCur) { $script:SgbState.Branch = $ruCur }
+        if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
+        $ruRes = Invoke-ReclaimUploads -RunGit (New-RemoteGitRunner) -Entries $ruEntries
+        if (-not $ruRes.Ok) {
+            Write-Output "reclaim-uploads refused: $(@($ruRes.Foreign).Count) path(s) cannot be proven to be your own upload; nothing was changed."
+            foreach ($f in $ruRes.Foreign) { Write-Output "  $($f.Path) -- $($f.Reason)" }
+            Write-SgbResult -Status 'BLOCKED' -Code 'RECLAIM_FOREIGN_CHANGES' -SafeNext 'resolve the listed paths yourself (they hold changes that are not your upload), then re-run reclaim-uploads'
+        } elseif ($ruRes.AlreadyClean -or @($ruRes.Reclaimed).Count -eq 0) {
+            Write-Output "OK reclaim-uploads: all $(@($ruRes.Clean).Count) path(s) are already clean in the NAS main tree; nothing to reclaim."
+            $script:SgbState.Noop = $true
+            Write-SgbResult
+        } else {
+            foreach ($r in $ruRes.Reclaimed) { Write-Output "  reclaimed $r" }
+            Write-Output "OK reclaim-uploads: reclaimed $(@($ruRes.Reclaimed).Count) path(s), $(@($ruRes.Clean).Count) already clean. HEAD and refs unchanged."
+            Add-SgbSideEffect "reclaimed $(@($ruRes.Reclaimed).Count) of the caller's own uploaded path(s) in the NAS main tree (working copy equaled the caller's file); HEAD and refs unchanged"
+            Write-SgbResult
         }
     }
 

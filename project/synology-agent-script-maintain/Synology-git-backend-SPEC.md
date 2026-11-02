@@ -68,6 +68,7 @@
 | 驗證第二跳 | `verify-published` |
 | 檢查 NAS 工作樹與同步狀態 | `nas-rev-sync` |
 | NAS 主工作樹與上游分歧（HEAD 有上游沒有的 commit） | `realign-main-tree` |
+| `push-files` 留在 NAS 主樹的自己的殘留（擋 TempWorktree overlap 或 realign-main-tree dirty 前置檢查） | `reclaim-uploads` |
 
 以上為選擇指引，正式契約以實際實作及測試為準。
 

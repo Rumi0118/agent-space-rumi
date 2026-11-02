@@ -328,3 +328,80 @@ function Test-CommitsSupersededByUpstream {
     }
     return [pscustomobject]@{ Ok = ($diffs.Count -eq 0); CommitCount = $commits.Count; Diffs = $diffs }
 }
+
+# ---- v2.28.0: reclaim the caller's own uploaded paths from a main tree ----
+# push-files only uploads; when the main tree has moved on, what it leaves behind (modified tracked files, new untracked files)
+# cannot be committed and blocks sync-upload-ahead -TempWorktree and realign-main-tree. This function reverts such a path
+# only when its working copy is byte-identical to the caller's own file (so it is provably the caller's upload and no one
+# else's work can be lost): a tracked path goes back to HEAD, a path HEAD lacks is removed. Any path that cannot be proven
+# the caller's makes the whole batch refuse and nothing is touched. Only -RunGit (param($a) -> Code, Out) is used, so the
+# same logic runs against the NAS main tree and against a temp repo in tests.
+# Entries: objects with 'remote' (repo-relative path) and 'blob' (git blob sha1 of the caller's local file).
+# Returns Ok, AlreadyClean, Reclaimed, Clean, Foreign (Path, Reason). ASCII only.
+function Get-ReclaimPathState {
+    param([scriptblock]$RunGit, [string]$Path)
+    $h = & $RunGit @('rev-parse', '--verify', '-q', "HEAD:$Path")
+    $head = $null
+    if ($h.Code -eq 0 -and "$($h.Out)".Trim() -match '^[0-9a-f]{40}$') {
+        $head = "$($h.Out)".Trim()
+        $t = & $RunGit @('cat-file', '-t', $head)
+        if ("$($t.Out)".Trim() -ne 'blob') { return [pscustomobject]@{ Bad = 'HEAD holds a directory or non-file at this path' } }
+    }
+    $i = & $RunGit @('ls-files', '-s', '--', $Path)
+    $idxLines = @("$($i.Out)" -split "`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+    if ($idxLines.Count -gt 1) { return [pscustomobject]@{ Bad = 'index holds several entries (conflict or directory)' } }
+    $idx = $null
+    if ($idxLines.Count -eq 1) {
+        $m = [regex]::Match($idxLines[0], '^\d+ ([0-9a-f]{40}) 0\t')
+        if (-not $m.Success) { return [pscustomobject]@{ Bad = 'index entry is in a conflict stage' } }
+        $idx = $m.Groups[1].Value
+    }
+    $w = & $RunGit @('hash-object', '--no-filters', '--', $Path)
+    $wt = if ($w.Code -eq 0 -and "$($w.Out)".Trim() -match '^[0-9a-f]{40}$') { "$($w.Out)".Trim() } else { $null }
+    return [pscustomobject]@{ Bad = $null; Head = $head; Index = $idx; Work = $wt; Dirty = (($idx -ne $head) -or ($wt -ne $head)) }
+}
+
+function Invoke-ReclaimUploads {
+    param([scriptblock]$RunGit, [object[]]$Entries)
+    $foreign = New-Object System.Collections.ArrayList
+    $clean = @(); $todo = @()
+    foreach ($e in @($Entries)) {
+        $p = ([string]$e.remote)
+        $blob = ([string]$e.blob).Trim()
+        if (-not $p -or $p.StartsWith('/') -or $p.StartsWith('-') -or $p -match '[\x00-\x1f]' -or $p -match '(^|/)\.\.(/|$)' -or $p -match '[\*?\[]') {
+            [void]$foreign.Add([pscustomobject]@{ Path = $p; Reason = 'illegal path' }); continue
+        }
+        if ($blob -notmatch '^[0-9a-f]{40}$') { [void]$foreign.Add([pscustomobject]@{ Path = $p; Reason = 'no local blob sha' }); continue }
+        $s = Get-ReclaimPathState -RunGit $RunGit -Path $p
+        if ($s.Bad) { [void]$foreign.Add([pscustomobject]@{ Path = $p; Reason = $s.Bad }); continue }
+        if (-not $s.Dirty) { $clean += $p; continue }
+        if ($s.Work -ne $blob) {
+            $why = if ($s.Work) { 'working copy differs from your upload (not provably yours)' } else { 'working copy is missing (not your upload)' }
+            [void]$foreign.Add([pscustomobject]@{ Path = $p; Reason = $why }); continue
+        }
+        if ($s.Index -and $s.Index -ne $s.Head -and $s.Index -ne $blob) {
+            [void]$foreign.Add([pscustomobject]@{ Path = $p; Reason = 'index holds content that is neither HEAD nor your upload' }); continue
+        }
+        if ($s.Head -and -not $s.Index) {
+            [void]$foreign.Add([pscustomobject]@{ Path = $p; Reason = 'path is staged as deleted (not your upload)' }); continue
+        }
+        $todo += [pscustomobject]@{ Path = $p; InHead = [bool]$s.Head; InIndex = [bool]$s.Index }
+    }
+    if ($foreign.Count -gt 0) {
+        return [pscustomobject]@{ Ok = $false; AlreadyClean = $false; Reclaimed = @(); Clean = $clean; Foreign = @($foreign) }
+    }
+    $done = @()
+    foreach ($t in $todo) {
+        if ($t.InHead) {
+            $r = & $RunGit @('checkout', 'HEAD', '--', $t.Path)
+        } else {
+            if ($t.InIndex) { [void](& $RunGit @('rm', '-f', '--cached', '-q', '--', $t.Path)) }
+            $r = & $RunGit @('clean', '-f', '-x', '-q', '--', $t.Path)
+        }
+        $after = Get-ReclaimPathState -RunGit $RunGit -Path $t.Path
+        if ($r.Code -ne 0 -or $after.Bad -or $after.Dirty) {
+            [void]$foreign.Add([pscustomobject]@{ Path = $t.Path; Reason = "reclaim did not leave the path clean: $($r.Out)" })
+        } else { $done += $t.Path }
+    }
+    return [pscustomobject]@{ Ok = ($foreign.Count -eq 0); AlreadyClean = ($todo.Count -eq 0 -and $clean.Count -gt 0); Reclaimed = $done; Clean = $clean; Foreign = @($foreign) }
+}
