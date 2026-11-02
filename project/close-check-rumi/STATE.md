@@ -417,6 +417,7 @@
 | [synology-agent-script archive-move 因本機 config `archiveShareRoot` 為空而失敗，`rc20261030` 改移到 .trash\20261103](items/close-check-rumi-item-20261103-002001-5a4b-archive-move-archivesharerooot-empty-rc20261030-in-trash.md) | pending |
 | [f7a3 的 reverify 已判 RESOLVED，但 local-ai-delegate v0.10.0 改動從未發布，只剩 evidence patch，需裁示是否重做](items/close-check-rumi-item-20261103-002001-1d03-f7a3-reverify-resolved-but-local-ai-delegate-patch-unpublished.md) | pending |
 | [reverify.py 在別台機器重驗「機器專屬路徑」的 item，誤判 RESOLVED（5a4b 案例）](items/close-check-rumi-item-20261103-012943-dc44-reverify-machine-local-path-false-resolved-on-other-machine.md) | pending |
+| [dc44 補充：10202-DT-007 上 reverify.py 對 0c4e、1d03 也誤判 RESOLVED（他機本機路徑 check）](items/close-check-rumi-item-20261103-013137-16a7-reverify-local-path-checks-false-resolved-on-other-machine.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
