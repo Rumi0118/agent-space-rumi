@@ -81,6 +81,96 @@ Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/r
 GREEN: Contract is ready (8 acceptance criteria, 11 correspondence rows)
 ```
 exit=0
+- PROJECT-RUN-MARK: start at=2026-11-02T18:01:26+08:00
+
+Label: baseline-self-tests
+Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/rumilu/.claude/agent-framework/skills/execute-item/script/run-self-tests.ps1 -AssetPath C:/Users/rumilu/.claude/agent-space-rumi/skill/synology-git-backend
+```text
+GREEN check-remote-sync-paths-and-eol.ps1
+GREEN docs-real-upstream-tip.ps1
+GREEN fetch-upstream-ref-no-identity-config.ps1
+GREEN fetch-upstream-ref-real-tip.ps1
+GREEN merge-ff-head-verified.ps1
+GREEN publish-restore-local-copy.ps1
+GREEN run-regression-pull-autostash.ps1
+GREEN synology-git-backend-bullet-2.ps1
+GREEN synology-git-backend-call-convention-v2171.ps1
+GREEN synology-git-backend-merge-ff-v2190.ps1
+GREEN synology-git-backend-new-coauthoredby-fallback-removed.ps1
+GREEN synology-git-backend-new-identity-defaults-v2160.ps1
+GREEN synology-git-backend-new-invoke-publishcore-staged-fix.ps1
+GREEN synology-git-backend-new-local-path-normalizer-v2132.ps1
+GREEN synology-git-backend-new-native-publish-verify-recommend.ps1
+GREEN synology-git-backend-new-publish-staged-deletion-v2130.ps1
+GREEN synology-git-backend-new-remote-root-normalizer-v2131.ps1
+GREEN synology-git-backend-new-section-summary.ps1
+GREEN synology-git-backend-pull-autostash-v2170.ps1
+GREEN synology-git-backend-read-ref-v2200.ps1
+GREEN synology-git-backend-rebase-continue-v2180.ps1
+GREEN synology-git-backend-spec-gate-no-new.ps1
+GREEN upload-guard-behavior.ps1
+GREEN upload-guard-runner-scope.ps1
+GREEN upload-guard-static.ps1
+GREEN upstream-baseline-behavior.ps1
+GREEN upstream-baseline-static.ps1
+GREEN version-above-baseline.ps1
+SELF-TESTS: run=28 green=28 red=0
+SELF-TESTS-EXIT: 0
+```
+exit=0
+- PROJECT-RUN-MARK: resume at=2026-11-02T18:20:41+08:00
+
+Label: baseline-offline
+Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/rumilu/.claude/agent-space-rumi/skill/synology-git-backend/tests/run-offline.ps1
+```text
+GREEN audit-isolation.tests.ps1
+GREEN check-asset-shape.tests.ps1
+SKIP-LIVE check-remote-sync.tests.ps1
+GREEN check-version-and-publish-scope.tests.ps1
+GREEN completed-after-verification.tests.ps1
+GREEN dryrun-contract.tests.ps1
+GREEN hook-version-check.tests.ps1
+GREEN identity-defaults.tests.ps1
+SKIP-LIVE identity-defaults-live.tests.ps1
+GREEN local-path-normalizer.tests.ps1
+SKIP-LIVE merge-ff.tests.ps1
+GREEN nas-rev-sync.tests.ps1
+SKIP-LIVE nas-sync-actions.tests.ps1
+GREEN offline-fixture.tests.ps1
+GREEN paths-noise-sidecar.tests.ps1
+GREEN permission-hook-call-form.tests.ps1
+SKIP-LIVE publish-dir-prefix-nested.tests.ps1
+SKIP-LIVE publish-many-paths.tests.ps1
+SKIP-LIVE publish-pull-autostash.tests.ps1
+SKIP-LIVE publish-staged-deletion.tests.ps1
+SKIP-LIVE publish-temp-worktree.tests.ps1
+GREEN push-files-archive-plan.tests.ps1
+SKIP-LIVE read-ref.tests.ps1
+SKIP-LIVE rebase-continue.tests.ps1
+GREEN remote-root-normalizer.tests.ps1
+SKIP-LIVE remove-prune-and-write-verify.tests.ps1
+GREEN result-contract.tests.ps1
+GREEN retry-idempotent.tests.ps1
+GREEN retry-paths-state-first.tests.ps1
+SKIP-LIVE sidecar-free-upload.tests.ps1
+GREEN check-sgb-spec.tests.ps1
+GREEN ssh-failclosed.tests.ps1
+GREEN two-hop-failure.tests.ps1
+SKIP-LIVE upload-guard.tests.ps1
+GREEN verify-nasrev.tests.ps1
+OFFLINE-TESTS: run=21 green=21 red=0 skipped-live=14
+OFFLINE-TESTS-EXIT: 0
+```
+exit=0
+
+Label: baseline-consistency
+Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/rumilu/.claude/skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath C:/Users/rumilu/.claude/agent-space-rumi/project/synology-agent-script-maintain
+```text
+(no output)
+```
+exit=0
+
+
 
 ## Contract review log
 
