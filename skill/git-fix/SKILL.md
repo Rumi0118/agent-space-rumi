@@ -1,7 +1,7 @@
 ---
 name: git-fix
 description: Bring the four agent repos (agent-framework, agent-knowledge, agent-workspace, agent-space-rumi) to full three-layer sync (local clone / NAS working tree / upstream git.synology.inc), backing up other sessions' unpublished content to backup/pre-sync-* branches and then aligning (nothing lost, every layer ends clean), then repair the deploy layer via the /framework-install procedure and judge by re-running verify.
-version: v0.5.0
+version: v0.5.1
 metadata:
   asset_type: skill
   asset_class: skill

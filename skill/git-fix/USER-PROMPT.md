@@ -87,3 +87,7 @@ wrapper 的分支同步 action 現在就補
 ## 2026-11-03（git-fix v0.5.0，wrapper git-archive-branches／git-snapshot-backup／-PruneStale）
 
 好，第 2、3 項現在就補
+
+## 2026-11-03
+
+好，README 那行先改
