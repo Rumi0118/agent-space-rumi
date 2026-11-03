@@ -199,3 +199,11 @@ AskUserQuestion「要走 /project-run 的 item，也要先讓本地佇列把工�
 > 也套用
 
 （採用的方式：review-4 分列拆到底，label 只有本地／決定；run-2 不選本地佇列還沒做完的 item，不等也不撤；run-3 只回收，`/project-run` 只做 Contract 與 gate。）
+
+## 2026-11-03（run 的結局與個人指令）
+
+> 檢查規則驗證都是為了把錯誤的路線封死避免走錯路
+
+> auto-project-run 只是我自己個人使用的習慣
+
+（採用的方式：run-5 不收斂不加待裁決，由下一個 agent 換做法接手，只有 BLOCKED 才加；原話來源見 agent-workspace item `todo-project-run-guide-agents-to-done-20261102`。）

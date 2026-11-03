@@ -259,8 +259,9 @@ project-run 預期就是 agent 可以互相協助補足各自盲點
 ## run-5 處理結果
 
 - DONE：照 `/project-run` 的收尾做完。
-- 未收斂停止或 BLOCKED：`/project-run` 寫的交接紀錄照留，另在 `## 待裁決` 加一條，寫明卡在哪、要使用者決定什麼、可能的處理方式。
-- 結果不是 DONE（未收斂停止、BLOCKED、加了待裁決）時，item 回到待辦；下一輪 review-4 照常收、分、切，失敗的 task 依 Stuck 再上佇列。
+- 不收斂（週期結束）：照 `/project-run` 的做法，由下一個 agent 寫交接紀錄後換做法接手（`-Approach`），不加待裁決；同一 run 連續 3 個週期不收斂才是 BLOCKED。
+- BLOCKED：`/project-run` 寫的交接紀錄照留，只有這種結果才在 `## 待裁決` 加一條，寫明卡在哪、要使用者決定什麼、可能的處理方式。
+- 結果不是 DONE（BLOCKED、加了待裁決）時，item 回到待辦；下一輪 review-4 照常收、分、切，失敗的 task 依 Stuck 再上佇列。
 - 執行中發現的範圍外需求，照 `/project-run` 記成獨立 item；新 item 沒有執行指示，本輪不跑。
 - 卡在工具或規則限制時，照共用「卡在工具或規則限制時」的 run 做法。
 - 不論結果是哪一種，`/project-run` 的收尾輸出只代表這一項結束，不是本 session 結束：不呼叫 wrap_up、不輸出總結，接著做 run-6（2026-10-29 使用者回報：跑了一項就停下來）。
