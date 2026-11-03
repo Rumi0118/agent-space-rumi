@@ -27,3 +27,10 @@ manual: 確認 synology-git-backend 或 synology-agent-script 是否已有一個
 ## 建議下一步
 
 在 `synology-git-backend`（NAS 端，含 push 與 ls-remote 確認）與 `synology-agent-script`（本地 clone，不 push）各加一個 action，例如 `snapshot-backup-branch`：輸入 repo 與要備份的範圍，輸出分支名、sha、檔案清單，可選擇接著還原 working tree。完成後 git-fix SKILL 步驟 2／4 改成呼叫該 action。相關：[[todo-upstream-single-file-plumbing-push-20261103]]。
+
+## 補充（2026-11-03，git-fix v0.4.3）
+
+- 第 4 步「本地 clone 不 push」已過時：git-fix v0.4.1 起本機備份分支也要推到 NAS 與上游，v0.4.2 步驟 9 再要求所有只存在於部分層的分支（不限本次建立的）以相同 SHA 補推到缺少的層（clone -> NAS -> 上游）。
+- synology-agent-script 與 synology-git-backend 目前都沒有「把任意分支從 clone 推到 NAS、再由 NAS 推到上游並 ls-remote 確認」的 action（backend 只有 `delete-branch`、`fetch-upstream-ref`），所以步驟 9 只能走原生 ssh，與「NAS 讀寫一律走 synology-git-backend」衝突。2026-11-03 agent-framework 本機有 42 條 `backup/*` 分支，上游只有 1 條。
+- `git-sync-upload-ahead` 每次發布都在本機留下一條 `backup/pre-sync-<UTC 時間>` 分支、不推上去（例：2026-11-03 發布 agent-space-rumi `b552eca` 留下 `backup/pre-sync-20261103-021718`），照 v0.4.2 步驟 9 每次都會變成待同步分支。
+- 建議下一步：本項 action 一併涵蓋「分支三層同步」（輸入 repo 與分支清單，逐條推到缺少的層並回報三層 SHA）；`git-sync-upload-ahead` 的本機備份分支改為成功發布且內容已在上游時不留，或同樣推三層。做好後 git-fix 步驟 9 改成呼叫該 action。
