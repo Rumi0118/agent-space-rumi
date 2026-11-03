@@ -31,3 +31,9 @@ manual: backup branch exists only in one local clone
 1. 在那台電腦執行 `git -C ~/.claude/agent-space-rumi show --stat backup/pre-sync-20261103-094914`，查看分支內容。
 2. 要保留某段改動：用 `git checkout backup/pre-sync-20261103-094914 -- <path>` 取回，再經 `synology-git-backend` 發布。
 3. 不需要保留：刪除這個本機分支（屬於破壞性操作，由使用者手動執行），並清掉上述 `.trash` 目錄。
+
+## 2026-11-03 補正：備份分支已同步到三層
+
+- 第 7 行「只存在於本機 clone」已不成立：`backup/pre-sync-20261103-094914` 已用 git bundle 帶到 NAS，再從 NAS push 到上游。本機、NAS、上游三層都是 `0fe56fb90633310a1190f744289df6c5f3cea107`（`git ls-remote origin backup/pre-sync-20261103-094914` 可確認）。
+- 任何一台電腦都可以 `git fetch origin backup/pre-sync-20261103-094914` 後查看或取回內容；建議下一步的第 1、2 點不必在原電腦上做。第 3 點要刪除時，三層的分支都要刪。
+- git-fix v0.4.1 Part A 第 9 步已規定：備份分支要先同步到三層，才能對齊 clone。
