@@ -4,12 +4,13 @@ import subprocess, sys
 # patch is not in the main branch (git cherry '+'): count added lines (stripped, len>3) that
 # exist verbatim in the main branch's version of the same file. 100% = already absorbed.
 # Lines in files the main branch no longer has are counted under gone-files, not as missing.
+# archive/* branches (closed by git-archive-branches) are skipped.
 L = sys.argv[1]
 MAIN = sys.argv[2] if len(sys.argv) > 2 else 'master'
 sys.stdout.reconfigure(encoding='utf-8')
 def g(*a):
     return subprocess.run(['git', '-C', L] + list(a), capture_output=True).stdout.decode('utf-8', 'replace')
-heads = [b for b in g('for-each-ref', '--format=%(refname:short)', 'refs/heads').split() if b != MAIN]
+heads = [b for b in g('for-each-ref', '--format=%(refname:short)', 'refs/heads').split() if b != MAIN and not b.startswith('archive/')]
 cache = {}
 def master_lines(p):
     if p not in cache:

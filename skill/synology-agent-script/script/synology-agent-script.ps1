@@ -1,4 +1,4 @@
-# synology-agent-script.ps1  v1.5.0
+# synology-agent-script.ps1  v1.6.0
 # Unified agent CLI for general local file operations on this machine.
 # Split out of synology-git-tools.ps1 (v0.2.0): git-* and todo-* actions are dropped --
 # use synology-git-backend.ps1 directly for git-*, and script-steward.ps1 for todo-*.
@@ -41,6 +41,11 @@
 #   backend's push-branch (v2.29.0); branches whose tips diverged, are checked out behind, or are refused upstream are
 #   reported per branch and the action exits 1. Output: one JSON line with per-branch shas, missing_count and
 #   mismatch_count (git-fix Part A step 9 needs both 0) and stale_tracking (report only).
+#
+# v1.6.0 (git-fix without native ssh): git-archive-branches moves branches that will not be merged to archive/<b> on all
+#   three layers (backend archive-branch v2.30.0, then the clone); git-snapshot-backup [-Align] backs up the clone's uncommitted
+#   state to backup/pre-sync-<ts>-clone on the NAS and upstream before aligning; git-sync-branches -PruneStale deletes a stale
+#   origin/X only when a local branch holds its tip or git cherry shows nothing unmerged, else restores local X and syncs it.
 #
 # v1.3.9 (git-sync-upload-ahead real upstream tip): before the upload the wrapper reads the real upstream tip from the NAS leg
 #   (nas-rev-sync upstream_sha) and compares it with the base taken from origin/<branch>; a base that differs fails with
@@ -96,7 +101,9 @@
 #   git-sync-ff        -RepoName -ClonePath -Branch
 #   git-sync-test-merge -RepoName -ClonePath -Branch
 #   git-sync-upload-ahead -RepoName -ClonePath -RemoteRoot -Branch [-TempWorktree]
-#   git-sync-branches  -RepoName -ClonePath -RemoteRoot [-Branches a,b]
+#   git-sync-branches  -RepoName -ClonePath -RemoteRoot [-Branches a,b] [-PruneStale] [-Branch <base, default master>]
+#   git-archive-branches -RepoName -ClonePath -RemoteRoot -Branches a,b
+#   git-snapshot-backup  -RepoName -ClonePath -RemoteRoot [-Align]
 
 param(
     [Parameter(Mandatory)]
@@ -105,7 +112,8 @@ param(
         'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',
         'memory-read','memory-write','memory-list','memory-find','memory-update-index',
         'archive-move','guarded-replace',
-        'git-sync-status','git-sync-ff','git-sync-test-merge','git-sync-upload-ahead','git-sync-branches'
+        'git-sync-status','git-sync-ff','git-sync-test-merge','git-sync-upload-ahead','git-sync-branches',
+        'git-archive-branches','git-snapshot-backup'
     )]
     [string]$Action,
 
@@ -120,6 +128,8 @@ param(
     [string]$Kind = 'functional',
     [switch]$Force,
     [switch]$TempWorktree,
+    [switch]$Align,
+    [switch]$PruneStale,
     [string]$JsonOut,
 
     # memory-* params
@@ -1265,6 +1275,33 @@ function Sync-CloneNasBranches {
     }
 }
 
+function Invoke-PruneStaleTracking {
+    # v1.6.0 -PruneStale: a stale origin/X (the NAS no longer has X) is deleted only when nothing is lost -- a local branch contains
+    # its tip, or git cherry <Base> shows no commit of it missing from <Base>; otherwise local branch X is created at that tip
+    # (restored) so this run syncs it to the NAS and upstream. A local X that exists but does not contain the tip is left (kept).
+    param([string]$Clone, [string]$Base)
+    $pruned = @(); $restored = @(); $kept = @()
+    $dry = Invoke-GitIn -Repo $Clone -GitArgs @('remote', 'prune', '--dry-run', 'origin')
+    foreach ($t in @($dry.Out | ForEach-Object { if ($_ -match '\[would prune\]\s+origin/(\S+)') { $Matches[1] } })) {
+        $sha = ((Invoke-GitIn -Repo $Clone -GitArgs @('rev-parse', '-q', '--verify', "refs/remotes/origin/$t")).Out -join '').Trim()
+        if ($sha -notmatch '^[0-9a-f]{40}$') { continue }
+        $holders = @((Invoke-GitIn -Repo $Clone -GitArgs @('for-each-ref', '--contains', $sha, '--format=%(refname)', 'refs/heads')).Out | Where-Object { $_ })
+        $unmerged = $true
+        if (-not $holders -and $Base) {
+            $ch = Invoke-GitIn -Repo $Clone -GitArgs @('cherry', $Base, $sha)
+            $unmerged = ($ch.Code -ne 0) -or (@($ch.Out | Where-Object { $_ -like '+*' }).Count -gt 0)
+        }
+        if ($holders -or -not $unmerged) {
+            $r = Invoke-GitIn -Repo $Clone -GitArgs @('update-ref', '-d', "refs/remotes/origin/$t", $sha)
+            if ($r.Code -eq 0) { $pruned += $t }
+        } elseif (((Invoke-GitIn -Repo $Clone -GitArgs @('rev-parse', '-q', '--verify', "refs/heads/$t")).Code) -ne 0) {
+            $r = Invoke-GitIn -Repo $Clone -GitArgs @('branch', '-q', $t, $sha)
+            if ($r.Code -eq 0) { $restored += $t } else { $kept += $t }
+        } else { $kept += $t }
+    }
+    return [pscustomobject]@{ Pruned = $pruned; Restored = $restored; Kept = $kept }
+}
+
 function Do-GitSyncBranches {
     # Every branch made equal (same SHA) on local clone, NAS tree and upstream, never forced:
     # clone <-> NAS through the clone's origin, NAS <-> upstream through backend push-branch, then clone <-> NAS again.
@@ -1275,6 +1312,8 @@ function Do-GitSyncBranches {
     Invoke-GitIn -Repo $ClonePath -GitArgs @('fetch', '-q', 'origin') | Out-Null
     $cloneCurrent = ((Invoke-GitIn -Repo $ClonePath -GitArgs @('symbolic-ref', '-q', '--short', 'HEAD')).Out -join '').Trim()
     $notes = @{}
+    $pr = $null
+    if ($PruneStale) { $pr = Invoke-PruneStaleTracking -Clone $ClonePath -Base $(if ($Branch) { $Branch } else { 'master' }) }
 
     $cloneHeads = Get-CloneHeads $ClonePath
     $remote = Get-RemoteHeads $RemoteRoot
@@ -1315,6 +1354,122 @@ function Do-GitSyncBranches {
         ok = ($missing -eq 0 -and $mismatch -eq 0); repo_name = $RepoName; branch_count = $all.Count
         missing_count = $missing; mismatch_count = $mismatch; stale_tracking = $stale; branches = $rows
     }
+    if ($pr) { $result['pruned'] = @($pr.Pruned); $result['restored'] = @($pr.Restored); $result['kept'] = @($pr.Kept) }
+    Write-Output ($result | ConvertTo-Json -Compress -Depth 5)
+    if (-not $result.ok) { exit 1 }
+}
+
+# -- git-archive-branches / git-snapshot-backup (v1.6.0) -------------------------------
+
+function Do-GitArchiveBranches {
+    # Closing route for branches that will not be merged: the backend's archive-branch (v2.30.0) moves each NAS+upstream-equal
+    # branch to archive/<b> on both hops; the clone then fetches archive/<b> and drops its own <b> (sha-guarded) and origin/<b>.
+    # A clone copy of <b> that differs from the NAS is refused before anything moves, so no clone-only commit is lost.
+    if (-not $RepoName -or -not $ClonePath -or -not $RemoteRoot -or -not $Branches) { throw 'git-archive-branches requires -RepoName -ClonePath -RemoteRoot -Branches a,b' }
+    if (-not (Test-Path (Join-Path $ClonePath '.git'))) { throw "git-archive-branches: not a git clone: $ClonePath" }
+    if ($RemoteRoot -notmatch '^/') { throw "git-archive-branches: RemoteRoot '$RemoteRoot' is not a POSIX path (set MSYS_NO_PATHCONV=1 under Git Bash)" }
+    $list = @($Branches -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+    Invoke-GitIn -Repo $ClonePath -GitArgs @('fetch', '-q', 'origin') | Out-Null
+    $cloneCurrent = ((Invoke-GitIn -Repo $ClonePath -GitArgs @('symbolic-ref', '-q', '--short', 'HEAD')).Out -join '').Trim()
+    $cloneHeads = Get-CloneHeads $ClonePath
+    $remote = Get-RemoteHeads $RemoteRoot
+    $states = [ordered]@{}; $send = @()
+    foreach ($b in $list) {
+        $c = [string]$cloneHeads[$b]; $s = [string]$remote.Nas[$b]
+        if ($b -eq $cloneCurrent) { $states[$b] = 'clone-checked-out'; continue }
+        if ($c -and $s -and $c -ne $s) { $states[$b] = 'clone-differs-from-nas'; continue }
+        if ($c -and -not $s -and $c -ne [string]$remote.Nas["archive/$b"]) { $states[$b] = 'clone-only'; continue }
+        $send += $b
+    }
+    if ($send.Count -gt 0) {
+        try { $abOut = @(Invoke-Backend @{ Action = 'archive-branch'; BranchName = ($send -join ','); RemoteRoot = $RemoteRoot }) | ForEach-Object { "$_" } }
+        catch { $abOut = @("$($_.Exception.Message)") }
+        foreach ($l in ($abOut -join ' | ') -split ' \| ') {
+            if ($l -match '^BRANCH (\S+) ([A-Z_]+)') { $states[$Matches[1]] = $Matches[2] }
+        }
+    }
+    $rows = @()
+    foreach ($b in $list) {
+        $st = if ($states.Contains($b)) { $states[$b] } else { 'NO_RESULT' }
+        if ($st -in 'ARCHIVED', 'ALREADY') {
+            $f = Invoke-GitIn -Repo $ClonePath -GitArgs @('fetch', '-q', 'origin', "refs/heads/archive/${b}:refs/heads/archive/$b")
+            $c = [string]$cloneHeads[$b]
+            if ($c) { Invoke-GitIn -Repo $ClonePath -GitArgs @('update-ref', '-d', "refs/heads/$b", $c) | Out-Null }
+            Invoke-GitIn -Repo $ClonePath -GitArgs @('update-ref', '-d', "refs/remotes/origin/$b") | Out-Null
+            if ($f.Code -ne 0) { $st = 'clone-fetch-archive-failed' }
+        }
+        $a = ((Invoke-GitIn -Repo $ClonePath -GitArgs @('rev-parse', '-q', '--verify', "refs/heads/archive/$b")).Out -join '').Trim()
+        $rows += [ordered]@{ name = $b; state = $st; archive = "archive/$b"; sha = $a }
+    }
+    $bad = @($rows | Where-Object { $_.state -notin 'ARCHIVED', 'ALREADY' })
+    $result = [ordered]@{ ok = ($bad.Count -eq 0); repo_name = $RepoName; archived_count = ($rows.Count - $bad.Count); failed_count = $bad.Count; branches = $rows }
+    Write-Output ($result | ConvertTo-Json -Compress -Depth 5)
+    if (-not $result.ok) { exit 1 }
+}
+
+function Do-GitSnapshotBackup {
+    # Backs up the local clone's uncommitted state (tracked changes and untracked, non-ignored files) as a commit on
+    # backup/pre-sync-<UTC ts>-clone (temporary index, parent HEAD; the real index and tree are untouched), pushes it to the NAS
+    # (origin) and upstream (backend push-branch) and verifies it on both. -Align then copies the changed files to
+    # C:\ClaudeCode\tmp\.trash\<date>\<repo>-<ts>\ and resets/cleans the tree (ignored files kept). A clean tree is a no-op.
+    if (-not $RepoName -or -not $ClonePath -or -not $RemoteRoot) { throw 'git-snapshot-backup requires -RepoName -ClonePath -RemoteRoot' }
+    if (-not (Test-Path (Join-Path $ClonePath '.git'))) { throw "git-snapshot-backup: not a git clone: $ClonePath" }
+    if ($RemoteRoot -notmatch '^/') { throw "git-snapshot-backup: RemoteRoot '$RemoteRoot' is not a POSIX path (set MSYS_NO_PATHCONV=1 under Git Bash)" }
+    $gd = ((Invoke-GitIn -Repo $ClonePath -GitArgs @('rev-parse', '--absolute-git-dir')).Out -join '').Trim()
+    foreach ($m in 'MERGE_HEAD', 'rebase-merge', 'rebase-apply') { if (Test-Path (Join-Path $gd $m)) { throw "git-snapshot-backup: a merge or rebase is in progress in $ClonePath; finish or abort it first." } }
+    $head = ((Invoke-GitIn -Repo $ClonePath -GitArgs @('rev-parse', 'HEAD')).Out -join '').Trim()
+    $dirty = @((Invoke-GitIn -Repo $ClonePath -GitArgs @('status', '--porcelain', '--untracked-files=all')).Out | Where-Object { $_ })
+    if ($dirty.Count -eq 0) {
+        Write-Output (([ordered]@{ ok = $true; repo_name = $RepoName; snapshot = $null; head = $head; aligned = $false }) | ConvertTo-Json -Compress)
+        return
+    }
+    $ts = (Get-Date).ToUniversalTime().ToString('yyyyMMdd-HHmmss')
+    $b = "backup/pre-sync-$ts-clone"
+    $idx = Join-Path ([IO.Path]::GetTempPath()) "sas-snap-$ts.idx"
+    $prevIdx = $env:GIT_INDEX_FILE
+    try {
+        $env:GIT_INDEX_FILE = $idx
+        $r1 = Invoke-GitIn -Repo $ClonePath -GitArgs @('read-tree', 'HEAD')
+        $r2 = Invoke-GitIn -Repo $ClonePath -GitArgs @('add', '-A')
+        $tree = ((Invoke-GitIn -Repo $ClonePath -GitArgs @('write-tree')).Out -join '').Trim()
+    } finally { $env:GIT_INDEX_FILE = $prevIdx; Remove-Item -LiteralPath $idx -Force -ErrorAction SilentlyContinue }
+    if ($r1.Code -ne 0 -or $r2.Code -ne 0 -or $tree -notmatch '^[0-9a-f]{40}$') { throw "git-snapshot-backup: building the snapshot tree failed: $(($r1.Out + $r2.Out) -join ' | ')" }
+    $sha = ((Invoke-GitIn -Repo $ClonePath -GitArgs @('commit-tree', $tree, '-p', 'HEAD', '-m', 'backup: snapshot of uncommitted clone tree')).Out -join '').Trim()
+    if ($sha -notmatch '^[0-9a-f]{40}$') { throw "git-snapshot-backup: commit-tree failed: $sha" }
+    $u = Invoke-GitIn -Repo $ClonePath -GitArgs @('update-ref', "refs/heads/$b", $sha, '')
+    if ($u.Code -ne 0) { throw "git-snapshot-backup: cannot create $b : $($u.Out -join ' | ')" }
+    $files = @((Invoke-GitIn -Repo $ClonePath -GitArgs @('-c', 'core.quotepath=off', 'diff', '--no-renames', '--name-status', 'HEAD', $sha)).Out | Where-Object { $_ -match '^[A-Z]\t' })
+    $p = Invoke-GitIn -Repo $ClonePath -GitArgs @('push', '-q', 'origin', "refs/heads/${b}:refs/heads/$b")
+    $pbText = ''
+    if ($p.Code -eq 0) {
+        try { $pbText = (@(Invoke-Backend @{ Action = 'push-branch'; BranchName = $b; RemoteRoot = $RemoteRoot }) | ForEach-Object { "$_" }) -join ' | ' }
+        catch { $pbText = "$($_.Exception.Message)" }
+    }
+    $remote = Get-RemoteHeads $RemoteRoot
+    $verified = ($remote.Nas[$b] -eq $sha -and $remote.Up[$b] -eq $sha)
+    $result = [ordered]@{
+        ok = $verified; repo_name = $RepoName; snapshot = $b; sha = $sha; head = $head
+        files = @($files | ForEach-Object { $_ -replace "`t", ' ' }); nas = [string]$remote.Nas[$b]; upstream = [string]$remote.Up[$b]; aligned = $false
+    }
+    if (-not $verified) {
+        $result['reason'] = if ($p.Code -ne 0) { "push-to-nas-failed: $(($p.Out | Select-Object -Last 2) -join ' | ')" } elseif ($pbText -match 'GL-HOOK-ERR|SECRET_SCANNER') { 'SECRET_SCANNER_REJECTED' } else { "upstream-not-verified: $pbText" }
+    } elseif ($Align) {
+        $copyDir = Join-Path 'C:\ClaudeCode\tmp\.trash' (Join-Path $ts.Substring(0, 8) "$RepoName-$ts")
+        $keep = @((Invoke-GitIn -Repo $ClonePath -GitArgs @('-c', 'core.quotepath=off', 'diff', '--no-renames', '--name-only', '--diff-filter=d', 'HEAD', $sha)).Out | Where-Object { $_ })
+        foreach ($f in $keep) {
+            $src = Join-Path $ClonePath $f
+            if (Test-Path -LiteralPath $src -PathType Leaf) {
+                $dst = Join-Path $copyDir $f
+                New-Item -ItemType Directory -Force -Path (Split-Path $dst -Parent) | Out-Null
+                Copy-Item -LiteralPath $src -Destination $dst -Force
+            }
+        }
+        Invoke-GitIn -Repo $ClonePath -GitArgs @('reset', '-q', '--hard', 'HEAD') | Out-Null
+        Invoke-GitIn -Repo $ClonePath -GitArgs @('clean', '-fdq') | Out-Null
+        $left = @((Invoke-GitIn -Repo $ClonePath -GitArgs @('status', '--porcelain', '--untracked-files=all')).Out | Where-Object { $_ })
+        $result['aligned'] = ($left.Count -eq 0); $result['copy'] = $copyDir
+        if ($left.Count -ne 0) { $result['ok'] = $false; $result['reason'] = "align-not-clean: $($left -join ' | ')" }
+    }
     Write-Output ($result | ConvertTo-Json -Compress -Depth 5)
     if (-not $result.ok) { exit 1 }
 }
@@ -1324,13 +1479,14 @@ function Do-GitSyncBranches {
 function Do-Describe {
     $manifest = [ordered]@{
         name    = 'synology-agent-script'
-        version = 'v1.5.0'
+        version = 'v1.6.0'
         actions = @(
             'describe',
             'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',
             'memory-read','memory-write','memory-list','memory-find','memory-update-index',
             'archive-move','guarded-replace',
-            'git-sync-status','git-sync-ff','git-sync-test-merge','git-sync-upload-ahead','git-sync-branches'
+            'git-sync-status','git-sync-ff','git-sync-test-merge','git-sync-upload-ahead','git-sync-branches',
+            'git-archive-branches','git-snapshot-backup'
         )
     }
     Write-Output ($manifest | ConvertTo-Json -Compress)
@@ -1358,4 +1514,6 @@ switch ($Action) {
     'git-sync-test-merge' { Do-GitSyncTestMerge; break }
     'git-sync-upload-ahead' { Do-GitSyncUploadAhead; break }
     'git-sync-branches'     { Do-GitSyncBranches; break }
+    'git-archive-branches'  { Do-GitArchiveBranches; break }
+    'git-snapshot-backup'   { Do-GitSnapshotBackup; break }
 }

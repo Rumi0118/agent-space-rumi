@@ -1,7 +1,7 @@
 ---
 name: synology-agent-script
 description: Unified agent CLI for general local file operations on this machine (skills-* / memory-* / archive-move / guarded-replace / git-sync-* actions). Split out of synology-git-tools -- git-* and todo-* responsibilities live elsewhere (synology-git-backend.ps1 directly, or script-steward.ps1). Boundary: this script owns local file manipulation and plain (non-git) file transfer to NAS shares, plus the local-clone-vs-NAS sync orchestration (git-sync-*) that calls into the backend for its NAS-side leg; synology-git-backend.ps1 owns the git/ssh-backed mutations themselves. The two collaborate (e.g. skills-delete and git-sync-* both call into the backend) but don't duplicate each other's scope.
-version: v1.5.0
+version: v1.6.0
 metadata:
   asset_type: script
   asset_class: script
@@ -49,7 +49,9 @@ All actions are invoked via `synology-agent-script.ps1 -Action <name>`.
 - `git-sync-ff`          -RepoName -ClonePath -Branch
 - `git-sync-test-merge`  -RepoName -ClonePath -Branch
 - `git-sync-upload-ahead` -RepoName -ClonePath -RemoteRoot -Branch [-TempWorktree]
-- `git-sync-branches`    -RepoName -ClonePath -RemoteRoot [-Branches a,b]
+- `git-sync-branches`    -RepoName -ClonePath -RemoteRoot [-Branches a,b] [-PruneStale] [-Branch <base>]
+- `git-archive-branches` -RepoName -ClonePath -RemoteRoot -Branches a,b
+- `git-snapshot-backup`  -RepoName -ClonePath -RemoteRoot [-Align]
 
 **meta**
 - `describe` -- returns JSON: { name, version, actions[] }
@@ -64,7 +66,25 @@ A branch checked out behind on either side is left to `git-sync-ff` / `git-sync-
 (including the secret scanner) and missing layers are reported per branch in `state`. Output is one JSON line
 `{ok, repo_name, branch_count, missing_count, mismatch_count, stale_tracking, branches:[{name, clone, nas, upstream, state}]}`;
 `ok` needs both counts 0, otherwise exit 1. `stale_tracking` lists `git remote prune --dry-run origin` refs, report only.
+`-PruneStale` (v1.6.0) handles each stale `origin/X` before syncing: deleted (`pruned`) when a local branch contains its tip or
+`git cherry <base> <tip>` (base `-Branch`, default `master`) shows nothing unmerged; otherwise local `X` is created at the tip (`restored`)
+and synced in the same run; a local `X` that does not contain the tip is left (`kept`). The three lists are added to the JSON.
 Live test: `tests/git-sync-branches.tests.ps1`.
+
+## git-archive-branches / git-snapshot-backup
+
+`git-archive-branches` (v1.6.0) is the closing route for branches that will not be merged: the backend's `archive-branch`
+(synology-git-backend v2.30.0) moves each NAS+upstream-equal branch to `archive/<b>` on both hops, then the clone fetches `archive/<b>`
+and drops its own `<b>` (sha-guarded) and `origin/<b>`. A clone copy that differs from the NAS (`clone-differs-from-nas`), is clone-only
+(`clone-only`) or is checked out (`clone-checked-out`) is refused before anything moves. Output: one JSON line
+`{ok, repo_name, archived_count, failed_count, branches:[{name, state, archive, sha}]}`; `ok` needs every state ARCHIVED or ALREADY, else exit 1.
+
+`git-snapshot-backup` (v1.6.0) backs up the clone's uncommitted state (tracked changes and untracked, non-ignored files) as a commit on
+`backup/pre-sync-<UTC ts>-clone` built with a temporary index (parent HEAD; real index and tree untouched), pushes it to the NAS and upstream
+(backend `push-branch`) and verifies it on both. `-Align` then copies the changed files to `C:\ClaudeCode\tmp\.trash\<date>\<repo>-<ts>\` and
+runs `reset --hard HEAD` + `clean -fd` (ignored files kept). A clean tree prints `snapshot: null`. Output: one JSON line
+`{ok, repo_name, snapshot, sha, head, files, nas, upstream, aligned, copy, reason}`; a branch not verified on both hops is `ok:false`
+(exit 1) and the tree is not aligned. Live test: `tests/git-archive-snapshot.tests.ps1`.
 
 ## archive-move implementation note
 

@@ -74,6 +74,8 @@ try {
         'realign-main-tree'  = @('blocked',   @())
         'reclaim-uploads'    = @('blocked',   @('-FileMapFile', $map))
         'push-branch'        = @('blocked',   @('-BranchName', 'side'))
+        'snapshot-backup'    = @('blocked',   @())
+        'archive-branch'     = @('blocked',   @('-BranchName', 'side'))
         'fetch-upstream-ref' = @('rehearsal', @('-LocalRepo', $fx.Clone, '-BranchName', 'master'))
     }
     # the table must cover exactly the backend's $mutatingActions

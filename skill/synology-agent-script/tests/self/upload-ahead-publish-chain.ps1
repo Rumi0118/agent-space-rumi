@@ -34,11 +34,11 @@ else {
     }
 }
 
-# 3. describe: the action list is the v1.3.9 list plus git-sync-branches (v1.5.0)
+# 3. describe: the action list is the v1.3.9 list plus git-sync-branches (v1.5.0) plus git-archive-branches, git-snapshot-backup (v1.6.0)
 $expectedActions = @('describe', 'skills-drift', 'skills-sync-folder', 'skills-add', 'skills-delete', 'skills-init', 'skills-show-config',
     'memory-read', 'memory-write', 'memory-list', 'memory-find', 'memory-update-index', 'archive-move', 'guarded-replace',
     'git-sync-status', 'git-sync-ff', 'git-sync-test-merge', 'git-sync-upload-ahead',
-    'git-sync-branches')
+    'git-sync-branches', 'git-archive-branches', 'git-snapshot-backup')
 $desc = FindFn 'Do-Describe'
 if (-not $desc) { $fail += 'Do-Describe not found' }
 else {

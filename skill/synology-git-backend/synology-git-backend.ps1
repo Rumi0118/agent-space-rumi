@@ -1,4 +1,9 @@
-# synology-git-backend.ps1  (v2.29.0)
+# synology-git-backend.ps1  (v2.30.0)
+#
+# v2.30.0 (git-fix without native ssh): snapshot-backup [-Align] backs up the NAS tree's uncommitted state as a commit on
+# backup/pre-sync-<UTC ts> (temporary index, parent HEAD), pushes it upstream and verifies it; -Align then copies the files to
+# /tmp/git-fix-<date>/ and resets/cleans the tree. archive-branch moves NAS+upstream-equal branches to archive/<b> on both hops
+# and deletes the old name (closing route for branches that will not be merged). Tested by tests/snapshot-archive.tests.ps1.
 #
 # v2.29.0 (branch sync): branch-heads (read-only) lists every refs/heads branch of the NAS repo and of the upstream with its sha;
 # push-branch makes listed non-checked-out branches equal on both hops without force (push, or fetch when upstream is ahead),
@@ -185,7 +190,7 @@
 #   `git fetch --prune` on their own dev machine.
 #
 # INSTALLATION NOTE (Claude Code users):
-#   This script has 30 Actions x N -RemotePath / -LocalFile / -SshKey variants.
+#   This script has 32 Actions x N -RemotePath / -LocalFile / -SshKey variants.
 #   Without a wildcard allow rule, every distinct invocation triggers a new
 #   permission prompt and the allow list explodes.
 #   See SKILL.md ("Call convention") for the PowerShell(& "...\synology-git-backend.ps1" *)
@@ -447,7 +452,7 @@
 
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref','realign-main-tree','reclaim-uploads','branch-heads','push-branch')]
+    [ValidateSet('status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref','realign-main-tree','reclaim-uploads','branch-heads','push-branch','snapshot-backup','archive-branch')]
     [string]$Action,
 
     # Connection identity (mandatory except when Action = describe)
@@ -472,6 +477,7 @@ param(
     [switch]$Force,
     [switch]$IgnoreNoise,
     [switch]$TempWorktree,
+    [switch]$Align,
     [int]$LockTimeoutSec = 90,
     [string]$FileMapFile,
     [string]$UpstreamRemote = 'origin',
@@ -501,8 +507,8 @@ if ($Action -eq 'describe') {
     $meta = [ordered]@{
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
-        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch')
-        version         = '2.29.0'
+        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch')
+        version         = '2.30.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -512,7 +518,7 @@ if ($Action -eq 'describe') {
 # Every member of $mutatingActions ends in Write-SgbResult (success, no-op, partial, blocked, failed): its last
 # stdout line is the 12-field JSON result and the process exit code follows the status one-to-one:
 # COMPLETED 0, ALREADY_SYNCED 0, FAILED 1, BLOCKED 2, PARTIAL 3. There is no second result-output path.
-$mutatingActions = @('write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue', 'merge-ff', 'fetch-upstream-ref', 'realign-main-tree', 'reclaim-uploads', 'push-branch')
+$mutatingActions = @('write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue', 'merge-ff', 'fetch-upstream-ref', 'realign-main-tree', 'reclaim-uploads', 'push-branch', 'snapshot-backup', 'archive-branch')
 $script:SgbState = @{ Commit = $null; Published = $false; Verified = $false; Noop = $false; Partial = $false; Branch = $null; SideEffects = (New-Object System.Collections.ArrayList) }
 $script:SgbExit = 0
 $script:SgbExitCodes = @{ COMPLETED = 0; ALREADY_SYNCED = 0; FAILED = 1; BLOCKED = 2; PARTIAL = 3 }
@@ -2929,6 +2935,146 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
         if ($pbFailed.Count -gt 0) {
             Write-SgbResult -Status 'FAILED' -Code 'BRANCH_NOT_SYNCED' -Message ("not equal on both hops: " + ($pbFailed -join '; ')) -SafeNext 'DIVERGED: merge the two tips on a side branch first; SECRET_SCANNER_REJECTED: see git-fix Part A step 9; MISSING: check the branch name'
         } elseif (-not $pbChanged) {
+            $script:SgbState.Noop = $true
+            Write-SgbResult
+        } else {
+            $script:SgbState.Published = $true
+            $script:SgbState.Verified = $true
+            Write-SgbResult
+        }
+    }
+
+    'snapshot-backup' {
+        # v2.30.0: back up the NAS tree's uncommitted state (tracked changes and untracked, non-ignored files) as a commit on a new
+        # branch backup/pre-sync-<UTC ts> whose parent is HEAD, built with a temporary index so the real index and working tree are
+        # untouched; push the branch upstream and verify it there. -Align then removes the backed-up changes from the NAS tree
+        # (reset --hard HEAD, clean -fd without -x) after a tar copy to /tmp/git-fix-<date>/. A clean tree is ALREADY_SYNCED.
+        if ($UpstreamRemote -notmatch '^[A-Za-z0-9._-]+$') { throw "invalid upstream remote name: '$UpstreamRemote'" }
+        $sbRun = {
+            param([string]$Cmd)
+            $lines = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && $Cmd 2>&1; echo RC=`$?" -Desc $Cmd)
+            $rc = [int](($lines | Where-Object { "$_" -like 'RC=*' } | Select-Object -Last 1) -replace '^RC=', '')
+            return @{ Code = $rc; Lines = @($lines | Where-Object { "$_" -notlike 'RC=*' } | ForEach-Object { "$_" }) }
+        }
+        $sbVal = { param($Lines, [string]$Key) ("$($Lines | Where-Object { $_ -like "$Key=*" } | Select-Object -First 1)" -replace "^$Key=", '').Trim() }
+        $pr = & $sbRun 'g=$(git rev-parse --git-dir) && { test -e $g/MERGE_HEAD -o -d $g/rebase-merge -o -d $g/rebase-apply && echo BUSY=1; echo HEAD=$(git rev-parse HEAD); echo DIRTY=$(git status --porcelain --untracked-files=all | wc -l); }'
+        $sbHead = & $sbVal $pr.Lines 'HEAD'
+        if ((& $sbVal $pr.Lines 'BUSY') -eq '1') { throw "snapshot-backup: a merge or rebase is in progress on the NAS tree; finish it (rebase-continue) or abort it first." }
+        if ($sbHead -notmatch '^[0-9a-f]{40}$') { throw "snapshot-backup: cannot read the NAS HEAD: $($pr.Lines -join ' | ')" }
+        if ([int](& $sbVal $pr.Lines 'DIRTY') -eq 0) {
+            Write-Output "SNAPSHOT none (the NAS tree has no uncommitted changes) head=$sbHead"
+            $script:SgbState.Noop = $true
+            Write-SgbResult
+        } else {
+            $sbTs = (Get-Date).ToUniversalTime().ToString('yyyyMMdd-HHmmss')
+            $sbBranch = "backup/pre-sync-$sbTs"
+            $mk = & $sbRun ("i=/tmp/sgb-snap-$sbTs.idx; GIT_INDEX_FILE=`$i git read-tree HEAD && GIT_INDEX_FILE=`$i git add -A && t=`$(GIT_INDEX_FILE=`$i git write-tree) && " +
+                "c=`$(git commit-tree `$t -p HEAD -m 'backup: snapshot of uncommitted NAS tree') && git update-ref refs/heads/$sbBranch `$c '' && echo SHA=`$c; r=`$?; rm -f `$i; test `$r -eq 0")
+            $sbSha = & $sbVal $mk.Lines 'SHA'
+            if ($mk.Code -ne 0 -or $sbSha -notmatch '^[0-9a-f]{40}$') { throw "snapshot-backup: building the snapshot commit failed: $($mk.Lines -join ' | ')" }
+            Add-SgbSideEffect "created branch $sbBranch ($sbSha) on the NAS"
+            $files = & $sbRun "git diff --no-renames --name-status HEAD $sbSha"
+            foreach ($l in $files.Lines) { if ($l -match '^([A-Z])\t(.+)$') { Write-Output "FILE $($Matches[1]) $($Matches[2])" } }
+            $nFiles = @($files.Lines | Where-Object { $_ -match '^[A-Z]\t' }).Count
+            $ps = & $sbRun "git push $UpstreamRemote refs/heads/${sbBranch}:refs/heads/$sbBranch"
+            $up = & $sbRun "set -- `$(git ls-remote $UpstreamRemote refs/heads/$sbBranch); echo U=`$1"
+            $sbUp = & $sbVal $up.Lines 'U'
+            Write-Output "SNAPSHOT branch=$sbBranch sha=$sbSha head=$sbHead files=$nFiles upstream=$sbUp"
+            $script:SgbState.Branch = $sbBranch
+            if ($ps.Code -ne 0 -or $sbUp -ne $sbSha) {
+                Write-Output (($ps.Lines | Select-Object -Last 8) -join "`n")
+                $why = if (($ps.Lines -join "`n") -match 'GL-HOOK-ERR') { 'SECRET_SCANNER_REJECTED' } else { 'PUSH_NOT_VERIFIED' }
+                Write-SgbResult -Status 'PARTIAL' -Code $why -Message "snapshot branch $sbBranch exists on the NAS only; the NAS tree was not aligned" -SafeNext "SECRET_SCANNER_REJECTED: see git-fix Part A step 9; otherwise re-run push-branch -BranchName $sbBranch, then snapshot-backup -Align again"
+            } else {
+                Add-SgbSideEffect "pushed branch $sbBranch to $UpstreamRemote ($sbSha)"
+                $script:SgbState.Published = $true
+                $script:SgbState.Verified = $true
+                if ($Align) {
+                    $sbDir = "/tmp/git-fix-$($sbTs.Substring(0, 8))"
+                    $sbTar = "$sbDir/$(Split-Path -Leaf $RemoteRoot)-$sbTs.tar"
+                    $cp = & $sbRun "mkdir -p $sbDir && git diff -z --no-renames --name-only --diff-filter=d HEAD $sbSha | xargs -0 -r git archive -o $sbTar $sbSha --"
+                    if ($cp.Code -ne 0) { throw "snapshot-backup -Align: tar copy failed, the NAS tree was not aligned: $($cp.Lines -join ' | ')" }
+                    $al = & $sbRun 'git reset -q --hard HEAD && git clean -fdq && echo LEFT=$(git status --porcelain --untracked-files=all | wc -l)'
+                    if ($al.Code -ne 0 -or [int](& $sbVal $al.Lines 'LEFT') -ne 0) {
+                        Write-SgbResult -Status 'FAILED' -Code 'ALIGN_NOT_CLEAN' -Message "the NAS tree is not clean after reset/clean: $($al.Lines -join ' | ')" -SafeNext 'inspect with -Action status; the backup branch is already upstream'
+                    } else {
+                        Write-Output "ALIGNED tree=clean head=$sbHead copy=$sbTar"
+                        Add-SgbSideEffect "aligned the NAS tree to HEAD $sbHead (reset --hard, clean -fd); copy $sbTar"
+                        Write-SgbResult
+                    }
+                } else {
+                    Write-SgbResult
+                }
+            }
+        }
+    }
+
+    'archive-branch' {
+        # v2.30.0: closing route for a branch that will not be merged (its authored commits conflict with newer master). For each
+        # -BranchName (comma list) that is equal on the NAS and upstream: create archive/<b> at the same sha on both, verify it,
+        # then delete <b> upstream and on the NAS (update-ref -d guarded by the sha). Nothing is lost: the commits stay under
+        # archive/<b>. A branch already moved (old name gone, archive/<b> equal on both) is ALREADY.
+        if (-not $BranchName) { throw "-BranchName required (comma list). Example: -BranchName feature/x,feature/y" }
+        if ($UpstreamRemote -notmatch '^[A-Za-z0-9._-]+$') { throw "invalid upstream remote name: '$UpstreamRemote'" }
+        $abList = @($BranchName.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+        if ($abList.Count -eq 0) { throw "-BranchName resolved to zero entries after split/trim." }
+        foreach ($b in $abList) { if ($b -notmatch '^[A-Za-z0-9._/-]+$' -or $b.StartsWith('-') -or $b.StartsWith('archive/')) { throw "invalid -BranchName entry: '$b' (archive/* is already archived)" } }
+        $abCur = "$(Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git symbolic-ref -q --short HEAD")".Trim()
+        $abProbe = {
+            param([string]$Br)
+            $c = "cd $RemoteRoot && n=`$(git rev-parse -q --verify refs/heads/$Br); u=`$(git ls-remote $UpstreamRemote refs/heads/$Br) || exit 1; set -- `$u; echo N=`$n; echo U=`$1"
+            $lines = @(Invoke-SSH -RemoteCmd $c -Desc "probe branch $Br")
+            $n = (($lines | Where-Object { "$_" -like 'N=*' } | Select-Object -First 1) -replace '^N=', '').Trim()
+            $u = (($lines | Where-Object { "$_" -like 'U=*' } | Select-Object -First 1) -replace '^U=', '').Trim()
+            return @{ Nas = $n; Up = $u }
+        }
+        $abRun = {
+            param([string]$GitCmd)
+            $lines = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && $GitCmd 2>&1; echo RC=`$?" -Desc $GitCmd)
+            $rc = [int](($lines | Where-Object { "$_" -like 'RC=*' } | Select-Object -Last 1) -replace '^RC=', '')
+            return @{ Code = $rc; Out = (@($lines | Where-Object { "$_" -notlike 'RC=*' }) -join "`n") }
+        }
+        $abFailed = New-Object System.Collections.ArrayList
+        $abChanged = $false
+        foreach ($b in $abList) {
+            $a = "archive/$b"
+            if ($abCur -and $b -eq $abCur) { Write-Output "BRANCH $b CHECKED_OUT (the NAS tree has it checked out; not archived)"; [void]$abFailed.Add("$b CHECKED_OUT"); continue }
+            $p = & $abProbe $b; $q = & $abProbe $a
+            if (-not $p.Nas -and -not $p.Up) {
+                if ($q.Nas -and $q.Nas -eq $q.Up) { Write-Output "BRANCH $b ALREADY archive=$a sha=$($q.Nas)" }
+                else { Write-Output "BRANCH $b MISSING nas= upstream= archive_nas=$($q.Nas) archive_upstream=$($q.Up)"; [void]$abFailed.Add("$b MISSING") }
+                continue
+            }
+            if ($p.Nas -ne $p.Up) { Write-Output "BRANCH $b NOT_SYNCED nas=$($p.Nas) upstream=$($p.Up)"; [void]$abFailed.Add("$b NOT_SYNCED"); continue }
+            $sha = $p.Nas
+            if (($q.Nas -and $q.Nas -ne $sha) -or ($q.Up -and $q.Up -ne $sha)) { Write-Output "BRANCH $b ARCHIVE_EXISTS_DIFFERENT sha=$sha archive_nas=$($q.Nas) archive_upstream=$($q.Up)"; [void]$abFailed.Add("$b ARCHIVE_EXISTS_DIFFERENT"); continue }
+            $why = ''
+            if (-not $q.Nas) { $r = & $abRun "git update-ref refs/heads/$a $sha ''"; if ($r.Code -ne 0) { $why = $r.Out } }
+            if (-not $why -and -not $q.Up) { $r = & $abRun "git push $UpstreamRemote refs/heads/${a}:refs/heads/$a"; if ($r.Code -ne 0) { $why = $r.Out } }
+            $q = & $abProbe $a
+            if ($why -or $q.Nas -ne $sha -or $q.Up -ne $sha) {
+                $state = if ($why -match 'GL-HOOK-ERR') { 'SECRET_SCANNER_REJECTED' } else { 'ARCHIVE_NOT_VERIFIED' }
+                Write-Output "BRANCH $b $state sha=$sha archive_nas=$($q.Nas) archive_upstream=$($q.Up)"
+                if ($why) { Write-Output (($why -split "`n" | Select-Object -Last 8) -join "`n") }
+                [void]$abFailed.Add("$b $state"); continue
+            }
+            Add-SgbSideEffect "created $a at $sha on the NAS and $UpstreamRemote"
+            $r = & $abRun "git push $UpstreamRemote --delete $b"
+            $r2 = & $abRun "git update-ref -d refs/heads/$b $sha"
+            $p = & $abProbe $b
+            if ($p.Nas -or $p.Up) {
+                Write-Output "BRANCH $b DELETE_NOT_VERIFIED archive=$a sha=$sha nas=$($p.Nas) upstream=$($p.Up)"
+                Write-Output (((@($r.Out, $r2.Out) -join "`n") -split "`n" | Select-Object -Last 8) -join "`n")
+                [void]$abFailed.Add("$b DELETE_NOT_VERIFIED"); $abChanged = $true; continue
+            }
+            Add-SgbSideEffect "deleted branch $b on $UpstreamRemote and the NAS (kept as $a)"
+            Write-Output "BRANCH $b ARCHIVED archive=$a sha=$sha"
+            $abChanged = $true
+        }
+        $script:SgbState.Branch = ($abList -join ',')
+        if ($abFailed.Count -gt 0) {
+            Write-SgbResult -Status 'FAILED' -Code 'BRANCH_NOT_ARCHIVED' -Message ("not archived: " + ($abFailed -join '; ')) -SafeNext 'NOT_SYNCED: run push-branch first; ARCHIVE_EXISTS_DIFFERENT: compare the two tips and archive under another name by hand; CHECKED_OUT: switch the NAS tree away first'
+        } elseif (-not $abChanged) {
             $script:SgbState.Noop = $true
             Write-SgbResult
         } else {

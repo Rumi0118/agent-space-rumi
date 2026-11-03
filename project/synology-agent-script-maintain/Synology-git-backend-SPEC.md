@@ -69,6 +69,8 @@
 | 檢查 NAS 工作樹與同步狀態 | `nas-rev-sync` |
 | NAS 主工作樹與上游分歧（HEAD 有上游沒有的 commit） | `realign-main-tree` |
 | `push-files` 留在 NAS 主樹的自己的殘留（擋 TempWorktree overlap 或 realign-main-tree dirty 前置檢查） | `reclaim-uploads` |
+| NAS 主工作樹有別人未 commit 的內容，要先備份到上游分支再清乾淨 | `snapshot-backup -Align` |
+| 不會再 merge 的分支要收尾且內容不丟 | `archive-branch` |
 
 以上為選擇指引，正式契約以實際實作及測試為準。
 
