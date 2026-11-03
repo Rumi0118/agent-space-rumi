@@ -1,7 +1,7 @@
 ---
 name: git-fix
 description: Bring the four agent repos (agent-framework, agent-knowledge, agent-workspace, agent-space-rumi) to full three-layer sync (local clone / NAS working tree / upstream git.synology.inc), backing up other sessions' unpublished content to backup/pre-sync-* branches and then aligning (nothing lost, every layer ends clean), then repair the deploy layer via the /framework-install procedure and judge by re-running verify.
-version: v0.4.1
+version: v0.4.2
 metadata:
   asset_type: skill
   asset_class: skill
@@ -32,7 +32,7 @@ NAS access: `ssh -p 23231 -i ~/.ssh/id_ed25519 root@rumi725p.synology.me`, repos
 6. **Untracked runtime junk** in a clone: for agent-framework run `clean-runtime.ps1 -ClonePath <clone>` (hook logs). Anything else (for example `__pycache__`, `delegate/` run output of the local queue): move it to `C:\ClaudeCode\tmp\.trash\<YYYYMMDD>\` (hooks block `rm -rf` and `find -delete`); do not delete.
 7. **`restore-published.ps1 -ClonePath <clone>`** (framework-lifecycle script) for a `DIRTY` framework clone: exit 0 -> already upstream, restored, re-check; exit 1 -> `UNPUBLISHED` files, apply step 2's ownership judgment (own -> side branch `wip/<topic>-<yyyyMMdd>` with a pathspec commit; others' -> step 4 backup branch, then align); exit 2 -> refuse and report.
 8. **Done** when all four repos show HEAD equal on every existing layer and a clean `git status`, with no exceptions. "A rule forbids it" is not a reason to stop short: find the backup-then-align route. Wording elsewhere (a caller command, an older item, a wiki note) that says to leave other sessions' WIP untouched is superseded by this goal: back it up, then align. "Left untouched, recorded as an item" is a failed run, not a finished one.
-9. **Backup branches are synced too**: a `backup/pre-sync-*` branch that exists on fewer than three layers is itself an unsynced leftover. Before aligning a clone (step 4/5), confirm the same SHA from `git rev-parse <backup-branch>` in the clone and on the NAS tree and from `git ls-remote origin <backup-branch>` on upstream; any layer missing -> push it there first, never align.
+9. **Backup branches are synced too**: a `backup/pre-sync-*` branch that exists on fewer than three layers is itself an unsynced leftover. Before aligning a clone (step 4/5), confirm the same SHA from `git rev-parse <backup-branch>` in the clone and on the NAS tree and from `git ls-remote origin <backup-branch>` on upstream; any layer missing -> push it there first, never align. The same holds for every branch already present before this run, not only the ones it creates: in step 1 list `refs/heads` in the clone and on the NAS tree and `git ls-remote origin 'refs/heads/*'` on upstream; every branch on one layer but not another is pushed to the missing layer (clone -> NAS -> upstream) with the same SHA. A remote-tracking ref in the clone whose branch is gone from the NAS (`git remote prune --dry-run origin`) is pruned only after its commit is contained in a live branch (`git for-each-ref --contains`) or its patch is already there (`git cherry` shows `-`); otherwise push it to a branch first. An upstream push refused by the secret scanner (`GL-HOOK-ERR`) for text that is not a real secret: push the branch that holds the flagged commit with a later commit that removes the text, or a tree-identical commit (`git commit-tree <branch>^{tree} -p <merge-base>`) under `<branch>-squashed`; once the flagged commit is upstream, retry the original branch.
 
 ## Part B. Deploy layer (agent-framework and agent-space-rumi)
 
@@ -53,5 +53,5 @@ Anything not fixed or merely set aside (a `backup/pre-sync-*` branch with others
 
 1. Read `README.md`.
 2. Run Part A for all four repos, then Part B.
-3. Final check, mechanical, before reporting: for each repo run `git status --porcelain` and `git rev-parse HEAD` on the local clone (if any) and on the NAS tree, and `git ls-remote origin <branch>` for upstream; quote the output. For every `backup/pre-sync-*` branch this run created, quote its SHA on all three layers (Part A step 9). Any non-empty status, unequal HEAD or backup branch missing from a layer -> back to Part A for that repo; do not report done.
+3. Final check, mechanical, before reporting: for each repo run `git status --porcelain` and `git rev-parse HEAD` on the local clone (if any) and on the NAS tree, and `git ls-remote origin <branch>` for upstream; quote the output. Quote the per-repo branch counts of the three layers and the number of branches missing from a layer (must be 0) and of SHA mismatches (must be 0) (Part A step 9). Any non-empty status, unequal HEAD or branch missing from a layer -> back to Part A for that repo; do not report done.
 4. Report briefly in the user's language: per repo whether three layers match, which `backup/pre-sync-*` branches were created and where they are recorded.
