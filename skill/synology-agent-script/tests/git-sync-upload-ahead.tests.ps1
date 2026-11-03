@@ -679,11 +679,7 @@ if ($Only -eq 'local-align-after-success' -or $Only -eq 'all') {
         Push-Location $fx.clone
         try {
             $branches = @(& git branch --list 'backup/pre-sync-*' | ForEach-Object { $_.Trim(' *') })
-            Assert-True ($branches.Count -eq 1) "exactly one backup/pre-sync-<ts> branch must be created, found $($branches.Count): $($branches -join ', ')"
-            if ($branches.Count -ge 1) {
-                $backupSha = (& git rev-parse $branches[0] | Select-Object -Last 1)
-                Assert-Equal $preSyncHead $backupSha "backup branch must point at the pre-sync HEAD"
-            }
+            Assert-True ($branches.Count -eq 0) "no backup/pre-sync-<ts> branch may be created when only the clone's own commits are uploaded, found $($branches.Count): $($branches -join ', ')"
             $nasTip = (& git --git-dir (Join-Path $fx.nas '') rev-parse master | Select-Object -Last 1)
             $newHead = (& git rev-parse HEAD | Select-Object -Last 1)
             Assert-Equal $nasTip $newHead "local HEAD must be aligned onto origin/master (the now-updated NAS tip) after a successful upload"
@@ -903,7 +899,7 @@ if ($Only -eq 'diverged-rebase-publish' -or $Only -eq 'all') {
         Assert-Equal 0 $r.exit_code "diverged clone: the wrapper must finish by itself -- output: $($r.out)"
         Assert-True ($null -ne $r.json -and $r.json.ok -eq $true) "diverged clone: result must be ok:true -- output: $($r.out)"
         $backups = @((Get-GitOut $fx.clone @('branch', '--list', 'backup/pre-rebase-*')) -split "`n" | Where-Object { $_.Trim() })
-        Assert-True ($backups.Count -ge 1) "a backup/pre-rebase-* branch must exist after the rebase"
+        Assert-True ($backups.Count -eq 0) "no backup/pre-rebase-* branch may be created by the rebase"
         if ($r.json) {
             Assert-True (@($r.json.uploaded).Count -eq 1 -and @($r.json.uploaded)[0] -eq 'keep.txt') "only the local commit's file is uploaded, not the peer's -- uploaded: $(@($r.json.uploaded) -join ',')"
             $upTip = Get-GitOut $fx.up @('rev-parse', 'master')
@@ -1082,7 +1078,7 @@ if ($Only -eq 'end-to-end-disposable-repo-lf-roundtrip' -or $Only -eq 'all') {
             Push-Location $clone
             try {
                 $branches = @(& git branch --list 'backup/pre-sync-*' | ForEach-Object { $_.Trim(' *') })
-                Assert-True ($branches.Count -eq 1) "local clone must have exactly one backup/pre-sync-<ts> branch after the e2e run"
+                Assert-True ($branches.Count -eq 0) "local clone must have no backup/pre-sync-<ts> branch after the e2e run"
                 $remoteHeadSha = (Invoke-NasSsh "cd '$testRoot/work' && git rev-parse HEAD" | Select-Object -Last 1)
                 $localHeadSha  = (& git rev-parse HEAD | Select-Object -Last 1)
                 Assert-Equal $remoteHeadSha $localHeadSha "local clone HEAD must equal the NAS repo's HEAD after local-align"

@@ -1,7 +1,7 @@
 ---
 name: synology-agent-script
 description: Unified agent CLI for general local file operations on this machine (skills-* / memory-* / archive-move / guarded-replace / git-sync-* actions). Split out of synology-git-tools -- git-* and todo-* responsibilities live elsewhere (synology-git-backend.ps1 directly, or script-steward.ps1). Boundary: this script owns local file manipulation and plain (non-git) file transfer to NAS shares, plus the local-clone-vs-NAS sync orchestration (git-sync-*) that calls into the backend for its NAS-side leg; synology-git-backend.ps1 owns the git/ssh-backed mutations themselves. The two collaborate (e.g. skills-delete and git-sync-* both call into the backend) but don't duplicate each other's scope.
-version: v1.6.0
+version: v1.7.0
 metadata:
   asset_type: script
   asset_class: script
@@ -51,6 +51,7 @@ All actions are invoked via `synology-agent-script.ps1 -Action <name>`.
 - `git-sync-upload-ahead` -RepoName -ClonePath -RemoteRoot -Branch [-TempWorktree]
 - `git-sync-branches`    -RepoName -ClonePath -RemoteRoot [-Branches a,b] [-PruneStale] [-Branch <base>]
 - `git-archive-branches` -RepoName -ClonePath -RemoteRoot -Branches a,b
+- `git-delete-branches`  -RepoName -ClonePath -RemoteRoot -Branches a,b [-Bundle]
 - `git-snapshot-backup`  -RepoName -ClonePath -RemoteRoot [-Align]
 
 **meta**
@@ -70,6 +71,17 @@ A branch checked out behind on either side is left to `git-sync-ff` / `git-sync-
 `git cherry <base> <tip>` (base `-Branch`, default `master`) shows nothing unmerged; otherwise local `X` is created at the tip (`restored`)
 and synced in the same run; a local `X` that does not contain the tip is left (`kept`). The three lists are added to the JSON.
 Live test: `tests/git-sync-branches.tests.ps1`.
+
+## git-delete-branches
+
+`git-delete-branches` (v1.7.0) is the closing route for a branch that has ended: it deletes `<b>` on the clone, the NAS tree and upstream,
+never forced. The branch must hold the same tip on every layer that has it (`tips-differ` is refused), must not be checked out
+(`checked-out`), and master/main are refused (`refused-main`). Without `-Bundle` it is for a branch whose content is already in main.
+With `-Bundle` the NAS tip is first saved by the backend's `bundle-branch` to `/home/jenkins/git-bundles/<repo>/<branch with / as __>-<sha12>.bundle`
+and proved restorable; a branch that is not BUNDLED is never deleted (`not-on-nas`, `bundle-*`). The delete is the backend's `retire-branch`
+(NAS + upstream, sha-guarded), then the clone drops its own `<b>` and `origin/<b>`. Output: one JSON line
+`{ok, repo_name, deleted_count, failed_count, branches:[{name, state, sha, bundle?}]}`; `ok` needs every state RETIRED or ALREADY, else exit 1.
+Live test: `tests/git-archive-snapshot.tests.ps1 -Only D`.
 
 ## git-archive-branches / git-snapshot-backup
 
@@ -219,8 +231,7 @@ action was added and the backend is unchanged. In order:
    is uploaded, nothing is reset, stashed or cleaned, and the error carries the
    refusal text.
 2. A diverged clone (`origin/<branch>` not an ancestor of HEAD) with a clean
-   working tree gets a `backup/pre-rebase-<yyyyMMdd-HHmmss>` branch at its HEAD
-   and its commits are rebased onto `origin/<branch>`; only its own commits'
+   working tree has its commits rebased onto `origin/<branch>`; only its own commits'
    files are uploaded. A dirty working tree is not rebased and a conflicting
    rebase is aborted; both refuse with the local branch unchanged and nothing
    uploaded.
@@ -231,8 +242,7 @@ action was added and the backend is unchanged. In order:
    the published commit (the backend's `PUBLISHED sha:`, else the origin tip)
    must be on `origin/<branch>`, and the backend `verify-published -Commit
    <sha>` must confirm it on upstream.
-5. Only then is the local clone aligned (backup `backup/pre-sync-*`, then
-   `checkout -B <branch> origin/<branch>`), and only with a clean working tree
+5. Only then is the local clone aligned (`checkout -B <branch> origin/<branch>`, no backup branch: everything it drops is already published), and only with a clean working tree
    and no local commit outside this upload. The result JSON reports `head_sha`
    (the new upstream tip), `upstream_tip`, `published_sha` and `verified:true`.
 
@@ -249,8 +259,8 @@ unpublished-local-commit-kept | merge-ff-refused-stops | diverged-refused`
 (offline, `tests/fixtures/stub-backend-chain.ps1` models upstream, the NAS main
 tree and the clone with bare repos) and `tests/self/upload-ahead-publish-chain.ps1`.
 
-Every realignment (`git-sync-ff`, and the auto-align paths of `git-sync-
-test-merge` / `git-sync-upload-ahead`) first creates a timestamped
+Every realignment of `git-sync-ff` and the auto-align path of `git-sync-
+test-merge` first creates a timestamped
 `backup/pre-sync-<yyyyMMdd-HHmmss>` branch at the pre-realignment HEAD before
 any `checkout -B` -- the local clone's prior state is always recoverable
 from that branch, never force-discarded.

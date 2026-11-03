@@ -1,4 +1,8 @@
-# synology-git-backend.ps1  (v2.30.0)
+# synology-git-backend.ps1  (v2.31.0)
+#
+# v2.31.0 (branch convergence): bundle-branch <name@sha,...> writes a self-contained git bundle of each NAS branch to
+# /home/jenkins/git-bundles/<repo>/ and proves it restores; retire-branch <name@sha,...> deletes each branch on upstream and the NAS
+# tree without force (tip must equal the sha, not checked out, never master/main). Tested by tests/bundle-retire.tests.ps1.
 #
 # v2.30.0 (git-fix without native ssh): snapshot-backup [-Align] backs up the NAS tree's uncommitted state as a commit on
 # backup/pre-sync-<UTC ts> (temporary index, parent HEAD), pushes it upstream and verifies it; -Align then copies the files to
@@ -452,7 +456,7 @@
 
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref','realign-main-tree','reclaim-uploads','branch-heads','push-branch','snapshot-backup','archive-branch')]
+    [ValidateSet('status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref','realign-main-tree','reclaim-uploads','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch')]
     [string]$Action,
 
     # Connection identity (mandatory except when Action = describe)
@@ -507,8 +511,8 @@ if ($Action -eq 'describe') {
     $meta = [ordered]@{
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
-        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch')
-        version         = '2.30.0'
+        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch')
+        version         = '2.31.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -518,7 +522,7 @@ if ($Action -eq 'describe') {
 # Every member of $mutatingActions ends in Write-SgbResult (success, no-op, partial, blocked, failed): its last
 # stdout line is the 12-field JSON result and the process exit code follows the status one-to-one:
 # COMPLETED 0, ALREADY_SYNCED 0, FAILED 1, BLOCKED 2, PARTIAL 3. There is no second result-output path.
-$mutatingActions = @('write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue', 'merge-ff', 'fetch-upstream-ref', 'realign-main-tree', 'reclaim-uploads', 'push-branch', 'snapshot-backup', 'archive-branch')
+$mutatingActions = @('write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue', 'merge-ff', 'fetch-upstream-ref', 'realign-main-tree', 'reclaim-uploads', 'push-branch', 'snapshot-backup', 'archive-branch', 'bundle-branch', 'retire-branch')
 $script:SgbState = @{ Commit = $null; Published = $false; Verified = $false; Noop = $false; Partial = $false; Branch = $null; SideEffects = (New-Object System.Collections.ArrayList) }
 $script:SgbExit = 0
 $script:SgbExitCodes = @{ COMPLETED = 0; ALREADY_SYNCED = 0; FAILED = 1; BLOCKED = 2; PARTIAL = 3 }
@@ -3075,6 +3079,110 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
         if ($abFailed.Count -gt 0) {
             Write-SgbResult -Status 'FAILED' -Code 'BRANCH_NOT_ARCHIVED' -Message ("not archived: " + ($abFailed -join '; ')) -SafeNext 'NOT_SYNCED: run push-branch first; ARCHIVE_EXISTS_DIFFERENT: compare the two tips and archive under another name by hand; CHECKED_OUT: switch the NAS tree away first'
         } elseif (-not $abChanged) {
+            $script:SgbState.Noop = $true
+            Write-SgbResult
+        } else {
+            $script:SgbState.Published = $true
+            $script:SgbState.Verified = $true
+            Write-SgbResult
+        }
+    }
+
+    'bundle-branch' {
+        # v2.31.0: -BranchName <name@sha,...>. For each branch whose NAS tip equals the given sha: write a self-contained git bundle to
+        # /home/jenkins/git-bundles/<repo>/<name with / as __>-<sha12>.bundle, run git bundle verify, then prove it restores: fetch the
+        # branch from the bundle into a throwaway bare repo and compare the sha. Nothing in the repo changes. Output per branch:
+        # BRANCH <b> BUNDLED path= sha= bytes=  or  TIP_MISMATCH / BUNDLE_NOT_VERIFIED / MISSING.
+        if (-not $BranchName) { throw "-BranchName required (comma list of name@sha). Example: -BranchName backup/pre-sync-1@0123456789abcdef0123456789abcdef01234567" }
+        $bbRepo = ($RemoteRoot.TrimEnd('/') -split '/')[-1]
+        if ($bbRepo -notmatch '^[A-Za-z0-9._-]+$') { throw "cannot derive a bundle directory from RemoteRoot '$RemoteRoot'" }
+        $bbDir = "/home/jenkins/git-bundles/$bbRepo"
+        $bbFailed = New-Object System.Collections.ArrayList
+        foreach ($e in @($BranchName.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ })) {
+            $at = $e.LastIndexOf('@')
+            if ($at -lt 1) { throw "invalid -BranchName entry '$e' (expected name@sha)" }
+            $b = $e.Substring(0, $at); $sha = $e.Substring($at + 1)
+            if ($b -notmatch '^[A-Za-z0-9._/-]+$' -or $b.StartsWith('-') -or $sha -notmatch '^[0-9a-f]{40}$') { throw "invalid -BranchName entry '$e'" }
+            $nas = "$(Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git rev-parse -q --verify refs/heads/$b")".Trim()
+            if (-not $nas) { Write-Output "BRANCH $b MISSING sha=$sha"; [void]$bbFailed.Add("$b MISSING"); continue }
+            if ($nas -ne $sha) { Write-Output "BRANCH $b TIP_MISMATCH expected=$sha nas=$nas"; [void]$bbFailed.Add("$b TIP_MISMATCH"); continue }
+            $file = "$bbDir/$($b -replace '/', '__')-$($sha.Substring(0, 12)).bundle"
+            $cmd = 'cd @R@ && mkdir -p @D@ && git bundle create @F@ refs/heads/@B@ >/dev/null 2>&1 && git bundle verify @F@ >/dev/null 2>&1 && t=$(mktemp -d) && git init -q --bare $t && git -C $t fetch -q @F@ refs/heads/@B@:refs/heads/@B@ 2>/dev/null; r=$(git -C $t rev-parse -q --verify refs/heads/@B@ 2>/dev/null); rm -rf "$t"; echo RESTORED=$r; echo BYTES=$(stat -c %s @F@ 2>/dev/null)'
+            $cmd = $cmd.Replace('@R@', $RemoteRoot).Replace('@D@', $bbDir).Replace('@F@', $file).Replace('@B@', $b)
+            $lines = @(Invoke-SSH -RemoteCmd $cmd -Desc "bundle $b")
+            $rest = (($lines | Where-Object { "$_" -like 'RESTORED=*' } | Select-Object -Last 1) -replace '^RESTORED=', '').Trim()
+            $bytes = (($lines | Where-Object { "$_" -like 'BYTES=*' } | Select-Object -Last 1) -replace '^BYTES=', '').Trim()
+            if ($rest -ne $sha) {
+                Invoke-SSH-Silent -RemoteCmd "rm -f $file" -BestEffort | Out-Null
+                Write-Output "BRANCH $b BUNDLE_NOT_VERIFIED sha=$sha restored=$rest"
+                [void]$bbFailed.Add("$b BUNDLE_NOT_VERIFIED"); continue
+            }
+            Add-SgbSideEffect "bundle $file ($bytes bytes) holds $b at $sha, verified by restore"
+            Write-Output "BRANCH $b BUNDLED path=$file sha=$sha bytes=$bytes"
+        }
+        $script:SgbState.Branch = $BranchName
+        if ($bbFailed.Count -gt 0) {
+            Write-SgbResult -Status 'FAILED' -Code 'BUNDLE_NOT_CREATED' -Message ("not bundled: " + ($bbFailed -join '; ')) -SafeNext 'MISSING / TIP_MISMATCH: re-read the NAS tip (branch-heads) and pass that sha; BUNDLE_NOT_VERIFIED: do not delete the branch'
+        } else {
+            $script:SgbState.Published = $true
+            $script:SgbState.Verified = $true
+            Write-SgbResult
+        }
+    }
+
+    'retire-branch' {
+        # v2.31.0: -BranchName <name@sha,...>. Deletes each branch on upstream and on the NAS tree, never forced: the NAS tip and the
+        # upstream tip must each equal the given sha (or be absent), the NAS tree must not have it checked out, master/main are
+        # refused. The ref delete is sha-guarded (git update-ref -d <ref> <sha>); a branch gone on both hops is ALREADY.
+        # Output per branch: BRANCH <b> RETIRED sha=  or  ALREADY / TIP_MISMATCH / CHECKED_OUT / DELETE_NOT_VERIFIED.
+        if (-not $BranchName) { throw "-BranchName required (comma list of name@sha)" }
+        if ($UpstreamRemote -notmatch '^[A-Za-z0-9._-]+$') { throw "invalid upstream remote name: '$UpstreamRemote'" }
+        $rbCur = "$(Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git symbolic-ref -q --short HEAD")".Trim()
+        $rbProbe = {
+            param([string]$Br)
+            $c = "cd $RemoteRoot && n=`$(git rev-parse -q --verify refs/heads/$Br); u=`$(git ls-remote $UpstreamRemote refs/heads/$Br) || exit 1; set -- `$u; echo N=`$n; echo U=`$1"
+            $lines = @(Invoke-SSH -RemoteCmd $c -Desc "probe branch $Br")
+            return @{
+                Nas = (($lines | Where-Object { "$_" -like 'N=*' } | Select-Object -First 1) -replace '^N=', '').Trim()
+                Up  = (($lines | Where-Object { "$_" -like 'U=*' } | Select-Object -First 1) -replace '^U=', '').Trim()
+            }
+        }
+        $rbRun = {
+            param([string]$GitCmd)
+            $lines = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && $GitCmd 2>&1; echo RC=`$?" -Desc $GitCmd)
+            return (@($lines | Where-Object { "$_" -notlike 'RC=*' }) -join "`n")
+        }
+        $rbFailed = New-Object System.Collections.ArrayList
+        $rbChanged = $false
+        foreach ($e in @($BranchName.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ })) {
+            $at = $e.LastIndexOf('@')
+            if ($at -lt 1) { throw "invalid -BranchName entry '$e' (expected name@sha)" }
+            $b = $e.Substring(0, $at); $sha = $e.Substring($at + 1)
+            if ($b -notmatch '^[A-Za-z0-9._/-]+$' -or $b.StartsWith('-') -or $sha -notmatch '^[0-9a-f]{40}$') { throw "invalid -BranchName entry '$e'" }
+            if ($b -in 'master', 'main') { throw "retire-branch refuses $b" }
+            if ($rbCur -and $b -eq $rbCur) { Write-Output "BRANCH $b CHECKED_OUT"; [void]$rbFailed.Add("$b CHECKED_OUT"); continue }
+            $p = & $rbProbe $b
+            if (-not $p.Nas -and -not $p.Up) { Write-Output "BRANCH $b ALREADY"; continue }
+            if (($p.Nas -and $p.Nas -ne $sha) -or ($p.Up -and $p.Up -ne $sha)) {
+                Write-Output "BRANCH $b TIP_MISMATCH expected=$sha nas=$($p.Nas) upstream=$($p.Up)"; [void]$rbFailed.Add("$b TIP_MISMATCH"); continue
+            }
+            $out = ''
+            if ($p.Up) { $out += (& $rbRun "git push $UpstreamRemote --delete $b") }
+            if ($p.Nas) { $out += (& $rbRun "git update-ref -d refs/heads/$b $sha") }
+            $p = & $rbProbe $b
+            if ($p.Nas -or $p.Up) {
+                Write-Output "BRANCH $b DELETE_NOT_VERIFIED nas=$($p.Nas) upstream=$($p.Up)"
+                Write-Output (($out -split "`n" | Select-Object -Last 8) -join "`n")
+                [void]$rbFailed.Add("$b DELETE_NOT_VERIFIED"); $rbChanged = $true; continue
+            }
+            Add-SgbSideEffect "deleted branch $b (tip $sha) on $UpstreamRemote and the NAS tree"
+            Write-Output "BRANCH $b RETIRED sha=$sha"
+            $rbChanged = $true
+        }
+        $script:SgbState.Branch = $BranchName
+        if ($rbFailed.Count -gt 0) {
+            Write-SgbResult -Status 'FAILED' -Code 'BRANCH_NOT_RETIRED' -Message ("not retired: " + ($rbFailed -join '; ')) -SafeNext 'TIP_MISMATCH: the branch moved, re-read its tip and decide again; CHECKED_OUT: switch the NAS tree away first'
+        } elseif (-not $rbChanged) {
             $script:SgbState.Noop = $true
             Write-SgbResult
         } else {

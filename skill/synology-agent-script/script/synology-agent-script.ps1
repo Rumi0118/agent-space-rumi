@@ -1,4 +1,4 @@
-# synology-agent-script.ps1  v1.6.0
+# synology-agent-script.ps1  v1.7.0
 # Unified agent CLI for general local file operations on this machine.
 # Split out of synology-git-tools.ps1 (v0.2.0): git-* and todo-* actions are dropped --
 # use synology-git-backend.ps1 directly for git-*, and script-steward.ps1 for todo-*.
@@ -41,6 +41,12 @@
 #   backend's push-branch (v2.29.0); branches whose tips diverged, are checked out behind, or are refused upstream are
 #   reported per branch and the action exits 1. Output: one JSON line with per-branch shas, missing_count and
 #   mismatch_count (git-fix Part A step 9 needs both 0) and stale_tracking (report only).
+#
+# v1.7.0 (branch convergence): git-delete-branches [-Bundle] ends a branch on all three layers, never forced (tips must agree,
+#   not checked out, never master/main); -Bundle first saves a restore-verified git bundle on the NAS (backend bundle-branch
+#   v2.31.0) and deletes only branches that were BUNDLED. git-sync-upload-ahead no longer opens backup/pre-sync-* or
+#   backup/pre-rebase-* branches: it already refuses when the clone holds commits or dirty files that are not part of the
+#   upload, so only published content is ever aligned away. git-snapshot-backup stays the only route that opens a backup branch.
 #
 # v1.6.0 (git-fix without native ssh): git-archive-branches moves branches that will not be merged to archive/<b> on all
 #   three layers (backend archive-branch v2.30.0, then the clone); git-snapshot-backup [-Align] backs up the clone's uncommitted
@@ -104,6 +110,7 @@
 #   git-sync-branches  -RepoName -ClonePath -RemoteRoot [-Branches a,b] [-PruneStale] [-Branch <base, default master>]
 #   git-archive-branches -RepoName -ClonePath -RemoteRoot -Branches a,b
 #   git-snapshot-backup  -RepoName -ClonePath -RemoteRoot [-Align]
+#   git-delete-branches  -RepoName -ClonePath -RemoteRoot -Branches a,b [-Bundle]
 
 param(
     [Parameter(Mandatory)]
@@ -113,7 +120,7 @@ param(
         'memory-read','memory-write','memory-list','memory-find','memory-update-index',
         'archive-move','guarded-replace',
         'git-sync-status','git-sync-ff','git-sync-test-merge','git-sync-upload-ahead','git-sync-branches',
-        'git-archive-branches','git-snapshot-backup'
+        'git-archive-branches','git-snapshot-backup','git-delete-branches'
     )]
     [string]$Action,
 
@@ -129,6 +136,7 @@ param(
     [switch]$Force,
     [switch]$TempWorktree,
     [switch]$Align,
+    [switch]$Bundle,
     [switch]$PruneStale,
     [string]$JsonOut,
 
@@ -982,7 +990,7 @@ function Resolve-LaggingMainTree {
 
 function Invoke-DivergedRebase {
     # v1.4.0: the clone has diverged from origin/<branch> (its own commits plus commits it lacks). With a clean working tree the
-    # local commits are rebased onto origin/<branch> so they can be uploaded; a backup branch keeps the pre-rebase HEAD. A dirty tree
+    # local commits are rebased onto origin/<branch> so they can be uploaded; no backup branch is opened (the rebased commits are the clone's own and are uploaded next). A dirty tree
     # or a conflicting rebase refuses (rebase aborted, the local branch is exactly as before) and nothing is uploaded.
     param([string]$ClonePath, [string]$Branch, [string]$RepoName)
 
@@ -990,17 +998,11 @@ function Invoke-DivergedRebase {
     if ($dirty.Count -gt 0) {
         throw "git-sync-upload-ahead: $RepoName ($Branch) has diverged -- origin/$Branch is not an ancestor of HEAD, and the local working tree is dirty ($($dirty -join ', ')), so the local commits cannot be rebased onto origin/$Branch. Nothing was uploaded. Clean the working tree, or merge origin/$Branch into the local branch first (git merge), then retry."
     }
-    $head = ((Invoke-GitIn -Repo $ClonePath -GitArgs @('rev-parse', 'HEAD')).Out | Select-Object -Last 1).Trim()
-    $stamp = (Get-Date).ToUniversalTime().ToString('yyyyMMdd-HHmmss')
-    $backup = "backup/pre-rebase-$stamp"
-    $mk = Invoke-GitIn -Repo $ClonePath -GitArgs @('branch', $backup, $head)
-    if ($mk.Code -ne 0) { throw "git-sync-upload-ahead: cannot create the backup branch $backup before rebasing; nothing was uploaded: $($mk.Out -join ' ')" }
     $rb = Invoke-GitIn -Repo $ClonePath -GitArgs @('rebase', "origin/$Branch")
     if ($rb.Code -ne 0) {
         $null = Invoke-GitIn -Repo $ClonePath -GitArgs @('rebase', '--abort')
-        throw "git-sync-upload-ahead: $RepoName ($Branch) has diverged and rebasing the local commits onto origin/$Branch conflicted; the rebase was aborted and the local branch is unchanged (backup $backup). Nothing was uploaded. Merge origin/$Branch into the local branch yourself (git merge origin/$Branch), resolve it, then retry."
+        throw "git-sync-upload-ahead: $RepoName ($Branch) has diverged and rebasing the local commits onto origin/$Branch conflicted; the rebase was aborted and the local branch is unchanged. Nothing was uploaded. Merge origin/$Branch into the local branch yourself (git merge origin/$Branch), resolve it, then retry."
     }
-    return $backup
 }
 
 function Complete-UploadAlignment {
@@ -1009,7 +1011,7 @@ function Complete-UploadAlignment {
     #   2. the published commit (the backend's PUBLISHED sha, else the origin tip) is on origin/<branch>
     #   3. backend verify-published confirms it on upstream
     #   4. a dirty working tree and local commits that were not part of this upload block the alignment (nothing is discarded)
-    #   5. local branch aligned onto origin/<branch> (backup branch first); head_sha must equal that tip
+    #   5. local branch aligned onto origin/<branch> (checkout -B, no backup branch); head_sha must equal that tip
     # Returns an ordered result with ok; a failure names reason and leaves the local clone untouched.
     param(
         [string]$ClonePath, [string]$Branch, [string]$RemoteRoot, [string]$RepoName,
@@ -1018,7 +1020,7 @@ function Complete-UploadAlignment {
 
     $pubSeen = ''
     function New-Fail([string]$reason, [string]$message, [hashtable]$extra) {
-        $r = [ordered]@{ ok = $false; repo_name = $RepoName; branch = $Branch; reason = $reason; published_sha = $pubSeen; message = "git-sync-upload-ahead: upload to NAS succeeded, but $message -- local clone left untouched, no backup branch created, no checkout -B performed." }
+        $r = [ordered]@{ ok = $false; repo_name = $RepoName; branch = $Branch; reason = $reason; published_sha = $pubSeen; message = "git-sync-upload-ahead: upload to NAS succeeded, but $message -- local clone left untouched, no checkout -B performed." }
         if ($extra) { foreach ($k in $extra.Keys) { $r[$k] = $extra[$k] } }
         return $r
     }
@@ -1056,7 +1058,7 @@ function Complete-UploadAlignment {
     $dirtyFiles = @((Invoke-GitIn -Repo $ClonePath -GitArgs @('status', '--porcelain')).Out | Where-Object { $_ -ne '' })
     if ($dirtyFiles.Count -gt 0) {
         $r = New-Fail 'dirty-worktree' 'local working tree is dirty' @{ dirty_files = $dirtyFiles; upstream_tip = $tip }
-        $r['message'] = "git-sync-upload-ahead: upload to NAS succeeded, but local working tree is dirty -- stopping before local alignment, no backup branch created, no checkout -B performed. Dirty files: $($dirtyFiles -join ', ')"
+        $r['message'] = "git-sync-upload-ahead: upload to NAS succeeded, but local working tree is dirty -- stopping before local alignment, no checkout -B performed. Dirty files: $($dirtyFiles -join ', ')"
         return $r
     }
 
@@ -1066,11 +1068,11 @@ function Complete-UploadAlignment {
         return (New-Fail 'unpublished-local-commits' "the local clone holds $($extras.Count) commit(s) that were not part of this upload and are not on origin/${Branch}: $($extras -join ', '). Aligning would drop them" @{ unpublished_commits = $extras; upstream_tip = $tip })
     }
 
-    $preSyncHead = ((Invoke-GitIn -Repo $ClonePath -GitArgs @('rev-parse', 'HEAD')).Out | Select-Object -Last 1).Trim()
-    $backup = New-SyncBackupBranch -ClonePath $ClonePath -AtCommit $preSyncHead -TargetRef "origin/$Branch" -Branch $Branch
+    $co = Invoke-GitIn -Repo $ClonePath -GitArgs @('checkout', '-q', '-B', $Branch, "origin/$Branch")
+    if ($co.Code -ne 0) { throw "git-sync-upload-ahead: failed to checkout -B $Branch origin/${Branch}: $($co.Out -join ' ')" }
     $headNow = ((Invoke-GitIn -Repo $ClonePath -GitArgs @('rev-parse', 'HEAD')).Out | Select-Object -Last 1).Trim()
     if ($headNow -ne $tip) {
-        return [ordered]@{ ok = $false; repo_name = $RepoName; branch = $Branch; reason = 'head-not-upstream-tip'; published_sha = $published; upstream_tip = $tip; head_sha = $headNow; backup_branch = $backup.backup_branch; message = "git-sync-upload-ahead: local HEAD $headNow is not the upstream tip $tip after alignment (backup $($backup.backup_branch))" }
+        return [ordered]@{ ok = $false; repo_name = $RepoName; branch = $Branch; reason = 'head-not-upstream-tip'; published_sha = $published; upstream_tip = $tip; head_sha = $headNow; message = "git-sync-upload-ahead: local HEAD $headNow is not the upstream tip $tip after alignment" }
     }
     return [ordered]@{
         ok            = $true
@@ -1078,12 +1080,11 @@ function Complete-UploadAlignment {
         branch        = $Branch
         uploaded      = $Classification.uploads
         deleted       = $Classification.deletes
-        backup_branch = $backup.backup_branch
         head_sha      = $headNow
         published_sha = $published
         upstream_tip  = $tip
         verified      = $true
-        message       = "git-sync-upload-ahead: uploaded $($Classification.uploads.Count) file(s), deleted $($Classification.deletes.Count) file(s) for $RepoName ($Branch); published $published verified on upstream; local backed up to $($backup.backup_branch) and aligned onto origin/$Branch ($tip)"
+        message       = "git-sync-upload-ahead: uploaded $($Classification.uploads.Count) file(s), deleted $($Classification.deletes.Count) file(s) for $RepoName ($Branch); published $published verified on upstream; local aligned onto origin/$Branch ($tip)"
     }
 }
 
@@ -1132,7 +1133,7 @@ function Do-GitSyncUploadAhead {
     # range); Get-AheadFileClassification only counts commits and diffs the two
     # tips, which is wrong when the branches have diverged. v1.4.0: a diverged
     # clone with a clean working tree is rebased onto origin/<branch> first
-    # (backup branch, aborted on conflict) instead of being refused outright.
+    # (no backup branch, aborted on conflict) instead of being refused outright.
     $isAncestor = ((Invoke-GitIn -Repo $ClonePath -GitArgs @('merge-base', '--is-ancestor', "origin/$Branch", 'HEAD')).Code -eq 0)
     if (-not $isAncestor) {
         $null = Invoke-DivergedRebase -ClonePath $ClonePath -Branch $Branch -RepoName $RepoName
@@ -1407,6 +1408,68 @@ function Do-GitArchiveBranches {
     if (-not $result.ok) { exit 1 }
 }
 
+function Do-GitDeleteBranches {
+    # Closing route for a branch that has ended (v1.7.0): deletes <b> on all three layers, never forced. The branch must have the
+    # same tip on every layer that holds it (a clone copy that differs from the NAS is refused before anything moves), must not be
+    # checked out, and master/main are refused. With -Bundle the NAS tip is first saved by the backend's bundle-branch (a restore-
+    # verified git bundle under /home/jenkins/git-bundles/<repo>/); a branch that was not BUNDLED is never deleted. The delete itself
+    # is the backend's retire-branch (NAS + upstream, sha-guarded), then the clone drops its own <b> (sha-guarded) and origin/<b>.
+    if (-not $RepoName -or -not $ClonePath -or -not $RemoteRoot -or -not $Branches) { throw 'git-delete-branches requires -RepoName -ClonePath -RemoteRoot -Branches a,b' }
+    if (-not (Test-Path (Join-Path $ClonePath '.git'))) { throw "git-delete-branches: not a git clone: $ClonePath" }
+    if ($RemoteRoot -notmatch '^/') { throw "git-delete-branches: RemoteRoot '$RemoteRoot' is not a POSIX path (set MSYS_NO_PATHCONV=1 under Git Bash)" }
+    $list = @($Branches -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+    Invoke-GitIn -Repo $ClonePath -GitArgs @('fetch', '-q', 'origin') | Out-Null
+    $cloneCurrent = ((Invoke-GitIn -Repo $ClonePath -GitArgs @('symbolic-ref', '-q', '--short', 'HEAD')).Out -join '').Trim()
+    $cloneHeads = Get-CloneHeads $ClonePath
+    $remote = Get-RemoteHeads $RemoteRoot
+    $states = [ordered]@{}; $shas = [ordered]@{}; $bundles = [ordered]@{}; $send = @()
+    foreach ($b in $list) {
+        $c = [string]$cloneHeads[$b]; $s = [string]$remote.Nas[$b]; $u = [string]$remote.Up[$b]
+        $held = @($c, $s, $u | Where-Object { $_ } | Select-Object -Unique)
+        if ($b -in 'master', 'main') { $states[$b] = 'refused-main'; continue }
+        if ($b -eq $cloneCurrent -or $b -eq $remote.Current) { $states[$b] = 'checked-out'; continue }
+        if ($held.Count -eq 0) { $states[$b] = 'ALREADY'; continue }
+        if ($held.Count -gt 1) { $states[$b] = 'tips-differ'; continue }
+        if ($Bundle -and -not $s) { $states[$b] = 'not-on-nas'; continue }
+        $shas[$b] = $held[0]; $send += $b
+    }
+    if ($Bundle -and $send.Count -gt 0) {
+        $entries = ($send | ForEach-Object { "$_@$($shas[$_])" }) -join ','
+        try { $bbOut = @(Invoke-Backend @{ Action = 'bundle-branch'; BranchName = $entries; RemoteRoot = $RemoteRoot }) | ForEach-Object { "$_" } }
+        catch { $bbOut = @("$($_.Exception.Message)") }
+        $bundled = @()
+        foreach ($l in ($bbOut -join ' | ') -split ' \| ') {
+            if ($l -match '^BRANCH (\S+) BUNDLED path=(\S+)') { $bundled += $Matches[1]; $bundles[$Matches[1]] = $Matches[2] }
+            elseif ($l -match '^BRANCH (\S+) ([A-Z_]+)') { $states[$Matches[1]] = "bundle-$($Matches[2])" }
+        }
+        $send = @($send | Where-Object { $bundled -contains $_ })
+    }
+    if ($send.Count -gt 0) {
+        $entries = ($send | ForEach-Object { "$_@$($shas[$_])" }) -join ','
+        try { $rbOut = @(Invoke-Backend @{ Action = 'retire-branch'; BranchName = $entries; RemoteRoot = $RemoteRoot }) | ForEach-Object { "$_" } }
+        catch { $rbOut = @("$($_.Exception.Message)") }
+        foreach ($l in ($rbOut -join ' | ') -split ' \| ') {
+            if ($l -match '^BRANCH (\S+) ([A-Z_]+)') { $states[$Matches[1]] = $Matches[2] }
+        }
+    }
+    $rows = @()
+    foreach ($b in $list) {
+        $st = if ($states.Contains($b)) { $states[$b] } else { 'NO_RESULT' }
+        if ($st -in 'RETIRED', 'ALREADY') {
+            $c = [string]$cloneHeads[$b]
+            if ($c) { Invoke-GitIn -Repo $ClonePath -GitArgs @('update-ref', '-d', "refs/heads/$b", $c) | Out-Null }
+            Invoke-GitIn -Repo $ClonePath -GitArgs @('update-ref', '-d', "refs/remotes/origin/$b") | Out-Null
+        }
+        $row = [ordered]@{ name = $b; state = $st; sha = [string]$shas[$b] }
+        if ($bundles.Contains($b)) { $row['bundle'] = $bundles[$b] }
+        $rows += $row
+    }
+    $bad = @($rows | Where-Object { $_.state -notin 'RETIRED', 'ALREADY' })
+    $result = [ordered]@{ ok = ($bad.Count -eq 0); repo_name = $RepoName; deleted_count = ($rows.Count - $bad.Count); failed_count = $bad.Count; branches = $rows }
+    Write-Output ($result | ConvertTo-Json -Compress -Depth 5)
+    if (-not $result.ok) { exit 1 }
+}
+
 function Do-GitSnapshotBackup {
     # Backs up the local clone's uncommitted state (tracked changes and untracked, non-ignored files) as a commit on
     # backup/pre-sync-<UTC ts>-clone (temporary index, parent HEAD; the real index and tree are untouched), pushes it to the NAS
@@ -1479,14 +1542,14 @@ function Do-GitSnapshotBackup {
 function Do-Describe {
     $manifest = [ordered]@{
         name    = 'synology-agent-script'
-        version = 'v1.6.0'
+        version = 'v1.7.0'
         actions = @(
             'describe',
             'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',
             'memory-read','memory-write','memory-list','memory-find','memory-update-index',
             'archive-move','guarded-replace',
             'git-sync-status','git-sync-ff','git-sync-test-merge','git-sync-upload-ahead','git-sync-branches',
-            'git-archive-branches','git-snapshot-backup'
+            'git-archive-branches','git-snapshot-backup','git-delete-branches'
         )
     }
     Write-Output ($manifest | ConvertTo-Json -Compress)
@@ -1516,4 +1579,5 @@ switch ($Action) {
     'git-sync-branches'     { Do-GitSyncBranches; break }
     'git-archive-branches'  { Do-GitArchiveBranches; break }
     'git-snapshot-backup'   { Do-GitSnapshotBackup; break }
+    'git-delete-branches'   { Do-GitDeleteBranches; break }
 }
