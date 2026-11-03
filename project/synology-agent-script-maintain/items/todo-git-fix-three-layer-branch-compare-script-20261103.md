@@ -30,3 +30,16 @@ manual: 確認 synology-agent-script 或 git-fix 是否已有三層分支比對�
 - exit code：0 表示三層一致；1 表示還有缺少或 SHA 不一致的分支。
 
 要不要動手、要放在哪個 asset，由使用者另行決定。本項只記錄這個固定動作存在。
+
+## 裁決
+
+- [x] 要不要動手、放哪個 asset
+  裁決（2026-11-03）：wrapper 的分支同步 action 現在就補
+
+## 結果（2026-11-03）
+
+- synology-git-backend v2.29.0：新增 `branch-heads`（唯讀，列 NAS 工作樹與上游的 `refs/heads`）與 `push-branch`（不 force，NAS 與上游補成同一 SHA）；live 測試 `tests/branch-sync.tests.ps1` B1–B9 綠。
+- synology-agent-script v1.5.0：新增 `git-sync-branches -RepoName -ClonePath -RemoteRoot [-Branches a,b]`，三層逐分支補推／補抓並回報 `missing_count`、`mismatch_count`、`stale_tracking`；live 測試 `tests/git-sync-branches.tests.ps1` G1–G3 綠。
+- git-fix v0.4.5：Part A 步驟 9 與 Completion 第 3 點改成呼叫 `git-sync-branches`。發布 agent-space-rumi `1ec384a`。
+- 實跑：agent-space-rumi 78 個分支、agent-framework 68 個分支，三層 missing 0、mismatch 0。
+- 未涵蓋：過期追蹤 ref（`stale_tracking`）只回報，`--contains`／`git cherry` 確認後再 prune 仍照 git-fix 步驟 9 手動做。agent-knowledge、agent-workspace 尚未實跑。
