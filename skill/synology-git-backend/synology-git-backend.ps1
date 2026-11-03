@@ -1,4 +1,8 @@
-# synology-git-backend.ps1  (v2.28.0)
+# synology-git-backend.ps1  (v2.29.0)
+#
+# v2.29.0 (branch sync): branch-heads (read-only) lists every refs/heads branch of the NAS repo and of the upstream with its sha;
+# push-branch makes listed non-checked-out branches equal on both hops without force (push, or fetch when upstream is ahead),
+# re-reads each one, and FAILS on DIVERGED / PUSH_REJECTED / SECRET_SCANNER_REJECTED. Tested by tests/branch-sync.tests.ps1.
 #
 # v2.26.0 (sidecar-free upload): with -BaseCommit, write, write-commit, push-files and sync-upload-ahead (every mode) are judged by the
 # upload guard only (Assert-UploadBasedOnUpstream, SPEC section 4); the .basehash sidecar check (Assert-BaselineAllowsWrite) is skipped, so a
@@ -181,7 +185,7 @@
 #   `git fetch --prune` on their own dev machine.
 #
 # INSTALLATION NOTE (Claude Code users):
-#   This script has 28 Actions x N -RemotePath / -LocalFile / -SshKey variants.
+#   This script has 30 Actions x N -RemotePath / -LocalFile / -SshKey variants.
 #   Without a wildcard allow rule, every distinct invocation triggers a new
 #   permission prompt and the allow list explodes.
 #   See SKILL.md ("Call convention") for the PowerShell(& "...\synology-git-backend.ps1" *)
@@ -443,7 +447,7 @@
 
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref','realign-main-tree','reclaim-uploads')]
+    [ValidateSet('status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref','realign-main-tree','reclaim-uploads','branch-heads','push-branch')]
     [string]$Action,
 
     # Connection identity (mandatory except when Action = describe)
@@ -497,8 +501,8 @@ if ($Action -eq 'describe') {
     $meta = [ordered]@{
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
-        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard')
-        version         = '2.28.0'
+        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch')
+        version         = '2.29.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -508,7 +512,7 @@ if ($Action -eq 'describe') {
 # Every member of $mutatingActions ends in Write-SgbResult (success, no-op, partial, blocked, failed): its last
 # stdout line is the 12-field JSON result and the process exit code follows the status one-to-one:
 # COMPLETED 0, ALREADY_SYNCED 0, FAILED 1, BLOCKED 2, PARTIAL 3. There is no second result-output path.
-$mutatingActions = @('write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue', 'merge-ff', 'fetch-upstream-ref', 'realign-main-tree', 'reclaim-uploads')
+$mutatingActions = @('write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue', 'merge-ff', 'fetch-upstream-ref', 'realign-main-tree', 'reclaim-uploads', 'push-branch')
 $script:SgbState = @{ Commit = $null; Published = $false; Verified = $false; Noop = $false; Partial = $false; Branch = $null; SideEffects = (New-Object System.Collections.ArrayList) }
 $script:SgbExit = 0
 $script:SgbExitCodes = @{ COMPLETED = 0; ALREADY_SYNCED = 0; FAILED = 1; BLOCKED = 2; PARTIAL = 3 }
@@ -1709,6 +1713,32 @@ switch ($Action) {
     }
 
 
+    'branch-heads' {
+        # v2.29.0, read-only (no lock): every refs/heads branch of the NAS repo and of -UpstreamRemote with its sha, plus the NAS
+        # checked-out branch, in one SSH round trip, as one JSON line. Upstream is read with `git ls-remote` (changes no ref); an
+        # unreachable upstream exits non-zero. Quote-free remote command (see nas-rev-sync).
+        if ($UpstreamRemote -notmatch '^[A-Za-z0-9._-]+$') { throw "invalid upstream remote name: '$UpstreamRemote'" }
+        $cmd = "cd $RemoteRoot && echo CUR_START && (git symbolic-ref -q --short HEAD || true) && echo CUR_END && " +
+               "echo NAS_START && git for-each-ref '--format=%(objectname) %(refname)' refs/heads && echo NAS_END && " +
+               "echo UP_START && git ls-remote $UpstreamRemote 'refs/heads/*' && echo UP_END"
+        $raw = @(Invoke-SSH -RemoteCmd $cmd -Desc "branch-heads vs $UpstreamRemote")
+        $bhCur = $null; $bhNas = [ordered]@{}; $bhUp = [ordered]@{}; $sec = ''
+        foreach ($l in $raw) {
+            $t = "$l".Trim()
+            if ($t -in @('CUR_START','NAS_START','UP_START')) { $sec = $t; continue }
+            if ($t -in @('CUR_END','NAS_END','UP_END')) { $sec = ''; continue }
+            if (-not $t) { continue }
+            if ($sec -eq 'CUR_START') { $bhCur = $t; continue }
+            $f = @($t -split '\s+')
+            if ($f.Count -lt 2 -or $f[1] -notlike 'refs/heads/*') { continue }
+            $name = $f[1].Substring(11)
+            if ($sec -eq 'NAS_START') { $bhNas[$name] = $f[0] } elseif ($sec -eq 'UP_START') { $bhUp[$name] = $f[0] }
+        }
+        if (-not ($raw -contains 'UP_END')) { throw "branch-heads: upstream listing did not complete" }
+        $result = [ordered]@{ nas_current = $bhCur; upstream_remote = $UpstreamRemote; nas = $bhNas; upstream = $bhUp }
+        $result | ConvertTo-Json -Compress
+    }
+
     'read' {
         if (-not $RemotePath) { throw "-RemotePath required. Example: -RemotePath TODO.md" }
         $fullPath = "$RemoteRoot/$RemotePath"
@@ -2835,6 +2865,75 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
             foreach ($r in $ruRes.Reclaimed) { Write-Output "  reclaimed $r" }
             Write-Output "OK reclaim-uploads: reclaimed $(@($ruRes.Reclaimed).Count) path(s), $(@($ruRes.Clean).Count) already clean. HEAD and refs unchanged."
             Add-SgbSideEffect "reclaimed $(@($ruRes.Reclaimed).Count) of the caller's own uploaded path(s) in the NAS main tree (working copy equaled the caller's file); HEAD and refs unchanged"
+            Write-SgbResult
+        }
+    }
+
+    'push-branch' {
+        # v2.29.0: second hop for non-checked-out branches. For each -BranchName (comma list) make the NAS refs/heads/<b> and the
+        # upstream refs/heads/<b> point at the same commit, never with force: NAS has it -> `git push <remote> refs/heads/b:refs/heads/b`;
+        # NAS lacks it or the push is refused because upstream is ahead -> `git fetch <remote> refs/heads/b:refs/heads/b` (fetch refuses a
+        # non-fast-forward). Both refused = DIVERGED. The NAS checked-out branch is skipped (sync-upload-ahead / merge-ff own it).
+        # Each branch is re-read afterwards; any branch not equal on both hops makes the result FAILED.
+        if (-not $BranchName) { throw "-BranchName required (comma list). Example: -BranchName backup/pre-sync-20261103-015241" }
+        if ($UpstreamRemote -notmatch '^[A-Za-z0-9._-]+$') { throw "invalid upstream remote name: '$UpstreamRemote'" }
+        $pbList = @($BranchName.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+        if ($pbList.Count -eq 0) { throw "-BranchName resolved to zero entries after split/trim." }
+        foreach ($b in $pbList) { if ($b -notmatch '^[A-Za-z0-9._/-]+$' -or $b.StartsWith('-')) { throw "invalid -BranchName entry: '$b'" } }
+        $pbCur = "$(Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git symbolic-ref -q --short HEAD")".Trim()
+        # Quote-free probe (see nas-rev-sync): N=<nas sha or empty>, U=<upstream sha or empty>; an unreadable upstream exits 1.
+        $pbProbe = {
+            param([string]$Br)
+            $c = "cd $RemoteRoot && n=`$(git rev-parse -q --verify refs/heads/$Br); u=`$(git ls-remote $UpstreamRemote refs/heads/$Br) || exit 1; set -- `$u; echo N=`$n; echo U=`$1"
+            $lines = @(Invoke-SSH -RemoteCmd $c -Desc "probe branch $Br")
+            $n = (($lines | Where-Object { "$_" -like 'N=*' } | Select-Object -First 1) -replace '^N=', '').Trim()
+            $u = (($lines | Where-Object { "$_" -like 'U=*' } | Select-Object -First 1) -replace '^U=', '').Trim()
+            return @{ Nas = $n; Up = $u }
+        }
+        # Runs a git command on the NAS and returns its combined output plus exit code without throwing (RC= line, quote-free).
+        $pbRun = {
+            param([string]$GitCmd)
+            $lines = @(Invoke-SSH -RemoteCmd "cd $RemoteRoot && $GitCmd 2>&1; echo RC=`$?" -Desc $GitCmd)
+            $rc = [int](($lines | Where-Object { "$_" -like 'RC=*' } | Select-Object -Last 1) -replace '^RC=', '')
+            return @{ Code = $rc; Out = (@($lines | Where-Object { "$_" -notlike 'RC=*' }) -join "`n") }
+        }
+        $pbFailed = New-Object System.Collections.ArrayList
+        $pbChanged = $false
+        foreach ($b in $pbList) {
+            if ($pbCur -and $b -eq $pbCur) { Write-Output "BRANCH $b SKIPPED_CHECKED_OUT (use sync-upload-ahead / merge-ff for the NAS checked-out branch)"; continue }
+            $p = & $pbProbe $b
+            if (-not $p.Nas -and -not $p.Up) { Write-Output "BRANCH $b MISSING nas= upstream="; [void]$pbFailed.Add("$b MISSING"); continue }
+            if ($p.Nas -eq $p.Up) { Write-Output "BRANCH $b SAME nas=$($p.Nas) upstream=$($p.Up)"; continue }
+            $how = $null; $why = ''
+            if ($p.Nas) {
+                $r = & $pbRun "git push $UpstreamRemote refs/heads/${b}:refs/heads/$b"
+                if ($r.Code -eq 0) { $how = 'PUSHED' } else { $why = $r.Out }
+            }
+            if (-not $how) {
+                $r = & $pbRun "git fetch $UpstreamRemote refs/heads/${b}:refs/heads/$b"
+                if ($r.Code -eq 0 -and $p.Up) { $how = 'FETCHED' } elseif ($why -eq '') { $why = $r.Out }
+            }
+            $q = & $pbProbe $b
+            if ($how -and $q.Nas -and $q.Nas -eq $q.Up) {
+                Write-Output "BRANCH $b $how nas=$($q.Nas) upstream=$($q.Up)"
+                if ($how -eq 'PUSHED') { Add-SgbSideEffect "pushed branch $b to $UpstreamRemote ($($q.Nas))" } else { Add-SgbSideEffect "fetched branch $b from $UpstreamRemote into the NAS ($($q.Nas))" }
+                $pbChanged = $true
+            } else {
+                $state = if ($why -match 'GL-HOOK-ERR') { 'SECRET_SCANNER_REJECTED' } elseif ($how) { 'VERIFY_MISMATCH' } elseif (-not $p.Up) { 'PUSH_REJECTED' } else { 'DIVERGED' }
+                Write-Output "BRANCH $b $state nas=$($q.Nas) upstream=$($q.Up)"
+                if ($why) { Write-Output (($why -split "`n" | Select-Object -Last 8) -join "`n") }
+                [void]$pbFailed.Add("$b $state")
+            }
+        }
+        $script:SgbState.Branch = ($pbList -join ',')
+        if ($pbFailed.Count -gt 0) {
+            Write-SgbResult -Status 'FAILED' -Code 'BRANCH_NOT_SYNCED' -Message ("not equal on both hops: " + ($pbFailed -join '; ')) -SafeNext 'DIVERGED: merge the two tips on a side branch first; SECRET_SCANNER_REJECTED: see git-fix Part A step 9; MISSING: check the branch name'
+        } elseif (-not $pbChanged) {
+            $script:SgbState.Noop = $true
+            Write-SgbResult
+        } else {
+            $script:SgbState.Published = $true
+            $script:SgbState.Verified = $true
             Write-SgbResult
         }
     }

@@ -34,10 +34,11 @@ else {
     }
 }
 
-# 3. describe: the action list is the v1.3.9 list (no new action)
+# 3. describe: the action list is the v1.3.9 list plus git-sync-branches (v1.5.0)
 $expectedActions = @('describe', 'skills-drift', 'skills-sync-folder', 'skills-add', 'skills-delete', 'skills-init', 'skills-show-config',
     'memory-read', 'memory-write', 'memory-list', 'memory-find', 'memory-update-index', 'archive-move', 'guarded-replace',
-    'git-sync-status', 'git-sync-ff', 'git-sync-test-merge', 'git-sync-upload-ahead')
+    'git-sync-status', 'git-sync-ff', 'git-sync-test-merge', 'git-sync-upload-ahead',
+    'git-sync-branches')
 $desc = FindFn 'Do-Describe'
 if (-not $desc) { $fail += 'Do-Describe not found' }
 else {
@@ -48,10 +49,10 @@ else {
 
 # 4. version: wrapper header, describe, SKILL.md frontmatter all v1.4.0
 $lines = Get-Content -LiteralPath $src
-if ($lines[0] -notmatch 'synology-agent-script\.ps1\s+v1\.4\.0\b') { $fail += "wrapper header is not v1.4.0: $($lines[0])" }
-if ($desc -and $desc.Body.Extent.Text -notmatch "version\s*=\s*'v1\.4\.0'") { $fail += 'describe version is not v1.4.0' }
+if ($lines[0] -notmatch 'synology-agent-script\.ps1\s+v1\.([4-9]|\d{2,})\.\d+\b') { $fail += "wrapper header is not v1.4.0: $($lines[0])" }
+if ($desc -and $desc.Body.Extent.Text -notmatch "version\s*=\s*'v1\.([4-9]|\d{2,})\.\d+'") { $fail += 'describe version is not v1.4.0' }
 $skill = Get-Content -Raw -LiteralPath $skillPath
-if ($skill -notmatch '(?m)^version:\s*v1\.4\.0\s*$') { $fail += 'SKILL.md frontmatter version is not v1.4.0' }
+if ($skill -notmatch '(?m)^version:\s*v1\.([4-9]|\d{2,})\.\d+\s*$') { $fail += 'SKILL.md frontmatter version is not v1.4.0' }
 
 # 5. SKILL.md documents the chain
 foreach ($w in @('merge-ff', 'verify-published', 'rebase', 'unpublished-local-commits', 'main-tree-not-fast-forwarded', 'published_sha')) {

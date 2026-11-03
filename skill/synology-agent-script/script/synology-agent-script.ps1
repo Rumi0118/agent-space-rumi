@@ -1,4 +1,4 @@
-# synology-agent-script.ps1  v1.4.0
+# synology-agent-script.ps1  v1.5.0
 # Unified agent CLI for general local file operations on this machine.
 # Split out of synology-git-tools.ps1 (v0.2.0): git-* and todo-* actions are dropped --
 # use synology-git-backend.ps1 directly for git-*, and script-steward.ps1 for todo-*.
@@ -35,6 +35,12 @@
 #   instead of letting Remove-Item surface an opaque .NET "item in use" exception
 #   after the compress/copy/hash work already ran (see project/
 #   synology-agent-script-maintain/items/todo-archive-move-cwd-lock-20261002.md).
+#
+# v1.5.0 (git-sync-branches): new action making every branch (or the -Branches list) the same SHA on the local clone,
+#   the NAS tree and upstream, never forced: clone <-> NAS through the clone's origin, NAS <-> upstream through the
+#   backend's push-branch (v2.29.0); branches whose tips diverged, are checked out behind, or are refused upstream are
+#   reported per branch and the action exits 1. Output: one JSON line with per-branch shas, missing_count and
+#   mismatch_count (git-fix Part A step 9 needs both 0) and stale_tracking (report only).
 #
 # v1.3.9 (git-sync-upload-ahead real upstream tip): before the upload the wrapper reads the real upstream tip from the NAS leg
 #   (nas-rev-sync upstream_sha) and compares it with the base taken from origin/<branch>; a base that differs fails with
@@ -90,6 +96,7 @@
 #   git-sync-ff        -RepoName -ClonePath -Branch
 #   git-sync-test-merge -RepoName -ClonePath -Branch
 #   git-sync-upload-ahead -RepoName -ClonePath -RemoteRoot -Branch [-TempWorktree]
+#   git-sync-branches  -RepoName -ClonePath -RemoteRoot [-Branches a,b]
 
 param(
     [Parameter(Mandatory)]
@@ -98,7 +105,7 @@ param(
         'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',
         'memory-read','memory-write','memory-list','memory-find','memory-update-index',
         'archive-move','guarded-replace',
-        'git-sync-status','git-sync-ff','git-sync-test-merge','git-sync-upload-ahead'
+        'git-sync-status','git-sync-ff','git-sync-test-merge','git-sync-upload-ahead','git-sync-branches'
     )]
     [string]$Action,
 
@@ -135,6 +142,7 @@ param(
     [string]$ClonePath,
     [string]$RemoteRoot,
     [string]$Branch,
+    [string]$Branches,
 
     # config override
     [string]$ConfigPath
@@ -1206,18 +1214,123 @@ function Do-GitSyncUploadAhead {
     if (-not $result.ok -and $result.reason -ne 'dirty-worktree') { exit 1 }
 }
 
+# -- git-sync-branches (v1.5.0) ------------------------------------------------------
+
+function Get-CloneHeads {
+    param([string]$Repo)
+    $h = [ordered]@{}
+    $r = Invoke-GitIn -Repo $Repo -GitArgs @('for-each-ref', '--format=%(objectname) %(refname)', 'refs/heads')
+    foreach ($l in $r.Out) {
+        if ($l -match '^([0-9a-f]{40}) refs/heads/(.+)$') { $h[$Matches[2]] = $Matches[1] }
+    }
+    return $h
+}
+
+function Get-RemoteHeads {
+    # backend branch-heads: one JSON line {nas_current, upstream_remote, nas:{b:sha}, upstream:{b:sha}}
+    param([string]$RemoteRoot)
+    $raw = @(Invoke-Backend @{ Action = 'branch-heads'; RemoteRoot = $RemoteRoot }) | ForEach-Object { "$_" }
+    $line = @($raw | Where-Object { $_ -like '{*' }) | Select-Object -Last 1
+    if (-not $line) { throw "branch-heads returned no JSON: $($raw -join ' | ')" }
+    $j = $line | ConvertFrom-Json
+    $nas = [ordered]@{}; $up = [ordered]@{}
+    if ($j.nas) { foreach ($pr in $j.nas.PSObject.Properties) { $nas[$pr.Name] = [string]$pr.Value } }
+    if ($j.upstream) { foreach ($pr in $j.upstream.PSObject.Properties) { $up[$pr.Name] = [string]$pr.Value } }
+    return [pscustomobject]@{ Current = [string]$j.nas_current; Nas = $nas; Up = $up }
+}
+
+function Test-IsAncestor {
+    param([string]$Repo, [string]$A, [string]$B)
+    return ((Invoke-GitIn -Repo $Repo -GitArgs @('merge-base', '--is-ancestor', $A, $B)).Code -eq 0)
+}
+
+function Sync-CloneNasBranches {
+    # clone <-> NAS for every branch in $Names, never forced. Returns notes keyed by branch for the ones that could not be synced.
+    param([string]$Clone, [string[]]$Names, $CloneHeads, $Remote, [string]$CloneCurrent, [hashtable]$Notes)
+    foreach ($n in $Names) {
+        $c = $CloneHeads[$n]; $s = $Remote.Nas[$n]
+        if (-not $c -and -not $s) { continue }
+        if ($c -and $s -and $c -eq $s) { continue }
+        if ($c -and (-not $s -or (Test-IsAncestor $Clone $s $c))) {
+            if ($n -eq $Remote.Current) { $Notes[$n] = 'nas-checked-out-behind-clone (use git-sync-upload-ahead)'; continue }
+            $r = Invoke-GitIn -Repo $Clone -GitArgs @('push', '-q', 'origin', "refs/heads/${n}:refs/heads/$n")
+            if ($r.Code -ne 0) { $Notes[$n] = "push-to-nas-failed: $(($r.Out | Select-Object -Last 2) -join ' | ')" }
+        } elseif ($s -and (-not $c -or (Test-IsAncestor $Clone $c $s))) {
+            if ($n -eq $CloneCurrent) { $Notes[$n] = 'clone-checked-out-behind-nas (use git-sync-ff)'; continue }
+            $r = Invoke-GitIn -Repo $Clone -GitArgs @('fetch', '-q', 'origin', "refs/heads/${n}:refs/heads/$n")
+            if ($r.Code -ne 0) { $Notes[$n] = "fetch-from-nas-failed: $(($r.Out | Select-Object -Last 2) -join ' | ')" }
+        } else {
+            $Notes[$n] = 'diverged-clone-nas'
+        }
+    }
+}
+
+function Do-GitSyncBranches {
+    # Every branch made equal (same SHA) on local clone, NAS tree and upstream, never forced:
+    # clone <-> NAS through the clone's origin, NAS <-> upstream through backend push-branch, then clone <-> NAS again.
+    if (-not $RepoName -or -not $ClonePath -or -not $RemoteRoot) { throw 'git-sync-branches requires -RepoName -ClonePath -RemoteRoot' }
+    if (-not (Test-Path (Join-Path $ClonePath '.git'))) { throw "git-sync-branches: not a git clone: $ClonePath" }
+    if ($RemoteRoot -notmatch '^/') { throw "git-sync-branches: RemoteRoot '$RemoteRoot' is not a POSIX path (set MSYS_NO_PATHCONV=1 under Git Bash)" }
+
+    Invoke-GitIn -Repo $ClonePath -GitArgs @('fetch', '-q', 'origin') | Out-Null
+    $cloneCurrent = ((Invoke-GitIn -Repo $ClonePath -GitArgs @('symbolic-ref', '-q', '--short', 'HEAD')).Out -join '').Trim()
+    $notes = @{}
+
+    $cloneHeads = Get-CloneHeads $ClonePath
+    $remote = Get-RemoteHeads $RemoteRoot
+    $all = @(@($cloneHeads.Keys) + @($remote.Nas.Keys) + @($remote.Up.Keys) | Sort-Object -Unique)
+    if ($Branches) { $all = @($Branches -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
+
+    Sync-CloneNasBranches -Clone $ClonePath -Names $all -CloneHeads $cloneHeads -Remote $remote -CloneCurrent $cloneCurrent -Notes $notes
+
+    $remote = Get-RemoteHeads $RemoteRoot
+    $toPush = @($all | Where-Object { $_ -ne $remote.Current -and ($remote.Nas[$_] -or $remote.Up[$_]) -and $remote.Nas[$_] -ne $remote.Up[$_] })
+    if ($toPush.Count -gt 0) {
+        try {
+            $pbOut = @(Invoke-Backend @{ Action = 'push-branch'; BranchName = ($toPush -join ','); RemoteRoot = $RemoteRoot }) | ForEach-Object { "$_" }
+        } catch { $pbOut = @("$($_.Exception.Message)") }
+        foreach ($l in ($pbOut -join ' | ') -split ' \| ') {
+            if ($l -match '^BRANCH (\S+) (DIVERGED|MISSING|PUSH_REJECTED|SECRET_SCANNER_REJECTED|VERIFY_MISMATCH)') { $notes[$Matches[1]] = "nas-upstream-$($Matches[2])" }
+        }
+    }
+
+    $cloneHeads = Get-CloneHeads $ClonePath
+    $remote = Get-RemoteHeads $RemoteRoot
+    Sync-CloneNasBranches -Clone $ClonePath -Names $all -CloneHeads $cloneHeads -Remote $remote -CloneCurrent $cloneCurrent -Notes $notes
+
+    $cloneHeads = Get-CloneHeads $ClonePath
+    $remote = Get-RemoteHeads $RemoteRoot
+    $rows = @(); $missing = 0; $mismatch = 0
+    foreach ($n in $all) {
+        $c = [string]$cloneHeads[$n]; $s = [string]$remote.Nas[$n]; $u = [string]$remote.Up[$n]
+        $present = @(@($c, $s, $u) | Where-Object { $_ })
+        $missing += (3 - $present.Count)
+        if ((@($present | Sort-Object -Unique)).Count -gt 1) { $mismatch++ }
+        $state = if ($present.Count -eq 3 -and $c -eq $s -and $s -eq $u) { 'SYNCED' } elseif ($notes[$n]) { $notes[$n] } else { 'NOT_SYNCED' }
+        $rows += [ordered]@{ name = $n; clone = $c; nas = $s; upstream = $u; state = $state }
+    }
+    $prune = Invoke-GitIn -Repo $ClonePath -GitArgs @('remote', 'prune', '--dry-run', 'origin')
+    $stale = @($prune.Out | ForEach-Object { if ($_ -match '\[would prune\]\s+(\S+)') { $Matches[1] } })
+    $result = [ordered]@{
+        ok = ($missing -eq 0 -and $mismatch -eq 0); repo_name = $RepoName; branch_count = $all.Count
+        missing_count = $missing; mismatch_count = $mismatch; stale_tracking = $stale; branches = $rows
+    }
+    Write-Output ($result | ConvertTo-Json -Compress -Depth 5)
+    if (-not $result.ok) { exit 1 }
+}
+
 # -- describe ------------------------------------------------------------------------
 
 function Do-Describe {
     $manifest = [ordered]@{
         name    = 'synology-agent-script'
-        version = 'v1.4.0'
+        version = 'v1.5.0'
         actions = @(
             'describe',
             'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',
             'memory-read','memory-write','memory-list','memory-find','memory-update-index',
             'archive-move','guarded-replace',
-            'git-sync-status','git-sync-ff','git-sync-test-merge','git-sync-upload-ahead'
+            'git-sync-status','git-sync-ff','git-sync-test-merge','git-sync-upload-ahead','git-sync-branches'
         )
     }
     Write-Output ($manifest | ConvertTo-Json -Compress)
@@ -1244,4 +1357,5 @@ switch ($Action) {
     'git-sync-ff'         { Do-GitSyncFf; break }
     'git-sync-test-merge' { Do-GitSyncTestMerge; break }
     'git-sync-upload-ahead' { Do-GitSyncUploadAhead; break }
+    'git-sync-branches'     { Do-GitSyncBranches; break }
 }

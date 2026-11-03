@@ -73,6 +73,7 @@ try {
         'merge-ff'           = @('blocked',   @('-BranchName', 'side'))
         'realign-main-tree'  = @('blocked',   @())
         'reclaim-uploads'    = @('blocked',   @('-FileMapFile', $map))
+        'push-branch'        = @('blocked',   @('-BranchName', 'side'))
         'fetch-upstream-ref' = @('rehearsal', @('-LocalRepo', $fx.Clone, '-BranchName', 'master'))
     }
     # the table must cover exactly the backend's $mutatingActions

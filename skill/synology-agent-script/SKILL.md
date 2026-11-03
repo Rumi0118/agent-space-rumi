@@ -1,7 +1,7 @@
 ---
 name: synology-agent-script
 description: Unified agent CLI for general local file operations on this machine (skills-* / memory-* / archive-move / guarded-replace / git-sync-* actions). Split out of synology-git-tools -- git-* and todo-* responsibilities live elsewhere (synology-git-backend.ps1 directly, or script-steward.ps1). Boundary: this script owns local file manipulation and plain (non-git) file transfer to NAS shares, plus the local-clone-vs-NAS sync orchestration (git-sync-*) that calls into the backend for its NAS-side leg; synology-git-backend.ps1 owns the git/ssh-backed mutations themselves. The two collaborate (e.g. skills-delete and git-sync-* both call into the backend) but don't duplicate each other's scope.
-version: v1.4.0
+version: v1.5.0
 metadata:
   asset_type: script
   asset_class: script
@@ -49,9 +49,22 @@ All actions are invoked via `synology-agent-script.ps1 -Action <name>`.
 - `git-sync-ff`          -RepoName -ClonePath -Branch
 - `git-sync-test-merge`  -RepoName -ClonePath -Branch
 - `git-sync-upload-ahead` -RepoName -ClonePath -RemoteRoot -Branch [-TempWorktree]
+- `git-sync-branches`    -RepoName -ClonePath -RemoteRoot [-Branches a,b]
 
 **meta**
 - `describe` -- returns JSON: { name, version, actions[] }
+
+## git-sync-branches
+
+`git-sync-branches` (v1.5.0) makes every branch (all of `refs/heads` on the three layers, or the `-Branches` list) the same SHA on the
+local clone, the NAS tree and upstream, never forced, without native ssh. Clone <-> NAS goes through the clone's `origin`
+(push when the NAS lacks the branch or is behind, fetch when the clone lacks it or is behind); NAS <-> upstream goes through the
+backend's `branch-heads` / `push-branch` (synology-git-backend v2.29.0); the clone leg runs again so upstream-only branches reach the clone.
+A branch checked out behind on either side is left to `git-sync-ff` / `git-sync-upload-ahead`; diverged tips, upstream refusals
+(including the secret scanner) and missing layers are reported per branch in `state`. Output is one JSON line
+`{ok, repo_name, branch_count, missing_count, mismatch_count, stale_tracking, branches:[{name, clone, nas, upstream, state}]}`;
+`ok` needs both counts 0, otherwise exit 1. `stale_tracking` lists `git remote prune --dry-run origin` refs, report only.
+Live test: `tests/git-sync-branches.tests.ps1`.
 
 ## archive-move implementation note
 

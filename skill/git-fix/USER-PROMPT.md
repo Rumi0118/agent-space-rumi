@@ -77,3 +77,9 @@ git-fix 怎麼改，他在跑的時候才會真的把它處理完
 
 如果 git-fix沒辦法引導你處理
 那 git-fix 會需要修正
+
+---
+
+## 2026-11-03（git-fix v0.4.5，wrapper git-sync-branches）
+
+wrapper 的分支同步 action 現在就補
