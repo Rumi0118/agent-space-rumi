@@ -1,0 +1,33 @@
+# /git-fix 把本機 agent-space-rumi clone 的他人未提交內容存進 backup/pre-sync-20261103-094914 後對齊
+
+## 現象
+
+2026-11-03 09:49，`/git-fix`（v0.3.0）Part A 第 4 步處理本機 `~/.claude/agent-space-rumi` clone。這份 clone 有 [[close-check-rumi-item-20261103-033000-8d2f-local-space-clone-peer-wip-uncommitted-not-touched]] 所記、不是本 session 寫的未提交內容，處理方式是先備份再對齊：
+
+- 用 temp-index 快照建立**本機分支** `backup/pre-sync-20261103-094914`（commit `0fe56fb90633310a1190f744289df6c5f3cea107`，parent `2e23523`）。clone 不 push，所以這個分支只存在於那台電腦的本機 clone，可用 `git -C ~/.claude/agent-space-rumi branch --list "backup/*"` 查到。
+- 同一份檔案另外複製到 `C:\ClaudeCode\tmp\.trash\20261103\gitfix-space-094914\`，untracked 的四個檔案搬到該目錄的 `untracked/` 底下。
+- 之後還原 tracked 檔案並快轉到 `a38d310`，`git status --porcelain` 為空。
+
+快照裡的檔案：
+
+- ` M project/close-check-rumi/STATE.md`
+- 四個 close-check-rumi item 從 `archive/` 移回 `items/`。快照裡是純改名，檔案內容沒有變。四個 item 是：
+  - `...0514-local-ai-delegate-v0100-unpublished-framework-clone-dirty`
+  - `...f7a3-fw-local-clone-dirty-local-ai-delegate-v0100-uncommitted`
+  - `...1d03-f7a3-reverify-resolved-but-local-ai-delegate-patch-unpublished`
+  - `...c5d2-lad-v0100-moved-to-wip-branch-nas-peer-v097-wip-both-unpublished`
+- ` M project/synology-agent-script-maintain/archive/done-sgb-push-files-leftovers-block-tempworktree-realign-20261102/item.md`（刪 6 行、加 1 行）
+
+```reverify
+manual: backup branch exists only in one local clone
+```
+
+## 為什麼 agent 不能直接處理
+
+這些內容的作者 session 不明。四個 item 被移回待辦，但 reverify 判定它們已 RESOLVED，兩者矛盾；c5d2 的 STATE 列也寫明已解決。要不要把它們重新開成待辦，是作者的意圖，agent 沒有依據替對方發布。
+
+## 建議下一步
+
+1. 在那台電腦執行 `git -C ~/.claude/agent-space-rumi show --stat backup/pre-sync-20261103-094914`，查看分支內容。
+2. 要保留某段改動：用 `git checkout backup/pre-sync-20261103-094914 -- <path>` 取回，再經 `synology-git-backend` 發布。
+3. 不需要保留：刪除這個本機分支（屬於破壞性操作，由使用者手動執行），並清掉上述 `.trash` 目錄。
