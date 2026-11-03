@@ -409,7 +409,6 @@
 | [NAS 端 agent-workspace 有他人 WIP 且與上游 ahead 24／behind 94，本輪未同步](archive/close-check-rumi-item-20261102-234500-e2b2-nas-aw-peer-wip-ahead24-behind94-not-synced.md) | 已解決 2026-11-03：NAS agent-workspace `git status --porcelain` 為空、HEAD 2f6cd843＝origin/master（ahead 0／behind 0），他人 WIP 已由 git-fix 存入備份分支 backup/pre-sync-20261103-013500 後對齊（reverify.py RESOLVED） |
 | [agent-framework 本機 clone 因 __pycache__ 判 DIRTY、/framework-install 拒絕；local-ai-delegate-setup 為 SETUP_STALE](archive/close-check-rumi-item-20261102-234500-e3c3-framework-clone-pycache-dirty-and-local-ai-delegate-setup-stale.md) | 已解決 2026-11-03：framework clone 無 __pycache__、local-ai-delegate-setup 已自 manifest 移除、framework-verify OK（reverify.py RESOLVED） |
 | [project-run item「auto-project-run 機制歸 agent-framework」NON-CONVERGENCE，後續工作待接手](items/close-check-rumi-item-20261102-234500-e4d4-project-run-mechanisms-item-non-convergence-handoff.md) | pending |
-| [本機 agent-space-rumi clone 有他人進行中的 synology-git-backend 改動與 3 個本地獨有 commit，space-verify DIRTY、space-install 拒絕](items/close-check-rumi-item-20261103-002006-a22c-local-space-clone-peer-sgb-wip-diverged.md) | pending |
 | [本 session 的 asset-maintenance review 產出留在 NAS agent-workspace 主樹未發布（主樹與上游分歧且有他人 synocam WIP）](archive/close-check-rumi-item-20261103-002007-3fcc-asset-maintenance-review-output-unpublished-on-nas-aw.md) | 已解決 2026-11-03：NAS agent-workspace `git status --porcelain` 為空、HEAD 2f6cd843＝origin/master（ahead 0／behind 0），他人 WIP 已由 git-fix 存入備份分支 backup/pre-sync-20261103-013500 後對齊（reverify.py RESOLVED） |
 | [本機 agent-framework 領先 9 筆、agent-workspace 領先 54 筆未發布 commit，兩個 clone 都有 dirty 內容，無法對齊 NAS](archive/close-check-rumi-item-20261102-155807-a2b4-local-fw-aw-clones-ahead-unpublished-and-dirty.md) | 已解決（2026-11-02：reverify.py 判 RESOLVED；本機 clone 已於 close-check-rumi 步驟 3 對齊 NAS，獨有內容改存備份分支並由新待辦追蹤） |
 | [agent-workspace NAS 主樹 ahead 26／behind 102，60 筆他人 WIP 未提交，本輪只以臨時 worktree 推上自己的 4 檔，未完全同步](archive/close-check-rumi-item-20261103-002001-22a9-aw-nas-ahead26-behind102-peer-wip-60-not-synced.md) | 已解決 2026-11-03：NAS agent-workspace `git status --porcelain` 為空、HEAD 2f6cd843＝origin/master（ahead 0／behind 0），他人 WIP 已由 git-fix 存入備份分支 backup/pre-sync-20261103-013500 後對齊（reverify.py RESOLVED） |
@@ -427,6 +426,7 @@
 | [/git-fix 把本機 agent-space-rumi clone 的他人未提交內容存進 backup/pre-sync-20261103-094914 後對齊](items/close-check-rumi-item-20261103-095500-b7e1-git-fix-backup-pre-sync-20261103-094914-local-space-clone.md) | pending |
 | [memory 計畫表待 /memory-consolidate --apply；asset-maintenance 的 run 模式被 14 項待處理佇列 task 擋住](items/close-check-rumi-item-20261103-033200-af41-memory-plan-awaiting-apply-and-amaint-queue-blocked.md) | pending |
 | [agent-framework 的 record-command UTF-8 修正（e8b6755）只在本機備份分支，尚未上傳](items/close-check-rumi-item-20261103-101500-3d8e-fw-record-command-utf8-fix-only-on-local-backup-branch.md) | pending |
+| [32 個已三層同步的分支仍有 authored commit 內容不在 master，且都和 master 後來的修改衝突](items/close-check-rumi-item-20261103-104500-c4a9-branch-commits-conflict-with-newer-master.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
@@ -437,6 +437,7 @@
 | [本機 agent-knowledge clone 仍有 3 個 `utils/claude-allow-click` 追蹤檔被刪（2026-10-29 再次觀察）](archive/close-check-rumi-item-20261029-094501-f4d7-local-knowledge-clone-allow-click-deletions-still-present.md) | 2026-11-02 | 現象已不成立：本機 agent-knowledge clone 已還原，`git status --porcelain` 無 claude-allow-click（reverify RESOLVED）；後續追蹤見 f9a6
 | [本機 agent-knowledge clone 的 utils/claude-allow-click 三個檔案第三次被刪（本次已還原，原因仍不明）](archive/close-check-rumi-item-20261102-113700-f9a6-local-knowledge-clone-claude-allow-click-deleted-again.md) | 2026-11-03 | 現象已不成立：本機 agent-knowledge clone `git status --porcelain` 無 claude-allow-click（reverify RESOLVED，2026-11-03）；若再發生另開 item
 | [`done-close-check-rumi-item-20261029-105516-7c3e-run-memory-consolidate-and-merge-project/item.md`](archive/done-close-check-rumi-item-20261029-105516-7c3e-run-memory-consolidate-and-merge-project/item.md) | 2026-10-29 | gate-qa 第 5 輪 PASS，12 條 Contract 全成立；併入 close-check-rumi 步驟與專案，已完成 |
+| [本機 agent-space-rumi clone 有他人進行中的 synology-git-backend 改動與 3 個本地獨有 commit，space-verify DIRTY、space-install 拒絕](archive/close-check-rumi-item-20261103-002006-a22c-local-space-clone-peer-sgb-wip-diverged.md) | 2026-11-03 | 現象已不成立：本機 agent-space-rumi clone `git status --porcelain` 已無 tempworktree-realign 改動（reverify RESOLVED，2026-11-03 /close-check-rumi 步驟 6）；本地獨有 commit 4e5218f 留在三層同步的 `backup/pre-align-20261103`，由 c4a9 追蹤 |
 
 ## Blockers
 
