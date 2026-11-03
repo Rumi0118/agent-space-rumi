@@ -7,8 +7,27 @@ import os
 import re
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from archive_item import infer_base  # noqa: E402
+def infer_base(root, text, explicit):
+    # The folder (relative to root) that holds items/ and archive/: "" for a
+    # root-style project, "runtime" and the like otherwise. Fail closed.
+    if explicit is not None:
+        base = explicit.strip("/")
+        if not (os.path.isdir(root + "/" + base + "/items") or os.path.isdir(root + "/" + base + "/archive")):
+            raise ValueError("no items/ or archive/ under base: " + (base or "."))
+        return base
+    found = set()
+    for m in re.finditer(r"\]\(((?:[^)\s/#]+/)*)(?:items|archive)/", text):
+        prefix = m.group(1).rstrip("/")
+        if os.path.isdir(root + "/" + prefix + "/items") or os.path.isdir(root + "/" + prefix + "/archive"):
+            found.add(prefix)
+    if len(found) > 1:
+        raise ValueError("ambiguous base: " + ", ".join(sorted(found)))
+    if found:
+        return found.pop()
+    if os.path.isdir(root + "/items") or os.path.isdir(root + "/archive"):
+        return ""
+    raise ValueError("cannot infer base: no items/ or archive/ found")
+
 
 EXEC = "\u57f7\u884c\u6307\u793a"  # execution instructions heading
 RULING = "\u5f85\u88c1\u6c7a"  # pending-ruling heading

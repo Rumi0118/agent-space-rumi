@@ -207,3 +207,17 @@ AskUserQuestion「要走 /project-run 的 item，也要先讓本地佇列把工�
 > auto-project-run 只是我自己個人使用的習慣
 
 （採用的方式：run-5 不收斂不加待裁決，由下一個 agent 換做法接手，只有 BLOCKED 才加；原話來源見 agent-workspace item `todo-project-run-guide-agents-to-done-20261102`。）
+
+## 2026-11-02（機制類放 agent-framework，個人習慣放 rumi）
+
+> /home/jenkins/agent-space-rumi/commands/auto-project-run.md
+> 只是我習慣的入口，理論上不會給其他人用
+> 機制類的應該要在 /home/jenkins/agent-framework
+> 幫我在審核檢查一下有沒有放錯位置
+
+> 記成 item，跟主 item 一起處理
+
+> 記得依照 SPEC 做事
+> 公用機制和私人習慣分界在 SPEC
+> SPEC 裡面的內容應該都在  /home/jenkins/agent-framework
+> 我自己個人習慣才歸到 /home/jenkins/agent-space-rumi/commands/auto-project-run.md
