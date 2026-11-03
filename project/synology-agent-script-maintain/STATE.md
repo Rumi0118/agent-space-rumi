@@ -246,7 +246,7 @@
 | 2026-10-28 | README | [README](archive/README.md) |
 | 2026-10-29 | git-sync-upload-ahead v1.4.0：NAS 主樹落後上游與本機分岔都由 wrapper 自己走完（merge-ff、rebase、verify-published），結尾對齊到已發布上游 tip，併入 4 項一併驗收（/gate-qa PASS 2026-10-29） | [archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md](archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md) |
 
-## 待辦索引表（63 項）
+## 待辦索引表（64 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -313,6 +313,7 @@
 | 2026-11-03 | execute-item 每個 branch 都手寫 gencov 腳本，把 coverage id 包成既有測試 | [todo-execute-item-cov-artifact-generator-20261103](items/todo-execute-item-cov-artifact-generator-20261103.md) |
 | 2026-11-03 | git-fix 的「不動 working tree 把 dirty 內容快照成 backup/pre-sync-* 分支」每次都手打一串 git plumbing | [todo-git-fix-snapshot-backup-branch-20261103](items/todo-git-fix-snapshot-backup-branch-20261103.md) |
 | 2026-11-03 | 遠端專案無法直接跑 list_runnable.py，需要鏡像腳本；本機 synology-git-backend 沒有 config.json | [close-check-rumi-item-20261103-032900-7c1e-mirror-remote-project-for-list-runnable-and-backend-config](items/close-check-rumi-item-20261103-032900-7c1e-mirror-remote-project-for-list-runnable-and-backend-config.md) |
+| 2026-11-03 | 把待裁決條目寫進 item 的 `## 待裁決` 段是固定動作，應做成 auto-project-run 腳本 | [close-check-rumi-item-20261103-101600-9a2f-script-insert-ruling-entry-into-item-pending-section](items/close-check-rumi-item-20261103-101600-9a2f-script-insert-ruling-entry-into-item-pending-section.md) |
 
 ## Blockers
 

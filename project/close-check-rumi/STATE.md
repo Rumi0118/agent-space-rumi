@@ -425,6 +425,7 @@
 | [本機 agent-space-rumi clone 有另一個 session 的未提交 WIP，收尾未碰](items/close-check-rumi-item-20261103-033000-8d2f-local-space-clone-peer-wip-uncommitted-not-touched.md) | pending |
 | [/space-install 的 bootstrap 因本機 clone DIRTY 未執行，授權規則步驟也沒補](items/close-check-rumi-item-20261103-033100-9e3a-space-install-bootstrap-skipped-dirty-clone-allow-rules-not-run.md) | pending |
 | [memory 計畫表待 /memory-consolidate --apply；asset-maintenance 的 run 模式被 14 項待處理佇列 task 擋住](items/close-check-rumi-item-20261103-033200-af41-memory-plan-awaiting-apply-and-amaint-queue-blocked.md) | pending |
+| [agent-framework 的 record-command UTF-8 修正（e8b6755）只在本機備份分支，尚未上傳](items/close-check-rumi-item-20261103-101500-3d8e-fw-record-command-utf8-fix-only-on-local-backup-branch.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成

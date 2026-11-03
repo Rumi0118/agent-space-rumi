@@ -20,6 +20,8 @@
 
 > 2026-10-31 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-10-31T13:45:56+0800 重新快照（commit `8c27a1f`），72 檔，與 2026-10-30T00:49 快照相比內容相同，只差 `[REDACTED]` 取代字樣（`MEMORY.md`、`feedback_gitlab_secret_scanner_url_pattern.md` 兩處改為保留 `scheme://` 前綴），無 `_pending-removal.txt`。本表 10401 部分維持 2026-10-30 補註的狀態：執行 --apply 前需重跑不帶參數的 `/memory-consolidate`。
 
+> 2026-11-03 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-11-03T09:43+0800 重新快照，73 檔（較 2026-10-31 +1：`feedback_spec_no_history.md`，規定 SPEC 不寫歷程，依歸類判準應於 --apply 時歸入對應 SPEC／SKILL 後從 MEMORY 移除），其餘內容不變，仍只有既有 2 處 `[REDACTED]`，無 `_pending-removal.txt`。本表 10401 部分執行 --apply 前需重跑不帶參數的 `/memory-consolidate`。
+
 ## 計畫表
 
 ### A. 跨機合併條目（11 條）

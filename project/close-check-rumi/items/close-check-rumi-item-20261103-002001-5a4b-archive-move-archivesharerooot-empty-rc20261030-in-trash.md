@@ -9,9 +9,12 @@
 - 依收尾規則 4，目錄已移到 `C:\ClaudeCode\tmp\.trash\20261103\rc20261030`，尚未封存、尚未刪除。
 
 ```reverify
-check: test -d C:/ClaudeCode/tmp/.trash/20261103/rc20261030
-still-true-if: exit0
+manual: local path not portable
 ```
+
+- 2026-11-03 稍後複查：`.trash61103
+c20261030` 與 `C:\AI_cowork	mp
+c20261030` 都已不存在，不知是被封存或被刪除（archive 資料夾 `agent-space-rumi/archived` 與 config 都沒有對應紀錄），`archiveShareRoot` 設定缺口本身未解，故不自動封存本 item。
 
 ## 為什麼 agent 不能直接處理
 
