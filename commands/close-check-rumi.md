@@ -33,14 +33,14 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 
 本 command 執行完使用者即關閉視窗、不會回覆，本步驟需自行判斷完成、不等使用者確認。
 
-執行 `/git-fix` 的 Part A，對下列四個 repo 把「本地 Windows clone（若存在）／NAS 端 working tree／上游 `git.synology.inc`」三層主動拉到完全同步（處理方針、他人 WIP 不碰的規則、完成標準一律以 SKILL `git-fix` 為準，本步驟不重述）：
+執行 `/git-fix` 的 Part A，對下列四個 repo 把「本地 Windows clone（若存在）／NAS 端 working tree／上游 `git.synology.inc`」三層主動拉到完全同步（處理方針、他人未發布內容先存 `backup/pre-sync-*` 分支再對齊的規則、完成標準一律以 SKILL `git-fix` 為準，本步驟不重述）。本步驟結束時四個 repo 每一層都必須乾淨；「他人 WIP 沒碰、記成待辦」不算完成：
 
 - `/home/jenkins/agent-framework`
 - `/home/jenkins/agent-knowledge`
 - `/home/jenkins/agent-workspace`
 - `/home/jenkins/agent-space-rumi`
 
-被跳過的他人 WIP、本地獨有內容（備份分支）等 `/git-fix` 回報的遺留事項，依步驟 6 落地成待辦。
+存進 `backup/pre-sync-*` 分支的他人內容、本地獨有內容（備份分支）等 `/git-fix` 回報的遺留事項，依步驟 6 落地成待辦（待辦記的是備份分支名與檔案清單，供原 session 或使用者合併；不是代替對齊）。
 
 ## 4. agent-framework 部署驗證
 
@@ -64,7 +64,7 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 
 1. 重驗只限唯讀檢查，一律先跑 `[[close-check-rumi-scan]]` 的 `reverify.py`（對象為 `agent-space-rumi/project/close-check-rumi/items`），Claude 只讀它的結果表，不逐筆讀 item 原文：`RESOLVED` 的 item 才開原文，確認現象屬事實類後再依規則 2 封存；`STILL-TRUE` 保留；`MANUAL`、`NO-BLOCK`、`ERROR` 一律保留。舊 item 沒有 reverify block（`NO-BLOCK`）者，不在本步驟自行推導重驗，保留。
 2. 現象已不成立且屬事實類（不涉及需要使用者價值裁示的取捨）→ 自行 `rename-then-archive`（`git mv` 到 `archive/`），並只修改該 item 自己在 `STATE.md` 的索引列為已解決（連結改指向 `archive/` 下的新路徑）、註明驗證依據與日期（`-FixOrphan` 只補列、不改既有列，故此列由本規則手動改）。封存與其 `STATE.md` 變更在同一個 `--only` commit 發布。
-3. 一律保留、不得自行封存：現象仍成立、需使用者價值裁示、`無法機械重驗`，或該 item／其索引列有他人併發未提交異動、歸屬不明者（沿用步驟 3 的「他人併發未提交內容一律不碰」，判不準視為可能還在寫）。
+3. 一律保留、不得自行封存：現象仍成立、需使用者價值裁示、`無法機械重驗`，或該 item／其索引列出現在步驟 3 建立的 `backup/pre-sync-*` 分支裡（他人未完成的異動、歸屬不明，判不準視為可能還在寫）者。
 4. 本步驟新寫的 item，其「現象」段須附 `reverify` block（格式與 `manual:` 寫法以 `[[close-check-rumi-scan]]` 為準），不再寫自由文字的 `重驗方式`，供日後腳本重驗使用。新 item 寫完後、進入下方一致性核對前，跑 `[[close-check-rumi-scan]]` 的 `check_block.py`（對象同為 `items` 目錄）：有任何 `FAIL` 的 item 當場補齊 block 再重跑，直到 exit 0 才算本步驟完成；不得以「待辦」或回報帶過。
 5. 自行封存的 item 於步驟 8 回報時，以其 `STATE.md` 已解決列逐項列出作為佐證。
 

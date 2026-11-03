@@ -11,4 +11,5 @@ argument-hint: "[只處理的 repo 名稱，預設四個全做]"
 - NAS 端原生 commit + push；本地 clone 只 fetch 並對齊 NAS，不從本地 push。
 - 不強制覆蓋；`REFUSED:` 原樣回報後繼續下一項。
 - 修不好的事項寫成待辦 item。
-- 完成後簡短回報：每個 repo 三層是否一致、仍不一致的原因、記在哪裡。
+- 結束前逐 repo 跑 `git status --porcelain`、`git rev-parse HEAD`（本地、NAS）與 `git ls-remote`（上游）並引用輸出；有任一層不乾淨或 HEAD 不同就回 Part A，不回報完成。「他人 WIP 沒碰、記成待辦」不算完成。
+- 完成後簡短回報：每個 repo 三層是否一致、建立了哪些 `backup/pre-sync-*` 分支、記在哪裡。

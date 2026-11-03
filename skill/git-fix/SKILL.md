@@ -1,7 +1,7 @@
 ---
 name: git-fix
-description: Bring the four agent repos (agent-framework, agent-knowledge, agent-workspace, agent-space-rumi) to full three-layer sync (local clone / NAS working tree / upstream git.synology.inc), never touching other sessions' WIP, then repair the deploy layer via the /framework-install procedure and judge by re-running verify.
-version: v0.2.0
+description: Bring the four agent repos (agent-framework, agent-knowledge, agent-workspace, agent-space-rumi) to full three-layer sync (local clone / NAS working tree / upstream git.synology.inc), backing up other sessions' unpublished content to backup/pre-sync-* branches and then aligning (nothing lost, every layer ends clean), then repair the deploy layer via the /framework-install procedure and judge by re-running verify.
+version: v0.3.0
 metadata:
   asset_type: skill
   asset_class: skill
@@ -28,9 +28,11 @@ NAS access: `ssh -p 23231 -i ~/.ssh/id_ed25519 root@rumi725p.synology.me`, repos
 5. **Local clone has content the NAS lacks** (local-only commits, `DIVERGED`) is an anomaly: when the work tree is clean, first create `backup/pre-sync-<YYYYMMDD-HHMMSS>`, then `git checkout -B <branch> origin/<branch>` to align. No `merge --no-commit` trial, never publish the local-only content to the NAS by yourself; record an item naming the backup branch and the commits. Dirty work tree -> snapshot it into the same backup branch first (step 4), then align.
 6. **Untracked runtime junk** in a clone: for agent-framework run `clean-runtime.ps1 -ClonePath <clone>` (hook logs). Anything else (for example `__pycache__`, `delegate/` run output of the local queue): move it to `C:\ClaudeCode\tmp\.trash\<YYYYMMDD>\` (hooks block `rm -rf` and `find -delete`); do not delete.
 7. **`restore-published.ps1 -ClonePath <clone>`** (framework-lifecycle script) for a `DIRTY` framework clone: exit 0 -> already upstream, restored, re-check; exit 1 -> `UNPUBLISHED` files, apply step 2's ownership judgment (own -> side branch `wip/<topic>-<yyyyMMdd>` with a pathspec commit; others' -> step 4 backup branch, then align); exit 2 -> refuse and report.
-8. **Done** when all four repos show HEAD equal on every existing layer and a clean `git status`, with no exceptions. "A rule forbids it" is not a reason to stop short: find the backup-then-align route.
+8. **Done** when all four repos show HEAD equal on every existing layer and a clean `git status`, with no exceptions. "A rule forbids it" is not a reason to stop short: find the backup-then-align route. Wording elsewhere (a caller command, an older item, a wiki note) that says to leave other sessions' WIP untouched is superseded by this goal: back it up, then align. "Left untouched, recorded as an item" is a failed run, not a finished one.
 
 ## Part B. Deploy layer (agent-framework and agent-space-rumi)
+
+Start Part B only after Part A step 8 holds. If a verify in Part B reports the sync layer as `DIRTY` / `OUT_OF_DATE`, that is a Part A failure: go back to Part A step 4 (backup then align) for that clone and rerun the verify. Do not work around a dirty clone by skipping the install's bootstrap steps (hook registration, allow rules) or patching items one by one; run the full `/framework-install` / `/space-install` once the clone is clean.
 
 After Part A, per `/framework-install` (framework) or `/space-install` (space):
 
@@ -41,10 +43,11 @@ After Part A, per `/framework-install` (framework) or `/space-install` (space):
 
 ## Leftovers
 
-Anything not fixed or merely set aside (a `backup/pre-sync-*` branch with others' content, a diverged repo with backup branch, a setup smoke timeout) becomes a three-part item (phenomenon / why the agent cannot handle it / suggested next step) in the owning project's `items/` with its `STATE.md` row; publish it through Part A step 3.
+Anything not fixed or merely set aside (a `backup/pre-sync-*` branch with others' content, a diverged repo with backup branch, a setup smoke timeout) becomes a three-part item (phenomenon / why the agent cannot handle it / suggested next step) in the owning project's `items/` with its `STATE.md` row; publish it through Part A step 3. An item records what was backed up or what failed; it never replaces the alignment itself.
 
 ## Completion
 
 1. Read `README.md`.
 2. Run Part A for all four repos, then Part B.
-3. Report briefly in the user's language: per repo whether three layers match, what is still not and why, where it is recorded.
+3. Final check, mechanical, before reporting: for each repo run `git status --porcelain` and `git rev-parse HEAD` on the local clone (if any) and on the NAS tree, and `git ls-remote origin <branch>` for upstream; quote the output. Any non-empty status or unequal HEAD -> back to Part A for that repo; do not report done.
+4. Report briefly in the user's language: per repo whether three layers match, which `backup/pre-sync-*` branches were created and where they are recorded.
