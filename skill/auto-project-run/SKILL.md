@@ -26,6 +26,8 @@ python3 script/archive_item.py <project-root> <slug> --rename [--base <folder>]
 - `--prefix` picks the archive prefix (default `done`). Meanings follow [[asset-set]] v0.27.0 section 1 "Archive-only prefixes": `done-` passed /gate-qa; `merged-` folded into another item (name the target by relative link inside the file); `dropped-` premise gone or goal only partly met (state reason and date inside the file). An unknown prefix exits 2.
 - `<basis>` is one line without `|`; it becomes the description cell of the new completed-index row.
 
+The completed-index table may have a date and description column, or the layout `<U+9805><U+76EE> | <U+6458><U+8981> | <U+6A94><U+6848>`: then the item cell holds the title copied from the removed pending row, the summary cell holds the date and `<basis>`, and the file cell holds the link.
+
 Effects, in order: remove the pending-table row that links to the item, append a completed-index row dated today, rewrite the number N of every heading count written `(N <U+9805>)` (full-width or ASCII brackets) so that it equals the data-row count of the table under that heading (a heading without such a count is left alone), write STATE.md, move the item to `archive/<prefix>-<slug>` (renaming `todo-` to the chosen prefix), then rewrite every link to the old path across the project tree (`.git` and `.prl` are skipped). Output is one `ARCHIVED ...` line.
 
 Exit codes: 0 done; 1 no STATE.md row links to the item or the retargeted archive path exists (nothing changed); 2 bad arguments, unknown prefix, or a base that cannot be inferred or is ambiguous. A missing item or an existing archive target raises `ValueError` before anything is written.

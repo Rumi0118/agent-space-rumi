@@ -255,5 +255,32 @@ class RuntimeLayoutTest(unittest.TestCase):
         self.assertEqual(read(self.root + "/STATE.md"), before)
 
 
+SUMMARY_STATE = (
+    "# STATE\n\n## done\n\n| \u9805\u76ee | \u6458\u8981 | \u6a94\u6848 |\n|---|---|---|\n"
+    "| Old task | 2026-10-01 done: old | [archive/done-x.md](archive/done-x.md) |\n\n"
+    "## pending\n\n| \u9805\u76ee | \u4e00\u53e5\u8a71 | \u6a94\u6848 |\n|---|---|---|\n"
+    "| Task a title | n | [items/todo-a.md](items/todo-a.md) |\n"
+)
+
+
+class SummaryFileLayoutTest(unittest.TestCase):
+    def test_done_row_uses_title_summary_and_file_link(self):
+        with tempfile.TemporaryDirectory() as root:
+            write(root + "/STATE.md", SUMMARY_STATE)
+            write(root + "/items/todo-a.md", "a\n")
+            write(root + "/archive/done-x.md", "x\n")
+            r = subprocess.run([sys.executable, "-I", SCRIPT, root, "a", "proof here", "--base", ""],
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            text = read(root + "/STATE.md")
+            rows = [ln for ln in text.split("\n") if "archive/done-a.md" in ln]
+            self.assertEqual(len(rows), 1, text)
+            cells = [c.strip() for c in rows[0].strip().strip("|").split("|")]
+            self.assertEqual(cells[0], "Task a title")
+            self.assertTrue(cells[1].endswith(" proof here") and cells[1][:2] == "20", cells[1])
+            self.assertEqual(cells[2], "[archive/done-a.md](archive/done-a.md)")
+            self.assertNotIn("items/todo-a.md", text)
+
+
 if __name__ == "__main__":
     unittest.main()

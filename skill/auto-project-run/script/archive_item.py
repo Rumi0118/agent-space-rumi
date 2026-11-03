@@ -50,7 +50,20 @@ def remove_pending_row(text, old_rel):
     return ('\n'.join(kept_lines), removed)
 
 
-def append_done_row(text, header, label, target, date, basis):
+def pending_title(text, old_rel):
+    # First cell of the pending-table row that links to old_rel (the item's title), '' when none.
+    for line in text.split('\n'):
+        if not line.lstrip().startswith('|'):
+            continue
+        for target in re.findall(r'\]\(([^)\s]+)\)', line):
+            target = target.split('#', 1)[0]
+            if target == old_rel or target.startswith(old_rel + '/'):
+                cells = line.strip().strip('|').split('|')
+                return cells[0].strip()
+    return ''
+
+
+def append_done_row(text, header, label, target, date, basis, title=''):
     lines = text.split('\n')
     i = -1
     for index in range(len(lines)):
@@ -73,13 +86,21 @@ def append_done_row(text, header, label, target, date, basis):
     names = [part.strip() for part in cell.split('|')]
     values = []
     has_item = False
+    has_file = '\u6a94\u6848' in names
     for name in names:
         lower = name.lower()
         if name == '\u65e5\u671f' or name == '\u5b8c\u6210\u65e5\u671f':
             values.append(date)
+        elif (name == '\u9805\u76ee' or lower == 'item') and has_file:
+            has_item = True
+            values.append(title or label)
         elif name == '\u9805\u76ee' or lower == 'item':
             has_item = True
             values.append('[`' + label + '`](' + target + ')')
+        elif name == '\u6458\u8981':
+            values.append(date + ' ' + basis)
+        elif name == '\u6a94\u6848':
+            values.append('[' + target + '](' + target + ')')
         elif name == '\u8aaa\u660e' or name == '\u7d50\u6848\u4f9d\u64da':
             values.append(basis)
         else:
@@ -190,6 +211,9 @@ def retarget(new_rel, prefix):
 DATE_NAMES = ("\u65e5\u671f", "\u5b8c\u6210\u65e5\u671f")
 ITEM_NAMES = ("\u9805\u76ee", "item")
 BASIS_NAMES = ("\u8aaa\u660e", "\u7d50\u6848\u4f9d\u64da")
+# Layout without a date column: item title, summary (date and basis), file link.
+SUMMARY_NAME = "\u6458\u8981"
+FILE_NAME = "\u6a94\u6848"
 
 
 def infer_base(root, text, explicit):
@@ -242,8 +266,9 @@ def find_done_header(text, head):
                 if marker in lines[j]:
                     linked = True
                 j += 1
-            if (any(n in DATE_NAMES for n in names) and any(n in ITEM_NAMES for n in names)
-                    and any(n in BASIS_NAMES for n in names)):
+            if ((any(n in DATE_NAMES for n in names) and any(n in ITEM_NAMES for n in names)
+                    and any(n in BASIS_NAMES for n in names))
+                    or (SUMMARY_NAME in names and FILE_NAME in names and any(n in ITEM_NAMES for n in names))):
                 fallback = lines[i]
                 if linked:
                     found = lines[i]
@@ -337,6 +362,7 @@ def main(argv):
         print("RENAMED " + full_old + " -> " + full_new + " files_relinked=" + str(changed))
         return 0
     basis = pos[2]
+    title = pending_title(text, full_old)
     text, removed = remove_pending_row(text, full_old)
     if removed == 0:
         sys.stderr.write("no STATE.md table row links to " + full_old + "\n")
@@ -347,7 +373,7 @@ def main(argv):
         label, target = new_rel[len("archive/"):] + "/item.md", full_new + "/item.md"
     header = find_done_header(text, head) or DONE_HEADER
     try:
-        text = append_done_row(text, header, label, target, datetime.date.today().isoformat(), basis)
+        text = append_done_row(text, header, label, target, datetime.date.today().isoformat(), basis, title)
     except ValueError as err:
         sys.stderr.write("done index: " + str(err) + "\n")
         return 1
