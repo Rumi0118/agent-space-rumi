@@ -142,3 +142,13 @@ manual: 在四個 clone 跑 python ~/.claude/agent-space-rumi/skill/git-fix/scri
    - 已被後續修改取代 → 不處理。
 2. 94–99% 的分支，看完少數缺的行，確認是後續改寫的就結案。
 3. 判完的分支要不要刪除，由使用者決定（刪分支由 hook 擋，須使用者手動執行）。刪除時三層一起刪，不要只留一層。
+
+## 裁決
+
+- [x] 與 master 衝突、不再合併的分支怎麼收尾
+  裁決（2026-11-03）：好，第 2、3 項現在就補（收尾方式：三層改名為 `archive/<b>`，內容保留）
+
+## 進度（2026-11-03）
+
+- 已有工具：synology-agent-script v1.6.0 `git-archive-branches -Branches <b1,b2>`（backend v2.30.0 `archive-branch`），git-fix v0.5.0 步驟 9 已改成衝突分支用它收尾並在 item 列出；`branch-absorb.py` 略過 `archive/*`。
+- 下一步：上列 32 個分支跑一次 git-fix 步驟 9（先 `branch-absorb.py` 重量，仍低於 100% 且衝突者 `git-archive-branches`），結果寫回本項後結案。

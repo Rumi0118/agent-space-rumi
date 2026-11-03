@@ -43,3 +43,8 @@ manual: 確認 synology-agent-script 或 git-fix 是否已有三層分支比對�
 - git-fix v0.4.5：Part A 步驟 9 與 Completion 第 3 點改成呼叫 `git-sync-branches`。發布 agent-space-rumi `1ec384a`。
 - 實跑：agent-space-rumi 78 個分支、agent-framework 68 個分支，三層 missing 0、mismatch 0。
 - 未涵蓋：過期追蹤 ref（`stale_tracking`）只回報，`--contains`／`git cherry` 確認後再 prune 仍照 git-fix 步驟 9 手動做。agent-knowledge、agent-workspace 尚未實跑。
+
+## 結果（2026-11-03，wrapper v1.6.0）
+
+- 過期追蹤 ref：`git-sync-branches -PruneStale` 在本機分支含其 tip 或 `git cherry` 無未併入 commit 時刪除，否則補建本機分支並同輪三層同步；git-fix v0.5.0 步驟 9 已改用。agent-space-rumi 實跑：80 個分支 missing 0／mismatch 0，prune 5 條。
+- 仍未涵蓋：agent-knowledge、agent-workspace 尚未實跑。

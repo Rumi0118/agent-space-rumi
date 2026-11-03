@@ -39,3 +39,14 @@ manual: 確認 synology-git-backend 或 synology-agent-script 是否已有一個
 
 - 「分支三層同步」已由 synology-agent-script `git-sync-branches`（backend `branch-heads`／`push-branch`）涵蓋，git-fix v0.4.5 步驟 9 已改呼叫；詳見 [[todo-git-fix-three-layer-branch-compare-script-20261103]]。`git-sync-upload-ahead` 留下的本機備份分支用它補推三層即可。
 - 本項剩下的部分：不動 working tree 的快照（上述 1-5 步）仍是手打 plumbing。
+
+## 裁決
+
+- [x] 做成哪個 action、是否同時還原
+  裁決（2026-11-03）：好，第 2、3 項現在就補
+
+## 結果（2026-11-03）
+
+- synology-git-backend v2.30.0：`snapshot-backup [-Align]`（NAS 工作樹快照到 `backup/pre-sync-<ts>`，推上游並兩端確認；`-Align` 留 tar 副本後還原工作樹）；live 測試 `tests/snapshot-archive.tests.ps1` 綠。
+- synology-agent-script v1.6.0：`git-snapshot-backup [-Align]`（本機 clone 快照到 `backup/pre-sync-<ts>-clone`，推 NAS 與上游並確認；`-Align` 副本放 `C:\ClaudeCode\tmp\.trash\`）；live 測試 `tests/git-archive-snapshot.tests.ps1` 綠。
+- git-fix v0.5.0：Part A 步驟 1–5 改呼叫上述 action，不再走 NAS 原生 ssh。發布 agent-space-rumi `d78b6b8`。
