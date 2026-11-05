@@ -22,6 +22,8 @@
 
 > 2026-11-03 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-11-03T09:43+0800 重新快照，73 檔（較 2026-10-31 +1：`feedback_spec_no_history.md`，規定 SPEC 不寫歷程，依歸類判準應於 --apply 時歸入對應 SPEC／SKILL 後從 MEMORY 移除），其餘內容不變，仍只有既有 2 處 `[REDACTED]`，無 `_pending-removal.txt`。本表 10401 部分執行 --apply 前需重跑不帶參數的 `/memory-consolidate`。
 
+> 2026-11-05 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-11-05T18:22+0800 重新快照，73 檔，內容與 16:54 快照逐檔相同（只有既有 2 處 `[REDACTED]`），無 `_pending-removal.txt`；計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
+
 ## 計畫表
 
 ### A. 跨機合併條目（11 條）
