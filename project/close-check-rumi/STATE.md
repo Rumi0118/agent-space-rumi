@@ -431,6 +431,7 @@
 | [agent-framework 2026-11-05 的 local-queue WIP 備份分支、token-saving 子 agent 觀察與已搬走的 apr-ts 暫存目錄，需人工決定去留](items/close-check-rumi-item-20261105-203000-9a7c-framework-wip-backup-branches-and-ts-subagent-notes.md) | pending |
 | [2026-11-06 /close-check-rumi 步驟 3：三個 repo 的 52 條殘留分支以 bundle 封存後三層刪除](items/close-check-rumi-item-20261106-001500-c7d2-three-repos-residual-branches-closed-as-bundles.md) | pending |
 | [2026-11-06 步驟 3：agent-workspace 本機 clone 有別的 session 正在寫入的未提交變更，未做 backup+align](items/close-check-rumi-item-20261106-001600-e8a1-aw-clone-dirty-live-session-writing-not-aligned.md) | pending |
+| [agent-workspace 的 NAS 主樹有 3 個未推上游的 commit（含本輪一個重複的 wiki-save commit），需處理](items/close-check-rumi-item-20261106-010500-b3e1-agent-workspace-nas-tree-unpushed-commits.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
