@@ -62,7 +62,7 @@ review-5 排建議順序、run-2 選下一項，都依下列順序考量：
 
 ## 卡在工具或規則限制時
 
-照 `[[project-run]]` SKILL 第 6 節「Use the existing tools before stopping; never hand the work to the user」：先用現成工具做完，不轉給使用者、不提議繞過；現成工具也做不到時把缺口記成 item。收尾方式依模式：
+照 `[[project-run]]` SKILL 第 6 節「Use the existing tools before stopping; never hand the work to the user」：先用現成工具做完，不轉給使用者、不提議繞過；現成工具也做不到時把缺口記成 item（已有就追加）並連到對應的機制 item。收尾方式依模式：
 
 - review：以 BLOCKED 結束，輸出寫明等哪一項。
 - run：記成該 item 的 `## 待裁決` 條目，換下一項。

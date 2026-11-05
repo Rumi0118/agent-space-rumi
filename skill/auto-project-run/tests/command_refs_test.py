@@ -76,6 +76,22 @@ class CommandRoutingTest(unittest.TestCase):
         self.assertIn("[[project-run]]", s)
         self.assertIn("第 6 節", s)
 
+    def test_review1_maps_three_prefixes(self):
+        s = section_starting(self.secs, "review-1")
+        for p in ("`done-`", "`dropped-`", "`merged-`"):
+            self.assertIn(p, s)
+        self.assertIn("asset-set", s)
+
+    def test_old_shared_sentence_gone(self):
+        self.assertNotIn("改名為 `done-<slug>`", self.text)
+
+    def test_review2_requires_drift_check(self):
+        s = section_starting(self.secs, "review-2")
+        self.assertIn("check_archive_prefixes.py", s)
+        self.assertIn("exit 1", s)
+        self.assertIn("exit 3", s)
+        self.assertIn("[[project-run]]", s)
+
     def test_run5_is_routing_only(self):
         s = section_starting(self.secs, "run-5")
         self.assertIn("[[project-run]]", s)
