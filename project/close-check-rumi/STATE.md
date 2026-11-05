@@ -418,7 +418,7 @@
 | [reverify.py 在別台機器重驗「機器專屬路徑」的 item，誤判 RESOLVED（5a4b 案例）](items/close-check-rumi-item-20261103-012943-dc44-reverify-machine-local-path-false-resolved-on-other-machine.md) | pending |
 | [dc44 補充：10202-DT-007 上 reverify.py 對 0c4e、1d03 也誤判 RESOLVED（他機本機路徑 check）](items/close-check-rumi-item-20261103-013137-16a7-reverify-local-path-checks-false-resolved-on-other-machine.md) | pending |
 | [git-fix 2026-11-03 留下的 backup/pre-sync 分支待原 session 或使用者合併](items/close-check-rumi-item-20261103-020218-3f90-git-fix-backup-branches-await-merge.md) | pending |
-| [agent-framework 的 project-run b5 成果只存在本機備份分支，NAS／上游都沒有](items/close-check-rumi-item-20261103-020229-926c-fw-project-run-b5-commit-only-on-local-backup-branch.md) | pending |
+| [agent-framework 的 project-run b5 成果只存在本機備份分支，NAS／上游都沒有](archive/close-check-rumi-item-20261103-020229-926c-fw-project-run-b5-commit-only-on-local-backup-branch.md) | 已解決（2026-11-05：reverify 重驗 RESOLVED，NAS 上 agent-framework 已有 self-test-spec-20261102-text.ps1 的 commit，b5 內容已發布） |
 | [guide-agents-to-done item 的 /project-run 停在 b5：有 start 標記沒有 end，item 沒記 b5](archive/close-check-rumi-item-20261103-020229-93bc-guide-agents-item-run-open-b5-unrecorded.md) | 已解決（2026-11-03：reverify 重驗 RESOLVED，目標 item 的 Session Log／執行指示已記載 b5 COMPLETE 與未上傳狀況；b5 commit 未上傳另見 926c） |
 | [agent-framework 的 local-ai-delegate v0.10.0 改動被收進本機 wip 分支，NAS 工作樹同時有他人的 v0.9.7 未提交改動，兩份都未發布](archive/close-check-rumi-item-20261103-021800-c5d2-lad-v0100-moved-to-wip-branch-nas-peer-v097-wip-both-unpublished.md) | 已解決（2026-11-03：上游 agent-framework f3493ae 已發布 local-ai-delegate v0.9.7，DELEGATE_MODELS 改為 5 個免費 opencode 模型；本機 wip/local-ai-delegate-v0100-20261103 已刪，framework-verify 45/45 OK；c5d2 所稱 NAS 上他人的 v0.9.7 WIP 即本次發布的改動） |
 | [本機 agent-space-rumi clone 有另一個 session 的未提交 WIP，收尾未碰](archive/close-check-rumi-item-20261103-033000-8d2f-local-space-clone-peer-wip-uncommitted-not-touched.md) | 已解決（2026-11-03：/git-fix v0.3.0 已把該 WIP 存進本機分支 backup/pre-sync-20261103-094914 並對齊，本機 clone 在 a38d310 且 status 為空；後續見 b7e1） |
@@ -427,6 +427,7 @@
 | [memory 計畫表待 /memory-consolidate --apply；asset-maintenance 的 run 模式被 14 項待處理佇列 task 擋住](items/close-check-rumi-item-20261103-033200-af41-memory-plan-awaiting-apply-and-amaint-queue-blocked.md) | pending |
 | [agent-framework 的 record-command UTF-8 修正（e8b6755）只在本機備份分支，尚未上傳](items/close-check-rumi-item-20261103-101500-3d8e-fw-record-command-utf8-fix-only-on-local-backup-branch.md) | pending |
 | [32 個已三層同步的分支仍有 authored commit 內容不在 master，且都和 master 後來的修改衝突](items/close-check-rumi-item-20261103-104500-c4a9-branch-commits-conflict-with-newer-master.md) | pending |
+| [agent-framework 四個未完全併入 master 的分支已封成 bundle，內容仍待人工判斷是否要撿回](items/close-check-rumi-item-20261105-190000-f4b1-framework-four-unmerged-branches-closed-as-bundles.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
