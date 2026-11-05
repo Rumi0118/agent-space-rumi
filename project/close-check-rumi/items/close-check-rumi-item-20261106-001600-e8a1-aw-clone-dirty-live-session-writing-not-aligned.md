@@ -17,3 +17,7 @@ git-fix 要求對這種內容做 backup+align，但這些檔案正被另一個 s
 
 1. 等該 session 結束並自行發布（或使用者確認它已結束）後，在 agent-workspace 跑 `synology-agent-script` 的 `git-sync-upload-ahead`（內容屬其作者）；若作者已不在，改用 `git-snapshot-backup -Align` 備份後對齊。
 2. 對齊後重跑 `git-sync-branches` 確認 `missing=0`、`mismatch=0`。
+
+## 補記 2026-11-06
+- wiki-save 筆記已以 sync-upload-ahead -TempWorktree 發布為 f3bb89e5（上游）。
+- NAS 主 tree 與 agent-workspace clone 仍各留一個本地 commit 63462ce4（同內容、未發布），與上游分岔；待 live session 結束後以 realign-main-tree 對齊（內容已在上游，可安全丟棄 63462ce4）。
