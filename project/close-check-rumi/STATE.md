@@ -429,6 +429,8 @@
 | [32 個已三層同步的分支仍有 authored commit 內容不在 master，且都和 master 後來的修改衝突](items/close-check-rumi-item-20261103-104500-c4a9-branch-commits-conflict-with-newer-master.md) | pending |
 | [agent-framework 四個未完全併入 master 的分支已封成 bundle，內容仍待人工判斷是否要撿回](items/close-check-rumi-item-20261105-190000-f4b1-framework-four-unmerged-branches-closed-as-bundles.md) | pending |
 | [agent-framework 2026-11-05 的 local-queue WIP 備份分支、token-saving 子 agent 觀察與已搬走的 apr-ts 暫存目錄，需人工決定去留](items/close-check-rumi-item-20261105-203000-9a7c-framework-wip-backup-branches-and-ts-subagent-notes.md) | pending |
+| [2026-11-06 /close-check-rumi 步驟 3：三個 repo 的 52 條殘留分支以 bundle 封存後三層刪除](items/close-check-rumi-item-20261106-001500-c7d2-three-repos-residual-branches-closed-as-bundles.md) | pending |
+| [2026-11-06 步驟 3：agent-workspace 本機 clone 有別的 session 正在寫入的未提交變更，未做 backup+align](items/close-check-rumi-item-20261106-001600-e8a1-aw-clone-dirty-live-session-writing-not-aligned.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
