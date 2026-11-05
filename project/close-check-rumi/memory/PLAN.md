@@ -267,3 +267,5 @@
 > 2026-11-03 補註（/close-check-rumi 步驟 2，第三次）：10202-DT-005 於 2026-11-03T10:20:28+0800 重新快照，11 檔，內容與 2026-11-03T01:22:07+0800 快照逐檔相同（只更新 `_snapshot.txt` 時間戳），無 `_pending-removal.txt`，無機密（redacted=0）。本表 10202-DT-005 部分不需變動。
 
 > 2026-11-05 補註（/close-check-rumi 步驟 2）：10202-DT-007 於 2026-11-05T16:34:53+0800 重新快照，71 檔，內容與 2026-11-03T01:22:35+0800 快照逐檔相同（只更新 `_snapshot.txt` 時間戳），無 `_pending-removal.txt`，無機密（redacted=0）；計畫表無新增待確認列，既有待確認列由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
+
+> 2026-11-05 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-11-05T16:54:21+0800 重新快照，73 檔（檔案數不變），其中 `C--ClaudeCode/MEMORY.md` 與 `feedback_gitlab_secret_scanner_url_pattern.md` 為既有的 2 處 `[REDACTED]` 檔（redacted=2，與前次相同），無 `_pending-removal.txt`；計畫表無新增待確認列，既有待確認列由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
