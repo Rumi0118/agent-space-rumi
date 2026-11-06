@@ -19,7 +19,10 @@
   - 查到的進度：SVS PM 表 Nov 6, 2026 (WIP) 對 Oct 30：Bug Verification 2 11/04 開始（大佈建：環境架設 2 天＋Stress 7 天；Project notes：結束日 11/9 -> 11/12），Code Freeze 2 日期清空，Private Beta 11/05，Official Release 1 仍 11/17。SRM 時程表 11_6 對 10_30：iOS VPN Plus 1.1.0 Rolling Release 延到 2027/01/25～02/01、iOS DS Router 2.2.0 延到 2027/03/10～03/17、SRM 1.3.2 nano4 去掉 Draft（Rolling Release 2027/01/06～01/21）、新排 VPNPlus 1.4.13（Rolling Release 11/24～12/08）、VPNPlus 1.4.12 已消失。SNM-307 仍 To do。UI autotest（NAS STATE）階段 3 仍 3/32，階段 4 FC600 魚眼 0070／0072 結案、0069／0071 間歇失敗蒐證中。SNQ 11/09 週報：Auto 會議 11/26，周三 14:00 前把進度寫進 Automation 會議記錄。
   - 使用者回答：Bug Status 先沿用 WK42；Completed 寫 NA；SVS 照預覽；SRM 更新 iOS 日期並新增 VPN Plus server 1.4.13、SRM 1.3.2 nano4；UI autotest 進度從 NAS 專案抓（階段 4 加「已完成 2 項」）；其餘沿用 WK42。
   - 寫進線上週報：新工具 `tools/clone_week.py` 把 WK42 整段原樣複製到 WK42 前（拿掉複製段的書籤／註解範圍），再依指令檔 set／del／after 改段。My Drive 試轉驗證後刪除，覆蓋前 modified_time 未變。覆蓋後 `cmp_docx.py`：只多 WK43 68 段、0 刪除，format diffs 0，comments 30、media 2、colored shd 170 全同；bookmarks 55→56（新標題）、hyperlinks 945→961（複製段沿用 WK42 的 16 個連結）；md 匯出 WK42 以下與覆蓋前逐字相同，permanent link 不變。
-  - 覆蓋前備份：My Drive `Rumi_2026_Weekly_Report_backup_20261106.odoc`（https://office.synology.com/oo/r/1AadpZxpFvMvoIltOLDn6sQVIevgunr1 ），待使用者確認後刪。
+  - 覆蓋前備份：My Drive `Rumi_2026_Weekly_Report_backup_20261106.odoc`，同日依 close-check-rumi 收尾規則處理（見下）。
+- 使用者裁示「備份都依照 /close-check-rumi 裡面的方法處理」「git branch 的問題依照 /git-fix 處理」，都記進 README 作業規則，不再問：
+  - 20261030、20261106 兩份 Drive 備份匯出成 docx，連同本機 /tmp 暫存（tmp.* 四個、wk43s、wk43d）打包，用 synology-agent-script `archive-move` 搬到 NAS `\\snoopy.synology.com\homes\rumilu\tmp\ClaudeTmp\todo-report-backups-20261106.zip`（SHA256 CFA54BFC…74219E2D 兩端相同，110 個檔），再 `drive delete` 兩份備份，`drive ls` 確認 My Drive 已無週報備份。
+  - `backup/todo-report-local-ca98c33`：upstream git-fix 已到 v0.6.0（本機 clone 原為 v0.4.4，先 `merge-ff` NAS 主樹到上游、本機 rebase 對齊 `af98469`），`branch-absorb.py` 量得 100% 已併入，用 wrapper `git-delete-branches` 收掉（`ok:true`，NAS／上游本來就沒有，本機分支與 origin 追蹤 ref 已移除）。
 
 ### 2026-10-30
 
@@ -27,7 +30,7 @@
   - 查到的進度：SVS PM 表 Oct 30 (WIP) 與 Oct 23 的 9.3.1 欄相同；SRM 時程表 10_30 未變；VPN milestone 14429 仍 5 張全關；SNM-307 仍 To do；UI autotest（NAS STATE）階段 3 的 32 個排除測項已修好 3 個（test_0057／0058／0066，另新增 test_0067）、剩 29 個，階段 4 新寫 FC600 魚眼測項 test_0069～0072 在 dev；SNQ 11/02 週報：績效考核 11/06 開始、要更新 2026 工作流程改善項目。
   - 使用者回答：Bug Status 自己手改好了（Assigned 2／Create 0／Verified 4／Re-do 0）；VPN plus server 已上架、已完成上架後檢查 → 移到 Completed；UI autotest 加測項完成數目（階段 3＋4 都寫）；Others 加績效事項；其餘不變。
   - 寫進線上週報：新工具 `tools/move_paras.py` 把 Ongoing 的 VPN plus server 四段原樣搬到 Completed（補「上架後檢查 - Done」），`replace_para.py`（新增第 7 個參數：第幾個同文段落）改標題、階段 3／4、Others。My Drive 試轉驗證後刪除；覆蓋前發現 modified_time 變了（內容比對 0 差異，推測開著文件自動存檔），改用新匯出重做，產出 XML 與前次完全相同後才覆蓋。覆蓋後 `cmp_docx.py`：只有預定段落變動，format diffs 0，comments 30、bookmarks 55、media 2、hyperlinks 945、colored shd 170 全同，permanent link 不變。
-  - 覆蓋前備份：My Drive `Rumi_2026_Weekly_Report_backup_20261030.odoc`（https://office.synology.com/oo/r/1AUvD7escAFZDWtONiu6hw02QwIXKxQm ），待使用者確認後刪。
+  - 覆蓋前備份：My Drive `Rumi_2026_Weekly_Report_backup_20261030.odoc`，2026-11-06 已歸檔到 NAS 後刪除（見 2026-11-06）。
 
 ### 2026-10-28
 
@@ -86,6 +89,4 @@
 
 ## Blockers
 
-- 本機 `backup/todo-report-local-ca98c33` 已多餘（內容已在上游 `4599972`；本機已對齊上游，該 commit 不在本機 master 歷史中），刪除指令 `git branch -D` 被 permission-lifecycle hook 擋下，需使用者手動執行：
-  `git -C ~/.claude/agent-space-rumi branch -D backup/todo-report-local-ca98c33`
 - 線上 weekly report 沒有編輯 API：寫入改用整份覆蓋（見 README「寫回線上文件」）。

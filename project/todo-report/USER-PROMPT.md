@@ -143,3 +143,13 @@ iOS 幫我把 VPN 和 DS router 分開並填上 release 的時間
 ---
 
 （AskUserQuestion 回答）Bug Status：先沿用 WK42 數字；Completed：寫 NA；SVS 時程：照預覽寫（Bug Verification 2 11/04～11/12、Official Release 1 11/17）；SRM 時程：更新日期＋新增兩項（VPN Plus server 1.4.13、SRM 1.3.2 nano4）；UI autotest：從這邊抓取進度 /home/jenkins/agent-workspace/synocam/synocam-web-ui-autotest → 照預覽寫（階段 3 已完成 3 項、階段 4 已完成 2 項）；其餘沿用 WK42
+
+---
+
+備份都依照 /close-check-rumi 裡面的方法處理
+幫我記錄下來不要再問
+
+---
+
+git branch 的問題依照 /git-fix 處理
+也是記錄下來

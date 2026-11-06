@@ -51,7 +51,7 @@ kind: project
     5. 覆蓋：`office import Rumi_2026_Weekly_Report.docx --parent 926001061303482860 --conflict-action overwrite`。同資料夾同名會覆蓋原 odoc 內容，file_id 與永久連結不變；上傳的 docx 原檔會自動進垃圾桶。
   - 新增一週（2026-11-06 WK43 起改用，取代上面 3～4 步）：`python -I tools/clone_week.py wr.docx <指令檔> out.docx <上週 如 WK43>`：把上週整段原樣複製到上週標題前（書籤、註解範圍拿掉，超連結與格式全留），再依指令檔（`set`／`del`／`after`，用法見腳本開頭）改段，同時轉螢光 shd；不必再改寫死的段落編號。後續流程同下方「改既有某一段」（試轉 → cmp → 刪試轉 → 確認 modified_time → 備份 → 覆蓋 → cmp）。cmp 預期：只多新週次段落，bookmarks +1（新標題）、hyperlinks 增加數＝複製段的連結數，其餘全同。
   - 驗證：覆蓋後再 export 成 docx，和步驟 1 的 wr.docx 比：新週次之前、上週標題之後的段落逐段 pPr／rPr 與文字 0 差異；新週次段落與上週樣板比；註解、書籤、圖片、超連結、螢光標記數量相同（WK42：13／3333 段 0 差異，comments 30、bookmarks 55、media 2、hyperlinks 944、highlights 171）。`w:pict` 會變 `w:drawing`，圖片數不變，無害。
-  - 驗證通過後刪掉 My Drive 上的暫存 odoc；備份保留到使用者確認不需要。
+  - 驗證通過後刪掉 My Drive 上的暫存 odoc。覆蓋前備份與本機暫存不必問使用者，依 `/close-check-rumi` 收尾規則處理：備份 odoc 匯出成 docx，連同暫存打包，用 synology-agent-script `archive-move` 搬到 NAS（SHA256 驗證），再 `drive delete` 備份（2026-11-06 使用者裁示）。
   - 多人共用文件（Auto 會議）只插幾段時：用 `tools/insert_paras.py <匯出 docx> <文字檔> <輸出 docx> <區塊標題字> <錨點段落開頭>`，新段落接在錨點後、格式照錨點，其他段落不動。流程：匯出 → 插入 → 用暫存名 import 到 My Drive 試轉、再匯出，跑 `tools/cmp_docx.py` 比對 → 刪試轉檔 → 覆蓋前重新匯出、`drive get` 看 modified_time 沒變（有變就用新匯出重做，避免蓋掉別人剛寫的）→ 備份 → 輸出檔命名成線上文件同名 .docx，`--conflict-action overwrite` 覆蓋 → 再匯出跑 cmp_docx。Auto 會議文件 parent 資料夾 ID：727155303564492049。
   - 改既有某一段（例：拆成兩項、改日期）：`tools/replace_para.py <匯出 docx> <文字檔> <輸出 docx> <起點段落開頭 如 WK42[> <終點段落開頭 如 WK41[> <原段落全文>`，在起訖之間把全文相符的唯一段落換成文字檔各行（行內用 Tab 分 run，各 run 沿用原段落對應 run 的格式），清單層級照原段落、自動編號會自己順延。後續流程同上一條（試轉 → cmp → 刪試轉 → 確認 modified_time → 備份 → 覆蓋 → cmp）。週報 parent 資料夾 ID：926001061303482860。注意 import docx 會產生同名 .docx 與 .odoc 兩個檔，試轉要 export 的是 .odoc 的 permanent_link，兩個都要刪（import 輸出有 `deletedOriginal` 時 .docx 已自動刪掉，只剩 .odoc；刪完用 `drive ls` 確認）。同文段落有好幾個（例：POE 與 Others 都是「NA」）時，第 7 個參數給區間內第幾個（從 1 起）。
   - 整塊搬段落（例：Ongoing 某項完成移到 Completed）：`tools/move_paras.py <匯出 docx> <輸出 docx> <起點段落開頭> <終點段落開頭> <第一段全文> <段數> <錨點段落全文> <錨點是區間內第幾個同文段落> [補段文字檔]`，原段落 XML 原樣搬到錨點後（超連結、格式都保留），補段格式照錨點；搬完要改標題字再接 replace_para。後續流程同上。
@@ -62,4 +62,5 @@ kind: project
 
 - 讀取、蒐集資料（本機檔案、synoagentcli 匯出線上文件、WorkPlus 等）可以直接做，不必先問
 - 寫回本專案（STATE／items／reports／meetings 等檔案，含 commit／push）可以直接做，不必先問
+- 備份、暫存檔依 `/close-check-rumi` 收尾規則處理，git 分支問題依 `/git-fix` 處理，都不必先問（2026-11-06 使用者裁示）
 - 專案以外的內容（Synology Office 的 weekly report、會議記錄，或其他要寫進外部系統／貼回線上文件的內容）：先整理好要寫的內容給使用者看，經使用者確認後才寫入或交給使用者貼上
