@@ -135,3 +135,11 @@ iOS 幫我把 VPN 和 DS router 分開並填上 release 的時間
 ---
 
 （AskUserQuestion 回答）週次：更新 WK42；Bug Status：我剛剛手動改好了；VPN plus server：已上架 已完成上架後檢查 → 移到 Completed；UI autotest：加上測項完成數目就可以 → 階段 3＋階段 4 都寫；其他：Others 加績效事項
+
+---
+
+協助我更新這禮拜的週報
+
+---
+
+（AskUserQuestion 回答）Bug Status：先沿用 WK42 數字；Completed：寫 NA；SVS 時程：照預覽寫（Bug Verification 2 11/04～11/12、Official Release 1 11/17）；SRM 時程：更新日期＋新增兩項（VPN Plus server 1.4.13、SRM 1.3.2 nano4）；UI autotest：從這邊抓取進度 /home/jenkins/agent-workspace/synocam/synocam-web-ui-autotest → 照預覽寫（階段 3 已完成 3 項、階段 4 已完成 2 項）；其餘沿用 WK42

@@ -49,6 +49,7 @@ kind: project
     3. `python -I tools/gen_wk_docx.py x/ <週報 md，去掉第一行註解> wk.docx`：以上週段落為樣板產生新週次，每段沿用上週對應段落的 pPr（清單 numId／ilvl、行距）與 run 格式。樣板對照表在腳本的 `tmpl`，結構有增減時要改；腳本目前寫死 WK42 的超連結 rel 前綴與 WK41 標題段落編號，下一週要跟著改。
     4. `python -I tools/splice_week.py wr.docx wk.docx Rumi_2026_Weekly_Report.docx WK43 WK42`：把新週次插在上週標題前（已存在就整段取代），並把 Synology 匯出的螢光筆 `<w:shd w:fill="#fff001"/>` 轉成標準 shd——不轉的話 import 會把全文 171 處螢光標記全部丟掉。
     5. 覆蓋：`office import Rumi_2026_Weekly_Report.docx --parent 926001061303482860 --conflict-action overwrite`。同資料夾同名會覆蓋原 odoc 內容，file_id 與永久連結不變；上傳的 docx 原檔會自動進垃圾桶。
+  - 新增一週（2026-11-06 WK43 起改用，取代上面 3～4 步）：`python -I tools/clone_week.py wr.docx <指令檔> out.docx <上週 如 WK43>`：把上週整段原樣複製到上週標題前（書籤、註解範圍拿掉，超連結與格式全留），再依指令檔（`set`／`del`／`after`，用法見腳本開頭）改段，同時轉螢光 shd；不必再改寫死的段落編號。後續流程同下方「改既有某一段」（試轉 → cmp → 刪試轉 → 確認 modified_time → 備份 → 覆蓋 → cmp）。cmp 預期：只多新週次段落，bookmarks +1（新標題）、hyperlinks 增加數＝複製段的連結數，其餘全同。
   - 驗證：覆蓋後再 export 成 docx，和步驟 1 的 wr.docx 比：新週次之前、上週標題之後的段落逐段 pPr／rPr 與文字 0 差異；新週次段落與上週樣板比；註解、書籤、圖片、超連結、螢光標記數量相同（WK42：13／3333 段 0 差異，comments 30、bookmarks 55、media 2、hyperlinks 944、highlights 171）。`w:pict` 會變 `w:drawing`，圖片數不變，無害。
   - 驗證通過後刪掉 My Drive 上的暫存 odoc；備份保留到使用者確認不需要。
   - 多人共用文件（Auto 會議）只插幾段時：用 `tools/insert_paras.py <匯出 docx> <文字檔> <輸出 docx> <區塊標題字> <錨點段落開頭>`，新段落接在錨點後、格式照錨點，其他段落不動。流程：匯出 → 插入 → 用暫存名 import 到 My Drive 試轉、再匯出，跑 `tools/cmp_docx.py` 比對 → 刪試轉檔 → 覆蓋前重新匯出、`drive get` 看 modified_time 沒變（有變就用新匯出重做，避免蓋掉別人剛寫的）→ 備份 → 輸出檔命名成線上文件同名 .docx，`--conflict-action overwrite` 覆蓋 → 再匯出跑 cmp_docx。Auto 會議文件 parent 資料夾 ID：727155303564492049。
