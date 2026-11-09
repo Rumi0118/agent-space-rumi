@@ -51,3 +51,13 @@ items/todo-sgb-publish-stale-head-deletes-peer-files-20261022.md | simply-1 | no
 ## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
 
 simply-1 | no | evidence: items/todo-sgb-publish-stale-head-deletes-peer-files-20261022.md:18-19; SPEC §2.4, §4 | deviation: The "reject abnormally large deletions" heuristic has no source. The sourced descendant-of-upstream check and taking the base from `read -Ref` can replace it.
+
+## 2026-11-09 同型事件追加：token-saving 的 STATE.md 被舊 base 上傳倒退（efe84814）
+
+來源 item：agent-workspace `asset-maintain/token-saving/items/todo-state-row-regressed-by-stale-base-publish-20261031.md`（/auto-project-run token-saving --run，依該項 2026-11-06 使用者裁示「只做第 2 點」）。
+
+- 現象：agent-workspace 的 `efe84814`（2026-10-31 00:30，只改 token-saving `STATE.md`，+2/-1，訊息「index row for local-queue Handoff cancel item」）以 `0e8370c7`（2026-10-30 15:52，把 python-bytecode item 封存為 done）之前的 STATE.md 為底上傳：已完成表那一列被拿掉、待辦表的 python-bytecode 列被加回來，item 檔仍在 `archive/`，一致性檢查出現 `ORPHANED archive/done-python-bytecode-...` 與 `DANGLING items/todo-python-bytecode-...`。
+- 同型：`6e07f0d3`（2026-10-30）「Restore concurrent edits regressed by stale-base publishes」。與本項（整批刪 peer 檔案）都是以過時的 base 上傳，只是這次倒退的是單一檔案的內容，不是刪檔。
+- 已知與未知：已知 efe84814 以舊版 STATE.md 為底；**不知道**它走哪條上傳路徑（是否沒帶 `-BaseCommit`、`.basehash` 是否在舊 clone 讀的），遠端 `-Action log` 取不到該 commit 的上傳參數。
+- 建議方向（待 Plan 決定，沿用上一節的來源，不新增限制）：單檔上傳（`sync-upload-ahead` 的單檔修改）在 `-BaseCommit` 或 `.basehash` 對不上上游 tip 的目前內容時要拒絕；呼叫端的 base 一律取 `read -Ref` 印出的 `ref-commit`。
+- 本專案側：token-saving 在發布前後各跑一次 `check_state_items_consistency.py`（auto-project-run review-2 已規定），本次就是這樣發現。
