@@ -338,7 +338,7 @@
 | [token-saving 的 step4-vs-spec-3-2-drift 在 /gate-qa 第 4 輪因 qa-21 no 非收斂停止、gate notes 未個別開 todo、agent-workspace 有 synocam 他人 WIP 未同步](items/close-check-rumi-item-20261028-150000-a3f7-step4-drift-gate-qa21-stop-and-unfiled-gate-notes.md) | pending |
 | [agent-workspace 有 synocam phase3 CI run52 進行中的未追蹤檔，本輪 /close-check-rumi 步驟 2 跳過未同步](archive/close-check-rumi-item-20261028-104611-6704-synocam-p3-ci-run52-live-wip.md) | 已解決 2026-11-03：NAS agent-workspace `git status --porcelain` 為空、HEAD 2f6cd843＝origin/master（ahead 0／behind 0），他人 WIP 已由 git-fix 存入備份分支 backup/pre-sync-20261103-013500 後對齊（reverify.py RESOLVED） |
 | [sync-upload-ahead 被 NOISE_REFUSED 拒絕時，檔案已經上傳到 NAS 主工作樹，留下未追蹤殘檔](items/close-check-rumi-item-20261028-110007-6014-sync-upload-ahead-noise-refused-leaves-uploaded-file.md) | pending |
-| [agent-framework 本機 clone 與 NAS 分岔 1/1（8765c3e 與 0acad43 tree 相同）：已備份並對齊](items/close-check-rumi-item-20261028-110007-8551-framework-local-recommit-identical-tree-backed-up.md) | pending |
+| [agent-framework 本機 clone 與 NAS 分岔 1/1（8765c3e 與 0acad43 tree 相同）：已備份並對齊](archive/done-close-check-rumi-item-20261028-110007-8551-framework-local-recommit-identical-tree-backed-up.md) | 已解決（2026-11-09 重驗：8765c3e 與 0acad43 `git diff --stat` 無輸出、tree 相同，0acad43 已在 origin/master；備份分支已不存在，reverify 判 RESOLVED） |
 | [本機 agent-space-rumi clone DIVERGED（本地獨有 7 commit，疑為併發 session 的 Contract review），本輪未對齊](archive/close-check-rumi-item-20261028-111500-3ea9-local-space-clone-diverged-7-ahead-concurrent-contract-review.md) | 已解決（2026-10-28：reverify.py 判 RESOLVED；本機 master == origin/master d93662d，舊 HEAD 225838d 由備份分支 backup/pre-sync-20261028-134900 保留，見 close-check-rumi-item-20261028-135500-62db） |
 | [本機 agent-framework clone 因 execute-item hook 執行期 log 未追蹤而 DIRTY，`/framework-install` 拒絕](archive/close-check-rumi-item-20261028-111501-0df4-local-fw-clone-dirty-execute-item-hook-logs.md) | 已解決（2026-10-29 重驗：clean-runtime 後本機 agent-framework sync-status＝OK、`git status` 無 hook log，`/framework-install` 已補齊部署） |
 | [permission-lifecycle 的 execution-log 自 2026-10-28 10:14 起停止寫入，本輪 /permissions-organize 審核窗口無資料](items/close-check-rumi-item-20261028-113217-213f-permission-lifecycle-logs-silent-since-1014.md) | pending |
@@ -436,6 +436,8 @@
 | [2026-11-09 git-fix：agent-framework 6 條衝突分支以 bundle 關閉，3 條進行中分支保留](items/close-check-rumi-item-20261109-113030-7e81-gitfix-six-branches-bundled-three-in-progress-kept.md) | pending |
 | [claude-allow-click 上游的 PNG 樣板與 exe 被文字轉碼損壞（v1.11.0 的 v7/v8 圖、dist exe、舊 v5 圖）](items/close-check-rumi-item-20261109-113030-f458-claude-allow-click-binaries-corrupted-on-upstream.md) | pending |
 | [2026-11-09 步驟 3：git-fix 留下的備份分支與 claude-allow-click 後續事項](items/close-check-rumi-item-20261109-112500-c3f7-gitfix-0001-leftover-backup-branches-and-allow-click-notes.md) | pending |
+| [二進位檔經 git-sync-upload-ahead 同步後損毀：根因是 wrapper 把 blob 當 UTF-8 文字改寫（PNG／exe 在上游已壞）](items/close-check-rumi-item-20261109-122300-a91c-git-sync-upload-ahead-text-normalizes-binary-blobs.md) | pending |
+| [備份分支 5a3e／e5f6 所指的 13 個 commit 現已無分支引用（只剩 dangling object），內容是否需要尚未裁示](items/close-check-rumi-item-20261109-122400-d52e-backup-branches-5a3e-e5f6-deleted-commits-dangling-only.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
