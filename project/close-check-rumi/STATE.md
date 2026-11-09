@@ -438,6 +438,8 @@
 | [2026-11-09 步驟 3：git-fix 留下的備份分支與 claude-allow-click 後續事項](items/close-check-rumi-item-20261109-112500-c3f7-gitfix-0001-leftover-backup-branches-and-allow-click-notes.md) | pending |
 | [二進位檔經 git-sync-upload-ahead 同步後損毀：根因是 wrapper 把 blob 當 UTF-8 文字改寫（PNG／exe 在上游已壞）](items/close-check-rumi-item-20261109-122300-a91c-git-sync-upload-ahead-text-normalizes-binary-blobs.md) | pending |
 | [備份分支 5a3e／e5f6 所指的 13 個 commit 現已無分支引用（只剩 dangling object），內容是否需要尚未裁示](items/close-check-rumi-item-20261109-122400-d52e-backup-branches-5a3e-e5f6-deleted-commits-dangling-only.md) | pending |
+| [2026-11-09 第二輪 close-check：framework 與 space-rumi 本機 clone 被並行 session 改動，4 條 WIP 備份分支待原 session 合併](items/close-check-rumi-item-20261109-133640-03bf-active-session-wip-backups-framework-and-space-clones.md) | pending |
+| [archive-move 遇到超過 260 字元的路徑失敗，apr-ts-20261103 暫存區（1.1G）改放在 .trash 待封存](items/close-check-rumi-item-20261109-133640-0df9-archive-move-fails-on-long-paths-apr-ts-in-trash.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
