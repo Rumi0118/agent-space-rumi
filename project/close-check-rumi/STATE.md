@@ -443,6 +443,8 @@
 | [agent-framework 仍留 17 條三層已同步但未收斂的分支；rumi 一條備份分支改以 bundle 封存；NAS 上游曾領先一個 commit](items/close-check-rumi-item-20261109-170000-9b2e-gitfix-framework-17-branches-rumi-bundle-nas-upstream-ahead.md) | pending |
 | [claude-allow-click 好的 v7 版 exe 已部署到 10206-DT-016 桌面，新彈窗實測與 v8 樣板仍待在出現新彈窗的機器上做](items/close-check-rumi-item-20261109-152500-b3d1-claude-allow-click-v7-exe-deployed-new-popup-test-pending.md) | pending |
 | [synology-agent-script 的 archive-move 仍使用 Compress-Archive，超過 260 字元的路徑會失敗，尚無對應的維護待辦](items/close-check-rumi-item-20261109-152600-c4e8-archive-move-long-path-bug-still-in-script.md) | pending |
+| [2026-11-09 git-fix 以 bundle 關閉 3 條快照分支，agent-framework 另保留 16 條既有分支](items/close-check-rumi-item-20261109-153024-15da-git-fix-bundles-and-kept-branches-20261109.md) | pending |
+| [agent-space-rumi 他人未提交的 auto-project-run run-mode stop guard WIP 已備份到 backup/pre-sync-20261109-072125-clone，待原 session 併回](items/close-check-rumi-item-20261109-153024-58d3-space-auto-project-run-stop-guard-wip-backup-branch.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
