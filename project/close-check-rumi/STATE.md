@@ -430,11 +430,12 @@
 | [agent-framework 四個未完全併入 master 的分支已封成 bundle，內容仍待人工判斷是否要撿回](items/close-check-rumi-item-20261105-190000-f4b1-framework-four-unmerged-branches-closed-as-bundles.md) | pending |
 | [agent-framework 2026-11-05 的 local-queue WIP 備份分支、token-saving 子 agent 觀察與已搬走的 apr-ts 暫存目錄，需人工決定去留](items/close-check-rumi-item-20261105-203000-9a7c-framework-wip-backup-branches-and-ts-subagent-notes.md) | pending |
 | [2026-11-06 /close-check-rumi 步驟 3：三個 repo 的 52 條殘留分支以 bundle 封存後三層刪除](items/close-check-rumi-item-20261106-001500-c7d2-three-repos-residual-branches-closed-as-bundles.md) | pending |
-| [2026-11-06 步驟 3：agent-workspace 本機 clone 有別的 session 正在寫入的未提交變更，未做 backup+align](items/close-check-rumi-item-20261106-001600-e8a1-aw-clone-dirty-live-session-writing-not-aligned.md) | pending |
+| [2026-11-06 步驟 3：agent-workspace 本機 clone 有別的 session 正在寫入的未提交變更，未做 backup+align](archive/close-check-rumi-item-20261106-001600-e8a1-aw-clone-dirty-live-session-writing-not-aligned.md) | resolved 2026-11-09：reverify 顯示 agent-workspace clone 已乾淨，步驟 3 已 backup+align |
 | [agent-workspace 的 NAS 主樹有 3 個未推上游的 commit（含本輪一個重複的 wiki-save commit），需處理](items/close-check-rumi-item-20261106-010500-b3e1-agent-workspace-nas-tree-unpushed-commits.md) | pending |
 | [git-fix 後留下的三個未吸收 WIP 備份分支（需合併裁示）](items/close-check-rumi-item-20261106-011500-c4d2-gitfix-unabsorbed-wip-branches.md) | pending |
 | [2026-11-09 git-fix：agent-framework 6 條衝突分支以 bundle 關閉，3 條進行中分支保留](items/close-check-rumi-item-20261109-113030-7e81-gitfix-six-branches-bundled-three-in-progress-kept.md) | pending |
 | [claude-allow-click 上游的 PNG 樣板與 exe 被文字轉碼損壞（v1.11.0 的 v7/v8 圖、dist exe、舊 v5 圖）](items/close-check-rumi-item-20261109-113030-f458-claude-allow-click-binaries-corrupted-on-upstream.md) | pending |
+| [2026-11-09 步驟 3：git-fix 留下的備份分支與 claude-allow-click 後續事項](items/close-check-rumi-item-20261109-112500-c3f7-gitfix-0001-leftover-backup-branches-and-allow-click-notes.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
