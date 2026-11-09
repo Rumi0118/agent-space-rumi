@@ -248,7 +248,7 @@
 | 2026-10-29 | git-sync-upload-ahead v1.4.0：NAS 主樹落後上游與本機分岔都由 wrapper 自己走完（merge-ff、rebase、verify-published），結尾對齊到已發布上游 tip，併入 4 項一併驗收（/gate-qa PASS 2026-10-29） | [archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md](archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md) |
 | 2026-11-09 | git-sync-upload-ahead 二進位安全上傳（v1.7.1）＋ claude-allow-click build.ps1 PNG 檔頭預檢與 v7 重新發布（v1.12.0，d9141c8）；原：git-sync-upload-ahead 要能二進位安全上傳，並在 claude-allow-click 的 build.ps1 加 PNG 檔頭預檢 | [todo-git-sync-upload-ahead-binary-safe-and-build-png-preflight-20261109](archive/todo-git-sync-upload-ahead-binary-safe-and-build-png-preflight-20261109.md) |
 
-## 待辦索引表（67 項）
+## 待辦索引表（68 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -319,6 +319,7 @@
 | 2026-11-03 | git-fix 的三層分支比對每次都手打 for-each-ref／ls-remote／join 迴圈 | [todo-git-fix-three-layer-branch-compare-script-20261103](items/todo-git-fix-three-layer-branch-compare-script-20261103.md) |
 | 2026-11-09 | claude-allow-click：把「截圖→逐張樣板比對信心值」做成固定 diag 腳本 | [todo-claude-allow-click-template-match-diag-script-20261109](items/todo-claude-allow-click-template-match-diag-script-20261109.md) |
 | 2026-11-09 | item.md 區段替換改成固定腳本：以行首 heading 定位，不用 `find` | [todo-item-section-replace-by-line-start-heading-20261109](items/todo-item-section-replace-by-line-start-heading-20261109.md) |
+| 2026-11-09 | todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109 | [todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109](items/todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109.md) |
 
 ## Blockers
 

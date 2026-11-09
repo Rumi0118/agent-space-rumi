@@ -24,3 +24,7 @@ manual: 讀 skill/synology-agent-script/script/synology-agent-script.ps1：(1) �
 1. wrapper 偵測到 RemoteRoot 以 Git for Windows 安裝根（例如 `C:/Program Files/Git`）開頭、後接 `/home/` 時，直接去掉前綴還原成 POSIX 路徑並印一行 NOTE，不中止；無法確定還原結果時才維持現行拒絕。
 2. 組發布訊息時，每個本機 commit 帶完整訊息（`%B`），或至少保留內文與 trailer；多個 commit 時依序列出。
 3. 兩項都補 tests/self 測試；走 `/project-run`。
+
+## 再發生紀錄
+
+- 2026-11-09：發布 agent-space-rumi 時現象 1 又發生一次，被改寫的 RemoteRoot 讓 NAS 那段被跳過；設 `MSYS_NO_PATHCONV=1` 後重跑才發布成功（`70b9880`）。此後的 `4b9d11b` 一開始就設了這個變數。
