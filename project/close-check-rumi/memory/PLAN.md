@@ -28,6 +28,8 @@
 
 > 2026-11-09 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-11-09T11:06+0800 重新快照，73 檔，內容與 2026-11-05 快照相同（僅 `feedback_gitlab_secret_scanner_url_pattern.md` 的 `[REDACTED]` 取代範圍微調），無 `_pending-removal.txt`；計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
 
+> 2026-11-09 補註（/close-check-rumi 步驟 2）：10202-DT-007 於 2026-11-09T15:14:53+0800 重新快照，72 檔，內容與同日 12:44:49 快照逐檔相同（只更新 `_snapshot.txt` 時間戳），沒有 `_pending-removal.txt`，也沒有機密（redacted=0）；計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
+
 ## 計畫表
 
 ### A. 跨機合併條目（11 條）
