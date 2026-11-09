@@ -1,7 +1,7 @@
 ---
 name: synology-agent-script
 description: Unified agent CLI for general local file operations on this machine (skills-* / memory-* / archive-move / guarded-replace / git-sync-* actions). Split out of synology-git-tools -- git-* and todo-* responsibilities live elsewhere (synology-git-backend.ps1 directly, or script-steward.ps1). Boundary: this script owns local file manipulation and plain (non-git) file transfer to NAS shares, plus the local-clone-vs-NAS sync orchestration (git-sync-*) that calls into the backend for its NAS-side leg; synology-git-backend.ps1 owns the git/ssh-backed mutations themselves. The two collaborate (e.g. skills-delete and git-sync-* both call into the backend) but don't duplicate each other's scope.
-version: v1.7.0
+version: v1.7.1
 metadata:
   asset_type: script
   asset_class: script
@@ -179,7 +179,11 @@ uploads a `LOCAL_AHEAD` clone's unique commits to the NAS via the backend's
 `sync-upload-ahead` action (content always read from the git-committed blob
 via `git show HEAD:<path>`, never the working tree, and force-normalized to
 LF -- `core.autocrlf` can silently reintroduce CRLF into a working-tree
-read) and then aligns the local clone onto the result.
+read) and then aligns the local clone onto the result. Since v1.7.1 the LF
+normalization applies to text only: a binary blob (one that holds a NUL byte
+or is not valid UTF-8, e.g. PNG or exe) is uploaded byte for byte, unchanged
+-- no CR/CRLF rewrite, no trailing LF (tests `binary-png-roundtrip-exact`,
+`binary-exe-roundtrip-exact`).
 
 `git-sync-upload-ahead -TempWorktree` (v1.3.6+, opt-in) forwards the switch to the backend's `sync-upload-ahead -TempWorktree` (publish via a throw-away detached worktree when the NAS main tree is dirty with unrelated changes; see synology-git-backend v2.15.0 for refusal rules and caveats). Without it nothing changes.
 

@@ -13,6 +13,7 @@
 # no-crlf-pollution case).
 #
 # Usage: -Only git-show-lf-normalization | trailing-blank-lines-preserved |
+#               binary-png-roundtrip-exact | binary-exe-roundtrip-exact |
 #               filemap-and-delete-dispatch |
 #               local-align-after-success | dirty-worktree-aborts |
 #               force-forwarded | tempworktree-forwarded | base-commit-forwarded | diverged-refused | fetch-failed-refused |
@@ -331,6 +332,57 @@ if ($Only -eq 'trailing-blank-lines-preserved' -or $Only -eq 'all') {
         Remove-Item Env:\GSUA_STUB_CAPTURE_DIR -ErrorAction SilentlyContinue
         Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue
     }
+}
+
+# v1.7.1: a binary blob (holds a NUL byte, or is not valid UTF-8) must reach the backend byte for byte -- no UTF-8 decode, no
+# CR/CRLF->LF, no trailing LF. Before the fix a PNG's 0x89 became EF BF BD and every 0x0D was dropped.
+function Test-BinaryRoundtrip {
+    param([string]$Name, [byte[]]$Bytes)
+    $fx = New-BareFixture
+    $capDir = Join-Path $fx.tmp 'capture'
+    try {
+        Push-Location $fx.clone
+        try {
+            git config core.autocrlf false
+            [IO.File]::WriteAllBytes((Join-Path $fx.clone $Name), $Bytes)
+            git add -A
+            git commit -q -m "local ahead: binary $Name"
+        } finally { Pop-Location }
+
+        $env:GSUA_STUB_CAPTURE_DIR = $capDir
+        $cfgPath = New-StubConfig -TmpDir $fx.tmp -CaptureDir $capDir
+        $res = Invoke-GitSyncUploadAhead -ClonePath $fx.clone -ConfigPath $cfgPath
+        Write-Host $res.out
+        Assert-Equal 0 $res.exit_code "git-sync-upload-ahead invocation must succeed"
+
+        $reportPath = Join-Path $capDir 'report.json'
+        Assert-True (Test-Path $reportPath) "stub must have been invoked and written report.json"
+        if (Test-Path $reportPath) {
+            $report = Get-Content $reportPath -Raw -Encoding UTF8 | ConvertFrom-Json
+            $entry = $report.entries | Where-Object { $_.remote -eq $Name } | Select-Object -First 1
+            Assert-True ($null -ne $entry) "file-map must include an entry for $Name"
+            if ($entry) {
+                $want = (($Bytes | ForEach-Object { $_.ToString('x2') }) -join ' ')
+                $got = ((([string]$entry.hex) -split '\s+' | Where-Object { $_ }) -join ' ').ToLower()
+                Assert-Equal $want $got "uploaded $Name must be byte-identical to the committed blob"
+            }
+        }
+    } finally {
+        Remove-Item Env:\GSUA_STUB_CAPTURE_DIR -ErrorAction SilentlyContinue
+        Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+
+if ($Only -eq 'binary-png-roundtrip-exact' -or $Only -eq 'all') {
+    Write-Host "--- binary-png-roundtrip-exact ---"
+    # PNG signature + IHDR start, then lone CRs and invalid UTF-8 bytes
+    Test-BinaryRoundtrip -Name 'sample.png' -Bytes ([byte[]](0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a,0x00,0x00,0x00,0x0d,0x49,0x48,0x44,0x52,0xff,0xfe,0x0d,0x0d,0x80))
+}
+
+if ($Only -eq 'binary-exe-roundtrip-exact' -or $Only -eq 'all') {
+    Write-Host "--- binary-exe-roundtrip-exact ---"
+    # MZ header: every byte is valid ASCII, only the NUL bytes mark it as binary; CRLF and no trailing LF must survive
+    Test-BinaryRoundtrip -Name 'sample.exe' -Bytes ([byte[]](0x4d,0x5a,0x00,0x00,0x0d,0x0a,0x41,0x0d,0x0a,0x00,0x42))
 }
 
 # =========================================================================

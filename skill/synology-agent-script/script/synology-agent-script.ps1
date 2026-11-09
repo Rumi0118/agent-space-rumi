@@ -1,4 +1,4 @@
-# synology-agent-script.ps1  v1.7.0
+# synology-agent-script.ps1  v1.7.1
 # Unified agent CLI for general local file operations on this machine.
 # Split out of synology-git-tools.ps1 (v0.2.0): git-* and todo-* actions are dropped --
 # use synology-git-backend.ps1 directly for git-*, and script-steward.ps1 for todo-*.
@@ -42,6 +42,8 @@
 #   reported per branch and the action exits 1. Output: one JSON line with per-branch shas, missing_count and
 #   mismatch_count (git-fix Part A step 9 needs both 0) and stale_tracking (report only).
 #
+# v1.7.1 (binary-safe upload): git-sync-upload-ahead uploads a blob that holds a NUL byte or is not valid UTF-8 byte for byte;
+#   only text blobs get the CR/CRLF->LF and trailing-LF normalization (PNG/exe used to be corrupted).
 # v1.7.0 (branch convergence): git-delete-branches [-Bundle] ends a branch on all three layers, never forced (tips must agree,
 #   not checked out, never master/main); -Bundle first saves a restore-verified git bundle on the NAS (backend bundle-branch
 #   v2.31.0) and deletes only branches that were BUNDLED. git-sync-upload-ahead no longer opens backup/pre-sync-* or
@@ -1174,14 +1176,23 @@ function Do-GitSyncUploadAhead {
                 try { & cmd.exe /c "git show `"${headAtStart}:$path`" > `"$blobTmp`" 2>NUL" } finally { $ErrorActionPreference = $prevEAP }
                 if ($LASTEXITCODE -ne 0) { throw "git-sync-upload-ahead: git show ${headAtStart}:$path failed" }
 
-                $content = [Text.UTF8Encoding]::new($false).GetString([IO.File]::ReadAllBytes($blobTmp))
+                $blobBytes = [IO.File]::ReadAllBytes($blobTmp)
                 Remove-Item -LiteralPath $blobTmp -Force -ErrorAction SilentlyContinue
-                $content = ($content -replace "`r`n", "`n") -replace "`r", "`n"
-                if ($content.Length -gt 0 -and -not $content.EndsWith("`n")) { $content += "`n" }
-
                 $leafName = [IO.Path]::GetFileName($path)
                 $localTempPath = Join-Path $tempDir ([Guid]::NewGuid().ToString('N') + '-' + $leafName)
-                [IO.File]::WriteAllText($localTempPath, $content, [Text.UTF8Encoding]::new($false))
+                # v1.7.1: a blob that is not valid UTF-8, or holds a NUL byte, is binary (PNG, exe, ...): upload its bytes unchanged.
+                # Decoding it as text replaced 0x89 with EF BF BD and dropped 0x0D bytes, corrupting images and executables.
+                $content = $null
+                if ([Array]::IndexOf($blobBytes, [byte]0) -lt 0) {
+                    try { $content = [Text.UTF8Encoding]::new($false, $true).GetString($blobBytes) } catch { $content = $null }
+                }
+                if ($null -eq $content) {
+                    [IO.File]::WriteAllBytes($localTempPath, $blobBytes)
+                } else {
+                    $content = ($content -replace "`r`n", "`n") -replace "`r", "`n"
+                    if ($content.Length -gt 0 -and -not $content.EndsWith("`n")) { $content += "`n" }
+                    [IO.File]::WriteAllText($localTempPath, $content, [Text.UTF8Encoding]::new($false))
+                }
                 $fileMap += [ordered]@{ local = $localTempPath.Replace('\', '/'); remote = $path }
             }
 
@@ -1542,7 +1553,7 @@ function Do-GitSnapshotBackup {
 function Do-Describe {
     $manifest = [ordered]@{
         name    = 'synology-agent-script'
-        version = 'v1.7.0'
+        version = 'v1.7.1'
         actions = @(
             'describe',
             'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',

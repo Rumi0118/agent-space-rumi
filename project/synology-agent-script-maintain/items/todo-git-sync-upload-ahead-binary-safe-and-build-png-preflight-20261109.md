@@ -23,3 +23,11 @@ manual: 另需確認 build.ps1 已有 89504e47 檔頭預檢
 1. 在 `git-sync-upload-ahead` 對每個檔案先判斷是否為二進位（含 NUL 或非有效 UTF-8），二進位檔一律以位元組原樣 scp／寫入，不做解碼、換行轉換與補結尾換行；文字檔行為維持不變。
 2. 加回歸測試：把 PNG 與 exe 各一份走完整上傳流程，來回後 sha256 必須相同；文字檔 CRLF 行為另有案例。
 3. `utils/claude-allow-click/build.ps1` 在 pyinstaller 之前逐一檢查 `assets/*.png` 前四位元組為 `89504e47`，不符就中止並列出檔名。
+
+## 進度
+
+- 2026-11-09 建議 1、2 完成：synology-agent-script v1.7.1（commit `eabc9ce`）。blob 含 NUL，或 strict UTF-8 decoder 解碼失敗時，視為二進位，以 `WriteAllBytes` 原樣寫出；文字檔仍做 CR/CRLF→LF 並補結尾 LF。
+  - 回歸測試：`tests/git-sync-upload-ahead.tests.ps1 -Only binary-png-roundtrip-exact`（PNG 檔頭 + 單獨 CR + 非法 UTF-8）、`-Only binary-exe-roundtrip-exact`（MZ + NUL + CRLF，無結尾 LF）。上傳 bytes 必須與 blob 完全一致；修正前 RED 的輸出與實際損毀模式相同（`ef bf bd 50 4e 47 0a…`）。`-Only all` 21 案例 PASS（含 3 個 live SSH e2e）。
+  - `tests/self/upload-ahead-binary-safe.ps1` GREEN。run-self-tests 另有 7 個 RED，在 committed HEAD 基準上本來就存在，與本修正無關：掃描規則誤判 ssh／`C:\Users` 字樣，以及 `upload-ahead-publish-chain` 的 describe 清單停在 v1.3.9。
+- 建議 3（build.ps1 預檢）與重新發布 v7 樣板／exe：見 agent-knowledge `utils/claude-allow-click`，做完後再封存本 item。
+- 注意：12:45 另一個 session 對本 clone 執行 `reset` 到 `origin/master`，未 commit 的修正因此被洗掉，這次是重新套用。之後改動要盡早 commit。
