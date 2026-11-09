@@ -24,3 +24,11 @@ manual: 修復後以 od 檢查 PNG 開頭 89 50 4e 47、exe 開頭 4d 5a 90 00
 1. 先做 [[todo-git-sync-upload-ahead-binary-safe-and-build-png-preflight-20261109]]（wrapper 改為位元組原樣傳輸，加 sha256 來回測試）。
 2. 修好後，把好的 exe 與重裁的 v8 兩張 PNG 經修好的路徑發布到 agent-knowledge，並用 od 驗證檔頭。
 3. 與 f458 合併處理，完成後兩筆一起封存。
+
+## 進度
+
+- 2026-11-09 建議 1、2 完成：
+  - wrapper v1.7.1（agent-space-rumi `ef10066`）改成二進位檔原樣傳送，並加入 sha256 round-trip 回歸測試。
+  - 完好的 v7 樣板與 exe 由 v1.7.1 發布到 agent-knowledge `d9141c8`，檔頭與 sha256 都已驗證。
+  - 損毀的 v8 已移除，等待重新截圖。
+- 建議 3：等 f458 剩下的部署與 v8 重新截圖完成後，兩筆一起封存。

@@ -28,3 +28,16 @@ manual: exe 與 v5／v8 圖是否修復需以 od 檢查開頭 bytes（89 50 4e 4
 2. 工具修好後，把正確的 `always_allow_v7.png`／`allow_once_v7.png` 從 tarball 解出、`allow_once_v8.png` 向並行 session 的來源取回（或重新擷取），`allow_once_v5.png` 從 v1.6.0 之前的機器重新擷取或從舊 exe 的 `_MEIPASS` 抽出，exe 用桌面那份或重新跑 `build.ps1`，以 binary-safe 方式發布，然後用 `git cat-file -p origin/master:<path> | od -An -tx1 | head -1` 驗證簽章。
 3. 在使用者 `C:\Users\User` 的機器上，把修好的 exe 放到 `Desktop\claude-tools`。
 4. 用 /wiki-ingest 更新 `claude-allow-click` 的 wiki 頁：補上 v1.11.0 的樣板，以及「二進位檔被文字上傳弄壞」這個踩雷。
+
+## 進度
+
+- 2026-11-09 建議 1 完成：根因是 `synology-agent-script` v1.7.0 的 `git-sync-upload-ahead`（不是 backend 本身）會把 blob 轉成 UTF-8 文字。已修成 v1.7.1（agent-space-rumi `ef10066`），並加入 PNG／exe round-trip 回歸測試；見已封存的 synology-agent-script-maintain item `todo-git-sync-upload-ahead-binary-safe-and-build-png-preflight-20261109`。
+- 2026-11-09 建議 2 部分完成：agent-knowledge `d9141c8`（claude-allow-click v1.12.0）由 v1.7.1 發布。
+  - 從完好副本還原 v7 兩張樣板，檔頭為 `89504e47`。
+  - exe 換成完好版，sha256 為 `3ceb3fa2…`，上游與 NAS 逐位元組一致。
+  - 損毀的 v8 兩張已移除，沒有完好來源。`allow_once_v5` 已不在樣板清單。
+  - `build.ps1` 新增 PNG 檔頭預檢。
+- 尚未完成：
+  - 建議 3：在 `C:\Users\User` 那台 pull 並部署 exe，先用 v7 測試；比對不到時，由那台重新截圖做 v8，經 wrapper v1.7.1 上傳。
+  - 建議 4：/wiki-ingest。本輪的 inbox 筆記已存入，agent-workspace `bf6285a`。
+  - 以上做完後，與 a91c 一起封存。

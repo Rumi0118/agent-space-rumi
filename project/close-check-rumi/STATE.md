@@ -434,9 +434,9 @@
 | [agent-workspace 的 NAS 主樹有 3 個未推上游的 commit（含本輪一個重複的 wiki-save commit），需處理](items/close-check-rumi-item-20261106-010500-b3e1-agent-workspace-nas-tree-unpushed-commits.md) | pending |
 | [git-fix 後留下的三個未吸收 WIP 備份分支（需合併裁示）](items/close-check-rumi-item-20261106-011500-c4d2-gitfix-unabsorbed-wip-branches.md) | pending |
 | [2026-11-09 git-fix：agent-framework 6 條衝突分支以 bundle 關閉，3 條進行中分支保留](items/close-check-rumi-item-20261109-113030-7e81-gitfix-six-branches-bundled-three-in-progress-kept.md) | pending |
-| [claude-allow-click 上游的 PNG 樣板與 exe 被文字轉碼損壞（v1.11.0 的 v7/v8 圖、dist exe、舊 v5 圖）](items/close-check-rumi-item-20261109-113030-f458-claude-allow-click-binaries-corrupted-on-upstream.md) | pending |
+| [claude-allow-click 上游的 PNG 樣板與 exe 被文字轉碼損壞（v1.11.0 的 v7/v8 圖、dist exe、舊 v5 圖）](items/close-check-rumi-item-20261109-113030-f458-claude-allow-click-binaries-corrupted-on-upstream.md) | pending（2026-11-09 工具已修、v7＋exe 已重發 d9141c8；待另一台部署／v8 重截／wiki-ingest） |
 | [2026-11-09 步驟 3：git-fix 留下的備份分支與 claude-allow-click 後續事項](items/close-check-rumi-item-20261109-112500-c3f7-gitfix-0001-leftover-backup-branches-and-allow-click-notes.md) | pending |
-| [二進位檔經 git-sync-upload-ahead 同步後損毀：根因是 wrapper 把 blob 當 UTF-8 文字改寫（PNG／exe 在上游已壞）](items/close-check-rumi-item-20261109-122300-a91c-git-sync-upload-ahead-text-normalizes-binary-blobs.md) | pending |
+| [二進位檔經 git-sync-upload-ahead 同步後損毀：根因是 wrapper 把 blob 當 UTF-8 文字改寫（PNG／exe 在上游已壞）](items/close-check-rumi-item-20261109-122300-a91c-git-sync-upload-ahead-text-normalizes-binary-blobs.md) | pending（2026-11-09 wrapper v1.7.1 已修並重發；待與 f458 一起封存） |
 | [備份分支 5a3e／e5f6 所指的 13 個 commit 現已無分支引用（只剩 dangling object），內容是否需要尚未裁示](items/close-check-rumi-item-20261109-122400-d52e-backup-branches-5a3e-e5f6-deleted-commits-dangling-only.md) | pending |
 | [2026-11-09 第二輪 close-check：framework 與 space-rumi 本機 clone 被並行 session 改動，4 條 WIP 備份分支待原 session 合併](items/close-check-rumi-item-20261109-133640-03bf-active-session-wip-backups-framework-and-space-clones.md) | pending |
 | [archive-move 遇到超過 260 字元的路徑失敗，apr-ts-20261103 暫存區（1.1G）改放在 .trash 待封存](items/close-check-rumi-item-20261109-133640-0df9-archive-move-fails-on-long-paths-apr-ts-in-trash.md) | pending |
