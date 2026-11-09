@@ -445,6 +445,7 @@
 | [synology-agent-script 的 archive-move 仍使用 Compress-Archive，超過 260 字元的路徑會失敗，尚無對應的維護待辦](items/close-check-rumi-item-20261109-152600-c4e8-archive-move-long-path-bug-still-in-script.md) | pending |
 | [2026-11-09 git-fix 以 bundle 關閉 3 條快照分支，agent-framework 另保留 16 條既有分支](items/close-check-rumi-item-20261109-153024-15da-git-fix-bundles-and-kept-branches-20261109.md) | pending |
 | [agent-space-rumi 他人未提交的 auto-project-run run-mode stop guard WIP 已備份到 backup/pre-sync-20261109-072125-clone，待原 session 併回](items/close-check-rumi-item-20261109-153024-58d3-space-auto-project-run-stop-guard-wip-backup-branch.md) | pending |
+| [hook 的 synology-git-backend 常駐授權會放行整串複合指令，不只 backend 那一段](items/close-check-rumi-item-20261109-154200-6e2a-standing-auth-whitelists-whole-compound-command.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
