@@ -24,6 +24,8 @@
 
 > 2026-11-05 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-11-05T18:22+0800 重新快照，73 檔，內容與 16:54 快照逐檔相同（只有既有 2 處 `[REDACTED]`），無 `_pending-removal.txt`；計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
 
+> 2026-11-09 補註（/close-check-rumi 步驟 2）：10202-DT-007 於 2026-11-09T11:08:43+0800 重新快照，72 檔（較 2026-11-05T16:34:53 快照多 1 檔：`C--ClaudeCode/feedback_check_user_prompt_before_asking.md`。內容是「ASK 前先 grep 專案 USER-PROMPT.md／SPEC，office 文件用本機 synoagentcli 讀」，依歸類判準屬做法規則，應於 --apply 時歸入 `project-run` 或 `execute-item` SKILL（提問前查 USER-PROMPT）與 wiki（synoagentcli），之後從 MEMORY 移除。`C--ClaudeCode/MEMORY.md` 索引多了這一行。`C--ClaudeCode/project_framework_install_test_separate_machine.md` 內容更新，新增 2026-11-06 使用者同意本機可跑 /framework-install 的例外；這是機器專屬事實，留在 MEMORY）。其餘檔案不變，沒有 `_pending-removal.txt`，也沒有機密（redacted=0）。本表 10202-DT-007 部分維持上方 13:58 補註的狀態：執行 --apply 前需重跑不帶參數的 `/memory-consolidate` 併入。
+
 ## 計畫表
 
 ### A. 跨機合併條目（11 條）

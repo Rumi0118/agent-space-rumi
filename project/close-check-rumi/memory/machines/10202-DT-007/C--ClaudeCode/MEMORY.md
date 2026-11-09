@@ -16,7 +16,7 @@
 - [/wiki-save 一律整個對話串四段皆備](feedback_wiki_save_full_conversation_scope.md) — 不論直接呼叫或被 close-session-check 等 Completion 步驟間接觸發，都要濃縮整段對話四段，不能只交付觸發它的單一觀察。
 - [claude-skills 上游回滾到 rumilu/claude-skills.git](project_rumilu_claude_skills_rollback.md) — 2026-09-21 hop-2 從 snq/agent-workspace 改回 rumilu，只留 master；repo 內文件尚未同步。
 - [snq/agent-workspace 重新設計只留 master](project_snq_agent_workspace_single_master_branch.md) — 使用者已定案：不做 per-person branch，日後重新搬遷時預設單一 master。
-- [agent-framework Install 實機測試不在本機做](project_framework_install_test_separate_machine.md) — 本機正用於框架建構本身，真的切 junction 部署測試使用者要用另一台電腦做。
+- [agent-framework Install 實機測試不在本機做](project_framework_install_test_separate_machine.md) — 原則上部署測試用另一台；2026-11-06 使用者同意本機可跑 /framework-install 核對版本。
 - [多個需要手動操作要一次整合問完](feedback_consolidate_blocked_asks_into_one.md) — hook 擋下等需要使用者動手的步驟若不只一條，一次列清單問完，不要逐條擋、逐條問。
 - [存檔+加ref 的最小指令不要自行加分析備註](feedback_dont_editorialize_simple_save_requests.md) — 交付內容只含原文+必要 metadata 一行，不要加「待裁決」欄位或交叉比對分析段落把簡單存檔搞複雜。
 - [agent-workspace／agent-space-rumi 發布常駐授權](feedback_auto_publish_workspace_space_rumi.md) — 這兩個 repo 有要求 commit/push 時走 synology-git-backend 直接發布（含強制旗標，核對判準後），不要再問；hook v1.22.0 已放行。
@@ -25,3 +25,4 @@
 - [agent-knowledge repo 的 synology-git-backend 連線參數](reference_agent_knowledge_synology_git_backend_identity.md) — RemoteRoot /home/jenkins/agent-knowledge，host/port/user/key 同 claude-skills/agent-framework；本機無 local clone。
 - [臨時展開的專案工作要當下開 item](feedback_adhoc_work_needs_item_record.md) — 裝模型／跑對照／停 Worker 這類不在既有 item 範圍的工作，同意後先開 item 寫 State Tracker 再動手；腳本結果放進專案不放本機暫存。
 - [sgb：TempWorktree 後 write-commit 會 rebase 衝突](reference_sgb_writecommit_after_tempworktree_needs_mergeff.md) — 先 merge-ff；卡住用 write + rebase-continue；record-command 的 -ItemPath 參數撞名要包 bash -c。
+- [問之前先查 USER-PROMPT／synoagentcli 可讀 office](feedback_check_user_prompt_before_asking.md) — ASK 前 grep 專案 USER-PROMPT.md／SPEC，已答過就寫進 item 不再問；office 文件用本機 synoagentcli 讀。
