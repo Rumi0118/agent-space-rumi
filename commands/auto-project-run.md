@@ -128,7 +128,7 @@ AskUserQuestion 只用來問真正需要使用者決定的事（範圍、取捨�
 
 對判定為「已完成」「前提已不成立」「併入別的 item」的項目，依 `[[asset-set]]` project-kind 慣例。先跑一次 `python3 skills/project-run/script/check_archive_prefixes.py`（agent-framework 根目錄下的腳本）：exit 0 才往下封存；exit 1（asset-set 的前綴集合已與封存腳本不同）或 exit 3（無法解析）時，不憑猜測封存，把差異記成機制 item（已有就追加），並以 BLOCKED 結束封存這一步。
 
-1. 依判定結果的前綴封存，用 `skills/project-run/script/archive_item.py`（agent-framework；用法、`--prefix`、`--base`、`--rename` 見 `[[project-run]]` SKILL 第 9 節）。`dropped-` 與 `merged-` 要先在 item 檔內補上原因與日期、或併入目標的相對連結，再封存。
+1. 依判定結果的前綴封存，用 `skills/project-run/script/archive_item.py`（agent-framework；用法、`--prefix`、`--base` 見 `[[project-run]]` SKILL 第 9 節）。`dropped-` 與 `merged-` 要先在 item 檔內補上原因與日期、或併入目標的相對連結，再封存。
 2. `STATE.md` 對應列移到已完成表，摘要欄補一句結案依據（日期＋證據，例如 commit、檔案路徑、實測結果；`dropped-` 寫原因，`merged-` 寫併入的 item）。
 3. 封存前、後各跑一次 `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath <專案根目錄>`（沒有 PowerShell 時用 `python3 skills/project-run/script/check_state_items_consistency.py <專案根目錄>`；`items/`、`archive/` 在子資料夾時加 `-Base`／`--base <資料夾>`）。這次動作造成的 ORPHANED／DANGLING 要修到沒有；封存前就存在的發現不在這次修，記成一個獨立的 todo item。
 

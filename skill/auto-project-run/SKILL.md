@@ -14,7 +14,7 @@ Deterministic helper for the personal command `commands/auto-project-run.md`; sh
 
 ## Archiving and the prefix check
 
-The archive mechanics (`archive_item.py`, including `--base` and `--rename`, and `check_archive_prefixes.py`) are not shipped here: they belong to [[project-run]] (`skills/project-run/script/`, SKILL section 9), where `/project-run` closeout and `/auto-project-run` review-2 both use them.
+The archive mechanics (`archive_item.py`, including `--base`, and `check_archive_prefixes.py`) are not shipped here: they belong to [[project-run]] (`skills/project-run/script/`, SKILL section 9), where `/project-run` closeout and `/auto-project-run` review-2 both use them.
 
 ## list_runnable.py
 
