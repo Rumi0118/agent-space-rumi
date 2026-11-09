@@ -88,3 +88,9 @@ simply-1 | no | evidence: items/todo-fresh-project-copy-fetch-and-baseline-rerea
 
 - 再次發生：project-running-maintain 的 `/auto-project-run` review 整輪在本機快照 `C:\tmp\prm1029\asset-maintain`（另做 `git init` 只為追差異）上改檔，發布 4 次，每次都手寫同一串：`git status --porcelain -uall` → Python 組 FileMap JSON（local／remote 對應）→ 寫 MessageFile → `sync-upload-ahead -TempWorktree -BaseCommit <上次 commit>` → `verify-published` → 快照 commit。單次 27～143 個檔案。
 - 固化方向同建議下一步：給快照目錄與遠端子目錄，自動依差異產 FileMap／DeletePaths、帶上次發布的 commit 當 BaseCommit，發布後自動 verify-published 並把快照標為已發布。
+
+## 追加（2026-11-09，/close-check-rumi 步驟 1 Intent 2）
+
+- 第三次發生：agent-workspace `asset-maintain/token-saving` 的 `/auto-project-run` review（2026-11-03～11-09），在本機快照 `C:\Users\Synology\.claude\tmp\apr-ts-20261103` 用兩份副本（發布前 `cmp24`、修改後 `tip24`）以 Python `filecmp` 比對組 FileMap，另需排除不發布的目錄（22 個超限 cut 目錄）與 `__pycache__`，再 `sync-upload-ahead -TempWorktree -BaseCommit`。同一段腳本手寫十多版（`fm2.json`～`fm24.json`、`mkfm24.py`），最後一次 233 檔，發布 commit `e0364e8d`。
+- 本次新增的需求：helper 需支援「排除清單」（不發布的子目錄／檔名樣式），以及「以兩份目錄比對」而非依賴 `git init` 追差異。
+- 依 Session 收尾要求只記錄，不動手實作。
