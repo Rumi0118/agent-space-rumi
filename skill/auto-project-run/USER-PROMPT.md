@@ -221,3 +221,15 @@ AskUserQuestion「要走 /project-run 的 item，也要先讓本地佇列把工�
 > 公用機制和私人習慣分界在 SPEC
 > SPEC 裡面的內容應該都在  /home/jenkins/agent-framework
 > 我自己個人習慣才歸到 /home/jenkins/agent-space-rumi/commands/auto-project-run.md
+
+## 2026-11-09（run 模式半途停下，改用 hook 擋，與 project-run 分開）
+
+> 他已經是新 session 我只下了第一段話
+> 就是 token-saving --run，所以不會有過往 CONTEXT 汙染問題
+>
+> 下面是他的回應
+> 依照 /simply-check 的前提我應該怎麼修正機制避免一樣問題再發生
+
+> project-run 是公用的在 /home/jenkins/agent-framework 用 framework-install
+> auto-project-run 是我個人使用習慣在 /home/jenkins/agent-space-rumi 用 space-install
+> 可以用 hook 但是兩個不要混在一起

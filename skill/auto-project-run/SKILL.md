@@ -1,7 +1,7 @@
 ---
 name: auto-project-run
-description: Script of the personal /auto-project-run command. Ships list_runnable.py, which lists the runnable items for run mode step run-1. The archive mechanics live in [[project-run]].
-version: v0.6.0
+description: Script and Stop hook of the personal /auto-project-run command. Ships list_runnable.py, which lists the runnable items for run mode step run-1, and a Stop hook that keeps a --run going until RUNNABLE-COUNT 0. The archive mechanics live in [[project-run]].
+version: v0.7.0
 metadata:
   asset_type: script
   asset_class: skill
@@ -30,13 +30,18 @@ Run mode step run-1. Read-only. Walks `items/` (base inferred from `STATE.md` li
 
 Output: `RUNNABLE <path>` or `SKIP <reason> <path>` per item, then `RUNNABLE-COUNT <N>`. Exit 0; 2 on bad arguments or a base that cannot be inferred.
 
+## hook-stop-auto-run-guard.ps1
+
+Stop hook, registered by the space repo's hook manifest and deployed by `/space-install`. Reads only the session transcript named in the hook input. When the last human-typed prompt is `/auto-project-run` with `--run` among its args and no tool result after it holds a line that is exactly `RUNNABLE-COUNT 0`, it prints `{"decision":"block","reason":...}`; the reason names the next steps (run-4, run-6, run-7). Any other case prints nothing. A later human prompt releases it. It is independent of the shared [[project-run]] hooks and reads none of their files.
+
 ## Provenance and limits
 
-- Python 3 standard library only, pure ASCII, forward-slash relative paths.
+- `list_runnable.py`: Python 3 standard library only. `hooks/hook-stop-auto-run-guard.ps1`: Windows PowerShell 5.1, reads only the transcript. Both pure ASCII, no machine paths.
+- The Stop hook does not look at `stop_hook_active`: run-7 keeps the run going without ending the turn, so short of `RUNNABLE-COUNT 0` only a new human prompt releases it. It matches run-1's `RUNNABLE-COUNT 0` as a standalone line in a tool result and does not check which command printed it.
 
 ## Tests
 
-`python3 tests/list_runnable_test.py` (unittest, builds a throwaway project in a temp directory) and `python3 tests/command_refs_test.py` (checks `commands/auto-project-run.md` keeps routing to the shared mechanisms and this skill ships only `list_runnable.py`).
+`python3 tests/list_runnable_test.py` (unittest, builds a throwaway project in a temp directory) and `python3 tests/command_refs_test.py` (checks `commands/auto-project-run.md` keeps routing to the shared mechanisms and this skill ships only `list_runnable.py` under `script/`). `tests/self/self-test-run-mode-stop-guard.ps1` feeds fake transcripts to the Stop hook.
 
 ## Completion
 

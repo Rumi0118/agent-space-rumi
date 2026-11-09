@@ -8,9 +8,12 @@ function Check([bool]$ok, [string]$msg) { if ($ok) { Write-Output "  PASS: $msg"
 function Run([string[]]$extra) { $o = & powershell -NoProfile -ExecutionPolicy Bypass -File $script -ManifestPath $manifest -HomeRoot $home_ @extra 2>&1; return @{ out = ($o -join "`n"); rc = $LASTEXITCODE } }
 
 $home_ = Join-Path ([IO.Path]::GetTempPath()) ("eh-test-" + [guid]::NewGuid().ToString('N'))
+foreach ($h in @((Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json).hooks)) {
+    $f = Join-Path $home_ ([string]$h.script_subpath)
+    New-Item -ItemType Directory -Path (Split-Path -Parent $f) -Force | Out-Null
+    Set-Content -LiteralPath $f -Value 'x'
+}
 $hd = Join-Path $home_ 'skills\permission-lifecycle\hooks'
-New-Item -ItemType Directory -Path $hd -Force | Out-Null
-foreach ($f in 'hook-session-start','hook-pretooluse-block','hook-userpromptsubmit-analysis-check') { Set-Content -LiteralPath (Join-Path $hd "$f.ps1") -Value 'x' }
 $sp = Join-Path $home_ 'settings.json'
 $other = '{"permissions":{"allow":["Bash(x)"]},"hooks":{"PreToolUse":[{"matcher":"Foo","hooks":[{"type":"command","command":"other.exe"}]}]}}'
 [IO.File]::WriteAllText($sp, $other, [Text.UTF8Encoding]::new($false))

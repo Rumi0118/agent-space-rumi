@@ -260,7 +260,7 @@ project-run 預期就是 agent 可以互相協助補足各自盲點
 - DONE、不收斂換做法接手、BLOCKED：`/project-run` 與 SKILL 第 16 節怎麼收就怎麼收；只有 BLOCKED 才在該 item 的 `## 待裁決` 加一條（格式見共用「item 內的交接段」）。
 - 結果不是 DONE 時，item 回到待辦，下一輪 review-4 照常處理。
 - 範圍外需求、卡在工具或規則限制：照 `[[project-run]]` SKILL 第 6 節；run 模式卡住時記成該 item 的 `## 待裁決` 後換下一項。
-- 不論結果是哪一種，`/project-run` 的收尾輸出只代表這一項結束，不是本 session 結束：不呼叫 wrap_up、不輸出總結，接著做 run-6（2026-10-29 使用者回報：跑了一項就停下來）。
+- 不論結果是哪一種，`/project-run` 的收尾輸出只代表這一項結束，不是本 session 結束：不呼叫 wrap_up、不輸出總結，接著做 run-6（2026-10-29 使用者回報：跑了一項就停下來）。這條由 Stop hook `skills/auto-project-run/hooks/hook-stop-auto-run-guard.ps1` 機械擋住：`--run` 之後還沒印出 `RUNNABLE-COUNT 0` 就結束回合會被退回（2026-11-09 使用者回報：只做完 run-1～run-3 就停下）。
 
 ## run-6 發布
 

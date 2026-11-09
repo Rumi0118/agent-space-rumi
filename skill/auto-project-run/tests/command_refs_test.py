@@ -97,6 +97,16 @@ class CommandRoutingTest(unittest.TestCase):
         self.assertIn("[[project-run]]", s)
         self.assertNotIn("-Approach", s)
 
+    def test_run5_points_to_own_stop_guard(self):
+        s = section_starting(self.secs, "run-5")
+        self.assertIn("skills/auto-project-run/hooks/hook-stop-auto-run-guard.ps1", s)
+        self.assertTrue(os.path.isfile(os.path.join(ASSET, "hooks", "hook-stop-auto-run-guard.ps1")))
+
+    def test_stop_guard_does_not_use_project_run_files(self):
+        t = read(os.path.join(ASSET, "hooks", "hook-stop-auto-run-guard.ps1"))
+        for word in ("project-run-state", "run-mark", r"skills\project-run", "skills/project-run"):
+            self.assertNotIn(word, t)
+
     def test_personal_habit_sections_are_kept(self):
         self.assertIn("處理原則（使用者原話）", self.text)
         self.assertIn("不使用 AskUserQuestion", self.text)
