@@ -249,3 +249,23 @@ AskUserQuestion「要走 /project-run 的 item，也要先讓本地佇列把工�
 > 為什麼
 
 > 照流程修然後加到 /space-install
+
+## 2026-11-10
+
+為什麼 item 沒有收斂變少
+改怎麼改善能夠真的把 item 完成結束
+
+必要的時候是可以改 SPEC
+現在我們的目標是希望每次的 review 和 run 之後
+可以確實解決實際問題
+而不是一直在處理機制上面打架
+機制是為了審核和避免處理目的偏離
+
+你重新整理思考處理方案給我
+
+（方案：檢查只看本次改動、既有紅不擋不開 item、review 的 simply-check 只看執行指示與 Contract、排序拿掉未處理 no 插隊、新發現併進既有 item、每輪回報新開／結案數）
+這些修正是修在哪裡
+修在 project-run 還是修在 auto-project-run
+
+上面的都先直接修進成果
+免得 project-run 自己打架
