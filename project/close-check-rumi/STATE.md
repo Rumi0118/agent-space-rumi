@@ -433,7 +433,7 @@
 | [2026-11-06 步驟 3：agent-workspace 本機 clone 有別的 session 正在寫入的未提交變更，未做 backup+align](archive/close-check-rumi-item-20261106-001600-e8a1-aw-clone-dirty-live-session-writing-not-aligned.md) | resolved 2026-11-09：reverify 顯示 agent-workspace clone 已乾淨，步驟 3 已 backup+align |
 | [agent-workspace 的 NAS 主樹有 3 個未推上游的 commit（含本輪一個重複的 wiki-save commit），需處理](items/close-check-rumi-item-20261106-010500-b3e1-agent-workspace-nas-tree-unpushed-commits.md) | pending |
 | [git-fix 後留下的三個未吸收 WIP 備份分支（需合併裁示）](items/close-check-rumi-item-20261106-011500-c4d2-gitfix-unabsorbed-wip-branches.md) | pending |
-| [2026-11-09 git-fix：agent-framework 6 條衝突分支以 bundle 關閉，3 條進行中分支保留](items/close-check-rumi-item-20261109-113030-7e81-gitfix-six-branches-bundled-three-in-progress-kept.md) | pending |
+| [2026-11-09 git-fix：agent-framework 6 條衝突分支以 bundle 關閉，3 條進行中分支保留](archive/close-check-rumi-item-20261109-113030-7e81-gitfix-six-branches-bundled-three-in-progress-kept.md) | 已解決（2026-11-10：6 條 bundle 與 3 條保留分支已全部 bundle 或刪除，由 d5e8 項取代，三層只剩 master） |
 | [claude-allow-click 上游的 PNG 樣板與 exe 被文字轉碼損壞（v1.11.0 的 v7/v8 圖、dist exe、舊 v5 圖）](items/close-check-rumi-item-20261109-113030-f458-claude-allow-click-binaries-corrupted-on-upstream.md) | pending（2026-11-09 工具已修、v7＋exe 已重發 d9141c8；待另一台部署／v8 重截／wiki-ingest） |
 | [2026-11-09 步驟 3：git-fix 留下的備份分支與 claude-allow-click 後續事項](items/close-check-rumi-item-20261109-112500-c3f7-gitfix-0001-leftover-backup-branches-and-allow-click-notes.md) | pending |
 | [二進位檔經 git-sync-upload-ahead 同步後損毀：根因是 wrapper 把 blob 當 UTF-8 文字改寫（PNG／exe 在上游已壞）](items/close-check-rumi-item-20261109-122300-a91c-git-sync-upload-ahead-text-normalizes-binary-blobs.md) | pending（2026-11-09 wrapper v1.7.1 已修並重發；待與 f458 一起封存） |
@@ -444,12 +444,13 @@
 | [claude-allow-click 好的 v7 版 exe 已部署到 10206-DT-016 桌面，新彈窗實測與 v8 樣板仍待在出現新彈窗的機器上做](items/close-check-rumi-item-20261109-152500-b3d1-claude-allow-click-v7-exe-deployed-new-popup-test-pending.md) | pending |
 | [synology-agent-script 的 archive-move 仍使用 Compress-Archive，超過 260 字元的路徑會失敗，尚無對應的維護待辦](items/close-check-rumi-item-20261109-152600-c4e8-archive-move-long-path-bug-still-in-script.md) | pending |
 | [2026-11-09 git-fix 以 bundle 關閉 3 條快照分支，agent-framework 另保留 16 條既有分支](items/close-check-rumi-item-20261109-153024-15da-git-fix-bundles-and-kept-branches-20261109.md) | pending |
-| [agent-space-rumi 他人未提交的 auto-project-run run-mode stop guard WIP 已備份到 backup/pre-sync-20261109-072125-clone，待原 session 併回](items/close-check-rumi-item-20261109-153024-58d3-space-auto-project-run-stop-guard-wip-backup-branch.md) | pending |
+| [agent-space-rumi 他人未提交的 auto-project-run run-mode stop guard WIP 已備份到 backup/pre-sync-20261109-072125-clone，待原 session 併回](archive/close-check-rumi-item-20261109-153024-58d3-space-auto-project-run-stop-guard-wip-backup-branch.md) | 已解決（2026-11-10：備份分支 backup/pre-sync-20261109-072125-clone 吸收率 100%、stop-guard hook 內容已在 master，分支已刪除，現象不成立） |
 | [hook 的 synology-git-backend 常駐授權會放行整串複合指令，不只 backend 那一段](items/close-check-rumi-item-20261109-154200-6e2a-standing-auth-whitelists-whole-compound-command.md) | pending |
 | [token-saving /auto-project-run --run 被中途收尾：queue-collect 項目與約 13 個 runnable 項目未完成](items/close-check-rumi-item-20261110-190000-c4a7-token-saving-run-unfinished.md) | pending |
 | [synocam test_0011 的「已知 bug」標記裁示、其他列 FAIL 與本輪收尾遺留（agent-workspace 無本機 clone、MEMORY PLAN 未套用）](items/close-check-rumi-item-20261110-110000-7f3a-synocam-test0011-known-bug-marker-and-session-leftovers.md) | pending |
 | [agent-workspace 本機 clone 有 12 個 local-queue 殘留檔，已備份到 backup/pre-sync-20261110-033308-clone，尚未歸屬](items/close-check-rumi-item-20261110-113900-a1c2-workspace-clone-backup-branch-local-queue-delegate-files.md) | pending |
 | [project-running-maintain：audit-gaps item 在 maintain-6 不收斂而 BLOCKED，另有 8 個 item 尚未跑](items/close-check-rumi-item-20261110-114000-b2d3-project-running-maintain-audit-gaps-blocked-and-8-runnable-items.md) | pending |
+| [2026-11-10 git-fix：agent-framework 18 條、agent-space-rumi 3 條衝突分支以 bundle 關閉（無保留分支）](items/close-check-rumi-item-20261110-210000-d5e8-gitfix-framework18-space3-bundled-branches.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
