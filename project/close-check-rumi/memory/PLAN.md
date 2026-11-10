@@ -284,5 +284,6 @@
 
 > 2026-11-09 補註（/close-check-rumi 步驟 2）：10206-DT-016 於 2026-11-09T15:13:29+0800 重新快照，92 檔（較 2026-11-03T00:13:39 快照 +1：`C--AI-cowork/feedback_concise_bullets_ask_for_decisions.md`，回報條列重點、要決定的事用 AskUserQuestion，屬個人回報風格偏好，留在 MEMORY；`MEMORY.md` 索引多該一行），其餘內容不變，無機密（redacted=0），無 `_pending-removal.txt`。計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 追蹤。
 
+> 2026-11-10 補註（/close-check-rumi 步驟 2）：10202-DT-007 於 2026-11-10T11:28+0800 重新快照，72 檔，內容與 2026-11-09 快照逐檔相同（只更新 `_snapshot.txt` 時間戳），沒有 `_pending-removal.txt`，無機密（redacted=0）。計畫表無新增待確認列；`--apply` 追蹤仍在既有 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md`，不另開待辦。
 > 2026-11-10 補註（/close-check-rumi 步驟 2）：10206-DT-016 於 2026-11-10T10:50:07+0800 重新快照，92 檔，內容與 2026-11-10T10:47:34 快照逐檔相同（只更新 `_snapshot.txt` 時間戳），沒有 `_pending-removal.txt`，也沒有機密（redacted=0）。計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
 > 2026-11-10 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-11-10T11:25+0800 重新快照，73 檔（檔案數不變，內容有更新），既有 2 處 `[REDACTED]`，無 `_pending-removal.txt`；本表未重算，沒有新增待確認列。

@@ -446,6 +446,7 @@
 | [2026-11-09 git-fix 以 bundle 關閉 3 條快照分支，agent-framework 另保留 16 條既有分支](items/close-check-rumi-item-20261109-153024-15da-git-fix-bundles-and-kept-branches-20261109.md) | pending |
 | [agent-space-rumi 他人未提交的 auto-project-run run-mode stop guard WIP 已備份到 backup/pre-sync-20261109-072125-clone，待原 session 併回](items/close-check-rumi-item-20261109-153024-58d3-space-auto-project-run-stop-guard-wip-backup-branch.md) | pending |
 | [hook 的 synology-git-backend 常駐授權會放行整串複合指令，不只 backend 那一段](items/close-check-rumi-item-20261109-154200-6e2a-standing-auth-whitelists-whole-compound-command.md) | pending |
+| [token-saving /auto-project-run --run 被中途收尾：queue-collect 項目與約 13 個 runnable 項目未完成](items/close-check-rumi-item-20261110-190000-c4a7-token-saving-run-unfinished.md) | pending |
 | [synocam test_0011 的「已知 bug」標記裁示、其他列 FAIL 與本輪收尾遺留（agent-workspace 無本機 clone、MEMORY PLAN 未套用）](items/close-check-rumi-item-20261110-110000-7f3a-synocam-test0011-known-bug-marker-and-session-leftovers.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
