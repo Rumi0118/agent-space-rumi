@@ -1,7 +1,7 @@
 ---
 name: auto-project-run
 description: Script and Stop hook of the personal /auto-project-run command. Ships list_runnable.py, which lists the runnable items for run mode step run-1, and a Stop hook that keeps a --run going until RUNNABLE-COUNT 0. The archive mechanics live in [[project-run]].
-version: v0.7.0
+version: v0.8.0
 metadata:
   asset_type: script
   asset_class: skill
@@ -32,12 +32,12 @@ Output: `RUNNABLE <path>` or `SKIP <reason> <path>` per item, then `RUNNABLE-COU
 
 ## hook-stop-auto-run-guard.ps1
 
-Stop hook, registered by the space repo's hook manifest and deployed by `/space-install`. Reads only the session transcript named in the hook input. When the last human-typed prompt is `/auto-project-run` with `--run` among its args and no tool result after it holds a line that is exactly `RUNNABLE-COUNT 0`, it prints `{"decision":"block","reason":...}`; the reason names the next steps (run-4, run-6, run-7). Any other case prints nothing. A later human prompt releases it. It is independent of the shared [[project-run]] hooks and reads none of their files.
+Stop hook, registered by the space repo's hook manifest and deployed by `/space-install`. Reads only the session transcript named in the hook input. It only counts the output of Bash tool calls whose command runs `list_runnable.py` (tool results are matched to their call by `tool_use_id`). When the last human-typed prompt is `/auto-project-run` with `--run` among its args and the last `RUNNABLE-COUNT <N>` line (a standalone line) printed by such a call since then is missing or not 0, it prints `{"decision":"block","reason":...}`; the reason names the next steps (run-4, run-6, run-7). Any other case prints nothing. A later human prompt releases it. It is independent of the shared [[project-run]] hooks and reads none of their files.
 
 ## Provenance and limits
 
 - `list_runnable.py`: Python 3 standard library only. `hooks/hook-stop-auto-run-guard.ps1`: Windows PowerShell 5.1, reads only the transcript. Both pure ASCII, no machine paths.
-- The Stop hook does not look at `stop_hook_active`: run-7 keeps the run going without ending the turn, so short of `RUNNABLE-COUNT 0` only a new human prompt releases it. It matches run-1's `RUNNABLE-COUNT 0` as a standalone line in a tool result and does not check which command printed it.
+- The Stop hook does not look at `stop_hook_active`: run-7 keeps the run going without ending the turn, so short of `RUNNABLE-COUNT 0` only a new human prompt releases it. A count printed by any other command is ignored, and a non-zero count from `list_runnable.py` after a 0 blocks again, so a 0 printed on a broken partial copy is overridden by the next real run.
 
 ## Tests
 

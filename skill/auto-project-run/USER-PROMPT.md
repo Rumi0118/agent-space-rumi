@@ -242,3 +242,10 @@ AskUserQuestion「要走 /project-run 的 item，也要先讓本地佇列把工�
 > project-run 執行的時候做回收之後就直接處理 item 目標
 >
 > 分切的責任歸類是 /home/jenkins/agent-framework/commands/local-item.md 的職責
+
+## 2026-11-10（run 模式沒跑到 0 就停：hook 只認 list_runnable.py 的最後一次 count）
+
+> 他上次跑也沒有跑到0就停下來了
+> 為什麼
+
+> 照流程修然後加到 /space-install

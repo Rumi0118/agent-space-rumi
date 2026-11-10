@@ -1,5 +1,6 @@
 # Locks: hooks/hook-stop-auto-run-guard.ps1 blocks ending the turn during /auto-project-run --run
-# until RUNNABLE-COUNT 0 is seen, and lets every other case through (fail-open).
+# until the last RUNNABLE-COUNT printed by a list_runnable.py call is 0, ignores counts printed by
+# any other command, and lets every other case through (fail-open).
 $ErrorActionPreference = 'Stop'
 $hook = Join-Path $PSScriptRoot '..\..\hooks\hook-stop-auto-run-guard.ps1'
 $tmp = Join-Path ([IO.Path]::GetTempPath()) ('apr-stop-guard-' + [guid]::NewGuid().ToString('N'))
@@ -12,13 +13,23 @@ function Human([string]$args2) {
 function Plain([string]$text) {
     return (@{ type = 'user'; origin = @{ kind = 'human' }; message = @{ role = 'user'; content = $text } } | ConvertTo-Json -Compress -Depth 6)
 }
-function Result([string]$text) {
-    $c = @(@{ type = 'tool_result'; tool_use_id = 'x'; content = @(@{ type = 'text'; text = $text }) })
-    return (@{ type = 'user'; message = @{ role = 'user'; content = $c } } | ConvertTo-Json -Compress -Depth 8)
+$script:n = 0
+# A Bash tool_use line plus its tool_result line. $cmd defaults to a list_runnable.py call.
+function Call([string]$text, [string]$cmd = 'python3 script/list_runnable.py demo/project') {
+    $script:n++
+    $id = 'toolu_' + $script:n
+    $u = @(@{ type = 'tool_use'; id = $id; name = 'Bash'; input = @{ command = $cmd } })
+    $use = (@{ type = 'assistant'; message = @{ role = 'assistant'; content = $u } } | ConvertTo-Json -Compress -Depth 8)
+    $c = @(@{ type = 'tool_result'; tool_use_id = $id; content = @(@{ type = 'text'; text = $text }) })
+    $res = (@{ type = 'user'; message = @{ role = 'user'; content = $c } } | ConvertTo-Json -Compress -Depth 8)
+    return @($use, $res)
 }
-function RunHook([string]$name, [string[]]$lines, [bool]$missing = $false) {
+function Result([string]$text) { return (Call $text) }
+function Other([string]$text) { return (Call $text 'python3 /tmp/copy/list_items.py') }
+function RunHook([string]$name, [object[]]$lines, [bool]$missing = $false) {
     $p = Join-Path $tmp ($name + '.jsonl')
-    if (-not $missing) { [IO.File]::WriteAllLines($p, $lines, (New-Object Text.UTF8Encoding($false))) }
+    $flat = [string[]]@($lines | ForEach-Object { $_ })
+    if (-not $missing) { [IO.File]::WriteAllLines($p, $flat, (New-Object Text.UTF8Encoding($false))) }
     $stdin = (@{ transcript_path = $p; hook_event_name = 'Stop' } | ConvertTo-Json -Compress)
     $out = $stdin | powershell -NoProfile -ExecutionPolicy Bypass -File $hook
     return ([string]($out -join ''))
@@ -39,6 +50,10 @@ try {
     Expect 'new --run after COUNT 0 blocks again' (RunHook 'g' @((Human ($proj + ' --run')), (Result "RUNNABLE-COUNT 0"), (Human ($proj + ' --run')))) $true
     Expect 'args holding < still arm --run' (RunHook 'h' @((Human ($proj + ' <x> --run')), (Result "RUNNABLE-COUNT 2"))) $true
     Expect 'session without the command passes' (RunHook 'i' @((Plain 'hello'), (Result "RUNNABLE-COUNT 2"))) $false
+    Expect 'non-zero count after a 0 blocks again' (RunHook 'j' @((Human ($proj + ' --run')), (Result "RUNNABLE-COUNT 0"), (Result "RUNNABLE x`nRUNNABLE-COUNT 27"))) $true
+    Expect 'COUNT 0 from another command does not release' (RunHook 'k' @((Human ($proj + ' --run')), (Other "RUNNABLE-COUNT 0"))) $true
+    Expect 'COUNT 0 from another command after 27 still blocks' (RunHook 'l' @((Human ($proj + ' --run')), (Result "RUNNABLE-COUNT 27"), (Other "RUNNABLE-COUNT 0"))) $true
+    Expect 'last list_runnable 0 after an earlier 0 and 14 passes' (RunHook 'm' @((Human ($proj + ' --run')), (Result "RUNNABLE-COUNT 0"), (Result "RUNNABLE-COUNT 14"), (Result "RUNNABLE-COUNT 0"))) $false
 } finally {
     Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue
 }
