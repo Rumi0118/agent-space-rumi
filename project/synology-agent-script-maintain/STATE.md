@@ -248,7 +248,7 @@
 | 2026-10-29 | git-sync-upload-ahead v1.4.0：NAS 主樹落後上游與本機分岔都由 wrapper 自己走完（merge-ff、rebase、verify-published），結尾對齊到已發布上游 tip，併入 4 項一併驗收（/gate-qa PASS 2026-10-29） | [archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md](archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md) |
 | 2026-11-09 | git-sync-upload-ahead 二進位安全上傳（v1.7.1）＋ claude-allow-click build.ps1 PNG 檔頭預檢與 v7 重新發布（v1.12.0，d9141c8）；原：git-sync-upload-ahead 要能二進位安全上傳，並在 claude-allow-click 的 build.ps1 加 PNG 檔頭預檢 | [todo-git-sync-upload-ahead-binary-safe-and-build-png-preflight-20261109](archive/todo-git-sync-upload-ahead-binary-safe-and-build-png-preflight-20261109.md) |
 
-## 待辦索引表（71 項）
+## 待辦索引表（72 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -323,6 +323,7 @@
 | 2026-11-10 | 試算表單格寫入（含中文）每次都要手繞 synoagentcli shim，容易截斷 | [todo-sheet-cell-write-chinese-shim-20261110](items/todo-sheet-cell-write-chinese-shim-20261110.md) |
 | 2026-11-10 | 從 SynoCI 整輪 log 切出「某測項在各機型的結果」，每次都手打去色碼＋grep | [todo-synoci-log-per-model-extract-20261110](items/todo-synoci-log-per-model-extract-20261110.md) |
 | 2026-11-10 | SynoCI log 放上 agent-workspace 前遮蔽帳密，每次都手打 sed＋python 反查 | [todo-synoci-log-redact-secrets-20261110](items/todo-synoci-log-redact-secrets-20261110.md) |
+| 2026-11-10 | git-fix 完成前的四 repo 機械核對要一個 action 一次輸出 | [todo-gitfix-final-check-four-repo-summary-action-20261110](items/todo-gitfix-final-check-four-repo-summary-action-20261110.md) |
 
 ## Blockers
 
