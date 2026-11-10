@@ -351,7 +351,7 @@
 | [本機 agent-space-rumi clone 有 34 個 item 被改寫「本地佇列」狀態行，來源是別的 session 的 /local-item collect](items/close-check-rumi-item-20261029-095000-c7e2-local-space-clone-34-items-state-tracker-rewritten-by-peer-collect.md) | pending |
 | [agent-workspace 有 7 個 synocam runtime `ci.pid` 未追蹤檔，CI 程序已不在跑，本輪步驟 2 仍跳過未清](archive/close-check-rumi-item-20261029-094500-a8c2-aw-nas-7-ci-pid-untracked-no-process-running.md) | 已解決 2026-11-03：NAS agent-workspace `git status --porcelain` 為空、HEAD 2f6cd843＝origin/master（ahead 0／behind 0），他人 WIP 已由 git-fix 存入備份分支 backup/pre-sync-20261103-013500 後對齊（reverify.py RESOLVED） |
 | [2026-10-29 步驟 2：agent-space-rumi 的 NAS 主樹與上游分岔、agent-framework／agent-workspace 的 NAS 端有他人未提交異動，三層無法完全同步](items/close-check-rumi-item-20261029-110500-7b3e-three-layer-sync-incomplete-rumi-main-tree-diverged.md) | pending |
-| [project-run 結案 item 的產出 commit 沒有發布，只留在兩個 backup 分支；qa-18 缺口也尚未補](items/close-check-rumi-item-20261029-113000-5a3e-run-closeout-commits-unpublished-in-backup-branches-qa18-gap.md) | pending |
+| [project-run 結案 item 的產出 commit 沒有發布，只留在兩個 backup 分支；qa-18 缺口也尚未補](archive/done-close-check-rumi-item-20261029-113000-5a3e-run-closeout-commits-unpublished-in-backup-branches-qa18-gap.md) | 已解決 2026-11-10：reverify 的備份分支已不存在（已封存為 bundle，剩餘內容追蹤見 d52e item） |
 | [NAS 端 agent-workspace 比上游多 1 個他 session 的 commit，且有 synocam 未追蹤 WIP，本輪未同步](archive/close-check-rumi-item-20261029-113100-6c8b-nas-aw-peer-commit-15a9de5d-and-ci-pid-wip-not-synced.md) | 已解決（2026-10-29 重驗：NAS agent-workspace HEAD 435efe53＝上游 tip（verify-published OK），不再 ahead；ci.pid 仍由 [[close-check-rumi-item-20261029-094500-a8c2-aw-nas-7-ci-pid-untracked-no-process-running]] 追蹤） |
 | [NAS 端 agent-space-rumi 與上游分岔（ahead 3 / behind 4），皆為他 session 的 commit，本輪未動](archive/close-check-rumi-item-20261029-113200-7d9f-nas-space-repo-diverged-ahead3-behind4-peer-commits.md) | 已解決（2026-10-29 重驗：NAS agent-space-rumi 已由他 session 收斂到上游，本 session 其後發布 133694b 經 verify 確認在上游，無 behind） |
 | [NAS 端 agent-space-rumi 領先 3 個 commit 與上游重整衝突（modify/delete），已備份分支後對齊上游，需確認內容是否已在上游](archive/close-check-rumi-item-20261029-115500-8d1c-nas-space-ahead3-modify-delete-conflict-reset-to-upstream-backup-branch.md) | 已解決（2026-11-05：reverify.py 重驗 RESOLVED——備份分支 backup/pre-sync-20261029-1150 在 NAS 與本機 clone、上游均已不存在，現象不成立） |
@@ -374,7 +374,7 @@
 | [agent-workspace 本地 clone 出現 NAS 沒有的 commit e38909f9，已備份到分支並對齊](items/close-check-rumi-item-20261029-231600-c1d4-local-aw-clone-unique-commit-backed-up.md) | pending |
 | [agent-workspace 本地 clone 有未提交異動且 ahead 13／behind 1339，步驟 3 未能對齊](archive/dropped-close-check-rumi-item-20261030-013000-a1b2-local-aw-clone-dirty-ahead13-behind1339-not-aligned.md) | 已解決（2026-10-31 dropped：本機 aw clone 已於 2026-10-31 乾淨對齊，重驗 git status --porcelain 為空） |
 | [NAS agent-workspace 有他人未追蹤檔案，步驟 3 依規則跳過](items/close-check-rumi-item-20261030-013100-c3d4-nas-agent-workspace-untracked-wip-skipped-20261030.md) | pending |
-| [agent-framework 本地獨有 9 個 commit 已備份到分支，需決定是否經 NAS 重做](items/close-check-rumi-item-20261030-013200-e5f6-framework-backup-pre-sync-20261030-005111-9-local-only-commits.md) | pending |
+| [agent-framework 本地獨有 9 個 commit 已備份到分支，需決定是否經 NAS 重做](archive/done-close-check-rumi-item-20261030-013200-e5f6-framework-backup-pre-sync-20261030-005111-9-local-only-commits.md) | 已解決 2026-11-10：reverify 的備份分支已不存在（已封存為 bundle，剩餘內容追蹤見 d52e item） |
 | [local-ai-delegate-setup smoke 測試逾時 180s（UNREACHABLE）](items/close-check-rumi-item-20261030-013300-a7b8-local-ai-delegate-setup-smoke-timeout-180s.md) | pending |
 | [autoCompactWindow 已寫入 settings.json 且 verify 為 OK，但本 session 實際仍用 1M 視窗、97% 才 auto-compact](items/close-check-rumi-item-20261029-223500-a7f3-autocompact-200k-set-but-not-effective-in-session.md) | pending |
 | [agent-workspace NAS 工作樹有 12 個未追蹤項目（`home/` 與 11 個 `ci.pid`），本輪因歸屬不明未處理](archive/close-check-rumi-item-20261029-223600-5c1e-agent-workspace-nas-untracked-wip-skipped.md) | 已解決 2026-11-03：NAS agent-workspace `git status --porcelain` 為空、HEAD 2f6cd843＝origin/master（ahead 0／behind 0），他人 WIP 已由 git-fix 存入備份分支 backup/pre-sync-20261103-013500 後對齊（reverify.py RESOLVED） |
@@ -448,6 +448,8 @@
 | [hook 的 synology-git-backend 常駐授權會放行整串複合指令，不只 backend 那一段](items/close-check-rumi-item-20261109-154200-6e2a-standing-auth-whitelists-whole-compound-command.md) | pending |
 | [token-saving /auto-project-run --run 被中途收尾：queue-collect 項目與約 13 個 runnable 項目未完成](items/close-check-rumi-item-20261110-190000-c4a7-token-saving-run-unfinished.md) | pending |
 | [synocam test_0011 的「已知 bug」標記裁示、其他列 FAIL 與本輪收尾遺留（agent-workspace 無本機 clone、MEMORY PLAN 未套用）](items/close-check-rumi-item-20261110-110000-7f3a-synocam-test0011-known-bug-marker-and-session-leftovers.md) | pending |
+| [agent-workspace 本機 clone 有 12 個 local-queue 殘留檔，已備份到 backup/pre-sync-20261110-033308-clone，尚未歸屬](items/close-check-rumi-item-20261110-113900-a1c2-workspace-clone-backup-branch-local-queue-delegate-files.md) | pending |
+| [project-running-maintain：audit-gaps item 在 maintain-6 不收斂而 BLOCKED，另有 8 個 item 尚未跑](items/close-check-rumi-item-20261110-114000-b2d3-project-running-maintain-audit-gaps-blocked-and-8-runnable-items.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
