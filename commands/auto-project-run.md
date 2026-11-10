@@ -106,7 +106,7 @@ AskUserQuestion 只用來問真正需要使用者決定的事（範圍、取捨�
 對每個仍待辦的項目，檢查它要修改的範圍（會動到的檔案、資產、環境）是不是本專案的負責範圍。負責範圍以 review-0 的核心文件為準（例如 `STATE.md` 的「範疇」段、`README.md`、`TARGET.md`）。
 
 - **在範圍內**：照常往下處理。
-- **不在範圍內，且能確定負責的專案**（依據本專案核心文件、或對方專案 `STATE.md` 的「範疇」段／`README.md`）：移到該專案。
+- **不在範圍內，且能確定負責的專案**（依據本專案核心文件、或對方專案 `STATE.md` 的「範疇」段／`README.md`；分列、切 task、本地佇列的機制 item 屬 token-saving，見 review-3）：移到該專案。
   1. 在 item 文末追加一段，標日期，寫明原專案、判定不在範圍的依據（引用哪份文件的哪段）、移往的專案。
   2. 把 item 檔（資料夾形式整個資料夾）移到目標專案的 `items/`，檔名不變。目標專案 `STATE.md` 的待辦索引表加一列，原專案 `STATE.md` 刪掉對應列；兩邊表頭有「（N 項）」計數的，照實際列數改。
   3. 原專案裡連到舊路徑的連結，改成指向新位置。
@@ -144,6 +144,8 @@ AskUserQuestion 只用來問真正需要使用者決定的事（範圍、取捨�
 - 已有對應的機制 item → 在症狀 item 加一行連到它；兩者都留在待辦。
 - 還沒有 → 新增 `items/todo-<slug>.md`，寫明：觀察到的現象（列出涵蓋的症狀 item）、推測的機制缺口、讓問題不再出現的方向。`STATE.md` 加一列。
 - 純一次性問題，跟機制無關 → 照原樣保留。
+
+分列、切 task、本地佇列（`[[local-queue]]`、`/local-item`）的機制 item 一律記在 token-saving（`/home/jenkins/agent-workspace/asset-maintain/token-saving`），症狀 item 留在原專案並連過去（2026-11-10 使用者：「這種分切規則作法都幫我做成機制 ITEM 記錄在 /home/jenkins/agent-workspace/asset-maintain/token-saving」）。
 
 不改既有 item 的原文；有需要補的只在文末追加，並標明日期。
 
@@ -185,6 +187,8 @@ item 內「不再重上佇列」「已交 /project-run 自做」這類字樣不�
 對每個判斷得了目標、且沒有未裁決落差的待辦 item，照「item 內的交接段」寫 `## 執行指示`（目標、核心運作文件、附帶規則、本輪的裁決原文），讓 run 模式讀 item 就能自己處理。還有未裁決落差的 item，等 review-7 問完再寫；使用者選擇暫不決定的，不寫，該 item 不會被 run 模式選到。
 
 本地佇列的 task 不撤下；run 模式選到該 item 時，由 `/project-run` 的 `--handoff` 步驟處理（run-3）。
+
+執行指示不寫分列、切 task 或重切的步驟：這些是 `/local-item`（review-4）的職責；`/project-run` 在 `--handoff` 回收後直接處理 item 目標（2026-11-10 使用者：「project-run 執行的時候做回收之後就直接處理 item 目標」「分切的責任歸類是 /home/jenkins/agent-framework/commands/local-item.md 的職責」）。
 
 item 的舊描述與核心文件衝突時，以核心文件為準，並把修正後的理解寫進執行指示。懷疑是核心文件本身錯了（不是 item 過時）時，不自行改寫核心文件，也不據此寫執行指示，列進「待你確認的落差」。
 

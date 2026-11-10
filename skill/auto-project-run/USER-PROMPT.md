@@ -233,3 +233,12 @@ AskUserQuestion「要走 /project-run 的 item，也要先讓本地佇列把工�
 > project-run 是公用的在 /home/jenkins/agent-framework 用 framework-install
 > auto-project-run 是我個人使用習慣在 /home/jenkins/agent-space-rumi 用 space-install
 > 可以用 hook 但是兩個不要混在一起
+
+> 上面好幾個問題都是切分給本地 AI 的問題
+> 1.
+> 這種分切規則作法都幫我做成機制 ITEM 記錄在
+> /home/jenkins/agent-workspace/asset-maintain/token-saving
+> 2.
+> project-run 執行的時候做回收之後就直接處理 item 目標
+>
+> 分切的責任歸類是 /home/jenkins/agent-framework/commands/local-item.md 的職責
