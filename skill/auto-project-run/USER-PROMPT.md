@@ -276,3 +276,12 @@ AskUserQuestion「要走 /project-run 的 item，也要先讓本地佇列把工�
 
 這種既有的紅
 之後都把解決這個紅的 item，做高優先權先處理
+
+2026-11-11（要裁決的理由也要過 simply-check，逐字）：
+
+> agent 需要裁決的理由也要經過 /simply-check
+> 避免各式各樣的推託
+>
+> 這部分我預期是改在 project-run
+
+對本資產的影響：`commands/auto-project-run.md` 的 `## 待裁決` 格式與 run-4 改為引用 `[[project-run]]` SKILL 第 6 節的 simply-check 檢查，不另訂規則。
