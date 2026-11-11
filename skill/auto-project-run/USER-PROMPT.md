@@ -286,6 +286,20 @@ AskUserQuestion「要走 /project-run 的 item，也要先讓本地佇列把工�
 
 對本資產的影響：`commands/auto-project-run.md` 的 `## 待裁決` 格式與 run-4 改為引用 `[[project-run]]` SKILL 第 6 節的 simply-check 檢查，不另訂規則。
 
+## 2026-11-02（review-4 漏上本地分類 task）
+
+> 為什麼沒有新的 本地佇列
+
+> 我是要問機制問題
+> 你憑藉什麼跳過了上本地柱列
+
+> 怎麼解決這個問題
+> 我有四台 PC 都要套用
+
+> 先確定修法可以解決跳過的問題
+> 接著盡可能滿足
+> /home/jenkins/agent-framework/commands/simply-check.md
+
 ## 2026-11-11（review-4 改用 split-all）
 
 上面兩項的處理重點不要搞錯了

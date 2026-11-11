@@ -63,6 +63,10 @@ class CommandRoutingTest(unittest.TestCase):
         self.assertIn("[[local-queue]]", s)
         self.assertIn("/local-item", s)
 
+    def test_review4_uses_split_all(self):
+        s = section_starting(self.secs, "review-4")
+        self.assertIn("split-all", s)
+
     def test_run2_has_no_waiting_rule_and_run3_points_to_handoff(self):
         s2 = section_starting(self.secs, "run-2")
         for word in ("待處理", "處理中", "不選", "不等"):
