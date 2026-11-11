@@ -453,6 +453,8 @@
 | [2026-11-10 git-fix：agent-framework 18 條、agent-space-rumi 3 條衝突分支以 bundle 關閉（無保留分支）](items/close-check-rumi-item-20261110-210000-d5e8-gitfix-framework18-space3-bundled-branches.md) | pending |
 | [live session 在 framework／workspace clone 留有未發布內容，git-fix 未對齊](archive/close-check-rumi-item-20261111-150434-207e-live-session-unpublished-framework-workspace-clone.md) | resolved 2026-11-11：reverify 兩項皆不成立，四 repo 三層已於同日 /close-check-rumi 步驟 3 對齊 |
 | [已用 bundle 關閉的分支又被推回三層（機制缺口）](items/close-check-rumi-item-20261111-150434-ea9b-bundle-closed-branches-resurrected-by-prunestale.md) | pending |
+| [git-sync-upload-ahead 一次上傳大批含 /items/ 路徑的檔案失敗，17 份 item 副本未發布且原因未查明](items/close-check-rumi-item-20261111-191500-c4d1-sgb-upload-ahead-large-items-batch-fails-17-copies-unpublished.md) | pending |
+| [/project-run 接手 handoff-local-queue-busy-20261111 的工作尚未完成（Contract、調查、TS FAIL 原文都沒做）](items/close-check-rumi-item-20261111-191600-7f3a-project-run-handoff-local-queue-busy-unfinished.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
