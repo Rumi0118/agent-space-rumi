@@ -440,7 +440,7 @@
 | [備份分支 5a3e／e5f6 所指的 13 個 commit 現已無分支引用（只剩 dangling object），內容是否需要尚未裁示](items/close-check-rumi-item-20261109-122400-d52e-backup-branches-5a3e-e5f6-deleted-commits-dangling-only.md) | pending |
 | [2026-11-09 第二輪 close-check：framework 與 space-rumi 本機 clone 被並行 session 改動，4 條 WIP 備份分支待原 session 合併](archive/close-check-rumi-item-20261109-133640-03bf-active-session-wip-backups-framework-and-space-clones.md) | 已解決 2026-11-09：4 條備份分支已不存在於 NAS／上游（reverify 驗證 branch --list 為空），無剩餘事實性後續 |
 | [archive-move 遇到超過 260 字元的路徑失敗，apr-ts-20261103 暫存區（1.1G）改放在 .trash 待封存](archive/close-check-rumi-item-20261109-133640-0df9-archive-move-fails-on-long-paths-apr-ts-in-trash.md) | 已解決（2026-11-10 reverify RESOLVED：`ls C:/ClaudeCode/tmp/.trash/20261109` 已無 apr-ts-20261103；程式缺陷由 [c4e8](items/close-check-rumi-item-20261109-152600-c4e8-archive-move-long-path-bug-still-in-script.md) 追蹤） |
-| [agent-framework 仍留 17 條三層已同步但未收斂的分支；rumi 一條備份分支改以 bundle 封存；NAS 上游曾領先一個 commit](items/close-check-rumi-item-20261109-170000-9b2e-gitfix-framework-17-branches-rumi-bundle-nas-upstream-ahead.md) | pending |
+| [agent-framework 仍留 17 條三層已同步但未收斂的分支；rumi 一條備份分支改以 bundle 封存；NAS 上游曾領先一個 commit](archive/close-check-rumi-item-20261109-170000-9b2e-gitfix-framework-17-branches-rumi-bundle-nas-upstream-ahead.md) | 已解決（2026-11-11 驗證：reverify RESOLVED；17 條分支已以 git-delete-branches -Bundle 關閉（bundle 在 /home/jenkins/git-bundles/agent-framework/）） |
 | [claude-allow-click 好的 v7 版 exe 已部署到 10206-DT-016 桌面，新彈窗實測與 v8 樣板仍待在出現新彈窗的機器上做](items/close-check-rumi-item-20261109-152500-b3d1-claude-allow-click-v7-exe-deployed-new-popup-test-pending.md) | pending |
 | [synology-agent-script 的 archive-move 仍使用 Compress-Archive，超過 260 字元的路徑會失敗，尚無對應的維護待辦](items/close-check-rumi-item-20261109-152600-c4e8-archive-move-long-path-bug-still-in-script.md) | pending |
 | [2026-11-09 git-fix 以 bundle 關閉 3 條快照分支，agent-framework 另保留 16 條既有分支](items/close-check-rumi-item-20261109-153024-15da-git-fix-bundles-and-kept-branches-20261109.md) | pending |
@@ -448,9 +448,11 @@
 | [hook 的 synology-git-backend 常駐授權會放行整串複合指令，不只 backend 那一段](items/close-check-rumi-item-20261109-154200-6e2a-standing-auth-whitelists-whole-compound-command.md) | pending |
 | [token-saving /auto-project-run --run 被中途收尾：queue-collect 項目與約 13 個 runnable 項目未完成](items/close-check-rumi-item-20261110-190000-c4a7-token-saving-run-unfinished.md) | pending |
 | [synocam test_0011 的「已知 bug」標記裁示、其他列 FAIL 與本輪收尾遺留（agent-workspace 無本機 clone、MEMORY PLAN 未套用）](items/close-check-rumi-item-20261110-110000-7f3a-synocam-test0011-known-bug-marker-and-session-leftovers.md) | pending |
-| [agent-workspace 本機 clone 有 12 個 local-queue 殘留檔，已備份到 backup/pre-sync-20261110-033308-clone，尚未歸屬](items/close-check-rumi-item-20261110-113900-a1c2-workspace-clone-backup-branch-local-queue-delegate-files.md) | pending |
+| [agent-workspace 本機 clone 有 12 個 local-queue 殘留檔，已備份到 backup/pre-sync-20261110-033308-clone，尚未歸屬](archive/close-check-rumi-item-20261110-113900-a1c2-workspace-clone-backup-branch-local-queue-delegate-files.md) | 已解決（2026-11-11 驗證：reverify RESOLVED；branch-absorb 100% 後以 git-delete-branches 刪除） |
 | [project-running-maintain：audit-gaps item 在 maintain-6 不收斂而 BLOCKED，另有 8 個 item 尚未跑](items/close-check-rumi-item-20261110-114000-b2d3-project-running-maintain-audit-gaps-blocked-and-8-runnable-items.md) | pending |
 | [2026-11-10 git-fix：agent-framework 18 條、agent-space-rumi 3 條衝突分支以 bundle 關閉（無保留分支）](items/close-check-rumi-item-20261110-210000-d5e8-gitfix-framework18-space3-bundled-branches.md) | pending |
+| [live session 在 framework／workspace clone 留有未發布內容，git-fix 未對齊](items/close-check-rumi-item-20261111-150434-207e-live-session-unpublished-framework-workspace-clone.md) | pending |
+| [已用 bundle 關閉的分支又被推回三層（機制缺口）](items/close-check-rumi-item-20261111-150434-ea9b-bundle-closed-branches-resurrected-by-prunestale.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
