@@ -75,3 +75,4 @@
 - [backend baseline sidecar 綁本機 LocalFile 路徑](feedback_synology_git_backend_baseline_sidecar_bound_to_local_path.md) — 上傳來源須是當初 read 的檔；遷新遠端路徑用無 sidecar 的新複本
 - [auto-project-run --run 必須迴圈到沒有可跑 item](feedback_auto_project_run_run_mode_must_loop_until_empty.md) — 單項 BLOCKED／DONE 後要 run-6、run-7 接著做下一項，不可 wrap_up 收尾（2026-10-29 被連續質問）
 - [SPEC 不寫歷程](feedback_spec_no_history.md) — 只寫現行規則；日期、原話、改了什麼放 item／USER-PROMPT（2026-11-02 使用者：「你又忘記了」）
+- [PS 腳本漏 Mandatory 參數會卡住背景任務](feedback_ps_script_missing_mandatory_param_hangs_background_17h.md) — 漏參數等 stdin 無輸出無通知，曾 17 小時沒下文；一律帶齊參數＋< /dev/null＋timeout
