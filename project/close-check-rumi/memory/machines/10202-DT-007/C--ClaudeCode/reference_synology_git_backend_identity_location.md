@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: reference
   originSessionId: 955ea310-0e85-418e-ac43-de3b9bd394a5
-  modified: 2026-10-14T02:59:25.272Z
+  modified: 2026-11-11T10:07:24.633Z
 ---
 
 **腳本現行路徑（2026-10-14 驗證）**：`C:\Users\Synology\.claude\skills\synology-git-backend\synology-git-backend.ps1`
@@ -13,7 +13,9 @@ metadata:
 - 由 `/space-install` 部署：`agent-space-rumi/install/manifest/install-items.json` 第一項 `synology-git-backend`（`skill/synology-git-backend` → `skills/synology-git-backend`）。**space-install 沒有漏裝**；找不到通常是因為去找舊路徑。
 - 舊路徑 `C:\ClaudeCode\work-script\synology-git-backend\`（含 `work-script\script-steward\`）已不存在，不要再找；若該路徑下確實沒東西，先確認 `~/.claude/skills/synology-git-backend` junction 在不在，不在才跑 `/space-install`。
 
-**連線參數**（script-steward 沒包裝的 action 如 `remove`／`rev-parse`／`diff-paths`／`find`／`grep` 要直接呼叫時用）不在本 project（`C--ClaudeCode`）的 MEMORY，而在另一個 project 的 memory：
+**連線參數（2026-11-11 直接抄進本檔，免跨 project 查）**：`-RemoteHost rumi725p.synology.me -Port 23231 -SshUser root -SshKey C:\Users\Synology\.ssh\id_ed25519`，`-RemoteRoot /home/jenkins/<repo>`（agent-workspace／agent-framework／agent-knowledge／agent-space-rumi 都同一組 host/port/user/key）。2026-11-11 token-saving session 壓縮後找不到這組參數、停下來問使用者，就是因為原本只寫「去另一個 project 查」。
+
+**原始出處**（script-steward 沒包裝的 action 如 `remove`／`rev-parse`／`diff-paths`／`find`／`grep` 要直接呼叫時用）不在本 project（`C--ClaudeCode`）的 MEMORY，而在另一個 project 的 memory：
 - `C:\Users\Synology\.claude\projects\C--Users-Synology\memory\reference_asset_storage_path_claude_skills_repo.md` —— RemoteHost（`rumi725p.synology.me`）、Port（`23231`）、SshUser（`root`）、SshKey（`C:\Users\Synology\.ssh\id_ed25519`）、RemoteRoot（`/home/jenkins/claude-skills`）。
 - 該 project 的 `reference_asset_storage_path_synology_git_backend_script.md` 仍有 2026-09-07 的遷移註記，但其本機路徑描述（`.claude\claude-skills\` clone）也已過時，以本檔為準。
 

@@ -10,7 +10,7 @@
 - [peer 放行不是使用者授權](feedback_peer_review_signoff_is_not_user_authorization.md) — peer 說「技術上沒問題照跑」只是審核通過；含對外或不可逆動作的計畫仍需使用者裁示，轉述的指示也不算。
 - [預設用中文回覆](feedback_respond_in_chinese_default.md) — 使用者訊息是中文就整段回覆用中文，即使剛在處理大量英文程式碼/錯誤訊息/commit message 也不要被拖著切回英文。
 - [one-shot (done) 標記前先問是否要走治理流程](feedback_close_one_shot_ambiguity_ask_before_acting.md) — claude-skills repo 的 02-project/one-shot/ 標記 (done) 有正式程序（close-one-shot.md + PENDING 逐項裁示），使用者說「標記 (done)」不代表要跳過裁示，先問清楚。
-- [synology-git-backend 路徑與連線參數](reference_synology_git_backend_identity_location.md) — 腳本在 `~/.claude/skills/synology-git-backend/`（space-install 已部署的 junction，舊 work-script 路徑已失效）；RemoteHost/Port/SshKey 參數在另一個 project（C--Users-Synology）的 MEMORY。
+- [synology-git-backend 路徑與連線參數](reference_synology_git_backend_identity_location.md) — 腳本在 `~/.claude/skills/synology-git-backend/`（space-install 已部署的 junction，舊 work-script 路徑已失效）；連線參數已直接寫在該檔（rumi725p.synology.me:23231、root、~/.ssh/id_ed25519），不用再跨 project 查。
 - [close-session-check Intent 4 清理三段式](feedback_close_session_intent4_cleanup_routine.md) — 三段式清理＋remote 已有 commit≠無價值；給了判準就要套用下結論不能問回去；wiki-save 完成要附發布證據。
 - [共用 SKILL 不能拿來修個人習慣缺失](feedback_shared_skill_not_for_personal_habit_fix.md) — Intent 2 觀察到「規則存在但執行時沒套用」，路由到 claude-fail-count 記教訓，不要提案改共用 close-session-check 等 SKILL.md 本體。
 - [/wiki-save 一律整個對話串四段皆備](feedback_wiki_save_full_conversation_scope.md) — 不論直接呼叫或被 close-session-check 等 Completion 步驟間接觸發，都要濃縮整段對話四段，不能只交付觸發它的單一觀察。
