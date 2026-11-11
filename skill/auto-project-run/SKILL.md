@@ -1,7 +1,7 @@
 ---
 name: auto-project-run
 description: Script and Stop hook of the personal /auto-project-run command. Ships list_runnable.py, which lists the runnable items for run mode step run-1, and a Stop hook that keeps a --run going until RUNNABLE-COUNT 0. The archive mechanics live in [[project-run]].
-version: v0.8.0
+version: v0.8.1
 metadata:
   asset_type: script
   asset_class: skill
