@@ -285,3 +285,11 @@ AskUserQuestion「要走 /project-run 的 item，也要先讓本地佇列把工�
 > 這部分我預期是改在 project-run
 
 對本資產的影響：`commands/auto-project-run.md` 的 `## 待裁決` 格式與 run-4 改為引用 `[[project-run]]` SKILL 第 6 節的 simply-check 檢查，不另訂規則。
+
+## 2026-11-11（review-4 改用 split-all）
+
+上面兩項的處理重點不要搞錯了
+我們的目標是希望本地AI分擔工作自主完成任務
+不是叫你手動要求跑 /local-item，要從機制規範處理
+處理好再重跑一次看新的機制造成的結果有沒有符合我們的需求
+所以要求跑 /local-item 這部分要拿掉

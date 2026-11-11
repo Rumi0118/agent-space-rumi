@@ -1,5 +1,5 @@
 ---
-description: 兩種模式。review（預設，給 Opus）：盤點專案 items（含 simply-check 簡化檢查）、移出不在範圍的 item、封存、機制化、/local-item 回收與拆分、回收 run 留下的待裁決，有落差用 AskUserQuestion 逐條問，把執行指示與裁決寫回 item。run（--run，給 Sonnet）：依 item 內的執行指示逐項跑 /project-run，遇問題記回 item 的待裁決段後接著做下一項，沒有可跑的項目才停。
+description: 兩種模式。review（預設，給 Opus）：盤點專案 items（含 simply-check 簡化檢查）、移出不在範圍的 item、封存、機制化、本地佇列回收與一次分列（split-all）、回收 run 留下的待裁決，有落差用 AskUserQuestion 逐條問，把執行指示與裁決寫回 item。run（--run，給 Sonnet）：依 item 內的執行指示逐項跑 /project-run，遇問題記回 item 的待裁決段後接著做下一項，沒有可跑的項目才停。
 argument-hint: <專案路徑或其 items 路徑> [--run] [額外焦點或結果來源，例如「接下來要讓 X 可以能用」、log 路徑]
 ---
 
@@ -157,14 +157,19 @@ AskUserQuestion 只用來問真正需要使用者決定的事（範圍、取捨�
 2. 其他併入的 item 照 review-2 封存為 `merged-`，檔內用相對連結指向保留的 item。
 3. 前綴是 `contract-`／`plan-`／`execute-`／`qa-` 的 item 正在 `/project-run` 處理中，不合併。判斷沒有把握的不合併，記成「待你確認的落差」。
 
-## review-4 本地佇列（/local-item）
+## review-4 本地佇列（split-all 與回收）
 
 開始前先跑 `[[local-queue]]` 的 `worker-ctl.sh status`；Worker 沒在跑就 `worker-ctl.sh start`（2026-10-23 使用者裁示）。
 
-對每個仍待辦的項目（含 review-3 新增的機制 item）跑 `/local-item <item NAS 路徑>`（`[[local-queue]]` SKILL「/local-item method」：收、報、分、切，Claude 只做檢查；方法與規則都在那裡，本指令不重寫）。本指令只補個人習慣：
+分、切、執行由本地自己串到底，Claude 不逐項跑 `/local-item`（SPEC §3.2「不互等」；2026-11-10 使用者：「他分好切好是不是就可以直接繼續把後續處理下去?」「不是叫你手動要求跑 /local-item，要從機制規範處理」）。方法與規則都在 `[[local-queue]]` SKILL「/local-item method」，本指令不重寫：
+
+1. 收：對每個本地佇列段有 task 的 item 跑 `queue.py collect --item <item NAS 路徑>`，Claude 只檢查產出、回答「決定」列、做最終驗收；串接沒切成的列（`LQ CHAIN ERROR`、`LQ CHAIN LINT`）才依 Cut 手動切。
+2. 分：在專案目錄跑一次 `queue.py split-all --project <專案目錄> --nas <專案 NAS 路徑> <items/ 下每個仍待辦的 item 檔>`，一次把所有 item 的分列上佇列；`contract-`／`plan-`／`execute-`／`qa-` 與佇列上已有 task 的 item 由腳本略過。分列 PASS 後由 Worker 自己切、自己上佇列跑（SKILL 的 Worker 第 5 步）。決定列剛回答完的 item，依 Split 帶 `--review` 再分一次。
+
+本指令只補個人習慣：
 
 - 判斷和切都交給本地 AI，Claude 不自行判斷哪些 item 能切，也不得以「只有幾行」「省下的不抵維護成本」為由略過（2026-10-23 使用者裁示：「你乾脆連判斷跟切的動作都交給本地AI / 你做檢查就好」）。
-- 分列拆到底；item 已有分列 task 在佇列上、還沒回收的，不重上（2026-11-02 使用者：「最終目標是讓本地佇列能獨自完成 item」；要走 `/project-run` 的 item「也套用」）。
+- 分列拆到底（2026-11-02 使用者：「最終目標是讓本地佇列能獨自完成 item」；要走 `/project-run` 的 item「也套用」）。
 - 分錯的列、本次回收的 task 結果與 J 加總，記進 item 並列入 review-8 輸出；Claude 判斷不了的列不上佇列，記成「待你確認的落差」。
 - 「決定」列只有使用者能裁示的，照下一段用 AskUserQuestion 問。
 
@@ -188,7 +193,7 @@ item 內「不再重上佇列」「已交 /project-run 自做」這類字樣不�
 
 本地佇列的 task 不撤下；run 模式選到該 item 時，由 `/project-run` 的 `--handoff` 步驟處理（run-3）。
 
-執行指示不寫分列、切 task 或重切的步驟：這些是 `/local-item`（review-4）的職責；`/project-run` 在 `--handoff` 回收後直接處理 item 目標（2026-11-10 使用者：「project-run 執行的時候做回收之後就直接處理 item 目標」「分切的責任歸類是 /home/jenkins/agent-framework/commands/local-item.md 的職責」）。
+執行指示不寫分列、切 task 或重切的步驟：這些是本地佇列（review-4 的 split-all 與 Worker 串接）的職責；`/project-run` 在 `--handoff` 回收後直接處理 item 目標（2026-11-10 使用者：「project-run 執行的時候做回收之後就直接處理 item 目標」「分切的責任歸類是 /home/jenkins/agent-framework/commands/local-item.md 的職責」）。
 
 item 的舊描述與核心文件衝突時，以核心文件為準，並把修正後的理解寫進執行指示。懷疑是核心文件本身錯了（不是 item 過時）時，不自行改寫核心文件，也不據此寫執行指示，列進「待你確認的落差」。
 
