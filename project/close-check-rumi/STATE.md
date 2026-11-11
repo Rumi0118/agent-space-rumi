@@ -451,7 +451,7 @@
 | [agent-workspace 本機 clone 有 12 個 local-queue 殘留檔，已備份到 backup/pre-sync-20261110-033308-clone，尚未歸屬](archive/close-check-rumi-item-20261110-113900-a1c2-workspace-clone-backup-branch-local-queue-delegate-files.md) | 已解決（2026-11-11 驗證：reverify RESOLVED；branch-absorb 100% 後以 git-delete-branches 刪除） |
 | [project-running-maintain：audit-gaps item 在 maintain-6 不收斂而 BLOCKED，另有 8 個 item 尚未跑](items/close-check-rumi-item-20261110-114000-b2d3-project-running-maintain-audit-gaps-blocked-and-8-runnable-items.md) | pending |
 | [2026-11-10 git-fix：agent-framework 18 條、agent-space-rumi 3 條衝突分支以 bundle 關閉（無保留分支）](items/close-check-rumi-item-20261110-210000-d5e8-gitfix-framework18-space3-bundled-branches.md) | pending |
-| [live session 在 framework／workspace clone 留有未發布內容，git-fix 未對齊](items/close-check-rumi-item-20261111-150434-207e-live-session-unpublished-framework-workspace-clone.md) | pending |
+| [live session 在 framework／workspace clone 留有未發布內容，git-fix 未對齊](archive/close-check-rumi-item-20261111-150434-207e-live-session-unpublished-framework-workspace-clone.md) | resolved 2026-11-11：reverify 兩項皆不成立，四 repo 三層已於同日 /close-check-rumi 步驟 3 對齊 |
 | [已用 bundle 關閉的分支又被推回三層（機制缺口）](items/close-check-rumi-item-20261111-150434-ea9b-bundle-closed-branches-resurrected-by-prunestale.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
