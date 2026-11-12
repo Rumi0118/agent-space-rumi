@@ -459,6 +459,8 @@
 | [2026-11-12 以 bundle 關閉 37 條分支；agent-space-rumi 的 15 條當場又被推回三層](items/close-check-rumi-item-20261112-105700-346f-bundle-closed-37-branches-space-resurrected-again.md) | pending |
 | [本機 agent-workspace clone（C:\ClaudeCode\agent-workspace）落後 NAS 且有 505 個他人未追蹤檔，未對齊（2026-11-12）](items/close-check-rumi-item-20261112-105800-8b06-aw-main-clone-behind-dirty-others-basehash.md) | pending |
 | [2026-11-12 收尾：--run session 進行中的 clone 未對齊、backup 分支未收、20 個 item 裁決行與 USER-PROMPT 不一致](items/close-check-rumi-item-20261112-120502-6f5e-run-session-clones-backup-branches-and-auth-ruling-lines.md) | pending |
+| [git-fix 2026-11-12：framework 5 支與 space-rumi 15 支未完全吸收分支已改存 bundle；agent-workspace 無本機 clone、NAS 既有 backup 分支未處理](items/close-check-rumi-item-20261112-122848-6003-gitfix-20261112-bundled-branches-and-aw-backup-branches.md) | pending |
+| [agent-framework 的 `wip/local-queue-scripts-20261111` 為進行中分支，保留未動（含 local-queue queue.py／split-task.py 未發布修改）](items/close-check-rumi-item-20261112-122848-b288-framework-wip-local-queue-scripts-branch-kept-unpublished.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
