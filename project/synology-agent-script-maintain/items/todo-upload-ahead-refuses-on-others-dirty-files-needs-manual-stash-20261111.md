@@ -22,3 +22,7 @@ agent-framework 另有一次類似情形（只有 `__pycache__` 未追蹤，上�
 ## 建議下一步
 
 在 `git-sync-upload-ahead` 加入：偵測到他人未提交／未追蹤檔且本地與 origin 分叉時，自動 `stash -u`、上傳、`stash pop`，失敗時保留 stash 並印出 stash 名稱；上傳成功後 `dirty-worktree` 只在 `git diff origin/master HEAD` 為空時自動對齊。加測試覆蓋分叉＋他人 dirty 兩種組合。參照 [[todo-upload-ahead-nas-toctou-and-uncommitted-wip-20261007]]。
+
+## 追加（2026-11-12，/close-check-rumi Intent 2 再次發生）
+
+2026-11-11 同一 session 稍後再次發佈 agent-workspace（commit 1dd706f9）：本機工作區只剩他人的 eol-only 修改（`delegate/am-sp-eol-1106/check.sh`）與他人 `*.basehash` 未追蹤檔，`rebase --autostash` 仍失敗。這次的固定步驟改為：`git worktree add C:/tmp/am-rb origin/master` → 在暫存 worktree cherry-pick 本機 commit → 匯出變更 blob 到暫存目錄並寫 map JSON → `sync-upload-ahead -TempWorktree` 上傳 → 主 clone `reset --hard origin/master`、丟棄只含 eol 差異的 autostash → `git worktree remove`。另外暫存區有 14 個檔被 CRLF 正規化成整檔 diff，需逐檔 `git hash-object -w` 以 HEAD 的換行重建 index blob。兩個步驟都不需要 LLM 判斷，適合一併納入上面的建議下一步（他人 dirty 時改走暫存 worktree 上傳）。
