@@ -7,4 +7,5 @@
 - [reference-sync-tool 首選同步工具](reference_sync_tool.md) — synology-git-backend.ps1 為當前首選 Synology git 工具
 - [agent-workspace/agent-space-rumi 自動 commit/push](feedback_agent_workspace_auto_commit_push.md) — 限這兩個 repo，自動 commit，push 走 synology-git-backend，不必詢問
 - [兩套測試環境完全分開](feedback_two_test_environments.md) — 網段、Jenkins 主機、攝影機都不同；涉及 Jenkins/攝影機先分清屬哪套
+- [備份照 close-check-rumi、分支照 git-fix](feedback_backup_and_branch_disposal.md) — 不問使用者，直接處理
 - [依 SPEC 決定，不整批問使用者](feedback_decide_by_spec_not_user.md) — 需裁示的設計取捨依 SPEC 自行決定，不減驗證下簡單化

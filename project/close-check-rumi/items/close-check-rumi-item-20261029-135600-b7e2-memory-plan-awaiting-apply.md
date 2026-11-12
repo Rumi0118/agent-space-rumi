@@ -38,3 +38,7 @@ still-true-if: nonempty
 2. 先重跑不帶參數的 `/memory-consolidate`，把 10202-DT-007 的 70 檔併入計畫表，再另開 session 執行 `/memory-consolidate --apply`。
 3. 套用完成後，其他兩台機器下次跑 `/close-check-rumi` 時，會依 `_pending-removal.txt` 刪除各自的本機條目。
 4. 套用完成後，若 PLAN.md 已清空或已移除，本 item 的 reverify 就會轉為 RESOLVED，下一輪收尾時自動封存。
+
+## 追加（2026-11-12，/close-check-rumi 步驟 2）
+
+10202-DT-005 快照新增 `C--ClaudeCode/feedback_backup_and_branch_disposal.md`（備份／分支殘留處理規則），計畫表 `memory/PLAN.md` 已補註為待確認列；仍需使用者另行執行 `/memory-consolidate --apply`（先重跑不帶參數版本把四台機器最新快照併入計畫表）。
