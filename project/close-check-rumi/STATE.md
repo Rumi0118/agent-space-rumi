@@ -455,6 +455,7 @@
 | [已用 bundle 關閉的分支又被推回三層（機制缺口）](items/close-check-rumi-item-20261111-150434-ea9b-bundle-closed-branches-resurrected-by-prunestale.md) | pending |
 | [git-sync-upload-ahead 一次上傳大批含 /items/ 路徑的檔案失敗，17 份 item 副本未發布且原因未查明](items/close-check-rumi-item-20261111-191500-c4d1-sgb-upload-ahead-large-items-batch-fails-17-copies-unpublished.md) | pending |
 | [/project-run 接手 handoff-local-queue-busy-20261111 的工作尚未完成（Contract、調查、TS FAIL 原文都沒做）](items/close-check-rumi-item-20261111-191600-7f3a-project-run-handoff-local-queue-busy-unfinished.md) | pending |
+| [agent-workspace 暫存 clone 被進行中的 split-all 迴圈持續弄髒，/close-check-rumi 步驟 3 無法收尾對齊（2026-11-12）](items/close-check-rumi-item-20261112-104621-2110-aw-clone-dirtied-by-live-split-all.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
