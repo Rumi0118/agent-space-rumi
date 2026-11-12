@@ -35,8 +35,6 @@
 
 > 2026-11-12 補註（/close-check-rumi 步驟 2）：10202-DT-005 於 2026-11-12T10:06:59+0800 重新快照，12 檔（較 2026-11-03T10:20:28 快照 +1：`C--ClaudeCode/feedback_backup_and_branch_disposal.md`，規定備份／暫存檔照 `/close-check-rumi` 收尾規則 2～4 處理、git 分支殘留照 `/git-fix` 處理、都不必問使用者；依歸類判準屬做法規則，應於 --apply 時歸入 `close-check-rumi` command 與 `git-fix` SKILL 後從 MEMORY 移除。`C--ClaudeCode/MEMORY.md` 索引多該一行），其餘檔案不變，沒有 `_pending-removal.txt`，也沒有機密（redacted=0）。計畫表有新增待確認列（上述條目），連同既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
 
-> 2026-11-12 補註（/close-check-rumi 步驟 2，第二次）：10202-DT-007 於 2026-11-12T12:07:27+0800 重新快照，72 檔，內容與 2026-11-12T10:01:55 快照逐檔相同（只更新 `_snapshot.txt` 時間戳），沒有 `_pending-removal.txt`，也沒有機密（redacted=0）；計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
-
 ## 計畫表
 
 ### A. 跨機合併條目（11 條）
@@ -297,4 +295,3 @@
 > 2026-11-11 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-11-11 重新快照，74 檔（較 2026-11-10 快照 +1：`feedback_ps_script_missing_mandatory_param_hangs_background_17h.md`，內容是 PowerShell 腳本漏傳 Mandatory 參數會等 stdin、丟到背景後永遠沒有通知，一律帶齊參數並加 `< /dev/null` 和 timeout；依歸類判準屬做法踩雷，應於 --apply 時歸入 wiki 或對應 SKILL 後從 MEMORY 移除；`MEMORY.md` 索引多這一行），其餘內容不變，仍只有既有 2 處 `[REDACTED]`，無 `_pending-removal.txt`。既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
 
 > 2026-11-11 補註（/close-check-rumi 步驟 2）：10202-DT-007 於 2026-11-11T19:02+0800 上傳快照（72 檔），相較前次只有 `MEMORY.md` 索引與 `reference_synology_git_backend_identity_location.md` 變動，無 `_pending-removal.txt`、無密碼類內容、無新增待確認列；既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
-> 2026-11-12 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-11-12T12:00+0800 重新快照，74 檔，內容與 2026-11-11 快照逐檔相同（只更新 `_snapshot.txt` 時間戳），仍只有既有 2 處 `[REDACTED]`，無 `_pending-removal.txt`、無新增待確認列；既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
