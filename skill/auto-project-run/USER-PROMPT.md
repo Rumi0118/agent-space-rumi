@@ -307,3 +307,17 @@ AskUserQuestion「要走 /project-run 的 item，也要先讓本地佇列把工�
 不是叫你手動要求跑 /local-item，要從機制規範處理
 處理好再重跑一次看新的機制造成的結果有沒有符合我們的需求
 所以要求跑 /local-item 這部分要拿掉
+
+## 2026-11-12（review 要先問 project-run 開跑前的問題）
+
+來由：execute-item-tdd-maintain 的 `--run` 有 20 項在 run 才以「要改 agent-framework、沒有授權」寫進待裁決；review 寫執行指示前沒對照 `[[project-run]]` SKILL 第 6 節。逐字：
+
+> 這個要問
+> 那為什麼 auto-project-run 在 review 的時候沒有先問
+
+> 這樣只解決單一事件
+> 應該是 project-run 會有寫先問的內容
+> auto-project-run 是每一項 project-run 的總集合應該都要會問
+> 為什麼上一輪 review 沒有問這一項
+
+對本資產的影響：review-5 寫執行指示前，照 `[[project-run]]` SKILL 第 6 節的每一種開跑前情況逐條判斷，成立的在 review-7 問。
