@@ -13,6 +13,19 @@
 - `fetch-upstream-ref` 對本機 clone 失敗（「not known after fetching origin master」），因為本機 clone 的 origin 是落後的 NAS 主樹，不是上游。
 - 2026-10-27：NAS 主樹已跟上上游（含本專案），本機 clone fast-forward 到 `085d06c`，本機與上游已一致。
 
+### 2026-11-12
+
+- 使用者要求整理 2026 年度報告，目標有兩處：年度表 SNQ 分頁 18～26 列（1AUlbld2etFm7mvMqlyteHfjM2InE8v6#tid=20），以及 HRM 系統表格。
+  - 草稿已存 `reports/2026-annual-draft.md` 備查，尚未寫入任何線上文件。
+  - 來源：
+    - 週報 WK01～WK43。
+    - 2025 自評。
+    - 2026 年度目標（年中面談）。
+    - QA AI & Automation Log（19HGWb3edVKFZlJ2ErgpyQzq75R9shkN#tid=4）：Rumi 有 6 筆；Improvement Log 沒有 Rumi 的紀錄。
+  - 讀不到「Autotest 本年度目標」（16UvFhRW…，匯出回 1003 權限錯誤）。
+  - 等使用者回覆三件事：分類與順序、目標文件、DSM 7.5 是否列入。
+  - 確認後才寫入 SNQ B18:D26，流程照週報：備份 → modified_time 檢查 → 覆蓋 → 比對，不動其他人的內容與格式。之後再準備 HRM 可貼上的文字。
+
 ### 2026-11-06
 
 - 使用者要求「協助我更新這禮拜的週報」：新增 WK43[11/02~11/06]，逐項查進度後用 AskUserQuestion 確認，草稿存 `reports/2026-WK43.md`。
