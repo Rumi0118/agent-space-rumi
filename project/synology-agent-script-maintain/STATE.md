@@ -248,7 +248,7 @@
 | 2026-10-29 | git-sync-upload-ahead v1.4.0：NAS 主樹落後上游與本機分岔都由 wrapper 自己走完（merge-ff、rebase、verify-published），結尾對齊到已發布上游 tip，併入 4 項一併驗收（/gate-qa PASS 2026-10-29） | [archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md](archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md) |
 | 2026-11-09 | git-sync-upload-ahead 二進位安全上傳（v1.7.1）＋ claude-allow-click build.ps1 PNG 檔頭預檢與 v7 重新發布（v1.12.0，d9141c8）；原：git-sync-upload-ahead 要能二進位安全上傳，並在 claude-allow-click 的 build.ps1 加 PNG 檔頭預檢 | [todo-git-sync-upload-ahead-binary-safe-and-build-png-preflight-20261109](archive/todo-git-sync-upload-ahead-binary-safe-and-build-png-preflight-20261109.md) |
 
-## 待辦索引表（76 項）
+## 待辦索引表（77 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -328,6 +328,7 @@
 | 2026-11-11 | git-snapshot-backup 在沒有 git 身分的 clone 上 commit-tree 失敗；上游 LOCK_TIMEOUT 時回 aligned:false 且不清樹 | [todo-snapshot-backup-no-git-identity-and-lock-timeout-not-aligned-20261111](items/todo-snapshot-backup-no-git-identity-and-lock-timeout-not-aligned-20261111.md) |
 | 2026-11-12 | deploy-item 的 clone 項目網路逾時預設 30 秒，agent-knowledge fetch 每次逾時後要手動加大重跑 | [todo-deploy-item-clone-timeout-30s-too-short-agent-knowledge-20261112](items/todo-deploy-item-clone-timeout-30s-too-short-agent-knowledge-20261112.md) |
 | 2026-11-12 | git-sync-branches -PruneStale 把已 bundle 關閉的分支還原回三層 | [todo-prunestale-resurrects-bundled-branches-20261112](items/todo-prunestale-resurrects-bundled-branches-20261112.md) |
+| 2026-11-13 | git-sync-upload-ahead 本機對齊被「只是 index stat 過期」的假 dirty 擋下，需手打 git add -u 刷新 | [todo-upload-ahead-dirty-worktree-from-stale-index-stat-20261113](items/todo-upload-ahead-dirty-worktree-from-stale-index-stat-20261113.md) |
 
 ## Blockers
 
