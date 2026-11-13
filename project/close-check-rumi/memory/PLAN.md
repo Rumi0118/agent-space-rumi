@@ -298,3 +298,5 @@
 
 > 2026-11-11 補註（/close-check-rumi 步驟 2）：10202-DT-007 於 2026-11-11T19:02+0800 上傳快照（72 檔），相較前次只有 `MEMORY.md` 索引與 `reference_synology_git_backend_identity_location.md` 變動，無 `_pending-removal.txt`、無密碼類內容、無新增待確認列；既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
 > 2026-11-12 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-11-12T12:00+0800 重新快照，74 檔，內容與 2026-11-11 快照逐檔相同（只更新 `_snapshot.txt` 時間戳），仍只有既有 2 處 `[REDACTED]`，無 `_pending-removal.txt`、無新增待確認列；既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
+
+> 2026-11-13 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-11-13T09:48:48+0800 重新快照，74 檔，內容與 2026-11-12 快照相同（僅既有 2 處 `[REDACTED]`），無新增條目，無 `_pending-removal.txt`；既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `/memory-consolidate --apply`。
