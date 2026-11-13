@@ -51,3 +51,7 @@ sp-sasm-backend-lacks-nas-command-exec-action 的 split.tsv 8 列，Claude 逐�
 ## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
 
 simply-1 | no | evidence: item:7; STATE.md:262 (todo-remote-item-archive-one-command-via-backend-20261025); items/todo-fresh-project-copy-fetch-and-baseline-reread-20261022.md | deviation: "由規則審查者決定補哪一種" has no source and was overridden by the 2026-10-27 ruling 「依照 SPEC 處理」 recorded in sibling items. Option (b) duplicates the remote-item-archive and fresh-project-copy items, so merging replaces it. The earlier no was never fixed.
+
+## 2026-11-13 連結（todo-archive-tooling-runtime-items-layout 總檢查）
+
+本項是 `todo-archive-tooling-runtime-items-layout` Contract 準則 13 要求登記的缺口，由擁有 synology-git-backend 的本專案承接。該 item 的位置：`asset-maintain/asset-maintenance/items/todo-archive-tooling-runtime-items-layout/item.md`（agent-workspace，`## 驗收實跑紀錄` 記有它用現有 read／write／publish 動作手動組出的實跑流程）。「相關」行裡的 `synocam/.../runtime/items/...` 是 2026-10 的舊路徑，以本段為準。
