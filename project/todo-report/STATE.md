@@ -26,6 +26,14 @@
   - 等使用者回覆三件事：分類與順序、目標文件、DSM 7.5 是否列入。
   - 確認後才寫入 SNQ B18:D26，流程照週報：備份 → modified_time 檢查 → 覆蓋 → 比對，不動其他人的內容與格式。之後再準備 HRM 可貼上的文字。
 
+### 2026-11-13
+
+- 使用者要求「幫我整理本周的進度到我的週報」：新增 WK44[11/09~11/13]，逐項查進度後用 AskUserQuestion 確認，存 `reports/2026-WK44.md`。
+  - 查到的進度：SVS PM 表 Nov 13, 2026 (WIP) 對 Nov 6：Project notes「Code Freeze 2：11/10 -> 11/17、Release：11/17 -> 11/24」，Official Release 1 改 11/24，Release note review 與 Software Spec freeze 11/10 打勾，Bug Verification 2 尚未打勾。SRM 時程表 11_13：VPNPlus 1.4.13 Rolling 11/24～12/08；TPS 1.3.5 Rolling 12/01～12/17；SRM 1.3.2 nano4 Verify 11/30～12/04、Rolling 12/30～2027/01/21；iOS VPN Plus 1.1.0 Rolling 2027/01/12～01/18；iOS DS Router 2.2.0 Rolling 2027/01/26～02/01；新增 Draft 欄 [For Duo] VPN Plus 1.1.1、DS Router 2.2.1。11_6 分頁現在的值和 WK43 寫的不同（推測上週後被改過），以 11_13 為準。SNM-307 仍 To do。UI autotest（NAS STATE）階段 3 仍 3/32、階段 4 仍 2/4；階段性結案驗收 11/10 開始：驗收 1 Done，驗收 2 build #4 有 3 群錯誤（各開 item，投影片後修），驗收 3 成果投影片進行中；QA wiki 頁 11/12 建立。SNQ 11/16 週報：績效考核 11/10～11/16 填 HRM、QA 貢獻總表（Must）。
+  - 使用者回答：Bug Status 四項都是 0（之後改從 QC Dashboard 取，見待辦）；Completed 寫 NA；SVS 照上週文字只改日期；SRM 照 11_13 更新並加 TPS 1.3.5；UI autotest 加一行驗收進度；Others 寫績效考核。
+  - 寫進線上週報：`tools/clone_week.py` 複製 WK43 整段改寫。My Drive 試轉驗證後刪除，覆蓋前重新匯出比對 0 差異。覆蓋後 `cmp_docx.py`：只多 WK44 70 段、0 刪除，format diffs 0，comments 30、media 2、colored shd 170 全同；bookmarks 56→57、hyperlinks 961→977；permanent link 不變。
+  - 覆蓋前備份：My Drive `Rumi_2026_Weekly_Report_backup_20261113.odoc`，依 close-check-rumi 收尾規則歸檔到 NAS 後刪除。
+
 ### 2026-11-06
 
 - 使用者要求「協助我更新這禮拜的週報」：新增 WK43[11/02~11/06]，逐項查進度後用 AskUserQuestion 確認，草稿存 `reports/2026-WK43.md`。
@@ -70,25 +78,28 @@
 
 ## 待辦
 
-依線上 weekly report 的 Ongoing Task 分組；細節與連結見最新的 `reports/2026-WK43.md`（已寫進線上週報）。
+依線上 weekly report 的 Ongoing Task 分組；細節與連結見最新的 `reports/2026-WK44.md`（已寫進線上週報）。
 
 - SVS
-  - SVS 9.3.1 + DP 6.3.2（預定完成日 11/17，Official Release 1）：Bug Verification 2 11/04～11/12（大佈建測試、CMS checklist）；DP remote 優先、bug 有空先處理、升級測試
+  - SVS 9.3.1 + DP 6.3.2（預定完成日 11/24，Official Release 1；Code Freeze 2 11/10 -> 11/17）：Bug Verification 2 11/04～11/12（大佈建測試、CMS checklist）；DP remote 優先、bug 有空先處理、升級測試
   - 留意會議記錄有沒有 DP 相關事件
-- SRM（時程：2026_Router Schedule Overview，查法見 README；以下為 11_6 分頁）
-  - iOS VPN plus app（[iPhone] Synology VPN Plus 1.1.0，預定完成日 2027/01/25＝Rolling Release 起日，Apple 7 天 Rolling）：Checklist 2027/01/11～01/12、Verify 01/14～01/18
-  - iOS DS router app（[iPhone] DS Router 2.2.0，預定完成日 2027/03/10＝Rolling Release 起日）：Checklist 2027/02/19～02/24、Verify 02/25～03/03
-  - VPN Plus server 1.4.13（QA owner hskao）：Verify 11/12～11/17、Upgrade 11/18～11/23、Rolling Release 11/24～12/08
-  - SRM 1.3.2 nano4：Fix 11/04～12/07、Verify 12/08～12/14、Upgrade 12/15～12/17、Internal Test 12/18～12/31、Rolling Release 2027/01/06～01/21
+- SRM（時程：2026_Router Schedule Overview，查法見 README；以下為 11_13 分頁）
+  - iOS VPN plus app（[iPhone] Synology VPN Plus 1.1.0，預定完成日 2027/01/12＝Rolling Release 起日，Apple 7 天 Rolling）：Verify 2027/01/04～01/05、Checklist 01/06～01/07、Verify 01/08～01/11、Rolling 01/12～01/18
+  - iOS DS router app（[iPhone] DS Router 2.2.0，預定完成日 2027/01/26＝Rolling Release 起日）：Verify 2027/01/11～01/13、Checklist 01/14～01/20、Verify 01/21～01/25、Rolling 01/26～02/01
+  - VPN Plus server 1.4.13（QA owner hskao）：Verify 11/16～11/17、Checklist 11/18～11/19、Upgrade 11/20～11/23、Rolling Release 11/24～12/08
+  - TPS 1.3.5（hskao）：Verify 11/23～11/24、Checklist 11/25～11/26、Upgrade 11/27～11/30、Rolling Release 12/01～12/17（SNQ 週報寫 release 12/08）
+  - SRM 1.3.2 nano4：Verify 11/30～12/04、Checklist 12/07～12/11、Upgrade 12/14～12/16、Verify Milestone 12/24～12/29、Rolling Release 12/30～2027/01/21
+  - Draft：[For Duo][iPhone] VPN Plus 1.1.1、DS Router 2.2.1（只有 Code Freeze 日期，未列入週報）
   - SRM 1.4：週報寫 TBD；時程表沒有這個產品
   - 同仁家用 mesh 環境問題協助（長期，沒事不更新）：協助 Edward 更換 CAP RT6600ax（emmc life low）
 - Autotest
   - SynoCam hardware reset：Pending RD，等 SNM-307 處理完 default param 才能把預設值整理進 script
-  - SynoCam UI autotest：階段 1、2 Done（44 測項 4 機全綠、上 SNQ Jenkins），階段 3 修 32 個排除測項 Working（11/06 仍完成 3 項、剩 29），階段 4 Working（FC600 魚眼 4 項已完成 2 項，0069／0071 間歇失敗蒐證中）
+  - SynoCam UI autotest：階段 1、2 Done（44 測項 4 機全綠、上 SNQ Jenkins），階段 3 修 32 個排除測項 Working（11/13 仍完成 3 項、剩 29），階段 4 Working（FC600 魚眼 4 項已完成 2 項，0069／0071 間歇失敗蒐證中）；階段性結案驗收：驗收 1 Done、驗收 2 有 3 群錯誤待修（投影片後修）、成果投影片 Working
   - SynoCam 定版測試 to 新版 synocamlib：code review: Hall 還要做
-- 已完成：WK42 列入 Completed 的 SRM 項目（VPN plus server 1.4.12、Android VPN plus app、Android DS router app）；WK43 Completed 寫 NA
-- 績效考核 11/06 開始：更新 2026 工作流程改善項目（WK42、WK43 Others Note）
-- Future Plan：嘗試改用 SQA，取代舊版 jenkins（WK43 無進度）
+- 已完成：WK42 列入 Completed 的 SRM 項目（VPN plus server 1.4.12、Android VPN plus app、Android DS router app）；WK43、WK44 Completed 寫 NA
+- 績效考核 11/10～11/16：填 HRM、QA 貢獻總表（Must），資深簡報可選（WK44 Others Note）
+- Bug Status 改從 QC Dashboard 取得（2026-11-13 使用者交代，之後做）：照投影片 https://office.synology.com/oo/r/1Acw12QA9XowZjFdLNXl6Afm90rLJR31#slide_id=MSOFFICE_SLIDE_0 的方法，讓 agent 自己取數字，不再由使用者提供
+- Future Plan：嘗試改用 SQA，取代舊版 jenkins（WK44 無進度）
 - Auto 定期會議（Host，見 `meetings/auto-monthly/`）
   - 2026 十一月份：11/26（四）15:00（SNQ 11/09 週報）；與會者周三（11/25）14:00 前把進度寫進 Automation 會議記錄，我自己的個人進度也要在這之前補上
   - 十月份 10/29 會後：在「會議討論記錄」寫結論（九月份這一格也是空的）；把 SynoCI 議題整理到週五 10:00 @10B103 的 SynoCam to SynoCI 會議

@@ -542,9 +542,3 @@ simply-1 | no | evidence: items/todo-permission-lifecycle-audit-merged-source-20
 
 - 問：約 10 條高頻 exec-log allow rule（如 `Bash(ls *)`、`Bash(mkdir -p *)`）上次被 auto mode Self-Modification 分類器擋下，要不要加？
 - 答（原文選項）：「交 project-run 套用（建議）」——由本項的 `/project-run` 依 permission-lifecycle 流程套用，寫入 settings 時由使用者當場按允許，不繞過分類器。
-
-## 2026-11-13 permission-lifecycle audit -- delta 3357 new rules (total: 3517)
-
-- 訊號：pending-audit.json（2026-11-13T09:56:50）currentCount 3517、watermark 160、delta 3357，超過 threshold 30。
-- 查證：使用者層級 `~/.claude/settings.json` allow 恰為 160 條，與 watermark 相符；delta 3357 全數來自專案層級 `C:/ClaudeCode/.claude/settings.local.json`（3357 條），與先前各輪同一來源。
-- 處置：本輪只記錄並清除 pending-audit.json，不清理規則（清理由本項 `/project-run` 處理）。

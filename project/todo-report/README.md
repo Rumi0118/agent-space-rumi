@@ -39,6 +39,7 @@ kind: project
 - SynoCam hardware reset：等 RD 處理 default param，進度看 WorkPlus SNM-307（`synoagentcli workplus issue get <URL>`）。
 - SynoCam UI autotest：NAS `/home/jenkins/agent-workspace/synocam/synocam-web-ui-autotest/STATE.md` 的「主要運作順序」四階段與「階段 item 索引」。
 - Bug Status：使用者手動查 qc-dashboard（https://qc-dashboard.synology.qc/BugPage/Index#165 、 https://qc-dashboard.synology.qc/progress-review/index ），需帳密登入；本機 Browser pane 不能開外部網址，agent 讀不到，數字由使用者提供（2026-10-27 WK42 沿用上週）。
+  - 之後改從 QC Dashboard 取得（2026-11-13 使用者提供，待實作，見 STATE 待辦）：作法指引在投影片 https://office.synology.com/oo/r/1Acw12QA9XowZjFdLNXl6Afm90rLJR31#slide_id=MSOFFICE_SLIDE_0 。實作前數字仍由使用者提供（WK44 四項都是 0）。
 - 中文輸出：Git Bash console 會把中文印成亂碼，先寫進 UTF-8 檔再用 Read 讀。
 - 寫回線上文件：synoagentcli 沒有編輯既有 Office 文件的指令（office 只有 export／import 成新檔／create-office／spreadsheet），改用「整份覆蓋」自動寫入，不必使用者貼上（使用者要求自動處理、不要人工校對格式）。
   - 不要用 HTML 複製貼上：使用者回報清單層級／編號跑掉、字型大小不一致。
