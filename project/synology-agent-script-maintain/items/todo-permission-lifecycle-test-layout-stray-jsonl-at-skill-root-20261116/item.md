@@ -53,17 +53,34 @@
 
 搬移目的地：`~/.claude/hooks/permission-lifecycle/archive/stray-20260930-<原檔名>`。
 
+## Root cause
+
+- 寫錯位置的程式碼：2026-09-30 當時 `skill/permission-lifecycle/hook-pretooluse-block.ps1` 第 26 行 `$SCRIPT_DIR = $PSScriptRoot`，資料檔路徑由腳本所在目錄推得，腳本放在 skill 根目錄，所以 `execution-log.jsonl`、`deny-log.jsonl` 寫進 skill 根目錄（`git show 6075b6a^:skill/permission-lifecycle/hook-pretooluse-block.ps1`）。
+- 時間證據：兩檔 mtime 都是 2026-09-30 15:05；commit `6075b6a`（2026-09-30 15:10:12）移除 `git reset --hard`／`git clean -f`／`git push --force` 的 hard-deny 規則，而 `execution-log.jsonl`、`deny-log.jsonl` 內容正是這幾類指令，是改規則前五分鐘測試這些指令時寫下的。
+- 修正 commit：`673aa4a`（2026-10-08，item-96 Execute b1-b3）把資料目錄改成只認 `PL_DATA_DIR` 或 `%USERPROFILE%\.claude\hooks\permission-lifecycle`（現行 `hooks/hook-pretooluse-block.ps1` 第 28 行），並新增 `tests/self/test-data-dir.ps1`；該測試在 run-all 內 `RESULT: PASS`（含「skill dir has no new or changed files after CLI run」），b1 的 c4 也 GREEN。
+
+## Evaluation
+
+結論：不在 `ensure-hooks.ps1 -Check`、`/space-verify` 加殘留檔檢查。
+- 殘留檔檢查已存在：`tests/self/test-layout.ps1` 第 5 行逐一檢查 skill 根目錄不得有 `watermark.json`、`rule-log.jsonl`、`execution-log.jsonl`、`deny-log.jsonl`、`whitelist-log.jsonl`、`pending-audit.json`、`analysis-check-state.json`，各機跑 `run-all.ps1` 就會紅；這次就是它發現的。
+- `ensure-hooks.ps1 -Check` 的範圍是 hook 註冊與舊程式碼副本（`REGISTERED`／`UNREGISTERED`／`SCRIPT_MISSING`／`STALE_REGISTRATION`／`STALE_CODE_COPIES`，見 `install/space-verify.md` 步驟 2），加殘留檔檢查會和 test-layout 重複。
+- 成因已由 `673aa4a` 與 `test-data-dir.ps1` 排除，不會再產生新的殘留；既有殘留由另開的 todo `todo-other-machines-run-test-layout-for-stray-jsonl-20261116` 讓各機自行確認。
+
+## 其他電腦
+
+另開 item：`items/todo-other-machines-run-test-layout-for-stray-jsonl-20261116.md`（STATE 待辦索引表已有列；`check-state-items-consistency.ps1 -ProjectPath` 對它無 ORPHANED／DANGLING，僅有收尾前就存在的 `LEFTOVER: items/README.md`）。
+
 ## State Tracker
 
-- 目前步驟：Contract 已起草，待 check-contract-ready、commit、審查
+- 目前步驟：b1、b2 皆 COMPLETE，待關聯檢查、check-gate-ready、/gate-qa、closeout
 - Branch 表：
 
 | branch | 內容 | 狀態 | commit |
 |---|---|---|---|
 | b1 | 兩檔搬到 data dir archive、test-layout 轉綠 | COMPLETE（exec-20261116-stray-jsonl-b1，6 items，close-context GREEN） | 見 Session Log |
-| b2 | 寫 Root cause、Evaluation、另開 todo 3 | pending | |
+| b2 | 寫 Root cause、Evaluation、另開 todo 3 | COMPLETE（exec-20261116-stray-jsonl-b2，7 items，close-context GREEN） | 見 Session Log |
 
-- 下一步：check-contract-ready → commit → Contract review
+- 下一步：finalize-execute-target → check-references → check-gate-ready → gate-qa → closeout
 - 阻擋：無
 
 ## Session Log
