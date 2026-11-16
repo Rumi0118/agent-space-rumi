@@ -72,7 +72,7 @@
 
 ## State Tracker
 
-- 目前步驟：b1、b2 皆 COMPLETE，待關聯檢查、check-gate-ready、/gate-qa、closeout
+- 目前步驟：gate-qa PASS（round 1），closeout 中
 - Branch 表：
 
 | branch | 內容 | 狀態 | commit |
@@ -80,7 +80,7 @@
 | b1 | 兩檔搬到 data dir archive、test-layout 轉綠 | COMPLETE（exec-20261116-stray-jsonl-b1，6 items，close-context GREEN） | 見 Session Log |
 | b2 | 寫 Root cause、Evaluation、另開 todo 3 | COMPLETE（exec-20261116-stray-jsonl-b2，7 items，close-context GREEN） | 見 Session Log |
 
-- 下一步：finalize-execute-target → check-references → check-gate-ready → gate-qa → closeout
+- 下一步：done- 改名、STATE 列移到已完成、archive_item.py、end 標記
 - 阻擋：無
 
 ## Session Log
@@ -533,3 +533,30 @@ Contract hash at PASS: 861d2f5feed35a1a
 
 - baseline-run-all（上方 Label: baseline-run-all）：red=1，為 test-layout.ps1 的 2 條 FAIL（skill 根目錄殘留 execution-log.jsonl、deny-log.jsonl），這正是本 item 要修的 Contract 目標，其餘測試 green；b1 之後同一支 run-all 為 exit 0（見 c4 的 GREEN）。
 - check-state-items-consistency.ps1 baseline：只有 `LEFTOVER: items/README.md`，為執行前就存在，本次未造成；b2 後 STATE 連結已修正，無 ORPHANED／DANGLING。
+
+## Final check log
+
+### Final check round 1
+
+```text
+qa-15.1 | yes | evidence: Test-Path execution-log.jsonl and deny-log.jsonl at skill root both False | deviation:
+qa-15.2 | yes | evidence: ~/.claude/hooks/permission-lifecycle/archive/stray-20260930-*.jsonl sha256 equals item Stray file record | deviation:
+qa-15.3 | yes | evidence: tests/self/test-layout.ps1 exit 0, RESULT: PASS | deviation:
+qa-15.4 | yes | evidence: tests/self/run-all.ps1 exit 0, ALL: PASS | deviation:
+qa-15.5 | yes | evidence: item.md Root cause section names hook-pretooluse-block.ps1 line 26, 6075b6a, 673aa4a; verified by git show 6075b6a^ | deviation:
+qa-15.6 | yes | evidence: hooks/hook-pretooluse-block.ps1:28 DATA_DIR; d6-datadir-test.green.txt RESULT: PASS | deviation:
+qa-15.7 | yes | evidence: item.md Evaluation section, conclusion plus test-layout.ps1 and ensure-hooks.ps1 reasons | deviation:
+qa-15.8 | yes | evidence: items/todo-other-machines-run-test-layout-for-stray-jsonl-20261116.md exists, STATE.md row, consistency check no ORPHANED/DANGLING for it | deviation:
+qa-16 | yes | evidence: Contract correspondence table 5 sentences each mapped; GREEN: Contract is ready (8 criteria, 5 rows) | deviation:
+qa-17 | yes | evidence: executions/_audit.log lines 307 (b1) and 308 (b2) COMPLETE | deviation:
+qa-18 | yes | evidence: git diff 4857249..HEAD changes no skill; check-references recorded exit=0 paths=3 | deviation:
+qa-19 | yes | evidence: git diff 4857249..HEAD only item folder, STATE.md, new todo | deviation:
+qa-20 | yes | evidence: STATE.md line 332 link to items/todo-...-20261116/item.md exists, todo- prefix, pending table 79 | deviation:
+qa-21 | yes | evidence: diff adds no checklist, script or rule; Evaluation declines a new check | deviation:
+note | qa-16: correspondence sentence 3 (fix data dir resolution) is shown by test-data-dir.ps1 proving 673aa4a already fixed it, matching the Contract goal; fine left unhandled, no item. | evidence: item.md, gate round
+note | qa-15.x: archive sha256 values match the pre-move record; within qa-15 scope, nothing to handle. | evidence: item.md, gate round
+note | qa-15.8: consistency script exit 1 only from pre-existing LEFTOVER items/README.md, recorded in the Baseline record; already known, not handled in this run. | evidence: item.md, gate round
+```
+
+Verdict: PASS (round 1, all 14 questions yes)
+Script output (exit 0): PASS: round 1, all 14 questions yes; go on to the closeout (project-run SKILL section 9)
