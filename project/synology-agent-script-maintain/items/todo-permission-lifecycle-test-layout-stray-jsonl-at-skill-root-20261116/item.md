@@ -528,3 +528,8 @@ Contract hash at PASS: 861d2f5feed35a1a
 
 - 2026-11-16 b1 COMPLETE：兩檔以 mv 搬到 `~/.claude/hooks/permission-lifecycle/archive/stray-20260930-execution-log.jsonl`、`stray-20260930-deny-log.jsonl`；c1-c6 各有 RED 再 GREEN（輸出在 `C:\ClaudeCode\work-pr\checks\out\*.red.txt` / `*.green.txt`），close-context 輸出：`GREEN: close-context: exec-20261116-stray-jsonl-b1 COMPLETE (6 items recorded)`；audit：`2026-11-16T03:18:58Z	exec-20261116-stray-jsonl-b1	COMPLETE	items=6	user_prompt_hash=586b0e18`。
 - 2026-11-16 b2 COMPLETE：Root cause、Evaluation、其他電腦三段與另開 todo 已 publish；d5-d11 各有 RED（暫時破壞後還原，雜湊比對一致）再 GREEN，close-context 輸出：`GREEN: close-context: exec-20261116-stray-jsonl-b2 COMPLETE (7 items recorded)`；audit：`2026-11-16T03:30:26Z	exec-20261116-stray-jsonl-b2	COMPLETE	items=7	user_prompt_hash=586b0e18`。
+
+## Baseline record
+
+- baseline-run-all（上方 Label: baseline-run-all）：red=1，為 test-layout.ps1 的 2 條 FAIL（skill 根目錄殘留 execution-log.jsonl、deny-log.jsonl），這正是本 item 要修的 Contract 目標，其餘測試 green；b1 之後同一支 run-all 為 exit 0（見 c4 的 GREEN）。
+- check-state-items-consistency.ps1 baseline：只有 `LEFTOVER: items/README.md`，為執行前就存在，本次未造成；b2 後 STATE 連結已修正，無 ORPHANED／DANGLING。
