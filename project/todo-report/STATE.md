@@ -26,6 +26,13 @@
   - 等使用者回覆三件事：分類與順序、目標文件、DSM 7.5 是否列入。
   - 確認後才寫入 SNQ B18:D26，流程照週報：備份 → modified_time 檢查 → 覆蓋 → 比對，不動其他人的內容與格式。之後再準備 HRM 可貼上的文字。
 
+### 2026-11-16
+
+- 年度報告：使用者回覆三件事（照草稿排、目標文件再試、DSM 7.5 不列），HRM 要可貼上的文字。
+  - 「Autotest 本年度目標」用 synoagentcli 重試仍回 1003，判斷未分享給此帳號，改以年中面談目標為準。
+  - 年度表 SNQ B18:D26 依 WK44 進度更新後寫入：`spreadsheet values update --range 'SNQ!B18:D26' --values-json`，只寫目標格、不必整份覆蓋。寫入前重讀 A1:F40 與先前相同且目標格全空；寫入後比對只有 B18:D26 的 27 格改變、內容相符。
+  - HRM 可貼上文字存 `reports/2026-annual-hrm.md`（A～E＋建議，E 列 4 位候選讓使用者挑 3 位），由使用者自行貼上並填分數。
+
 ### 2026-11-13
 
 - 使用者要求「幫我整理本周的進度到我的週報」：新增 WK44[11/09~11/13]，逐項查進度後用 AskUserQuestion 確認，存 `reports/2026-WK44.md`。
@@ -98,6 +105,7 @@
   - SynoCam 定版測試 to 新版 synocamlib：code review: Hall 還要做
 - 已完成：WK42 列入 Completed 的 SRM 項目（VPN plus server 1.4.12、Android VPN plus app、Android DS router app）；WK43、WK44 Completed 寫 NA
 - 績效考核 11/10～11/16：填 HRM、QA 貢獻總表（Must），資深簡報可選（WK44 Others Note）
+  - QA 貢獻總表 SNQ 18～26 列已於 11/16 寫入；HRM 由使用者照 `reports/2026-annual-hrm.md` 自行貼上
 - Bug Status 改從 QC Dashboard 取得（2026-11-13 使用者交代，之後做）：照投影片 https://office.synology.com/oo/r/1Acw12QA9XowZjFdLNXl6Afm90rLJR31#slide_id=MSOFFICE_SLIDE_0 的方法，讓 agent 自己取數字，不再由使用者提供
 - Future Plan：嘗試改用 SQA，取代舊版 jenkins（WK44 無進度）
 - Auto 定期會議（Host，見 `meetings/auto-monthly/`）

@@ -1,6 +1,6 @@
-# 2026 年度報告草稿（Rumi Lu）— 待確認，尚未寫入任何線上文件
+# 2026 年度報告（Rumi Lu）
 
-建立：2026-11-12。這份檔案供備查，線上年度表與 HRM 都還沒填。
+建立：2026-11-12。2026-11-16：第一節已依 WK44 進度更新，並寫入線上年度表 SNQ B18:D26（Reference 欄以換行分隔多個連結）。HRM 可貼上的文字另存 `2026-annual-hrm.md`，由使用者自行貼上並填分數。
 
 資料來源：
 - Rumi_2026_Weekly_Report WK01～WK43 https://office.synology.com/oo/r/16StZhR6bze5j8VLapZFkjvJqkWwPDil
@@ -18,12 +18,12 @@
 
 | 列 | Category | Contribution | Reference |
 |---|---|---|---|
-| 18 | Major Project | Surveillance / Device Pack release：Surveillance 9.3.0、DP 6.2.7 / 6.2.9 / 6.2.10 / 6.3.0 / 6.3.1 release（bug verify、升級測試、release note review、上架後檢查），DP remote 問題優先處理；SVS 9.3.1 + DP 6.3.2 進行中（Official Release 11/17） | SVS 時程 https://office.synology.com/oo/r/13xdcggllZU3IfRlSVuBk3AO6fLSsFIB#tid=6 |
-| 19 | Major Project | SRM 系列 release：SRM 1.3.2 nano 1 / 2 / 3、VPN Plus server（05/26、07/22、09/08 for iOS 27、1.4.12 10/29）、Android VPN Plus app、Android DS Router 2.2.0、TPS（07/07、1.3.4）；SRM 1.3.2 nano4、iOS VPN Plus / DS Router 進行中 | SRM Release Checklist https://office.synology.com/oo/r/wn9eStqqmFhyi1wIOqL1lPYpT4B24ZlN#tid=10 / SRM 時程 https://office.synology.com/oo/r/19kPh4Za5Blci7sAYoBMbmuAhr3SEqXb#tid=18 |
+| 18 | Major Project | Surveillance / Device Pack release：Surveillance 9.3.0、DP 6.2.7 / 6.2.9 / 6.2.10 / 6.3.0 / 6.3.1 release（bug verify、升級測試、release note review、上架後檢查），DP remote 問題優先處理；SVS 9.3.1 + DP 6.3.2 進行中（Official Release 延到 11/24） | SVS 時程 https://office.synology.com/oo/r/13xdcggllZU3IfRlSVuBk3AO6fLSsFIB#tid=6 |
+| 19 | Major Project | SRM 系列 release：SRM 1.3.2 nano 1 / 2 / 3、VPN Plus server（05/26、07/22、09/08 for iOS 27、1.4.12 10/29）、Android VPN Plus app、Android DS Router 2.2.0、TPS（07/07、1.3.4）；VPN Plus server 1.4.13、TPS 1.3.5、SRM 1.3.2 nano4、iOS VPN Plus / DS Router 進行中 | SRM Release Checklist https://office.synology.com/oo/r/wn9eStqqmFhyi1wIOqL1lPYpT4B24ZlN#tid=10 / SRM 時程 https://office.synology.com/oo/r/19kPh4Za5Blci7sAYoBMbmuAhr3SEqXb#tid=18 |
 | 20 | Major Project | DSM 7.4：網路套件 checklist、ATS 套件升級測試、Error 檢查、Internal test case（SVS coredump）；Epyc7003 / IcelakeD 套件定版測試 | DSM 7.4 管理文件 https://office.synology.com/oo/r/17Hd4cpvUwkZ6l7gc5IbcgRuihyzVZ2K#tid=7 |
 | 21 | Minor Project | 攝影機批量測試：DC500Z（03/04～03/12）、DC800（04/09～05/08，架設環境提供 RD、滿 7 天）；Domotz 檢查、PAM AI tag 協助、DP 6.3.1 ACTi https 連線 | DC500Z bug 紀錄 https://workplus.synology.inc/key/CAM/issues/1764 / DC800 測試紀錄 https://office.synology.com/oo/r/17T5GxWkZs1ftFuS1nJrYJ0oXoSJjSx2#tid=1 / Domotz https://workplus.synology.inc/key/SPP/issues/1254 |
 | 22 | Tool / Enhancement | Device Pack 升級測試 autotest（Done）：每月 DP release 改由 Jenkins 觸發，大幅減少環境蒐集建置人力；新增最低 Surveillance 支援版本檢查（#2290）、最低支援版本邏輯修正（#2296）、SQA 對應 RPS all platform 機器資訊（MR 860）；autotest 日常維護（SSH key / token 更新、SRM 9366 擋版本修正、與 DIT 排除 DVA 安裝 SVS 失敗） | #2285 https://workplus.synology.inc/key/AUTO_TEST/issues/2285 / Wiki http://wiki.synology.qc/doku.php?id=surveillance_devicepack_upgrade / 成果報告 https://office.synology.com/oo/r/17ON6hKffF89gH5bOYznKI75fkSdACvu#slide_id=e9f4HnXr2S |
-| 23 | Tool / Enhancement | SynoCam Web UI 轉 API autotest（Claude 協作）：教 AI synocam / DS 配置、camera api、DS webapi、SYNOCI 架構與 lib、checklist 轉程式碼規範，由 checklist 產出 SynoCI 測項，產出的測項 SynoCI code 比例 100%、可執行率 100%；建置後和 AI 脫鉤，執行不耗 token，skill pool 可沿用、易交接。階段 1、2 完成（44 測項，BC500 / BC800Z / DC400 / FC600 4 機全綠，上 SNQ Jenkins），階段 3 修排除測項、階段 4 新增 FC600 魚眼測項進行中 | Checklist（BC500）https://office.synology.com/oo/r/17JNMVmDbnpc3c0Fcxs5mrI3KBAPzOul#tid=5 / DC400 成果 https://office.synology.com/oo/r/pvBKzqFRFaOGtopJsuVtBgkFFT3tTSBK#tid=16 / 跨機型 https://office.synology.com/oo/r/17JNMVmDbnpc3c0Fcxs5mrI3KBAPzOul#tid=7 / Jenkins Report http://synoci-report.synology.qc/UIReport/Index/SynoCam/SynoCam/synocam-web-ui-autotest/basic1792652338.118181 |
+| 23 | Tool / Enhancement | SynoCam Web UI 轉 API autotest（Claude 協作）：教 AI synocam / DS 配置、camera api、DS webapi、SYNOCI 架構與 lib、checklist 轉程式碼規範，由 checklist 產出 SynoCI 測項，產出的測項 SynoCI code 比例 100%、可執行率 100%；建置後和 AI 脫鉤，執行不耗 token，skill pool 可沿用、易交接。階段 1、2 完成（44 測項，BC500 / BC800Z / DC400 / FC600 4 機全綠，上 SNQ Jenkins），階段 3 修排除測項、階段 4 新增 FC600 魚眼測項進行中；11/10 起階段性結案驗收（驗收 1 Done、成果投影片製作中） | Checklist（BC500）https://office.synology.com/oo/r/17JNMVmDbnpc3c0Fcxs5mrI3KBAPzOul#tid=5 / DC400 成果 https://office.synology.com/oo/r/pvBKzqFRFaOGtopJsuVtBgkFFT3tTSBK#tid=16 / 跨機型 https://office.synology.com/oo/r/17JNMVmDbnpc3c0Fcxs5mrI3KBAPzOul#tid=7 / Jenkins Report http://synoci-report.synology.qc/UIReport/Index/SynoCam/SynoCam/synocam-web-ui-autotest/basic1792652338.118181 |
 | 24 | Tool / Enhancement | SynoCam 定版測試擴充機型：改用新版 synocamlib，完成 BC800Z、BC/TC510、CC410W、DC400、FC600，DC500Z、DC800 交接 Hew & Hall 完成；重構 python-synowebapi 攝影機能力資料架構（分散設定集中成 class，方便新增編輯）。SynoCam Hardware Reset 維護 skill（Done）：AI 可增修攝影機設定檔、依新攝影機功能差異編修 script | #2298 https://workplus.synology.inc/key/AUTO_TEST/issues/2298 / synocamlib https://git.synology.inc/synology/python-synocamlib / HW reset SKILL https://git.synology.inc/rumilu/claude-skills/-/tree/master/03-skills/automation/synocam-hw-reset |
 | 25 | Leadership / Teamwork | SynoCam to SynoCI（Done）：提出 Synology Camera 納入 SynoCI 架構申請，Q1 與 AAQ 協力完成，AAQ 一併把多產品測試對象納入 SynoCI，不再只限 DSM；擔任 Auto 定期會議 Host，彙整各組自動化進度 | 申請書 https://office.synology.com/oo/r/1361tx9Rm8jGhUjb0rvYTmmWl7Oz4XSp / 2026 會議記錄 https://office.synology.com/oo/r/13itrLkpaJj73cKp3sxdyaMDNo8u2qJ0 / 功能細節補充 https://office.synology.com/oo/r/14B9dKdAgMAhpARRA9E4hKset1NCjiFY#tid=1 / Auto 會議 https://office.synology.com/oo/r/16XFPdwQk3aBKsamjabk8Ax10LFyLFUU |
 | 26 | Sharing / Documentation | AI 協作環境（SynoMine）：建立 SKILL（技能知識與新增 / 編輯 / 整合規範）、Command（流程）、LLM wiki（經驗）、TODO / Project（跨機多人協作）、QA mode / TDD 工作流程、Intro（跨機環境套用）、Subagent 驗證；拆成 agent-framework / agent-knowledge / agent-workspace 三階段方便上手，整理成教學投影片與 Skill wiki 分享給組內 | https://git.synology.inc/snq / AI 協作五階段 https://office.synology.com/oo/r/19QTzTNNz2DBcv1TPEFC35M3VW9hasnH / agent-workspace 教學 https://office.synology.com/oo/r/1AAjlyn8UlUun61f2c7ygMqkPjXGWWDX / project-run https://office.synology.com/oo/r/1AAycphM3XL1a0BIJlI6G0neOFzCl8f6 / snq-wiki https://office.synology.com/oo/r/1ABhOR0NvwMw5pAO7pYun395RjB3ois2 / Skill wiki http://wiki.synology.qc/doku.php?id=ai_%E4%BD%BF%E7%94%A8%E7%AD%86%E8%A8%98:skill_%E8%A8%AD%E8%A8%88 |
@@ -97,8 +97,9 @@
 - A6 在 Log 中仍是 Doing。不過依週報，DC500Z、DC800 已交接 Hew & Hall 完成，可考慮改成 Done。
 - Improvement Log 沒有 Rumi 的紀錄。週報 WK42～43 提到「績效考核 11/06 開始，更新 2026 工作流程改善項目」，可以考慮補登，例如 autotest 日常維護、與 DIT 排除 DVA 安裝問題。
 
-## 四、待你確認
+## 四、使用者裁示（2026-11-16）
 
-1. 9 列的分類與順序是否 OK？例如 23 列要不要升為 Major Project。
-2. 「Autotest 本年度目標」文件讀不到。能否提供有權限的連結，或貼上內容？
-3. DSM 7.5 Checklist 轉自動化先鋒是否要列入？
+1. 分類與順序：照草稿排（3 Major、1 Minor、3 Tool、1 Leadership、1 Sharing）。
+2. 「Autotest 本年度目標」文件：用 synoagentcli 重試，`auth --force --host office` 後 export（xlsx／md）與 `drive get` 仍回 1003（get file infomation failed），判斷是沒有分享給這個帳號。改以 2026 年中面談的目標為準。
+3. DSM 7.5 Checklist 轉自動化先鋒：不列。
+4. HRM：只要可貼上的文字（`2026-annual-hrm.md`），分數自己填。
