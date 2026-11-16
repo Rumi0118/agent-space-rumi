@@ -32,6 +32,7 @@
   - 「Autotest 本年度目標」用 synoagentcli 重試仍回 1003，判斷未分享給此帳號，改以年中面談目標為準。
   - 年度表 SNQ B18:D26 依 WK44 進度更新後寫入：`spreadsheet values update --range 'SNQ!B18:D26' --values-json`，只寫目標格、不必整份覆蓋。寫入前重讀 A1:F40 與先前相同且目標格全空；寫入後比對只有 B18:D26 的 27 格改變、內容相符。
   - HRM 可貼上文字存 `reports/2026-annual-hrm.md`（A～E＋建議，E 列 4 位候選讓使用者挑 3 位），由使用者自行貼上並填分數。
+  - 使用者提供年中面談文件（1944DIBEMxUZ4lacXe02y6ydVK3vRzvU，2019～2026 各年記錄）要求加入整理：HRM 文字補上 2026 書面記錄的 Claude 應用／自動化項目與主管回饋；年度表 21、24、26 列經 AskUserQuestion 確認後補寫（逐列 `values update SNQ!Cn:Dn`），寫前重讀與上次寫入後相同，寫後只變 5 格。
 
 ### 2026-11-13
 
