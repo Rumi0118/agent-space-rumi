@@ -18,3 +18,7 @@ still-true-if: exit0
 1. 從 bundle 取回：`git fetch <bundle> wip/local-queue-scripts-20261111:refs/heads/tmp-recover`（放在暫存 repo，不動主 clone）。
 2. 對 a773b5a1、367b5231、d0e397d7 三個 commit，逐一 `git diff master tmp-recover -- <衝突檔>`，只挑真正缺少的 9 行，用 `/local-item` 或 `/project-run` 的 Contract 流程併入 `skills/local-queue/` 與兩個 commands。
 3. 確認不需要 → 在本 item 記錄並封存（bundle 保留於 NAS）。
+
+## 併入（2026-11-16，/auto-project-run review-1，來自 asset-maintenance）
+
+併入 [merged-git-fix-bundled-branches-20261113](../../../../agent-workspace/asset-maintain/asset-maintenance/archive/merged-git-fix-bundled-branches-20261113.md) 中 agent-framework `wip/local-queue-scripts-20261111`（bundle `wip__local-queue-scripts-20261111-d0e397d701af.bundle`，9 行未吸收）一條；其餘 agent-space-rumi 分支併入 c4e9 item。

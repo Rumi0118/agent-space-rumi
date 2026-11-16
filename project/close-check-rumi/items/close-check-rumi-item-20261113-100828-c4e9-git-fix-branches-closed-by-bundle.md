@@ -65,3 +65,7 @@
 ```reverify
 manual: 檢查 NAS /home/jenkins/git-bundles/ 下上述 bundle 是否仍在、是否已有人還原並補回主線
 ```
+
+## 併入（2026-11-16，/auto-project-run review-1，來自 asset-maintenance）
+
+併入 [merged-git-fix-bundled-branches-20261113](../../../../agent-workspace/asset-maintain/asset-maintenance/archive/merged-git-fix-bundled-branches-20261113.md)：該 item 記的是同一次 2026-11-13 `/git-fix` 以 `-Bundle` 關閉的 agent-space-rumi 15 個分支（含 `sgb-publish-clean-clone`），處理內容與本 item 相同（還原 bundle、看未吸收行、無價值就封存）。其中 agent-framework `wip/local-queue-scripts-20261111` 一條併入 4c1e item。
