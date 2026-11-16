@@ -19,7 +19,7 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（224 項）
+## 已完成索引表（225 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -247,8 +247,9 @@
 | 2026-10-28 | README | [README](archive/README.md) |
 | 2026-10-29 | git-sync-upload-ahead v1.4.0：NAS 主樹落後上游與本機分岔都由 wrapper 自己走完（merge-ff、rebase、verify-published），結尾對齊到已發布上游 tip，併入 4 項一併驗收（/gate-qa PASS 2026-10-29） | [archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md](archive/done-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028/item.md) |
 | 2026-11-09 | git-sync-upload-ahead 二進位安全上傳（v1.7.1）＋ claude-allow-click build.ps1 PNG 檔頭預檢與 v7 重新發布（v1.12.0，d9141c8）；原：git-sync-upload-ahead 要能二進位安全上傳，並在 claude-allow-click 的 build.ps1 加 PNG 檔頭預檢 | [todo-git-sync-upload-ahead-binary-safe-and-build-png-preflight-20261109](archive/todo-git-sync-upload-ahead-binary-safe-and-build-png-preflight-20261109.md) |
+| 2026-11-16 | 2026-11-16 結案（/project-run，gate qa 第 1 輪全是＝PASS）：permission-lifecycle test-layout 紅——skill 根目錄殘留的 execution-log.jsonl／deny-log.jsonl 已搬到 data dir 封存（未刪除），根因、data dir 解析與 stray 檢查評估寫入 item，其他電腦跑 test-layout 另開 todo | [archive/done-permission-lifecycle-test-layout-stray-jsonl-at-skill-root-20261116/item.md](archive/done-permission-lifecycle-test-layout-stray-jsonl-at-skill-root-20261116/item.md) |
 
-## 待辦索引表（79 項）
+## 待辦索引表（78 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -329,7 +330,6 @@
 | 2026-11-12 | deploy-item 的 clone 項目網路逾時預設 30 秒，agent-knowledge fetch 每次逾時後要手動加大重跑 | [todo-deploy-item-clone-timeout-30s-too-short-agent-knowledge-20261112](items/todo-deploy-item-clone-timeout-30s-too-short-agent-knowledge-20261112.md) |
 | 2026-11-12 | git-sync-branches -PruneStale 把已 bundle 關閉的分支還原回三層 | [todo-prunestale-resurrects-bundled-branches-20261112](items/todo-prunestale-resurrects-bundled-branches-20261112.md) |
 | 2026-11-13 | git-sync-upload-ahead 本機對齊被「只是 index stat 過期」的假 dirty 擋下，需手打 git add -u 刷新 | [todo-upload-ahead-dirty-worktree-from-stale-index-stat-20261113](items/todo-upload-ahead-dirty-worktree-from-stale-index-stat-20261113.md) |
-| 2026-11-16 | permission-lifecycle test-layout 紅：skill 根目錄殘留 2026-09-30 的 jsonl 資料檔 | [todo-permission-lifecycle-test-layout-stray-jsonl-at-skill-root-20261116](items/todo-permission-lifecycle-test-layout-stray-jsonl-at-skill-root-20261116/item.md) |
 | 2026-11-16 | 其他電腦各自跑 permission-lifecycle 的 test-layout，確認 skill 根目錄沒有殘留 jsonl | [todo-other-machines-run-test-layout-for-stray-jsonl-20261116](items/todo-other-machines-run-test-layout-for-stray-jsonl-20261116.md) |
 
 ## Blockers
