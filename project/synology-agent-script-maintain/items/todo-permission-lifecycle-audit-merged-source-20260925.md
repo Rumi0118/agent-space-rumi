@@ -548,3 +548,11 @@ simply-1 | no | evidence: items/todo-permission-lifecycle-audit-merged-source-20
 - 訊號：pending-audit.json（2026-11-13T09:56:50）currentCount 3517、watermark 160、delta 3357，超過 threshold 30。
 - 查證：使用者層級 `~/.claude/settings.json` allow 恰為 160 條，與 watermark 相符；delta 3357 全數來自專案層級 `C:/ClaudeCode/.claude/settings.local.json`（3357 條），與先前各輪同一來源。
 - 處置：本輪只記錄並清除 pending-audit.json，不清理規則（清理由本項 `/project-run` 處理）。
+
+## 2026-11-16 整合缺口：hook 提醒沒有導向 /close-check-rumi 步驟 7
+
+- 現象：`hook-userpromptsubmit-analysis-check.ps1` 的 Signal B 提醒仍寫「Please update permission-lifecycle-audit/STATE.md」（該專案 2026-09-25 已併入本項），並要 Claude 在對話中途處理；2026-11-13 的 `/auto-project-run` session 照提醒在中途記錄並刪了 `pending-audit.json`，但沒有做 §C-3 稽核（沒有 update-watermark）。
+- 實際負責的流程：`/close-check-rumi` 步驟 7 執行 `/permissions-organize`，稽核完才 `update-watermark`、`clear-audit-flag`。
+- 使用者原話（2026-11-16）：「你上面提到的這個在 slash command close-check-rumi 應該定時都會處理／這邊沒有整合溝通到嗎」
+- 方向：hook 提醒文字改為「留給 /close-check-rumi 步驟 7（/permissions-organize）處理，對話中途不處理、不刪 flag」，並把已退役的 permission-lifecycle-audit 路徑換掉。
+- 更正：上面 2026-11-13 那段的「清除 pending-audit.json」不該在中途做；watermark 沒更新，下次 SessionStart 會重寫 flag，訊號不會遺失。
