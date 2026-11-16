@@ -22,7 +22,7 @@ argument-hint: （無需參數）
 
 ## 3. Hook 註冊檢查
 
-不論步驟 1 結果為何都執行：`powershell -NoProfile -File "$env:USERPROFILE\.claude\agent-space-rumi\install\script\ensure-hooks.ps1" -Check`（唯讀；若 clone 尚落後，先看步驟 1 結論再判讀），回報每個 hook 的 `REGISTERED` / `UNREGISTERED` / `SCRIPT_MISSING`，另外回報舊路徑殘留 `STALE_REGISTRATION`（舊 data dir 的 hook 註冊）與 `STALE_CODE_COPIES`（data dir 內的舊 *.ps1）；有 `UNREGISTERED` 或 STALE 時提示改跑 `/space-install`（會移除舊註冊、把舊 *.ps1 搬到 data dir 的 archive）。
+不論步驟 1 結果為何都執行：`powershell -NoProfile -File "$env:USERPROFILE\.claude\agent-space-rumi\install\script\ensure-hooks.ps1" -Check`（唯讀；若 clone 尚落後，先看步驟 1 結論再判讀），回報每個 hook 的 `REGISTERED` / `UNREGISTERED` / `SCRIPT_MISSING`，另外回報舊路徑殘留 `STALE_REGISTRATION`（舊 data dir 的 hook 註冊，含 v1.10 的 `hooks\permission-lifecycle\hooks\` 子資料夾）與 `STALE_CODE_COPIES`（data dir 及其 `hooks\`、`script\` 子資料夾內的舊 *.ps1 與 *.ps1.basehash）；有 `UNREGISTERED` 或 STALE 時提示改跑 `/space-install`（會移除舊註冊、把舊 *.ps1 搬到 data dir 的 archive）。
 
 ## 4. 回報
 

@@ -45,7 +45,7 @@
 #   (never a full-document ConvertFrom-Json) because PowerShell 5.1's
 #   ConvertFrom-Json is known to throw on some real-world project-level
 #   settings.local.json files that Node's JSON.parse accepts without issue
-#   (see permission-lifecycle-audit/STATE.md, 2026-09-08).
+#   (decided 2026-09-08 in the retired permission-lifecycle-audit project).
 
 param(
     [Parameter(Mandatory)]
@@ -286,13 +286,13 @@ switch ($Action) {
         # Text-surgery, NOT ConvertFrom-Json: PowerShell 5.1's ConvertFrom-Json is
         # known to throw an "invalid array" parse error on some real-world
         # project-level settings.local.json files that Node's JSON.parse accepts
-        # without complaint (permission-lifecycle-audit/STATE.md, 2026-09-08).
+        # without complaint (retired permission-lifecycle-audit project, 2026-09-08).
         # Locate the permissions.allow array literal (brackets included) and only
         # ever touch that substring; everything else in $raw is copied through
         # byte-for-byte.
         # Quote/escape-aware bracket matching (replaces the old single-shot
         # non-greedy regex, which mis-terminated at the first literal ']'
-        # inside any rule string -- see permission-lifecycle-audit/STATE.md,
+        # inside any rule string -- see the retired permission-lifecycle-audit project,
         # 2026-09-21 bug report; CONTRACT O1 disposition:fix, line 246).
         # Locate "allow": [ , then scan char-by-char tracking whether we are
         # inside a quoted string (and backslash-escape state within it) so a

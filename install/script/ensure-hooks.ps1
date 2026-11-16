@@ -86,7 +86,8 @@ foreach ($h in $manifest.hooks) {
 }
 
 # Stale legacy registrations: older installs registered the hook scripts from the data
-# dir (hooks\permission-lifecycle\hook-*.ps1). Once the current (skills\...) entry is
+# dir (hooks\permission-lifecycle\hook-*.ps1, or hooks\permission-lifecycle\hooks\
+# hook-*.ps1 from the v1.10 layout). Once the current (skills\...) entry is
 # registered, a legacy entry runs the same hook a second time (duplicate log lines,
 # stale code without newer jobs). Remove it (default) or report it (-Check). Only
 # hooks whose current registration exists are touched; other hooks are never altered.
@@ -97,12 +98,13 @@ foreach ($h in $manifest.hooks) {
     if (-not (Test-Path -LiteralPath $cur -PathType Leaf)) { continue }
     if (-not (Test-Registered $settings $h.event ($h.script_subpath -replace '/', '\'))) { continue }
     if (-not $settings.PSObject.Properties['hooks'] -or -not $settings.hooks.PSObject.Properties[$h.event]) { continue }
-    $legacyTail = Normalize-Cmd ("\hooks\permission-lifecycle\$name")
+    $legacyTails = @((Normalize-Cmd ("\hooks\permission-lifecycle\$name")), (Normalize-Cmd ("\hooks\permission-lifecycle\hooks\$name")))
     $newGroups = @()
     foreach ($group in @($settings.hooks.($h.event))) {
         $keep = @()
         foreach ($x in @($group.hooks)) {
-            if ($x.command -and (Normalize-Cmd ([string]$x.command)).Contains($legacyTail)) {
+            $xc = if ($x.command) { Normalize-Cmd ([string]$x.command) } else { '' }
+            if ($xc -and @($legacyTails | Where-Object { $xc.Contains($_) }).Count -gt 0) {
                 $staleCount++
                 Write-Output "$($h.id): STALE_REGISTRATION ($($x.command))"
                 if (-not $Check) { $changed = $true; continue }
@@ -119,21 +121,33 @@ foreach ($h in $manifest.hooks) {
 if ($staleCount -gt 0 -and $Check) { $bad++ }
 
 # Stale code copies in the permission-lifecycle data dir (data files stay). Code lives
-# only under skills\permission-lifecycle; a *.ps1 left in the data dir is an old copy.
-# Default: moved to archive\stale-code-<timestamp>\ (not deleted); -Check: reported.
+# only under skills\permission-lifecycle; a *.ps1 left in the data dir, or in its hooks\
+# and script\ subfolders (v1.10 layout, with their *.ps1.basehash), is an old copy.
+# Default: moved to archive\stale-code-<timestamp>\ (not deleted, subfolder kept);
+# -Check: reported.
 $dataDir = Join-Path $HomeRoot 'hooks\permission-lifecycle'
 $skillDir = Join-Path $HomeRoot 'skills\permission-lifecycle'
 if ((Test-Path -LiteralPath $dataDir -PathType Container) -and (Test-Path -LiteralPath $skillDir -PathType Container)) {
     $stale = @(Get-ChildItem -LiteralPath $dataDir -File -Filter '*.ps1')
+    foreach ($sub in 'hooks', 'script') {
+        $sd = Join-Path $dataDir $sub
+        if (Test-Path -LiteralPath $sd -PathType Container) {
+            $stale += @(Get-ChildItem -LiteralPath $sd -File | Where-Object { $_.Name -like '*.ps1' -or $_.Name -like '*.ps1.basehash' })
+        }
+    }
     if ($stale.Count -gt 0) {
         if ($Check) {
-            Write-Output "permission-lifecycle-data-dir: STALE_CODE_COPIES ($($stale.Count) *.ps1 in $dataDir)"
+            Write-Output "permission-lifecycle-data-dir: STALE_CODE_COPIES ($($stale.Count) file(s) under $dataDir)"
             $bad++
         } else {
             $dest = Join-Path $dataDir ("archive\stale-code-" + (Get-Date -Format 'yyyyMMddHHmmss'))
-            New-Item -ItemType Directory -Force -Path $dest | Out-Null
-            foreach ($f in $stale) { Move-Item -LiteralPath $f.FullName -Destination $dest }
-            Write-Output "permission-lifecycle-data-dir: STALE_CODE_COPIES moved $($stale.Count) *.ps1 -> $dest"
+            foreach ($f in $stale) {
+                $rel = $f.DirectoryName.Substring($dataDir.Length).TrimStart('\')
+                $to = if ($rel) { Join-Path $dest $rel } else { $dest }
+                New-Item -ItemType Directory -Force -Path $to | Out-Null
+                Move-Item -LiteralPath $f.FullName -Destination $to
+            }
+            Write-Output "permission-lifecycle-data-dir: STALE_CODE_COPIES moved $($stale.Count) file(s) -> $dest"
         }
     }
 }

@@ -3,8 +3,8 @@
 # COMPLETE USAGE DOCS:   C:\Users\Synology\.claude\skills\permission-lifecycle\SKILL.md
 # =============================================================================
 # Fires on UserPromptSubmit. At most ONCE PER DAY, if any signal fires, injects
-# a message asking Claude to update the permission-lifecycle-audit project's
-# STATE.md (asset-set project kind, overwrite-in-place, not TODO accumulation).
+# an informational notice. The findings are handled by /close-check-rumi step 7
+# (/permissions-organize, SKILL Section C-3), not mid-session.
 #
 # SIGNALS:
 #   Signal A: unified wildcard-consolidation suggestions (v1.4.0).
@@ -94,7 +94,7 @@ try {
                 $body += "Threshold: total >= $($script:PL_SIGNAL_A_MIN_COUNT) AND distinct paths >= 2 (single-file churn is reported separately below).`n"
                 $body += "Candidates:`n"
                 $body += ($lines -join "`n")
-                $sections += "  STATE entry: permission-lifecycle - $($pathClusters.Count) Edit/Write path cluster(s)`n    Body:`n$body"
+                $sections += "  permission-lifecycle - $($pathClusters.Count) Edit/Write path cluster(s)`n    Body:`n$body"
             }
 
             $unified = @(Get-UnifiedSuggestions -ExecLog $EXEC_LOG -SettingsFile $SETTINGS_FILE -ProjectSettingsFile $PROJECT_SETTINGS -Since (Get-PLWindowStart))
@@ -121,7 +121,7 @@ try {
                 $body += ">= $($script:PL_WILDCARD_MIN_TOTAL) total) + existing-rules (>= $($script:PL_CONSOLIDATION_MIN_RULES) rules sharing prefix).`n"
                 $body += "Top suggestions:`n"
                 $body += ($lines -join "`n")
-                $sections += "  STATE entry: permission-lifecycle - $($unified.Count) wildcard consolidation candidate(s)`n    Body:`n$body"
+                $sections += "  permission-lifecycle - $($unified.Count) wildcard consolidation candidate(s)`n    Body:`n$body"
             } else {
                 # Fallback: no wildcard clusters, but individual ruleless patterns may still exist.
                 $patterns = @(Get-RulelessPatterns -ExecLog $EXEC_LOG -SettingsFile $SETTINGS_FILE -ProjectSettingsFile $PROJECT_SETTINGS -Since (Get-PLWindowStart))
@@ -133,7 +133,7 @@ try {
                     $body += "Consider adding an allow rule for each, or wrapping in a work-script.`n"
                     $body += "Top patterns:`n"
                     $body += ($lines -join "`n")
-                    $sections += "  STATE entry: permission-lifecycle - $($patterns.Count) ruleless recurring pattern(s)`n    Body:`n$body"
+                    $sections += "  permission-lifecycle - $($patterns.Count) ruleless recurring pattern(s)`n    Body:`n$body"
                 }
             }
         }
@@ -145,18 +145,16 @@ try {
             $p = Get-Content $PENDING_FILE -Raw -Encoding UTF8 | ConvertFrom-Json
             $body  = "Signal B: allow rule count grew past watermark.`n"
             $body += "Current: $($p.currentCount) | Watermark: $($p.watermark) | Delta: $($p.delta) (threshold: $($p.threshold))`n"
-            $body += "Load permission-lifecycle SKILL Section C -> run audit flow -> update watermark.json.`n"
-            $body += "After adding this TODO, DELETE $PENDING_FILE so the next SessionStart can re-mark if still over threshold."
-            $sections += "  STATE entry: permission-lifecycle audit -- delta $($p.delta) new rules (total: $($p.currentCount))`n    Body:`n$body"
+            $sections += "  permission-lifecycle audit -- delta $($p.delta) new rules (total: $($p.currentCount))`n    Body:`n$body"
         } catch { }
     }
 
     if ($sections.Count -eq 0) { exit 0 }
 
     # --- Compose and emit ---
-    $msg  = "[permission-lifecycle] Detected rule-hygiene issues. Please update permission-lifecycle-audit/STATE.md with the following item(s):`n`n"
+    $msg  = "[permission-lifecycle] Detected rule-hygiene issues (information only):`n`n"
     $msg += ($sections -join "`n`n")
-    $msg += "`n`nAfter adding, no further reminders today (daily flag set)."
+    $msg += "`n`nDo not handle these mid-session: do not edit settings or STATE files and do not delete pending-audit.json. /close-check-rumi step 7 (/permissions-organize) audits them, updates the watermark and clears the flag. No further reminders today (daily flag set)."
 
     "" | Set-Content $FLAG_FILE -Encoding UTF8
     Write-Output $msg

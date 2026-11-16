@@ -5,7 +5,7 @@
 - 明確安全的破壞性操作例外（scratchpad 清檔等）由硬編碼白名單放行並記到 `whitelist-log.jsonl`（v1.7.0）。
 - 每天記錄 rule 清單快照到 `rule-log.jsonl`；rule 數量比上次稽核 watermark 成長 ≥ 30 條時寫入 `pending-audit.json` 稽核旗標。
 - 找出「重複出現卻沒有對應 allow rule」的指令，主動建議可合併成 wildcard 的組合，減少未來 allow 提示（v1.4.0 起）。
-- 稽核提示與 wildcard 建議統一請 Claude 覆寫更新 `permission-lifecycle-audit` project 的 `STATE.md`（v1.9.0 起，不再累積 TODO 條目）。
+- 稽核提示與 wildcard 建議只做告知，不在對話中途處理（不改設定、不改 STATE、不刪 `pending-audit.json`），統一由 `/close-check-rumi` 步驟 7（`/permissions-organize`）稽核並清旗標。
 - 稽核流程（列 stale rule、移除/新增 rule、更新 watermark、清稽核旗標、查 whitelist/deny log）統一透過 `permission-lifecycle-clean.ps1` 統一 CLI 執行，不再手動組 PowerShell 片段（v1.8.0）。
 - 只追蹤 user-level rules（`~/.claude/settings.json`），不追蹤 project-level `settings.local.json`。
 - pattern↔rule 比對用 `-like` 通配符 + tool 分離（跟 Claude Code 真實 matcher 一致），仍可能有邊際誤判，稽核需人工判斷。

@@ -22,7 +22,7 @@ powershell -NoProfile -File "$env:USERPROFILE\.claude\agent-space-rumi\install\s
 
 ## Hook 註冊（bootstrap 內建）
 
-bootstrap 最後一步呼叫 `install/script/ensure-hooks.ps1`，依 `install/manifest/hooks-to-ensure.json` 把 permission-lifecycle 的三個 hook（SessionStart、PreToolUse、UserPromptSubmit）冪等註冊進 user-wide `settings.json`（絕對路徑由該機 `$env:USERPROFILE` 現算；已註冊者不重複、其他既有 hook 不動；改動前先備份 `settings.json.bak-ensure-hooks-*`）。新註冊的 hook 要**重開 session** 才生效。每台 PC（含日後新增的）pull 後重跑 `/space-install` 即收斂；`/space-verify` 會以唯讀方式回報是否有未註冊的 hook。
+bootstrap 最後一步呼叫 `install/script/ensure-hooks.ps1`，依 `install/manifest/hooks-to-ensure.json` 把 permission-lifecycle 的三個 hook（SessionStart、PreToolUse、UserPromptSubmit）冪等註冊進 user-wide `settings.json`（絕對路徑由該機 `$env:USERPROFILE` 現算；已註冊者不重複、其他既有 hook 不動；改動前先備份 `settings.json.bak-ensure-hooks-*`）；同時移除指向舊 data dir（`hooks\permission-lifecycle\` 與其 `hooks\` 子資料夾）的重複註冊，並把 data dir 及其 `hooks\`、`script\` 子資料夾內的舊程式複本搬到 `archive\stale-code-*`（不刪除）。新註冊的 hook 要**重開 session** 才生效。每台 PC（含日後新增的）pull 後重跑 `/space-install` 即收斂；`/space-verify` 會以唯讀方式回報是否有未註冊的 hook。
 
 ## 授權規則（bootstrap 成功後接著執行）
 
