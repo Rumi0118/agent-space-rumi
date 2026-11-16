@@ -63,3 +63,19 @@
 
 GREEN: Contract is ready (8 acceptance criteria, 5 correspondence rows)
 exit=0
+
+## Contract review log
+
+Dispatch issued for round 1.
+
+### Contract review round 1
+
+```text
+contract-review-1 | yes | evidence: C:\ClaudeCode\work-pr\item.md mapping table maps all user sentences to criteria 1-4, 5, 6, 7 and 8; sentence 3 backed by tests/self/test-data-dir.ps1 | deviation:
+contract-review-2 | yes | evidence: item.md criteria 1-4, 6 and 8 are Test-Path, exit code or script result; criterion 2 compares sha256 against the item's Stray file record; criteria 5 and 7 are judgment criteria pointing to a named item section | deviation:
+contract-review-3 | yes | evidence: item.md criterion 5 (Root cause section) and criterion 7 (Evaluation section) say where to look and what counts as yes | deviation:
+```
+
+Verdict: PASS (round 1, all three questions yes)
+Script output (exit 0): PASS: round 1, all three questions yes; the Contract is fixed for the run
+Contract hash at PASS: 861d2f5feed35a1a
