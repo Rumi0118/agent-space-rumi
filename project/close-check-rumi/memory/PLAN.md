@@ -300,3 +300,5 @@
 > 2026-11-12 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-11-12T12:00+0800 重新快照，74 檔，內容與 2026-11-11 快照逐檔相同（只更新 `_snapshot.txt` 時間戳），仍只有既有 2 處 `[REDACTED]`，無 `_pending-removal.txt`、無新增待確認列；既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
 
 > 2026-11-13 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-11-13T09:48:48+0800 重新快照，74 檔，內容與 2026-11-12 快照相同（僅既有 2 處 `[REDACTED]`），無新增條目，無 `_pending-removal.txt`；既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `/memory-consolidate --apply`。
+
+> 2026-11-16 補註（/close-check-rumi 步驟 2）：10401-DT-010 重新快照，74 檔，內容與前次快照相同（僅既有 2 處 `[REDACTED]`），無新增條目；本機沒有 `_pending-removal.txt`。其他三台快照仍為 2026-11-10～11-12，未超過 14 天。
