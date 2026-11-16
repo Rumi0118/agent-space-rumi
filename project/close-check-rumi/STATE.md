@@ -462,6 +462,9 @@
 | [git-fix 2026-11-12：framework 5 支與 space-rumi 15 支未完全吸收分支已改存 bundle；agent-workspace 無本機 clone、NAS 既有 backup 分支未處理](items/close-check-rumi-item-20261112-122848-6003-gitfix-20261112-bundled-branches-and-aw-backup-branches.md) | pending |
 | [agent-framework 的 `wip/local-queue-scripts-20261111` 為進行中分支，保留未動（含 local-queue queue.py／split-task.py 未發布修改）](items/close-check-rumi-item-20261112-122848-b288-framework-wip-local-queue-scripts-branch-kept-unpublished.md) | pending |
 | [git-fix 2026-11-13：未完全吸收的 backup／側分支以 bundle 封存，內容需人工判斷是否補回主線](items/close-check-rumi-item-20261113-100828-c4e9-git-fix-branches-closed-by-bundle.md) | pending |
+| [2026-11-16 步驟 3：agent-workspace 備份分支 backup/pre-sync-20261116-084744-clone（local-queue 執行產出與 check.sh 修改）待原 session 合併或收掉](items/close-check-rumi-item-20261116-165902-85ae-aw-backup-pre-sync-20261116-084744-clone-local-queue-run-output.md) | pending |
+| [2026-11-16 步驟 3：agent-framework 分支 wip/local-queue-scripts-20261111 以 bundle 收掉，仍有 9 行未進 master 待裁示](items/close-check-rumi-item-20261116-165903-4c1e-framework-bundle-wip-local-queue-scripts-3-commits-9-lines-missing.md) | pending |
+| [2026-11-16 步驟 6：check-state-items-consistency.ps1 把 items/README.md 與 archive/README.md 誤判為 LEFTOVER，-FixOrphan 永遠 exit 1](items/close-check-rumi-item-20261116-170800-9d2a-consistency-script-leftover-false-positive-on-readme.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
