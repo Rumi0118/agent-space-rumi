@@ -345,7 +345,7 @@
 | [/space-verify 步驟 1：以 `powershell -File` 帶 `-IgnorePatterns @(...)` 陣列時 sync-status 誤回 UNREACHABLE](items/close-check-rumi-item-20261028-121500-5e3a-space-verify-sync-status-ignorepatterns-array-reports-unreachable.md) | pending |
 | [本機 agent-space-rumi clone 本地獨有 14 commit：已建備份分支並對齊 origin/master（d93662d）](archive/close-check-rumi-item-20261028-135500-62db-local-space-clone-realigned-backup-pre-sync-20261028-134900.md) | 2026-11-17 | 現象已不成立：本機 agent-space-rumi clone 已無 `backup/pre-sync-20261028-134900` 分支（reverify RESOLVED，2026-11-17 /close-check-rumi 步驟 6） |
 | [token-saving `todo-local-queue-failure-pattern-feedback` 的 /gate-qa 非收斂停止，以及兩個記錄工具的缺口](items/close-check-rumi-item-20261028-153500-d2a9-token-saving-failure-pattern-gate-nonconvergence-and-record-tool-gaps.md) | pending |
-| [本機 agent-workspace clone 因 state-link-rewrite 發布流程累積多個 backup/pre-sync 分支](items/close-check-rumi-item-20261028-160900-b3c7-local-aw-clone-pre-sync-backup-branches-from-state-link-rewrite-run.md) | pending |
+| [本機 agent-workspace clone 因 state-link-rewrite 發布流程累積多個 backup/pre-sync 分支](archive/close-check-rumi-item-20261028-160900-b3c7-local-aw-clone-pre-sync-backup-branches-from-state-link-rewrite-run.md) | 已解決 2026-11-17：現象（備份分支存在）已不成立，分支於 /close-check-rumi 步驟 3 以 bundle 關閉，reverify RESOLVED，內容見 [[close-check-rumi-item-20261117-bundle]] 的 bundle 表 |
 | [本機 agent-space-rumi clone 本地獨有 3 commit（todo-report，內容已在上游）：已建備份分支並對齊 origin/master](archive/close-check-rumi-item-20261028-232900-6e1b-local-space-clone-3-ahead-equivalent-todo-report-backup-pre-sync-232853.md) | 2026-11-17 | 現象已不成立：本機 agent-space-rumi clone 已無 `backup/pre-sync-20261028-232853` 分支（reverify RESOLVED，2026-11-17 /close-check-rumi 步驟 6） |
 | [本機 agent-space-rumi clone 被另一個 session 的 /project-run 寫入中：space-verify DIRTY、space-install 拒絕、本機落後 NAS 2 個 commit](items/close-check-rumi-item-20261029-000500-b31e-local-space-clone-dirty-by-peer-project-run.md) | pending |
 | [本機 agent-space-rumi clone 有 34 個 item 被改寫「本地佇列」狀態行，來源是別的 session 的 /local-item collect](items/close-check-rumi-item-20261029-095000-c7e2-local-space-clone-34-items-state-tracker-rewritten-by-peer-collect.md) | pending |
@@ -371,7 +371,7 @@
 | [framework-verify：`local-ai-delegate-setup` 為 SETUP_STALE，`/framework-install` 重跑 setup 後 smoke task 仍失敗](items/close-check-rumi-item-20261029-143000-c1d1-local-ai-delegate-setup-stale-smoke-fails.md) | pending |
 | [project-run `todo-framework-lifecycle-selftest-baseline-reds-20261029` 以 NON-CONVERGENCE 停止：產品已發布，只差 item 的決定記錄表](items/close-check-rumi-item-20261029-143100-c1d2-selftest-baseline-reds-nonconvergence-qa21-decision-table.md) | pending |
 | [selftest-baseline-reds 這輪 project-run 留下的幾個小缺口（工具／文件／測試殘留）](items/close-check-rumi-item-20261029-143200-c1d3-selftest-run-leftover-notes-tooling-gaps.md) | pending |
-| [agent-workspace 本地 clone 出現 NAS 沒有的 commit e38909f9，已備份到分支並對齊](items/close-check-rumi-item-20261029-231600-c1d4-local-aw-clone-unique-commit-backed-up.md) | pending |
+| [agent-workspace 本地 clone 出現 NAS 沒有的 commit e38909f9，已備份到分支並對齊](archive/close-check-rumi-item-20261029-231600-c1d4-local-aw-clone-unique-commit-backed-up.md) | 已解決 2026-11-17：現象（備份分支存在）已不成立，分支於 /close-check-rumi 步驟 3 以 bundle 關閉，reverify RESOLVED，內容見 [[close-check-rumi-item-20261117-bundle]] 的 bundle 表 |
 | [agent-workspace 本地 clone 有未提交異動且 ahead 13／behind 1339，步驟 3 未能對齊](archive/dropped-close-check-rumi-item-20261030-013000-a1b2-local-aw-clone-dirty-ahead13-behind1339-not-aligned.md) | 已解決（2026-10-31 dropped：本機 aw clone 已於 2026-10-31 乾淨對齊，重驗 git status --porcelain 為空） |
 | [NAS agent-workspace 有他人未追蹤檔案，步驟 3 依規則跳過](items/close-check-rumi-item-20261030-013100-c3d4-nas-agent-workspace-untracked-wip-skipped-20261030.md) | pending |
 | [agent-framework 本地獨有 9 個 commit 已備份到分支，需決定是否經 NAS 重做](archive/done-close-check-rumi-item-20261030-013200-e5f6-framework-backup-pre-sync-20261030-005111-9-local-only-commits.md) | 已解決 2026-11-10：reverify 的備份分支已不存在（已封存為 bundle，剩餘內容追蹤見 d52e item） |
@@ -468,6 +468,7 @@
 | [agent-framework clone 他人未 commit 改動已備份到 backup/pre-sync-20261117-023132-clone](items/close-check-rumi-item-20261117-103644-9cc9-af-backup-pre-sync-20261117-023132-clone-user-prompt.md) | pending |
 | [2026-11-17 步驟 3：git-fix 的 branch-absorb.py 對只含 `backup:` commit 的備份分支報「100% lines=0/0」，會把未吸收的他人快照判成已吸收](items/close-check-rumi-item-20261117-104511-4422-branch-absorb-backup-only-branch-reported-100-percent.md) | pending |
 | [2026-11-17 步驟 1：synology-agent-script-maintain 的新待辦（遠端一致性檢查包裝腳本）因 LEFTOVER 誤報未發布，全文暫存於此](items/close-check-rumi-item-20261117-104511-618f-sasm-todo-remote-consistency-wrapper-blocked-by-leftover.md) | pending |
+| [2026-11-17 步驟 3：agent-workspace 的 29 條殘留分支已以 bundle 關閉（供日後需要時還原）](items/close-check-rumi-item-20261117-105429-b7e1-agent-workspace-29-branches-closed-with-bundle.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
