@@ -50,3 +50,4 @@ manual: 用 `synology-git-backend -Action list -RemoteRoot /home/jenkins/git-bun
 1. 需要某條內容時：把對應 bundle 用 `git fetch <bundle> <分支名>:restore/<名稱>` 取回，再 `git merge-tree --write-tree master restore/<名稱>` 評估，cherry-pick 需要的 commit 到 master。
 2. 確認都不需要後，可由使用者另案 `archive-move` 把 `/home/jenkins/git-bundles/agent-workspace/` 封存。
 3. 證據：`git-delete-branches` 輸出 deleted_count=29 failed_count=0；`git-sync-branches -PruneStale` 輸出 branch_count=1 missing_count=0 mismatch_count=0。
+4. 同輪另有 agent-framework 的一個分支以 `-Bundle` 收掉：`/home/jenkins/git-bundles/agent-framework/backup__pre-sync-20261117-023132-clone-aa549ae12621.bundle`（分支 `backup/pre-sync-20261117-023132-clone`，對應 item `close-check-rumi-item-20261117-103644-9cc9-af-backup-pre-sync-20261117-023132-clone-user-prompt.md`，該 item 內所指分支現已不在三層，需要內容時從此 bundle 還原）。
