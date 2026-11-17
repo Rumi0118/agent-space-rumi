@@ -22,3 +22,7 @@ still-true-if: exit0
 ## 併入（2026-11-16，/auto-project-run review-1，來自 asset-maintenance）
 
 併入 [merged-git-fix-bundled-branches-20261113](../../../../agent-workspace/asset-maintain/asset-maintenance/archive/merged-git-fix-bundled-branches-20261113.md) 中 agent-framework `wip/local-queue-scripts-20261111`（bundle `wip__local-queue-scripts-20261111-d0e397d701af.bundle`，9 行未吸收）一條；其餘 agent-space-rumi 分支併入 c4e9 item。
+
+## 2026-11-17 再次出現
+
+/close-check-rumi 步驟 3：同一分支（tip d0e397d）又出現在 agent-framework 三層。branch-absorb 吸收率仍 97%，merge-tree 與 master 衝突，再以 `git-delete-branches -Bundle` 收掉，bundle 路徑同上；收完 `git-sync-branches` branch_count 1、missing 0、mismatch 0。分支被復活的機制見 [[close-check-rumi-item-20261111-150434-ea9b-bundle-closed-branches-resurrected-by-prunestale]]。
