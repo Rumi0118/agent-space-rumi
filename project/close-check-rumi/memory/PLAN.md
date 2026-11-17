@@ -312,3 +312,5 @@
 > 2026-11-17 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-11-17T10:28:08+0800 重新快照，74 檔，內容與 2026-11-16T18:21 快照相同（僅既有 2 處 `[REDACTED]`），無 `_pending-removal.txt`；計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
 
 > 2026-11-17 補註（/close-check-rumi 步驟 2，第二次）：10202-DT-005 於 2026-11-17T10:30:44+0800 重新快照，12 檔，內容與同日 10:27:51 快照逐檔相同（只更新 `_snapshot.txt` 時間戳），沒有 `_pending-removal.txt`，也沒有機密（redacted=0）；計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
+
+> 2026-11-18 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-11-18T00:55:19+0800 重新快照，74 檔，內容與 2026-11-17T10:28:08 快照相同（僅既有 2 處 `[REDACTED]`），無 `_pending-removal.txt`；計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
