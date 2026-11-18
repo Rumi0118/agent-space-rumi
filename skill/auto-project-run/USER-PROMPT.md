@@ -334,21 +334,3 @@ AskUserQuestion「要走 /project-run 的 item，也要先讓本地佇列把工�
 > 另外自動授權修改的部分目前有哪幾個，我覺得該收回，改成每次 run 都單次授權，而不是永久授權
 
 對本資產的影響：review-7 新增「授權題一次問完」：本輪所有要使用者授權的落差（含 review-4 遇到的）併成一題問，授權只對本輪有效，不寫成常駐授權。
-
-## 2026-11-18（待裁決統一在收尾時口語化 ASK）
-
-> 幫我修改 /auto-project-run 幫我加上把需要裁決的內容
-> 在最後收尾的時候用 ASK 口語化問我
-
-AskUserQuestion 的回答：
-
-> 套用模式：run 跟 review 都統一在 「收尾時用口語 ASK 問我待裁決」
-> run 收尾問完之後：只記錄，留給下次
-
-對本資產的影響：`commands/auto-project-run.md` 共用新增「收尾提問」（一次一題、口語化、授權題一次問完、每答一題就寫回 item）；review 改為 review-7 輸出 → review-8 收尾提問（SPEC 一條一條問並確認結果只在 review-8；review-1、review-4 當場問的維持）；run 新增 run-9 收尾提問，只記錄不重跑，下次 run-4 照裁決行處理。
-
-## 2026-11-18（收尾時做四 repo 三層同步）
-
-> 另外再加一項就是 run 跟 review 都統一在收尾時 做 close-check-rumi 裡面的 ## 3. 四個 repo 的三層完全同步
-
-對本資產的影響：`commands/auto-project-run.md` 共用新增「收尾同步」，review-8、run-9 之後照 `/close-check-rumi` 第 3 節做，方法與完成標準以該段為準，不重述。

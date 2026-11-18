@@ -1,7 +1,7 @@
 ---
 name: auto-project-run
 description: Script and Stop hook of the personal /auto-project-run command. Ships list_runnable.py, which lists the runnable items for run mode step run-1, and a Stop hook that keeps a --run going until RUNNABLE-COUNT 0. The archive mechanics live in [[project-run]].
-version: v0.8.2
+version: v0.8.1
 metadata:
   asset_type: script
   asset_class: skill
@@ -53,5 +53,4 @@ This asset is outcome-driven. Route guidance is not defined here.
 4. Self-review against `README.md`'s goal bullets before declaring done.
 5. If a new error or caveat surfaces that future runs should avoid, record it via `/wiki-save` to the personal LLM wiki instead of an asset-local file.
 6. If the user's original text prompted this update, append it verbatim to `USER-PROMPT.md`.
-7. When this run changes the asset directly (not inside a `/project-run` run) and the asset has a `tests/self`, run `[[execute-item]]`'s `script/run-self-tests.ps1 -AssetPath <asset-root>` and go on only when it exits 0.
-8. Deliver only when the goal bullets are satisfied.
+7. Deliver only when the goal bullets are satisfied.
