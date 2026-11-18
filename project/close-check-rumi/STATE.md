@@ -474,6 +474,9 @@
 | [2026-11-19 步驟 3：agent-workspace clone 被執行中的 asset-maintenance session 弄髒，已備份未對齊](items/close-check-rumi-item-20261119-021500-7b3e-aw-clone-dirty-by-live-asset-maintenance-session.md) | pending |
 | [2026-11-19 10206-DT-016 /git-fix：agent-framework 17 條分支以 bundle 關閉；agent-space-rumi 9 條因多機並行收尾又復活、未重刪](items/close-check-rumi-item-20261119-021603-3dbd-gitfix-10206-bundles-and-concurrent-resurrected-branches.md) | pending |
 | [CAM-1963（FC600 16G 卡格式化後用量殘留）的跨輪 log 證據尚未補到 Jira](items/close-check-rumi-item-20261119-021603-a401-cam1963-fc600-format-residual-evidence-not-posted.md) | pending |
+| [2026-11-19 步驟 3：/git-fix 把 agent-space-rumi 3 條、agent-framework 4 條分支以 bundle 關閉，分支收斂到 master 加已記錄的備份](items/close-check-rumi-item-20261119-022354-3045-gitfix-20261119-seven-branches-bundled.md) | pending |
+| [2026-11-19 步驟 1：synology-agent-script-maintain 的 git 排隊 item 索引列與 helper 再發紀錄，因 LEFTOVER 誤報未發布，全文暫存於此](items/close-check-rumi-item-20261119-022354-acb4-sasm-git-queue-row-and-helper-recurrence-blocked-by-leftover.md) | pending |
+| [2026-11-19 步驟 3：agent-space-rumi 的備份分支 backup/pre-sync-20261118-180806-clone 保留 sgb FETCH_HEAD 競態修正（未發布），待原 session 合併](items/close-check-rumi-item-20261119-022354-bbc2-space-backup-180806-clone-sgb-fetch-head-race-fix.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
