@@ -38,6 +38,10 @@ bundle 目錄：`/home/jenkins/git-bundles/<repo>/`，檔名 `<branch，/ 換成
 
 **保留未關**：agent-framework `pr-range-evidence`——NAS／上游有，但本機 clone 的同名分支 checkout 在另一個 worktree `C:/ClaudeCode/work-af`（2026-10-21 建立，774 個已 staged 檔案、尚無 commit），clone 無法 fetch 進來（`refusing to fetch into branch ... checked out`），因此 `git-sync-branches` 回報 missing 1。
 
+```reverify
+manual: 用 `synology-git-backend -Action list -RemoteRoot /home/jenkins/git-bundles/agent-framework`（及 agent-space-rumi）確認本 item 列出的 bundle 仍在；全部在且無人需要還原其中內容時，現象不成立（保存紀錄，不可機械判定「無人需要」）。
+```
+
 ## 為何 agent 不能直接處理
 
 衝突處都是 master 之後又改過的同一行，手動併回可能蓋掉較新的內容；這些分支多為 10 月底至 11 月初其他 session 的備份，無法判斷剩下差異是刻意被取代還是遺漏。`work-af` worktree 是別人的未提交工作，動它會遺失內容。
