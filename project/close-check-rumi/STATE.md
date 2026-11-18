@@ -462,15 +462,16 @@
 | [git-fix 2026-11-12：framework 5 支與 space-rumi 15 支未完全吸收分支已改存 bundle；agent-workspace 無本機 clone、NAS 既有 backup 分支未處理](items/close-check-rumi-item-20261112-122848-6003-gitfix-20261112-bundled-branches-and-aw-backup-branches.md) | pending |
 | [agent-framework 的 `wip/local-queue-scripts-20261111` 為進行中分支，保留未動（含 local-queue queue.py／split-task.py 未發布修改）](archive/close-check-rumi-item-20261112-122848-b288-framework-wip-local-queue-scripts-branch-kept-unpublished.md) | 已解決（2026-11-17：reverify 確認 wip/local-queue-scripts-20261111 已不存在，agent-framework 只剩 master；內容去向未另行驗證） |
 | [git-fix 2026-11-13：未完全吸收的 backup／側分支以 bundle 封存，內容需人工判斷是否補回主線](items/close-check-rumi-item-20261113-100828-c4e9-git-fix-branches-closed-by-bundle.md) | pending |
-| [2026-11-16 步驟 3：agent-workspace 備份分支 backup/pre-sync-20261116-084744-clone（local-queue 執行產出與 check.sh 修改）待原 session 合併或收掉](items/close-check-rumi-item-20261116-165902-85ae-aw-backup-pre-sync-20261116-084744-clone-local-queue-run-output.md) | pending |
+| [2026-11-16 步驟 3：agent-workspace 備份分支 backup/pre-sync-20261116-084744-clone（local-queue 執行產出與 check.sh 修改）待原 session 合併或收掉](archive/close-check-rumi-item-20261116-165902-85ae-aw-backup-pre-sync-20261116-084744-clone-local-queue-run-output.md) | 已解決（2026-11-19 reverify.py RESOLVED：備份分支已不存在於本機 clone，已於 git-fix 以 bundle 關閉） |
 | [2026-11-16 步驟 3：agent-framework 分支 wip/local-queue-scripts-20261111 以 bundle 收掉，仍有 9 行未進 master 待裁示](items/close-check-rumi-item-20261116-165903-4c1e-framework-bundle-wip-local-queue-scripts-3-commits-9-lines-missing.md) | pending |
 | [2026-11-16 步驟 6：check-state-items-consistency.ps1 把 items/README.md 與 archive/README.md 誤判為 LEFTOVER，-FixOrphan 永遠 exit 1](items/close-check-rumi-item-20261116-170800-9d2a-consistency-script-leftover-false-positive-on-readme.md) | pending |
-| [agent-framework clone 他人未 commit 改動已備份到 backup/pre-sync-20261117-023132-clone](items/close-check-rumi-item-20261117-103644-9cc9-af-backup-pre-sync-20261117-023132-clone-user-prompt.md) | pending |
+| [agent-framework clone 他人未 commit 改動已備份到 backup/pre-sync-20261117-023132-clone](archive/close-check-rumi-item-20261117-103644-9cc9-af-backup-pre-sync-20261117-023132-clone-user-prompt.md) | 已解決（2026-11-19 reverify.py RESOLVED：備份分支已不存在於本機 clone，已於 git-fix 以 bundle 關閉） |
 | [2026-11-17 步驟 3：git-fix 的 branch-absorb.py 對只含 `backup:` commit 的備份分支報「100% lines=0/0」，會把未吸收的他人快照判成已吸收](items/close-check-rumi-item-20261117-104511-4422-branch-absorb-backup-only-branch-reported-100-percent.md) | pending |
 | [2026-11-17 步驟 1：synology-agent-script-maintain 的新待辦（遠端一致性檢查包裝腳本）因 LEFTOVER 誤報未發布，全文暫存於此](items/close-check-rumi-item-20261117-104511-618f-sasm-todo-remote-consistency-wrapper-blocked-by-leftover.md) | pending |
 | [2026-11-17 步驟 3：agent-workspace 的 29 條殘留分支已以 bundle 關閉（供日後需要時還原）](items/close-check-rumi-item-20261117-105429-b7e1-agent-workspace-29-branches-closed-with-bundle.md) | pending |
 | [2026-11-18 /git-fix：agent-framework 17 條、agent-space-rumi 3 條殘留分支已以 bundle 關閉；`pr-range-evidence` 因 `C:/ClaudeCode/work-af` worktree 保留](items/close-check-rumi-item-20261118-171500-c4d2-git-fix-framework-space-branches-closed-with-bundle.md) | pending |
 | [2026-11-19 步驟 3：agent-workspace 的 pre-sync-clone 與 pyr-wt-backup 分支以 bundle 關閉（供日後還原）](items/close-check-rumi-item-20261119-153000-c4a7-aw-pyramid-backup-branches-closed-as-bundles.md) | pending |
+| [2026-11-19 步驟 3：agent-workspace clone 被執行中的 asset-maintenance session 弄髒，已備份未對齊](items/close-check-rumi-item-20261119-021500-7b3e-aw-clone-dirty-by-live-asset-maintenance-session.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成

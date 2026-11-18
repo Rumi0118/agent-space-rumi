@@ -17,3 +17,7 @@ manual: 分支本輪已刪，要等其他機器下次跑 git-sync-branches -Prun
 ## 建議下一步
 
 在 `/home/jenkins/agent-space-rumi/project/synology-agent-script-maintain` 開 item：`-PruneStale` 還原前先查 `/home/jenkins/git-bundles/<repo>/` 是否已有同 tip 的 bundle（`<branch 以 __ 取代 />-<sha12>.bundle`），有就只刪本地 tracking ref、不還原；加測試覆蓋。修好後各機器跑一次 `/git-fix` 清掉殘留 tracking ref。
+
+## 再次發生紀錄
+
+- 2026-11-19（10401-DT-010 /close-check-rumi 步驟 3）：2026-11-18 以 bundle 關閉的 agent-framework 17 條、agent-space-rumi 3 條分支（清單見 [[close-check-rumi-item-20261118-171500-c4d2-git-fix-framework-space-branches-closed-with-bundle]]）於 11-18 17:00 後又出現在三層；同時另一台機器（10202-DT-007）正在跑 close-check-rumi 處理分支，本輪不再重複刪除。
