@@ -85,4 +85,4 @@
 - [feedback-agent-repos-push-via-backend-lf](feedback_agent_repos_push_via_backend_lf.md) — 四庫遠端非 bare，git push 被拒；用 backend write(-BaseCommit)+publish，上傳 LF blob 防 CRLF churn
 - [feedback-simply-check-no-intermediate-churn](feedback_simply_check_no_intermediate_churn.md) — 紀錄只寫有出處（SPEC/使用者原話）的內容，不自加推論；不在中間產物反覆打轉
 - [feedback-concise-bullets-ask-for-decisions](feedback_concise_bullets_ask_for_decisions.md) — 回報條列重點、別寫長文；要決定的事用 AskUserQuestion 問
-- [reference-credential-security-store](reference_ssh_dpapi_cred_store.md) — 本機 DPAPI SSH 憑證檔在 C:\ssh-creds（需 -StorePath），已存 rumi1622/admin1
+- [reference-ssh-dpapi-cred-store](reference_ssh_dpapi_cred_store.md) — 本機 DPAPI SSH 憑證檔在 C:\ssh-creds（需 -StorePath），已存 rumi1622/admin1
