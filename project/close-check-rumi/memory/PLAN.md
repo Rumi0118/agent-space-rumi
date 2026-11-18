@@ -318,5 +318,3 @@
 > 2026-11-18 補註（/close-check-rumi 步驟 2）：10206-DT-016 於 2026-11-18T16:29:33+0800 重新快照，92 檔（檔案數不變）。相較 2026-11-10T10:50:07 快照有 3 檔內容更新：`C--AI-cowork/MEMORY.md`（索引描述更新）、`feedback_agent_repos_push_via_backend_lf.md`、`reference_ssh_dpapi_cred_store.md`（slug 由 credential-security 更名為 ssh-dpapi-cred，跟著工具更名）。沒有 `_pending-removal.txt`，也沒有機密（redacted=0）。計畫表無新增待確認列；本表尚未併入此快照，執行 --apply 前須重跑不帶參數的 `/memory-consolidate`；既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒。
 
 > 2026-11-19 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-11-19T01:58:42+0800 重新快照，74 檔，內容與 2026-11-17T10:28:08 快照逐檔相同（僅既有 2 處 `[REDACTED]`），沒有 `_pending-removal.txt`；計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
-
-> 2026-11-19 補註（/close-check-rumi 步驟 2）：10202-DT-007 於 2026-11-19T02:01:52+0800 重新快照，73 檔，內容與 2026-11-17T09:33:07 快照逐檔相同（只更新 `_snapshot.txt` 時間戳），無 `_pending-removal.txt`，無機密（redacted=0）。計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
