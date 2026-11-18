@@ -472,6 +472,7 @@
 | [2026-11-18 /close-check-rumi 收掉 agent-workspace 11 個未完全吸收的舊分支（已存 bundle），內容是否仍需要待確認](items/close-check-rumi-item-20261118-011837-59ab-aw-11-partial-absorb-branches-bundled-20261118.md) | pending |
 | [agent-framework clone 被執行中 session 重新推進到未發布的 644dd40，git-fix 對齊後無法維持三層一致](items/close-check-rumi-item-20261118-011837-f378-af-live-session-commit-644dd40-backup-and-local-ahead.md) | pending |
 | [agent-workspace 備份分支 backup/pre-sync-20261118-014953-clone：另一個 session 的 asset-maintenance delegate 檔](items/close-check-rumi-item-20261118-180500-a3f7-aw-backup-pre-sync-20261118-014953-clone-delegate-files.md) | pending |
+| [agent-workspace 本機 clone：另一個 live session（state-row item）的 2 個本機 commit 與 1 個未提交檔案未對齊](items/close-check-rumi-item-20261118-181500-c9e2-aw-live-session-state-row-two-local-commits-and-dirty-file.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
