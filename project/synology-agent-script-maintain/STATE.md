@@ -249,7 +249,7 @@
 | 2026-11-09 | git-sync-upload-ahead 二進位安全上傳（v1.7.1）＋ claude-allow-click build.ps1 PNG 檔頭預檢與 v7 重新發布（v1.12.0，d9141c8）；原：git-sync-upload-ahead 要能二進位安全上傳，並在 claude-allow-click 的 build.ps1 加 PNG 檔頭預檢 | [todo-git-sync-upload-ahead-binary-safe-and-build-png-preflight-20261109](archive/todo-git-sync-upload-ahead-binary-safe-and-build-png-preflight-20261109.md) |
 | 2026-11-16 | 2026-11-16 結案（/project-run，gate qa 第 1 輪全是＝PASS）：permission-lifecycle test-layout 紅——skill 根目錄殘留的 execution-log.jsonl／deny-log.jsonl 已搬到 data dir 封存（未刪除），根因、data dir 解析與 stray 檢查評估寫入 item，其他電腦跑 test-layout 另開 todo | [archive/done-permission-lifecycle-test-layout-stray-jsonl-at-skill-root-20261116/item.md](archive/done-permission-lifecycle-test-layout-stray-jsonl-at-skill-root-20261116/item.md) |
 
-## 待辦索引表（81 項）
+## 待辦索引表（83 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -334,6 +334,8 @@
 | 2026-11-16 | archive_item.py 不支援「日期｜摘要｜檔案」三欄索引表，結案時印 `done index: header not found` | [todo-archive-item-py-three-column-done-table-20261116](items/todo-archive-item-py-three-column-done-table-20261116.md) |
 | 2026-11-16 | git-sync-upload-ahead 在 dirty-worktree 時上傳後不輸出 verified，且之後無法補驗（2026-11-16 從 execute-item-tdd-maintain 移入） | [todo-git-sync-upload-ahead-dirty-worktree-no-verified-20261116](items/todo-git-sync-upload-ahead-dirty-worktree-no-verified-20261116.md) |
 | 2026-11-19 | git-sync-* action 不帶 -Branch 就 throw，應預設為 repo 主分支 | [todo-git-sync-actions-branch-default-to-repo-main-20261119](items/todo-git-sync-actions-branch-default-to-repo-main-20261119.md) |
+| 2026-11-19 | sgb 發布排隊表：失敗列的資訊不夠除錯，補摘要／細節／持有時間／工作識別／版本欄 | [todo-sgb-git-queue-fail-detail-20261119](items/todo-sgb-git-queue-fail-detail-20261119.md) |
+| 2026-11-18 | （IMPLEMENTED，sgb v2.32.0／40feca68，未過 gate-qa）sgb 發布排隊：多台電腦搶 NAS 鎖時，用試算表分頁排隊並看得到誰拿到鎖 | [todo-sgb-git-queue-sheet-20261118](items/todo-sgb-git-queue-sheet-20261118.md) |
 
 ## Blockers
 
