@@ -1,4 +1,4 @@
-# synology-git-backend.ps1  (v2.31.0)
+# synology-git-backend.ps1  (v2.32.0)
 #
 # v2.31.0 (branch convergence): bundle-branch <name@sha,...> writes a self-contained git bundle of each NAS branch to
 # /home/jenkins/git-bundles/<repo>/ and proves it restores; retire-branch <name@sha,...> deletes each branch on upstream and the NAS
@@ -194,7 +194,7 @@
 #   `git fetch --prune` on their own dev machine.
 #
 # INSTALLATION NOTE (Claude Code users):
-#   This script has 32 Actions x N -RemotePath / -LocalFile / -SshKey variants.
+#   This script has 36 Actions x N -RemotePath / -LocalFile / -SshKey variants.
 #   Without a wildcard allow rule, every distinct invocation triggers a new
 #   permission prompt and the allow list explodes.
 #   See SKILL.md ("Call convention") for the PowerShell(& "...\synology-git-backend.ps1" *)
@@ -456,7 +456,7 @@
 
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref','realign-main-tree','reclaim-uploads','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch')]
+    [ValidateSet('status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref','realign-main-tree','reclaim-uploads','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','queue-hold','queue-release')]
     [string]$Action,
 
     # Connection identity (mandatory except when Action = describe)
@@ -491,7 +491,8 @@ param(
     [string]$LocalRepo,
     [string]$DeletePaths,
     [string]$AuditLogPath,
-    [string]$BaseCommit
+    [string]$BaseCommit,
+    [string]$QueueToken
 )
 
 $ErrorActionPreference = 'Stop'
@@ -505,14 +506,15 @@ $OutputEncoding           = [System.Text.Encoding]::UTF8
 . "$PSScriptRoot\local-path-normalizer.ps1"
 . "$PSScriptRoot\identity-defaults.ps1"
 . "$PSScriptRoot\upstream-baseline.ps1"
+. "$PSScriptRoot\git-queue-sheet.ps1"
 
 # describe returns backend metadata; needs no identity, no remote call.
 if ($Action -eq 'describe') {
     $meta = [ordered]@{
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
-        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch')
-        version         = '2.31.0'
+        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','git-queue-sheet','queue-hold','queue-release')
+        version         = '2.32.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -565,6 +567,7 @@ function Write-SgbResult {
         }
     }
     $script:SgbExit = [int]$script:SgbExitCodes[$Status]
+    $script:SgbLastStatus = $Status; $script:SgbLastCode = $Code   # v2.32.0: read by the git queue sheet result column
     if ($Message) { Write-Output "RESULT $Status ${Code}: $Message" }
     $branchOut = if ($st.Branch) { [string]$st.Branch } elseif ($BranchName) { [string]$BranchName } else { $null }
     $sideOut = @($st.SideEffects | ForEach-Object { [string]$_ })
@@ -594,6 +597,7 @@ function Write-SgbError {
     $errTarget = $ErrorRecord.TargetObject
     $msg = if ($ErrorRecord.Exception) { [string]$ErrorRecord.Exception.Message } else { [string]$ErrorRecord }
     if ($errTarget -is [System.Management.Automation.PSCustomObject] -and $errTarget.Type -eq 'LOCK_TIMEOUT') {
+        $script:SgbLastLockOwner = [string]$errTarget.Owner
         Write-Output "FAIL: lock timeout -- the remote mutex is held by $($errTarget.Owner) (age $($errTarget.AgeSec)s)."
         Write-SgbResult -Status 'BLOCKED' -Code 'LOCK_TIMEOUT' -SafeNext 'wait for the lock holder to finish (or for the lock to go stale), then re-run; raise -LockTimeoutSec if the holder is slow'
         return
@@ -685,7 +689,7 @@ $AuditLogPath = Resolve-LocalPath $AuditLogPath
 $sshKeyPath = [Environment]::ExpandEnvironmentVariables($SshKey)
 if (-not (Test-Path $sshKeyPath)) { throw "-SshKey path not found on this machine: $sshKeyPath" }
 } catch {
-    if ($Action -in $mutatingActions) { Write-SgbError -ErrorRecord $_; exit $script:SgbExit }
+    if ($Action -in $mutatingActions -or $Action -in @('queue-hold', 'queue-release')) { Write-SgbError -ErrorRecord $_; exit $script:SgbExit }
     throw
 }
 
@@ -1004,6 +1008,8 @@ fi
         if ($result -like 'ACQUIRED*' -or $result -like 'STOLE_STALE*') {
             return $token
         }
+        # v2.32.0: remember who held the NAS lock while we (already first in the git queue) had to wait: CUT_IN:<owner>.
+        if (-not $script:SgbLockBusyOwner -and $result -match '^BUSY:(.+):age=\d+$') { $script:SgbLockBusyOwner = $Matches[1] }
         if ($sw.Elapsed.TotalSeconds -ge $LockTimeoutSec) {
             $owner  = 'unknown'
             $ageSec = -1
@@ -1036,6 +1042,7 @@ function Update-RemoteLockHeartbeat {
     $ownerFile = "/tmp/.sgb-lock-$sanitized/owner"
     $cmd = "if [ -f '$ownerFile' ] && [ ""`$(cat '$ownerFile')"" = '$Token' ]; then touch '$ownerFile'; fi"
     Invoke-SSH-Silent -RemoteCmd $cmd -BestEffort | Out-Null
+    Update-SgbQueueBeat   # v2.32.0: git queue sheet heartbeat, throttled to one write per 60 s
 }
 
 function Exit-RemoteLock {
@@ -1608,6 +1615,35 @@ function Invoke-SgbDryRun {
     Write-SgbResult -Status 'COMPLETED' -Code 'DRYRUN_OK' -SafeNext 're-run the same command without -DryRun to apply it'
 }
 
+# ---- Git queue sheet span actions (v2.32.0) ----------------------------------------
+# queue-hold: queue up in the git queue sheet and mark our row "hold" (no NAS lock); prints QUEUE_TOKEN <t>. Later calls pass
+# -QueueToken <t> so they keep the row instead of queueing again, and with -QueueToken queue-hold just refreshes the heartbeat.
+# queue-release -QueueToken <t> closes the row ("done"). See git-queue-sheet.ps1.
+if ($Action -in @('queue-hold', 'queue-release')) {
+    try {
+        if (-not (Test-SgbQueueOn)) {
+            Write-SgbResult -Status 'BLOCKED' -Code 'QUEUE_OFF' -Message 'the git queue sheet is disabled (SGB_QUEUE=off)' -SafeNext 'unset SGB_QUEUE (or drop the queue-hold/queue-release step), then re-run'
+        } elseif ($Action -eq 'queue-hold') {
+            $qt = Invoke-SgbQueueHold -Repo $RemoteRoot -TimeoutSec $LockTimeoutSec -QueueToken $QueueToken
+            Write-Output "QUEUE_TOKEN $qt"
+            Add-SgbSideEffect "queue-token=$qt"
+            $qc = if ($script:SgbQ.Down) { 'SHEET_DOWN' } elseif ($QueueToken) { 'QUEUE_HEARTBEAT' } else { 'QUEUE_HELD' }
+            Write-SgbResult -Status 'COMPLETED' -Code $qc -SafeNext 'pass -QueueToken <token> to every backend call of this span, then run -Action queue-release -QueueToken <token>'
+        } elseif (-not $QueueToken) {
+            Write-SgbResult -Status 'BLOCKED' -Code 'ARGUMENT_INVALID' -Message '-QueueToken is required for queue-release' -SafeNext 'pass the QUEUE_TOKEN printed by queue-hold'
+        } else {
+            $script:SgbLastStatus = 'COMPLETED'; $script:SgbLastCode = 'QUEUE_RELEASED'
+            Invoke-SgbQueueRelease -Repo $RemoteRoot -QueueToken $QueueToken
+            $qc = if ($script:SgbQ.Down) { 'SHEET_DOWN' } else { 'QUEUE_RELEASED' }
+            Write-SgbResult -Status 'COMPLETED' -Code $qc -SafeNext 'none'
+        }
+    } catch {
+        Write-SgbError -ErrorRecord $_
+        try { Complete-SgbQueue } catch { }
+    }
+    exit $script:SgbExit
+}
+
 # ---- Remote lock (v2.6.0+) ------------------------------------------------
 # Acquired before any mutating action; see header doc comment for the contract.
 $lockToken = $null
@@ -1617,11 +1653,18 @@ if ($DryRun -and $Action -in $mutatingActions) {
     exit $script:SgbExit
 }
 # fetch-upstream-ref writes only a private ref of a LOCAL clone: it holds no remote lock (nothing remote is mutated).
+# v2.32.0: the git queue sheet comes first (FIFO per repo across machines), then the NAS lock exactly as before.
 if ($Action -in $mutatingActions -and -not $localOnlyAction) {
     try {
+        Enter-SgbQueue -Repo $RemoteRoot -ActionName $Action -TimeoutSec $LockTimeoutSec -QueueToken $QueueToken
+        $script:SgbLockBusyOwner = ''
         $lockToken = Enter-RemoteLock -RemoteRoot $RemoteRoot -LockTimeoutSec $LockTimeoutSec
+        if ($script:SgbLockBusyOwner) { Add-SgbQCode "CUT_IN:$($script:SgbLockBusyOwner)" }
+        Set-SgbQHeld
     } catch {
         Write-SgbError -ErrorRecord $_
+        if ($script:SgbLockBusyOwner) { Add-SgbQCode "CUT_IN:$($script:SgbLockBusyOwner)" }
+        try { Complete-SgbQueue } catch { }
         exit $script:SgbExit
     }
 }
@@ -3242,6 +3285,13 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
 } finally {
     if ($lockToken) {
         Exit-RemoteLock -RemoteRoot $RemoteRoot -Token $lockToken
+    }
+    # v2.32.0: close our git queue sheet row with the result (never fails the call).
+    if ($script:SgbQ.On -and -not $script:SgbQ.Finished) {
+        try {
+            if ($script:SgbLastCode -eq 'UPLOAD_BASE_STALE') { Add-SgbQPushedUnder }
+            Complete-SgbQueue
+        } catch { [Console]::Error.WriteLine("WARN: git queue row not closed: $($_.Exception.Message)") }
     }
 }
 if ($script:SgbExit) { exit $script:SgbExit }

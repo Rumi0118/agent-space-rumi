@@ -76,6 +76,8 @@ try {
         'push-branch'        = @('blocked',   @('-BranchName', 'side'))
         'snapshot-backup'    = @('blocked',   @())
         'archive-branch'     = @('blocked',   @('-BranchName', 'side'))
+        'bundle-branch'      = @('blocked',   @('-BranchName', 'side@0000000000000000000000000000000000000000'))
+        'retire-branch'      = @('blocked',   @('-BranchName', 'side@0000000000000000000000000000000000000000'))
         'fetch-upstream-ref' = @('rehearsal', @('-LocalRepo', $fx.Clone, '-BranchName', 'master'))
     }
     # the table must cover exactly the backend's $mutatingActions

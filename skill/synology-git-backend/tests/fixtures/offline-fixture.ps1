@@ -93,13 +93,18 @@ function Invoke-FixtureBackend {
     $line = "& $(& $q $Backend) -Action $Action -RemoteHost nas.test.invalid -Port 22 -SshUser stub -SshKey $(& $q $Fixture.Key) -RemoteRoot $(& $q $Fixture.RemoteRoot)$auditArg " + ($tokens -join ' ')
     $wrap = Join-Path $Fixture.Root ('wrap-' + [guid]::NewGuid().ToString('N').Substring(0, 6) + '.ps1')
     [IO.File]::WriteAllText($wrap, ". $(& $q $stub)`n$line`nexit `$LASTEXITCODE`n", [Text.UTF8Encoding]::new($true))
-    $names = @('SGB_STUB_BASH', 'SGB_STUB_LOG', 'SGB_STUB_FAIL', 'SGB_STUB_FAIL_MATCH', 'SGB_STUB_STDERR', 'SGB_STUB_STDERR_MATCH', 'SGB_STUB_FAIL_AFTER_MATCH', 'SGB_STUB_FAIL_AFTER_TEXT') + @($Env.Keys)
+    # The git queue sheet (git-queue-sheet.ps1) is off in every fixture run unless the test passes SGB_QUEUE or
+    # SGB_QUEUE_FAKE_FILE in -Env, so no offline test ever reaches the real spreadsheet.
+    $queueNames = @('SGB_QUEUE', 'SGB_QUEUE_SHEET', 'SGB_QUEUE_TAB', 'SGB_QUEUE_CLI', 'SGB_QUEUE_FAKE_FILE', 'SGB_QUEUE_FAKE_FAIL', 'SGB_QUEUE_POLL_SEC', 'SGB_QUEUE_BACKLOG')
+    $names = @('SGB_STUB_BASH', 'SGB_STUB_LOG', 'SGB_STUB_FAIL', 'SGB_STUB_FAIL_MATCH', 'SGB_STUB_STDERR', 'SGB_STUB_STDERR_MATCH', 'SGB_STUB_FAIL_AFTER_MATCH', 'SGB_STUB_FAIL_AFTER_TEXT') + $queueNames + @($Env.Keys)
     $saved = @{}; foreach ($n in $names) { $saved[$n] = [Environment]::GetEnvironmentVariable($n, 'Process') }
     $prev = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
     try {
         $env:SGB_STUB_BASH = Get-OfflineGitBash
         $env:SGB_STUB_LOG = $Fixture.Log
         foreach ($n in @('SGB_STUB_FAIL', 'SGB_STUB_FAIL_MATCH', 'SGB_STUB_STDERR', 'SGB_STUB_STDERR_MATCH', 'SGB_STUB_FAIL_AFTER_MATCH', 'SGB_STUB_FAIL_AFTER_TEXT')) { [Environment]::SetEnvironmentVariable($n, $null, 'Process') }
+        foreach ($n in $queueNames) { [Environment]::SetEnvironmentVariable($n, $null, 'Process') }
+        if (-not ($Env.ContainsKey('SGB_QUEUE') -or $Env.ContainsKey('SGB_QUEUE_FAKE_FILE'))) { $env:SGB_QUEUE = 'off' }
         foreach ($k in $Env.Keys) { [Environment]::SetEnvironmentVariable($k, [string]$Env[$k], 'Process') }
         $out = & powershell -NoProfile -ExecutionPolicy Bypass -File $wrap 2>&1 | ForEach-Object { "$_" }
         $code = $LASTEXITCODE

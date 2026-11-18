@@ -17,11 +17,13 @@ Need ($ps1 -match 'Invoke-ReclaimUploads') 'reclaim function is not used by the 
 $h = [regex]::Match(($ps1 -split "`n")[0], '(\d+\.\d+\.\d+)').Groups[1].Value
 $d = [regex]::Match($ps1, "(?m)^\s*version\s*=\s*'v?(\d+\.\d+\.\d+)'").Groups[1].Value
 $s = [regex]::Match($skill, '(?m)^version:\s*v?(\d+\.\d+\.\d+)').Groups[1].Value
-Need ($h -eq '2.28.0' -and $d -eq '2.28.0' -and $s -eq '2.28.0') "versions differ: header=$h describe=$d skill=$s (want 2.28.0)"
+Need ($h -and $h -eq $d -and $d -eq $s -and [version]$s -ge [version]'2.28.0') "versions differ or below 2.28.0: header=$h describe=$d skill=$s"
 Need ($skill -match 'reclaim-uploads') 'SKILL.md does not mention reclaim-uploads'
 Need ($readme -match 'reclaim-uploads') 'README.md does not mention reclaim-uploads'
-Need ($skill -match '28 contract actions') 'SKILL.md does not say 28 contract actions'
-Need ($readme.Contains('28 ' + [char]0x500B + [char]0x5951 + [char]0x7D04 + [char]0x52D5 + [char]0x4F5C)) 'README.md does not say 28 (contract actions, zh)'
+$sn = [regex]::Match($skill, 'its (\d+) contract actions').Groups[1].Value
+Need ($sn -and [int]$sn -ge 28) 'SKILL.md does not say >= 28 contract actions'
+$rn = [regex]::Match($readme, '(\d+) ' + [char]0x500B + [char]0x5951 + [char]0x7D04 + [char]0x52D5 + [char]0x4F5C).Groups[1].Value
+Need ($rn -and [int]$rn -ge 28) 'README.md does not say >= 28 (contract actions, zh)'
 foreach ($t in 'reclaim-uploads-behavior', 'reclaim-uploads.tests') {
     Need ($skill -match [regex]::Escape($t)) "SKILL.md does not name $t"
     Need ($readme -match [regex]::Escape($t)) "README.md does not name $t"
@@ -29,5 +31,5 @@ foreach ($t in 'reclaim-uploads-behavior', 'reclaim-uploads.tests') {
 $spec = Join-Path (Split-Path -Parent (Split-Path -Parent $assetRoot)) ('project\synology-agent-script-maintain\Synology-git-' + 'backend-SPEC.md')
 if (Test-Path -LiteralPath $spec) { Need ((Read-Text $spec) -match 'reclaim-uploads') 'SPEC section 4 has no reclaim-uploads row' }
 if ($fail) { exit 1 }
-Write-Host 'PASS: reclaim-uploads registered and documented, v2.28.0'
+Write-Host 'PASS: reclaim-uploads registered and documented, >= v2.28.0'
 exit 0
