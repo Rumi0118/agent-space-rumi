@@ -346,3 +346,9 @@ AskUserQuestion 的回答：
 > run 收尾問完之後：只記錄，留給下次
 
 對本資產的影響：`commands/auto-project-run.md` 共用新增「收尾提問」（一次一題、口語化、授權題一次問完、每答一題就寫回 item）；review 改為 review-7 輸出 → review-8 收尾提問（SPEC 一條一條問並確認結果只在 review-8；review-1、review-4 當場問的維持）；run 新增 run-9 收尾提問，只記錄不重跑，下次 run-4 照裁決行處理。
+
+## 2026-11-18（收尾時做四 repo 三層同步）
+
+> 另外再加一項就是 run 跟 review 都統一在收尾時 做 close-check-rumi 裡面的 ## 3. 四個 repo 的三層完全同步
+
+對本資產的影響：`commands/auto-project-run.md` 共用新增「收尾同步」，review-8、run-9 之後照 `/close-check-rumi` 第 3 節做，方法與完成標準以該段為準，不重述。

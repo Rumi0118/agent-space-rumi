@@ -9,12 +9,12 @@ argument-hint: <專案路徑或其 items 路徑> [--run] [額外焦點或結果�
 
 | 模式 | 怎麼叫 | 給誰 | 做的步驟 | 不做 |
 |---|---|---|---|---|
-| **review**（整理裁決） | `/auto-project-run <專案>` | Opus | review-0 定位核心文件 → review-1 盤點 → review-2 封存 → review-3 機制化 → review-4 本地佇列 → review-5 排序並寫執行指示 → review-6 發布 → review-7 輸出 → review-8 收尾提問 | 不做 Contract／Plan／Execute／QA（item 的工作由 review-4 的本地佇列 task 做），不產出要貼的 prompt |
-| **run**（逐項執行） | `/auto-project-run <專案> --run` | Sonnet | run-1 列可跑的 item → run-2 選一項 → run-3 回收本地佇列 → run-4 跑 `/project-run` → run-5 處理結果 → run-6 發布 → run-7 回 run-1 → run-8 輸出 → run-9 收尾提問 | 收尾提問以外不用 AskUserQuestion；不做 review 的任何步驟（不封存、不機制化、不切本地 task、不寫執行指示） |
+| **review**（整理裁決） | `/auto-project-run <專案>` | Opus | review-0 定位核心文件 → review-1 盤點 → review-2 封存 → review-3 機制化 → review-4 本地佇列 → review-5 排序並寫執行指示 → review-6 發布 → review-7 輸出 → review-8 收尾提問 → 收尾同步 | 不做 Contract／Plan／Execute／QA（item 的工作由 review-4 的本地佇列 task 做），不產出要貼的 prompt |
+| **run**（逐項執行） | `/auto-project-run <專案> --run` | Sonnet | run-1 列可跑的 item → run-2 選一項 → run-3 回收本地佇列 → run-4 跑 `/project-run` → run-5 處理結果 → run-6 發布 → run-7 回 run-1 → run-8 輸出 → run-9 收尾提問 → 收尾同步 | 收尾提問以外不用 AskUserQuestion；不做 review 的任何步驟（不封存、不機制化、不切本地 task、不寫執行指示） |
 
 兩個模式只透過 item 交接（見「item 內的交接段」）：run 跑的途中不停下來問；遇到要使用者決定的事，記回 item 的 `## 待裁決`。兩個模式都在最後收尾時，把需要使用者裁決的事照共用「收尾提問」用 AskUserQuestion 口語化逐條問，答案寫回 item（2026-11-18 使用者：「run 跟 review 都統一在收尾時用口語 ASK 問我待裁決」）。
 
-本文件分三塊：**共用**（參數、交接段、排序考量、發布、卡在限制時、收尾提問）→ **review 模式** → **run 模式**。各模式只照自己那一塊的步驟做，共用塊兩邊都適用。
+本文件分三塊：**共用**（參數、交接段、排序考量、發布、卡在限制時、收尾提問、收尾同步）→ **review 模式** → **run 模式**。各模式只照自己那一塊的步驟做，共用塊兩邊都適用。
 
 # 共用
 
@@ -80,6 +80,10 @@ review-8、run-9 呼叫。輸出之後、結束回合之前，把需要使用者
   - 其他問題：回答原文以日期標記追加到相關 item 文末（只追加、不改原文）。
   - 使用者選擇暫不決定的：條目維持 `- [ ]`，不寫回。
 - 全部問完後照共用「發布」再發布一次，最後用一兩行回報每題的回答與因此做的調整。
+
+## 收尾同步
+
+review-8、run-9 之後，兩個模式的最後一步：照 `/close-check-rumi`（`commands/close-check-rumi.md`）的「## 3. 四個 repo 的三層完全同步」做，方法與完成標準以該段為準，本指令不重述（2026-11-18 使用者：「run 跟 review 都統一在收尾時 做 close-check-rumi 裡面的 ## 3. 四個 repo 的三層完全同步」）。
 
 # review 模式（整理裁決，預設，給 Opus）
 

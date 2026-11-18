@@ -126,6 +126,15 @@ class CommandRoutingTest(unittest.TestCase):
         self.assertIn("不回 run-1", r9)
         self.assertIn("review-7 輸出", self.secs)
 
+    def test_both_modes_end_with_four_repo_sync(self):
+        s = section_starting(self.secs, "收尾同步")
+        self.assertIn("/close-check-rumi", s)
+        self.assertIn("## 3. 四個 repo 的三層完全同步", s)
+        for row in ("review-8 收尾提問 → 收尾同步 |", "run-9 收尾提問 → 收尾同步 |"):
+            self.assertIn(row, self.text)
+        ref = read(os.path.join(ROOT, "commands", "close-check-rumi.md"))
+        self.assertIn("## 3. 四個 repo 的三層完全同步", ref)
+
 
 class AssetShapeTest(unittest.TestCase):
     def test_tracked_files_hold_no_archive_mechanism(self):
