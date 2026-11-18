@@ -470,6 +470,7 @@
 | [2026-11-17 步驟 1：synology-agent-script-maintain 的新待辦（遠端一致性檢查包裝腳本）因 LEFTOVER 誤報未發布，全文暫存於此](items/close-check-rumi-item-20261117-104511-618f-sasm-todo-remote-consistency-wrapper-blocked-by-leftover.md) | pending |
 | [2026-11-17 步驟 3：agent-workspace 的 29 條殘留分支已以 bundle 關閉（供日後需要時還原）](items/close-check-rumi-item-20261117-105429-b7e1-agent-workspace-29-branches-closed-with-bundle.md) | pending |
 | [2026-11-18 /git-fix：agent-framework 17 條、agent-space-rumi 3 條殘留分支已以 bundle 關閉；`pr-range-evidence` 因 `C:/ClaudeCode/work-af` worktree 保留](items/close-check-rumi-item-20261118-171500-c4d2-git-fix-framework-space-branches-closed-with-bundle.md) | pending |
+| [2026-11-19 步驟 3：agent-workspace 的 pre-sync-clone 與 pyr-wt-backup 分支以 bundle 關閉（供日後還原）](items/close-check-rumi-item-20261119-153000-c4a7-aw-pyramid-backup-branches-closed-as-bundles.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
