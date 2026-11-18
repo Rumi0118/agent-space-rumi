@@ -116,6 +116,16 @@ class CommandRoutingTest(unittest.TestCase):
         self.assertIn("\u4e0d\u4f7f\u7528 AskUserQuestion", self.text)
         self.assertIn("\u4e00\u6b21\u4e00\u984c", self.text)
 
+    def test_both_modes_end_with_plain_language_ask(self):
+        s = section_starting(self.secs, "收尾提問")
+        for word in ("AskUserQuestion", "一次一題", "口語化", "授權題一次問完", "寫回 item"):
+            self.assertIn(word, s)
+        self.assertIn("共用「收尾提問」", section_starting(self.secs, "review-8 收尾提問"))
+        r9 = section_starting(self.secs, "run-9 收尾提問")
+        self.assertIn("共用「收尾提問」", r9)
+        self.assertIn("不回 run-1", r9)
+        self.assertIn("review-7 輸出", self.secs)
+
 
 class AssetShapeTest(unittest.TestCase):
     def test_tracked_files_hold_no_archive_mechanism(self):
