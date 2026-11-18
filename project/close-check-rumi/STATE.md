@@ -470,9 +470,12 @@
 | [2026-11-17 步驟 1：synology-agent-script-maintain 的新待辦（遠端一致性檢查包裝腳本）因 LEFTOVER 誤報未發布，全文暫存於此](items/close-check-rumi-item-20261117-104511-618f-sasm-todo-remote-consistency-wrapper-blocked-by-leftover.md) | pending |
 | [2026-11-17 步驟 3：agent-workspace 的 29 條殘留分支已以 bundle 關閉（供日後需要時還原）](items/close-check-rumi-item-20261117-105429-b7e1-agent-workspace-29-branches-closed-with-bundle.md) | pending |
 | [2026-11-18 /close-check-rumi 收掉 agent-workspace 11 個未完全吸收的舊分支（已存 bundle），內容是否仍需要待確認](items/close-check-rumi-item-20261118-011837-59ab-aw-11-partial-absorb-branches-bundled-20261118.md) | pending |
-| [agent-framework clone 被執行中 session 重新推進到未發布的 644dd40，git-fix 對齊後無法維持三層一致](items/close-check-rumi-item-20261118-011837-f378-af-live-session-commit-644dd40-backup-and-local-ahead.md) | pending |
-| [agent-workspace 備份分支 backup/pre-sync-20261118-014953-clone：另一個 session 的 asset-maintenance delegate 檔](items/close-check-rumi-item-20261118-180500-a3f7-aw-backup-pre-sync-20261118-014953-clone-delegate-files.md) | pending |
+| [agent-framework clone 被執行中 session 重新推進到未發布的 644dd40，git-fix 對齊後無法維持三層一致](archive/close-check-rumi-item-20261118-011837-f378-af-live-session-commit-644dd40-backup-and-local-ahead.md) | 已解決 2026-11-18：/close-check-rumi 步驟 6 reverify.py 判 RESOLVED——步驟 3 branch-absorb 量得 `backup/pre-sync-20261118-010044` 100% 併入 master，已用 git-delete-branches 刪除（三層 RETIRED），`git branch --list` 為空 |
+| [agent-workspace 備份分支 backup/pre-sync-20261118-014953-clone：另一個 session 的 asset-maintenance delegate 檔](archive/close-check-rumi-item-20261118-180500-a3f7-aw-backup-pre-sync-20261118-014953-clone-delegate-files.md) | 已解決 2026-11-18：/close-check-rumi 步驟 6 reverify.py 判 RESOLVED——步驟 3 branch-absorb 量得 `backup/pre-sync-20261118-014953-clone` 100% 併入 master，已用 git-delete-branches 刪除（三層 RETIRED），`git branch --list` 為空 |
 | [agent-workspace 本機 clone：另一個 live session（state-row item）的 2 個本機 commit 與 1 個未提交檔案未對齊](items/close-check-rumi-item-20261118-181500-c9e2-aw-live-session-state-row-two-local-commits-and-dirty-file.md) | pending |
+| [agent-workspace 未併入的備份分支 backup/pre-sync-20261117-165331-clone 已封成 bundle（check-references 刪除路徑 item 轉資料夾）](items/close-check-rumi-item-20261118-150112-53e9-aw-165331-clone-bundle-check-references-folder-convert.md) | pending |
+| [2026-11-18 步驟 1 Intent 2：synology-agent-script-maintain 的發布 helper 待辦追加內容因 LEFTOVER 誤報未發布，全文暫存於此](items/close-check-rumi-item-20261118-150112-6900-sasm-intent2-publish-helper-append-blocked-by-leftover.md) | pending |
+| [agent-workspace 本機 clone 有執行中 session 的 18 個未發布 commit 與編輯中檔案，步驟 3 只建備份分支未對齊](items/close-check-rumi-item-20261118-150112-6a14-aw-clone-live-session-ahead18-not-aligned.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
