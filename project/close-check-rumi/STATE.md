@@ -472,6 +472,8 @@
 | [2026-11-18 /git-fix：agent-framework 17 條、agent-space-rumi 3 條殘留分支已以 bundle 關閉；`pr-range-evidence` 因 `C:/ClaudeCode/work-af` worktree 保留](items/close-check-rumi-item-20261118-171500-c4d2-git-fix-framework-space-branches-closed-with-bundle.md) | pending |
 | [2026-11-19 步驟 3：agent-workspace 的 pre-sync-clone 與 pyr-wt-backup 分支以 bundle 關閉（供日後還原）](items/close-check-rumi-item-20261119-153000-c4a7-aw-pyramid-backup-branches-closed-as-bundles.md) | pending |
 | [2026-11-19 步驟 3：agent-workspace clone 被執行中的 asset-maintenance session 弄髒，已備份未對齊](items/close-check-rumi-item-20261119-021500-7b3e-aw-clone-dirty-by-live-asset-maintenance-session.md) | pending |
+| [2026-11-19 10206-DT-016 /git-fix：agent-framework 17 條分支以 bundle 關閉；agent-space-rumi 9 條因多機並行收尾又復活、未重刪](items/close-check-rumi-item-20261119-021603-3dbd-gitfix-10206-bundles-and-concurrent-resurrected-branches.md) | pending |
+| [CAM-1963（FC600 16G 卡格式化後用量殘留）的跨輪 log 證據尚未補到 Jira](items/close-check-rumi-item-20261119-021603-a401-cam1963-fc600-format-residual-evidence-not-posted.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
