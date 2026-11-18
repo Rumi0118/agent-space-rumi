@@ -1,5 +1,7 @@
 # MEMORY 歸類計畫表
 
+> 2026-11-18 快照更新：10401-DT-010（74 檔，快照 2026-11-18T09:46）、10202-DT-007（73 檔，2026-11-17T09:33）、10202-DT-005（12 檔，2026-11-17）、10206-DT-016（92 檔，2026-11-10）。本表仍是 2026-10-29 版，未依新快照重算；重算與 `--apply` 見 close-check-rumi 待辦。
+
 產生日期 2026-10-29。涵蓋三台機器：10202-DT-005（快照 2026-10-29T12:15:19+0800，11 檔，C--ClaudeCode）、10206-DT-016（快照 2026-10-29T12:08:18+0800，88 檔，C--AI-cowork／C--Users-Synology）、10401-DT-010（快照 2026-10-29T10:59:03+0800，71 檔，C--ClaudeCode，含 2 處 `[REDACTED]`）。
 
 路徑簡寫：`~` = `C:\Users\rumilu\.claude`；`ASR` = `~/agent-space-rumi`；`AW` = `C:\ClaudeCode\agent-workspace`；`WIKI` = `~/agent-knowledge/00-SNQ-wiki/wiki`（wiki 一律走 `/wiki-save`，本 command 不直接寫）；`SGB` = `~/skills/synology-git-backend/SKILL.md`；`CCR` = `ASR/commands/close-check-rumi.md`（`~/commands/` 下同名檔為部署副本）。機器簡寫：10202 / 10206 / 10401。
