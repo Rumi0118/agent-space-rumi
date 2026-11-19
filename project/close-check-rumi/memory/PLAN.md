@@ -320,3 +320,5 @@
 > 2026-11-19 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-11-19T01:58:42+0800 重新快照，74 檔，內容與 2026-11-17T10:28:08 快照逐檔相同（僅既有 2 處 `[REDACTED]`），沒有 `_pending-removal.txt`；計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
 
 > 2026-11-19 補註（/close-check-rumi 步驟 2）：10202-DT-007 於 2026-11-19T17:40:00+0800 重新快照，73 檔（C--ClaudeCode 31、C--Users-Synology 42），內容與 2026-11-17T09:33:07 快照逐檔相同，沒有 `_pending-removal.txt`，也沒有機密（redacted=0）；計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
+
+> 2026-11-19 補註（/close-check-rumi 步驟 2）：10202-DT-007 於 2026-11-19T13:04+0800 重新快照，73 檔；與上次快照相比只有 `feedback_shared_skill_not_for_personal_habit_fix.md` 追加一段（個人用的表與 sgb 規則放個人版資產、不放共用 close-session-check），歸類不變（留在 MEMORY／併入該 feedback 條目），本表其餘不需變動。
