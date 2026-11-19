@@ -477,6 +477,10 @@
 | [2026-11-19 步驟 3：/git-fix 把 agent-space-rumi 3 條、agent-framework 4 條分支以 bundle 關閉，分支收斂到 master 加已記錄的備份](items/close-check-rumi-item-20261119-022354-3045-gitfix-20261119-seven-branches-bundled.md) | pending |
 | [2026-11-19 步驟 1：synology-agent-script-maintain 的 git 排隊 item 索引列與 helper 再發紀錄，因 LEFTOVER 誤報未發布，全文暫存於此](items/close-check-rumi-item-20261119-022354-acb4-sasm-git-queue-row-and-helper-recurrence-blocked-by-leftover.md) | pending |
 | [2026-11-19 步驟 3：agent-space-rumi 的備份分支 backup/pre-sync-20261118-180806-clone 保留 sgb FETCH_HEAD 競態修正（未發布），待原 session 合併](items/close-check-rumi-item-20261119-022354-bbc2-space-backup-180806-clone-sgb-fetch-head-race-fix.md) | pending |
+| [2026-11-19 /git-fix：agent-space-rumi 本機 clone 內其他 session 未發布的 sgb 修改，已備份到 backup/pre-sync-20261119-051111-clone，待擁有者合併](items/close-check-rumi-item-20261119-133001-e1a5-space-peer-sgb-wip-backup-051111-clone-needs-owner-merge.md) | pending |
+| [2026-11-19 /git-fix：agent-space-rumi 兩條較早的 sgb v2.33.0 快照備份分支，branch-absorb 無法證明已吸收，需判斷是否可用 bundle 關閉](items/close-check-rumi-item-20261119-133002-b7c3-space-older-snapshot-backups-180806-023042-judge-superseded.md) | pending |
+| [2026-11-19 /git-fix：agent-framework 的 backup/pre-sync-20261119-050926 只含 __pycache__ 的 .pyc，且 NAS 端執行 Python 腳本會再產生](items/close-check-rumi-item-20261119-133003-d9f2-framework-pycache-backup-branch-and-gitignore.md) | pending |
+| [2026-11-19 MEMORY 計畫表有 8 條待你決定與 6 組衝突，需要使用者另行執行 /memory-consolidate --apply](items/close-check-rumi-item-20261119-133004-a3e8-memory-plan-pending-decisions-need-apply.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
