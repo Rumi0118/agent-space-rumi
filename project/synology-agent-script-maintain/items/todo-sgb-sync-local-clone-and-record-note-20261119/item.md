@@ -1,0 +1,202 @@
+# sgb 新增 sync-local-clone 與 record-note 兩個 action
+
+- 建立：2026-11-19（延續 [todo-sgb-git-queue-fail-detail-20261119](todo-sgb-git-queue-fail-detail-20261119.md) 的操作失誤檢討）
+- 類型：功能增強（synology-git-backend）
+- Priority：中
+
+## 使用者原話
+
+> 為什麼這些都沒記錄?這個表一個大功用就是記錄這些方便日後改善，機制上我們還要改什麼才會記
+
+> 這個要開（A：sync-local-clone）／這個要開（B：record-note）
+
+> A+B 合成一個 item
+
+> 這個 git 排隊表跟 SGB 都是我個人用的
+> 不要把個人用跟公用的混雜
+> 這一條重新規劃
+
+> 這個擺放的位置有點奇怪
+> 我原本預期他要修改在 /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain
+> 可是處理方向跟我想要處理的好像不一樣
+> 幫我重新統整一下
+
+> 幫我看是不是可以併進
+> todo-sgb-sync-local-clone-and-record-note-20261119.md
+> /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain
+> 然後都在SGB做
+
+## 背景
+
+2026-11-19 發布後對本機 clone 做 `git reset --hard origin/master`，NAS main tree 尚未追上 upstream，clone 一度退回舊 commit（已用 backup branch 還原，無資料遺失）。失誤是本機直接下的 git 指令，不經 sgb，表看不到；手寫表格列也沒有正式入口。
+
+## 設計
+
+- A `sync-local-clone`：一個指令做 `realign-main-tree` → 驗證發布的 sha 已在 origin/master → 自動建 backup branch → 才 reset 本機 clone。任一步失敗就停下，並把原因寫進「git 排隊」表。
+- B `record-note`：用 `-Summary`、`-Detail` 寫一列 NOTE 到「git 排隊」表，沿用 I..M 欄與 `SGB_QUEUE_NOTE`，寫入前遮掉密碼類字串。
+- 版本 bump、SPEC、SKILL.md、README.md 同步；TDD。
+- 失誤記錄全部在 sgb 內完成（併入原 close-check-rumi item，見下方「併入紀錄」）：
+  - 經 sgb 的動作失敗：照現有機制自動寫進「git 排隊」表（I..M 欄，見 [todo-sgb-git-queue-fail-detail-20261119](todo-sgb-git-queue-fail-detail-20261119.md)）。
+  - 不經 sgb 的本機 git 失誤：改用 A `sync-local-clone` 走正規流程（失敗自動寫表）；已經發生的，用 B `record-note` 補一列。
+  - 不在收尾時檢查，不改共用或個人版的收尾 SKILL；claude-fail-count 與 item State Tracker 不在這條範圍內。
+
+## 併入紀錄
+
+- 2026-11-19：原 `agent-space-rumi/project/close-check-rumi/items/todo-close-check-rumi-record-mistakes-three-places-20261119.md`（收尾時檢查三處有沒有記到失誤）併入本 item，原檔以 `merged-` 封存。使用者裁示：放到 synology-agent-script-maintain，併進本 item，都在 sgb 做，只管「git 排隊」表。
+
+## 使用者裁示（2026-11-19）
+
+1. A、B 都要做，合成一個 item。
+2. 另提的 D（直接打 reset 的 PreToolUse 護欄）不做：/simply-check 判無出處，且與 2026-09-30 使用者要求移除 reset 硬擋的裁示衝突。
+
+## Contract
+
+### 目標與必須存在的成果
+
+在 synology-git-backend（sgb，個人用，只動「git 排隊」表）新增兩個 action：
+
+- `sync-local-clone`：一個指令依序做 `realign-main-tree`、驗證發布的 sha 已在 origin/master、自動建 backup branch、才 reset 本機 clone；任一步失敗就停下，不動本機 clone，並把原因寫進「git 排隊」表。
+- `record-note`：以 `-Summary`、`-Detail` 寫一列 NOTE 到「git 排隊」表，沿用 I..M 欄與 `SGB_QUEUE_NOTE`，寫入前先遮掉密碼類字串。
+
+成果：兩個 action 的程式、對應離線測試、版本升為 v2.34.0、SPEC / SKILL.md / README.md 同步、已發布。範圍外：共用或個人版收尾 SKILL、claude-fail-count、item State Tracker、PreToolUse reset 護欄（D）。
+
+### 驗收標準
+
+1. `synology-git-backend.ps1` 的 `-Action` ValidateSet 與 `capabilities`（describe 輸出的清單）都含 `sync-local-clone` 與 `record-note`；evidence：`tests\sync-local-clone-record-note.tests.ps1` 的 describe/ValidateSet 斷言 GREEN。
+2. `record-note -Summary <s> -Detail <d>` 在隊列開啟時寫入恰好一列 NOTE 到「git 排隊」表：摘要與細節依既有 I..M 欄規則（沿用 `Write-SgbQOwnRow` 的欄位規則）寫入、L 欄為 `SGB_QUEUE_NOTE`（若有設）、M 欄為 sgb 版本；evidence：`tests\sync-local-clone-record-note.tests.ps1`（使用 `SGB_QUEUE_FAKE_FILE`）的 record-note 寫列斷言 GREEN。
+3. `record-note` 寫入前以 `Hide-SgbQSecret` 遮掉密碼類字串：`-Summary` 或 `-Detail` 含 `password=hunter2`、`token: abc123` 這類字串時，寫進表的內容不含 `hunter2`、`abc123`；evidence：同一測試檔的遮罩斷言 GREEN。
+4. `record-note` 缺 `-Summary` 或 `-Detail` 時拒絕並以非 0 結束碼結束、不寫列；隊列關閉或表不可用時不丟例外中斷呼叫端，行為與既有隊列 action 一致（沿用 backlog / SHEET_DOWN 機制）；evidence：同一測試檔的拒絕與 SHEET_DOWN 斷言 GREEN。
+5. `sync-local-clone` 成功路徑：依序 `realign-main-tree` → 確認指定的發布 sha 已在 origin/master → 在 reset 之前建好 backup branch（名稱含時間戳、指向 reset 前的本機 HEAD）→ 才把本機 clone reset 到 origin/master；輸出含 backup branch 名稱與 reset 前後 sha；evidence：`tests\sync-local-clone-record-note.tests.ps1` 以免遠端的本機 bare repo 情境驗證順序、backup 指向、reset 結果，GREEN。
+6. `sync-local-clone` 任一步失敗都停下且不 reset 本機 clone：realign 失敗、發布 sha 不在 origin/master、backup branch 建立失敗各是一個情境，每個情境都驗證本機 HEAD 與工作樹不變，並在「git 排隊」表寫一列說明失敗步驟與原因（`SGB_QUEUE_FAKE_FILE` 可驗）；evidence：同一測試檔這三個失敗情境斷言 GREEN。
+7. `sync-local-clone` 遇本機 clone 有未提交變更時拒絕 reset，不動任何檔案（使用者的工作不被丟掉），並寫表；evidence：同一測試檔的 dirty-tree 情境斷言 GREEN。
+8. `sync-local-clone` 結果走既有 `Write-SgbResult`（status／code／side_effects／safe_next_action），成功列出 reset 與 backup 為 side_effects，失敗給出 BLOCKED 或 FAILED 與 safe_next_action；evidence：同一測試檔的結果欄位斷言 GREEN。
+9. 版本升為 v2.34.0：`synology-git-backend.ps1` 標頭版本註解與 `git-queue-sheet.ps1` 的 `$script:SgbQVersion` 都是 `2.34.0`；evidence：`tests\sync-local-clone-record-note.tests.ps1` 的版本斷言 GREEN。
+10. 既有離線測試不退化：`tests\run-offline.ps1` 結束碼為 0（最後一行 `OFFLINE-TESTS-EXIT: 0`），且其輸出中沒有 `RED` 行；evidence：`script/record-command.ps1` 記進 item `
+
+## Session Log
+
+Label: baseline run-offline
+Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/Synology/.claude/agent-space-rumi/skill/synology-git-backend/tests/run-offline.ps1
+```text
+GREEN audit-isolation.tests.ps1
+SKIP-LIVE branch-sync.tests.ps1
+SKIP-LIVE bundle-retire.tests.ps1
+GREEN check-asset-shape.tests.ps1
+SKIP-LIVE check-remote-sync.tests.ps1
+GREEN check-version-and-publish-scope.tests.ps1
+GREEN completed-after-verification.tests.ps1
+GREEN dryrun-contract.tests.ps1
+GREEN git-queue-sheet.tests.ps1
+GREEN hook-version-check.tests.ps1
+GREEN identity-defaults.tests.ps1
+SKIP-LIVE identity-defaults-live.tests.ps1
+GREEN local-path-normalizer.tests.ps1
+SKIP-LIVE merge-ff.tests.ps1
+GREEN nas-rev-sync.tests.ps1
+SKIP-LIVE nas-sync-actions.tests.ps1
+GREEN offline-fixture.tests.ps1
+GREEN paths-noise-sidecar.tests.ps1
+GREEN permission-hook-call-form.tests.ps1
+SKIP-LIVE publish-dir-prefix-nested.tests.ps1
+SKIP-LIVE publish-many-paths.tests.ps1
+SKIP-LIVE publish-pull-autostash.tests.ps1
+SKIP-LIVE publish-staged-deletion.tests.ps1
+SKIP-LIVE publish-temp-worktree.tests.ps1
+GREEN push-files-archive-plan.tests.ps1
+SKIP-LIVE read-ref.tests.ps1
+SKIP-LIVE realign-main-tree.tests.ps1
+SKIP-LIVE rebase-continue.tests.ps1
+SKIP-LIVE reclaim-uploads.tests.ps1
+GREEN remote-root-normalizer.tests.ps1
+SKIP-LIVE remove-prune-and-write-verify.tests.ps1
+GREEN result-contract.tests.ps1
+GREEN retry-idempotent.tests.ps1
+GREEN retry-paths-state-first.tests.ps1
+SKIP-LIVE sidecar-free-upload.tests.ps1
+SKIP-LIVE snapshot-archive.tests.ps1
+GREEN check-sgb-spec.tests.ps1
+GREEN ssh-failclosed.tests.ps1
+GREEN two-hop-failure.tests.ps1
+SKIP-LIVE upload-guard.tests.ps1
+GREEN verify-nasrev.tests.ps1
+OFFLINE-TESTS: run=22 green=22 red=0 skipped-live=19
+OFFLINE-TESTS-EXIT: 0
+```
+exit=0
+
+Label: baseline spec-gate
+Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/Synology/.claude/agent-space-rumi/skill/synology-git-backend/tests/spec-gate/check-sgb-spec.ps1 -SpecPath C:/Users/Synology/.claude/agent-space-rumi/project/synology-agent-script-maintain/Synology-git-backend-SPEC.md -BaseRef origin/master -DeployRoot C:/Users/Synology/.claude
+```text
+INFO C02-actions 36 actions in ValidateSet
+OK C02-mutating-subset 22 mutating actions all in ValidateSet
+OK C02-required-action rebase-continue present in ValidateSet and mutatingActions
+OK C02-classified all 36 actions classified (22 mutating, 14 read-only)
+OK C03-dryrun global DryRun guard before the action switch
+OK C04-result-fields function Write-SgbResult defines all 12 fields
+OK C04-result-used every mutating action emits through the result function
+OK C04-statuses all 5 status values appear in code
+OK C04-partial-exit push failure is not downgraded to exit 0 without PARTIAL
+OK C05-stash-advice no git stash advice
+OK C05-autostash no --autostash command
+OK C05-add-all no unscoped git add -A command
+OK C05-ssh-loglevel every & ssh carries LogLevel=ERROR
+OK C06-silent-probe Invoke-SSH-Silent does not turn failure into an empty string
+OK C07-verify-published verify-published uses an ancestor check
+OK C08-nas-rev-sync nas-rev-sync does not run git fetch
+OK C09-action-count header action count matches ValidateSet
+OK C09-dead-claude-skills no claude-skills dead branches
+OK C09-force-contradiction no -Force taxonomy contradiction
+OK C09-skill-actions every action is listed in SKILL.md
+OK C09-readme-actions every action is listed in README.md
+OK C09-describe-capabilities describe capabilities cover every action
+OK C10-safe-next-action safe_next_action documented
+OK C10-spec-reference SPEC referenced
+INFO C10-force-mention SKILL.md:27 (judge under sgb-5)
+INFO C10-force-mention SKILL.md:35 (judge under sgb-5)
+INFO C10-force-mention SKILL.md:39 (judge under sgb-5)
+INFO C10-force-mention SKILL.md:44 (judge under sgb-5)
+INFO C10-force-mention SKILL.md:87 (judge under sgb-5)
+INFO C10-force-mention SKILL.md:88 (judge under sgb-5)
+INFO C10-force-mention SKILL.md:180 (judge under sgb-5)
+INFO C10-force-mention SKILL.md:182 (judge under sgb-5)
+INFO C10-force-mention README.md:9 (judge under sgb-5)
+INFO C10-force-mention README.md:13 (judge under sgb-5)
+INFO C10-force-mention README.md:40 (judge under sgb-5)
+OK C11-parallel-engine native-publish-verify.ps1 not in the skill directory
+OK C11-parallel-engine-doc docs do not reference native-publish-verify
+OK C12-version header, describe and SKILL all 2.33.0
+INFO C12-base-version backend unchanged since BaseRef (v2.33.0); version-bump rule not yet applicable
+OK C13-test-markers all 40 test files carry Mode and SPEC-8 markers
+OK C13-categories all 8 SPEC section 8 categories have a marked test
+OK C13-hardcoded-path no hard-coded user paths in tests
+OK C13-offline-runner offline runner present (run-offline.ps1)
+INFO C13-live-test branch-sync.tests.ps1 is Live (not executed by the gate)
+INFO C13-live-test bundle-retire.tests.ps1 is Live (not executed by the gate)
+INFO C13-live-test check-remote-sync.tests.ps1 is Live (not executed by the gate)
+INFO C13-live-test identity-defaults-live.tests.ps1 is Live (not executed by the gate)
+INFO C13-live-test merge-ff.tests.ps1 is Live (not executed by the gate)
+INFO C13-live-test nas-sync-actions.tests.ps1 is Live (not executed by the gate)
+INFO C13-live-test publish-dir-prefix-nested.tests.ps1 is Live (not executed by the gate)
+INFO C13-live-test publish-many-paths.tests.ps1 is Live (not executed by the gate)
+INFO C13-live-test publish-pull-autostash.tests.ps1 is Live (not executed by the gate)
+INFO C13-live-test publish-staged-deletion.tests.ps1 is Live (not executed by the gate)
+INFO C13-live-test publish-temp-worktree.tests.ps1 is Live (not executed by the gate)
+INFO C13-live-test read-ref.tests.ps1 is Live (not executed by the gate)
+INFO C13-live-test realign-main-tree.tests.ps1 is Live (not executed by the gate)
+INFO C13-live-test rebase-continue.tests.ps1 is Live (not executed by the gate)
+INFO C13-live-test reclaim-uploads.tests.ps1 is Live (not executed by the gate)
+INFO C13-live-test remove-prune-and-write-verify.tests.ps1 is Live (not executed by the gate)
+INFO C13-live-test sidecar-free-upload.tests.ps1 is Live (not executed by the gate)
+INFO C13-live-test snapshot-archive.tests.ps1 is Live (not executed by the gate)
+INFO C13-live-test upload-guard.tests.ps1 is Live (not executed by the gate)
+OK C14-sidecar-under-force sidecar is refreshed on every write path
+OK C15-skill-questions sgb-1..9 all present
+OK C15-command commands\sgb-spec-gate.md present
+OK C15-manifest install-items.json has the type:command entry
+OK C15-deployed-copy deployed command copy is byte-equal to source
+OK C16-skill-ascii SKILL.md is ASCII
+OK C16-no-checklist no CHECKLIST.md
+INFO C17-dynamic AC3 (retry checks state first), AC4 (second hop PARTIAL), AC17-AC20, AC22-AC24 are not statically checkable: judged by tests, sgb-2..9 and QA
+SUMMARY mismatches=0
+```
+exit=0
