@@ -112,7 +112,7 @@ GREEN: Contract is ready (15 acceptance criteria, 16 correspondence rows)
 ## State Tracker
 
 - Start sha（基準線）：6530ed44821ff553898d576eec101d490eac5a2b（origin/master）
-- 目前步驟：branch 1、2、3 皆 COMPLETE（branch 3 為 exec-20261119-sgb-version-docs，111 items）；finalize-execute-target 已跑；下一步發布 branch 3、再跑總檢查
+- 目前步驟：總檢查第 2 輪 PASS（21 題全 yes）；進入收尾（project-run 第 9 節）。第 1 輪修正 commit 73b809e；本機 clone HEAD 與 origin/master 對齊
 - execute-target：target-20261119-item（`~/.claude/execute-targets/target-20261119-item.json`）
 - Reuse 決定：沿用 sgb 既有的隊列／結果機制（`Enter-SgbQueue`、`Write-SgbQOwnRow`、`Hide-SgbQSecret`、`Write-SgbResult`、`realign-main-tree` 本體抽成函式重用），不新建資產；`sync-local-clone` 與 `record-note` 都是 sgb 內的新 action。
 - Plan：先 record-note（只用到既有表格 helper），再 sync-local-clone（重用 realign 函式），最後版本 bump 與 SPEC／SKILL／README 文件同步。每個 branch 先寫離線 RED 測試，再 GREEN。
@@ -124,7 +124,7 @@ GREEN: Contract is ready (15 acceptance criteria, 16 correspondence rows)
 | sync-local-clone | 2 | 驗收 1(部分)、5、6、7、8 | COMPLETE | 525e6e5 |
 | version-docs | 3 | 驗收 9、SPEC／SKILL／README 同步 | COMPLETE | a772ce6 |
 
-- 下一步：記錄 self-tests／baseline → check-references（全部 changed paths）→ check-gate-ready → /gate-qa → 收尾
+- 下一步：收尾（一致性檢查 → STATE 列改已完成 → todo-→done- → archive_item.py → 再檢查 → 發布）→ run-mark end DONE
 
 
 ## Contract review log
@@ -790,6 +790,14 @@ BACKLOG-EXISTS=False
 ```
 exit=0
 
+Label: closeout consistency before
+Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/Synology/.claude/skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath C:/Users/Synology/.claude/agent-space-rumi/project/synology-agent-script-maintain
+```text
+LEFTOVER: items/README.md
+```
+exit=1
+
+
 
 ## Baseline record (section 13 point 5)
 
@@ -832,3 +840,48 @@ note | project/synology-agent-script-maintain/README.md bullet ends with a "(/pr
 
 Verdict: CONTINUE (round 1, no on qa-15.15,qa-18,qa-20)
 Script output (exit 1): CONTINUE: round 1, no on qa-15.15,qa-18,qa-20; redo only the branches owning the no questions, then a new fresh agent reruns the whole final check and its lines are recorded here
+
+### Final check round 2
+
+```text
+qa-15.1 | yes | evidence: synology-git-backend.ps1:459 (ValidateSet), :518 (capabilities), :529 (mutatingActions); tests\sync-local-clone-record-note.tests.ps1:42,47,124,136 (D1-D4); item.md Session Log "criterion 14 describe from junction" (capabilities list both) and "final run-offline" line 454 `GREEN sync-local-clone-record-note.tests.ps1` | deviation:
+qa-15.2 | yes | evidence: git-queue-sheet.ps1:597-618 (Invoke-SgbRecordNote: I=summary, J=detail, K=now, L=Get-SgbQNote, M=SgbQVersion, appends one row through Write-SgbQOwnRow); synology-git-backend.ps1:1686-1696; tests\sync-local-clone-record-note.tests.ps1:53-62 (N1-N6); item.md "final run-offline" line 454 GREEN | deviation:
+qa-15.3 | yes | evidence: git-queue-sheet.ps1:303-308 (Hide-SgbQSecret) and :604,:606 (applied to both Summary and Detail before writing); tests\sync-local-clone-record-note.tests.ps1:65-71 (M1, M2); item.md "final run-offline" line 454 GREEN | deviation:
+qa-15.4 | yes | evidence: synology-git-backend.ps1:1688-1691 (queue off gives BLOCKED QUEUE_OFF; missing -Summary or -Detail gives BLOCKED ARGUMENT_INVALID; both inside try with Write-SgbError, ending in `exit $script:SgbExit`); git-queue-sheet.ps1:609-616 (sheet error calls Set-SgbQDown, adds to backlog, returns SHEET_DOWN, no throw); tests\sync-local-clone-record-note.tests.ps1:74-93 (A1-A3, S1-S2, Q1); item.md "final run-offline" line 454 GREEN | deviation:
+qa-15.5 | yes | evidence: synology-git-backend.ps1:2938 (realign), :2940-2945 (fetch, verify -Commit is an ancestor of origin/master), :2947-2949 (backup branch `backup/sync-local-clone-<yyyyMMddHHmmss>` at the old HEAD), :2950 (reset --hard), :2953 (output with backup name and before/after sha); tests\sync-local-clone-record-note.tests.ps1:127-148 (C1-C8, local bare-repo fixture); item.md "final run-offline" line 454 GREEN | deviation:
+qa-15.6 | yes | evidence: synology-git-backend.ps1:2938-2949 (each failing step throws before the only local-clone-touching step, reset at :2950); tests\sync-local-clone-record-note.tests.ps1:151-190 (F1-F10: HEAD unchanged, no backup branch, sheet row naming realign / origin/master / backup at :161,:174,:188); item.md "final run-offline" line 454 GREEN | deviation:
+qa-15.7 | yes | evidence: synology-git-backend.ps1:2935-2937 (dirty-tree check with `status --porcelain --untracked-files=no` runs before realign, fetch, backup and reset, and throws); tests\sync-local-clone-record-note.tests.ps1:193-206 (G1-G4: BLOCKED, HEAD and edited file unchanged, no backup, NAS untouched, sheet row with "uncommitted"); item.md "final run-offline" line 454 GREEN | deviation:
+qa-15.8 | yes | evidence: synology-git-backend.ps1:2955-2957 (two Add-SgbSideEffect lines for backup and reset, then Write-SgbResult COMPLETED); :2931-2951 (failures throw into the Write-SgbError result path); tests\sync-local-clone-record-note.tests.ps1:137,145-147 (C1, C7, C8), :158,171,185,201 (F1, F4, F7, G1: BLOCKED or FAILED), :189 (F10: safe_next_action); item.md "final run-offline" line 454 GREEN | deviation:
+qa-15.9 | yes | evidence: synology-git-backend.ps1:1 (header `(v2.34.0)`) and :519 (`version = '2.34.0'`); git-queue-sheet.ps1:35 (`$script:SgbQVersion = '2.34.0'`); tests\sync-local-clone-record-note.tests.ps1:210,213,217 (V1-V3 version assertions); item.md Session Log "final run-offline" shows GREEN sync-local-clone-record-note.tests.ps1 and OFFLINE-TESTS-EXIT: 0 | deviation:
+qa-15.10 | yes | evidence: item.md Session Log "final run-offline" (lines 413-461): `OFFLINE-TESTS: run=23 green=23 red=0 skipped-live=19`, `OFFLINE-TESTS-EXIT: 0`, no RED line, exit=0 | deviation:
+qa-15.11 | yes | evidence: item.md Session Log "final spec-gate" (lines 279-354): `SUMMARY mismatches=0`, exit=0; Synology-git-backend-SPEC.md:73-74 describe sync-local-clone and record-note | deviation:
+qa-15.12 | yes | evidence: item.md "final spec-gate" (C09-skill-actions, C09-readme-actions, C12 version 2.34.0 all OK, exit=0); item.md "criterion 12 grep" (lines 356-370: sync-local-clone and record-note hit SKILL.md, README.md, SPEC and maintain README.md; v2.34.0 hit SKILL.md and README.md); project\synology-agent-script-maintain\README.md:20 and STATE.md:339 name the item (grep opened) | deviation:
+qa-15.13 | yes | evidence: item.md "criterion 13 scope" (lines 372-388: every path under skill/synology-git-backend/ or project/synology-agent-script-maintain/); my own `git diff --name-only 6530ed44..HEAD` also lists only those two directories, including the later USER-PROMPT.md and STATE.md; `git diff 6530ed4..HEAD` shows PreToolUse only in the item's own text (Contract and USER-PROMPT lines), with no hook or guard file added | deviation:
+qa-15.14 | yes | evidence: item.md "criterion 14 verify-published" (lines 390-397: `OK verify-published: commit a772ce61... is in origin/master`, exit=0); item.md "criterion 14 describe from junction" (lines 399-404: lists record-note and sync-local-clone, version 2.34.0); I re-ran `describe` through ~/.claude/skills/synology-git-backend (a symlink to agent-space-rumi/skill/synology-git-backend) and got `"record-note","sync-local-clone"],"version":"2.34.0"`; `git status -sb` shows master...origin/master | deviation:
+qa-15.15 | yes | evidence: item.md Session Log "criterion 15 real record-note" (lines 406-411: record-note call with no secrets, `status":"COMPLETED","code":"NOTE_RECORDED"`, side_effects note-row-written, exit=0); item.md "criterion 15 real record-note sheet row" (lines 785-791: `SHEET-ROW=119 action=record-note ... version=2.34.0 summary=v2.34.0 record-note usage check`, `BACKLOG-EXISTS=False`, exit=0) | deviation:
+qa-16 | yes | evidence: item.md:7-27 (verbatim) vs table item.md:83-100 (16 rows, each with a criterion pointer or an out-of-scope reason); item.md:109 `GREEN: Contract is ready (15 acceptance criteria, 16 correspondence rows)`; targets 1-15 exist at item.md:65-79 | deviation:
+qa-17 | yes | evidence: item.md:121-125 branch table (record-note daee833, sync-local-clone 525e6e5, version-docs a772ce6, all COMPLETE); `_audit.log` lines 1-3 (`exec-20261119-sgb-record-note`, `-sync-local-clone`, `-version-docs`, each `COMPLETE`) | deviation:
+qa-18 | yes | evidence: `git diff 6530ed4 73b809e --stat` includes skill/synology-git-backend/USER-PROMPT.md (+15 lines, pure append, no deleted lines); SKILL.md frontmatter `version: v2.34.0`, grep for non-ASCII bytes in SKILL.md returned nothing; SKILL.md:754 and README.md describe both actions; item.md Session Log "final spec-gate" `SUMMARY mismatches=0` (C09, C12, C16 OK); "self-tests" `SELF-TESTS: run=34 green=34 red=0` (includes `synology-git-backend-spec-gate-no-new.ps1`); "final run-offline" 23/23 GREEN; "check-references" and "check-references all changed" `CHECK-REFERENCES: exit=0`; asset-set SKILL.md:179-186, 289 (append-only USER-PROMPT), 294 (version bump) | deviation:
+qa-19 | yes | evidence: `git diff --name-only 6530ed4 73b809e` lists only skill/synology-git-backend/** (README.md, SKILL.md, USER-PROMPT.md, both ps1 files, 4 test files) and project/synology-agent-script-maintain/** (README.md, STATE.md, SPEC, item folder); `git diff` of synology-git-backend.ps1 shows only `Invoke-SgbRealignCore`, `Invoke-SgbLocalGit`, `record-note`, `sync-local-clone`, the `Summary`/`Detail` params and the version/count bumps; the changed realign-main-tree case (the `Invoke-SgbRealignCore` refactor) is the Contract-stated reuse; no reset guard added (the grep and diff show none) | deviation:
+qa-20 | yes | evidence: STATE.md:339 (in the todo index table) links `items/todo-sgb-sync-local-clone-and-record-note-20261119/item.md`, and that file exists (ls of the item folder shows item.md and _audit.log); `todo-` prefix matches a pending-table row; `git diff a772ce6 73b809e` on STATE.md shows the link fix; the merged item has a row at close-check-rumi/STATE.md:495 linking archive/merged-close-check-rumi-record-mistakes-three-places-20261119.md, and that file exists | deviation:
+qa-21 | yes | evidence: `git diff 6530ed4 73b809e` of check-sgb-spec.ps1 (only `record-note` added to `$readOnlyActions`; the C02-classified check is kept), dryrun-contract.tests.ps1 (+1 `sync-local-clone` row), git-queue-sheet.tests.ps1 (only 2.33.0 changed to 2.34.0 in C5 and C8, assertions unchanged), git-queue-sheet.ps1 (version bump and `Invoke-SgbRecordNote`, which criterion 2 requires); item.md baseline run-offline 22 green, final run-offline 23 green red=0, spec-gate 36 to 38 actions with mismatches=0; no question, script or record was added beyond the two actions and their test file | deviation:
+note | criterion 6 tests F2, F5, F8 assert only HEAD (plus no backup branch), not the working tree; product has no local write before reset, behaviour correct | evidence: tests\sync-local-clone-record-note.tests.ps1:159,172,186
+note | sync-local-clone runs git fetch in the local clone before verify can fail, moving only remote-tracking refs; no criterion forbids it | evidence: synology-git-backend.ps1:2940
+note | skill/synology-git-backend/README.md still says v2.26.0 and SPEC baseline v2.17.1, already in the baseline before this run | evidence: item.md:535
+note | project/synology-agent-script-maintain/README.md bullet ends with a /project-run in progress status that goes stale after closeout | evidence: git diff of that README
+note | fix commit 73b809e has no branch row or _audit.log record; qa-17 covers only dispatched branches | evidence: git show 73b809e --stat
+```
+
+Verdict: PASS (round 2, all 21 questions yes)
+Script output (exit 0): PASS: round 2, all 21 questions yes; go on to the closeout (project-run SKILL section 9)
+
+## Note handling (round 2)
+
+- F2/F5/F8 只斷言 HEAD 未動、沒驗工作樹：不另開 item。產品在 reset 之前沒有任何寫本機工作樹的步驟（synology-git-backend.ps1 的 reset 行是唯一寫入），行為正確；測試缺口不影響本 run 結果。
+- sync-local-clone 的 verify 步驟先 `git fetch`、只移動遠端追蹤 ref：不另開 item。沒有任何驗收標準禁止，HEAD 與工作樹不變。
+- skill/synology-git-backend/README.md 的「v2.26.0」「SPEC 基準 v2.17.1」：不另開 item。是本 run 之前就存在的舊字樣，Contract 範圍沒有要求清它。
+- project README 那條 bullet 的「進行中」字樣：已在收尾時移除並改指 archive 路徑（本 run 範圍內）。
+- 修正 commit 73b809e 沒有 branch 列與 _audit.log 紀錄：不處理，qa-17 只涵蓋派出的 branch。
+- 收尾一致性檢查（Session Log "closeout consistency before"）唯一輸出 `LEFTOVER: items/README.md`（exit 1）：本 run 之前就存在（該檔自 78ae3d3 起就在），既有 item 沒有承接（已核對），故另開 baseline-red todo item `todo-consistency-leftover-items-readme-false-positive-20261119.md`；不是本 run 造成。
+
+- 收尾時 `archive_item.py` 印 `done index: header not found`（已知缺口，既有 item todo-archive-item-py-done-index-header-not-found-20261029 承接，不另開）；改以手動等價步驟完成：STATE 列從待辦表移到已完成表、`todo-`→`done-` 改名、搬進 `archive/`，表頭計數由 `-FixOrphan` 更正。
