@@ -27,3 +27,4 @@
 | 日期 | 狀態 | 說明 |
 |---|---|---|
 | 2026-11-19 | TODO | 待重新規劃，尚未動手 |
+| 2026-11-19 | MERGED | 使用者裁示併入 `synology-agent-script-maintain/items/todo-sgb-sync-local-clone-and-record-note-20261119.md`，都在 sgb 做、只管「git 排隊」表；本檔封存 |

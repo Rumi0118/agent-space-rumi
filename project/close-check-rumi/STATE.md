@@ -488,6 +488,7 @@
 | [本機 agent-knowledge clone 的 utils/claude-allow-click 三個檔案第三次被刪（本次已還原，原因仍不明）](archive/close-check-rumi-item-20261102-113700-f9a6-local-knowledge-clone-claude-allow-click-deleted-again.md) | 2026-11-03 | 現象已不成立：本機 agent-knowledge clone `git status --porcelain` 無 claude-allow-click（reverify RESOLVED，2026-11-03）；若再發生另開 item
 | [`done-close-check-rumi-item-20261029-105516-7c3e-run-memory-consolidate-and-merge-project/item.md`](archive/done-close-check-rumi-item-20261029-105516-7c3e-run-memory-consolidate-and-merge-project/item.md) | 2026-10-29 | gate-qa 第 5 輪 PASS，12 條 Contract 全成立；併入 close-check-rumi 步驟與專案，已完成 |
 | [本機 agent-space-rumi clone 有他人進行中的 synology-git-backend 改動與 3 個本地獨有 commit，space-verify DIRTY、space-install 拒絕](archive/close-check-rumi-item-20261103-002006-a22c-local-space-clone-peer-sgb-wip-diverged.md) | 2026-11-03 | 現象已不成立：本機 agent-space-rumi clone `git status --porcelain` 已無 tempworktree-realign 改動（reverify RESOLVED，2026-11-03 /close-check-rumi 步驟 6）；本地獨有 commit 4e5218f 留在三層同步的 `backup/pre-align-20261103`，由 c4a9 追蹤 |
+| [`merged-close-check-rumi-record-mistakes-three-places-20261119.md`](archive/merged-close-check-rumi-record-mistakes-three-places-20261119.md) | 2026-11-19 | 併入 synology-agent-script-maintain todo-sgb-sync-local-clone-and-record-note-20261119（都在 sgb 做） |
 
 ## Blockers
 
