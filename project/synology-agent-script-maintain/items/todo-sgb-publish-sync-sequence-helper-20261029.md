@@ -17,3 +17,4 @@ manual: 需要重現該情境，無機械檢查
 
 - 2026-10-29：建立（/close-check-rumi 步驟 1 Intent 2），未開始。
 - 2026-10-30（/close-check-rumi 步驟 1 Intent 2）：再次發生且造成實害。`sync-upload-ahead -TempWorktree` 發布 agent-space-rumi commit 9006e68（published、verified 皆 true）後沒有接 `merge-ff -BranchName origin/master`，NAS 主樹停在舊 commit；另一個 session 的 `/project-run` 在 NAS `items/`、`archive/` 與本機 clone fetch 後的 `origin/master` 都找不到新 item，回頭問使用者。補跑 `merge-ff` 後才找得到。本次只記錄、不動手；建議下一步不變，另加一項：在新動詞做好之前，`sync-upload-ahead -TempWorktree` 成功時於輸出加一行提醒「NAS 主樹落後上游，請接 merge-ff」。
+- 2026-11-19（/close-check-rumi 步驟 1 Intent 2）：再次發生。sgb v2.32.0 以 `sync-upload-ahead -TempWorktree` 發布 40feca68 後，手動接了 `merge-ff`，但沒對齊本機 clone；本機 sgb 是指向 clone 的 junction，所以部署仍停在 v2.31.0，直到使用者問「已經實際套用了嗎」才補 `git merge --ff-only origin/master`。建議下一步不變，新動詞要包含本機 clone 對齊（有他人未提交修改時只 ff、不動那些檔）。
