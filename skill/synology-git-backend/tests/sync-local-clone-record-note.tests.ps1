@@ -93,6 +93,118 @@ try {
     Check 'Q1 queue off is BLOCKED QUEUE_OFF, not an exception' ((Get-Result $r).code -eq 'QUEUE_OFF' -and (Get-Result $r).status -eq 'BLOCKED') "exit=$($r.ExitCode) $(Txt $r)"
 } finally { Remove-OfflineFixture $fx }
 
+# ======================= sync-local-clone (criteria 1, 5-8) =======================
+function Git-Head($d) { return ((Invoke-OfflineGit $d rev-parse HEAD) -join '').Trim() }
+function New-Published($fx, [string]$File, [string]$Text) {
+    # a commit made in a throwaway clone of the upstream and pushed there = "the published sha"
+    $c2 = Join-Path $fx.Root ('c2-' + [guid]::NewGuid().ToString('N').Substring(0, 6))
+    Invoke-OfflineGit $fx.Root -c core.autocrlf=false clone -q $fx.Upstream $c2 | Out-Null
+    Invoke-OfflineGit $c2 config user.email 'fixture@test.invalid' | Out-Null
+    Invoke-OfflineGit $c2 config user.name 'fixture' | Out-Null
+    [IO.File]::WriteAllText((Join-Path $c2 $File), $Text, $u8)
+    Invoke-OfflineGit $c2 add -A | Out-Null
+    Invoke-OfflineGit $c2 commit -q -m "pub $File" | Out-Null
+    Invoke-OfflineGit $c2 push -q origin master | Out-Null
+    return (Git-Head $c2)
+}
+function New-LocalOnly($fx, [string]$File, [string]$Text) {
+    [IO.File]::WriteAllText((Join-Path $fx.Clone $File), $Text, $u8)
+    Invoke-OfflineGit $fx.Clone add -A | Out-Null
+    Invoke-OfflineGit $fx.Clone commit -q -m "local $File" | Out-Null
+    return (Git-Head $fx.Clone)
+}
+function Run-Sync($fx, [string]$Sha, [string]$Sheet) {
+    $e = @{ SGB_QUEUE_FAKE_FILE = $Sheet; SGB_QUEUE_POLL_SEC = '1'; SGB_QUEUE_BACKLOG = ($Sheet + '.bl') }
+    return (Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action sync-local-clone -BackendArgs @('-LocalRepo', $fx.Clone, '-Commit', $Sha) -Env $e)
+}
+function Sync-Row($sheet) { return @(Read-Sheet $sheet | Where-Object { $_.Action -eq 'sync-local-clone' }) }
+function Backups($fx) { return @((Invoke-OfflineGit $fx.Clone branch --list 'backup/*') | ForEach-Object { $_.Trim().TrimStart('*').Trim() } | Where-Object { $_ }) }
+
+$vs2 = [regex]::Match($src, "\[ValidateSet\(([^)]*)\)\]\s*\[string\]\`$Action").Groups[1].Value
+Check 'D3 ValidateSet has sync-local-clone' ($vs2 -match "'sync-local-clone'")
+
+# success: order realign -> verify -> backup -> reset
+$fx2 = New-OfflineFixture -SeedFiles @{ 'README.md' = "seed`n" } -Name 'sc1'
+try {
+    $pub = New-Published $fx2 'pub.txt' "published`n"
+    $loc = New-LocalOnly $fx2 'loc.txt' "local only`n"
+    $nasBefore = Git-Head $fx2.Nas
+    $sh = Join-Path $fx2.Root 'sc-sheet.json'
+    $r = Run-Sync $fx2 $pub $sh
+    $res = Get-Result $r
+    $t = Txt $r
+    Check 'D4 describe lists sync-local-clone' ((Txt (Invoke-FixtureBackend -Fixture $fx2 -Backend $backend -Action describe)) -match 'sync-local-clone')
+    Check 'C1 success exits 0 COMPLETED' ($r.ExitCode -eq 0 -and $res -and $res.status -eq 'COMPLETED') "exit=$($r.ExitCode) $t"
+    Check 'C2 NAS main tree was aligned to the upstream tip (realign ran)' ((Git-Head $fx2.Nas) -eq $pub -and $nasBefore -ne $pub)
+    Check 'C3 local clone reset to origin/master' ((Git-Head $fx2.Clone) -eq $pub) "head=$(Git-Head $fx2.Clone)"
+    $bk = @(Backups $fx2)
+    Check 'C4 exactly one backup branch with a timestamp name' ($bk.Count -eq 1 -and $bk[0] -match '^backup/sync-local-clone-\d{14}') "bk=$($bk -join ',')"
+    $bkSha = if ($bk.Count -ge 1) { ((Invoke-OfflineGit $fx2.Clone rev-parse $bk[0]) -join '').Trim() } else { '' }
+    Check 'C5 backup points to the pre-reset local HEAD' ($bkSha -eq $loc) "bk=$bkSha loc=$loc"
+    Check 'C6 output names the backup branch and before/after sha' ($bk.Count -ge 1 -and $t -match [regex]::Escape($bk[0]) -and $t -match $loc -and $t -match $pub) $t
+    $se = if ($res) { ($res.side_effects -join ' | ') } else { '' }
+    Check 'C7 side_effects list reset and backup' ($se -match 'reset' -and $se -match 'backup') $se
+    Check 'C8 result commit is the new HEAD' ($res -and $res.commit -eq $pub) "commit=$($res.commit)"
+} finally { Remove-OfflineFixture $fx2 }
+
+# failure 1: realign fails (NAS main tree has an uncommitted tracked change)
+$fx3 = New-OfflineFixture -SeedFiles @{ 'README.md' = "seed`n" } -Name 'sc2'
+try {
+    $pub = New-Published $fx3 'pub.txt' "published`n"
+    $loc = New-LocalOnly $fx3 'loc.txt' "local only`n"
+    [IO.File]::WriteAllText((Join-Path $fx3.Nas 'README.md'), "dirty nas`n", $u8)
+    $sh = Join-Path $fx3.Root 'sc-sheet.json'
+    $r = Run-Sync $fx3 $pub $sh; $res = Get-Result $r
+    Check 'F1 realign failure stops non-zero' ($r.ExitCode -ne 0 -and $res -and $res.status -in @('BLOCKED', 'FAILED')) "exit=$($r.ExitCode) $(Txt $r)"
+    Check 'F2 local HEAD unchanged, no backup' ((Git-Head $fx3.Clone) -eq $loc -and (Backups $fx3).Count -eq 0)
+    $rw = Sync-Row $sh
+    Check 'F3 sheet row names the failed step realign' ($rw.Count -eq 1 -and $rw[0].Summary -match 'realign') "n=$($rw.Count) I=$($rw[0].Summary)"
+} finally { Remove-OfflineFixture $fx3 }
+
+# failure 2: published sha is not in origin/master
+$fx4 = New-OfflineFixture -SeedFiles @{ 'README.md' = "seed`n" } -Name 'sc3'
+try {
+    $pub = New-Published $fx4 'pub.txt' "published`n"
+    $loc = New-LocalOnly $fx4 'loc.txt' "local only`n"
+    $sh = Join-Path $fx4.Root 'sc-sheet.json'
+    $r = Run-Sync $fx4 $loc $sh; $res = Get-Result $r
+    Check 'F4 unpublished sha stops non-zero' ($r.ExitCode -ne 0 -and $res -and $res.status -in @('BLOCKED', 'FAILED')) "exit=$($r.ExitCode) $(Txt $r)"
+    Check 'F5 local HEAD unchanged, no backup' ((Git-Head $fx4.Clone) -eq $loc -and (Backups $fx4).Count -eq 0)
+    $rw = Sync-Row $sh
+    Check 'F6 sheet row names the failed step verify' ($rw.Count -eq 1 -and $rw[0].Summary -match 'origin/master') "I=$($rw[0].Summary)"
+} finally { Remove-OfflineFixture $fx4 }
+
+# failure 3: backup branch cannot be created (a ref named backup blocks backup/...)
+$fx5 = New-OfflineFixture -SeedFiles @{ 'README.md' = "seed`n" } -Name 'sc4'
+try {
+    $pub = New-Published $fx5 'pub.txt' "published`n"
+    $loc = New-LocalOnly $fx5 'loc.txt' "local only`n"
+    Invoke-OfflineGit $fx5.Clone branch backup | Out-Null
+    $sh = Join-Path $fx5.Root 'sc-sheet.json'
+    $r = Run-Sync $fx5 $pub $sh; $res = Get-Result $r
+    Check 'F7 backup failure stops non-zero' ($r.ExitCode -ne 0 -and $res -and $res.status -in @('BLOCKED', 'FAILED')) "exit=$($r.ExitCode) $(Txt $r)"
+    Check 'F8 local HEAD unchanged' ((Git-Head $fx5.Clone) -eq $loc)
+    $rw = Sync-Row $sh
+    Check 'F9 sheet row names the failed step backup' ($rw.Count -eq 1 -and $rw[0].Summary -match 'backup') "I=$($rw[0].Summary)"
+    Check 'F10 result has safe_next_action' ($res -and $res.safe_next_action)
+} finally { Remove-OfflineFixture $fx5 }
+
+# dirty local clone is refused, nothing touched
+$fx6 = New-OfflineFixture -SeedFiles @{ 'README.md' = "seed`n" } -Name 'sc5'
+try {
+    $pub = New-Published $fx6 'pub.txt' "published`n"
+    $loc = New-LocalOnly $fx6 'loc.txt' "local only`n"
+    [IO.File]::WriteAllText((Join-Path $fx6.Clone 'README.md'), "my unsaved work`n", $u8)
+    $nasBefore = Git-Head $fx6.Nas
+    $sh = Join-Path $fx6.Root 'sc-sheet.json'
+    $r = Run-Sync $fx6 $pub $sh; $res = Get-Result $r
+    Check 'G1 dirty clone refused BLOCKED non-zero' ($r.ExitCode -ne 0 -and $res -and $res.status -eq 'BLOCKED') "exit=$($r.ExitCode) $(Txt $r)"
+    Check 'G2 HEAD and the edited file unchanged' ((Git-Head $fx6.Clone) -eq $loc -and ([IO.File]::ReadAllText((Join-Path $fx6.Clone 'README.md')) -eq "my unsaved work`n"))
+    Check 'G3 no backup branch and NAS tree untouched' ((Backups $fx6).Count -eq 0 -and (Git-Head $fx6.Nas) -eq $nasBefore)
+    $rw = Sync-Row $sh
+    Check 'G4 sheet row written for the refusal' ($rw.Count -eq 1 -and $rw[0].Summary -match 'uncommitted') "I=$($rw[0].Summary)"
+} finally { Remove-OfflineFixture $fx6 }
+
 if ($fails -gt 0) { Write-Output "sync-local-clone-record-note.tests: $fails FAIL"; exit 1 }
 Write-Output 'sync-local-clone-record-note.tests: all ok'
 exit 0

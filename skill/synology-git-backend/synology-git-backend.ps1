@@ -456,7 +456,7 @@
 
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref','realign-main-tree','reclaim-uploads','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','queue-hold','queue-release','record-note')]
+    [ValidateSet('status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref','realign-main-tree','reclaim-uploads','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','queue-hold','queue-release','record-note','sync-local-clone')]
     [string]$Action,
 
     # Connection identity (mandatory except when Action = describe)
@@ -515,7 +515,7 @@ if ($Action -eq 'describe') {
     $meta = [ordered]@{
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
-        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','git-queue-sheet','queue-hold','queue-release','git-queue-fail-detail','record-note')
+        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','git-queue-sheet','queue-hold','queue-release','git-queue-fail-detail','record-note','sync-local-clone')
         version         = '2.33.0'
     }
     $meta | ConvertTo-Json -Compress
@@ -526,7 +526,7 @@ if ($Action -eq 'describe') {
 # Every member of $mutatingActions ends in Write-SgbResult (success, no-op, partial, blocked, failed): its last
 # stdout line is the 12-field JSON result and the process exit code follows the status one-to-one:
 # COMPLETED 0, ALREADY_SYNCED 0, FAILED 1, BLOCKED 2, PARTIAL 3. There is no second result-output path.
-$mutatingActions = @('write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue', 'merge-ff', 'fetch-upstream-ref', 'realign-main-tree', 'reclaim-uploads', 'push-branch', 'snapshot-backup', 'archive-branch', 'bundle-branch', 'retire-branch')
+$mutatingActions = @('write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue', 'merge-ff', 'fetch-upstream-ref', 'realign-main-tree', 'reclaim-uploads', 'push-branch', 'snapshot-backup', 'archive-branch', 'bundle-branch', 'retire-branch', 'sync-local-clone')
 $script:SgbState = @{ Commit = $null; Published = $false; Verified = $false; Noop = $false; Partial = $false; Branch = $null; SideEffects = (New-Object System.Collections.ArrayList) }
 $script:SgbExit = 0
 $script:SgbExitCodes = @{ COMPLETED = 0; ALREADY_SYNCED = 0; FAILED = 1; BLOCKED = 2; PARTIAL = 3 }
@@ -1646,6 +1646,39 @@ if ($Action -in @('queue-hold', 'queue-release')) {
         try { Complete-SgbQueue } catch { }
     }
     exit $script:SgbExit
+}
+
+function Invoke-SgbRealignCore {
+    # v2.34.0: the body of realign-main-tree as a function (shared with sync-local-clone). Throws on a refusal / ssh failure;
+    # returns Blocked=$true with Diffs when local-only commits are not proven superseded; otherwise Noop / Old / Now / Tip.
+    $cur = Invoke-SSH-Silent -RemoteCmd "cd '$RemoteRoot' && git symbolic-ref --short -q HEAD"
+    if (-not $cur) { throw 'realign-main-tree refused: the NAS main tree is on a detached HEAD.' }
+    $dirty = Invoke-SSH-Silent -RemoteCmd "cd '$RemoteRoot' && git status --porcelain --untracked-files=no" -ZeroExpected
+    if ($dirty) { throw "realign-main-tree refused: the NAS main tree has uncommitted changes:`n$dirty" }
+    $run = New-RemoteGitRunner
+    $tip = Get-UpstreamTip -RunGit $run -Remote $UpstreamRemote -Branch $cur
+    if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
+    $old = (Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git rev-parse HEAD" -Desc 'rev-parse HEAD (before)').Trim()
+    $script:SgbState.Branch = $cur
+    $res = @{ Cur = $cur; Old = $old; Tip = $tip.Sha; Now = $old; Noop = $false; Blocked = $false; Diffs = @(); Count = 0 }
+    if ($old -eq $tip.Sha) { $res.Noop = $true; return $res }
+    $proof = Test-CommitsSupersededByUpstream -RunGit $run -Head $old -Tip $tip.Sha
+    if (-not $proof.Ok) { $res.Blocked = $true; $res.Diffs = @($proof.Diffs); return $res }
+    $res.Count = $proof.CommitCount
+    Write-Output "=== align $cur from $old to upstream $($tip.Sha) ($($proof.CommitCount) local-only commit(s) proven superseded) ==="
+    Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git checkout -q -B '$cur' $($tip.Sha)" -Desc "align $cur to upstream tip" | Out-Null
+    $now = (Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git rev-parse HEAD" -Desc 'rev-parse HEAD (after)').Trim()
+    if ($now -ne $tip.Sha) { throw "realign-main-tree: HEAD is $now after the alignment, expected $($tip.Sha)." }
+    $res.Now = $now
+    return $res
+}
+
+function Invoke-SgbLocalGit {
+    # Runs git in the local clone; never throws on a non-zero exit. Returns Code and Out (combined, trimmed).
+    param([string]$Repo, [string[]]$GitArgs)
+    $prev = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    try { $o = & git -C $Repo @GitArgs 2>&1; $c = $LASTEXITCODE } finally { $ErrorActionPreference = $prev }
+    return @{ Code = $c; Out = ((@($o) | ForEach-Object { "$_" }) -join "`n").Trim() }
 }
 
 # ---- record-note (v2.34.0) ---------------------------------------------------------
@@ -2872,37 +2905,56 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
         # but only when every path each <tip>..HEAD commit touched already has the identical blob at the tip. Otherwise it
         # stops and lists commit / path / kind; HEAD, index, working files and branches stay as they were. Needs a clean
         # tracked tree and a branch checkout; untracked files are kept. Holds the lock. No -DryRun rehearsal (BLOCKED).
-        $rmCur = Invoke-SSH-Silent -RemoteCmd "cd '$RemoteRoot' && git symbolic-ref --short -q HEAD"
-        if (-not $rmCur) { throw 'realign-main-tree refused: the NAS main tree is on a detached HEAD.' }
-        $rmDirty = Invoke-SSH-Silent -RemoteCmd "cd '$RemoteRoot' && git status --porcelain --untracked-files=no" -ZeroExpected
-        if ($rmDirty) { throw "realign-main-tree refused: the NAS main tree has uncommitted changes:`n$rmDirty" }
-        $rmRun = New-RemoteGitRunner
-        $rmTip = Get-UpstreamTip -RunGit $rmRun -Remote $UpstreamRemote -Branch $rmCur
-        if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
-        $rmOld = (Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git rev-parse HEAD" -Desc 'rev-parse HEAD (before)').Trim()
-        $script:SgbState.Branch = $rmCur
-        if ($rmOld -eq $rmTip.Sha) {
-            Write-Output "OK realign-main-tree: $rmCur is already at upstream $($rmTip.Sha); nothing to align."
+        $rm = Invoke-SgbRealignCore
+        if ($rm.Noop) {
+            Write-Output "OK realign-main-tree: $($rm.Cur) is already at upstream $($rm.Tip); nothing to align."
             $script:SgbState.Noop = $true
-            $script:SgbState.Commit = $rmOld
+            $script:SgbState.Commit = $rm.Old
             Write-SgbResult
+        } elseif ($rm.Blocked) {
+            Write-Output "realign-main-tree refused: $(@($rm.Diffs).Count) path(s) in local-only commits differ from upstream $($rm.Tip); nothing was changed."
+            foreach ($d in $rm.Diffs) { Write-Output "  $($d.Commit) $($d.Path) [$($d.Kind)]" }
+            Write-SgbResult -Status 'BLOCKED' -Code 'LOCAL_COMMITS_NOT_SUPERSEDED' -SafeNext 'publish or discard-by-decision the listed local-only changes yourself (they are not on upstream), then re-run realign-main-tree'
         } else {
-            $rmProof = Test-CommitsSupersededByUpstream -RunGit $rmRun -Head $rmOld -Tip $rmTip.Sha
-            if (-not $rmProof.Ok) {
-                Write-Output "realign-main-tree refused: $(@($rmProof.Diffs).Count) path(s) in local-only commits differ from upstream $($rmTip.Sha); nothing was changed."
-                foreach ($d in $rmProof.Diffs) { Write-Output "  $($d.Commit) $($d.Path) [$($d.Kind)]" }
-                Write-SgbResult -Status 'BLOCKED' -Code 'LOCAL_COMMITS_NOT_SUPERSEDED' -SafeNext 'publish or discard-by-decision the listed local-only changes yourself (they are not on upstream), then re-run realign-main-tree'
-            } else {
-                Write-Output "=== align $rmCur from $rmOld to upstream $($rmTip.Sha) ($($rmProof.CommitCount) local-only commit(s) proven superseded) ==="
-                Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git checkout -q -B '$rmCur' $($rmTip.Sha)" -Desc "align $rmCur to upstream tip" | Out-Null
-                $rmNow = (Invoke-SSH -RemoteCmd "cd '$RemoteRoot' && git rev-parse HEAD" -Desc 'rev-parse HEAD (after)').Trim()
-                if ($rmNow -ne $rmTip.Sha) { throw "realign-main-tree: HEAD is $rmNow after the alignment, expected $($rmTip.Sha)." }
-                Write-Output "OK realign-main-tree: $rmCur was $rmOld, is now $rmNow (upstream tip). Nothing was pushed."
-                $script:SgbState.Commit = $rmNow
-                Add-SgbSideEffect "aligned $rmCur on the NAS main tree from $rmOld to upstream $rmNow (old HEAD stays reachable by sha)"
-                Write-SgbResult
-            }
+            Write-Output "OK realign-main-tree: $($rm.Cur) was $($rm.Old), is now $($rm.Now) (upstream tip). Nothing was pushed."
+            $script:SgbState.Commit = $rm.Now
+            Add-SgbSideEffect "aligned $($rm.Cur) on the NAS main tree from $($rm.Old) to upstream $($rm.Now) (old HEAD stays reachable by sha)"
+            Write-SgbResult
         }
+    }
+
+    'sync-local-clone' {
+        # v2.34.0: one command for "publish done, now bring my local clone to origin/master": realign-main-tree -> verify the
+        # published -Commit is in origin/master -> backup branch at the old local HEAD -> reset --hard origin/master.
+        # Any step failing stops before the next one; the local clone is only touched by the last step. The failure (step + reason)
+        # goes to the git queue sheet column I through the normal result path. Uncommitted local changes are refused first.
+        if (-not $LocalRepo) { throw 'sync-local-clone: -LocalRepo is needed (path of the local clone)' }
+        if (-not $Commit) { throw 'sync-local-clone: -Commit is needed (the published sha that must be in origin/master)' }
+        if ($Commit -notmatch '^[0-9a-fA-F]{7,40}$') { throw "sync-local-clone: -Commit '$Commit' is not a sha" }
+        $lr = Resolve-LocalPath $LocalRepo
+        $scDirty = Invoke-SgbLocalGit -Repo $lr -GitArgs @('status', '--porcelain', '--untracked-files=no')
+        if ($scDirty.Code -ne 0) { throw "sync-local-clone refused: $lr is not a readable git clone: $($scDirty.Out)" }
+        if ($scDirty.Out) { throw "sync-local-clone refused: the local clone has uncommitted changes, nothing was touched:`n$($scDirty.Out)" }
+        try { $rm = Invoke-SgbRealignCore } catch { throw "sync-local-clone refused at step realign: $($_.Exception.Message)" }
+        if ($rm.Blocked) { throw "sync-local-clone refused at step realign: $(@($rm.Diffs).Count) path(s) in local-only NAS commits differ from upstream; the local clone was not touched." }
+        $f = Invoke-SgbLocalGit -Repo $lr -GitArgs @('fetch', '-q', $UpstreamRemote)
+        if ($f.Code -ne 0) { throw "sync-local-clone refused at step verify: git fetch $UpstreamRemote failed, the local clone was not touched: $($f.Out)" }
+        $tipR = Invoke-SgbLocalGit -Repo $lr -GitArgs @('rev-parse', "$UpstreamRemote/master")
+        if ($tipR.Code -ne 0) { throw "sync-local-clone refused at step verify: cannot read $UpstreamRemote/master: $($tipR.Out)" }
+        $anc = Invoke-SgbLocalGit -Repo $lr -GitArgs @('merge-base', '--is-ancestor', $Commit, "$UpstreamRemote/master")
+        if ($anc.Code -ne 0) { throw "sync-local-clone refused at step verify: commit $Commit is not in $UpstreamRemote/master (tip $($tipR.Out)); the local clone was not touched." }
+        $headB = (Invoke-SgbLocalGit -Repo $lr -GitArgs @('rev-parse', 'HEAD')).Out
+        $bkName = 'backup/sync-local-clone-' + (Get-Date).ToString('yyyyMMddHHmmss')
+        $bk = Invoke-SgbLocalGit -Repo $lr -GitArgs @('branch', $bkName, $headB)
+        if ($bk.Code -ne 0) { throw "sync-local-clone refused at step backup: cannot create $bkName, the local clone was not touched: $($bk.Out)" }
+        $rs = Invoke-SgbLocalGit -Repo $lr -GitArgs @('reset', '--hard', '-q', $tipR.Out)
+        if ($rs.Code -ne 0) { throw "sync-local-clone failed at step reset: $($rs.Out) (backup branch $bkName holds the old HEAD $headB)" }
+        $headA = (Invoke-SgbLocalGit -Repo $lr -GitArgs @('rev-parse', 'HEAD')).Out
+        Write-Output "OK sync-local-clone: backup $bkName at $headB; reset $lr from $headB to $headA ($UpstreamRemote/master)."
+        $script:SgbState.Commit = $headA
+        Add-SgbSideEffect "created backup branch $bkName at $headB in the local clone"
+        Add-SgbSideEffect "reset the local clone from $headB to $headA ($UpstreamRemote/master)"
+        Write-SgbResult -Status 'COMPLETED' -Code 'OK' -SafeNext "none; the old local HEAD is kept as $bkName"
     }
 
     'reclaim-uploads' {
