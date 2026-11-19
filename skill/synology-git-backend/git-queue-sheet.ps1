@@ -1,7 +1,10 @@
-# git-queue-sheet.ps1 -- sheet-backed FIFO queue in front of the NAS lock (synology-git-backend v2.32.0+).
+# git-queue-sheet.ps1 -- sheet-backed FIFO queue in front of the NAS lock (synology-git-backend v2.32.0+; I..M columns v2.33.0).
 # Dot-sourced by synology-git-backend.ps1. ASCII only: every CJK label is built from code points. PS 5.1 compatible.
 #
-# One spreadsheet tab is the queue. Columns A..H: token | machine | repo | action | status | entered | heartbeat | result.
+# One spreadsheet tab is the queue. Columns A..M: token | machine | repo | action | status | entered | heartbeat | result |
+# summary | detail | held-at | job note | version. H stays a short result code; I (first message line, secrets removed, <=200,
+# blank on OK), J (branch= base= commit= after=), K (UTC time the row was held), L (SGB_QUEUE_NOTE), M (sgb version) explain it.
+# An old 8-column sheet is still read (missing cells blank) and its header is upgraded to 13 cells.
 # Row 1 is the header. Rows are only appended or updated in place, never deleted.
 # A caller appends a "wait" row, polls until it is the top live row of its repo, then takes the NAS lock as before.
 # Live = status wait/hold with a heartbeat no older than 600 s; an older wait/hold row is marked "stale" with
@@ -10,7 +13,8 @@
 # working sheet appends as "done" rows.
 #
 # Environment: SGB_QUEUE=off (disable) | SGB_QUEUE_SHEET | SGB_QUEUE_TAB | SGB_QUEUE_CLI (synoagentcli cli.js) |
-# SGB_QUEUE_FAKE_FILE (file-backed fake sheet for tests) | SGB_QUEUE_FAKE_FAIL=1 | SGB_QUEUE_POLL_SEC | SGB_QUEUE_BACKLOG.
+# SGB_QUEUE_FAKE_FILE (file-backed fake sheet for tests) | SGB_QUEUE_FAKE_FAIL=1 | SGB_QUEUE_POLL_SEC | SGB_QUEUE_BACKLOG |
+# SGB_QUEUE_NOTE (job note written to column L, max 80 chars).
 # Queue messages go to stderr so the result JSON stays the last stdout line.
 
 function New-SgbQText([int[]]$Cp) { return [string]::new([char[]]$Cp) }
@@ -24,15 +28,18 @@ $script:SgbQL = @{
     Header = @(
         (New-SgbQText @(0x865F, 0x78BC, 0x724C)), (New-SgbQText @(0x6A5F, 0x5668)), 'repo', (New-SgbQText @(0x52D5, 0x4F5C)),
         (New-SgbQText @(0x72C0, 0x614B)), (New-SgbQText @(0x9032, 0x5834, 0x6642, 0x9593)), (New-SgbQText @(0x5FC3, 0x8DF3)),
-        (New-SgbQText @(0x7D50, 0x679C)))
+        (New-SgbQText @(0x7D50, 0x679C)),
+        (New-SgbQText @(0x6458, 0x8981)), (New-SgbQText @(0x7D30, 0x7BC0)), (New-SgbQText @(0x6301, 0x6709, 0x6642, 0x9593)),
+        (New-SgbQText @(0x5DE5, 0x4F5C, 0x8B58, 0x5225)), (New-SgbQText @(0x7248, 0x672C)))
 }
+$script:SgbQVersion = '2.33.0'
 $script:SgbQStaleSec = 600
 $script:SgbQBeatSec = 60
 $script:SgbQDefaultSheet = '16hxfbz5j4kWqgimnzrCbcQAGCzTOnHu'
 $script:SgbQ = @{
     On = $false; Token = ''; External = $false; Codes = (New-Object System.Collections.ArrayList); Down = $false
     LastBeat = [datetime]::MinValue; Repo = ''; Action = ''; Machine = [string]$env:COMPUTERNAME; Status = ''
-    Finished = $false; Enter = ''
+    Finished = $false; Enter = ''; Held = ''; DownWhy = ''
 }
 if (-not (Test-Path variable:script:SgbLastStatus)) { $script:SgbLastStatus = '' }
 if (-not (Test-Path variable:script:SgbLastCode)) { $script:SgbLastCode = '' }
@@ -50,6 +57,7 @@ function Set-SgbQDown([string]$Why) {
     Add-SgbQCode 'SHEET_DOWN'
     $w = (([string]$Why) -replace '\s+', ' ').Trim()
     if ($w.Length -gt 200) { $w = $w.Substring(0, 200) }
+    $script:SgbQ.DownWhy = $w
     [Console]::Error.WriteLine("WARN: git queue sheet unavailable ($w); publishing with the NAS lock only. SHEET_DOWN")
 }
 
@@ -204,7 +212,7 @@ function Invoke-SgbQFake([string]$Op, [string]$Range, $Values) {
 
 function Get-SgbQTab { if ($env:SGB_QUEUE_TAB) { return $env:SGB_QUEUE_TAB } return $script:SgbQL.Tab }
 
-function Get-SgbQRange([string]$Cells = 'A:H') {
+function Get-SgbQRange([string]$Cells = 'A:M') {
     $t = Get-SgbQTab
     if ($t -notmatch '^[A-Za-z0-9_]+$') { $t = "'" + ($t -replace "'", "''") + "'" }
     return ($t + '!' + $Cells)
@@ -226,18 +234,26 @@ function Get-SgbQRows {
     elseif ($r.PSObject.Properties['data'] -and $r.data -and $r.data.PSObject.Properties['values']) { $vals = $r.data.values }
     $list = New-Object System.Collections.ArrayList
     $i = 0
+    $oldHeader = 0
     if ($null -ne $vals) {
         foreach ($row in $vals) {
             $i++
             $c = @(@($row) | ForEach-Object { if ($null -eq $_) { '' } else { [string]$_ } })
-            while ($c.Count -lt 8) { $c += '' }
+            $raw = $c.Count
+            while ($c.Count -lt 13) { $c += '' }
             $tok = $c[0].Trim()
-            if (-not $tok -or $tok -eq $script:SgbQL.Header[0]) { continue }
+            if ($tok -and $tok -eq $script:SgbQL.Header[0]) { if ($raw -lt 13 -and $oldHeader -eq 0) { $oldHeader = $i }; continue }
+            if (-not $tok) { continue }
             [void]$list.Add([pscustomobject]@{
                 Row = $i; Token = $tok; Machine = $c[1]; Repo = $c[2]; Action = $c[3]; Status = $c[4].Trim()
-                Enter = $c[5]; Beat = $c[6]; Result = $c[7]
+                Enter = $c[5]; Beat = $c[6]; Result = $c[7]; Summary = $c[8]; Detail = $c[9]; Held = $c[10]; Note = $c[11]; Version = $c[12]
+                RawCount = $raw
             })
         }
+    }
+    if ($oldHeader -gt 0) {
+        # an old 8-column header becomes the 13-cell header (in place)
+        [void](Invoke-SgbQSheet -Op 'update' -Range (Get-SgbQRange ('A{0}:M{0}' -f $oldHeader)) -Values @(, $script:SgbQL.Header))
     }
     if ($i -eq 0) { [void](Invoke-SgbQSheet -Op 'append' -Range (Get-SgbQRange) -Values @(, $script:SgbQL.Header)) }
     return , $list
@@ -278,15 +294,70 @@ function Test-SgbQOwnRow($Mine, [string[]]$Expect) {
     return $true
 }
 
-function Write-SgbQOwnRow($Mine, [string]$Status, [string]$Result) {
-    # Update our row in place (keeping who/what/when entered) or append a new one when $Mine is $null.
+function Get-SgbQNote {
+    $n = (([string]$env:SGB_QUEUE_NOTE) -replace '\s+', ' ').Trim()
+    if ($n.Length -gt 80) { $n = $n.Substring(0, 80) }
+    return $n
+}
+
+function Hide-SgbQSecret([string]$Text) {
+    $t = [string]$Text
+    $t = [regex]::Replace($t, '(?i)(pass(?:word|wd)?|token|secret|api[_-]?key|passphrase)(\s*[=:]\s*)\S+', '$1$2***')
+    $t = [regex]::Replace($t, '(?i)(://[^/\s:@]+:)[^@\s/]+@', '$1***@')
+    return $t
+}
+
+function Get-SgbQExtra($Mine, [string]$Primary) {
+    # I..M for our row: I = first message line when the call did not end OK (secrets hidden, <=200), J = branch/base/commit/after,
+    # K = when the row was held, L = job note, M = sgb version.
+    $q = $script:SgbQ
+    $sum = ''
+    if ($Primary -notlike 'OK*') {
+        $first = ''
+        foreach ($ln in (([string]$script:SgbLastMessage) -split "`r?`n")) { if ($ln.Trim()) { $first = $ln.Trim(); break } }
+        if (-not $first) { $first = [string]$q.DownWhy }
+        $first = ((Hide-SgbQSecret $first) -replace '\s+', ' ').Trim()
+        if ($first.Length -gt 200) { $first = $first.Substring(0, 200) }
+        $sum = $first
+    } elseif ($q.DownWhy) {
+        $w = ((Hide-SgbQSecret ([string]$q.DownWhy)) -replace '\s+', ' ').Trim()
+        if ($w.Length -gt 200) { $w = $w.Substring(0, 200) }
+        $sum = $w
+    }
+    $st = $script:SgbState
+    $parts = New-Object System.Collections.ArrayList
+    $br = if ($st.Branch) { [string]$st.Branch } else { [string]$BranchName }
+    if ($br) { [void]$parts.Add("branch=$br") }
+    $bc = ([string]$BaseCommit).Trim()
+    if ($bc) { [void]$parts.Add('base=' + $bc.Substring(0, [Math]::Min(7, $bc.Length))) }
+    $cm = ([string]$st.Commit).Trim()
+    if ($cm) { [void]$parts.Add('commit=' + $cm.Substring(0, [Math]::Min(7, $cm.Length))) }
+    $se = @($st.SideEffects)
+    if ($se.Count -gt 0) {
+        $a = (([string]$se[$se.Count - 1]) -replace '\s+', ' ').Trim()
+        if ($a.Length -gt 80) { $a = $a.Substring(0, 80) }
+        if ($a) { [void]$parts.Add("after=$a") }
+    }
+    $held = if ($q.Held) { [string]$q.Held } elseif ($null -ne $Mine -and $Mine.Held) { [string]$Mine.Held } else { Get-SgbQNow }
+    return [pscustomobject]@{ I = $sum; J = ($parts.ToArray() -join ' '); K = $held; L = (Get-SgbQNote); M = $script:SgbQVersion }
+}
+
+function Write-SgbQOwnRow($Mine, [string]$Status, [string]$Result, $Extra = $null) {
+    # Update our row in place (keeping who/what/when entered) or append a new one when $Mine is $null. 13 cells A..M;
+    # without $Extra the row keeps its own I..M (a new row gets the job note, version and held-at).
     $q = $script:SgbQ
     $now = Get-SgbQNow
+    if ($null -ne $Extra) { $x = @($Extra.I, $Extra.J, $Extra.K, $Extra.L, $Extra.M) }
+    elseif ($null -ne $Mine) {
+        $k = if ($q.Held) { $q.Held } else { $Mine.Held }
+        $x = @($Mine.Summary, $Mine.Detail, $k, $Mine.Note, $Mine.Version)
+    } else { $x = @('', '', $q.Held, (Get-SgbQNote), $script:SgbQVersion) }
+    $x = @($x | ForEach-Object { [string]$_ })
     if ($null -ne $Mine) {
-        $cells = @($q.Token, $Mine.Machine, $Mine.Repo, $Mine.Action, $Status, $Mine.Enter, $now, $Result)
-        [void](Invoke-SgbQSheet -Op 'update' -Range (Get-SgbQRange ('A{0}:H{0}' -f $Mine.Row)) -Values @(, $cells))
+        $cells = @($q.Token, $Mine.Machine, $Mine.Repo, $Mine.Action, $Status, $Mine.Enter, $now, $Result) + $x
+        [void](Invoke-SgbQSheet -Op 'update' -Range (Get-SgbQRange ('A{0}:M{0}' -f $Mine.Row)) -Values @(, $cells))
     } else {
-        $cells = @($q.Token, $q.Machine, $q.Repo, $q.Action, $Status, $now, $now, $Result)
+        $cells = @($q.Token, $q.Machine, $q.Repo, $q.Action, $Status, $now, $now, $Result) + $x
         [void](Invoke-SgbQSheet -Op 'append' -Range (Get-SgbQRange) -Values @(, $cells))
     }
     $q.Status = $Status
@@ -313,7 +384,7 @@ function Get-SgbQBacklogPath {
     return (Join-Path $b 'synology-git-backend\queue-backlog.jsonl')
 }
 
-function Add-SgbQBacklog([string]$Result) {
+function Add-SgbQBacklog([string]$Result, $Extra = $null) {
     try {
         $q = $script:SgbQ
         $p = Get-SgbQBacklogPath
@@ -321,7 +392,9 @@ function Add-SgbQBacklog([string]$Result) {
         if ($d -and -not (Test-Path -LiteralPath $d)) { New-Item -ItemType Directory -Force -Path $d | Out-Null }
         $now = Get-SgbQNow
         $enter = if ($q.Enter) { $q.Enter } else { $now }
-        $line = ConvertTo-SgbQJson ([ordered]@{ t = $q.Token; m = $q.Machine; r = $q.Repo; a = $q.Action; e = $enter; x = $now; s = $Result })
+        if ($null -eq $Extra) { $Extra = [pscustomobject]@{ I = ''; J = ''; K = $now; L = (Get-SgbQNote); M = $script:SgbQVersion } }
+        $line = ConvertTo-SgbQJson ([ordered]@{ t = $q.Token; m = $q.Machine; r = $q.Repo; a = $q.Action; e = $enter; x = $now; s = $Result
+                i = [string]$Extra.I; j = [string]$Extra.J; k = [string]$Extra.K; l = [string]$Extra.L; v = [string]$Extra.M })
         $lines = New-Object System.Collections.ArrayList
         if (Test-Path -LiteralPath $p) { foreach ($l in [IO.File]::ReadAllLines($p)) { if ($l.Trim()) { [void]$lines.Add($l) } } }
         [void]$lines.Add($line)
@@ -346,7 +419,8 @@ function Invoke-SgbQBacklogFlush {
             $o = $null
             try { $o = $l | ConvertFrom-Json } catch { continue }
             $enter = if ($o.e) { [string]$o.e } else { [string]$o.x }
-            [void]$rows.Add([object[]]@([string]$o.t, [string]$o.m, [string]$o.r, [string]$o.a, $script:SgbQL.Done, $enter, [string]$o.x, [string]$o.s))
+            [void]$rows.Add([object[]]@([string]$o.t, [string]$o.m, [string]$o.r, [string]$o.a, $script:SgbQL.Done, $enter, [string]$o.x, [string]$o.s,
+                    [string]$o.i, [string]$o.j, [string]$o.k, [string]$o.l, [string]$o.v))
         }
         if ($rows.Count -gt 0) {
             [void](Get-SgbQRows)
@@ -402,8 +476,8 @@ function Enter-SgbQueue {
                 if ($r.Status -ne $L.Wait -and $r.Status -ne $L.Hold) { continue }
                 if ((Get-SgbQAgeSec $r.Beat) -gt $script:SgbQStaleSec) {
                     $res = Merge-SgbQResult @($r.Result, "STALE_TAKEOVER:$($q.Token)")
-                    $cells = @($r.Token, $r.Machine, $r.Repo, $r.Action, $L.Stale, $r.Enter, $r.Beat, $res)
-                    [void](Invoke-SgbQSheet -Op 'update' -Range (Get-SgbQRange ('A{0}:H{0}' -f $r.Row)) -Values @(, $cells))
+                    $cells = @($r.Token, $r.Machine, $r.Repo, $r.Action, $L.Stale, $r.Enter, $r.Beat, $res, $r.Summary, $r.Detail, $r.Held, $r.Note, $r.Version)
+                    [void](Invoke-SgbQSheet -Op 'update' -Range (Get-SgbQRange ('A{0}:M{0}' -f $r.Row)) -Values @(, $cells))
                     [Console]::Error.WriteLine("QUEUE: marked stale row $($r.Token) (no heartbeat for over $($script:SgbQStaleSec) s)")
                     continue
                 }
@@ -430,6 +504,7 @@ function Enter-SgbQueue {
 function Set-SgbQHeld {
     $q = $script:SgbQ
     if (-not $q.On -or $q.Down -or $q.Status -eq $script:SgbQL.Hold) { return }
+    $q.Held = Get-SgbQNow
     try { Sync-SgbQOwnRow @($script:SgbQL.Wait, $script:SgbQL.Hold) $script:SgbQL.Hold } catch { Set-SgbQDown $_.Exception.Message }
 }
 
@@ -469,23 +544,24 @@ function Complete-SgbQueue {
     if (-not $q.Down) {
         try {
             $mine = Find-SgbQRow (Get-SgbQRows) $q.Token
+            $x = Get-SgbQExtra $mine $primary
             if ($q.External -and $null -ne $mine -and $mine.Status -eq $L.Hold) {
-                $extra = @()
-                if ($primary -notlike 'OK*') { $extra = @($primary) }
-                Write-SgbQOwnRow $mine $L.Hold (Merge-SgbQResult (@($mine.Result) + $extra + @($q.Codes)))
+                $more = @()
+                if ($primary -notlike 'OK*') { $more = @($primary) }
+                Write-SgbQOwnRow $mine $L.Hold (Merge-SgbQResult (@($mine.Result) + $more + @($q.Codes))) $x
                 return
             }
             if (Test-SgbQOwnRow $mine @($L.Wait, $L.Hold)) {
-                Write-SgbQOwnRow $mine $L.Done (Merge-SgbQResult (@($primary) + @($mine.Result) + @($q.Codes)))
+                Write-SgbQOwnRow $mine $L.Done (Merge-SgbQResult (@($primary) + @($mine.Result) + @($q.Codes))) $x
             } elseif ($null -eq $mine -or $mine.Status -eq $L.Stale) {
-                Write-SgbQOwnRow $null $L.Done (Merge-SgbQResult (@($primary) + @($q.Codes)))
+                Write-SgbQOwnRow $null $L.Done (Merge-SgbQResult (@($primary) + @($q.Codes))) $x
             } else {
-                Write-SgbQOwnRow $mine $L.Done (Merge-SgbQResult (@($primary) + @($mine.Result) + @($q.Codes)))
+                Write-SgbQOwnRow $mine $L.Done (Merge-SgbQResult (@($primary) + @($mine.Result) + @($q.Codes))) $x
             }
             return
         } catch { Set-SgbQDown $_.Exception.Message }
     }
-    Add-SgbQBacklog (Merge-SgbQResult (@($primary) + @($q.Codes)))
+    Add-SgbQBacklog (Merge-SgbQResult (@($primary) + @($q.Codes))) (Get-SgbQExtra $null $primary)
 }
 
 function Add-SgbQPushedUnder {

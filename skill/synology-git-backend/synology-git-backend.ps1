@@ -1,4 +1,4 @@
-# synology-git-backend.ps1  (v2.32.0)
+# synology-git-backend.ps1  (v2.33.0)
 #
 # v2.31.0 (branch convergence): bundle-branch <name@sha,...> writes a self-contained git bundle of each NAS branch to
 # /home/jenkins/git-bundles/<repo>/ and proves it restores; retire-branch <name@sha,...> deletes each branch on upstream and the NAS
@@ -513,8 +513,8 @@ if ($Action -eq 'describe') {
     $meta = [ordered]@{
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
-        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','git-queue-sheet','queue-hold','queue-release')
-        version         = '2.32.0'
+        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','git-queue-sheet','queue-hold','queue-release','git-queue-fail-detail')
+        version         = '2.33.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -567,6 +567,7 @@ function Write-SgbResult {
         }
     }
     $script:SgbExit = [int]$script:SgbExitCodes[$Status]
+    if ($Message) { $script:SgbLastMessage = $Message }   # v2.33.0: first line goes to column I of the git queue sheet
     $script:SgbLastStatus = $Status; $script:SgbLastCode = $Code   # v2.32.0: read by the git queue sheet result column
     if ($Message) { Write-Output "RESULT $Status ${Code}: $Message" }
     $branchOut = if ($st.Branch) { [string]$st.Branch } elseif ($BranchName) { [string]$BranchName } else { $null }
@@ -596,6 +597,7 @@ function Write-SgbError {
     # Get-SgbRequestedPaths (reached through Write-SgbResult by dynamic scope) would report the error text as a requested path.
     $errTarget = $ErrorRecord.TargetObject
     $msg = if ($ErrorRecord.Exception) { [string]$ErrorRecord.Exception.Message } else { [string]$ErrorRecord }
+    $script:SgbLastMessage = (($msg -split "`r?`n")[0])
     if ($errTarget -is [System.Management.Automation.PSCustomObject] -and $errTarget.Type -eq 'LOCK_TIMEOUT') {
         $script:SgbLastLockOwner = [string]$errTarget.Owner
         Write-Output "FAIL: lock timeout -- the remote mutex is held by $($errTarget.Owner) (age $($errTarget.AgeSec)s)."

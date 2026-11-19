@@ -38,9 +38,11 @@ function Read-Sheet([string]$Path) {
     $j = [IO.File]::ReadAllText($Path, [Text.Encoding]::UTF8) | ConvertFrom-Json
     foreach ($row in $j.values) {
         $c = @(@($row) | ForEach-Object { [string]$_ })
-        while ($c.Count -lt 8) { $c += '' }
+        $raw = $c.Count
+        while ($c.Count -lt 13) { $c += '' }
         if ($c[0] -eq $QL.Header[0]) { continue }
-        [void]$out.Add([pscustomobject]@{ Token = $c[0]; Machine = $c[1]; Repo = $c[2]; Action = $c[3]; Status = $c[4]; Enter = $c[5]; Beat = $c[6]; Result = $c[7] })
+        [void]$out.Add([pscustomobject]@{ Token = $c[0]; Machine = $c[1]; Repo = $c[2]; Action = $c[3]; Status = $c[4]; Enter = $c[5]; Beat = $c[6]; Result = $c[7]
+                Summary = $c[8]; Detail = $c[9]; Held = $c[10]; Note = $c[11]; Version = $c[12]; RawCount = $raw })
     }
     return , $out
 }
@@ -52,7 +54,7 @@ $fx = New-OfflineFixture -SeedFiles @{ 'README.md' = "seed`n" } -Name 'gq'
 try {
     $sheet = Join-Path $fx.Root 'sheet.json'
     $backlog = Join-Path $fx.Root 'backlog.jsonl'
-    $qe = @{ SGB_QUEUE_FAKE_FILE = $sheet; SGB_QUEUE_POLL_SEC = '1'; SGB_QUEUE_BACKLOG = $backlog }
+    $qe = @{ SGB_QUEUE_FAKE_FILE = $sheet; SGB_QUEUE_POLL_SEC = '1'; SGB_QUEUE_BACKLOG = $backlog; SGB_QUEUE_NOTE = 'job-x' }
     $repo = $fx.RemoteRoot
     $seedSha = (Invoke-OfflineGit $fx.Clone rev-parse HEAD | Select-Object -First 1).Trim()
 
@@ -66,6 +68,13 @@ try {
     Check 'A1 one row for our repo, status done, result OK <sha7>' ($mine.Count -eq 1 -and $mine[0].Status -eq $QL.Done -and $mine[0].Result -match '^OK [0-9a-f]{7}$') "raw=$([IO.File]::ReadAllText($sheet)) repo=$repo"
     Check 'A1 the other repo hold row is untouched' (@($rows | Where-Object { $_.Token -eq 'other:1:aaaa' -and $_.Status -eq $QL.Hold }).Count -eq 1)
     Check 'A1 entered/heartbeat are UTC yyyy-MM-ddTHH:mm:ssZ' ($mine.Count -eq 1 -and $mine[0].Enter -match '^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$' -and $mine[0].Beat -match 'Z$')
+    $a1 = if ($mine.Count -ge 1) { $mine[0] } else { $null }
+    Check 'C0 own row has 13 cells A-M and H stays a short code' ($a1 -and $a1.RawCount -eq 13 -and $a1.Result -match '^OK [0-9a-f]{7}$') "raw=$($a1.RawCount) result=$($a1.Result)"
+    Check 'C1 OK row: I (summary) is blank' ($a1 -and $a1.Summary -eq '') "I=$($a1.Summary)"
+    Check 'C2 OK row: J has branch= and commit=<sha7>' ($a1 -and $a1.Detail -match '(^| )branch=\S+' -and $a1.Detail -match '(^| )commit=[0-9a-f]{7}( |$)') "J=$($a1.Detail)"
+    Check 'C3 K (held-at) is a UTC timestamp' ($a1 -and $a1.Held -match '^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$') "K=$($a1.Held)"
+    Check 'C4 L (job note) is SGB_QUEUE_NOTE' ($a1 -and $a1.Note -eq 'job-x') "L=$($a1.Note)"
+    Check 'C5 M (version) is the backend version 2.33.0' ($a1 -and $a1.Version -eq '2.33.0') "M=$($a1.Version)"
     # README changes upstream after the seed (used by A4's stale-base write)
     [IO.File]::WriteAllText((Join-Path $fx.Nas 'README.md'), "changed upstream`n", $u8)
     $r = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action publish -BackendArgs @('-Paths', 'README.md', '-Message', 'readme', '-IgnoreNoise', '-LockTimeoutSec', '20') -Env $qe
@@ -78,6 +87,8 @@ try {
     $rows = Read-Sheet $sheet
     $f = @(Rows-Of $rows $repo 'publish') | Select-Object -Last 1
     Check 'A2 failed publish closes its row done with FAIL:<code>' ($r.ExitCode -ne 0 -and $f.Status -eq $QL.Done -and $f.Result -like 'FAIL:*') "result=$($f.Result) $(Txt $r)"
+    Check 'C1 FAIL row: I holds a one-line message of at most 200 chars' ($f.Summary -ne '' -and $f.Summary.Length -le 200 -and $f.Summary -notmatch "[`r`n]") "I=$($f.Summary)"
+    Check 'C1 FAIL row: H stays a short code (no message text)' ($f.Result -match '^FAIL:[A-Z_]+$') "H=$($f.Result)"
 
     # A3 queue-hold -> token; a publish without the token waits behind it and times out: LOCK_TIMEOUT:<holder>
     $r = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action queue-hold -BackendArgs @('-LockTimeoutSec', '10') -Env $qe
@@ -101,6 +112,7 @@ try {
     $h = @($rows | Where-Object { $_.Token -eq $t1 })
     Check 'A4 stale-based write is BLOCKED UPLOAD_BASE_STALE' ($r.ExitCode -ne 0 -and $res.code -eq 'UPLOAD_BASE_STALE') (Txt $r)
     Check 'A4 token row stays hold (one row) with FAIL:UPLOAD_BASE_STALE and PUSHED_UNDER:<sha author>' ($h.Count -eq 1 -and $h[0].Status -eq $QL.Hold -and $h[0].Result -match 'FAIL:UPLOAD_BASE_STALE' -and $h[0].Result -match 'PUSHED_UNDER:[0-9a-f]{7} fixture') "rows=$($h.Count) result=$($h[0].Result)"
+    Check 'C2 token row after a -BaseCommit write: J has base=<first 7 of -BaseCommit>' ($h.Count -eq 1 -and $h[0].Detail -match ('(^| )base=' + $seedSha.Substring(0, 7) + '( |$)')) "J=$($h[0].Detail)"
     $r = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action queue-hold -BackendArgs @('-QueueToken', $t1) -Env $qe
     $res = Get-Result $r
     Check 'A4 queue-hold -QueueToken refreshes the heartbeat: COMPLETED QUEUE_HEARTBEAT, still one hold row' ($res.code -eq 'QUEUE_HEARTBEAT' -and @((Read-Sheet $sheet) | Where-Object { $_.Token -eq $t1 -and $_.Status -eq $QL.Hold }).Count -eq 1) (Txt $r)
@@ -134,12 +146,16 @@ try {
     Check 'A7 exactly one SHEET_DOWN WARN line' ($warn.Count -eq 1) (Txt $r)
     Check 'A7 one backlog line with OK <sha7>; SHEET_DOWN' ($bl.Count -eq 1 -and $bl[0] -match 'OK [0-9a-f]{7}; SHEET_DOWN') "backlog=$($bl -join ' / ')"
     Check 'A7 the sheet was not touched' ((Read-Sheet $sheet).Count -eq $before)
+    $blo = $null; if ($bl.Count -eq 1) { try { $blo = $bl[0] | ConvertFrom-Json } catch { } }
+    Check 'C8 backlog line carries i/j/k/l/v' ($blo -and $blo.PSObject.Properties['i'] -and $blo.PSObject.Properties['j'] -and $blo.PSObject.Properties['k'] -and $blo.l -eq 'job-x' -and $blo.v -eq '2.33.0') "backlog=$($bl -join ' / ')"
+    Check 'C8 SHEET_DOWN row with no other message: i holds the SHEET_DOWN reason' ($blo -and [string]$blo.i -match 'fake sheet failure' -and ([string]$blo.i).Length -le 200) "i=$($blo.i)"
     # the next call with a working sheet appends the backlog as a done row and empties the backlog
     [IO.File]::WriteAllText((Join-Path $fx.Nas 'c.txt'), "C`n", $u8)
     $r = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action publish -BackendArgs @('-Paths', 'c.txt', '-Message', 'add c', '-IgnoreNoise', '-LockTimeoutSec', '20') -Env $qe
     $rows = Read-Sheet $sheet
     $flushed = @($rows | Where-Object { $_.Status -eq $QL.Done -and $_.Result -match 'SHEET_DOWN' })
     Check 'A7 next call flushes the backlog into a done row and removes the file' ($r.ExitCode -eq 0 -and $flushed.Count -eq 1 -and -not (Test-Path -LiteralPath $backlog)) "flushed=$($flushed.Count) $(Txt $r)"
+    Check 'C8 flushed row writes I-M back from the backlog' ($flushed.Count -eq 1 -and $flushed[0].Summary -match 'fake sheet failure' -and $flushed[0].Note -eq 'job-x' -and $flushed[0].Version -eq '2.33.0' -and $flushed[0].Held -match 'Z$' -and $flushed[0].Detail -match 'commit=') "I=$($flushed[0].Summary) J=$($flushed[0].Detail) K=$($flushed[0].Held) L=$($flushed[0].Note) M=$($flushed[0].Version)"
 
     # A8 SGB_QUEUE=off: publishing ignores the sheet; queue actions say QUEUE_OFF
     $before = (Read-Sheet $sheet).Count
@@ -151,7 +167,7 @@ try {
 # ======================= Part B: module row checks =======================
 $tmpRoot = Join-Path ([IO.Path]::GetTempPath().TrimEnd('\')) ('sgb-offline-gqunit-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
 New-Item -ItemType Directory -Path $tmpRoot | Out-Null
-$savedEnv = @{}; foreach ($n in @('SGB_QUEUE', 'SGB_QUEUE_FAKE_FILE', 'SGB_QUEUE_FAKE_FAIL', 'SGB_QUEUE_POLL_SEC', 'SGB_QUEUE_BACKLOG', 'SGB_QUEUE_TAB')) { $savedEnv[$n] = [Environment]::GetEnvironmentVariable($n, 'Process') }
+$savedEnv = @{}; foreach ($n in @('SGB_QUEUE', 'SGB_QUEUE_FAKE_FILE', 'SGB_QUEUE_FAKE_FAIL', 'SGB_QUEUE_POLL_SEC', 'SGB_QUEUE_BACKLOG', 'SGB_QUEUE_TAB', 'SGB_QUEUE_NOTE')) { $savedEnv[$n] = [Environment]::GetEnvironmentVariable($n, 'Process') }
 function Reset-Q([string]$Name) {
     foreach ($n in $savedEnv.Keys) { [Environment]::SetEnvironmentVariable($n, $null, 'Process') }
     $p = Join-Path $tmpRoot "$Name.json"
@@ -232,7 +248,26 @@ try {
 
     # B7 quoted tab range: a tab name with a space/CJK is quoted for the CLI
     [void](Reset-Q 'range')
-    Check 'B7 default tab range is quoted' ((Get-SgbQRange) -eq ("'" + $QL.Tab + "'!A:H"))
+    Check 'B7 default tab range is quoted' ((Get-SgbQRange) -eq ("'" + $QL.Tab + "'!A:M"))
+
+    # C6 old 8-column sheet: an old header and an 8-cell row are read (missing cells blank) and the header becomes 13 cells
+    $p = Reset-Q 'oldhdr'
+    $oldHdr = @($QL.Header | Select-Object -First 8)
+    $oldAll = New-Object System.Collections.ArrayList
+    [void]$oldAll.Add([object[]]$oldHdr)
+    [void]$oldAll.Add([object[]]@('old:7:0007', 'PC-O', '/r', 'publish', $QL.Done, $old, $old, 'OK abcdef1'))
+    [IO.File]::WriteAllText($p, (ConvertTo-SgbQJson ([ordered]@{ values = $oldAll })), $u8)
+    $qr = Get-SgbQRows
+    $o7 = @($qr | Where-Object { $_.Token -eq 'old:7:0007' })
+    $hdr = @((([IO.File]::ReadAllText($p, [Text.Encoding]::UTF8) | ConvertFrom-Json).values)[0])
+    Check 'C6 old 8-column row read with blank I-M' ($o7.Count -eq 1 -and $o7[0].Result -eq 'OK abcdef1' -and $null -ne $o7[0].PSObject.Properties['Summary'] -and [string]$o7[0].Summary -eq '' -and [string]$o7[0].Version -eq '') "n=$($o7.Count)"
+    Check 'C6 old header upgraded to 13 cells' ($hdr.Count -eq 13 -and [string]$hdr[12] -eq [string]$QL.Header[12] -and $QL.Header.Count -eq 13) "hdr=$($hdr.Count)"
+
+    # C7 stale takeover keeps the dead row's I-M cells
+    $p = Reset-Q 'stale13'; Write-Sheet $p @(, @('dead:8:0008', 'PC-D', '/r', 'publish', $QL.Hold, $old, $old, '', 'sumX', 'detX', $old, 'noteX', '2.32.0'))
+    $threw = $false; try { Enter-SgbQueue -Repo '/r' -ActionName 'publish' -TimeoutSec 5 } catch { $threw = $true }
+    $d = @((Read-Sheet $p) | Where-Object { $_.Token -eq 'dead:8:0008' })
+    Check 'C7 stale takeover keeps I-M' (-not $threw -and $d.Count -eq 1 -and $d[0].Status -eq $QL.Stale -and $d[0].Summary -eq 'sumX' -and $d[0].Detail -eq 'detX' -and $d[0].Held -eq $old -and $d[0].Note -eq 'noteX' -and $d[0].Version -eq '2.32.0') "sum=$($d[0].Summary) det=$($d[0].Detail) ver=$($d[0].Version)"
 } finally {
     foreach ($n in $savedEnv.Keys) { [Environment]::SetEnvironmentVariable($n, $savedEnv[$n], 'Process') }
     Remove-Item -LiteralPath $tmpRoot -Recurse -Force -ErrorAction SilentlyContinue
