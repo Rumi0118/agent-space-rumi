@@ -593,3 +593,26 @@ function Invoke-SgbQueueRelease {
     try { Invoke-SgbQBacklogFlush } catch { Set-SgbQDown $_.Exception.Message }
     Complete-SgbQueue
 }
+
+function Invoke-SgbRecordNote {
+    # record-note: append one done row (Result NOTE) with I = summary, J = detail (both secret-masked), K = now, L = job note, M = version.
+    # A sheet error never throws: the row goes to the backlog and the code is SHEET_DOWN.
+    param([string]$Repo, [string]$Summary, [string]$Detail)
+    $q = $script:SgbQ
+    $q.On = $true; $q.Token = (New-SgbQToken); $q.External = $false; $q.Repo = $Repo; $q.Action = 'record-note'
+    $q.Enter = Get-SgbQNow; $q.Finished = $true
+    $sum = ((Hide-SgbQSecret $Summary) -replace '\s+', ' ').Trim()
+    if ($sum.Length -gt 200) { $sum = $sum.Substring(0, 200) }
+    $det = ((Hide-SgbQSecret $Detail) -replace '\s+', ' ').Trim()
+    if ($det.Length -gt 1000) { $det = $det.Substring(0, 1000) }
+    $x = [pscustomobject]@{ I = $sum; J = $det; K = (Get-SgbQNow); L = (Get-SgbQNote); M = $script:SgbQVersion }
+    try { Invoke-SgbQBacklogFlush } catch { Set-SgbQDown $_.Exception.Message }
+    if (-not $q.Down) {
+        try {
+            [void](Get-SgbQRows)
+            Write-SgbQOwnRow $null $script:SgbQL.Done 'NOTE' $x
+        } catch { Set-SgbQDown $_.Exception.Message }
+    }
+    if ($q.Down) { Add-SgbQBacklog 'NOTE' $x; return 'SHEET_DOWN' }
+    return 'NOTE_RECORDED'
+}

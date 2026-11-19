@@ -71,7 +71,77 @@
 7. `sync-local-clone` 遇本機 clone 有未提交變更時拒絕 reset，不動任何檔案（使用者的工作不被丟掉），並寫表；evidence：同一測試檔的 dirty-tree 情境斷言 GREEN。
 8. `sync-local-clone` 結果走既有 `Write-SgbResult`（status／code／side_effects／safe_next_action），成功列出 reset 與 backup 為 side_effects，失敗給出 BLOCKED 或 FAILED 與 safe_next_action；evidence：同一測試檔的結果欄位斷言 GREEN。
 9. 版本升為 v2.34.0：`synology-git-backend.ps1` 標頭版本註解與 `git-queue-sheet.ps1` 的 `$script:SgbQVersion` 都是 `2.34.0`；evidence：`tests\sync-local-clone-record-note.tests.ps1` 的版本斷言 GREEN。
-10. 既有離線測試不退化：`tests\run-offline.ps1` 結束碼為 0（最後一行 `OFFLINE-TESTS-EXIT: 0`），且其輸出中沒有 `RED` 行；evidence：`script/record-command.ps1` 記進 item `
+10. 既有離線測試不退化：`tests\run-offline.ps1` 結束碼為 0（最後一行 `OFFLINE-TESTS-EXIT: 0`），且其輸出中沒有 `RED` 行；evidence：`script/record-command.ps1` 記進 item `## Session Log` 的輸出。
+11. SPEC 同步：`Synology-git-backend-SPEC.md` 描述兩個新 action；`tests\spec-gate\check-sgb-spec.ps1` 的結果 `SUMMARY mismatches=0`（結束碼 0）；evidence：記進 item `## Session Log` 的輸出。
+12. 文件同步：`SKILL.md` 與 `README.md` 描述兩個新 action 與版本 v2.34.0（SKILL.md 的 contract actions 數量與 describe 實際清單一致，由 spec-gate 判定）；`synology-agent-script-maintain` 的 `README.md` 與 STATE 列提到本 item；evidence：`check-sgb-spec.ps1` 結束碼 0 加 `grep` 於上述檔含 `sync-local-clone` 與 `record-note` 的輸出，記進 item `## Session Log`。
+13. 範圍限制：本次改動只動 `skill/synology-git-backend/**` 與 `project/synology-agent-script-maintain/**`；共用／個人版收尾 SKILL、claude-fail-count 未被改動，且沒有新增任何 PreToolUse reset 護欄；evidence：`git diff --name-only <起點 sha>..<本 run 的 commit>`（起點 sha 與 commit 記在 item `## State Tracker` 分支表）列出的路徑全在上述兩個目錄內，記進 item `## Session Log`。
+14. 發布與安裝後成立（總檢查在發布與安裝之後才跑）：變更已經 synology-git-backend 發布，`verify-published` 對本 run 的 commit 通過、upstream 含該 commit；`~/.claude/skills/synology-git-backend` junction 指向的 ps1 `describe` 清單含兩個新 action；evidence：`verify-published` 輸出與 describe 輸出，記進 item `## Session Log`。
+15. 用法於實機通過：以真實本機 clone 執行一次 `record-note -Summary ... -Detail ...`（內容不含密碼）後，「git 排隊」表多出一列 NOTE（或在表不可用時進 backlog）；evidence：該指令輸出與表列／backlog 位置記進 item `## Session Log`。
+
+### 使用者原話對照表
+
+| # | verbatim sentence | pointer |
+|---|---|---|
+| 1 | 為什麼這些都沒記錄?這個表一個大功用就是記錄這些方便日後改善，機制上我們還要改什麼才會記 | 2 to 8, 15 |
+| 2 | 這個要開（A：sync-local-clone）／這個要開（B：record-note） | 1 to 8 |
+| 3 | A+B 合成一個 item | 1 to 15 |
+| 4 | 這個 git 排隊表跟 SGB 都是我個人用的 | 13 |
+| 5 | 不要把個人用跟公用的混雜 | 13 |
+| 6 | 這一條重新規劃 | out of scope: 指示重新規劃本 item，規劃結果即本 Contract 與設計段，不是成品需求 |
+| 7 | 這個擺放的位置有點奇怪 | out of scope: 對 item 位置的觀察，處置結果見第 8、13 句對應的標準 |
+| 8 | 我原本預期他要修改在 /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain | 12, 13 |
+| 9 | 可是處理方向跟我想要處理的好像不一樣 | out of scope: 對先前方向的意見，不是成品需求；新方向由第 13、14 句與裁示 2 對應的標準涵蓋 |
+| 10 | 幫我重新統整一下 | out of scope: 指示重新統整 item，已由本 Contract 與設計段完成，不是成品需求 |
+| 11 | 幫我看是不是可以併進 | out of scope: 併入動作已完成並記在「併入紀錄」，不是本 run 成品需求 |
+| 12 | todo-sgb-sync-local-clone-and-record-note-20261119.md | 12 |
+| 13 | /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain | 12, 13 |
+| 14 | 然後都在SGB做 | 13 |
+| 15 | A、B 都要做，合成一個 item。 | 1 to 8 |
+| 16 | 另提的 D（直接打 reset 的 PreToolUse 護欄）不做：/simply-check 判無出處，且與 2026-09-30 使用者要求移除 reset 硬擋的裁示衝突。 | 13 |
+
+### 收尾後驗證（DONE 之後才做，不列入驗收標準）
+
+- 改 `done-` 前綴、STATE.md 移到已完成、`archive_item.py` 封存：由主 session 於收尾後執行並把結果記進 item。
+
+### Contract check output
+
+```
+GREEN: Contract is ready (15 acceptance criteria, 16 correspondence rows)
+```
+
+## State Tracker
+
+- Start sha（基準線）：6530ed44821ff553898d576eec101d490eac5a2b（origin/master）
+- 目前步驟：branch 1 record-note 已 COMPLETE（exec-20261119-sgb-record-note，151 items），準備 Dispatch branch 2
+- execute-target：target-20261119-item（`~/.claude/execute-targets/target-20261119-item.json`）
+- Reuse 決定：沿用 sgb 既有的隊列／結果機制（`Enter-SgbQueue`、`Write-SgbQOwnRow`、`Hide-SgbQSecret`、`Write-SgbResult`、`realign-main-tree` 本體抽成函式重用），不新建資產；`sync-local-clone` 與 `record-note` 都是 sgb 內的新 action。
+- Plan：先 record-note（只用到既有表格 helper），再 sync-local-clone（重用 realign 函式），最後版本 bump 與 SPEC／SKILL／README 文件同步。每個 branch 先寫離線 RED 測試，再 GREEN。
+- Branch 表：
+
+| order | branch_id | 範圍 | 狀態 | commits |
+|---|---|---|---|---|
+| 1 | record-note | 驗收 1(部分)、2、3、4 | COMPLETE | 見 Session Log（commit 待發布） |
+| 2 | sync-local-clone | 驗收 1(部分)、5、6、7、8 | pending | |
+| 3 | version-docs | 驗收 9、SPEC／SKILL／README 同步 | pending | |
+
+- 下一步：branch 2 sync-local-clone（先寫 RED 測試）
+
+
+## Contract review log
+
+Dispatch issued for round 1.
+
+### Contract review round 1
+
+```text
+contract-review-1 | yes | evidence: items\todo-sgb-sync-local-clone-and-record-note-20261119.md, 使用者原話 lines 7-27 against the correspondence table. Every verbatim sentence maps to a criterion; rows 6, 7, 9, 10 and 11 are out of scope with reasons. | deviation:
+contract-review-2 | yes | evidence: items\todo-sgb-sync-local-clone-and-record-note-20261119.md, Contract criteria 1-15. Criteria 1-9 decided by GREEN of tests\sync-local-clone-record-note.tests.ps1; 10 by exit code of run-offline.ps1; 11 by exit code of check-sgb-spec.ps1; 14 by verify-published and describe; 12, 13 and 15 point to output stored in the Session Log. | deviation:
+contract-review-3 | yes | evidence: items\todo-sgb-sync-local-clone-and-record-note-20261119.md, criteria 12, 13, 14 and 15 each name where to look and what counts as yes. | deviation:
+```
+
+Verdict: PASS (round 1, all three questions yes)
+Script output (exit 0): PASS: round 1, all three questions yes; the Contract is fixed for the run
+Contract hash at PASS: 693344429e8131a9
 
 ## Session Log
 
@@ -200,3 +270,6 @@ INFO C17-dynamic AC3 (retry checks state first), AC4 (second hop PARTIAL), AC17-
 SUMMARY mismatches=0
 ```
 exit=0
+- PROJECT-RUN-MARK: start at=2026-11-19T14:26:35+08:00
+- Contract 於資料夾轉換 commit 被截斷，已從 dd02491 還原（Contract、對照表、review log 逐字不變）。
+- branch 1 record-note COMPLETE：execute-item 脈絡 exec-20261119-sgb-record-note，151 items 皆 RED→GREEN，`close-context` 寫入 `_audit.log`（items=151）；測試 `tests/sync-local-clone-record-note.tests.ps1`（16 項，D/N/M/A/S/Q）GREEN。

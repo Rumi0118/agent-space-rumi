@@ -456,7 +456,7 @@
 
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref','realign-main-tree','reclaim-uploads','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','queue-hold','queue-release')]
+    [ValidateSet('status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref','realign-main-tree','reclaim-uploads','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','queue-hold','queue-release','record-note')]
     [string]$Action,
 
     # Connection identity (mandatory except when Action = describe)
@@ -492,7 +492,9 @@ param(
     [string]$DeletePaths,
     [string]$AuditLogPath,
     [string]$BaseCommit,
-    [string]$QueueToken
+    [string]$QueueToken,
+    [string]$Summary,
+    [string]$Detail
 )
 
 $ErrorActionPreference = 'Stop'
@@ -513,7 +515,7 @@ if ($Action -eq 'describe') {
     $meta = [ordered]@{
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
-        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','git-queue-sheet','queue-hold','queue-release','git-queue-fail-detail')
+        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','git-queue-sheet','queue-hold','queue-release','git-queue-fail-detail','record-note')
         version         = '2.33.0'
     }
     $meta | ConvertTo-Json -Compress
@@ -1642,6 +1644,25 @@ if ($Action -in @('queue-hold', 'queue-release')) {
     } catch {
         Write-SgbError -ErrorRecord $_
         try { Complete-SgbQueue } catch { }
+    }
+    exit $script:SgbExit
+}
+
+# ---- record-note (v2.34.0) ---------------------------------------------------------
+# Writes one NOTE row (I = -Summary, J = -Detail, secrets masked) to the git queue sheet; takes no queue turn and no NAS lock.
+if ($Action -eq 'record-note') {
+    try {
+        if (-not (Test-SgbQueueOn)) {
+            Write-SgbResult -Status 'BLOCKED' -Code 'QUEUE_OFF' -Message 'the git queue sheet is disabled (SGB_QUEUE=off)' -SafeNext 'unset SGB_QUEUE, then re-run record-note'
+        } elseif (-not ([string]$Summary).Trim() -or -not ([string]$Detail).Trim()) {
+            Write-SgbResult -Status 'BLOCKED' -Code 'ARGUMENT_INVALID' -Message '-Summary and -Detail are both required for record-note' -SafeNext 'pass -Summary <one line> -Detail <text>'
+        } else {
+            $nc = Invoke-SgbRecordNote -Repo $RemoteRoot -Summary $Summary -Detail $Detail
+            Add-SgbSideEffect 'note-row-written'
+            Write-SgbResult -Status 'COMPLETED' -Code $nc -SafeNext 'none'
+        }
+    } catch {
+        Write-SgbError -ErrorRecord $_
     }
     exit $script:SgbExit
 }
