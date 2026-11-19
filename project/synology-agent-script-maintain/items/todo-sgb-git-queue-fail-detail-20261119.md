@@ -50,3 +50,4 @@
 | 日期 | 狀態 | 說明 |
 |---|---|---|
 | 2026-11-19 | OPEN | 開 item、記錄 Fail 資訊缺口與 I～M 欄設計；尚未動 sgb |
+| 2026-11-19 | DONE | sgb v2.33.0 已發布（upstream 17953da）：git 排隊 tab 新增 I..M（摘要/細節/持有時間/工作識別/版本），H 維持短碼，舊 8 欄相容，backlog 帶新欄位；測試 C0..C8＋qfd-9、run-offline 22/22、self-tests 32/34（2 RED=fixtures 競態＋既知 timeout）、spec-gate mismatches=0；live sheet 表頭 I1:M1 已寫入 |
