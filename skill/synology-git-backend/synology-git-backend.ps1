@@ -1,4 +1,4 @@
-# synology-git-backend.ps1  (v2.33.0)
+# synology-git-backend.ps1  (v2.34.0)
 #
 # v2.31.0 (branch convergence): bundle-branch <name@sha,...> writes a self-contained git bundle of each NAS branch to
 # /home/jenkins/git-bundles/<repo>/ and proves it restores; retire-branch <name@sha,...> deletes each branch on upstream and the NAS
@@ -194,7 +194,7 @@
 #   `git fetch --prune` on their own dev machine.
 #
 # INSTALLATION NOTE (Claude Code users):
-#   This script has 36 Actions x N -RemotePath / -LocalFile / -SshKey variants.
+#   This script has 38 Actions x N -RemotePath / -LocalFile / -SshKey variants.
 #   Without a wildcard allow rule, every distinct invocation triggers a new
 #   permission prompt and the allow list explodes.
 #   See SKILL.md ("Call convention") for the PowerShell(& "...\synology-git-backend.ps1" *)
@@ -516,7 +516,7 @@ if ($Action -eq 'describe') {
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
         capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','git-queue-sheet','queue-hold','queue-release','git-queue-fail-detail','record-note','sync-local-clone')
-        version         = '2.33.0'
+        version         = '2.34.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0

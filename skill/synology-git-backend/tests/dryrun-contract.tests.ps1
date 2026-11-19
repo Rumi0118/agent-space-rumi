@@ -79,6 +79,7 @@ try {
         'bundle-branch'      = @('blocked',   @('-BranchName', 'side@0000000000000000000000000000000000000000'))
         'retire-branch'      = @('blocked',   @('-BranchName', 'side@0000000000000000000000000000000000000000'))
         'fetch-upstream-ref' = @('rehearsal', @('-LocalRepo', $fx.Clone, '-BranchName', 'master'))
+        'sync-local-clone'   = @('blocked',   @('-LocalRepo', $fx.Clone, '-Commit', '0000000000000000000000000000000000000000'))
     }
     # the table must cover exactly the backend's $mutatingActions
     $src = [IO.File]::ReadAllText($backend)

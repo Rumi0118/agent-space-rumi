@@ -112,7 +112,7 @@ GREEN: Contract is ready (15 acceptance criteria, 16 correspondence rows)
 ## State Tracker
 
 - Start sha（基準線）：6530ed44821ff553898d576eec101d490eac5a2b（origin/master）
-- 目前步驟：branch 1、2 已 COMPLETE（exec-20261119-sgb-record-note、exec-20261119-sgb-sync-local-clone，各 151 items），準備 Dispatch branch 3
+- 目前步驟：branch 1、2、3 皆 COMPLETE（branch 3 為 exec-20261119-sgb-version-docs，111 items）；finalize-execute-target 已跑；下一步發布 branch 3、再跑總檢查
 - execute-target：target-20261119-item（`~/.claude/execute-targets/target-20261119-item.json`）
 - Reuse 決定：沿用 sgb 既有的隊列／結果機制（`Enter-SgbQueue`、`Write-SgbQOwnRow`、`Hide-SgbQSecret`、`Write-SgbResult`、`realign-main-tree` 本體抽成函式重用），不新建資產；`sync-local-clone` 與 `record-note` 都是 sgb 內的新 action。
 - Plan：先 record-note（只用到既有表格 helper），再 sync-local-clone（重用 realign 函式），最後版本 bump 與 SPEC／SKILL／README 文件同步。每個 branch 先寫離線 RED 測試，再 GREEN。
@@ -122,9 +122,9 @@ GREEN: Contract is ready (15 acceptance criteria, 16 correspondence rows)
 |---|---|---|---|---|
 | 1 | record-note | 驗收 1(部分)、2、3、4 | COMPLETE | daee833 |
 | 2 | sync-local-clone | 驗收 1(部分)、5、6、7、8 | COMPLETE | 本次發布（sha 見 Session Log） |
-| 3 | version-docs | 驗收 9、SPEC／SKILL／README 同步 | pending | |
+| 3 | version-docs | 驗收 9、SPEC／SKILL／README 同步 | COMPLETE | 本次發布（sha 見 Session Log） |
 
-- 下一步：branch 3 version-docs（v2.34.0 bump、SPEC／SKILL／README 同步、版本斷言）
+- 下一步：發布 branch 3 → 記錄 run-offline／spec-gate／grep／scope／verify-published／record-note → check-references → check-gate-ready → /gate-qa → 收尾
 
 
 ## Contract review log
@@ -274,3 +274,4 @@ exit=0
 - Contract 於資料夾轉換 commit 被截斷，已從 dd02491 還原（Contract、對照表、review log 逐字不變）。
 - branch 1 record-note COMPLETE：execute-item 脈絡 exec-20261119-sgb-record-note，151 items 皆 RED→GREEN，`close-context` 寫入 `_audit.log`（items=151）；測試 `tests/sync-local-clone-record-note.tests.ps1`（16 項，D/N/M/A/S/Q）GREEN。
 - branch 2 sync-local-clone COMPLETE：脈絡 exec-20261119-sgb-sync-local-clone，151 items 皆 RED→GREEN，`close-context` 寫入 `_audit.log`；新增 `Invoke-SgbRealignCore`、`Invoke-SgbLocalGit` 與 `sync-local-clone` case；測試檔加 sync-local-clone 情境（D3/D4、C1–C8、F1–F10、G1–G4）GREEN。
+- branch 3 version-docs COMPLETE：脈絡 exec-20261119-sgb-version-docs，111 items 皆 RED→GREEN，close-context 寫入 `_audit.log`（items=111）；版本 v2.34.0、SPEC／SKILL／README 同步，dryrun-contract 表加 sync-local-clone，spec-gate `$readOnlyActions` 加 record-note；run-offline 23/23 GREEN。

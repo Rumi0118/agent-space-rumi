@@ -205,6 +205,18 @@ try {
     Check 'G4 sheet row written for the refusal' ($rw.Count -eq 1 -and $rw[0].Summary -match 'uncommitted') "I=$($rw[0].Summary)"
 } finally { Remove-OfflineFixture $fx6 }
 
+# ======================= version v2.34.0 (criterion 9) =======================
+$hdr = [regex]::Match($src, '^# synology-git-backend\.ps1\s+\(v([0-9.]+)\)').Groups[1].Value
+Check 'V1 header version comment is 2.34.0' ($hdr -eq '2.34.0') "header=$hdr"
+$qsrc = [IO.File]::ReadAllText($module)
+$qv = [regex]::Match($qsrc, "SgbQVersion\s*=\s*'([0-9.]+)'").Groups[1].Value
+Check 'V2 SgbQVersion is 2.34.0' ($qv -eq '2.34.0') "SgbQVersion=$qv"
+$fxv = New-OfflineFixture -SeedFiles @{ 'README.md' = "seed`n" } -Name 'ver'
+try {
+    $dv = Txt (Invoke-FixtureBackend -Fixture $fxv -Backend $backend -Action describe)
+    Check 'V3 describe version is 2.34.0' ($dv -match '"version":"2\.34\.0"') $dv
+} finally { Remove-OfflineFixture $fxv }
+
 if ($fails -gt 0) { Write-Output "sync-local-clone-record-note.tests: $fails FAIL"; exit 1 }
 Write-Output 'sync-local-clone-record-note.tests: all ok'
 exit 0

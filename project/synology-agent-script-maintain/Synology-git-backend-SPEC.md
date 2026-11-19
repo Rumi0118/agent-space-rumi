@@ -70,6 +70,8 @@
 | 驗證第二跳 | `verify-published` |
 | 檢查 NAS 工作樹與同步狀態 | `nas-rev-sync` |
 | NAS 主工作樹與上游分歧（HEAD 有上游沒有的 commit） | `realign-main-tree` |
+| 發布後要把本機 clone 對齊 origin/master（不想手打 reset） | `sync-local-clone -LocalRepo <clone> -Commit <發布 sha>`：依序 realign-main-tree、確認 sha 在 origin/master、建 `backup/sync-local-clone-<時間戳>` 分支、才 reset；任一步失敗或本機 clone 有未提交變更都不動 clone，並把原因寫進「git 排隊」表 |
+| 要在「git 排隊」表補一筆說明（例如本機操作失誤） | `record-note -Summary <s> -Detail <d>`：寫一列 NOTE（I..M 欄、`SGB_QUEUE_NOTE`），密碼類字串先遮掉；缺 `-Summary` 或 `-Detail` 拒絕 |
 | `push-files` 留在 NAS 主樹的自己的殘留（擋 TempWorktree overlap 或 realign-main-tree dirty 前置檢查） | `reclaim-uploads` |
 | NAS 主工作樹有別人未 commit 的內容，要先備份到上游分支再清乾淨 | `snapshot-backup -Align` |
 | 不會再 merge 的分支要收尾且內容不丟 | `archive-branch` |
