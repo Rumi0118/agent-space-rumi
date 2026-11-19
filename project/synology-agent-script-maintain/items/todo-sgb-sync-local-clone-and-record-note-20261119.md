@@ -115,3 +115,20 @@ GREEN: Contract is ready (15 acceptance criteria, 16 correspondence rows)
 |---|---|---|
 | 2026-11-19 | TODO | 開 item，尚未動手 |
 | 2026-11-19 | TODO | 併入 close-check-rumi 的「三處記錄」item：失誤記錄改由 sgb 完成，只管排隊表；尚未動手 |
+| 2026-11-19 | CONTRACT | Contract 已 commit（baad79e）並通過 fresh 審查 round 1（全是，hash 693344429e8131a9）；下一步：基準線 → 轉資料夾 → start 標記 |
+
+## Contract review log
+
+Dispatch issued for round 1.
+
+### Contract review round 1
+
+```text
+contract-review-1 | yes | evidence: items\todo-sgb-sync-local-clone-and-record-note-20261119.md, 使用者原話 lines 7-27 against the correspondence table. Every verbatim sentence maps to a criterion; rows 6, 7, 9, 10 and 11 are out of scope with reasons. | deviation:
+contract-review-2 | yes | evidence: items\todo-sgb-sync-local-clone-and-record-note-20261119.md, Contract criteria 1-15. Criteria 1-9 decided by GREEN of tests\sync-local-clone-record-note.tests.ps1; 10 by exit code of run-offline.ps1; 11 by exit code of check-sgb-spec.ps1; 14 by verify-published and describe; 12, 13 and 15 point to output stored in the Session Log. | deviation:
+contract-review-3 | yes | evidence: items\todo-sgb-sync-local-clone-and-record-note-20261119.md, criteria 12, 13, 14 and 15 each name where to look and what counts as yes. | deviation:
+```
+
+Verdict: PASS (round 1, all three questions yes)
+Script output (exit 0): PASS: round 1, all three questions yes; the Contract is fixed for the run
+Contract hash at PASS: 693344429e8131a9
