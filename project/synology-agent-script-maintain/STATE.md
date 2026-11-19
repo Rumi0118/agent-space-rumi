@@ -336,7 +336,7 @@
 | 2026-11-19 | git-sync-* action 不帶 -Branch 就 throw，應預設為 repo 主分支 | [todo-git-sync-actions-branch-default-to-repo-main-20261119](items/todo-git-sync-actions-branch-default-to-repo-main-20261119.md) |
 | 2026-11-19 | sgb 發布排隊表：失敗列的資訊不夠除錯，補摘要／細節／持有時間／工作識別／版本欄 | [todo-sgb-git-queue-fail-detail-20261119](items/todo-sgb-git-queue-fail-detail-20261119.md) |
 | 2026-11-18 | （IMPLEMENTED，sgb v2.32.0／40feca68，未過 gate-qa）sgb 發布排隊：多台電腦搶 NAS 鎖時，用試算表分頁排隊並看得到誰拿到鎖 | [todo-sgb-git-queue-sheet-20261118](items/todo-sgb-git-queue-sheet-20261118.md) |
-| 2026-11-19 | sgb 新增 sync-local-clone 與 record-note 兩個 action（併入 close-check-rumi「三處記錄」：失誤記錄都在 sgb 做，只管排隊表） | [todo-sgb-sync-local-clone-and-record-note-20261119](items/todo-sgb-sync-local-clone-and-record-note-20261119.md) |
+| 2026-11-19 | sgb 新增 sync-local-clone 與 record-note 兩個 action（併入 close-check-rumi「三處記錄」：失誤記錄都在 sgb 做，只管排隊表） | [todo-sgb-sync-local-clone-and-record-note-20261119](items/todo-sgb-sync-local-clone-and-record-note-20261119/item.md) |
 
 ## Blockers
 

@@ -323,3 +323,18 @@ wrapper 的分支同步 action 現在就補
 開始實作
 另外一個 session 已經在處理卡住
 你處理機制
+----
+為什麼這些都沒記錄?這個表一個大功用就是記錄這些方便日後改善，機制上我們還要改什麼才會記
+這個要開（A：sync-local-clone）／這個要開（B：record-note）
+A+B 合成一個 item
+這個 git 排隊表跟 SGB 都是我個人用的
+不要把個人用跟公用的混雜
+這一條重新規劃
+這個擺放的位置有點奇怪
+我原本預期他要修改在 /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain
+可是處理方向跟我想要處理的好像不一樣
+幫我重新統整一下
+幫我看是不是可以併進
+todo-sgb-sync-local-clone-and-record-note-20261119.md
+/home/jenkins/agent-space-rumi/project/synology-agent-script-maintain
+然後都在SGB做
