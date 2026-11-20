@@ -1,5 +1,5 @@
 machine=10206-DT-016
-snapshot_at=2026-11-18T16:29:33+0800
+snapshot_at=2026-11-20T11:11:58+0800
 file_count=92
 projects=C--AI-cowork,C--Users-Synology
 redacted=0
