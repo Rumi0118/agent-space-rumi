@@ -28,7 +28,10 @@
 
 > 這些 git 操作問題也都沒有在表格上面
 
-回補：2026-11-20 02:33Z 用 backend `record-note` 補了 5 列 NOTE（agent-workspace 3、agent-space-rumi 2，L 欄 `session 8f2085b9 / 2026-11-20`）。
+> 預檢失敗或對齊失敗 都是失敗
+> 不要用 NOTE 粉飾太平
+
+回補：2026-11-20 02:33Z 用 backend `record-note` 補了 5 列（第 144–148 列，L 欄 `session 8f2085b9 / 2026-11-20`），原本結果欄是 `NOTE`；使用者指出失敗不能記成 NOTE 後，直接改 H 欄為 `FAIL:DIRTY_WORKTREE_AFTER_UPLOAD`、`FAIL:DIVERGED_DIRTY_NO_UPLOAD`、`FAIL:MERGE_BLOCKED_BY_OTHER_SESSION_DIRTY`、`FAIL:REBASE_CONFLICT_ABORTED`；第 148 列（手動 merge 成功）一度改成 `OK aa626d3 (manual merge after FAIL)`，simply-check 第 5 輪指出重複 backend 自己的 OK 列後改回 `NOTE`。
 
 ## 為什麼沒有記錄
 
@@ -42,11 +45,11 @@
 
 - [todo-sgb-git-queue-fail-detail-20261119](todo-sgb-git-queue-fail-detail-20261119.md)（DONE，sgb v2.33.0）：backend 列加 I～M 欄（摘要／細節／持有時間／工作識別／版本）。仍只有 backend 寫表，不涵蓋本 item 的 wrapper 層失敗；P1 寫入時沿用 I 摘要、J 細節欄放原因與擋住的檔案／commit。
 
-## 提案（第 3 輪修訂：P1、P2 撤回併成 P3；P3(a) 限縮到 backend 不留列的兩種失敗）
+## 提案（第 4 輪修訂：失敗一律記成 FAIL，不用 NOTE）
 
 | # | 提案 |
 |---|---|
-| P3 | 用 backend 既有 `record-note -Summary -Detail` 記錄 git 失敗，不新增 backend 參數、不延長佔隊：(a) `git-sync-*` wrapper 只在 backend 不會留列的兩種失敗呼叫 `record-note`：呼叫 backend 前的預檢失敗（分岔、dirty、rebase 衝突），以及 backend 列已關成 OK 之後的本機對齊失敗（backend 自己的 FAIL 已有列，不重複記）（Summary＝`FAIL:<reason>`，Detail＝branch、commit、擋住或衝突的檔案）；(b) synology-agent-script SKILL 的 `git-sync-*` 段加一條：wrapper 失敗後 agent 自己做的 git 處理（手動 merge／rebase、解衝突、因別人的檔案停手）也用 `record-note` 記一列。出處：`Synology-git-backend-SPEC.md:74`、本 item 與 `archive/done-sgb-sync-local-clone-and-record-note-20261119` 的使用者原話 |
+| P3 | (a) backend `record-note` 加 `-Result <text>`，只接受 `FAIL:<CODE>`，沒給時照舊寫 `NOTE`；格式跟 backend 自己的 FAIL 列一致（`Get-SgbQPrimary` 的 `FAIL:<code>`）。(b) `git-sync-*` wrapper 在 backend 不會留列的失敗（呼叫 backend 前的預檢失敗、backend 列已關成 OK 之後的本機對齊失敗）結束前呼叫 `record-note -Result FAIL:<CODE>`，Summary＝原因，Detail＝branch、commit、擋住或衝突的檔案。(c) synology-agent-script SKILL 的 `git-sync-*` 段加一條：wrapper 失敗後 agent 自己做的 git 處理也用 `record-note` 記一列，處理失敗（被擋、停手、衝突解不掉）記 `-Result FAIL:<CODE>`，失敗不可只記 `NOTE`；手動處理成功照舊記 `NOTE`（之後的發布由 backend 自己寫 OK 列） |
 
 ## simply-check
 
@@ -74,6 +77,18 @@ simply-1 | yes | evidence: todo-git-sync-wrapper-failures-not-in-queue-sheet-202
 
 判定：SIMPLY PASS。
 
+第 5 輪（P3 改成失敗記 FAIL）2026-11-20，局外唯讀 agent 答（原文）：
+
+simply-1 | no | evidence: todo-git-sync-wrapper-failures-not-in-queue-sheet-20261120.md:52 (P3), :25, :27-32, :89; Synology-git-backend-SPEC.md:46-47,74; git-queue-sheet.ps1:519-535,597-617; archive/done-sgb-sync-local-clone-and-record-note-20261119/item.md:9; skill/synology-agent-script/SKILL.md:224-259 | deviation: P3(a) accepts `OK <sha7>` and P3(c) says to record a successful manual fix as `-Result OK <sha7>`, and neither has a source. The user's rulings (item:31-32, :89) only require failures to be written as FAIL instead of NOTE. A successful manual merge is not a failure, so it can stay a NOTE row (the default), and the `OK <sha7>` value can be deleted. In the item's own case (:25), the publish of `aa626d3` after the manual merge goes through the backend. The backend already writes its own `OK <sha7>` row for that publish (SPEC:46, `Get-SgbQPrimary` at git-queue-sheet.ps1:527-530), so the extra OK row is a duplicate. This is the same kind of duplicate that round 3 removed. The FAIL parts of (a), (b) and (c) are backed by SPEC:74 and the user's words.
+
+判定：SIMPLY FAIL。處理：刪除 `OK <sha7>`，`-Result` 只接受 `FAIL:<CODE>`；第 148 列改回 `NOTE`。
+
+第 6 輪 2026-11-20，局外唯讀 agent 答（原文）：
+
+simply-1 | yes | evidence: todo-git-sync-wrapper-failures-not-in-queue-sheet-20261120.md:52 (P3), :8-13, :29, :31-32, :38-42, :95; Synology-git-backend-SPEC.md:46-47,74; git-queue-sheet.ps1:519-535,597-618; archive/done-sgb-sync-local-clone-and-record-note-20261119/item.md:9,36-40; skill/synology-agent-script/SKILL.md (no record-note rule today) | deviation:
+
+判定：SIMPLY PASS。
+
 ## 裁決
 
 2026-11-20 使用者以 AskUserQuestion 回答「要照 /project-run 實作嗎？」：
@@ -82,3 +97,5 @@ simply-1 | yes | evidence: todo-git-sync-wrapper-failures-not-in-queue-sheet-202
 > 我在另外一台電腦做
 
 → 採 P3，實作在另一台電腦進行。
+
+之後使用者指出「預檢失敗或對齊失敗 都是失敗／不要用 NOTE 粉飾太平」→ P3 改為第 4 輪修訂版（失敗記 `FAIL:<CODE>`），已重跑 simply-check（第 5 輪 FAIL 修正後第 6 輪 PASS）；實作仍照「都上傳／我在另外一台電腦做」在另一台電腦進行。
