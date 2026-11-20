@@ -74,7 +74,7 @@ try {
     Check 'C2 OK row: J has branch= and commit=<sha7>' ($a1 -and $a1.Detail -match '(^| )branch=\S+' -and $a1.Detail -match '(^| )commit=[0-9a-f]{7}( |$)') "J=$($a1.Detail)"
     Check 'C3 K (held-at) is a UTC timestamp' ($a1 -and $a1.Held -match '^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$') "K=$($a1.Held)"
     Check 'C4 L (job note) is SGB_QUEUE_NOTE' ($a1 -and $a1.Note -eq 'job-x') "L=$($a1.Note)"
-    Check 'C5 M (version) is the backend version 2.34.0' ($a1 -and $a1.Version -eq '2.34.0') "M=$($a1.Version)"
+    Check 'C5 M (version) is the backend version 2.35.0' ($a1 -and $a1.Version -eq '2.35.0') "M=$($a1.Version)"
     # README changes upstream after the seed (used by A4's stale-base write)
     [IO.File]::WriteAllText((Join-Path $fx.Nas 'README.md'), "changed upstream`n", $u8)
     $r = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action publish -BackendArgs @('-Paths', 'README.md', '-Message', 'readme', '-IgnoreNoise', '-LockTimeoutSec', '20') -Env $qe
@@ -147,7 +147,7 @@ try {
     Check 'A7 one backlog line with OK <sha7>; SHEET_DOWN' ($bl.Count -eq 1 -and $bl[0] -match 'OK [0-9a-f]{7}; SHEET_DOWN') "backlog=$($bl -join ' / ')"
     Check 'A7 the sheet was not touched' ((Read-Sheet $sheet).Count -eq $before)
     $blo = $null; if ($bl.Count -eq 1) { try { $blo = $bl[0] | ConvertFrom-Json } catch { } }
-    Check 'C8 backlog line carries i/j/k/l/v' ($blo -and $blo.PSObject.Properties['i'] -and $blo.PSObject.Properties['j'] -and $blo.PSObject.Properties['k'] -and $blo.l -eq 'job-x' -and $blo.v -eq '2.34.0') "backlog=$($bl -join ' / ')"
+    Check 'C8 backlog line carries i/j/k/l/v' ($blo -and $blo.PSObject.Properties['i'] -and $blo.PSObject.Properties['j'] -and $blo.PSObject.Properties['k'] -and $blo.l -eq 'job-x' -and $blo.v -eq '2.35.0') "backlog=$($bl -join ' / ')"
     Check 'C8 SHEET_DOWN row with no other message: i holds the SHEET_DOWN reason' ($blo -and [string]$blo.i -match 'fake sheet failure' -and ([string]$blo.i).Length -le 200) "i=$($blo.i)"
     # the next call with a working sheet appends the backlog as a done row and empties the backlog
     [IO.File]::WriteAllText((Join-Path $fx.Nas 'c.txt'), "C`n", $u8)
@@ -155,7 +155,7 @@ try {
     $rows = Read-Sheet $sheet
     $flushed = @($rows | Where-Object { $_.Status -eq $QL.Done -and $_.Result -match 'SHEET_DOWN' })
     Check 'A7 next call flushes the backlog into a done row and removes the file' ($r.ExitCode -eq 0 -and $flushed.Count -eq 1 -and -not (Test-Path -LiteralPath $backlog)) "flushed=$($flushed.Count) $(Txt $r)"
-    Check 'C8 flushed row writes I-M back from the backlog' ($flushed.Count -eq 1 -and $flushed[0].Summary -match 'fake sheet failure' -and $flushed[0].Note -eq 'job-x' -and $flushed[0].Version -eq '2.34.0' -and $flushed[0].Held -match 'Z$' -and $flushed[0].Detail -match 'commit=') "I=$($flushed[0].Summary) J=$($flushed[0].Detail) K=$($flushed[0].Held) L=$($flushed[0].Note) M=$($flushed[0].Version)"
+    Check 'C8 flushed row writes I-M back from the backlog' ($flushed.Count -eq 1 -and $flushed[0].Summary -match 'fake sheet failure' -and $flushed[0].Note -eq 'job-x' -and $flushed[0].Version -eq '2.35.0' -and $flushed[0].Held -match 'Z$' -and $flushed[0].Detail -match 'commit=') "I=$($flushed[0].Summary) J=$($flushed[0].Detail) K=$($flushed[0].Held) L=$($flushed[0].Note) M=$($flushed[0].Version)"
 
     # A8 SGB_QUEUE=off: publishing ignores the sheet; queue actions say QUEUE_OFF
     $before = (Read-Sheet $sheet).Count

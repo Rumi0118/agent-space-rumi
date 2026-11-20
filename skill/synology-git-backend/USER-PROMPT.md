@@ -338,3 +338,4 @@ A+B 合成一個 item
 todo-sgb-sync-local-clone-and-record-note-20261119.md
 /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain
 然後都在SGB做
+再給 synology-git-backend 新增唯讀 `stash-list`／`stash-show` 與受保護的 `stash-drop` action（走 asset-set + execute-division）

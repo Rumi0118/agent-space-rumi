@@ -1,4 +1,8 @@
-# synology-git-backend.ps1  (v2.34.0)
+# synology-git-backend.ps1  (v2.35.0)
+#
+# v2.35.0 (stash inspection): stash-list and stash-show (read-only) and stash-drop (protected, by full sha) compare every file change of a
+# stash (stash^3 untracked files included) with the NAS work tree and the freshly fetched upstream tip; stash-drop drops only when all_present.
+# Tested by tests/stash-actions.tests.ps1.
 #
 # v2.31.0 (branch convergence): bundle-branch <name@sha,...> writes a self-contained git bundle of each NAS branch to
 # /home/jenkins/git-bundles/<repo>/ and proves it restores; retire-branch <name@sha,...> deletes each branch on upstream and the NAS
@@ -194,7 +198,7 @@
 #   `git fetch --prune` on their own dev machine.
 #
 # INSTALLATION NOTE (Claude Code users):
-#   This script has 38 Actions x N -RemotePath / -LocalFile / -SshKey variants.
+#   This script has 41 Actions x N -RemotePath / -LocalFile / -SshKey variants.
 #   Without a wildcard allow rule, every distinct invocation triggers a new
 #   permission prompt and the allow list explodes.
 #   See SKILL.md ("Call convention") for the PowerShell(& "...\synology-git-backend.ps1" *)
@@ -456,7 +460,7 @@
 
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref','realign-main-tree','reclaim-uploads','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','queue-hold','queue-release','record-note','sync-local-clone')]
+    [ValidateSet('stash-list','stash-show','stash-drop','status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref','realign-main-tree','reclaim-uploads','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','queue-hold','queue-release','record-note','sync-local-clone')]
     [string]$Action,
 
     # Connection identity (mandatory except when Action = describe)
@@ -515,8 +519,8 @@ if ($Action -eq 'describe') {
     $meta = [ordered]@{
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
-        capabilities    = @('status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','git-queue-sheet','queue-hold','queue-release','git-queue-fail-detail','record-note','sync-local-clone')
-        version         = '2.34.0'
+        capabilities    = @('stash-list','stash-show','stash-drop','status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','git-queue-sheet','queue-hold','queue-release','git-queue-fail-detail','record-note','sync-local-clone')
+        version         = '2.35.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -526,7 +530,7 @@ if ($Action -eq 'describe') {
 # Every member of $mutatingActions ends in Write-SgbResult (success, no-op, partial, blocked, failed): its last
 # stdout line is the 12-field JSON result and the process exit code follows the status one-to-one:
 # COMPLETED 0, ALREADY_SYNCED 0, FAILED 1, BLOCKED 2, PARTIAL 3. There is no second result-output path.
-$mutatingActions = @('write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue', 'merge-ff', 'fetch-upstream-ref', 'realign-main-tree', 'reclaim-uploads', 'push-branch', 'snapshot-backup', 'archive-branch', 'bundle-branch', 'retire-branch', 'sync-local-clone')
+$mutatingActions = @('stash-drop', 'write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue', 'merge-ff', 'fetch-upstream-ref', 'realign-main-tree', 'reclaim-uploads', 'push-branch', 'snapshot-backup', 'archive-branch', 'bundle-branch', 'retire-branch', 'sync-local-clone')
 $script:SgbState = @{ Commit = $null; Published = $false; Verified = $false; Noop = $false; Partial = $false; Branch = $null; SideEffects = (New-Object System.Collections.ArrayList) }
 $script:SgbExit = 0
 $script:SgbExitCodes = @{ COMPLETED = 0; ALREADY_SYNCED = 0; FAILED = 1; BLOCKED = 2; PARTIAL = 3 }
@@ -1585,6 +1589,13 @@ function Invoke-SgbDryRun {
             $shas | ForEach-Object { Write-Output $_ }
             Write-Output "DRY RUN revert-and-sync: would revert the $(@($shas).Count) commit(s) above and push forward-only. Nothing was changed."
         }
+        'stash-drop' {
+            $dr = New-RemoteGitRunner
+            if ($Ref -notmatch '^[0-9a-f]{40}$') { throw "-Ref must be a full 40-hex stash sha (not stash@{N}, not abbreviated): $Ref" }
+            $dl = @(Get-StashEntries -RunGit $dr | Where-Object { $_.sha -eq $Ref })
+            if ($dl.Count -eq 1) { Write-Output "DRY RUN stash-drop: would re-compare stash $Ref ($($dl[0].name)) with the work tree and the upstream tip and drop it only when every file is present. Nothing was changed." }
+            else { Write-Output "DRY RUN stash-drop: stash $Ref is not in the stash list; a real run would refuse (BLOCKED). Nothing was changed." }
+        }
         'remove-commit' {
             if (-not $RemotePath) { throw "-RemotePath required. Example: -RemotePath old-dir/" }
             if ($RemotePath -match '\.\.') { throw "-RemotePath must not contain '..': $RemotePath" }
@@ -1735,6 +1746,53 @@ switch ($Action) {
         Write-Output ""
         Write-Output "=== unpushed commits ==="
         Invoke-SSH -RemoteCmd "cd $RemoteRoot && git log '@{u}..HEAD' --oneline 2>/dev/null || true" -Desc 'git log @{u}..HEAD'
+    }
+
+    'stash-list' {
+        # v2.35.0 read-only: the stash list as JSON, no remote lock.
+        $slRun = New-RemoteGitRunner
+        $slRows = Get-StashEntries -RunGit $slRun
+        $result = [ordered]@{ stashes = @($slRows) }
+        $result | ConvertTo-Json -Depth 4 -Compress
+    }
+
+    'stash-show' {
+        # v2.35.0 read-only: per-file comparison of one stash (-Ref stash@{N} or a full sha) with the work tree and the upstream tip.
+        $ssRun = New-RemoteGitRunner
+        $ssEntry = Resolve-StashRef -RunGit $ssRun -Ref $Ref
+        $ssTip = Get-UpstreamTip -RunGit $ssRun -Remote $UpstreamRemote -Branch $BranchName
+        $ssCmp = Get-StashComparison -RunGit $ssRun -Sha $ssEntry.sha -UpstreamSha $ssTip.Sha
+        $result = [ordered]@{ ref = $Ref; name = $ssEntry.name; sha = $ssEntry.sha; subject = $ssEntry.subject; upstream = $ssTip.Sha; all_present = $ssCmp.all_present; files = @($ssCmp.files) }
+        $result | ConvertTo-Json -Depth 5 -Compress
+    }
+
+    'stash-drop' {
+        # v2.35.0 protected: drop one stash by full sha, only when every file change is already in the work tree or the upstream tip.
+        $sdRun = New-RemoteGitRunner
+        $sdBlock = $null
+        if (-not $Ref) { $sdBlock = '-Ref required: a full 40-hex stash sha' }
+        elseif ($Ref -notmatch '^[0-9a-f]{40}$') { $sdBlock = "-Ref must be a full 40-hex stash sha (not stash@{N}, not abbreviated): $Ref" }
+        else {
+            $sdList = Get-StashEntries -RunGit $sdRun
+            if (@($sdList | Where-Object { $_.sha -eq $Ref }).Count -ne 1) { $sdBlock = "stash $Ref is not in the stash list" }
+        }
+        if (-not $sdBlock) {
+            $sdTip = Get-UpstreamTip -RunGit $sdRun -Remote $UpstreamRemote -Branch $BranchName
+            $sdCmp = Get-StashComparison -RunGit $sdRun -Sha $Ref -UpstreamSha $sdTip.Sha
+            if (-not $sdCmp.all_present) {
+                $sdDiff = @($sdCmp.files | Where-Object { -not $_.present } | ForEach-Object { $_.path })
+                $sdBlock = if ($sdCmp.files.Count -eq 0) { "stash $Ref has no file change to compare; refusing to drop" } else { "stash $Ref has file(s) not present in the work tree or upstream: $($sdDiff -join ', ')" }
+            }
+        }
+        if ($sdBlock) {
+            Write-Output "FAIL: $sdBlock"
+            Write-SgbResult -Status 'BLOCKED' -Code 'STASH_DROP_REFUSED' -Message $sdBlock -SafeNext 'run stash-show -Ref <sha>, keep the stash and list the differing files; drop only a stash whose all_present is true'
+        } else {
+            $sdDropped = Invoke-StashDropGit -RunGit $sdRun -Sha $Ref
+            Write-Output "OK stash-drop: dropped $($sdDropped.sha) (was $($sdDropped.name)): $($sdDropped.subject)"
+            Add-SgbSideEffect "dropped stash $($sdDropped.sha) ($($sdDropped.subject))"
+            Write-SgbResult
+        }
     }
 
     'rev-parse' {

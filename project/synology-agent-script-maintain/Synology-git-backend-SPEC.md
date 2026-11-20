@@ -72,6 +72,8 @@
 | NAS 主工作樹與上游分歧（HEAD 有上游沒有的 commit） | `realign-main-tree` |
 | 發布後要把本機 clone 對齊 origin/master（不想手打 reset） | `sync-local-clone -LocalRepo <clone> -Commit <發布 sha>`：依序 realign-main-tree、確認 sha 在 origin/master、建 `backup/sync-local-clone-<時間戳>` 分支、才 reset；任一步失敗或本機 clone 有未提交變更都不動 clone，並把原因寫進「git 排隊」表 |
 | 要在「git 排隊」表補一筆說明（例如本機操作失誤） | `record-note -Summary <s> -Detail <d>`：寫一列 NOTE（I..M 欄、`SGB_QUEUE_NOTE`），密碼類字串先遮掉；缺 `-Summary` 或 `-Detail` 拒絕 |
+| 要看 NAS 工作樹有哪些 stash、某份 stash 的內容是否已在工作樹或上游 | `stash-list`（唯讀，JSON 清單）、`stash-show -Ref <stash@{N}\|完整 sha>`（唯讀，逐檔 `present` 與整份 `all_present`；`stash^3` 未追蹤檔算新增；刪除型在工作樹或上游已無該檔才算已存在；沒有任何檔案改動的 stash `all_present` 為 false） |
+| 丟掉一份已全部存在的 stash | `stash-drop -Ref <完整 sha>`：丟棄前重新比對，`all_present` 為 true 才丟，只丟該 sha（序號位移不影響）；有差異、缺 `-Ref`、不是完整 sha（含 `stash@{N}`）、sha 不在清單都 BLOCKED 且不丟任何 stash；受 `-DryRun` 管轄 |
 | `push-files` 留在 NAS 主樹的自己的殘留（擋 TempWorktree overlap 或 realign-main-tree dirty 前置檢查） | `reclaim-uploads` |
 | NAS 主工作樹有別人未 commit 的內容，要先備份到上游分支再清乾淨 | `snapshot-backup -Align` |
 | 不會再 merge 的分支要收尾且內容不丟 | `archive-branch` |

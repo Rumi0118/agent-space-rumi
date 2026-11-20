@@ -405,3 +405,88 @@ function Invoke-ReclaimUploads {
     }
     return [pscustomobject]@{ Ok = ($foreign.Count -eq 0); AlreadyClean = ($todo.Count -eq 0 -and $clean.Count -gt 0); Reclaimed = $done; Clean = $clean; Foreign = @($foreign) }
 }
+
+# ---- stash-list / stash-show / stash-drop helpers (v2.35.0) ----
+# A stash file change counts as "present" when its new content equals the work tree file or the upstream tip file;
+# a deletion counts as present when the file is gone from the work tree or from the upstream tip. Untracked files
+# of the stash (commit <stash>^3) are compared the same way as additions.
+
+function Get-StashEntries {
+    param([scriptblock]$RunGit)
+    $o = & $RunGit @('stash', 'list', '--format=%gd|%H|%s')
+    if ($o.Code -ne 0) { throw "git stash list failed. $($o.Out)" }
+    $rows = @()
+    $i = 0
+    foreach ($ln in ("$($o.Out)" -split "`n")) {
+        $t = $ln.Trim()
+        if (-not $t) { continue }
+        $p = $t -split '\|', 3
+        if ($p.Count -lt 3 -or $p[1] -notmatch '^[0-9a-f]{40}$') { continue }
+        $rows += [pscustomobject]@{ index = $i; name = $p[0]; sha = $p[1]; subject = $p[2] }
+        $i++
+    }
+    return ,$rows
+}
+
+function Resolve-StashRef {
+    # -Ref is stash@{N} or a full 40-hex sha; returns the stash entry or throws.
+    param([scriptblock]$RunGit, [string]$Ref, [bool]$ShaOnly = $false)
+    if (-not $Ref) { throw ("-Ref required (a full 40-hex stash sha" + $(if (-not $ShaOnly) { ' or stash@{N}' } else { '' }) + ')') }
+    $all = Get-StashEntries -RunGit $RunGit
+    if ($Ref -match '^[0-9a-f]{40}$') {
+        $hit = @($all | Where-Object { $_.sha -eq $Ref })
+        if ($hit.Count -ne 1) { throw "sha $Ref is not in the stash list" }
+        return $hit[0]
+    }
+    if (-not $ShaOnly -and $Ref -match '^stash@\{(\d+)\}$') {
+        $hit = @($all | Where-Object { $_.index -eq [int]$Matches[1] })
+        if ($hit.Count -ne 1) { throw "$Ref is not in the stash list" }
+        return $hit[0]
+    }
+    throw "-Ref must be a full 40-hex stash sha$(if (-not $ShaOnly) { ' or stash@{N}' }): $Ref"
+}
+
+function Get-StashComparison {
+    param([scriptblock]$RunGit, [string]$Sha, [string]$UpstreamSha)
+    $files = @()
+    $d = & $RunGit @('-c', 'core.quotepath=false', 'diff', '--name-status', '--no-renames', "$Sha^1", $Sha)
+    if ($d.Code -ne 0) { throw "git diff for stash $Sha failed. $($d.Out)" }
+    $items = @()
+    foreach ($ln in ("$($d.Out)" -split "`n")) {
+        if ($ln.Trim() -and $ln -match '^([AMDTU])\S*\t(.+)$') { $items += [pscustomobject]@{ Change = $Matches[1]; Path = $Matches[2]; Tree = $Sha } }
+    }
+    $u = & $RunGit @('rev-parse', '--verify', '-q', "$Sha^3")
+    if ($u.Code -eq 0 -and "$($u.Out)".Trim() -match '^[0-9a-f]{40}$') {
+        $l = & $RunGit @('-c', 'core.quotepath=false', 'ls-tree', '-r', '--name-only', "$Sha^3")
+        if ($l.Code -ne 0) { throw "git ls-tree for stash $Sha^3 failed. $($l.Out)" }
+        foreach ($ln in ("$($l.Out)" -split "`n")) { if ($ln.Trim()) { $items += [pscustomobject]@{ Change = 'A'; Path = $ln.Trim(); Tree = "$Sha^3" } } }
+    }
+    foreach ($it in $items) {
+        $wt = & $RunGit @('hash-object', '--', $it.Path)
+        $wtBlob = if ($wt.Code -eq 0) { "$($wt.Out)".Trim() } else { $null }
+        $up = & $RunGit @('rev-parse', '--verify', '-q', "${UpstreamSha}:$($it.Path)")
+        $upBlob = if ($up.Code -eq 0) { "$($up.Out)".Trim() } else { $null }
+        if ($it.Change -eq 'D') {
+            $sameWt = ($null -eq $wtBlob); $sameUp = ($null -eq $upBlob)
+        } else {
+            $sb = & $RunGit @('rev-parse', '--verify', '-q', "$($it.Tree):$($it.Path)")
+            if ($sb.Code -ne 0) { throw "cannot read $($it.Path) in $($it.Tree). $($sb.Out)" }
+            $sBlob = "$($sb.Out)".Trim()
+            $sameWt = ($null -ne $wtBlob -and $wtBlob -eq $sBlob); $sameUp = ($null -ne $upBlob -and $upBlob -eq $sBlob)
+        }
+        $files += [pscustomobject]@{ path = $it.Path; change = $it.Change; same_in_worktree = $sameWt; same_in_upstream = $sameUp; present = ($sameWt -or $sameUp) }
+    }
+    $all = ($files.Count -gt 0) -and (@($files | Where-Object { -not $_.present }).Count -eq 0)
+    return [pscustomobject]@{ sha = $Sha; upstream = $UpstreamSha; all_present = $all; files = @($files) }
+}
+
+function Invoke-StashDropGit {
+    # Drop by sha: look the index up again right before the drop, so an earlier drop that shifted the indices cannot hit another stash.
+    param([scriptblock]$RunGit, [string]$Sha)
+    $e = Resolve-StashRef -RunGit $RunGit -Ref $Sha -ShaOnly $true
+    $r = & $RunGit @('stash', 'drop', '-q', $e.name)
+    if ($r.Code -ne 0) { throw "git stash drop $($e.name) failed. $($r.Out)" }
+    $after = Get-StashEntries -RunGit $RunGit
+    if (@($after | Where-Object { $_.sha -eq $Sha }).Count -ne 0) { throw "stash $Sha is still in the list after the drop" }
+    return $e
+}
