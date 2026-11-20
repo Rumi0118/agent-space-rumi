@@ -481,6 +481,8 @@
 | [2026-11-19 /git-fix：agent-space-rumi 兩條較早的 sgb v2.33.0 快照備份分支，branch-absorb 無法證明已吸收，需判斷是否可用 bundle 關閉](items/close-check-rumi-item-20261119-133002-b7c3-space-older-snapshot-backups-180806-023042-judge-superseded.md) | pending |
 | [2026-11-19 /git-fix：agent-framework 的 backup/pre-sync-20261119-050926 只含 __pycache__ 的 .pyc，且 NAS 端執行 Python 腳本會再產生](items/close-check-rumi-item-20261119-133003-d9f2-framework-pycache-backup-branch-and-gitignore.md) | pending |
 | [2026-11-19 MEMORY 計畫表有 8 條待你決定與 6 組衝突，需要使用者另行執行 /memory-consolidate --apply](items/close-check-rumi-item-20261119-133004-a3e8-memory-plan-pending-decisions-need-apply.md) | pending |
+| [2026-11-20 synocam-web-ui-autotest 的 /auto-project-run review 停在 review-7：review-5 的執行指示、9 組合併、範圍外搬移與 review-8 輸出都未完成](items/close-check-rumi-item-20261120-111821-23e4-synocam-autoproj-review-5-8-unfinished.md) | pending |
+| [2026-11-20 10206-DT-016：agent-space-rumi 本機 clone 有 8 條只存在本機的 backup 分支，已打包成 bundle，但 `git branch -D` 被 hook 擋下；另有 4 筆 reverify 誤判 RESOLVED](items/close-check-rumi-item-20261120-111821-6f4f-10206-space-clone-8-local-branches-bundled-delete-blocked.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
