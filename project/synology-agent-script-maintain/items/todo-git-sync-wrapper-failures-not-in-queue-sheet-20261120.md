@@ -76,4 +76,9 @@ simply-1 | yes | evidence: todo-git-sync-wrapper-failures-not-in-queue-sheet-202
 
 ## 裁決
 
-（待使用者）
+2026-11-20 使用者以 AskUserQuestion 回答「要照 /project-run 實作嗎？」：
+
+> 都上傳
+> 我在另外一台電腦做
+
+→ 採 P3，實作在另一台電腦進行。
