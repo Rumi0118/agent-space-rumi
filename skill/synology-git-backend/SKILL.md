@@ -17,7 +17,7 @@ When this asset is loaded, before doing any work:
 1. Read `README.md` to confirm what "done" looks like for the current session.
 2. If the current task conflicts with `README.md` bullets, stop and clarify with the user before proceeding.
 
-This asset is a script bundle. The AI-facing capability is `synology-git-backend.ps1` and its 38 contract actions; this SKILL.md is the entry map, not the runtime.
+This asset is a script bundle. The AI-facing capability is `synology-git-backend.ps1` and its 41 contract actions; this SKILL.md is the entry map, not the runtime.
 
 ## Capabilities
 
