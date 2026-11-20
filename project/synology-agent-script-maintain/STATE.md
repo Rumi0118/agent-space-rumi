@@ -250,7 +250,7 @@
 | 2026-11-16 | 2026-11-16 結案（/project-run，gate qa 第 1 輪全是＝PASS）：permission-lifecycle test-layout 紅——skill 根目錄殘留的 execution-log.jsonl／deny-log.jsonl 已搬到 data dir 封存（未刪除），根因、data dir 解析與 stray 檢查評估寫入 item，其他電腦跑 test-layout 另開 todo | [archive/done-permission-lifecycle-test-layout-stray-jsonl-at-skill-root-20261116/item.md](archive/done-permission-lifecycle-test-layout-stray-jsonl-at-skill-root-20261116/item.md) |
 | 2026-11-19 | 2026-11-19 結案（/project-run，gate qa 第 2 輪 PASS）：synology-git-backend v2.34.0 新增 `sync-local-clone`（發布後安全對齊本機 clone，失敗寫「git 排隊」表）與 `record-note`（補寫一列 NOTE，遮密碼），併入 close-check-rumi「三處記錄」；發布 commit daee833／525e6e5／a772ce6／73b809e | [archive/done-sgb-sync-local-clone-and-record-note-20261119/item.md](archive/done-sgb-sync-local-clone-and-record-note-20261119/item.md) |
 
-## 待辦索引表（84 項）
+## 待辦索引表（85 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -338,6 +338,7 @@
 | 2026-11-19 | sgb 發布排隊表：失敗列的資訊不夠除錯，補摘要／細節／持有時間／工作識別／版本欄 | [todo-sgb-git-queue-fail-detail-20261119](items/todo-sgb-git-queue-fail-detail-20261119.md) |
 | 2026-11-18 | （IMPLEMENTED，sgb v2.32.0／40feca68，未過 gate-qa）sgb 發布排隊：多台電腦搶 NAS 鎖時，用試算表分頁排隊並看得到誰拿到鎖 | [todo-sgb-git-queue-sheet-20261118](items/todo-sgb-git-queue-sheet-20261118.md) |
 | 2026-11-19 | check-state-items-consistency 把 items/README.md 判成 LEFTOVER（基準線已紅） | [todo-consistency-leftover-items-readme-false-positive-20261119](items/todo-consistency-leftover-items-readme-false-positive-20261119.md) |
+| 2026-11-20 | git-sync-upload-ahead 在 wrapper 層失敗（預檢分岔/dirty、上傳後對齊失敗）時 git 排隊表沒有紀錄；提案 queue-hold/queue-release 包整段＋release 收結果（simply-check PASS，待裁決） | [todo-git-sync-wrapper-failures-not-in-queue-sheet-20261120](items/todo-git-sync-wrapper-failures-not-in-queue-sheet-20261120.md) |
 
 ## Blockers
 
