@@ -129,5 +129,13 @@ try {
     $r = Run $fx 'stash-drop' @('-Ref', $shaOf['S_wt']); $j = LastJson $r
     Check 'stash-drop of an already-dropped sha is refused (BLOCKED)' (($r.ExitCode -ne 0) -and $j -and $j.status -eq 'BLOCKED')
 } finally { Remove-OfflineFixture $fx }
+
+# ---- stash-list with no stash at all (AC2: empty list, exit 0) ----
+$fx0 = New-OfflineFixture -SeedFiles $seed -Name 'stash-none'
+try {
+    $r0 = Run $fx0 'stash-list'; $j0 = LastJson $r0
+    Check 'stash-list with no stash: exit 0' ($r0.ExitCode -eq 0) ($r0.Output -join ' | ')
+    Check 'stash-list with no stash: empty stashes list' ($j0 -and (@($j0.stashes).Count -eq 0)) ($r0.Output -join ' | ')
+} finally { Remove-OfflineFixture $fx0 }
 if ($script:fail -gt 0) { Write-Host "FAILED: $($script:fail)"; exit 1 }
 Write-Host 'PASS'; exit 0
