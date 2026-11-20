@@ -338,7 +338,7 @@
 | 2026-11-19 | sgb 發布排隊表：失敗列的資訊不夠除錯，補摘要／細節／持有時間／工作識別／版本欄 | [todo-sgb-git-queue-fail-detail-20261119](items/todo-sgb-git-queue-fail-detail-20261119.md) |
 | 2026-11-18 | （IMPLEMENTED，sgb v2.32.0／40feca68，未過 gate-qa）sgb 發布排隊：多台電腦搶 NAS 鎖時，用試算表分頁排隊並看得到誰拿到鎖 | [todo-sgb-git-queue-sheet-20261118](items/todo-sgb-git-queue-sheet-20261118.md) |
 | 2026-11-19 | check-state-items-consistency 把 items/README.md 判成 LEFTOVER（基準線已紅） | [todo-consistency-leftover-items-readme-false-positive-20261119](items/todo-consistency-leftover-items-readme-false-positive-20261119.md) |
-| 2026-11-20 | git-sync-upload-ahead 在 wrapper 層失敗（預檢分岔/dirty、上傳後對齊失敗）時 git 排隊表沒有紀錄；提案 queue-hold/queue-release 包整段＋release 收結果（simply-check PASS，待裁決） | [todo-git-sync-wrapper-failures-not-in-queue-sheet-20261120](items/todo-git-sync-wrapper-failures-not-in-queue-sheet-20261120.md) |
+| 2026-11-20 | git-sync-upload-ahead 在 wrapper 層失敗（預檢分岔/dirty、上傳後對齊失敗）時 git 排隊表沒有紀錄；提案 queue-hold/queue-release 包整段＋release 收結果（simply-check PASS，待裁決） | [todo-git-sync-wrapper-failures-not-in-queue-sheet-20261120](items/todo-git-sync-wrapper-failures-not-in-queue-sheet-20261120/item.md) |
 
 ## Blockers
 

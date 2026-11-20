@@ -99,3 +99,61 @@ simply-1 | yes | evidence: todo-git-sync-wrapper-failures-not-in-queue-sheet-202
 → 採 P3，實作在另一台電腦進行。
 
 之後使用者指出「預檢失敗或對齊失敗 都是失敗／不要用 NOTE 粉飾太平」→ P3 改為第 4 輪修訂版（失敗記 `FAIL:<CODE>`），已重跑 simply-check（第 5 輪 FAIL 修正後第 6 輪 PASS）；實作仍照「都上傳／我在另外一台電腦做」在另一台電腦進行。
+
+## Contract
+
+### 目標與必須存在的成果
+
+讓 `git-sync-upload-ahead` 在 wrapper 層的失敗，以及 agent 在 wrapper 失敗後自己做的 git 處理，都留在「git 排隊」表上，而且失敗記成 `FAIL:<CODE>`，不記成 `NOTE`（採 P3 第 4 輪修訂版）。
+
+成果：(a) backend `record-note` 新增 `-Result FAIL:<CODE>`，沒給時照舊寫 `NOTE`；(b) wrapper 在 backend 不會留列的失敗（呼叫 backend 前的預檢失敗、backend 列已關成 OK 之後的本機對齊失敗）結束前呼叫 `record-note -Result FAIL:<CODE>`；(c) synology-agent-script SKILL 的 `git-sync-*` 段加一條規則；對應離線測試、版本與 SPEC／SKILL／README 同步、已發布。範圍外：`git-sync-*` 其他 action（ff、test-merge、branches）、queue-hold／queue-release、其他 skill 與共用收尾 SKILL。
+
+### 驗收標準
+
+1. backend `record-note` 新增 `-Result <text>`：值為 `FAIL:<CODE>`（CODE 只含大寫字母、數字、底線）時，寫入的那一列 H 欄（結果）等於該值，I／J 欄照 `-Summary`／`-Detail`；evidence：`skill/synology-git-backend/tests/sync-local-clone-record-note.tests.ps1` 的 `-Result` 寫列斷言 GREEN（結束碼 0）。
+2. 沒給 `-Result` 時 `record-note` 行為不變，H 欄仍是 `NOTE`；evidence：同一測試檔既有的 N1 至 N4 斷言仍 GREEN。
+3. `-Result` 的值不是 `FAIL:<CODE>` 格式（例如 `OK abc1234`、`NOTE`、小寫 `fail:x`、`FAIL:` 後為空）一律拒絕：結束碼非 0、不寫列、`status` 為 BLOCKED、`code` 為 `ARGUMENT_INVALID`；evidence：同一測試檔的拒絕斷言 GREEN。
+4. 表不可用（SHEET_DOWN）時，帶 `-Result` 的 record-note 進 backlog，之後 flush 寫出的那一列 H 欄仍是該 `FAIL:<CODE>`，不變成 `NOTE`；evidence：同一測試檔的 backlog 斷言 GREEN。
+5. wrapper `git-sync-upload-ahead` 的每一種呼叫 backend 前的預檢失敗（NAS 主樹 merge-ff 被拒、分岔且工作樹 dirty 不能 rebase、rebase 衝突已 abort、`origin/<branch>` 解不出 commit、分岔、上傳基準不是真正上游 tip）結束前恰好呼叫一次 `record-note -Result FAIL:<CODE>`；Summary 是失敗原因，Detail 含 branch、commit 與擋住或衝突的檔案（有的話）；wrapper 原本的例外與非 0 結束碼不變；evidence：`skill/synology-agent-script/tests/git-sync-upload-ahead.tests.ps1` 新增的預檢失敗情境（stub backend 記錄每次 record-note 呼叫的參數）斷言 GREEN（結束碼 0）。
+6. backend 上傳成功後的本機對齊失敗（`Complete-UploadAlignment` 回 `ok:false` 的每個 `reason`，含 `dirty-worktree`）結束前恰好呼叫一次 `record-note -Result FAIL:<CODE>`，Summary 是原因，Detail 含 branch、published commit 與 dirty 檔案或未發布 commit（有的話）；wrapper 原本輸出的 JSON 與結束碼（`dirty-worktree` 為 0，其餘為 1）不變；evidence：同一測試檔新增的對齊失敗情境斷言 GREEN。
+7. wrapper 不重複記錄：成功路徑不呼叫 `record-note`；backend 自己會留 FAIL 列的失敗（`sync-upload-ahead` 呼叫本身失敗）wrapper 不呼叫 `record-note`；evidence：同一測試檔的成功與 backend 失敗情境斷言 GREEN（`record-note` 呼叫次數為 0）。
+8. 記錄失敗不影響原結果：wrapper 呼叫 `record-note` 本身失敗（backend 回非 0 或丟例外）時，wrapper 仍回報原本的失敗原因與結束碼，並印出一行 WARN 說明沒記到；evidence：同一測試檔的 record-note 失敗情境斷言 GREEN。
+9. synology-agent-script 的 `SKILL.md` 的 `git-sync-*` 段含一條規則：wrapper 失敗後 agent 自己做的 git 處理也用 `record-note` 記一列；處理失敗（被擋、停手、衝突解不掉）用 `-Result FAIL:<CODE>`、不可只記 `NOTE`；處理成功仍記 `NOTE`；evidence：`skill/synology-agent-script/tests/self/` 新增的內容斷言腳本（RED 先於修改）經 `run-self-tests.ps1` 為 GREEN。
+10. 版本與文件同步：backend 版本升為 v2.35.0——`synology-git-backend.ps1` 標頭、`describe` 的 `version`、`git-queue-sheet.ps1` 的 `$script:SgbQVersion`、`SKILL.md` frontmatter 四處一致；`Synology-git-backend-SPEC.md` 的 `record-note` 列、backend `SKILL.md` 與 `README.md` 都描述 `-Result`；synology-agent-script 的版本、`SKILL.md`、`README.md` 描述新行為且版本一致；evidence：`sync-local-clone-record-note.tests.ps1` 的版本斷言 GREEN、`skill/synology-git-backend/tests/spec-gate/check-sgb-spec.ps1` 結束碼 0 且輸出 `SUMMARY mismatches=0`，記進 item `## Session Log`。
+11. 既有測試不退化：`skill/synology-git-backend/tests/run-offline.ps1` 結束碼 0，`skill/synology-agent-script/tests/git-sync-upload-ahead.tests.ps1` 離線項結束碼 0，兩個 skill 的 `tests/self` 以 `run-self-tests.ps1` 跑，除基線已紅者外全 GREEN；evidence：`script/record-command.ps1` 記進 item `## Session Log` 的輸出。
+12. 範圍限制：改動只動 `skill/synology-git-backend/**`、`skill/synology-agent-script/**` 與 `project/synology-agent-script-maintain/**`；evidence：`git diff --name-only cc37b5e6cff609b5b5d01eba6b637a9cf47c4126..<本 run 的 commit>`（commit 記在 item `## State Tracker` 分支表）列出的路徑全在上述三個目錄內，記進 item `## Session Log`。
+13. 發布與安裝後成立（總檢查在發布與安裝之後才跑）：變更已經 synology-git-backend 發布，`verify-published` 對本 run 的 commit 通過；`~/.claude/skills/synology-git-backend` 與 `~/.claude/skills/synology-agent-script` 部署位置的 ps1 `describe` 版本為 2.35.0（wrapper 為其新版本）；evidence：`verify-published` 與兩個 `describe` 輸出，記進 item `## Session Log`。
+14. 實機通過：以真實 backend 對真實「git 排隊」表執行一次 `record-note -Result FAIL:<CODE> -Summary ... -Detail ...`（內容不含密碼）後，表上多出一列 H 欄為該 `FAIL:<CODE>`（表不可用時進 backlog）；evidence：該指令輸出與該列位置（或 backlog）記進 item `## Session Log`。
+
+### 使用者原話對照表
+
+| # | verbatim sentence | pointer |
+|---|---|---|
+| 1 | 你下面說的這些問題都沒有記錄到表格上 | 5 to 8, 14 |
+| 2 | 你這樣之後想要改進就查不到資料找不到原因 | 5 to 8, 14 |
+| 3 | 先跟我說為什麼沒有記錄 | out of scope: 已在本 item「為什麼沒有記錄」段回答，不是成品需求 |
+| 4 | 怎麼改善可以讓下一次會有記錄 | 1 to 4, 9 to 11 |
+| 5 | 提案要先通過 simply-check 再給我 | out of scope: 對提案流程的要求，已於本 item 的 simply-check 第 6 輪 PASS 滿足，不是成品需求 |
+| 6 | 這些 git 操作問題也都沒有在表格上面 | 5 to 9 |
+| 7 | 預檢失敗或對齊失敗 都是失敗 | 1, 5, 6 |
+| 8 | 不要用 NOTE 粉飾太平 | 1, 3, 5, 6, 9 |
+| 9 | 都上傳 | 12, 13 |
+| 10 | 我在另外一台電腦做 | out of scope: 使用者隨後在本機對本 item 下了 /project-run，以較新的指令取代「在另一台電腦做」；origin 上也還沒有任何實作 |
+
+### 收尾後驗證（DONE 之後才做，不列入驗收標準）
+
+- 改 `done-` 前綴、STATE.md 移到已完成、`archive_item.py` 封存：由主 session 於收尾後執行並把結果記進 item。
+
+### Contract check output
+
+`check-contract-ready.ps1`：GREEN: Contract is ready (14 acceptance criteria, 10 correspondence rows)
+
+## State Tracker
+
+- 目前步驟：Contract 草擬
+- 分支表：（待 Plan）
+- 下一步：check-contract-ready、commit、轉資料夾、Contract review
+
+## Session Log
+
+- 2026-11-20 run 3 開始讀 item 與程式碼；本機 clone 已 ff 到 cc37b5e（起點）。
