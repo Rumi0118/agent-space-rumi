@@ -16,6 +16,8 @@ function FindFn([string]$name) { return $ast.Find({ param($n) $n -is [System.Man
 $assertFn = FindFn 'Assert-UploadBaseIsRealTip'
 if (-not $assertFn) { $fail += 'Assert-UploadBaseIsRealTip not found in the wrapper' }
 else {
+    # v1.8.0: the throw sites go through Stop-UploadPrecheck (record, then throw); the record call is not under test here
+    function Stop-UploadPrecheck { param([string]$Code, [string]$Message) throw $Message }
     Invoke-Expression $assertFn.Extent.Text
     $tip1 = 'a' * 40; $tip2 = 'b' * 40
     function Try-Assert($base, $nas) {

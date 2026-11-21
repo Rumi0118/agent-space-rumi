@@ -1,4 +1,6 @@
-# synology-agent-script.ps1  v1.7.1
+# synology-agent-script.ps1  v1.8.0
+# v1.8.0 (failures in the queue sheet): git-sync-upload-ahead records the failures the backend leaves no row for (pre-checks before the backend
+# call, local alignment after the backend row is OK) with the backend's record-note -Result FAIL:<CODE>; a record failure is only a WARN.
 # Unified agent CLI for general local file operations on this machine.
 # Split out of synology-git-tools.ps1 (v0.2.0): git-* and todo-* actions are dropped --
 # use synology-git-backend.ps1 directly for git-*, and script-steward.ps1 for todo-*.
@@ -252,6 +254,24 @@ function Invoke-Backend {
         throw "synology-git-backend failed (exit $backendExit)$suffix"
     }
     $backendOut
+}
+
+function Write-FailRecord {
+    # v1.8.0: a failure the backend leaves no queue row for (a pre-check before the backend call, or the local alignment after the
+    # backend row already says OK) is recorded in the git queue sheet as FAIL:<CODE> through the backend's record-note -Result.
+    # A record failure never changes the original result: it is shown as a WARN line only.
+    param([string]$Code, [string]$Summary, [string]$Detail)
+    try {
+        Invoke-Backend @{ Action = 'record-note'; RemoteRoot = $RemoteRoot; Summary = $Summary; Detail = $Detail; Result = "FAIL:$Code" } | Out-Null
+    } catch {
+        Write-Warning "git queue sheet record failed (FAIL:$Code): $($_.Exception.Message)"
+    }
+}
+
+function Stop-UploadPrecheck {
+    param([string]$Code, [string]$Message)
+    Write-FailRecord -Code $Code -Summary "git-sync-upload-ahead $RepoName ($Branch) precheck failed" -Detail $Message
+    throw $Message
 }
 
 # -- memory helpers ---------------------------------------------------------------
@@ -660,19 +680,19 @@ function Assert-UploadBaseIsRealTip {
     $unverifiable = [string]([char]0x4E0A) + [char]0x6E38 + [char]0x7121 + [char]0x6CD5 + [char]0x9A57 + [char]0x8B49
     $tip = if ($NasLeg -and $NasLeg.reachable) { [string]$NasLeg.upstream_sha } else { '' }
     if ($tip -notmatch '^[0-9a-f]{40}$') {
-        throw "git-sync-upload-ahead: $unverifiable -- the real upstream tip of $Branch could not be read from the NAS leg; nothing was uploaded."
+        Stop-UploadPrecheck 'UPSTREAM_TIP_UNVERIFIABLE' "git-sync-upload-ahead: $unverifiable -- the real upstream tip of $Branch could not be read from the NAS leg; nothing was uploaded."
     }
     if ($BaseCommit -eq $tip) { return }
     $mainHead = [string]$NasLeg.head_sha
     if ($mainHead -eq $tip) {
-        throw "git-sync-upload-ahead: origin/$Branch ($BaseCommit) is behind the real upstream tip $tip, which the NAS main tree already has; nothing was uploaded. Run git fetch origin, then retry."
+        Stop-UploadPrecheck 'UPLOAD_BASE_BEHIND' "git-sync-upload-ahead: origin/$Branch ($BaseCommit) is behind the real upstream tip $tip, which the NAS main tree already has; nothing was uploaded. Run git fetch origin, then retry."
     }
     $ahead = 0
     if ($NasLeg.Contains('ahead')) { $ahead = [int]$NasLeg.ahead }
     if ($ahead -gt 0) {
-        throw "git-sync-upload-ahead: NOT PUSHED TO UPSTREAM -- the NAS main tree holds commits the real upstream tip $tip does not; run verify-published on the main tree before uploading. Nothing was uploaded."
+        Stop-UploadPrecheck 'NAS_NOT_PUSHED_TO_UPSTREAM' "git-sync-upload-ahead: NOT PUSHED TO UPSTREAM -- the NAS main tree holds commits the real upstream tip $tip does not; run verify-published on the main tree before uploading. Nothing was uploaded."
     }
-    throw "git-sync-upload-ahead: MAIN TREE LAGS UPSTREAM -- origin/$Branch ($BaseCommit) is not the real upstream tip $tip. Run merge-ff -BranchName origin/$Branch, then git fetch origin and retry; nothing was uploaded."
+    Stop-UploadPrecheck 'MAIN_TREE_LAGS_UPSTREAM' "git-sync-upload-ahead: MAIN TREE LAGS UPSTREAM -- origin/$Branch ($BaseCommit) is not the real upstream tip $tip. Run merge-ff -BranchName origin/$Branch, then git fetch origin and retry; nothing was uploaded."
 }
 
 function Get-SyncClassification {
@@ -998,12 +1018,12 @@ function Invoke-DivergedRebase {
 
     $dirty = @((Invoke-GitIn -Repo $ClonePath -GitArgs @('status', '--porcelain')).Out | Where-Object { $_ -ne '' })
     if ($dirty.Count -gt 0) {
-        throw "git-sync-upload-ahead: $RepoName ($Branch) has diverged -- origin/$Branch is not an ancestor of HEAD, and the local working tree is dirty ($($dirty -join ', ')), so the local commits cannot be rebased onto origin/$Branch. Nothing was uploaded. Clean the working tree, or merge origin/$Branch into the local branch first (git merge), then retry."
+        Stop-UploadPrecheck 'DIVERGED_DIRTY_WORKTREE' "git-sync-upload-ahead: $RepoName ($Branch) has diverged -- origin/$Branch is not an ancestor of HEAD, and the local working tree is dirty ($($dirty -join ', ')), so the local commits cannot be rebased onto origin/$Branch. Nothing was uploaded. Clean the working tree, or merge origin/$Branch into the local branch first (git merge), then retry."
     }
     $rb = Invoke-GitIn -Repo $ClonePath -GitArgs @('rebase', "origin/$Branch")
     if ($rb.Code -ne 0) {
         $null = Invoke-GitIn -Repo $ClonePath -GitArgs @('rebase', '--abort')
-        throw "git-sync-upload-ahead: $RepoName ($Branch) has diverged and rebasing the local commits onto origin/$Branch conflicted; the rebase was aborted and the local branch is unchanged. Nothing was uploaded. Merge origin/$Branch into the local branch yourself (git merge origin/$Branch), resolve it, then retry."
+        Stop-UploadPrecheck 'DIVERGED_REBASE_CONFLICT' "git-sync-upload-ahead: $RepoName ($Branch) has diverged and rebasing the local commits onto origin/$Branch conflicted; the rebase was aborted and the local branch is unchanged. Nothing was uploaded. Merge origin/$Branch into the local branch yourself (git merge origin/$Branch), resolve it, then retry."
     }
 }
 
@@ -1071,7 +1091,7 @@ function Complete-UploadAlignment {
     }
 
     $co = Invoke-GitIn -Repo $ClonePath -GitArgs @('checkout', '-q', '-B', $Branch, "origin/$Branch")
-    if ($co.Code -ne 0) { throw "git-sync-upload-ahead: failed to checkout -B $Branch origin/${Branch}: $($co.Out -join ' ')" }
+    if ($co.Code -ne 0) { Write-FailRecord -Code 'CHECKOUT_B_FAILED' -Summary "git-sync-upload-ahead $RepoName ($Branch) local alignment failed" -Detail "failed to checkout -B $Branch origin/${Branch}: $($co.Out -join ' ')"; throw "git-sync-upload-ahead: failed to checkout -B $Branch origin/${Branch}: $($co.Out -join ' ')" }
     $headNow = ((Invoke-GitIn -Repo $ClonePath -GitArgs @('rev-parse', 'HEAD')).Out | Select-Object -Last 1).Trim()
     if ($headNow -ne $tip) {
         return [ordered]@{ ok = $false; repo_name = $RepoName; branch = $Branch; reason = 'head-not-upstream-tip'; published_sha = $published; upstream_tip = $tip; head_sha = $headNow; message = "git-sync-upload-ahead: local HEAD $headNow is not the upstream tip $tip after alignment" }
@@ -1119,7 +1139,7 @@ function Do-GitSyncUploadAhead {
     # with the backend's merge-ff first, so origin/<branch> is the real tip and the upload base below is right; a refusal stops here.
     $nasLeg = Get-NasLeg -RemoteRoot $RemoteRoot -Branch $Branch
     $lag = Resolve-LaggingMainTree -ClonePath $ClonePath -Branch $Branch -RemoteRoot $RemoteRoot -NasLeg $nasLeg
-    if (-not $lag.ok) { throw "git-sync-upload-ahead: $($lag.message) Nothing was uploaded; the local clone is unchanged." }
+    if (-not $lag.ok) { Stop-UploadPrecheck 'MAIN_TREE_NOT_FAST_FORWARDED' "git-sync-upload-ahead: $($lag.message) Nothing was uploaded; the local clone is unchanged." }
     if ($lag.changed) {
         $nasLeg = $lag.leg
         $classification = Get-AheadFileClassification -ClonePath $ClonePath -Branch $Branch
@@ -1150,10 +1170,10 @@ function Do-GitSyncUploadAhead {
     # HEAD, so it is the merge-base; the backend refuses any file upstream changed after this commit.
     Push-Location $ClonePath
     try { $baseCommit = ("$(& git rev-parse --verify "origin/$Branch^{commit}")").Trim() } finally { Pop-Location }
-    if ($baseCommit -notmatch '^[0-9a-f]{40}$') { throw "git-sync-upload-ahead: cannot resolve origin/$Branch to a commit; nothing was uploaded." }
+    if ($baseCommit -notmatch '^[0-9a-f]{40}$') { Stop-UploadPrecheck 'BASE_COMMIT_UNRESOLVED' "git-sync-upload-ahead: cannot resolve origin/$Branch to a commit; nothing was uploaded." }
     Assert-UploadBaseIsRealTip -BaseCommit $baseCommit -Branch $Branch -NasLeg $nasLeg
     if (-not $isAncestor) {
-        throw "git-sync-upload-ahead: $RepoName ($Branch) has diverged -- origin/$Branch is not an ancestor of HEAD, so uploading would overwrite NAS-side changes. Merge origin/$Branch into the local branch first (git-sync-test-merge / git merge), then retry."
+        Stop-UploadPrecheck 'NOT_ANCESTOR_AFTER_REBASE' "git-sync-upload-ahead: $RepoName ($Branch) has diverged -- origin/$Branch is not an ancestor of HEAD, so uploading would overwrite NAS-side changes. Merge origin/$Branch into the local branch first (git-sync-test-merge / git merge), then retry."
     }
     # v1.4.0: what this upload covers; the alignment after the upload refuses to drop any other local commit.
     $headAtStart = ((Invoke-GitIn -Repo $ClonePath -GitArgs @('rev-parse', 'HEAD')).Out | Select-Object -Last 1).Trim()
@@ -1231,6 +1251,9 @@ function Do-GitSyncUploadAhead {
     # then (clean working tree, no other local commits) back up and align the local clone onto origin/<branch>, the published tip.
     $result = Complete-UploadAlignment -ClonePath $ClonePath -Branch $Branch -RemoteRoot $RemoteRoot -RepoName $RepoName `
         -Classification $classification -BackendText $backendText -BaseCommit $baseCommit -HeadAtStart $headAtStart -UploadedShas $uploadedShas
+    if (-not $result.ok) {
+        Write-FailRecord -Code ((([string]$result.reason).ToUpper()) -replace '[^A-Z0-9]', '_') -Summary "git-sync-upload-ahead $RepoName ($Branch) local alignment failed" -Detail ([string]$result.message)
+    }
     Write-Output ($result | ConvertTo-Json -Compress -Depth 5)
     # a dirty working tree keeps its long-standing exit 0; every other failed alignment is a failed publish for the caller's exit code
     if (-not $result.ok -and $result.reason -ne 'dirty-worktree') { exit 1 }
@@ -1553,7 +1576,7 @@ function Do-GitSnapshotBackup {
 function Do-Describe {
     $manifest = [ordered]@{
         name    = 'synology-agent-script'
-        version = 'v1.7.1'
+        version = 'v1.8.0'
         actions = @(
             'describe',
             'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',

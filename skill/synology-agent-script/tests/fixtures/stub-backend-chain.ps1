@@ -5,6 +5,7 @@
 #   GSUA_STUB_NAS_GIT       the NAS main tree (the clone's origin); it lags upstream after a -TempWorktree publish
 # Every call appends one line to $GSUA_STUB_CAPTURE_DIR/actions.log: <action>|branch=..|base=..|commit=..|temp=..
 # Env switches: GSUA_STUB_MERGEFF_FAIL=1 (merge-ff exits 1 like a refusal on a dirty main tree),
+#               GSUA_STUB_RECORD_FAIL=1 (record-note exits 1, like a sheet that cannot be written),
 #               GSUA_STUB_COMMIT_CLONE=<clone> (after an upload, make one extra empty commit in that clone, like a peer session).
 param(
     [string]$Action,
@@ -21,14 +22,17 @@ param(
     [string]$BaseCommit,
     [switch]$TempWorktree,
     [string]$BranchName,
-    [string]$Commit
+    [string]$Commit,
+    [string]$Summary,
+    [string]$Detail,
+    [string]$Result
 )
 $ErrorActionPreference = 'Stop'
 $nas = $env:GSUA_STUB_NAS_GIT
 $up = $env:GSUA_STUB_UPSTREAM_GIT
 $cap = $env:GSUA_STUB_CAPTURE_DIR
 New-Item -ItemType Directory -Path $cap -Force | Out-Null
-Add-Content -Path (Join-Path $cap 'actions.log') -Value ('{0}|branch={1}|base={2}|commit={3}|temp={4}' -f $Action, $BranchName, $BaseCommit, $Commit, $TempWorktree.IsPresent)
+Add-Content -Path (Join-Path $cap 'actions.log') -Value ('{0}|branch={1}|base={2}|commit={3}|temp={4}|result={5}' -f $Action, $BranchName, $BaseCommit, $Commit, $TempWorktree.IsPresent, $Result)
 
 function Invoke-GitQ {
     $prev = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
@@ -90,6 +94,11 @@ switch ($Action) {
             $null = Invoke-GitQ -C $env:GSUA_STUB_COMMIT_CLONE -c user.email=peer@example.com -c user.name=peer commit -q --allow-empty -m 'peer commit made while the upload ran'
         }
         Write-Output "OK stub sync-upload-ahead: $sha"
+        exit 0
+    }
+    'record-note' {
+        if ($env:GSUA_STUB_RECORD_FAIL) { Write-Output 'stub record-note: refused'; exit 1 }
+        Write-Output "stub record-note: $Result"
         exit 0
     }
     default { Write-Output "stub: unsupported action $Action"; exit 9 }

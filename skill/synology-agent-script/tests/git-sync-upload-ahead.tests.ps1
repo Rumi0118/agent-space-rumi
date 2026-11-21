@@ -18,7 +18,7 @@
 #               local-align-after-success | dirty-worktree-aborts |
 #               force-forwarded | tempworktree-forwarded | base-commit-forwarded | diverged-refused | fetch-failed-refused |
 #               main-tree-lags-upstream-refused | lagging-main-tree-merge-ff | diverged-rebase-publish | align-to-published-tip |
-#               unpublished-local-commit-kept | merge-ff-refused-stops | e2e-tempworktree-lag-heal |
+#               unpublished-local-commit-kept | merge-ff-refused-stops | failure-records-in-queue-sheet | e2e-tempworktree-lag-heal |
 #               end-to-end-disposable-repo-lf-roundtrip |
 #               e2e-modify-tracked-file | all
 #        (default: all)
@@ -99,8 +99,8 @@ function New-StubConfig {
         '    Write-Output ((@{ dirty = $false; dirty_files = @(); head_sha = $headSha; upstream_sha = $tipSha; ahead = 0; behind = 0; counts_known = $true } | ConvertTo-Json -Compress))',
         '    exit 0',
         '}',
-        '# v1.4.0: merge-ff (the wrapper heals a lagging main tree) and verify-published are answered without touching invocations.log.',
-        'if ($Action -eq ''merge-ff'' -or $Action -eq ''verify-published'') { exit 0 }',
+        '# v1.4.0: merge-ff (the wrapper heals a lagging main tree) and verify-published are answered without touching invocations.log; v1.8.0: so is record-note (the wrapper records its own failures).',
+        'if ($Action -eq ''merge-ff'' -or $Action -eq ''verify-published'' -or $Action -eq ''record-note'') { exit 0 }',
         '$captureDir = $env:GSUA_STUB_CAPTURE_DIR',
         'if (-not $captureDir) { Write-Error "GSUA_STUB_CAPTURE_DIR not set"; exit 9 }',
         'New-Item -ItemType Directory -Path $captureDir -Force | Out-Null',
@@ -1055,6 +1055,75 @@ if ($Only -eq 'merge-ff-refused-stops' -or $Only -eq 'all') {
         Assert-Equal $headBefore (Get-GitOut $fx.clone @('rev-parse', 'HEAD')) "post-upload refusal: local HEAD must be unchanged"
         $backups = @((Get-GitOut $fx.clone @('branch', '--list', 'backup/pre-sync-*')) -split "`n" | Where-Object { $_.Trim() })
         Assert-True ($backups.Count -eq 0) "post-upload refusal: no backup/pre-sync-* branch may be created"
+    } finally { Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue }
+}
+
+# =========================================================================
+if ($Only -eq 'failure-records-in-queue-sheet' -or $Only -eq 'all') {
+    Write-Host "--- failure-records-in-queue-sheet ---"
+    # v1.8.0: a failure the backend leaves no queue row for is recorded with record-note -Result FAIL:<CODE>, exactly once; the success
+    # path records nothing; a record-note failure changes neither the result nor the exit code and shows a WARN.
+    # (a) pre-check failure: merge-ff refused before the upload
+    $fx = New-ChainFixture
+    try {
+        Add-UpstreamCommit -Fx $fx -File 'peer.txt' -Text "peer`n"
+        Invoke-GitQuiet @('-C', $fx.clone, 'fetch', '-q', $fx.up, 'master')
+        Invoke-GitQuiet @('-C', $fx.clone, 'merge', '-q', '--ff-only', 'FETCH_HEAD')
+        Add-LocalCommit -Fx $fx -File 'keep.txt' -Text "keep-v2`n" -Message 'local ahead: keep v2'
+        $cfg = New-ChainConfig -Fx $fx
+        $r = Invoke-ChainWrapper -Fx $fx -ConfigPath $cfg -StubEnv @{ GSUA_STUB_MERGEFF_FAIL = '1' }
+        $recs = @($r.actions | Where-Object { $_ -like 'record-note|*' })
+        Assert-True ($r.exit_code -ne 0) "precheck failure: exit code must stay non-zero"
+        Assert-True ($recs.Count -eq 1) "precheck failure: record-note must be called exactly once -- actions: $($r.actions -join ' ; ')"
+        if ($recs.Count -eq 1) { Assert-True ($recs[0] -match '\|result=FAIL:MAIN_TREE_NOT_FAST_FORWARDED$') "precheck failure: result must be FAIL:<CODE> -- $($recs[0])" }
+    } finally { Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue }
+
+    # (b) post-upload alignment failure: merge-ff refused after the upload; JSON and exit code stay as before
+    $fx = New-ChainFixture
+    try {
+        Add-LocalCommit -Fx $fx -File 'keep.txt' -Text "keep-v2`n" -Message 'local ahead: keep v2'
+        $cfg = New-ChainConfig -Fx $fx
+        $r = Invoke-ChainWrapper -Fx $fx -ConfigPath $cfg -TempWorktree -StubEnv @{ GSUA_STUB_MERGEFF_FAIL = '1' }
+        $recs = @($r.actions | Where-Object { $_ -like 'record-note|*' })
+        Assert-True ($recs.Count -eq 1) "alignment failure: record-note must be called exactly once -- actions: $($r.actions -join ' ; ')"
+        if ($recs.Count -eq 1) { Assert-True ($recs[0] -match '\|result=FAIL:MAIN_TREE_NOT_FAST_FORWARDED$') "alignment failure: result must be FAIL:<CODE> -- $($recs[0])" }
+        Assert-True ($null -ne $r.json -and $r.json.ok -eq $false -and $r.json.reason -eq 'main-tree-not-fast-forwarded') "alignment failure: JSON unchanged -- $($r.out)"
+        Assert-Equal 1 $r.exit_code "alignment failure: exit code unchanged (1)"
+    } finally { Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue }
+
+    # (c) dirty worktree after the upload: recorded once, exit code stays 0
+    $fx = New-ChainFixture
+    try {
+        Add-LocalCommit -Fx $fx -File 'keep.txt' -Text "keep-v2`n" -Message 'local ahead: keep v2'
+        [IO.File]::WriteAllText((Join-Path $fx.clone 'dirty.txt'), "x`n")
+        $cfg = New-ChainConfig -Fx $fx
+        $r = Invoke-ChainWrapper -Fx $fx -ConfigPath $cfg
+        $recs = @($r.actions | Where-Object { $_ -like 'record-note|*' })
+        Assert-True ($recs.Count -eq 1) "dirty worktree: record-note must be called exactly once -- actions: $($r.actions -join ' ; ')"
+        if ($recs.Count -eq 1) { Assert-True ($recs[0] -match '\|result=FAIL:DIRTY_WORKTREE$') "dirty worktree: result must be FAIL:DIRTY_WORKTREE -- $($recs[0])" }
+        Assert-Equal 0 $r.exit_code "dirty worktree: exit code stays 0"
+        Assert-True ($null -ne $r.json -and $r.json.reason -eq 'dirty-worktree') "dirty worktree: JSON unchanged -- $($r.out)"
+    } finally { Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue }
+
+    # (d) success path: no record-note at all (the backend-failure path throws from Invoke-Backend before any record call)
+    $fx = New-ChainFixture
+    try {
+        Add-LocalCommit -Fx $fx -File 'keep.txt' -Text "keep-v2`n" -Message 'local ahead: keep v2'
+        $cfg = New-ChainConfig -Fx $fx
+        $r = Invoke-ChainWrapper -Fx $fx -ConfigPath $cfg
+        Assert-Equal 0 $r.exit_code "success path: exit 0 -- $($r.out)"
+        Assert-True (@($r.actions | Where-Object { $_ -like 'record-note|*' }).Count -eq 0) "success path: record-note must not be called -- actions: $($r.actions -join ' ; ')"
+    } finally { Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue }
+
+    # (e) record-note itself fails: original result and exit code unchanged, a WARN line is printed
+    $fx = New-ChainFixture
+    try {
+        Add-LocalCommit -Fx $fx -File 'keep.txt' -Text "keep-v2`n" -Message 'local ahead: keep v2'
+        $cfg = New-ChainConfig -Fx $fx
+        $r = Invoke-ChainWrapper -Fx $fx -ConfigPath $cfg -TempWorktree -StubEnv @{ GSUA_STUB_MERGEFF_FAIL = '1'; GSUA_STUB_RECORD_FAIL = '1' }
+        Assert-True ($null -ne $r.json -and $r.json.ok -eq $false -and $r.json.reason -eq 'main-tree-not-fast-forwarded') "record failure: original JSON unchanged -- $($r.out)"
+        Assert-Equal 1 $r.exit_code "record failure: original exit code unchanged"
+        Assert-True ($r.out -match 'WARNING: git queue sheet record failed') "record failure: a WARN line must be printed -- $($r.out)"
     } finally { Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue }
 }
 

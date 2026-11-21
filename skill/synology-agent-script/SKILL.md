@@ -1,7 +1,7 @@
 ---
 name: synology-agent-script
 description: Unified agent CLI for general local file operations on this machine (skills-* / memory-* / archive-move / guarded-replace / git-sync-* actions). Split out of synology-git-tools -- git-* and todo-* responsibilities live elsewhere (synology-git-backend.ps1 directly, or script-steward.ps1). Boundary: this script owns local file manipulation and plain (non-git) file transfer to NAS shares, plus the local-clone-vs-NAS sync orchestration (git-sync-*) that calls into the backend for its NAS-side leg; synology-git-backend.ps1 owns the git/ssh-backed mutations themselves. The two collaborate (e.g. skills-delete and git-sync-* both call into the backend) but don't duplicate each other's scope.
-version: v1.7.1
+version: v1.8.0
 metadata:
   asset_type: script
   asset_class: script
@@ -257,6 +257,17 @@ clone untouched: `main-tree-not-fast-forwarded` (the backend refused
 `unpublished-local-commits` (another session's commits in the same clone,
 listed by sha in `unpublished_commits`, which aligning would drop) and
 `head-not-upstream-tip`. Every `ok:false` except `dirty-worktree` exits 1.
+Since v1.8.0 a failure the backend leaves no queue row for is recorded in the
+git queue sheet as `FAIL:<CODE>` through the backend's `record-note -Result
+FAIL:<CODE>`, exactly once: a pre-check that stops before the backend call, and
+a local alignment failure after the backend row already says OK (the `reason`
+list above, `checkout -B` failure included). The success path and a failure of
+the backend's own upload record nothing here. A failure of `record-note` itself
+only prints a WARN line; the original result and exit code do not change.
+Manual handling after a wrapper failure (a rebase, a merge, a push you do by
+hand) is recorded the same way with `record-note`: an attempt that failed uses
+`-Result FAIL:<CODE>` and never only `NOTE`; a handling that succeeded stays
+`NOTE`.
 Tests: `tests/git-sync-upload-ahead.tests.ps1 -Only
 lagging-main-tree-merge-ff | diverged-rebase-publish | align-to-published-tip |
 unpublished-local-commit-kept | merge-ff-refused-stops | diverged-refused`
