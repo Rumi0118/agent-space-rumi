@@ -1,7 +1,7 @@
 # stash-actions.tests.ps1
 # Mode: Offline
 # SPEC-8.1  offline, no network: the three stash actions through the shared fixture (dry-run of stash-drop: dryrun-contract.tests.ps1)
-# stash-list / stash-show (read-only) and stash-drop (protected) of synology-git-backend v2.35.0.
+# stash-list / stash-show (read-only) and stash-drop (protected) of synology-git-backend v2.36.0.
 # Scenarios: same as work tree, same as upstream only, differs on both sides, deletion (file gone / file still there),
 # untracked file (stash^3), a stash with no change at all (all_present false). Drop only when all_present, by sha, and the
 # index shift after earlier drops must not drop the wrong stash. ASCII only. Exit: 0 pass, 1 fail.
@@ -29,12 +29,12 @@ $dj = $null; try { $dj = ($d | Select-Object -Last 1) | ConvertFrom-Json } catch
 Check 'describe is JSON' ($null -ne $dj)
 if ($dj) {
     foreach ($n in 'stash-list', 'stash-show', 'stash-drop') { Check "describe capabilities has $n" (@($dj.capabilities) -contains $n) }
-    Check 'describe version is 2.35.0' ($dj.version -eq '2.35.0') "version=$($dj.version)"
+    Check 'describe version is 2.36.0' ($dj.version -eq '2.36.0') "version=$($dj.version)"
 }
-Check 'header version v2.35.0' ($src -match '2\.35\.0')
-Check 'git-queue-sheet SgbQVersion 2.35.0' ([IO.File]::ReadAllText((Join-Path $dir 'git-queue-sheet.ps1')) -match "SgbQVersion\s*=\s*'2\.35\.0'")
-Check 'SKILL.md frontmatter version 2.35.0' ([IO.File]::ReadAllText((Join-Path $dir 'SKILL.md')) -match '(?s)^---.*?2\.35\.0.*?---')
-Check 'README.md has 2.35.0' ([IO.File]::ReadAllText((Join-Path $dir 'README.md')) -match '2\.35\.0')
+Check 'header version v2.36.0' ($src -match '2.36.0')
+Check 'git-queue-sheet SgbQVersion 2.36.0' ([IO.File]::ReadAllText((Join-Path $dir 'git-queue-sheet.ps1')) -match "SgbQVersion\s*=\s*'2.36.0'")
+Check 'SKILL.md frontmatter version 2.36.0' ([IO.File]::ReadAllText((Join-Path $dir 'SKILL.md')) -match '(?s)^---.*?2.36.0.*?---')
+Check 'README.md has 2.36.0' ([IO.File]::ReadAllText((Join-Path $dir 'README.md')) -match '2.36.0')
 
 # ---- fixture ----
 $seed = @{ 'README.md' = "seed`n"; 'f1.txt' = "s1`n"; 'f2.txt' = "s2`n"; 'f3.txt' = "s3`n"; 'f4.txt' = "s4`n"; 'f5.txt' = "s5`n" }

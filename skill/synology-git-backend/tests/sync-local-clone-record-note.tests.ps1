@@ -1,4 +1,4 @@
-# sync-local-clone-record-note.tests.ps1 -- offline tests of the record-note and sync-local-clone actions (v2.35.0).
+# sync-local-clone-record-note.tests.ps1 -- offline tests of the record-note and sync-local-clone actions (v2.36.0).
 # Mode: Offline
 # SPEC-8.6  concurrent operations / git queue sheet: record-note writes one NOTE row; sync-local-clone failures are written to the sheet
 # The sheet is a file-backed fake (SGB_QUEUE_FAKE_FILE); the NAS is the offline fixture (ssh/scp stubs). Nothing leaves the machine.
@@ -91,6 +91,26 @@ try {
     # queue off
     $r = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action record-note -BackendArgs @('-Summary', 's', '-Detail', 'd') -Env @{ SGB_QUEUE = 'off' }
     Check 'Q1 queue off is BLOCKED QUEUE_OFF, not an exception' ((Get-Result $r).code -eq 'QUEUE_OFF' -and (Get-Result $r).status -eq 'BLOCKED') "exit=$($r.ExitCode) $(Txt $r)"
+
+    # -Result FAIL:<CODE> (v2.36.0)
+    $sheet5 = Join-Path $fx.Root 'rn-sheet5.json'
+    $qe5 = @{ SGB_QUEUE_FAKE_FILE = $sheet5; SGB_QUEUE_POLL_SEC = '1'; SGB_QUEUE_BACKLOG = (Join-Path $fx.Root 'rn-backlog5.jsonl') }
+    $r = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action record-note -BackendArgs @('-Summary', 'precheck failed', '-Detail', 'branch=master blocked=a.txt', '-Result', 'FAIL:DIRTY_WORKTREE_AFTER_UPLOAD') -Env $qe5
+    $n5 = @(Read-Sheet $sheet5 | Where-Object { $_.Action -eq 'record-note' })
+    Check 'R1 -Result FAIL:<CODE> exits 0, one row with H = the value, I/J as given' ($r.ExitCode -eq 0 -and $n5.Count -eq 1 -and $n5[0].Result -ceq 'FAIL:DIRTY_WORKTREE_AFTER_UPLOAD' -and $n5[0].Summary -eq 'precheck failed' -and $n5[0].Detail -match 'blocked=a.txt') "exit=$($r.ExitCode) rows=$($n5.Count) $(Txt $r)"
+    foreach ($bad in @('OK abc1234', 'NOTE', 'fail:x', 'FAIL:', 'FAIL:lower', 'FAIL:A B')) {
+        $sh = Join-Path $fx.Root ('rn-bad-' + [Math]::Abs($bad.GetHashCode()) + '.json')
+        $qb = @{ SGB_QUEUE_FAKE_FILE = $sh; SGB_QUEUE_POLL_SEC = '1'; SGB_QUEUE_BACKLOG = (Join-Path $fx.Root 'rn-backlog-bad.jsonl') }
+        $r = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action record-note -BackendArgs @('-Summary', 's', '-Detail', 'd', '-Result', $bad) -Env $qb
+        $g = Get-Result $r
+        $cb = @(Read-Sheet $sh | Where-Object { $_.Action -eq 'record-note' }).Count
+        Check "R2 bad -Result '$bad' is BLOCKED ARGUMENT_INVALID, exit non-zero, no row" ($r.ExitCode -ne 0 -and $g.status -eq 'BLOCKED' -and $g.code -eq 'ARGUMENT_INVALID' -and $cb -eq 0) "exit=$($r.ExitCode) rows=$cb $(Txt $r)"
+    }
+    $bl6 = Join-Path $fx.Root 'rn-backlog6.jsonl'
+    $qe6 = @{ SGB_QUEUE_FAKE_FILE = (Join-Path $fx.Root 'rn-sheet6.json'); SGB_QUEUE_FAKE_FAIL = '1'; SGB_QUEUE_POLL_SEC = '1'; SGB_QUEUE_BACKLOG = $bl6 }
+    $r = Invoke-FixtureBackend -Fixture $fx -Backend $backend -Action record-note -BackendArgs @('-Summary', 'down fail', '-Detail', 'd', '-Result', 'FAIL:REBASE_CONFLICT_ABORTED') -Env $qe6
+    $bl6Txt = if (Test-Path $bl6) { [IO.File]::ReadAllText($bl6) } else { '' }
+    Check 'R3 sheet down: -Result row goes to the backlog with the FAIL:<CODE> result, not NOTE' ($r.ExitCode -eq 0 -and $bl6Txt -match '"s":"FAIL:REBASE_CONFLICT_ABORTED"' -and $bl6Txt -notmatch '"s":"NOTE"') $bl6Txt
 } finally { Remove-OfflineFixture $fx }
 
 # ======================= sync-local-clone (criteria 1, 5-8) =======================
@@ -205,16 +225,16 @@ try {
     Check 'G4 sheet row written for the refusal' ($rw.Count -eq 1 -and $rw[0].Summary -match 'uncommitted') "I=$($rw[0].Summary)"
 } finally { Remove-OfflineFixture $fx6 }
 
-# ======================= version v2.35.0 (criterion 9) =======================
+# ======================= version v2.36.0 (criterion 9) =======================
 $hdr = [regex]::Match($src, '^# synology-git-backend\.ps1\s+\(v([0-9.]+)\)').Groups[1].Value
-Check 'V1 header version comment is 2.35.0' ($hdr -eq '2.35.0') "header=$hdr"
+Check 'V1 header version comment is 2.36.0' ($hdr -eq '2.36.0') "header=$hdr"
 $qsrc = [IO.File]::ReadAllText($module)
 $qv = [regex]::Match($qsrc, "SgbQVersion\s*=\s*'([0-9.]+)'").Groups[1].Value
-Check 'V2 SgbQVersion is 2.35.0' ($qv -eq '2.35.0') "SgbQVersion=$qv"
+Check 'V2 SgbQVersion is 2.36.0' ($qv -eq '2.36.0') "SgbQVersion=$qv"
 $fxv = New-OfflineFixture -SeedFiles @{ 'README.md' = "seed`n" } -Name 'ver'
 try {
     $dv = Txt (Invoke-FixtureBackend -Fixture $fxv -Backend $backend -Action describe)
-    Check 'V3 describe version is 2.35.0' ($dv -match '"version":"2\.35\.0"') $dv
+    Check 'V3 describe version is 2.36.0' ($dv -match '"version":"2\.36\.0"') $dv
 } finally { Remove-OfflineFixture $fxv }
 
 if ($fails -gt 0) { Write-Output "sync-local-clone-record-note.tests: $fails FAIL"; exit 1 }

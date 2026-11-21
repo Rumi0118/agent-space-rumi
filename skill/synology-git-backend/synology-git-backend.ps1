@@ -1,4 +1,7 @@
-# synology-git-backend.ps1  (v2.35.0)
+# synology-git-backend.ps1  (v2.36.0)
+#
+# v2.36.0 (record-note result): record-note takes -Result FAIL:<CODE> so a failure the backend leaves no row for can be written as a
+# FAIL row instead of NOTE; omitted = NOTE; any other value is ARGUMENT_INVALID. Tested by tests/sync-local-clone-record-note.tests.ps1.
 #
 # v2.35.0 (stash inspection): stash-list and stash-show (read-only) and stash-drop (protected, by full sha) compare every file change of a
 # stash (stash^3 untracked files included) with the NAS work tree and the freshly fetched upstream tip; stash-drop drops only when all_present.
@@ -498,7 +501,8 @@ param(
     [string]$BaseCommit,
     [string]$QueueToken,
     [string]$Summary,
-    [string]$Detail
+    [string]$Detail,
+    [Alias('Result')][string]$RecordResult   # not named $Result: PowerShell variables are case-insensitive and other actions assign $result
 )
 
 $ErrorActionPreference = 'Stop'
@@ -520,7 +524,7 @@ if ($Action -eq 'describe') {
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
         capabilities    = @('stash-list','stash-show','stash-drop','status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','git-queue-sheet','queue-hold','queue-release','git-queue-fail-detail','record-note','sync-local-clone')
-        version         = '2.35.0'
+        version         = '2.36.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -1692,16 +1696,19 @@ function Invoke-SgbLocalGit {
     return @{ Code = $c; Out = ((@($o) | ForEach-Object { "$_" }) -join "`n").Trim() }
 }
 
-# ---- record-note (v2.34.0) ---------------------------------------------------------
-# Writes one NOTE row (I = -Summary, J = -Detail, secrets masked) to the git queue sheet; takes no queue turn and no NAS lock.
+# ---- record-note (v2.34.0; -Result v2.36.0) ---------------------------------------------------------
+# Writes one NOTE row (or FAIL:<CODE> when -Result FAIL:<CODE> is given; any other -Result is ARGUMENT_INVALID) (I = -Summary, J = -Detail, secrets masked) to the git queue sheet; takes no queue turn and no NAS lock.
 if ($Action -eq 'record-note') {
     try {
         if (-not (Test-SgbQueueOn)) {
             Write-SgbResult -Status 'BLOCKED' -Code 'QUEUE_OFF' -Message 'the git queue sheet is disabled (SGB_QUEUE=off)' -SafeNext 'unset SGB_QUEUE, then re-run record-note'
         } elseif (-not ([string]$Summary).Trim() -or -not ([string]$Detail).Trim()) {
             Write-SgbResult -Status 'BLOCKED' -Code 'ARGUMENT_INVALID' -Message '-Summary and -Detail are both required for record-note' -SafeNext 'pass -Summary <one line> -Detail <text>'
+        } elseif ($PSBoundParameters.ContainsKey('RecordResult') -and ([string]$RecordResult -cnotmatch '^FAIL:[A-Z0-9_]+$')) {
+            Write-SgbResult -Status 'BLOCKED' -Code 'ARGUMENT_INVALID' -Message '-Result for record-note must be FAIL:<CODE> (CODE = A-Z, 0-9, _)' -SafeNext 'omit -Result to write a NOTE row, or pass -Result FAIL:<CODE>'
         } else {
-            $nc = Invoke-SgbRecordNote -Repo $RemoteRoot -Summary $Summary -Detail $Detail
+            $rn = if ($PSBoundParameters.ContainsKey('RecordResult')) { [string]$RecordResult } else { 'NOTE' }
+            $nc = Invoke-SgbRecordNote -Repo $RemoteRoot -Summary $Summary -Detail $Detail -Result $rn
             Add-SgbSideEffect 'note-row-written'
             Write-SgbResult -Status 'COMPLETED' -Code $nc -SafeNext 'none'
         }

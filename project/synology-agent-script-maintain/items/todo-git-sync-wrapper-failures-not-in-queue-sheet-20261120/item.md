@@ -119,10 +119,10 @@ simply-1 | yes | evidence: todo-git-sync-wrapper-failures-not-in-queue-sheet-202
 7. wrapper 不重複記錄：成功路徑不呼叫 `record-note`；backend 自己會留 FAIL 列的失敗（`sync-upload-ahead` 呼叫本身失敗）wrapper 不呼叫 `record-note`；evidence：同一測試檔的成功與 backend 失敗情境斷言 GREEN（`record-note` 呼叫次數為 0）。
 8. 記錄失敗不影響原結果：wrapper 呼叫 `record-note` 本身失敗（backend 回非 0 或丟例外）時，wrapper 仍回報原本的失敗原因與結束碼，並印出一行 WARN 說明沒記到；evidence：同一測試檔的 record-note 失敗情境斷言 GREEN。
 9. synology-agent-script 的 `SKILL.md` 的 `git-sync-*` 段含一條規則：wrapper 失敗後 agent 自己做的 git 處理也用 `record-note` 記一列；處理失敗（被擋、停手、衝突解不掉）用 `-Result FAIL:<CODE>`、不可只記 `NOTE`；處理成功仍記 `NOTE`；evidence：`skill/synology-agent-script/tests/self/` 新增的內容斷言腳本（RED 先於修改）經 `run-self-tests.ps1` 為 GREEN。
-10. 版本與文件同步：backend 版本升為 v2.35.0——`synology-git-backend.ps1` 標頭、`describe` 的 `version`、`git-queue-sheet.ps1` 的 `$script:SgbQVersion`、`SKILL.md` frontmatter 四處一致；`Synology-git-backend-SPEC.md` 的 `record-note` 列、backend `SKILL.md` 與 `README.md` 都描述 `-Result`；synology-agent-script 的版本、`SKILL.md`、`README.md` 描述新行為且版本一致；evidence：`sync-local-clone-record-note.tests.ps1` 的版本斷言 GREEN、`skill/synology-git-backend/tests/spec-gate/check-sgb-spec.ps1` 結束碼 0 且輸出 `SUMMARY mismatches=0`，記進 item `## Session Log`。
-11. 既有測試不退化：`skill/synology-git-backend/tests/run-offline.ps1` 結束碼 0，`skill/synology-agent-script/tests/git-sync-upload-ahead.tests.ps1` 離線項結束碼 0，兩個 skill 的 `tests/self` 以 `run-self-tests.ps1` 跑，除基線已紅者外全 GREEN；evidence：`script/record-command.ps1` 記進 item `## Session Log` 的輸出。
+10. 版本與文件同步：backend 版本升為 v2.36.0——`synology-git-backend.ps1` 標頭、`describe` 的 `version`、`git-queue-sheet.ps1` 的 `$script:SgbQVersion`、`SKILL.md` frontmatter 四處一致；synology-agent-script 版本升為 v1.8.0——`script/synology-agent-script.ps1` 的 `describe` version 與 `SKILL.md` frontmatter 一致；文件描述由 `tests/self` 內容斷言決定：`skill/synology-git-backend/tests/self/record-note-result-docs.ps1` 斷言 `Synology-git-backend-SPEC.md`、backend `SKILL.md`、`README.md` 三檔都含 `record-note` 與 `-Result` 與 `FAIL:`，`skill/synology-agent-script/tests/self/wrapper-failure-record-docs.ps1` 斷言 wrapper `SKILL.md`、`README.md` 都含 `record-note -Result FAIL:`；兩支腳本 RED 先於修改、修改後 GREEN（結束碼 0）；另 `skill/synology-git-backend/tests/spec-gate/check-sgb-spec.ps1` 結束碼 0 且輸出 `SUMMARY mismatches=0`；evidence 記進 item `## Session Log`。
+11. 既有測試不退化：基線紅名單固定存在 item 的 `## Baseline` 段（Baseline 步驟在修改前跑完下列指令並把每個紅項的名稱與輸出寫進該段，沒有紅項就寫「無」）；修改後 `skill/synology-git-backend/tests/run-offline.ps1` 結束碼 0，`skill/synology-agent-script/tests/git-sync-upload-ahead.tests.ps1` 離線項結束碼 0，兩個 skill 的 `tests/self` 以 `run-self-tests.ps1` 跑，紅的項目必須全部列在 `## Baseline` 段（「已紅」＝修改前基線就紅且名稱列在該段），不在該段的紅項即為 no；evidence：`script/record-command.ps1` 記進 item `## Session Log` 的輸出。
 12. 範圍限制：改動只動 `skill/synology-git-backend/**`、`skill/synology-agent-script/**` 與 `project/synology-agent-script-maintain/**`；evidence：`git diff --name-only cc37b5e6cff609b5b5d01eba6b637a9cf47c4126..<本 run 的 commit>`（commit 記在 item `## State Tracker` 分支表）列出的路徑全在上述三個目錄內，記進 item `## Session Log`。
-13. 發布與安裝後成立（總檢查在發布與安裝之後才跑）：變更已經 synology-git-backend 發布，`verify-published` 對本 run 的 commit 通過；`~/.claude/skills/synology-git-backend` 與 `~/.claude/skills/synology-agent-script` 部署位置的 ps1 `describe` 版本為 2.35.0（wrapper 為其新版本）；evidence：`verify-published` 與兩個 `describe` 輸出，記進 item `## Session Log`。
+13. 發布與安裝後成立（總檢查在發布與安裝之後才跑）：變更已經 synology-git-backend 發布，`verify-published` 對本 run 的 commit 通過；`~/.claude/skills/synology-git-backend` 與 `~/.claude/skills/synology-agent-script` 部署位置的 ps1 `describe` 版本為 2.36.0（wrapper 為 v1.8.0）；evidence：`verify-published` 與兩個 `describe` 輸出，記進 item `## Session Log`。
 14. 實機通過：以真實 backend 對真實「git 排隊」表執行一次 `record-note -Result FAIL:<CODE> -Summary ... -Detail ...`（內容不含密碼）後，表上多出一列 H 欄為該 `FAIL:<CODE>`（表不可用時進 backlog）；evidence：該指令輸出與該列位置（或 backlog）記進 item `## Session Log`。
 
 ### 使用者原話對照表
@@ -148,12 +148,54 @@ simply-1 | yes | evidence: todo-git-sync-wrapper-failures-not-in-queue-sheet-202
 
 `check-contract-ready.ps1`：GREEN: Contract is ready (14 acceptance criteria, 10 correspondence rows)
 
+## Baseline
+
+起點 commit cc37b5e6cff609b5b5d01eba6b637a9cf47c4126（改動前）：
+- synology-git-backend：`run-self-tests` 35/35 綠；`run-offline` 無紅（verify-nasrev 在 HEAD 為 all PASS）。
+- synology-agent-script `run-self-tests` 基線 6 紅：local-readme-matches-remote-noop-confirmed.ps1、nas-leg-msys-warning.ps1、ps1-ascii-and-portability.ps1、skill-md-seven-classifications.ps1、synology-git-backend-invariants-reverified.ps1（以上五支皆 reads outside the repo）、upload-ahead-publish-chain.ps1（FAIL: describe actions differ from the v1.3.9 list，另有 Complete-UploadAlignment checkout 一條，HEAD 也紅）。
+- 實作中發現並修掉的回歸：後端參數 `$Result` 與其他 action 的 `$result` 變數同名（PowerShell 不分大小寫），使 nas-rev-sync 輸出變成 OrderedDictionary、verify-nasrev 9 FAIL；改為 `[Alias('Result')]$RecordResult` 後回綠。
+
 ## State Tracker
 
-- 目前步驟：Contract 草擬
-- 分支表：（待 Plan）
+- 目前步驟：branch backend（b1、b2）execute-item COMPLETE（exec-20261120-gswf-backend，42 項，含 40 項 coverage 由手寫逐 bullet 靜態檢查腳本覆蓋）；已 commit 發布；下一步 wrapper branch（w1）、skill-docs branch（d1）
+- 環境註記：本機 CPU 約 94%（使用者自己的 claude-allow-click／synoremote 常駐），backend 權威 tests/self 的 aggregator 與 git-queue-sheet-v2320 在預設 120 秒上限下判紅（-TimeoutSec 400 全綠 35/35），所以 coverage-pass 展開 40 項 bullet 改走逐項 cov artifact；artifact 放 ~/.claude/executions/cov-artifacts/exec-20261120-gswf-backend/。
+- 事故註記：執行中曾因 export GIT_DIR 汙染 agent-framework clone，已修復並留 backup/polluted-gswf-20261120；之後改用 ~/.claude/.git gitdir 檔 shim（用完即刪），暫用 ~/.claude/commands/asset-set.md 墊片待收尾移除。
+- 分支表：backend（git-queue-sheet.ps1、synology-git-backend.ps1、其 tests／docs／SPEC）；wrapper（synology-agent-script.ps1、tests、stub）；skill-docs（synology-agent-script SKILL.md／README.md，governed asset）
 - 下一步：check-contract-ready、commit、轉資料夾、Contract review
 
 ## Session Log
 
 - 2026-11-20 run 3 開始讀 item 與程式碼；本機 clone 已 ff 到 cc37b5e（起點）。
+- 2026-11-20 發布前 merge origin/master：另一個 session 已先以 v2.35.0 發布 stash-list/stash-show/stash-drop，本 run 的 backend 版本改為 v2.36.0（標頭、describe、SgbQVersion、SKILL frontmatter、相關測試與 cov-10 一併改；Contract 第 10、13 條的版本字樣同步改為 v2.36.0）。只是版本號順延，驗收內容不變。
+- PROJECT-RUN-MARK: start at=2026-11-20T11:07:31+08:00
+
+## Contract review log
+
+Dispatch issued for round 1.
+
+Dispatch issued for round 1.
+
+### Contract review round 1
+
+```text
+contract-review-1 | yes | evidence: item.md 使用者原話段與對照表 | deviation:
+contract-review-2 | no | evidence: item.md ## Contract 驗收標準第 11、10、13 條 | deviation: 第 11 條沒寫基線紅名單位置；第 10 條文件描述沒有判定腳本；第 13 條 wrapper 版本號未寫出
+contract-review-3 | no | evidence: item.md ## Contract 驗收標準第 10、11 條 | deviation: 第 10 條沒說去哪個檔看與什麼算符合；第 11 條沒說在哪看基線與什麼算已紅
+```
+
+Verdict: CONTINUE (round 1, no on question 2,3)
+Script output (exit 1): CONTINUE: round 1, no on question 2,3; amend the Contract (SKILL section 15 point 6), run check-contract-ready.ps1, commit, then -Dispatch for a new fresh reviewer
+
+Dispatch issued for round 2.
+
+### Contract review round 2
+
+```text
+contract-review-1 | yes | evidence: item.md 使用者原話段與原話對照表 | deviation:
+contract-review-2 | yes | evidence: item.md ## Contract 驗收標準 1 至 14 | deviation:
+contract-review-3 | yes | evidence: item.md ## Contract 驗收標準 10、11、13、14 | deviation:
+```
+
+Verdict: PASS (round 2, all three questions yes)
+Script output (exit 0): PASS: round 2, all three questions yes; the Contract is fixed for the run
+Contract hash at PASS: 7ce9ce937113ba5f
