@@ -31,3 +31,7 @@ recovery_note: 本檔案原始內容於盤點時發現已從 items/ 遺失（STA
 
 下列 item 與本項可一起處理，已併入本項（原 item 封存為 `merged-`）：
 - [todo-four-repo-three-layer-sync-script-20261016](../archive/merged-four-repo-three-layer-sync-script-20261016.md)：四個 repo 三層同步檢查＋本機 ff 收斂（需要 repo 清單，即本項的 registry）
+
+## 再次出現
+
+- 2026-11-23（/git-fix session）：又手寫 `C:	mp\gitfix\wr.ps1`／`be.ps1`，在腳本裡寫死 repo→ClonePath（agent-workspace 在 `C:/ClaudeCode/agent-workspace`，其他在 `~/.claude/<repo>`）與 RemoteRoot 對照，才能反覆呼叫 git-sync-*／git-delete-branches／nas-rev-sync。
