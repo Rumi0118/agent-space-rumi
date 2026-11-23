@@ -1,18 +1,23 @@
-# agent-framework：保留 backup/pre-sync-20261123-144330-clone（他人 framework-lifecycle 內容，吸收率 9%）
+# agent-framework：backup/pre-sync-20261123-144330-clone 已以 bundle 結案，v0.14.5 改動未完成、待作者修完再發布
 
 ## 現象
 
-2026-11-23 /close-check-rumi 步驟 3：agent-framework 的 `backup/pre-sync-20261123-144330-clone`（tip `df9c7667`，作者 rumilu，2026-11-20 16:25，主題 `framework-lifecycle: DEAD_JUNCTION takeover, self-replace consent via temp copy ... (v0.14.5; wiki-pull hook 0.2.1)`）三層（clone／NAS／上游）已 SYNCED，但 `branch-absorb.py` 回報只有 5/52 行已在 master（9%）；與 master 的差異為 41 個檔案（+1059/-1547，含 local-queue 等，部分是 master 較新而分支落後造成的反向差異）。`git merge-tree --write-tree master <branch>` 無衝突，但合併會把 master 較新的刪除／改動與分支舊內容混在一起，無法確認是否回退他人新工作。
+2026-11-23 /git-fix Part A 第 9 步：agent-framework 的 `backup/pre-sync-20261123-144330-clone`（tip `df9c7667`，作者 rumilu，2026-11-20 16:25，單一 commit `df9c766 framework-lifecycle: DEAD_JUNCTION takeover, self-replace consent via temp copy, interfering settings report-only docs (v0.14.5; wiki-pull hook 0.2.1)`）三層 SYNCED，`branch-absorb.py` 吸收率 9%（5/52 行，gone-files=3）。
+
+- 此 commit 本身只動 11 檔（+230/-14，`git diff --stat master...<branch>`）；先前記載的「41 檔」是兩點 diff，混入 master 後來的改動。master 的 framework-lifecycle 仍是 v0.14.4，v0.14.5 從未發布。
+- `git merge-tree --write-tree master <branch>` 無衝突（`da98d6af`）。
+- 在暫存 worktree 把 df9c766 cherry-pick 到 master `a408ca8c` 後，跑該 commit 自帶的三個測試：`env-anomaly-docs.ps1` PASS；`deploy-junction-dead.ps1` FAIL（`expected DEAD_JUNCTION, got: JUNCTION_MISMATCH`）；`deploy-self-replace.ps1` FAIL（`output must contain REFUSED and consent` / `must contain 'self-replace: running from temp copy'`）。在分支原 tip `df9c766` 上重跑，兩個 FAIL 都一樣，可見是工作本身沒完成，不是合併造成的。
+- 因工作未完成，不發布；以 wrapper `git-delete-branches -Bundle` 結案：bundle 已驗證可還原，之後才三層刪除分支。輸出：`{"name":"backup/pre-sync-20261123-144330-clone","state":"RETIRED","sha":"df9c76674ac41f4c0beca6b78592482a67326a4a","bundle":"/home/jenkins/git-bundles/agent-framework/backup__pre-sync-20261123-144330-clone-df9c76674ac4.bundle"}`；缺漏行數 47/52。
 
 ```reverify
-check: git -C C:/Users/rumilu/.claude/agent-framework branch --list backup/pre-sync-20261123-144330-clone
-still-true-if: nonempty
+check: grep -c DEAD_JUNCTION C:/Users/rumilu/.claude/agent-framework/skills/framework-lifecycle/script/deploy-item.ps1
+still-true-if: contains 0
 ```
 
 ## 為什麼 agent 不能直接處理
 
-這是別的 session 在 clone 上的未發布 WIP 備份，是否已被 master 上較新版本取代、哪些行仍有價值，只有該作者（framework-lifecycle v0.14.5 那條線）能判斷；盲目合併可能回退 master 上 local-queue 的新改動，盲目刪除可能丟失 DEAD_JUNCTION takeover 邏輯。收尾無人可裁示，故保留分支不動。
+df9c766 自帶的測試在自己的 tip 就失敗：DEAD_JUNCTION 判斷沒生效，self-replace 也沒走 temp copy。要修就得補完 framework-lifecycle 的設計，而這屬於 framework 的正規開發（gate），不在 git-fix 版本對齊的範圍內。
 
 ## 建議下一步
 
-framework-lifecycle 的作者 session 對照 `git diff master...backup/pre-sync-20261123-144330-clone -- skills/framework-lifecycle` 取出仍需要的變更，cherry-pick 到新分支並發布；其餘確認無價值後，以 `git-delete-branches -Bundle -Branches backup/pre-sync-20261123-144330-clone` 結案（會先存 bundle 再刪）。
+framework-lifecycle 維護 session 先從 bundle 取回：`git fetch <bundle 下載到本機的路徑> df9c76674ac41f4c0beca6b78592482a67326a4a:refs/heads/wip/fl-dead-junction-20261123`（bundle 在 NAS `/home/jenkins/git-bundles/agent-framework/backup__pre-sync-20261123-144330-clone-df9c76674ac4.bundle`）。把 df9c766 cherry-pick 到最新 master 上，修 `deploy-item.ps1` 直到 `tests/self/deploy-junction-dead.ps1` 和 `deploy-self-replace.ps1` 都 PASS，再走 gate 發布 v0.14.5。

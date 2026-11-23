@@ -487,7 +487,7 @@
 | [工具缺口：branch-absorb「0/0＝100%」空洞結果會誘發誤刪；git-delete-branches 對僅本地分支回 not-on-nas](items/close-check-rumi-item-20261123-170200-8b4f-branch-absorb-vacuous-100pct-and-delete-branches-not-on-nas.md) | pending |
 | [工具缺口：check-state-items-consistency.ps1 把 items/README.md 判為 LEFTOVER 而 exit 1](items/close-check-rumi-item-20261123-170300-9d6e-consistency-script-leftover-readme-exit1.md) | pending |
 | [兩個 session 同時跑 /close-check-rumi，對同一批分支互相刪除與復原](items/close-check-rumi-item-20261123-150900-c41e-concurrent-close-check-runs-branch-tug-of-war.md) | pending |
-| [agent-framework：保留 backup/pre-sync-20261123-144330-clone（他人 framework-lifecycle 內容，吸收率 9%）](items/close-check-rumi-item-20261123-151500-a7c3-framework-backup-144330-clone-kept-unmerged.md) | pending |
+| [agent-framework：backup/pre-sync-20261123-144330-clone 已以 bundle 結案，v0.14.5 改動未完成、待作者修完再發布](items/close-check-rumi-item-20261123-151500-a7c3-framework-backup-144330-clone-kept-unmerged.md) | pending |
 | [agent-framework 7 條舊分支已 bundle 結案；branch-absorb「0/0＝100%」為空洞結果、另一台機器可能把已刪分支推回](items/close-check-rumi-item-20261123-151600-b8d4-framework-7-branches-bundled-and-absorb-zero-false-100.md) | pending |
 | [surveillance-device-pack-camera-verify：DP#7622/7628 案例未記入 STATE、README 的 SKILL 路徑失效、WorkPlus issue 內含明文帳密](items/close-check-rumi-item-20261123-180000-f2b6-camera-verify-dp7622-7628-unrecorded-stale-skill-path-and-plaintext-creds.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
