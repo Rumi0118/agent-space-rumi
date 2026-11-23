@@ -7,6 +7,8 @@
 ```reverify
 check: nas ls /home/jenkins/agent-workspace/asset-maintain/agent-workspace-maintain/items
 still-true-if: contains todo-01intro-install-update-repair-triad
+check: nas ls /home/jenkins/agent-workspace/asset-maintain/agent-workspace-maintain/items
+still-true-if: contains todo-framework-verify-nas-master-behind-own-upstream-not-reported-20261022
 ```
 
 ## 為什麼 agent 不能直接處理
