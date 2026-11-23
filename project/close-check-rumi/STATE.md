@@ -471,7 +471,6 @@
 | [2026-11-17 步驟 3：agent-workspace 的 29 條殘留分支已以 bundle 關閉（供日後需要時還原）](items/close-check-rumi-item-20261117-105429-b7e1-agent-workspace-29-branches-closed-with-bundle.md) | pending |
 | [2026-11-18 /git-fix：agent-framework 17 條、agent-space-rumi 3 條殘留分支已以 bundle 關閉；`pr-range-evidence` 因 `C:/ClaudeCode/work-af` worktree 保留](items/close-check-rumi-item-20261118-171500-c4d2-git-fix-framework-space-branches-closed-with-bundle.md) | pending |
 | [2026-11-19 步驟 3：agent-workspace 的 pre-sync-clone 與 pyr-wt-backup 分支以 bundle 關閉（供日後還原）](items/close-check-rumi-item-20261119-153000-c4a7-aw-pyramid-backup-branches-closed-as-bundles.md) | pending |
-| [2026-11-19 步驟 3：agent-workspace clone 被執行中的 asset-maintenance session 弄髒，已備份未對齊](items/close-check-rumi-item-20261119-021500-7b3e-aw-clone-dirty-by-live-asset-maintenance-session.md) | pending |
 | [2026-11-19 10206-DT-016 /git-fix：agent-framework 17 條分支以 bundle 關閉；agent-space-rumi 9 條因多機並行收尾又復活、未重刪](items/close-check-rumi-item-20261119-021603-3dbd-gitfix-10206-bundles-and-concurrent-resurrected-branches.md) | pending |
 | [CAM-1963（FC600 16G 卡格式化後用量殘留）的跨輪 log 證據尚未補到 Jira](items/close-check-rumi-item-20261119-021603-a401-cam1963-fc600-format-residual-evidence-not-posted.md) | pending |
 | [2026-11-19 步驟 3：/git-fix 把 agent-space-rumi 3 條、agent-framework 4 條分支以 bundle 關閉，分支收斂到 master 加已記錄的備份](items/close-check-rumi-item-20261119-022354-3045-gitfix-20261119-seven-branches-bundled.md) | pending |
@@ -483,11 +482,16 @@
 | [2026-11-19 MEMORY 計畫表有 8 條待你決定與 6 組衝突，需要使用者另行執行 /memory-consolidate --apply](items/close-check-rumi-item-20261119-133004-a3e8-memory-plan-pending-decisions-need-apply.md) | pending |
 | [2026-11-20 synocam-web-ui-autotest 的 /auto-project-run review 停在 review-7：review-5 的執行指示、9 組合併、範圍外搬移與 review-8 輸出都未完成](items/close-check-rumi-item-20261120-111821-23e4-synocam-autoproj-review-5-8-unfinished.md) | pending |
 | [2026-11-20 10206-DT-016：agent-space-rumi 本機 clone 有 8 條只存在本機的 backup 分支，已打包成 bundle，但 `git branch -D` 被 hook 擋下；另有 4 筆 reverify 誤判 RESOLVED](items/close-check-rumi-item-20261120-111821-6f4f-10206-space-clone-8-local-branches-bundled-delete-blocked.md) | pending |
+| [agent-workspace：保留的 backup/pre-sync-20261123-064350（他人 synocam 未提交檔）與 064230 bundle](items/close-check-rumi-item-20261123-170000-3a1c-aw-kept-backup-pre-sync-064350-synocam-files-and-bundle-064230.md) | pending |
+| [agent-framework：11/02～11/23 的 backup／keep/dangling／wip 分支多數未被完全吸收，未能結案](items/close-check-rumi-item-20261123-170100-5e2d-af-backup-branches-unabsorbed-keep-dangling-and-wip.md) | pending |
+| [工具缺口：branch-absorb「0/0＝100%」空洞結果會誘發誤刪；git-delete-branches 對僅本地分支回 not-on-nas](items/close-check-rumi-item-20261123-170200-8b4f-branch-absorb-vacuous-100pct-and-delete-branches-not-on-nas.md) | pending |
+| [工具缺口：check-state-items-consistency.ps1 把 items/README.md 判為 LEFTOVER 而 exit 1](items/close-check-rumi-item-20261123-170300-9d6e-consistency-script-leftover-readme-exit1.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
 
 | 項目 | 完成日期 | 說明 |
+| [2026-11-19 步驟 3：agent-workspace clone 被執行中的 asset-maintenance session 弄髒，已備份未對齊](archive/close-check-rumi-item-20261119-021500-7b3e-aw-clone-dirty-by-live-asset-maintenance-session.md) | 2026-11-23 | 現象已不成立：reverify（git status --porcelain nonempty）回 RESOLVED，2026-11-23 /close-check-rumi 步驟 3 後 agent-workspace clone 乾淨；該 item 未出現在任何 backup/pre-sync-* 分支 |
 |---|---|---|
 | [本機 agent-knowledge clone 有 3 個追蹤檔被刪除（utils/claude-allow-click），工作區不乾淨](archive/close-check-rumi-item-20261028-111502-e015-local-knowledge-clone-claude-allow-click-deleted.md) | 2026-11-02 | 現象已不成立：本機 agent-knowledge clone 已還原，`git status --porcelain` 無 claude-allow-click（reverify RESOLVED）；後續追蹤見 f9a6
 | [本機 agent-knowledge clone 仍有 3 個 `utils/claude-allow-click` 追蹤檔被刪（2026-10-29 再次觀察）](archive/close-check-rumi-item-20261029-094501-f4d7-local-knowledge-clone-allow-click-deletions-still-present.md) | 2026-11-02 | 現象已不成立：本機 agent-knowledge clone 已還原，`git status --porcelain` 無 claude-allow-click（reverify RESOLVED）；後續追蹤見 f9a6
