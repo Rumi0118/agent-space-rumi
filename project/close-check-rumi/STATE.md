@@ -486,6 +486,7 @@
 | [agent-framework：11/02～11/23 的 backup／keep/dangling／wip 分支多數未被完全吸收，未能結案](items/close-check-rumi-item-20261123-170100-5e2d-af-backup-branches-unabsorbed-keep-dangling-and-wip.md) | pending |
 | [工具缺口：branch-absorb「0/0＝100%」空洞結果會誘發誤刪；git-delete-branches 對僅本地分支回 not-on-nas](items/close-check-rumi-item-20261123-170200-8b4f-branch-absorb-vacuous-100pct-and-delete-branches-not-on-nas.md) | pending |
 | [工具缺口：check-state-items-consistency.ps1 把 items/README.md 判為 LEFTOVER 而 exit 1](items/close-check-rumi-item-20261123-170300-9d6e-consistency-script-leftover-readme-exit1.md) | pending |
+| [兩個 session 同時跑 /close-check-rumi，對同一批分支互相刪除與復原](items/close-check-rumi-item-20261123-150900-c41e-concurrent-close-check-runs-branch-tug-of-war.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
