@@ -1,0 +1,13 @@
+# SPEC
+
+## 網頁
+
+### SynoCam to SynoCI Peer Review 參考頁
+
+- 用途：給 Yuki Chen 填寫 peer review 問卷時閱讀，可直接點開各對話、文件、git 連結（2026-11-24 使用者要求，依 `agent-knowledge/tools/web-builder` 製作）。
+- 網址：http://10.17.173.1/Rumi_tmp/synoci-peer-review/
+- 存放位置：`\\10.17.173.1\web\Rumi_tmp\synoci-peer-review\index.html`（目標端，跟 queue-status 同一處；本機只有暫存稿）。
+- 形式：單一靜態 HTML，沒有排程、背景工作或登入資料，所以不需要 credential-security。
+- 內容來源：整理稿 `reports/2026-peer-review-synoci-yuki.md`；頁尾有資料來源連結，頁內「連結清單」列出原始對話（DM 36755、頻道 353735）、會議記錄、申請書、規格、python-synocamlib。
+- 更新方式：先改整理稿，再照它改 HTML、複製到上方位置，用 `curl` 抓網址跟本機檔比對是否一致。
+- 限制：已排除對話中的帳號密碼；每次更新前都要掃一次密碼字串。
