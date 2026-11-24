@@ -5,7 +5,7 @@
 ### SynoCam to SynoCI Peer Review 參考頁
 
 - 用途：Yuki 幫 Rumi 寫 peer review 時參考，可直接點開各對話、文件、git 連結（2026-11-24 使用者要求，依 `agent-knowledge/tools/web-builder` 製作）。
-- 內容方向（使用者裁示）：SynoCam 開發幾乎是 Yuki 出力，Rumi 是協助角色，語氣不誇大；重點放在「Rumi 寫 code、Yuki review」的來回往來。
+- 內容方向（使用者裁示）：SynoCam 開發幾乎是 Yuki 出力，Rumi 是協助角色，語氣不誇大；重點放在「Rumi 寫 code、Yuki review」。定位是給 Yuki 填問卷用的素材，寫實際工作內容（git 改動：做了哪些功能、改了什麼），不寫對話往來。
 - 網址：http://10.17.173.1/Rumi_tmp/synoci-peer-review/
 - 存放位置：`\\10.17.173.1\web\Rumi_tmp\synoci-peer-review\index.html`（目標端，跟 queue-status 同一處；本機只有暫存稿）。
 - 形式：單一靜態 HTML，沒有排程、背景工作或登入資料，所以不需要 credential-security。

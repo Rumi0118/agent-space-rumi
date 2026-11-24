@@ -20,6 +20,7 @@
   - 限制：MR comment 需 GitLab token 讀不到；週報沒有專門的成果投影片，改列相關報告與簡報。
   - 對話裡有帳號密碼，整理檔已排除。
   - 使用者改方向：是 Yuki 幫 Rumi 寫 peer review；SynoCam 主要是 Yuki 出力，Rumi 是協助角色，不要誇大，著重 Rumi 寫 code 給 Yuki review 的往來。整理稿與網頁已依此重寫（更正：#2309、#2324 的 reviewer 是 Hew、shouhung 等人，不是 Yuki）。
+  - 使用者回饋對話往來寫太多、沒幫助，要改成問卷素材：整理稿與網頁改以 git 實際改動為主（synowebapi MR 1363／1371、synocamlib #2294 的功能清單、review 後的修改），另列 Rumi review Yuki、協助工作、交付後延續、問卷參考表。
   - 一頁式網頁：http://10.17.173.1/Rumi_tmp/synoci-peer-review/（規格見 SPEC），部署後 curl 比對一致、密碼字串掃描無結果。
   - synoagentcli chat 原本報 Missing username：`~/.synoagentcli/setting.json` 補上 hosts.chat.auth（從 office 複製）與 serviceHosts.chat，備份 `setting.json.bak-20261124`。
 - WK46 週報更新暫停中，待續。
