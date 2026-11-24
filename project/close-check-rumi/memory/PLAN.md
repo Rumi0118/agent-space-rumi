@@ -336,3 +336,5 @@
 > 2026-11-23 補註（/close-check-rumi 步驟 2，git-fix 分支收斂 session）：10202-DT-005 於 2026-11-23T17:40:59+0800 重新快照，12 檔，內容與同日 14:47:05 快照逐檔相同（只更新 `_snapshot.txt` 時間戳），無 `_pending-removal.txt`，無機密（redacted=0）；計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
 
 > 2026-11-24 補註（/close-check-rumi 步驟 2）：10202-DT-007 於 2026-11-24T15:47:36+0800 重新快照，73 檔，內容與 2026-11-19T13:17:54 快照相同（逐檔無差異，只更新 `_snapshot.txt` 時間戳），無 `_pending-removal.txt`，無機密（redacted=0）。其餘機器條目與先前補註相同，`--apply` 前仍需先重跑不帶參數的 `/memory-consolidate`。
+
+> 2026-11-24 補註（/close-check-rumi 步驟 2，第二次）：10202-DT-007 於 2026-11-24T16:59:45+0800 重新快照，73 檔，內容與同日 15:47:36 快照逐檔相同（只更新 `_snapshot.txt` 時間戳），沒有 `_pending-removal.txt`，也沒有機密（redacted=0）；計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
