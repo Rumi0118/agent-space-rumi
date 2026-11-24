@@ -491,6 +491,7 @@
 | [agent-framework 7 條舊分支已 bundle 結案；branch-absorb「0/0＝100%」為空洞結果、另一台機器可能把已刪分支推回](items/close-check-rumi-item-20261123-151600-b8d4-framework-7-branches-bundled-and-absorb-zero-false-100.md) | pending |
 | [surveillance-device-pack-camera-verify：DP#7622/7628 案例未記入 STATE、README 的 SKILL 路徑失效、WorkPlus issue 內含明文帳密](items/close-check-rumi-item-20261123-180000-f2b6-camera-verify-dp7622-7628-unrecorded-stale-skill-path-and-plaintext-creds.md) | pending |
 | [synology-git-backend 在 10202-DT-005 沒有 identity config，省略連線參數的呼叫會失敗](items/close-check-rumi-item-20261124-095713-7d3e-sgb-identity-config-missing-on-10202-dt-005.md) | pending |
+| [2026-11-24 /close-check-rumi：agent-space-rumi 本機 clone 的他人未提交 WIP 已備份到 backup/pre-sync-20261124-075348-clone，內容是 synology-agent-script 的未完成修改，需原 session 決定是否併入](items/close-check-rumi-item-20261124-160500-3c7a-aw-space-clone-others-wip-backup-pre-sync-075348-clone.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
