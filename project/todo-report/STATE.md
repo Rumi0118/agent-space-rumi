@@ -13,6 +13,15 @@
 - `fetch-upstream-ref` 對本機 clone 失敗（「not known after fetching origin master」），因為本機 clone 的 origin 是落後的 NAS 主樹，不是上游。
 - 2026-10-27：NAS 主樹已跟上上游（含本專案），本機 clone fast-forward 到 `085d06c`，本機與上游已一致。
 
+### 2026-11-24
+
+- Peer review 素材：使用者要給 Yuki Chen 參考填問卷，整理 SynoCam to SynoCI 合作資料，存 `reports/2026-peer-review-synoci-yuki.md`（時間軸、分工、決策、雙向 code review、成果、連結），尚未傳給 Yuki，由使用者決定是否轉交。
+  - 來源：DM 36755、頻道 353735（含 thread）、2025／2026 會議記錄、細部規格、申請書、python-synocamlib git log（在 NAS clone）、週報。
+  - 限制：MR comment 需 GitLab token 讀不到；週報沒有專門的成果投影片，改列相關報告與簡報。
+  - 對話裡有帳號密碼，整理檔已排除。
+  - synoagentcli chat 原本報 Missing username：`~/.synoagentcli/setting.json` 補上 hosts.chat.auth（從 office 複製）與 serviceHosts.chat，備份 `setting.json.bak-20261124`。
+- WK46 週報更新暫停中，待續。
+
 ### 2026-11-12
 
 - 使用者要求整理 2026 年度報告，目標有兩處：年度表 SNQ 分頁 18～26 列（1AUlbld2etFm7mvMqlyteHfjM2InE8v6#tid=20），以及 HRM 系統表格。
