@@ -1,5 +1,5 @@
 machine=10202-DT-007
-snapshot_at=2026-11-19T13:17:54+0800
+snapshot_at=2026-11-24T15:46:01+0800
 file_count=73
 projects=C--ClaudeCode,C--Users-Synology
-redacted=0 (secret scan found no matches)
+redacted=0 (hits=0)
