@@ -24,6 +24,10 @@ argument-hint: （無需參數）
 
 不論步驟 1 結果為何都執行：`powershell -NoProfile -File "$env:USERPROFILE\.claude\agent-space-rumi\install\script\ensure-hooks.ps1" -Check`（唯讀；若 clone 尚落後，先看步驟 1 結論再判讀），回報每個 hook 的 `REGISTERED` / `UNREGISTERED` / `SCRIPT_MISSING`，另外回報舊路徑殘留 `STALE_REGISTRATION`（舊 data dir 的 hook 註冊，含 v1.10 的 `hooks\permission-lifecycle\hooks\` 子資料夾）與 `STALE_CODE_COPIES`（data dir 及其 `hooks\`、`script\` 子資料夾內的舊 *.ps1 與 *.ps1.basehash）；有 `UNREGISTERED` 或 STALE 時提示改跑 `/space-install`（會移除舊註冊、把舊 *.ps1 搬到 data dir 的 archive）。
 
-## 4. 回報
+## 4. 孤兒掃描
 
-彙整同步狀態、（若有跑到）各部署項目的 junction/檔案狀態與 hook 註冊狀態成一份結構化報告，回報給使用者。不修改任何內容。
+不論步驟 1 結果為何都執行：`powershell -NoProfile -File "$env:USERPROFILE\.claude\skills\framework-lifecycle\script\orphan-scan.ps1" -ClonePath "$env:USERPROFILE\.claude\agent-space-rumi"`（`-ManifestPath` 沿用預設，同時涵蓋 agent-framework 與 agent-space-rumi 兩份 manifest，否則另一份 manifest 登記的部署項目會被誤判成孤兒）。回報 `DEPLOYED-ONLY:`（部署目錄有、manifest 沒登記）與 `SOURCE-ONLY:`（agent-space-rumi clone 有、manifest 沒登記）清單，沒有發現時為一行 `OK:`。本步驟 read-only，只列出，不刪除、不搬移任何東西；清單上的項目怎麼處理是另一個決定。
+
+## 5. 回報
+
+彙整同步狀態、（若有跑到）各部署項目的 junction/檔案狀態、hook 註冊狀態與孤兒掃描清單成一份結構化報告，回報給使用者。不修改任何內容。
