@@ -492,6 +492,11 @@
 | [surveillance-device-pack-camera-verify：DP#7622/7628 案例未記入 STATE、README 的 SKILL 路徑失效、WorkPlus issue 內含明文帳密](items/close-check-rumi-item-20261123-180000-f2b6-camera-verify-dp7622-7628-unrecorded-stale-skill-path-and-plaintext-creds.md) | pending |
 | [synology-git-backend 在 10202-DT-005 沒有 identity config，省略連線參數的呼叫會失敗](items/close-check-rumi-item-20261124-095713-7d3e-sgb-identity-config-missing-on-10202-dt-005.md) | pending |
 | [2026-11-24 /close-check-rumi：agent-space-rumi 本機 clone 的他人未提交 WIP 已備份到 backup/pre-sync-20261124-075348-clone，內容是 synology-agent-script 的未完成修改，需原 session 決定是否併入](items/close-check-rumi-item-20261124-160500-3c7a-aw-space-clone-others-wip-backup-pre-sync-075348-clone.md) | pending |
+| [2026-11-24 步驟 1：synology-agent-script-maintain 的兩筆新待辦（__pycache__ 清除、TempWorktree 後 NAS 主樹快轉）因 LEFTOVER 誤報未發布，全文暫存於此](items/close-check-rumi-item-20261124-165527-d53f-sasm-two-todos-blocked-by-leftover.md) | pending |
+| [space 4 支快照分支被誤判已吸收、無 bundle 刪除（已搶救）；reverify 只查分支導致 8 筆誤判 RESOLVED](items/close-check-rumi-item-20261125-093511-53f0-space-4-branches-deleted-unabsorbed-rescued-and-reverify-gap.md) | pending |
+| [agent-framework 8 支分支以 -Bundle 關閉，未吸收內容待原 session 決定是否合併](items/close-check-rumi-item-20261125-093511-8d6b-framework-8-branches-closed-with-bundle.md) | pending |
+| [佇列狀況網頁的 Office 登入憑證需要使用者本人設定（Posh-SSH、set-cred、帳號）](items/close-check-rumi-item-20261125-093511-8d8a-queue-status-credential-needs-user-set-cred.md) | pending |
+| [local-queue README 第 30 行提到 /auto-project-run（個人 command 出現在共用 skill）](items/close-check-rumi-item-20261125-093511-b34e-local-queue-readme-mentions-auto-project-run.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
