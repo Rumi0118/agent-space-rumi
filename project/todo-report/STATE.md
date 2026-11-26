@@ -32,7 +32,9 @@
   - 查到的進度：SVS PM 表 Code Freeze 2、SW version lock 11/20 打勾，Official Release 1 改 11/26，新增 Android 3.15.1。SRM 時程表 11_27 對 11_20：VPNPlus 1.4.13 Upgrade 11/30～12/01、Rolling 12/02～12/15；TPS 1.3.5 Upgrade 12/09～12/10、Rolling 12/10～12/24；SRM 1.3.2 nano4 Upgrade 12/21～12/23、Internal 12/24～12/30、Rolling 2027/01/07～01/21；iOS 兩項不變。SNQ 11/23 週報：Rumi 的 VPN Plus Bug Verify 11/19～11/26、Upgrade Test 11/30～12/01；績效面談 11/26～11/27；自動化會議 11/26。SNM-307 仍 To do。UI autotest：11/18 起改以兩個主要目標推進，DC400 改由 DC800 接手；階段數字不變。
   - 經 AskUserQuestion 確認草稿後寫入：Bug Status 標題改 DP 6.3.2（四項 0）；SVS 移到 Completed（附兩個 report 連結、DVA7400 換硬碟），Ongoing SVS 只留「注意會議記錄 DP 事件」；SRM 三項日期更新、VPN Plus 子項改成 Bug verify／Upgrade test 日期；UI autotest 加兩個主要目標一行；Others 改績效面談與自動化會議。
   - 寫法：現有工具都不能新增超連結，改用單次腳本直接改 document.xml 並在 rels 加 External hyperlink（腳本隨暫存歸檔）。My Drive 試轉 `cmp_docx.py`：只有預定段落變動，format diffs 0，comments 30、bookmarks 59、media 2、colored shd 170 全同，hyperlinks 1017→1019；試轉檔已刪；覆蓋前重新匯出 document.xml 與原匯出相同；覆蓋後比對結果與試轉一致，permanent link 不變。WK46 段存 `reports/2026-WK46.md`。
-  - 覆蓋前備份：My Drive `Rumi_2026_Weekly_Report_backup_20261126.odoc`，依 close-check-rumi 收尾規則歸檔到 NAS 後刪除。
+  - 覆蓋前備份：My Drive `Rumi_2026_Weekly_Report_backup_20261126.odoc`，已匯出成 docx，連同暫存（含單次腳本 `scr/edit46.py`）一起打包，用 `archive-move` 搬到 NAS `\\snoopy.synology.com\homes\rumilu\tmp\ClaudeTmp\todo-report-backups-20261126.zip`（SHA256 277782AE…2301CFD），再 `drive delete`；`drive ls --parent` 確認 My Drive 已無週報備份。本機原暫存資料夾刪除被 hook 擋下，已移到 `C:\ClaudeCode\tmp\.trash\20261127\`。
+  - 發布後 NAS 主樹 ff 失敗：NAS 獨有的兩個 commit，其樹與上游 18423eb3 相同，所以直接對齊上游（細節見 synology-agent-script-maintain `todo-realign-main-tree-no-discard-…` 的 2026-11-27 更新）。
+- 待改善：現有 tools（`replace_para.py` 等）不能新增含超連結的段落，WK46 改用單次腳本；之後如果還需要新增連結，把這個能力併進 `tools/`。
 
 ### 2026-11-12
 

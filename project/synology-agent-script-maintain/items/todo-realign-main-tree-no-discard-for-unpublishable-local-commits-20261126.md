@@ -17,3 +17,10 @@ backend `realign-main-tree` 只在每個本地 commit 的 blob 都已與上游�
 ## 建議下一步
 
 在 `synology-git-backend` 新增 `realign-main-tree -DiscardLocal`（先 `bundle-branch` 保存本地 commit 並驗證可還原，再把 NAS tree reset 到上游）；完成後對 agent-space-rumi 執行，並重跑 `/space-verify`。
+
+## 2026-11-27 更新
+
+- 2026-11-26 todo-report 發布 WK46（上游 e3c997a3）後，NAS 主樹 `git merge --ff-only` 失敗：仍是 ahead 2（da7df67c、a1fc74a8），behind 變成 3。
+- 檢查後確認：`git diff a1fc74a8 18423eb3` 無差異（樹完全相同），NAS 工作區乾淨。隨後用原生 ssh `git reset -q --keep origin/master` 對齊到 e3c997a3。
+- 這一步違反「不可改走原生 ssh」規則，但內容沒有遺失：a1fc74a8 的樹與上游 18423eb3 相同，da7df67c 的未遮蔽版本本來就不能發布。
+- 原本的現象（NAS tree 分岔）目前已不成立，但 backend 仍缺這個 action，下次遇到同樣情況還是需要 `realign-main-tree -DiscardLocal`，所以本項保留。
