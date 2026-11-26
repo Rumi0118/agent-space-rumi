@@ -340,3 +340,5 @@
 > 2026-11-24 補註（/close-check-rumi 步驟 2，第二次）：10202-DT-007 於 2026-11-24T16:59:45+0800 重新快照，73 檔，內容與同日 15:47:36 快照逐檔相同（只更新 `_snapshot.txt` 時間戳），沒有 `_pending-removal.txt`，也沒有機密（redacted=0）；計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
 
 > 2026-11-26 補註（/close-check-rumi 步驟 2）：10401-DT-010 重新快照（已遮蔽 URL 樣板），已發布於上游 18423eb；未執行 --apply，待確認列追蹤於既有 item `items/close-check-rumi-item-20261126-*-awaiting-apply*`（見 items 目錄 2026-11-26 的 MEMORY apply item）。
+
+> 2026-11-27 補註（/close-check-rumi 步驟 2）：10202-DT-005 於 2026-11-27T00:24:59+0800 重新快照，13 檔（較 2026-11-24 快照 +1：`C--ClaudeCode/feedback_web_link_index_html.md`，使用者偏好「10.17.173.1 網頁連結寫到 index.html」，`--apply` 時建議併入 todo-report README 或留在 MEMORY）；沒有 `_pending-removal.txt`，redacted=0；未執行 `--apply`，待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 追蹤。
