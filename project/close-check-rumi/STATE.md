@@ -502,11 +502,12 @@
 | [2026-11-26 待使用者另行執行 /memory-consolidate --apply；另有 ws2 [C1] 寫回未發布、gate-qa round-1 未記錄、review-7 的 agent-framework governed 檔需單次授權](items/close-check-rumi-item-20261126-142534-f5b7-memory-plan-needs-apply-and-misc-unpublished-writebacks.md) | pending |
 | [agent-framework 本機 clone 被另一個進行中的 session 切到 dsm-adopt 分支，framework-install 部署項 MISMATCH](items/close-check-rumi-item-20261126-153001-4a1c-framework-clone-held-by-live-session.md) | pending |
 | [C:\ClaudeCode\pr（80MB project-run 暫存）未清理，且先前 project-run 發布未跑 verify-published](items/close-check-rumi-item-20261126-153002-7e2d-pr-scratch-and-verify-published.md) | pending |
-| [2026-11-26/27 收尾同步留下的 backup 分支，以及 Part A 步驟 9 對舊備份分支尚未吸收／結案](items/close-check-rumi-item-20261127-101500-b1a1-backup-branches-from-1126-run-and-old-unabsorbed.md) | pending |
+| [2026-11-26/27 收尾同步留下的 backup 分支，以及 Part A 步驟 9 對舊備份分支尚未吸收／結案](archive/close-check-rumi-item-20261127-101500-b1a1-backup-branches-from-1126-run-and-old-unabsorbed.md) | 已解決（2026-11-27 reverify.py RESOLVED：四 repo `git-sync-branches` 皆只剩 master；分支已 bundle 或確認吸收後結案，見 [[close-check-rumi-item-20261127-010135-e0ed-gitfix-20261127-branches-closed-with-bundle]]） |
 | [Synology SSL VPN Client 安裝介面切換英文系統語系後仍顯示簡體中文，尚未解決](items/close-check-rumi-item-20261127-101600-c2b2-installer-language-still-zh-hans-after-switch.md) | pending |
 | [synology-git-backend 的強制旗標與忽略噪音旗標被 hook 擋下，收尾自動流程遇到 BASELINE_REFUSED／NOISE_REFUSED 只能走替代路徑](items/close-check-rumi-item-20261127-101700-d3c3-sgb-guard-overrides-need-user-authorization.md) | pending |
 | [agent-workspace 在 10202-DT-005 沒有本機 clone，`git-sync-branches` 無法檢查其分支三層狀態](items/close-check-rumi-item-20261127-101800-e4d4-agent-workspace-no-local-clone-branches-unchecked.md) | pending |
 | [check-state-items-consistency.ps1 把 items/README.md 與 archive/README.md 誤判為 LEFTOVER，收尾步驟 6 永遠 exit 1](items/close-check-rumi-item-20261127-101900-f5e5-consistency-script-readme-false-leftover.md) | pending |
+| [2026-11-27 git-fix 收掉的分支：bundle 路徑清單，供原作者取回未併入的內容](items/close-check-rumi-item-20261127-010135-e0ed-gitfix-20261127-branches-closed-with-bundle.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
