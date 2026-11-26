@@ -344,3 +344,5 @@
 > 2026-11-27 補註（/close-check-rumi 步驟 2）：10202-DT-005 於 2026-11-27T00:24:59+0800 重新快照，13 檔（較 2026-11-24 快照 +1：`C--ClaudeCode/feedback_web_link_index_html.md`，使用者偏好「10.17.173.1 網頁連結寫到 index.html」，`--apply` 時建議併入 todo-report README 或留在 MEMORY）；沒有 `_pending-removal.txt`，redacted=0；未執行 `--apply`，待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 追蹤。
 
 > 2026-11-27 補註（/close-check-rumi 步驟 2）：10202-DT-007 於 2026-11-27T00:32:43+0800 重新快照，73 檔（C--ClaudeCode 31、C--Users-Synology 42），內容與上游前次快照逐檔相同（只更新 `_snapshot.txt` 時間戳），沒有 `_pending-removal.txt`，無機密（redacted=0）。四台機器快照都在 14 天內（10202-DT-005 2026-11-27、10206-DT-016 2026-11-20、10401-DT-010 2026-11-26），無缺快照機器；計畫表無新增待確認列，既有待確認列仍待另行執行 `/memory-consolidate --apply`。
+
+> 2026-11-27 補註（/close-check-rumi 步驟 2）：10202-DT-005 重新快照，13 檔，內容與前次逐檔相同，無機密（redacted=0），無 `_pending-removal.txt`；計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
