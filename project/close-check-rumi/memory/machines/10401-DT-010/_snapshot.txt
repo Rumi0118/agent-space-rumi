@@ -1,5 +1,3 @@
 machine=10401-DT-010
-snapshot_at=2026-11-23T14:40:48+0800
+snapshot_at=2026-11-26T14:32:50+0800
 file_count=74
-projects=C--ClaudeCode
-redacted=2 (MEMORY.md, feedback_gitlab_secret_scanner_url_pattern.md)

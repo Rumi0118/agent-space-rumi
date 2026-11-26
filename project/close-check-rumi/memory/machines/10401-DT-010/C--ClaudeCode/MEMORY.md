@@ -49,7 +49,7 @@
 - [DS916+ SSH 連線資訊](reference_ds916_ssh_connection.md) — host/port/user/sudo 模式/config 路徑，read-only 政策
 - [CONTRACT enforcement plan：QA 稽核立場](feedback_contract_enforcement_qa_audit_stance.md) — 處理此 plan 時固定 QA 角色，不可跳過/簡化驗證，agent 易漂回 develop 心態需反覆自我提醒
 - [別碰其他 session 正在進行的 commit](feedback_dont_touch_other_sessions_commit.md) — push 被別人未解決的舊 commit 卡住時不可自己改/rebase 繞過，留給對方或使用者處理；補充：修自己的卡住 commit 若夾帶別人 commit 被連帶 rebase+push，要老實回報
-- [GitLab secret scanner 擋 URL 樣板](feedback_gitlab_secret_scanner_url_pattern.md) — git.synology.inc pre-receive hook 連佔位符 URL（[REDACTED]@host）都擋，文件要改用文字描述
+- [GitLab secret scanner 擋 URL 樣板](feedback_gitlab_secret_scanner_url_pattern.md) — git.synology.inc pre-receive hook 連佔位符 URL（[REDACTED-URL]@host）都擋，文件要改用文字描述
 - [git-publish 需先 status 再帶 -Paths](feedback_git_publish_requires_paths_scope.md) — script 已印警告仍放行 git add -A，夾帶別人未 commit 變更一起 push，publish 前必查 status + 限定 -Paths
 - [/close Intent4 三分法＋收尾接續/wiki-save](feedback_close_intent4_archive_then_delete_local.md) — 有價值預設依taxonomy封存是個人MEMORY既定做法；收尾直接執行/wiki-save不用先判斷有沒有價值，wiki-save自己會判斷
 - [synology-agent-workspace config 路徑](reference_synology_agent_workspace_config_paths.md) — 本機 skillsManagerPath/synologyGitBackendPath 正確值，遷移後 config.json 預設值對不上實際安裝位置
