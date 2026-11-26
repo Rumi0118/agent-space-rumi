@@ -482,8 +482,8 @@
 | [2026-11-19 MEMORY 計畫表有 8 條待你決定與 6 組衝突，需要使用者另行執行 /memory-consolidate --apply](items/close-check-rumi-item-20261119-133004-a3e8-memory-plan-pending-decisions-need-apply.md) | pending |
 | [2026-11-20 synocam-web-ui-autotest 的 /auto-project-run review 停在 review-7：review-5 的執行指示、9 組合併、範圍外搬移與 review-8 輸出都未完成](items/close-check-rumi-item-20261120-111821-23e4-synocam-autoproj-review-5-8-unfinished.md) | pending |
 | [2026-11-20 10206-DT-016：agent-space-rumi 本機 clone 有 8 條只存在本機的 backup 分支，已打包成 bundle，但 `git branch -D` 被 hook 擋下；另有 4 筆 reverify 誤判 RESOLVED](archive/close-check-rumi-item-20261120-111821-6f4f-10206-space-clone-8-local-branches-bundled-delete-blocked.md) | 已解決（2026-11-26：reverify 判 RESOLVED，本機與上游已無對應 backup 分支）|
-| [agent-workspace：保留的 backup/pre-sync-20261123-064350（他人 synocam 未提交檔）與 064230 bundle](items/close-check-rumi-item-20261123-170000-3a1c-aw-kept-backup-pre-sync-064350-synocam-files-and-bundle-064230.md) | pending |
-| [agent-framework：11/02～11/23 的 backup／keep/dangling／wip 分支多數未被完全吸收，未能結案](items/close-check-rumi-item-20261123-170100-5e2d-af-backup-branches-unabsorbed-keep-dangling-and-wip.md) | pending |
+| [agent-workspace：保留的 backup/pre-sync-20261123-064350（他人 synocam 未提交檔）與 064230 bundle](archive/close-check-rumi-item-20261123-170000-3a1c-aw-kept-backup-pre-sync-064350-synocam-files-and-bundle-064230.md) | resolved 2026-11-27：reverify.py 判 RESOLVED，該 backup/pre-sync 分支在 clone 已不存在（git-fix 已以 -Bundle 或吸收結案，bundle 留 NAS） |
+| [agent-framework：11/02～11/23 的 backup／keep/dangling／wip 分支多數未被完全吸收，未能結案](archive/close-check-rumi-item-20261123-170100-5e2d-af-backup-branches-unabsorbed-keep-dangling-and-wip.md) | resolved 2026-11-27：reverify.py 判 RESOLVED，該 backup/pre-sync 分支在 clone 已不存在（git-fix 已以 -Bundle 或吸收結案，bundle 留 NAS） |
 | [工具缺口：branch-absorb「0/0＝100%」空洞結果會誘發誤刪；git-delete-branches 對僅本地分支回 not-on-nas](items/close-check-rumi-item-20261123-170200-8b4f-branch-absorb-vacuous-100pct-and-delete-branches-not-on-nas.md) | pending |
 | [工具缺口：check-state-items-consistency.ps1 把 items/README.md 判為 LEFTOVER 而 exit 1](items/close-check-rumi-item-20261123-170300-9d6e-consistency-script-leftover-readme-exit1.md) | pending |
 | [兩個 session 同時跑 /close-check-rumi，對同一批分支互相刪除與復原](items/close-check-rumi-item-20261123-150900-c41e-concurrent-close-check-runs-branch-tug-of-war.md) | pending |
@@ -515,6 +515,8 @@
 | [agent-space-rumi 的 backup/pre-sync-20261127-003802 以 bundle 封存（吸收 46%），且本機 clone 在備份分支 SYNCED 前已對齊](items/close-check-rumi-item-20261127-005955-29d5-space-pre-sync-20261127-bundle-and-align-before-synced.md) | pending |
 | [check-state-items-consistency.ps1 把 items/README.md 回報為 LEFTOVER 並 exit 1，synology-agent-script-maintain 的新待辦因此沒有發布](items/close-check-rumi-item-20261127-005955-dd9d-consistency-script-items-readme-leftover-blocks-sasm-todo-publish.md) | pending |
 | [本機 C:\ClaudeCode\tmp\.trash\20261127 有被 hook 擋下刪除而移入的檔案，待清理](items/close-check-rumi-item-20261127-005955-ed61-local-trash-20261127-pending-cleanup.md) | pending |
+| [部署層有 5 個 skill 不在任何 manifest（grill-me、grilling、qa-checklist-generator、synoagentcli、tdd）](items/close-check-rumi-item-20261127-230000-a1f3-deployed-only-skills-not-in-manifest.md) | pending |
+| [本機殘留：stmv 暫存目錄與 .trash，以及兩份投影片實際渲染待目視](items/close-check-rumi-item-20261127-230100-c7d2-local-leftovers-stmv-trash-and-slide-render-check.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
