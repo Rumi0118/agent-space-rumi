@@ -517,6 +517,8 @@
 | [本機 C:\ClaudeCode\tmp\.trash\20261127 有被 hook 擋下刪除而移入的檔案，待清理](items/close-check-rumi-item-20261127-005955-ed61-local-trash-20261127-pending-cleanup.md) | pending |
 | [部署層有 5 個 skill 不在任何 manifest（grill-me、grilling、qa-checklist-generator、synoagentcli、tdd）](items/close-check-rumi-item-20261127-230000-a1f3-deployed-only-skills-not-in-manifest.md) | pending |
 | [本機殘留：stmv 暫存目錄與 .trash，以及兩份投影片實際渲染待目視](items/close-check-rumi-item-20261127-230100-c7d2-local-leftovers-stmv-trash-and-slide-render-check.md) | pending |
+| [agent-workspace 四個以 bundle 關閉的分支含未吸收提交](items/close-check-rumi-item-20261127-023455-a3c7-agent-workspace-bundled-branches-unabsorbed-commits.md) | pending |
+| [check-state-items-consistency 的 LEFTOVER 把 items/README.md 與 archive/README.md 誤判為重複，exit 恆為 1](items/close-check-rumi-item-20261127-023611-d5e1-state-consistency-leftover-readme-false-positive.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
