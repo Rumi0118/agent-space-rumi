@@ -346,3 +346,5 @@
 > 2026-11-27 補註（/close-check-rumi 步驟 2）：10202-DT-007 於 2026-11-27T00:32:43+0800 重新快照，73 檔（C--ClaudeCode 31、C--Users-Synology 42），內容與上游前次快照逐檔相同（只更新 `_snapshot.txt` 時間戳），沒有 `_pending-removal.txt`，無機密（redacted=0）。四台機器快照都在 14 天內（10202-DT-005 2026-11-27、10206-DT-016 2026-11-20、10401-DT-010 2026-11-26），無缺快照機器；計畫表無新增待確認列，既有待確認列仍待另行執行 `/memory-consolidate --apply`。
 
 > 2026-11-27 補註（/close-check-rumi 步驟 2）：10202-DT-005 重新快照，13 檔，內容與前次逐檔相同，無機密（redacted=0），無 `_pending-removal.txt`；計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
+
+> 2026-11-27 補註（/close-check-rumi 步驟 2）：10401-DT-010 重新快照，74 檔，內容與上次快照逐檔相同（只有既有 2 處 `[REDACTED]`，只更新 `_snapshot.txt` 時間戳），沒有 `_pending-removal.txt`；計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。

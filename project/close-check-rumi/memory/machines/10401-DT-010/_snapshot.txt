@@ -1,3 +1,5 @@
 machine=10401-DT-010
-snapshot_at=2026-11-26T14:32:50+0800
+snapshot_at=2026-11-27T00:55:58+0800
 file_count=74
+projects=C--ClaudeCode
+redacted=0 (secret scan found no matches)
