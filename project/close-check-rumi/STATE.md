@@ -500,6 +500,8 @@
 | [2026-11-26 步驟 3：agent-framework 與 agent-workspace 各留一條 backup/pre-sync-20261126 備份分支，待原 session 認領](items/close-check-rumi-item-20261126-142531-bf10-backup-pre-sync-20261126-two-leftover-branches.md) | pending |
 | [2026-11-26 token-saving：todo-over-limit-row-needs-fragment-cut-20261110 以 BLOCKED 收尾，等待 todo-local-queue-skill-version-not-bumped-20261126](items/close-check-rumi-item-20261126-142533-8592-todo-over-limit-row-blocked-by-local-queue-skill-version-20261126.md) | pending |
 | [2026-11-26 待使用者另行執行 /memory-consolidate --apply；另有 ws2 [C1] 寫回未發布、gate-qa round-1 未記錄、review-7 的 agent-framework governed 檔需單次授權](items/close-check-rumi-item-20261126-142534-f5b7-memory-plan-needs-apply-and-misc-unpublished-writebacks.md) | pending |
+| [agent-framework 本機 clone 被另一個進行中的 session 切到 dsm-adopt 分支，framework-install 部署項 MISMATCH](items/close-check-rumi-item-20261126-153001-4a1c-framework-clone-held-by-live-session.md) | pending |
+| [C:\ClaudeCode\pr（80MB project-run 暫存）未清理，且先前 project-run 發布未跑 verify-published](items/close-check-rumi-item-20261126-153002-7e2d-pr-scratch-and-verify-published.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成

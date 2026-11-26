@@ -250,7 +250,7 @@
 | 2026-11-16 | 2026-11-16 結案（/project-run，gate qa 第 1 輪全是＝PASS）：permission-lifecycle test-layout 紅——skill 根目錄殘留的 execution-log.jsonl／deny-log.jsonl 已搬到 data dir 封存（未刪除），根因、data dir 解析與 stray 檢查評估寫入 item，其他電腦跑 test-layout 另開 todo | [archive/done-permission-lifecycle-test-layout-stray-jsonl-at-skill-root-20261116/item.md](archive/done-permission-lifecycle-test-layout-stray-jsonl-at-skill-root-20261116/item.md) |
 | 2026-11-19 | 2026-11-19 結案（/project-run，gate qa 第 2 輪 PASS）：synology-git-backend v2.34.0 新增 `sync-local-clone`（發布後安全對齊本機 clone，失敗寫「git 排隊」表）與 `record-note`（補寫一列 NOTE，遮密碼），併入 close-check-rumi「三處記錄」；發布 commit daee833／525e6e5／a772ce6／73b809e | [archive/done-sgb-sync-local-clone-and-record-note-20261119/item.md](archive/done-sgb-sync-local-clone-and-record-note-20261119/item.md) |
 
-## 待辦索引表（86 項）
+## 待辦索引表（87 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -340,6 +340,7 @@
 | 2026-11-19 | check-state-items-consistency 把 items/README.md 判成 LEFTOVER（基準線已紅） | [todo-consistency-leftover-items-readme-false-positive-20261119](items/todo-consistency-leftover-items-readme-false-positive-20261119.md) |
 | 2026-11-20 | git-sync-upload-ahead 在 wrapper 層失敗（預檢分岔/dirty、上傳後對齊失敗）時 git 排隊表沒有紀錄；提案 queue-hold/queue-release 包整段＋release 收結果（simply-check PASS，待裁決） | [todo-git-sync-wrapper-failures-not-in-queue-sheet-20261120](items/todo-git-sync-wrapper-failures-not-in-queue-sheet-20261120/item.md) |
 | 2026-11-24 | 把「在 maintain 專案記錄 item」流程寫成腳本 | [todo-script-record-maintain-item-flow-20261124](items/todo-script-record-maintain-item-flow-20261124.md) |
+| 2026-11-26 | realign-main-tree 沒有「丟棄無法發布的 NAS 本地 commit」選項，agent-space-rumi NAS tree 卡在 ahead 2 / behind 1 | [todo-realign-main-tree-no-discard-for-unpublishable-local-commits-20261126](items/todo-realign-main-tree-no-discard-for-unpublishable-local-commits-20261126.md) |
 
 ## Blockers
 
