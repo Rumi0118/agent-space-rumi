@@ -1,5 +1,5 @@
 machine=10202-DT-005
-snapshot_at=2026-11-27T00:38:57+0800
+snapshot_at=2026-11-27T02:20:33+0800
 file_count=13
 projects=C--ClaudeCode
 redacted=0 (secret scan found no matches)
