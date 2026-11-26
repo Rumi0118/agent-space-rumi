@@ -387,7 +387,7 @@
 | [agent-framework 本機 clone DIRTY：local-queue 3 個檔案未發布，/framework-install 拒絕](archive/close-check-rumi-item-20261030-114500-a1f3-framework-clone-dirty-3-local-queue-files-unpublished.md) | 已解決（2026-11-02：reverify.py 判 RESOLVED；本機 clone 已於 close-check-rumi 步驟 3 對齊 NAS，獨有內容改存備份分支並由新待辦追蹤） |
 | [agent-space-rumi 本機 clone DIRTY：auto-project-run 4 個他人檔案未發布，/space-install 拒絕](archive/dropped-close-check-rumi-item-20261030-114600-b2c4-space-clone-dirty-4-files-not-mine-install-refused.md) | 已解決（2026-10-31 dropped：本機 space clone 已於 2026-10-31 快轉到 8c27a1f 且乾淨，space-install 已補部署兩個 command，重驗 git status 無 auto-project-run 髒檔） |
 | [NAS 端他人 WIP 未同步：agent-workspace 4 個未 push commit、agent-space-rumi 未追蹤 tarball](archive/close-check-rumi-item-20261030-114700-c3d5-nas-peer-wip-aw-unpushed-commits-and-space-tarball.md) | 已解決 2026-11-03：NAS agent-workspace `git status --porcelain` 為空、HEAD 2f6cd843＝origin/master（ahead 0／behind 0），他人 WIP 已由 git-fix 存入備份分支 backup/pre-sync-20261103-013500 後對齊（reverify.py RESOLVED） |
-| [agent-workspace-maintain run 模式收尾：9 項待裁決、3 項未跑，需 Opus review 輪](items/close-check-rumi-item-20261030-123000-d4e6-aw-maintain-run-9-pending-3-unrun-needs-review.md) | pending |
+| [agent-workspace-maintain run 模式收尾：9 項待裁決、3 項未跑，需 Opus review 輪](archive/close-check-rumi-item-20261030-123000-d4e6-aw-maintain-run-9-pending-3-unrun-needs-review.md) | 已解決 2026-11-27：reverify 重驗，NAS items 目錄已無該兩個未跑 item，現象不成立 |
 | [步驟 4 再次確認：framework 本機 clone DIRTY，/framework-install 拒絕](archive/close-check-rumi-item-20261030-123100-e7a1-framework-install-refused-dirty-lad-v0100-still-unpublished.md) | 已解決（2026-10-30 重驗：reverify RESOLVED，本機 agent-framework clone `git status --short` 已無 local-ai-delegate 異動，sync-status=OK，/framework-install 本輪已執行） |
 | [asset-maintenance /auto-project-run review-4 沒切本地 task、cov-23 PASS 未回收](items/close-check-rumi-item-20261030-155000-cd11-asset-maintenance-review4-cut-skipped-cov23-pass-uncollected.md) | pending |
 | [NAS agent-workspace 仍與上游分岔（7 個獨有 commit），有他人 WIP](archive/close-check-rumi-item-20261030-155100-e0c4-aw-nas-diverged-7-unique-commits-peer-wip-20261030-1544.md) | 已解決 2026-11-03：NAS agent-workspace `git status --porcelain` 為空、HEAD 2f6cd843＝origin/master（ahead 0／behind 0），他人 WIP 已由 git-fix 存入備份分支 backup/pre-sync-20261103-013500 後對齊（reverify.py RESOLVED） |
@@ -487,10 +487,10 @@
 | [工具缺口：branch-absorb「0/0＝100%」空洞結果會誘發誤刪；git-delete-branches 對僅本地分支回 not-on-nas](items/close-check-rumi-item-20261123-170200-8b4f-branch-absorb-vacuous-100pct-and-delete-branches-not-on-nas.md) | pending |
 | [工具缺口：check-state-items-consistency.ps1 把 items/README.md 判為 LEFTOVER 而 exit 1](items/close-check-rumi-item-20261123-170300-9d6e-consistency-script-leftover-readme-exit1.md) | pending |
 | [兩個 session 同時跑 /close-check-rumi，對同一批分支互相刪除與復原](items/close-check-rumi-item-20261123-150900-c41e-concurrent-close-check-runs-branch-tug-of-war.md) | pending |
-| [agent-framework：backup/pre-sync-20261123-144330-clone 已以 bundle 結案，v0.14.5 改動未完成、待作者修完再發布](items/close-check-rumi-item-20261123-151500-a7c3-framework-backup-144330-clone-kept-unmerged.md) | pending |
+| [agent-framework：backup/pre-sync-20261123-144330-clone 已以 bundle 結案，v0.14.5 改動未完成、待作者修完再發布](archive/close-check-rumi-item-20261123-151500-a7c3-framework-backup-144330-clone-kept-unmerged.md) | 已解決 2026-11-27：reverify 重驗，deploy-item.ps1 已含 DEAD_JUNCTION（v0.14.5 已發布） |
 | [agent-framework 7 條舊分支已 bundle 結案；branch-absorb「0/0＝100%」為空洞結果、另一台機器可能把已刪分支推回](items/close-check-rumi-item-20261123-151600-b8d4-framework-7-branches-bundled-and-absorb-zero-false-100.md) | pending |
 | [surveillance-device-pack-camera-verify：DP#7622/7628 案例未記入 STATE、README 的 SKILL 路徑失效、WorkPlus issue 內含明文帳密](items/close-check-rumi-item-20261123-180000-f2b6-camera-verify-dp7622-7628-unrecorded-stale-skill-path-and-plaintext-creds.md) | pending |
-| [synology-git-backend 在 10202-DT-005 沒有 identity config，省略連線參數的呼叫會失敗](items/close-check-rumi-item-20261124-095713-7d3e-sgb-identity-config-missing-on-10202-dt-005.md) | pending |
+| [synology-git-backend 在 10202-DT-005 沒有 identity config，省略連線參數的呼叫會失敗](archive/close-check-rumi-item-20261124-095713-7d3e-sgb-identity-config-missing-on-10202-dt-005.md) | 已解決 2026-11-27：10202-DT-005 已建立 %APPDATA%\synology-git-backend\config.json（reverify 結果 exit 0） |
 | [2026-11-24 /close-check-rumi：agent-space-rumi 本機 clone 的他人未提交 WIP 已備份到 backup/pre-sync-20261124-075348-clone，內容是 synology-agent-script 的未完成修改，需原 session 決定是否併入](items/close-check-rumi-item-20261124-160500-3c7a-aw-space-clone-others-wip-backup-pre-sync-075348-clone.md) | pending |
 | [2026-11-24 步驟 1：synology-agent-script-maintain 的兩筆新待辦（__pycache__ 清除、TempWorktree 後 NAS 主樹快轉）因 LEFTOVER 誤報未發布，全文暫存於此](items/close-check-rumi-item-20261124-165527-d53f-sasm-two-todos-blocked-by-leftover.md) | pending |
 | [space 4 支快照分支被誤判已吸收、無 bundle 刪除（已搶救）；reverify 只查分支導致 8 筆誤判 RESOLVED](items/close-check-rumi-item-20261125-093511-53f0-space-4-branches-deleted-unabsorbed-rescued-and-reverify-gap.md) | pending |
@@ -502,6 +502,11 @@
 | [2026-11-26 待使用者另行執行 /memory-consolidate --apply；另有 ws2 [C1] 寫回未發布、gate-qa round-1 未記錄、review-7 的 agent-framework governed 檔需單次授權](items/close-check-rumi-item-20261126-142534-f5b7-memory-plan-needs-apply-and-misc-unpublished-writebacks.md) | pending |
 | [agent-framework 本機 clone 被另一個進行中的 session 切到 dsm-adopt 分支，framework-install 部署項 MISMATCH](items/close-check-rumi-item-20261126-153001-4a1c-framework-clone-held-by-live-session.md) | pending |
 | [C:\ClaudeCode\pr（80MB project-run 暫存）未清理，且先前 project-run 發布未跑 verify-published](items/close-check-rumi-item-20261126-153002-7e2d-pr-scratch-and-verify-published.md) | pending |
+| [2026-11-26/27 收尾同步留下的 backup 分支，以及 Part A 步驟 9 對舊備份分支尚未吸收／結案](items/close-check-rumi-item-20261127-101500-b1a1-backup-branches-from-1126-run-and-old-unabsorbed.md) | pending |
+| [Synology SSL VPN Client 安裝介面切換英文系統語系後仍顯示簡體中文，尚未解決](items/close-check-rumi-item-20261127-101600-c2b2-installer-language-still-zh-hans-after-switch.md) | pending |
+| [synology-git-backend 的強制旗標與忽略噪音旗標被 hook 擋下，收尾自動流程遇到 BASELINE_REFUSED／NOISE_REFUSED 只能走替代路徑](items/close-check-rumi-item-20261127-101700-d3c3-sgb-guard-overrides-need-user-authorization.md) | pending |
+| [agent-workspace 在 10202-DT-005 沒有本機 clone，`git-sync-branches` 無法檢查其分支三層狀態](items/close-check-rumi-item-20261127-101800-e4d4-agent-workspace-no-local-clone-branches-unchecked.md) | pending |
+| [check-state-items-consistency.ps1 把 items/README.md 與 archive/README.md 誤判為 LEFTOVER，收尾步驟 6 永遠 exit 1](items/close-check-rumi-item-20261127-101900-f5e5-consistency-script-readme-false-leftover.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
