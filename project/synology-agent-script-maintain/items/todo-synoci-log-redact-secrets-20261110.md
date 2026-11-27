@@ -31,3 +31,16 @@
 ```reverify
 manual: 確認是否已有可用的 SynoCI log 帳密遮蔽腳本
 ```
+
+## 本地佇列
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-synoci-log-redact-secrets-20261110.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| todo-synoci-log-redact-secrets-20261110-split | `delegate/todo-synoci-log-redact-secrets-20261110-split/out/` | 待回收 |
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 todo-synoci-log-redact-secrets-20261110-split
+- 回收前不要自行製作

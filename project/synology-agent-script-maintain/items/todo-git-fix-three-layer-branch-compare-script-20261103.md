@@ -48,3 +48,32 @@ manual: 確認 synology-agent-script 或 git-fix 是否已有三層分支比對�
 
 - 過期追蹤 ref：`git-sync-branches -PruneStale` 在本機分支含其 tip 或 `git cherry` 無未併入 commit 時刪除，否則補建本機分支並同輪三層同步；git-fix v0.5.0 步驟 9 已改用。agent-space-rumi 實跑：80 個分支 missing 0／mismatch 0，prune 5 條。
 - 仍未涵蓋：agent-knowledge、agent-workspace 尚未實跑。
+
+## 機制連結（2026-11-27，/auto-project-run review-3）
+
+- 相關：[todo-prunestale-resurrects-bundled-branches-20261112](todo-prunestale-resurrects-bundled-branches-20261112.md)（三層分支比對的結果要能分辨已 bundle 的分支）。
+
+## 本地佇列
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-git-fix-three-layer-branch-compare-script-20261103.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| todo-git-fix-three-layer-branch-compare-script-20261103-split | `delegate/todo-git-fix-three-layer-branch-compare-script-20261103-split/out/` | 待回收 |
+
+## 執行指示
+
+（2026-11-27，/auto-project-run review-5）
+
+# 第 1 段：四個 repo 都能做三層分支比對
+
+- 目標：四個 repo 都能做三層分支比對。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 做法：先對照現況驗收：已做到的部分附版本／commit 證據；有缺的才補做，補完跑 /gate-qa 後結案。 剩 agent-knowledge、agent-workspace 未實跑，實跑通過即算完成。
+- 已裁決：（無）
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 todo-git-fix-three-layer-branch-compare-script-20261103-split
+- 回收前不要自行製作

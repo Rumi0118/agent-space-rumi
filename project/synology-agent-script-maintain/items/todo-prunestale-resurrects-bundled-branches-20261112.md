@@ -15,3 +15,31 @@
 ## 完成後
 
 各機器跑一次 `/git-fix` 清掉殘留 tracking ref；close-check-rumi item ea9b 可依其 reverify 封存。
+
+## 機制連結（2026-11-27，/auto-project-run review-3）
+
+- 相關：[todo-git-fix-three-layer-branch-compare-script-20261103](todo-git-fix-three-layer-branch-compare-script-20261103.md)。
+
+## 本地佇列
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-prunestale-resurrects-bundled-branches-20261112.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| todo-prunestale-resurrects-bundled-branches-20261112-split | `delegate/todo-prunestale-resurrects-bundled-branches-20261112-split/out/` | 待回收 |
+
+## 執行指示
+
+（2026-11-27，/auto-project-run review-5）
+
+# 第 1 段：prune-stale 不再把已打包的分支復活
+
+- 目標：prune-stale 不再把已打包的分支復活。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 已裁決：（無）
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 todo-prunestale-resurrects-bundled-branches-20261112-split
+- 回收前不要自行製作

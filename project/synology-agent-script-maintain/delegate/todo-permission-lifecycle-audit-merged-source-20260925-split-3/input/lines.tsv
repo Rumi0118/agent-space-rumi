@@ -1,0 +1,111 @@
+103	- [x] **2026-09-07 新增：專案層級 `C:\ClaudeCode\.claude\settings.local.json` 的規則爆量未處理，需要獨立盤點**——2026-09-08 在本機 `C:\Users\Synology` 覆核後訂正：該精確路徑（`C:\ClaudeCode\...`）在本機**不存在**，`hook-session-start.ps1` 硬編碼聯集的那個路徑只對「當初撰寫該邏輯時的那台機器/專案」有效，換一台機器或換一個專案目錄，這個聯集點就直接失效、完全看不到專案層級規則。詳見下方新增項（本機真正受影響的是 `C:\AI_cowork\.claude\settings.local.json`），此項作廢、由下方新項取代並補上根因與具體數字。
+104	
+105	- [x] **2026-09-08 執行完成：`C:\AI_cowork\.claude\settings.local.json` 890 → 215 條規則，已備份原檔**——起因：使用者抱怨清完 user-wide 規則後 allow 視窗仍瘋狂跳出，遂覆核 `hook-session-start.ps1` 提及的「硬編碼專案層級路徑」是否真的對應本機實際情況。發現：
+106	  1. **路徑對應錯誤（不是新根因，是既有限制的具體實例）**：`hook-session-start.ps1` 聯集的硬編碼路徑 `C:\ClaudeCode\.claude\settings.local.json` 在本機不存在；本機當前專案的真正 local settings 是 `C:\AI_cowork\.claude\settings.local.json`（204,508 bytes / 983 行）。因為該路徑不是動態依 `$CLAUDE_PROJECT_DIR`（或等效的「當前專案根目錄」）算出，而是寫死字面路徑，只要專案換了目錄，聯集就直接對不上，稽核（rule-log 快照、watermark、Signal A/B）從頭到尾都看不到這個檔案，等於整個專案層級的規則從未被納管。
+107	  2. **規模**：用 Python `json.load` 解析成功（PowerShell `ConvertFrom-Json` 解析失敗，見下），allow 889 條／deny 0 條。依 tool 前綴分類：`PowerShell` 500、`Bash` 357（其中 `Bash(powershell...)` 型 119 條）、`Read` 14、`Skill` 4，另有 15+ 條 singleton `mcp__...`（Poka slides、claude-in-chrome、visualize 等）。抽樣顯示絕大多數是綁定舊 `C:\ClaudeCode\work-script\...` 路徑的單次性窄規則（`skill-manager.ps1`／`memory-manager.ps1`／`workflow-backup-git.ps1`／各種一次性 `New-Item`/`Copy-Item`），與本次已在 user-wide 新增的 3 條 broad wildcard（`Bash(powershell *)`、`Bash(powershell.exe *)`、`PowerShell(*)`）高度重複——但因為 project-level 與 user-wide 是兩個獨立清單（雖然權限判定時會聯集生效，理論上 user-wide 的 broad rule 已足以讓後續同類指令不再跳提示），這 889 條本身多數已是死重（redundant），但尚未清理。
+108	  3. **新發現、優先級較高的資料完整性問題**：`ConvertFrom-Json`（PowerShell 5.1）在檔案第 1975 字元處丟出「導入了無效的陣列，應提供 ','」解析錯誤；改用 Python `json.load` 卻能成功解析。進一步排查：用 `errors='replace'` 解碼後，發現檔案內有 **29 條 allow rule 字串本身含有 U+FFFD replacement character**（代表對應位置的原始 bytes 不是合法 UTF-8），確認是**真正的 byte-level 編碼損壞**（很可能是某次以非 UTF-8 codepage／locale 寫入含中文的規則說明文字所致），不是 PowerShell 5.1 的單純相容性怪癖。這代表這個檔案目前处於「Python 能讀、PowerShell 嚴格解析器讀不動」的邊界狀態；若 Claude Code 自身的設定讀取邏輯剛好也對編碼敏感，不能排除這 889 條規則裡有一部分（或全部）實際上從未被正確載入生效的可能性——這本身就足以解釋「規則加了一堆、allow 視窗還是照跳」的體感。
+109	  - **2026-09-08 使用者核准「現在就處理」後的執行結果**：已備份原檔為 `settings.local.json.bak-20260908`，用 Python（`json` 模組，非 PowerShell）讀寫以避開編碼陷阱。清理動作：(1) 移除全部 500 條 `PowerShell(...)` 與 119 條 `Bash(powershell...)`——已被 user-wide 新增的 `PowerShell(*)`／`Bash(powershell *)`／`Bash(powershell.exe *)` 涵蓋；(2) 移除全部 `Bash(ssh ...)`／`Bash(scp ...)`——已被 user-wide 既有的 `Bash(ssh *)`／`Bash(scp *)` 涵蓋；(3) 移除 29 條含 U+FFFD（真正編碼損壞、原始 bytes 非合法 UTF-8）的規則字串，已無法復原原文，直接視為死重刪除；(4) 37 條 `Bash(git -C "C:/ClaudeCode/workflow-backup" ...)`／`Bash(git -C "C:\ClaudeCode\workflow-backup" ...)`（正反斜線各自成組）合併為 2 條 wildcard。**結果：890 → 215 條（淨減 675），無重複、無殘留 PowerShell/ssh/scp 規則**，已用 Python `json.load` 與 Node.js `JSON.parse` 雙重驗證檔案合法。
+110	  - **編碼發現的嚴重度訂正**：PowerShell 5.1 `ConvertFrom-Json` 對清理後的新檔仍在另一個位置（第 440 字元附近）丟出同一種「無效的陣列」解析錯誤，但用 **Node.js `JSON.parse` 驗證通過**（Claude Code 桌面版底層是 Electron/Node，其設定檔讀取邏輯理論上走 Node 的 JSON 解析器，不是 PowerShell）。這代表先前懷疑的「899 條規則可能因編碼問題從未被 Claude Code 正確載入」這個假設**證據不足、應降級**：真正壞的只有那 29 條含 U+FFFD 的字串（已移除），其餘規則很可能一直都被正常載入生效，只是 PowerShell 5.1 的 `ConvertFrom-Json` 對這類檔案有自己的相容性問題（例如超長陣列或特定跳脫序列組合），與 Claude Code 實際運作無關，純屬本機診斷用 PowerShell 腳本的工具限制。
+111	  - **仍待決策（本次未執行）**：是否要把 `hook-session-start.ps1` 的硬編碼專案路徑改為動態偵測當前專案目錄（例如透過 `$CLAUDE_PROJECT_DIR` 環境變數或呼叫時傳入的 cwd），讓稽核系統未來能自動涵蓋任何專案的 local settings，這是治本方案，本次只做了一次性個案清理，沒有修正偵測邏輯本身。
+112	
+113	- [ ] **2026-09-07 新增：Edit/Write path-cluster 機制對「每次任務換新暫存目錄名」模式先天失效，建議改用暫存根目錄 broad allow**——現況：`Get-EditWritePathClusters` 只在同一目錄下累積 >=5 次操作才建議 wildcard，但使用者每個新任務幾乎都會開一個獨一無二命名的暫存/scratch 目錄（`C:\ClaudeCode\tmp-plan\*`、`C:\ClaudeCode\_tmp_*`、`C:\ClaudeCode\_staging\*`、`%TEMP%\*`、`C:\tmp2\*` 等），導致：(a) 累積到門檻時任務通常已近尾聲，建議來得太晚；(b) 下一個任務又換一個新目錄名，永遠追不上。建議方向（待使用者核准）：對少數已確認的暫存根目錄（例如 `C:\ClaudeCode\**`、`%TEMP%\**`、`C:\tmp2\**`）直接給一次性 broad `Write`/`Edit` allow rule，取代目前逐案累積 wildcard 的策略。風險評估：這些暫存根目錄下的 Write/Edit 操作本身破壞性風險低（純檔案內容寫入），真正危險操作（`rm -rf`、`git reset --hard` 等）已由 §B 硬擋覆蓋，不受此 wildcard allow 影響；例外情況（例如暫存根目錄下的路徑碰到 §B 硬擋清單）仍走既有硬擋邏輯，不受影響。
+114	
+115	- **2026-09-07 待處理（沿用既有項，尚未確認）**：**確認 permission-lifecycle v2 Phase 2 完成狀態**——plan 檔：`~/.claude/plans/majestic-weaving-shannon.md`。狀態：Phase 1（Edit/Write log、Wildcard 建議）已在 v1.5–v1.6 落地；Phase 2（刪除佇列 + file-todo.ps1、delay-queue hook）**不確定是否執行**。待確認：Phase 2 各項目的實際完成狀態，決定繼續執行或作廢此 plan。
+116	
+117	- **2026-09-07 待處理（沿用既有項，尚未確認）**：**`/close` 移除 `permission-cross-machine-sync` 依賴**（2026-09-06 從 `07-plans/TODO.md` [Skill] 分類遷入，原 `todo-skill-005.md` + `todo-skill-011.md` 合併，本機 Synology PC 無 `permission-cross-machine-sync/sync.ps1`，每次 `/close` 都要跑「檢查存在→回報 skipped」的 noise）：
+118	  - `close` SKILL.md capabilities table 有 `[[permission-cross-machine-sync]]` 一行；`close.md` Intent 2 auto-action 段整段 sync push/merge-legacy/pull cycle；`KNOWLEDGE.md` `sync-silent-skip-on-missing-slug` 條目；`PURPOSE.md` 目標 3「跨機同步 allow rule」細項；`CHECKLIST.md` 目標 3 條「sync push→merge-legacy→pull cycle 已嘗試」——均需移除或改寫；改後 `asset-verify` 需重跑。
+119	  - 具體移除 §先做 A（跨機同步 allow rule）整段（含執行方式範例、失敗處理說明），§先做 B 遞補為新的 §先做 A（或改成「§先做」單獨一段留 observation collect）；「執行方式」範本裡的 sync 那一行拿掉；「邊界」段的 §先做 A/B 相關描述改成只提 observation collect；CHANGELOG 加一條版本：移除 cross-machine sync 段，因 sync 機制未在所有機器上生效。要不要留 §先做 B（workflow observation collect）由使用者決定，本項只涵蓋拿掉 §先做 A。
+120	  - 執行走 asset-set update mode 修改 `03-skills/behaviors/close/SKILL.md` 等對應檔案。
+121	  - **2026-09-08 提醒**：此項是拿掉一個「未生效的跨機同步」舊功能，跟上方「待決衝突」／方向一新設計的跨機機制是兩件事（一個是清理已知失敗的舊嘗試，一個是設計新機制），處理順序上互不阻塞，但執行前留意別把新方向一的設計誤植回這個要移除的舊 `permission-cross-machine-sync`。
+122	
+123	- **2026-09-07 新增（來源：`07-plans/permission-lifecycle-audit-unification-completion/permission-lifecycle-audit-unification-completion.md` Evidence 段落「治理層級：範圍外新落點」第 1 項，僅記錄、本次未修正）**：**`03-skills/behaviors/permission-lifecycle/hooks/`／`script/` 子目錄遷移不完整**——遷移到 `hooks/`／`script/` 子目錄結構後，缺 3 個檔案，根層仍留舊副本，代表遷移尚未收尾。待裁決：是否補齊缺漏的 3 個檔案並清除根層舊副本，或維持現狀。
+124	
+125	- **2026-09-07 新增（來源：`07-plans/permission-lifecycle-audit-unification-completion/permission-lifecycle-audit-unification-completion.md` Evidence 段落「治理層級：範圍外新落點」第 2 項，僅記錄、本次未修正）**：**本機 `~/.claude/hooks/permission-lifecycle/SKILL.md` 版本落後 repo**——本機安裝版本為 v1.10.0，repo 上游已至 v1.12.0，本機部署尚未同步最新版。待裁決：是否重新部署本機副本至 v1.12.0，或維持現狀。
+126	
+127	- [ ] **2026-09-08 新增：PowerShell heredoc 以區域變數賦值開頭，會讓 §C-4 的 prefix-based wildcard 合併永遠打不中**——現況：wildcard 合併邏輯用指令的第一行/第一個 token 當 pattern key；但使用者大量 PowerShell 呼叫的第一行是區域變數賦值（`$backend = ...`、`$dir = ...`、`$path = ...`、`$target = ...`、`$src = ...`、`$tool = ...`），每次賦的值都不同，導致這類 pattern 永遠無法累積到門檻觸發合併建議（STATE.md 歷史存底 #3、#9 已可見到 `PowerShell($ctxPath = *)`、`PowerShell($backend = ...)` 這類被迫用「變數名當 prefix」的畸形候選，命中率低）。本次已用「直接補一條 broad `PowerShell(*)`」繞過此結構性盲點（見上方 2026-09-08 執行結果），但對長期設計而言，建議 §C-4 針對 PowerShell 工具改用「跳過首行變數賦值、抓第一個實際命令 token」的 pattern-key 產生邏輯，而不是無限期倚賴 broad wildcard 當創可貼。
+128	- [x] **2026-09-08 新增：把「project-level `settings.local.json` 規則清理」這套邏輯寫成正式 command，不要每次都靠臨時 Python one-off**——起因：本次清理 `C:\AI_cowork\.claude\settings.local.json`（890→215 條）是現場手刻一次性 Python script 做的（讀取、分類、去重、合併、寫回），沒有沉澱成可重複呼叫的工具。這套判斷邏輯其實跟 `permission-lifecycle-clean.ps1` 現有的 `list-stale`/`analyze`/`remove-rule`/`add-rule` 概念高度重疊，只是多了「project-level 檔案」「編碼損壞偵測（U+FFFD）」「跟 user-wide 既有 broad rule 比對、找出已被涵蓋而可整批刪除的規則」這三個 user-wide CLI 目前沒有的能力。待辦：評估是否要在 `permission-lifecycle-clean.ps1` 新增一個 `-Action clean-project-rules -ProjectSettingsPath <path>` 之類的動作（或另開一支姊妹 script），把這次手動做的步驟（1. 備份原檔 2. 偵測並移除含 U+FFFD 的損壞規則 3. 找出已被 user-wide settings.json 現有規則涵蓋的 project-level 規則並整批移除 4. 對剩餘規則跑既有的 existing-rules 前綴合併邏輯）固化下來，下次任何專案的 local settings 爆量時可以直接呼叫，不必重新手刻腳本、也不必每次重新設計判斷邏輯。
+129	  **2026-09-08 執行完成**：已在 `permission-lifecycle-clean.ps1` 新增 `-Action clean-project-rules -ProjectSettingsPath <path> [-DryRun]`，涵蓋上述 4 步驟（backup → 移除 U+FFFD 損壞規則 → 移除已被 user-wide 涵蓋的規則 → 合併建議僅回報，不寫入 project-level，符合 §D 方向）。用法範例：
+130	  `& "<permission-lifecycle-hook-script>\script\permission-lifecycle-clean.ps1" -Action clean-project-rules -ProjectSettingsPath "C:\AI_cowork\.claude\settings.local.json" -DryRun`
+131	  Contract 與 Evidence 見 `07-plans/permission-lifecycle-project-rules-cleanup-command/permission-lifecycle-project-rules-cleanup-command.md`。
+132	
+133	- [ ] **2026-09-08 新增（原獨立 one-shot 專案 `02-project/one-shot/20260908-delete-blocked-archive-fallback/` 內容併入，該專案已判定屬本專案治理範圍、原專案已刪除）**：**設計「`rm -rf` 被 §B 硬擋時」的標準 fallback 處理流程**——現象：`permission-lifecycle` hook 對 `rm -rf` 一律硬擋（訊息：`[permission-lifecycle] BLOCKED -- rm -rf is destructive. List paths and ask the user to run manually.`），不論目標檔案是否真的有價值，一律要求列出路徑讓使用者手動執行；本次（另一 session 的 `/close` Intent 4，`memory-rule`／`workmode-todo`／`close-todo` 三個本機 scratch 資料夾）又發生一次，是重複出現的環境限制而非單次意外。待辦：
+134	  1. 盤點 §B 硬擋實際擋下的範圍與條件（是否所有 `rm -rf` 都擋、有沒有例外、擋下時機是呼叫前還是呼叫後）。
+135	  2. 設計「無法直接刪除時」的標準處理流程：候選方向是壓縮（例如 `tar.gz`）＋封存到一個封存區，而不是嘗試繞過 hook。
+136	  3. 決定封存區的位置與保留策略：本機封存區 vs. 併入 synology git 既有的 `08-archive/` 慣例；是否需要保留期限或後續清理排程。
+137	  4. 決定這套流程最終要落在治理分類的哪一層（SKILL／COMMAND／CONTRACT）。
+138	  5. 上述設計定案後，交給 `/project-run` 走 Contract 起草＋QA 審核流程正式執行，不在本項自行拍板。
+139	  （後續：本次三個本機 scratch 資料夾目前判斷內容已無獨特價值、可直接刪除，但仍卡在 §B 硬擋，待使用者手動執行或待本項設計出的流程定案後再處理，不算本項本身的待辦範圍。）
+140	
+141	# Blockers
+142	
+143	- 無。
+144	
+145	# 歷史存底（原 TODO.md 7 筆 permission-lifecycle 稽核信號條目，遷入後已從 TODO.md 及對應 07-plans/TODO/todo-maintenance-{008,009,010,012}.md 刪除）
+146	
+147	## 1. permission-lifecycle audit -- delta 107 new rules (total: 152)
+148	
+149	原文：
+150	Signal B: allow rule count grew past watermark.
+151	Current: 152 | Watermark: 45 | Delta: 107 (threshold: 30)
+152	Load permission-lifecycle SKILL Section C -> run audit flow -> update watermark.json.
+153	After adding this TODO, DELETE C:\Users\Synology\.claude\hooks\permission-lifecycle\pending-audit.json (already deleted this session).
+154	更新（2026-09-03）：Current 升為 156，Delta 升為 111（前次 152/107），watermark 仍 45。pending-audit.json 已刪除。
+155	
+156	## 2. permission-lifecycle audit -- delta 60 new rules (total: 90)
+157	
+158	（原 07-plans/TODO/todo-maintenance-008.md）
+159	
+160	原文：
+161	Signal B: allow rule count grew past watermark.
+162	Current: 90 | Watermark: 30 | Delta: 60 (threshold: 30)
+163	Load permission-lifecycle SKILL Section C -> run audit flow -> update watermark.json.
+164	After adding this TODO, DELETE C:\Users\Synology\.claude\hooks\permission-lifecycle\pending-audit.json so the next SessionStart can re-mark if still over threshold.
+165	
+166	來源：2026-08-11 UserPromptSubmit hook（permission-lifecycle signal B watermark）自動偵測。
+167	
+168	## 3. permission-lifecycle - 12 wildcard consolidation candidate(s)
+169	
+170	原文：
+171	Signal A: unified wildcard-consolidation suggestions.
+172	Merge sources: exec-log (>= 5 variants, >= 15 total) + existing-rules (>= 3 rules sharing prefix).
+173	Top suggestions:
+174	- PowerShell(ssh *) [log:49x/44v]
+175	- PowerShell(& powershell -NoProfile -File *) [log:48x/40v]
+176	- PowerShell($ctxPath = *) [log:43x/43v]
+177	- Bash(rm *) [log:29x/29v] -- destructive; still PreToolUse hard-deny for rm -rf */rm -r *
+178	- PowerShell($backend = synology-git-backend inline block) [log:24x/7v]
+179	
+180	更新（2026-08-28）：候選數升為 13 個，新增 Bash(cd *) [27x/27v]，其餘既有候選數字小幅成長。
+181	更新（2026-09-03）：候選數升為 31 個。新增躍居第一：Bash(powershell -NoProfile -File *) [82x/55v]；新增 PowerShell($b = *) [40x/13v]。PowerShell($ctxPath = *) 升為 [45x/45v]（前次 43x/43v）。Bash(cd *) 細化為 Bash(cd /c/Users/Synology/.claude/claude-skills && git *) [35x/33v]。PowerShell(& powershell -NoProfile -File *) [48x/40v] 維持不變。
+182	
+183	## 4. permission-lifecycle - 13 wildcard consolidation candidate(s)
+184	
+185	（原 07-plans/TODO/todo-maintenance-009.md）
+186	
+187	原文：
+188	Signal A: unified wildcard-consolidation suggestions.
+189	Merge sources: exec-log (>= 5 variants, >= 15 total) + existing-rules (>= 3 rules sharing prefix).
+190	Top suggestions:
+191	    - PowerShell($ssh = *)  [exec-log] [log:59x/44v]
+192	    - PowerShell(& 'C:\Users\Synology\.claude\skills\asset-governance\script\asset-governance-workflow.ps1' -Action *)  [exec-log] [log:54x/53v]
+193	    - Bash(grep -n *)  [exec-log] [log:45x/45v]
+194	    - Bash(ls -la *)  [exec-log] [log:37x/36v]
+195	    - PowerShell($sshArgs = *)  [exec-log] [log:23x/23v]
+196	
+197	來源：2026-08-11 UserPromptSubmit hook（permission-lifecycle v1.5.1 signal A wildcard consolidation）自動偵測。
+198	
+199	## 5. permission-lifecycle - 18 Edit/Write path cluster(s)
+200	
+201	原文：
+202	Signal A (Edit/Write path clusters, v1.5.1): file operations churning under a common directory.
+203	Threshold: total >= 5 AND distinct paths >= 2 (single-file churn is reported separately below).
+204	Candidates:
+205	- Write(C:\Users\Synology\.claude\plans\*.md) [64x/53 files]
+206	- Write(C:\Users\Synology\.claude\projects\C--Users-Synology\memory\*.md) [39x/39 files]
+207	- Write(C:\Users\Synology\.claude\skills\execute-division\tests\self\*.ps1) [22x/22 files]
+208	- Write(C:\Users\Synology\.claude\skills\execute-item\tests\coverage-asset-set\**) [16x/13 files]
+209	- Write(C:\Users\Synology\.claude\skills\execute-item\tests\self\**) [14x/14 files]
+210	
+211	更新（2026-08-28）：plans/*.md churn 升為 69x/57 files（前次 64x/53），其餘 4 個候選數字不變。
+212	更新（2026-09-03）：候選數升為 23 個。Write(plans/**) 升為 [80x/64 files]（前次 69x/57）。Write(execute-item/tests/self/*.ps1) 升為 [19x/14 files]（前次 14x/14）。memory/*.md [39x/39]、execute-division/tests/self/** [22x/22]、execute-item/tests/coverage-asset-set/** [16x/13] 不變。
+213	

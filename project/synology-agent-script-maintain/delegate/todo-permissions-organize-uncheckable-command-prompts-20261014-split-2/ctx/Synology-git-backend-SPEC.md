@@ -1,0 +1,153 @@
+# Synology Git Publish Contract
+
+## 1. 目的
+
+統一所有 Agent 的 Git 發布流程，讓 Agent 能一次選對操作、遇到問題時明確停止，並以可重現的證據確認發布結果。
+
+適用於 `synology-git-backend` 及所有使用它的 Agent。
+
+目前基準版本：`v2.17.1`
+
+## 2. 核心原則
+
+1. **Single Source of Truth**：沿用 `synology-git-backend.ps1`，不另建平行發布引擎、wrapper 或重複的狀態管理系統。
+2. **先查證，再操作**：依實際程式碼、測試、SKILL、hooks 和 repo 拓撲判斷，不以 action 名稱或文件描述代替驗證。
+3. **一次選對 action**：發布前完成必要檢查；失敗後先診斷，不得盲目切換 action 或反覆改寫指令。
+4. **Fail Closed**：不得擅自刪除、覆寫、stash、reset 或提交其他 Agent 的變更。
+5. **Minimal Change**：只修正已證實的契約缺陷，優先補測試，不重寫無關功能。
+6. **結果可驗證**：操作回傳成功不等於發布完成，必須驗證實際發布拓撲中的所有必要節點。
+
+## 3. 統一發布流程
+
+`REQUESTED → PREFLIGHT → EXECUTE → VERIFY → COMPLETED`
+
+任何階段都可進入明確的終止狀態：
+
+- `ALREADY_SYNCED`：目標狀態已存在，無須重複提交。
+- `BLOCKED`：缺少安全條件、權限或必要授權。
+- `FAILED`：操作失敗，且未能證明完成。
+- `PARTIAL`：部分發布成功，但完整驗證尚未通過。
+
+### PREFLIGHT
+
+操作前確認：
+
+- Repo、分支、發布拓撲及目標路徑。
+- 預期變更、範圍外 dirty files、baseline 與同步狀態。
+- 適用 action、權限及驗證方法。
+- 是否已經完成相同操作。
+
+### EXECUTE
+
+- 使用唯一適用的既有 action。
+- 嚴格限制提交範圍，保留其他工作檔案。
+- 發布結果不明時先檢查實際狀態，不直接重試。
+- 不得把 `-Force` 當成一般故障排除手段。
+- 多台電腦同時發布時，先在 git 排隊試算表依 repo 先到先排，輪到才取 NAS 鎖；試算表無法使用時只靠 NAS 鎖發布並印出 WARN。每筆排隊列都記下結果，供日後除錯改進。
+- git 排隊分頁共 A..M 十三欄；除 H「結果」短碼外，I「摘要」（失敗時結果訊息第一行，password／token 之類字串遮掉，最多 200 字，OK 列空白）、J「細節」（branch、base、commit、after）、K「持有時間」、L「工作識別」（環境變數 SGB_QUEUE_NOTE，最多 80 字）、M「版本」（sgb 版本）幫助日後看懂每一列；舊 8 欄 sheet 仍可讀，表頭就地升級。
+
+### VERIFY
+
+依 repo 的實際拓撲驗證 commit、提交路徑、遠端內容及必要的第二跳。
+
+優先使用已確認適用的 `verify-published`、`nas-rev-sync` 等既有唯讀能力。
+
+只有必要驗證全部通過，才能回報 `COMPLETED`。
+
+## 4. Action 選擇與阻擋處理
+
+依照實際程式碼及測試確認下列用途：
+
+| 情境 | 優先評估的既有 action |
+|---|---|
+| 更新單一檔案，不要求同次提交 | `write` |
+| 單檔上傳、提交與發布 | `write-commit` |
+| 單一路徑刪除並發布 | `remove-commit` |
+| 多檔批次上傳並發布 | `push-files` |
+| 多檔上傳至 NAS 並建立單一 commit | `sync-upload-ahead` |
+| 提交遠端既有的指定路徑變更 | `publish -Paths` |
+| 範圍外變更阻擋 scoped publish | 先檢查 `-IgnoreNoise` 的適用條件 |
+| 驗證第二跳 | `verify-published` |
+| 檢查 NAS 工作樹與同步狀態 | `nas-rev-sync` |
+| NAS 主工作樹與上游分歧（HEAD 有上游沒有的 commit） | `realign-main-tree` |
+| 發布後要把本機 clone 對齊 origin/master（不想手打 reset） | `sync-local-clone -LocalRepo <clone> -Commit <發布 sha>`：依序 realign-main-tree、確認 sha 在 origin/master、建 `backup/sync-local-clone-<時間戳>` 分支、才 reset；任一步失敗或本機 clone 有未提交變更都不動 clone，並把原因寫進「git 排隊」表 |
+| 要在「git 排隊」表補一筆說明（例如本機操作失誤） | `record-note -Summary <s> -Detail <d> [-Result FAIL:<CODE>]`：寫一列（I..M 欄、`SGB_QUEUE_NOTE`），密碼類字串先遮掉；不給 `-Result` 時 H 欄是 NOTE，給 `-Result FAIL:<CODE>` 時 H 欄是該值（失敗不得只記 NOTE，格式與 backend 自己的 FAIL 列相同），其他 `-Result` 值拒絕（ARGUMENT_INVALID）；缺 `-Summary` 或 `-Detail` 拒絕 |
+| 要看 NAS 工作樹有哪些 stash、某份 stash 的內容是否已在工作樹或上游 | `stash-list`（唯讀，JSON 清單）、`stash-show -Ref <stash@{N}\|完整 sha>`（唯讀，逐檔 `present` 與整份 `all_present`；`stash^3` 未追蹤檔算新增；刪除型在工作樹或上游已無該檔才算已存在；沒有任何檔案改動的 stash `all_present` 為 false） |
+| 丟掉一份已全部存在的 stash | `stash-drop -Ref <完整 sha>`：丟棄前重新比對，`all_present` 為 true 才丟，只丟該 sha（序號位移不影響）；有差異、缺 `-Ref`、不是完整 sha（含 `stash@{N}`）、sha 不在清單都 BLOCKED 且不丟任何 stash；受 `-DryRun` 管轄 |
+| `push-files` 留在 NAS 主樹的自己的殘留（擋 TempWorktree overlap 或 realign-main-tree dirty 前置檢查） | `reclaim-uploads` |
+| NAS 主工作樹有別人未 commit 的內容，要先備份到上游分支再清乾淨 | `snapshot-backup -Align` |
+| 不會再 merge 的分支要收尾且內容不丟 | `archive-branch` |
+
+以上為選擇指引，正式契約以實際實作及測試為準。
+
+範圍外存在 dirty files 時，預設停止，不得自動清理或納入提交。`-IgnoreNoise` 與 `-Force` 不可視為同義參數。任何例外操作都必須符合既有權限、範圍保護及 audit 契約。
+
+整檔上傳（`write`、`write-commit`、`push-files`、`sync-upload-ahead`（含 `-TempWorktree`）、`archive-plan`）會取代上游那一份，所以每次上傳都必須以上游目前內容為基底：呼叫端以 `-BaseCommit <sha>` 宣告編輯起點的 commit（`read -Ref` 印出的 sha，或自己 clone 裡 `git merge-base <上游> HEAD`），backend 對剛 fetch 的上游逐檔比對；檔案已在上游、上傳內容又不是上游本身的內容時，上游自該基底起改過該檔、或沒有宣告基底，一律拒絕並印出上游改過的行。此檢查不受 `-Force` 影響、不依賴 `.basehash`（`.basehash` 只證明最後一次讀取，不證明編輯起點），拒絕與放行都寫 audit 行（含 force 與 base 欄位）。不認得 `-BaseCommit` 的舊版 backend 會因未知參數而拒絕執行，不會靜默放行；已部署的舊版副本（例如 v1.6.0）無法由本 repo 改正，須以更新部署處理。
+
+## 5. Dry-run 契約
+
+任何宣稱為 dry-run 或 preview 的操作，都必須保證零副作用。
+
+- 不建立 commit、不 push、不修改遠端檔案。
+- 不改變 index、工作樹或遠端 ref。
+- 能顯示預計操作、範圍與可能的阻擋原因。
+- 以操作前後狀態比對及自動化測試證明零副作用。
+
+**未經程式碼及測試證實，不得宣稱既有 `-DryRun` 參數有效。**
+
+若現有能力不足，先評估最小必要修正；不得為了表面上的預演而執行真實發布。
+
+## 6. 標準結果契約
+
+每次發布都應回傳可直接判讀的結果，至少包含：
+
+- `status`：`COMPLETED`、`ALREADY_SYNCED`、`BLOCKED`、`FAILED`、`PARTIAL`
+- `code`：穩定的錯誤代碼
+- `repo`、`branch`、`action`、`requested_paths`
+- `commit`：已建立的 commit SHA，否則為 null
+- `published`、`verified`
+- `side_effects`
+- `requires_user_authorization`
+- `safe_next_action`：唯一建議的下一步
+
+此為目標契約，不代表現有 backend 已支援完整欄位。
+
+Agent 不得只回傳大量 log，或要求使用者重新判斷已能由系統查明的問題。
+
+## 7. 重試與授權
+
+- 重試前先查詢目前狀態，避免重複 commit。
+- 傳輸失敗只能在符合明確條件及次數上限時重試。
+- 權限拒絕應回報原因，不得改寫指令、切換 action 或擴大 allow rules 以繞過限制。
+- 需要使用者授權時，清楚列出目標 repo、路徑、操作及已知風險；未獲授權不得執行。
+- 授權某項操作不代表允許修改範圍外檔案或擴大權限邊界。
+
+## 8. 測試與驗收
+
+優先補齊以下契約測試：
+
+1. 正常 scoped publish 與範圍外 dirty files。
+2. `-IgnoreNoise` 的提交範圍及範圍外檔案保留。
+3. Dry-run 零副作用。
+4. 操作成功但回應遺失時的冪等重試。
+5. 第一跳成功、第二跳失敗。
+6. baseline 過期、併發操作及 permission hook。
+7. 無變更、rename、delete、非 ASCII 路徑。
+8. 結果格式、錯誤代碼及退出碼一致性。
+
+任何契約修改都必須同步更新實作、SKILL、相關測試及必要的 audit 文件。
+
+## 9. 實施順序
+
+1. **只讀稽核**：盤點 README、SKILL、backend、測試、hooks 與各 repo 的發布拓撲。
+2. **確認根因**：找出重複診斷、action 選擇錯誤、預演失效、權限衝突及驗證缺口。
+3. **最小修正**：先測試重現問題，再修改既有能力及必要文件。
+4. **驗收**：執行相關回歸測試，確認安全邊界與發布結果。
+
+不得只改文件而未驗證實際行為。
+
+## 最終原則
+
+正常情況下一次選對 action；異常情況下明確停止、提供唯一安全的下一步。
+
+**先統一契約，再修正實作；先證明問題，再改動系統。**

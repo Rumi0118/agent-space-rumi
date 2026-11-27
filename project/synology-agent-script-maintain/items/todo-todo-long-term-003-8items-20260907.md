@@ -56,11 +56,25 @@ disposition_note: 多數已於README補充，工具層根治仍待辦
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-todo-long-term-003-8items | `delegate/ts-cls-sasm-todo-long-term-003-8items/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-todo-long-term-003-8items executor=mac-mini reason=same failure: [C2] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
-| sp3-sasm-todo-long-term-003-8items-20260907 | `delegate/sp3-sasm-todo-long-term-003-8items-20260907/out/split.tsv` | 待回收 |
+| sp3-sasm-todo-long-term-003-8items-20260907 | `delegate/sp3-sasm-todo-long-term-003-8items-20260907/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp3-sasm-todo-long-term-003-8items-20260907 executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+| todo-todo-long-term-003-8items-20260907-split-2 | `delegate/todo-todo-long-term-003-8items-20260907-split-2/out/` | 待回收 |
+
+## 執行指示
+
+（2026-11-27，/auto-project-run review-5）
+
+# 第 1 段：清掉這份舊長期待辦清單
+
+- 目標：清掉這份舊長期待辦清單。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 做法：逐項對照現況：已不適用（針對已退役工具）的標 dropped 並寫依據；仍適用的移成獨立 item；全部處理完即封存本項。
+- 已裁決：（無）
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 0、待回收 1、BLOCKED 2、取消 0；下一步：等佇列回收 todo-todo-long-term-003-8items-20260907-split-2
+- 回收前不要自行製作
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -76,6 +90,7 @@ items/todo-todo-long-term-003-8items-20260907.md | simply-1 | no | evidence: ite
 
 - 2026-10-28 collect ts-cls-sasm-todo-long-term-003-8items BLOCKED secs=191 model=ollama/qwen3.5-9b-16k J=0
 - 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-todo-long-term-003-8items-20260907
+- 2026-11-27 collect sp3-sasm-todo-long-term-003-8items-20260907 BLOCKED secs=132 model=ollama/qwen3.5-9b-16k J=
 
 ## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
 

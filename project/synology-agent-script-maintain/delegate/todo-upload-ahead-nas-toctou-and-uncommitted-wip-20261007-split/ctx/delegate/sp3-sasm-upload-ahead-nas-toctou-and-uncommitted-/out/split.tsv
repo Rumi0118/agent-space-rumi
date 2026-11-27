@@ -1,0 +1,3 @@
+no	piece	label
+1	**建議方向**：backend `sync-upload-ahead` 在持鎖後、scp 前自行重做「遠端 HEAD 是否仍等於 wrapper 看到的	Claude
+2	origin ref」與「目標路徑是否 dirty」檢查，任一不符即拒絕；加測試。範圍：`synology-git-backend`。	Claude

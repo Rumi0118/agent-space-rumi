@@ -1,0 +1,25 @@
+1	---
+2	status: todo
+3	original_date: 2026-11-09
+4	source: /close-check-rumi 2026-11-09 Intent 2（claude-allow-click 二進位檔損毀修復）
+5	---
+6	
+7	# 掃描四個 repo 中被 git-sync-upload-ahead v1.7.0 改壞的二進位檔
+8	
+9	## 現象
+10	
+11	`synology-agent-script` v1.7.1 之前的 `git-sync-upload-ahead` 會對每個 blob 做 UTF-8 解碼、把 CRLF 轉成 LF，並補上結尾換行。用它上傳過的二進位檔（png、exe、zip、tar.gz、xlsx 等）可能已在上游損毀：檔頭被換成 `efbfbd`，檔案也會膨脹。2026-11-09 已確認 claude-allow-click 的 v8 PNG 與 exe 受害（見已封存的 `todo-git-sync-upload-ahead-binary-safe-and-build-png-preflight-20261109`）。其他 repo、其他二進位檔還沒全面掃過。這項檢查是固定動作：在每個 repo 的 HEAD 上，逐一比對每個二進位副檔名 blob 的前幾個位元組與該格式應有的 magic bytes，不需要 LLM 判斷。
+12	
+13	```reverify
+14	manual: 檢查 skill/synology-agent-script 或 project 底下是否已有能掃描 agent-framework、agent-knowledge、agent-workspace、agent-space-rumi 四個 repo HEAD 二進位檔 magic bytes 的腳本，並已跑過一次、留下結果。沒有 → 現象成立。
+15	```
+16	
+17	## 為什麼 agent 不在收尾直接處理
+18	
+19	收尾只負責記下固定動作；寫掃描腳本並對四個 repo 全面執行屬於新的工作項，要走 `/project-run`。另外，修復發現的損毀檔需要找到完好來源，可能還要人工判斷。
+20	
+21	## 建議下一步
+22	
+23	1. 寫一支唯讀腳本：對四個 repo 執行 `git ls-tree -r HEAD`，挑出二進位副檔名的 blob，再用 `git cat-file blob` 取前 8 個位元組，比對 magic bytes（PNG `89504e47`、PE `4d5a`、zip/xlsx `504b0304`、gzip `1f8b`）；也列出開頭為 `efbfbd` 的檔案。
+24	2. 掃描結果寫進本 item。發現損毀時，逐檔找完好來源（本機副本、NAS tarball、損毀前的 commit），用 v1.7.1 重新上傳。
+25	3. 走 `/project-run`。

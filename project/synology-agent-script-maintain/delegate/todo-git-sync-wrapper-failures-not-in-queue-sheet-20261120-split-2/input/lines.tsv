@@ -1,0 +1,41 @@
+161	- 環境註記：本機 CPU 約 94%（使用者自己的 claude-allow-click／synoremote 常駐），backend 權威 tests/self 的 aggregator 與 git-queue-sheet-v2320 在預設 120 秒上限下判紅（-TimeoutSec 400 全綠 35/35），所以 coverage-pass 展開 40 項 bullet 改走逐項 cov artifact；artifact 放 ~/.claude/executions/cov-artifacts/exec-20261120-gswf-backend/。
+162	- 事故註記：執行中曾因 export GIT_DIR 汙染 agent-framework clone，已修復並留 backup/polluted-gswf-20261120；之後改用 ~/.claude/.git gitdir 檔 shim（用完即刪），暫用 ~/.claude/commands/asset-set.md 墊片待收尾移除。
+163	- 分支表：backend（git-queue-sheet.ps1、synology-git-backend.ps1、其 tests／docs／SPEC）；wrapper（synology-agent-script.ps1、tests、stub）；skill-docs（synology-agent-script SKILL.md／README.md，governed asset）
+164	- 下一步：check-contract-ready、commit、轉資料夾、Contract review
+165	
+166	## Session Log
+167	
+168	- 2026-11-20 run 3 開始讀 item 與程式碼；本機 clone 已 ff 到 cc37b5e（起點）。
+169	- 2026-11-20 發布前 merge origin/master：另一個 session 已先以 v2.35.0 發布 stash-list/stash-show/stash-drop，本 run 的 backend 版本改為 v2.36.0（標頭、describe、SgbQVersion、SKILL frontmatter、相關測試與 cov-10 一併改；Contract 第 10、13 條的版本字樣同步改為 v2.36.0）。只是版本號順延，驗收內容不變。
+170	- PROJECT-RUN-MARK: start at=2026-11-20T11:07:31+08:00
+171	
+172	## Contract review log
+173	
+174	Dispatch issued for round 1.
+175	
+176	Dispatch issued for round 1.
+177	
+178	### Contract review round 1
+179	
+180	```text
+181	contract-review-1 | yes | evidence: item.md 使用者原話段與對照表 | deviation:
+182	contract-review-2 | no | evidence: item.md ## Contract 驗收標準第 11、10、13 條 | deviation: 第 11 條沒寫基線紅名單位置；第 10 條文件描述沒有判定腳本；第 13 條 wrapper 版本號未寫出
+183	contract-review-3 | no | evidence: item.md ## Contract 驗收標準第 10、11 條 | deviation: 第 10 條沒說去哪個檔看與什麼算符合；第 11 條沒說在哪看基線與什麼算已紅
+184	```
+185	
+186	Verdict: CONTINUE (round 1, no on question 2,3)
+187	Script output (exit 1): CONTINUE: round 1, no on question 2,3; amend the Contract (SKILL section 15 point 6), run check-contract-ready.ps1, commit, then -Dispatch for a new fresh reviewer
+188	
+189	Dispatch issued for round 2.
+190	
+191	### Contract review round 2
+192	
+193	```text
+194	contract-review-1 | yes | evidence: item.md 使用者原話段與原話對照表 | deviation:
+195	contract-review-2 | yes | evidence: item.md ## Contract 驗收標準 1 至 14 | deviation:
+196	contract-review-3 | yes | evidence: item.md ## Contract 驗收標準 10、11、13、14 | deviation:
+197	```
+198	
+199	Verdict: PASS (round 2, all three questions yes)
+200	Script output (exit 0): PASS: round 2, all three questions yes; the Contract is fixed for the run
+201	Contract hash at PASS: 7ce9ce937113ba5f

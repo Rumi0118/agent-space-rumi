@@ -1,0 +1,4 @@
+no	file	content	verdict
+1	out/split.tsv	1 | 退化的 `-Paths`（空、含空白、含 shell 特殊字元）與注入探測 | Claude	接受
+2	out/split.tsv	2 | 15 個 mutating action 在 ssh 失敗下的 stub 探測 | Claude	接受
+3	out/split.tsv	3 | 探測腳本含字面 `-Force` 會被 permission hook 擋；補一份不含該字面的探測寫法說明（不繞過 hook） | Claude	接受

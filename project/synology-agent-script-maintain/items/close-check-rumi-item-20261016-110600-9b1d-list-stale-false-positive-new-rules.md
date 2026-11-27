@@ -31,11 +31,13 @@ manual: human judgement
 | sp2-sasm-close-check-rumi-item-20261016-110600-9b | `delegate/sp2-sasm-close-check-rumi-item-20261016-110600-9b/out/split.tsv` | 已回收 |
 
 2026-10-27 第 14 輪：ts-cls-sasm-close-check-rumi-item-20261016-110600-9b BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
-| sp3-sasm-close-check-rumi-item-20261016-110600-9b | `delegate/sp3-sasm-close-check-rumi-item-20261016-110600-9b/out/split.tsv` | 待回收 |
+| sp3-sasm-close-check-rumi-item-20261016-110600-9b | `delegate/sp3-sasm-close-check-rumi-item-20261016-110600-9b/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp3-sasm-close-check-rumi-item-20261016-110600-9b executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+| close-check-rumi-item-20261016-110600-9b1d-list-stale-false-positive-new-rules-split | `delegate/close-check-rumi-item-20261016-110600-9b1d-list-stale-false-positive-new-rules-split/out/` | 待回收 |
 
 ## State Tracker
 
-- 本地佇列：已回收 1、待回收 1、BLOCKED 2、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 1、待回收 1、BLOCKED 3、取消 0；下一步：等佇列回收 close-check-rumi-item-20261016-110600-9b1d-list-stale-false-positive-new-rules-split
+- 回收前不要自行製作
 
 ## Session Log
 
@@ -44,6 +46,7 @@ manual: human judgement
 - 2026-10-28 /auto-project-run 第 15 輪：sp-sasm-close-check-rumi-item-20261016-110600-9b BLOCKED（[C4] 連兩輪 piece 非逐字或超出 6–120 字），加失敗原因與 input/lines.txt 後以 sp2-sasm-close-check-rumi-item-20261016-110600-9b 重上佇列
 - 2026-10-28 collect sp2-sasm-close-check-rumi-item-20261016-110600-9b 已回收 secs=27 model=opencode/big-pickle J=677
 - 2026-10-28 /auto-project-run 步驟 4：review sp2-sasm-close-check-rumi-item-20261016-110600-9b：7 列全退回（標題、reverify 區塊、移入紀錄標成本地）→ 改任務後重上 sp3-sasm-close-check-rumi-item-20261016-110600-9b
+- 2026-11-27 collect sp3-sasm-close-check-rumi-item-20261016-110600-9b BLOCKED secs=221 model=ollama/qwen3.5-9b-16k J=
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 

@@ -241,7 +241,9 @@ GATE contract PASS
 | sp2-sasm-permissions-organize-uncheckable-command | `delegate/sp2-sasm-permissions-organize-uncheckable-command/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp2-sasm-permissions-organize-uncheckable-command executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
 
 2026-10-27 第 14 輪：ts-cls-sasm-permissions-organize-uncheckable-command BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
-| sp3-sasm-permissions-organize-uncheckable-command | `delegate/sp3-sasm-permissions-organize-uncheckable-command/out/split.tsv` | 待回收 |
+| sp3-sasm-permissions-organize-uncheckable-command | `delegate/sp3-sasm-permissions-organize-uncheckable-command/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp3-sasm-permissions-organize-uncheckable-command executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+| todo-permissions-organize-uncheckable-command-prompts-20261014-split-1 | `delegate/todo-permissions-organize-uncheckable-command-prompts-20261014-split-1/out/` | 待回收 |
+| todo-permissions-organize-uncheckable-command-prompts-20261014-split-2 | `delegate/todo-permissions-organize-uncheckable-command-prompts-20261014-split-2/out/` | 待回收 |
 
 ## 2026-10-27 使用者裁示
 
@@ -249,7 +251,8 @@ GATE contract PASS
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 3、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 0、待回收 2、BLOCKED 4、取消 0；下一步：等佇列回收 todo-permissions-organize-uncheckable-command-prompts-20261014-split-1,todo-permissions-organize-uncheckable-command-prompts-20261014-split-2
+- 回收前不要自行製作
 
 ## Session Log
 
@@ -258,6 +261,7 @@ GATE contract PASS
 - 2026-10-28 /auto-project-run 第 15 輪：sp-sasm-permissions-organize-uncheckable-command BLOCKED（[C4] 連兩輪 piece 非逐字或超出 6–120 字），加失敗原因與 input/lines.txt 後以 sp2-sasm-permissions-organize-uncheckable-command 重上佇列
 - 2026-10-28 collect sp2-sasm-permissions-organize-uncheckable-command BLOCKED secs=279 model=ollama/qwen3.5-9b-16k J=0
 - 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-permissions-organize-uncheckable-command
+- 2026-11-27 collect sp3-sasm-permissions-organize-uncheckable-command BLOCKED secs=289 model=ollama/qwen3.5-9b-16k J=
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 

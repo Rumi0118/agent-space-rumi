@@ -1,0 +1,3 @@
+no	file	content	verdict
+1	out/split.tsv	1 | **建議方向**：backend `sync-upload-ahead` 在持鎖後、scp 前自行重做「遠端 HEAD 是否仍等於 wrapper 看到的 | Claude	接受
+2	out/split.tsv	2 | origin ref」與「目標路徑是否 dirty」檢查，任一不符即拒絕；加測試。範圍：`synology-git-backend`。 | Claude	退回：與第 1 列是同一句的後半，已含在第 1 列

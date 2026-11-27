@@ -13,3 +13,16 @@ manual: 需對 git-sync-upload-ahead 與 analyze 實測，無法機械重驗
 **建議下一步**：
 1. `git-sync-upload-ahead` 在判定 diverged 前先 `git fetch origin`，並在未帶 `-Branch` 時預設目前分支；補 tests/self。
 2. 找出 `analyze` 的耗時段落（逐筆 regex 或重複讀 accepted-prompts.json），改為單次載入，目標 60 秒內。
+
+## 本地佇列
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/close-check-rumi-item-20261127-233000-d4a8-upload-ahead-auto-fetch-and-analyze-slow.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| close-check-rumi-item-20261127-233000-d4a8-upload-ahead-auto-fetch-and-analyze-slow-split | `delegate/close-check-rumi-item-20261127-233000-d4a8-upload-ahead-auto-fetch-and-analyze-slow-split/out/` | 待回收 |
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 close-check-rumi-item-20261127-233000-d4a8-upload-ahead-auto-fetch-and-analyze-slow-split
+- 回收前不要自行製作

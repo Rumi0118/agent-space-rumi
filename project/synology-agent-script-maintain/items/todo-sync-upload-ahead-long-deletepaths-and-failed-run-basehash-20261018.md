@@ -27,11 +27,25 @@ status: todo
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-sync-upload-ahead-long-deletepaths-and-f | `delegate/ts-cls-sasm-sync-upload-ahead-long-deletepaths-and-f/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-sync-upload-ahead-long-deletepaths-and-f executor=mac-mini reason=same failure: [C2][C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
-| sp3-sasm-sync-upload-ahead-long-deletepaths-and-f | `delegate/sp3-sasm-sync-upload-ahead-long-deletepaths-and-f/out/split.tsv` | 待回收 |
+| sp3-sasm-sync-upload-ahead-long-deletepaths-and-f | `delegate/sp3-sasm-sync-upload-ahead-long-deletepaths-and-f/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp3-sasm-sync-upload-ahead-long-deletepaths-and-f executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+| todo-sync-upload-ahead-long-deletepaths-and-failed-run-basehash-20261018-split | `delegate/todo-sync-upload-ahead-long-deletepaths-and-failed-run-basehash-20261018-split/out/` | 待回收 |
+
+## 執行指示
+
+（2026-11-27，/auto-project-run review-5）
+
+# 第 1 段：長 deletePaths 分批 git rm；失敗留下的 basehash 不再干擾
+
+- 目標：長 deletePaths 分批 git rm；失敗留下的 basehash 不再干擾。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 做法：動手前先依 `[[simply-check]]`「Fixing a no」刪掉 item 裡沒有出處的限制，再依剩下的內容做。 .basehash 部分若已被 v2.26.0 免 sidecar 上傳取代，標記並附證據，只做剩下的分批。
+- 已裁決：（無）
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 0、待回收 1、BLOCKED 2、取消 0；下一步：等佇列回收 todo-sync-upload-ahead-long-deletepaths-and-failed-run-basehash-20261018-split
+- 回收前不要自行製作
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -49,6 +63,7 @@ items/todo-sync-upload-ahead-long-deletepaths-and-failed-run-basehash-20261018.m
 
 - 2026-10-28 /auto-project-run 機制化：本項是機制缺口的症狀，機制 item 為 [todo-sgb-sync-upload-ahead-auto-read-baseline-20261021](../archive/done-sgb-sync-upload-ahead-auto-read-baseline-20261021/item.md)。
 - 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-sync-upload-ahead-long-deletepaths-and-f
+- 2026-11-27 collect sp3-sasm-sync-upload-ahead-long-deletepaths-and-f BLOCKED secs=146 model=ollama/qwen3.5-9b-16k J=
 
 ## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
 

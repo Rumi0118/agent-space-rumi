@@ -48,12 +48,14 @@ simply-1 | no | evidence: item:25-30; Synology-git-backend-SPEC.md §2.4, §2.5,
 
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
-| sp3-sasm-sgb-sync-upload-ahead-tempworktree-detac | `delegate/sp3-sasm-sgb-sync-upload-ahead-tempworktree-detac/out/split.tsv` | 待回收 |
+| sp3-sasm-sgb-sync-upload-ahead-tempworktree-detac | `delegate/sp3-sasm-sgb-sync-upload-ahead-tempworktree-detac/out/split.tsv` | 已回收 |
+| todo-sgb-sync-upload-ahead-tempworktree-detached-head-no-branch-param-20261028-split | `delegate/todo-sgb-sync-upload-ahead-tempworktree-detached-head-no-branch-param-20261028-split/out/` | 待回收 |
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收
+- 本地佇列：已回收 1、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 todo-sgb-sync-upload-ahead-tempworktree-detached-head-no-branch-param-20261028-split
 - 回收前不要自行製作
 
 ## Session Log
 - 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-sgb-sync-upload-ahead-tempworktree-detac
+- 2026-11-27 collect sp3-sasm-sgb-sync-upload-ahead-tempworktree-detac 已回收 secs=154 model=ollama/qwen3.5-9b-16k J=772

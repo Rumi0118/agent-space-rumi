@@ -22,3 +22,22 @@ manual: 無法機械重驗；看 synology-git-backend SKILL 是否已有 publish
 1. 在 `synology-git-backend` 加一個 action（例如 `publish-files`）：參數是「本機路徑→遠端路徑」對照與訊息，內部自動 `rev-parse` 取 tip、把內容轉 LF、用 `sync-upload-ahead -TempWorktree` 上傳。
 2. 或至少把 `Run-Sync` 收進 `synology-agent-script` 當標準 helper，並在 SKILL 寫明「Windows clone 上傳必須先轉 LF」與「git-bash 要 `MSYS_NO_PATHCONV=1`」。
 3. 與既有的發布 helper 不可靠類 item 一併處理。
+
+## 合併（2026-11-27，/auto-project-run review-3）
+
+理由：同一個發布 helper 要處理的 EOL 正規化與重讀 baseline。以下 item 併入本項，各自要處理的內容：
+
+- [todo-fresh-project-copy-fetch-and-baseline-reread-20261022](../archive/merged-fresh-project-copy-fetch-and-baseline-reread-20261022.md)：todo：固化「從遠端取一份完整專案新副本」與「baseline 不符時重讀再推」兩個固定動作（2026-10-22）
+- [todo-sync-upload-ahead-eol-20261019](../archive/merged-sync-upload-ahead-eol-20261019.md)：`sync-upload-ahead` 不處理行尾：本機 `core.autocrlf=true` 時，上傳的檔案以 CRLF 進 NAS 倉庫，整檔變成差異
+
+## 執行指示
+
+（2026-11-27，/auto-project-run review-5）
+
+# 第 1 段：發布 helper 處理 EOL 正規化與重讀 baseline（含已併入的兩項）
+
+- 目標：發布 helper 處理 EOL 正規化與重讀 baseline（含已併入的兩項）。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 做法：放 backend action 或 sas helper 依 SPEC 的邊界自決並寫明依據；與 sgb-publish-sync-sequence-helper 重疊的部分以先完成者為準，另一項只記連結。
+- 已裁決：（無）

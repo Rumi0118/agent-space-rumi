@@ -1,0 +1,135 @@
+215	- gate 對真實 backend v2.19.0 實跑：`SUMMARY mismatches=21`，產出 78 行基準（2 行註解＋76 個 SUBJECT 鍵），純 ASCII，寫入 `tests/spec-gate/baseline-subjects.txt`。
+216	- w2 RED：基準檔暫時移開 -> `RED baseline file missing`（exit 1）；放回後 GREEN：`SUMMARY mismatches=21 new=0 stale=0`、`w2 GREEN`（gate 帶 `-BaselineFile` exit 1）。
+217	- w3 RED：在 gate 末尾暫時注入一行 `ssh root@host true` -> `RED check-sgb-spec.ps1 line 387 runs a remote command`（已還原）；GREEN：前後 `git status --porcelain -- skill/synology-git-backend` 相同、受保護檔無變更、settings.json／settings.local.json SHA256 等於 Baseline、`check-version-and-publish-scope.tests.ps1`／`check-asset-shape.tests.ps1` 皆 `[PASS]`（與 Baseline 相同：exit 0）、run-self-tests 5 個基準 GREEN 仍 GREEN、無新增 RED，`w3 GREEN`。
+218	- COMPLETE 記錄：`2026-10-21T08:20:28Z	exec-20261021-sgb-gate-baseline-b1	COMPLETE	items=3	user_prompt_hash=3e913922`
+219	- Target diff（agent-space-rumi 本機 clone，本項動過的檔）：`skill/synology-git-backend/tests/spec-gate/check-sgb-spec.ps1`、`.../check-sgb-spec.tests.ps1`、`.../baseline-subjects.txt`（新）；無部署副本。
+220	- 工具缺口（尚未立項）：temp-worktree 發布時 baseline guard 看不到 origin 獨有檔；b1 收尾後與 `todo-sgb-sync-upload-ahead-auto-read-baseline-20261021` 併案處理。
+221	
+222	### 2026-10-21 b2 execute-item（強制路徑與文件）RED -> GREEN -> COMPLETE
+223	
+224	Plan／Divide：b2 = 新 `tests/self` 測試（讓 `run-self-tests.ps1` 在 backend 有 NEW 違規時紅燈）＋ SKILL／README／USER-PROMPT／command 文件＋部署副本；3 個 item：w1 測試行為、w2 文件（Contract criterion 7）、w3 離線／不污染／不碰範圍／既有規則／self-tests 與 Baseline 一致。
+225	
+226	- w1 RED（實作前）：`RED test missing: ...tests\self\synology-git-backend-spec-gate-no-new.ps1`。GREEN：測試存在；暫存副本版面帶基準檔 exit 0、不帶基準檔非 0；`run-self-tests.ps1` 回報 `GREEN synology-git-backend-spec-gate-no-new`。
+227	- w2 RED（文件前）：`RED SPEC gate section lacks '-BaselineFile'`（另缺 `baseline-subjects.txt`、NEW、STALE、exit 3/4/1、`synology-git-backend.ps1`…）。GREEN：SKILL 段、README bullet、USER-PROMPT R1-R9（逐列自 Contract 表解析）、command 說明皆在；部署副本與來源 SHA256 相同 `F93A0E46F21119DC686ED8DA47EE74433A7D4CC0A3742C24A828C1B6F1F5B535`；gate C15/C16 OK、`SUMMARY mismatches=21 new=0 stale=0`。
+228	- w3 RED：暫時移開新測試 -> 驗證腳本 exit 1（FileNotFoundException），放回後逐位元組相同。GREEN：前後 `git status` 相同、受保護檔無變更、settings.json／settings.local.json SHA256 等於 Baseline、兩個既有測試 `[PASS]`、`SELF-TESTS: run=21 green=6 red=15`（紅集合與 Baseline 的 15 個完全相同，5 個基準 GREEN 仍 GREEN，新增 1 個 GREEN），`w3 GREEN`。
+229	- COMPLETE 記錄：`2026-10-21T08:38:25Z	exec-20261021-sgb-gate-baseline-b2	COMPLETE	items=3	user_prompt_hash=162d870f`
+230	- 事故記錄：b2 w1 開發中，自寫的暫存函式名 `Rd` 是 `Remove-Item` 的別名，誤刪本機 `SKILL.md`；以 `git checkout` 還原後重做本項對 SKILL.md 的兩段編輯，內容經 w2 驗證。已避免再用別名命名函式。
+231	- Target diff（agent-space-rumi 本機 clone）：`skill/synology-git-backend/tests/self/synology-git-backend-spec-gate-no-new.ps1`（新）、`skill/synology-git-backend/SKILL.md`、`README.md`、`USER-PROMPT.md`、`commands/sgb-spec-gate.md`；部署副本 `~/.claude/commands/sgb-spec-gate.md`（SHA256 與來源相同）。
+232	- 2026-10-28 collect ts-cls-sasm-sgb-spec-gate-regression-guard BLOCKED secs=253 model=ollama/qwen3.5-9b-16k J=0
+233	- 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-sgb-spec-gate-regression-guard-20261021
+234	- 2026-11-27 collect sp3-sasm-sgb-spec-gate-regression-guard-20261021 BLOCKED secs=394 model=ollama/qwen3.5-9b-16k J=
+235	
+236	## Gate baseline run
+237	
+238	`check-sgb-spec.ps1 -SpecPath <SPEC> -BaselineFile tests/spec-gate/baseline-subjects.txt` 對 v2.19.0 實跑（exit 1，只剩已列入基準的違規）：結尾 `SUMMARY mismatches=21 new=0 stale=0`；完整輸出 126 行（C02 OK … C15/C16 OK、21 個 MISMATCH 各附 SUBJECT 行）完整輸出逐字存於本 item 資料夾的 `gate-baseline-run.txt`（與 item.md 同層，隨 item 發布；126 行，含每條 MISMATCH 的同 check-id SUBJECT 行與結尾 `SUMMARY` 行）。該次 gate exit code 為 1。
+239	
+240	## RED-GREEN 證據
+241	
+242	- b1 補強（round 6、7 審查指出準則 2 exit 0 分支、空白行忽略、NEW＋STALE 並存、基準檔 ASCII 無案例）：新增案例 (h)(i)(j)，實作後 `SPEC-GATE-TESTS: green=51 red=0`（輸出逐字存本 item 資料夾 `tests-green-run.txt`；實作前 RED 輸出存 `red-run-pre-impl.txt`，兩檔皆隨 item 發布）。(h)(i)(j) 的實作前 RED 與 (a)-(g) 同一份：舊 gate（`d9ad966`）無 `-BaselineFile` 參數，凡呼叫它的案例在實作前無法執行；(j) 不呼叫 gate，只在基準檔不存在或含非 ASCII 時為 RED。
+243	- b1：見上節 b1 log。補記 b1 實作前 RED 的完整重現（2026-10-21 round 5 審查指出 case (b)-(g) 無逐案 RED 文字）：把 `d9ad966` 的 gate（baseline 模式前版，`git show d9ad966:skill/synology-git-backend/tests/spec-gate/check-sgb-spec.ps1`）與現行 `check-sgb-spec.tests.ps1` 放同一暫存目錄實跑，exit 1，輸出 41 行：先印一行 `RED   MISMATCH without SUBJECT: ...`（每條 MISMATCH 都沒有同 check-id 的 SUBJECT 行），接著 baseline (a) 的第一次 `-BaselineFile` 呼叫即因舊 gate 無此參數而整份測試以 PowerShell 錯誤中止（`找不到符合參數名稱 'BaselineFile' 的參數`，`$ErrorActionPreference='Stop'`），因此 (a) 之後的 (b)-(g) 全部在實作前「無法執行＝RED」，沒有任何一案在實作前出現 GREEN。實作後 `SPEC-GATE-TESTS: green=48 red=0` 含 (a)-(g)。暫存目錄 `C:\ClaudeCode\sgb-pub\redrun-hecc`（本機暫存，輸出 `out.txt`）。
+244	- b2 w1 RED：`RED test missing: ...synology-git-backend-spec-gate-no-new.ps1`。
+245	- b2 w2 RED：`RED SPEC gate section lacks '-BaselineFile'` 等 8 行以上。
+246	- b2 w3 RED：新測試移開 -> FileNotFoundException、exit 1。
+247	- GREEN 輸出：`b2-w1-green`／`b2-w2-green`／`b2-w3-green`（已複製進本 item 資料夾，檔名加 `.txt`），w3 末尾 `SELF-TESTS: run=21 green=6 red=15`、`OK red set equals baseline (15)`、`w3 GREEN`。
+248	
+249	### 2026-10-21 b2 發布時與 origin v2.20.0 合併、守門第一次實戰
+250	
+251	- 發布 b2 時 backend 擋下 `SKILL.md`（remote changed since you last read it）：另一個 session 已發布 v2.20.0（`read -Ref`），改了 `synology-git-backend.ps1`、`SKILL.md`、`README.md`、`USER-PROMPT.md`。未使用任何強制旗標；用 `read -Ref origin/master` 取回 origin 版本，以 `git merge-file`（本機 b2 前版本為 base）三向合併我的段落，USER-PROMPT 兩段都在末尾追加，手動保留兩者；合併結果與 origin 的差異只有本項新增的段落（README／SKILL 無衝突）。`commands/sgb-spec-gate.md` 在 origin 未變。gate、基準檔、fixture 測試在 origin 與本機 b1 版相同。
+252	- 在「本機整棵 skill／commands／install ＋ origin v2.20.0 backend ＋ 合併後文件」的暫存版面（`C:\ClaudeCode\sgb-pub\t20b`，不碰本機 clone）實跑 gate 帶基準檔：先以只換 backend 的版面確認 v2.19.0 到 v2.20.0 的 21 個違規逐一對得上基準（只有行號位移，`SUMMARY mismatches=21 new=0 stale=0`、exit 1，驗證 subject 內容鍵不受行位移影響）；再補上 v2.20.0 新增的 `tests/read-ref.tests.ps1` 與 `tests/self/...read-ref-v2200.ps1` 後：`NEW C13-test-markers read-ref.tests.ps1`、`SUMMARY mismatches=21 new=1 stale=0`、exit 3。完整輸出 `C:\ClaudeCode\sgb-pub\gate-v2200.txt`。這個 NEW 是 v2.20.0 作者帶進來的新違規（該測試沒有 `# Mode:`／`# SPEC-8.<n>`），也是守門機制第一次在實戰抓到新增違規。處置：不替別人改測試、不把它加進基準（基準只減不增），另立 [[todo-sgb-read-ref-test-spec-markers-20261021]]。連帶：在 origin 合併後 `synology-git-backend-spec-gate-no-new` 會是 RED，直到該項處理；本機 clone 尚未含 v2.20.0（落後 origin），本項的 Baseline 比對（本機 v2.19.0）仍是 GREEN。同一暫存版面的 self-tests：`run=22 green=6 red=16`＝Baseline 的 15 個紅＋`spec-gate-no-new`，6 個綠＝Baseline 的 5 個＋他人的 `read-ref-v2200`；`check-version-and-publish-scope`、`check-asset-shape` 皆 `[PASS]`，C12 版本三處皆 2.20.0。
+253	
+254	## 總檢查前的記錄（2026-10-21，本機 clone 的 skill／commands 已與 origin 35ee10d 一致後重跑）
+255	
+256	### check-contract-ready
+257	
+258	```
+259	GREEN: Contract is ready (12 acceptance criteria, 9 correspondence rows)
+260	```
+261	
+262	### check-references
+263	
+264	指令：`check-references.ps1 -RepoRoot ~/.claude/agent-space-rumi -Paths skill/synology-git-backend/tests/spec-gate/check-sgb-spec.ps1,skill/synology-git-backend/tests/spec-gate/check-sgb-spec.tests.ps1,skill/synology-git-backend/tests/spec-gate/baseline-subjects.txt,skill/synology-git-backend/tests/self/synology-git-backend-spec-gate-no-new.ps1,skill/synology-git-backend/SKILL.md,skill/synology-git-backend/README.md,skill/synology-git-backend/USER-PROMPT.md,commands/sgb-spec-gate.md,project/synology-agent-script-maintain/items/todo-sgb-spec-gate-regression-guard-20261021,project/synology-agent-script-maintain/items/todo-sgb-read-ref-test-spec-markers-20261021.md`（exit 0，共 65 行；與本項路徑有關的關聯檔行如下，其餘是別的 skill 對「README.md／SKILL.md／USER-PROMPT.md」這幾個通用檔名的泛稱，與本項無關）
+265	
+266	```
+267	commands/sgb-spec-gate.md: powershell -NoProfile -File "<skill-root>\tests\spec-gate\check-sgb-spec.ps1" -SpecPath "<SpecPath>" -BaseRef <BaseRef> -DeployRoot "<claude-home>"
+268	commands/sgb-spec-gate.md:    Baseline mode: add `-BaselineFile "<skill-root>\tests\spec-gate\baseline-subjects.txt"`. The script then prints `NEW <check-id> <subject>` for a violation the baseline does not list and `STALE ...
+269	skill/synology-git-backend/README.md: - SPEC gate 的回歸防線：`tests/spec-gate/check-sgb-spec.ps1 -BaselineFile tests/spec-gate/baseline-subjects.txt` ...
+270	skill/synology-git-backend/SKILL.md: - sgb-1: Does `tests/spec-gate/check-sgb-spec.ps1 -SpecPath <SPEC> -BaseRef <ref> -DeployRoot <claude-home>` exit 0 (no MISMATCH line)?
+271	skill/synology-git-backend/SKILL.md: Baseline mode. The backend still carries known violations, so the script has `-BaselineFile <subjects.txt>` (committed as `tests/spec-gate/baseline-subjects.txt`).
+272	skill/synology-git-backend/SKILL.md: Rule: before any change to `synology-git-backend.ps1` is published, run the script with the baseline file; the run must show neither NEW nor STALE. ...
+273	```
+274	
+275	逐檔重讀結論（只算與本項路徑有關的關聯檔）：
+276	- `commands/sgb-spec-gate.md`：重讀，原有的 `-SpecPath -BaseRef -DeployRoot` 指令行不變，只多一段 Baseline mode；語意成立；部署副本與來源 SHA256 相同（見 b2 w2）。
+277	- `skill/synology-git-backend/README.md`：重讀，新增的 bullet 同時含 `-BaselineFile` 與 `baseline-subjects.txt`，其餘 bullet（三檔骨架、25 個動作、版本三處一致為 v2.20.0）不受影響；語意成立。
+278	- `skill/synology-git-backend/SKILL.md`：重讀，sgb-1 仍是「gate exit 0」原文不變，Baseline mode 與 Rule 兩段只引用 `[[gate]]` 為回答格式，節內無自訂 yes／no；語意成立（b2 w2 的 GREEN 逐項驗證）。
+279	- 其他 skill 的列出行（auto-project-run、close-check-rumi-scan、permission-lifecycle、synology-agent-script、space-install、personal-memory 的 README／SKILL 等）：重讀其列出行，都只是談自己的 `README.md`／`SKILL.md`／`USER-PROMPT.md`，與本項改動無關，語意不受影響。
+280	
+281	### gate 帶基準檔對最新樹（本機 clone 與 origin 35ee10d 一致）
+282	
+283	指令：`check-sgb-spec.ps1 -SpecPath <SPEC> -BaselineFile tests/spec-gate/baseline-subjects.txt`
+284	
+285	```
+286	NEW C13-test-markers read-ref.tests.ps1
+287	SUMMARY mismatches=21 new=1 stale=0
+288	gate exit=3
+289	```
+290	
+291	其餘 21 個既有違規的 SUBJECT 與基準逐一對得上（STALE 為零）；唯一的 NEW 是 v2.20.0 作者新增的 `tests/read-ref.tests.ps1` 缺 `# Mode:`／`# SPEC-8.<n>` 標記，已立 [[todo-sgb-read-ref-test-spec-markers-20261021]]。
+292	
+293	### Contract 修訂（2026-10-21，總檢查前記錄時發現）
+294	
+295	起因：上面的最新樹記錄顯示 criteria 3、5、6 原文（「現行 backend」「GREEN」「RED 集合完全相同」）在 origin v2.20.0 帶進新違規之後無法成立，而 NEW 正是本機制要抓的東西。修訂 criteria 3、5、6 為：以本項動手時的 v2.19.0 為準，並明定「之後別人帶進的 NEW」須由 gate 輸出指名、其餘 subject 對得上基準、已立項，才不算本項退步；原文逐字存入 `history.md`。依 project-run §15 point 6 須回到 Contract review，由新的 fresh 審查者只收位置重審被修訂的條款（下一步）。
+296	
+297	### run-self-tests（完整逐測試輸出）
+298	
+299	指令：`run-self-tests.ps1 -AssetPath ~/.claude/agent-space-rumi/skill/synology-git-backend`（本機 skill 目錄與 origin 一致後）
+300	
+301	```
+302	RED check-remote-sync-paths-and-eol.ps1: network/remote command in source ('synology-git-backend')
+303	RED run-regression-pull-autostash.ps1: timeout after 120s
+304	RED synology-git-backend-bullet-2.ps1: network/remote command in source ('synology-git-backend')
+305	RED synology-git-backend-call-convention-v2171.ps1: network/remote command in source ('synology-git-backend')
+306	GREEN synology-git-backend-merge-ff-v2190.ps1
+307	RED synology-git-backend-new-coauthoredby-fallback-removed.ps1: network/remote command in source ('synology-git-backend')
+308	RED synology-git-backend-new-companion-connection-defaults.ps1: network/remote command in source ('synology-git-backend')
+309	RED synology-git-backend-new-companion-contract-plan-pointer.ps1: network/remote command in source ('synology-git-backend')
+310	RED synology-git-backend-new-companion-no-modify-main.ps1: network/remote command in source ('synology-git-backend')
+311	RED synology-git-backend-new-companion-stat-truncation-trap.ps1: network/remote command in source ('synology-git-backend')
+312	RED synology-git-backend-new-companion-two-interfaces.ps1: network/remote command in source ('synology-git-backend')
+313	RED synology-git-backend-new-identity-defaults-v2160.ps1: network/remote command in source ('synology-git-backend')
+314	GREEN synology-git-backend-new-invoke-publishcore-staged-fix.ps1
+315	GREEN synology-git-backend-new-local-path-normalizer-v2132.ps1
+316	RED synology-git-backend-new-native-publish-verify-recommend.ps1: network/remote command in source ('synology-git-backend')
+317	GREEN synology-git-backend-new-publish-staged-deletion-v2130.ps1
+318	GREEN synology-git-backend-new-remote-root-normalizer-v2131.ps1
+319	RED synology-git-backend-new-section-summary.ps1: network/remote command in source ('synology-git-backend')
+320	RED synology-git-backend-pull-autostash-v2170.ps1: network/remote command in source ('git pull')
+321	GREEN synology-git-backend-read-ref-v2200.ps1
+322	RED synology-git-backend-rebase-continue-v2180.ps1: network/remote command in source ('ssh')
+323	RED synology-git-backend-spec-gate-no-new.ps1: exit code 1: NEW C13-test-markers read-ref.tests.ps1
+324	SELF-TESTS: run=22 green=6 red=16
+325	```
+326	
+327	與 `## Baseline` 比對：Baseline 的 5 個 GREEN 仍 GREEN；RED 集合＝Baseline 的 15 個＋`synology-git-backend-spec-gate-no-new`；新增的 `synology-git-backend-read-ref-v2200` 是 v2.20.0 作者的 GREEN。`spec-gate-no-new` 的 RED 是守門機制如設計抓到 v2.20.0 帶進來的新違規（`NEW C13-test-markers read-ref.tests.ps1`，gate 帶基準檔 exit 3、`SUMMARY mismatches=21 new=1 stale=0`），不是本項造成的退步，已立 [[todo-sgb-read-ref-test-spec-markers-20261021]]；那個 item 完成後它轉 GREEN。本項的 Contract criterion 6（針對本項動手前的 v2.19.0 樹）在 b2 w3 已以 `run=21 green=6 red=15` 驗證。
+328	
+329	## 追加（2026-10-21，/auto-project-run 第 5 輪，本項暫停中，只記觀察）
+330	
+331	- 本機 clone `37fcd4a`（backend v2.21.0，`e2a4163` 由另一 session 發布）實跑 `check-sgb-spec.ps1 -BaselineFile tests/spec-gate/baseline-subjects.txt`：exit 3，`NEW C13-test-markers read-ref.tests.ps1`、`SUMMARY mismatches=21 new=1 stale=0`；前後 `git status --porcelain` 相同。v2.21.0 本身沒有再帶進新的 NEW（唯一的 NEW 仍是 v2.20.0 的 read-ref 測試）。
+332	- 但 v2.21.0 是在 SKILL.md 已寫明「發布 `synology-git-backend.ps1` 變更前 gate 不得有 NEW／STALE」之後、gate 仍 exit 3 的狀態下發布的：規則只靠 `run-self-tests.ps1` 的 `synology-git-backend-spec-gate-no-new` 呈現，發布路徑上沒有任何一步會擋。且 no-new 已因 read-ref 那一筆恆 RED，下一筆新違規不會讓任何狀態改變（只是多一行 NEW），等於守門在「已紅」狀態下失效。
+333	- 對本項的意義：(1) 先讓 gate 回到 new=0（[[todo-sgb-read-ref-test-spec-markers-20261021]]），守門才重新有訊號；(2) 機制缺口第 1 點（升版要求跑 gate）目前只落在文件＋self-test，不在發布路徑上——續跑時於總檢查／收尾評估是否需要把 gate 實跑接到版本發布檢查（例如 `check-version-and-publish-scope`），或另立 item，不在本輪決定。
+334	- 本項卡住的 Contract 審查迴圈原因已在 agent-workspace `asset-maintain/project-running-maintain/items/todo-contract-review-loop-no-stop-rule-20261021.md` 立項。
+335	
+336	## 本地佇列
+337	
+338	2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-spec-gate-regression-guard-20261021/item.md --handoff`。
+339	
+340	| task id | 產出路徑 | 狀態 |
+341	|---|---|---|
+342	| ts-cls-sasm-sgb-spec-gate-regression-guard | `delegate/ts-cls-sasm-sgb-spec-gate-regression-guard/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-sgb-spec-gate-regression-guard executor=mac-mini reason=same failure: [C2] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+343	| sp3-sasm-sgb-spec-gate-regression-guard-20261021 | `delegate/sp3-sasm-sgb-spec-gate-regression-guard-20261021/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp3-sasm-sgb-spec-gate-regression-guard-20261021 executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+344	
+345	## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
+346	
+347	依 [[simply-check]] 由 fresh 唯讀 subagent 回答，答案行原樣：
+348	
+349	```

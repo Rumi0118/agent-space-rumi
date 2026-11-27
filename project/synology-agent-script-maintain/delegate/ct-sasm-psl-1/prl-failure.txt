@@ -1,0 +1,42 @@
+== prl-blocked.txt ==
+task-id=ct-sasm-psl-1
+executor=mac-mini
+wrong-rounds=3
+reason=retry cap: 3 rounds ran but gave a wrong or failed result; this task has done-criteria=6 expected-output-lines=80; hint: one behavior per task; add the failure reason to task.md, rewrite or split the task and put it back on the queue
+next=add the failure reason to task.md, rewrite or split the task, lint it again (prl.sh lint) and put it back on the queue; do not do it by hand
+
+== .prl/mac-mini/round-1/record.txt ==
+fingerprint=4e4f0f312e813c762ebf179586517aa70eafa240fafd2e259d4d4ff9db9e0999
+reason=timeout 1200s
+failed-tags=
+free-unusable=opencode/big-pickle opencode/space-bunny-free opencode/cat-jam-free
+free-wrong=
+
+== .prl/mac-mini/round-2/record.txt ==
+fingerprint=4e4f0f312e813c762ebf179586517aa70eafa240fafd2e259d4d4ff9db9e0999
+reason=check.sh failed (see delegate-report.txt)
+failed-tags=[C2][C5]
+free-unusable=
+free-wrong=
+
+== .prl/mac-mini/round-3/record.txt ==
+fingerprint=4e4f0f312e813c762ebf179586517aa70eafa240fafd2e259d4d4ff9db9e0999
+reason=check.sh failed (see delegate-report.txt)
+failed-tags=[C1][C2][C3][C4][C5][C6]
+free-unusable=
+free-wrong=
+
+== .prl/mac-mini/round-3/local/delegate-report.txt ==
+[try] model=ollama/qwen3.5-9b-16k runner=ollama log=run.1.log
+[status] running model=ollama/qwen3.5-9b-16k attempt=1 secs=3/1200 log-bytes=0 last-progress=0s
+[status] fetching model=ollama/qwen3.5-9b-16k attempt=1
+[status] checking model=ollama/qwen3.5-9b-16k attempt=1
+[C3] check.sh has no '# [C1]' line
+[C3] check.sh has no '# [C2]' line
+[C3] check.sh has no '# [C3]' line
+[C3] check.sh has no '# [C4]' line
+[C3] check.sh has no '# [C5]' line
+[C3] check.sh has no '# [C6]' line
+[done] model=ollama/qwen3.5-9b-16k rc=1 secs=205 reason=check.sh failed (see delegate-report.txt)
+[takeover] check.sh failed (see delegate-report.txt)
+[status] done RESULT FAIL task=ct-sasm-psl-1 model=ollama/qwen3.5-9b-16k secs=205 reason=check.sh failed (see delegate-report.txt)

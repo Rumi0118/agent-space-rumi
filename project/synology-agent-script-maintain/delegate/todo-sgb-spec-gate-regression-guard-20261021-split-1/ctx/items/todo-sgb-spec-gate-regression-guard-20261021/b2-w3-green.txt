@@ -1,0 +1,15 @@
+OK status identical before/after
+OK protected files unchanged
+OK settings.json sha256 equal
+OK settings.local.json sha256 equal
+OK version test PASS
+OK asset-shape test PASS
+GREEN synology-git-backend-merge-ff-v2190.ps1
+GREEN synology-git-backend-new-invoke-publishcore-staged-fix.ps1
+GREEN synology-git-backend-new-local-path-normalizer-v2132.ps1
+GREEN synology-git-backend-new-publish-staged-deletion-v2130.ps1
+GREEN synology-git-backend-new-remote-root-normalizer-v2131.ps1
+GREEN synology-git-backend-spec-gate-no-new.ps1
+SELF-TESTS: run=21 green=6 red=15
+OK red set equals baseline (15)
+w3 GREEN

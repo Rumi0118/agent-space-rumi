@@ -1,0 +1,5 @@
+no	piece	label
+1	- FileMap 模式 `requested_paths` 為空白串接字串；`push-files` 的 `requested_paths`。	Claude
+2	- `sync-upload-ahead -TempWorktree` 留下發布前內容的暫存樹；`merge-ff` 髒樹檢查早於 noop 判斷。	Claude
+3	- F7：`nas-rev-sync` 在 stub backend 下的 `counts_known`；F2：wrapper `Invoke-Backend` 對非 0 exit 直接 throw。	Claude
+4	照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。	Claude

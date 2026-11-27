@@ -28,3 +28,27 @@
 - backend `rebase-continue`（v2.18.1 註解說會用 publish 的 `pull --rebase --autostash`）實際指令是 `git pull --rebase origin master`，沒有 `--autostash`，遇他人未提交修改直接 `cannot pull with rebase: You have unstaged changes`。
 - wrapper `git-sync-upload-ahead -TempWorktree` 以 NAS 為比較對象，本機對齊 NAS 後回報 `no locally-ahead commits`，沒有 action 能把 NAS 上未 push 的 commit 推上游。
 - 結果：`5fd7377d` 停在 NAS 主樹（其他電腦經 backend 讀 NAS 看得到），上游 git.synology.inc 尚未有；下一次能 pull --rebase 的 publish 會一起帶上。
+
+## 本地佇列
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-upstream-single-file-plumbing-push-20261103.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| todo-upstream-single-file-plumbing-push-20261103-split-2 | `delegate/todo-upstream-single-file-plumbing-push-20261103-split-2/out/` | 待回收 |
+
+## 執行指示
+
+（2026-11-27，/auto-project-run review-5）
+
+# 第 1 段：能用 plumbing 推單一檔案到上游，不受工作樹狀態影響
+
+- 目標：能用 plumbing 推單一檔案到上游，不受工作樹狀態影響。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 已裁決：（無）
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 todo-upstream-single-file-plumbing-push-20261103-split-2
+- 回收前不要自行製作

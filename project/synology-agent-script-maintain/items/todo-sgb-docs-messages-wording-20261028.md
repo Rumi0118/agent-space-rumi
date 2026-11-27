@@ -34,12 +34,31 @@ simply-1 | no | evidence: item:13, item:15; Synology-git-backend-SPEC.md §4, §
 
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
-| sp3-sasm-sgb-docs-messages-wording-20261028 | `delegate/sp3-sasm-sgb-docs-messages-wording-20261028/out/split.tsv` | 待回收 |
+| sp3-sasm-sgb-docs-messages-wording-20261028 | `delegate/sp3-sasm-sgb-docs-messages-wording-20261028/out/split.tsv` | BLOCKED（操作端重驗失敗：table call failed: values {"success":false,"error":{"code":"COMMAND_FAILED","message":"[OfficeSpreadsheet] data request failed: GET https://sheetapi.synology.inc/spreadsheets/1AMaqSLfPRONg4ef2LGxvxiq22gFPl5l/styles/%E8%BC%B8%E5%85%A5!A%3AC (user=rumilu) returned HTTP 502 Bad Gateway: Bad Gateway."}}） |
+
+## 執行指示
+
+（2026-11-27，/auto-project-run review-5）
+
+# 第 1 段：sgb 文件與訊息措辭修正（含已併入兩項）
+
+- 目標：sgb 文件與訊息措辭修正（含已併入兩項）。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 做法：動手前先依 `[[simply-check]]`「Fixing a no」刪掉 item 裡沒有出處的限制，再依剩下的內容做。 已關閉的 Contract 不改寫；tests/self 既有紅燈另由 self-tests-lint-reds 處理。
+- 已裁決：（無）
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收
-- 回收前不要自行製作
+- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED sp3-sasm-sgb-docs-messages-wording-20261028
 
 ## Session Log
 - 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-sgb-docs-messages-wording-20261028
+- 2026-11-27 collect sp3-sasm-sgb-docs-messages-wording-20261028 BLOCKED 操作端重驗失敗
+
+## 合併（2026-11-27，/auto-project-run review-3）
+
+理由：同一批 sgb 文件／訊息措辭修正。以下 item 併入本項，各自要處理的內容：
+
+- [todo-sgb-skill-wrapper-no-longer-refuses-on-lag-20261029](../archive/merged-sgb-skill-wrapper-no-longer-refuses-on-lag-20261029.md)：todo-sgb-skill-wrapper-no-longer-refuses-on-lag-20261029
+- [todo-sgb-skill-hardcoded-paths-asset-set-section-4-20261029](../archive/merged-sgb-skill-hardcoded-paths-asset-set-section-4-20261029.md)：2026-10-29 /gate-qa note，非本 run 造成

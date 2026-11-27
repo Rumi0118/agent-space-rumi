@@ -23,3 +23,16 @@ manual: 檢查 skill/synology-agent-script 或 project 底下是否已有能掃�
 1. 寫一支唯讀腳本：對四個 repo 執行 `git ls-tree -r HEAD`，挑出二進位副檔名的 blob，再用 `git cat-file blob` 取前 8 個位元組，比對 magic bytes（PNG `89504e47`、PE `4d5a`、zip/xlsx `504b0304`、gzip `1f8b`）；也列出開頭為 `efbfbd` 的檔案。
 2. 掃描結果寫進本 item。發現損毀時，逐檔找完好來源（本機副本、NAS tarball、損毀前的 commit），用 v1.7.1 重新上傳。
 3. 走 `/project-run`。
+
+## 本地佇列
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109-split | `delegate/todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109-split/out/` | 待回收 |
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109-split
+- 回收前不要自行製作

@@ -17,10 +17,23 @@ recovery_note: 本檔案原始內容於盤點時發現已從 items/ 遺失（STA
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-repo-registry-config-for-sync-actions | `delegate/ts-cls-sasm-repo-registry-config-for-sync-actions/out/classify.tsv` | 已回收 |
+| todo-repo-registry-config-for-sync-actions-20261002-split | `delegate/todo-repo-registry-config-for-sync-actions-20261002-split/out/` | 待回收 |
+
+## 執行指示
+
+（2026-11-27，/auto-project-run review-5）
+
+# 第 1 段：sync 類 action 從 repo registry 設定取 repo 資訊（含 branch 預設值）
+
+- 目標：sync 類 action 從 repo registry 設定取 repo 資訊（含 branch 預設值）。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 已裁決：（無）
 
 ## State Tracker
 
-- 本地佇列：已回收 1、待回收 0、BLOCKED 0、取消 0；下一步：無
+- 本地佇列：已回收 1、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 todo-repo-registry-config-for-sync-actions-20261002-split
+- 回收前不要自行製作
 
 ## Session Log
 
@@ -35,3 +48,9 @@ recovery_note: 本檔案原始內容於盤點時發現已從 items/ 遺失（STA
 ## 再次出現
 
 - 2026-11-23（/git-fix session）：又手寫 `C:	mp\gitfix\wr.ps1`／`be.ps1`，在腳本裡寫死 repo→ClonePath（agent-workspace 在 `C:/ClaudeCode/agent-workspace`，其他在 `~/.claude/<repo>`）與 RemoteRoot 對照，才能反覆呼叫 git-sync-*／git-delete-branches／nas-rev-sync。
+
+## 合併（2026-11-27，/auto-project-run review-3）
+
+理由：branch 預設值屬 repo registry 設定的一部分。以下 item 併入本項，各自要處理的內容：
+
+- [todo-git-sync-actions-branch-default-to-repo-main-20261119](../archive/merged-git-sync-actions-branch-default-to-repo-main-20261119.md)：git-sync-* action 不帶 -Branch 就 throw，應預設為 repo 主分支

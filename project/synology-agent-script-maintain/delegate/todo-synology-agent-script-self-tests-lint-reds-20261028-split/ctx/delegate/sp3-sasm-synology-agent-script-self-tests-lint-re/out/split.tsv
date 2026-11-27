@@ -1,0 +1,3 @@
+no	piece	label
+1	把這些測試改成不讀 repo 外路徑、原始碼不含網路字樣（或改成 tests/*.tests.ps1 離線測試），讓 `run-self-tests.ps1` 對 wrapper 資產 exit 0。	本地
+2	本項在處理 fetch-upstream-ref 時發現，不在該 Contract 範圍，故另開。	Claude

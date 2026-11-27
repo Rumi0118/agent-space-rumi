@@ -155,6 +155,18 @@ simply-1 | yes | evidence: todo-git-sync-wrapper-failures-not-in-queue-sheet-202
 - synology-agent-script `run-self-tests` 基線 6 紅：local-readme-matches-remote-noop-confirmed.ps1、nas-leg-msys-warning.ps1、ps1-ascii-and-portability.ps1、skill-md-seven-classifications.ps1、synology-git-backend-invariants-reverified.ps1（以上五支皆 reads outside the repo）、upload-ahead-publish-chain.ps1（FAIL: describe actions differ from the v1.3.9 list，另有 Complete-UploadAlignment checkout 一條，HEAD 也紅）。
 - 實作中發現並修掉的回歸：後端參數 `$Result` 與其他 action 的 `$result` 變數同名（PowerShell 不分大小寫），使 nas-rev-sync 輸出變成 OrderedDictionary、verify-nasrev 9 FAIL；改為 `[Alias('Result')]$RecordResult` 後回綠。
 
+## 執行指示
+
+（2026-11-27，/auto-project-run review-5）
+
+# 第 1 段：wrapper 失敗也記進排隊試算表
+
+- 目標：wrapper 失敗也記進排隊試算表。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 做法：先對照現況驗收：已做到的部分附版本／commit 證據；有缺的才補做，補完跑 /gate-qa 後結案。
+- 已裁決：（無）
+
 ## State Tracker
 
 - 目前步驟：branch backend（b1、b2）execute-item COMPLETE（exec-20261120-gswf-backend，42 項，含 40 項 coverage 由手寫逐 bullet 靜態檢查腳本覆蓋）；已 commit 發布；下一步 wrapper branch（w1）、skill-docs branch（d1）
@@ -162,6 +174,8 @@ simply-1 | yes | evidence: todo-git-sync-wrapper-failures-not-in-queue-sheet-202
 - 事故註記：執行中曾因 export GIT_DIR 汙染 agent-framework clone，已修復並留 backup/polluted-gswf-20261120；之後改用 ~/.claude/.git gitdir 檔 shim（用完即刪），暫用 ~/.claude/commands/asset-set.md 墊片待收尾移除。
 - 分支表：backend（git-queue-sheet.ps1、synology-git-backend.ps1、其 tests／docs／SPEC）；wrapper（synology-agent-script.ps1、tests、stub）；skill-docs（synology-agent-script SKILL.md／README.md，governed asset）
 - 下一步：check-contract-ready、commit、轉資料夾、Contract review
+- 本地佇列：已回收 0、待回收 2、BLOCKED 0、取消 0；下一步：等佇列回收 todo-git-sync-wrapper-failures-not-in-queue-sheet-20261120-split-1,todo-git-sync-wrapper-failures-not-in-queue-sheet-20261120-split-2
+- 回收前不要自行製作
 
 ## Session Log
 
@@ -199,3 +213,12 @@ contract-review-3 | yes | evidence: item.md ## Contract 驗收標準 10、11、1
 Verdict: PASS (round 2, all three questions yes)
 Script output (exit 0): PASS: round 2, all three questions yes; the Contract is fixed for the run
 Contract hash at PASS: 7ce9ce937113ba5f
+
+## 本地佇列
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-git-sync-wrapper-failures-not-in-queue-sheet-20261120/item.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| todo-git-sync-wrapper-failures-not-in-queue-sheet-20261120-split-1 | `delegate/todo-git-sync-wrapper-failures-not-in-queue-sheet-20261120-split-1/out/` | 待回收 |
+| todo-git-sync-wrapper-failures-not-in-queue-sheet-20261120-split-2 | `delegate/todo-git-sync-wrapper-failures-not-in-queue-sheet-20261120-split-2/out/` | 待回收 |

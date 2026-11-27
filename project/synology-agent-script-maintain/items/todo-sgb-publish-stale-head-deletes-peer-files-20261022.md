@@ -25,11 +25,11 @@ source: project-run todo-state-table-header-count-not-maintained-20261022 publis
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-sgb-publish-stale-head-deletes-peer-file | `delegate/ts-cls-sasm-sgb-publish-stale-head-deletes-peer-file/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-sgb-publish-stale-head-deletes-peer-file executor=mac-mini reason=same failure: [C2][C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
-| sp3-sasm-sgb-publish-stale-head-deletes-peer-file | `delegate/sp3-sasm-sgb-publish-stale-head-deletes-peer-file/out/split.tsv` | 待回收 |
+| sp3-sasm-sgb-publish-stale-head-deletes-peer-file | `delegate/sp3-sasm-sgb-publish-stale-head-deletes-peer-file/out/split.tsv` | BLOCKED（操作端重驗失敗：table call failed: values {"success":false,"error":{"code":"COMMAND_FAILED","message":"[OfficeSpreadsheet] data request failed: GET https://sheetapi.synology.inc/spreadsheets/1AMaqSLfPRONg4ef2LGxvxiq22gFPl5l/styles/%E8%BC%B8%E5%85%A5!A%3AC (user=rumilu) returned HTTP 502 Bad Gateway: Bad Gateway."}}） |
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 0、待回收 0、BLOCKED 2、取消 0；下一步：處理 BLOCKED ts-cls-sasm-sgb-publish-stale-head-deletes-peer-file,sp3-sasm-sgb-publish-stale-head-deletes-peer-file
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -47,6 +47,7 @@ items/todo-sgb-publish-stale-head-deletes-peer-files-20261022.md | simply-1 | no
 
 - 2026-10-28 /auto-project-run 機制化：本項是機制缺口的症狀，機制 item 為 [todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025](todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025/item.md)。
 - 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-sgb-publish-stale-head-deletes-peer-file
+- 2026-11-27 collect sp3-sasm-sgb-publish-stale-head-deletes-peer-file BLOCKED 操作端重驗失敗
 
 ## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
 
@@ -61,3 +62,7 @@ simply-1 | no | evidence: items/todo-sgb-publish-stale-head-deletes-peer-files-2
 - 已知與未知：已知 efe84814 以舊版 STATE.md 為底；**不知道**它走哪條上傳路徑（是否沒帶 `-BaseCommit`、`.basehash` 是否在舊 clone 讀的），遠端 `-Action log` 取不到該 commit 的上傳參數。
 - 建議方向（待 Plan 決定，沿用上一節的來源，不新增限制）：單檔上傳（`sync-upload-ahead` 的單檔修改）在 `-BaseCommit` 或 `.basehash` 對不上上游 tip 的目前內容時要拒絕；呼叫端的 base 一律取 `read -Ref` 印出的 `ref-commit`。
 - 本專案側：token-saving 在發布前後各跑一次 `check_state_items_consistency.py`（auto-project-run review-2 已規定），本次就是這樣發現。
+
+## 機制連結（2026-11-27，/auto-project-run review-3）
+
+- 症狀之一；機制 item：[todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025](todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025/item.md)（publish 基準取到落後的主工作樹）。兩者都留在待辦。

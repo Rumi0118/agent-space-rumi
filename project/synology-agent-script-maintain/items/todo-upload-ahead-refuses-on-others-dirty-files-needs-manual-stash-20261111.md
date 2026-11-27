@@ -26,3 +26,27 @@ agent-framework 另有一次類似情形（只有 `__pycache__` 未追蹤，上�
 ## 追加（2026-11-12，/close-check-rumi Intent 2 再次發生）
 
 2026-11-11 同一 session 稍後再次發佈 agent-workspace（commit 1dd706f9）：本機工作區只剩他人的 eol-only 修改（`delegate/am-sp-eol-1106/check.sh`）與他人 `*.basehash` 未追蹤檔，`rebase --autostash` 仍失敗。這次的固定步驟改為：`git worktree add C:/tmp/am-rb origin/master` → 在暫存 worktree cherry-pick 本機 commit → 匯出變更 blob 到暫存目錄並寫 map JSON → `sync-upload-ahead -TempWorktree` 上傳 → 主 clone `reset --hard origin/master`、丟棄只含 eol 差異的 autostash → `git worktree remove`。另外暫存區有 14 個檔被 CRLF 正規化成整檔 diff，需逐檔 `git hash-object -w` 以 HEAD 的換行重建 index blob。兩個步驟都不需要 LLM 判斷，適合一併納入上面的建議下一步（他人 dirty 時改走暫存 worktree 上傳）。
+
+## 本地佇列
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-upload-ahead-refuses-on-others-dirty-files-needs-manual-stash-20261111.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| todo-upload-ahead-refuses-on-others-dirty-files-needs-manual-stash-20261111-split-2 | `delegate/todo-upload-ahead-refuses-on-others-dirty-files-needs-manual-stash-20261111-split-2/out/` | 待回收 |
+
+## 執行指示
+
+（2026-11-27，/auto-project-run review-5）
+
+# 第 1 段：upload-ahead 遇別人的 dirty 檔不必手動 stash 也能完成自己的發布，且不碰別人的檔
+
+- 目標：upload-ahead 遇別人的 dirty 檔不必手動 stash 也能完成自己的發布，且不碰別人的檔。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 已裁決：（無）
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 todo-upload-ahead-refuses-on-others-dirty-files-needs-manual-stash-20261111-split-2
+- 回收前不要自行製作

@@ -500,6 +500,12 @@ powershell.exe -NoProfile -Command *)  [exec-log] [log:93x/40v]
 | ts-cls-sasm-permission-lifecycle-audit-merged-source | `delegate/ts-cls-sasm-permission-lifecycle-audit-merged-source/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-permission-lifecycle-audit-merged-source executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
 | sp-sasm-permission-lifecycle-audit-merged-source | `delegate/sp-sasm-permission-lifecycle-audit-merged-source/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp-sasm-permission-lifecycle-audit-merged-source executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
 | sp2-sasm-permission-lifecycle-audit-merged-source | `delegate/sp2-sasm-permission-lifecycle-audit-merged-source/out/split.tsv` | 已回收 |
+| todo-permission-lifecycle-audit-merged-source-20260925-split-1 | `delegate/todo-permission-lifecycle-audit-merged-source-20260925-split-1/out/` | 待回收 |
+| todo-permission-lifecycle-audit-merged-source-20260925-split-2 | `delegate/todo-permission-lifecycle-audit-merged-source-20260925-split-2/out/` | 待回收 |
+| todo-permission-lifecycle-audit-merged-source-20260925-split-3 | `delegate/todo-permission-lifecycle-audit-merged-source-20260925-split-3/out/` | 待回收 |
+| todo-permission-lifecycle-audit-merged-source-20260925-split-4 | `delegate/todo-permission-lifecycle-audit-merged-source-20260925-split-4/out/` | 待回收 |
+| todo-permission-lifecycle-audit-merged-source-20260925-split-5 | `delegate/todo-permission-lifecycle-audit-merged-source-20260925-split-5/out/` | 待回收 |
+| todo-permission-lifecycle-audit-merged-source-20260925-split-6 | `delegate/todo-permission-lifecycle-audit-merged-source-20260925-split-6/out/` | 待回收 |
 
 2026-10-27 第 14 輪：ts-cls-sasm-permission-lifecycle-audit-merged-source BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
 
@@ -509,7 +515,8 @@ powershell.exe -NoProfile -Command *)  [exec-log] [log:93x/40v]
 
 ## State Tracker
 
-- 本地佇列：已回收 1、待回收 0、BLOCKED 2、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 1、待回收 6、BLOCKED 2、取消 0；下一步：等佇列回收 todo-permission-lifecycle-audit-merged-source-20260925-split-1,todo-permission-lifecycle-audit-merged-source-20260925-split-2,todo-permission-lifecycle-audit-merged-source-20260925-split-3,todo-permission-lifecycle-audit-merged-source-20260925-split-4,todo-permission-lifecycle-audit-merged-source-20260925-split-5,todo-permission-lifecycle-audit-merged-source-20260925-split-6
+- 回收前不要自行製作
 
 ## Session Log
 

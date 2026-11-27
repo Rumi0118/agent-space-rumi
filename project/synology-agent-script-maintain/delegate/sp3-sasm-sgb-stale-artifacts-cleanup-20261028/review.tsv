@@ -1,0 +1,5 @@
+no	file	content	verdict
+1	out/split.tsv	1 | - QA F8：`settings.local.json` 過時 allow rule、過時 wiki 頁面（改規則檔走 permission-lifecycle，需授權）。 | Claude	接受
+2	out/split.tsv	2 | - QA F9：各處殘留的 stale `.basehash`、`*.remote-latest`。 | 本地	退回：清除殘留 .basehash／remote-latest 是刪檔，屬不可逆動作，local-queue 不交腳本，應為 Claude
+3	out/split.tsv	3 | - `agent-knowledge` clone 有 3 個 tracked 檔被刪（`utils/claude-allow-click`），原因未歸屬；追查為何反覆出現 tracked 檔被刪。 | Claude	接受
+4	out/split.tsv	4 | 照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。 | Claude	退回：是 simply-check 修正原則，不是可機械驗收的工作

@@ -1,0 +1,32 @@
+1	# 週報覆蓋前備份的收尾流程（Drive 備份匯出 → 打包 → archive-move → drive delete → 確認）每週手動重跑，可固化成一個 action
+2	
+3	## 現象
+4	
+5	- todo-report 每週寫線上週報前，都會先在 My Drive 建一份 `Rumi_2026_Weekly_Report_backup_<YYYYMMDD>.odoc` 備份。
+6	- 收尾時固定手動做五步：
+7	  1. `synoagentcli office export --link-id <備份 link> --format ms --ms-extension docx -o <暫存資料夾>/<檔名>.docx`
+8	  2. 把暫存資料夾改名成 `todo-report-backups-<YYYYMMDD>`
+9	  3. `synology-agent-script archive-move -LocalPath <資料夾>`（SHA256 核對）
+10	  4. `synoagentcli drive delete <file_id>`
+11	  5. `synoagentcli drive ls --parent <My Drive id>`，確認已無 `Weekly_Report_backup`
+12	- 2026-11-26（WK46）這一輪踩到的問題：
+13	  - `drive ls` 要用 `--parent`，用位置參數會報 too many arguments。
+14	  - `office export` 匯出 docx 要寫 `--format ms --ms-extension docx`。
+15	  - 暫存資料夾被 shell cwd 占用、無法改名，改成複製。
+16	  - 刪除原資料夾被 hook 擋下，只好移到 `C:\ClaudeCode\tmp\.trash\<YYYYMMDD>\`。
+17	- 這些每週都要重新摸索，浪費 token。
+18	
+19	```reverify
+20	manual: 判斷依據是 synology-agent-script 是否已有對應 action，需讀 script 的 action 清單與 SKILL 才能確認
+21	```
+22	
+23	## 為什麼 agent 不能直接處理
+24	
+25	新增 script action 屬 synology-agent-script 的版本變更，要走本專案的 SPEC／測試流程（/project-run），不是收尾時可以順手做的事。收尾規則也明定「加入待辦」和「動手解決」是兩件事，後者要使用者另外裁示。
+26	
+27	## 建議下一步
+28	
+29	- 在 `synology-agent-script` 新增一個 action，例如 `drive-backup-archive -LinkId <id> -FileId <id> -LocalPath <暫存> -ArchiveName <名稱>`。
+30	  - 依序做上面五步，任一步失敗就停下，不刪任何東西。
+31	  - SHA256 核對通過、drive delete 也成功後，才用 `drive ls` 驗證，最後輸出單行結果。
+32	- todo-report README「寫回線上文件」的收尾段改成呼叫這個 action。

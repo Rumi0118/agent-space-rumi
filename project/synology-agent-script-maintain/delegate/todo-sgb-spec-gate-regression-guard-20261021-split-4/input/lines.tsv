@@ -1,0 +1,14 @@
+350	items/todo-sgb-spec-gate-regression-guard-20261021/item.md | simply-1 | no | evidence: items/todo-sgb-spec-gate-regression-guard-20261021/item.md:45,47,106,203 | deviation: Thirteen review rounds piled clauses into criteria 8-11 that no SPEC section or user words ask for (the 9 (i)-(iii) commit-history and STATE.md-only-in-two-commits rules, 11's list of bypass exceptions, and the STALE-as-failure exit 4 justified only by the item's own "紅燈只減不增"), and "not checked" notes could replace them, against R9 「不減少該驗證的前題下簡單化」.
+351	```
+352	
+353	照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+354	
+355	## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
+356	
+357	simply-1 | no | evidence: items/todo-sgb-spec-gate-regression-guard-20261021/item.md:44, :45, :47, :107 | deviation: Review rounds piled clauses into criteria 8-11 that no SPEC section or user words ask for: the 9 (i)-(iii) commit-history and STATE.md-only-in-two-commits rules, and 11's list of bypass exceptions. Exit 4 (STALE counts as failure) is justified only by the item's own "紅燈只減不增". "Not checked" notes could replace all of these, against R9 「不減少該驗證的前題下簡單化」.
+358	
+359	## 合併（2026-11-27，/auto-project-run review-3）
+360	
+361	理由：同一支 sgb spec gate 的輸出與回歸防護。以下 item 併入本項，各自要處理的內容：
+362	
+363	- [todo-sgb-record-exit-code-in-spec-gate-output-20261022](../../archive/merged-sgb-record-exit-code-in-spec-gate-output-20261022.md)：2026-10-22 新增待辦（/gate-qa note）：spec-gate 記錄輸出沒有結束碼行

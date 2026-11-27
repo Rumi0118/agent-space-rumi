@@ -98,7 +98,7 @@
 | b3-docs-versions | COMPLETE | `b3-context-complete.record.json` | exec-20261028-sgb-real-upstream-tip-b3 | 83 全 GREEN，audit 行已寫入 |
 
 - 2026-10-28 基準線（Contract commit 之後、第一個 branch 之前）：backend `tests/run-offline.ps1` -> `OFFLINE-TESTS: run=21 green=21 red=0 skipped-live=13`、`OFFLINE-TESTS-EXIT: 0`；backend `run-self-tests.ps1` -> `SELF-TESTS: run=24 green=24 red=0`、`SELF-TESTS-EXIT: 0`；`check-sgb-spec.ps1 -SpecPath Synology-git-backend-SPEC.md` -> `SUMMARY mismatches=0`；wrapper `run-self-tests.ps1` -> `SELF-TESTS: run=14 green=8 red=6`、`SELF-TESTS-EXIT: 1`（原本就紅，不是本次造成：nas-leg-msys-warning、ps1-ascii-and-portability、readme-shared-config-backend-transport、skill-md-seven-classifications、synology-git-backend-invariants-reverified 等是 runner 的 lint 擋「讀 repo 外路徑／原始碼含 SSH、git fetch 字樣」，另開 todo、不擋 COMPLETE；本次在 wrapper 新增的測試要通過這個 lint，所以不讀 repo 外路徑、原始碼不寫 ssh／git fetch 字樣）。
-- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 0、待回收 0、BLOCKED 1、取消 0；下一步：處理 BLOCKED ts-cls-sasm-sgb-fetch-upstream-ref-stale-when-clone
 - 另開 todo：`items/todo-synology-agent-script-self-tests-lint-reds-20261028.md`（wrapper 6 項原本就紅）。
 
 ## 合併（2026-10-27，/auto-project-run 第 14 輪步驟 3）
@@ -1135,3 +1135,9 @@ note | item.md:100 names only five of the six baseline-RED wrapper tests ("等" 
 3. 遇到 hook 阻擋時依 Contract 停下並記錄，改走不含該字樣的既有工具，不用 Write 工具改寫同一命令（qa-15.16）。若沒有既有工具能做，開 item 並 BLOCKED。
 4. 產品面（標準 1-12、14，qa-16 至 qa-21）第 2 輪全部 yes，不需重做。
 
+## 合併（2026-11-27，/auto-project-run review-3）
+
+理由：同一個機制缺口：fetch-upstream-ref 取落後的 NAS 主工作樹。以下 item 併入本項，各自要處理的內容：
+
+- [todo-sgb-lagging-main-tree-not-exercised-on-real-remote-20261028](../../archive/merged-sgb-lagging-main-tree-not-exercised-on-real-remote-20261028.md)：fetch-upstream-ref 偵測落後 NAS 主工作樹的案例只有離線測試，沒有在真實遠端跑過
+- [todo-sgb-upload-guard-fetch-head-race-20261022](../../archive/merged-sgb-upload-guard-fetch-head-race-20261022.md)：上傳 guard 讀共用主樹的 FETCH_HEAD，同儕同時 fetch 會讓它誤判

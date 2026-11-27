@@ -18,3 +18,27 @@ still-true-if: exit0
 check: grep -c record-item C:/Users/rumilu/.claude/skills/synology-agent-script/script/synology-agent-script.ps1
 still-true-if: exit-nonzero
 ```
+
+## 本地佇列
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-script-record-maintain-item-flow-20261124.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| todo-script-record-maintain-item-flow-20261124-split | `delegate/todo-script-record-maintain-item-flow-20261124-split/out/` | 待回收 |
+
+## 執行指示
+
+（2026-11-27，/auto-project-run review-5）
+
+# 第 1 段：腳本維護記錄的 item 流程固定下來
+
+- 目標：腳本維護記錄的 item 流程固定下來。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 已裁決：（無）
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 todo-script-record-maintain-item-flow-20261124-split
+- 回收前不要自行製作

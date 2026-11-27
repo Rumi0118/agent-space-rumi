@@ -30,3 +30,27 @@ backend `realign-main-tree` 只在每個本地 commit 的 blob 都已與上游�
 - /close-check-rumi 步驟 3 時，`/home/jenkins/agent-workspace` 的 NAS master 停在 0b418e54，上游為 7f3c5254（ahead 4／behind 7）。`realign-main-tree` 回 `BLOCKED LOCAL_COMMITS_NOT_SUPERSEDED`，共 25 個路徑不同。
 - 4 個本地 commit（fa20bd58、0b418e54、5f6423fc、3b352004）都是已推上游的 `backup/pre-sync-20261127-080020`（3c5d200）的祖先，內容沒有遺失。但缺少丟棄本地 commit 的 action，所以 NAS 主樹仍未對齊，四 repo 三層同步在 agent-workspace 不成立。
 - 本次依規則沒有改用原生 ssh。內容合併由 agent-workspace `asset-maintain/agent-workspace-maintain/items/todo-nas-master-diverged-unpublished-review-commits-20261127.md` 追蹤（agent-workspace 3ed7eeb0）。
+
+## 本地佇列
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-realign-main-tree-no-discard-for-unpublishable-local-commits-20261126.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| todo-realign-main-tree-no-discard-for-unpublishable-local-commits-20261126-split | `delegate/todo-realign-main-tree-no-discard-for-unpublishable-local-commits-20261126-split/out/` | 待回收 |
+
+## 執行指示
+
+（2026-11-27，/auto-project-run review-5）
+
+# 第 1 段：realign NAS 主工作樹時不丟掉無法發布的本地 commit
+
+- 目標：realign NAS 主工作樹時不丟掉無法發布的本地 commit。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 已裁決：（無）
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 todo-realign-main-tree-no-discard-for-unpublishable-local-commits-20261126-split
+- 回收前不要自行製作

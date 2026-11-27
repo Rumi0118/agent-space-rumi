@@ -1,0 +1,55 @@
+504	2026-10-27 第 14 輪：ts-cls-sasm-permission-lifecycle-audit-merged-source BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
+505	
+506	## 2026-10-27 使用者裁示
+507	
+508	2026-10-27 `/auto-project-run` 第 13 輪步驟 4：同輪對同類裁示題，使用者回答「依照 SPEC 處理」，並指示「不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩」「遇到缺口先自己走現成的工具，不把工作轉給使用者」。本項原寫「需使用者裁示」的下一步，改由 `/project-run` 依 `Synology-git-backend-SPEC.md` 與本專案核心文件自行決定，不再回頭問使用者。
+509	
+510	## State Tracker
+511	
+512	- 本地佇列：已回收 1、待回收 0、BLOCKED 2、取消 0；下一步：處理 BLOCKED ts-cls-sasm-permission-lifecycle-audit-merged-source,sp-sasm-permission-lifecycle-audit-merged-source
+513	
+514	## Session Log
+515	
+516	- 2026-10-27 collect ts-cls-sasm-permission-lifecycle-audit-merged-source BLOCKED secs=258 model=ollama/qwen3.5-9b-16k J=0
+517	- 2026-10-28 collect sp-sasm-permission-lifecycle-audit-merged-source BLOCKED secs=283 model=ollama/qwen3.5-9b-16k J=0
+518	- 2026-10-28 /auto-project-run 第 15 輪：sp-sasm-permission-lifecycle-audit-merged-source BLOCKED（[C4] 連兩輪 piece 非逐字或超出 6–120 字），加失敗原因與 input/lines.txt 後以 sp2-sasm-permission-lifecycle-audit-merged-source 重上佇列
+519	- 2026-10-28 collect sp2-sasm-permission-lifecycle-audit-merged-source 已回收 secs=133 model=opencode/big-pickle J=4714
+520	- 2026-10-28 /auto-project-run 步驟 4：review sp2-sasm-permission-lifecycle-audit-merged-source：2 列接受（Claude），不切
+521	
+522	## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
+523	
+524	依 [[simply-check]] 由 fresh 唯讀 subagent 回答，答案行原樣：
+525	
+526	```
+527	items/todo-permission-lifecycle-audit-merged-source-20260925.md | simply-1 | no | evidence: items/todo-permission-lifecycle-audit-merged-source-20260925.md:101, :113, :136, :363, :504 | deviation: The "連續 N 天 Signal B 未清零就升級提醒強度" mechanism and the per-rule user-review gates ("待使用者核准", "需要使用者逐條檢視") have no source, and the line 504 ruling replaces them.
+528	```
+529	
+530	照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+531	
+532	## 2026-10-28 /auto-project-run 合併
+533	
+534	下列 item 與本項可一起處理，已併入本項（原 item 封存為 `merged-`）：
+535	- [todo-publish-changed-files-wrapper-and-allow-rule-sync-20261016](../archive/merged-publish-changed-files-wrapper-and-allow-rule-sync-20261016.md)：B：跨機 allow rule 同步（TARGET 方向一）；A 已由 git-sync-upload-ahead／push-files 涵蓋，剩餘部分見 todo-git-sync-upload-ahead-tempworktree-aligns-local-onto-lagging-nas-origin-20261028
+536	
+537	## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
+538	
+539	simply-1 | no | evidence: items/todo-permission-lifecycle-audit-merged-source-20260925.md:44, :98-101, :113, :508 | deviation: These have no source: the "連續 N 天 Signal B 未清零就升級提醒強度" mechanism, and the per-rule user gates ("經使用者核准", "待使用者核准", "待使用者裁示"). The 2026-10-27 ruling at line 508 replaces them.
+540	
+541	## 2026-10-28 /auto-project-run 使用者裁示
+542	
+543	- 問：約 10 條高頻 exec-log allow rule（如 `Bash(ls *)`、`Bash(mkdir -p *)`）上次被 auto mode Self-Modification 分類器擋下，要不要加？
+544	- 答（原文選項）：「交 project-run 套用（建議）」——由本項的 `/project-run` 依 permission-lifecycle 流程套用，寫入 settings 時由使用者當場按允許，不繞過分類器。
+545	
+546	## 2026-11-13 permission-lifecycle audit -- delta 3357 new rules (total: 3517)
+547	
+548	- 訊號：pending-audit.json（2026-11-13T09:56:50）currentCount 3517、watermark 160、delta 3357，超過 threshold 30。
+549	- 查證：使用者層級 `~/.claude/settings.json` allow 恰為 160 條，與 watermark 相符；delta 3357 全數來自專案層級 `C:/ClaudeCode/.claude/settings.local.json`（3357 條），與先前各輪同一來源。
+550	- 處置：本輪只記錄並清除 pending-audit.json，不清理規則（清理由本項 `/project-run` 處理）。
+551	
+552	## 2026-11-16 整合缺口：hook 提醒沒有導向 /close-check-rumi 步驟 7
+553	
+554	- 現象：`hook-userpromptsubmit-analysis-check.ps1` 的 Signal B 提醒仍寫「Please update permission-lifecycle-audit/STATE.md」（該專案 2026-09-25 已併入本項），並要 Claude 在對話中途處理；2026-11-13 的 `/auto-project-run` session 照提醒在中途記錄並刪了 `pending-audit.json`，但沒有做 §C-3 稽核（沒有 update-watermark）。
+555	- 實際負責的流程：`/close-check-rumi` 步驟 7 執行 `/permissions-organize`，稽核完才 `update-watermark`、`clear-audit-flag`。
+556	- 使用者原話（2026-11-16）：「你上面提到的這個在 slash command close-check-rumi 應該定時都會處理／這邊沒有整合溝通到嗎」
+557	- 方向：hook 提醒文字改為「留給 /close-check-rumi 步驟 7（/permissions-organize）處理，對話中途不處理、不刪 flag」，並把已退役的 permission-lifecycle-audit 路徑換掉。
+558	- 更正：上面 2026-11-13 那段的「清除 pending-audit.json」不該在中途做；watermark 沒更新，下次 SessionStart 會重寫 flag，訊號不會遺失。

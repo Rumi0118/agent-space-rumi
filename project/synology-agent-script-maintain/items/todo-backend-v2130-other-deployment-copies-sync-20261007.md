@@ -31,12 +31,26 @@ v2.13.0 只落在 `skill/synology-git-backend/`。其他部署點仍是舊版：
 | ts-cls-sasm-backend-v2130-other-deployment-copies-sy | `delegate/ts-cls-sasm-backend-v2130-other-deployment-copies-sy/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-backend-v2130-other-deployment-copies-sy executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
 | sp-sasm-backend-v2130-other-deployment-copies-sy | `delegate/sp-sasm-backend-v2130-other-deployment-copies-sy/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp-sasm-backend-v2130-other-deployment-copies-sy executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
 | sp2-sasm-backend-v2130-other-deployment-copies-sy | `delegate/sp2-sasm-backend-v2130-other-deployment-copies-sy/out/split.tsv` | 已回收 |
+| todo-backend-v2130-other-deployment-copies-sync-20261007-split | `delegate/todo-backend-v2130-other-deployment-copies-sync-20261007-split/out/` | 待回收 |
 
 2026-10-27 第 14 輪：ts-cls-sasm-backend-v2130-other-deployment-copies-sy BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
 
+## 執行指示
+
+（2026-11-27，/auto-project-run review-5）
+
+# 第 1 段：其他部署副本（含已停用 claude-skills repo 的 06-utils 副本）不再與現行 backend 分歧
+
+- 目標：其他部署副本（含已停用 claude-skills repo 的 06-utils 副本）不再與現行 backend 分歧。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 做法：先查各副本是否仍被引用：仍被引用的同步到現行版本，沒有引用的依「退役舊資產交接」範疇退役（有疑慮就搬移後壓縮）。
+- 已裁決：（無）
+
 ## State Tracker
 
-- 本地佇列：已回收 1、待回收 0、BLOCKED 2、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 1、待回收 1、BLOCKED 2、取消 0；下一步：等佇列回收 todo-backend-v2130-other-deployment-copies-sync-20261007-split
+- 回收前不要自行製作
 
 ## Session Log
 
@@ -59,3 +73,9 @@ items/todo-backend-v2130-other-deployment-copies-sync-20261007.md | simply-1 | n
 ## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
 
 simply-1 | no | evidence: items/todo-backend-v2130-other-deployment-copies-sync-20261007.md:11, :15, :23; Synology-git-backend-SPEC.md §4 (line 75) | deviation: The stop "向使用者確認保留／移除" for each copy has no source. SPEC §4 already rules that old deployed copies are handled by updating the deployment.
+
+## 合併（2026-11-27，/auto-project-run review-3）
+
+理由：同一件事：其他部署副本要同步或退役。以下 item 併入本項，各自要處理的內容：
+
+- [todo-synology-git-backend-legacy-copy-retire](../archive/merged-synology-git-backend-legacy-copy-retire.md)：退役 ~/.claude/scripts 內舊版 synology-git-backend 副本

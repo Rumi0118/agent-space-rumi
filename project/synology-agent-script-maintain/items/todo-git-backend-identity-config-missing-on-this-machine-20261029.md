@@ -11,3 +11,20 @@
 ## 建議下一步
 
 由 `synology-git-backend` 的安裝流程（`/space-install` 的 `bootstrap-install.ps1` 或 manifest 的 skill-setup 項目）在缺 config 時產生它（值取 install 的已知 relay identity，不含私鑰內容），`sync-status`／verify 加一道 `config.json` 存在檢查，並更新 `reference_synology_git_backend_tool` 說明預設來源。範圍：`synology-git-backend`／`space-install`。
+
+## 機制連結（2026-11-27，/auto-project-run review-3）
+
+- 相關：[close-check-rumi-item-20261103-032900-7c1e](close-check-rumi-item-20261103-032900-7c1e-mirror-remote-project-for-list-runnable-and-backend-config.md)（同屬本機 backend config 缺漏）。
+
+## 本地佇列
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-git-backend-identity-config-missing-on-this-machine-20261029.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| todo-git-backend-identity-config-missing-on-this-machine-20261029-split | `delegate/todo-git-backend-identity-config-missing-on-this-machine-20261029-split/out/` | 待回收 |
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 todo-git-backend-identity-config-missing-on-this-machine-20261029-split
+- 回收前不要自行製作

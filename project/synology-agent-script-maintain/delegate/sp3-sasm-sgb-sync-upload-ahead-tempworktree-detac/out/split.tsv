@@ -1,0 +1,7 @@
+no	piece	label
+1	為 `sync-upload-ahead -TempWorktree` 新增 opt-in 的 `-BranchName <branch>`。	本地
+2	只有主樹是 detached HEAD 時，才用它決定 worktree 的起點與 push 目標；	本地
+3	主樹在某個分支上時，如果 `-BranchName` 和該分支不一致，就拒絕。	本地
+4	測試用 live NAS 拋棄式 repo 做出 detached HEAD 加上無關 UU 檔的情境，驗證兩件事：	本地
+5	指定 `-BranchName master` 後可以發布，而且主樹的 HEAD、index 和 UU 檔都沒有被動到。	本地
+6	沒有指定 `-BranchName` 時，維持現在的拒絕訊息。	本地

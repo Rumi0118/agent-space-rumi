@@ -29,10 +29,24 @@ items/todo-backend-lacks-nas-command-exec-action.md | simply-1 | no | evidence: 
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | sp-sasm-backend-lacks-nas-command-exec-action | `delegate/sp-sasm-backend-lacks-nas-command-exec-action/out/split.tsv` | 已回收 |
+| todo-backend-lacks-nas-command-exec-action-split | `delegate/todo-backend-lacks-nas-command-exec-action-split/out/` | 待回收 |
+
+## 執行指示
+
+（2026-11-27，/auto-project-run review-5）
+
+# 第 1 段：讓需要在 NAS 端執行指令的呼叫者有受控的入口，不必繞過 backend
+
+- 目標：讓需要在 NAS 端執行指令的呼叫者有受控的入口，不必繞過 backend。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 做法：(a)(b) 兩種做法依 SPEC §邊界與 fail-closed 規則自行選一種，並寫明依據。
+- 已裁決：（無）
 
 ## State Tracker
 
-- 本地佇列：已回收 1、待回收 0、BLOCKED 0、取消 0；下一步：無
+- 本地佇列：已回收 1、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 todo-backend-lacks-nas-command-exec-action-split
+- 回收前不要自行製作
 
 ## Session Log
 

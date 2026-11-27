@@ -1,0 +1,52 @@
+GREEN compliant fixture exits 0 with no MISMATCH
+GREEN compliant fixture prints OK lines
+GREEN missing SPEC file is a usage error (exit 2)
+GREEN mutating action without DryRun handling (AC1)
+GREEN rebase-continue missing from mutatingActions (AC1)
+GREEN new action in ValidateSet is unclassified (AC1)
+GREEN result field removed (AC2)
+GREEN status value removed (AC2)
+GREEN WarnOnPushFailure exit-0 downgrade without result function (AC2)
+GREEN git stash advice returns (AC5)
+GREEN autostash command returns (AC5)
+GREEN git add -A fallback returns (AC6)
+GREEN silent ssh probe returns empty on failure (AC7)
+GREEN ssh without LogLevel=ERROR (AC8)
+GREEN verify-published lacks ancestor check (AC9)
+GREEN nas-rev-sync fetches (AC10)
+GREEN header action count wrong (AC11)
+GREEN dead claude-skills branch (AC11)
+GREEN Force scope contradiction (AC11)
+GREEN action missing from SKILL (AC11)
+GREEN safe_next_action undocumented (AC12)
+GREEN native-publish-verify.ps1 present (AC13)
+GREEN describe version differs (AC14)
+GREEN SKILL version differs (AC14)
+GREEN test marker category missing (AC15)
+GREEN test Mode marker missing (AC15)
+GREEN hard-coded user path in a test (AC15)
+GREEN deployed command copy differs (AC16)
+GREEN manifest entry missing (AC16)
+GREEN SKILL gate question missing (AC16)
+GREEN non-ASCII in SKILL (AC21)
+GREEN CHECKLIST.md created (AC21)
+GREEN every MISMATCH line has a same-check-id SUBJECT line (all breakage cases)
+GREEN SUBJECT lines are ASCII
+GREEN baseline (a): new action without DryRun gives NEW C03-dryrun and exit 3
+GREEN baseline (a): already-baselined write is not NEW
+GREEN baseline (b): new test file without markers gives NEW C13-test-markers case9 and exit 3
+GREEN baseline (c): fixed violation gives STALE C03-dryrun write and exit 4
+GREEN baseline (d): unchanged tree exits 1 with no NEW or STALE
+GREEN baseline (e): missing baseline file exits 2
+GREEN baseline (f): without -BaselineFile exit stays 1 and no NEW/STALE line
+GREEN baseline (f): without -BaselineFile compliant tree still exits 0
+GREEN baseline (g): line shift gives no NEW or STALE and exit 1
+GREEN baseline (h): compliant tree with an empty baseline (blank and comment lines ignored) exits 0 with no MISMATCH, NEW or STALE
+GREEN baseline (i): NEW and STALE together exit 3 and print both
+GREEN baseline (j): committed baseline-subjects.txt is pure ASCII
+GREEN sidecar write skipped under Force (AC-NONE)
+GREEN changed backend without version bump (AC14)
+GREEN changed backend with version bump passes (AC14)
+GREEN gate leaves the inspected tree unchanged
+GREEN gate source has no network command
+SPEC-GATE-TESTS: green=51 red=0

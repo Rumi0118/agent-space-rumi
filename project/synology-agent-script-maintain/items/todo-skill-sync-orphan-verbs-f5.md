@@ -19,12 +19,14 @@
 
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
-| sp3-sasm-skill-sync-orphan-verbs-f5 | `delegate/sp3-sasm-skill-sync-orphan-verbs-f5/out/split.tsv` | 待回收 |
+| sp3-sasm-skill-sync-orphan-verbs-f5 | `delegate/sp3-sasm-skill-sync-orphan-verbs-f5/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp3-sasm-skill-sync-orphan-verbs-f5 executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+| todo-skill-sync-orphan-verbs-f5-split | `delegate/todo-skill-sync-orphan-verbs-f5-split/out/` | 待回收 |
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收
+- 本地佇列：已回收 0、待回收 1、BLOCKED 1、取消 0；下一步：等佇列回收 todo-skill-sync-orphan-verbs-f5-split
 - 回收前不要自行製作
 
 ## Session Log
 - 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-skill-sync-orphan-verbs-f5
+- 2026-11-27 collect sp3-sasm-skill-sync-orphan-verbs-f5 BLOCKED secs=164 model=ollama/qwen3.5-9b-16k J=

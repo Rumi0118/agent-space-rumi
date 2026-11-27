@@ -50,3 +50,28 @@ manual: 確認 synology-git-backend 或 synology-agent-script 是否已有一個
 - synology-git-backend v2.30.0：`snapshot-backup [-Align]`（NAS 工作樹快照到 `backup/pre-sync-<ts>`，推上游並兩端確認；`-Align` 留 tar 副本後還原工作樹）；live 測試 `tests/snapshot-archive.tests.ps1` 綠。
 - synology-agent-script v1.6.0：`git-snapshot-backup [-Align]`（本機 clone 快照到 `backup/pre-sync-<ts>-clone`，推 NAS 與上游並確認；`-Align` 副本放 `C:\ClaudeCode\tmp\.trash\`）；live 測試 `tests/git-archive-snapshot.tests.ps1` 綠。
 - git-fix v0.5.0：Part A 步驟 1–5 改呼叫上述 action，不再走 NAS 原生 ssh。發布 agent-space-rumi `d78b6b8`。
+
+## 本地佇列
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-git-fix-snapshot-backup-branch-20261103.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| todo-git-fix-snapshot-backup-branch-20261103-split | `delegate/todo-git-fix-snapshot-backup-branch-20261103-split/out/` | 待回收 |
+
+## 執行指示
+
+（2026-11-27，/auto-project-run review-5）
+
+# 第 1 段：git-fix 的 snapshot 備份分支能力完整可用
+
+- 目標：git-fix 的 snapshot 備份分支能力完整可用。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 做法：先對照現況驗收：已做到的部分附版本／commit 證據；有缺的才補做，補完跑 /gate-qa 後結案。
+- 已裁決：（無）
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 todo-git-fix-snapshot-backup-branch-20261103-split
+- 回收前不要自行製作

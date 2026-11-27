@@ -29,11 +29,25 @@ status: todo
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-todo-md-8items-migration | `delegate/ts-cls-sasm-todo-md-8items-migration/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-todo-md-8items-migration executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
-| sp3-sasm-todo-md-8items-migration-20260907 | `delegate/sp3-sasm-todo-md-8items-migration-20260907/out/split.tsv` | 待回收 |
+| sp3-sasm-todo-md-8items-migration-20260907 | `delegate/sp3-sasm-todo-md-8items-migration-20260907/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp3-sasm-todo-md-8items-migration-20260907 executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+| todo-todo-md-8items-migration-20260907-split-2 | `delegate/todo-todo-md-8items-migration-20260907-split-2/out/` | 待回收 |
+
+## 執行指示
+
+（2026-11-27，/auto-project-run review-5）
+
+# 第 1 段：清掉這份舊 todo.md 遷移清單
+
+- 目標：清掉這份舊 todo.md 遷移清單。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 做法：逐項對照現況：已由後續版本解決的附版本證據；已不適用的標 dropped 並寫依據；仍適用的移成獨立 item；全部處理完即封存本項。動手前先依 `[[simply-check]]`「Fixing a no」刪掉 item 裡沒有出處的限制，再依剩下的內容做。
+- 已裁決：（無）
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 0、待回收 1、BLOCKED 2、取消 0；下一步：等佇列回收 todo-todo-md-8items-migration-20260907-split-2
+- 回收前不要自行製作
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
@@ -49,6 +63,7 @@ items/todo-todo-md-8items-migration-20260907.md | simply-1 | no | evidence: item
 
 - 2026-10-28 collect ts-cls-sasm-todo-md-8items-migration BLOCKED secs=200 model=ollama/qwen3.5-9b-16k J=0
 - 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-todo-md-8items-migration-20260907
+- 2026-11-27 collect sp3-sasm-todo-md-8items-migration-20260907 BLOCKED secs=152 model=ollama/qwen3.5-9b-16k J=
 
 ## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
 

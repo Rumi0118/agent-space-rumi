@@ -1,0 +1,30 @@
+== prl-blocked.txt ==
+task-id=sp3-sasm-skill-sync-orphan-verbs-f5
+executor=mac-mini
+wrong-rounds=2
+reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue
+next=add the failure reason to task.md, rewrite or split the task, lint it again (prl.sh lint) and put it back on the queue; do not do it by hand
+
+== .prl/mac-mini/round-1/record.txt ==
+fingerprint=e94ed9c370d13ee8747ccd1dc78653d6b5f0d8a6305228012b1e611030a4d45f
+reason=check.sh failed (see delegate-report.txt)
+failed-tags=[C4]
+free-unusable=opencode/big-pickle opencode/space-bunny-free opencode/cat-jam-free
+free-wrong=
+
+== .prl/mac-mini/round-2/record.txt ==
+fingerprint=e94ed9c370d13ee8747ccd1dc78653d6b5f0d8a6305228012b1e611030a4d45f
+reason=check.sh failed (see delegate-report.txt)
+failed-tags=[C4]
+free-unusable=
+free-wrong=
+
+== .prl/mac-mini/round-2/local/delegate-report.txt ==
+[try] model=ollama/qwen3.5-9b-16k runner=ollama log=run.1.log
+[status] running model=ollama/qwen3.5-9b-16k attempt=1 secs=3/900 log-bytes=0 last-progress=0s
+[status] fetching model=ollama/qwen3.5-9b-16k attempt=1
+[status] checking model=ollama/qwen3.5-9b-16k attempt=1
+[C4] line 1: piece length 136
+[done] model=ollama/qwen3.5-9b-16k rc=1 secs=28 reason=check.sh failed (see delegate-report.txt)
+[takeover] check.sh failed (see delegate-report.txt)
+[status] done RESULT FAIL task=sp3-sasm-skill-sync-orphan-verbs-f5 model=ollama/qwen3.5-9b-16k secs=28 reason=check.sh failed (see delegate-report.txt)

@@ -24,3 +24,16 @@ v1.4.0 能處理「主樹落後」（`merge-ff` 追上），但主樹 ahead 或�
 ## 處理前要先過 simply-check
 
 使用者 2026-10-29 指示：處理本項之前，要先經 `/home/jenkins/agent-framework/commands/simply-check.md`（`/simply-check`）檢查：由 fresh 唯讀 subagent 回答「本項提的每個限制或機制是否都指向 SPEC 章節或使用者原話、且不能用刪除、合併或『不檢查』註明來取代」。`no` 的部分先刪掉或補出處，不新增機制補償（`[[simply-check]]` Fixing a no）。檢查結果記進本 item 的 Session Log，再走 `/project-run`。
+
+## 本地佇列
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-wrapper-trusts-origin-as-upstream-20261029.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| todo-sgb-wrapper-trusts-origin-as-upstream-20261029-split | `delegate/todo-sgb-wrapper-trusts-origin-as-upstream-20261029-split/out/` | 待回收 |
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 todo-sgb-wrapper-trusts-origin-as-upstream-20261029-split
+- 回收前不要自行製作

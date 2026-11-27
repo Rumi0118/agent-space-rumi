@@ -99,3 +99,7 @@ gate-qa 鏡像 item 結案（上游 fc5f6d83）又產生 `archive/done-todo-gate
 
 - 以 `--prefix dropped` 封存 `nas-main-tree-blocked-by-unpublished-review-wip-20261103` 時同樣 `done index: header not found`，exit 1，未改任何檔案；asset-maintenance 已完成表仍為兩欄 `| 項目 | 檔案 |`。
 - 本次照 2026-10-30 先例，以 `archive_item.py` 自己的函式（locate_item、retarget、remove_pending_row、sync_heading_counts、move_item、rewrite_links_in_tree）手動完成，新列沿用兩欄；`check_state_items_consistency.py` rc=0。
+
+## 機制連結（2026-11-27，/auto-project-run review-3）
+
+- 同一機制的 item 已在 project-running-maintain：/home/jenkins/agent-workspace/asset-maintain/project-running-maintain/items/todo-archive-item-py-three-column-done-table-20261116.md（2026-11-27 synology-agent-script-maintain 封存 16 項時全部印 `done index: header not found`）。

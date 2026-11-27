@@ -22,7 +22,7 @@ source: todo-sgb-publish-contract-spec-20261020 使用者裁示 (a)（2026-10-20
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-sgb-spec-hooks-alignment | `delegate/ts-cls-sasm-sgb-spec-hooks-alignment/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-sgb-spec-hooks-alignment executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
-| sp3-sasm-sgb-spec-hooks-alignment-20261020 | `delegate/sp3-sasm-sgb-spec-hooks-alignment-20261020/out/split.tsv` | 待回收 |
+| sp3-sasm-sgb-spec-hooks-alignment-20261020 | `delegate/sp3-sasm-sgb-spec-hooks-alignment-20261020/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp3-sasm-sgb-spec-hooks-alignment-20261020 executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
 
 ## 2026-10-27 使用者裁示
 
@@ -30,12 +30,13 @@ source: todo-sgb-publish-contract-spec-20261020 使用者裁示 (a)（2026-10-20
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 0、待回收 0、BLOCKED 2、取消 0；下一步：處理 BLOCKED ts-cls-sasm-sgb-spec-hooks-alignment,sp3-sasm-sgb-spec-hooks-alignment-20261020
 
 ## Session Log
 
 - 2026-10-28 collect ts-cls-sasm-sgb-spec-hooks-alignment BLOCKED secs=157 model=ollama/qwen3.5-9b-16k J=0
 - 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-sgb-spec-hooks-alignment-20261020
+- 2026-11-27 collect sp3-sasm-sgb-spec-hooks-alignment-20261020 BLOCKED secs=522 model=ollama/qwen3.5-9b-16k J=
 
 ## 2026-10-28 /auto-project-run 合併
 
@@ -45,3 +46,9 @@ source: todo-sgb-publish-contract-spec-20261020 使用者裁示 (a)（2026-10-20
 ## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
 
 simply-1 | no | evidence: items/todo-sgb-spec-hooks-alignment-20261020.md:16; STATE.md:179; Synology-git-backend-SPEC.md §7, §8.6 | deviation: The prerequisite "先等 backend 依 SPEC 改完" is already met (STATE.md:179 closes backend v2.24.1 as aligned with the Contract), so deleting it loses nothing. The other bullets trace to SPEC §7 and §8.6.
+
+## 合併（2026-11-27，/auto-project-run review-3）
+
+理由：同一份 SPEC 與 hooks 對齊工作（version-check hook 的 fail-open 是其中一條）。以下 item 併入本項，各自要處理的內容：
+
+- [todo-sgb-version-check-hook-always-failopen](../archive/merged-sgb-version-check-hook-always-failopen.md)：synology-git-backend 的 version-check hook 因缺 identity.local.json 永遠 fail-open

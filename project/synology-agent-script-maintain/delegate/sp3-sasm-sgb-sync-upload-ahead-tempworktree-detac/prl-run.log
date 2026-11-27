@@ -1,0 +1,10 @@
+LINT PASS task=sp3-sasm-sgb-sync-upload-ahead-tempworktree-detac
+NOTE results are placed and committed by the caller, never by the executor
+PREFLIGHT PASS executor=mac-mini model=qwen3.5-9b-16k
+ROUND 1 free-models (runner=opencode, models=opencode/big-pickle,opencode/space-bunny-free,opencode/cat-jam-free, stall limit 90s) record=.prl/mac-mini/round-1
+FREE model=opencode/big-pickle secs=95 class=unusable reason=stalled: no log output for 92s (limit 90s)
+FREE model=opencode/space-bunny-free secs=3 class=unusable reason=executor exit code 1 (see run.2.log)
+FREE model=opencode/cat-jam-free secs=3 class=unusable reason=executor exit code 1 (see run.3.log)
+ROUND 1 local-ollama (free models gave: executor exit code 1 (see run.3.log)); queueing for the local model, wait limit 31536000 s
+VERIFY PASS task=sp3-sasm-sgb-sync-upload-ahead-tempworktree-detac executor=mac-mini phase=local
+PRL PASS task=sp3-sasm-sgb-sync-upload-ahead-tempworktree-detac executor=mac-mini phase=local RESULT PASS task=sp3-sasm-sgb-sync-upload-ahead-tempworktree-detac model=ollama/qwen3.5-9b-16k secs=46 reason=ok est-saved=~772tok

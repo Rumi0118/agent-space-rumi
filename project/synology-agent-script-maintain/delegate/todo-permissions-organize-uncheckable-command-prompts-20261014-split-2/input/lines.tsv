@@ -1,0 +1,62 @@
+214	- 交付 commit 705b140：偵測（analyze 獨立 [UNCHECKABLE]，涵蓋 Bash 與 PowerShell）、處理（permissions-organize.md 英文化＋[UNCHECKABLE] 步驟與回報行）、預防（SKILL.md「Command-line patterns to avoid」，v1.20.0）、tests/self/test-uncheckable.ps1。
+215	- 驗證：tests/self 除 test-deploy.ps1 外全 PASS；test-deploy 的 2 項失敗為舊 hooks 目錄與舊 settings.json hook 註冊殘留（環境問題，範圍外，未動）。
+216	- 真實 log analyze：777 筆中 [UNCHECKABLE] 459（cd-prefix 236、variable 137、cmd-subst 49、backtick 19、ansi-c-quote 18）。AC7「規則生效後 [UNCHECKABLE] 變少」需日後重跑比對，目前基準為 459/777。
+217	- asset-refactor 檢查：命令檔內含 skill 自有規則（不合併清單等）僅翻譯、未搬移；是否搬進 SKILL 屬選用，另立 item。
+218	- 範圍外觀察（未處理）：execution-log 每筆寫兩次。
+219	
+220	## 後續處理與驗收 (2026-10-16, 直接處理，未走 project-run)
+221	
+222	- 使用者指示：「直接處理不要跑 project-run」。
+223	- cd 前綴改為剝掉後判斷剩下部分（使用者：「這個直接幫我改」）：permission-lifecycle v1.23.0，遠端 a3483d9，已部署。`[UNCHECKABLE]` 的 cd 類別只剩 `cd-git`（cd 之後跑 git，改寫為 `git -C`）；其餘 cd 開頭命令以剩下的段落進 `[NO RULE]`，不為 cd 段加 rule。`permissions-organize.md` 的 cd 步驟、改寫清單與回報行同步更新，政策為「非不得已不加 rule，優先做改寫」。
+224	- 步驟 1（偵測）、2（處置）、3（預防規則寫進 SKILL）：已交付。
+225	- **步驟 4／AC7（驗收）：未達成。** 以預防規則上線時間 2026-10-15T14:38:35（commit 705b140）切分真實 execution-log，只算 Bash/PowerShell 條目，用 v1.23.0 的偵測重算：
+226	  - 上線前：316 / 755 筆 [UNCHECKABLE]（41.9%）；variable 192、cd-git 119、loop 71、cmd-subst 53、backtick 19、ansi-c-quote 18。
+227	  - 上線後：95 / 168 筆（56.5%）；variable 67、cmd-subst 24、cd-git 21、loop 14、backtick 12。
+228	  - 上線後 95 筆全部是 Bash，大多是 agent 自己寫的（含本 item 的實作 session）：`S=$(cygpath ...)`、`for r in ...; do`、`cd /c/... && git ...`。
+229	- **原因判斷**：預防規則放在 permission-lifecycle SKILL.md（UP-D 指定的位置），但這個 SKILL 只在跑 `/permissions-organize` 或明確載入時才讀；一般 session 的 agent 看不到這條規則，所以沒有從源頭減少提示。
+230	- **待使用者裁示（item 維持 todo）**：預防規則要不要另外放進每個 session 都會載入的位置，例如 user-wide CLAUDE.md 的一行指引並指向 SKILL 的「Command-line patterns to avoid」。這會改變 UP-D 的落點決定，所以沒有自行處理。
+231	- 觀察（未處理）：偵測會把 quoted heredoc（`<<'EOF'`）本文裡的反引號算成 backtick；這類命令實際是否跳提示未確認。
+232	
+233	## 本地佇列
+234	
+235	2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-permissions-organize-uncheckable-command-prompts-20261014/item.md --handoff`。
+236	
+237	| task id | 產出路徑 | 狀態 |
+238	|---|---|---|
+239	| ts-cls-sasm-permissions-organize-uncheckable-command | `delegate/ts-cls-sasm-permissions-organize-uncheckable-command/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-permissions-organize-uncheckable-command executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-3/), rewrite or split the task and put it back on the queue） |
+240	| sp-sasm-permissions-organize-uncheckable-command | `delegate/sp-sasm-permissions-organize-uncheckable-command/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp-sasm-permissions-organize-uncheckable-command executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+241	| sp2-sasm-permissions-organize-uncheckable-command | `delegate/sp2-sasm-permissions-organize-uncheckable-command/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp2-sasm-permissions-organize-uncheckable-command executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+242	
+243	2026-10-27 第 14 輪：ts-cls-sasm-permissions-organize-uncheckable-command BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
+244	| sp3-sasm-permissions-organize-uncheckable-command | `delegate/sp3-sasm-permissions-organize-uncheckable-command/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp3-sasm-permissions-organize-uncheckable-command executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+245	
+246	## 2026-10-27 使用者裁示
+247	
+248	2026-10-27 `/auto-project-run` 第 13 輪步驟 4：同輪對同類裁示題，使用者回答「依照 SPEC 處理」，並指示「不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩」「遇到缺口先自己走現成的工具，不把工作轉給使用者」。本項原寫「需使用者裁示」的下一步，改由 `/project-run` 依 `Synology-git-backend-SPEC.md` 與本專案核心文件自行決定，不再回頭問使用者。
+249	
+250	## State Tracker
+251	
+252	- 本地佇列：已回收 0、待回收 0、BLOCKED 4、取消 0；下一步：處理 BLOCKED ts-cls-sasm-permissions-organize-uncheckable-command,sp-sasm-permissions-organize-uncheckable-command,sp2-sasm-permissions-organize-uncheckable-command,sp3-sasm-permissions-organize-uncheckable-command
+253	
+254	## Session Log
+255	
+256	- 2026-10-27 collect ts-cls-sasm-permissions-organize-uncheckable-command BLOCKED secs=299 model=ollama/qwen3.5-9b-16k J=0
+257	- 2026-10-28 collect sp-sasm-permissions-organize-uncheckable-command BLOCKED secs=202 model=ollama/qwen3.5-9b-16k J=0
+258	- 2026-10-28 /auto-project-run 第 15 輪：sp-sasm-permissions-organize-uncheckable-command BLOCKED（[C4] 連兩輪 piece 非逐字或超出 6–120 字），加失敗原因與 input/lines.txt 後以 sp2-sasm-permissions-organize-uncheckable-command 重上佇列
+259	- 2026-10-28 collect sp2-sasm-permissions-organize-uncheckable-command BLOCKED secs=279 model=ollama/qwen3.5-9b-16k J=0
+260	- 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-permissions-organize-uncheckable-command
+261	- 2026-11-27 collect sp3-sasm-permissions-organize-uncheckable-command BLOCKED secs=289 model=ollama/qwen3.5-9b-16k J=
+262	
+263	## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
+264	
+265	依 [[simply-check]] 由 fresh 唯讀 subagent 回答，答案行原樣：
+266	
+267	```
+268	items/todo-permissions-organize-uncheckable-command-prompts-20261014/item.md | simply-1 | no | evidence: items/todo-permissions-organize-uncheckable-command-prompts-20261014/item.md:5, :10, :230, :243 | deviation: The line 243 ruling replaces the line 230 "待使用者裁示" limit on where the prevention rule goes, and the "首要" priority at lines 5/10 cites a 2026-10-14 user instruction that USER-PROMPT.md does not contain word for word.
+269	```
+270	
+271	照 simply-check「Fixing a no」交由本 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+272	
+273	## 2026-10-28 /auto-project-run 簡化檢查（simply-check）
+274	
+275	simply-1 | no | evidence: items/todo-permissions-organize-uncheckable-command-prompts-20261014/item.md:5, :10, :230, :247; STATE.md:32 | deviation: Line 230 still holds the "待使用者裁示" stop on where the prevention rule goes. The 2026-10-27 ruling at line 247 replaces it, and STATE.md:32 has already closed that question. The "首要" priority at lines 5 and 10 cites a 2026-10-14 instruction that USER-PROMPT.md does not hold word for word.

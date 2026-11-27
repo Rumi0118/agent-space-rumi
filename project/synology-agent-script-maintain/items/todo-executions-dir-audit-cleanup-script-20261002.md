@@ -23,11 +23,25 @@
 | sp2-sasm-executions-dir-audit-cleanup-script-2026 | `delegate/sp2-sasm-executions-dir-audit-cleanup-script-2026/out/split.tsv` | 已回收 |
 
 2026-10-27 第 14 輪：ts-cls-sasm-executions-dir-audit-cleanup-script BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
-| sp3-sasm-executions-dir-audit-cleanup-script-2026 | `delegate/sp3-sasm-executions-dir-audit-cleanup-script-2026/out/split.tsv` | 待回收 |
+| sp3-sasm-executions-dir-audit-cleanup-script-2026 | `delegate/sp3-sasm-executions-dir-audit-cleanup-script-2026/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp3-sasm-executions-dir-audit-cleanup-script-2026 executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+| todo-executions-dir-audit-cleanup-script-20261002-split | `delegate/todo-executions-dir-audit-cleanup-script-20261002-split/out/` | 待回收 |
+
+## 執行指示
+
+（2026-11-27，/auto-project-run review-5）
+
+# 第 1 段：提供稽核腳本，依 `_audit.log` 的 COMPLETE 紀錄列出可清理的 executions 產物
+
+- 目標：提供稽核腳本，依 `_audit.log` 的 COMPLETE 紀錄列出可清理的 executions 產物。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 做法：動手前先依 `[[simply-check]]`「Fixing a no」刪掉 item 裡沒有出處的限制，再依剩下的內容做。 腳本放 synology-agent-script，只列出與搬移後壓縮，不直接刪。
+- 已裁決：（無）
 
 ## State Tracker
 
-- 本地佇列：已回收 1、待回收 1、BLOCKED 2、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 1、待回收 1、BLOCKED 3、取消 0；下一步：等佇列回收 todo-executions-dir-audit-cleanup-script-20261002-split
+- 回收前不要自行製作
 
 ## Session Log
 
@@ -36,6 +50,7 @@
 - 2026-10-28 /auto-project-run 第 15 輪：sp-sasm-executions-dir-audit-cleanup-script-2026 BLOCKED（[C4] 連兩輪 piece 非逐字或超出 6–120 字），加失敗原因與 input/lines.txt 後以 sp2-sasm-executions-dir-audit-cleanup-script-2026 重上佇列
 - 2026-10-28 collect sp2-sasm-executions-dir-audit-cleanup-script-2026 已回收 secs=72 model=opencode/big-pickle J=417
 - 2026-10-28 /auto-project-run 步驟 4：review sp2-sasm-executions-dir-audit-cleanup-script-2026：3 列全退回（標題行標成本地）→ 改任務後重上 sp3-sasm-executions-dir-audit-cleanup-script-2026
+- 2026-11-27 collect sp3-sasm-executions-dir-audit-cleanup-script-2026 BLOCKED secs=216 model=ollama/qwen3.5-9b-16k J=
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 

@@ -16,13 +16,27 @@ gate qa 第 3 輪 note（不影響結果）：`STATE.md` 的 `## 新項目記錄
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | ts-cls-sasm-state-new-item-section-count-clause-over | `delegate/ts-cls-sasm-state-new-item-section-count-clause-over/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-state-new-item-section-count-clause-over executor=mac-mini reason=same failure: [C5] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
-| sp3-sasm-state-new-item-section-count-clause-over | `delegate/sp3-sasm-state-new-item-section-count-clause-over/out/split.tsv` | 待回收 |
+| sp3-sasm-state-new-item-section-count-clause-over | `delegate/sp3-sasm-state-new-item-section-count-clause-over/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp3-sasm-state-new-item-section-count-clause-over executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+| todo-state-new-item-section-count-clause-overclaims-20261023-split | `delegate/todo-state-new-item-section-count-clause-overclaims-20261023-split/out/` | 待回收 |
+
+## 執行指示
+
+（2026-11-27，/auto-project-run review-5）
+
+# 第 1 段：STATE「新項目記錄方式」的計數條款不再過度宣稱
+
+- 目標：STATE「新項目記錄方式」的計數條款不再過度宣稱。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 已裁決：（無）
 
 ## State Tracker
 
-- 本地佇列：已回收 0、待回收 1、BLOCKED 1、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 0、待回收 1、BLOCKED 2、取消 0；下一步：等佇列回收 todo-state-new-item-section-count-clause-overclaims-20261023-split
+- 回收前不要自行製作
 
 ## Session Log
 
 - 2026-10-28 collect ts-cls-sasm-state-new-item-section-count-clause-over BLOCKED secs=160 model=ollama/qwen3.5-9b-16k J=0
 - 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-state-new-item-section-count-clause-over
+- 2026-11-27 collect sp3-sasm-state-new-item-section-count-clause-over BLOCKED secs=204 model=ollama/qwen3.5-9b-16k J=

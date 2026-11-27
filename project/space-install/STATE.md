@@ -27,6 +27,8 @@
 | [/auto-project-run 步驟 1 改由本地 AI 先把 items 濃縮成摘要表（只承接摘要／分批／合併與改 command；ts-1 那半留在 token-saving）](items/todo-auto-project-run-local-ai-item-digest.md) | pending（2026-10-29 自 agent-workspace token-saving 移入（/auto-project-run 負責範圍檢查，使用者裁示拆開處理）） |
 | [auto-project-run 的 SKILL.md「Provenance and limits」字句已過時](items/todo-auto-project-run-skill-provenance-wording-stale.md) | pending（2026-10-29 自 agent-workspace token-saving 移入（/auto-project-run 負責範圍檢查，依 README 範圍 2026-10-28 使用者裁示）） |
 | [archive_item.py 封存時連帶刪掉「說明欄連到該 item」的已完成列](items/todo-archive-item-removes-completed-row-mentioning-item-20261031.md) | pending（2026-10-31 自 agent-workspace token-saving 移入（/auto-project-run 範疇檢查）） |
+| [/auto-project-run run 模式沒寫 Contract、沒跑 gate-qa 就在 agent-framework／agent-knowledge 本機 commit，留下未 push 的 commit 擋住 /framework-install（agent-workspace-maintain review 發現）](items/todo-auto-project-run-run-mode-skips-contract-gate-20261029.md) | pending（2026-11-27 自 synology-agent-script-maintain 移入（/auto-project-run 範疇檢查）） |
+| [把待裁決條目寫進 item 的 `## 待裁決` 段是固定動作，應做成 auto-project-run 腳本](items/close-check-rumi-item-20261103-101600-9a2f-script-insert-ruling-entry-into-item-pending-section.md) | pending（2026-11-27 自 synology-agent-script-maintain 移入（/auto-project-run 範疇檢查）） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 

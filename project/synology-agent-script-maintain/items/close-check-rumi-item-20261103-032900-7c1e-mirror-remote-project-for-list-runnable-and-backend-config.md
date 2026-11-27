@@ -20,3 +20,20 @@ manual: local path not portable
 1. 在 `synology-agent-script` 加唯讀 action（例如 `project-mirror`），輸入 NAS 專案路徑，輸出到暫存目錄並印出路徑，供 `list_runnable.py` 使用。
 2. 部署流程補一步：若 `%APPDATA%\synology-git-backend\config.json` 不存在，依 `identity-defaults.ps1` 欄位建立範本並提示填值。
 3. 文件註明 `-SshKey` 要用正斜線路徑。
+
+## 機制連結（2026-11-27，/auto-project-run review-3）
+
+- 相關：[todo-git-backend-identity-config-missing-on-this-machine-20261029](todo-git-backend-identity-config-missing-on-this-machine-20261029.md)。
+
+## 本地佇列
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/close-check-rumi-item-20261103-032900-7c1e-mirror-remote-project-for-list-runnable-and-backend-config.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| close-check-rumi-item-20261103-032900-7c1e-mirror-remote-project-for-list-runnable-and-backend-config-split | `delegate/close-check-rumi-item-20261103-032900-7c1e-mirror-remote-project-for-list-runnable-and-backend-config-split/out/` | 待回收 |
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 close-check-rumi-item-20261103-032900-7c1e-mirror-remote-project-for-list-runnable-and-backend-config-split
+- 回收前不要自行製作

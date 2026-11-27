@@ -30,3 +30,16 @@ manual: 判斷依據是 synology-agent-script 是否已有對應 action，需讀
   - 依序做上面五步，任一步失敗就停下，不刪任何東西。
   - SHA256 核對通過、drive delete 也成功後，才用 `drive ls` 驗證，最後輸出單行結果。
 - todo-report README「寫回線上文件」的收尾段改成呼叫這個 action。
+
+## 本地佇列
+
+執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-weekly-report-backup-close-routine-script-20261127.md --handoff`。
+
+| task id | 產出路徑 | 狀態 |
+|---|---|---|
+| todo-weekly-report-backup-close-routine-script-20261127-split-2 | `delegate/todo-weekly-report-backup-close-routine-script-20261127-split-2/out/` | 待回收 |
+
+## State Tracker
+
+- 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 todo-weekly-report-backup-close-routine-script-20261127-split-2
+- 回收前不要自行製作

@@ -34,7 +34,8 @@ manual: memory 與 NAS 暫存目錄現況需人工判斷是否已處理
 | sp2-sasm-close-check-rumi-item-20261021-140158-b7 | `delegate/sp2-sasm-close-check-rumi-item-20261021-140158-b7/out/split.tsv` | 已回收 |
 
 2026-10-27 第 14 輪：ts-cls-sasm-close-check-rumi-item-20261021-140158-b7 BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
-| sp3-sasm-close-check-rumi-item-20261021-140158-b7 | `delegate/sp3-sasm-close-check-rumi-item-20261021-140158-b7/out/split.tsv` | 待回收 |
+| sp3-sasm-close-check-rumi-item-20261021-140158-b7 | `delegate/sp3-sasm-close-check-rumi-item-20261021-140158-b7/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp3-sasm-close-check-rumi-item-20261021-140158-b7 executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
+| close-check-rumi-item-20261021-140158-b7d2-prl-crlf-session-backend-stale-and-leftover-dirs-split | `delegate/close-check-rumi-item-20261021-140158-b7d2-prl-crlf-session-backend-stale-and-leftover-dirs-split/out/` | 待回收 |
 
 ## 2026-10-27 使用者裁示
 
@@ -42,7 +43,8 @@ manual: memory 與 NAS 暫存目錄現況需人工判斷是否已處理
 
 ## State Tracker
 
-- 本地佇列：已回收 1、待回收 1、BLOCKED 2、取消 0；下一步：處理 BLOCKED
+- 本地佇列：已回收 1、待回收 1、BLOCKED 3、取消 0；下一步：等佇列回收 close-check-rumi-item-20261021-140158-b7d2-prl-crlf-session-backend-stale-and-leftover-dirs-split
+- 回收前不要自行製作
 
 ## Session Log
 
@@ -51,6 +53,7 @@ manual: memory 與 NAS 暫存目錄現況需人工判斷是否已處理
 - 2026-10-28 /auto-project-run 第 15 輪：sp-sasm-close-check-rumi-item-20261021-140158-b7 BLOCKED（[C4] 連兩輪 piece 非逐字或超出 6–120 字），加失敗原因與 input/lines.txt 後以 sp2-sasm-close-check-rumi-item-20261021-140158-b7 重上佇列
 - 2026-10-28 collect sp2-sasm-close-check-rumi-item-20261021-140158-b7 已回收 secs=175 model=opencode/big-pickle J=717
 - 2026-10-28 /auto-project-run 步驟 4：review sp2-sasm-close-check-rumi-item-20261021-140158-b7：列 1 退回（刪除 NAS 暫存目錄標成本地）、列 2 接受 → 重上 sp3-sasm-close-check-rumi-item-20261021-140158-b7
+- 2026-11-27 collect sp3-sasm-close-check-rumi-item-20261021-140158-b7 BLOCKED secs=207 model=ollama/qwen3.5-9b-16k J=
 
 ## 簡化檢查（2026-10-27，/auto-project-run 第 14 輪）
 
