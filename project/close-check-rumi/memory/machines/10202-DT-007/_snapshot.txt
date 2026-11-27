@@ -1,5 +1,5 @@
 machine=10202-DT-007
-snapshot_at=2026-11-27T15:56:23+0800
+snapshot_at=2026-11-28T00:50:54+0800
 file_count=73
 projects=C--ClaudeCode,C--Users-Synology
-redacted=0 (hits=0)
+redacted=0
