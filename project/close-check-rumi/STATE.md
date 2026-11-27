@@ -519,9 +519,10 @@
 | [本機殘留：stmv 暫存目錄與 .trash，以及兩份投影片實際渲染待目視](items/close-check-rumi-item-20261127-230100-c7d2-local-leftovers-stmv-trash-and-slide-render-check.md) | pending |
 | [agent-workspace 四個以 bundle 關閉的分支含未吸收提交](items/close-check-rumi-item-20261127-023455-a3c7-agent-workspace-bundled-branches-unabsorbed-commits.md) | pending |
 | [check-state-items-consistency 的 LEFTOVER 把 items/README.md 與 archive/README.md 誤判為重複，exit 恆為 1](items/close-check-rumi-item-20261127-023611-d5e1-state-consistency-leftover-readme-false-positive.md) | pending |
-| [agent-workspace NAS 主 tree 與上游分歧（ahead 4 / behind 7），3 個 NAS 獨有 commit 已備份但 realign 被守門擋下](items/close-check-rumi-item-20261127-231500-d4a1-aw-nas-tree-diverged-backup-branch-realign-refused.md) | pending |
+| [agent-workspace NAS 主 tree 與上游分歧（ahead 4 / behind 7），3 個 NAS 獨有 commit 已備份但 realign 被守門擋下](archive/done-close-check-rumi-item-20261127-231500-d4a1-aw-nas-tree-diverged-backup-branch-realign-refused.md) | 已解決：2026-11-28 /git-fix 以 ssh 重設乾淨的 NAS 樹到 origin/master，三層 HEAD `2281b953` 一致，備份分支已以 bundle 關閉（reverify.py 驗證 ahead 4 已不成立） |
 | [新增 action 需求：realign-main-tree 接受「已備份到上游分支」的本地獨有 commit](items/close-check-rumi-item-20261127-231600-d4a2-sgb-realign-accept-backed-up-action-request.md) | pending |
 | [agent-space-rumi 三個未完全吸收的備份分支已以 bundle 收尾（保存路徑紀錄）](items/close-check-rumi-item-20261127-231700-d4a3-space-rumi-branches-closed-with-bundles-record.md) | pending |
+| [agent-workspace 三條備份分支以 bundle 關閉，NAS 樹用 ssh 重設到 origin/master（realign 沒有備份後接受的選項）](items/close-check-rumi-item-20261128-004828-9c1e-aw-three-backups-bundled-and-nas-tree-reset-by-ssh.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
