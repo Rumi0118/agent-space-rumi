@@ -24,3 +24,9 @@ backend `realign-main-tree` 只在每個本地 commit 的 blob 都已與上游�
 - 檢查後確認：`git diff a1fc74a8 18423eb3` 無差異（樹完全相同），NAS 工作區乾淨。隨後用原生 ssh `git reset -q --keep origin/master` 對齊到 e3c997a3。
 - 這一步違反「不可改走原生 ssh」規則，但內容沒有遺失：a1fc74a8 的樹與上游 18423eb3 相同，da7df67c 的未遮蔽版本本來就不能發布。
 - 原本的現象（NAS tree 分岔）目前已不成立，但 backend 仍缺這個 action，下次遇到同樣情況還是需要 `realign-main-tree -DiscardLocal`，所以本項保留。
+
+## 2026-11-27 再發生（agent-workspace）
+
+- /close-check-rumi 步驟 3 時，`/home/jenkins/agent-workspace` 的 NAS master 停在 0b418e54，上游為 7f3c5254（ahead 4／behind 7）。`realign-main-tree` 回 `BLOCKED LOCAL_COMMITS_NOT_SUPERSEDED`，共 25 個路徑不同。
+- 4 個本地 commit（fa20bd58、0b418e54、5f6423fc、3b352004）都是已推上游的 `backup/pre-sync-20261127-080020`（3c5d200）的祖先，內容沒有遺失。但缺少丟棄本地 commit 的 action，所以 NAS 主樹仍未對齊，四 repo 三層同步在 agent-workspace 不成立。
+- 本次依規則沒有改用原生 ssh。內容合併由 agent-workspace `asset-maintain/agent-workspace-maintain/items/todo-nas-master-diverged-unpublished-review-commits-20261127.md` 追蹤（agent-workspace 3ed7eeb0）。
