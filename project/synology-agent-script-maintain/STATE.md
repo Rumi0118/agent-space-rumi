@@ -271,7 +271,7 @@
 | 2026-11-16 | 2026-11-16 結案（/project-run，gate qa 第 1 輪全是＝PASS）：permission-lifecycle test-layout 紅——skill 根目錄殘留的 execution-log.jsonl／deny-log.jsonl 已搬到 data dir 封存（未刪除），根因、data dir 解析與 stray 檢查評估寫入 item，其他電腦跑 test-layout 另開 todo | [archive/done-permission-lifecycle-test-layout-stray-jsonl-at-skill-root-20261116/item.md](archive/done-permission-lifecycle-test-layout-stray-jsonl-at-skill-root-20261116/item.md) |
 | 2026-11-19 | 2026-11-19 結案（/project-run，gate qa 第 2 輪 PASS）：synology-git-backend v2.34.0 新增 `sync-local-clone`（發布後安全對齊本機 clone，失敗寫「git 排隊」表）與 `record-note`（補寫一列 NOTE，遮密碼），併入 close-check-rumi「三處記錄」；發布 commit daee833／525e6e5／a772ce6／73b809e | [archive/done-sgb-sync-local-clone-and-record-note-20261119/item.md](archive/done-sgb-sync-local-clone-and-record-note-20261119/item.md) |
 
-## 待辦索引表（56 項）
+## 待辦索引表（57 項）
 
 排序（2026-11-27 review-5／review-7）：【首要】permissions-organize 排第一（使用者指定首要；review-7 已寫執行指示並授權），其後依序為下表各列。
 
@@ -333,6 +333,7 @@
 | 2026-11-27 | git-sync-upload-ahead 在 origin 落後上游時應先自動 fetch；permission-lifecycle analyze 耗時超過 180 秒 | [close-check-rumi-item-20261127-233000-d4a8-upload-ahead-auto-fetch-and-analyze-slow](items/close-check-rumi-item-20261127-233000-d4a8-upload-ahead-auto-fetch-and-analyze-slow.md) |
 | 2026-11-27 | 自 agent-workspace-maintain 移入（/auto-project-run 範疇檢查）：synology-git-backend 加只刪 git-bundles 下 .bundle 的 delete-bundle action，並刪 2 個 bundle | [items/todo-nas-git-bundle-delete-action-20261126.md](items/todo-nas-git-bundle-delete-action-20261126.md) |
 | 2026-11-27 | 自 agent-workspace-maintain 拆入（/auto-project-run 範疇檢查）：synology-git-backend authority self-test 在其他 session 寫 audit log 時誤報 | [items/todo-sgb-authority-selftest-audit-log-false-positive-20261126.md](items/todo-sgb-authority-selftest-audit-log-false-positive-20261126.md) |
+| 2026-11-28 | git-fix 2026-11-27 遇到的三個機械動作缺口：realign 沒有「備份後接受」、長路徑讓備份複製與 ff 失敗、untracked 搬移要手寫腳本 | [todo-git-fix-realign-accept-backed-up-and-longpath-20261128](items/todo-git-fix-realign-accept-backed-up-and-longpath-20261128.md) |
 
 ## Blockers
 
