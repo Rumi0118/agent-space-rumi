@@ -62,20 +62,23 @@ class ListRunnableTest(unittest.TestCase):
             "SKIP no-instruction items/todo-old.md",
             "SKIP open-ruling items/todo-open.md",
             "RUNNABLE-COUNT 5",
+            "NEXT: items/contract-mid.md",
         ]))
-        self.assertEqual(out[-1], "RUNNABLE-COUNT 5")
+        self.assertEqual(out[-2], "RUNNABLE-COUNT 5")
+        first = [ln for ln in out if ln.startswith("RUNNABLE ")][0]
+        self.assertEqual(out[-1], "NEXT: " + first[len("RUNNABLE "):])
 
     def test_empty_list(self):
         root = self.make({"items/todo-open.md": EXEC + CURRENT + RULING + OPEN})
         code, out = self.run_script(root)
-        self.assertEqual((code, out), (0, ["SKIP open-ruling items/todo-open.md", "RUNNABLE-COUNT 0"]))
+        self.assertEqual((code, out), (0, ["SKIP open-ruling items/todo-open.md", "RUNNABLE-COUNT 0", "NEXT: run-8"]))
 
     def test_base_subfolder(self):
         root = self.make({"items/todo-a.md": EXEC + CURRENT}, base="runtime")
         code, out = self.run_script(root)
-        self.assertEqual((code, out), (0, ["RUNNABLE runtime/items/todo-a.md", "RUNNABLE-COUNT 1"]))
+        self.assertEqual((code, out), (0, ["RUNNABLE runtime/items/todo-a.md", "RUNNABLE-COUNT 1", "NEXT: runtime/items/todo-a.md"]))
         code, out = self.run_script(root, "--base", "runtime")
-        self.assertEqual(out[-1], "RUNNABLE-COUNT 1")
+        self.assertEqual(out[-2], "RUNNABLE-COUNT 1")
 
     def test_bad_arguments(self):
         self.assertEqual(self.run_script(tempfile.mkdtemp())[0], 2)

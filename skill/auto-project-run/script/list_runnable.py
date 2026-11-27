@@ -109,15 +109,20 @@ def main(argv):
         return 2
     prefix = (base + "/" if base else "") + "items/"
     runnable = 0
+    first = None
     for rel, path in find_items(items_dir):
         with open(path, encoding="utf-8") as fh:
             kind = classify(fh.read())
         if kind == "runnable":
             runnable += 1
+            if first is None:
+                first = prefix + rel
             print("RUNNABLE " + prefix + rel)
         else:
             print("SKIP " + kind + " " + prefix + rel)
     print("RUNNABLE-COUNT " + str(runnable))
+    # Guidance line: the item to run next, or the step that follows when none is left.
+    print("NEXT: " + (first if first is not None else "run-8"))
     return 0
 
 

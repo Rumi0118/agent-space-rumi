@@ -249,10 +249,11 @@ project-run 預期就是 agent 可以互相協助補足各自盲點
 
 ## run-1 列可跑的 item
 
-跑 `python3 skill/auto-project-run/script/list_runnable.py <專案根目錄> [--base <資料夾>]`，它依共用「item 內的交接段」的定義逐項判定（輸出格式見 `skill/auto-project-run/SKILL.md`）。處理過的 item 會因封存或新增 `- [ ]` 待裁決而不再列入。`RUNNABLE-COUNT 0` 就跳到 run-8，否則從 `RUNNABLE` 裡選（2026-10-30 使用者裁示「先改機制／提案 1 照你說的方式修改」，原文見 `skill/auto-project-run/USER-PROMPT.md`）。
+跑 `python3 skill/auto-project-run/script/list_runnable.py <專案根目錄> [--base <資料夾>]`，它依共用「item 內的交接段」的定義逐項判定（輸出格式見 `skill/auto-project-run/SKILL.md`）。處理過的 item 會因封存或新增 `- [ ]` 待裁決而不再列入。`RUNNABLE-COUNT 0` 就跳到 run-8。輸出最後一行 `NEXT:` 直接寫出下一步：有可跑的 item 時是排在最前面的 `RUNNABLE` 路徑，沒有時是 `run-8`；照這一行接著做就是下一步（2026-10-30 使用者裁示「先改機制／提案 1 照你說的方式修改」，原文見 `skill/auto-project-run/USER-PROMPT.md`）。
 
 ## run-2 選一項
 
+- 先看 run-1 最後一行 `NEXT:` 所指的 item，選定後立刻進 run-4 開跑。
 - prefix 是 `contract-`／`plan-`／`execute-`／`qa-`（`/project-run` 進行到一半）的先接續。
 - 其餘依共用「排序考量」排序。
 
@@ -280,6 +281,10 @@ project-run 預期就是 agent 可以互相協助補足各自盲點
 ## run-7 下一項
 
 回到 run-1 重新列表（前一項的結果可能解鎖或新增其他 item）。run-6 完成後的下一個動作就是 run-1 的列表，中間不結束回合。
+
+## 每一步的記錄與接續
+
+每一步的結果當下寫回該 item（State Tracker、Session Log），進度就以 item 的記錄為準。對話被自動壓縮或換了 session 之後，從 item 的記錄與最近一次 run-1 的 `NEXT:` 那行接著做；下次 `--run` 也從同一份記錄接續，所以每一步做完都能直接銜接下一步。
 
 ## run-8 輸出
 

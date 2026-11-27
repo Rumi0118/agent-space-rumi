@@ -1,7 +1,7 @@
 ---
 name: auto-project-run
 description: Script and Stop hook of the personal /auto-project-run command. Ships list_runnable.py, which lists the runnable items for run mode step run-1, and a Stop hook that keeps a --run going until RUNNABLE-COUNT 0. The archive mechanics live in [[project-run]].
-version: v0.8.1
+version: v0.9.0
 metadata:
   asset_type: script
   asset_class: skill
@@ -28,7 +28,7 @@ Run mode step run-1. Read-only. Walks `items/` (base inferred from `STATE.md` li
 - `no-instruction`: no `## <U+57F7><U+884C><U+6307><U+793A>` heading with a segment title (a `#` heading line inside it, any level) lacking `<U+53D6><U+4EE3>`.
 - otherwise runnable.
 
-Output: `RUNNABLE <path>` or `SKIP <reason> <path>` per item, then `RUNNABLE-COUNT <N>`. Exit 0; 2 on bad arguments or a base that cannot be inferred.
+Output: `RUNNABLE <path>` or `SKIP <reason> <path>` per item, then `RUNNABLE-COUNT <N>`, then one guidance line `NEXT: <path>` (the first `RUNNABLE` path) or `NEXT: run-8` when the count is 0. Exit 0; 2 on bad arguments or a base that cannot be inferred.
 
 ## hook-stop-auto-run-guard.ps1
 

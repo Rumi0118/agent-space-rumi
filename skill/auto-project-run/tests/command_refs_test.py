@@ -20,6 +20,12 @@ QUOTE = [
     "我自己個人習慣才歸到 /home/jenkins/agent-space-rumi/commands/auto-project-run.md",
 ]
 
+RULING_2026_11_27 = [
+    "不要用封堵的方式去做，看有沒有辦法用引導的或者其他方法",
+    "跑的 session 回下面的內容不做事",
+    "我們要處理機制讓他不再這樣做",
+]
+
 
 def read(path):
     with open(path, encoding="utf-8") as f:
@@ -111,6 +117,22 @@ class CommandRoutingTest(unittest.TestCase):
         for word in ("project-run-state", "run-mark", r"skills\project-run", "skills/project-run"):
             self.assertNotIn(word, t)
 
+    def test_run1_points_to_next_line_and_run2_executes_it(self):
+        s1 = section_starting(self.secs, "run-1")
+        self.assertIn("NEXT:", s1)
+        s2 = section_starting(self.secs, "run-2")
+        self.assertIn("NEXT:", s2)
+
+    def test_record_and_resume_paragraph_is_positive(self):
+        s = section_starting(self.secs, "每一步的記錄")
+        for word in ("寫回", "下次 `--run`", "自動壓縮", "NEXT:"):
+            self.assertIn(word, s)
+        banned = ("不得", "禁止", "不可", "不要", "不准", "嚴禁")
+        for name in ("run-1", "run-2", "每一步的記錄"):
+            body = section_starting(self.secs, name)
+            for word in banned:
+                self.assertNotIn(word, body)
+
     def test_personal_habit_sections_are_kept(self):
         self.assertIn("處理原則（使用者原話）", self.text)
         self.assertIn("不使用 AskUserQuestion", self.text)
@@ -146,6 +168,17 @@ class AssetShapeTest(unittest.TestCase):
         t = read(os.path.join(ASSET, "USER-PROMPT.md"))
         for line in QUOTE:
             self.assertIn(line, t)
+
+    def test_asset_docs_record_next_line_version_and_ruling(self):
+        skill = read(os.path.join(ASSET, "SKILL.md"))
+        m = re.search(r"^version: v(\d+)\.(\d+)\.(\d+)$", skill, re.M)
+        self.assertTrue(m)
+        self.assertGreater(tuple(int(x) for x in m.groups()), (0, 8, 1))
+        self.assertIn("NEXT:", skill)
+        self.assertIn("NEXT:", read(os.path.join(ASSET, "README.md")))
+        prompt = read(os.path.join(ASSET, "USER-PROMPT.md"))
+        for line in RULING_2026_11_27:
+            self.assertIn(line, prompt)
 
 
 if __name__ == "__main__":
