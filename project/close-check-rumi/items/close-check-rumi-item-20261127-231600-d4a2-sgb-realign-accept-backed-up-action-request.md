@@ -5,7 +5,7 @@
 `realign-main-tree` 目前只在每個本地獨有 commit 的 blob 與上游 tip 完全相同時放行。當 NAS 主 tree 的獨有 commit 已被 `snapshot-backup` / `git-sync-branches` 備份到上游的 `backup/pre-sync-*` 分支時（內容零遺失），仍被擋為 `LOCAL_COMMITS_NOT_SUPERSEDED`，三層永遠無法對齊（實例：[[close-check-rumi-item-20261127-231500-d4a1-aw-nas-tree-diverged-backup-branch-realign-refused]]）。
 
 ```reverify
-check: grep -c AcceptBackedUp C:/Users/Synology/.claude/skills/synology-git-backend/SKILL.md
+check: grep AcceptBackedUp C:/Users/Synology/.claude/skills/synology-git-backend/SKILL.md
 still-true-if: empty
 ```
 

@@ -9,8 +9,7 @@
 - `C:\ClaudeCode\apr-ts-20261102` 已不存在於本機（archive-move 已清空來源），但本 session 沒有親眼驗證 NAS 網路分享上的 tarball 雜湊。
 
 ```reverify
-check: git -C C:/Users/Synology/.claude/agent-framework branch --list backup/pre-sync-20261105-084126-clone
-still-true-if: contains backup/pre-sync-20261105-084126-clone
+manual: 備份分支部分已不成立（2026-11-27 重驗：agent-framework 已無 backup/pre-sync-20261105-084126-clone 與 -164024）；其餘兩項（token-saving 子 agent 觀察、apr-ts-20261102 tarball 雜湊）需人工到 token-saving 專案與 NAS 分享查核
 ```
 
 ## 為什麼 agent 不能直接處理
@@ -22,3 +21,8 @@ still-true-if: contains backup/pre-sync-20261105-084126-clone
 1. 在 agent-framework 以 `git diff origin/master backup/pre-sync-20261105-084126-clone -w --ignore-cr-at-eol` 看那 4 個檔案，有用的走 /asset-set + /execute-division 併入，沒用的刪備份分支（本地與 origin）。
 2. 用 `synology-agent-script` 查 apr-ts-20261102 在 NAS 分享的 tarball 與雜湊；找不到就從 trash 或 NAS 端重做封存。
 3. 把子 agent 的兩個觀察併進 `todo-token-saving-check-round2-findings-20261105`。
+
+## 2026-11-27 重驗
+
+- reverify 判 RESOLVED：`git branch --list` 已查無兩支備份分支（已在先前 /git-fix 以 branch-absorb 判定吸收後刪除）。
+- 第 2、3 點（子 agent 觀察、tarball 雜湊）無法機械重驗，依收尾規則 3 保留；reverify block 改為 `manual:`，避免下輪再誤判可封存。
