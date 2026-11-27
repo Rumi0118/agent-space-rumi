@@ -32,6 +32,20 @@ manual: 檢查 skill/synology-agent-script 或 project 底下是否已有能掃�
 |---|---|---|
 | todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109-split | `delegate/todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109-split/out/` | 待回收 |
 
+## 執行指示
+
+（2026-11-27，/auto-project-run review-5／review-7）
+
+# 第 1 段：掃描四個 repo HEAD 上被 upload-ahead v1.7.0 改壞的二進位檔，並修復找得到完好來源的檔案
+
+- 目標：掃描四個 repo HEAD 上被 upload-ahead v1.7.0 改壞的二進位檔，並修復找得到完好來源的檔案。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 做法：依「建議下一步」1–3：寫唯讀 magic-bytes 掃描腳本放進 skill/synology-agent-script，結果寫回本 item；修復用 v1.7.1 以上的 wrapper 重新上傳。
+- 本輪授權：使用者 2026-11-27 AskUserQuestion 回答「全部授權本輪改並發布（建議）」（涵蓋 permissions-organize、sgb-spec-callers-alignment、sgb-stale-artifacts、scan-binary-blobs 四項動到共用 skill／設定的修改與發布）。
+- 已裁決：
+  （無）
+
 ## State Tracker
 
 - 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109-split

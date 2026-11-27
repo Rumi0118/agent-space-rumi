@@ -31,3 +31,9 @@ manual: 需讀 synology-git-backend 的 fetch-upstream-ref 實作，確認是否
   - 或新增選項，經 NAS 直接取 git.synology.inc 的 tip。
 - 在 SKILL.md 的 Action selection 表加一列：「判斷某 commit 是否在上游」→ `verify-published -Commit`，不用 `fetch-upstream-ref`。
 - 補一個測試：clone 的 origin 為 NAS、NAS 與上游分歧時，輸出要能區分兩者。
+
+## 合併（2026-11-27，/auto-project-run review-7）
+
+- merged：併入 [items/todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025/item.md](../items/todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025/item.md)；理由：同一個根因：把 NAS 主工作樹（origin）當成真正上游 git.synology.inc。
+- 使用者 2026-11-27 AskUserQuestion 回答「合併成一項
+並且可以參考 /git-fix 做修復方向」。

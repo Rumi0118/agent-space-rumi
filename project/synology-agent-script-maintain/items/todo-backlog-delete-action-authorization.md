@@ -28,6 +28,20 @@ status: todo
 
 2026-10-27 第 14 輪：ts-cls-sasm-backlog-delete-action-authorization BLOCKED，依 Stuck 把失敗原因寫進 task.md，改用 Split 格式以新 id 重上佇列。
 
+## 執行指示
+
+（2026-11-27，/auto-project-run review-7）
+
+# 第 1 段：刪除動作的授權規則定案並落實
+
+- 目標：刪除動作的授權規則定案並落實。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 做法：沿用 permission-lifecycle hook：刪除動作預設擋，使用者親手打字「允許」才放行一次；AskUserQuestion 的答案不算授權；補測試並更新相關 SKILL。
+- 本輪授權：使用者 2026-11-27 AskUserQuestion 回答「全部授權本輪改並發布（建議）」。
+- 已裁決：
+  - 使用者 2026-11-27 AskUserQuestion 回答「用你親手打「允許」（建議）」。
+
 ## State Tracker
 
 - 本地佇列：已回收 1、待回收 1、BLOCKED 2、取消 0；下一步：等佇列回收 todo-backlog-delete-action-authorization-split

@@ -19,10 +19,15 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（242 項）
+## 已完成索引表（247 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-11-27 | 2026-11-27 /auto-project-run dropped：主樹 detached HEAD 時拒絕發布是 Synology-git-backend-SPEC §2.4 的 fail-closed 行為，不新增 -BranchName；主樹整理好後用既有 action 即可發布 | [dropped-sgb-sync-upload-ahead-tempworktree-detached-head-no-branch-param-20261028](archive/dropped-sgb-sync-upload-ahead-tempworktree-detached-head-no-branch-param-20261028.md) |
+| 2026-11-27 | 2026-11-27 /auto-project-run merged：併入 todo-upload-ahead-nas-toctou-and-uncommitted-wip-20261007（同一個機制缺口：上傳失敗或中途出事時，NAS 工作樹被留下一半的變更） | [merged-close-check-rumi-item-20261020-235000-9e4f-sgb-sync-upload-ahead-leaves-uncommitted-on-noise](archive/merged-close-check-rumi-item-20261020-235000-9e4f-sgb-sync-upload-ahead-leaves-uncommitted-on-noise.md) |
+| 2026-11-27 | 2026-11-27 /auto-project-run merged：併入 todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025（同一個根因：把 NAS 主工作樹（origin）當成真正上游 git.synology.inc） | [merged-fetch-upstream-ref-reads-nas-not-upstream-20261127](archive/merged-fetch-upstream-ref-reads-nas-not-upstream-20261127.md) |
+| 2026-11-27 | 2026-11-27 /auto-project-run merged：併入 todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025（同一個根因：把 NAS 主工作樹（origin）當成真正上游 git.synology.inc） | [merged-sgb-publish-stale-head-deletes-peer-files-20261022](archive/merged-sgb-publish-stale-head-deletes-peer-files-20261022.md) |
+| 2026-11-27 | 2026-11-27 /auto-project-run merged：併入 todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025（同一個根因：把 NAS 主工作樹（origin）當成真正上游 git.synology.inc） | [merged-sgb-wrapper-trusts-origin-as-upstream-20261029](archive/merged-sgb-wrapper-trusts-origin-as-upstream-20261029.md) |
 | 2026-11-27 | 2026-11-27 /auto-project-run merged：併入 todo-synology-agent-script-self-tests-lint-reds-20261028（同屬 self-tests 在 runner 下的紅燈） | [merged-sgb-upload-guard-behavior-crashed-once-under-runner-20261028](archive/merged-sgb-upload-guard-behavior-crashed-once-under-runner-20261028.md) |
 | 2026-11-27 | 2026-11-27 /auto-project-run merged：併入 todo-repo-registry-config-for-sync-actions-20261002（branch 預設值屬 repo registry 設定的一部分） | [merged-git-sync-actions-branch-default-to-repo-main-20261119](archive/merged-git-sync-actions-branch-default-to-repo-main-20261119.md) |
 | 2026-11-27 | 2026-11-27 /auto-project-run merged：併入 todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025（同一個機制缺口：fetch-upstream-ref 取落後的 NAS 主工作樹） | [merged-sgb-upload-guard-fetch-head-race-20261022](archive/merged-sgb-upload-guard-fetch-head-race-20261022.md) |
@@ -266,18 +271,18 @@
 | 2026-11-16 | 2026-11-16 結案（/project-run，gate qa 第 1 輪全是＝PASS）：permission-lifecycle test-layout 紅——skill 根目錄殘留的 execution-log.jsonl／deny-log.jsonl 已搬到 data dir 封存（未刪除），根因、data dir 解析與 stray 檢查評估寫入 item，其他電腦跑 test-layout 另開 todo | [archive/done-permission-lifecycle-test-layout-stray-jsonl-at-skill-root-20261116/item.md](archive/done-permission-lifecycle-test-layout-stray-jsonl-at-skill-root-20261116/item.md) |
 | 2026-11-19 | 2026-11-19 結案（/project-run，gate qa 第 2 輪 PASS）：synology-git-backend v2.34.0 新增 `sync-local-clone`（發布後安全對齊本機 clone，失敗寫「git 排隊」表）與 `record-note`（補寫一列 NOTE，遮密碼），併入 close-check-rumi「三處記錄」；發布 commit daee833／525e6e5／a772ce6／73b809e | [archive/done-sgb-sync-local-clone-and-record-note-20261119/item.md](archive/done-sgb-sync-local-clone-and-record-note-20261119/item.md) |
 
-## 待辦索引表（62 項）
+## 待辦索引表（56 項）
 
-排序（2026-11-27 review-5）：前三名依序為下表前三列；【首要】的 permissions-organize 待 review-7 裁決後再定位置。
+排序（2026-11-27 review-5／review-7）：【首要】permissions-organize 排第一（使用者指定首要；review-7 已寫執行指示並授權），其後依序為下表各列。
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-10-14 | **【首要】** 2026-10-14 新增待辦（使用者指定首要處理）：`/permissions-organize` 只處理缺 rule 的提示，處理不到「命令結構無法事先檢查」類提示（變數、`$'…'` 跳脫字元、`cd X;` 複合命令；加 allow rule 也擋不掉），目標是避免 allow 請求一直跳出來；要讓 analyze 新增 `[UNCHECKABLE]` 分類、`/permissions-organize` 補處置步驟與回報列、agent 規則從源頭預防。2026-10-16：步驟 1–3 已交付（v1.23.0）；驗收未達成（預防規則上線後 [UNCHECKABLE] 41.9% → 56.5%，規則在 SKILL 裡一般 session 看不到），預防規則落點依 2026-10-27 裁示「依照 SPEC 處理」，2026-11-27 review-7 已寫執行指示 | [items/todo-permissions-organize-uncheckable-command-prompts-20261014.md](items/todo-permissions-organize-uncheckable-command-prompts-20261014/item.md) |
 | 2026-10-29 | 【高優先權】發布前沒有本機 secret 字樣檢查，被上游擋下後改寫歷史造成主樹分岔；處理前先過 simply-check | [todo-sgb-prepublish-secret-scan-in-flow-20261029](items/todo-sgb-prepublish-secret-scan-in-flow-20261029.md) |
 | 2026-11-18 | （IMPLEMENTED，sgb v2.32.0／40feca68，未過 gate-qa）sgb 發布排隊：多台電腦搶 NAS 鎖時，用試算表分頁排隊並看得到誰拿到鎖 | [todo-sgb-git-queue-sheet-20261118](items/todo-sgb-git-queue-sheet-20261118.md) |
 | 2026-11-16 | git-sync-upload-ahead 在 dirty-worktree 時上傳後不輸出 verified，且之後無法補驗（2026-11-16 從 execute-item-tdd-maintain 移入） | [todo-git-sync-upload-ahead-dirty-worktree-no-verified-20261116](items/todo-git-sync-upload-ahead-dirty-worktree-no-verified-20261116.md) |
 | 2026-10-20 | 2026-10-20 新增待辦（自 sgb SPEC item 使用者裁示 (a) 拆出，Plan (13)）：permission-lifecycle／version-check hooks 對齊 Synology Git Publish Contract（強制參數規則改解析參數不整串比對、`-Action remove` 檢查、version-check hook 註冊或退役；不擴大 allow rule）；前置為 backend 依 SPEC 改完 | [items/todo-sgb-spec-hooks-alignment-20261020.md](items/todo-sgb-spec-hooks-alignment-20261020.md) |
 | 2026-10-20 | 2026-10-20 新增待辦（自 sgb SPEC item 使用者裁示 (a) 拆出，Plan (14)）：backend 呼叫端對齊 Synology Git Publish Contract（wiki-save/ingest/lint 補 `-Paths`、land-changes.ps1、wrapper 寫死強制參數、close-check-rumi 原生 push、smb-update 舊副本）；前置為 backend 依 SPEC 改完 | [items/todo-sgb-spec-callers-alignment-20261020.md](items/todo-sgb-spec-callers-alignment-20261020.md) |
-| 2026-10-14 | **【首要】** 2026-10-14 新增待辦（使用者指定首要處理）：`/permissions-organize` 只處理缺 rule 的提示，處理不到「命令結構無法事先檢查」類提示（變數、`$'…'` 跳脫字元、`cd X;` 複合命令；加 allow rule 也擋不掉），目標是避免 allow 請求一直跳出來；要讓 analyze 新增 `[UNCHECKABLE]` 分類、`/permissions-organize` 補處置步驟與回報列、agent 規則從源頭預防。2026-10-16：步驟 1–3 已交付（v1.23.0）；驗收未達成（預防規則上線後 [UNCHECKABLE] 41.9% → 56.5%，規則在 SKILL 裡一般 session 看不到），待使用者裁示預防規則落點 | [items/todo-permissions-organize-uncheckable-command-prompts-20261014.md](items/todo-permissions-organize-uncheckable-command-prompts-20261014/item.md) |
 | 2026-10-18 | `sync-upload-ahead` 的 `-DeletePaths` 過長讓 `git rm` 失敗，失敗後本機 `.basehash` 已被改寫 | [items/todo-sync-upload-ahead-long-deletepaths-and-failed-run-basehash-20261018.md](items/todo-sync-upload-ahead-long-deletepaths-and-failed-run-basehash-20261018.md) |
 | 2026-10-07 | `synology-git-backend` v2.13.0 的其他部署副本尚未同步 | [items/todo-backend-v2130-other-deployment-copies-sync-20261007.md](items/todo-backend-v2130-other-deployment-copies-sync-20261007.md) |
 | 2026-10-07 | 2026-10-07 新增待辦：`git-sync-upload-ahead` 祖先檢查在 backend 層的兩個已知缺口——檢查與 scp 間無鎖（TOCTOU）、看不到 NAS 工作樹未提交變更（QA M-2 路徑 B/C） | [items/todo-upload-ahead-nas-toctou-and-uncommitted-wip-20261007.md](items/todo-upload-ahead-nas-toctou-and-uncommitted-wip-20261007.md) |
@@ -290,10 +295,8 @@
 | 2026-10-07 | 2026-10-07 新增待辦（索引補登，由 `check-state-items-consistency.ps1` 的 ORPHANED 掃描發現原檔缺索引列）：PS 腳本非 ASCII／無 BOM 檢查，與版本釘選自測的機械式 bump（`/close-check-rumi` 步驟 1 發現） | [items/todo-ps-script-ascii-bom-lint-and-version-pin-bump-20261007.md](items/todo-ps-script-ascii-bom-lint-and-version-pin-bump-20261007.md) |
 | 2026-10-21 | 2026-10-21 新增機制待辦（/auto-project-run 對 v2.19.0 實跑 gate）：backend 升版沒有強制跑 `/sgb-spec-gate`，且 gate 以類別彙總、新增違規（`merge-ff` 未讀 DryRun、無測試標記）不增加計數——加基準比對＋升版規則 | [items/todo-sgb-spec-gate-regression-guard-20261021.md](items/todo-sgb-spec-gate-regression-guard-20261021/item.md) |
 | synology-git-backend v2.26.0 的 sidecar-free 行為只有 Live 測試，tests/self 沒有對應檢查 | 2026-10-29 /gate-qa note | [items/todo-sgb-sidecar-free-upload-tests-self-regression-20261029.md](items/todo-sgb-sidecar-free-upload-tests-self-regression-20261029.md) |
-| 2026-10-22 | todo-sgb-publish-stale-head-deletes-peer-files-20261022 | [todo-sgb-publish-stale-head-deletes-peer-files-20261022](items/todo-sgb-publish-stale-head-deletes-peer-files-20261022.md) |
 | 2026-10-23 | todo-state-new-item-section-count-clause-overclaims-20261023 | [todo-state-new-item-section-count-clause-overclaims-20261023](items/todo-state-new-item-section-count-clause-overclaims-20261023.md) |
 | 2026-10-25 | 2026-10-25 自 close-check-rumi 移入（/auto-project-run 範疇檢查）：permission-lifecycle list-stale 把上次每日快照之後才新增的 rule 誤報為 stale | [items/close-check-rumi-item-20261016-110600-9b1d-list-stale-false-positive-new-rules.md](items/close-check-rumi-item-20261016-110600-9b1d-list-stale-false-positive-new-rules.md) |
-| 2026-10-25 | 2026-10-25 自 close-check-rumi 移入（/auto-project-run 範疇檢查）：synology-git-backend：sync-upload-ahead 遇 publish-noise 拒絕時，已上傳的檔案留在 NAS 工作樹且沒有恢復路徑 | [items/close-check-rumi-item-20261020-235000-9e4f-sgb-sync-upload-ahead-leaves-uncommitted-on-noise.md](items/close-check-rumi-item-20261020-235000-9e4f-sgb-sync-upload-ahead-leaves-uncommitted-on-noise.md) |
 | 2026-10-25 | 2026-10-25 自 close-check-rumi 移入（/auto-project-run 範疇檢查）：prl CRLF 修正 session 遺留：舊版 backend 記憶、-Force 被 hook 擋、NAS 殘留暫存目錄 | [items/close-check-rumi-item-20261021-140158-b7d2-prl-crlf-session-backend-stale-and-leftover-dirs.md](items/close-check-rumi-item-20261021-140158-b7d2-prl-crlf-session-backend-stale-and-leftover-dirs.md) |
 | 2026-10-25 | 2026-10-25 /auto-project-run project-running-maintain 發現：本機 clone 的 origin 指向 NAS 主工作樹時，fetch-upstream-ref 回報落後的 sha 為 upstream，與 verify-published 結論矛盾 | [items/todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025.md](items/todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025/item.md) |
 | 2026-10-27 | 自 project-running-maintain 移入（/auto-project-run 範疇檢查）：synology-git-backend 沒有在 NAS 上執行命令的動作，NAS 端工具只能手動組流程 | [items/todo-backend-lacks-nas-command-exec-action.md](items/todo-backend-lacks-nas-command-exec-action.md) |
@@ -301,12 +304,10 @@
 | 2026-10-28 | synology-git-backend 結果形狀與呼叫端問題（requested_paths、temp worktree、merge-ff、wrapper） | [todo-sgb-result-shape-and-caller-issues-20261028](items/todo-sgb-result-shape-and-caller-issues-20261028.md) |
 | 2026-10-28 | synology-git-backend 周邊過時產物清理（allow rule、wiki 頁、.basehash、agent-knowledge 被刪檔） | [todo-sgb-stale-artifacts-cleanup-20261028](items/todo-sgb-stale-artifacts-cleanup-20261028.md) |
 | 2026-10-28 | synology-git-backend 尚未測的探測（退化 -Paths／注入、15 個 action ssh 失敗、permission hook 提示） | [todo-sgb-untested-probes-20261028](items/todo-sgb-untested-probes-20261028.md) |
-| 2026-10-28 | todo-sgb-sync-upload-ahead-tempworktree-detached-head-no-branch-param-20261028 | [todo-sgb-sync-upload-ahead-tempworktree-detached-head-no-branch-param-20261028](items/todo-sgb-sync-upload-ahead-tempworktree-detached-head-no-branch-param-20261028.md) |
 | 2026-10-28 | synology-agent-script 的 tests/self 有 6 項原本就紅（runner lint 擋讀 repo 外路徑／原始碼含 ssh、git fetch 字樣） | [todo-synology-agent-script-self-tests-lint-reds-20261028](items/todo-synology-agent-script-self-tests-lint-reds-20261028.md) |
 | 2026-10-28 | 2026-10-28 自 asset-maintenance 移入（/auto-project-run 負責範圍檢查）：`skills-add`／`skills-sync-folder`／`skills-init`／`skills-show-config` 仍委派已消失的 `skillsManagerPath`（第六案 F5） | [todo-skill-sync-orphan-verbs-f5](items/todo-skill-sync-orphan-verbs-f5.md) |
 | 2026-10-29 | 被中斷的 backend 呼叫留下的遠端鎖要等約 10 分鐘才會失效 | [todo-sgb-lock-left-by-killed-call-blocks-publish-10min-20261029](items/todo-sgb-lock-left-by-killed-call-blocks-publish-10min-20261029.md) |
 | 2026-10-29 | 發布後要手動接 merge-ff 與本機 clone 對齊，每次都是同一串固定動作 | [todo-sgb-publish-sync-sequence-helper-20261029](items/todo-sgb-publish-sync-sequence-helper-20261029.md) |
-| 2026-10-29 | 【高優先權】git-sync-upload-ahead 仍把 origin（NAS 主樹）當上游代理，主樹一壞就沒出路；上傳基底與對齊改取真實上游 tip；處理前先過 simply-check | [todo-sgb-wrapper-trusts-origin-as-upstream-20261029](items/todo-sgb-wrapper-trusts-origin-as-upstream-20261029.md) |
 | 2026-10-29 | 這台機器沒有 synology-git-backend 的 `%APPDATA%\synology-git-backend\config.json`，每次呼叫都要手帶 host／port／key | [todo-git-backend-identity-config-missing-on-this-machine-20261029](items/todo-git-backend-identity-config-missing-on-this-machine-20261029.md) |
 | 2026-10-29 | todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029 | [todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029](items/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029.md) |
 | 2026-10-30 | 發布 helper 每次由 agent 手寫 PowerShell（FileMap／LF／BaseCommit），應固化成 backend 的一個 action | [todo-publish-helper-sync-upload-ahead-lf-normalize-20261030](items/todo-publish-helper-sync-upload-ahead-lf-normalize-20261030.md) |
@@ -315,7 +316,6 @@
 | 2026-11-03 | 試算表寫入前後匯出比對每次手寫一支 openpyxl 比對腳本 | [todo-sheet-write-before-after-export-diff-20261103](items/todo-sheet-write-before-after-export-diff-20261103.md) |
 | 2026-11-03 | 把單一檔案推上游、不動 dirty／落後的 NAS working tree，每次都手打一串 git plumbing | [todo-upstream-single-file-plumbing-push-20261103](items/todo-upstream-single-file-plumbing-push-20261103.md) |
 | 2026-11-03 | git-fix 的「不動 working tree 把 dirty 內容快照成 backup/pre-sync-* 分支」每次都手打一串 git plumbing | [todo-git-fix-snapshot-backup-branch-20261103](items/todo-git-fix-snapshot-backup-branch-20261103.md) |
-| 2026-11-03 | 遠端專案無法直接跑 list_runnable.py，需要鏡像腳本；本機 synology-git-backend 沒有 config.json | [close-check-rumi-item-20261103-032900-7c1e-mirror-remote-project-for-list-runnable-and-backend-config](items/close-check-rumi-item-20261103-032900-7c1e-mirror-remote-project-for-list-runnable-and-backend-config.md) |
 | 2026-11-03 | git-fix 的三層分支比對每次都手打 for-each-ref／ls-remote／join 迴圈 | [todo-git-fix-three-layer-branch-compare-script-20261103](items/todo-git-fix-three-layer-branch-compare-script-20261103.md) |
 | 2026-11-09 | todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109 | [todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109](items/todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109.md) |
 | 2026-11-10 | 試算表單格寫入（含中文）每次都要手繞 synoagentcli shim，容易截斷 | [todo-sheet-cell-write-chinese-shim-20261110](items/todo-sheet-cell-write-chinese-shim-20261110.md) |
@@ -333,7 +333,6 @@
 | 2026-11-27 | git-sync-upload-ahead 在 origin 落後上游時應先自動 fetch；permission-lifecycle analyze 耗時超過 180 秒 | [close-check-rumi-item-20261127-233000-d4a8-upload-ahead-auto-fetch-and-analyze-slow](items/close-check-rumi-item-20261127-233000-d4a8-upload-ahead-auto-fetch-and-analyze-slow.md) |
 | 2026-11-27 | 自 agent-workspace-maintain 移入（/auto-project-run 範疇檢查）：synology-git-backend 加只刪 git-bundles 下 .bundle 的 delete-bundle action，並刪 2 個 bundle | [items/todo-nas-git-bundle-delete-action-20261126.md](items/todo-nas-git-bundle-delete-action-20261126.md) |
 | 2026-11-27 | 自 agent-workspace-maintain 拆入（/auto-project-run 範疇檢查）：synology-git-backend authority self-test 在其他 session 寫 audit log 時誤報 | [items/todo-sgb-authority-selftest-audit-log-false-positive-20261126.md](items/todo-sgb-authority-selftest-audit-log-false-positive-20261126.md) |
-| 2026-11-27 | fetch-upstream-ref 在 origin 指向 NAS 的 clone 上取到的是 NAS 主樹，不是上游 git.synology.inc，名稱誤導、導致誤判「發布被覆蓋」 | [todo-fetch-upstream-ref-reads-nas-not-upstream-20261127](items/todo-fetch-upstream-ref-reads-nas-not-upstream-20261127.md) |
 
 ## Blockers
 

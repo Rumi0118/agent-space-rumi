@@ -20,6 +20,20 @@
 |---|---|---|
 | todo-sheet-cell-write-chinese-shim-20261110-split | `delegate/todo-sheet-cell-write-chinese-shim-20261110-split/out/` | 待回收 |
 
+## 執行指示
+
+（2026-11-27，/auto-project-run review-7）
+
+# 第 1 段：試算表單格寫入（含中文）有固定 action，不必再手繞 synoagentcli shim
+
+- 目標：試算表單格寫入（含中文）有固定 action，不必再手繞 synoagentcli shim。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 做法：在 synology-agent-script 新增 action，內部處理中文編碼與 shim，寫入後讀回比對確保沒截斷；補測試並更新 SKILL。
+- 本輪授權：使用者 2026-11-27 AskUserQuestion 回答「全部授權本輪改並發布（建議）」。
+- 已裁決：
+  - 使用者 2026-11-27 AskUserQuestion 回答「全部做，放進 synology-agent-script（建議）」。
+
 ## State Tracker
 
 - 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 todo-sheet-cell-write-chinese-shim-20261110-split

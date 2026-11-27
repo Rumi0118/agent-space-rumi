@@ -40,6 +40,20 @@ manual: 確認是否已有可用的 SynoCI log 帳密遮蔽腳本
 |---|---|---|
 | todo-synoci-log-redact-secrets-20261110-split | `delegate/todo-synoci-log-redact-secrets-20261110-split/out/` | 待回收 |
 
+## 執行指示
+
+（2026-11-27，/auto-project-run review-7）
+
+# 第 1 段：SynoCI log 上傳前遮蔽帳密有固定 action
+
+- 目標：SynoCI log 上傳前遮蔽帳密有固定 action。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 做法：在 synology-agent-script 新增 action，依 item 列出的帳密樣式遮蔽並回報遮蔽處數，遮蔽後再掃一次確認沒有殘留；補測試並更新 SKILL。
+- 本輪授權：使用者 2026-11-27 AskUserQuestion 回答「全部授權本輪改並發布（建議）」。
+- 已裁決：
+  - 使用者 2026-11-27 AskUserQuestion 回答「全部做，放進 synology-agent-script（建議）」。
+
 ## State Tracker
 
 - 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 todo-synoci-log-redact-secrets-20261110-split

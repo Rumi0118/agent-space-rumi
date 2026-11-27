@@ -26,6 +26,20 @@ source: todo-sgb-publish-contract-spec-20261020 使用者裁示 (a)（2026-10-20
 | ts-cls-sasm-sgb-spec-callers-alignment | `delegate/ts-cls-sasm-sgb-spec-callers-alignment/out/classify.tsv` | 已回收 |
 | todo-sgb-spec-callers-alignment-20261020-split | `delegate/todo-sgb-spec-callers-alignment-20261020-split/out/` | 待回收 |
 
+## 執行指示
+
+（2026-11-27，/auto-project-run review-5／review-7）
+
+# 第 1 段：讓 synology-git-backend 的呼叫端都對齊 Synology Git Publish Contract（-Paths 必填、結果 JSON）
+
+- 目標：讓 synology-git-backend 的呼叫端都對齊 Synology Git Publish Contract（-Paths 必填、結果 JSON）。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 做法：逐條改清單上 6 個呼叫端；前置條件已滿足（simply-check 指出），刪掉該段；`smb-update.md` 的實際位置由 run 自己找；跨 repo 部分依各 repo 規則發布。
+- 本輪授權：使用者 2026-11-27 AskUserQuestion 回答「全部授權本輪改並發布（建議）」（涵蓋 permissions-organize、sgb-spec-callers-alignment、sgb-stale-artifacts、scan-binary-blobs 四項動到共用 skill／設定的修改與發布）。
+- 已裁決：
+  （無）
+
 ## State Tracker
 
 - 本地佇列：已回收 1、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 todo-sgb-spec-callers-alignment-20261020-split

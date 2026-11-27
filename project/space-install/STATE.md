@@ -29,6 +29,7 @@
 | [archive_item.py 封存時連帶刪掉「說明欄連到該 item」的已完成列](items/todo-archive-item-removes-completed-row-mentioning-item-20261031.md) | pending（2026-10-31 自 agent-workspace token-saving 移入（/auto-project-run 範疇檢查）） |
 | [/auto-project-run run 模式沒寫 Contract、沒跑 gate-qa 就在 agent-framework／agent-knowledge 本機 commit，留下未 push 的 commit 擋住 /framework-install（agent-workspace-maintain review 發現）](items/todo-auto-project-run-run-mode-skips-contract-gate-20261029.md) | pending（2026-11-27 自 synology-agent-script-maintain 移入（/auto-project-run 範疇檢查）） |
 | [把待裁決條目寫進 item 的 `## 待裁決` 段是固定動作，應做成 auto-project-run 腳本](items/close-check-rumi-item-20261103-101600-9a2f-script-insert-ruling-entry-into-item-pending-section.md) | pending（2026-11-27 自 synology-agent-script-maintain 移入（/auto-project-run 範疇檢查）） |
+| [遠端專案要鏡像到本機才能跑 list_runnable.py](items/close-check-rumi-item-20261103-032900-7c1e-mirror-remote-project-for-list-runnable-and-backend-config.md) | pending（2026-11-27 自 synology-agent-script-maintain 移入（/auto-project-run 範疇檢查）） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 

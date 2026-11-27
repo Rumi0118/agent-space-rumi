@@ -37,3 +37,9 @@ v1.4.0 能處理「主樹落後」（`merge-ff` 追上），但主樹 ahead 或�
 
 - 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 todo-sgb-wrapper-trusts-origin-as-upstream-20261029-split
 - 回收前不要自行製作
+
+## 合併（2026-11-27，/auto-project-run review-7）
+
+- merged：併入 [items/todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025/item.md](../items/todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025/item.md)；理由：同一個根因：把 NAS 主工作樹（origin）當成真正上游 git.synology.inc。
+- 使用者 2026-11-27 AskUserQuestion 回答「合併成一項
+並且可以參考 /git-fix 做修復方向」。

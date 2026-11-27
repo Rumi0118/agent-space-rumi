@@ -59,3 +59,8 @@ simply-1 | no | evidence: item:25-30; Synology-git-backend-SPEC.md §2.4, §2.5,
 ## Session Log
 - 2026-10-28 /auto-project-run 步驟 4：上佇列 sp3-sasm-sgb-sync-upload-ahead-tempworktree-detac
 - 2026-11-27 collect sp3-sasm-sgb-sync-upload-ahead-tempworktree-detac 已回收 secs=154 model=ollama/qwen3.5-9b-16k J=772
+
+## 封存判定（2026-11-27，/auto-project-run review-7）
+
+- dropped：主樹 detached HEAD 時拒絕發布是 Synology-git-backend-SPEC §2.4 的 fail-closed 行為，不新增 -BranchName；主樹整理好後用既有 action 即可發布。
+- 使用者 2026-11-27 AskUserQuestion 回答「不加，封存（建議）」。

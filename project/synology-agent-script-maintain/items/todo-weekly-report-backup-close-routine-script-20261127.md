@@ -39,6 +39,20 @@ manual: 判斷依據是 synology-agent-script 是否已有對應 action，需讀
 |---|---|---|
 | todo-weekly-report-backup-close-routine-script-20261127-split-2 | `delegate/todo-weekly-report-backup-close-routine-script-20261127-split-2/out/` | 待回收 |
 
+## 執行指示
+
+（2026-11-27，/auto-project-run review-7）
+
+# 第 1 段：週報覆蓋前備份的收尾流程固化成一個 action
+
+- 目標：週報覆蓋前備份的收尾流程固化成一個 action。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 做法：在 synology-agent-script 新增 action，依序做 Drive 備份匯出、打包、archive-move、drive delete、確認；任一步失敗就停下並回報，不往下刪；補測試並更新 SKILL。
+- 本輪授權：使用者 2026-11-27 AskUserQuestion 回答「全部授權本輪改並發布（建議）」。
+- 已裁決：
+  - 使用者 2026-11-27 AskUserQuestion 回答「全部做，放進 synology-agent-script（建議）」。
+
 ## State Tracker
 
 - 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 todo-weekly-report-backup-close-routine-script-20261127-split-2

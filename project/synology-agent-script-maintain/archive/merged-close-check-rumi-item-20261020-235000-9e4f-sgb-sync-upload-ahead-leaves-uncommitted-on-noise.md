@@ -58,3 +58,9 @@ manual: human judgement
 simply-1 | no | evidence: items/close-check-rumi-item-20261020-235000-9e4f-sgb-sync-upload-ahead-leaves-uncommitted-on-noise.md:10, :13; SPEC §2.4, §4, §6 | deviation: The per-failure "可直接複製的恢復指令" can be merged into the SPEC §6 `safe_next_action` field. The "-TempWorktree 對自己上傳的殘留不誤判為 overlap" exemption has no source and goes against SPEC §4 / §2.4 (stop by default on out-of-scope dirty files). Line 10 hands the item to the contract-spec item, which is already done.
 
 - 2026-10-28 再現（/auto-project-run synology-agent-script-maintain 移出 c18a 到 agent-workspace token-saving）：`sync-upload-ahead -BaseCommit 4d224c5b` 已 scp 兩檔後才因 synocam runtime 噪音（另一 session 的 `round-20261028*/ci.pid` 等）回 `NOISE_REFUSED`，`side_effects` 列出兩檔已上傳、`requires_user_authorization:true`；照 SKILL 恢復步驟 `publish -IgnoreNoise -Paths <兩檔>` 收尾（b09b6791，verified）。
+
+## 合併（2026-11-27，/auto-project-run review-7）
+
+- merged：併入 [items/todo-upload-ahead-nas-toctou-and-uncommitted-wip-20261007.md](../items/todo-upload-ahead-nas-toctou-and-uncommitted-wip-20261007.md)；理由：同一個機制缺口：上傳失敗或中途出事時，NAS 工作樹被留下一半的變更。
+- 使用者 2026-11-27 AskUserQuestion 回答「合併成一項
+並且可以參考 /git-fix 做修復方向」。

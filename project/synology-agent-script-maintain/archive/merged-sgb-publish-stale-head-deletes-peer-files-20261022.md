@@ -66,3 +66,9 @@ simply-1 | no | evidence: items/todo-sgb-publish-stale-head-deletes-peer-files-2
 ## 機制連結（2026-11-27，/auto-project-run review-3）
 
 - 症狀之一；機制 item：[todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025](todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025/item.md)（publish 基準取到落後的主工作樹）。兩者都留在待辦。
+
+## 合併（2026-11-27，/auto-project-run review-7）
+
+- merged：併入 [items/todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025/item.md](../items/todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025/item.md)；理由：同一個根因：把 NAS 主工作樹（origin）當成真正上游 git.synology.inc。
+- 使用者 2026-11-27 AskUserQuestion 回答「合併成一項
+並且可以參考 /git-fix 做修復方向」。

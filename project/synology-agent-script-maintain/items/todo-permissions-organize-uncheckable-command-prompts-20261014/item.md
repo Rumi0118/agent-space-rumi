@@ -249,6 +249,20 @@ GATE contract PASS
 
 2026-10-27 `/auto-project-run` 第 13 輪步驟 4：同輪對同類裁示題，使用者回答「依照 SPEC 處理」，並指示「不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩」「遇到缺口先自己走現成的工具，不把工作轉給使用者」。本項原寫「需使用者裁示」的下一步，改由 `/project-run` 依 `Synology-git-backend-SPEC.md` 與本專案核心文件自行決定，不再回頭問使用者。
 
+## 執行指示
+
+（2026-11-27，/auto-project-run review-5／review-7）
+
+# 第 1 段：讓 /permissions-organize 分出並處理「命令結構無法事先檢查」類的 allow 提示，從源頭減少提示
+
+- 目標：讓 /permissions-organize 分出並處理「命令結構無法事先檢查」類的 allow 提示，從源頭減少提示。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 做法：依「建議下一步」1–4：analyze 加 `[UNCHECKABLE]` 分類（順便查 execution-log 重複寫兩次）、`commands/permissions-organize.md` 加處置段與回報行、預防規則落點由 /project-run 依 SPEC 自行決定（2026-10-27 裁示）；simply-check 兩次 no 指出的第 230 行舊「待使用者裁示」限制要刪掉，「首要」原話若 USER-PROMPT.md 沒有就刪掉該出處說法。
+- 本輪授權：使用者 2026-11-27 AskUserQuestion 回答「全部授權本輪改並發布（建議）」（涵蓋 permissions-organize、sgb-spec-callers-alignment、sgb-stale-artifacts、scan-binary-blobs 四項動到共用 skill／設定的修改與發布）。
+- 已裁決：
+- 2026-10-27：預防規則放哪裡由 /project-run 依 SPEC 自行決定，不回頭問使用者。
+
 ## State Tracker
 
 - 本地佇列：已回收 0、待回收 2、BLOCKED 4、取消 0；下一步：等佇列回收 todo-permissions-organize-uncheckable-command-prompts-20261014-split-1,todo-permissions-organize-uncheckable-command-prompts-20261014-split-2

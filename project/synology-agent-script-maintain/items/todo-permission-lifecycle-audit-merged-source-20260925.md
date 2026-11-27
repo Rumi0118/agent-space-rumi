@@ -513,6 +513,20 @@ powershell.exe -NoProfile -Command *)  [exec-log] [log:93x/40v]
 
 2026-10-27 `/auto-project-run` 第 13 輪步驟 4：同輪對同類裁示題，使用者回答「依照 SPEC 處理」，並指示「不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩」「遇到缺口先自己走現成的工具，不把工作轉給使用者」。本項原寫「需使用者裁示」的下一步，改由 `/project-run` 依 `Synology-git-backend-SPEC.md` 與本專案核心文件自行決定，不再回頭問使用者。
 
+## 執行指示
+
+（2026-11-27，/auto-project-run review-7）
+
+# 第 1 段：把本項拆成幾個小 item
+
+- 目標：把本項拆成幾個小 item。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 做法：先由本地佇列把「待辦」段各個方向拆成獨立 item（登記到 STATE 待辦表）；「歷史存底」各段搬進 archive；本項只留索引後封存。
+- 本輪授權：使用者 2026-11-27 AskUserQuestion 回答「全部授權本輪改並發布（建議）」。
+- 已裁決：
+  - 使用者 2026-11-27 AskUserQuestion 回答「拆成幾個小 item（建議）」。
+
 ## State Tracker
 
 - 本地佇列：已回收 1、待回收 6、BLOCKED 2、取消 0；下一步：等佇列回收 todo-permission-lifecycle-audit-merged-source-20260925-split-1,todo-permission-lifecycle-audit-merged-source-20260925-split-2,todo-permission-lifecycle-audit-merged-source-20260925-split-3,todo-permission-lifecycle-audit-merged-source-20260925-split-4,todo-permission-lifecycle-audit-merged-source-20260925-split-5,todo-permission-lifecycle-audit-merged-source-20260925-split-6

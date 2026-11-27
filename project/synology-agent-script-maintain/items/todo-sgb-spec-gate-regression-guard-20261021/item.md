@@ -82,6 +82,20 @@ spec: ../Synology-git-backend-SPEC.md
 - allow rule 檔 SHA256（criterion 9 (ii) 的基準）：`~/.claude/settings.json` = `aa6029ab78476d6cdb8baf558fcc437e861f9e9c75f9e4184ef4373068b4fe46`；`~/.claude/settings.local.json` = `c5fb019f12ec404823cddf26a69ee9427e1c5ff7af884d7a998d304925fa1f64`。
 - 修訂前的 gate 實跑：`SUMMARY mismatches=21`（v2.19.0，C03-dryrun、C04×3、C05×4、C06、C07、C08、C09×3、C11×2、C13×4、C14），與使用者原話一致。
 
+## 執行指示
+
+（2026-11-27，/auto-project-run review-7）
+
+# 第 1 段：恢復本項並收尾
+
+- 目標：恢復本項並收尾。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 做法：恢復本項；Contract 審查最多再一輪，不通過就刪掉卡住的那條準則；之後依 `## State Tracker` 未完成的步驟續跑到結案。
+- 本輪授權：使用者 2026-11-27 AskUserQuestion 回答「全部授權本輪改並發布（建議）」。
+- 已裁決：
+  - 使用者 2026-11-27 AskUserQuestion 回答「恢復，接著收尾（建議）」。
+
 ## State Tracker
 
 - 當前步驟（2026-10-21 使用者喊停後）：**已暫停於總檢查前的 Contract 重審**。b1、b2 皆 COMPLETE 且 b2 已發布（cb0a2ca，在 origin 35ee10d 之下）；總檢查前發現準則 3、5、6 在 origin v2.20.0 樹上無法成立而修訂，之後 Contract 重審已跑到第 13 輪（round 11 FAIL：準則 9 (i) 未指明 commit 歷史；round 12 FAIL：準則 6、8、10、11 措辭；round 13 只剩 R8 FAIL：準則 8 對最新樹的 no-new 測試需限縮，已修，尚未第 14 輪複審）。使用者因耗時過久叫停，原因另立 project-running-maintain item 記錄。

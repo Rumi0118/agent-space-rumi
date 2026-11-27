@@ -37,3 +37,10 @@ manual: local path not portable
 
 - 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 close-check-rumi-item-20261103-032900-7c1e-mirror-remote-project-for-list-runnable-and-backend-config-split
 - 回收前不要自行製作
+
+## 範疇移出（2026-11-27）
+
+- 原專案：/home/jenkins/agent-space-rumi/project/synology-agent-script-maintain
+- 判定依據：「本機 backend 沒有 config.json」這半已併入本專案 `todo-git-backend-identity-config-missing-on-this-machine-20261029`；剩下「遠端專案要鏡像到本機才能跑 list_runnable.py」屬 /auto-project-run（space-install README 明列由它負責）。
+- 移往：/home/jenkins/agent-space-rumi/project/space-install
+- 使用者 2026-11-27 AskUserQuestion 回答「拆開各歸各位（建議）」。

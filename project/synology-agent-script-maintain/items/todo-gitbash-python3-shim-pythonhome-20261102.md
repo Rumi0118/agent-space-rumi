@@ -26,6 +26,20 @@ P=/c/tmp/lq1102/py; export PYTHONHOME=$(cygpath -m /c/Users/User/AppData/Local/P
 |---|---|---|
 | todo-gitbash-python3-shim-pythonhome-20261102-split | `delegate/todo-gitbash-python3-shim-pythonhome-20261102-split/out/` | 待回收 |
 
+## 執行指示
+
+（2026-11-27，/auto-project-run review-7）
+
+# 第 1 段：git-bash 有可用的 python3，不必每次手接 shim 與 PYTHONHOME
+
+- 目標：git-bash 有可用的 python3，不必每次手接 shim 與 PYTHONHOME。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 做法：在 synology-agent-script 提供固定的 shim 安裝或呼叫方式（含 PYTHONHOME），裝好後用 `python3 -c` 驗證；補測試並更新 SKILL。
+- 本輪授權：使用者 2026-11-27 AskUserQuestion 回答「全部授權本輪改並發布（建議）」。
+- 已裁決：
+  - 使用者 2026-11-27 AskUserQuestion 回答「全部做，放進 synology-agent-script（建議）」。
+
 ## State Tracker
 
 - 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 todo-gitbash-python3-shim-pythonhome-20261102-split

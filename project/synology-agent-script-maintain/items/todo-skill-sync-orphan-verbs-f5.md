@@ -22,6 +22,20 @@
 | sp3-sasm-skill-sync-orphan-verbs-f5 | `delegate/sp3-sasm-skill-sync-orphan-verbs-f5/out/split.tsv` | BLOCKED（PRL BLOCKED task=sp3-sasm-skill-sync-orphan-verbs-f5 executor=mac-mini reason=same failure: [C4] failed in two rounds in a row with an unchanged task; add the failure reason to task.md (see .prl/mac-mini/round-2/), rewrite or split the task and put it back on the queue） |
 | todo-skill-sync-orphan-verbs-f5-split | `delegate/todo-skill-sync-orphan-verbs-f5-split/out/` | 待回收 |
 
+## 執行指示
+
+（2026-11-27，/auto-project-run review-7）
+
+# 第 1 段：移除 synology-agent-script 的 skill-sync 孤兒動詞
+
+- 目標：移除 synology-agent-script 的 skill-sync 孤兒動詞。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 做法：移除 `skills-add`、`skills-sync-folder`、`skills-init`、`skills-show-config` 4 個動詞與 `skillsManagerPath` 設定；同步 SKILL／README 與測試；搜尋呼叫端確認沒有人還在用。
+- 本輪授權：使用者 2026-11-27 AskUserQuestion 回答「全部授權本輪改並發布（建議）」。
+- 已裁決：
+  - 使用者 2026-11-27 AskUserQuestion 回答「移除這 4 個動詞（建議）」。
+
 ## State Tracker
 
 - 本地佇列：已回收 0、待回收 1、BLOCKED 1、取消 0；下一步：等佇列回收 todo-skill-sync-orphan-verbs-f5-split

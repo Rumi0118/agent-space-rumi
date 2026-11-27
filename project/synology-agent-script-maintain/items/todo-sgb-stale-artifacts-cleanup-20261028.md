@@ -35,6 +35,20 @@ simply-1 | no | evidence: item:13; TARGET.md:5-11 (三個問題、三個 asset) 
 | sp3-sasm-sgb-stale-artifacts-cleanup-20261028 | `delegate/sp3-sasm-sgb-stale-artifacts-cleanup-20261028/out/split.tsv` | 已回收 |
 | todo-sgb-stale-artifacts-cleanup-20261028-split | `delegate/todo-sgb-stale-artifacts-cleanup-20261028-split/out/` | 待回收 |
 
+## 執行指示
+
+（2026-11-27，/auto-project-run review-5／review-7）
+
+# 第 1 段：清掉 synology-git-backend 周邊的過時產物（allow rule、wiki 頁、stale .basehash／*.remote-latest）
+
+- 目標：清掉 synology-git-backend 周邊的過時產物（allow rule、wiki 頁、stale .basehash／*.remote-latest）。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 做法：allow rule 走 permission-lifecycle 修改；`agent-knowledge` tracked 檔被刪的追查依 simply-check 判定不屬本專案 TARGET，從本 item 刪掉（不另開機制）。
+- 本輪授權：使用者 2026-11-27 AskUserQuestion 回答「全部授權本輪改並發布（建議）」（涵蓋 permissions-organize、sgb-spec-callers-alignment、sgb-stale-artifacts、scan-binary-blobs 四項動到共用 skill／設定的修改與發布）。
+- 已裁決：
+  （無）
+
 ## State Tracker
 
 - 本地佇列：已回收 1、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 todo-sgb-stale-artifacts-cleanup-20261028-split

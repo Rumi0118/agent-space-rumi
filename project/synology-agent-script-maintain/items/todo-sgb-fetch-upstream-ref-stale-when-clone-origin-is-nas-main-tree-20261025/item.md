@@ -85,6 +85,21 @@
 |---|---|---|
 | ts-cls-sasm-sgb-fetch-upstream-ref-stale-when-clone | `delegate/ts-cls-sasm-sgb-fetch-upstream-ref-stale-when-clone/out/classify.tsv` | BLOCKED（PRL BLOCKED task=ts-cls-sasm-sgb-fetch-upstream-ref-stale-when-clone executor=mac-mini reason=retry cap: 3 rounds ran but gave a wrong or failed result; this task has done-criteria=5 expected-output-lines=16; hint: one behavior per task; add the failure reason to task.md, rewrite or split the task a） |
 
+## 執行指示
+
+（2026-11-27，/auto-project-run review-7）
+
+# 第 1 段：wrapper 與 backend 不再把 NAS 主工作樹當成真正上游
+
+- 目標：wrapper 與 backend 不再把 NAS 主工作樹當成真正上游。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 做法：修復方向參考 /git-fix（四 repo 三層同步、先備份到 backup/pre-sync-* 再對齊）；逐一處理本項與「## 合併」段列出的子項（fetch-upstream-ref 取落後版本、wrapper 信任 origin、stale HEAD 刪掉別人的檔、fetch-upstream-ref 讀 NAS 而非上游）；補測試並同步 SPEC。
+- 本輪授權：使用者 2026-11-27 AskUserQuestion 回答「全部授權本輪改並發布（建議）」。
+- 已裁決：
+  - 使用者 2026-11-27 AskUserQuestion 回答「合併成一項
+  並且可以參考 /git-fix 做修復方向」。
+
 ## State Tracker
 
 - 流程：`/project-run`；Contract GREEN 已 commit（5a750c0 起，修訂至 f6eea33）；已轉資料夾 item（323d0ac）；Contract 審查 PASS（新週期第 1 輪三題全是，見 `## Contract review log`）；基準線已記（下一列）；`execute-division` 的 Reuse／Plan／Divide 已記在 `## Execute-division 紀錄`；上游基準 sha `22870c6567df7a38261b2d9375234d2173fa56cf`。
@@ -1141,3 +1156,12 @@ note | item.md:100 names only five of the six baseline-RED wrapper tests ("等" 
 
 - [todo-sgb-lagging-main-tree-not-exercised-on-real-remote-20261028](../../archive/merged-sgb-lagging-main-tree-not-exercised-on-real-remote-20261028.md)：fetch-upstream-ref 偵測落後 NAS 主工作樹的案例只有離線測試，沒有在真實遠端跑過
 - [todo-sgb-upload-guard-fetch-head-race-20261022](../../archive/merged-sgb-upload-guard-fetch-head-race-20261022.md)：上傳 guard 讀共用主樹的 FETCH_HEAD，同儕同時 fetch 會讓它誤判
+
+## 合併（2026-11-27，/auto-project-run review-7）
+
+理由：同一個根因：把 NAS 主工作樹（origin）當成真正上游 git.synology.inc。使用者 2026-11-27 AskUserQuestion 回答「合併成一項
+並且可以參考 /git-fix 做修復方向」。以下 item 併入本項，各自要處理的內容：
+
+- [archive/merged-sgb-wrapper-trusts-origin-as-upstream-20261029.md](../../archive/merged-sgb-wrapper-trusts-origin-as-upstream-20261029.md)：【高優先權】git-sync-upload-ahead 仍把 origin（NAS 主樹）當上游代理，主樹一壞就沒出路；上傳基底與對齊改取真實上游 tip；處理前先過 simply-check
+- [archive/merged-sgb-publish-stale-head-deletes-peer-files-20261022.md](../../archive/merged-sgb-publish-stale-head-deletes-peer-files-20261022.md)：todo-sgb-publish-stale-head-deletes-peer-files-20261022
+- [archive/merged-fetch-upstream-ref-reads-nas-not-upstream-20261127.md](../../archive/merged-fetch-upstream-ref-reads-nas-not-upstream-20261127.md)：fetch-upstream-ref 在 origin 指向 NAS 的 clone 上取到的是 NAS 主樹，不是上游 git.synology.inc，名稱誤導、導致誤判「發布被覆蓋」

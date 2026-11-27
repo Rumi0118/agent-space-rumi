@@ -13,8 +13,6 @@ source: todo-sgb-publish-contract-spec-20261020 使用者裁示 (a)（2026-10-20
 - version-check hook：決定註冊並修 fail-open，或退役。
 - 不擴大 allow rule。
 
-前置：先等 backend 依 SPEC 改完（呼叫形式定案）再做，避免對齊到舊形式。
-
 ## 本地佇列
 
 2026-10-27 `/auto-project-run` 第 13 輪步驟 4 上佇列（分類剩餘工作）。執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-spec-hooks-alignment-20261020.md --handoff`。
@@ -27,6 +25,20 @@ source: todo-sgb-publish-contract-spec-20261020 使用者裁示 (a)（2026-10-20
 ## 2026-10-27 使用者裁示
 
 2026-10-27 `/auto-project-run` 第 13 輪步驟 4：同輪對同類裁示題，使用者回答「依照 SPEC 處理」，並指示「不減少該驗證的前題下簡單化，不要自己搞自己自找麻煩」「遇到缺口先自己走現成的工具，不把工作轉給使用者」。本項原寫「需使用者裁示」的下一步，改由 `/project-run` 依 `Synology-git-backend-SPEC.md` 與本專案核心文件自行決定，不再回頭問使用者。
+
+## 執行指示
+
+（2026-11-27，/auto-project-run review-7）
+
+# 第 1 段：permission-lifecycle／version-check hooks 對齊 Synology Git Publish Contract
+
+- 目標：permission-lifecycle／version-check hooks 對齊 Synology Git Publish Contract。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 做法：依 `Synology-git-backend-SPEC.md` §7、§8.6 逐條處理本項列出的 hooks 問題（含已併入的 version-check fail-open 與 heredoc 誤擋）；前置條件「先等 backend 依 SPEC 改完」已滿足（STATE 已記 backend v2.24.1 對齊），已刪除；不擴大 allow rule。
+- 本輪授權：使用者 2026-11-27 AskUserQuestion 回答「全部授權本輪改並發布（建議）」。
+- 已裁決：
+  - 2026-10-27 使用者回答「依照 SPEC 處理」，見本項「## 2026-10-27 使用者裁示」。
 
 ## State Tracker
 

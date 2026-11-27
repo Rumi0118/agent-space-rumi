@@ -24,7 +24,26 @@
 |---|---|---|
 | todo-git-backend-identity-config-missing-on-this-machine-20261029-split | `delegate/todo-git-backend-identity-config-missing-on-this-machine-20261029-split/out/` | 待回收 |
 
+## 執行指示
+
+（2026-11-27，/auto-project-run review-7）
+
+# 第 1 段：這台機器有 synology-git-backend 的 config.json，呼叫不必手帶 host／port／key
+
+- 目標：這台機器有 synology-git-backend 的 config.json，呼叫不必手帶 host／port／key。
+- 核心運作文件：本專案 `TARGET.md`、`Synology-git-backend-SPEC.md`、`USER-PROMPT.md`、`STATE.md`「## 範疇」，以及 `agent-space-rumi/skill/synology-git-backend`、`skill/synology-agent-script` 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準。
+- 附帶規則：改 governed asset 依 `[[asset-set]]`＋`[[execute-division]]`，先寫 Contract 再 TDD；改到 synology-git-backend 要同步 SPEC 並跑 /sgb-spec-gate；發布只走 synology-git-backend／synology-agent-script wrapper；結案前 /gate-qa。
+- 做法：依本項「建議下一步」補 `%APPDATA%\synology-git-backend\config.json` 的產生方式（安裝時建立或缺檔時明確報錯並說明怎麼補）；併入的 7c1e config 那半一起處理。
+- 本輪授權：使用者 2026-11-27 AskUserQuestion 回答「全部授權本輪改並發布（建議）」。
+- 已裁決：
+  - 使用者 2026-11-27 AskUserQuestion 回答「拆開各歸各位（建議）」。
+
 ## State Tracker
 
 - 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 todo-git-backend-identity-config-missing-on-this-machine-20261029-split
 - 回收前不要自行製作
+
+## 併入（2026-11-27，/auto-project-run review-7）
+
+- 自 `close-check-rumi-item-20261103-032900-7c1e-...` 拆入「本機 synology-git-backend 沒有 config.json」這半，與本項同一件事；另一半（遠端專案鏡像到本機才能跑 list_runnable）移往 space-install。
+- 使用者 2026-11-27 AskUserQuestion 回答「拆開各歸各位（建議）」。
