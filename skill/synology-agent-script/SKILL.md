@@ -128,7 +128,7 @@ step.
 
 `executions-audit` lists, and with `-Archive` archive-moves, the executions
 artifact directories that are cleanup candidates. A candidate is a directory
-at depth 1 or 2 under `-ExecutionsDir` (default `$env:USERPROFILE\.claude\executions`)
+at depth 1 or 2 under `-ExecutionsDir` (default: the executions directory under the user's Claude home)
 whose name equals the `execution_id` of a COMPLETE record in `_audit.log`
 (tab-separated: timestamp, execution_id, COMPLETE, ...). Malformed lines are
 skipped; a file is never a candidate.
