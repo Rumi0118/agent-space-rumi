@@ -1,4 +1,4 @@
-# synology-agent-script.ps1  v1.8.0
+# synology-agent-script.ps1  v1.9.0
 # v1.8.0 (failures in the queue sheet): git-sync-upload-ahead records the failures the backend leaves no row for (pre-checks before the backend
 # call, local alignment after the backend row is OK) with the backend's record-note -Result FAIL:<CODE>; a record failure is only a WARN.
 # Unified agent CLI for general local file operations on this machine.
@@ -1576,7 +1576,7 @@ function Do-GitSnapshotBackup {
 function Do-Describe {
     $manifest = [ordered]@{
         name    = 'synology-agent-script'
-        version = 'v1.8.0'
+        version = 'v1.9.0'
         actions = @(
             'describe',
             'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',

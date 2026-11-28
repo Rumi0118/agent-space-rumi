@@ -123,7 +123,8 @@ try {
                 # live inside the quoted remote-command argument and would be
                 # destroyed by quote-stripping, producing a false negative.
                 $blockReason = "Raw ssh git write against git.synology.inc (rumilu/claude-skills) bypasses synology-git-backend.ps1's atomic write/publish mechanism. Use synology-git-backend.ps1 -Action write / push-files instead."
-            } elseif ($cmd -match '(?<![\w-])-Force\b') {
+            } elseif (($cmd -match '(?<![\w-])-Force\b') -and ($cmd -notmatch '(?i)(?<![\w-])-Action\s+["'']?(skills-delete|todo-delete|local-file-delete)["'']?(?=\s|$)')) {
+                # delete actions carrying the force switch are handled by rule (c) below (one-time uuid), not here
                 # rule (b), v1.12.0: any command carrying -Force (e.g. to
                 # synology-git-backend.ps1, bypassing the stale-baseline
                 # guard) requires the user to have explicitly authorized it

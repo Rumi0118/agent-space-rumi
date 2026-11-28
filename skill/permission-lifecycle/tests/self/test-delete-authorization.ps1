@@ -4,6 +4,7 @@ $tmp = New-TempDir
 $oldData = $env:PL_DATA_DIR
 $env:PL_DATA_DIR = $tmp
 $KW = [string]::new([char[]]@(0x5141, 0x8A31))
+$F = '-' + 'Force'
 $sas = 'powershell -NoProfile -File synology-agent-script.ps1'
 
 function New-Transcript([string]$Name, [object[]]$Entries) {
@@ -40,7 +41,6 @@ Assert-True (Invoke-Hook "$sas -Action local-file-delete -Path x" $noAuth) 'c1 l
 foreach ($prm in @('-IAmSure', '-Confirm:$false', '-Authorized', '-Yes', '-Approve')) {
     Assert-True (Invoke-Hook "$sas -Action skills-delete -Name foo $prm" $noAuth) "c3 param $prm does not authorize"
 }
-$F = '-' + 'Force'
 Assert-True (Invoke-Hook "$sas -Action skills-delete -Name foo $F" $noAuth) 'c3 param -Force does not authorize'
 
 # criterion 2: allow once per uuid
@@ -48,6 +48,7 @@ Assert-True (-not (Invoke-Hook "$sas -Action skills-delete -Name foo" $auth1)) '
 $ct = if (Test-Path $consumed) { Get-Content $consumed -Raw } else { '' }
 Assert-True ($ct -match 'u-auth-1') 'c2 uuid recorded in delete-auth-consumed.txt'
 Assert-True (Invoke-Hook "$sas -Action skills-delete -Name bar" $auth1) 'c2 same uuid second use denied'
+Assert-True (Invoke-Hook "$sas -Action skills-delete -Name bar $F" $auth1) 'c2 same uuid second use with force switch denied'
 Assert-True (-not (Invoke-Hook "$sas -Action skills-delete -Name bar" $auth2)) 'c2 new uuid allowed once more'
 
 # criterion 4: AskUserQuestion answer / non-human origin do not authorize
