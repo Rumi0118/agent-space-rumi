@@ -525,6 +525,9 @@
 | [agent-workspace 三條備份分支以 bundle 關閉，NAS 樹用 ssh 重設到 origin/master（realign 沒有備份後接受的選項）](items/close-check-rumi-item-20261128-004828-9c1e-aw-three-backups-bundled-and-nas-tree-reset-by-ssh.md) | pending |
 | [agent-framework 本機 clone 有進行中 session 的 simply-check WIP，落後上游 2 個 commit，本輪未對齊](archive/close-check-rumi-item-20261128-005800-b1ca-framework-clone-simply-check-wip-live-session.md) | 已解決（2026-11-28 reverify.py RESOLVED：該 clone 的 simply-check 修改與未追蹤檔內容與 origin/master ecbb3e7 一致，已清除並 ff 對齊，status 乾淨） |
 | [agent-space-rumi 暫存分支 tmp-local-5d64 以 bundle 關閉（併發 close-check 造成 rebase 衝突的殘留）](items/close-check-rumi-item-20261128-011500-7f3a-space-tmp-branch-bundled-concurrent-close-check.md) | pending |
+| [2026-11-28 以 bundle 收尾的三條分支（保存路徑紀錄）](items/close-check-rumi-item-20261128-193555-75fa-closed-branches-bundles-20261128.md) | pending |
+| [併發 session 進行中：NAS agent-workspace 9 個未提交檔與 aw／space 五＋二條 backup 分支本輪未對齊](items/close-check-rumi-item-20261128-193555-79e6-concurrent-session-nas-dirty-and-backup-branches-not-aligned.md) | pending |
+| [對齊進行中的 clone 讓上游 e440b8b 的 asset-set-command manifest 條目遺失（已補回 21594e6c）](items/close-check-rumi-item-20261128-193555-e8ce-align-in-progress-clone-lost-manifest-entry.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
