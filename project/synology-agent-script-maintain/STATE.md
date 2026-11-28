@@ -19,7 +19,7 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（248 項）
+## 已完成索引表（249 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -271,6 +271,7 @@
 | 2026-11-09 | git-sync-upload-ahead 二進位安全上傳（v1.7.1）＋ claude-allow-click build.ps1 PNG 檔頭預檢與 v7 重新發布（v1.12.0，d9141c8）；原：git-sync-upload-ahead 要能二進位安全上傳，並在 claude-allow-click 的 build.ps1 加 PNG 檔頭預檢 | [todo-git-sync-upload-ahead-binary-safe-and-build-png-preflight-20261109](archive/todo-git-sync-upload-ahead-binary-safe-and-build-png-preflight-20261109.md) |
 | 2026-11-16 | 2026-11-16 結案（/project-run，gate qa 第 1 輪全是＝PASS）：permission-lifecycle test-layout 紅——skill 根目錄殘留的 execution-log.jsonl／deny-log.jsonl 已搬到 data dir 封存（未刪除），根因、data dir 解析與 stray 檢查評估寫入 item，其他電腦跑 test-layout 另開 todo | [archive/done-permission-lifecycle-test-layout-stray-jsonl-at-skill-root-20261116/item.md](archive/done-permission-lifecycle-test-layout-stray-jsonl-at-skill-root-20261116/item.md) |
 | 2026-11-19 | 2026-11-19 結案（/project-run，gate qa 第 2 輪 PASS）：synology-git-backend v2.34.0 新增 `sync-local-clone`（發布後安全對齊本機 clone，失敗寫「git 排隊」表）與 `record-note`（補寫一列 NOTE，遮密碼），併入 close-check-rumi「三處記錄」；發布 commit daee833／525e6e5／a772ce6／73b809e | [archive/done-sgb-sync-local-clone-and-record-note-20261119/item.md](archive/done-sgb-sync-local-clone-and-record-note-20261119/item.md) |
+| 2026-11-29 | 2026-11-29 gate-qa PASS round 2; archive_item.py 22fb3ff | [archive/done-archive-item-py-does-not-recognise-date-summary-file-done-table-20261129.md](archive/done-archive-item-py-does-not-recognise-date-summary-file-done-table-20261129.md) |
 
 ## 待辦索引表（61 項）
 
@@ -278,7 +279,6 @@
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
-| 2026-11-29 | archive_item.py 認不得本專案的已完成表（日期 \| 摘要 \| 檔案），結案時要手動搬 | [items/todo-archive-item-py-does-not-recognise-date-summary-file-done-table-20261129.md](items/todo-archive-item-py-does-not-recognise-date-summary-file-done-table-20261129.md) |
 | 2026-10-14 | **【首要】** 2026-10-14 新增待辦（使用者指定首要處理）：`/permissions-organize` 只處理缺 rule 的提示，處理不到「命令結構無法事先檢查」類提示（變數、`$'…'` 跳脫字元、`cd X;` 複合命令；加 allow rule 也擋不掉），目標是避免 allow 請求一直跳出來；要讓 analyze 新增 `[UNCHECKABLE]` 分類、`/permissions-organize` 補處置步驟與回報列、agent 規則從源頭預防。2026-10-16：步驟 1–3 已交付（v1.23.0）；驗收未達成（預防規則上線後 [UNCHECKABLE] 41.9% → 56.5%，規則在 SKILL 裡一般 session 看不到），預防規則落點依 2026-10-27 裁示「依照 SPEC 處理」，2026-11-27 review-7 已寫執行指示 | [items/todo-permissions-organize-uncheckable-command-prompts-20261014.md](items/todo-permissions-organize-uncheckable-command-prompts-20261014/item.md) |
 | 2026-10-29 | 【高優先權】發布前沒有本機 secret 字樣檢查，被上游擋下後改寫歷史造成主樹分岔；處理前先過 simply-check | [todo-sgb-prepublish-secret-scan-in-flow-20261029](items/todo-sgb-prepublish-secret-scan-in-flow-20261029.md) |
 | 2026-11-18 | （IMPLEMENTED，sgb v2.32.0／40feca68，未過 gate-qa）sgb 發布排隊：多台電腦搶 NAS 鎖時，用試算表分頁排隊並看得到誰拿到鎖 | [todo-sgb-git-queue-sheet-20261118](items/todo-sgb-git-queue-sheet-20261118.md) |
@@ -339,6 +339,7 @@
 | 2026-11-28 | todo-sgb-filemap-absolute-remote-misleading-noise-refused-20261128 | [todo-sgb-filemap-absolute-remote-misleading-noise-refused-20261128](items/todo-sgb-filemap-absolute-remote-misleading-noise-refused-20261128.md) |
 | 2026-11-28 | todo-sgb-stale-temp-worktrees-accumulate-on-nas-20261128 | [todo-sgb-stale-temp-worktrees-accumulate-on-nas-20261128](items/todo-sgb-stale-temp-worktrees-accumulate-on-nas-20261128.md) |
 | 2026-11-28 | git-sync-branches 在 queue 等待後回報 NOT_SYNCED 且 upstream 為空、不附原因；backend push-branch 推同一分支卻成功 | [todo-git-sync-branches-not-synced-after-queue-wait-no-reason-20261128](items/todo-git-sync-branches-not-synced-after-queue-wait-no-reason-20261128.md) |
+| 2026-11-29 | project-run / 本專案：archive_item 缺口那輪順手發現的側項目 | [todo-project-run-side-findings-from-archive-item-gap-20261129](items/todo-project-run-side-findings-from-archive-item-gap-20261129.md) |
 
 ## Blockers
 
