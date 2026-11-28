@@ -1,7 +1,7 @@
 ---
 name: synology-agent-script
 description: Unified agent CLI for general local file operations on this machine (skills-* / memory-* / archive-move / guarded-replace / git-sync-* actions). Split out of synology-git-tools -- git-* and todo-* responsibilities live elsewhere (synology-git-backend.ps1 directly, or script-steward.ps1). Boundary: this script owns local file manipulation and plain (non-git) file transfer to NAS shares, plus the local-clone-vs-NAS sync orchestration (git-sync-*) that calls into the backend for its NAS-side leg; synology-git-backend.ps1 owns the git/ssh-backed mutations themselves. The two collaborate (e.g. skills-delete and git-sync-* both call into the backend) but don't duplicate each other's scope.
-version: v1.9.0
+version: v1.10.0
 metadata:
   asset_type: script
   asset_class: script
@@ -40,6 +40,7 @@ All actions are invoked via `synology-agent-script.ps1 -Action <name>`.
 
 **archive-move (local folder -> NAS network share, plain file copy)**
 - `archive-move` -LocalPath [-DestShare]
+- `executions-audit` [-ExecutionsDir] [-Archive [-DestShare]]
 
 **guarded-replace (all-or-nothing literal batch replace)**
 - `guarded-replace` -LocalFile [-RulesJson | -RulesFile]
@@ -122,6 +123,29 @@ not be split into a step this script does and a step it asks the user to do
 by hand just because the destructive half of it is harder to express safely.
 The safety net is the hash verification gate, not a human-in-the-loop delete
 step.
+
+## executions-audit implementation note
+
+`executions-audit` lists, and with `-Archive` archive-moves, the executions
+artifact directories that are cleanup candidates. A candidate is a directory
+at depth 1 or 2 under `-ExecutionsDir` (default `$env:USERPROFILE\.claude\executions`)
+whose name equals the `execution_id` of a COMPLETE record in `_audit.log`
+(tab-separated: timestamp, execution_id, COMPLETE, ...). Malformed lines are
+skipped; a file is never a candidate.
+
+- Default: list only. One `CANDIDATE <path>` line per candidate, then
+  `EXECUTIONS-AUDIT complete=<n> candidates=<m>`. Nothing is changed.
+- Fail-closed: a missing `-ExecutionsDir` or a missing `_audit.log` exits
+  non-zero, names the path, and prints no CANDIDATE line.
+- `-Archive [-DestShare]`: each candidate goes through the existing
+  `archive-move` flow only (zip, SHA256-verified copy, then the original is
+  removed by that flow). The destination is
+  `<DestShare>\<parent dir name>\<leaf>.zip`; a root-level candidate uses the
+  executions dir's own name as the parent. If that zip already exists the
+  candidate is reported as `SKIP-EXISTS <path>`, the original is kept and the
+  existing zip is not overwritten. The final line adds `archived=N skipped=M`.
+- The action code itself contains no delete call; the only removal is the one
+  inside `archive-move`.
 
 ## guarded-replace implementation note
 

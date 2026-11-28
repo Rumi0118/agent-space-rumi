@@ -1,4 +1,4 @@
-# synology-agent-script.ps1  v1.9.0
+# synology-agent-script.ps1  v1.10.0
 # v1.8.0 (failures in the queue sheet): git-sync-upload-ahead records the failures the backend leaves no row for (pre-checks before the backend
 # call, local alignment after the backend row is OK) with the backend's record-note -Result FAIL:<CODE>; a record failure is only a WARN.
 # Unified agent CLI for general local file operations on this machine.
@@ -106,6 +106,7 @@
 #   memory-find    -Pattern
 #   memory-update-index -Slug -Line
 #   archive-move   -LocalPath [-DestShare]
+#   executions-audit [-ExecutionsDir] [-Archive [-DestShare]]
 #   guarded-replace -LocalFile [-RulesJson | -RulesFile]
 #   git-sync-status    -RepoName -ClonePath -RemoteRoot -Branch [-JsonOut]
 #   git-sync-ff        -RepoName -ClonePath -Branch
@@ -122,7 +123,7 @@ param(
         'describe',
         'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',
         'memory-read','memory-write','memory-list','memory-find','memory-update-index',
-        'archive-move','guarded-replace',
+        'archive-move','executions-audit','guarded-replace',
         'git-sync-status','git-sync-ff','git-sync-test-merge','git-sync-upload-ahead','git-sync-branches',
         'git-archive-branches','git-snapshot-backup','git-delete-branches'
     )]
@@ -154,6 +155,9 @@ param(
     [string]$LocalPath,
     [string]$DestShare,
 
+    # executions-audit params
+    [string]$ExecutionsDir,
+    [switch]$Archive,
     # guarded-replace params (inline JSON or a JSON file -- both accepted so a caller
     # with a short rule set is never forced to write a scratch file just to pass it in)
     [string]$RulesJson,
@@ -524,6 +528,63 @@ function Do-ArchiveMove {
 
     Write-Output "OK archive-move: $LocalPath -> $destZip (SHA256 $srcHash); local original folder and local zip removed"
 }
+
+# executions-audit begin
+function Do-ExecutionsAudit {
+    # List (default) the executions artifact directories whose name is the execution_id of a
+    # COMPLETE record in _audit.log (depth 1 or 2 under -ExecutionsDir). With -Archive each
+    # candidate goes through Do-ArchiveMove only (zip + SHA256-verified copy to the share);
+    # this action never removes anything by itself. An existing destination zip is never
+    # overwritten: the candidate is reported as SKIP-EXISTS and left in place.
+    $dir = if ($ExecutionsDir) { $ExecutionsDir } else { Join-Path $env:USERPROFILE '.claude\executions' }
+    if (-not (Test-Path -LiteralPath $dir -PathType Container)) {
+        throw "executions-audit: executions dir not found: $dir"
+    }
+    $logPath = Join-Path $dir '_audit.log'
+    if (-not (Test-Path -LiteralPath $logPath -PathType Leaf)) {
+        throw "executions-audit: _audit.log not found in: $dir"
+    }
+    $ids = @{}
+    foreach ($ln in [System.IO.File]::ReadAllLines($logPath)) {
+        $cols = $ln -split "`t"
+        if ($cols.Count -ge 3 -and $cols[2] -eq 'COMPLETE' -and $cols[1]) { $ids[$cols[1]] = $true }
+    }
+    $cands = New-Object System.Collections.Generic.List[string]
+    foreach ($d1 in @(Get-ChildItem -LiteralPath $dir -Directory)) {
+        if ($ids.ContainsKey($d1.Name)) { $cands.Add($d1.FullName) }
+        foreach ($d2 in @(Get-ChildItem -LiteralPath $d1.FullName -Directory)) {
+            if ($ids.ContainsKey($d2.Name)) { $cands.Add($d2.FullName) }
+        }
+    }
+    foreach ($c in $cands) { Write-Output "CANDIDATE $c" }
+    $archived = 0; $skipped = 0
+    if ($Archive) {
+        $cfg = Get-Config -Path $ConfigPath
+        $root = if ($DestShare) { $DestShare } else { $cfg.archiveShareRoot }
+        if ([string]::IsNullOrWhiteSpace($root)) {
+            throw "executions-audit: no archive destination: pass -DestShare or set archiveShareRoot in the config"
+        }
+        foreach ($c in $cands) {
+            $parentName = Split-Path (Split-Path $c -Parent) -Leaf
+            $sub = Join-Path $root $parentName
+            $zip = Join-Path $sub ((Split-Path $c -Leaf) + '.zip')
+            if (Test-Path -LiteralPath $zip) {
+                Write-Output "SKIP-EXISTS $c"
+                $skipped++
+                continue
+            }
+            New-Item -ItemType Directory -Path $sub -Force | Out-Null
+            $script:LocalPath = $c
+            $script:DestShare = $sub
+            Do-ArchiveMove | Out-Null
+            $archived++
+        }
+        Write-Output "EXECUTIONS-AUDIT complete=$($ids.Count) candidates=$($cands.Count) archived=$archived skipped=$skipped"
+    } else {
+        Write-Output "EXECUTIONS-AUDIT complete=$($ids.Count) candidates=$($cands.Count)"
+    }
+}
+# executions-audit end
 
 # -- guarded-replace action (all-or-nothing literal batch replace) ------------------
 
@@ -1576,12 +1637,12 @@ function Do-GitSnapshotBackup {
 function Do-Describe {
     $manifest = [ordered]@{
         name    = 'synology-agent-script'
-        version = 'v1.9.0'
+        version = 'v1.10.0'
         actions = @(
             'describe',
             'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',
             'memory-read','memory-write','memory-list','memory-find','memory-update-index',
-            'archive-move','guarded-replace',
+            'archive-move','executions-audit','guarded-replace',
             'git-sync-status','git-sync-ff','git-sync-test-merge','git-sync-upload-ahead','git-sync-branches',
             'git-archive-branches','git-snapshot-backup','git-delete-branches'
         )
@@ -1605,6 +1666,7 @@ switch ($Action) {
     'memory-find'        { Do-MemoryFind; break }
     'memory-update-index'{ Do-MemoryUpdateIndex; break }
     'archive-move'       { Do-ArchiveMove; break }
+    'executions-audit'   { Do-ExecutionsAudit; break }
     'guarded-replace'    { Do-GuardedReplace; break }
     'git-sync-status'    { Do-GitSyncStatus; break }
     'git-sync-ff'         { Do-GitSyncFf; break }
