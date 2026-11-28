@@ -110,6 +110,7 @@ status: todo
 
 ## Session Log
 
+- gate round 2 prep: fixes committed (3022887e) and uploaded; publish-out-4 re-records the upload with verified:true.
 - gate round 1 fixes: (1) rule (b) of the hook no longer swallows delete actions that carry the force switch, so rule (c) one-time uuid applies to them (test line added); (2) synology-agent-script bumped to v1.9.0 (SKILL.md, script header and describe version) with the version-pinning self-tests updated (wrapper-failure-record-docs, upload-ahead-binary-safe); after-sas-self-tests-4 has the same 6 REDs as baseline-sas-self-tests; run-self-tests-pl-3 has the same 5 REDs as baseline; run-all-4 exit 0. qa-16: row 3 sentence on synology-git-backend is conditional and not triggered because no synology-git-backend path changed. Earlier State Tracker note that sas stays v1.8.0 is superseded.
 
 - 2026-10-27 collect ts-cls-sasm-backlog-delete-action-authorization BLOCKED secs=181 model=ollama/qwen3.5-9b-16k J=0
