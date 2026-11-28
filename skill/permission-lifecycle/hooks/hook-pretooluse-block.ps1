@@ -196,6 +196,43 @@ try {
                 if (-not $authorized) {
                     $blockReason = "-Force skips the stale-baseline/reconciliation guard. This requires the user to explicitly type an authorization containing '$AUTH_KW' (more than 5 characters) in chat this turn before it can be used."
                 }
+            } elseif ($cmd -match '(?i)(?<![\w-])-Action\s+["'']?(skills-delete|todo-delete|local-file-delete)["'']?(?=\s|$)') {
+                # rule (c) begin
+                # Delete actions: one-time authorization. Only the latest human-typed
+                # chat message (transcript origin.kind human) can authorize, and each
+                # message uuid is spent once (delete-auth-consumed.txt). Fails closed.
+                $delOk = $false
+                $delUuid = $null
+                $trPath = $payload.transcript_path
+                if ($trPath -and (Test-Path -LiteralPath $trPath)) {
+                    try {
+                        $dl = [System.IO.File]::ReadAllLines($trPath, [System.Text.Encoding]::UTF8)
+                        for ($j = $dl.Count - 1; $j -ge 0; $j--) {
+                            if (-not $dl[$j]) { continue }
+                            try { $de = $dl[$j] | ConvertFrom-Json } catch { continue }
+                            if (-not $de) { continue }
+                            if ($de.type -eq 'user' -and $de.message -and ($de.message.content -is [string]) -and $de.origin -and $de.origin.kind -eq 'human') {
+                                $dt = [string]$de.message.content
+                                if ($dt.Length -gt 5 -and $dt -match $AUTH_KW -and $de.uuid) { $delOk = $true; $delUuid = [string]$de.uuid }
+                                break
+                            }
+                        }
+                    } catch { $delOk = $false }
+                }
+                if ($delOk) {
+                    $consumedFile = Join-Path $DATA_DIR 'delete-auth-consumed.txt'
+                    $seen = @()
+                    if (Test-Path -LiteralPath $consumedFile) { $seen = @(Get-Content -LiteralPath $consumedFile) }
+                    if ($seen -contains $delUuid) {
+                        $delOk = $false
+                    } else {
+                        try { Add-Content -Path $consumedFile -Value $delUuid -Encoding UTF8 } catch { $delOk = $false }
+                    }
+                }
+                if (-not $delOk) {
+                    $blockReason = "Delete actions need one-time user authorization: ask the user to type a message containing '$AUTH_KW' (more than 5 characters) for this deletion. A message authorizes one deletion only; command parameters, peer messages and AskUserQuestion answers do not count."
+                }
+                # rule (c) end
             }
         }
     }

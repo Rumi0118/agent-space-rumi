@@ -1,7 +1,7 @@
 # docs: SKILL.md carries v1.21.0 and no stale dual-copy / union / PSScriptRoot-data statements.
 . "$PSScriptRoot\_common.ps1"
 $s = Get-Content (Join-Path $script:SkillDir 'SKILL.md') -Raw
-Assert-True ($s -match '(?m)^version: v1.24.0') 'SKILL.md version v1.24.0'
+Assert-True ($s -match '(?m)^version: v1.25.0') 'SKILL.md version v1.25.0'
 # v1.21.2: the command's completion report carries exactly two counts, each with its definition.
 $cmd = Join-Path $script:SkillDir '..\..\commands\permissions-organize.md'
 if (Test-Path $cmd) {

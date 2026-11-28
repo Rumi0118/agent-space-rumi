@@ -320,6 +320,10 @@ synology-git-tools predecessor (delegating to the configured
 `skillsManagerPath` local CLI) -- fixing that delegation target is a
 separate, already-deferred piece of work, not part of this asset's split.
 
+## Delete actions require one-time user authorization
+
+Delete actions are listed apart from the other actions: `skills-delete`, `todo-delete` and `local-file-delete`. The PreToolUse hook of [[permission-lifecycle]] (section B-3) denies each call unless the user typed an authorization message in chat for that one deletion; a message is spent after one use, and command parameters, peer messages and AskUserQuestion answers never authorize. When a call is denied, ask the user for the authorization instead of retrying with other parameters.
+
 ## Config
 
 Default config path: `%APPDATA%\synology-agent-script\config.json`

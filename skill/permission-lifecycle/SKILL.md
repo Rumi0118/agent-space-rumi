@@ -1,7 +1,7 @@
 ---
 name: permission-lifecycle
 description: Use when managing Claude Code permission rules ??creating, archiving, or auditing allow/deny rules
-version: v1.24.0
+version: v1.25.0
 ---
 
 # permission-lifecycle
@@ -75,6 +75,16 @@ Two independent hard-deny rules, added via Contract `permission-lifecycle-atomic
 **Rule (b)'s raw-match design (why it's an exception to the quote-stripping convention)**: unlike rule (a) (needs 4 co-occurring signal tokens) or the original 7 destructive patterns, rule (b) fires on `-Force` alone. A real invocation commonly wraps the whole sub-command in quotes (e.g. `powershell -NoProfile -Command "... -Force"`); quote-stripping would silently destroy `-Force` in that shape with no other signal to catch it -- a silent, total bypass. So rule (b) matches the RAW command instead. Accepted trade-off: this can also fire on a command that merely *mentions* `-Force` in an unrelated quoted string. For this specific rule the asymmetry is intentional -- an extra required "允許" turn is cheap; a silent bypass of the stale-baseline guard is not.
 
 **Known limitation, confirmed by a real test during the hardening Contract's execution**: the "most recent genuine human message" is whatever the transcript holds *so far*, not necessarily "this turn." In a long autonomous run with no new human turns, it can match a stale message from many tool-calls earlier. If that stale message happened to contain "允許", it would silently authorize an unrelated, later `-Force` call. This was empirically observed (not just theorized) during the Contract's O3 verification and is **not fixed** by this version -- see the Contract's Evidence section for the concrete trace.
+
+### B-3. Delete-action one-time authorization (added in v1.25.0)
+
+Rule (c) of `hook-pretooluse-block.ps1` hard-denies `-Action skills-delete`, `-Action todo-delete` and `-Action local-file-delete` (the list lives in the hook; the last two are registered ahead of their implementation) unless the latest human-typed chat message contains the authorization keyword (more than 5 characters) and carries a `uuid` not yet spent.
+
+- Authorization is one-time: when the hook allows a call it appends that message's `uuid` to `delete-auth-consumed.txt` in the hook data dir; the same `uuid` is denied on the next delete call, so a message does not carry over to a second deletion or to a similar target.
+- Authorization comes only from a message the user typed (transcript `origin.kind` human). Command parameters do not count (`-IAmSure`, `-Confirm:$false`, `-Authorized`, `-Yes`, `-Approve` and the force switch all stay denied without it), a peer session's message does not count, and an AskUserQuestion answer does not count.
+- Fail closed: an unreadable transcript, or a human message with no `uuid`, is denied.
+- Only the `-Action <name>` call form is matched; a bare mention of the name inside a quoted string is not.
+- Regression: `tests/self/test-delete-authorization.ps1`.
 
 ### B-1. Destructive whitelist (added in v1.7.0)
 

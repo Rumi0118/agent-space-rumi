@@ -29,3 +29,4 @@
 - 「剩餘未處理」那行同時列出未處理的 log 筆數（稽核時間窗內的一次性＋[UNCHECKABLE] 執行紀錄，依類別分列），這些執行沒有規則涵蓋、下次仍會跳提示；即使剩餘未處理為 0 也照列（v1.21.3）。
 - agent-workspace 與 agent-space-rumi 兩個 repo 經 synology-git-backend 發布時帶 -Force 不需在對話打「允許」，hook 直接放行並記到 whitelist-log；其他 repo、其他指令或夾帶其他 -Force 的串接指令仍需「允許」（v1.22.0）。
 - 結構無法事先檢查的 Bash 命令（`$(...)`、反引號、`$var`、迴圈），只要拆開後每一段命令名稱寫死且都有 allow rule 涵蓋，PreToolUse hook 就回傳 allow，不再跳提示；有任何一段沒涵蓋、命令名稱是變數、eval／bash -c 之類、碰到 deny rule 或 hard-deny 一律照常跳提示；每次放行寫入 `autoallow-log.jsonl`，analyze 統計放行次數（v1.24.0）。
+- 刪除動作（`skills-delete`、`todo-delete`、`local-file-delete`）預設被 hook 擋下，要使用者親手打字含「允許」的訊息才放行，且一則訊息只放行一次；命令參數、peer session 訊息、AskUserQuestion 答案都不算授權（v1.25.0）。
