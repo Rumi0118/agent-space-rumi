@@ -316,7 +316,7 @@
 | 2026-11-02 | git-bash 沒有可用的 python3，每次要手動接 shim 加 PYTHONHOME | [todo-gitbash-python3-shim-pythonhome-20261102](items/todo-gitbash-python3-shim-pythonhome-20261102.md) |
 | 2026-11-03 | 試算表寫入前後匯出比對每次手寫一支 openpyxl 比對腳本 | [todo-sheet-write-before-after-export-diff-20261103](items/todo-sheet-write-before-after-export-diff-20261103.md) |
 | 2026-11-03 | 把單一檔案推上游、不動 dirty／落後的 NAS working tree，每次都手打一串 git plumbing | [todo-upstream-single-file-plumbing-push-20261103](items/todo-upstream-single-file-plumbing-push-20261103.md) |
-| 2026-11-03 | git-fix 的「不動 working tree 把 dirty 內容快照成 backup/pre-sync-* 分支」每次都手打一串 git plumbing | [todo-git-fix-snapshot-backup-branch-20261103](items/todo-git-fix-snapshot-backup-branch-20261103.md) |
+| 2026-11-03 | git-fix 的「不動 working tree 把 dirty 內容快照成 backup/pre-sync-* 分支」每次都手打一串 git plumbing | [todo-git-fix-snapshot-backup-branch-20261103](items/todo-git-fix-snapshot-backup-branch-20261103/item.md) |
 | 2026-11-03 | git-fix 的三層分支比對每次都手打 for-each-ref／ls-remote／join 迴圈 | [todo-git-fix-three-layer-branch-compare-script-20261103](items/todo-git-fix-three-layer-branch-compare-script-20261103.md) |
 | 2026-11-09 | todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109 | [todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109](items/todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109.md) |
 | 2026-11-10 | 試算表單格寫入（含中文）每次都要手繞 synoagentcli shim，容易截斷 | [todo-sheet-cell-write-chinese-shim-20261110](items/todo-sheet-cell-write-chinese-shim-20261110.md) |
