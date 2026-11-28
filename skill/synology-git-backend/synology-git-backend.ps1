@@ -1,4 +1,4 @@
-# synology-git-backend.ps1  (v2.36.1)
+# synology-git-backend.ps1  (v2.37.0)
 #
 # v2.36.0 (record-note result): record-note takes -Result FAIL:<CODE> so a failure the backend leaves no row for can be written as a
 # FAIL row instead of NOTE; omitted = NOTE; any other value is ARGUMENT_INVALID. Tested by tests/sync-local-clone-record-note.tests.ps1.
@@ -201,7 +201,7 @@
 #   `git fetch --prune` on their own dev machine.
 #
 # INSTALLATION NOTE (Claude Code users):
-#   This script has 41 Actions x N -RemotePath / -LocalFile / -SshKey variants.
+#   This script has 42 Actions x N -RemotePath / -LocalFile / -SshKey variants.
 #   Without a wildcard allow rule, every distinct invocation triggers a new
 #   permission prompt and the allow list explodes.
 #   See SKILL.md ("Call convention") for the PowerShell(& "...\synology-git-backend.ps1" *)
@@ -463,7 +463,7 @@
 
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('stash-list','stash-show','stash-drop','status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref','realign-main-tree','reclaim-uploads','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','queue-hold','queue-release','record-note','sync-local-clone')]
+    [ValidateSet('stash-list','stash-show','stash-drop','status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref','realign-main-tree','reclaim-uploads','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','queue-hold','queue-release','record-note','sync-local-clone','init-identity-config')]
     [string]$Action,
 
     # Connection identity (mandatory except when Action = describe)
@@ -523,10 +523,28 @@ if ($Action -eq 'describe') {
     $meta = [ordered]@{
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
-        capabilities    = @('stash-list','stash-show','stash-drop','status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','git-queue-sheet','queue-hold','queue-release','git-queue-fail-detail','record-note','sync-local-clone')
-        version         = '2.36.1'
+        capabilities    = @('stash-list','stash-show','stash-drop','status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','git-queue-sheet','queue-hold','queue-release','git-queue-fail-detail','record-note','sync-local-clone','init-identity-config')
+        version         = '2.37.0'
     }
     $meta | ConvertTo-Json -Compress
+    exit 0
+}
+
+# init-identity-config (v2.37.0): local only. Writes the backend own identity config.json; reads no existing config, needs no
+# -RemoteRoot, touches no network, never overwrites an existing file. Handled before the identity resolution, like describe.
+if ($Action -eq 'init-identity-config') {
+    $cfgPath = Get-IdentityConfigPath
+    if (Test-Path -LiteralPath $cfgPath) { throw "Identity config already exists: $cfgPath. It is never overwritten; edit or remove it yourself." }
+    $bad = @()
+    if (-not $RemoteHost) { $bad += '-RemoteHost' }
+    if (-not $SshKey) { $bad += '-SshKey' }
+    if ($Port -le 0) { $bad += '-Port (must be a positive integer)' }
+    if ($bad.Count -gt 0) { throw "init-identity-config needs: $($bad -join ', '). Nothing was written." }
+    $cfgDir = Split-Path -Parent $cfgPath
+    if ($cfgDir -and -not (Test-Path -LiteralPath $cfgDir)) { New-Item -ItemType Directory -Path $cfgDir | Out-Null }
+    $o = [ordered]@{ remoteHost = $RemoteHost; port = [int]$Port; sshUser = $SshUser; sshKey = $SshKey }
+    [IO.File]::WriteAllText($cfgPath, ($o | ConvertTo-Json), (New-Object Text.UTF8Encoding($false)))
+    ([ordered]@{ action = 'init-identity-config'; created = $cfgPath } | ConvertTo-Json -Compress)
     exit 0
 }
 

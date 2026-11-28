@@ -157,8 +157,9 @@ foreach ($need in @('rebase-continue')) {
     else { Out-Ok 'C02-required-action' "$need present in ValidateSet and mutatingActions" }
 }
 # queue-hold / queue-release / record-note only touch the git queue sheet: no NAS lock, no git change, so no DryRun path.
+# init-identity-config only writes the local identity config.json: no NAS, no lock, no git change, so no DryRun path.
 # Every action must be classified: mutating (in $mutatingActions) or read-only (listed here). A new action in neither is a lock / DryRun decision nobody made.
-$readOnlyActions = @('status', 'read', 'list', 'describe', 'rev-parse', 'diff-paths', 'find', 'grep', 'log', 'verify-published', 'nas-rev-sync', 'branch-heads', 'queue-hold', 'queue-release', 'record-note', 'stash-list', 'stash-show')
+$readOnlyActions = @('status', 'read', 'list', 'describe', 'rev-parse', 'diff-paths', 'find', 'grep', 'log', 'verify-published', 'nas-rev-sync', 'branch-heads', 'queue-hold', 'queue-release', 'record-note', 'stash-list', 'stash-show', 'init-identity-config')
 $unclassified = @($actions | Where-Object { $_ -notin $mutating -and $_ -notin $readOnlyActions })
 if ($actions.Count -gt 0) {
     if ($unclassified.Count) { Out-Mismatch 'AC1' 'C02-classified' "actions neither in `$mutatingActions nor in the read-only list (decide lock / DryRun handling, then classify): $($unclassified -join ',')" $unclassified }

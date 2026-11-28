@@ -26,7 +26,7 @@ function Resolve-IdentityDefaults {
     if ($needCfg.Count -eq 0) { return $result }
 
     if (-not (Test-Path -LiteralPath $ConfigPath -PathType Leaf)) {
-        throw "Identity config not found: $ConfigPath. Create it with remoteHost, port, sshKey (and optional sshUser), or pass -RemoteHost -Port -SshKey explicitly."
+        throw "Identity config not found: $ConfigPath. Create it with: synology-git-backend.ps1 -Action init-identity-config -RemoteHost <host> -Port <port> -SshKey <key path> [-SshUser <user>], or pass -RemoteHost -Port -SshKey explicitly."
     }
     try {
         $cfg = (Get-Content -LiteralPath $ConfigPath -Raw -Encoding UTF8) | ConvertFrom-Json
