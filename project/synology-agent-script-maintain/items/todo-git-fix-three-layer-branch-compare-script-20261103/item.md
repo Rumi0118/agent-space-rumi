@@ -135,8 +135,19 @@ manual: 確認 synology-agent-script 或 git-fix 是否已有三層分支比對�
 
 ## State Tracker
 
-- Branches: all COMPLETE (execute-item record in _audit.log, 10 items). Acceptance section, SPEC row, gap item committed and published.
-- Next: publish-out with verified:true, check-gate-ready exit 0, gate-qa rounds until all yes, then closeout (archive_item, run-mark end DONE).
+- Branches: all COMPLETE (execute-item record in _audit.log, 10 items). Acceptance section, SPEC row, gap item committed and published (publish-out verified:true recorded).
+
+| branch | content | status |
+|---|---|---|
+| exec-20261129-three-layer-accept | current-state acceptance section checked by check-evidence.py, plus SPEC row | COMPLETE |
+
+- Current step: check-gate-ready, then gate-qa. Next: closeout (archive_item, run-mark end DONE).
+
+## Round 1 follow-up
+
+- qa-15.14 (Contract before outputs): the local commits are 0a244748 (Contract alone, 07:15), 62c806a9 (Contract review PASS), 6f56bae5 (folder conversion plus evidence scripts), 67be0657 (acceptance section, COMPLETE record). `git show 0a244748:` holds the Contract and no evidence/ and no acceptance section. The upstream sync wrapper replaces local hashes by one sync commit (8302ccd0), so the published history cannot show the order; the local objects and `git reflog` do. Check: `git log --format=%h%x20%ad --date=iso 0a244748 6f56bae5 67be0657`.
+- qa-15.10 (scope): two extra paths exist because other rules require them, not because the work widened. The gap item `items/todo-git-sync-branches-nas-behind-upstream-no-ff-action-20261129.md` is demanded by criterion 9 (each gap is handled, out-of-scope gaps become an item) and project-run section 6. The files under `delegate/todo-git-fix-three-layer-branch-compare-script-20261103-split/` are the artifacts of the project-run step 0 handoff collect of this same item, committed because the wrapper needs a clean clone. Neither changes a skill or any other item.
+- qa-15.15 and qa-15.16 were record gaps (the round was not recorded yet; criterion 16 is answered by qa-16 and qa-19). Round 1 is now recorded above.
 
 ## Session Log
 
@@ -485,6 +496,27 @@ Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hos
 ```
 exit=0
 
+Label: publish-out
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/synology-agent-script/script/synology-agent-script.ps1 -Action git-sync-upload-ahead -RepoName agent-space-rumi -ClonePath C:\Users\User\.claude\agent-space-rumi -RemoteRoot /home/jenkins/agent-space-rumi -Branch master -TempWorktree
+```text
+Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hosts.
+Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hosts.
+Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hosts.
+To git.synology.inc:rumilu/agent-space-rumi.git
+   13c201db..3ab3a77d  HEAD -> master
+Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hosts.
+Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hosts.
+Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hosts.
+{"ok":true,"repo_name":"agent-space-rumi","branch":"master","uploaded":["project/synology-agent-script-maintain/delegate/todo-git-fix-three-layer-branch-compare-script-20261103-split/out/split.tsv","project/synology-agent-script-maintain/delegate/todo-git-fix-three-layer-branch-compare-script-20261103-split/prl-run.log","project/synology-agent-script-maintain/delegate/todo-git-fix-three-layer-branch-compare-script-20261103-split/review.tsv","project/synology-agent-script-maintain/items/todo-git-fix-three-layer-branch-compare-script-20261103/item.md"],"deleted":[],"head_sha":"3ab3a77df2f92e1315096c7e3e83dc7f2a0f83b9","published_sha":"3ab3a77df2f92e1315096c7e3e83dc7f2a0f83b9","upstream_tip":"3ab3a77df2f92e1315096c7e3e83dc7f2a0f83b9","verified":true,"message":"git-sync-upload-ahead: uploaded 4 file(s), deleted 0 file(s) for agent-space-rumi (master); published 3ab3a77df2f92e1315096c7e3e83dc7f2a0f83b9 verified on upstream; local aligned onto origin/master (3ab3a77df2f92e1315096c7e3e83dc7f2a0f83b9)"}
+```
+exit=0
+
+Label: check-contract-ready
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/agent-framework/skills/project-run/script/check-contract-ready.ps1 -ItemPath C:/Users/User/.claude/agent-space-rumi/project/synology-agent-script-maintain/items/todo-git-fix-three-layer-branch-compare-script-20261103/item.md
+```text
+GREEN: Contract is ready (16 acceptance criteria, 4 correspondence rows)
+```
+exit=0
 
 
 
@@ -504,6 +536,13 @@ exit=0
 
 
 
+
+
+
+
+## Baseline 結果
+
+Baseline: check-state-items-consistency before the run printed LEFTOVER: items/README.md only (exit 1, recorded as red-baseline, red: 1 pre-existing); it is pre-existing and unrelated to this item. No SELF-TESTS line applies because no skill file was changed.
 
 ## Contract review log
 
@@ -520,3 +559,35 @@ contract-review-3 | yes | evidence: item.md:107 (criterion 9 looks in the accept
 Verdict: PASS (round 1, all three questions yes)
 Script output (exit 0): PASS: round 1, all three questions yes; the Contract is fixed for the run
 Contract hash at PASS: ade8a3fff1cc3124
+
+## Final check log
+
+### Final check round 1
+
+```text
+qa-15.1 | yes | evidence: block sgb-docs, CHECK-DOCS OK exit=0 | deviation:
+qa-15.2 | yes | evidence: block green-sgb-branch, B1-B9 GREEN exit=0 | deviation:
+qa-15.3 | yes | evidence: block sas-docs, exit=0 | deviation:
+qa-15.4 | yes | evidence: block green-sas-branch, G1-G3 GREEN exit=0 | deviation:
+qa-15.5 | yes | evidence: block gitfix-callers, exit=0 | deviation:
+qa-15.6 | yes | evidence: blocks live-agent-knowledge, live-agent-workspace, live-check, exit=0 | deviation:
+qa-15.7 | yes | evidence: blocks spec and sgb-spec-gate, SUMMARY mismatches=0 exit=0 | deviation:
+qa-15.8 | yes | evidence: block green-evidence, CHECK-EVIDENCE OK exit=0 | deviation:
+qa-15.9 | yes | evidence: item.md gap line and blocks sgb-spec-gate, live-agent-workspace | deviation:
+qa-15.10 | no | evidence: git show --stat of 3ab3a77d and 8302ccd0 | deviation: commit 3ab3a77d holds delegate handoff files and commit 8302ccd0 holds the gap item file, both outside the Contract allowed list
+qa-15.11 | yes | evidence: LC_ALL=C grep on the three evidence scripts gave no output rc=1 | deviation:
+qa-15.12 | yes | evidence: blocks check-references and skill-diff exit=0 | deviation:
+qa-15.13 | yes | evidence: last publish-out block has verified:true exit=0 | deviation:
+qa-15.14 | no | evidence: git log of the item folder, earliest commit 8302ccd0 | deviation: the published history shows the Contract only inside the squashed sync commit 8302ccd0 together with evidence
+qa-15.15 | no | evidence: grep of item.md found no record-gate-round block | deviation: record-gap: no gate round was recorded yet
+qa-15.16 | no | evidence: item.md Contract line 16 | deviation: record-gap: the answer depends on qa-16 and qa-19 which group A did not read
+qa-16 | yes | evidence: group B answer | deviation:
+qa-17 | yes | evidence: group B answer | deviation:
+qa-18 | yes | evidence: group B answer | deviation:
+qa-19 | yes | evidence: group B answer | deviation:
+qa-20 | yes | evidence: group B answer | deviation:
+qa-21 | yes | evidence: group B answer | deviation:
+```
+
+Verdict: CONTINUE (round 1, no on qa-15.10,qa-15.14,qa-15.15,qa-15.16; record gaps (fill them in yourself): qa-15.15,qa-15.16)
+Script output (exit 1): CONTINUE: round 1, no on qa-15.10,qa-15.14,qa-15.15,qa-15.16; record gaps (fill them in yourself): qa-15.15,qa-15.16; redo only the branches owning the no questions, then a new fresh agent reruns the whole final check and its lines are recorded here
