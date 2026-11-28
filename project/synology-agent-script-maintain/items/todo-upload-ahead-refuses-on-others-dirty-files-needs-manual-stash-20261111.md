@@ -27,6 +27,10 @@ agent-framework 另有一次類似情形（只有 `__pycache__` 未追蹤，上�
 
 2026-11-11 同一 session 稍後再次發佈 agent-workspace（commit 1dd706f9）：本機工作區只剩他人的 eol-only 修改（`delegate/am-sp-eol-1106/check.sh`）與他人 `*.basehash` 未追蹤檔，`rebase --autostash` 仍失敗。這次的固定步驟改為：`git worktree add C:/tmp/am-rb origin/master` → 在暫存 worktree cherry-pick 本機 commit → 匯出變更 blob 到暫存目錄並寫 map JSON → `sync-upload-ahead -TempWorktree` 上傳 → 主 clone `reset --hard origin/master`、丟棄只含 eol 差異的 autostash → `git worktree remove`。另外暫存區有 14 個檔被 CRLF 正規化成整檔 diff，需逐檔 `git hash-object -w` 以 HEAD 的換行重建 index blob。兩個步驟都不需要 LLM 判斷，適合一併納入上面的建議下一步（他人 dirty 時改走暫存 worktree 上傳）。
 
+## 追加（2026-11-28，/close-check-rumi Intent 2 再次發生）
+
+發布 agent-workspace commit c4bc131c 時，主 clone ahead 17／behind 32，且有他人未提交的修改，wrapper 回 `DIVERGED_DIRTY_WORKTREE`。這次手打的固定步驟：`git clone --no-checkout` 本機 clone 到 `C:/tmp/aw-pub-1128` → remote 改指 NAS → `fetch`、`checkout -B master origin/master` → 從主 clone 複製 `user.name`／`user.email`／`core.autocrlf`（缺 identity 會讓 cherry-pick 失敗）→ cherry-pick 自己的 commit → wrapper `git-sync-upload-ahead -ClonePath <暫存 clone>`，結果 verified（`bf4da5db`）。與 2026-11-12 的暫存 worktree 做法同類，都不需要 LLM 判斷，應一併納入「只發布指定 commit」的 action。
+
 ## 本地佇列
 
 執行 `/project-run` 前先跑 `/local-item /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain/items/todo-upload-ahead-refuses-on-others-dirty-files-needs-manual-stash-20261111.md --handoff`。
