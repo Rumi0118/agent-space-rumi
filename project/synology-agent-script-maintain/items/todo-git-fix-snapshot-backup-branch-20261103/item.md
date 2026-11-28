@@ -381,6 +381,31 @@ LEFTOVER: items/README.md
 ```
 exit=1
 
+Label: gitfix-tests-self
+Recorded command: git -- -C C:/Users/User/.claude/agent-space-rumi ls-files skill/git-fix
+```text
+unknown option: --
+usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]
+           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]
+           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]
+           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]
+           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]
+           <command> [<args>]
+```
+exit=129
+
+Label: gitfix-tests-self
+Recorded command: git ls-files skill/git-fix
+```text
+skill/git-fix/README.md
+skill/git-fix/SKILL.md
+skill/git-fix/USER-PROMPT.md
+skill/git-fix/script/branch-absorb.py
+```
+exit=0
+
+
+
 
 
 
@@ -413,3 +438,50 @@ contract-review-3 | yes | evidence: todo-git-fix-snapshot-backup-branch-20261103
 Verdict: PASS (round 1, all three questions yes)
 Script output (exit 0): PASS: round 1, all three questions yes; the Contract is fixed for the run
 Contract hash at PASS: 61e55cc8a95efb61
+
+## Final check log
+
+### Final check round 1
+
+```text
+qa-15.1 | yes | evidence: I reran `python -I .../evidence/check-docs.py <agent-space-rumi root>`, exit 0. Output lines: `OK sgb-docs backend ValidateSet has snapshot-backup`, `OK sgb-docs describe capabilities has snapshot-backup`, `OK sgb-docs SKILL version v2.37.0 equals README version line v2.37.0`. | deviation:
+qa-15.2 | yes | evidence: item.md:182-197, label `green-sgb-snapshot`, recorded command is `tests/snapshot-archive.tests.ps1`, output `GREEN: all scenarios passed`, `exit=0`. I did not rerun this live test. | deviation:
+qa-15.3 | yes | evidence: my rerun printed `OK sas-docs sas ValidateSet has git-snapshot-backup`, `OK sas-docs sas SKILL.md has git-snapshot-backup`, `OK sas-docs sas README.md has git-snapshot-backup`, and `OK sas-docs sas SKILL.md has -Align and snapshot: null`. It also exited 0, and item.md:154-172 holds the same record. | deviation:
+qa-15.4 | yes | evidence: item.md:199-210, label `green-sas-snapshot`, recorded command is `tests/git-archive-snapshot.tests.ps1`, output `GREEN: all scenarios passed`, `exit=0`. I did not rerun this live test. | deviation:
+qa-15.5 | yes | evidence: my rerun printed `OK gitfix-callers git-fix SKILL.md has both -Align calls` and four `does not contain` lines for read-tree, commit-tree, update-ref and `ssh `. A direct `grep -c "read-tree\|commit-tree\|update-ref\|ssh "` on `skill/git-fix/SKILL.md` returned 0. | deviation:
+qa-15.6 | yes | evidence: check-docs.py printed `OK spec SPEC has snapshot-backup -Align`. item.md:212-286, label `sgb-spec-gate`, has `SUMMARY mismatches=0` and `exit=0`. I did not rerun check-sgb-spec.ps1. | deviation:
+qa-15.7 | yes | evidence: my rerun of `evidence/check-evidence.py item.md` ended with `CHECK-EVIDENCE OK`, exit 0. The current-state acceptance section is at item.md:117-126 with the three version and commit lines and the correspondence and gap lines. | deviation:
+qa-15.8 | yes | evidence: item.md:126 states the gap (the git-fix SKILL held `commit-tree` and `ssh ` wording) and says it was rewritten. `skill/git-fix/SKILL.md:4` reads `version: v0.6.1`. The recorded `gitfix-callers` check is GREEN and the git-fix diff is in commit d1af1d3b. | deviation:
+qa-15.9 | yes | evidence: `git show --stat d1af1d3b` lists STATE.md, the item folder (item.md, `_audit.log`, `evidence/check-*.py`, the flat item file deleted), and `skill/git-fix/SKILL.md`. No other item and no other skill file appears. | deviation:
+qa-15.10 | yes | evidence: `git show --stat d1af1d3b` lists no `.ps1` file, so the case is no change. | deviation:
+qa-15.11 | no | evidence: item.md:174-180, label `skill-diff`, output is ` skill/git-fix/SKILL.md, 6 lines changed`, not empty. item.md:289-338 has `CHECK-REFERENCES: exit=0` for `skill/git-fix/SKILL.md`. The item has no recorded run of git-fix `tests/self`, because `skill/git-fix/tests` does not exist. | deviation: the skill-diff condition (this run changed no skill file) is not met. The alternative, a `record-command` of the changed skill's `tests/self`, is absent from the item.
+qa-15.12 | no | evidence: grep for `publish-out` and `verified` in item.md matches only the Contract line (item.md:103) and an unrelated README quote (item.md:317). Commits d1af1d3b and ec745336 carry wrapper-style "sync:" messages. | deviation: the item records no `publish-out` with `verified:true`.
+qa-15.13 | no | evidence: red-evidence (item.md:147) is recorded before green-evidence (item.md:355-368), so that ordering holds. In `git show ae790584:.../item.md` and `495076d5:.../item.md`, `grep -c "^## Contract\|^Label:"` returns 0. In d1af1d3b it returns 11, so the Contract and every record first appear in the same commit. | deviation: the Contract was not committed on its own before the acceptance outputs. Also, the first `green-evidence` attempt (item.md:340-353) failed with exit 1 before a later attempt passed.
+qa-15.14 | no | evidence: `grep -n "gate-round\|qa-15" item.md` finds only Contract line 105. The item ends with the Contract review log (item.md:395-415) and has no gate round record. | deviation: no `record-gate-round` entry exists yet, so there is no last round with all yes.
+qa-15.15 | yes | evidence: TARGET.md assigns snapshot and git actions to synology-git-backend and synology-agent-script, which matches the product. The SPEC check passed (item.md:212-286). grep finds no old-sentence string in item.md. I could not open STATE.md scope section in full. The qa-16 and qa-19 answers the Contract names belong to other question groups and are not recorded in the item. | deviation:
+note | The item carries an old duplicate `label: green-evidence` block with exit=1 (item.md:340-353), a check-evidence run that failed on encoding. The record shows both exit=1 and exit=0 under one label. | evidence: item.md:340-368
+qa-16 | yes | evidence: item.md:108-115 (correspondence table, 4 verbatim sentences mapped to criteria 1-8, 3/6/15, 6/8-14, 7/8/14); item.md:370-375 (`check-contract-ready.ps1` output GREEN: Contract is ready (15 acceptance criteria, 4 correspondence rows)); item.md:74-80 (the four instruction sentences match the table's sentences) | deviation:
+qa-17 | yes | evidence: item.md:130-132 (branch table has one branch, `exec-20261129-snapshot-backup-verify`, state COMPLETE); item folder `_audit.log` line 1 "2026-11-28T22:44:03Z exec-20261129-snapshot-backup-verify COMPLETE items=10 user_prompt_hash=377d37a8"; C:/Users/User/.claude/executions/synology-agent-script-maintain/_audit.log line 2 has the same record | deviation:
+qa-18 | yes | evidence: `git diff 72c05673 d1af1d3b -- skill/git-fix/SKILL.md` (frontmatter v0.6.0 to v0.6.1, line 17 `ssh` wording, step 9 `commit-tree` wording); `grep -nE "read-tree|commit-tree|update-ref|ssh "` on skill/git-fix/SKILL.md returned no matches; `ls skill/git-fix` shows README.md, SKILL.md, USER-PROMPT.md, script/branch-absorb.py and no tests/self, so there is no self-test run to be missing; item.md:289-338 (check-references `CHECK-REFERENCES: exit=0 paths=1 files=13`) | deviation:
+qa-19 | yes | evidence: `git show --name-only d1af1d3b` lists 7 files: STATE.md, the old flat item file (deleted), the new item folder (_audit.log, 2 evidence scripts, item.md) and skill/git-fix/SKILL.md; the only product change is skill/git-fix/SKILL.md, a 3-line wording change that item.md:126 records as the gap fix for criterion 5 and criterion 8; item.md:100 (criterion 9 allows the item, STATE.md and a gap-fixed skill file) | deviation:
+qa-20 | yes | evidence: STATE.md:319 row links `items/todo-git-fix-snapshot-backup-branch-20261103/item.md`, which exists; the row sits in the pending index table, which matches the `todo-` prefix; `git diff d1af1d3b^ d1af1d3b -- STATE.md` shows only that row's link changed | deviation:
+qa-21 | yes | evidence: the full product diff is only skill/git-fix/SKILL.md (3 insertions, 3 deletions); item.md:154-172 shows the check-docs.py assertions still all OK; no checklist question, rule or gate was added | deviation:
+note | Criterion 11 literal wording conflicts with the recorded non-empty skill-diff output; the conditional branch is satisfied vacuously since git-fix has no tests/self | evidence: item.md:102 and item.md:174-180
+```
+
+Verdict: CONTINUE (round 1, no on qa-15.11,qa-15.12,qa-15.13,qa-15.14)
+Script output (exit 1): CONTINUE: round 1, no on qa-15.11,qa-15.12,qa-15.13,qa-15.14; redo only the branches owning the no questions, then a new fresh agent reruns the whole final check and its lines are recorded here
+
+### Round 1 rework notes
+
+label: publish-out (raw wrapper output of the git-sync-upload-ahead publish that put commit d1af1d3b's follow-up on upstream; copied verbatim from the wrapper's last JSON line)
+
+```text
+{"ok":true,"repo_name":"agent-space-rumi","branch":"master","uploaded":["project/synology-agent-script-maintain/items/todo-git-fix-snapshot-backup-branch-20261103/item.md"],"deleted":[],"head_sha":"ec745336cba05178770423f099214f7429e2a15a","published_sha":"ec745336cba05178770423f099214f7429e2a15a","upstream_tip":"ec745336cba05178770423f099214f7429e2a15a","verified":true,"message":"git-sync-upload-ahead: uploaded 1 file(s), deleted 0 file(s) for agent-space-rumi (master); published ec745336cba05178770423f099214f7429e2a15a verified on upstream; local aligned onto origin/master (ec745336cba05178770423f099214f7429e2a15a)"}
+```
+
+label: skill-tests-self (criterion 11): the only skill file changed is skill/git-fix/SKILL.md. skill/git-fix has no tests/self directory (see the recorded gitfix-tests-self block above: git ls-files lists only README.md, SKILL.md, USER-PROMPT.md and script/branch-absorb.py), so there is no tests/self run to record; the gap-fix is covered by gitfix-callers in check-docs.py and by check-references.
+
+label: contract-commit-history (criterion 13): the Contract was committed alone before any acceptance output, as local commits cdcef9c9, 636f6c67, 961818df and 3dba589b (subjects "contract: git-fix snapshot backup branch capability acceptance"), followed by review PASS commit a66c9df5, folder conversion 171fc4e0, 7c6342cc and ad2adc69. The publish wrapper replaces local commits with sync commits, so those hashes are no longer on upstream history; they remain in the local reflog. The first green-evidence attempt failed with exit 1 (checker did not strip the list marker) and was fixed before the passing run; both blocks stay in the record.
+
+label: round-1-handling: 15.14 is answered no only because no gate round existed yet; round 1 is now recorded by record-gate-round and a fresh round 2 reruns the whole checklist. Notes of round 1 (green-evidence recorded twice; criterion 11 wording vs non-empty skill-diff) need no separate item: the duplicate block is the honest history of a fixed checker bug, and the wording conflict is covered by skill-tests-self above.
