@@ -339,6 +339,30 @@ GREEN: Contract is ready (14 acceptance criteria, 6 correspondence rows)
 ```
 exit=0
 
+Label: publish-out
+Recorded command: tail -n 1 C:/tmp/apr/i1-publish.out
+```text
+{"ok":true,"repo_name":"agent-space-rumi","branch":"master","uploaded":["project/synology-agent-script-maintain/STATE.md","project/synology-agent-script-maintain/Synology-git-backend-SPEC.md","project/synology-agent-script-maintain/items/todo-git-backend-identity-config-missing-on-this-machine-20261029/_audit.log","project/synology-agent-script-maintain/items/todo-git-backend-identity-config-missing-on-this-machine-20261029/item.md","skill/synology-git-backend/README.md","skill/synology-git-backend/SKILL.md","skill/synology-git-backend/identity-defaults.ps1","skill/synology-git-backend/synology-git-backend.ps1","skill/synology-git-backend/tests/identity-config-init.tests.ps1","skill/synology-git-backend/tests/spec-gate/check-sgb-spec.ps1"],"deleted":["project/synology-agent-script-maintain/items/todo-git-backend-identity-config-missing-on-this-machine-20261029.md"],"head_sha":"b01f8cf74efc8a26bb130785773702f9c9adac06","published_sha":"b01f8cf74efc8a26bb130785773702f9c9adac06","upstream_tip":"b01f8cf74efc8a26bb130785773702f9c9adac06","verified":true,"message":"git-sync-upload-ahead: uploaded 10 file(s), deleted 1 file(s) for agent-space-rumi (master); published b01f8cf74efc8a26bb130785773702f9c9adac06 verified on upstream; local aligned onto origin/master (b01f8cf74efc8a26bb130785773702f9c9adac06)"}
+```
+exit=0
+
+Label: deploy-version
+Recorded command: grep -n ^version C:/Users/User/.claude/skills/synology-git-backend/SKILL.md
+```text
+4:version: v2.37.0
+```
+exit=0
+
+Label: live-describe
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/synology-git-backend/synology-git-backend.ps1 -Action describe
+```text
+{"backend":"synology-git","identity_fields":["RemoteHost","Port","SshUser","SshKey","RemoteRoot"],"capabilities":["stash-list","stash-show","stash-drop","status","read","write","list","remove","move","publish","describe","baseline-guard","caller-friendly-params","scoped-add","rev-parse","diff-paths","find","grep","log","archive-plan","revert-and-sync","publish-noise-guard","remote-lock","push-files","publish-partial-force","verify-published","delete-branch","write-commit","remove-commit","nas-rev-sync","nas-commit-native","sync-upload-ahead","temp-worktree-fallback","rebase-continue","merge-ff","realign-main-tree","reclaim-uploads","read-ref","fetch-upstream-ref","upstream-baseline","upload-guard","branch-heads","push-branch","snapshot-backup","archive-branch","bundle-branch","retire-branch","git-queue-sheet","queue-hold","queue-release","git-queue-fail-detail","record-note","sync-local-clone","init-identity-config"],"version":"2.37.0"}
+```
+exit=0
+
+
+
+
 ## Baseline
 
 Baseline before this run (Label red-baseline): run-offline run=25 green=10 red=15 red=0 new. After (Label red-after): run=25 green=11 red=14; the RED list is identical except identity-config-init.tests.ps1 turned GREEN. Self-tests of synology-git-backend: SELF-TESTS run=36 green=33 red=3 (git-queue-fail-detail-v2330, git-queue-sheet-v2320, run-regression-pull-autostash); the first two run git-queue-sheet.tests, which was already RED in the baseline (A1 publish with the queue on), the third only aggregates them. These are pre-existing and not caused by this change; fixing them is a baseline-red matter outside this Contract.
@@ -410,3 +434,67 @@ Contract hash at PASS: 9422390db9886ec3
 - Tried: add criteria 12-14 for the uncovered sentences
 - Tried: pin criteria 1 and 8 to named test result and record-command labels
 - Suggested next step: a new reviewer round on the current Contract; if a count-reading criterion is flagged again, define it as the result of a named comparison test.
+
+## Final check log
+
+### Final check round 1
+
+```text
+qa-15.1 | yes | evidence: tests/identity-config-init.tests.ps1 PASS exit 0; synology-git-backend.ps1:466,526-527; SKILL.md:4; README.md:13-14 | deviation:
+qa-15.2 | yes | evidence: synology-git-backend.ps1:535-548; tests/identity-config-init.tests.ps1:47-71 | deviation:
+qa-15.3 | yes | evidence: synology-git-backend.ps1:537; tests/identity-config-init.tests.ps1:82-89 | deviation:
+qa-15.4 | yes | evidence: synology-git-backend.ps1:538-546; tests/identity-config-init.tests.ps1:73-111 | deviation:
+qa-15.5 | yes | evidence: synology-git-backend.ps1:533-549; tests/identity-config-init.tests.ps1:113-117 | deviation:
+qa-15.6 | yes | evidence: identity-defaults.ps1:29; tests/identity-config-init.tests.ps1:119-127; identity-defaults tests PASS | deviation:
+qa-15.7 | yes | evidence: SPEC:9 and :74; README.md:14; SKILL.md:26; check-sgb-spec.ps1 mismatches=0 | deviation:
+qa-15.8 | yes | evidence: item.md green-idcfg; red-baseline 15 RED vs red-after 14 RED, same names minus identity-config-init | deviation:
+qa-15.9 | yes | evidence: LC_ALL=C grep -nP on the three .ps1 files printed nothing, exit 1; item.md ascii-check | deviation:
+qa-15.10 | yes | evidence: item.md publish-out verified:true b01f8cf7; deploy-version v2.37.0; live-describe has init-identity-config; diff -q source vs deployed no difference | deviation:
+qa-15.11 | yes | evidence: item.md Contract criterion 11; publish-out file list has no space-install files | deviation:
+qa-15.12 | yes | evidence: item.md red-idcfg exit=1 before green-idcfg exit=0; _audit.log COMPLETE 2026-11-28T21:53:29Z | deviation:
+qa-15.13 | no | evidence: item.md had no record-gate-round record at check time | deviation: no gate round recorded yet; holds only after this round is recorded and the final round is all yes
+qa-15.14 | no | evidence: no qa-16 or qa-19 answer lines recorded in item.md at check time | deviation: evidence missing at check time; no conflict found in the product
+qa-16 | yes | evidence: item.md 執行指示 against 對應表 and criteria 1-14; check-contract-ready record 14 criteria 6 rows | deviation:
+qa-17 | yes | evidence: item.md State Tracker one branch COMPLETE; _audit.log line 1 COMPLETE items=8; commit 1955ac81 | deviation:
+qa-18 | yes | evidence: v2.37.0 consistent in script, describe, README, SKILL; check-references exit=0; self-tests-sgb red=3 pre-existing git-queue-* and aggregate | deviation:
+qa-19 | yes | evidence: git show --name-status 1955ac81 matches Contract output list plus tests/spec-gate/check-sgb-spec.ps1 needed for criterion 7 | deviation:
+qa-20 | yes | evidence: STATE.md line 312 row links to items/todo-git-backend-identity-config-missing-on-this-machine-20261029/item.md, todo prefix | deviation:
+qa-21 | yes | evidence: red-baseline vs red-after differ only by identity-config-init going GREEN; no mechanism added beyond the action and its test | deviation:
+note | SKILL.md:20,24 and README bullet said 41 contract actions while the script header says 42 | evidence: SKILL.md:20,24; README.md:5 (fixed in this run, count now 42)
+note | tests/spec-gate/check-sgb-spec.ps1 changed but not in the Contract output list; needed for criterion 7 | evidence: tests/spec-gate/check-sgb-spec.ps1:157-162
+note | self-tests RED git-queue-fail-detail-v2330, git-queue-sheet-v2320, run-regression-pull-autostash are pre-existing, not tied to a criterion | evidence: item.md self-tests-sgb and ## Baseline
+```
+
+Verdict: CONTINUE (round 1, no on qa-15.13,qa-15.14)
+Script output (exit 1): CONTINUE: round 1, no on qa-15.13,qa-15.14; redo only the branches owning the no questions, then a new fresh agent reruns the whole final check and its lines are recorded here
+
+### Final check round 2
+
+```text
+qa-15.1 | yes | evidence: tests/identity-config-init.tests.ps1 rerun PASS exit 0; item.md green-idcfg exit=0; live-describe has init-identity-config v2.37.0; SKILL.md:4 v2.37.0; README.md:13-14 | deviation:
+qa-15.2 | yes | evidence: item.md green-idcfg exit=0; test rerun PASS covers create, parent folders, read-back with Resolve-IdentityDefaults | deviation:
+qa-15.3 | yes | evidence: same test run PASS; no-overwrite case compares bytes and hash; item.md red-idcfg identity-config-init.tests.ps1:83 | deviation:
+qa-15.4 | yes | evidence: same test run PASS; covers missing parameters, bad Port, default root | deviation:
+qa-15.5 | yes | evidence: same test run PASS; runs with no config and no RemoteRoot | deviation:
+qa-15.6 | yes | evidence: identity-defaults.ps1:29 names init-identity-config; identity-defaults.tests.ps1 PASS; red-after marks identity-defaults-live SKIP-LIVE | deviation:
+qa-15.7 | yes | evidence: SPEC line 74 row; README.md:14 bullet; SKILL.md:26 no host or personal path; check-sgb-spec.ps1 rerun mismatches=0 exit 0 | deviation:
+qa-15.8 | yes | evidence: item.md red-baseline 15 RED vs red-after 14 RED, same names except identity-config-init.tests.ps1 RED to GREEN | deviation:
+qa-15.9 | yes | evidence: LC_ALL=C grep -nP on the three .ps1 files printed nothing, exit 1; item.md ascii-check | deviation:
+qa-15.10 | yes | evidence: item.md publish-out verified:true published_sha equals upstream_tip; deploy-version v2.37.0; diff -q no difference; live-describe has init-identity-config | deviation:
+qa-15.11 | yes | evidence: git show --name-status 1955ac81 d77f8dd6 5f132ba2 lists no space-install files | deviation:
+qa-15.12 | yes | evidence: item.md red-idcfg exit=1 before green-idcfg exit=0; check-contract-ready GREEN 14 criteria | deviation:
+qa-15.13 | yes | evidence: item.md Final check round 1 recorded with Verdict line; this round is the final one to be recorded, all yes | deviation:
+qa-15.14 | yes | evidence: item.md round 1 records qa-16 yes and qa-19 yes; no conflict found with project core docs | deviation:
+qa-16 | yes | evidence: item.md 執行指示 six sentences against 對應表 six rows covering criteria 1-14; check-contract-ready GREEN 14 criteria 6 rows | deviation:
+qa-17 | yes | evidence: item.md State Tracker one branch exec-20261129-identity-config-init COMPLETE; _audit.log line 1 COMPLETE items=8; commit 1955ac81 | deviation:
+qa-18 | yes | evidence: only changed skill synology-git-backend v2.37.0 in SKILL.md:4 and README; check-references exit=0; self-tests-sgb red=3 pre-existing, same RED set as red-baseline | deviation:
+qa-19 | yes | evidence: git show --name-status shows only Contract output files plus tests/spec-gate/check-sgb-spec.ps1:157-162 needed by criterion 7 | deviation:
+qa-20 | yes | evidence: STATE.md:312 row links to items/todo-git-backend-identity-config-missing-on-this-machine-20261029/item.md, todo prefix, old flat file deleted | deviation:
+qa-21 | yes | evidence: red-baseline vs red-after differ only by identity-config-init GREEN; no mechanism added beyond the action, its test, docs and one spec-gate classification entry | deviation:
+note | tests/spec-gate/check-sgb-spec.ps1 is changed but not named in the Contract output list; needed for criterion 7 | evidence: check-sgb-spec.ps1:157-162
+note | self-tests RED git-queue-fail-detail-v2330, git-queue-sheet-v2320, run-regression-pull-autostash are pre-existing | evidence: item.md self-tests-sgb and ## Baseline
+note | execute-item README asks one tests/self file per README bullet; this run put its test in tests/identity-config-init.tests.ps1, bullets were already out of step before the run | evidence: tests/self has 36 files against 41 bullets
+```
+
+Verdict: PASS (round 2, all 20 questions yes)
+Script output (exit 0): PASS: round 2, all 20 questions yes; go on to the closeout (project-run SKILL section 9)
