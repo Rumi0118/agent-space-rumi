@@ -135,8 +135,8 @@ manual: 確認 synology-agent-script 或 git-fix 是否已有三層分支比對�
 
 ## State Tracker
 
-- 本地佇列：已回收 1、待回收 0、BLOCKED 0、取消 13（handoff 撤下）；下一步：/project-run 寫 Contract、跑 gate
-- Contract 已 commit 並通過 contract review（第 1 輪）；已轉資料夾；下一步：run-mark start、baseline、red-evidence、補 SPEC 列、跑驗收
+- Branches: all COMPLETE (execute-item record in _audit.log, 10 items). Acceptance section, SPEC row, gap item committed and published.
+- Next: publish-out with verified:true, check-gate-ready exit 0, gate-qa rounds until all yes, then closeout (archive_item, run-mark end DONE).
 
 ## Session Log
 
@@ -462,6 +462,14 @@ skill/synology-git-backend/SKILL.md
 CHECK-REFERENCES: exit=0 paths=1 files=22
 ```
 exit=0
+
+Label: publish-out
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/synology-agent-script/script/synology-agent-script.ps1 -Action git-sync-upload-ahead -RepoName agent-space-rumi -ClonePath C:\Users\User\.claude\agent-space-rumi -RemoteRoot /home/jenkins/agent-space-rumi -Branch master -TempWorktree
+```text
+git-sync-upload-ahead: agent-space-rumi (master) has no locally-ahead commits -- nothing to upload
+```
+exit=0
+
 
 
 
