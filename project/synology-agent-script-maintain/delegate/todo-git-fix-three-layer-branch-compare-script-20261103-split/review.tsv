@@ -1,0 +1,15 @@
+no	file	content	verdict
+1	out/split.tsv	1 | 9 | 本地 | 列出四個 repo 在三層（本機、NAS、上游）的分支與 SHA 資訊	接受
+2	out/split.tsv	2 | 9 | 本地 | 比對三層分支是否存在以及 SHA 是否一致	接受
+3	out/split.tsv	3 | 13 | 本地 | 使用 join 指令找出缺少的分支與 SHA 不一致的分支	接受
+4	out/split.tsv	4 | 14 | 本地 | 執行 git push 將本機推到 NAS 並從 NAS 推上游，並捕捉 GL-HOOK-ERR	接受
+5	out/split.tsv	5 | 15 | 本地 | 執行 git remote prune --dry-run 並用 git cherry 確認內容後執行 prune	接受
+6	out/split.tsv	6 | 25 | 決定 | 要將腳本放在 synology-agent-script 還是 git-fix 裡？	
+7	out/split.tsv	7 | 27 | 本地 | 確認四個 repo 的輸入與輸出規格	接受
+8	out/split.tsv	8 | 29 | 本地 | 實作 -Fix 參數的自動補推與錯誤列出功能	接受
+9	out/split.tsv	9 | 30 | 本地 | 實作 exit code 0 與 1 的邏輯	接受
+10	out/split.tsv	10 | 41 | 本地 | 實作 branch-heads 與 push-branch 指令	接受
+11	out/split.tsv	11 | 42 | 本地 | 實作 git-sync-branches 指令並包含 missing_count 與 mismatch_count	接受
+12	out/split.tsv	12 | 43 | 本地 | 修改 git-fix Part A 步驟 9 與 Completion 第 3 點以呼叫 git-sync-branches	接受
+13	out/split.tsv	13 | 49 | 本地 | 實作 -PruneStale 參數的自動刪除與補建邏輯	接受
+14	out/split.tsv	14 | 50 | 本地 | 針對 agent-knowledge 與 agent-workspace 進行實跑測試	接受

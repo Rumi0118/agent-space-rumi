@@ -1,0 +1,12 @@
+LINT PASS task=todo-git-fix-three-layer-branch-compare-script-20261103-spli
+NOTE results are placed and committed by the caller, never by the executor
+PREFLIGHT PASS executor=mac-mini model=gemma4:12b
+ROUND 1 free-models (runner=opencode, models=opencode/flint-40b-free,opencode/beam-free,opencode/nemotron-3.5-super-vl-free,opencode/deepseek-v4.1-flash-free,opencode/glm-5.3-flash-free, stall limit 90s) record=.prl/mac-mini/round-1
+FREE model=opencode/flint-40b-free secs=142 class=unusable reason=stalled: no log output for 90s (limit 90s)
+FREE model=opencode/beam-free secs=95 class=unusable reason=stalled: no log output for 92s (limit 90s)
+FREE model=opencode/nemotron-3.5-super-vl-free secs=347 class=unusable reason=stalled: no log output for 344s (limit 90s)
+FREE model=opencode/deepseek-v4.1-flash-free secs=1017 class=wrong reason=timeout 900s
+FREE model=opencode/glm-5.3-flash-free secs=3 class=unusable reason=executor exit code 1 (see run.5.log)
+ROUND 1 local-ollama (free models gave: executor exit code 1 (see run.5.log)); queueing for the local model, wait limit 31536000 s
+VERIFY PASS task=todo-git-fix-three-layer-branch-compare-script-20261103-spli executor=mac-mini phase=local
+PRL PASS task=todo-git-fix-three-layer-branch-compare-script-20261103-spli executor=mac-mini phase=local RESULT PASS task=todo-git-fix-three-layer-branch-compare-script-20261103-spli model=ollama/gemma4:12b secs=55 reason=ok est-saved=~1237tok

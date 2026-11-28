@@ -470,6 +470,22 @@ git-sync-upload-ahead: agent-space-rumi (master) has no locally-ahead commits --
 ```
 exit=0
 
+Label: publish-out
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/synology-agent-script/script/synology-agent-script.ps1 -Action git-sync-upload-ahead -RepoName agent-space-rumi -ClonePath C:\Users\User\.claude\agent-space-rumi -RemoteRoot /home/jenkins/agent-space-rumi -Branch master -TempWorktree
+```text
+Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hosts.
+Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hosts.
+Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hosts.
+To git.synology.inc:rumilu/agent-space-rumi.git
+   8302ccd0..13c201db  HEAD -> master
+Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hosts.
+Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hosts.
+Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hosts.
+{"ok":false,"repo_name":"agent-space-rumi","branch":"master","reason":"dirty-worktree","published_sha":"13c201dbf5ecf6091dc3a2088843eae0a4055599","message":"git-sync-upload-ahead: upload to NAS succeeded, but local working tree is dirty -- stopping before local alignment, no checkout -B performed. Dirty files:  M project/synology-agent-script-maintain/delegate/todo-git-fix-three-layer-branch-compare-script-20261103-split/ctx/items/todo-git-fix-three-layer-branch-compare-script-20261103.md,  M project/synology-agent-script-maintain/delegate/todo-git-fix-three-layer-branch-compare-script-20261103-split/ctx/items/todo-prunestale-resurrects-bundled-branches-20261112.md, ?? project/synology-agent-script-maintain/delegate/todo-git-fix-three-layer-branch-compare-script-20261103-split/out/, ?? project/synology-agent-script-maintain/delegate/todo-git-fix-three-layer-branch-compare-script-20261103-split/prl-run.log, ?? project/synology-agent-script-maintain/delegate/todo-git-fix-three-layer-branch-compare-script-20261103-split/review.tsv","dirty_files":[" M project/synology-agent-script-maintain/delegate/todo-git-fix-three-layer-branch-compare-script-20261103-split/ctx/items/todo-git-fix-three-layer-branch-compare-script-20261103.md"," M project/synology-agent-script-maintain/delegate/todo-git-fix-three-layer-branch-compare-script-20261103-split/ctx/items/todo-prunestale-resurrects-bundled-branches-20261112.md","?? project/synology-agent-script-maintain/delegate/todo-git-fix-three-layer-branch-compare-script-20261103-split/out/","?? project/synology-agent-script-maintain/delegate/todo-git-fix-three-layer-branch-compare-script-20261103-split/prl-run.log","?? project/synology-agent-script-maintain/delegate/todo-git-fix-three-layer-branch-compare-script-20261103-split/review.tsv"],"upstream_tip":"13c201dbf5ecf6091dc3a2088843eae0a4055599"}
+```
+exit=0
+
+
 
 
 
