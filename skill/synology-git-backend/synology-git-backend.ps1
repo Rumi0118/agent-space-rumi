@@ -1,4 +1,4 @@
-# synology-git-backend.ps1  (v2.36.0)
+# synology-git-backend.ps1  (v2.36.1)
 #
 # v2.36.0 (record-note result): record-note takes -Result FAIL:<CODE> so a failure the backend leaves no row for can be written as a
 # FAIL row instead of NOTE; omitted = NOTE; any other value is ARGUMENT_INVALID. Tested by tests/sync-local-clone-record-note.tests.ps1.
@@ -524,7 +524,7 @@ if ($Action -eq 'describe') {
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
         capabilities    = @('stash-list','stash-show','stash-drop','status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','git-queue-sheet','queue-hold','queue-release','git-queue-fail-detail','record-note','sync-local-clone')
-        version         = '2.36.0'
+        version         = '2.36.1'
     }
     $meta | ConvertTo-Json -Compress
     exit 0

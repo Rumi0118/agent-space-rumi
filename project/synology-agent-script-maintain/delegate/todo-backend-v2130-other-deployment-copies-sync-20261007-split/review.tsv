@@ -1,0 +1,11 @@
+no	file	content	verdict
+1	out/split.tsv	1 | 1 | 本地 | 列出 06-utils/claude-tools/synology-git-backend.ps1 與 ~/.claude/tools/synology-git-backend/ 的內容	接受
+2	out/split.tsv	2 | 1 | 本地 | 列出 03-skills/tools/synology-git-backend/ 的內容	接受
+3	out/split.tsv	3 | 1 | 本地 | 檢查 06-utils 與 本機 runtime 副本的當前版本號	接受
+4	out/split.tsv	4 | 1 | 決定 | 確認 06-utils 與 本機 runtime 副本要保留還是移除？	
+5	out/split.tsv	5 | 1 | 本地 | 將保留的副本同步到 v2.13.0 並更新 README 中的 .basehash 資訊	接受
+6	out/split.tsv	6 | 1 | 本地 | 檢查 ~/.claude/scripts/synology-git-backend/synology-git-backend.ps1 的版本與參數	接受
+7	out/split.tsv	7 | 20 | 本地 | 列出 ~/.claude/scripts/synology-git-backend/synology-git-backend.ps1 的內容	接受
+8	out/split.tsv	8 | 20 | 決定 | 此副本要取代為 v2.22.0 以上還是移除？	
+9	out/split.tsv	9 | 67 | 本地 | 列出 ~/.claude/scripts 內舊版 synology-git-backend 副本的內容	接受
+10	out/split.tsv	10 | 67 | 決定 | 這些舊版副本是否需要退役？	

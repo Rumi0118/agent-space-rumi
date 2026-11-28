@@ -1,0 +1,12 @@
+LINT PASS task=todo-backend-v2130-other-deployment-copies-sync-20261007-spl
+NOTE results are placed and committed by the caller, never by the executor
+PREFLIGHT PASS executor=mac-mini model=gemma4:12b
+ROUND 1 free-models (runner=opencode, models=opencode/flint-40b-free,opencode/beam-free,opencode/nemotron-3.5-super-vl-free,opencode/deepseek-v4.1-flash-free,opencode/glm-5.3-flash-free, stall limit 90s) record=.prl/mac-mini/round-1
+FREE model=opencode/flint-40b-free secs=116 class=wrong reason=no result.md
+FREE model=opencode/beam-free secs=95 class=unusable reason=stalled: no log output for 92s (limit 90s)
+FREE model=opencode/nemotron-3.5-super-vl-free secs=95 class=unusable reason=stalled: no log output for 92s (limit 90s)
+FREE model=opencode/deepseek-v4.1-flash-free secs=95 class=unusable reason=stalled: no log output for 92s (limit 90s)
+FREE model=opencode/glm-5.3-flash-free secs=3 class=unusable reason=executor exit code 1 (see run.5.log)
+ROUND 1 local-ollama (free models gave: executor exit code 1 (see run.5.log)); queueing for the local model, wait limit 31536000 s
+VERIFY PASS task=todo-backend-v2130-other-deployment-copies-sync-20261007-spl executor=mac-mini phase=local
+PRL PASS task=todo-backend-v2130-other-deployment-copies-sync-20261007-spl executor=mac-mini phase=local RESULT PASS task=todo-backend-v2130-other-deployment-copies-sync-20261007-spl model=ollama/gemma4:12b secs=107 reason=ok est-saved=~1583tok
