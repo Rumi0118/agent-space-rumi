@@ -19,7 +19,7 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（251 項）
+## 已完成索引表（252 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -274,8 +274,9 @@
 | 2026-11-29 | 2026-11-29 gate-qa PASS round 2; archive_item.py 22fb3ff | [archive/done-archive-item-py-does-not-recognise-date-summary-file-done-table-20261129.md](archive/done-archive-item-py-does-not-recognise-date-summary-file-done-table-20261129.md) |
 | 2026-11-29 | 2026-11-29 gate-qa round 2 PASS (18 yes); hook rule (c) force-switch fix, permission-lifecycle v1.25.0, sas v1.9.0 | [archive/done-backlog-delete-action-authorization.md](archive/done-backlog-delete-action-authorization.md) |
 | 2026-11-29 | 2026-11-29 gate-qa round 2 all yes; executions-audit action v1.10.0 published | [archive/done-executions-dir-audit-cleanup-script-20261002/item.md](archive/done-executions-dir-audit-cleanup-script-20261002/item.md) |
+| 2026-11-29 | 2026-11-29 gate-qa round 2 PASS; init-identity-config v2.37.0 published | [archive/done-git-backend-identity-config-missing-on-this-machine-20261029/item.md](archive/done-git-backend-identity-config-missing-on-this-machine-20261029/item.md) |
 
-## 待辦索引表（60 項）
+## 待辦索引表（59 項）
 
 排序（2026-11-27 review-5／review-7）：【首要】permissions-organize 排第一（使用者指定首要；review-7 已寫執行指示並授權），其後依序為下表各列。
 
@@ -309,7 +310,6 @@
 | 2026-10-28 | 2026-10-28 自 asset-maintenance 移入（/auto-project-run 負責範圍檢查）：`skills-add`／`skills-sync-folder`／`skills-init`／`skills-show-config` 仍委派已消失的 `skillsManagerPath`（第六案 F5） | [todo-skill-sync-orphan-verbs-f5](items/todo-skill-sync-orphan-verbs-f5.md) |
 | 2026-10-29 | 被中斷的 backend 呼叫留下的遠端鎖要等約 10 分鐘才會失效 | [todo-sgb-lock-left-by-killed-call-blocks-publish-10min-20261029](items/todo-sgb-lock-left-by-killed-call-blocks-publish-10min-20261029.md) |
 | 2026-10-29 | 發布後要手動接 merge-ff 與本機 clone 對齊，每次都是同一串固定動作 | [todo-sgb-publish-sync-sequence-helper-20261029](items/todo-sgb-publish-sync-sequence-helper-20261029.md) |
-| 2026-10-29 | 這台機器沒有 synology-git-backend 的 `%APPDATA%\synology-git-backend\config.json`，每次呼叫都要手帶 host／port／key | [todo-git-backend-identity-config-missing-on-this-machine-20261029](items/todo-git-backend-identity-config-missing-on-this-machine-20261029/item.md) |
 | 2026-10-29 | todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029 | [todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029](items/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029.md) |
 | 2026-10-30 | 發布 helper 每次由 agent 手寫 PowerShell（FileMap／LF／BaseCommit），應固化成 backend 的一個 action | [todo-publish-helper-sync-upload-ahead-lf-normalize-20261030](items/todo-publish-helper-sync-upload-ahead-lf-normalize-20261030.md) |
 | 2026-11-02 | synology-git-backend 收到反斜線路徑參數時只印 banner、不報錯，應固定正規化或明確失敗 | [todo-sgb-backslash-path-args-silent-banner-only-20261102](items/todo-sgb-backslash-path-args-silent-banner-only-20261102.md) |
