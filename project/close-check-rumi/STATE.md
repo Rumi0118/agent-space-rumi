@@ -528,6 +528,9 @@
 | [2026-11-28 以 bundle 收尾的三條分支（保存路徑紀錄）](items/close-check-rumi-item-20261128-193555-75fa-closed-branches-bundles-20261128.md) | pending |
 | [併發 session 進行中：NAS agent-workspace 9 個未提交檔與 aw／space 五＋二條 backup 分支本輪未對齊](items/close-check-rumi-item-20261128-193555-79e6-concurrent-session-nas-dirty-and-backup-branches-not-aligned.md) | pending |
 | [對齊進行中的 clone 讓上游 e440b8b 的 asset-set-command manifest 條目遺失（已補回 21594e6c）](items/close-check-rumi-item-20261128-193555-e8ce-align-in-progress-clone-lost-manifest-entry.md) | pending |
+| [agent-workspace：4 條備份分支以 bundle 關閉、NAS 端 synocam WIP 存於 backup/pre-sync-20261128-113748](items/close-check-rumi-item-20261128-200500-7c2e-workspace-bundles-and-synocam-wip-backup.md) | pending |
+| [agent-space-rumi：本機 clone 被進行中的 v2130 session 佔用（ahead 6、dirty 1），兩條備份分支保留](items/close-check-rumi-item-20261128-200600-b4d9-space-clone-live-session-and-backup-branches.md) | pending |
+| [部署層 skills/initiative 是手動建立的 junction，不在任何 manifest](items/close-check-rumi-item-20261128-200700-e15a-initiative-junction-not-in-manifest.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
