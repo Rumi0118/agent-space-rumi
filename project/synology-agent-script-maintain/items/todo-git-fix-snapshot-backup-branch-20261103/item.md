@@ -127,8 +127,17 @@ manual: 確認 synology-git-backend 或 synology-agent-script 是否已有一個
 
 ## State Tracker
 
+| branch | state |
+|---|---|
+| exec-20261129-snapshot-backup-verify (現況驗收＋git-fix v0.6.1) | COMPLETE |
+
 - 本地佇列：已回收 0、待回收 0、BLOCKED 1（撤下）、取消 8；handoff 已完成，其餘工作由 /project-run 自己做
 - Contract review 已 PASS；所有分支已 COMPLETE（exec-20261129-snapshot-backup-verify）；現況驗收已寫；git-fix 已修成 v0.6.1；下一步：commit/publish、check-gate-ready、gate-qa、結案
+
+## Baseline
+
+- check-state-items-consistency baseline: exit=1, only `LEFTOVER: items/README.md` (pre-existing, not caused by this run); self-test RED before this run: git-queue-fail-detail-v2330, git-queue-sheet-v2320, run-regression-pull-autostash (red=3, green=0 change)
+- 基準線紀錄見下方 label red-baseline 的 record-command 區塊（執行前已存在的 self-test RED、與本次無關）
 
 ## Session Log
 
@@ -357,6 +366,22 @@ OK   line present ???
 CHECK-EVIDENCE OK
 ```
 exit=0
+
+Label: contract-ready
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/agent-framework/skills/project-run/script/check-contract-ready.ps1 -ItemPath C:/Users/User/.claude/agent-space-rumi/project/synology-agent-script-maintain/items/todo-git-fix-snapshot-backup-branch-20261103/item.md
+```text
+GREEN: Contract is ready (15 acceptance criteria, 4 correspondence rows)
+```
+exit=0
+
+Label: red-baseline
+Recorded command: python C:/Users/User/.claude/agent-framework/skills/project-run/script/check_state_items_consistency.py C:/Users/User/.claude/agent-space-rumi/project/synology-agent-script-maintain
+```text
+LEFTOVER: items/README.md
+```
+exit=1
+
+
 
 
 
