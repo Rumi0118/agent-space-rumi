@@ -31,3 +31,7 @@ still-true-if: nonempty
 1. NAS aw dirty 檔：作者 session 已結束且內容完整 → `nas-commit-native -Paths synocam/synocam-web-ui-autotest/...` 提交；否則 `snapshot-backup -Align`。
 2. 各 backup 分支跑 `python script/branch-absorb.py <clone>`：100% → `git-delete-branches`；未滿且 `git merge-tree --write-tree master <branch>` 乾淨、工作已完成 → 發布到 master 再刪；衝突 → `git-delete-branches -Bundle`。`apr-pub-20261128` 先確認是否已在 master。
 3. `backup/pre-sync-20261128-191751`（memory snapshot）比對 `project/close-check-rumi/memory/machines/10401-DT-010/` 是否已有同內容。
+
+## 追加（2026-11-28 19:47）
+
+步驟 4 framework-verify OK 之後，本機 agent-framework clone 又出現未提交改動：`skills/framework-lifecycle/USER-PROMPT.md` +7 行（2026-10-15 裁示原話，來源 item `todo-orphan-scan-repo-hook-not-in-manifest-no-user-source-20261125`），檔案時間 19:41，屬另一個進行中 session 的寫入，本輪不對齊以免打斷它。下一輪 `/git-fix` 照步驟 4：作者 session 已結束且內容完整 → 發布；否則 `git-snapshot-backup -Align`。
