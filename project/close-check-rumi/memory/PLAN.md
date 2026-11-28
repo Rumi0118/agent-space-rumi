@@ -45,6 +45,8 @@
 
 > 2026-11-27 補註（/close-check-rumi 步驟 2）：10202-DT-005 於 2026-11-27T02:20:47+0800 重新快照，13 檔，內容與上次快照逐檔相同（只更新 `_snapshot.txt` 時間戳；`C--tmp` 的 memory 目錄為空，略過），沒有 `_pending-removal.txt`，也沒有機密（redacted=0）；計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
 
+> 2026-11-28 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-11-28T19:13:30+0800 重新快照，74 檔，內容與 2026-11-27 快照相同（只有既有 `[REDACTED-URL]` 遮蔽），無 `_pending-removal.txt`；計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
+
 ## 計畫表
 
 ### A. 跨機合併條目（11 條）
