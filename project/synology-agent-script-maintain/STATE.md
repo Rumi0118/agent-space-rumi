@@ -277,7 +277,7 @@
 | 2026-11-29 | 2026-11-29 gate-qa round 2 PASS; init-identity-config v2.37.0 published | [archive/done-git-backend-identity-config-missing-on-this-machine-20261029/item.md](archive/done-git-backend-identity-config-missing-on-this-machine-20261029/item.md) |
 | 2026-11-29 | 2026-11-29 gate-qa round 3 PASS; backend v2.37.0 snapshot-backup, sas v1.10.0 git-snapshot-backup verified, git-fix v0.6.1 | [archive/done-git-fix-snapshot-backup-branch-20261103/item.md](archive/done-git-fix-snapshot-backup-branch-20261103/item.md) |
 
-## 待辦索引表（58 項）
+## 待辦索引表（59 項）
 
 排序（2026-11-27 review-5／review-7）：【首要】permissions-organize 排第一（使用者指定首要；review-7 已寫執行指示並授權），其後依序為下表各列。
 
@@ -317,7 +317,7 @@
 | 2026-11-02 | git-bash 沒有可用的 python3，每次要手動接 shim 加 PYTHONHOME | [todo-gitbash-python3-shim-pythonhome-20261102](items/todo-gitbash-python3-shim-pythonhome-20261102.md) |
 | 2026-11-03 | 試算表寫入前後匯出比對每次手寫一支 openpyxl 比對腳本 | [todo-sheet-write-before-after-export-diff-20261103](items/todo-sheet-write-before-after-export-diff-20261103.md) |
 | 2026-11-03 | 把單一檔案推上游、不動 dirty／落後的 NAS working tree，每次都手打一串 git plumbing | [todo-upstream-single-file-plumbing-push-20261103](items/todo-upstream-single-file-plumbing-push-20261103.md) |
-| 2026-11-03 | git-fix 的三層分支比對每次都手打 for-each-ref／ls-remote／join 迴圈 | [todo-git-fix-three-layer-branch-compare-script-20261103](items/todo-git-fix-three-layer-branch-compare-script-20261103.md) |
+| 2026-11-03 | git-fix 的三層分支比對每次都手打 for-each-ref／ls-remote／join 迴圈 | [todo-git-fix-three-layer-branch-compare-script-20261103](items/todo-git-fix-three-layer-branch-compare-script-20261103/item.md) |
 | 2026-11-09 | todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109 | [todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109](items/todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109.md) |
 | 2026-11-10 | 試算表單格寫入（含中文）每次都要手繞 synoagentcli shim，容易截斷 | [todo-sheet-cell-write-chinese-shim-20261110](items/todo-sheet-cell-write-chinese-shim-20261110.md) |
 | 2026-11-10 | SynoCI log 放上 agent-workspace 前遮蔽帳密，每次都手打 sed＋python 反查 | [todo-synoci-log-redact-secrets-20261110](items/todo-synoci-log-redact-secrets-20261110.md) |
@@ -341,6 +341,7 @@
 | 2026-11-28 | git-sync-branches 在 queue 等待後回報 NOT_SYNCED 且 upstream 為空、不附原因；backend push-branch 推同一分支卻成功 | [todo-git-sync-branches-not-synced-after-queue-wait-no-reason-20261128](items/todo-git-sync-branches-not-synced-after-queue-wait-no-reason-20261128.md) |
 | 2026-11-29 | project-run / 本專案：archive_item 缺口那輪順手發現的側項目 | [todo-project-run-side-findings-from-archive-item-gap-20261129](items/todo-project-run-side-findings-from-archive-item-gap-20261129.md) |
 | 2026-11-29 | synology-agent-script SKILL.md 內嵌具體路徑，違反 asset-set 第 4 節 | [todo-skill-md-embedded-concrete-paths-20261129](items/todo-skill-md-embedded-concrete-paths-20261129.md) |
+| 2026-11-29 | todo-git-sync-branches-nas-behind-upstream-no-ff-action-20261129 | [todo-git-sync-branches-nas-behind-upstream-no-ff-action-20261129](items/todo-git-sync-branches-nas-behind-upstream-no-ff-action-20261129.md) |
 
 ## Blockers
 
