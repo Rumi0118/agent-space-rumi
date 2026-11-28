@@ -132,7 +132,7 @@ manual: 確認 synology-git-backend 或 synology-agent-script 是否已有一個
 | exec-20261129-snapshot-backup-verify (現況驗收＋git-fix v0.6.1) | COMPLETE |
 
 - 本地佇列：已回收 0、待回收 0、BLOCKED 1（撤下）、取消 8；handoff 已完成，其餘工作由 /project-run 自己做
-- Contract review 已 PASS；所有分支已 COMPLETE（exec-20261129-snapshot-backup-verify）；現況驗收已寫；git-fix 已修成 v0.6.1；下一步：commit/publish、check-gate-ready、gate-qa、結案
+- Contract review 已 PASS；所有分支已 COMPLETE（exec-20261129-snapshot-backup-verify）；現況驗收已寫；git-fix 已修成 v0.6.1；gate-qa 第 3 輪已記錄 PASS（21 題全 yes）；下一步：結案（archive、consistency、run-mark end DONE、commit/publish）
 
 ## Baseline
 
@@ -519,3 +519,40 @@ note | The STATE.md pending-table heading says 59 items, but the reviewer count 
 
 Verdict: CONTINUE (round 2, no on qa-15.14)
 Script output (exit 1): CONTINUE: round 2, no on qa-15.14; redo only the branches owning the no questions, then a new fresh agent reruns the whole final check and its lines are recorded here
+
+### Final check round 3
+
+```text
+qa-15.1 | yes | evidence: 我用 `python -I evidence/check-docs.py C:/Users/User/.claude/agent-space-rumi` 重跑，exit=0。輸出含 `OK sgb-docs backend ValidateSet has snapshot-backup`、`OK sgb-docs describe capabilities has snapshot-backup`、`OK sgb-docs SKILL version v2.37.0 equals README version line v2.37.0`。 | deviation:
+qa-15.2 | yes | evidence: item.md:182-197 的 label `green-sgb-snapshot` 記錄了 `tests/snapshot-archive.tests.ps1`，輸出 `GREEN: all scenarios passed`，`exit=0`。只讀記錄，沒有重跑。 | deviation:
+qa-15.3 | yes | evidence: 同一次 check-docs.py 重跑（exit=0）輸出 `OK sas-docs sas ValidateSet has git-snapshot-backup`、`OK sas-docs sas SKILL.md has git-snapshot-backup`、`OK sas-docs sas README.md has git-snapshot-backup`、`OK sas-docs sas SKILL.md has -Align and snapshot: null`。 | deviation:
+qa-15.4 | yes | evidence: item.md:199-210 的 label `green-sas-snapshot` 記錄了 `tests/git-archive-snapshot.tests.ps1`，輸出 `GREEN: all scenarios passed`，`exit=0`。只讀記錄，沒有重跑。 | deviation:
+qa-15.5 | yes | evidence: 同一次重跑輸出 `OK gitfix-callers git-fix SKILL.md has both -Align calls`，以及 read-tree、commit-tree、update-ref、`ssh ` 四條 `does not contain`。`skill/git-fix/SKILL.md:4` 是 `version: v0.6.1`。 | deviation:
+qa-15.6 | yes | evidence: 重跑輸出 `OK spec SPEC has snapshot-backup -Align`。item.md:212-286 的 label `sgb-spec-gate` 有 `SUMMARY mismatches=0` 和 `exit=0`。沒有重跑 check-sgb-spec.ps1。 | deviation:
+qa-15.7 | yes | evidence: 我用 `python -I evidence/check-evidence.py item.md` 重跑，結尾是 `CHECK-EVIDENCE OK`，exit=0。`## 現況驗收` 在 item.md:117-126，有三行版本加 commit（b01f8cf7、b8cceda4、72c05673，git cat-file -t 確認都是 commit）、四行對照和缺口一行。 | deviation:
+qa-15.8 | yes | evidence: item.md:126 寫明缺口是 git-fix SKILL 內有 commit-tree 與 `ssh ` 字樣並已改寫。`skill/git-fix/SKILL.md:4` 是 v0.6.1，`git show --stat d1af1d3b` 列出 `skill/git-fix/SKILL.md` 有 6 行異動，gitfix-callers 重跑全 OK。git-fix 無 tests 目錄，由 check-docs.py 的 gitfix-callers 把關。 | deviation:
+qa-15.9 | yes | evidence: `git show --stat` 看 7c6342cc（_audit.log、兩支 check 腳本、item.md、`skill/git-fix/SKILL.md`）、d1af1d3b（STATE.md、舊平面 item 刪除、item 資料夾 4 個檔、`skill/git-fix/SKILL.md`），以及 ec745336、2e7ae625、b6c316db（各只動 item.md）。範圍內沒有其他 item，也沒有其他 skill 檔。 | deviation:
+qa-15.10 | yes | evidence: 7c6342cc 與 d1af1d3b 的 `git show --stat` 都沒有 `.ps1` 檔，屬於無異動。 | deviation:
+qa-15.11 | yes | evidence: item.md:289-338 有 `CHECK-REFERENCES: exit=0 paths=1 files=13`。item.md:174-180 的 `skill-diff` 顯示 git-fix SKILL 有改，走第二分支。`git ls-files skill/git-fix` 只有 README.md、SKILL.md、USER-PROMPT.md、script/branch-absorb.py，`ls skill/git-fix/tests` 回 No such file，沒有 tests/self 可跑。 | deviation:
+qa-15.12 | yes | evidence: item.md:477-481 的 `publish-out` 是 wrapper JSON，含 `"verified":true`，且 `published_sha` 等於 `upstream_tip`（ec745336cba05178770423f099214f7429e2a15a）。`git cat-file -t` 確認 ec745336 是 commit。之後的 2e7ae625、b6c316db 也是 wrapper 風格的 `sync:` commit。 | deviation:
+qa-15.13 | yes | evidence: `git show --stat --format` 顯示只改平面 item 的 Contract 單獨 commit：cdcef9c9（06:13:24）、3dba589b（06:18:42）。第一個驗收輸出 commit 是 7c6342cc（06:45:02）。cdcef9c9、636f6c67、961818df、3dba589b、7c6342cc 的 `git cat-file -t` 都回 commit。item.md:147 的 `red-evidence` exit=1 在 item.md:355-368 的 `green-evidence` exit=0 之前。 | deviation:
+qa-15.14 | yes | evidence: item.md:444-473 記有 Final check round 1，結果是 CONTINUE。item.md:489-521 記有 Final check round 2，結果是 CONTINUE（只有 15.14 為 no）。前兩輪皆已記錄，本輪（第 3 輪）全部題目答案為 yes，故成立。 | deviation:
+qa-15.15 | yes | evidence: 重跑的 check-docs.py 輸出 `OK spec SPEC has snapshot-backup -Align`，item.md:212-286 的 sgb-spec-gate 為 `SUMMARY mismatches=0`、exit=0。STATE.md:319 的列連到 item 資料夾內的 item.md。item.md:126 與 item.md:132 的 State Tracker 沒有舊字句。qa-16、qa-19 屬另一組題目。 | deviation:
+note | 標準 11 字面的第一個條件（skill-diff 輸出為空）不成立，因為 git-fix SKILL.md 有改。git-fix 沒有 tests/self，只靠 item.md 內散文說明與 git ls-files 記錄支撐。 | evidence: item.md:102, item.md:174-180, item.md:483
+note | round 1 與 round 2 並存兩個 green-evidence 區塊，exit=1 與 exit=0，是已修正的 checker 編碼問題歷程。 | evidence: item.md:340-368
+qa-16 | yes | evidence: item.md:74-80 (the four instruction sentences), item.md:108-115 (correspondence table maps them to criteria 1-8, 3/6/15, 6/8-14, 7/8/14), item.md:370-375 (`GREEN: Contract is ready (15 acceptance criteria, 4 correspondence rows)`) | deviation:
+qa-17 | yes | evidence: item.md:130-132 (one branch, `exec-20261129-snapshot-backup-verify`, COMPLETE); executions _audit.log last line `2026-11-28T22:44:03Z exec-20261129-snapshot-backup-verify COMPLETE items=10 user_prompt_hash=377d37a8` | deviation:
+qa-18 | yes | evidence: `git diff 72c05673 d1af1d3b -- skill/git-fix/SKILL.md` (version v0.6.0 to v0.6.1 plus two wording rewrites); grep for read-tree, commit-tree, update-ref and `ssh ` on skill/git-fix/SKILL.md printed nothing; `ls skill/git-fix` shows no tests/self; item.md:336 `CHECK-REFERENCES: exit=0 paths=1 files=13` | deviation:
+qa-19 | yes | evidence: `git show --stat d1af1d3b` lists STATE.md, the old flat item, the item folder, and skill/git-fix/SKILL.md (3 insertions, 3 deletions). That skill change is the gap fix recorded at item.md:126 and allowed by criteria 5, 8 and 9 (item.md:96, 99-100). The later commits ec745336, 2e7ae625 and b6c316db each touch only item.md. | deviation:
+qa-20 | yes | evidence: STATE.md:319 links `items/todo-git-fix-snapshot-backup-branch-20261103/item.md`, and the folder holds item.md. The row sits in the pending index table, which matches the todo- prefix. | deviation:
+qa-21 | yes | evidence: the product diff is only the git-fix wording rewrite (`git show --stat d1af1d3b -- skill/git-fix`); item.md:154-172 shows every check-docs assertion still OK; check-docs.py and check-evidence.py are Contract-required evidence and not product | deviation:
+note | A leftover sidecar file todo-git-fix-snapshot-backup-branch-20261103.md.basehash sits in the items directory next to the converted folder. It is a stale sidecar for the old flat file. | evidence: items directory listing
+note | skill/git-fix/USER-PROMPT.md has no entry for the 2026-11-27 instruction that led to the git-fix rewrite. | evidence: skill/git-fix/USER-PROMPT.md:87
+```
+
+Verdict: PASS (round 3, all 21 questions yes)
+Script output (exit 0): PASS: round 3, all 21 questions yes; go on to the closeout (project-run SKILL section 9)
+
+### Round 3 notes handling
+
+label: round-3-handling: gate-qa round 3 recorded PASS by record-gate-round (all 21 questions yes). Notes of round 3: (1) criterion 11 wording versus a non-empty skill-diff: already covered by the skill-tests-self block above, no item. (2) duplicate green-evidence blocks: the honest history of a fixed checker bug, no item. (3) a stale `.basehash` sidecar next to the converted item folder: it is a leftover of another tool's flat-file baseline, not removed in this run because the files belong to other sessions; filed as a side finding in the run summary. (4) git-fix `USER-PROMPT.md` has no entry for the 2026-11-27 ruling: that file is user-managed append-only, not edited in this run; recorded here only.
