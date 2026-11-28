@@ -19,7 +19,7 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（250 項）
+## 已完成索引表（251 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -273,6 +273,7 @@
 | 2026-11-19 | 2026-11-19 結案（/project-run，gate qa 第 2 輪 PASS）：synology-git-backend v2.34.0 新增 `sync-local-clone`（發布後安全對齊本機 clone，失敗寫「git 排隊」表）與 `record-note`（補寫一列 NOTE，遮密碼），併入 close-check-rumi「三處記錄」；發布 commit daee833／525e6e5／a772ce6／73b809e | [archive/done-sgb-sync-local-clone-and-record-note-20261119/item.md](archive/done-sgb-sync-local-clone-and-record-note-20261119/item.md) |
 | 2026-11-29 | 2026-11-29 gate-qa PASS round 2; archive_item.py 22fb3ff | [archive/done-archive-item-py-does-not-recognise-date-summary-file-done-table-20261129.md](archive/done-archive-item-py-does-not-recognise-date-summary-file-done-table-20261129.md) |
 | 2026-11-29 | 2026-11-29 gate-qa round 2 PASS (18 yes); hook rule (c) force-switch fix, permission-lifecycle v1.25.0, sas v1.9.0 | [archive/done-backlog-delete-action-authorization.md](archive/done-backlog-delete-action-authorization.md) |
+| 2026-11-29 | 2026-11-29 gate-qa round 2 all yes; executions-audit action v1.10.0 published | [archive/done-executions-dir-audit-cleanup-script-20261002/item.md](archive/done-executions-dir-audit-cleanup-script-20261002/item.md) |
 
 ## 待辦索引表（60 項）
 
@@ -288,7 +289,6 @@
 | 2026-10-20 | 2026-10-20 新增待辦（自 sgb SPEC item 使用者裁示 (a) 拆出，Plan (14)）：backend 呼叫端對齊 Synology Git Publish Contract（wiki-save/ingest/lint 補 `-Paths`、land-changes.ps1、wrapper 寫死強制參數、close-check-rumi 原生 push、smb-update 舊副本）；前置為 backend 依 SPEC 改完 | [items/todo-sgb-spec-callers-alignment-20261020.md](items/todo-sgb-spec-callers-alignment-20261020.md) |
 | 2026-10-18 | `sync-upload-ahead` 的 `-DeletePaths` 過長讓 `git rm` 失敗，失敗後本機 `.basehash` 已被改寫 | [items/todo-sync-upload-ahead-long-deletepaths-and-failed-run-basehash-20261018.md](items/todo-sync-upload-ahead-long-deletepaths-and-failed-run-basehash-20261018.md) |
 | 2026-10-07 | 2026-10-07 新增待辦：`git-sync-upload-ahead` 祖先檢查在 backend 層的兩個已知缺口——檢查與 scp 間無鎖（TOCTOU）、看不到 NAS 工作樹未提交變更（QA M-2 路徑 B/C） | [items/todo-upload-ahead-nas-toctou-and-uncommitted-wip-20261007.md](items/todo-upload-ahead-nas-toctou-and-uncommitted-wip-20261007.md) |
-| 2026-10-02 | 2026-10-02 新增待辦：`~/.claude/executions/` 累積 1292 個歷史 `execute-item` 執行產物，需要稽核腳本比對 `_audit.log` COMPLETE 紀錄以判斷安全可清理範圍，不應憑單次 session 片面判斷手動刪除；來源 `/close-check-rumi` 本輪 Intent 2 掃描 | [items/todo-executions-dir-audit-cleanup-script-20261002/item.md](items/todo-executions-dir-audit-cleanup-script-20261002/item.md) |
 | 2026-10-02 | 2026-10-02 新增待辦（`/close-check-rumi` 步驟 1 收尾掃描 Intent 2）：`git-sync-status` 等新動作缺少 4 個目標 repo 的集中設定，每次呼叫都要手動帶 RepoName/ClonePath/RemoteRoot/Branch，建議 consolidate 成設定檔查表模式 | [items/todo-repo-registry-config-for-sync-actions-20261002.md](items/todo-repo-registry-config-for-sync-actions-20261002.md) |
 | 2026-09-07 | 2026-09-07 — `07-plans/TODO.md` [tooling]/[maintenance] 8 項遷入（含 3 項與既有記錄部分重疊，附核對結果） | [items/todo-todo-md-8items-migration-20260907.md](items/todo-todo-md-8items-migration-20260907.md) |
 | 2026-09-07 | 2026-09-07 — `07-plans/TODO/todo-long-term-003.md` 稽核發現的 8 項未落地案件遷入（來源：`07-plans/20260907-todo-long-term-003-archive-verify` 稽核 finding，Contract：`07-plans/20260907-todo-003-finding-migration/20260907-todo-003-finding-migration.md`） | [items/todo-todo-long-term-003-8items-20260907.md](items/todo-todo-long-term-003-8items-20260907.md) |
@@ -340,6 +340,7 @@
 | 2026-11-28 | todo-sgb-stale-temp-worktrees-accumulate-on-nas-20261128 | [todo-sgb-stale-temp-worktrees-accumulate-on-nas-20261128](items/todo-sgb-stale-temp-worktrees-accumulate-on-nas-20261128.md) |
 | 2026-11-28 | git-sync-branches 在 queue 等待後回報 NOT_SYNCED 且 upstream 為空、不附原因；backend push-branch 推同一分支卻成功 | [todo-git-sync-branches-not-synced-after-queue-wait-no-reason-20261128](items/todo-git-sync-branches-not-synced-after-queue-wait-no-reason-20261128.md) |
 | 2026-11-29 | project-run / 本專案：archive_item 缺口那輪順手發現的側項目 | [todo-project-run-side-findings-from-archive-item-gap-20261129](items/todo-project-run-side-findings-from-archive-item-gap-20261129.md) |
+| 2026-11-29 | synology-agent-script SKILL.md 內嵌具體路徑，違反 asset-set 第 4 節 | [todo-skill-md-embedded-concrete-paths-20261129](items/todo-skill-md-embedded-concrete-paths-20261129.md) |
 
 ## Blockers
 
