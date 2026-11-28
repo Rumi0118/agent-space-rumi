@@ -214,3 +214,7 @@ Suggested next step: have every criterion state one literal command plus one lit
 2026-11-28 previous run ended BLOCKED at Contract review cycle 3 (gaps in criteria 9 and 8(d) command text, fixed in the Contract afterwards). This run (2026-11-29) re-reviews the fixed Contract.
 
 This run: `check-contract-review.ps1 -Dispatch` printed `BLOCKED: ... nothing was recorded` (the script treats BLOCKED as final, no resume). Per project-run section 16 (tool limit): gap filed as agent-workspace `project-running-maintain/items/todo-check-contract-review-no-resume-after-blocked-20261129.md` (published b1c9a222). Waiting for that item; the Contract text here is already fixed and needs no edit.
+
+## 待裁決
+
+- [ ] 2026-11-29 BLOCKED：Contract review 腳本 check-contract-review.ps1 三輪未收斂即定案、無 resume 機制，無法重跑審查。已試：從 backup 分支還原 Contract 並跑 -Dispatch，仍 BLOCKED；已另開 project-running-maintain 的 todo-check-contract-review-no-resume-after-blocked-20261129。出處：project-run SKILL 第 16 節、第 6 節（用現成工具先試）。
