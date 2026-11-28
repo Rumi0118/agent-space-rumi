@@ -19,10 +19,11 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（247 項）
+## 已完成索引表（248 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-11-29 | 2026-11-29 done：`synology-git-backend` v2.13.0 其他部署副本已確認不存在，殘留指標清除，v2.36.1 發布；gate-qa 第 2 輪全 yes | [done-backend-v2130-other-deployment-copies-sync-20261007](archive/done-backend-v2130-other-deployment-copies-sync-20261007/item.md) |
 | 2026-11-27 | 2026-11-27 /auto-project-run dropped：主樹 detached HEAD 時拒絕發布是 Synology-git-backend-SPEC §2.4 的 fail-closed 行為，不新增 -BranchName；主樹整理好後用既有 action 即可發布 | [dropped-sgb-sync-upload-ahead-tempworktree-detached-head-no-branch-param-20261028](archive/dropped-sgb-sync-upload-ahead-tempworktree-detached-head-no-branch-param-20261028.md) |
 | 2026-11-27 | 2026-11-27 /auto-project-run merged：併入 todo-upload-ahead-nas-toctou-and-uncommitted-wip-20261007（同一個機制缺口：上傳失敗或中途出事時，NAS 工作樹被留下一半的變更） | [merged-close-check-rumi-item-20261020-235000-9e4f-sgb-sync-upload-ahead-leaves-uncommitted-on-noise](archive/merged-close-check-rumi-item-20261020-235000-9e4f-sgb-sync-upload-ahead-leaves-uncommitted-on-noise.md) |
 | 2026-11-27 | 2026-11-27 /auto-project-run merged：併入 todo-sgb-fetch-upstream-ref-stale-when-clone-origin-is-nas-main-tree-20261025（同一個根因：把 NAS 主工作樹（origin）當成真正上游 git.synology.inc） | [merged-fetch-upstream-ref-reads-nas-not-upstream-20261127](archive/merged-fetch-upstream-ref-reads-nas-not-upstream-20261127.md) |
@@ -277,6 +278,7 @@
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-11-29 | archive_item.py 認不得本專案的已完成表（日期 \| 摘要 \| 檔案），結案時要手動搬 | [items/todo-archive-item-py-does-not-recognise-date-summary-file-done-table-20261129.md](items/todo-archive-item-py-does-not-recognise-date-summary-file-done-table-20261129.md) |
 | 2026-10-14 | **【首要】** 2026-10-14 新增待辦（使用者指定首要處理）：`/permissions-organize` 只處理缺 rule 的提示，處理不到「命令結構無法事先檢查」類提示（變數、`$'…'` 跳脫字元、`cd X;` 複合命令；加 allow rule 也擋不掉），目標是避免 allow 請求一直跳出來；要讓 analyze 新增 `[UNCHECKABLE]` 分類、`/permissions-organize` 補處置步驟與回報列、agent 規則從源頭預防。2026-10-16：步驟 1–3 已交付（v1.23.0）；驗收未達成（預防規則上線後 [UNCHECKABLE] 41.9% → 56.5%，規則在 SKILL 裡一般 session 看不到），預防規則落點依 2026-10-27 裁示「依照 SPEC 處理」，2026-11-27 review-7 已寫執行指示 | [items/todo-permissions-organize-uncheckable-command-prompts-20261014.md](items/todo-permissions-organize-uncheckable-command-prompts-20261014/item.md) |
 | 2026-10-29 | 【高優先權】發布前沒有本機 secret 字樣檢查，被上游擋下後改寫歷史造成主樹分岔；處理前先過 simply-check | [todo-sgb-prepublish-secret-scan-in-flow-20261029](items/todo-sgb-prepublish-secret-scan-in-flow-20261029.md) |
 | 2026-11-18 | （IMPLEMENTED，sgb v2.32.0／40feca68，未過 gate-qa）sgb 發布排隊：多台電腦搶 NAS 鎖時，用試算表分頁排隊並看得到誰拿到鎖 | [todo-sgb-git-queue-sheet-20261118](items/todo-sgb-git-queue-sheet-20261118.md) |
@@ -284,7 +286,6 @@
 | 2026-10-20 | 2026-10-20 新增待辦（自 sgb SPEC item 使用者裁示 (a) 拆出，Plan (13)）：permission-lifecycle／version-check hooks 對齊 Synology Git Publish Contract（強制參數規則改解析參數不整串比對、`-Action remove` 檢查、version-check hook 註冊或退役；不擴大 allow rule）；前置為 backend 依 SPEC 改完 | [items/todo-sgb-spec-hooks-alignment-20261020.md](items/todo-sgb-spec-hooks-alignment-20261020.md) |
 | 2026-10-20 | 2026-10-20 新增待辦（自 sgb SPEC item 使用者裁示 (a) 拆出，Plan (14)）：backend 呼叫端對齊 Synology Git Publish Contract（wiki-save/ingest/lint 補 `-Paths`、land-changes.ps1、wrapper 寫死強制參數、close-check-rumi 原生 push、smb-update 舊副本）；前置為 backend 依 SPEC 改完 | [items/todo-sgb-spec-callers-alignment-20261020.md](items/todo-sgb-spec-callers-alignment-20261020.md) |
 | 2026-10-18 | `sync-upload-ahead` 的 `-DeletePaths` 過長讓 `git rm` 失敗，失敗後本機 `.basehash` 已被改寫 | [items/todo-sync-upload-ahead-long-deletepaths-and-failed-run-basehash-20261018.md](items/todo-sync-upload-ahead-long-deletepaths-and-failed-run-basehash-20261018.md) |
-| 2026-10-07 | `synology-git-backend` v2.13.0 的其他部署副本尚未同步 | [items/todo-backend-v2130-other-deployment-copies-sync-20261007/item.md](items/todo-backend-v2130-other-deployment-copies-sync-20261007/item.md) |
 | 2026-10-07 | 2026-10-07 新增待辦：`git-sync-upload-ahead` 祖先檢查在 backend 層的兩個已知缺口——檢查與 scp 間無鎖（TOCTOU）、看不到 NAS 工作樹未提交變更（QA M-2 路徑 B/C） | [items/todo-upload-ahead-nas-toctou-and-uncommitted-wip-20261007.md](items/todo-upload-ahead-nas-toctou-and-uncommitted-wip-20261007.md) |
 | 2026-10-02 | 2026-10-02 新增待辦：`~/.claude/executions/` 累積 1292 個歷史 `execute-item` 執行產物，需要稽核腳本比對 `_audit.log` COMPLETE 紀錄以判斷安全可清理範圍，不應憑單次 session 片面判斷手動刪除；來源 `/close-check-rumi` 本輪 Intent 2 掃描 | [items/todo-executions-dir-audit-cleanup-script-20261002.md](items/todo-executions-dir-audit-cleanup-script-20261002.md) |
 | 2026-10-02 | 2026-10-02 新增待辦（`/close-check-rumi` 步驟 1 收尾掃描 Intent 2）：`git-sync-status` 等新動作缺少 4 個目標 repo 的集中設定，每次呼叫都要手動帶 RepoName/ClonePath/RemoteRoot/Branch，建議 consolidate 成設定檔查表模式 | [items/todo-repo-registry-config-for-sync-actions-20261002.md](items/todo-repo-registry-config-for-sync-actions-20261002.md) |

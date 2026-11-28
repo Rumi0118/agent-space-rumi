@@ -1386,6 +1386,32 @@ OK verify-published: commit 587be5a7f07db1b63cf0036a53154ac496142fcb is in origi
 ```
 exit=0
 
+Label: publish
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/synology-agent-script/script/synology-agent-script.ps1 -Action git-sync-upload-ahead -RepoName agent-space-rumi -ClonePath C:\Users\User\.claude\agent-space-rumi -RemoteRoot /home/jenkins/agent-space-rumi -Branch master -TempWorktree
+```text
+Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hosts.
+Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hosts.
+Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hosts.
+To git.synology.inc:rumilu/agent-space-rumi.git
+   587be5a7..0d7ccf90  HEAD -> master
+Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hosts.
+Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hosts.
+Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hosts.
+{"ok":true,"repo_name":"agent-space-rumi","branch":"master","uploaded":["project/synology-agent-script-maintain/items/todo-backend-v2130-other-deployment-copies-sync-20261007/item.md"],"deleted":[],"head_sha":"0d7ccf9040c60fbebd0409b9ff80a80fcc46fa61","published_sha":"0d7ccf9040c60fbebd0409b9ff80a80fcc46fa61","upstream_tip":"0d7ccf9040c60fbebd0409b9ff80a80fcc46fa61","verified":true,"message":"git-sync-upload-ahead: uploaded 1 file(s), deleted 0 file(s) for agent-space-rumi (master); published 0d7ccf9040c60fbebd0409b9ff80a80fcc46fa61 verified on upstream; local aligned onto origin/master (0d7ccf9040c60fbebd0409b9ff80a80fcc46fa61)"}
+```
+exit=0
+
+Label: publish
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/synology-git-backend/synology-git-backend.ps1 -Action verify-published -RemoteRoot //home/jenkins/agent-space-rumi -Commit 0d7ccf9040c60fbebd0409b9ff80a80fcc46fa61 -BranchName master
+```text
+main tree (jenkins host) HEAD:  0d7ccf9040c60fbebd0409b9ff80a80fcc46fa61
+upstream (origin) tip:  0d7ccf9040c60fbebd0409b9ff80a80fcc46fa61
+OK verify-published: commit 0d7ccf9040c60fbebd0409b9ff80a80fcc46fa61 is in origin/master (0d7ccf9040c60fbebd0409b9ff80a80fcc46fa61).
+```
+exit=0
+
+
+
 
 
 
@@ -1517,3 +1543,27 @@ note | Criteria 1 and 2 recorded through wrapper commands returning exit 0; requ
 
 Verdict: CONTINUE (round 1, no on qa-15.8)
 Script output (exit 1): CONTINUE: round 1, no on qa-15.8; redo only the branches owning the no questions, then a new fresh agent reruns the whole final check and its lines are recorded here
+
+### Final check round 2
+
+```text
+qa-15.1 | yes | evidence: item.md Label local-copies lines 103-110; reviewer re-ran ls | deviation:
+qa-15.2 | yes | evidence: item.md Label nas-copies lines 112-139 NOT_FOUND for both | deviation:
+qa-15.3 | yes | evidence: item.md Label refs-live lines 142-146; reviewer re-ran grep, no hit | deviation:
+qa-15.4 | yes | evidence: item.md Label refs-docs lines 172-181; reviewer re-ran git grep, no output | deviation:
+qa-15.5 | yes | evidence: item.md Labels red-pointer exit=1, green-pointer exit=0, version 2.36.1 | deviation:
+qa-15.6 | yes | evidence: item.md Labels sgb-gate-2 mismatches=0 and sgb-answers-2 all yes | deviation:
+qa-15.7 | yes | evidence: item.md Label diff-scope 13 paths inside the Contract list; diff-scope-agent-script no output | deviation:
+qa-15.8 | yes | evidence: item.md Label publish real wrapper run git-sync-upload-ahead -TempWorktree (ok true, verified true, published 0d7ccf90) and real verify-published exit 0 for 587be5a and 0d7ccf9; no native git push recorded | deviation:
+qa-16 | yes | evidence: item.md lines 49-55 against table lines 73-79; check-contract-ready GREEN 8 criteria 5 rows | deviation:
+qa-17 | yes | evidence: branch table b1 COMPLETE at 05a6e06; _audit.log line exec-20261128-sgb-stale-copy-pointer COMPLETE items=2 | deviation:
+qa-18 | yes | evidence: only skill/synology-git-backend changed, v2.36.1; self-tests run=36 green=36; check-references exit=0 | deviation:
+qa-19 | yes | evidence: git diff --name-only 230c2d1 HEAD minus other sessions paths all in Contract criterion 7 list or section 6 todo | deviation:
+qa-20 | yes | evidence: STATE.md line 287 row links the item folder item.md, pending, prefix todo- | deviation:
+qa-21 | yes | evidence: only the Contract-required self-test added; red then green recorded | deviation:
+note | README.md:13 still says v2.36.0; no Contract requirement covers it | evidence: README.md:13
+note | Criterion 1 recorded via script printing exists=False exit 0; reviewer re-ran ls and state matches | evidence: item.md:103-110
+```
+
+Verdict: PASS (round 2, all 14 questions yes)
+Script output (exit 0): PASS: round 2, all 14 questions yes; go on to the closeout (project-run SKILL section 9)
