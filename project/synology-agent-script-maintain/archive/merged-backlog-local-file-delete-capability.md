@@ -54,4 +54,4 @@ items/todo-backlog-local-file-delete-capability.md | simply-1 | no | evidence: i
 
 ## 2026-10-28 /auto-project-run：併入
 
-本項內容已併入 [todo-backlog-delete-action-authorization](../items/todo-backlog-delete-action-authorization.md)：本機刪除能力（新 action 與守門清單）；與一次性授權同一個 delete-guard 缺口。
+本項內容已併入 [todo-backlog-delete-action-authorization](done-backlog-delete-action-authorization.md)：本機刪除能力（新 action 與守門清單）；與一次性授權同一個 delete-guard 缺口。

@@ -19,7 +19,7 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（249 項）
+## 已完成索引表（250 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -272,8 +272,9 @@
 | 2026-11-16 | 2026-11-16 結案（/project-run，gate qa 第 1 輪全是＝PASS）：permission-lifecycle test-layout 紅——skill 根目錄殘留的 execution-log.jsonl／deny-log.jsonl 已搬到 data dir 封存（未刪除），根因、data dir 解析與 stray 檢查評估寫入 item，其他電腦跑 test-layout 另開 todo | [archive/done-permission-lifecycle-test-layout-stray-jsonl-at-skill-root-20261116/item.md](archive/done-permission-lifecycle-test-layout-stray-jsonl-at-skill-root-20261116/item.md) |
 | 2026-11-19 | 2026-11-19 結案（/project-run，gate qa 第 2 輪 PASS）：synology-git-backend v2.34.0 新增 `sync-local-clone`（發布後安全對齊本機 clone，失敗寫「git 排隊」表）與 `record-note`（補寫一列 NOTE，遮密碼），併入 close-check-rumi「三處記錄」；發布 commit daee833／525e6e5／a772ce6／73b809e | [archive/done-sgb-sync-local-clone-and-record-note-20261119/item.md](archive/done-sgb-sync-local-clone-and-record-note-20261119/item.md) |
 | 2026-11-29 | 2026-11-29 gate-qa PASS round 2; archive_item.py 22fb3ff | [archive/done-archive-item-py-does-not-recognise-date-summary-file-done-table-20261129.md](archive/done-archive-item-py-does-not-recognise-date-summary-file-done-table-20261129.md) |
+| 2026-11-29 | 2026-11-29 gate-qa round 2 PASS (18 yes); hook rule (c) force-switch fix, permission-lifecycle v1.25.0, sas v1.9.0 | [archive/done-backlog-delete-action-authorization.md](archive/done-backlog-delete-action-authorization.md) |
 
-## 待辦索引表（61 項）
+## 待辦索引表（60 項）
 
 排序（2026-11-27 review-5／review-7）：【首要】permissions-organize 排第一（使用者指定首要；review-7 已寫執行指示並授權），其後依序為下表各列。
 
@@ -291,7 +292,6 @@
 | 2026-10-02 | 2026-10-02 新增待辦（`/close-check-rumi` 步驟 1 收尾掃描 Intent 2）：`git-sync-status` 等新動作缺少 4 個目標 repo 的集中設定，每次呼叫都要手動帶 RepoName/ClonePath/RemoteRoot/Branch，建議 consolidate 成設定檔查表模式 | [items/todo-repo-registry-config-for-sync-actions-20261002.md](items/todo-repo-registry-config-for-sync-actions-20261002.md) |
 | 2026-09-07 | 2026-09-07 — `07-plans/TODO.md` [tooling]/[maintenance] 8 項遷入（含 3 項與既有記錄部分重疊，附核對結果） | [items/todo-todo-md-8items-migration-20260907.md](items/todo-todo-md-8items-migration-20260907.md) |
 | 2026-09-07 | 2026-09-07 — `07-plans/TODO/todo-long-term-003.md` 稽核發現的 8 項未落地案件遷入（來源：`07-plans/20260907-todo-long-term-003-archive-verify` 稽核 finding，Contract：`07-plans/20260907-todo-003-finding-migration/20260907-todo-003-finding-migration.md`） | [items/todo-todo-long-term-003-8items-20260907.md](items/todo-todo-long-term-003-8items-20260907.md) |
-| — | 刪除動作一律需要使用者一次性授權 | [items/todo-backlog-delete-action-authorization.md](items/todo-backlog-delete-action-authorization.md) |
 | 2026-09-25 | 2026-09-25 整併自 `permission-lifecycle-audit` 專案的 STATE.md 全文（332 行，逐字保留，未拆分未摘要），仍含多項未結案待辦（heredoc quote-stripping 修復、PowerShell 變數賦值前綴 wildcard 盲點、Edit/Write path-cluster 暫存目錄重新設計、`/close` 移除 `permission-cross-machine-sync` 依賴、`rm -rf` §B 硬擋 fallback 設計、hooks/script 子目錄遷移未收尾、SKILL.md 版本落後等），故歸類待辦而非已完成；2026-09-26 補充一次新的 watermark 觸發訊號（allow rule delta 1901，總數 1951）；2026-10-01 補充 watermark 觸發訊號（delta 3037，總數 3106，已執行第 C 節診斷並 update-watermark/clear-audit-flag）；2026-10-01 另補充 heredoc quote-stripping 項目（第(2)項）的兩次新觸發實例（原記錄於 `close-check-rumi` 專案 item 16，確認同一根因後搬移整併，未另立新檔案）；2026-10-02 再補充一次 watermark 觸發訊號（delta 3466，總數 3509，根因同為專案層級 `C:\ClaudeCode\.claude\settings.local.json` 膨脹，使用者層級 43 條本身乾淨，已執行 update-watermark/clear-audit-flag）；2026-10-03 本輪 `/close-check-rumi` 執行中又補充一次 watermark 觸發訊號（delta 3475，總數 3518，根因同上，已執行 update-watermark/clear-audit-flag）；2026-10-04 再補充一次 watermark 觸發訊號（delta 2451，總數 2501，根因同上，已執行 update-watermark/clear-audit-flag；本次並澄清本項目本身即為 `permission-lifecycle-audit` 現行落腳處，撤銷一度誤判的「位置未定」分支記錄）；2026-10-05 補充 watermark 觸發訊號（delta 2944，總數 2983，根因同上，已執行 update-watermark/clear-audit-flag）；2026-10-06 再補充一次 watermark 觸發訊號（delta 2579，總數 2629，根因同上，已執行 update-watermark/clear-audit-flag），詳見連結檔案 | [items/todo-permission-lifecycle-audit-merged-source-20260925.md](items/todo-permission-lifecycle-audit-merged-source-20260925.md) |
 | 2026-10-07 | 2026-10-07 新增待辦（索引補登，由 `check-state-items-consistency.ps1` 的 ORPHANED 掃描發現原檔缺索引列）：PS 腳本非 ASCII／無 BOM 檢查，與版本釘選自測的機械式 bump（`/close-check-rumi` 步驟 1 發現） | [items/todo-ps-script-ascii-bom-lint-and-version-pin-bump-20261007.md](items/todo-ps-script-ascii-bom-lint-and-version-pin-bump-20261007.md) |
 | 2026-10-21 | 2026-10-21 新增機制待辦（/auto-project-run 對 v2.19.0 實跑 gate）：backend 升版沒有強制跑 `/sgb-spec-gate`，且 gate 以類別彙總、新增違規（`merge-ff` 未讀 DryRun、無測試標記）不增加計數——加基準比對＋升版規則 | [items/todo-sgb-spec-gate-regression-guard-20261021.md](items/todo-sgb-spec-gate-regression-guard-20261021/item.md) |
