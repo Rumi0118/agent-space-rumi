@@ -19,7 +19,7 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（253 項）
+## 已完成索引表（254 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -276,8 +276,9 @@
 | 2026-11-29 | 2026-11-29 gate-qa round 2 all yes; executions-audit action v1.10.0 published | [archive/done-executions-dir-audit-cleanup-script-20261002/item.md](archive/done-executions-dir-audit-cleanup-script-20261002/item.md) |
 | 2026-11-29 | 2026-11-29 gate-qa round 2 PASS; init-identity-config v2.37.0 published | [archive/done-git-backend-identity-config-missing-on-this-machine-20261029/item.md](archive/done-git-backend-identity-config-missing-on-this-machine-20261029/item.md) |
 | 2026-11-29 | 2026-11-29 gate-qa round 3 PASS; backend v2.37.0 snapshot-backup, sas v1.10.0 git-snapshot-backup verified, git-fix v0.6.1 | [archive/done-git-fix-snapshot-backup-branch-20261103/item.md](archive/done-git-fix-snapshot-backup-branch-20261103/item.md) |
+| 2026-11-29 | 2026-11-29 gate-qa PASS round 2 of cycle 2, three-layer branch compare acceptance | [archive/done-git-fix-three-layer-branch-compare-script-20261103/item.md](archive/done-git-fix-three-layer-branch-compare-script-20261103/item.md) |
 
-## 待辦索引表（59 項）
+## 待辦索引表（58 項）
 
 排序（2026-11-27 review-5／review-7）：【首要】permissions-organize 排第一（使用者指定首要；review-7 已寫執行指示並授權），其後依序為下表各列。
 
@@ -317,7 +318,6 @@
 | 2026-11-02 | git-bash 沒有可用的 python3，每次要手動接 shim 加 PYTHONHOME | [todo-gitbash-python3-shim-pythonhome-20261102](items/todo-gitbash-python3-shim-pythonhome-20261102.md) |
 | 2026-11-03 | 試算表寫入前後匯出比對每次手寫一支 openpyxl 比對腳本 | [todo-sheet-write-before-after-export-diff-20261103](items/todo-sheet-write-before-after-export-diff-20261103.md) |
 | 2026-11-03 | 把單一檔案推上游、不動 dirty／落後的 NAS working tree，每次都手打一串 git plumbing | [todo-upstream-single-file-plumbing-push-20261103](items/todo-upstream-single-file-plumbing-push-20261103.md) |
-| 2026-11-03 | git-fix 的三層分支比對每次都手打 for-each-ref／ls-remote／join 迴圈 | [todo-git-fix-three-layer-branch-compare-script-20261103](items/todo-git-fix-three-layer-branch-compare-script-20261103/item.md) |
 | 2026-11-09 | todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109 | [todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109](items/todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109.md) |
 | 2026-11-10 | 試算表單格寫入（含中文）每次都要手繞 synoagentcli shim，容易截斷 | [todo-sheet-cell-write-chinese-shim-20261110](items/todo-sheet-cell-write-chinese-shim-20261110.md) |
 | 2026-11-10 | SynoCI log 放上 agent-workspace 前遮蔽帳密，每次都手打 sed＋python 反查 | [todo-synoci-log-redact-secrets-20261110](items/todo-synoci-log-redact-secrets-20261110.md) |

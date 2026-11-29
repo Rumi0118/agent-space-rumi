@@ -105,7 +105,7 @@ manual: 確認 synology-agent-script 或 git-fix 是否已有三層分支比對�
 7. SPEC 與文件：同一支 `evidence/check-docs.py` 斷言 `Synology-git-backend-SPEC.md` 含 `branch-heads`、`push-branch`、`git-sync-branches` 三個字樣（記為 `spec`，與 `sgb-docs` 同一次執行）；另 `/sgb-spec-gate` 的 `check-sgb-spec.ps1`（帶 `-BaselineFile`）exit 0（記為 `sgb-spec-gate`）。
 8. 版本／commit 證據：資料夾 `items/todo-git-fix-three-layer-branch-compare-script-20261103/` 下的 `evidence/check-evidence.py`（純 ASCII，讀同資料夾的 `item.md`）exit 0（記為 `evidence-check`）。它斷言 `item.md` 有 `## 現況驗收` 標題；其下有以 `synology-git-backend：`、`synology-agent-script：`、`git-fix：` 開頭的三行，每行含 `v<數字.數字.數字>` 版本與至少 7 位十六進位 commit；有以 `對照目標：`、`對照核心運作文件：`、`對照附帶規則：`、`對照做法：` 開頭的四行（各寫執行指示對應句的現況）；有一行以 `缺口：` 開頭。
 9. 缺口處理：驗收中發現的每個缺口，要麼已補（SPEC 同步並重跑 `/sgb-spec-gate`、實跑完成、改動的 skill 升版且對應測試 GREEN），要麼列為範圍外並寫理由與另開 item；若無缺口，`## 現況驗收` 明寫「缺口：無」。
-10. 改動範圍：本次 commit 只含本 item 資料夾、STATE.md 該列、`Synology-git-backend-SPEC.md`，以及（若有補缺）被補缺的 skill 檔；不動其他 item 的檔案。
+10. 改動範圍：本次 commit 只含本 item 資料夾、STATE.md 該列、`Synology-git-backend-SPEC.md`，以及（若有補缺）被補缺的 skill 檔；不動其他 item 的檔案。允許的路徑另包括：第 9 條要求為範圍外缺口新開的 gap item 檔及其 STATE.md 列，以及 project-run 步驟 0 產生的本 item 的 `delegate/` 交接產物（第 2 輪审查記錄的 wording gap，檢查範圍不變，仍是逐路徑比對）。
 11. 純 ASCII：本次新增或修改的 `script/`、`tests/` `.ps1`、`evidence/*.py` 以 `LC_ALL=C grep -nP '[^\x00-\x7F]' <檔>` 逐檔檢查，無輸出且 exit 1（沒改時記「無異動」）。
 12. 關聯檢查：`check-references.ps1` 對本次改動路徑 exit 0（以 `record-command` 記入，輸出含 `CHECK-REFERENCES: exit=0`）；本次未改任何 skill 檔以 `git diff --stat -- skill/` 輸出為空判定（記為 `skill-diff`）；若改了 skill 檔，該 skill 的 `tests/self` 全跑過並以 `record-command` 記錄（記為 `skill-tests-self`），該 skill 沒有 `tests/self` 時記一筆 `git ls-files` 輸出並寫明沒有，才算成立。
 13. 發布：只由 wrapper 發布；`publish-out` 區塊（label `publish-out`）貼上 wrapper 最後一行 JSON，含 `"verified":true`。
@@ -148,6 +148,13 @@ manual: 確認 synology-agent-script 或 git-fix 是否已有三層分支比對�
 - qa-15.14 (Contract before outputs): the local commits are 0a244748 (Contract alone, 07:15), 62c806a9 (Contract review PASS), 6f56bae5 (folder conversion plus evidence scripts), 67be0657 (acceptance section, COMPLETE record). `git show 0a244748:` holds the Contract and no evidence/ and no acceptance section. The upstream sync wrapper replaces local hashes by one sync commit (8302ccd0), so the published history cannot show the order; the local objects and `git reflog` do. Check: `git log --format=%h%x20%ad --date=iso 0a244748 6f56bae5 67be0657`.
 - qa-15.10 (scope): two extra paths exist because other rules require them, not because the work widened. The gap item `items/todo-git-sync-branches-nas-behind-upstream-no-ff-action-20261129.md` is demanded by criterion 9 (each gap is handled, out-of-scope gaps become an item) and project-run section 6. The files under `delegate/todo-git-fix-three-layer-branch-compare-script-20261103-split/` are the artifacts of the project-run step 0 handoff collect of this same item, committed because the wrapper needs a clean clone. Neither changes a skill or any other item.
 - qa-15.15 and qa-15.16 were record gaps (the round was not recorded yet; criterion 16 is answered by qa-16 and qa-19). Round 1 is now recorded above.
+
+## Handoff record
+
+- Round 1: FAIL. no on qa-15.10 (scope), qa-15.14 (Contract order not visible in squashed published history), qa-15.15 and qa-15.16 (record-gap). Handled by the Round 1 follow-up section: reflog evidence for the order, a written scope explanation, round 1 recorded.
+- Round 2: FAIL (CYCLE-END, rule c). no on qa-19 only; it was yes in round 1. Reason: criterion 10 lists allowed paths that omit two paths other rules require (the gap item demanded by criterion 9, and the delegate handoff artifacts of project-run step 0). group A read the same facts and answered qa-15.10 yes, so the product is unchanged; the Contract wording of criterion 10 is the cause.
+- Tried: explain the extra paths in a follow-up section while leaving criterion 10 as written (round 1 to round 2); one reviewer accepted it, another did not.
+- Suggested next step: Tried-not-yet approach is to correct the Contract wording of criterion 10 to name the two required path groups (done in this handoff, as its own commit, no check weakened: still a per-path comparison), then rerun the whole final check with record-gate-round.ps1 -Approach contract-wording-criterion-10.
 
 ## Session Log
 
@@ -517,28 +524,7 @@ Recorded command: powershell -NoProfile -File C:/Users/User/.claude/agent-framew
 GREEN: Contract is ready (16 acceptance criteria, 4 correspondence rows)
 ```
 exit=0
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+- PROJECT-RUN-MARK: end kind=DONE at=2026-11-29T08:12:24+08:00
 
 ## Baseline 結果
 
@@ -591,3 +577,101 @@ qa-21 | yes | evidence: group B answer | deviation:
 
 Verdict: CONTINUE (round 1, no on qa-15.10,qa-15.14,qa-15.15,qa-15.16; record gaps (fill them in yourself): qa-15.15,qa-15.16)
 Script output (exit 1): CONTINUE: round 1, no on qa-15.10,qa-15.14,qa-15.15,qa-15.16; record gaps (fill them in yourself): qa-15.15,qa-15.16; redo only the branches owning the no questions, then a new fresh agent reruns the whole final check and its lines are recorded here
+
+### Final check round 2
+
+```text
+qa-15.1 | yes | evidence: block sgb-docs, rerun of check-docs.py printed CHECK-DOCS OK | deviation:
+qa-15.2 | yes | evidence: block green-sgb-branch, B1-B9 GREEN exit=0 | deviation:
+qa-15.3 | yes | evidence: block sas-docs, check-docs.py rerun OK | deviation:
+qa-15.4 | yes | evidence: block green-sas-branch, G1-G3 GREEN exit=0 | deviation:
+qa-15.5 | yes | evidence: block gitfix-callers, git-fix SKILL.md lines 35 and 56 | deviation:
+qa-15.6 | yes | evidence: blocks live-agent-knowledge, last live-agent-workspace, live-check exit=0, check-live.py rerun OK | deviation:
+qa-15.7 | yes | evidence: SPEC line 81 and block sgb-spec-gate mismatches=0 exit=0 | deviation:
+qa-15.8 | yes | evidence: acceptance section and check-evidence.py rerun CHECK-EVIDENCE OK | deviation:
+qa-15.9 | yes | evidence: item.md gap line, blocks sgb-spec-gate and live-agent-workspace, gap item file | deviation:
+qa-15.10 | yes | evidence: git show --name-status of the five commits lists only the item folder, STATE.md, SPEC, plus the gap item required by criterion 9 and the delegate handoff artifacts of this item | deviation:
+qa-15.11 | yes | evidence: LC_ALL=C grep on the three evidence scripts no output rc=1 | deviation:
+qa-15.12 | yes | evidence: blocks check-references and skill-diff exit=0 | deviation:
+qa-15.13 | yes | evidence: last publish-out block verified:true exit=0 | deviation:
+qa-15.14 | yes | evidence: reflog 0a244748 at 07:15:10 before 6f56bae5 at 07:18:02 and 67be0657 at 07:45:38, red-evidence before green-evidence | deviation:
+qa-15.15 | yes | evidence: item.md final check round 1 record and Round 1 follow-up | deviation:
+qa-15.16 | yes | evidence: Contract criterion 16 checked against TARGET.md, STATE.md scope, USER-PROMPT.md and the SPEC, no conflict | deviation:
+qa-16 | yes | evidence: item.md lines 81-86 mapped to criteria in lines 116-123 | deviation:
+qa-17 | yes | evidence: _audit.log COMPLETE line exec-20261129-three-layer-accept items=10 | deviation:
+qa-18 | yes | evidence: blocks skill-diff and check-references, no skill file changed | deviation:
+qa-19 | no | evidence: item.md criterion 10 allowed paths and git show 3ab3a77d --stat | deviation: commit 3ab3a77d adds delegate handoff files not on the criterion 10 list
+qa-20 | yes | evidence: STATE.md row links to the existing item folder, gap item has its own row | deviation:
+qa-21 | yes | evidence: check-live.py and Contract criteria 1-16 add only exit-code assertions | deviation:
+note | The gap item and the delegate handoff artifacts are outside the criterion 10 list but required by criterion 9 and project-run step 0, a wording gap in criterion 10 and not a product failure | evidence: git show --name-status 3ab3a77d and 8302ccd0
+```
+
+Verdict: CYCLE-END (round 2, no on qa-19; (c) qa-19 was yes and is now no)
+Script output (exit 4): CYCLE-END: round 2, no on qa-19; (c) qa-19 was yes and is now no; this cycle has ended (SPEC section 5)
+NEXT: write a non-empty '## Handoff record' section in the item (each round's result and reason, one 'Tried: <approach>' line per approach tried, the suggested next step); then a new agent runs record-gate-round.ps1 -Approach <an approach not tried yet>, redoes the branches owning the no questions and reruns the whole final check; do not judge this rule not applicable
+
+Takeover cycle 1 started. Approach: contract-wording-criterion-10
+
+### Final check round 1
+
+```text
+qa-15.1 | yes | evidence: check-docs.py rerun CHECK-DOCS OK and block sgb-docs | deviation:
+qa-15.2 | yes | evidence: block green-sgb-branch B1-B9 GREEN exit=0 | deviation:
+qa-15.3 | yes | evidence: check-docs.py rerun CHECK-DOCS OK and block sas-docs | deviation:
+qa-15.4 | yes | evidence: block green-sas-branch G1-G3 GREEN exit=0 | deviation:
+qa-15.5 | yes | evidence: block gitfix-callers and git-fix SKILL.md | deviation:
+qa-15.6 | yes | evidence: check-live.py rerun CHECK-LIVE OK and blocks live-agent-knowledge and live-agent-workspace exit=0 | deviation:
+qa-15.7 | yes | evidence: SPEC line 81 and block sgb-spec-gate mismatches=0 exit=0 | deviation:
+qa-15.8 | yes | evidence: check-evidence.py rerun CHECK-EVIDENCE OK and acceptance section | deviation:
+qa-15.9 | yes | evidence: item.md gap line, SPEC row, live-agent-workspace block, gap item file | deviation:
+qa-15.10 | yes | evidence: git show --name-status of the nine run commits, all paths on the criterion 10 list as now worded | deviation:
+qa-15.11 | yes | evidence: LC_ALL=C grep on the three evidence scripts no output rc=1 | deviation:
+qa-15.12 | yes | evidence: blocks check-references and skill-diff exit=0 | deviation:
+qa-15.13 | yes | evidence: last publish-out block verified:true exit=0 | deviation:
+qa-15.14 | yes | evidence: git log 0a244748 at 07:15:10 before 6f56bae5 at 07:18:02, red-evidence before green-evidence | deviation:
+qa-15.15 | no | evidence: item.md final check section | deviation: record-gap: this rerun is not recorded yet, so the last recorded round is round 2 with a no
+qa-15.16 | yes | evidence: Contract criterion 16 against TARGET.md, STATE.md, USER-PROMPT.md and the SPEC, no conflict | deviation:
+qa-16 | yes | evidence: item.md lines 81-86 mapped to criteria in lines 118-123, check-contract-ready GREEN | deviation:
+qa-17 | yes | evidence: _audit.log COMPLETE line exec-20261129-three-layer-accept items=10 | deviation:
+qa-18 | yes | evidence: blocks skill-diff and check-references, no skill file changed | deviation:
+qa-19 | yes | evidence: git diff --name-only 1f1bb16b HEAD all on the criterion 10 list as now worded | deviation:
+qa-20 | yes | evidence: STATE.md line 320 row links the item folder, gap item row at line 344 | deviation:
+qa-21 | yes | evidence: run diff adds only evidence scripts and records, criterion 10 edit still compares per path | deviation:
+note | The criterion 10 edit came after the contract review PASS and only names two more allowed path groups, no check removed | evidence: git show 08a36135
+note | The green-evidence block shows question marks for CJK, an encoding artifact of recording, the live rerun is correct | evidence: item.md green-evidence block
+```
+
+Verdict: CONTINUE (round 1, no on qa-15.15; record gaps (fill them in yourself): qa-15.15)
+Script output (exit 1): CONTINUE: round 1, no on qa-15.15; record gaps (fill them in yourself): qa-15.15; redo only the branches owning the no questions, then a new fresh agent reruns the whole final check and its lines are recorded here
+
+### Final check round 2
+
+```text
+qa-15.1 | yes | evidence: check-docs.py rerun CHECK-DOCS OK and block sgb-docs | deviation:
+qa-15.2 | yes | evidence: block green-sgb-branch B1-B9 GREEN exit=0 | deviation:
+qa-15.3 | yes | evidence: check-docs.py rerun CHECK-DOCS OK and block sas-docs | deviation:
+qa-15.4 | yes | evidence: block green-sas-branch G1-G3 GREEN exit=0 | deviation:
+qa-15.5 | yes | evidence: block gitfix-callers exit=0 | deviation:
+qa-15.6 | yes | evidence: check-live.py rerun CHECK-LIVE OK, blocks live-agent-knowledge and live-agent-workspace exit=0 | deviation:
+qa-15.7 | yes | evidence: SPEC line 81 and block sgb-spec-gate mismatches=0 exit=0 | deviation:
+qa-15.8 | yes | evidence: check-evidence.py rerun CHECK-EVIDENCE OK and acceptance section | deviation:
+qa-15.9 | yes | evidence: item.md gap line, SPEC row, live-agent-workspace block, gap item file | deviation:
+qa-15.10 | yes | evidence: git diff --name-only 0a244748~1 HEAD, all paths on the criterion 10 list | deviation:
+qa-15.11 | yes | evidence: LC_ALL=C grep on the three evidence scripts no output rc=1 | deviation:
+qa-15.12 | yes | evidence: blocks check-references and skill-diff exit=0 | deviation:
+qa-15.13 | yes | evidence: last publish-out block verified:true exit=0 | deviation:
+qa-15.14 | yes | evidence: git reflog 0a244748 before 6f56bae5 and 67be0657, red-evidence before green-evidence | deviation:
+qa-15.15 | yes | evidence: item.md final check records three rounds and a non-empty Handoff record | deviation:
+qa-15.16 | yes | evidence: Contract criterion 16 against TARGET.md, STATE.md, USER-PROMPT.md and the SPEC | deviation:
+qa-16 | yes | evidence: item.md lines 81-86 mapped by the table at lines 118-123 | deviation:
+qa-17 | yes | evidence: _audit.log COMPLETE line exec-20261129-three-layer-accept items=10 | deviation:
+qa-18 | yes | evidence: git diff lists no skill path, check-references exit=0 | deviation:
+qa-19 | yes | evidence: git diff --name-status 1f1bb16b HEAD all on criterion 10 list as worded in 08a36135 | deviation:
+qa-20 | yes | evidence: STATE.md line 320 row and gap item row line 344 | deviation:
+qa-21 | yes | evidence: run diff adds only evidence scripts and records, criterion 10 edit compares per path | deviation:
+note | Criterion 10 was reworded after the contract review PASS and only names two more allowed path groups, documented in the Handoff record | evidence: item.md Handoff record and git show 08a36135
+note | The green-evidence block shows question marks for CJK, an encoding artifact of recording, reruns print correctly | evidence: item.md green-evidence block
+```
+
+Verdict: PASS (round 2, all 22 questions yes)
+Script output (exit 0): PASS: round 2, all 22 questions yes; go on to the closeout (project-run SKILL section 9)
