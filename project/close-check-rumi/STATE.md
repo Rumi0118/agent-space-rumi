@@ -539,6 +539,7 @@
 | [agent-workspace 的 git 歷史仍含個人機器資訊（synoci-environment-build 早期 commit）](items/close-check-rumi-item-20261130-160100-c3e8-agent-workspace-history-has-machine-specific-info.md) | pending |
 | [agent-space-rumi 三個舊 backup 分支以 Bundle 封存；agent-workspace 11 個 backup 分支保留未關閉](items/close-check-rumi-item-20261130-173000-a1d7-space-3-old-backups-bundled-and-aw-11-backups-kept.md) | pending |
 | [子代理違規覆寫 DS725+ dev 樹 SynoTest/config.py（已還原）；out4 成果有未上傳檔與待套用的 config.py](items/close-check-rumi-item-20261130-173100-b2e8-subagent-overwrote-dev-tree-config-py-and-out4-leftovers.md) | pending |
+| [agent-workspace：release/VPN_plus_1-4-13 他人未發布修改存於 backup/pre-sync-20261130-095715](items/close-check-rumi-item-20261201-101500-b7c4-vpn-plus-peer-wip-backup-branch.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
