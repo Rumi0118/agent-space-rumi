@@ -10,3 +10,4 @@
 - [備份照 close-check-rumi、分支照 git-fix](feedback_backup_and_branch_disposal.md) — 不問使用者，直接處理
 - [依 SPEC 決定，不整批問使用者](feedback_decide_by_spec_not_user.md) — 需裁示的設計取捨依 SPEC 自行決定，不減驗證下簡單化
 - [網頁連結寫到 index.html](feedback_web_link_index_html.md) — 10.17.173.1 網頁只寫資料夾別人打不開
+- [synoci 個人機器資訊](reference_synoci_nas_machine.md) — NAS 725+、SSH 落在 test_master 容器、路徑對應；共用專案不寫這些
