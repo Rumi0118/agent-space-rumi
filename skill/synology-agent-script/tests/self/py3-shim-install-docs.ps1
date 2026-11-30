@@ -13,7 +13,7 @@ foreach ($pair in @(@('SKILL.md', $skill), @('README.md', $readme))) {
         if (-not $pair[1].Contains($needle)) { Write-Output "FAIL: $($pair[0]) lacks '$needle'"; $bad++ }
     }
 }
-if (-not $prompt.Contains('py3-shim-install')) { Write-Output 'FAIL: USER-PROMPT.md lacks the py3-shim-install request'; $bad++ }
+if (-not $prompt.Contains('todo-gitbash-python3-shim-pythonhome-20261102')) { Write-Output 'FAIL: USER-PROMPT.md lacks the verbatim entry of the python3 shim item'; $bad++ }
 if ($skill -notmatch '(?m)^version: v1\.14\.0\s*$') { Write-Output 'FAIL: SKILL.md frontmatter version is not v1.14.0'; $bad++ }
 if ($script -notmatch "version = 'v1\.14\.0'") { Write-Output 'FAIL: describe version is not v1.14.0'; $bad++ }
 if ($bad) { exit 1 }
