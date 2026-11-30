@@ -372,3 +372,5 @@
 > 2026-11-30 補註（/close-check-rumi 步驟 2）：10202-DT-005 重新快照，14 檔（較 2026-11-28 快照 +1：`C--ClaudeCode/reference_synoci_nas_machine.md`，synoci 測試 NAS 的個人機器資訊（型號、SSH 落點、路徑對應），屬機器專屬事實，歸宿「留在 MEMORY」，不需 `--apply` 動作；`MEMORY.md` 索引多一行），無機密（redacted=0；檔內僅有「token 不記」字樣），無 `_pending-removal.txt`；計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
 
 > 2026-11-30 補註（/close-check-rumi 步驟 2）：10206-DT-016 重新快照（92 檔）。本表仍有待確認列，已有待辦 [[close-check-rumi-item-20261119-133004-a3e8-memory-plan-pending-decisions-need-apply]] 與 [[close-check-rumi-item-20261126-142534-f5b7-memory-plan-needs-apply-and-misc-unpublished-writebacks]] 提醒使用者另行執行 `/memory-consolidate --apply`，本輪不重複開項。
+
+> 2026-11-30 補註（/close-check-rumi 步驟 2）：10202-DT-007 於 2026-11-30T17:44+0800 重新快照，73 檔（檔案數與內容和 2026-11-28 快照相同），無機密（redacted=0）；本機無 `_pending-removal.txt`。本表未重跑，執行 --apply 前需重跑不帶參數的 `/memory-consolidate`。
