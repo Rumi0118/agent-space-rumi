@@ -170,7 +170,7 @@ simply-1 | yes | evidence: todo-git-sync-wrapper-failures-not-in-queue-sheet-202
 
 ## State Tracker
 
-- 目前步驟：gate-qa 第二輪 B 組 qa-21 為 no（版本斷言被放寬成範圍）；已返工：五個測試檔版本斷言還原為精確 2.37.0／v1.13.0；final2 重跑只剩 baseline 紅（wrapper 6、backend self-test 3、offline 12，check-references exit 0）；下一步 commit、發布、重跑 check-gate-ready、第三輪 gate-qa（新 subagent）
+- 目前步驟：gate-qa 第三輪（新 subagent 兩組）全部 yes，PASS；下一步 closeout（check_archive_prefixes、archive_item、一致性檢查、run-mark end DONE、發布）
 - 環境註記：本機 CPU 約 94%（使用者自己的 claude-allow-click／synoremote 常駐），backend 權威 tests/self 的 aggregator 與 git-queue-sheet-v2320 在預設 120 秒上限下判紅（-TimeoutSec 400 全綠 35/35），所以 coverage-pass 展開 40 項 bullet 改走逐項 cov artifact；artifact 放 ~/.claude/executions/cov-artifacts/exec-20261120-gswf-backend/。
 - 事故註記：執行中曾因 export GIT_DIR 汙染 agent-framework clone，已修復並留 backup/polluted-gswf-20261120；之後改用 ~/.claude/.git gitdir 檔 shim（用完即刪），暫用 ~/.claude/commands/asset-set.md 墊片待收尾移除。
 - 分支表：
@@ -7562,6 +7562,9 @@ exit=0
 
 
 - 2026-12-01 gate-qa 第二輪 qa-21 no 後返工：只改版本斷言（五個測試檔還原精確版本）。新紀錄標籤：final2-self-tests-wrapper（6 baseline 紅）、final2-self-tests-backend（4 紅，多出的 fetch-upstream-ref-real-tip 是並行執行寫入 audit log 的暫時紅）、final3-fetch-upstream-ref-real-tip（單獨重跑 exit 0）、final2-backend-run-offline（12 baseline 紅）、final2-check-references（exit 0）。
+- 2026-12-01 gate-qa 第三輪 PASS（record-gate-round 已記錄）。note 處理：(1) 其餘五種 pre-check 只有靜態證據：Contract 準則 5 以 Stop-UploadPrecheck 單一入口涵蓋，不另開項；(2) fetch 失敗與 git show 失敗兩處 throw 未寫佇列頁：同類缺口，另開 item；(3) 額外的 fetch-upstream-ref-real-tip 紅是並行執行暫時紅，單獨重跑 exit 0，不是產品缺陷，不開項；(4) item 第154與156行基線數字不一致，以156為準，不開項；(5) 版本正則未跳脫點號僅外觀問題，不開項；(6) STATE.md 摘要字樣過時，closeout 時隨列移動，不開項；(7) COMPLETE 行只在 item 的 _audit.log，屬現行機制，不開項；(8) C:/tmp/qa15check 在 repo 外，留置。
+- PROJECT-RUN-MARK: end kind=DONE at=2026-12-01T05:39:49+08:00
+
 ## Contract review log
 
 Dispatch issued for round 1.
@@ -7676,3 +7679,39 @@ note | group B: version regexes in old self-tests widened, stash-actions.tests.p
 
 Verdict: CONTINUE (round 1, no on qa-15.10,qa-15.14,qa-15.5,qa-15.6,qa-15.7,qa-18,qa-21)
 Script output (exit 1): CONTINUE: round 1, no on qa-15.10,qa-15.14,qa-15.5,qa-15.6,qa-15.7,qa-18,qa-21; redo only the branches owning the no questions, then a new fresh agent reruns the whole final check and its lines are recorded here
+
+### Final check round 2
+
+```text
+qa-15.1 | yes | evidence: reran tests/sync-local-clone-record-note.tests.ps1 on an origin/master copy (16eb8ecc): "ok R1 -Result FAIL:<CODE> exits 0, one row with H = the value, I/J as given", all ok, EXIT=0; item.md:602 | deviation:
+qa-15.2 | yes | evidence: same rerun, N1 to N6 all ok, EXIT=0; item.md:588-593 | deviation:
+qa-15.3 | yes | evidence: same rerun, R2 for 'OK abc1234', 'NOTE', 'fail:x', 'FAIL:', 'FAIL:lower', 'FAIL:A B' each BLOCKED ARGUMENT_INVALID, no row; item.md:603-608 | deviation:
+qa-15.4 | yes | evidence: same rerun, "ok R3 sheet down: -Result row goes to the backlog with the FAIL:<CODE> result, not NOTE"; item.md:609 | deviation:
+qa-15.5 | yes | evidence: reran git-sync-upload-ahead.tests.ps1 -Only failure-records-in-queue-sheet [PASS] EXIT=0; test file 1180-1195 covers merge-ff refused with record-note exactly once and Summary/Detail; the other five pre-check kinds by static evidence: synology-agent-script.ps1:294-298 Stop-UploadPrecheck calls Write-FailRecord then throws, call sites 778, 783, 788, 790, 1117, 1123, 1291, 1294 | deviation:
+qa-15.6 | yes | evidence: same -Only scenario [PASS]; test file 1196-1223 (b) and (c) assert one record-note call, JSON unchanged, exit codes 1 and 0, Detail names branch, head, origin_tip, published sha and dirty.txt; synology-agent-script.ps1:1369-1372 one Write-FailRecord per ok:false reason (static) | deviation:
+qa-15.7 | yes | evidence: test file 1228-1236 (d) success path 0 record-note calls; 1238-1247 (f) upload failure via GSUA_STUB_UPLOAD_FAIL 0 record-note calls; rerun [PASS] | deviation:
+qa-15.8 | yes | evidence: test file 1249-1259 (e) record-note failure keeps JSON reason and exit code 1 and prints "WARNING: git queue sheet record failed"; ps1:273-278 try/catch only Write-Warning; rerun [PASS] | deviation:
+qa-15.9 | yes | evidence: skill/synology-agent-script/SKILL.md:292-302 holds the rule; tests/self/wrapper-failure-record-docs.ps1 printed "OK wrapper failure recording documented, versions v1.13.0"; RED record item.md:6944-6959 label red2-RED-wrapper-failure-record-docs (exit=1) | deviation:
+qa-15.10 | yes | evidence: git-queue-sheet.ps1:35 '2.37.0', synology-git-backend.ps1:1 and :527, SKILL.md:4 all 2.37.0; wrapper describe v1.13.0 (ps1:1696) and SKILL.md frontmatter v1.13.0; record-note-result-docs.ps1 printed "OK record-note -Result documented in SPEC, SKILL.md, README.md"; RED records item.md:6944-6971; final-check-sgb-spec "SUMMARY mismatches=0" exit=0 (item.md 7241-7347); the verifier's own rerun on an incomplete copy gave mismatches=3, all C15 files absent from the copy, unrelated to this item | deviation:
+qa-15.11 | yes | evidence: item.md 7348-7564: final2-self-tests-wrapper run=21 red=6 all in Baseline:155; backend self-tests 3 reds all in Baseline:156; final2-backend-run-offline run=25 red=12 all names in Baseline:154; git-sync-upload-ahead.tests.ps1 exit 0; the extra fetch-upstream-ref-real-tip red in final2 came from parallel runs and passes alone (final3, item.md 7553-7563, exit 0) | deviation:
+qa-15.12 | yes | evidence: the Contract's git diff --name-only cc37b5e6..ea5248b0 -- skill project/synology-agent-script-maintain, filtered by grep -v for the three allowed directories, gives 0 lines; follow-up commits 55290f82 and 0bcfc083 also touch only those directories | deviation:
+qa-15.13 | yes | evidence: verify-published on 16eb8ecc printed "OK verify-published: commit 16eb8eccea... is in origin/master" EXIT=0; deployed describe backend version 2.37.0, wrapper v1.13.0; item.md:929-936 | deviation:
+qa-15.14 | yes | evidence: item.md:922-927 real backend record-note -Result FAIL:WRAPPER_CRITERION14_CHECK COMPLETED NOTE_RECORDED exit=0; item.md:6933-6940 READBACK sheet_row=1993 H=FAIL:WRAPPER_CRITERION14_CHECK with I and J content | deviation:
+qa-16 | yes | evidence: item.md:8-12, 27-32, 94-99 against the table at item.md:130-141 (10 rows, rows 3, 5 and 10 marked out of scope with reasons, the others point to criteria 1-14 at item.md:113-126); check-contract-ready GREEN at item.md:149; criteria 5 and 6 match the Stop-UploadPrecheck calls at ps1:778,783,788,790,1117,1123,1260,1291,1294 | deviation:
+qa-17 | yes | evidence: branch table item.md:178-182 (backend, wrapper, docs all COMPLETE); _audit.log lines 1-3 exec-20261120-gswf-backend COMPLETE items=42, exec-20261120-gswf-wrapper COMPLETE items=12, exec-20261120-gswf-docs COMPLETE items=12; git show 7c905b8c and ea5248b0 add these lines | deviation:
+qa-18 | yes | evidence: git diff cc37b5e6..16eb8ecc shows version bumps (v2.37.0, v1.13.0), README bullets and SKILL.md rules for record-note -Result and the wrapper rule, USER-PROMPT.md appended in both skills; changed .ps1 files have 0 non-ASCII lines; final2-check-references exit=0 (item.md:7473-7552); final2-self-tests-wrapper 6 reds in Baseline:155; backend reds in Baseline:156 plus fetch-upstream-ref-real-tip, GREEN on single rerun final3 (item.md:7553-7558) | deviation:
+qa-19 | yes | evidence: git show --stat of 7c905b8c, ea5248b0, 2f67995f, 79f8e9d9, 16eb8ecc: every product path is under skill/synology-git-backend or skill/synology-agent-script, the rest under project/synology-agent-script-maintain; no queue-hold/queue-release changes and no changes to other git-sync-* actions | deviation:
+qa-20 | yes | evidence: STATE.md:330 in the pending table (STATE.md:283) links items/todo-git-sync-wrapper-failures-not-in-queue-sheet-20261120/item.md; the folder exists; todo- prefix matches status; local and origin/master STATE.md line 330 match | deviation:
+qa-21 | yes | evidence: git diff cc37b5e6..16eb8ecc over both skills' tests: version assertions are exact again (^2.37.0$, 16eb8ecc, tests/stash-actions.tests.ps1:32-37); wrapper-failure-record-docs.ps1 and record-note-result-docs.ps1 add assertions; new code and scripts are each required by Contract criteria 1-10 with no deletion, merge or not-checked replacement | deviation:
+note | qa-15.5: only the merge-ff refused kind has a per-kind runtime scenario; the other five pre-check kinds are judged by static evidence | evidence: tests/git-sync-upload-ahead.tests.ps1:1180-1195
+note | qa-15.11: the extra fetch-upstream-ref-real-tip red in the final2 backend run is not in the Baseline list; it passes alone (parallel-run transient) | evidence: item.md:7384-7385, 7553-7563
+note | Impact surface: synology-agent-script.ps1:1051 (fetch failure throw) and :1315 (git show headAtStart:path failed throw) call no record-note; same gap class, outside the six kinds of Contract criterion 5 | evidence: synology-agent-script.ps1:1051, :1315
+note | item.md:154 says backend self-tests 35/35 green and :156 corrects it to 3 reds; line 156 was used | evidence: item.md:154,156
+note | version regexes in stash-actions.tests.ps1:34-37, git-queue-sheet.tests.ps1 and sync-local-clone-record-note.tests.ps1 use unescaped dots (e.g. '2.37.0'); a dot is a wildcard but real versions are unaffected | evidence: skill/synology-git-backend/tests/stash-actions.tests.ps1:34-37
+note | STATE.md:330 summary still describes the old P1/P2 proposal; link and status are correct | evidence: STATE.md:330 against item.md:109
+note | the exec-20261120-gswf-* COMPLETE lines exist only in the item's committed _audit.log, not in this machine's executions/_audit.log; rework after rounds 1 and 2 added no new COMPLETE record | evidence: _audit.log lines 1-3; item.md:7345, 7564
+note | a read-only copy of origin/master was left at C:/tmp/qa15check; cleanup was blocked by the hook | evidence: hook output
+```
+
+Verdict: PASS (round 2, all 20 questions yes)
+Script output (exit 0): PASS: round 2, all 20 questions yes; go on to the closeout (project-run SKILL section 9)

@@ -19,7 +19,7 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（256 項）
+## 已完成索引表（257 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -279,8 +279,9 @@
 | 2026-11-29 | 2026-11-29 gate-qa PASS round 2 of cycle 2, three-layer branch compare acceptance | [archive/done-git-fix-three-layer-branch-compare-script-20261103/item.md](archive/done-git-fix-three-layer-branch-compare-script-20261103/item.md) |
 | 2026-12-01 | 2026-12-01 gate-qa PASS round 4; wrapper v1.11.0 synced 5860a080 | [archive/done-git-sync-upload-ahead-dirty-worktree-no-verified-20261116/item.md](archive/done-git-sync-upload-ahead-dirty-worktree-no-verified-20261116/item.md) |
 | 2026-12-01 | 2026-12-01 gate-qa PASS round 1; wrapper v1.12.0 restores Git-Bash-rewritten RemoteRoot and carries commit bodies; published and verified | [archive/done-git-sync-upload-ahead-msys-path-and-commit-body-20261029/item.md](archive/done-git-sync-upload-ahead-msys-path-and-commit-body-20261029/item.md) |
+| 2026-12-01 | 2026-12-01 gate-qa 第三輪 PASS；wrapper 失敗寫入佇列頁（backend 2.37.0／wrapper v1.13.0） | [archive/done-git-sync-wrapper-failures-not-in-queue-sheet-20261120/item.md](archive/done-git-sync-wrapper-failures-not-in-queue-sheet-20261120/item.md) |
 
-## 待辦索引表（57 項）
+## 待辦索引表（56 項）
 
 排序（2026-11-27 review-5／review-7）：【首要】permissions-organize 排第一（使用者指定首要；review-7 已寫執行指示並授權），其後依序為下表各列。
 
@@ -327,7 +328,6 @@
 | 2026-11-12 | git-sync-branches -PruneStale 把已 bundle 關閉的分支還原回三層 | [todo-prunestale-resurrects-bundled-branches-20261112](items/todo-prunestale-resurrects-bundled-branches-20261112.md) |
 | 2026-11-16 | 其他電腦各自跑 permission-lifecycle 的 test-layout，確認 skill 根目錄沒有殘留 jsonl | [todo-other-machines-run-test-layout-for-stray-jsonl-20261116](items/todo-other-machines-run-test-layout-for-stray-jsonl-20261116.md) |
 | 2026-11-19 | sgb 發布排隊表：失敗列的資訊不夠除錯，補摘要／細節／持有時間／工作識別／版本欄 | [todo-sgb-git-queue-fail-detail-20261119](items/todo-sgb-git-queue-fail-detail-20261119.md) |
-| 2026-11-20 | git-sync-upload-ahead 在 wrapper 層失敗（預檢分岔/dirty、上傳後對齊失敗）時 git 排隊表沒有紀錄；提案 queue-hold/queue-release 包整段＋release 收結果（simply-check PASS；已裁決 P3，/project-run 進行中，實作在另一台電腦） | [todo-git-sync-wrapper-failures-not-in-queue-sheet-20261120](items/todo-git-sync-wrapper-failures-not-in-queue-sheet-20261120/item.md) |
 | 2026-11-24 | 把「在 maintain 專案記錄 item」流程寫成腳本 | [todo-script-record-maintain-item-flow-20261124](items/todo-script-record-maintain-item-flow-20261124.md) |
 | 2026-11-26 | realign-main-tree 沒有「丟棄無法發布的 NAS 本地 commit」選項，agent-space-rumi NAS tree 卡在 ahead 2 / behind 1 | [todo-realign-main-tree-no-discard-for-unpublishable-local-commits-20261126](items/todo-realign-main-tree-no-discard-for-unpublishable-local-commits-20261126.md) |
 | 2026-11-27 | 週報覆蓋前備份的收尾流程（Drive 備份匯出 → 打包 → archive-move → drive delete → 確認）每週手動重跑，可固化成一個 action | [todo-weekly-report-backup-close-routine-script-20261127](items/todo-weekly-report-backup-close-routine-script-20261127.md) |
