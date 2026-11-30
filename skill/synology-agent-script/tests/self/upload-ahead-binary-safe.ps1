@@ -13,9 +13,9 @@ foreach ($p in @($src, $skill)) { if (-not (Test-Path -LiteralPath $p)) { Write-
 $srcText = [IO.File]::ReadAllText($src)
 $skillText = [IO.File]::ReadAllText($skill)
 
-if ($srcText -notmatch '(?m)^# synology-agent-script\.ps1\s+v1\.(7\.1|[89]\.\d+|1[0-9]\.\d+)\b') { $fail += 'wrapper header is not v1.7.1 or later' }
-if ($srcText -notmatch "version = 'v1\.(7\.1|[89]\.\d+|1[0-9]\.\d+)'") { $fail += "describe does not report version v1.7.1 or later" }
-if ($skillText -notmatch '(?m)^version: v1\.(7\.1|[89]\.\d+|1[0-9]\.\d+)\s*$') { $fail += 'SKILL.md frontmatter version is not v1.7.1 or later' }
+if ($srcText -notmatch '(?m)^# synology-agent-script\.ps1\s+v1\.13\.0\b') { $fail += 'wrapper header is not v1.13.0' }
+if ($srcText -notmatch "version = 'v1\.13\.0'") { $fail += "describe does not report version v1.13.0" }
+if ($skillText -notmatch '(?m)^version: v1\.13\.0\s*$') { $fail += 'SKILL.md frontmatter version is not v1.13.0' }
 if ($skillText -notmatch '(?s)binary.{0,200}(byte for byte|unchanged)') { $fail += 'SKILL.md does not say binary blobs are uploaded unchanged' }
 
 $tokens = $null; $errs = $null
