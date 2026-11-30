@@ -1,7 +1,7 @@
 ---
 name: synology-agent-script
 description: Unified agent CLI for general local file operations on this machine (skills-* / memory-* / archive-move / guarded-replace / git-sync-* actions). Split out of synology-git-tools -- git-* and todo-* responsibilities live elsewhere (synology-git-backend.ps1 directly, or script-steward.ps1). Boundary: this script owns local file manipulation and plain (non-git) file transfer to NAS shares, plus the local-clone-vs-NAS sync orchestration (git-sync-*) that calls into the backend for its NAS-side leg; synology-git-backend.ps1 owns the git/ssh-backed mutations themselves. The two collaborate (e.g. skills-delete and git-sync-* both call into the backend) but don't duplicate each other's scope.
-version: v1.10.0
+version: v1.11.0
 metadata:
   asset_type: script
   asset_class: script
@@ -270,6 +270,7 @@ action was added and the backend is unchanged. In order:
    the published commit (the backend's `PUBLISHED sha:`, else the origin tip)
    must be on `origin/<branch>`, and the backend `verify-published -Commit
    <sha>` must confirm it on upstream.
+   Before each `git status --porcelain` dirty check (also in the diverged rebase) the wrapper runs `git update-index -q --refresh`, so a file whose mtime changed but whose content did not is not reported as dirty.
 5. Only then is the local clone aligned (`checkout -B <branch> origin/<branch>`, no backup branch: everything it drops is already published), and only with a clean working tree
    and no local commit outside this upload. The result JSON reports `head_sha`
    (the new upstream tip), `upstream_tip`, `published_sha` and `verified:true`.
@@ -277,7 +278,7 @@ action was added and the backend is unchanged. In order:
 A failed alignment returns `ok:false` with a `reason` and leaves the local
 clone untouched: `main-tree-not-fast-forwarded` (the backend refused
 `merge-ff`; the upload itself is already published), `verify-published-failed`,
-`published-not-on-origin`, `dirty-worktree` (as before, exit 0),
+`published-not-on-origin`, `dirty-worktree` (exit 0; since v1.11.0 the result carries `verified:true`, `published_sha`, `local_aligned:false` and the `dirty_files` list, because verify-published already confirmed the upload before the local check),
 `unpublished-local-commits` (another session's commits in the same clone,
 listed by sha in `unpublished_commits`, which aligning would drop) and
 `head-not-upstream-tip`. Every `ok:false` except `dirty-worktree` exits 1.

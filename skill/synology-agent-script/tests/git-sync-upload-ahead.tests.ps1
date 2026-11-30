@@ -774,6 +774,9 @@ if ($Only -eq 'dirty-worktree-aborts' -or $Only -eq 'all') {
 
         Assert-True ($res.out -match 'dirty') "output must report the dirty-worktree condition -- actual: $($res.out)"
         Assert-True ($res.out -match (([regex]::Escape('keep.txt')))) "output must list the dirty file keep.txt"
+        Assert-True ($res.out -match '"verified"\s*:\s*true') "dirty-worktree result must carry verified:true (the upload was verified before the local check) -- actual: $($res.out)"
+        Assert-True ($res.out -match '"published_sha"\s*:\s*"[0-9a-f]{7,40}"') "dirty-worktree result must carry published_sha -- actual: $($res.out)"
+        Assert-True ($res.out -match '"local_aligned"\s*:\s*false') "dirty-worktree result must say local_aligned:false -- actual: $($res.out)"
 
         Push-Location $fx.clone
         try {
@@ -783,6 +786,46 @@ if ($Only -eq 'dirty-worktree-aborts' -or $Only -eq 'all') {
             Assert-Equal $preSyncHead $headNow "HEAD must be untouched (no checkout -B) when the working tree is dirty"
             $statusLines = @(& git status --porcelain | Where-Object { $_ -ne '' })
             Assert-True ($statusLines.Count -gt 0) "the uncommitted edit must still be present (never force-overwritten)"
+        } finally { Pop-Location }
+    } finally {
+        Remove-Item Env:\GSUA_STUB_CAPTURE_DIR, Env:\GSUA_STUB_PUSH_SOURCE, Env:\GSUA_STUB_PUSH_TARGET, Env:\GSUA_STUB_PUSH_BRANCH -ErrorAction SilentlyContinue
+        Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+
+# =========================================================================
+if ($Only -eq 'stale-stat-not-dirty' -or $Only -eq 'all') {
+    Write-Host "--- stale-stat-not-dirty ---"
+    $fx = New-BareFixture
+    $capDir = Join-Path $fx.tmp 'capture'
+    try {
+        Push-Location $fx.clone
+        try {
+            git config core.autocrlf false
+            [IO.File]::WriteAllText((Join-Path $fx.clone 'keep.txt'), "keep-v3`n", [Text.UTF8Encoding]::new($false))
+            git add -A
+            git commit -q -m "local ahead: stale stat test"
+            # content unchanged, only the mtime moves: the index stat is stale until it is refreshed
+            (Get-Item (Join-Path $fx.clone 'keep.txt')).LastWriteTime = (Get-Date).AddMinutes(-7)
+        } finally { Pop-Location }
+
+        $env:GSUA_STUB_CAPTURE_DIR = $capDir
+        $env:GSUA_STUB_PUSH_SOURCE = $fx.clone
+        $env:GSUA_STUB_PUSH_TARGET = $fx.nas
+        $env:GSUA_STUB_PUSH_BRANCH = 'master'
+        $cfgPath = New-StubConfig -TmpDir $fx.tmp -CaptureDir $capDir
+        $res = Invoke-GitSyncUploadAhead -ClonePath $fx.clone -ConfigPath $cfgPath
+        Write-Host $res.out
+
+        Assert-True ($res.out -notmatch 'dirty-worktree') "a stale index stat must not be reported as dirty-worktree -- actual: $($res.out)"
+        Assert-True ($res.out -match '"verified"\s*:\s*true') "result must carry verified:true -- actual: $($res.out)"
+        Push-Location $fx.clone
+        try {
+            $nasTip = (& git --git-dir (Join-Path $fx.nas '') rev-parse master | Select-Object -Last 1)
+            $newHead = (& git rev-parse HEAD | Select-Object -Last 1)
+            Assert-Equal $nasTip $newHead "local HEAD must be aligned onto the NAS tip"
+            $statusLines = @(& git status --porcelain | Where-Object { $_ -ne '' })
+            Assert-True ($statusLines.Count -eq 0) "working tree must be clean after local-align"
         } finally { Pop-Location }
     } finally {
         Remove-Item Env:\GSUA_STUB_CAPTURE_DIR, Env:\GSUA_STUB_PUSH_SOURCE, Env:\GSUA_STUB_PUSH_TARGET, Env:\GSUA_STUB_PUSH_BRANCH -ErrorAction SilentlyContinue

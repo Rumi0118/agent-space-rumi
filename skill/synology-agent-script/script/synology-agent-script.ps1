@@ -1,4 +1,5 @@
-# synology-agent-script.ps1  v1.10.0
+# synology-agent-script.ps1  v1.11.0
+# v1.11.0 (dirty-worktree result): the dirty-worktree result of git-sync-upload-ahead comes after verify-published, so it carries verified=true, published_sha and local_aligned=false; git update-index -q --refresh runs before both status --porcelain checks so a stale index stat is not reported as dirty.
 # v1.8.0 (failures in the queue sheet): git-sync-upload-ahead records the failures the backend leaves no row for (pre-checks before the backend
 # call, local alignment after the backend row is OK) with the backend's record-note -Result FAIL:<CODE>; a record failure is only a WARN.
 # Unified agent CLI for general local file operations on this machine.
@@ -1077,6 +1078,7 @@ function Invoke-DivergedRebase {
     # or a conflicting rebase refuses (rebase aborted, the local branch is exactly as before) and nothing is uploaded.
     param([string]$ClonePath, [string]$Branch, [string]$RepoName)
 
+    $null = Invoke-GitIn -Repo $ClonePath -GitArgs @('update-index', '-q', '--refresh')
     $dirty = @((Invoke-GitIn -Repo $ClonePath -GitArgs @('status', '--porcelain')).Out | Where-Object { $_ -ne '' })
     if ($dirty.Count -gt 0) {
         Stop-UploadPrecheck 'DIVERGED_DIRTY_WORKTREE' "git-sync-upload-ahead: $RepoName ($Branch) has diverged -- origin/$Branch is not an ancestor of HEAD, and the local working tree is dirty ($($dirty -join ', ')), so the local commits cannot be rebased onto origin/$Branch. Nothing was uploaded. Clean the working tree, or merge origin/$Branch into the local branch first (git merge), then retry."
@@ -1138,10 +1140,13 @@ function Complete-UploadAlignment {
     try { Invoke-Backend @{ Action = 'verify-published'; Commit = $published; BranchName = $Branch; RemoteRoot = $RemoteRoot } | Out-Null }
     catch { return (New-Fail 'verify-published-failed' "verify-published did not confirm $published on upstream ($($_.Exception.Message))" @{ upstream_tip = $tip }) }
 
+    # v1.11.0: refresh the index stat first, so a file whose mtime changed but whose content did not is not reported as dirty
+    $null = Invoke-GitIn -Repo $ClonePath -GitArgs @('update-index', '-q', '--refresh')
     $dirtyFiles = @((Invoke-GitIn -Repo $ClonePath -GitArgs @('status', '--porcelain')).Out | Where-Object { $_ -ne '' })
     if ($dirtyFiles.Count -gt 0) {
-        $r = New-Fail 'dirty-worktree' 'local working tree is dirty' @{ dirty_files = $dirtyFiles; upstream_tip = $tip }
-        $r['message'] = "git-sync-upload-ahead: upload to NAS succeeded, but local working tree is dirty -- stopping before local alignment, no checkout -B performed. Dirty files: $($dirtyFiles -join ', ')"
+        # v1.11.0: verify-published already confirmed the commit on upstream, so this result is verified; only the local alignment is not done
+        $r = New-Fail 'dirty-worktree' 'local working tree is dirty' @{ verified = $true; local_aligned = $false; dirty_files = $dirtyFiles; upstream_tip = $tip }
+        $r['message'] = "git-sync-upload-ahead: upload to NAS succeeded and is verified on upstream ($published); local working tree is dirty -- stopping before local alignment, no checkout -B performed. Dirty files: $($dirtyFiles -join ', ')"
         return $r
     }
 
@@ -1637,7 +1642,7 @@ function Do-GitSnapshotBackup {
 function Do-Describe {
     $manifest = [ordered]@{
         name    = 'synology-agent-script'
-        version = 'v1.10.0'
+        version = 'v1.11.0'
         actions = @(
             'describe',
             'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',

@@ -53,7 +53,7 @@ try {
     if (-not $m) { $failures += "describe output is not JSON: $($d.Out)" }
     else {
         if (@($m.actions) -notcontains 'executions-audit') { $failures += 'describe actions[] lacks executions-audit' }
-        if ($m.version -ne 'v1.10.0') { $failures += "describe version is not v1.10.0 (got $($m.version))" }
+        if ($m.version -notmatch '^v1\.1[01]\.\d+$') { $failures += "describe version is not v1.10.x/v1.11.x (got $($m.version))" }
     }
     $src = Get-Content -Raw -LiteralPath $scriptPath
     if ($src -notmatch "(?m)^\s*'executions-audit'\s*\{") { $failures += 'switch has no dispatch entry for executions-audit' }
@@ -141,7 +141,7 @@ try {
     # --- case 7: docs ---
     $skill = Get-Content -Raw -LiteralPath (Join-Path $skillRoot 'SKILL.md')
     $readme = Get-Content -Raw -LiteralPath (Join-Path $skillRoot 'README.md')
-    if ($skill -notmatch '(?m)^version:\s*v1\.10\.0\s*$') { $failures += 'docs: SKILL.md version is not v1.10.0' }
+    if ($skill -notmatch '(?m)^version:\s*v1\.1[01]\.\d+\s*$') { $failures += 'docs: SKILL.md version is not v1.10.x/v1.11.x' }
     if ($skill -notmatch '(?m)^#+\s.*executions-audit') { $failures += 'docs: SKILL.md has no executions-audit section' }
     foreach ($kw in @('-ExecutionsDir', '-Archive', 'archive-move', 'SKIP-EXISTS', 'COMPLETE', 'execution_id')) {
         if (-not $skill.Contains($kw)) { $failures += "docs: SKILL.md executions-audit text lacks $kw" }

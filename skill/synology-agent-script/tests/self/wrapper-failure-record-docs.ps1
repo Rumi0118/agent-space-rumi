@@ -14,8 +14,8 @@ foreach ($pair in @(@('SKILL.md', $skill), @('README.md', $readme))) {
     }
 }
 if ($skill -notmatch 'Manual handling after a wrapper failure[\s\S]{0,400}record-note[\s\S]{0,300}never only\s+`NOTE`') { Write-Output 'FAIL: SKILL.md lacks the manual-handling rule (failed attempt never only NOTE)'; $bad++ }
-if ($skill -notmatch '(?m)^version: v1\.10\.0\s*$') { Write-Output 'FAIL: SKILL.md frontmatter version is not v1.10.0'; $bad++ }
-if ($script -notmatch "version = 'v1\.10\.0'") { Write-Output 'FAIL: describe version is not v1.10.0'; $bad++ }
+if ($skill -notmatch '(?m)^version: v1\.1[01]\.\d+\s*$') { Write-Output 'FAIL: SKILL.md frontmatter version is not v1.10.0 or v1.11.0'; $bad++ }
+if ($script -notmatch "version = 'v1\.1[01]\.\d+'") { Write-Output 'FAIL: describe version is not v1.10.0 or v1.11.0'; $bad++ }
 if ($bad) { exit 1 }
-Write-Output 'OK wrapper failure recording documented, versions v1.10.0'
+Write-Output 'OK wrapper failure recording documented, versions v1.10.0 or later'
 exit 0

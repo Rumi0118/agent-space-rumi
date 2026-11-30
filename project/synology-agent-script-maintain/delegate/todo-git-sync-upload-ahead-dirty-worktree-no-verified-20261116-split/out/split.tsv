@@ -1,0 +1,10 @@
+no	line	label	step
+1	1	本地	確認目前 `git-sync-upload-ahead` 在 dirty-worktree 時的行為
+2	1	本地	確認當前版本在 dirty-worktree 時上傳成功但未輸出 `verified` 的行為
+3	1	本地	確認清掉 tree 重跑後，同一次發布的 commit 無法再次獲得 `verified` 的行為
+4	1	決定	要採取「上傳前拒絕」還是「上傳後補驗」的策略？
+5	1	本地	分析 `synology-agent-script.ps1` 中 `verified` 輸出的邏輯位置
+6	1	本地	實作修正方案以確保已上傳的 commit 能再次獲得 `verified` 輸出
+7	1	本地	整合 `todo-upload-ahead-dirty-worktree-from-stale-index-stat-20261113` 的處理邏輯
+8	1	本地	實作「僅 index stat 過期」時自動刷新或允許上傳的機制
+9	1	本地	更新測試案例以驗證修正後的 `verified` 輸出
