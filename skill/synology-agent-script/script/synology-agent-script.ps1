@@ -1,4 +1,5 @@
-# synology-agent-script.ps1  v1.13.0
+# synology-agent-script.ps1  v1.14.0
+# v1.14.0 (py3-shim-install): installs bash shims python3/python for Git Bash (PYTHONHOME, PYTHONUTF8, /c/... argument conversion), optional bashrc PATH block.
 # v1.13.0 (failure detail): the FAIL:<CODE> row recorded by git-sync-upload-ahead carries branch, local head, origin tip, published sha and the blocking, conflicting or dirty files in Detail.
 # v1.12.0 (msys root and commit body): a Git-Bash-rewritten -RemoteRoot ending in /home/... is restored to the POSIX path before the action runs (ASCII NOTE on stderr); the git-sync-upload-ahead commit message carries the full %B (body and trailers) of every local commit in origin/<Branch>..HEAD.
 # v1.11.0 (dirty-worktree result): the dirty-worktree result of git-sync-upload-ahead comes after verify-published, so it carries verified=true, published_sha and local_aligned=false; git update-index -q --refresh runs before both status --porcelain checks so a stale index stat is not reported as dirty.
@@ -119,6 +120,8 @@
 #   git-archive-branches -RepoName -ClonePath -RemoteRoot -Branches a,b
 #   git-snapshot-backup  -RepoName -ClonePath -RemoteRoot [-Align]
 #   git-delete-branches  -RepoName -ClonePath -RemoteRoot -Branches a,b [-Bundle]
+#   py3-shim-install   [-ShimDir <dir>] [-PythonHome <dir>] [-AddToBashrc [-BashrcPath <file>]]
+#                      installs bash shims python3 and python (PYTHONHOME, PYTHONUTF8, /c/... arg conversion) for Git Bash
 
 param(
     [Parameter(Mandatory)]
@@ -128,7 +131,8 @@ param(
         'memory-read','memory-write','memory-list','memory-find','memory-update-index',
         'archive-move','executions-audit','guarded-replace',
         'git-sync-status','git-sync-ff','git-sync-test-merge','git-sync-upload-ahead','git-sync-branches',
-        'git-archive-branches','git-snapshot-backup','git-delete-branches'
+        'git-archive-branches','git-snapshot-backup','git-delete-branches',
+        'py3-shim-install'
     )]
     [string]$Action,
 
@@ -165,6 +169,12 @@ param(
     # with a short rule set is never forced to write a scratch file just to pass it in)
     [string]$RulesJson,
     [string]$RulesFile,
+
+    # py3-shim-install params
+    [string]$ShimDir,
+    [string]$PythonHome,
+    [switch]$AddToBashrc,
+    [string]$BashrcPath,
 
     # git-sync-status params
     [string]$RepoName,
@@ -1688,19 +1698,134 @@ function Do-GitSnapshotBackup {
     if (-not $result.ok) { exit 1 }
 }
 
+# -- py3-shim-install --------------------------------------------------------------------
+# Installs bash shims `python3` and `python` into a shim directory so Git Bash has a working python3 without a manual
+# PYTHONHOME or a rewritten script path. Each shim exports PYTHONHOME and PYTHONUTF8=1, converts an argument of the form
+# /<drive>/... to <drive>:/... with cygpath, and runs <PythonHome>/python.exe. -AddToBashrc puts the shim directory first
+# on PATH in ~/.bashrc inside a marker block (idempotent). Fails closed: python.exe not found -> ok:false, nothing written.
+
+function ConvertTo-PosixDrivePath([string]$WinPath) {
+    $p = $WinPath -replace '\\', '/'
+    if ($p -match '^([A-Za-z]):(.*)$') { $p = '/' + $Matches[1].ToLower() + $Matches[2] }
+    return $p
+}
+
+function Write-TextIfChanged([string]$Path, [string]$Text) {
+    $enc = New-Object System.Text.UTF8Encoding($false)
+    if (Test-Path -LiteralPath $Path -PathType Leaf) {
+        if ([IO.File]::ReadAllText($Path, $enc) -ceq $Text) { return 'unchanged' }
+    }
+    [IO.File]::WriteAllText($Path, $Text, $enc)
+    return 'written'
+}
+
+function Do-Py3ShimInstall {
+    $result = [ordered]@{ ok = $false; shim_dir = $null; python_home = $null; files = @(); bashrc = 'skipped'; verified = $false }
+
+    # 1. python home
+    $home3 = $PythonHome
+    if (-not $home3) {
+        $root = Join-Path $env:LOCALAPPDATA 'Programs\Python'
+        if (Test-Path -LiteralPath $root -PathType Container) {
+            $cands = @(Get-ChildItem -LiteralPath $root -Directory -Filter 'Python3*' -ErrorAction SilentlyContinue |
+                Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'python.exe') -PathType Leaf } |
+                Sort-Object { $n = ($_.Name -replace '[^0-9]', ''); if ($n) { [int]$n } else { 0 } } -Descending)
+            if ($cands.Count -gt 0) { $home3 = $cands[0].FullName }
+        }
+    }
+    if (-not $home3 -or -not (Test-Path -LiteralPath (Join-Path $home3 'python.exe') -PathType Leaf)) {
+        $result.reason = 'python-not-found'
+        $result.detail = if ($home3) { "no python.exe under $home3" } else { 'no Python3* install under LOCALAPPDATA\Programs\Python; pass -PythonHome' }
+        Write-Output ($result | ConvertTo-Json -Compress)
+        exit 1
+    }
+    $home3 = (Resolve-Path -LiteralPath $home3).ProviderPath.TrimEnd('\', '/')
+    $result.python_home = $home3
+
+    # 2. shim directory
+    $shim = if ($ShimDir) { $ShimDir } else { Join-Path $env:USERPROFILE '.claude\py3-shim' }
+    if (-not (Test-Path -LiteralPath $shim -PathType Container)) { New-Item -ItemType Directory -Path $shim -Force | Out-Null }
+    $shim = (Resolve-Path -LiteralPath $shim).ProviderPath.TrimEnd('\', '/')
+    $result.shim_dir = $shim
+
+    # 3. shim body (LF endings, no BOM)
+    $homeFwd = ($home3 -replace '\\', '/') -replace "'", "'\''"
+    $lines = @(
+        '#!/usr/bin/env bash',
+        '# generated by synology-agent-script py3-shim-install; do not edit',
+        "export PYTHONHOME='$homeFwd'",
+        'export PYTHONUTF8=1',
+        'args=()',
+        'for a in "$@"; do',
+        '  case "$a" in',
+        '    /[A-Za-z]/*) args+=("$(cygpath -m "$a")") ;;',
+        '    *) args+=("$a") ;;',
+        '  esac',
+        'done',
+        'exec "$PYTHONHOME/python.exe" "${args[@]}"'
+    )
+    $body = ($lines -join "`n") + "`n"
+    $files = @()
+    foreach ($n in @('python3', 'python')) {
+        $f = Join-Path $shim $n
+        $st = Write-TextIfChanged -Path $f -Text $body
+        $files += $f
+    }
+    $result.files = $files
+
+    # 4. bashrc
+    if ($AddToBashrc) {
+        $rc = if ($BashrcPath) { $BashrcPath } else { Join-Path $env:USERPROFILE '.bashrc' }
+        $existing = ''
+        if (Test-Path -LiteralPath $rc -PathType Leaf) { $existing = [IO.File]::ReadAllText($rc, (New-Object System.Text.UTF8Encoding($false))) }
+        if ($existing.Contains('py3-shim-install begin')) {
+            $result.bashrc = 'present'
+        } else {
+            $block = "# >>> py3-shim-install begin >>>`n" + 'export PATH="' + (ConvertTo-PosixDrivePath $shim) + ':$PATH"' + "`n# <<< py3-shim-install end <<<`n"
+            $prefix = ''
+            if ($existing.Length -gt 0 -and -not $existing.EndsWith("`n")) { $prefix = "`n" }
+            [IO.File]::WriteAllText($rc, $existing + $prefix + $block, (New-Object System.Text.UTF8Encoding($false)))
+            $result.bashrc = 'added'
+        }
+    }
+
+    # 5. verify with Git Bash (python3 on the shim dir only, PYTHONHOME unset)
+    $bash = Join-Path $env:ProgramFiles 'Git\bin\bash.exe'
+    if (-not (Test-Path -LiteralPath $bash -PathType Leaf)) {
+        $result.verified = 'skipped-no-git-bash'
+        $result.ok = $true
+    } else {
+        $prevHome = $env:PYTHONHOME
+        $prev = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+        try {
+            Remove-Item Env:\PYTHONHOME -ErrorAction SilentlyContinue
+            $out = & $bash -c ("PATH='" + (ConvertTo-PosixDrivePath $shim) + "':" + '$PATH; python3 -c ' + "'print(40+2)'") 2>&1
+        } finally {
+            $ErrorActionPreference = $prev
+            if ($null -ne $prevHome) { $env:PYTHONHOME = $prevHome }
+        }
+        $text = (@($out | ForEach-Object { "$_" }) -join "`n").Trim()
+        if ($text -eq '42') { $result.verified = $true; $result.ok = $true }
+        else { $result.reason = 'verify-failed'; $result.detail = $text }
+    }
+    Write-Output ($result | ConvertTo-Json -Compress)
+    if (-not $result.ok) { exit 1 }
+}
+
 # -- describe ------------------------------------------------------------------------
 
 function Do-Describe {
     $manifest = [ordered]@{
         name    = 'synology-agent-script'
-        version = 'v1.13.0'
+        version = 'v1.14.0'
         actions = @(
             'describe',
             'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',
             'memory-read','memory-write','memory-list','memory-find','memory-update-index',
             'archive-move','executions-audit','guarded-replace',
             'git-sync-status','git-sync-ff','git-sync-test-merge','git-sync-upload-ahead','git-sync-branches',
-            'git-archive-branches','git-snapshot-backup','git-delete-branches'
+            'git-archive-branches','git-snapshot-backup','git-delete-branches',
+            'py3-shim-install'
         )
     }
     Write-Output ($manifest | ConvertTo-Json -Compress)
@@ -1734,4 +1859,5 @@ switch ($Action) {
     'git-archive-branches'  { Do-GitArchiveBranches; break }
     'git-snapshot-backup'   { Do-GitSnapshotBackup; break }
     'git-delete-branches'   { Do-GitDeleteBranches; break }
+    'py3-shim-install'      { Do-Py3ShimInstall; break }
 }

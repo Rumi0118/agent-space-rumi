@@ -41,3 +41,5 @@ wrapper 的分支同步 action 現在就補
 
 > 預檢失敗或對齊失敗 都是失敗
 > 不要用 NOTE 粉飾太平
+
+> git-bash 沒有可用的 python3，每次要手動接 shim 加 PYTHONHOME（item todo-gitbash-python3-shim-pythonhome-20261102）：做成固定入口 py3-shim-install，自動找 Python313、設 PYTHONHOME／PYTHONUTF8，轉換 /c/... 腳本路徑後執行

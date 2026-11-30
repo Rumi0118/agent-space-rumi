@@ -316,7 +316,7 @@
 | 2026-10-29 | 發布後要手動接 merge-ff 與本機 clone 對齊，每次都是同一串固定動作 | [todo-sgb-publish-sync-sequence-helper-20261029](items/todo-sgb-publish-sync-sequence-helper-20261029.md) |
 | 2026-10-30 | 發布 helper 每次由 agent 手寫 PowerShell（FileMap／LF／BaseCommit），應固化成 backend 的一個 action | [todo-publish-helper-sync-upload-ahead-lf-normalize-20261030](items/todo-publish-helper-sync-upload-ahead-lf-normalize-20261030.md) |
 | 2026-11-02 | synology-git-backend 收到反斜線路徑參數時只印 banner、不報錯，應固定正規化或明確失敗 | [todo-sgb-backslash-path-args-silent-banner-only-20261102](items/todo-sgb-backslash-path-args-silent-banner-only-20261102.md) |
-| 2026-11-02 | git-bash 沒有可用的 python3，每次要手動接 shim 加 PYTHONHOME | [todo-gitbash-python3-shim-pythonhome-20261102](items/todo-gitbash-python3-shim-pythonhome-20261102.md) |
+| 2026-11-02 | git-bash 沒有可用的 python3，每次要手動接 shim 加 PYTHONHOME | [todo-gitbash-python3-shim-pythonhome-20261102](items/todo-gitbash-python3-shim-pythonhome-20261102/item.md) |
 | 2026-11-03 | 試算表寫入前後匯出比對每次手寫一支 openpyxl 比對腳本 | [todo-sheet-write-before-after-export-diff-20261103](items/todo-sheet-write-before-after-export-diff-20261103.md) |
 | 2026-11-03 | 把單一檔案推上游、不動 dirty／落後的 NAS working tree，每次都手打一串 git plumbing | [todo-upstream-single-file-plumbing-push-20261103](items/todo-upstream-single-file-plumbing-push-20261103.md) |
 | 2026-11-09 | todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109 | [todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109](items/todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109.md) |

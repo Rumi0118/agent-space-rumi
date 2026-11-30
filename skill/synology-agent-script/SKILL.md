@@ -1,7 +1,7 @@
 ---
 name: synology-agent-script
 description: Unified agent CLI for general local file operations on this machine (skills-* / memory-* / archive-move / guarded-replace / git-sync-* actions). Split out of synology-git-tools -- git-* and todo-* responsibilities live elsewhere (synology-git-backend.ps1 directly, or script-steward.ps1). Boundary: this script owns local file manipulation and plain (non-git) file transfer to NAS shares, plus the local-clone-vs-NAS sync orchestration (git-sync-*) that calls into the backend for its NAS-side leg; synology-git-backend.ps1 owns the git/ssh-backed mutations themselves. The two collaborate (e.g. skills-delete and git-sync-* both call into the backend) but don't duplicate each other's scope.
-version: v1.13.0
+version: v1.14.0
 metadata:
   asset_type: script
   asset_class: script
@@ -54,6 +54,7 @@ All actions are invoked via `synology-agent-script.ps1 -Action <name>`.
 - `git-archive-branches` -RepoName -ClonePath -RemoteRoot -Branches a,b
 - `git-delete-branches`  -RepoName -ClonePath -RemoteRoot -Branches a,b [-Bundle]
 - `git-snapshot-backup`  -RepoName -ClonePath -RemoteRoot [-Align]
+- `py3-shim-install`      [-ShimDir <dir>] [-PythonHome <dir>] [-AddToBashrc [-BashrcPath <file>]]
 
 **meta**
 - `describe` -- returns JSON: { name, version, actions[] }
@@ -83,6 +84,10 @@ and proved restorable; a branch that is not BUNDLED is never deleted (`not-on-na
 (NAS + upstream, sha-guarded), then the clone drops its own `<b>` and `origin/<b>`. Output: one JSON line
 `{ok, repo_name, deleted_count, failed_count, branches:[{name, state, sha, bundle?}]}`; `ok` needs every state RETIRED or ALREADY, else exit 1.
 Live test: `tests/git-archive-snapshot.tests.ps1 -Only D`.
+
+## py3-shim-install
+
+`py3-shim-install` (v1.14.0) gives Git Bash a working `python3` and `python`. It writes two extensionless bash shims into `-ShimDir` (default `~/.claude/py3-shim`). Each shim exports `PYTHONHOME` (the highest `%LOCALAPPDATA%\Programs\Python\Python3*` that holds `python.exe`, or `-PythonHome`) and `PYTHONUTF8=1`, converts any argument of the form `/<drive>/...` to `<drive>:/...` with `cygpath -m` (so a `/c/...` script path works under `MSYS_NO_PATHCONV=1`), then runs that `python.exe`. Install is idempotent: a file is rewritten only when its content differs. `-AddToBashrc` appends a marker block (`py3-shim-install begin` .. `end`) that puts the shim directory first on PATH in `-BashrcPath` (default `~/.bashrc`); the result field `bashrc` is `added`, `present` (marker already there, file untouched) or `skipped` (no `-AddToBashrc`, file never touched). A Git Bash check then runs `python3 -c 'print(40+2)'` with `PYTHONHOME` unset and expects 42. Output: one JSON line `{ok, shim_dir, python_home, files, bashrc, verified}`. Fail-closed: no `python.exe` found gives `{ok:false, reason:'python-not-found'}`, exit 1 and no file written; a failed Git Bash check gives `reason:'verify-failed'` and exit 1. Offline test: `tests/py3-shim-install.tests.ps1`.
 
 ## git-archive-branches / git-snapshot-backup
 
