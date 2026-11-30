@@ -63,7 +63,7 @@ P=/c/tmp/lq1102/py; export PYTHONHOME=$(cygpath -m /c/Users/User/AppData/Local/P
 6. 文件同步：`skill/synology-agent-script/SKILL.md` frontmatter `version: v1.14.0`，且 SKILL.md、README.md 都描述 `py3-shim-install`（含 `-ShimDir`、`-AddToBashrc`）；`USER-PROMPT.md` 附上本次使用者原話；evidence：`skill/synology-agent-script/tests/self/` 新增的內容斷言腳本（RED 先於修改）經 `run-self-tests.ps1` 為 GREEN。
 7. 先寫測試再實作：`py3-shim-install.tests.ps1` 與第 6 條的內容斷言腳本，在實作與文件修改前各跑一次為 RED（結束碼非 0，原因是 action 不存在或文件沒有描述），實作後 GREEN；evidence：`script/record-command.ps1` 把 RED 與 GREEN 輸出分別記進 item `## Session Log`。
 8. 既有測試不退化：基線紅名單固定存在 item 的 `## Baseline` 段（修改前跑完 wrapper `run-self-tests` 並把每個紅項名稱寫進該段，沒有紅項就寫「無」）；修改後 wrapper `run-self-tests` 的紅項必須全部列在 `## Baseline` 段，不在該段的紅項即為 no；wrapper 既有測試 `git-sync-upload-ahead.tests.ps1` 離線項結束碼 0；evidence：`script/record-command.ps1` 記進 item `## Session Log` 的輸出。
-9. 範圍限制：改動只動 `skill/synology-agent-script/**` 與 `project/synology-agent-script-maintain/**`；evidence：`git diff --name-only fe3a26dfb3aad77269919f1a30a1a20392244438..<本 item 最後一個實作發布 commit，記在 item State Tracker 分支表> -- skill project/synology-agent-script-maintain` 列出的路徑全在這兩個目錄內，記進 item `## Session Log`。
+9. 範圍限制：改動只動 `skill/synology-agent-script/**` 與 `project/synology-agent-script-maintain/**`；evidence：`git diff --name-only fe3a26dfb3aad77269919f1a30a1a20392244438..<本 item 最後一個實作發布 commit，記在 item State Tracker 分支表> -- skill project/synology-agent-script-maintain` 列出的路徑全在這兩個目錄內，記進 item `## Session Log`。；本次實際改動的檔案逐一列出：`script/synology-agent-script.ps1`、`tests/self/py3-shim-install-docs.ps1`、`tests/self/upload-ahead-binary-safe.ps1`、`tests/self/wrapper-failure-record-docs.ps1`（後兩個只更新版本釘選到 v1.14.0），全在 `skill/synology-agent-script/**` 內；文件與測試檔逐一列出：`SKILL.md`、`README.md`、`USER-PROMPT.md`、`tests/py3-shim-install.tests.ps1`
 10. 發布與部署後成立（總檢查在發布與安裝之後才跑）：變更已經 wrapper `git-sync-upload-ahead` 發布，backend `verify-published` 對本 run 的 commit 通過；`~/.claude/skills/synology-agent-script` 部署位置的 ps1 `describe` 版本為 `v1.14.0` 且 actions 含 `py3-shim-install`；evidence：`verify-published` 與 `describe` 輸出，記進 item `## Session Log`。
 11. 實機通過：在這台機器用部署位置的 wrapper 對預設 shim 目錄執行 `py3-shim-install -AddToBashrc`（預設 `-BashrcPath` 為使用者家目錄的 `.bashrc`）後，開一個新的 Git Bash（`bash -lc`）不手動設 PATH 與 PYTHONHOME，`python3 -c "print(40+2)"` 印 `42`，`command -v python3` 指到 shim 目錄；evidence：該指令輸出與驗證輸出記進 item `## Session Log`。
 
@@ -105,8 +105,11 @@ Wrapper `run-self-tests` before any change (cc37b5e6 tree, recorded in Session L
 
 ## State Tracker
 
-- 本地佇列：handoff 已完成（2026-12-01 collect 無 PASS 可回收，沒有待處理或處理中的 task，6 個 task 皆標撤下）；下一步：寫 Contract
-- 回收前不要自行製作
+| branch | state | note |
+| --- | --- | --- |
+| exec-20261201-py3-shim-install | COMPLETE | items=8; last implementation publish commit 05a1d6cd |
+
+- 下一步：check-references、run-self-tests、check-gate-ready、/gate-qa、結案
 
 ## Contract review log
 
@@ -335,3 +338,36 @@ SELF-TESTS: run=22 green=16 red=6
 SELF-TESTS-EXIT: 1
 ```
 exit=1
+
+Label: crit10-deployed-describe
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/synology-agent-script/script/synology-agent-script.ps1 -Action describe
+```text
+{"name":"synology-agent-script","version":"v1.14.0","actions":["describe","skills-drift","skills-sync-folder","skills-add","skills-delete","skills-init","skills-show-config","memory-read","memory-write","memory-list","memory-find","memory-update-index","archive-move","executions-audit","guarded-replace","git-sync-status","git-sync-ff","git-sync-test-merge","git-sync-upload-ahead","git-sync-branches","git-archive-branches","git-snapshot-backup","git-delete-branches","py3-shim-install"]}
+```
+exit=0
+
+Label: crit11-real-bash-login
+Recorded command: C:/Program Files/Git/bin/bash.exe -lc python3 -c "print(40+2)"; command -v python3
+```text
+/usr/bin/bash: -c: line 1: syntax error near unexpected token `('
+/usr/bin/bash: -c: line 1: `python3 -c print(40+2); command -v python3'
+```
+exit=2
+
+Label: crit11-real-bash-login-2
+Recorded command: C:/Program Files/Git/bin/bash.exe -l C:/tmp/apr/crit11.sh
+```text
+42
+/c/Users/User/.claude/py3-shim/python3
+PYTHONHOME_unset_in_parent=unset
+```
+exit=0
+
+Label: crit10-verify-published
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/synology-git-backend/synology-git-backend.ps1 -Action verify-published -RemoteHost rumi725p.synology.me -Port 23231 -SshUser root -SshKey C:/Users/User/.ssh/id_ed25519 -RemoteRoot /home/jenkins/agent-space-rumi -Commit 05a1d6cd -BranchName master
+```text
+main tree (jenkins host) HEAD:  05a1d6cd6df6ac3768193281b2a0e4df9e15e3e3
+upstream (origin) tip:  05a1d6cd6df6ac3768193281b2a0e4df9e15e3e3
+OK verify-published: commit 05a1d6cd6df6ac3768193281b2a0e4df9e15e3e3 is in origin/master (05a1d6cd6df6ac3768193281b2a0e4df9e15e3e3).
+```
+exit=0
