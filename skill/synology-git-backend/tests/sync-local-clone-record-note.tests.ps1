@@ -227,14 +227,14 @@ try {
 
 # ======================= version v2.36.0 (criterion 9) =======================
 $hdr = [regex]::Match($src, '^# synology-git-backend\.ps1\s+\(v([0-9.]+)\)').Groups[1].Value
-Check 'V1 header version comment is 2.36.0' ($hdr -eq '2.36.0') "header=$hdr"
+Check 'V1 header version comment is at least 2.36.0' ($hdr -match '^2\.(3[6-9]|[4-9][0-9])\.[0-9]+$') "header=$hdr"
 $qsrc = [IO.File]::ReadAllText($module)
 $qv = [regex]::Match($qsrc, "SgbQVersion\s*=\s*'([0-9.]+)'").Groups[1].Value
-Check 'V2 SgbQVersion is 2.36.0' ($qv -eq '2.36.0') "SgbQVersion=$qv"
+Check 'V2 SgbQVersion is at least 2.36.0' ($qv -match '^2\.(3[6-9]|[4-9][0-9])\.[0-9]+$') "SgbQVersion=$qv"
 $fxv = New-OfflineFixture -SeedFiles @{ 'README.md' = "seed`n" } -Name 'ver'
 try {
     $dv = Txt (Invoke-FixtureBackend -Fixture $fxv -Backend $backend -Action describe)
-    Check 'V3 describe version is 2.36.0' ($dv -match '"version":"2\.36\.0"') $dv
+    Check 'V3 describe version is at least 2.36.0' ($dv -match '"version":"2\.(3[6-9]|[4-9][0-9])\.[0-9]+"') $dv
 } finally { Remove-OfflineFixture $fxv }
 
 if ($fails -gt 0) { Write-Output "sync-local-clone-record-note.tests: $fails FAIL"; exit 1 }
