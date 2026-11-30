@@ -278,7 +278,7 @@
 | 2026-11-29 | 2026-11-29 gate-qa round 3 PASS; backend v2.37.0 snapshot-backup, sas v1.10.0 git-snapshot-backup verified, git-fix v0.6.1 | [archive/done-git-fix-snapshot-backup-branch-20261103/item.md](archive/done-git-fix-snapshot-backup-branch-20261103/item.md) |
 | 2026-11-29 | 2026-11-29 gate-qa PASS round 2 of cycle 2, three-layer branch compare acceptance | [archive/done-git-fix-three-layer-branch-compare-script-20261103/item.md](archive/done-git-fix-three-layer-branch-compare-script-20261103/item.md) |
 
-## 待辦索引表（58 項）
+## 待辦索引表（59 項）
 
 排序（2026-11-27 review-5／review-7）：【首要】permissions-organize 排第一（使用者指定首要；review-7 已寫執行指示並授權），其後依序為下表各列。
 
@@ -342,6 +342,7 @@
 | 2026-11-29 | project-run / 本專案：archive_item 缺口那輪順手發現的側項目 | [todo-project-run-side-findings-from-archive-item-gap-20261129](items/todo-project-run-side-findings-from-archive-item-gap-20261129.md) |
 | 2026-11-29 | synology-agent-script SKILL.md 內嵌具體路徑，違反 asset-set 第 4 節 | [todo-skill-md-embedded-concrete-paths-20261129](items/todo-skill-md-embedded-concrete-paths-20261129.md) |
 | 2026-11-29 | todo-git-sync-branches-nas-behind-upstream-no-ff-action-20261129 | [todo-git-sync-branches-nas-behind-upstream-no-ff-action-20261129](items/todo-git-sync-branches-nas-behind-upstream-no-ff-action-20261129.md) |
+| 2026-11-30 | todo-git-publish-staged-dir-action-no-local-clone-20261130 | [todo-git-publish-staged-dir-action-no-local-clone-20261130](items/todo-git-publish-staged-dir-action-no-local-clone-20261130.md) |
 
 ## Blockers
 
