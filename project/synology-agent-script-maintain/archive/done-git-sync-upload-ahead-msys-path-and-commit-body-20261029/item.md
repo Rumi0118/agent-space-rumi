@@ -711,26 +711,50 @@ n retry.
 ```
 exit=1
 
+Label: publish-out
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/agent-space-rumi/skill/synology-agent-script/script/synology-agent-script.ps1 -Action git-sync-upload-ahead -RepoName agent-space-rumi -ClonePath C:\Users\User\.claude\agent-space-rumi -RemoteRoot /home/jenkins/agent-space-rumi -Branch master -TempWorktree
+```text
+Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hosts.
+Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hosts.
+Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hosts.
+To git.synology.inc:rumilu/agent-space-rumi.git
+   73f59e80..f0b8f828  HEAD -> master
+Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hosts.
+Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hosts.
+Warning: Permanently added 'git.synology.inc' (ED25519) to the list of known hosts.
+{"ok":false,"repo_name":"agent-space-rumi","branch":"master","reason":"dirty-worktree","published_sha":"f0b8f828c48fb2fdbf5e07da717868ce035eb063","message":"git-sync-upload-ahead: upload to NAS succeeded and is verified on upstream (f0b8f828c48fb2fdbf5e07da717868ce035eb063); local working tree is dirty -- stopping before local alignment, no checkout -B performed. Dirty files: ?? project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029-split-c1/, ?? project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029-split-c3/, ?? project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029-split-c4/, ?? project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029-split-c5/, ?? project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029-split-c6/, ?? project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029-split-c7/, ?? project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029-split-c8/, ?? project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029-split/out/, ?? project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029-split/prl-run.log, ?? project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029-split/review.tsv, ?? project/synology-agent-script-maintain/items/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029/_audit.log","verified":true,"local_aligned":false,"upstream_tip":"f0b8f828c48fb2fdbf5e07da717868ce035eb063","dirty_files":["?? project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029-split-c1/","?? project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029-split-c3/","?? project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029-split-c4/","?? project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029-split-c5/","?? project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029-split-c6/","?? project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029-split-c7/","?? project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029-split-c8/","?? project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029-split/out/","?? project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029-split/prl-run.log","?? project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029-split/review.tsv","?? project/synology-agent-script-maintain/items/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029/_audit.log"]}
+```
+exit=0
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Label: skill-tests-self
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/agent-framework/skills/execute-item/script/run-self-tests.ps1 -AssetPath C:/Users/User/.claude/agent-space-rumi/skill/synology-agent-script
+```text
+GREEN archive-move-cwd-guard.ps1
+GREEN archive-move-dest-config.ps1
+GREEN executions-audit.ps1
+GREEN get-config-backfills-missing-fields.ps1
+RED local-readme-matches-remote-noop-confirmed.ps1: reads outside the repo ('C:\ClaudeCode\tmp\item51-merge-draft\remote-check'); a self-test only reads files committed inside the repo
+RED nas-leg-msys-warning.ps1: reads outside the repo ('C:/Program'); a self-test only reads files committed inside the repo
+GREEN nas-unreachable-classification.ps1
+RED ps1-ascii-and-portability.ps1: reads outside the repo ('C:\\\\Users\\\\[A-Za-z0-9_'); a self-test only reads files committed inside the repo
+GREEN readme-describe-manifest-actions.ps1
+GREEN readme-shared-config-backend-transport.ps1
+GREEN readme-skills-actions-and-delete-archive.ps1
+GREEN script-version-v1-3-8.ps1
+RED skill-md-seven-classifications.ps1: reads outside the repo ('C:\\\\Users\\\\[A-Za-z0-9_'); a self-test only reads files committed inside the repo
+RED synology-git-backend-invariants-reverified.ps1: reads outside the repo ('C:\Users\Synology\.claude\skills\synology-git-backend'); a self-test only reads files committed inside the repo
+GREEN upload-ahead-binary-safe.ps1
+GREEN upload-ahead-dirty-verified.ps1
+GREEN upload-ahead-msys-root-and-commit-body.ps1
+RED upload-ahead-publish-chain.ps1: exit code 1: FAIL: describe actions differ from the v1.3.9 list: [describe,skills-drift,skills-sync-folder,skills-add,skills-delete,skills-init,skills-show-config,memory-rea
+GREEN upload-base-real-tip.ps1
+GREEN upload-guard-wrapper-base-commit.ps1
+GREEN wrapper-failure-record-docs.ps1
+SELF-TESTS: run=21 green=15 red=6
+SELF-TESTS-EXIT: 1
+```
+exit=1
+- PROJECT-RUN-MARK: end kind=DONE at=2026-12-01T03:20:17+08:00
 
 ## Handoff record
 
@@ -843,3 +867,36 @@ contract-review-3 | yes | evidence: item.md criteria 1-14 each state where to lo
 Verdict: PASS (round 1, all three questions yes)
 Script output (exit 0): PASS: round 1, all three questions yes; the Contract is fixed for the run
 Contract hash at PASS: 989536c04380976a
+
+## Final check log
+
+### Final check round 1
+
+```text
+qa-15.1 | yes | evidence: item.md:156-161 last green-msys-self block exit=0; tests/self/upload-ahead-msys-root-and-commit-body.ps1 covers cases a, b, c | deviation:
+qa-15.2 | yes | evidence: item.md:145-154 last red-msys-self exit=1 above item.md:156-161 last green-msys-self exit=0 | deviation:
+qa-15.3 | yes | evidence: item.md:163-171 last red-body-live exit=1 above item.md:183-189 last green-body-live exit=0 | deviation:
+qa-15.4 | yes | evidence: item.md:173-181 last red-msys-live exit=1 above item.md:191-197 last green-msys-live exit=0 | deviation:
+qa-15.5 | yes | evidence: item.md:213-353 last green-upload-ahead-all block ends PASS exit=0 | deviation:
+qa-15.6 | yes | evidence: item.md:729-756 last skill-tests-self block has 6 REDs, all 6 named in baseline-self block item.md:117-143 | deviation:
+qa-15.7 | yes | evidence: item.md:590-606 last scope-files block, all 12 paths in the Contract output list item.md:64 | deviation:
+qa-15.8 | yes | evidence: item.md:206-211 last ascii block exit=1 with no output lines | deviation:
+qa-15.9 | yes | evidence: item.md:586 CHECK-REFERENCES: exit=0 paths=9 files=21, block exit=0 at item.md:588 | deviation:
+qa-15.10 | yes | evidence: item.md:714-727 last publish-out block contains "verified":true | deviation:
+qa-15.11 | yes | evidence: item.md:608-615 contract-commit-evidence lists only the item file; item.md:617-663 COMMIT 1faf519d before COMMIT 61c20b10 | deviation:
+qa-15.12 | yes | evidence: Contract item.md:79 requires only that this last round be recorded; no earlier record is missing | deviation:
+qa-15.13 | yes | evidence: Contract item.md:60-64 stays within synology-agent-script; no skill/synology-git-backend path changed (item.md:590-606) | deviation:
+qa-15.14 | yes | evidence: State Tracker item.md:103 matches the local queue table item.md:36-45 | deviation:
+qa-16 | yes | evidence: item.md:51-56 verbatim instruction against the table item.md:85-92; check-contract-ready GREEN item.md:665-670 | deviation:
+qa-17 | yes | evidence: item.md:99-101 branch exec-20261201-upload-ahead-msys-root-body; _audit.log COMPLETE items=8 and executions/_audit.log line 351 | deviation:
+qa-18 | yes | evidence: v1.12.0 in SKILL.md and script; skill-tests-self-5 run=21 green=15 red=6, same six REDs as baseline-self; check-references-all exit=0 | deviation:
+qa-19 | yes | evidence: git diff 73f59e80..HEAD shows 9 files, all in the Contract output list item.md:64 | deviation:
+qa-20 | yes | evidence: STATE.md:315 pending row links the item folder, prefix todo- matches | deviation:
+qa-21 | yes | evidence: diff of 61c20b10 and e93ac461; no verification removed, only the new self-test and two live scenarios the Contract requires | deviation:
+note | the last publish-out block shows ok:false reason dirty-worktree local_aligned:false because untracked delegate files exist; criterion 10 asks only for verified:true | evidence: item.md:725
+note | version regexes in three old self-tests were widened to v1.1[0-9], wider than the Contract's v1.12 | evidence: tests/self/executions-audit.ps1, wrapper-failure-record-docs.ps1, upload-ahead-binary-safe.ps1
+note | the check-references-all -Paths lists only the 9 skill paths and omits STATE.md and the item folder | evidence: item.md:500-501
+```
+
+Verdict: PASS (round 1, all 20 questions yes)
+Script output (exit 0): PASS: round 1, all 20 questions yes; go on to the closeout (project-run SKILL section 9)
