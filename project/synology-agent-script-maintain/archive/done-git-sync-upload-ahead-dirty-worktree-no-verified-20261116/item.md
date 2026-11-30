@@ -3707,19 +3707,35 @@ SELF-TESTS-EXIT: 1
 ```
 exit=1
 
+Label: publish-out
+```text
+{"ok":true,"repo_name":"agent-space-rumi","branch":"master","uploaded":["project/synology-agent-script-maintain/STATE.md","project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-dirty-worktree-no-verified-20261116-split/out/split.tsv","project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-dirty-worktree-no-verified-20261116-split/prl-run.log","project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-dirty-worktree-no-verified-20261116-split/review.tsv","project/synology-agent-script-maintain/items/todo-git-sync-upload-ahead-dirty-worktree-no-verified-20261116/_audit.log","project/synology-agent-script-maintain/items/todo-git-sync-upload-ahead-dirty-worktree-no-verified-20261116/item.md","skill/synology-agent-script/README.md","skill/synology-agent-script/SKILL.md","skill/synology-agent-script/script/synology-agent-script.ps1","skill/synology-agent-script/tests/git-sync-upload-ahead.tests.ps1","skill/synology-agent-script/tests/self/executions-audit.ps1","skill/synology-agent-script/tests/self/upload-ahead-binary-safe.ps1","skill/synology-agent-script/tests/self/upload-ahead-dirty-verified.ps1","skill/synology-agent-script/tests/self/wrapper-failure-record-docs.ps1"],"deleted":["project/synology-agent-script-maintain/items/todo-git-sync-upload-ahead-dirty-worktree-no-verified-20261116.md"],"head_sha":"5860a080897e7ea193e8425862270f0790b5372b","published_sha":"5860a080897e7ea193e8425862270f0790b5372b","upstream_tip":"5860a080897e7ea193e8425862270f0790b5372b","verified":true,"message":"git-sync-upload-ahead: uploaded 14 file(s), deleted 1 file(s) for agent-space-rumi (master); published 5860a080897e7ea193e8425862270f0790b5372b verified on upstream; local aligned onto origin/master (5860a080897e7ea193e8425862270f0790b5372b)"}
+```
 
+Label: contract-commit-evidence
+Recorded command: git -C C:/Users/User/.claude/agent-space-rumi show --name-status --format=%H %ci %s b7efae29
+```text
+b7efae2912ece190155a7244658573cb8438035d 2026-11-29 08:21:09 +0800 Contract for upload-ahead dirty-worktree verified item, with step 0 handoff artifacts
 
+A	project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-dirty-worktree-no-verified-20261116-split/out/split.tsv
+A	project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-dirty-worktree-no-verified-20261116-split/prl-run.log
+A	project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-dirty-worktree-no-verified-20261116-split/review.tsv
+M	project/synology-agent-script-maintain/items/todo-git-sync-upload-ahead-dirty-worktree-no-verified-20261116.md
+```
+exit=0
 
-
-
-
-
-
-
-
-
-
-
+Label: contract-commit-order
+Recorded command: git -C C:/Users/User/.claude/agent-space-rumi log --no-walk --format=%h %ci %s b7efae29 48c0b311 d6e4c4bf a934220a 158c5c2f 1eae5860
+```text
+1eae5860 2026-11-30 11:01:19 +0800 synology-agent-script v1.11.0: dirty-worktree result carries verified, refresh index stat before status
+158c5c2f 2026-11-29 15:07:43 +0800 Contract amend: name SKILL.md, README.md and three version-pinned self-tests in outputs
+a934220a 2026-11-29 08:26:13 +0800 Contract review log for dirty-worktree verified item (PASS round 2)
+d6e4c4bf 2026-11-29 08:25:03 +0800 Contract amend: criterion 6 names baseline-self record (review round 1)
+48c0b311 2026-11-29 08:23:00 +0800 Convert dirty-worktree verified item to item folder
+b7efae29 2026-11-29 08:21:09 +0800 Contract for upload-ahead dirty-worktree verified item, with step 0 handoff artifacts
+```
+exit=0
+- PROJECT-RUN-MARK: end kind=DONE at=2026-12-01T01:59:42+08:00
 
 ## Contract review log
 
@@ -3763,3 +3779,99 @@ contract-review-3 | yes | evidence: item.md:68, item.md:69, item.md:74, item.md:
 Verdict: PASS (round 1, all three questions yes)
 Script output (exit 0): PASS: round 1, all three questions yes; the Contract is fixed for the run
 Contract hash at PASS: 7eddc4093a080b7c
+
+## Final check log
+
+### Final check round 1
+
+```text
+qa-15.1 | yes | evidence: item.md:167-172 green-dirty-self exit=0; self-test has assertions (a)-(d); script v1.11.0 consistent at script:1, script:1645, SKILL.md:4; ascii grep no output | deviation:
+qa-15.2 | yes | evidence: item.md:141-154 red-dirty-self exit=1 before item.md:167-172 green-dirty-self exit=0 | deviation:
+qa-15.3 | yes | evidence: item.md:156-165 red-dirty-live exit=1; item.md:174-181 green-dirty-live exit=0 with verified:true and published_sha | deviation:
+qa-15.4 | yes | evidence: item.md:183-190 green-stale-live exit=0, verified:true; stale-stat-not-dirty scenario asserts local HEAD equals NAS tip | deviation:
+qa-15.5 | yes | evidence: item.md:192-332 green-upload-ahead-all PASS exit=0 | deviation:
+qa-15.6 | yes | evidence: last skill-tests-self block item.md:3682-3708 has 6 FAILs, all named in baseline-self item.md:114-139 | deviation:
+qa-15.7 | yes | evidence: git show --stat 5860a080 lists only Contract-allowed paths; b03f5ce6 only item.md | deviation:
+qa-15.8 | yes | evidence: last ascii block item.md:3585-3590 exit=1 no output; independent re-run on 6 .ps1 files no output | deviation:
+qa-15.9 | yes | evidence: item.md:3592-3680 check-references-all exit=0 paths=8 files=21 | deviation:
+qa-15.10 | yes | evidence: item.md:3710-3713 publish-out has verified:true, published_sha equals upstream_tip 5860a080 | deviation:
+qa-15.11 | no | evidence: git show 7bf0beb9 and git log -S find the Contract first at 5860a080 together with outputs | deviation: the Contract-alone commit b7efae29 was squashed away by the upstream sync and is no longer on any branch
+qa-15.12 | no | evidence: no gate round recorded in item.md at that time; 15.11 no | deviation: 15.11 not satisfied and no recorded round
+qa-15.13 | no | evidence: no qa-16/qa-19 record in item.md at that time | deviation: no recorded yes for qa-16 and qa-19
+qa-15.14 | yes | evidence: item.md:29-39 one row recovered, eight cancelled, none pending; item.md:91 | deviation:
+qa-16 | yes | evidence: item.md:45-51 vs 78-85; contract-ready GREEN 14 criteria | deviation:
+qa-17 | yes | evidence: branch table item.md; _audit.log COMPLETE items=8 | deviation:
+qa-18 | yes | evidence: last skill-tests-self run=20 green=14 red=6, same 6 reds as baseline-self; check-references exit=0 | deviation:
+qa-19 | yes | evidence: all commits within Contract outputs; product unchanged after 5860a080 | deviation:
+qa-20 | yes | evidence: STATE.md:290 todo row; STATE.md:43 merged row | deviation:
+qa-21 | yes | evidence: three old self-tests only loosen version match; one new self-test maps to criterion 1; no new refusal condition | deviation:
+note | 15.11: upstream sync squashes the Contract-alone commit (b7efae29 unreachable now); the object still exists locally and is recorded in item.md blocks contract-commit-evidence and contract-commit-order. | evidence: item.md contract-commit-evidence and gate round records
+note | 15.12 and 15.13 are circular in a first round: they need a recorded round with qa-16 and qa-19 yes. | evidence: item.md contract-commit-evidence and gate round records
+note | The stale README v2.26.0 line is a known backlog item, not handled here. Skill USER-PROMPT.md not appended because the basis is the /auto-project-run instruction. | evidence: item.md contract-commit-evidence and gate round records
+```
+
+Verdict: CONTINUE (round 1, no on qa-15.11,qa-15.12,qa-15.13)
+Script output (exit 1): CONTINUE: round 1, no on qa-15.11,qa-15.12,qa-15.13; redo only the branches owning the no questions, then a new fresh agent reruns the whole final check and its lines are recorded here
+
+### Final check round 2
+
+```text
+qa-15.1 | yes | evidence: self-test rerun PASS exit 0; item.md:167-172 green-dirty-self exit=0; v1.11.0 consistent in script, SKILL.md:4 | deviation:
+qa-15.2 | yes | evidence: item.md:141-154 red-dirty-self exit=1 before item.md:167-172 green-dirty-self exit=0 | deviation:
+qa-15.3 | yes | evidence: item.md:156-165 red-dirty-live exit=1; item.md:174-181 green-dirty-live exit=0 with verified and published_sha | deviation:
+qa-15.4 | yes | evidence: item.md:183-190 green-stale-live exit=0 PASS stale-stat-not-dirty | deviation:
+qa-15.5 | yes | evidence: item.md:192-332 green-upload-ahead-all PASS exit=0 | deviation:
+qa-15.6 | yes | evidence: item.md:3682-3708 run=20 green=14 red=6, all 6 in baseline-self item.md:114-139 | deviation:
+qa-15.7 | yes | evidence: git show --name-status 5860a080 and intermediate commits, all paths within Contract outputs | deviation:
+qa-15.8 | yes | evidence: item.md:3585-3590 ascii exit=1 no output; independent rerun no output | deviation:
+qa-15.9 | yes | evidence: item.md:3592-3680 check-references-all exit=0 paths=8 files=21 | deviation:
+qa-15.10 | yes | evidence: item.md:3710-3713 publish-out verified:true published_sha equals upstream_tip | deviation:
+qa-15.11 | yes | evidence: b7efae29 holds only delegate artifacts and item.md and precedes RED/GREEN commits; item.md:3715-3738 contract-commit-evidence and contract-commit-order | deviation:
+qa-15.12 | no | evidence: item.md:3786-3815 the only recorded gate round has no on qa-15.11, qa-15.12, qa-15.13 | deviation: last recorded round is not all yes
+qa-15.13 | yes | evidence: item.md:3803 and 3806 qa-16 and qa-19 yes | deviation:
+qa-15.14 | yes | evidence: item.md:29-39 one recovered, eight cancelled, none pending; item.md:91 | deviation:
+qa-16 | yes | evidence: item.md:45-51 against item.md:78-85; contract-ready GREEN 14 criteria 4 rows | deviation:
+qa-17 | yes | evidence: item.md:94-96 branch table; _audit.log:1 COMPLETE items=8 | deviation:
+qa-18 | yes | evidence: item.md:3682-3708 red=6 same as baseline-self; check-references exit=0 item.md:3678 | deviation:
+qa-19 | yes | evidence: git show --stat 5860a080 all within Contract; no synology-git-backend path | deviation:
+qa-20 | yes | evidence: STATE.md:290 todo row; STATE.md:43 merged row | deviation:
+qa-21 | yes | evidence: diff 7bf0beb9..5860a080 only loosens version match, no new mechanism | deviation:
+note | Skill USER-PROMPT.md not appended: the basis is a command-generated instruction, asset-set Completion step 6 not triggered | evidence: item.md:43-51
+note | Other actions Get-LocalGitLeg and Do-GitSyncFf lack update-index refresh; outside Contract | evidence: script/synology-agent-script.ps1:679 and :832
+note | 15.12 is circular: it needs a recorded all-yes final round | evidence: item.md:3786-3815
+```
+
+Verdict: CONTINUE (round 2, no on qa-15.12)
+Script output (exit 1): CONTINUE: round 2, no on qa-15.12; redo only the branches owning the no questions, then a new fresh agent reruns the whole final check and its lines are recorded here
+
+### Final check round 3
+
+```text
+qa-15.1 | yes | evidence: self-test rerun PASS exit 0; item.md:167-172 green-dirty-self exit=0; v1.11.0 in script:1, script:1645, SKILL.md:4 | deviation:
+qa-15.2 | yes | evidence: item.md:141-154 red-dirty-self exit=1 before item.md:167-172 green-dirty-self exit=0 | deviation:
+qa-15.3 | yes | evidence: item.md:156-165 red-dirty-live exit=1; item.md:174-181 green-dirty-live exit=0 | deviation:
+qa-15.4 | yes | evidence: item.md:183-190 green-stale-live exit=0; tests/git-sync-upload-ahead.tests.ps1:797 stale-stat-not-dirty | deviation:
+qa-15.5 | yes | evidence: item.md:192-332 green-upload-ahead-all exit=0 | deviation:
+qa-15.6 | yes | evidence: item.md:3682-3708 run=20 green=14 red=6, all in baseline-self item.md:114-139 | deviation:
+qa-15.7 | yes | evidence: git show --name-only 5860a080 and b03f5ce6, all within Contract outputs | deviation:
+qa-15.8 | yes | evidence: item.md:3585-3590 ascii exit=1 no output; independent rerun no output | deviation:
+qa-15.9 | yes | evidence: item.md:3592-3680 check-references-all exit=0 | deviation:
+qa-15.10 | yes | evidence: item.md:3710-3713 publish-out verified:true published_sha equals upstream_tip | deviation:
+qa-15.11 | yes | evidence: b7efae29 holds only delegate artifacts and item.md, precedes RED/GREEN; item.md:3715-3737 contract-commit-evidence and contract-commit-order | deviation:
+qa-15.12 | yes | evidence: earlier rounds recorded at item.md:3786-3815 and item.md:3817-3846; every other question yes this round | deviation:
+qa-15.13 | yes | evidence: item.md:3803 and 3806 qa-16 and qa-19 yes; no synology-git-backend path touched | deviation:
+qa-15.14 | yes | evidence: item.md:29-39 one recovered, eight cancelled, none pending; item.md:91 | deviation:
+qa-16 | yes | evidence: item.md:45-51 against item.md:78-85; contract-ready GREEN 14 criteria 4 rows | deviation:
+qa-17 | yes | evidence: item.md:94-96 branch table; _audit.log:1 COMPLETE items=8 | deviation:
+qa-18 | yes | evidence: item.md:3682-3708 same 6 reds as baseline-self; check-references exit=0 item.md:3592-3680 | deviation:
+qa-19 | yes | evidence: git show --stat 5860a080 all within Contract outputs; no synology-git-backend path | deviation:
+qa-20 | yes | evidence: STATE.md:290 todo row; STATE.md:43 merged row | deviation:
+qa-21 | yes | evidence: diff 5860a080 only loosens version match, no new mechanism | deviation:
+note | Live tests 15.3-15.5 were not rerun by the reviewer because they touch the NAS; judged from recorded blocks | evidence: item.md:156-332
+note | Get-LocalGitLeg and Do-GitSyncFf lack update-index refresh; outside Contract | evidence: script/synology-agent-script.ps1:679 and :832
+note | b7efae29 squashed away by upstream sync, kept only as a local object and in item records | evidence: item.md:3715-3737
+note | Skill USER-PROMPT.md not appended: basis is a command-generated instruction | evidence: item.md:43-51
+```
+
+Verdict: PASS (round 3, all 20 questions yes)
+Script output (exit 0): PASS: round 3, all 20 questions yes; go on to the closeout (project-run SKILL section 9)
