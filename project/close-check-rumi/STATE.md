@@ -527,7 +527,7 @@
 | [agent-space-rumi 暫存分支 tmp-local-5d64 以 bundle 關閉（併發 close-check 造成 rebase 衝突的殘留）](items/close-check-rumi-item-20261128-011500-7f3a-space-tmp-branch-bundled-concurrent-close-check.md) | pending |
 | [NAS SSH 中斷，web-ui systematize 的 23 個 commit 與四 repo 三層同步無法完成](archive/close-check-rumi-item-20261128-135500-a4c9-nas-ssh-down-web-ui-systematize-unpublished.md) | resolved 2026-11-30：web-ui systematize 以 squash 發布為 agent-workspace 9aeedcd1（verify-published OK、NAS 主 tree 對齊）；他人未發布內容見 7be2 item |
 | [web-ui 專案他人未發布內容存成 4 個 backup/pre-sync 分支，需遷移到新版 items/ 結構](items/close-check-rumi-item-20261130-062000-7be2-web-ui-peer-wip-backup-branches.md) | pending |
-| [check-state-items-consistency.ps1 的 LEFTOVER 檢查誤報 items/README.md（腳本未排除 README）](items/close-check-rumi-item-20261130-065500-c3d1-consistency-script-leftover-readme.md) | pending |
+| [check-state-items-consistency.ps1 的 LEFTOVER 檢查誤報 items/README.md（腳本未排除 README）](archive/close-check-rumi-item-20261130-065500-c3d1-consistency-script-leftover-readme.md) | resolved 2026-11-30：reverify RESOLVED（腳本已排除 README.md，grep readme 命中 >0） |
 | [2026-11-28 以 bundle 收尾的三條分支（保存路徑紀錄）](items/close-check-rumi-item-20261128-193555-75fa-closed-branches-bundles-20261128.md) | pending |
 | [併發 session 進行中：NAS agent-workspace 9 個未提交檔與 aw／space 五＋二條 backup 分支本輪未對齊](archive/close-check-rumi-item-20261128-193555-79e6-concurrent-session-nas-dirty-and-backup-branches-not-aligned.md) | 已解決（2026-11-29：reverify.py 三項檢查皆 RESOLVED，NAS agent-workspace 主樹乾淨、space 兩條 backup 分支已以 -Bundle 封存後刪除；agent-workspace 的 backup 分支另由本輪新 item 追蹤） |
 | [對齊進行中的 clone 讓上游 e440b8b 的 asset-set-command manifest 條目遺失（已補回 21594e6c）](items/close-check-rumi-item-20261128-193555-e8ce-align-in-progress-clone-lost-manifest-entry.md) | pending |
