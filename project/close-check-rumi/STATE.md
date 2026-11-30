@@ -526,7 +526,7 @@
 | [agent-framework 本機 clone 有進行中 session 的 simply-check WIP，落後上游 2 個 commit，本輪未對齊](archive/close-check-rumi-item-20261128-005800-b1ca-framework-clone-simply-check-wip-live-session.md) | 已解決（2026-11-28 reverify.py RESOLVED：該 clone 的 simply-check 修改與未追蹤檔內容與 origin/master ecbb3e7 一致，已清除並 ff 對齊，status 乾淨） |
 | [agent-space-rumi 暫存分支 tmp-local-5d64 以 bundle 關閉（併發 close-check 造成 rebase 衝突的殘留）](items/close-check-rumi-item-20261128-011500-7f3a-space-tmp-branch-bundled-concurrent-close-check.md) | pending |
 | [NAS SSH 中斷，web-ui systematize 的 23 個 commit 與四 repo 三層同步無法完成](archive/close-check-rumi-item-20261128-135500-a4c9-nas-ssh-down-web-ui-systematize-unpublished.md) | resolved 2026-11-30：web-ui systematize 以 squash 發布為 agent-workspace 9aeedcd1（verify-published OK、NAS 主 tree 對齊）；他人未發布內容見 7be2 item |
-| [web-ui 專案他人未發布內容存成 4 個 backup/pre-sync 分支，需遷移到新版 items/ 結構](items/close-check-rumi-item-20261130-062000-7be2-web-ui-peer-wip-backup-branches.md) | pending |
+| [web-ui 專案他人未發布內容存成 4 個 backup/pre-sync 分支，需遷移到新版 items/ 結構](archive/close-check-rumi-item-20261130-062000-7be2-web-ui-peer-wip-backup-branches.md) | resolved 2026-12-01：四條 backup/pre-sync-20261130-* 分支已以 bundle 封存於 /home/jenkins/git-bundles/agent-workspace/ 並三層刪除；reverify.py 判 RESOLVED |
 | [check-state-items-consistency.ps1 的 LEFTOVER 檢查誤報 items/README.md（腳本未排除 README）](archive/close-check-rumi-item-20261130-065500-c3d1-consistency-script-leftover-readme.md) | resolved 2026-11-30：reverify RESOLVED（腳本已排除 README.md，grep readme 命中 >0） |
 | [2026-11-28 以 bundle 收尾的三條分支（保存路徑紀錄）](items/close-check-rumi-item-20261128-193555-75fa-closed-branches-bundles-20261128.md) | pending |
 | [併發 session 進行中：NAS agent-workspace 9 個未提交檔與 aw／space 五＋二條 backup 分支本輪未對齊](archive/close-check-rumi-item-20261128-193555-79e6-concurrent-session-nas-dirty-and-backup-branches-not-aligned.md) | 已解決（2026-11-29：reverify.py 三項檢查皆 RESOLVED，NAS agent-workspace 主樹乾淨、space 兩條 backup 分支已以 -Bundle 封存後刪除；agent-workspace 的 backup 分支另由本輪新 item 追蹤） |
@@ -534,12 +534,13 @@
 | [agent-workspace：4 條備份分支以 bundle 關閉、NAS 端 synocam WIP 存於 backup/pre-sync-20261128-113748](items/close-check-rumi-item-20261128-200500-7c2e-workspace-bundles-and-synocam-wip-backup.md) | pending |
 | [agent-space-rumi：本機 clone 被進行中的 v2130 session 佔用（ahead 6、dirty 1），兩條備份分支保留](items/close-check-rumi-item-20261128-200600-b4d9-space-clone-live-session-and-backup-branches.md) | pending |
 | [部署層 skills/initiative 是手動建立的 junction，不在任何 manifest](items/close-check-rumi-item-20261128-200700-e15a-initiative-junction-not-in-manifest.md) | pending |
-| [agent-workspace 三條 backup 分支（token-saving delegate 歸檔搬移）與 space 兩個 bundle 待後續處理](items/close-check-rumi-item-20261129-005236-c4d2-aw-backup-branches-token-saving-delegate-renames-and-space-bundles.md) | pending |
+| [agent-workspace 三條 backup 分支（token-saving delegate 歸檔搬移）與 space 兩個 bundle 待後續處理](archive/close-check-rumi-item-20261129-005236-c4d2-aw-backup-branches-token-saving-delegate-renames-and-space-bundles.md) | resolved 2026-12-01：三條 backup 分支已以 `git-delete-branches -Bundle` 封存於 /home/jenkins/git-bundles/agent-workspace/（bundle 驗證可還原）並三層刪除；reverify.py 判 RESOLVED |
 | [本機尚未接受 NAS 主機（port 22）的 SSH host key，Windows 端無法連 NAS 主機](items/close-check-rumi-item-20261130-160000-a7b1-synoci-port22-host-key-not-accepted.md) | pending |
 | [agent-workspace 的 git 歷史仍含個人機器資訊（synoci-environment-build 早期 commit）](items/close-check-rumi-item-20261130-160100-c3e8-agent-workspace-history-has-machine-specific-info.md) | pending |
 | [agent-space-rumi 三個舊 backup 分支以 Bundle 封存；agent-workspace 11 個 backup 分支保留未關閉](items/close-check-rumi-item-20261130-173000-a1d7-space-3-old-backups-bundled-and-aw-11-backups-kept.md) | pending |
 | [子代理違規覆寫 DS725+ dev 樹 SynoTest/config.py（已還原）；out4 成果有未上傳檔與待套用的 config.py](items/close-check-rumi-item-20261130-173100-b2e8-subagent-overwrote-dev-tree-config-py-and-out4-leftovers.md) | pending |
-| [agent-workspace：release/VPN_plus_1-4-13 他人未發布修改存於 backup/pre-sync-20261130-095715](items/close-check-rumi-item-20261201-101500-b7c4-vpn-plus-peer-wip-backup-branch.md) | pending |
+| [agent-workspace：release/VPN_plus_1-4-13 他人未發布修改存於 backup/pre-sync-20261130-095715](archive/close-check-rumi-item-20261201-101500-b7c4-vpn-plus-peer-wip-backup-branch.md) | resolved 2026-12-01：backup/pre-sync-20261130-095715 已以 bundle 封存（backup__pre-sync-20261130-095715-6d373aee381f.bundle）並三層刪除；reverify.py 判 RESOLVED |
+| [agent-workspace 與 agent-framework 的 backup 分支已 bundle 封存，內容尚未有人比對是否要回收](items/close-check-rumi-item-20261201-113000-e3a1-aw-closed-backup-bundles-unreviewed.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
