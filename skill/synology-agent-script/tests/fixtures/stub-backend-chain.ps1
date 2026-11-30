@@ -6,6 +6,7 @@
 # Every call appends one line to $GSUA_STUB_CAPTURE_DIR/actions.log: <action>|branch=..|base=..|commit=..|temp=..
 # Env switches: GSUA_STUB_MERGEFF_FAIL=1 (merge-ff exits 1 like a refusal on a dirty main tree),
 #               GSUA_STUB_RECORD_FAIL=1 (record-note exits 1, like a sheet that cannot be written),
+#               GSUA_STUB_UPLOAD_FAIL=1 (sync-upload-ahead exits 1 like a backend upload failure; no record-note must follow),
 #               GSUA_STUB_COMMIT_CLONE=<clone> (after an upload, make one extra empty commit in that clone, like a peer session).
 param(
     [string]$Action,
@@ -65,6 +66,7 @@ switch ($Action) {
         exit 0
     }
     'sync-upload-ahead' {
+        if ($env:GSUA_STUB_UPLOAD_FAIL) { Write-Output 'stub sync-upload-ahead: upload failed'; exit 1 }
         $work = Join-Path ([IO.Path]::GetTempPath()) ('gsua-stub-wt-' + [Guid]::NewGuid().ToString('N'))
         try {
             $null = Invoke-GitQ clone -q $up $work
@@ -97,6 +99,7 @@ switch ($Action) {
         exit 0
     }
     'record-note' {
+        Add-Content -Path (Join-Path $cap 'notes.log') -Value (((@($Result, $Summary, $Detail) -join [string][char]9) -replace "`r|`n", ' '))
         if ($env:GSUA_STUB_RECORD_FAIL) { Write-Output 'stub record-note: refused'; exit 1 }
         Write-Output "stub record-note: $Result"
         exit 0

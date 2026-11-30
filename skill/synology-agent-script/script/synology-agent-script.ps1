@@ -1,4 +1,5 @@
-# synology-agent-script.ps1  v1.12.0
+# synology-agent-script.ps1  v1.13.0
+# v1.13.0 (failure detail): the FAIL:<CODE> row recorded by git-sync-upload-ahead carries branch, local head, origin tip, published sha and the blocking, conflicting or dirty files in Detail.
 # v1.12.0 (msys root and commit body): a Git-Bash-rewritten -RemoteRoot ending in /home/... is restored to the POSIX path before the action runs (ASCII NOTE on stderr); the git-sync-upload-ahead commit message carries the full %B (body and trailers) of every local commit in origin/<Branch>..HEAD.
 # v1.11.0 (dirty-worktree result): the dirty-worktree result of git-sync-upload-ahead comes after verify-published, so it carries verified=true, published_sha and local_aligned=false; git update-index -q --refresh runs before both status --porcelain checks so a stale index stat is not reported as dirty.
 # v1.8.0 (failures in the queue sheet): git-sync-upload-ahead records the failures the backend leaves no row for (pre-checks before the backend
@@ -267,6 +268,8 @@ function Write-FailRecord {
     # backend row already says OK) is recorded in the git queue sheet as FAIL:<CODE> through the backend's record-note -Result.
     # A record failure never changes the original result: it is shown as a WARN line only.
     param([string]$Code, [string]$Summary, [string]$Detail)
+    # v1.13.0: the Summary ends with the failure reason (the text after 'reason: ' in Detail, cut to 160 characters)
+    if ($Detail -match 'reason: (.*)$') { $why = $Matches[1]; if ($why.Length -gt 160) { $why = $why.Substring(0, 160) }; $Summary = "${Summary}: $why" }
     try {
         Invoke-Backend @{ Action = 'record-note'; RemoteRoot = $RemoteRoot; Summary = $Summary; Detail = $Detail; Result = "FAIL:$Code" } | Out-Null
     } catch {
@@ -274,9 +277,23 @@ function Write-FailRecord {
     }
 }
 
+function Get-FailDetail {
+    # v1.13.0: the queue sheet record carries the branch, the commits and the blocking or conflicting files besides the reason.
+    param([string]$Message, [string[]]$Files, [string]$Published)
+    $head = ''; $tip = ''
+    try {
+        $h = [string]((Invoke-GitIn -Repo $ClonePath -GitArgs @('rev-parse', 'HEAD')).Out | Select-Object -Last 1)
+        $t = [string]((Invoke-GitIn -Repo $ClonePath -GitArgs @('rev-parse', "origin/$Branch")).Out | Select-Object -Last 1)
+        if ($h -match '^[0-9a-f]{40}$') { $head = $h }
+        if ($t -match '^[0-9a-f]{40}$') { $tip = $t }
+    } catch { }
+    $f = if (@($Files).Count -gt 0) { (@($Files) -join ', ') } else { '(none)' }
+    return "branch=$Branch; head=$head; origin_tip=$tip; published=$Published; files=$f; reason: $Message"
+}
+
 function Stop-UploadPrecheck {
-    param([string]$Code, [string]$Message)
-    Write-FailRecord -Code $Code -Summary "git-sync-upload-ahead $RepoName ($Branch) precheck failed" -Detail $Message
+    param([string]$Code, [string]$Message, [string[]]$Files)
+    Write-FailRecord -Code $Code -Summary "git-sync-upload-ahead $RepoName ($Branch) precheck failed" -Detail (Get-FailDetail -Message $Message -Files $Files -Published '')
     throw $Message
 }
 
@@ -1097,12 +1114,13 @@ function Invoke-DivergedRebase {
     $null = Invoke-GitIn -Repo $ClonePath -GitArgs @('update-index', '-q', '--refresh')
     $dirty = @((Invoke-GitIn -Repo $ClonePath -GitArgs @('status', '--porcelain')).Out | Where-Object { $_ -ne '' })
     if ($dirty.Count -gt 0) {
-        Stop-UploadPrecheck 'DIVERGED_DIRTY_WORKTREE' "git-sync-upload-ahead: $RepoName ($Branch) has diverged -- origin/$Branch is not an ancestor of HEAD, and the local working tree is dirty ($($dirty -join ', ')), so the local commits cannot be rebased onto origin/$Branch. Nothing was uploaded. Clean the working tree, or merge origin/$Branch into the local branch first (git merge), then retry."
+        Stop-UploadPrecheck 'DIVERGED_DIRTY_WORKTREE' "git-sync-upload-ahead: $RepoName ($Branch) has diverged -- origin/$Branch is not an ancestor of HEAD, and the local working tree is dirty ($($dirty -join ', ')), so the local commits cannot be rebased onto origin/$Branch. Nothing was uploaded. Clean the working tree, or merge origin/$Branch into the local branch first (git merge), then retry." -Files $dirty
     }
     $rb = Invoke-GitIn -Repo $ClonePath -GitArgs @('rebase', "origin/$Branch")
     if ($rb.Code -ne 0) {
+        $conflicts = @((Invoke-GitIn -Repo $ClonePath -GitArgs @('diff', '--name-only', '--diff-filter=U')).Out | Where-Object { $_ -ne '' })
         $null = Invoke-GitIn -Repo $ClonePath -GitArgs @('rebase', '--abort')
-        Stop-UploadPrecheck 'DIVERGED_REBASE_CONFLICT' "git-sync-upload-ahead: $RepoName ($Branch) has diverged and rebasing the local commits onto origin/$Branch conflicted; the rebase was aborted and the local branch is unchanged. Nothing was uploaded. Merge origin/$Branch into the local branch yourself (git merge origin/$Branch), resolve it, then retry."
+        Stop-UploadPrecheck 'DIVERGED_REBASE_CONFLICT' "git-sync-upload-ahead: $RepoName ($Branch) has diverged and rebasing the local commits onto origin/$Branch conflicted; the rebase was aborted and the local branch is unchanged. Nothing was uploaded. Merge origin/$Branch into the local branch yourself (git merge origin/$Branch), resolve it, then retry." -Files $conflicts
     }
 }
 
@@ -1173,7 +1191,7 @@ function Complete-UploadAlignment {
     }
 
     $co = Invoke-GitIn -Repo $ClonePath -GitArgs @('checkout', '-q', '-B', $Branch, "origin/$Branch")
-    if ($co.Code -ne 0) { Write-FailRecord -Code 'CHECKOUT_B_FAILED' -Summary "git-sync-upload-ahead $RepoName ($Branch) local alignment failed" -Detail "failed to checkout -B $Branch origin/${Branch}: $($co.Out -join ' ')"; throw "git-sync-upload-ahead: failed to checkout -B $Branch origin/${Branch}: $($co.Out -join ' ')" }
+    if ($co.Code -ne 0) { Write-FailRecord -Code 'CHECKOUT_B_FAILED' -Summary "git-sync-upload-ahead $RepoName ($Branch) local alignment failed" -Detail (Get-FailDetail -Message "failed to checkout -B $Branch origin/${Branch}: $($co.Out -join ' ')" -Files @() -Published $published); throw "git-sync-upload-ahead: failed to checkout -B $Branch origin/${Branch}: $($co.Out -join ' ')" }
     $headNow = ((Invoke-GitIn -Repo $ClonePath -GitArgs @('rev-parse', 'HEAD')).Out | Select-Object -Last 1).Trim()
     if ($headNow -ne $tip) {
         return [ordered]@{ ok = $false; repo_name = $RepoName; branch = $Branch; reason = 'head-not-upstream-tip'; published_sha = $published; upstream_tip = $tip; head_sha = $headNow; message = "git-sync-upload-ahead: local HEAD $headNow is not the upstream tip $tip after alignment" }
@@ -1351,7 +1369,7 @@ function Do-GitSyncUploadAhead {
     $result = Complete-UploadAlignment -ClonePath $ClonePath -Branch $Branch -RemoteRoot $RemoteRoot -RepoName $RepoName `
         -Classification $classification -BackendText $backendText -BaseCommit $baseCommit -HeadAtStart $headAtStart -UploadedShas $uploadedShas
     if (-not $result.ok) {
-        Write-FailRecord -Code ((([string]$result.reason).ToUpper()) -replace '[^A-Z0-9]', '_') -Summary "git-sync-upload-ahead $RepoName ($Branch) local alignment failed" -Detail ([string]$result.message)
+        Write-FailRecord -Code ((([string]$result.reason).ToUpper()) -replace '[^A-Z0-9]', '_') -Summary "git-sync-upload-ahead $RepoName ($Branch) local alignment failed" -Detail (Get-FailDetail -Message ([string]$result.message) -Files @(@($result.dirty_files) + @($result.unpublished_commits) | Where-Object { $_ }) -Published ([string]$result.published_sha))
     }
     Write-Output ($result | ConvertTo-Json -Compress -Depth 5)
     # a dirty working tree keeps its long-standing exit 0; every other failed alignment is a failed publish for the caller's exit code
@@ -1675,7 +1693,7 @@ function Do-GitSnapshotBackup {
 function Do-Describe {
     $manifest = [ordered]@{
         name    = 'synology-agent-script'
-        version = 'v1.12.0'
+        version = 'v1.13.0'
         actions = @(
             'describe',
             'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',

@@ -1012,7 +1012,10 @@ function Invoke-ChainWrapper {
     $actions = @()
     $logPath = Join-Path $capDir 'actions.log'
     if (Test-Path $logPath) { $actions = @(Get-Content -LiteralPath $logPath) }
-    return [ordered]@{ out = ($lines -join "`n"); exit_code = $code; json = $json; actions = $actions }
+    $notes = @()
+    $notesPath = Join-Path $capDir 'notes.log'
+    if (Test-Path $notesPath) { $notes = @(Get-Content -LiteralPath $notesPath) }
+    return [ordered]@{ out = ($lines -join "`n"); exit_code = $code; json = $json; actions = $actions; notes = $notes }
 }
 
 function Get-ActionIndex {
@@ -1190,6 +1193,7 @@ if ($Only -eq 'failure-records-in-queue-sheet' -or $Only -eq 'all') {
         Assert-True ($r.exit_code -ne 0) "precheck failure: exit code must stay non-zero"
         Assert-True ($recs.Count -eq 1) "precheck failure: record-note must be called exactly once -- actions: $($r.actions -join ' ; ')"
         if ($recs.Count -eq 1) { Assert-True ($recs[0] -match '\|result=FAIL:MAIN_TREE_NOT_FAST_FORWARDED$') "precheck failure: result must be FAIL:<CODE> -- $($recs[0])" }
+        Assert-True ($r.notes.Count -eq 1 -and $r.notes[0] -match '^FAIL:MAIN_TREE_NOT_FAST_FORWARDED\t[^	]*precheck failed: [^	]*main-tree-not-fast-forwarded[^	]*\tbranch=master; head=[0-9a-f]{40}; origin_tip=[0-9a-f]{40}; published=; files=.*; reason: ') "precheck failure: Summary is the reason, Detail names branch, commits and files -- $($r.notes -join ' ; ')"
     } finally { Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue }
 
     # (b) post-upload alignment failure: merge-ff refused after the upload; JSON and exit code stay as before
@@ -1203,6 +1207,7 @@ if ($Only -eq 'failure-records-in-queue-sheet' -or $Only -eq 'all') {
         if ($recs.Count -eq 1) { Assert-True ($recs[0] -match '\|result=FAIL:MAIN_TREE_NOT_FAST_FORWARDED$') "alignment failure: result must be FAIL:<CODE> -- $($recs[0])" }
         Assert-True ($null -ne $r.json -and $r.json.ok -eq $false -and $r.json.reason -eq 'main-tree-not-fast-forwarded') "alignment failure: JSON unchanged -- $($r.out)"
         Assert-Equal 1 $r.exit_code "alignment failure: exit code unchanged (1)"
+        Assert-True ($r.notes.Count -eq 1 -and $r.notes[0] -match '\tbranch=master; head=[0-9a-f]{40}; origin_tip=[0-9a-f]{40}; published=[0-9a-f]{40}; ') "alignment failure: Detail names branch, head, origin tip and the published sha -- $($r.notes -join ' ; ')"
     } finally { Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue }
 
     # (c) dirty worktree after the upload: recorded once, exit code stays 0
@@ -1216,6 +1221,7 @@ if ($Only -eq 'failure-records-in-queue-sheet' -or $Only -eq 'all') {
         Assert-True ($recs.Count -eq 1) "dirty worktree: record-note must be called exactly once -- actions: $($r.actions -join ' ; ')"
         if ($recs.Count -eq 1) { Assert-True ($recs[0] -match '\|result=FAIL:DIRTY_WORKTREE$') "dirty worktree: result must be FAIL:DIRTY_WORKTREE -- $($recs[0])" }
         Assert-Equal 0 $r.exit_code "dirty worktree: exit code stays 0"
+        Assert-True ($r.notes.Count -eq 1 -and $r.notes[0] -match 'branch=master; .*published=[0-9a-f]{40}; files=.*dirty\.txt') "dirty worktree: Detail names the branch, the published sha and dirty.txt -- $($r.notes -join ' ; ')"
         Assert-True ($null -ne $r.json -and $r.json.reason -eq 'dirty-worktree') "dirty worktree: JSON unchanged -- $($r.out)"
     } finally { Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue }
 
@@ -1227,6 +1233,17 @@ if ($Only -eq 'failure-records-in-queue-sheet' -or $Only -eq 'all') {
         $r = Invoke-ChainWrapper -Fx $fx -ConfigPath $cfg
         Assert-Equal 0 $r.exit_code "success path: exit 0 -- $($r.out)"
         Assert-True (@($r.actions | Where-Object { $_ -like 'record-note|*' }).Count -eq 0) "success path: record-note must not be called -- actions: $($r.actions -join ' ; ')"
+    } finally { Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue }
+
+    # (f) the backend's own upload fails: no record-note call at all
+    $fx = New-ChainFixture
+    try {
+        Add-LocalCommit -Fx $fx -File 'keep.txt' -Text "keep-v2`n" -Message 'local ahead: keep v2'
+        $cfg = New-ChainConfig -Fx $fx
+        $r = Invoke-ChainWrapper -Fx $fx -ConfigPath $cfg -TempWorktree -StubEnv @{ GSUA_STUB_UPLOAD_FAIL = '1' }
+        Assert-True ($r.exit_code -ne 0) "backend upload failure: exit code non-zero -- $($r.out)"
+        Assert-True (@($r.actions | Where-Object { $_ -like 'sync-upload-ahead|*' }).Count -ge 1) "backend upload failure: the upload was attempted -- actions: $($r.actions -join ' ; ')"
+        Assert-True (@($r.actions | Where-Object { $_ -like 'record-note|*' }).Count -eq 0) "backend upload failure: record-note must not be called -- actions: $($r.actions -join ' ; ')"
     } finally { Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue }
 
     # (e) record-note itself fails: original result and exit code unchanged, a WARN line is printed
