@@ -1,7 +1,7 @@
 ---
 name: synology-agent-script
 description: Unified agent CLI for general local file operations on this machine (skills-* / memory-* / archive-move / guarded-replace / git-sync-* actions). Split out of synology-git-tools -- git-* and todo-* responsibilities live elsewhere (synology-git-backend.ps1 directly, or script-steward.ps1). Boundary: this script owns local file manipulation and plain (non-git) file transfer to NAS shares, plus the local-clone-vs-NAS sync orchestration (git-sync-*) that calls into the backend for its NAS-side leg; synology-git-backend.ps1 owns the git/ssh-backed mutations themselves. The two collaborate (e.g. skills-delete and git-sync-* both call into the backend) but don't duplicate each other's scope.
-version: v1.11.0
+version: v1.12.0
 metadata:
   asset_type: script
   asset_class: script
@@ -189,10 +189,12 @@ the NAS-side leg is read via the backend's `nas-rev-sync` action (a single
 SSH round trip), degrading to `reachable=false` rather than throwing when the
 NAS is unreachable -- `NAS_UNREACHABLE` is checked after `DIRTY` (DIRTY still
 wins even when the NAS is unreachable) and before the ahead/behind axis,
-since that axis's correctness depends on NAS leg confirmation. When `-RemoteRoot` is a Git Bash (MSYS) rewrite of a POSIX path
-(`C:/Program Files/Git/home/...`, msys64, cygwin), the NAS leg is skipped and a
-one-line stderr warning explains why (v1.3.4+; use `MSYS_NO_PATHCONV=1` or a
-leading `//`); other non-POSIX values (local test fixtures) stay quiet. `git-sync-ff`
+since that axis's correctness depends on NAS leg confirmation. Since v1.12.0, when `-RemoteRoot` is a Git Bash (MSYS) rewrite of a POSIX path that ends in `/home/...`
+(install root `C:/Program Files/Git`, `C:/Program Files (x86)/Git`, `C:/Git`, `C:/msys64`, `C:/msys2`, `C:/cygwin64` or `C:/cygwin`),
+the wrapper strips the install root before it dispatches any action, prints an ASCII `NOTE` on stderr, and goes on
+(the NAS leg is not skipped and nothing aborts). A rewrite that is not followed by `/home/` keeps the earlier behaviour: the NAS leg
+is skipped and a one-line stderr warning explains why (v1.3.4+; use `MSYS_NO_PATHCONV=1` or a leading `//`);
+other non-POSIX values (local test fixtures) stay quiet. `git-sync-ff`
 fast-forwards a `LOCAL_BEHIND` clone. `git-sync-
 test-merge` trial-merges a `DIVERGED` clone (`merge --no-commit --no-ff`,
 always aborted afterward) to see what a real merge would produce without
@@ -208,6 +210,11 @@ normalization applies to text only: a binary blob (one that holds a NUL byte
 or is not valid UTF-8, e.g. PNG or exe) is uploaded byte for byte, unchanged
 -- no CR/CRLF rewrite, no trailing LF (tests `binary-png-roundtrip-exact`,
 `binary-exe-roundtrip-exact`).
+
+Since v1.12.0 the `git-sync-upload-ahead` commit message keeps its first line
+(`sync: upload N file(s), delete M file(s) from <repo> (<branch>)`) and then carries the full message (`%B`: subject, body and
+trailers such as `Co-Authored-By`) of every commit in `origin/<Branch>..HEAD`, in `git log` order, separated by blank lines,
+so a commit-body check on the NAS side sees the real bodies.
 
 `git-sync-upload-ahead -TempWorktree` (v1.3.6+, opt-in) forwards the switch to the backend's `sync-upload-ahead -TempWorktree` (publish via a throw-away detached worktree when the NAS main tree is dirty with unrelated changes; see synology-git-backend v2.15.0 for refusal rules and caveats). Without it nothing changes.
 

@@ -106,7 +106,7 @@ function New-StubConfig {
         'New-Item -ItemType Directory -Path $captureDir -Force | Out-Null',
         'Add-Content -Path (Join-Path $captureDir ''invocations.log'') -Value ([DateTimeOffset]::UtcNow.ToString(''o''))',
         '',
-        '$report = [ordered]@{ action = $Action; remote_root = $RemoteRoot; delete_paths = $DeletePaths; force = $Force.IsPresent; base_commit = $BaseCommit; temp_worktree = $TempWorktree.IsPresent; entries = @() }',
+        '$report = [ordered]@{ action = $Action; remote_root = $RemoteRoot; delete_paths = $DeletePaths; force = $Force.IsPresent; base_commit = $BaseCommit; temp_worktree = $TempWorktree.IsPresent; message_text = $(if ($MessageFile -and (Test-Path $MessageFile)) { [IO.File]::ReadAllText($MessageFile, [Text.Encoding]::UTF8) } else { $Message }); entries = @() }',
         'if ($FileMapFile -and (Test-Path $FileMapFile)) {',
         '    $fmJson = [IO.File]::ReadAllText($FileMapFile, [Text.Encoding]::UTF8)',
         '    $fmParsed = ConvertFrom-Json -InputObject $fmJson',
@@ -532,6 +532,77 @@ if ($Only -eq 'base-commit-forwarded' -or $Only -eq 'all') {
             $report = Get-Content $reportPath -Raw -Encoding UTF8 | ConvertFrom-Json
             Assert-True ([string]$report.base_commit -match '^[0-9a-f]{40}$') "backend must receive a 40-hex -BaseCommit (stub saw [$($report.base_commit)])"
             Assert-Equal $expectedBase ([string]$report.base_commit) "-BaseCommit must be the fetched origin/master tip"
+        }
+    } finally {
+        Remove-Item Env:\GSUA_STUB_CAPTURE_DIR -ErrorAction SilentlyContinue
+        Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+
+# =========================================================================
+if ($Only -eq 'commit-body-forwarded' -or $Only -eq 'all') {
+    Write-Host "--- commit-body-forwarded ---"
+    # v1.12.0: the upload commit message carries the full message (body and Co-Authored-By trailer) of every
+    # local commit in origin/<branch>..HEAD, not only the subjects.
+    $fx = New-BareFixture
+    $capDir = Join-Path $fx.tmp 'capture'
+    try {
+        Push-Location $fx.clone
+        try {
+            git config core.autocrlf false
+            [IO.File]::WriteAllText((Join-Path $fx.clone 'keep.txt'), "keep-v5`n", [Text.UTF8Encoding]::new($false))
+            git add -A
+            $msgTmp = Join-Path $fx.tmp 'commit-msg.txt'
+            [IO.File]::WriteAllText($msgTmp, "local ahead: body case`n`nbody line alpha`nbody line beta`n`nCo-Authored-By: Tester <t@t.invalid>`n", [Text.UTF8Encoding]::new($false))
+            Invoke-GitQuiet @('commit', '-q', '-F', $msgTmp)
+        } finally { Pop-Location }
+        $env:GSUA_STUB_CAPTURE_DIR = $capDir
+        $cfgPath = New-StubConfig -TmpDir $fx.tmp -CaptureDir $capDir
+        $res = Invoke-GitSyncUploadAhead -ClonePath $fx.clone -ConfigPath $cfgPath
+        Assert-Equal 0 $res.exit_code "commit-body invocation must succeed"
+        $reportPath = Join-Path $capDir 'report.json'
+        Assert-True (Test-Path $reportPath) "stub must write report.json"
+        if (Test-Path $reportPath) {
+            $report = Get-Content $reportPath -Raw -Encoding UTF8 | ConvertFrom-Json
+            $mt = [string]$report.message_text
+            Assert-True ($mt -like 'sync: upload * file(s), delete * file(s) from fixture-repo (master)*') "first line must keep the sync: form (saw [$mt])"
+            Assert-True ($mt -like '*local ahead: body case*') "message must carry the commit subject"
+            Assert-True ($mt -like '*body line alpha*body line beta*') "message must carry the commit body"
+            Assert-True ($mt -like '*Co-Authored-By: Tester <t@t.invalid>*') "message must carry the Co-Authored-By trailer"
+        }
+    } finally {
+        Remove-Item Env:\GSUA_STUB_CAPTURE_DIR -ErrorAction SilentlyContinue
+        Remove-Item $fx.tmp -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+
+# =========================================================================
+if ($Only -eq 'msys-remoteroot-restored' -or $Only -eq 'all') {
+    Write-Host "--- msys-remoteroot-restored ---"
+    # v1.12.0: a Git-Bash-rewritten -RemoteRoot (install root + /home/...) is restored, so the backend gets the
+    # POSIX path, is called once, and the NAS leg is not skipped.
+    $fx = New-BareFixture
+    $capDir = Join-Path $fx.tmp 'capture'
+    try {
+        Push-Location $fx.clone
+        try {
+            git config core.autocrlf false
+            [IO.File]::WriteAllText((Join-Path $fx.clone 'keep.txt'), "keep-v6`n", [Text.UTF8Encoding]::new($false))
+            git add -A
+            git commit -q -m "local ahead: msys root case"
+        } finally { Pop-Location }
+        $env:GSUA_STUB_CAPTURE_DIR = $capDir
+        $cfgPath = New-StubConfig -TmpDir $fx.tmp -CaptureDir $capDir
+        $res = Invoke-GitSyncUploadAhead -ClonePath $fx.clone -ConfigPath $cfgPath -RemoteRoot 'C:/Program Files/Git/home/jenkins/fixture'
+        Assert-Equal 0 $res.exit_code "msys-root invocation must succeed"
+        $reportPath = Join-Path $capDir 'report.json'
+        Assert-True (Test-Path $reportPath) "stub must write report.json"
+        if (Test-Path $reportPath) {
+            $report = Get-Content $reportPath -Raw -Encoding UTF8 | ConvertFrom-Json
+            Assert-Equal '/home/jenkins/fixture' ([string]$report.remote_root) "backend must receive the restored POSIX remote_root"
+            $invPath = Join-Path $capDir 'invocations.log'
+            $invCount = if (Test-Path $invPath) { @(Get-Content $invPath).Count } else { 0 }
+            Assert-Equal 1 $invCount "backend must be called exactly once"
         }
     } finally {
         Remove-Item Env:\GSUA_STUB_CAPTURE_DIR -ErrorAction SilentlyContinue

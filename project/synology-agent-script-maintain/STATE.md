@@ -312,7 +312,7 @@
 | 2026-10-28 | 2026-10-28 自 asset-maintenance 移入（/auto-project-run 負責範圍檢查）：`skills-add`／`skills-sync-folder`／`skills-init`／`skills-show-config` 仍委派已消失的 `skillsManagerPath`（第六案 F5） | [todo-skill-sync-orphan-verbs-f5](items/todo-skill-sync-orphan-verbs-f5.md) |
 | 2026-10-29 | 被中斷的 backend 呼叫留下的遠端鎖要等約 10 分鐘才會失效 | [todo-sgb-lock-left-by-killed-call-blocks-publish-10min-20261029](items/todo-sgb-lock-left-by-killed-call-blocks-publish-10min-20261029.md) |
 | 2026-10-29 | 發布後要手動接 merge-ff 與本機 clone 對齊，每次都是同一串固定動作 | [todo-sgb-publish-sync-sequence-helper-20261029](items/todo-sgb-publish-sync-sequence-helper-20261029.md) |
-| 2026-10-29 | todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029 | [todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029](items/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029.md) |
+| 2026-10-29 | todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029 | [todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029](items/todo-git-sync-upload-ahead-msys-path-and-commit-body-20261029/item.md) |
 | 2026-10-30 | 發布 helper 每次由 agent 手寫 PowerShell（FileMap／LF／BaseCommit），應固化成 backend 的一個 action | [todo-publish-helper-sync-upload-ahead-lf-normalize-20261030](items/todo-publish-helper-sync-upload-ahead-lf-normalize-20261030.md) |
 | 2026-11-02 | synology-git-backend 收到反斜線路徑參數時只印 banner、不報錯，應固定正規化或明確失敗 | [todo-sgb-backslash-path-args-silent-banner-only-20261102](items/todo-sgb-backslash-path-args-silent-banner-only-20261102.md) |
 | 2026-11-02 | git-bash 沒有可用的 python3，每次要手動接 shim 加 PYTHONHOME | [todo-gitbash-python3-shim-pythonhome-20261102](items/todo-gitbash-python3-shim-pythonhome-20261102.md) |

@@ -1,4 +1,5 @@
-# synology-agent-script.ps1  v1.11.0
+# synology-agent-script.ps1  v1.12.0
+# v1.12.0 (msys root and commit body): a Git-Bash-rewritten -RemoteRoot ending in /home/... is restored to the POSIX path before the action runs (ASCII NOTE on stderr); the git-sync-upload-ahead commit message carries the full %B (body and trailers) of every local commit in origin/<Branch>..HEAD.
 # v1.11.0 (dirty-worktree result): the dirty-worktree result of git-sync-upload-ahead comes after verify-published, so it carries verified=true, published_sha and local_aligned=false; git update-index -q --refresh runs before both status --porcelain checks so a stale index stat is not reported as dirty.
 # v1.8.0 (failures in the queue sheet): git-sync-upload-ahead records the failures the backend leaves no row for (pre-checks before the backend
 # call, local alignment after the backend row is OK) with the backend's record-note -Result FAIL:<CODE>; a record failure is only a WARN.
@@ -696,6 +697,20 @@ function Get-LocalGitLeg {
     } finally { Pop-Location }
 }
 
+function Restore-MsysRemoteRoot {
+    # v1.12.0: Git Bash (MSYS) rewrites a leading-slash argument such as /home/jenkins/x into <install root>/home/jenkins/x
+    # (C:/Program Files/Git/home/jenkins/x). When the value is one of the known install roots followed by /home/, the install
+    # root is stripped, the POSIX path is returned and an ASCII NOTE goes to stderr; nothing aborts and the NAS leg still runs.
+    # Every other value (not followed by /home/, Windows fixture paths, empty, relative, UNC, already POSIX) is returned unchanged.
+    param([string]$RemoteRoot)
+    if (-not $RemoteRoot) { return $RemoteRoot }
+    $m = [regex]::Match($RemoteRoot, '(?i)^[A-Za-z]:[\\/](Program Files( \(x86\))?[\\/]Git|Git|msys64|msys2|cygwin64|cygwin)(?=[\\/]home[\\/])')
+    if (-not $m.Success) { return $RemoteRoot }
+    $restored = $RemoteRoot.Substring($m.Length).Replace('\', '/')
+    [Console]::Error.WriteLine("git-sync: NOTE RemoteRoot '$RemoteRoot' was rewritten by Git Bash; restored to '$restored'. Set MSYS_NO_PATHCONV=1 or pass a leading '//' to avoid the rewrite.")
+    return $restored
+}
+
 function Get-NasLeg {
     # NAS leg via synology-git-backend.ps1's nas-rev-sync action (single SSH round
     # trip). RemoteRoot must be a POSIX path on the remote host (nas-rev-sync runs
@@ -706,6 +721,7 @@ function Get-NasLeg {
     # throwing, so an unreachable NAS doesn't abort the whole classification.
     param([string]$RemoteRoot, [string]$Branch)
 
+    $RemoteRoot = Restore-MsysRemoteRoot -RemoteRoot $RemoteRoot
     if (-not $RemoteRoot -or $RemoteRoot -notmatch '^/') {
         # Not silent for the known Git Bash (MSYS) rewrite of a POSIX path (v1.3.4): same output as an
         # unreachable NAS otherwise, which took several calls to diagnose. Other non-POSIX values
@@ -1176,6 +1192,24 @@ function Complete-UploadAlignment {
     }
 }
 
+function Get-UploadAheadCommitBody {
+    # v1.12.0: the full message (%B: body and trailers) of every local commit in origin/<Branch>..<Head>, in git log order,
+    # one blank line between commits. Runs in the current directory (the clone).
+    param([string]$Branch, [string]$Head)
+    $oldEnc = [Console]::OutputEncoding
+    [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+    try {
+        $raw = (@(& git -c i18n.logOutputEncoding=UTF-8 log '--format=%B%x1e' "origin/$Branch..$Head") -join "`n")
+    } finally { [Console]::OutputEncoding = $oldEnc }
+    $parts = @($raw -split [char]0x1e | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne '' })
+    return ($parts -join "`n`n")
+}
+
+function New-UploadAheadCommitMessage {
+    param([int]$UploadCount, [int]$DeleteCount, [string]$RepoName, [string]$Branch, [string]$CommitBody)
+    return "sync: upload $UploadCount file(s), delete $DeleteCount file(s) from $RepoName ($Branch)`n`n$CommitBody"
+}
+
 function Do-GitSyncUploadAhead {
     # LOCAL_AHEAD convergence: push the locally-ahead range to the NAS via
     # synology-git-backend.ps1's sync-upload-ahead action (single dispatch
@@ -1282,14 +1316,13 @@ function Do-GitSyncUploadAhead {
                 $fileMap += [ordered]@{ local = $localTempPath.Replace('\', '/'); remote = $path }
             }
 
-            $subjects = @(& git log --format=%s "origin/$Branch..$headAtStart" | Where-Object { $_ -ne '' })
+            $commitBody = Get-UploadAheadCommitBody -Branch $Branch -Head $headAtStart
         } finally { Pop-Location }
 
         $fileMapFile = Join-Path $tempDir 'filemap.json'
         [IO.File]::WriteAllText($fileMapFile, (@($fileMap) | ConvertTo-Json -Depth 6), [Text.UTF8Encoding]::new($false))
 
-        $subjectLines = $subjects -join "`n"
-        $commitMessage = "sync: upload $($classification.uploads.Count) file(s), delete $($classification.deletes.Count) file(s) from $RepoName ($Branch)`n`n$subjectLines"
+        $commitMessage = New-UploadAheadCommitMessage -UploadCount $classification.uploads.Count -DeleteCount $classification.deletes.Count -RepoName $RepoName -Branch $Branch -CommitBody $commitBody
         $msgFile = Join-Path $tempDir 'message.txt'
         [IO.File]::WriteAllText($msgFile, $commitMessage, [Text.UTF8Encoding]::new($false))
 
@@ -1642,7 +1675,7 @@ function Do-GitSnapshotBackup {
 function Do-Describe {
     $manifest = [ordered]@{
         name    = 'synology-agent-script'
-        version = 'v1.11.0'
+        version = 'v1.12.0'
         actions = @(
             'describe',
             'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',
@@ -1656,6 +1689,8 @@ function Do-Describe {
 }
 
 # -- dispatch --------------------------------------------------------------------------
+
+if ($RemoteRoot) { $RemoteRoot = Restore-MsysRemoteRoot -RemoteRoot $RemoteRoot }
 
 switch ($Action) {
     'describe'           { Do-Describe; break }

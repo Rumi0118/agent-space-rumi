@@ -28,8 +28,20 @@ function Invoke-LegCapture {
     return @{ leg = $leg; err = $err }
 }
 
-$warnCases = @('C:/Program Files/Git/home/x', 'C:\Program Files\Git\home\x', 'D:/msys64/home/x',
-               'C:/Program Files (x86)/Git/home/x', 'c:/CYGWIN64/home/x')
+# v1.12.0: a rewrite prefix followed by /home/ is restored, so the NAS leg takes the backend branch (NOTE on stderr)
+$restoreCases = @('C:/Program Files/Git/home/x', 'C:\Program Files\Git\home\x', 'D:/msys64/home/x',
+                  'C:/Program Files (x86)/Git/home/x', 'c:/CYGWIN64/home/x')
+foreach ($c in $restoreCases) {
+    $script:backendCalls = 0
+    $r = Invoke-LegCapture $c
+    if ($r.leg.reachable -ne $true -or $script:backendCalls -ne 1) { $failures += "restore '$c': backend branch not taken" }
+    if ($r.err -notlike '*NOTE*') { $failures += "restore '$c': stderr has no NOTE -- got: $($r.err)" }
+    if ($r.err -match '[^\x00-\x7F]') { $failures += "restore '$c': non-ASCII in NOTE" }
+}
+
+# a rewrite prefix that is not followed by /home/ keeps the old warning and stays unreachable
+$warnCases = @('C:/Program Files/Git/usr/x', 'C:\Program Files\Git\usr\x', 'D:/msys64/tmp/x',
+               'C:/Program Files (x86)/Git/opt/x', 'c:/CYGWIN64/var/x')
 foreach ($c in $warnCases) {
     $r = Invoke-LegCapture $c
     if ($r.leg.reachable -ne $false) { $failures += "warn '$c': reachable not false" }
