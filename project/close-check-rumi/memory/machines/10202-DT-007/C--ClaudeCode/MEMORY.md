@@ -27,3 +27,4 @@
 - [sgb：TempWorktree 後 write-commit 會 rebase 衝突](reference_sgb_writecommit_after_tempworktree_needs_mergeff.md) — 先 merge-ff；卡住用 write + rebase-continue；record-command 的 -ItemPath 參數撞名要包 bash -c。
 - [問之前先查 USER-PROMPT／synoagentcli 可讀 office](feedback_check_user_prompt_before_asking.md) — ASK 前 grep 專案 USER-PROMPT.md／SPEC，已答過就寫進 item 不再問；office 文件用本機 synoagentcli 讀。
 - [先釐清＝不碰機制；精簡要先確認對象](feedback_clarify_first_means_no_mechanism_edits.md) — 「先釐清」只讀＋記 item；「精簡」指日後 SPEC 成果，不是改寫手上 item。
+- [講解成果要附連結與截圖](feedback_show_links_and_screenshots_with_explanations.md) — 不能只寫文字講解；commit／頁面／投影片連結＋截圖一律附上。
