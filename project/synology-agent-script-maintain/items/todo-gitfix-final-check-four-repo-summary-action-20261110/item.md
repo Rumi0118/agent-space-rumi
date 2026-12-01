@@ -105,7 +105,11 @@ manual: 無法機械重驗（需有人確認 synology-agent-script 是否已有�
 
 ## State Tracker
 
-- 本地佇列：已回收 4（PASS：split、c4、c8、c16）、BLOCKED 14、取消 0；本段標「撤下」，由 /project-run 自己做（2026-12-01 handoff）。
+| branch | state | note |
+| --- | --- | --- |
+| exec-20261201-git-fix-final-check | COMPLETE | items=8; last implementation publish commit f3998323 |
+
+- final check: gate-qa not yet run. next: closeout section 9.
 
 ## Contract review log
 
