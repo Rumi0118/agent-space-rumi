@@ -56,7 +56,17 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 
 ## 6. 待辦分類記錄
 
-執行過程中若遇到 agent 沒有能力直接處理的事情（例如：被 hook/自動模式權限分類器擋下、需要人工判斷才能定案的合併衝突或治理資產版本落差、其他 session 併發中尚未完成的工作等），依現象分類，逐項寫成三段式（現象／為什麼 agent 不能直接處理／建議下一步）記錄到 `agent-space-rumi/project/close-check-rumi` 的待辦事項（新 item 檔名為 `items/close-check-rumi-item-<YYYYMMDD-HHMMSS>-<4 位隨機 hex>-<slug>.md`，以時間戳加短 hash 取代「取現有最大編號加 1」，避免併發 session 撞號；舊有數字編號的檔案維持原名；`STATE.md` 索引列由下方腳本新增，不手動編輯（下方「重驗既有待辦」自行封存時，改該 item 自己已解決列者除外）；有既有項目關聯時用 `[[slug]]` 互相參照）。本 command 執行完使用者即關閉視窗、不會回覆，這一步不等待使用者確認、沒有前提條件，記錄內容必須交代完整（現象、原因、建議下一步都要寫清楚），不能只留標題或摘要等使用者事後補完。
+執行過程中若遇到 agent 沒有能力直接處理的事情（例如：被 hook/自動模式權限分類器擋下、需要人工判斷才能定案的合併衝突或治理資產版本落差、其他 session 併發中尚未完成的工作等），依現象分類，逐項寫成三段式（現象／為什麼 agent 不能直接處理／建議下一步）記錄到該事項負責專案的待辦事項。
+
+**先判定歸屬再寫檔**：每一項寫檔前，先以「要修改／處理的對象歸哪個專案維護」判定負責專案（不以「在哪一步發現」判定），依據為各候選專案的 `README.md` 範圍段與 `STATE.md` 範疇；候選專案為 `agent-space-rumi/project/*` 與 `agent-workspace/` 下含 `STATE.md` 的專案目錄。
+- 收尾流程本身（本 command、`[[close-check-rumi-scan]]`、MEMORY 歸類），以及三層同步、本機 clone 狀態、他人未發布 WIP、`backup/pre-sync-*` 分支與 bundle 待比對、本機暫存／`.trash` 待清理 → 本專案 `agent-space-rumi/project/close-check-rumi`。
+- 要修改其他專案維護的資產（例如 synology-git-backend／synology-agent-script／permission-lifecycle、project-run／gate、local-queue／本地 AI、framework-lifecycle、業務測試專案）→ 寫到該專案的 `items/`（檔名規則同下），文中註明「來源：/close-check-rumi 收尾」。
+- 一項牽涉多個專案 → 寫到主要待辦所在專案，文中以 `[[slug]]` 或路徑註明次要歸屬。
+- 判斷不了 → 寫在本專案，「建議下一步」第一句註明「待分流：<理由>」。
+
+寫到其他專案的 item，寫完後、發布前對該目標專案跑 `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath <目標專案目錄> -FixOrphan`，讓其 `STATE.md` 有對應索引列，並與新 item 同一個 commit 發布（目標專案在 agent-workspace 時，於 agent-workspace 發布）；exit 非 0 不發布。
+
+新 item 檔名一律為 `items/close-check-rumi-item-<YYYYMMDD-HHMMSS>-<4 位隨機 hex>-<slug>.md`（以時間戳加短 hash 取代「取現有最大編號加 1」，避免併發 session 撞號；舊有數字編號的檔案維持原名；`STATE.md` 索引列由下方腳本新增，不手動編輯（下方「重驗既有待辦」自行封存時，改該 item 自己已解決列者除外）；有既有項目關聯時用 `[[slug]]` 互相參照）。本 command 執行完使用者即關閉視窗、不會回覆，這一步不等待使用者確認、沒有前提條件，記錄內容必須交代完整（現象、原因、建議下一步都要寫清楚），不能只留標題或摘要等使用者事後補完。
 
 本步驟是任何需要日後人工裁示（人工判斷／決定）事項的唯一合法落地機制——這類事項唯有在本步驟寫成檔案才算真正記錄下來；尚未落地到檔案的事實，不得只留在對話回覆裡、等待步驟 8 轉述。
 
@@ -65,13 +75,14 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 1. 重驗只限唯讀檢查，一律先跑 `[[close-check-rumi-scan]]` 的 `reverify.py`（對象為 `agent-space-rumi/project/close-check-rumi/items`），Claude 只讀它的結果表，不逐筆讀 item 原文：`RESOLVED` 的 item 才開原文，確認現象屬事實類後再依規則 2 封存；`STILL-TRUE` 保留；`MANUAL`、`NO-BLOCK`、`ERROR` 一律保留。舊 item 沒有 reverify block（`NO-BLOCK`）者，不在本步驟自行推導重驗，保留。
 2. 現象已不成立且屬事實類（不涉及需要使用者價值裁示的取捨）→ 自行 `rename-then-archive`（`git mv` 到 `archive/`），並只修改該 item 自己在 `STATE.md` 的索引列為已解決（連結改指向 `archive/` 下的新路徑）、註明驗證依據與日期（`-FixOrphan` 只補列、不改既有列，故此列由本規則手動改）。封存與其 `STATE.md` 變更在同一個 `--only` commit 發布。
 3. 一律保留、不得自行封存：現象仍成立、需使用者價值裁示、`無法機械重驗`，或該 item／其索引列出現在步驟 3 建立的 `backup/pre-sync-*` 分支裡（他人未完成的異動、歸屬不明，判不準視為可能還在寫）者。
-4. 本步驟新寫的 item，其「現象」段須附 `reverify` block（格式與 `manual:` 寫法以 `[[close-check-rumi-scan]]` 為準），不再寫自由文字的 `重驗方式`，供日後腳本重驗使用。新 item 寫完後、進入下方一致性核對前，跑 `[[close-check-rumi-scan]]` 的 `check_block.py`（對象同為 `items` 目錄）：有任何 `FAIL` 的 item 當場補齊 block 再重跑，直到 exit 0 才算本步驟完成；不得以「待辦」或回報帶過。
+4. 本步驟寫在本專案的新 item，其「現象」段須附 `reverify` block（格式與 `manual:` 寫法以 `[[close-check-rumi-scan]]` 為準），不再寫自由文字的 `重驗方式`，供日後腳本重驗使用。新 item 寫完後、進入下方一致性核對前，跑 `[[close-check-rumi-scan]]` 的 `check_block.py`（對象同為 `items` 目錄）：有任何 `FAIL` 的 item 當場補齊 block 再重跑，直到 exit 0 才算本步驟完成；不得以「待辦」或回報帶過。
 5. 自行封存的 item 於步驟 8 回報時，以其 `STATE.md` 已解決列逐項列出作為佐證。
 
 本步驟執行完畢前，固定對本專案 `STATE.md` 與 `items/`／`archive/` 目錄做一次機械化一致性核對與補列：
 1. 執行 `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath <本專案目錄> -FixOrphan`。腳本以檔名為鍵，對每個 ORPHANED 檔案補一列索引（冪等，重複執行不會重複列），並輸出 `FIXED: <path>`；排除 `README.md` 與 `_` 開頭檔案。
 2. 若仍輸出 DANGLING（連結指向不存在的檔案），當場移除失效連結列或補回檔案，不留到下一輪。
 3. 腳本須以 exit 0 結束才算完成；索引列的摘要由腳本取自檔案第一行標題，狀態欄位若需更精確，於同一輪手動修飾該列即可。
+4. 本輪有寫到其他專案的 item 時，對每個目標專案同樣跑上述 1–3，確認沒有新增 ORPHANED 或 DANGLING。
 
 ## 7. permission allow rule 稽核整理
 
