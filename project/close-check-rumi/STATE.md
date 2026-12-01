@@ -458,13 +458,14 @@
 | [2026-11-28 以 bundle 收尾的三條分支（保存路徑紀錄）](items/close-check-rumi-item-20261128-193555-75fa-closed-branches-bundles-20261128.md) | pending |
 | [併發 session 進行中：NAS agent-workspace 9 個未提交檔與 aw／space 五＋二條 backup 分支本輪未對齊](archive/close-check-rumi-item-20261128-193555-79e6-concurrent-session-nas-dirty-and-backup-branches-not-aligned.md) | 已解決（2026-11-29：reverify.py 三項檢查皆 RESOLVED，NAS agent-workspace 主樹乾淨、space 兩條 backup 分支已以 -Bundle 封存後刪除；agent-workspace 的 backup 分支另由本輪新 item 追蹤） |
 | [agent-workspace：4 條備份分支以 bundle 關閉、NAS 端 synocam WIP 存於 backup/pre-sync-20261128-113748](items/close-check-rumi-item-20261128-200500-7c2e-workspace-bundles-and-synocam-wip-backup.md) | pending |
-| [agent-space-rumi：本機 clone 被進行中的 v2130 session 佔用（ahead 6、dirty 1），兩條備份分支保留](items/close-check-rumi-item-20261128-200600-b4d9-space-clone-live-session-and-backup-branches.md) | pending |
+| [agent-space-rumi：本機 clone 被進行中的 v2130 session 佔用（ahead 6、dirty 1），兩條備份分支保留](archive/close-check-rumi-item-20261128-200600-b4d9-space-clone-live-session-and-backup-branches.md) | resolved（2026-12-01 reverify RESOLVED：backup/pre-sync-20261128-191751 已不在 NAS，本機 clone 乾淨）|
 | [agent-workspace 三條 backup 分支（token-saving delegate 歸檔搬移）與 space 兩個 bundle 待後續處理](archive/close-check-rumi-item-20261129-005236-c4d2-aw-backup-branches-token-saving-delegate-renames-and-space-bundles.md) | resolved 2026-12-01：三條 backup 分支已以 `git-delete-branches -Bundle` 封存於 /home/jenkins/git-bundles/agent-workspace/（bundle 驗證可還原）並三層刪除；reverify.py 判 RESOLVED |
 | [agent-space-rumi 三個舊 backup 分支以 Bundle 封存；agent-workspace 11 個 backup 分支保留未關閉](items/close-check-rumi-item-20261130-173000-a1d7-space-3-old-backups-bundled-and-aw-11-backups-kept.md) | pending |
 | [agent-workspace：release/VPN_plus_1-4-13 他人未發布修改存於 backup/pre-sync-20261130-095715](archive/close-check-rumi-item-20261201-101500-b7c4-vpn-plus-peer-wip-backup-branch.md) | resolved 2026-12-01：backup/pre-sync-20261130-095715 已以 bundle 封存（backup__pre-sync-20261130-095715-6d373aee381f.bundle）並三層刪除；reverify.py 判 RESOLVED |
 | [agent-workspace 與 agent-framework 的 backup 分支已 bundle 封存，內容尚未有人比對是否要回收](items/close-check-rumi-item-20261201-113000-e3a1-aw-closed-backup-bundles-unreviewed.md) | pending |
-| [agent-space-rumi 本機 clone 有執行中 session 的未發布 WIP，收尾時未對齊](items/close-check-rumi-item-20261201-103800-2c1d-space-rumi-clone-live-session-wip.md) | pending |
+| [agent-space-rumi 本機 clone 有執行中 session 的未發布 WIP，收尾時未對齊](archive/close-check-rumi-item-20261201-103800-2c1d-space-rumi-clone-live-session-wip.md) | resolved（2026-12-01 reverify RESOLVED：WIP 已發布、clone 已對齊 origin/master 14884553，delegate 輸出已移到 .trash）|
 | [agent-space-rumi 兩條 backup 分支已 bundle 封存，內容尚未有人比對是否要回收](items/close-check-rumi-item-20261201-103800-aa65-space-rumi-two-backups-bundled.md) | pending |
+| [本機 .trash/20261201 存放 agent-space-rumi clone 搬出的 local-queue 執行輸出，等待清除](items/close-check-rumi-item-20261201-160000-9b2e-local-trash-20261201-asr-delegate-output.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
