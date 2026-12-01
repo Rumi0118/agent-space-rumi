@@ -245,3 +245,12 @@ permission-lifecycle 在整理 RULE 的時候，可以參考往下接的做通�
 
 「用你親手打「允許」」（2026-11-27 使用者裁示：刪除動作要使用者親手打字授權）
 「使用者給的刪除授權都是一次性的」（2026-08-30 使用者原話）
+
+
+## 2026-12-01（permissions-organize 處理方式須經 /initiative 與 /simply-check 審核）
+
+「權限整理的部分
+我想要之後處理方式都要經過 /initiative 和 /simply-check 審核
+這部分該怎麼改」
+
+「好 直接改」

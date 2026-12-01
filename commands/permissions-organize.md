@@ -27,9 +27,12 @@ Tidy the allow-rule lists by following the audit workflow in §C-3 of the `permi
      2. The rest runs `git`: it is counted under the `[UNCHECKABLE]` category `cd-git`. After a `cd` into another directory Claude Code prompts for `git` whatever the rules say, because git can run that directory's hooks, so a rule would not help; the rewrite is `git -C <dir> ...`.
      3. Anything else: the rest's segments appear in the `[NO RULE]` list like any other command. Before deciding one with the table, check whether dropping the `cd` (absolute paths, or the Grep / Read tool for searching and reading) removes the prompt; `analyze` prints a shortened example, so find the full command in `execution-log.jsonl` with the Grep tool. Never add a rule for the `cd <dir>` segment itself.
    - **Check the whitelist-log and the deny-log** (SKILL §C-3 steps 6 and 7; the SKILL decides the criteria): `whitelist-log-tail`, `whitelist-log-groups`, `deny-log-tail`.
-   - Closing actions: `update-watermark`; if `pending-audit.json` exists, run `clear-audit-flag`.
-2. The full definition of the steps, script actions, parameters and criteria is always the `permission-lifecycle` SKILL §C-3. This command does not repeat them, so the two documents cannot drift apart (that duplication was the root cause of the two stale bugs the previous version left behind: a hard-coded single-machine path and a reference to a retired tool; keeping the same information in two places means one copy eventually goes stale).
-3. When everything is done, print the fixed report format below.
+   - Closing actions: `update-watermark`; if `pending-audit.json` exists, run `clear-audit-flag`. These run only after step 2 passes.
+2. **Review gate: every handling decision passes `/initiative` and `/simply-check` before any real write** (user ruling 2026-12-01, see `skill/permission-lifecycle/USER-PROMPT.md`). In step 1, run every writing action (`clean-project-rules`, `remove-rule`, `add-rule`, `accept-pattern`, standing to-do update) as DryRun only, and write each decision as one line of a decision list in `C:\tmp\permissions-organize-<YYYYMMDD-HHMMSS>.md`: the item, its outcome, the SKILL §C-3 table row or step it relies on, and the exact rule text (or rewrite) it would write. Then:
+   1. `/initiative` self-check on each line: is the blocker solved, or only recorded, classified or skipped? A line that is only recorded (for example an `[UNCHECKABLE]` category given a rewrite while its source keeps producing it, or a merge reported but not made) is solved now, by the means step 1 already allows (a script plus its narrow rule, or the rewrite applied at its source), or it carries what was verified, why it cannot be solved, and a recommendation.
+   2. `/simply-check` by a fresh read-only subagent, given locations only: target = the decision list; sources = `permission-lifecycle` SKILL §C-3 and `skill/permission-lifecycle/USER-PROMPT.md`. On `SIMPLY FAIL`, fix the listed lines (delete the unsourced decision, or quote the user's ruling) and rerun; only on `SIMPLY PASS` run the same actions for real, then the closing actions.
+3. The full definition of the steps, script actions, parameters and criteria is always the `permission-lifecycle` SKILL §C-3. This command does not repeat them, so the two documents cannot drift apart (that duplication was the root cause of the two stale bugs the previous version left behind: a hard-coded single-machine path and a reference to a retired tool; keeping the same information in two places means one copy eventually goes stale).
+4. When everything is done, print the fixed report format below.
 
 ## Completion report
 
@@ -56,6 +59,7 @@ Details:
 - wildcard merges: <list or none>
 - whitelist-log (reasons seen, whether too broad): <summary or no data>
 - deny-log (what was blocked recently): <summary or no data>
+- review gate: decision list <path>; `/initiative` (lines solved now / lines left with verified-why-recommendation, each named); `/simply-check` answer line(s) and verdict, verbatim
 - watermark: updated
 - audit flag: <cleared / not present>
 ```
