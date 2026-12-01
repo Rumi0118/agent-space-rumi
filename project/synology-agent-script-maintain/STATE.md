@@ -322,7 +322,7 @@
 | 2026-11-09 | todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109 | [todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109](items/todo-scan-binary-blobs-corrupted-by-upload-ahead-v170-20261109.md) |
 | 2026-11-10 | 試算表單格寫入（含中文）每次都要手繞 synoagentcli shim，容易截斷 | [todo-sheet-cell-write-chinese-shim-20261110](items/todo-sheet-cell-write-chinese-shim-20261110.md) |
 | 2026-11-10 | SynoCI log 放上 agent-workspace 前遮蔽帳密，每次都手打 sed＋python 反查 | [todo-synoci-log-redact-secrets-20261110](items/todo-synoci-log-redact-secrets-20261110.md) |
-| 2026-11-10 | git-fix 完成前的四 repo 機械核對要一個 action 一次輸出 | [todo-gitfix-final-check-four-repo-summary-action-20261110](items/todo-gitfix-final-check-four-repo-summary-action-20261110.md) |
+| 2026-11-10 | git-fix 完成前的四 repo 機械核對要一個 action 一次輸出 | [todo-gitfix-final-check-four-repo-summary-action-20261110](items/todo-gitfix-final-check-four-repo-summary-action-20261110/item.md) |
 | 2026-11-11 | git-sync-upload-ahead 遇到本機他人未提交檔案就整個拒絕，每次手打 stash 再 pop | [todo-upload-ahead-refuses-on-others-dirty-files-needs-manual-stash-20261111](items/todo-upload-ahead-refuses-on-others-dirty-files-needs-manual-stash-20261111.md) |
 | 2026-11-11 | git-snapshot-backup 在沒有 git 身分的 clone 上 commit-tree 失敗；上游 LOCK_TIMEOUT 時回 aligned:false 且不清樹 | [todo-snapshot-backup-no-git-identity-and-lock-timeout-not-aligned-20261111](items/todo-snapshot-backup-no-git-identity-and-lock-timeout-not-aligned-20261111.md) |
 | 2026-11-12 | git-sync-branches -PruneStale 把已 bundle 關閉的分支還原回三層 | [todo-prunestale-resurrects-bundled-branches-20261112](items/todo-prunestale-resurrects-bundled-branches-20261112.md) |

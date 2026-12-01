@@ -122,3 +122,41 @@ contract-review-3 | yes | evidence: items/todo-gitfix-final-check-four-repo-summ
 Verdict: PASS (round 1, all three questions yes)
 Script output (exit 0): PASS: round 1, all three questions yes; the Contract is fixed for the run
 Contract hash at PASS: 2ba2730a252ae723
+
+## Baseline
+
+Wrapper run-self-tests before any change (Session Log label baseline-self-tests-wrapper): run=22 green=16 red=6.
+Red list: local-readme-matches-remote-noop-confirmed, nas-leg-msys-warning, ps1-ascii-and-portability, skill-md-seven-classifications, synology-git-backend-invariants-reverified, upload-ahead-publish-chain.
+
+## Session Log
+- PROJECT-RUN-MARK: start at=2026-12-01T10:31:51+08:00
+
+Label: baseline-self-tests-wrapper
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/execute-item/script/run-self-tests.ps1 -AssetPath C:/Users/User/.claude/agent-space-rumi/skill/synology-agent-script -TimeoutSec 400
+```text
+GREEN archive-move-cwd-guard.ps1
+GREEN archive-move-dest-config.ps1
+GREEN executions-audit.ps1
+GREEN get-config-backfills-missing-fields.ps1
+RED local-readme-matches-remote-noop-confirmed.ps1: reads outside the repo ('C:\ClaudeCode\tmp\item51-merge-draft\remote-check'); a self-test only reads files committed inside the repo
+RED nas-leg-msys-warning.ps1: reads outside the repo ('C:/Program'); a self-test only reads files committed inside the repo
+GREEN nas-unreachable-classification.ps1
+RED ps1-ascii-and-portability.ps1: reads outside the repo ('C:\\\\Users\\\\[A-Za-z0-9_'); a self-test only reads files committed inside the repo
+GREEN py3-shim-install-docs.ps1
+GREEN readme-describe-manifest-actions.ps1
+GREEN readme-shared-config-backend-transport.ps1
+GREEN readme-skills-actions-and-delete-archive.ps1
+GREEN script-version-v1-3-8.ps1
+RED skill-md-seven-classifications.ps1: reads outside the repo ('C:\\\\Users\\\\[A-Za-z0-9_'); a self-test only reads files committed inside the repo
+RED synology-git-backend-invariants-reverified.ps1: reads outside the repo ('C:\Users\Synology\.claude\skills\synology-git-backend'); a self-test only reads files committed inside the repo
+GREEN upload-ahead-binary-safe.ps1
+GREEN upload-ahead-dirty-verified.ps1
+GREEN upload-ahead-msys-root-and-commit-body.ps1
+RED upload-ahead-publish-chain.ps1: exit code 1: FAIL: describe actions differ from the v1.3.9 list: [describe,skills-drift,skills-sync-folder,skills-add,skills-delete,skills-init,skills-show-config,memory-rea
+GREEN upload-base-real-tip.ps1
+GREEN upload-guard-wrapper-base-commit.ps1
+GREEN wrapper-failure-record-docs.ps1
+SELF-TESTS: run=22 green=16 red=6
+SELF-TESTS-EXIT: 1
+```
+exit=1
