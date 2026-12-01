@@ -160,3 +160,86 @@ SELF-TESTS: run=22 green=16 red=6
 SELF-TESTS-EXIT: 1
 ```
 exit=1
+
+Label: red-git-fix-final-check-tests
+Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/User/.claude/agent-space-rumi/skill/synology-agent-script/tests/git-fix-final-check.tests.ps1 -TimeoutSec 500
+```text
+--- D1 describe
+--- O1 non-POSIX RemoteBase
+--- O2 default repos and missing clone
+--- O3 MSYS_NO_PATHCONV=1 with C:/ CloneRoot
+--- L1 all synced
+--- L2 local dirty
+--- L3 local ahead of NAS
+FAIL: D1 version must be v1.15.0 (got v1.14.0)
+FAIL: D1 actions must list git-fix-final-check
+FAIL: O1 line must carry reason nas-unreachable:
+FAIL: O1 JSON must list offA: C:\Users\User\.claude\agent-space-rumi\skill\synology-agent-script\script\synology-agent-script.ps1 : Cannot validate a
+rgument on parameter 'Action'. The argument "git-fix-final-check" does not belong to the set "describe,skills-drift,ski
+lls-sync-folder,skills-add,skills-delete,skills-init,skills-show-config,memory-read,memory-write,memory-list,memory-fin
+d,memory-update-index,archive-move,executions-audit,guarded-replace,git-sync-status,git-sync-ff,git-sync-test-merge,git
+-sync-upload-ahead,git-sync-branches,git-archive-branches,git-snapshot-backup,git-delete-branches,py3-shim-install" spe
+cified by the ValidateSet attribute. Supply an argument that is in the set and then try the command again.
+    + CategoryInfo          : InvalidData: (:) [synology-agent-script.ps1], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : ParameterArgumentValidationError,synology-agent-script.ps1
+
+FAIL: O2 agent-framework line must carry reason no-clone:
+FAIL: O2 agent-knowledge line must carry reason no-clone:
+FAIL: O2 agent-workspace line must carry reason no-clone:
+FAIL: O2 agent-space-rumi line must carry reason no-clone:
+FAIL: O2 JSON must list four repos: C:\Users\User\.claude\agent-space-rumi\skill\synology-agent-script\script\synology-agent-script.ps1 : Cannot validate a
+rgument on parameter 'Action'. The argument "git-fix-final-check" does not belong to the set "describe,skills-drift,ski
+lls-sync-folder,skills-add,skills-delete,skills-init,skills-show-config,memory-read,memory-write,memory-list,memory-fin
+d,memory-update-index,archive-move,executions-audit,guarded-replace,git-sync-status,git-sync-ff,git-sync-test-merge,git
+-sync-upload-ahead,git-sync-branches,git-archive-branches,git-snapshot-backup,git-delete-branches,py3-shim-install" spe
+cified by the ValidateSet attribute. Supply an argument that is in the set and then try the command again.
+    + CategoryInfo          : InvalidData: (:) [synology-agent-script.ps1], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : ParameterArgumentValidationError,synology-agent-script.ps1
+
+FAIL: O3 local HEAD must be fde691943e58dc283a789a7fea5dd8a041c7c665 :
+FAIL: O3 porcelain must be 0:
+FAIL: L1 must exit 0 (exit 1): C:\Users\User\.claude\agent-space-rumi\skill\synology-agent-script\script\synology-agent-script.ps1 : Cannot validate a
+rgument on parameter 'Action'. The argument "git-fix-final-check" does not belong to the set "describe,skills-drift,ski
+lls-sync-folder,skills-add,skills-delete,skills-init,skills-show-config,memory-read,memory-write,memory-list,memory-fin
+d,memory-update-index,archive-move,executions-audit,guarded-replace,git-sync-status,git-sync-ff,git-sync-test-merge,git
+-sync-upload-ahead,git-sync-branches,git-archive-branches,git-snapshot-backup,git-delete-branches,py3-shim-install" spe
+cified by the ValidateSet attribute. Supply an argument that is in the set and then try the command again.
+    + CategoryInfo          : InvalidData: (:) [synology-agent-script.ps1], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : ParameterArgumentValidationError,synology-agent-script.ps1
+
+FAIL: L1 porcelain 0:
+FAIL: L1 three equal HEADs:
+FAIL: L1 counts:
+FAIL: L1 branch_count present:
+FAIL: L1 JSON ok: C:\Users\User\.claude\agent-space-rumi\skill\synology-agent-script\script\synology-agent-script.ps1 : Cannot validate a
+rgument on parameter 'Action'. The argument "git-fix-final-check" does not belong to the set "describe,skills-drift,ski
+lls-sync-folder,skills-add,skills-delete,skills-init,skills-show-config,memory-read,memory-write,memory-list,memory-fin
+d,memory-update-index,archive-move,executions-audit,guarded-replace,git-sync-status,git-sync-ff,git-sync-test-merge,git
+-sync-upload-ahead,git-sync-branches,git-archive-branches,git-snapshot-backup,git-delete-branches,py3-shim-install" spe
+cified by the ValidateSet attribute. Supply an argument that is in the set and then try the command again.
+    + CategoryInfo          : InvalidData: (:) [synology-agent-script.ps1], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : ParameterArgumentValidationError,synology-agent-script.ps1
+
+FAIL: L2 porcelain > 0:
+FAIL: L2 only lgA listed: C:\Users\User\.claude\agent-space-rumi\skill\synology-agent-script\script\synology-agent-script.ps1 : Cannot validate a
+rgument on parameter 'Action'. The argument "git-fix-final-check" does not belong to the set "describe,skills-drift,ski
+lls-sync-folder,skills-add,skills-delete,skills-init,skills-show-config,memory-read,memory-write,memory-list,memory-fin
+d,memory-update-index,archive-move,executions-audit,guarded-replace,git-sync-status,git-sync-ff,git-sync-test-merge,git
+-sync-upload-ahead,git-sync-branches,git-archive-branches,git-snapshot-backup,git-delete-branches,py3-shim-install" spe
+cified by the ValidateSet attribute. Supply an argument that is in the set and then try the command again.
+    + CategoryInfo          : InvalidData: (:) [synology-agent-script.ps1], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : ParameterArgumentValidationError,synology-agent-script.ps1
+
+FAIL: L3 local and nas HEAD differ:
+FAIL: L3 JSON lists lgB: C:\Users\User\.claude\agent-space-rumi\skill\synology-agent-script\script\synology-agent-script.ps1 : Cannot validate a
+rgument on parameter 'Action'. The argument "git-fix-final-check" does not belong to the set "describe,skills-drift,ski
+lls-sync-folder,skills-add,skills-delete,skills-init,skills-show-config,memory-read,memory-write,memory-list,memory-fin
+d,memory-update-index,archive-move,executions-audit,guarded-replace,git-sync-status,git-sync-ff,git-sync-test-merge,git
+-sync-upload-ahead,git-sync-branches,git-archive-branches,git-snapshot-backup,git-delete-branches,py3-shim-install" spe
+cified by the ValidateSet attribute. Supply an argument that is in the set and then try the command again.
+    + CategoryInfo          : InvalidData: (:) [synology-agent-script.ps1], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : ParameterArgumentValidationError,synology-agent-script.ps1
+
+git-fix-final-check tests: RED
+```
+exit=1
