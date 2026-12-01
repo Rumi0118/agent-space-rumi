@@ -376,3 +376,5 @@
 > 2026-11-30 補註（/close-check-rumi 步驟 2）：10202-DT-007 於 2026-11-30T17:44+0800 重新快照，73 檔（檔案數與內容和 2026-11-28 快照相同），無機密（redacted=0）；本機無 `_pending-removal.txt`。本表未重跑，執行 --apply 前需重跑不帶參數的 `/memory-consolidate`。
 
 > 2026-12-01 補註（/close-check-rumi 步驟 2）：10202-DT-007 重新快照，74 檔（含新增 `C--ClaudeCode/feedback_show_links_and_screenshots_with_explanations.md`：講解成果要附連結與截圖，屬做法規則，--apply 時歸入 `office-slides-builder` v1.3.0 已有的「連結與截圖」規則或通用 SKILL 後從 MEMORY 移除），無 `_pending-removal.txt`，無機密（redacted=0）。計畫表無其他新增待確認列，仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
+
+> 2026-12-01 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-12-01T10:02:22+0800 重新快照，74 檔，內容與 2026-11-28 快照相同（只有既有 [REDACTED-URL] 取代），無 `_pending-removal.txt`；計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
