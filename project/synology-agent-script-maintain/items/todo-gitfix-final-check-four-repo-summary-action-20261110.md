@@ -106,3 +106,19 @@ manual: 無法機械重驗（需有人確認 synology-agent-script 是否已有�
 ## State Tracker
 
 - 本地佇列：已回收 4（PASS：split、c4、c8、c16）、BLOCKED 14、取消 0；本段標「撤下」，由 /project-run 自己做（2026-12-01 handoff）。
+
+## Contract review log
+
+Dispatch issued for round 1.
+
+### Contract review round 1
+
+```text
+contract-review-1 | yes | evidence: items/todo-gitfix-final-check-four-repo-summary-action-20261110.md lines 82-96 (the table maps verbatim rows 1-11, and rows 4, 10 and 11 carry out-of-scope marks with reasons) | deviation:
+contract-review-2 | yes | evidence: items/todo-gitfix-final-check-four-repo-summary-action-20261110.md lines 68-80 (criteria 1-7, 9 and 12 are decided by test GREEN with exit 0 or by named command output; criteria 8, 10, 11 and 13 are pinned to record-command output in the item Session Log and Baseline) | deviation:
+contract-review-3 | yes | evidence: items/todo-gitfix-final-check-four-repo-summary-action-20261110.md lines 68-80 (each criterion names its test or Session Log record and states the pass condition) | deviation:
+```
+
+Verdict: PASS (round 1, all three questions yes)
+Script output (exit 0): PASS: round 1, all three questions yes; the Contract is fixed for the run
+Contract hash at PASS: 2ba2730a252ae723
