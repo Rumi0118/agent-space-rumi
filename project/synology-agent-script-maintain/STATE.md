@@ -283,7 +283,7 @@
 | 2026-12-01 | 2026-12-01 gate-qa PASS (round 2), shim installed v1.14.0 | [archive/done-gitbash-python3-shim-pythonhome-20261102/item.md](archive/done-gitbash-python3-shim-pythonhome-20261102/item.md) |
 | 2026-12-01 | 2026-12-01 gate-qa PASS round 1 (19/19 yes); git-fix-final-check action v1.15.0 published as 607a05ec | [archive/done-gitfix-final-check-four-repo-summary-action-20261110/item.md](archive/done-gitfix-final-check-four-repo-summary-action-20261110/item.md) |
 
-## 待辦索引表（77 項）
+## 待辦索引表（78 項）
 
 排序（2026-11-27 review-5／review-7）：【首要】permissions-organize 排第一（使用者指定首要；review-7 已寫執行指示並授權），其後依序為下表各列。
 
@@ -366,6 +366,7 @@
 | 2026-12-01 | agent-workspace 在 10202-DT-005 沒有本機 clone，`git-sync-branches` 無法檢查其分支三層狀態 | [close-check-rumi-item-20261127-101800-e4d4-agent-workspace-no-local-clone-branches-unchecked](items/close-check-rumi-item-20261127-101800-e4d4-agent-workspace-no-local-clone-branches-unchecked.md) |
 | 2026-12-01 | 新增 action 需求：realign-main-tree 接受「已備份到上游分支」的本地獨有 commit | [close-check-rumi-item-20261127-231600-d4a2-sgb-realign-accept-backed-up-action-request](items/close-check-rumi-item-20261127-231600-d4a2-sgb-realign-accept-backed-up-action-request.md) |
 | 2026-12-01 | 對齊進行中的 clone 讓上游 e440b8b 的 asset-set-command manifest 條目遺失（已補回 21594e6c） | [close-check-rumi-item-20261128-193555-e8ce-align-in-progress-clone-lost-manifest-entry](items/close-check-rumi-item-20261128-193555-e8ce-align-in-progress-clone-lost-manifest-entry.md) |
+| 2026-12-01 | sync-upload-ahead：-DeletePaths 一次給 79 個路徑（約 10KB）時遠端 git rm 被截斷 | [close-check-rumi-item-20261201-153000-7d3c-sync-upload-ahead-long-deletepaths-overflows-ssh](items/close-check-rumi-item-20261201-153000-7d3c-sync-upload-ahead-long-deletepaths-overflows-ssh.md) |
 
 ## Blockers
 
