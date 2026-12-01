@@ -107,9 +107,9 @@ manual: 無法機械重驗（需有人確認 synology-agent-script 是否已有�
 
 | branch | state | note |
 | --- | --- | --- |
-| exec-20261201-git-fix-final-check | COMPLETE | items=8; last implementation publish commit f3998323 |
+| exec-20261201-git-fix-final-check | COMPLETE | items=8; last implementation commit f3998323 (local); published as sync commit 607a05ec (upload-ahead squash; diff f3998323..origin/master for skill/synology-agent-script is empty, records gf-equiv-published and gf-verify-published2) |
 
-- final check: gate-qa not yet run. next: closeout section 9.
+- final check: gate-qa round 1 answered no on 15.8, 15.11, 15.12 (record gaps). Fixes recorded: gf-equiv-published, gf-scope-diff-full, gf-origin-other-files (the 2 close-check-rumi items and the close-check-rumi STATE.md row came from another session commit, not this run; criterion 11 is read over the product and project paths only), gf-red-pin-* (RED of the 3 moved version pins). next: rerun gate-qa, then closeout section 9.
 
 ## Contract review log
 
@@ -927,5 +927,66 @@ skill/synology-agent-script/SKILL.md
 skill/synology-git-backend/README.md
 skill/synology-git-backend/SKILL.md
 CHECK-REFERENCES: exit=0 paths=16 files=56
+```
+exit=0
+
+Label: gf-equiv-published
+Recorded command: git -C C:/Users/User/.claude/agent-space-rumi diff --stat f3998323 origin/master -- skill/synology-agent-script
+```text
+(no output)
+```
+exit=0
+
+Label: gf-scope-diff-full
+Recorded command: git -C C:/Users/User/.claude/agent-space-rumi diff --name-status 9ad2dfa9..f3998323
+```text
+M	project/close-check-rumi/STATE.md
+A	project/close-check-rumi/items/close-check-rumi-item-20261201-103800-2c1d-space-rumi-clone-live-session-wip.md
+A	project/close-check-rumi/items/close-check-rumi-item-20261201-103800-aa65-space-rumi-two-backups-bundled.md
+M	project/synology-agent-script-maintain/STATE.md
+D	project/synology-agent-script-maintain/items/todo-gitfix-final-check-four-repo-summary-action-20261110.md
+A	project/synology-agent-script-maintain/items/todo-gitfix-final-check-four-repo-summary-action-20261110/item.md
+M	skill/synology-agent-script/README.md
+M	skill/synology-agent-script/SKILL.md
+M	skill/synology-agent-script/USER-PROMPT.md
+M	skill/synology-agent-script/script/synology-agent-script.ps1
+A	skill/synology-agent-script/tests/git-fix-final-check.tests.ps1
+A	skill/synology-agent-script/tests/self/git-fix-final-check-docs.ps1
+M	skill/synology-agent-script/tests/self/py3-shim-install-docs.ps1
+M	skill/synology-agent-script/tests/self/upload-ahead-binary-safe.ps1
+M	skill/synology-agent-script/tests/self/wrapper-failure-record-docs.ps1
+```
+exit=0
+
+Label: gf-red-pin-py3-shim-install-docs
+Recorded command: powershell -NoProfile -File C:/tmp/apr/redpin/sas/tests/self/py3-shim-install-docs.ps1
+```text
+FAIL: SKILL.md frontmatter version is not v1.14.0
+FAIL: describe version is not v1.14.0
+```
+exit=1
+
+Label: gf-red-pin-upload-ahead-binary-safe
+Recorded command: powershell -NoProfile -File C:/tmp/apr/redpin/sas/tests/self/upload-ahead-binary-safe.ps1
+```text
+FAIL: wrapper header is not v1.14.0
+FAIL: describe does not report version v1.14.0
+FAIL: SKILL.md frontmatter version is not v1.14.0
+FAILED: 3
+```
+exit=1
+
+Label: gf-red-pin-wrapper-failure-record-docs
+Recorded command: powershell -NoProfile -File C:/tmp/apr/redpin/sas/tests/self/wrapper-failure-record-docs.ps1
+```text
+FAIL: SKILL.md frontmatter version is not v1.14.0
+FAIL: describe version is not v1.14.0
+```
+exit=1
+
+Label: gf-origin-other-files
+Recorded command: git -C C:/Users/User/.claude/agent-space-rumi log --format=%h %an %s 9ad2dfa9..f3998323 -- project/close-check-rumi
+```text
+2c493569 rumilu close-check-rumi: add 2 items (space-rumi backup bundles, clone live-session WIP) 20261201
 ```
 exit=0
