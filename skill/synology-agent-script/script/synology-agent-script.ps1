@@ -1,4 +1,6 @@
-# synology-agent-script.ps1  v1.14.0
+# synology-agent-script.ps1  v1.15.0
+# v1.15.0 (git-fix-final-check): new action git-fix-final-check -Repos a,b -CloneRoot <dir> -RemoteBase <posix dir>. One call prints, per repo, local porcelain count,
+#   local/NAS/upstream HEAD, NAS dirty count and the git-sync-branches counts; exit 1 and the repo listed when any layer differs. Local side uses plain git -C.
 # v1.14.0 (py3-shim-install): installs bash shims python3/python for Git Bash (PYTHONHOME, PYTHONUTF8, /c/... argument conversion), optional bashrc PATH block.
 # v1.13.0 (failure detail): the FAIL:<CODE> row recorded by git-sync-upload-ahead carries branch, local head, origin tip, published sha and the blocking, conflicting or dirty files in Detail.
 # v1.12.0 (msys root and commit body): a Git-Bash-rewritten -RemoteRoot ending in /home/... is restored to the POSIX path before the action runs (ASCII NOTE on stderr); the git-sync-upload-ahead commit message carries the full %B (body and trailers) of every local commit in origin/<Branch>..HEAD.
@@ -122,6 +124,8 @@
 #   git-delete-branches  -RepoName -ClonePath -RemoteRoot -Branches a,b [-Bundle]
 #   py3-shim-install   [-ShimDir <dir>] [-PythonHome <dir>] [-AddToBashrc [-BashrcPath <file>]]
 #                      installs bash shims python3 and python (PYTHONHOME, PYTHONUTF8, /c/... arg conversion) for Git Bash
+#   git-fix-final-check [-Repos a,b] [-CloneRoot <dir>] [-RemoteBase <posix dir, default /home/jenkins>] [-Branch <base, default master>]
+#                      one-call three-layer summary per repo (default: agent-framework, agent-knowledge, agent-workspace, agent-space-rumi)
 
 param(
     [Parameter(Mandatory)]
@@ -132,7 +136,7 @@ param(
         'archive-move','executions-audit','guarded-replace',
         'git-sync-status','git-sync-ff','git-sync-test-merge','git-sync-upload-ahead','git-sync-branches',
         'git-archive-branches','git-snapshot-backup','git-delete-branches',
-        'py3-shim-install'
+        'py3-shim-install','git-fix-final-check'
     )]
     [string]$Action,
 
@@ -182,6 +186,11 @@ param(
     [string]$RemoteRoot,
     [string]$Branch,
     [string]$Branches,
+
+    # git-fix-final-check params
+    [string]$Repos,
+    [string]$CloneRoot,
+    [string]$RemoteBase,
 
     # config override
     [string]$ConfigPath
@@ -1812,12 +1821,76 @@ function Do-Py3ShimInstall {
     if (-not $result.ok) { exit 1 }
 }
 
+# -- git-fix-final-check -------------------------------------------------------------
+
+function Do-GitFixFinalCheck {
+    # One call, every repo: local porcelain count, local/NAS/upstream HEAD, NAS dirty count and the git-sync-branches
+    # counts. Local side is plain git -C (no path conversion involved). Heads are read before git-sync-branches runs,
+    # because that action aligns branches and would hide a difference this check exists to show.
+    $names = @('agent-framework', 'agent-knowledge', 'agent-workspace', 'agent-space-rumi')
+    if ($Repos) { $names = @($Repos -split '[,;]' | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
+    $root = if ($CloneRoot) { $CloneRoot } else { Join-Path $env:USERPROFILE '.claude' }
+    $base = if ($RemoteBase) { Restore-MsysRemoteRoot -RemoteRoot $RemoteBase } else { '/home/jenkins' }
+    $baseBranch = if ($Branch) { $Branch } else { 'master' }
+    $mismatched = @()
+
+    foreach ($name in $names) {
+        $clone = Join-Path $root $name
+        $remote = ($base.TrimEnd('/', '\') + '/' + $name)
+        $reasons = @()
+        $porcelain = ''; $localHead = ''; $nasHead = ''; $upHead = ''; $nasDirty = ''
+        $bc = ''; $mc = ''; $xc = ''
+
+        if (-not (Test-Path -LiteralPath (Join-Path $clone '.git'))) {
+            $reasons += 'no-clone'
+        } else {
+            $prev = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+            try {
+                $porcelain = @(& git -C $clone status --porcelain 2>$null | Where-Object { $_ -ne '' }).Count
+                $localHead = [string](& git -C $clone rev-parse HEAD 2>$null | Select-Object -Last 1)
+            } finally { $ErrorActionPreference = $prev }
+            if ($porcelain -gt 0) { $reasons += 'local-dirty' }
+
+            $nas = Get-NasLeg -RemoteRoot $remote -Branch $baseBranch
+            if (-not $nas.reachable) {
+                $reasons += 'nas-unreachable'
+            } else {
+                $nasHead = $nas.head_sha; $upHead = $nas.upstream_sha; $nasDirty = @($nas.dirty_files).Count
+                if ($nasDirty -gt 0) { $reasons += 'nas-dirty' }
+                if (-not $localHead -or $localHead -ne $nasHead -or $nasHead -ne $upHead) { $reasons += 'head-mismatch' }
+
+                $prev = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+                try {
+                    $childOut = @(& powershell -NoProfile -ExecutionPolicy Bypass -File $PSCommandPath -Action git-sync-branches -RepoName $name -ClonePath $clone -RemoteRoot $remote -Branch $baseBranch 2>&1 | ForEach-Object { "$_" })
+                } finally { $ErrorActionPreference = $prev }
+                $jl = @($childOut | Where-Object { $_ -like '{*' }) | Select-Object -Last 1
+                $bj = $null
+                if ($jl) { try { $bj = $jl | ConvertFrom-Json } catch { $bj = $null } }
+                if ($bj) {
+                    $bc = [int]$bj.branch_count; $mc = [int]$bj.missing_count; $xc = [int]$bj.mismatch_count
+                    if ($mc -gt 0 -or $xc -gt 0) { $reasons += 'branch-mismatch' }
+                } else {
+                    $reasons += 'branch-sync-failed'
+                }
+            }
+        }
+
+        $line = "REPO $name porcelain=$porcelain local=$localHead nas=$nasHead upstream=$upHead nas_dirty=$nasDirty branch_count=$bc missing_count=$mc mismatch_count=$xc"
+        if ($reasons.Count -gt 0) { $line += ' reason=' + ($reasons -join ','); $mismatched += $name }
+        Write-Output $line
+    }
+
+    $result = [ordered]@{ ok = ($mismatched.Count -eq 0); mismatched = @($mismatched) }
+    Write-Output ($result | ConvertTo-Json -Compress)
+    if ($mismatched.Count -gt 0) { exit 1 }
+}
+
 # -- describe ------------------------------------------------------------------------
 
 function Do-Describe {
     $manifest = [ordered]@{
         name    = 'synology-agent-script'
-        version = 'v1.14.0'
+        version = 'v1.15.0'
         actions = @(
             'describe',
             'skills-drift','skills-sync-folder','skills-add','skills-delete','skills-init','skills-show-config',
@@ -1825,7 +1898,7 @@ function Do-Describe {
             'archive-move','executions-audit','guarded-replace',
             'git-sync-status','git-sync-ff','git-sync-test-merge','git-sync-upload-ahead','git-sync-branches',
             'git-archive-branches','git-snapshot-backup','git-delete-branches',
-            'py3-shim-install'
+            'py3-shim-install','git-fix-final-check'
         )
     }
     Write-Output ($manifest | ConvertTo-Json -Compress)
@@ -1860,4 +1933,5 @@ switch ($Action) {
     'git-snapshot-backup'   { Do-GitSnapshotBackup; break }
     'git-delete-branches'   { Do-GitDeleteBranches; break }
     'py3-shim-install'      { Do-Py3ShimInstall; break }
+    'git-fix-final-check'   { Do-GitFixFinalCheck; break }
 }

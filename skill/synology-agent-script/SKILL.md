@@ -1,7 +1,7 @@
 ---
 name: synology-agent-script
 description: Unified agent CLI for general local file operations on this machine (skills-* / memory-* / archive-move / guarded-replace / git-sync-* actions). Split out of synology-git-tools -- git-* and todo-* responsibilities live elsewhere (synology-git-backend.ps1 directly, or script-steward.ps1). Boundary: this script owns local file manipulation and plain (non-git) file transfer to NAS shares, plus the local-clone-vs-NAS sync orchestration (git-sync-*) that calls into the backend for its NAS-side leg; synology-git-backend.ps1 owns the git/ssh-backed mutations themselves. The two collaborate (e.g. skills-delete and git-sync-* both call into the backend) but don't duplicate each other's scope.
-version: v1.14.0
+version: v1.15.0
 metadata:
   asset_type: script
   asset_class: script
@@ -55,6 +55,7 @@ All actions are invoked via `synology-agent-script.ps1 -Action <name>`.
 - `git-delete-branches`  -RepoName -ClonePath -RemoteRoot -Branches a,b [-Bundle]
 - `git-snapshot-backup`  -RepoName -ClonePath -RemoteRoot [-Align]
 - `py3-shim-install`      [-ShimDir <dir>] [-PythonHome <dir>] [-AddToBashrc [-BashrcPath <file>]]
+- `git-fix-final-check`  [-Repos a,b] [-CloneRoot <dir>] [-RemoteBase <posix dir>] [-Branch <base>]
 
 **meta**
 - `describe` -- returns JSON: { name, version, actions[] }
@@ -88,6 +89,19 @@ Live test: `tests/git-archive-snapshot.tests.ps1 -Only D`.
 ## py3-shim-install
 
 `py3-shim-install` (v1.14.0) gives Git Bash a working `python3` and `python`. It writes two extensionless bash shims into `-ShimDir` (default `~/.claude/py3-shim`). Each shim exports `PYTHONHOME` (the highest `%LOCALAPPDATA%\Programs\Python\Python3*` that holds `python.exe`, or `-PythonHome`) and `PYTHONUTF8=1`, converts any argument of the form `/<drive>/...` to `<drive>:/...` with `cygpath -m` (so a `/c/...` script path works under `MSYS_NO_PATHCONV=1`), then runs that `python.exe`. Install is idempotent: a file is rewritten only when its content differs. `-AddToBashrc` appends a marker block (`py3-shim-install begin` .. `end`) that puts the shim directory first on PATH in `-BashrcPath` (default `~/.bashrc`); the result field `bashrc` is `added`, `present` (marker already there, file untouched) or `skipped` (no `-AddToBashrc`, file never touched). A Git Bash check then runs `python3 -c 'print(40+2)'` with `PYTHONHOME` unset and expects 42. Output: one JSON line `{ok, shim_dir, python_home, files, bashrc, verified}`. Fail-closed: no `python.exe` found gives `{ok:false, reason:'python-not-found'}`, exit 1 and no file written; a failed Git Bash check gives `reason:'verify-failed'` and exit 1. Offline test: `tests/py3-shim-install.tests.ps1`.
+
+## git-fix-final-check
+
+`git-fix-final-check` (v1.15.0) is the one-call three-layer summary for the final check of a git-fix run. For each repo in `-Repos`
+(default: agent-framework, agent-knowledge, agent-workspace, agent-space-rumi) it takes the clone at `<CloneRoot>/<repo>` (default
+`CloneRoot` is `~/.claude`) and the NAS repo at `<RemoteBase>/<repo>` (default `RemoteBase` is `/home/jenkins`), and prints one line:
+`REPO <name> porcelain=N local=<sha> nas=<sha> upstream=<sha> nas_dirty=N branch_count=N missing_count=N mismatch_count=N`, with a
+trailing `reason=<list>` when the repo is not consistent. The last output line is JSON `{"ok":bool,"mismatched":[...]}`. Exit 0 only when
+every repo is clean and all three HEADs are equal and there is no missing or mismatching branch; otherwise exit 1 and the repo is listed.
+Reasons: `no-clone`, `local-dirty`, `nas-unreachable` (a non-POSIX `-RemoteBase` is rejected without opening ssh), `nas-dirty`,
+`head-mismatch`, `branch-mismatch`, `branch-sync-failed`. The local side runs plain `git -C` inside the process, so it is not affected
+by `MSYS_NO_PATHCONV=1`. The HEADs are read before `git-sync-branches` runs, because that action aligns branches and would hide a difference.
+Live test: `tests/git-fix-final-check.tests.ps1`.
 
 ## git-archive-branches / git-snapshot-backup
 
