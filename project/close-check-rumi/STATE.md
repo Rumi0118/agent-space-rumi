@@ -466,6 +466,7 @@
 | [agent-space-rumi 本機 clone 有執行中 session 的未發布 WIP，收尾時未對齊](archive/close-check-rumi-item-20261201-103800-2c1d-space-rumi-clone-live-session-wip.md) | resolved（2026-12-01 reverify RESOLVED：WIP 已發布、clone 已對齊 origin/master 14884553，delegate 輸出已移到 .trash）|
 | [agent-space-rumi 兩條 backup 分支已 bundle 封存，內容尚未有人比對是否要回收](items/close-check-rumi-item-20261201-103800-aa65-space-rumi-two-backups-bundled.md) | pending |
 | [本機 .trash/20261201 存放 agent-space-rumi clone 搬出的 local-queue 執行輸出，等待清除](items/close-check-rumi-item-20261201-160000-9b2e-local-trash-20261201-asr-delegate-output.md) | pending |
+| [agent-space-rumi 本機 clone 有執行中 session 正在寫 delete-bundle item 的 Contract，收尾時未提交](items/close-check-rumi-item-20261201-155500-6f3a-space-clone-live-session-bundle-delete-contract.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
