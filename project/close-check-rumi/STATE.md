@@ -541,6 +541,8 @@
 | [子代理違規覆寫 DS725+ dev 樹 SynoTest/config.py（已還原）；out4 成果有未上傳檔與待套用的 config.py](items/close-check-rumi-item-20261130-173100-b2e8-subagent-overwrote-dev-tree-config-py-and-out4-leftovers.md) | pending |
 | [agent-workspace：release/VPN_plus_1-4-13 他人未發布修改存於 backup/pre-sync-20261130-095715](archive/close-check-rumi-item-20261201-101500-b7c4-vpn-plus-peer-wip-backup-branch.md) | resolved 2026-12-01：backup/pre-sync-20261130-095715 已以 bundle 封存（backup__pre-sync-20261130-095715-6d373aee381f.bundle）並三層刪除；reverify.py 判 RESOLVED |
 | [agent-workspace 與 agent-framework 的 backup 分支已 bundle 封存，內容尚未有人比對是否要回收](items/close-check-rumi-item-20261201-113000-e3a1-aw-closed-backup-bundles-unreviewed.md) | pending |
+| [agent-space-rumi 本機 clone 有執行中 session 的未發布 WIP，收尾時未對齊](items/close-check-rumi-item-20261201-103800-2c1d-space-rumi-clone-live-session-wip.md) | pending |
+| [agent-space-rumi 兩條 backup 分支已 bundle 封存，內容尚未有人比對是否要回收](items/close-check-rumi-item-20261201-103800-aa65-space-rumi-two-backups-bundled.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
