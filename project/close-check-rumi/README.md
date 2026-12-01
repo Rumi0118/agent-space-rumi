@@ -14,7 +14,8 @@ kind: project
 ## 範圍
 
 - `commands/close-check-rumi.md` 本身的規則調整、待驗證項目
-- 執行 `/close-check-rumi` 過程中固化的待辦（例如與 `close-session-check`、`framework-verify`、`space-verify` 互動時發現的環境現況、流程摩擦點）之索引與追蹤
+- 執行 `/close-check-rumi` 過程中固化、且歸本專案負責的待辦之索引與追蹤：收尾流程本身的摩擦點，以及三層同步、本機 clone 狀態、他人未發布 WIP、`backup/pre-sync-*` 分支與 bundle 待比對、本機暫存待清理等收尾環境現況
+- 不包含收尾中發現、但要修改其他專案所維護資產的待辦——那些依指令步驟 6 寫到負責專案的 `items/`
 - `/memory-consolidate` 指令本身（`commands/memory-consolidate.md`）的維護，以及它在 `memory/` 下的產出：各機快照（`memory/machines/<電腦名>/`）、計畫表（`memory/PLAN.md`，每次覆寫）、`memory/backup/`
 - `memory/backup/`：使用者指定要備份進 repo 的個人 MEMORY 條目全文快照（原 `personal-memory` 專案）。每則存成 `backup/<slug>.md`，開頭記錄來源出處與存檔日期，本體逐字保留原文；僅供跨機／跨 session 查閱，不是 MEMORY 的權威本體，來源更新後不會自動同步，需使用者再次要求存檔才更新
 - 把歸位內容寫進目標 SKILL／專案；改動目標資產本體的細節歸該資產自己的專案
