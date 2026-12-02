@@ -1776,33 +1776,7 @@ SELF-TESTS: run=19 green=14 red=5
 SELF-TESTS-EXIT: 1
 ```
 exit=1
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+- PROJECT-RUN-MARK: end kind=DONE at=2026-12-02T15:45:19+08:00
 
 ## Contract review log
 
@@ -1823,3 +1797,37 @@ contract-review-3 | yes | evidence: item.md criteria 7(c)(d), 10, 11, 12, 13 | d
 Verdict: PASS (round 1, all three questions yes)
 Script output (exit 0): PASS: round 1, all three questions yes; the Contract is fixed for the run
 Contract hash at PASS: 828dcb0f2ffd04e9
+
+## Final check log
+
+### Final check round 1
+
+```text
+qa-15.1 | yes | evidence: item.md Session Log label green-delete-bundle-tests (exit=0, GREEN: all scenarios passed); tests/delete-bundle.tests.ps1:84-86 D1 asserts actions, capabilities contain delete-bundle and version 2.38.0; label describe-deployed shows deployed describe with delete-bundle and version 2.38.0 | deviation:
+qa-15.2 | yes | evidence: label green-delete-bundle-tests exit=0; tests/delete-bundle.tests.ps1:105-119 S1 (bare name) and S2 (repo/file) assert exit 0, COMPLETED, file name in output, file gone on NAS; label red-delete-bundle-tests is the same test first RED | deviation:
+qa-15.3 | yes | evidence: label green-delete-bundle-tests exit=0; tests/delete-bundle.tests.ps1:97-103 S3 asserts exit 2, BLOCKED, CONFIRM_REQUIRED, file stays; label red-delete-bundle-tests S3 first RED | deviation:
+qa-15.4 | yes | evidence: label green-delete-bundle-tests exit=0; tests/delete-bundle.tests.ps1:121-127 runs x.txt, x.bundle.bak and directory d.bundle with -ConfirmDelete, asserts non-zero exit and all still exist; synology-git-backend.ps1:3311 refuses names not ending in .bundle, 3319-3320 returns NOT_A_FILE for a directory | deviation:
+qa-15.5 | yes | evidence: label green-delete-bundle-tests exit=0; tests/delete-bundle.tests.ps1:130-136 tries .., /etc/passwd.bundle, a/b/c.bundle, bad repo/x.bundle, bad;repo/x.bundle, blank and spaces plus ../sentinel.bundle, asserts non-zero exit and sentinel outside directory still present; synology-git-backend.ps1:3305-3311 validation | deviation:
+qa-15.6 | yes | evidence: label green-delete-bundle-tests exit=0; tests/delete-bundle.tests.ps1:138-142 asserts exit 1 with FAILED and NOT_FOUND; synology-git-backend.ps1:3317-3318 | deviation:
+qa-15.7 | yes | evidence: labels green-delete-bundle-tests (exit=0, covers S8) and spec-gate-7c-rerun (SUMMARY mismatches=0 new=0 stale=0, exit=0, no NEW or STALE line); tests/delete-bundle.tests.ps1:144-163 S8 asserts exit 2, BLOCKED, DRYRUN_UNSUPPORTED, file stays, SPEC row, SKILL and README; criterion 7(d) command run literally from agent-space-rumi printed nothing | deviation:
+qa-15.8 | yes | evidence: labels red-delete-bundle-docs (exit=1) and green-delete-bundle-docs-2, -3 (exit=0); tests/self/delete-bundle-docs.ps1 re-run gave OK delete-bundle documented, versions 2.38.0, exit 0; script lines 16-39 assert SKILL frontmatter and English text, the 43 count, README items, three version locations and the four pinned tests no longer contain 2.37.0; USER-PROMPT.md holds the verbatim item text at the end | deviation:
+qa-15.9 | yes | evidence: labels red-delete-bundle-tests (exit=1, action missing so ValidateSet rejected it) and green-delete-bundle-tests (exit=0, GREEN: all scenarios passed), same file tests/delete-bundle.tests.ps1 | deviation:
+qa-15.10 | yes | evidence: item.md Baseline labels baseline-offline-backend (12 RED) and baseline-self-tests-backend (3 RED); Session Log labels after-offline-backend-2 (run=25 green=13 red=12), after-self-tests-backend-2 (run=37 green=34 red=3), criterion10-comm13 (both comm -13 outputs empty, red counts 12/12 and 3/3, exit=0) | deviation:
+qa-15.11 | yes | evidence: State Tracker lists 15 hashes; Session Log label criterion11-scope records git show --name-only for all 15, every path starts with skill/synology-git-backend/ or project/synology-agent-script-maintain/; OUT-OF-SCOPE-CHECK block empty; re-ran git show --name-only on 2d85025c and 21015f7e, same prefixes only | deviation:
+qa-15.12 | yes | evidence: labels verify-published-2d85025c (OK verify-published: commit 2d85025c is in origin/master, exit=0, through the deployed backend) and describe-deployed ("version":"2.38.0", actions contain delete-bundle, exit=0); git merge-base --is-ancestor 2d85025c origin/master confirmed | deviation:
+qa-15.13 | yes | evidence: labels real-delete-1 and real-delete-2 both COMPLETED exit=0 with -ConfirmDelete from the deployed backend; real-delete-again-1 and real-delete-again-2 both FAILED/NOT_FOUND exit=1; all four commands run synology-git-backend.ps1 and none contains an ssh call | deviation:
+qa-16 | yes | evidence: item.md user-words correspondence table rows 1-15 (each sentence points to a criterion or an out-of-scope reason); Contract check output GREEN: Contract is ready (13 acceptance criteria, 15 correspondence rows); Contract review round 1 PASS | deviation:
+qa-17 | yes | evidence: item.md State Tracker has one branch delete-bundle implementation and tests; _audit.log line 1 exec-20261202-delete-bundle COMPLETE items=8 | deviation:
+qa-18 | yes | evidence: Session Log labels after-self-tests-backend-2 (3 RED same as baseline), criterion10-comm13 (no new RED), check-references and check-references-3 (exit=0), green-delete-bundle-docs-3; SKILL.md and README.md of skill/synology-git-backend updated to v2.38.0, 43 actions | deviation:
+qa-19 | yes | evidence: git diff --stat 1488455..HEAD on skill/synology-git-backend and the SPEC shows 13 files all inside the Contract scope (2d85025c); the new todo item filed by this run is a separate item, not product | deviation:
+qa-20 | yes | evidence: STATE.md:336 is in the todo index table and links to items/todo-nas-git-bundle-delete-action-20261126/item.md which exists with the todo- prefix; old flat file removed in 2d85025c | deviation:
+qa-21 | yes | evidence: criterion10-comm13 shows no new RED; git diff of the version-pinned tests only replaces 2.37.0 with 2.38.0; describe actions field, tests/self/delete-bundle-docs.ps1 and tests/delete-bundle.tests.ps1 are each required by Contract criteria 1, 7, 8, 9; delete-bundle is the only new action and no check was removed | deviation:
+note | qa-15.7: Contract 7(b) says S8 asserts delete-bundle is in describe actions and capabilities; in code D1 asserts it, S8 does not; the file exits 0 so the substance holds. The recorded 7(d) command used ...HEAD where the Contract has none; the literal command also printed nothing. | evidence: tests/delete-bundle.tests.ps1:84-86
+note | qa-15.8: the docs test checks USER-PROMPT.md only for the item slug, not the verbatim text; the verbatim text is present in the file. | evidence: tests/self/delete-bundle-docs.ps1:28
+note | qa-15.11: 2d85025c is not in the State Tracker hash list; checked by hand, all paths in scope. | evidence: item.md State Tracker and label criterion11-scope
+note | qa-15.13: the command column begins with powershell -NoProfile -File <path>/synology-git-backend.ps1; no native ssh was used. | evidence: item.md label real-delete-1
+note | qa-21: the 5 RED in selftest-permission-lifecycle belong to a skill this item did not change; the State Tracker lists commits up to 9180ae3a and 7c744731 only, the published commit 2d85025c is recorded in verify-published-2d85025c. | evidence: item.md label selftest-permission-lifecycle
+```
+
+Verdict: PASS (round 1, all 19 questions yes)
+Script output (exit 0): PASS: round 1, all 19 questions yes; go on to the closeout (project-run SKILL section 9)
