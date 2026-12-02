@@ -1275,6 +1275,60 @@ CHECK-REFERENCES: exit=0 paths=22 files=59
 ```
 exit=0
 
+Label: verify-published-2d85025c
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/synology-git-backend/synology-git-backend.ps1 -Action verify-published -Commit 2d85025c913c686b044435ddbff75f7ee42dc341 -BranchName master -RemoteRoot /home/jenkins/agent-space-rumi
+```text
+main tree (jenkins host) HEAD:  2d85025c913c686b044435ddbff75f7ee42dc341
+upstream (origin) tip:  2d85025c913c686b044435ddbff75f7ee42dc341
+OK verify-published: commit 2d85025c913c686b044435ddbff75f7ee42dc341 is in origin/master (2d85025c913c686b044435ddbff75f7ee42dc341).
+```
+exit=0
+
+Label: describe-deployed
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/synology-git-backend/synology-git-backend.ps1 -Action describe
+```text
+{"backend":"synology-git","identity_fields":["RemoteHost","Port","SshUser","SshKey","RemoteRoot"],"capabilities":["stash-list","stash-show","stash-drop","status","read","write","list","remove","move","publish","describe","baseline-guard","caller-friendly-params","scoped-add","rev-parse","diff-paths","find","grep","log","archive-plan","revert-and-sync","publish-noise-guard","remote-lock","push-files","publish-partial-force","verify-published","delete-branch","write-commit","remove-commit","nas-rev-sync","nas-commit-native","sync-upload-ahead","temp-worktree-fallback","rebase-continue","merge-ff","realign-main-tree","reclaim-uploads","read-ref","fetch-upstream-ref","upstream-baseline","upload-guard","branch-heads","push-branch","snapshot-backup","archive-branch","bundle-branch","retire-branch","git-queue-sheet","queue-hold","queue-release","git-queue-fail-detail","record-note","sync-local-clone","init-identity-config","delete-bundle"],"actions":["stash-list","stash-show","stash-drop","status","read","write","list","remove","move","publish","describe","rev-parse","diff-paths","find","grep","log","archive-plan","revert-and-sync","push-files","verify-published","delete-branch","write-commit","remove-commit","nas-rev-sync","nas-commit-native","sync-upload-ahead","rebase-continue","merge-ff","fetch-upstream-ref","realign-main-tree","reclaim-uploads","branch-heads","push-branch","snapshot-backup","archive-branch","bundle-branch","retire-branch","queue-hold","queue-release","record-note","sync-local-clone","init-identity-config","delete-bundle"],"version":"2.38.0"}
+```
+exit=0
+
+Label: real-delete-1
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/synology-git-backend/synology-git-backend.ps1 -Action delete-bundle -BundleName agent-workspace/backup__pre-sync-20261118-145633-clone-ab80968e0bdf.bundle -ConfirmDelete -RemoteRoot /home/jenkins/agent-workspace
+```text
+DELETED /home/jenkins/git-bundles/agent-workspace/backup__pre-sync-20261118-145633-clone-ab80968e0bdf.bundle
+{"status":"COMPLETED","code":"OK","repo":"rumi725p.synology.me:/home/jenkins/agent-workspace","branch":null,"action":"delete-bundle","requested_paths":[],"commit":null,"published":true,"verified":true,"side_effects":["deleted bundle /home/jenkins/git-bundles/agent-workspace/backup__pre-sync-20261118-145633-clone-ab80968e0bdf.bundle"],"requires_user_authorization":false,"safe_next_action":"confirm with -Action verify-published"}
+```
+exit=0
+
+Label: real-delete-2
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/synology-git-backend/synology-git-backend.ps1 -Action delete-bundle -BundleName agent-workspace/pyr-wt-backup2-8393e6b288e1.bundle -ConfirmDelete -RemoteRoot /home/jenkins/agent-workspace
+```text
+DELETED /home/jenkins/git-bundles/agent-workspace/pyr-wt-backup2-8393e6b288e1.bundle
+{"status":"COMPLETED","code":"OK","repo":"rumi725p.synology.me:/home/jenkins/agent-workspace","branch":null,"action":"delete-bundle","requested_paths":[],"commit":null,"published":true,"verified":true,"side_effects":["deleted bundle /home/jenkins/git-bundles/agent-workspace/pyr-wt-backup2-8393e6b288e1.bundle"],"requires_user_authorization":false,"safe_next_action":"confirm with -Action verify-published"}
+```
+exit=0
+
+Label: real-delete-again-1
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/synology-git-backend/synology-git-backend.ps1 -Action delete-bundle -BundleName agent-workspace/backup__pre-sync-20261118-145633-clone-ab80968e0bdf.bundle -ConfirmDelete -RemoteRoot /home/jenkins/agent-workspace
+```text
+RESULT FAILED NOT_FOUND: no such bundle file: /home/jenkins/git-bundles/agent-workspace/backup__pre-sync-20261118-145633-clone-ab80968e0bdf.bundle
+{"status":"FAILED","code":"NOT_FOUND","repo":"rumi725p.synology.me:/home/jenkins/agent-workspace","branch":null,"action":"delete-bundle","requested_paths":[],"commit":null,"published":false,"verified":false,"side_effects":[],"requires_user_authorization":false,"safe_next_action":"list /home/jenkins/git-bundles/\u003crepo\u003e/ through the backend to see what is there"}
+```
+exit=1
+
+Label: real-delete-again-2
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/synology-git-backend/synology-git-backend.ps1 -Action delete-bundle -BundleName agent-workspace/pyr-wt-backup2-8393e6b288e1.bundle -ConfirmDelete -RemoteRoot /home/jenkins/agent-workspace
+```text
+RESULT FAILED NOT_FOUND: no such bundle file: /home/jenkins/git-bundles/agent-workspace/pyr-wt-backup2-8393e6b288e1.bundle
+{"status":"FAILED","code":"NOT_FOUND","repo":"rumi725p.synology.me:/home/jenkins/agent-workspace","branch":null,"action":"delete-bundle","requested_paths":[],"commit":null,"published":false,"verified":false,"side_effects":[],"requires_user_authorization":false,"safe_next_action":"list /home/jenkins/git-bundles/\u003crepo\u003e/ through the backend to see what is there"}
+```
+exit=1
+
+
+
+
+
+
+
 
 
 
