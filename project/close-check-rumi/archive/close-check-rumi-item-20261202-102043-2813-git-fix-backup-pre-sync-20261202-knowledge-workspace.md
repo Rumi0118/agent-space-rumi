@@ -15,7 +15,7 @@
   - tar 副本：`/tmp/git-fix-20261202/agent-workspace-20261202-021912.tar`
 
 ```reverify
-check: git -C C:/Users/User/.claude/agent-workspace branch --list backup/pre-sync-20261202-021912
+check: git -C C:/Users/rumilu/.claude/agent-knowledge branch --list backup/pre-sync-20261202-021855
 still-true-if: nonempty
 ```
 
