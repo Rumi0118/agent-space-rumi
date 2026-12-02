@@ -470,6 +470,7 @@
 | [git-fix 把 agent-knowledge 與 agent-workspace 的 NAS 未提交異動存到 backup/pre-sync-20261202 分支後對齊](archive/close-check-rumi-item-20261202-102043-2813-git-fix-backup-pre-sync-20261202-knowledge-workspace.md) | 已解決（2026-12-02）：兩條備份分支已 bundle 關閉，量測確認內容 master 已涵蓋，見 [close-check-rumi-item-20261202-153000-7b1e-git-fix-backup-branches-bundle-closed-camera-verify-wording.md](archive/close-check-rumi-item-20261202-153000-7b1e-git-fix-backup-branches-bundle-closed-camera-verify-wording.md) |
 | [D052 優先區 session 的 NAS /tmp 暫存檔與本機 .trash\20261202 待清理](items/close-check-rumi-item-20261202-104900-5c3e-d052-session-nas-tmp-and-local-trash-leftovers.md) | pending |
 | [permission-lifecycle hook 仍攔截 git reset --hard，與 SKILL v1.14.0「已移除」不符](items/close-check-rumi-item-20261202-111500-9a1f-pl-hook-still-blocks-git-reset-hard.md) | pending |
+| [analyze-execution-log.ps1 在 [UNCHECKABLE] 段印出 Sort-Object 錯誤，cmd-subst 類別的範例行遺失](items/close-check-rumi-item-20261202-121000-b7c3-analyze-sort-object-error-cmd-subst.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
