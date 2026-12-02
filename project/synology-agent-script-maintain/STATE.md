@@ -284,7 +284,7 @@
 | 2026-12-01 | 2026-12-01 gate-qa PASS round 1 (19/19 yes); git-fix-final-check action v1.15.0 published as 607a05ec | [archive/done-gitfix-final-check-four-repo-summary-action-20261110/item.md](archive/done-gitfix-final-check-four-repo-summary-action-20261110/item.md) |
 | 2026-12-02 | 2026-12-02 gate-qa PASS round 1; delete-bundle action v2.38.0 published (2d85025c), real delete verified | [archive/done-nas-git-bundle-delete-action-20261126/item.md](archive/done-nas-git-bundle-delete-action-20261126/item.md) |
 
-## 待辦索引表（79 項）
+## 待辦索引表（80 項）
 
 排序（2026-11-27 review-5／review-7）：【首要】permissions-organize 排第一（使用者指定首要；review-7 已寫執行指示並授權），其後依序為下表各列。
 
@@ -369,6 +369,7 @@
 | 2026-12-01 | 對齊進行中的 clone 讓上游 e440b8b 的 asset-set-command manifest 條目遺失（已補回 21594e6c） | [close-check-rumi-item-20261128-193555-e8ce-align-in-progress-clone-lost-manifest-entry](items/close-check-rumi-item-20261128-193555-e8ce-align-in-progress-clone-lost-manifest-entry.md) |
 | 2026-12-01 | sync-upload-ahead：-DeletePaths 一次給 79 個路徑（約 10KB）時遠端 git rm 被截斷 | [close-check-rumi-item-20261201-153000-7d3c-sync-upload-ahead-long-deletepaths-overflows-ssh](items/close-check-rumi-item-20261201-153000-7d3c-sync-upload-ahead-long-deletepaths-overflows-ssh.md) |
 | 2026-12-01 | sync-upload-ahead 從 autocrlf worktree 上傳，會把遠端 LF 檔整檔改成 CRLF | [close-check-rumi-item-20261201-170500-4e1b-sync-upload-ahead-uploads-crlf-from-autocrlf-worktree](items/close-check-rumi-item-20261201-170500-4e1b-sync-upload-ahead-uploads-crlf-from-autocrlf-worktree.md) |
+| 2026-12-02 | synology-git-backend：遠端鎖持有者 PID 被回收仍要等滿 600s；批次上傳要手動帶 -BaseCommit | [close-check-rumi-item-20261202-173000-3b7e-backend-stale-lock-pid-reuse-and-batch-basecommit](items/close-check-rumi-item-20261202-173000-3b7e-backend-stale-lock-pid-reuse-and-batch-basecommit.md) |
 
 ## Blockers
 
