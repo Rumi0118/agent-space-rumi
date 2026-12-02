@@ -11,3 +11,7 @@
 驗收：另開一個全新 session，只給「把這段改進 agent-workspace 某專案並發布」，不需詢問即可選對 action 完成 push。
 
 範圍外：不新增限制 agent 的 hook 或攔截（動機是「找不到路」，不是「故意違規」）。
+
+## 2026-12-02 補充（實際踩到的雷）
+
+本機 `~/.claude/scripts/synology-git-backend/synology-git-backend.ps1` 是 v1.6.0（SPEC 已是 v2.x，沒有 `push-files`／`write-commit`／`nas-commit-native`）。在 Git Bash 呼叫時，`-RemoteRoot /home/jenkins/...` 會被轉成 `C:/Program Files/Git/home/...`，失敗訊息是 `cd: too many arguments`；呼叫前 `export MSYS_NO_PATHCONV=1` 即可。已用 `-Action publish -Paths <逗號分隔> -Message <msg> -RemoteHost rumi725p.synology.me -Port 23231 -SshKey ~/.ssh/id_ed25519 -RemoteRoot /home/jenkins/<repo>` 成功發布 agent-workspace 與 agent-space-rumi。agent-knowledge 的發布方式仍未確認，尚未發布。
