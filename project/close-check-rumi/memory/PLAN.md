@@ -384,3 +384,4 @@
 > 2026-12-02 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-12-02T10:15:43+0800 重新快照，74 檔，內容與 2026-12-01 快照相同（僅既有 [REDACTED] 遮罩），無 `_pending-removal.txt`；其餘機器仍需重跑不帶參數的 `/memory-consolidate` 後才能 `--apply`。
 
 > 2026-12-02 補註（/close-check-rumi 步驟 2）：10206-DT-016 於 2026-12-02T10:39:30+0800 重新快照，92 檔，內容與 2026-11-30 14:52:38 快照逐檔相同（只更新 `_snapshot.txt` 時間戳），無 `_pending-removal.txt`，無機密（redacted=0）；其餘機器仍需重跑不帶參數的 `/memory-consolidate` 後才能 `--apply`。
+> 2026-12-02 補註（/close-check-rumi 步驟 2）：10202-DT-005 重新快照，14 檔（較 2026-10-29 的 11 檔 +3），未改變本表歸類結論；未跑 --apply，本表其餘部分未重算。
