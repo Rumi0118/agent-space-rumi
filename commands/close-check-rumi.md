@@ -13,7 +13,7 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 執行 `/close-session-check`。其既有四個 intent 的判斷邏輯不變，只在本次執行疊加下列「Session 收尾要求」作為補充規則——規則對應到既有 intent，不新增 `§X` 段落：
 
 > 【Session 收尾要求】
-> 1. Intent 2 中不需要 LLM 介入的固定動作 → 立刻加入待辦存到 `/home/jenkins/agent-space-rumi/project/synology-agent-script-maintain`，不等使用者回覆、這層沒有前提條件。「加入待辦」只是記錄該動作存在，跟「動手解決該動作本身」是兩件事——後者仍需使用者另外裁示，不因為前者已無條件執行而跳過。寫完 item 後、發布前，對該目標專案跑 `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath <目標專案目錄> -FixOrphan`（腳本對任一專案通用），讓 `STATE.md` 有對應索引列，並與新 item 同一個 commit 發布；exit 非 0 不發布。
+> 1. Intent 2 中不需要 LLM 介入的固定動作 → 立刻加入待辦存到 `/home/jenkins/agent-space-rumi/project/synology-agent-script-maintain`，不等使用者回覆、這層沒有前提條件。「加入待辦」只是記錄該動作存在，跟「動手解決該動作本身」是兩件事——後者仍需使用者另外裁示，不因為前者已無條件執行而跳過。寫完 item 後、通過步驟 6 的審核閘門、發布前，對該目標專案跑 `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath <目標專案目錄> -FixOrphan`（腳本對任一專案通用），讓 `STATE.md` 有對應索引列，並與新 item 同一個 commit 發布；exit 非 0 不發布。
 > 2. 封存後才刪：殘留檔（Plan/Evidence/Draft）有保留價值 → 依規定封存；不知道存哪裡可以存 `/home/jenkins/agent-space-rumi/archived`。刪除原始檔＋新增 tarball 路徑必須同一個 commit 發布。
 > 3. 只刪零價值本地檔：本地檔無額外價值，或已完成封存 → 才可刪除。「遠端已有 commit」不算零價值的理由。能確定用不到 → 直接刪除；刪除本身有疑慮（無法確認是否仍被排程工作／其他 session／未來計畫依賴，或單純無法百分之百確認零價值）→ 不必停下來問使用者，直接用 `synology-agent-script` 的 `archive-move` action（壓縮→搬到 NAS 網路分享→雜湊核對→核對通過才清空本機）處理。
 > 4. 刪除被擋 → 不跳過：Hook 攔截或指令失敗 → 移到 `C:\ClaudeCode\tmp\.trash\<YYYYMMDD>\`，之後再清。
@@ -63,6 +63,10 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 - 要修改其他專案維護的資產（例如 synology-git-backend／synology-agent-script／permission-lifecycle、project-run／gate、local-queue／本地 AI、framework-lifecycle、業務測試專案）→ 寫到該專案的 `items/`（檔名規則同下），文中註明「來源：/close-check-rumi 收尾」。
 - 一項牽涉多個專案 → 寫到主要待辦所在專案，文中以 `[[slug]]` 或路徑註明次要歸屬。
 - 判斷不了 → 寫在本專案，「建議下一步」第一句註明「待分流：<理由>」。
+
+**審核閘門：本 command 任何步驟新建的 item（含步驟 1 收尾要求 1 的 item），寫完檔後、發布前都要通過 `/initiative` 與 `/simply-check`**（使用者裁示 2026-12-01，見 `project/close-check-rumi/USER-PROMPT.md`）：
+1. 對每個新 item 跑 `/initiative` 的收尾前自我檢查（定義見 `initiative` SKILL）。
+2. 對留下的新 item 跑 `/simply-check`（誰回答、no 怎麼修見 `simply-check` SKILL），target = 這些新 item，sources = 本步驟與各 item 負責專案的 `README.md`／`USER-PROMPT.md`；`SIMPLY FAIL` 就修正後重跑，`SIMPLY PASS` 才發布。回答行與判定逐字納入步驟 8 回報。
 
 寫到其他專案的 item，寫完後、發布前對該目標專案跑 `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath <目標專案目錄> -FixOrphan`，讓其 `STATE.md` 有對應索引列，並與新 item 同一個 commit 發布（目標專案在 agent-workspace 時，於 agent-workspace 發布）；exit 非 0 不發布。
 

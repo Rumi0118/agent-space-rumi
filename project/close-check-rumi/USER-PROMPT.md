@@ -23,3 +23,10 @@
 這件事情很難驗證
 就不寫了
 等各機器跑到 close-check-rumi 應該就會處理到了
+
+2026-12-01（新建 item 須經 /initiative 與 /simply-check 審核）：
+
+close-check-rumi 過程要新建立 item 的部分
+我想要之後處理方式也一樣都要經過 
+/initiative 和 
+/simply-check 審核
