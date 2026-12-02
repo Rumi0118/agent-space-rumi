@@ -385,3 +385,5 @@
 
 > 2026-12-02 補註（/close-check-rumi 步驟 2）：10206-DT-016 於 2026-12-02T10:39:30+0800 重新快照，92 檔，內容與 2026-11-30 14:52:38 快照逐檔相同（只更新 `_snapshot.txt` 時間戳），無 `_pending-removal.txt`，無機密（redacted=0）；其餘機器仍需重跑不帶參數的 `/memory-consolidate` 後才能 `--apply`。
 > 2026-12-02 補註（/close-check-rumi 步驟 2）：10202-DT-005 重新快照，14 檔（較 2026-10-29 的 11 檔 +3），未改變本表歸類結論；未跑 --apply，本表其餘部分未重算。
+
+> 2026-12-02 補註（/close-check-rumi 步驟 2）：10206-DT-016 於 2026-12-02T17:11+0800 重新快照，93 檔；相較上次快照新增 `C--AI-cowork/reference_web_share_url.md`（web 共用主機／Rumi_tmp 與 UNC→http 網址規律，屬機器專屬事實，依歸類判準留在 MEMORY）。無 `_pending-removal.txt`；其餘條目無變動，本表其他列不需變動。
