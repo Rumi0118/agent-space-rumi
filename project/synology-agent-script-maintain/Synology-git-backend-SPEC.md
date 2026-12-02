@@ -79,6 +79,7 @@
 | NAS 主工作樹有別人未 commit 的內容，要先備份到上游分支再清乾淨 | `snapshot-backup -Align` |
 | 不會再 merge 的分支要收尾且內容不丟 | `archive-branch` |
 | 四個 repo 的本機／NAS／upstream 三層分支要比對並收斂 | `branch-heads`（唯讀）、`push-branch`；由 wrapper `git-sync-branches` 呼叫 |
+| NAS `git-bundles` 下已對照完的 bundle 檔要刪除 | `delete-bundle`（需 `-ConfirmDelete`，只刪 `.bundle` 檔） |
 
 以上為選擇指引，正式契約以實際實作及測試為準。
 

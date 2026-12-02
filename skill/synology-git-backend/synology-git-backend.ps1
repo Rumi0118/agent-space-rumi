@@ -1,5 +1,8 @@
-# synology-git-backend.ps1  (v2.37.0)
+# synology-git-backend.ps1  (v2.38.0)
 #
+# v2.38.0 (delete-bundle): -Action delete-bundle -BundleName <file|repo/file> -ConfirmDelete removes ONE plain .bundle file from
+# /home/jenkins/git-bundles/<repo>/. Without -ConfirmDelete: BLOCKED CONFIRM_REQUIRED (exit 2). Missing file: FAILED NOT_FOUND (exit 1).
+# The name must be a bare file name or <repo>/<file> ending in .bundle and naming a regular file (no .., no leading /, one level at most).
 # v2.36.0 (record-note result): record-note takes -Result FAIL:<CODE> so a failure the backend leaves no row for can be written as a
 # FAIL row instead of NOTE; omitted = NOTE; any other value is ARGUMENT_INVALID. Tested by tests/sync-local-clone-record-note.tests.ps1.
 #
@@ -201,7 +204,7 @@
 #   `git fetch --prune` on their own dev machine.
 #
 # INSTALLATION NOTE (Claude Code users):
-#   This script has 42 Actions x N -RemotePath / -LocalFile / -SshKey variants.
+#   This script has 43 Actions x N -RemotePath / -LocalFile / -SshKey variants.
 #   Without a wildcard allow rule, every distinct invocation triggers a new
 #   permission prompt and the allow list explodes.
 #   See SKILL.md ("Call convention") for the PowerShell(& "...\synology-git-backend.ps1" *)
@@ -463,7 +466,7 @@
 
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('stash-list','stash-show','stash-drop','status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref','realign-main-tree','reclaim-uploads','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','queue-hold','queue-release','record-note','sync-local-clone','init-identity-config')]
+    [ValidateSet('stash-list','stash-show','stash-drop','status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref','realign-main-tree','reclaim-uploads','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','queue-hold','queue-release','record-note','sync-local-clone','init-identity-config','delete-bundle')]
     [string]$Action,
 
     # Connection identity (mandatory except when Action = describe)
@@ -493,6 +496,8 @@ param(
     [string]$FileMapFile,
     [string]$UpstreamRemote = 'origin',
     [string]$BranchName,
+    [string]$BundleName,
+    [switch]$ConfirmDelete,
     [string]$Ref,
     [string]$Commit,
     [string]$LocalRepo,
@@ -523,8 +528,9 @@ if ($Action -eq 'describe') {
     $meta = [ordered]@{
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
-        capabilities    = @('stash-list','stash-show','stash-drop','status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','git-queue-sheet','queue-hold','queue-release','git-queue-fail-detail','record-note','sync-local-clone','init-identity-config')
-        version         = '2.37.0'
+        capabilities    = @('stash-list','stash-show','stash-drop','status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','git-queue-sheet','queue-hold','queue-release','git-queue-fail-detail','record-note','sync-local-clone','init-identity-config','delete-bundle')
+        actions         = @((Get-Command $PSCommandPath).Parameters['Action'].Attributes | Where-Object { $_ -is [System.Management.Automation.ValidateSetAttribute] } | ForEach-Object { $_.ValidValues })
+        version         = '2.38.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -552,7 +558,7 @@ if ($Action -eq 'init-identity-config') {
 # Every member of $mutatingActions ends in Write-SgbResult (success, no-op, partial, blocked, failed): its last
 # stdout line is the 12-field JSON result and the process exit code follows the status one-to-one:
 # COMPLETED 0, ALREADY_SYNCED 0, FAILED 1, BLOCKED 2, PARTIAL 3. There is no second result-output path.
-$mutatingActions = @('stash-drop', 'write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue', 'merge-ff', 'fetch-upstream-ref', 'realign-main-tree', 'reclaim-uploads', 'push-branch', 'snapshot-backup', 'archive-branch', 'bundle-branch', 'retire-branch', 'sync-local-clone')
+$mutatingActions = @('delete-bundle', 'stash-drop', 'write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue', 'merge-ff', 'fetch-upstream-ref', 'realign-main-tree', 'reclaim-uploads', 'push-branch', 'snapshot-backup', 'archive-branch', 'bundle-branch', 'retire-branch', 'sync-local-clone')
 $script:SgbState = @{ Commit = $null; Published = $false; Verified = $false; Noop = $false; Partial = $false; Branch = $null; SideEffects = (New-Object System.Collections.ArrayList) }
 $script:SgbExit = 0
 $script:SgbExitCodes = @{ COMPLETED = 0; ALREADY_SYNCED = 0; FAILED = 1; BLOCKED = 2; PARTIAL = 3 }
@@ -3286,6 +3292,45 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
             $script:SgbState.Published = $true
             $script:SgbState.Verified = $true
             Write-SgbResult
+        }
+    }
+
+    'delete-bundle' {
+        # v2.38.0: -BundleName <file | repo/file> -ConfirmDelete. Removes one plain .bundle file from /home/jenkins/git-bundles/<repo>/.
+        # The name is validated before anything touches the NAS: no blank, no .., no leading /, at most <repo>/<file>, legal characters,
+        # must end in .bundle. The NAS side then refuses anything that is not a regular file. Output: DELETED <path> or the refusal reason.
+        $dbRepo = ($RemoteRoot.TrimEnd('/') -split '/')[-1]
+        if ($dbRepo -notmatch '^[A-Za-z0-9._-]+$') { throw "cannot derive a bundle directory from RemoteRoot '$RemoteRoot'" }
+        $dbName = "$BundleName".Trim()
+        if (-not $dbName) { throw "-BundleName required (a .bundle file name, or <repo>/<file>.bundle)" }
+        if ($dbName.StartsWith('/') -or $dbName -match '(^|/)\.\.?(/|$)') { throw "invalid -BundleName '$dbName' (no leading /, no . or ..)" }
+        $dbParts = @($dbName.Split('/'))
+        if ($dbParts.Count -gt 2) { throw "invalid -BundleName '$dbName' (at most <repo>/<file>)" }
+        if ($dbParts.Count -eq 2) { $dbRepoUse = $dbParts[0]; $dbFile = $dbParts[1] } else { $dbRepoUse = $dbRepo; $dbFile = $dbParts[0] }
+        if ($dbRepoUse -notmatch '^[A-Za-z0-9._-]+$') { throw "invalid repo part in -BundleName '$dbName'" }
+        if ($dbFile -notmatch '^[A-Za-z0-9._+@-]+\.bundle$' -or $dbFile.StartsWith('-')) { throw "invalid file part in -BundleName '$dbName' (a plain name ending in .bundle)" }
+        $dbPath = "/home/jenkins/git-bundles/$dbRepoUse/$dbFile"
+        if (-not $ConfirmDelete) {
+            Write-SgbResult -Status 'BLOCKED' -Code 'CONFIRM_REQUIRED' -Message "delete-bundle would remove $dbPath" -SafeNext 'rerun with -ConfirmDelete to remove exactly that file'
+        } else {
+            $st = "$(Invoke-SSH-Silent -RemoteCmd "if [ -f '$dbPath' ] && [ ! -L '$dbPath' ]; then echo FILE; elif [ -e '$dbPath' ]; then echo OTHER; else echo NONE; fi")".Trim()
+            if ($st -eq 'NONE') {
+                Write-SgbResult -Status 'FAILED' -Code 'NOT_FOUND' -Message "no such bundle file: $dbPath" -SafeNext 'list /home/jenkins/git-bundles/<repo>/ through the backend to see what is there'
+            } elseif ($st -ne 'FILE') {
+                Write-SgbResult -Status 'FAILED' -Code 'NOT_A_FILE' -Message "$dbPath is not a regular file" -SafeNext 'only plain .bundle files are removed by delete-bundle'
+            } else {
+                Invoke-SSH -RemoteCmd "rm -f '$dbPath'" -Desc "delete bundle $dbFile" | Out-Null
+                $after = "$(Invoke-SSH-Silent -RemoteCmd "if [ -e '$dbPath' ]; then echo PRESENT; else echo GONE; fi")".Trim()
+                if ($after -ne 'GONE') {
+                    Write-SgbResult -Status 'FAILED' -Code 'DELETE_NOT_VERIFIED' -Message "$dbPath still exists after rm" -SafeNext 'check permissions on the NAS bundle directory'
+                } else {
+                    Add-SgbSideEffect "deleted bundle $dbPath"
+                    Write-Output "DELETED $dbPath"
+                    $script:SgbState.Published = $true
+                    $script:SgbState.Verified = $true
+                    Write-SgbResult
+                }
+            }
         }
     }
 
