@@ -1,3 +1,4 @@
+- [reference-web-share-url](reference_web_share_url.md) — web 共用主機/Rumi_tmp 與 UNC→http 網址規律；發佈網頁後直接給網址
 - [No process log](feedback_no_process_log.md) — 不再建議/建立 project_process_log.md，用戶已廢除此慣例（2026-08-07）
 - [Contract review literal convention check](feedback_contract_review_literal_convention_check.md) — Contract 引用外部慣例檔（如檔名格式）要實際 grep 核對，不能只目測；4 輪審核仍漏掉的教訓
 - [project-srm-1-3-update](project_srm_1_3_update.md) — SRM 1.3 降 flaky 專案 pointer；權威進度見遠端 RESUME.md，本機只留入口
