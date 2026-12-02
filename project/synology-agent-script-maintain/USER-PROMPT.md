@@ -183,3 +183,6 @@ exec-log 規則新增被 Claude Code auto mode 分類器以「Self-Modification�
 
 > 預防規則落點：permission-lifecycle SKILL.md（Recommended）
 > [UNCHECKABLE] 涵蓋範圍：也涵蓋 PowerShell
+
+2026-12-02：
+> 這個問題要記錄到 /home/jenkins/agent-space-rumi/project/space-install 或者 /home/jenkins/agent-space-rumi/project/synology-agent-script-maintain 這邊處理 應該要用 synology-git-backend 處理，機制應該在 space-install 就處理好不要害你踩雷

@@ -283,13 +283,14 @@
 | 2026-12-01 | 2026-12-01 gate-qa PASS (round 2), shim installed v1.14.0 | [archive/done-gitbash-python3-shim-pythonhome-20261102/item.md](archive/done-gitbash-python3-shim-pythonhome-20261102/item.md) |
 | 2026-12-01 | 2026-12-01 gate-qa PASS round 1 (19/19 yes); git-fix-final-check action v1.15.0 published as 607a05ec | [archive/done-gitfix-final-check-four-repo-summary-action-20261110/item.md](archive/done-gitfix-final-check-four-repo-summary-action-20261110/item.md) |
 
-## 待辦索引表（79 項）
+## 待辦索引表（80 項）
 
 排序（2026-11-27 review-5／review-7）：【首要】permissions-organize 排第一（使用者指定首要；review-7 已寫執行指示並授權），其後依序為下表各列。
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
 | 2026-10-14 | **【首要】** 2026-10-14 新增待辦（使用者指定首要處理）：`/permissions-organize` 只處理缺 rule 的提示，處理不到「命令結構無法事先檢查」類提示（變數、`$'…'` 跳脫字元、`cd X;` 複合命令；加 allow rule 也擋不掉），目標是避免 allow 請求一直跳出來；要讓 analyze 新增 `[UNCHECKABLE]` 分類、`/permissions-organize` 補處置步驟與回報列、agent 規則從源頭預防。2026-10-16：步驟 1–3 已交付（v1.23.0）；驗收未達成（預防規則上線後 [UNCHECKABLE] 41.9% → 56.5%，規則在 SKILL 裡一般 session 看不到），預防規則落點依 2026-10-27 裁示「依照 SPEC 處理」，2026-11-27 review-7 已寫執行指示 | [items/todo-permissions-organize-uncheckable-command-prompts-20261014.md](items/todo-permissions-organize-uncheckable-command-prompts-20261014/item.md) |
+| 2026-12-02 | 2026-12-02 新增待辦：session 修改 agent-workspace／agent-knowledge 專案文件後不知道用 synology-git-backend 哪個 action 發布（describe 沒帶 SPEC §4 選擇表）；使用者裁示由 space-install／本專案處理好，驗收為全新 session 免問即可發布 | [items/todo-agent-workspace-publish-route-not-preset-for-sessions-20261202.md](items/todo-agent-workspace-publish-route-not-preset-for-sessions-20261202.md) |
 | 2026-10-29 | 【高優先權】發布前沒有本機 secret 字樣檢查，被上游擋下後改寫歷史造成主樹分岔；處理前先過 simply-check | [todo-sgb-prepublish-secret-scan-in-flow-20261029](items/todo-sgb-prepublish-secret-scan-in-flow-20261029.md) |
 | 2026-11-18 | （IMPLEMENTED，sgb v2.32.0／40feca68，未過 gate-qa）sgb 發布排隊：多台電腦搶 NAS 鎖時，用試算表分頁排隊並看得到誰拿到鎖 | [todo-sgb-git-queue-sheet-20261118](items/todo-sgb-git-queue-sheet-20261118.md) |
 | 2026-10-20 | 2026-10-20 新增待辦（自 sgb SPEC item 使用者裁示 (a) 拆出，Plan (13)）：permission-lifecycle／version-check hooks 對齊 Synology Git Publish Contract（強制參數規則改解析參數不整串比對、`-Action remove` 檢查、version-check hook 註冊或退役；不擴大 allow rule）；前置為 backend 依 SPEC 改完 | [items/todo-sgb-spec-hooks-alignment-20261020.md](items/todo-sgb-spec-hooks-alignment-20261020.md) |
