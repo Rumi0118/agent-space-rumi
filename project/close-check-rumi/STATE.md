@@ -468,6 +468,7 @@
 | [本機 .trash/20261201 存放 agent-space-rumi clone 搬出的 local-queue 執行輸出，等待清除](items/close-check-rumi-item-20261201-160000-9b2e-local-trash-20261201-asr-delegate-output.md) | pending |
 | [agent-space-rumi 本機 clone 有執行中 session 正在寫 delete-bundle item 的 Contract，收尾時未提交](items/close-check-rumi-item-20261201-155500-6f3a-space-clone-live-session-bundle-delete-contract.md) | pending |
 | [git-fix 把 agent-knowledge 與 agent-workspace 的 NAS 未提交異動存到 backup/pre-sync-20261202 分支後對齊](items/close-check-rumi-item-20261202-102043-2813-git-fix-backup-pre-sync-20261202-knowledge-workspace.md) | pending |
+| [D052 優先區 session 的 NAS /tmp 暫存檔與本機 .trash\20261202 待清理](items/close-check-rumi-item-20261202-104900-5c3e-d052-session-nas-tmp-and-local-trash-leftovers.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
