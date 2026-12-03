@@ -15,3 +15,4 @@
 5. project-run 與 execute-item 的 authority 自動測試超過 10 分鐘，`new-context` / `close-context` 常被一般 timeout 打斷。
 6. local-queue 的 authority 路徑與已部署的 `skills/local-queue` 不符（沒有 `tests/self`），coverage pass 讀不到。
 7. Git Bash 下呼叫 wrapper 的 `-RemoteRoot` 需 `MSYS_NO_PATHCONV=1`，文件沒寫。
+8. `archive_item.py` 封存資料夾形式的 item 後，`items/` 留下空資料夾 `todo-gitbash-python3-shim-pythonhome-20261102`（與 `.basehash`），一致性檢查永遠列 LEFTOVER；封存時應一併清掉空資料夾。（2026-12-04 由 tid16 item 的基準線發現，改動前就存在。）

@@ -2509,6 +2509,8 @@ LEFTOVER: items/README.md
 LEFTOVER: items/todo-gitbash-python3-shim-pythonhome-20261102
 ```
 
+這兩條 LEFTOVER 的 baseline-red 處理：`items/README.md` 與 `items/todo-gitbash-python3-shim-pythonhome-20261102`（封存後留下的空資料夾）都已列在既有 item `todo-project-run-side-findings-from-archive-item-gap-20261129`（第 2 點與第 8 點）。
+
 ## FAIL 清單
 
 - 讀取時間：2026-12-03；方法：`synoagentcli office spreadsheet values get <URL> --range "git 排隊!A1:J2277"`（label `fetch-tid16`），存 `C:/tmp/apr/tid16.json`。
