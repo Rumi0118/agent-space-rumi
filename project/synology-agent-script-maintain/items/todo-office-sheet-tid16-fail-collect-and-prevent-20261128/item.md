@@ -1186,6 +1186,40 @@ LEFTOVER: items/todo-gitbash-python3-shim-pythonhome-20261102
 ```
 exit=1
 
+Label: verify-published-product
+Recorded command: powershell -NoProfile -File C:/tmp/apr/vp.ps1 verify
+```text
+powershell.exe : bash: line 1: cd: /tmp/sgb-gm-1796320339/sgb-gm-1796320339: No such file or directory
+At C:\tmp\apr\vp.ps1:8 char:3
++   & powershell -NoProfile -ExecutionPolicy Bypass -File $b @id -Actio ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (bash: line 1: c...le or directory:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+cannot determine the branch (detached HEAD?): pass -BranchName
+At C:\Users\User\.claude\skills\synology-git-backend\upstream-baseline.ps1:22 char:58
++ ... ".Trim()) { throw 'cannot determine the branch (detached HEAD?): pass ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (cannot determin...ass -BranchName:String) [], RuntimeException
+    + FullyQualifiedErrorId : cannot determine the branch (detached HEAD?): pass -BranchName
+```
+exit=1
+
+Label: describe-deployed
+Recorded command: powershell -NoProfile -File C:/tmp/apr/vp.ps1 describe
+```text
+{"backend":"synology-git","identity_fields":["RemoteHost","Port","SshUser","SshKey","RemoteRoot"],"capabilities":["stash-list","stash-show","stash-drop","status","read","write","list","remove","move","publish","describe","baseline-guard","caller-friendly-params","scoped-add","rev-parse","diff-paths","find","grep","log","archive-plan","revert-and-sync","publish-noise-guard","remote-lock","push-files","publish-partial-force","verify-published","delete-branch","write-commit","remove-commit","nas-rev-sync","nas-commit-native","sync-upload-ahead","temp-worktree-fallback","rebase-continue","merge-ff","realign-main-tree","reclaim-uploads","read-ref","fetch-upstream-ref","upstream-baseline","upload-guard","branch-heads","push-branch","snapshot-backup","archive-branch","bundle-branch","retire-branch","git-queue-sheet","queue-hold","queue-release","git-queue-fail-detail","record-note","sync-local-clone","init-identity-config","delete-bundle"],"actions":["stash-list","stash-show","stash-drop","status","read","write","list","remove","move","publish","describe","rev-parse","diff-paths","find","grep","log","archive-plan","revert-and-sync","push-files","verify-published","delete-branch","write-commit","remove-commit","nas-rev-sync","nas-commit-native","sync-upload-ahead","rebase-continue","merge-ff","fetch-upstream-ref","realign-main-tree","reclaim-uploads","branch-heads","push-branch","snapshot-backup","archive-branch","bundle-branch","retire-branch","queue-hold","queue-release","record-note","sync-local-clone","init-identity-config","delete-bundle"],"version":"2.39.0"}
+```
+exit=0
+
+Label: verify-published-product2
+Recorded command: powershell -NoProfile -File C:/tmp/apr/vp.ps1 verify
+```text
+main tree (jenkins host) HEAD:  3c02466a2dcd527e5cfbc6c6b08865cbb437c794
+upstream (origin) tip:  3c02466a2dcd527e5cfbc6c6b08865cbb437c794
+OK verify-published: commit d11ae821ddc56f8ce2ee4f4b74e735056dd80ec4 is in origin/master (3c02466a2dcd527e5cfbc6c6b08865cbb437c794).
+```
+exit=0
 
 
 
@@ -1211,6 +1245,12 @@ exit=1
 
 
 
+
+
+
+
+
+- note 處理說明（`tests/self/delete-bundle-docs.ps1` 第 39 行的 `2\\\.38`）：不處理。該檔屬已結案的 delete-bundle item，不在本項 Contract 範圍；判定式 `2\.39\.0|2\\\.38` 的有效部分是第一個選項 `2\.39\.0`，第二個選項只會在測試檔裡出現舊版跳脫字串時多放行，而 `tests/self/guided-messages-docs.ps1` 第 41 行已獨立檢查舊版 2.38 釘選不得殘留，所以沒有漏檢；已併入 side-finding 另開 item 修正筆誤。
 
 ## Baseline
 
