@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  /sgb-spec-gate mechanical check: does synology-git-backend comply with Synology-git-backend-SPEC.md?
+  mechanical check (SPEC section 10.1, run before /spec-check): does synology-git-backend comply with Synology-git-backend-SPEC.md?
 
 .DESCRIPTION
   Static, offline text analysis (no network, no remote shell calls, never writes into the inspected tree).
@@ -20,13 +20,13 @@
     C09-readme-actions / C09-describe-capabilities = action name; C02-required-action = action name; C04-result-fields = field name;
     C04-statuses = status value; C05-* and C09-dead-claude-skills and C14 = the violating code line, trimmed and whitespace-collapsed
     (a repeated text gets ` #2`, ` #3` ...); C13-test-markers and C13-hardcoded-path = test file name; C13-categories = category number;
-    C15-skill-questions = sgb-<n>; C16-no-checklist = relative path; every other check-id = one fixed word (see the Out-Mismatch calls).
+    C16-no-checklist = relative path; every other check-id = one fixed word (see the Out-Mismatch calls).
   Main-item SPEC-5 / SPEC-4 / SPEC-5b / SPEC-8 labels are read as SPEC section 8 categories 3 / 4 / 5 / 8.
   Test markers are `# Mode: Offline|Live` and `# SPEC-8.<n>` (n = SPEC section 8 category, 1..8).
 
 .PARAMETER SpecPath    Path of Synology-git-backend-SPEC.md (must exist).
 .PARAMETER BaseRef     Git ref of the starting point; used only with local `git show` for the version-bump rule. Empty = skip.
-.PARAMETER DeployRoot  Deployed claude directory (holds commands\sgb-spec-gate.md). Default: $env:USERPROFILE\.claude
+.PARAMETER DeployRoot  Deployed claude directory (kept for callers; no longer read). Default: $env:USERPROFILE\.claude
 .PARAMETER SkillRoot   Skill directory under inspection. Default: two levels above this script.
 .PARAMETER RepoRoot    Repository root (holds commands\ and install\manifest\). Default: two levels above SkillRoot.
 .PARAMETER BaselineFile  Subject baseline to compare against (see Exit). Empty = no baseline mode, behaviour and exit codes as before.
@@ -332,33 +332,7 @@ for ($i = 0; $i -lt $code.Count; $i++) {
 if ($sidecarHits.Count) { Out-Mismatch 'AC-NONE' 'C14-sidecar-under-force' "baseline sidecar (.basehash) is written only when -not `$Force (lines $(($sidecarHits | ForEach-Object { $_.N }) -join ',')); SPEC section 4/8 cat.6 baseline rule; no main-item AC covers it -> amend the main Contract" @(Get-LineSubjects $sidecarHits) }
 else { Out-Ok 'C14-sidecar-under-force' 'sidecar is refreshed on every write path' }
 
-# ---- AC16 / AC21: gate artifacts and skill rules ----------------------------------
-$hasSection = $skillText -match '(?m)^## SPEC gate \(/sgb-spec-gate\)\s*$'
-if (-not $hasSection) { Out-Mismatch 'AC16' 'C15-skill-section' 'SKILL.md lacks "## SPEC gate (/sgb-spec-gate)"' @('SKILL.md') }
-else {
-    $sec = ($skillText -split '(?m)^## SPEC gate \(/sgb-spec-gate\)\s*$')[1]
-    $sec = ($sec -split '(?m)^## ')[0]
-    $missQ = @(1..9 | Where-Object { $sec -notmatch "(?<![\w-])sgb-$_(?![\w-])" } | ForEach-Object { "sgb-$_" })
-    if ($missQ.Count) { Out-Mismatch 'AC16' 'C15-skill-questions' "gate section lacks questions: $($missQ -join ',')" $missQ } else { Out-Ok 'C15-skill-questions' 'sgb-1..9 all present' }
-}
-$cmdSrc = Join-Path $RepoRoot 'commands\sgb-spec-gate.md'
-if (-not (Test-Path -LiteralPath $cmdSrc)) { Out-Mismatch 'AC16' 'C15-command' 'commands\sgb-spec-gate.md missing' @('sgb-spec-gate.md') } else { Out-Ok 'C15-command' 'commands\sgb-spec-gate.md present' }
-$manPath = Join-Path $RepoRoot 'install\manifest\install-items.json'
-$entry = $null
-if (Test-Path -LiteralPath $manPath) {
-    try {
-        $man = (Read-Text $manPath) | ConvertFrom-Json
-        $arr = if ($man -is [array]) { $man } elseif ($man.items) { $man.items } else { @() }
-        $entry = $arr | Where-Object { $_.type -eq 'command' -and "$($_.source_subpath)" -match 'sgb-spec-gate\.md$' } | Select-Object -First 1
-    } catch { }
-}
-if ($entry) { Out-Ok 'C15-manifest' 'install-items.json has the type:command entry' } else { Out-Mismatch 'AC16' 'C15-manifest' 'install-items.json has no type:command entry for sgb-spec-gate.md (or is not valid JSON)' @('install-items.json') }
-$dep = Join-Path $DeployRoot 'commands\sgb-spec-gate.md'
-if ((Test-Path -LiteralPath $cmdSrc) -and (Test-Path -LiteralPath $dep)) {
-    $h1 = (Get-FileHash -LiteralPath $cmdSrc -Algorithm SHA256).Hash; $h2 = (Get-FileHash -LiteralPath $dep -Algorithm SHA256).Hash
-    if ($h1 -eq $h2) { Out-Ok 'C15-deployed-copy' 'deployed command copy is byte-equal to source' } else { Out-Mismatch 'AC16' 'C15-deployed-copy' 'deployed command copy differs from source' @('sgb-spec-gate.md') }
-} else { Out-Mismatch 'AC16' 'C15-deployed-copy' "deployed copy or source missing ($dep)" @('sgb-spec-gate.md') }
-
+# ---- AC21: skill rules (the SPEC-gate command, SKILL section and manifest entry were retired with /spec-check) ----
 $nonAscii = ($skillText.ToCharArray() | Where-Object { [int]$_ -gt 127 }).Count
 if ($nonAscii) { Out-Mismatch 'AC21' 'C16-skill-ascii' "SKILL.md contains $nonAscii non-ASCII characters" @('SKILL.md') } else { Out-Ok 'C16-skill-ascii' 'SKILL.md is ASCII' }
 $cl = @(Get-ChildItem -LiteralPath $SkillRoot -Recurse -Filter 'CHECKLIST.md' -File -ErrorAction SilentlyContinue)

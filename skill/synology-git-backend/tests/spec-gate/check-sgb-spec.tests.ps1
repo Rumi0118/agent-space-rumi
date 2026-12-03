@@ -63,18 +63,13 @@ function New-Fixture {
     $b.Add('}')
     [IO.File]::WriteAllText("$skill\synology-git-backend.ps1", (($b -join "`r`n") + "`r`n"), [Text.UTF8Encoding]::new($false))
     $actionsText = ($all | ForEach-Object { "- $_" }) -join "`n"
-    $sk = "---`nname: synology-git-backend`nversion: v$Version`n---`n# synology-git-backend`n`n## Capabilities`n$actionsText`n`n## SPEC gate (/sgb-spec-gate)`n"
-    1..9 | ForEach-Object { $sk += "- sgb-${_}: question $_ (see [[gate]])`n" }
+    $sk = "---`nname: synology-git-backend`nversion: v$Version`n---`n# synology-git-backend`n`n## Capabilities`n$actionsText`n"
     [IO.File]::WriteAllText("$skill\SKILL.md", $sk, [Text.UTF8Encoding]::new($false))
     [IO.File]::WriteAllText("$skill\README.md", "# README`n$actionsText`nResults carry safe_next_action. Spec: Synology-git-backend-SPEC.`n", [Text.UTF8Encoding]::new($false))
     1..8 | ForEach-Object {
         [IO.File]::WriteAllText("$skill\tests\case$_.tests.ps1", "# Mode: Offline`n# SPEC-8.$_`nWrite-Output ok`n", [Text.UTF8Encoding]::new($false))
     }
     [IO.File]::WriteAllText("$skill\tests\run-offline-tests.ps1", "# runs offline tests only`n", [Text.UTF8Encoding]::new($false))
-    [IO.File]::WriteAllText("$root\repo\commands\sgb-spec-gate.md", "---`ndescription: gate`n---`n# /sgb-spec-gate`n", [Text.UTF8Encoding]::new($false))
-    Copy-Item "$root\repo\commands\sgb-spec-gate.md" "$root\deploy\commands\sgb-spec-gate.md"
-    $m = '{"items":[{"id":"sgb-spec-gate","type":"command","source_subpath":"commands/sgb-spec-gate.md","deploy_target":"commands/sgb-spec-gate.md"}]}'
-    [IO.File]::WriteAllText("$root\repo\install\manifest\install-items.json", $m, [Text.UTF8Encoding]::new($false))
     [IO.File]::WriteAllText("$root\SPEC.md", "# spec`n", [Text.UTF8Encoding]::new($false))
     return $root
 }
@@ -156,9 +151,6 @@ $cases = @(
     @{ n = 'test marker category missing (AC15)'; f = "$S\tests\case3.tests.ps1"; e = { param($t) $t.Replace('# SPEC-8.3', '# nothing') }; p = 'MISMATCH AC15 .*3' }
     @{ n = 'test Mode marker missing (AC15)'; f = "$S\tests\case2.tests.ps1"; e = { param($t) $t.Replace('# Mode: Offline', '# none') }; p = 'MISMATCH AC15 .*case2' }
     @{ n = 'hard-coded user path in a test (AC15)'; f = "$S\tests\case1.tests.ps1"; e = { param($t) $t + ('$p = ''C:' + '\Users\someone\x''' + "`n") }; p = 'MISMATCH AC15 .*case1' }
-    @{ n = 'deployed command copy differs (AC16)'; f = 'deploy\commands\sgb-spec-gate.md'; e = { param($t) $t + 'drift' }; p = 'MISMATCH AC16' }
-    @{ n = 'manifest entry missing (AC16)'; f = 'repo\install\manifest\install-items.json'; e = { param($t) '{"items":[]}' }; p = 'MISMATCH AC16' }
-    @{ n = 'SKILL gate question missing (AC16)'; f = "$S\SKILL.md"; e = { param($t) $t.Replace('- sgb-7:', '- other-7:') }; p = 'MISMATCH AC16 .*sgb-7' }
     @{ n = 'non-ASCII in SKILL (AC21)'; f = "$S\SKILL.md"; e = { param($t) $t + [string][char]0x4E2D + "`n" }; p = 'MISMATCH AC21' }
     @{ n = 'CHECKLIST.md created (AC21)'; f = "$S\CHECKLIST.md"; e = { param($t) '# x' }; p = 'MISMATCH AC21' }
 )
