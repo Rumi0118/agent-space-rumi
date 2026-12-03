@@ -1,5 +1,7 @@
-# synology-git-backend.ps1  (v2.38.0)
+# synology-git-backend.ps1  (v2.39.0)
 #
+# v2.39.0 (guided messages): caller-error messages carry an example and a next step, no new blocking. -LocalFile not found with an unexpanded shell variable
+# in the path adds a hint plus "Example: -LocalFile ..."; sync-local-clone missing -LocalRepo / -Commit and a bundle-branch -BranchName without @sha name the fix. Codes and exit codes unchanged.
 # v2.38.0 (delete-bundle): -Action delete-bundle -BundleName <file|repo/file> -ConfirmDelete removes ONE plain .bundle file from
 # /home/jenkins/git-bundles/<repo>/. Without -ConfirmDelete: BLOCKED CONFIRM_REQUIRED (exit 2). Missing file: FAILED NOT_FOUND (exit 1).
 # The name must be a bare file name or <repo>/<file> ending in .bundle and naming a regular file (no .., no leading /, one level at most).
@@ -530,7 +532,7 @@ if ($Action -eq 'describe') {
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
         capabilities    = @('stash-list','stash-show','stash-drop','status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','git-queue-sheet','queue-hold','queue-release','git-queue-fail-detail','record-note','sync-local-clone','init-identity-config','delete-bundle')
         actions         = @((Get-Command $PSCommandPath).Parameters['Action'].Attributes | Where-Object { $_ -is [System.Management.Automation.ValidateSetAttribute] } | ForEach-Object { $_.ValidValues })
-        version         = '2.38.0'
+        version         = '2.39.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -650,6 +652,7 @@ function Write-SgbError {
     elseif ($msg -match 'Refusing to (write|overwrite)|upstream baseline')    { $status = 'BLOCKED'; $code = 'BASELINE_REFUSED'; $auth = $true }
     elseif ($msg -match 'required|must not|must be|invalid|illegal|not valid JSON|zero entries|missing') { $status = 'BLOCKED'; $code = 'ARGUMENT_INVALID' }
     elseif ($msg -match 'refus|not found|does not exist|did not match|already exists|nothing to|History too shallow|not allowed') { $status = 'BLOCKED'; $code = 'PRECONDITION_REFUSED' }
+    if ($msg -match 'unexpanded shell variable') { $safe = 'build the full local path first (PowerShell does not expand bash variables), then re-run the same command with the literal path' }
     Write-SgbResult -Status $status -Code $code -NeedsAuth $auth -SafeNext $safe
 }
 
@@ -857,6 +860,15 @@ function Get-RemoteFileHash {
     # sha256sum on a missing file prints nothing and the pipeline still exits 0, so any ssh failure here (non-zero) is a probe
     # failure: -ZeroExpected makes it throw instead of reading as "the remote file does not exist" (fail-open overwrite).
     return (Invoke-SSH-Silent -RemoteCmd $cmd -ZeroExpected)
+}
+
+function Get-LocalFileNotFoundMessage([string]$Path) {
+    # v2.39.0: a path that still holds bash syntax was never expanded by the caller; say so and show a literal example.
+    $m = "-LocalFile not found: $Path"
+    if ($Path -match '\$\{|\$\(|`') {
+        $m += "`nHint: the path looks like an unexpanded shell variable (it still holds bash syntax). PowerShell does not expand it. Build the full path first and pass it literally. Example: -LocalFile C:/Users/User/.claude/agent-space-rumi/project/x/items/y.md"
+    }
+    return $m
 }
 
 function Get-CommitMessage {
@@ -2009,7 +2021,7 @@ switch ($Action) {
     'write' {
         if (-not $RemotePath) { throw "-RemotePath required. Example: -RemotePath TODO.md" }
         if (-not $LocalFile)  { throw "-LocalFile required. Path to local source file to upload." }
-        if (-not (Test-Path $LocalFile)) { throw "-LocalFile not found: $LocalFile" }
+        if (-not (Test-Path $LocalFile)) { throw (Get-LocalFileNotFoundMessage $LocalFile) }
 
         $fullPath     = "$RemoteRoot/$RemotePath"
         $parentDir    = ($fullPath -replace '/[^/]+$', '')
@@ -2059,7 +2071,7 @@ switch ($Action) {
         # between the freshness check and the commit landing.
         if (-not $RemotePath) { throw "-RemotePath required. Example: -RemotePath TODO.md" }
         if (-not $LocalFile)  { throw "-LocalFile required. Path to local source file to upload (full new content, not a diff)." }
-        if (-not (Test-Path $LocalFile)) { throw "-LocalFile not found: $LocalFile" }
+        if (-not (Test-Path $LocalFile)) { throw (Get-LocalFileNotFoundMessage $LocalFile) }
         $wcMsg = Get-CommitMessage  # required up front -- this action always commits, unlike write.
 
         $fullPath     = "$RemoteRoot/$RemotePath"
@@ -2513,7 +2525,7 @@ switch ($Action) {
         # intent-3 pushes into a single commit.
 
         if (-not $LocalFile) { throw "-LocalFile required. Path to local plan file or evidence dir." }
-        if (-not (Test-Path $LocalFile)) { throw "-LocalFile not found: $LocalFile" }
+        if (-not (Test-Path $LocalFile)) { throw (Get-LocalFileNotFoundMessage $LocalFile) }
 
         $item = Get-Item -LiteralPath $LocalFile
         $isDir = $item.PSIsContainer
@@ -3017,8 +3029,8 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
         # published -Commit is in origin/master -> backup branch at the old local HEAD -> reset --hard origin/master.
         # Any step failing stops before the next one; the local clone is only touched by the last step. The failure (step + reason)
         # goes to the git queue sheet column I through the normal result path. Uncommitted local changes are refused first.
-        if (-not $LocalRepo) { throw 'sync-local-clone: -LocalRepo is needed (path of the local clone)' }
-        if (-not $Commit) { throw 'sync-local-clone: -Commit is needed (the published sha that must be in origin/master)' }
+        if (-not $LocalRepo) { throw 'sync-local-clone: -LocalRepo is required (path of the local clone). Example: -LocalRepo C:/Users/User/.claude/agent-space-rumi' }
+        if (-not $Commit) { throw 'sync-local-clone: -Commit is required (the published sha that must be in origin/master). Example: -Commit 0123456789abcdef0123456789abcdef01234567 (the sha the publish result printed)' }
         if ($Commit -notmatch '^[0-9a-fA-F]{7,40}$') { throw "sync-local-clone: -Commit '$Commit' is not a sha" }
         $lr = Resolve-LocalPath $LocalRepo
         $scDirty = Invoke-SgbLocalGit -Repo $lr -GitArgs @('status', '--porcelain', '--untracked-files=no')
@@ -3346,7 +3358,7 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
         $bbFailed = New-Object System.Collections.ArrayList
         foreach ($e in @($BranchName.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ })) {
             $at = $e.LastIndexOf('@')
-            if ($at -lt 1) { throw "invalid -BranchName entry '$e' (expected name@sha)" }
+            if ($at -lt 1) { throw "invalid -BranchName entry '$e' (expected name@sha). Example: -BranchName master@0123456789abcdef0123456789abcdef01234567" }
             $b = $e.Substring(0, $at); $sha = $e.Substring($at + 1)
             if ($b -notmatch '^[A-Za-z0-9._/-]+$' -or $b.StartsWith('-') -or $sha -notmatch '^[0-9a-f]{40}$') { throw "invalid -BranchName entry '$e'" }
             $nas = "$(Invoke-SSH-Silent -RemoteCmd "cd $RemoteRoot && git rev-parse -q --verify refs/heads/$b")".Trim()
@@ -3402,7 +3414,7 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
         $rbChanged = $false
         foreach ($e in @($BranchName.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ })) {
             $at = $e.LastIndexOf('@')
-            if ($at -lt 1) { throw "invalid -BranchName entry '$e' (expected name@sha)" }
+            if ($at -lt 1) { throw "invalid -BranchName entry '$e' (expected name@sha). Example: -BranchName master@0123456789abcdef0123456789abcdef01234567" }
             $b = $e.Substring(0, $at); $sha = $e.Substring($at + 1)
             if ($b -notmatch '^[A-Za-z0-9._/-]+$' -or $b.StartsWith('-') -or $sha -notmatch '^[0-9a-f]{40}$') { throw "invalid -BranchName entry '$e'" }
             if ($b -in 'master', 'main') { throw "retire-branch refuses $b" }

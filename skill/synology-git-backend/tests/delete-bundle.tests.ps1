@@ -2,8 +2,8 @@
 # Mode: Live
 # SPEC-8.7  delete / non-ASCII-safe path handling (delete-bundle refuses anything but a plain bundle file name)
 # SPEC-8.8  result format, error codes and exit codes (COMPLETED 0, FAILED 1, BLOCKED 2)
-# Live scenarios (a disposable repo name; only its own /home/jenkins/git-bundles/<repo> directory is touched) for delete-bundle (v2.38.0).
-#   D1  describe lists delete-bundle in actions and capabilities, version 2.38.0 (offline part, no ssh)
+# Live scenarios (a disposable repo name; only its own /home/jenkins/git-bundles/<repo> directory is touched) for delete-bundle (v2.39.0).
+#   D1  describe lists delete-bundle in actions and capabilities, version 2.39.0 (offline part, no ssh)
 #   S1  bare file name            -> COMPLETED, exit 0, output names the file, file gone on the NAS
 #   S2  <repo>/<file> form        -> COMPLETED, exit 0, file gone
 #   S3  no -ConfirmDelete         -> BLOCKED CONFIRM_REQUIRED, exit 2, file stays
@@ -83,7 +83,7 @@ try {
     if ($null -ne $meta) {
         Assert-True (@($meta.actions) -contains 'delete-bundle') 'D1 describe actions lacks delete-bundle'
         Assert-True (@($meta.capabilities) -contains 'delete-bundle') 'D1 describe capabilities lacks delete-bundle'
-        Assert-True ($meta.version -eq '2.38.0') "D1 describe version is '$($meta.version)', expected 2.38.0"
+        Assert-True ($meta.version -eq '2.39.0') "D1 describe version is '$($meta.version)', expected 2.39.0"
     }
 
     # ---- live setup: a disposable repo dir + its bundle dir -----------------------
