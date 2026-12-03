@@ -77,14 +77,14 @@ https://office.synology.com/oo/r/16hxfbz5j4kWqgimnzrCbcQAGCzTOnHu#tid=16
 | 2 | 就是蒐集 https://office.synology.com/oo/r/16hxfbz5j4kWqgimnzrCbcQAGCzTOnHu#tid=16 裡面的 FAIL | 1 |
 | 3 | 並想辦法讓 Fail 不要再出現 | 3, 4, 5, 6, 11 |
 | 4 | 而且方法要經過 /home/jenkins/agent-knowledge/behaviors/initiative 檢查 | 2 |
-| 5 | 用 synoagentcli 讀取試算表 16hxfbz5j4kWqgimnzrCbcQAGCzTOnHu 的分頁 tid=16，列出每一筆 FAIL（列號、內容、失敗原因） | 1 |
+| 5 | 用 synoagentcli 讀取試算表 16hxfbz5j4kWqgimnzrCbcQAGCzTOnHu 的分頁 tid=16，列出每一筆 FAIL（列號、內容、失敗原因） | 1（逐筆清單 `evidence/tid16-fail-rows.md`，行數 label `fail16-rows-count2`） |
 | 6 | 依失敗原因歸類，每類找出根本原因 | 1 |
 | 7 | 針對機制提出修正方法，讓同類 FAIL 不再出現 | 3, 4, 5 |
 | 8 | 不在本專案範疇的類別，移到負責的專案並在本項記下移往何處 | 11 |
 | 9 | 每個方法都要先過 initiative 的檢查（SKILL 的 General rule 與 Pre-closeout self-check） | 2 |
 | 10 | 卡住的地方要自己調查、補資料並解決，不能只記錄、分類或略過；真的解決不了，要寫明驗證了什麼、為什麼解決不了、建議怎麼做 | 2 |
 | 11 | 修正後重跑原本會 FAIL 的情境，確認不再出現 | 5 |
-| 12 | 本項列出 tid=16 全部 FAIL 與歸類，每一類都有已落地的修正（附 commit 或檔案路徑）或已移出的去處 | 1, 11 |
+| 12 | 本項列出 tid=16 全部 FAIL 與歸類，每一類都有已落地的修正（附 commit 或檔案路徑）或已移出的去處 | 1, 11（每類的處置在類別表與 `initiative:` 行；去處檔案存在由 label `dest-exists` 證明） |
 | 13 | 每個方法都附上 initiative 檢查結果：沒有只記錄或略過的阻礙 | 2 |
 | 14 | 修正後重跑的結果：原本的 FAIL 不再出現 | 5 |
 | 15 | 核心運作文件：TARGET.md、Synology-git-backend-SPEC.md、USER-PROMPT.md、STATE.md「## 範疇」，以及兩個 skill 的 README／SKILL；本 item 舊描述與它們衝突時，以它們為準 | 7, 8, 12 |
@@ -1151,6 +1151,42 @@ CASE BranchName-master exit=2 guided=True
 REPLAY-UNGUIDED=0
 ```
 exit=0
+
+Label: dest-exists2
+Recorded command: python -I C:/tmp/apr/dest.py
+```text
+EXISTS close-check-rumi-item-20261127-101700-d3c3-sgb-guard-overrides-need-user-authorization synology-agent-script-maintain/items/close-check-rumi-item-20261127-101700-d3c3-sgb-guard-overrides-need-user-authorization.md
+EXISTS todo-git-fix-realign-accept-backed-up-and-longpath-20261128 synology-agent-script-maintain/items/todo-git-fix-realign-accept-backed-up-and-longpath-20261128.md
+EXISTS todo-git-publish-staged-dir-action-no-local-clone-20261130 synology-agent-script-maintain/items/todo-git-publish-staged-dir-action-no-local-clone-20261130.md
+EXISTS todo-git-sync-branches-not-synced-after-queue-wait-no-reason-20261128 synology-agent-script-maintain/items/todo-git-sync-branches-not-synced-after-queue-wait-no-reason-20261128.md
+EXISTS todo-git-sync-upload-ahead-dirty-worktree-no-verified-20261116 synology-agent-script-maintain/archive/done-git-sync-upload-ahead-dirty-worktree-no-verified-20261116/item.md
+EXISTS todo-git-sync-wrapper-failures-not-in-queue-sheet-20261120 synology-agent-script-maintain/archive/done-git-sync-wrapper-failures-not-in-queue-sheet-20261120/item.md
+EXISTS todo-gitbash-python3-shim-pythonhome-20261102 synology-agent-script-maintain/archive/done-gitbash-python3-shim-pythonhome-20261102/item.md
+EXISTS todo-permission-lifecycle-audit-merged-source-20260925 synology-agent-script-maintain/items/todo-permission-lifecycle-audit-merged-source-20260925.md
+EXISTS todo-permissions-organize-uncheckable-command-prompts-20261014 synology-agent-script-maintain/items/todo-permissions-organize-uncheckable-command-prompts-20261014/item.md
+EXISTS todo-realign-main-tree-no-discard-for-unpublishable-local-commits-20261126 synology-agent-script-maintain/items/todo-realign-main-tree-no-discard-for-unpublishable-local-commits-20261126.md
+EXISTS todo-sgb-filemap-absolute-remote-misleading-noise-refused-20261128 synology-agent-script-maintain/items/todo-sgb-filemap-absolute-remote-misleading-noise-refused-20261128.md
+EXISTS todo-sgb-git-queue-fail-detail-20261119 synology-agent-script-maintain/items/todo-sgb-git-queue-fail-detail-20261119.md
+EXISTS todo-sgb-git-queue-sheet-20261118 synology-agent-script-maintain/items/todo-sgb-git-queue-sheet-20261118.md
+EXISTS todo-sgb-guided-messages-filemap-json-longcmd-20261203 synology-agent-script-maintain/items/todo-sgb-guided-messages-filemap-json-longcmd-20261203.md
+EXISTS todo-sgb-spec-gate-regression-guard-20261021 synology-agent-script-maintain/items/todo-sgb-spec-gate-regression-guard-20261021/item.md
+EXISTS todo-sgb-sync-gate-refusals-diverged-nas-upstream-no-guidance-20261203 synology-agent-script-maintain/items/todo-sgb-sync-gate-refusals-diverged-nas-upstream-no-guidance-20261203.md
+EXISTS todo-todo-long-term-003-8items-20260907 synology-agent-script-maintain/items/todo-todo-long-term-003-8items-20260907.md
+EXISTS todo-upload-ahead-refuses-on-others-dirty-files-needs-manual-stash-20261111 synology-agent-script-maintain/items/todo-upload-ahead-refuses-on-others-dirty-files-needs-manual-stash-20261111.md
+EXISTS todo-upstream-single-file-plumbing-push-20261103 synology-agent-script-maintain/items/todo-upstream-single-file-plumbing-push-20261103.md
+DEST-MISSING=0 total=19
+```
+exit=0
+
+Label: consistency-after2
+Recorded command: python -I C:/Users/User/.claude/skills/project-run/script/check_state_items_consistency.py C:/Users/User/.claude/agent-space-rumi/project/synology-agent-script-maintain
+```text
+LEFTOVER: items/README.md
+LEFTOVER: items/todo-gitbash-python3-shim-pythonhome-20261102
+```
+exit=1
+
+
 
 
 
