@@ -156,3 +156,39 @@ Agent 不得只回傳大量 log，或要求使用者重新判斷已能由系統�
 正常情況下一次選對 action；異常情況下明確停止、提供唯一安全的下一步。
 
 **先統一契約，再修正實作；先證明問題，再改動系統。**
+
+## 10. 檢查（`/spec-check`）
+
+本專案的 `synology-git-backend` 用 `/spec-check <skill 資料夾> Synology-git-backend-SPEC.md` 檢查；題目是本節的 sgb-1..9，加內嵌的 `simply-1`（`[[spec-check]]`）。作答、判定與記錄規則見 `spec-check` SKILL；本 SPEC 優先於任何較舊的 item 文字。
+
+### 10.1 何時檢查
+
+發布 `synology-git-backend.ps1` 的任何改動之前，帶 `-BaselineFile` 跑下方機械腳本（10.3）；改完 backend、本 SPEC 或 SKILL 後跑完整的 `/spec-check`。
+
+### 10.2 題目
+
+sgb-1 是機械腳本的 exit code；sgb-2..9 由審查員依各題指名的檔案判斷。
+
+- sgb-1: Does `tests/spec-gate/check-sgb-spec.ps1 -SpecPath <SPEC> -BaseRef <ref> -DeployRoot <claude-home>` exit 0 (no MISMATCH line)?
+- sgb-2: Does every change since BaseRef come with a test that failed before the change (section 9 step 3)?
+- sgb-3: Do the action-selection rules in `SKILL.md` match the section 4 table and its stop-on-out-of-scope-dirty-files and `-IgnoreNoise` versus `-Force` rules?
+- sgb-4: Does every action documented as dry-run have a test that compares state before and after and shows zero side effects (section 5)?
+- sgb-5: Does every document in this skill directory avoid offering `-Force`, a plain retry, action-switching or a wider allow rule as a general fix, leaving `safe_next_action` as the only next step (sections 2, 3, 6 and 7)?
+- sgb-6: Does every retry path in the backend query the current state before it commits again (sections 3 and 7)?
+- sgb-7: Does the permission hook test cover the call form `SKILL.md` prescribes (section 8 item 6)?
+- sgb-8: Do the documents report COMPLETED only after the required verification passed, using `verify-published` / `nas-rev-sync` where confirmed applicable (section 3)?
+- sgb-9: Is no change reported as done unless its actual behavior was verified by running it (section 9, last line)?
+
+### 10.3 機械腳本與基準線模式
+
+先跑腳本（sgb-1 是它的 exit code；每條 MISMATCH 都帶它所屬的 AC 編號）；腳本離線、唯讀：
+
+```
+powershell -NoProfile -File "<skill-root>\tests\spec-gate\check-sgb-spec.ps1" -SpecPath "<SPEC>" -BaseRef <BaseRef> -DeployRoot "<claude-home>"
+```
+
+SpecPath 預設為 synology-agent-script-maintain 專案裡的本 SPEC；BaseRef 是工作起點的 commit。
+
+Baseline mode. The backend still carries known violations, so the script has `-BaselineFile <subjects.txt>` (committed as `tests/spec-gate/baseline-subjects.txt`). Every MISMATCH line is followed by `SUBJECT <check-id> <subject>` lines; a subject is a stable content key (action name, field name, file name, or the trimmed text of a code line, never a line number). With `-BaselineFile` the script compares the current subjects with the baseline and prints `NEW <check-id> <subject>` (a violation the baseline does not list) and `STALE <check-id> <subject>` (a baseline entry that has stopped occurring). Exit codes: exit 3 when any NEW exists; exit 4 when STALE exists and NEW does not; exit 1 when MISMATCH lines remain but every one is baselined; exit 0 when zero MISMATCH lines remain and nothing is STALE; exit 2 for a usage error such as a missing baseline file. Without `-BaselineFile` the exit codes are the old ones (1 on any MISMATCH, 0 otherwise).
+
+Rule: before any change to `synology-git-backend.ps1` is published, run the script with the baseline file; the run must show neither NEW nor STALE. When a change fixes a baselined violation, remove its lines from `baseline-subjects.txt` in the same change (the baseline may only shrink; never add a line to hide a new violation, fix the backend instead). `tests/self/synology-git-backend-spec-gate-no-new.ps1` enforces this through `run-self-tests.ps1`: it fails on exit 2, 3 or 4.

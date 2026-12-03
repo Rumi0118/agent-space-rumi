@@ -1,7 +1,7 @@
 ---
 name: synology-git-backend
 description: PowerShell script asset -- synology-git backend for asset-storage-path. Main entry is `synology-git-backend.ps1`; SKILL.md documents capabilities.
-version: v2.39.0
+version: v2.37.0
 metadata:
   asset_type: script
   asset_class: script
@@ -17,14 +17,12 @@ When this asset is loaded, before doing any work:
 1. Read `README.md` to confirm what "done" looks like for the current session.
 2. If the current task conflicts with `README.md` bullets, stop and clarify with the user before proceeding.
 
-This asset is a script bundle. The AI-facing capability is `synology-git-backend.ps1` and its 43 contract actions; this SKILL.md is the entry map, not the runtime.
+This asset is a script bundle. The AI-facing capability is `synology-git-backend.ps1` and its 42 contract actions; this SKILL.md is the entry map, not the runtime.
 
 ## Capabilities
 
-- **43 contract actions** -- status / read / write / list / remove / move / publish / describe / rev-parse / diff-paths / find / grep / log / archive-plan / revert-and-sync / push-files / verify-published / delete-branch / write-commit / remove-commit / nas-rev-sync / nas-commit-native / sync-upload-ahead / rebase-continue / merge-ff / fetch-upstream-ref / realign-main-tree / reclaim-uploads / branch-heads / push-branch / snapshot-backup / archive-branch / bundle-branch / retire-branch / queue-hold / queue-release / sync-local-clone / record-note / stash-list / stash-show / stash-drop / delete-bundle. Every write action goes through baseline-guard (`.basehash` sidecar, `remove`/`remove-commit`/`nas-commit-native` excepted -- deletion, and committing whatever is already dirty, have no single new content blob to hash). `archive-plan` uses a same-day / same-basename collision guard; `revert-and-sync` uses a merge-commit / history-depth guard.
+- **42 contract actions** -- status / read / write / list / remove / move / publish / describe / rev-parse / diff-paths / find / grep / log / archive-plan / revert-and-sync / push-files / verify-published / delete-branch / write-commit / remove-commit / nas-rev-sync / nas-commit-native / sync-upload-ahead / rebase-continue / merge-ff / fetch-upstream-ref / realign-main-tree / reclaim-uploads / branch-heads / push-branch / snapshot-backup / archive-branch / bundle-branch / retire-branch / queue-hold / queue-release / sync-local-clone / record-note / stash-list / stash-show / stash-drop. Every write action goes through baseline-guard (`.basehash` sidecar, `remove`/`remove-commit`/`nas-commit-native` excepted -- deletion, and committing whatever is already dirty, have no single new content blob to hash). `archive-plan` uses a same-day / same-basename collision guard; `revert-and-sync` uses a merge-commit / history-depth guard.
 - **Git Bash `-RemoteRoot` auto-restore (v2.13.1+)** -- at script entry `Resolve-RemoteRoot` (`remote-root-normalizer.ps1`) restores a `-RemoteRoot` that MSYS rewrote (`C:/Program Files/Git/home/x` -> `/home/x`; Git/msys64/cygwin prefixes; `//home/x` is equivalent) and fails closed, before any SSH call, on anything it cannot restore (mangled `/tmp/x` -> user Temp dir, other drive paths, relative, UNC, `~`, bare `/`); use `//tmp/...` or `MSYS2_ARG_CONV_EXCL='*'` for `/tmp`. `MSYS_NO_PATHCONV` is no longer needed for `-RemoteRoot`. Unit tests: `tests/remote-root-normalizer.tests.ps1`.
-- **Guided caller-error messages (v2.39.0, NEW)** -- a caller mistake is answered with an example and the next step, never with a new block. A `-LocalFile` path that still holds bash syntax (`${...}` or `$(...)`) gets "the path looks like an unexpanded shell variable" plus `Example: -LocalFile <full path>`; plain missing paths keep the old text. `sync-local-clone` without `-LocalRepo` or `-Commit` now says "is required" with an `Example:` (code `ARGUMENT_INVALID`), and a `-BranchName` without `@sha` shows `Example: -BranchName master@<sha>`. Codes and exit codes are unchanged. The test is `tests/guided-messages.tests.ps1` (Live) and `tests/self/guided-messages-docs.ps1`.
-- **`delete-bundle` (v2.38.0, NEW)** -- `delete-bundle -BundleName <file.bundle|repo/file.bundle> -ConfirmDelete` deletes one bundle file under `/home/jenkins/git-bundles/<repo>/` on the NAS (the repo defaults to the leaf of `-RemoteRoot`). The name must be a plain `*.bundle` file name, optionally prefixed by one repo directory; `..`, a leading slash, more than one level, bad characters, symlinks and directories are refused. Without `-ConfirmDelete` the result is BLOCKED `CONFIRM_REQUIRED` and nothing is deleted; a missing file is FAILED `NOT_FOUND`; `-DryRun` stays BLOCKED `DRYRUN_UNSUPPORTED`. Exit codes follow the usual map (COMPLETED 0, FAILED 1, BLOCKED 2).
 - **`init-identity-config` (v2.37.0, NEW)** -- `init-identity-config -RemoteHost <h> -Port <n> -SshKey <path> [-SshUser <u>]` creates the backend own identity config (the file `Get-IdentityConfigPath` names; env `SGB_CONFIG_PATH` overrides). Local only: no network, no existing-config read, no `-RemoteRoot`. Refuses when the file exists (never overwrites) and when a required value is missing or `-Port` is not a positive integer; `-SshUser` defaults to root.
 - **identity defaults from own config (v2.16.0+)** -- `-RemoteHost`/`-Port`/`-SshUser`/`-SshKey` may be omitted; `identity-defaults.ps1` (`Resolve-IdentityDefaults`) fills them from `%APPDATA%\synology-git-backend\config.json` (`remoteHost`/`port`/`sshUser`/`sshKey`; env `SGB_CONFIG_PATH` overrides). Explicit params always win; `-RemoteRoot` is never defaulted; a missing/incomplete config errors with the field and path. Only this backend-own file is read.
 - **`sync-upload-ahead -TempWorktree` (v2.15.0+, opt-in)** -- when the NAS main working tree is dirty with unrelated changes (default mode refuses), add `-TempWorktree`: the backend probes `git status --porcelain --untracked-files=all`, REFUSES (before any scp) only if a dirty path overlaps the upload/delete scope (rename old half and directory prefixes included), otherwise creates a detached worktree `/tmp/sgb-wt-<id>` on `origin/<branch>`, does baseline/scp/`git rm`/commit there, pushes `HEAD:<branch>` (one fetch+rebase retry on rejection, second failure throws) and always removes the worktree (`finally`, plus `git worktree prune` for orphans). The remote lock and its heartbeat stay on the MAIN `-RemoteRoot`. Audit line `[temp-worktree]` goes to `-AuditLogPath` or `publish-tempworktree-audit.log` beside the script (gitignored). Caveats: `-SkipRebase` has no effect; the NAS local branch lags origin afterwards, so `read` / `verify-published` / `diff-paths` / `nas-rev-sync` on the main tree see stale content until its next pull; a TOCTOU window exists between the dirty probe and worktree creation, and shared `.git` ref/worktree locks can still conflict with peers. The `synology-agent-script` wrapper always passes `-Force`. Default behavior (no switch) is unchanged.
@@ -179,25 +177,9 @@ Every mutating action (the members of `$mutatingActions` in the script) answers 
 
 Tests: `tests/dryrun-contract.tests.ps1` (state before and after, per action) and `tests/result-contract.tests.ps1` (all five statuses, exit codes, one result function).
 
-## SPEC gate (/sgb-spec-gate)
+## SPEC check
 
-`/sgb-spec-gate` checks this skill against `Synology-git-backend-SPEC.md` (the SPEC; it wins over any older item text). The question, answer and verdict rules are owned by `[[gate]]`; this section only lists the questions. Questions sgb-2..9 are judged from the files named in each question.
-
-- sgb-1: Does `tests/spec-gate/check-sgb-spec.ps1 -SpecPath <SPEC> -BaseRef <ref> -DeployRoot <claude-home>` exit 0 (no MISMATCH line)?
-- sgb-2: Does every change since BaseRef come with a test that failed before the change (SPEC section 9 step 3)?
-- sgb-3: Do the action-selection rules in this SKILL match the SPEC section 4 table and its stop-on-out-of-scope-dirty-files and `-IgnoreNoise` versus `-Force` rules?
-- sgb-4: Does every action documented as dry-run have a test that compares state before and after and shows zero side effects (SPEC section 5)?
-- sgb-5: Does every document in this skill directory avoid offering `-Force`, a plain retry, action-switching or a wider allow rule as a general fix, leaving `safe_next_action` as the only next step (SPEC sections 2, 3, 6 and 7)?
-- sgb-6: Does every retry path in the backend query the current state before it commits again (SPEC sections 3 and 7)?
-- sgb-7: Does the permission hook test cover the call form this SKILL prescribes (SPEC section 8 item 6)?
-- sgb-8: Do the documents report COMPLETED only after the required verification passed, using `verify-published` / `nas-rev-sync` where confirmed applicable (SPEC section 3)?
-- sgb-9: Is no change reported as done unless its actual behavior was verified by running it (SPEC section 9, last line)?
-
-Run the script first (sgb-1 is its exit code), then answer sgb-2..9 from the evidence. The script is offline and read-only.
-
-Baseline mode. The backend still carries known violations, so the script has `-BaselineFile <subjects.txt>` (committed as `tests/spec-gate/baseline-subjects.txt`). Every MISMATCH line is followed by `SUBJECT <check-id> <subject>` lines; a subject is a stable content key (action name, field name, file name, or the trimmed text of a code line, never a line number). With `-BaselineFile` the script compares the current subjects with the baseline and prints `NEW <check-id> <subject>` (a violation the baseline does not list) and `STALE <check-id> <subject>` (a baseline entry that has stopped occurring). Exit codes: exit 3 when any NEW exists; exit 4 when STALE exists and NEW does not; exit 1 when MISMATCH lines remain but every one is baselined; exit 0 when zero MISMATCH lines remain and nothing is STALE; exit 2 for a usage error such as a missing baseline file. Without `-BaselineFile` the exit codes are the old ones (1 on any MISMATCH, 0 otherwise).
-
-Rule: before any change to `synology-git-backend.ps1` is published, run the script with the baseline file; the run must show neither NEW nor STALE. When a change fixes a baselined violation, remove its lines from `baseline-subjects.txt` in the same change (the baseline may only shrink; never add a line to hide a new violation, fix the backend instead). `tests/self/synology-git-backend-spec-gate-no-new.ps1` enforces this through `run-self-tests.ps1`: it fails on exit 2, 3 or 4.
+This skill is checked against `Synology-git-backend-SPEC.md` (section 10 holds the questions, when to run the check and the baseline mode) with `/spec-check`; the SPEC wins over any older item text.
 
 ## Related MEMORY slugs
 
