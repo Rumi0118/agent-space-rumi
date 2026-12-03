@@ -30,3 +30,7 @@ bundle 內 87% 等未吸收部分是否有價值需原作者確認；`branch-abs
 1. git-fix 維護者修 `skill/git-fix/script/branch-absorb.py`：total=0（只有 backup:/sync: 快照 commit）時輸出 `N/A（快照，需人工）`，不得印 100%，並讓 `git-delete-branches` 對 0/0 分支一律拒絕。
 2. 在 `10202-DT-007` 等其他機器上執行 `/close-check-rumi`（或 `git-sync-branches -PruneStale`）確認舊分支已被清掉；若仍重現再追查是誰推回。
 3. 作者確認 bundle 內容無價值後再清 bundle。
+
+## 2026-12-04 再次發生（/close-check-rumi 收尾，機器 10202-DT-005）
+
+`branch-absorb.py` 對 `agent-space-rumi` 的 `backup/pre-sync-20261203-172909-clone`、`-070303-clone` 回報 `100% lines=0/0`（只含 `backup:` snapshot commit 時被排除、沒有可量測的行，等同空洞 100%），照 git-fix step 9 刪除了 172909 與 173830，但這兩個分支實際各有 39／44 行不在 master 的 tid16 item.md 內容（用 `git diff master <branch>` 驗證）。發現後已用 commit sha 把三個分支重建（b0d0744b、9225ef6c、2125983b）並用 `git-sync-branches` 同步回三層（SYNCED），未丟內容。建議下一步：`branch-absorb.py` 遇 `lines=0/0` 時改輸出 `UNMEASURED`（非 100%），或把 `backup:` snapshot commit 也納入量測；在此之前 `0/0` 不得視為已吸收。另見 [[close-check-rumi-item-20261204-014500-7d2f-tid16-wip-three-more-backup-branches]]（同一批分支）。
