@@ -466,11 +466,12 @@
 | [agent-space-rumi 本機 clone 有執行中 session 的未發布 WIP，收尾時未對齊](archive/close-check-rumi-item-20261201-103800-2c1d-space-rumi-clone-live-session-wip.md) | resolved（2026-12-01 reverify RESOLVED：WIP 已發布、clone 已對齊 origin/master 14884553，delegate 輸出已移到 .trash）|
 | [agent-space-rumi 兩條 backup 分支已 bundle 封存，內容尚未有人比對是否要回收](items/close-check-rumi-item-20261201-103800-aa65-space-rumi-two-backups-bundled.md) | pending |
 | [本機 .trash/20261201 存放 agent-space-rumi clone 搬出的 local-queue 執行輸出，等待清除](items/close-check-rumi-item-20261201-160000-9b2e-local-trash-20261201-asr-delegate-output.md) | pending |
-| [agent-space-rumi 本機 clone 有執行中 session 正在寫 delete-bundle item 的 Contract，收尾時未提交](items/close-check-rumi-item-20261201-155500-6f3a-space-clone-live-session-bundle-delete-contract.md) | pending |
+| [agent-space-rumi 本機 clone 有執行中 session 正在寫 delete-bundle item 的 Contract，收尾時未提交](archive/close-check-rumi-item-20261201-155500-6f3a-space-clone-live-session-bundle-delete-contract.md) | resolved 2026-12-03：clone 已對齊 origin/master d35f409b、status 乾淨，原未提交內容已備份在分支 backup/pre-sync-20261203-070303-clone（reverify 為 RESOLVED，已核對現象屬事實類） |
 | [git-fix 把 agent-knowledge 與 agent-workspace 的 NAS 未提交異動存到 backup/pre-sync-20261202 分支後對齊](archive/close-check-rumi-item-20261202-102043-2813-git-fix-backup-pre-sync-20261202-knowledge-workspace.md) | 已解決（2026-12-02）：兩條備份分支已 bundle 關閉，量測確認內容 master 已涵蓋，見 [close-check-rumi-item-20261202-153000-7b1e-git-fix-backup-branches-bundle-closed-camera-verify-wording.md](archive/close-check-rumi-item-20261202-153000-7b1e-git-fix-backup-branches-bundle-closed-camera-verify-wording.md) |
 | [D052 優先區 session 的 NAS /tmp 暫存檔與本機 .trash\20261202 待清理](items/close-check-rumi-item-20261202-104900-5c3e-d052-session-nas-tmp-and-local-trash-leftovers.md) | pending |
 | [permission-lifecycle hook 仍攔截 git reset --hard，與 SKILL v1.14.0「已移除」不符](items/close-check-rumi-item-20261202-111500-9a1f-pl-hook-still-blocks-git-reset-hard.md) | pending |
 | [analyze-execution-log.ps1 在 [UNCHECKABLE] 段印出 Sort-Object 錯誤，cmd-subst 類別的範例行遺失](items/close-check-rumi-item-20261202-121000-b7c3-analyze-sort-object-error-cmd-subst.md) | pending |
+| [tid16 待辦 item.md 的後續紀錄只存在備份分支 backup/pre-sync-20261203-070303-clone，master 沒有](items/close-check-rumi-item-20261203-152004-a7c3-tid16-item-md-wip-only-on-backup-branch.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
