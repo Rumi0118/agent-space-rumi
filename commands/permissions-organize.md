@@ -6,6 +6,10 @@ Tidy the allow-rule lists by following the audit workflow in §C-3 of the `permi
 
 **Scope change record (2026-10-08)**: the audit used to cover only user-wide rules and missed the project-level `settings.local.json` (example: 0 user-wide rules, 432 project-level rules, yet "0 changes" was reported). Both layers, user-wide and project-level, are now checked.
 
+## 0. Read gate
+
+Read these files with the Read tool: this command file, the `[[permission-lifecycle]]` skill's `SKILL.md` and its `README.md`. Then run `check-read.ps1 -Files <all the paths read, comma-separated>` from the `[[asset-set]]` skill's `script/` folder. On `NO`, stop, re-read the missing files and run it again; go on only on `YES`.
+
 ## Execution
 
 1. After loading the `permission-lifecycle` SKILL, run its §C-3 "audit workflow" step by step:

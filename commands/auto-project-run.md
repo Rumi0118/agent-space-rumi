@@ -18,6 +18,10 @@ argument-hint: <專案路徑或其 items 路徑> [--run] [額外焦點或結果�
 
 # 共用
 
+## 0. Read gate
+
+Read these files with the Read tool: this command file, the `SKILL.md` and `README.md` of each skill it delegates to (`[[auto-project-run]]`, `[[project-run]]`). Then run `check-read.ps1 -Files <all the paths read, comma-separated>` from the `[[asset-set]]` skill's `script/` folder. On `NO`, stop, re-read the missing files and run it again; go on only on `YES`.
+
 ## 參數
 
 - 第一個絕對路徑：目標專案。給的是 `.../items` 時，以其上一層為專案根目錄。

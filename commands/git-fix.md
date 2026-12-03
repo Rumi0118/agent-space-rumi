@@ -7,6 +7,10 @@ argument-hint: "[只處理的 repo 名稱，預設四個全做]"
 
 載入 SKILL `git-fix`，對四個 repo（或 `$ARGUMENTS` 指定的）執行 Part A 三層同步，再對 agent-framework、agent-space-rumi 執行 Part B 部署層修復並重跑 verify。
 
+## 0. Read gate
+
+Read these files with the Read tool: this command file, the `[[git-fix]]` skill's `SKILL.md` and its `README.md`. Then run `check-read.ps1 -Files <all the paths read, comma-separated>` from the `[[asset-set]]` skill's `script/` folder. On `NO`, stop, re-read the missing files and run it again; go on only on `YES`.
+
 - 目標是三層 HEAD 一致、`git status` 乾淨，目標優先於各條作法；他人未發布內容先存 `backup/pre-sync-*` 分支並記 item，再對齊，不 stash、不 rebase。
 - NAS 端原生 commit + push；本地 clone 只 fetch 並對齊 NAS，不從本地 push。
 - 不強制覆蓋；`REFUSED:` 原樣回報後繼續下一項。

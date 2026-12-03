@@ -9,6 +9,10 @@ argument-hint: [--collect-only | --apply]（預設：收集＋產出歸類計畫
 
 匯集點：agent-space-rumi 的 `project/close-check-rumi/memory/machines/<COMPUTERNAME>/`（遠端 `/home/jenkins/agent-space-rumi/project/close-check-rumi/memory/machines/`）。這是唯一跨機共享的通道，因為各機的 MEMORY 目錄本身不同步。
 
+## 0. Read gate
+
+Read these files with the Read tool: this command file, the `[[asset-set]]` skill's `SKILL.md` and its `README.md`. Then run `check-read.ps1 -Files <all the paths read, comma-separated>` from the `[[asset-set]]` skill's `script/` folder. On `NO`, stop, re-read the missing files and run it again; go on only on `YES`.
+
 ## 模式
 
 - 無參數：步驟 1 → 5（收集、讀取、歸類、輸出計畫），停在計畫，不改任何資產。

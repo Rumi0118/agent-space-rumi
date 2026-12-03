@@ -6,6 +6,7 @@ description: Check synology-git-backend against Synology-git-backend-SPEC.md - r
 
 Arguments: `<SpecPath> [BaseRef]` (SpecPath defaults to the SPEC in the synology-agent-script-maintain project; BaseRef is the commit the work started from).
 
+0. Read gate: read this command file, the `[[synology-git-backend]]` skill's `SKILL.md` and its `README.md`, then run `check-read.ps1 -Files <all the paths read, comma-separated>` from the `[[asset-set]]` skill's `script/` folder. On `NO`, stop, re-read the missing files and run it again; go on only on `YES`.
 1. Load the `synology-git-backend` SKILL and read its `## SPEC gate (/sgb-spec-gate)` section. The yes/no and evidence rules are owned by `[[gate]]`; do not restate them.
 2. Run the mechanical check (sgb-1 is its exit code; every MISMATCH line carries the AC number it belongs to):
 
