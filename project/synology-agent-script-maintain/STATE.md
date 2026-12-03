@@ -285,7 +285,7 @@
 | 2026-12-02 | 2026-12-02 gate-qa PASS round 1; delete-bundle action v2.38.0 published (2d85025c), real delete verified | [archive/done-nas-git-bundle-delete-action-20261126/item.md](archive/done-nas-git-bundle-delete-action-20261126/item.md) |
 | 2026-12-04 | 2026-12-04 gate-qa round 3 PASS (18/18 yes); guided messages v2.39.0, FAIL list collected | [archive/done-office-sheet-tid16-fail-collect-and-prevent-20261128/item.md](archive/done-office-sheet-tid16-fail-collect-and-prevent-20261128/item.md) |
 
-## 待辦索引表（82 項）
+## 待辦索引表（83 項）
 
 排序（2026-11-27 review-5／review-7）：【首要】permissions-organize 排第一（使用者指定首要；review-7 已寫執行指示並授權），其後依序為下表各列。
 
@@ -373,6 +373,7 @@
 | 2026-12-03 | todo-sgb-guided-messages-filemap-json-longcmd-20261203 | [todo-sgb-guided-messages-filemap-json-longcmd-20261203](items/todo-sgb-guided-messages-filemap-json-longcmd-20261203.md) |
 | 2026-12-03 | todo-sgb-sync-gate-refusals-diverged-nas-upstream-no-guidance-20261203 | [todo-sgb-sync-gate-refusals-diverged-nas-upstream-no-guidance-20261203](items/todo-sgb-sync-gate-refusals-diverged-nas-upstream-no-guidance-20261203.md) |
 | 2026-12-04 | todo-sgb-backend-baseline-reds-offline12-selftest3-20261204 | [todo-sgb-backend-baseline-reds-offline12-selftest3-20261204](items/todo-sgb-backend-baseline-reds-offline12-selftest3-20261204.md) |
+| 2026-12-04 | todo-stray-jsonl-contract-review-nonconverge-20261204 | [todo-stray-jsonl-contract-review-nonconverge-20261204](items/todo-stray-jsonl-contract-review-nonconverge-20261204.md) |
 
 ## Blockers
 
