@@ -5,7 +5,7 @@
 
 # sgb 同步守門拒絕：DIVERGED／NAS 未推上游／主樹未快轉／上游尖端無法驗證等結果沒有下一步引導
 
-- 建立：2026-12-03（來自 [todo-office-sheet-tid16-fail-collect-and-prevent-20261128](todo-office-sheet-tid16-fail-collect-and-prevent-20261128/item.md) 的 FAIL 分類）
+- 建立：2026-12-03（來自 [todo-office-sheet-tid16-fail-collect-and-prevent-20261128](../archive/done-office-sheet-tid16-fail-collect-and-prevent-20261128/item.md) 的 FAIL 分類）
 - 類型：功能增強（synology-git-backend／synology-agent-script，結果欄補 SafeNext）
 - 依據：使用者 2026-11-27 常設裁示「不要用封堵的方式去做，看有沒有辦法用引導的或者其他方法」
 

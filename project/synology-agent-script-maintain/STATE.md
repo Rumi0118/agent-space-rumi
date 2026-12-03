@@ -19,7 +19,7 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（260 項）
+## 已完成索引表（261 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -283,8 +283,9 @@
 | 2026-12-01 | 2026-12-01 gate-qa PASS (round 2), shim installed v1.14.0 | [archive/done-gitbash-python3-shim-pythonhome-20261102/item.md](archive/done-gitbash-python3-shim-pythonhome-20261102/item.md) |
 | 2026-12-01 | 2026-12-01 gate-qa PASS round 1 (19/19 yes); git-fix-final-check action v1.15.0 published as 607a05ec | [archive/done-gitfix-final-check-four-repo-summary-action-20261110/item.md](archive/done-gitfix-final-check-four-repo-summary-action-20261110/item.md) |
 | 2026-12-02 | 2026-12-02 gate-qa PASS round 1; delete-bundle action v2.38.0 published (2d85025c), real delete verified | [archive/done-nas-git-bundle-delete-action-20261126/item.md](archive/done-nas-git-bundle-delete-action-20261126/item.md) |
+| 2026-12-04 | 2026-12-04 gate-qa round 3 PASS (18/18 yes); guided messages v2.39.0, FAIL list collected | [archive/done-office-sheet-tid16-fail-collect-and-prevent-20261128/item.md](archive/done-office-sheet-tid16-fail-collect-and-prevent-20261128/item.md) |
 
-## 待辦索引表（83 項）
+## 待辦索引表（82 項）
 
 排序（2026-11-27 review-5／review-7）：【首要】permissions-organize 排第一（使用者指定首要；review-7 已寫執行指示並授權），其後依序為下表各列。
 
@@ -336,7 +337,6 @@
 | 2026-11-27 | git-sync-upload-ahead 在 origin 落後上游時應先自動 fetch；permission-lifecycle analyze 耗時超過 180 秒 | [close-check-rumi-item-20261127-233000-d4a8-upload-ahead-auto-fetch-and-analyze-slow](items/close-check-rumi-item-20261127-233000-d4a8-upload-ahead-auto-fetch-and-analyze-slow.md) |
 | 2026-11-27 | 自 agent-workspace-maintain 拆入（/auto-project-run 範疇檢查）：synology-git-backend authority self-test 在其他 session 寫 audit log 時誤報 | [items/todo-sgb-authority-selftest-audit-log-false-positive-20261126.md](items/todo-sgb-authority-selftest-audit-log-false-positive-20261126.md) |
 | 2026-11-28 | git-fix 2026-11-27 遇到的三個機械動作缺口：realign 沒有「備份後接受」、長路徑讓備份複製與 ff 失敗、untracked 搬移要手寫腳本 | [todo-git-fix-realign-accept-backed-up-and-longpath-20261128](items/todo-git-fix-realign-accept-backed-up-and-longpath-20261128.md) |
-| 2026-11-28 | 2026-11-28 新增待辦（使用者指定）：蒐集試算表 tid=16 的 FAIL，從機制上修正讓它們不再出現；方法要經過 behaviors/initiative 檢查 | [items/todo-office-sheet-tid16-fail-collect-and-prevent-20261128/item.md](items/todo-office-sheet-tid16-fail-collect-and-prevent-20261128/item.md) |
 | 2026-11-28 | todo-sgb-filemap-absolute-remote-misleading-noise-refused-20261128 | [todo-sgb-filemap-absolute-remote-misleading-noise-refused-20261128](items/todo-sgb-filemap-absolute-remote-misleading-noise-refused-20261128.md) |
 | 2026-11-28 | todo-sgb-stale-temp-worktrees-accumulate-on-nas-20261128 | [todo-sgb-stale-temp-worktrees-accumulate-on-nas-20261128](items/todo-sgb-stale-temp-worktrees-accumulate-on-nas-20261128.md) |
 | 2026-11-28 | git-sync-branches 在 queue 等待後回報 NOT_SYNCED 且 upstream 為空、不附原因；backend push-branch 推同一分支卻成功 | [todo-git-sync-branches-not-synced-after-queue-wait-no-reason-20261128](items/todo-git-sync-branches-not-synced-after-queue-wait-no-reason-20261128.md) |
