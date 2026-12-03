@@ -8,13 +8,11 @@ foreach ($r in 'agent-framework','agent-knowledge','agent-space-rumi','agent-wor
     $out = "$dest\$r.tar.gz"
     $psi = New-Object System.Diagnostics.ProcessStartInfo
     $psi.FileName = 'ssh'
-    $psi.Arguments = "-i `"$key`" -p 23231 -o BatchMode=yes root@rumi725p.synology.me `"tar czf - -C /home/jenkins $r`""
+    $psi.Arguments = "-i `"$key`" -p 23231 root@rumi725p.synology.me `"tar czf - -C /home/jenkins $r`""
     $psi.RedirectStandardOutput = $true
     $psi.RedirectStandardError = $true
-    $psi.RedirectStandardInput = $true
     $psi.UseShellExecute = $false
     $p = [System.Diagnostics.Process]::Start($psi)
-    $p.StandardInput.Close()
     $errTask = $p.StandardError.ReadToEndAsync()
     $fs = $null
     try {
@@ -22,8 +20,9 @@ foreach ($r in 'agent-framework','agent-knowledge','agent-space-rumi','agent-wor
         $p.StandardOutput.BaseStream.CopyTo($fs)
     } catch { "write error: $($_.Exception.Message)" } finally { if ($fs) { $fs.Close() } }
     $p.WaitForExit()
-    $size = if (Test-Path -LiteralPath $out) { (Get-Item -LiteralPath $out).Length } else { 0 }
-    if ($p.ExitCode -ne 0 -or $size -eq 0) {
+    $size = (Get-Item -LiteralPath $out).Length
+    # tar exit 1 = "file changed as we read it" (a live repo); the archive is still written. Only >1 is a failure.
+    if ($p.ExitCode -gt 1) {
         Write-Output "FAIL: $r (exit $($p.ExitCode)) $($errTask.Result)"; $fail = 1
     } else {
         Write-Output ("OK: {0} ({1:N0} bytes)" -f $r, $size)

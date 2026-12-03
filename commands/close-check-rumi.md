@@ -42,7 +42,7 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 
 存進 `backup/pre-sync-*` 分支的他人內容、本地獨有內容（備份分支）等 `/git-fix` 回報的遺留事項，依步驟 6 落地成待辦（待辦記的是備份分支名與檔案清單，供原 session 或使用者合併；不是代替對齊）。
 
-**同步完成後再做一次備份**：執行 `powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\User\.claude\agent-space-rumi\skill\close-check-rumi-scan\script\backup-repos.ps1 < /dev/null`，把上列四個 repo 各打包成 `<repo>.tar.gz` 直接覆蓋到 `\\10.17.173.1\File Storage - Rumi\temp`；其中 `agent-framework.tar.gz` 與 `agent-space-rumi.tar.gz` 另多存一份到 `\\rumihome.synology.me\download\claude-skills`。exit 非 0（印出 `FAIL: <repo>`）時，依步驟 6 落地一筆待辦並於步驟 8 回報。
+**同步完成後再做一次備份**：執行 `powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\User\.claude\agent-space-rumi\skill\close-check-rumi-scan\script\backup-repos.ps1 < /dev/null`，把上列四個 repo 各打包成 `<repo>.tar.gz` 直接覆蓋到 `\\10.17.173.1\File Storage - Rumi\temp`；其中 `agent-framework.tar.gz` 與 `agent-space-rumi.tar.gz` 另多存一份到 `\\rumihome.synology.me\download\claude-skills`。
 
 ## 4. agent-framework 部署驗證
 

@@ -42,3 +42,13 @@ close-check-rumi 過程要新建立 item 的部分
 都備份一份到 \\10.17.173.1\File Storage - Rumi\temp
 這個步驟幫我用 script 完成
 直接覆蓋上去就可以了，不用做得太複雜
+
+2026-12-03 後續（備份 script 追加）：
+
+先讓他備分成功
+
+幫我修改 script 把 agent-framework.tar.gz agent-space-rumi.tar.gz 再另外多存一分到 \\rumihome.synology.me\download\claude-skills
+
+把命令檔步驟 3 的描述也更新，然後發布
+
+跑一次完整的備份 script 驗證
