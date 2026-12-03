@@ -2072,7 +2072,7 @@ exit=0
 
 ## Baseline
 
-基準結果: red=12 (offline, run-offline), red=3 (self-tests); 這些在本次改動前就是紅燈，已列於下方並另開 item 處理。
+基準結果: red=12 (offline, run-offline), red=3 (self-tests); 這些在本次改動前就是紅燈，已列於下方；backend 的 12 項 offline 與 3 項 self-tests 另開 baseline-red item `todo-sgb-backend-baseline-reds-offline12-selftest3-20261204`（已有 STATE.md 列）處理。
 
 改動前紅燈（記錄於 Session Log 的 baseline-offline-backend、baseline-self-tests-backend）：
 

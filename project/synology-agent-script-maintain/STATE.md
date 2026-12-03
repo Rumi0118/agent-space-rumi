@@ -284,7 +284,7 @@
 | 2026-12-01 | 2026-12-01 gate-qa PASS round 1 (19/19 yes); git-fix-final-check action v1.15.0 published as 607a05ec | [archive/done-gitfix-final-check-four-repo-summary-action-20261110/item.md](archive/done-gitfix-final-check-four-repo-summary-action-20261110/item.md) |
 | 2026-12-02 | 2026-12-02 gate-qa PASS round 1; delete-bundle action v2.38.0 published (2d85025c), real delete verified | [archive/done-nas-git-bundle-delete-action-20261126/item.md](archive/done-nas-git-bundle-delete-action-20261126/item.md) |
 
-## 待辦索引表（82 項）
+## 待辦索引表（83 項）
 
 排序（2026-11-27 review-5／review-7）：【首要】permissions-organize 排第一（使用者指定首要；review-7 已寫執行指示並授權），其後依序為下表各列。
 
@@ -372,6 +372,7 @@
 | 2026-12-02 | synology-git-backend：遠端鎖持有者 PID 被回收仍要等滿 600s；批次上傳要手動帶 -BaseCommit | [close-check-rumi-item-20261202-173000-3b7e-backend-stale-lock-pid-reuse-and-batch-basecommit](items/close-check-rumi-item-20261202-173000-3b7e-backend-stale-lock-pid-reuse-and-batch-basecommit.md) |
 | 2026-12-03 | todo-sgb-guided-messages-filemap-json-longcmd-20261203 | [todo-sgb-guided-messages-filemap-json-longcmd-20261203](items/todo-sgb-guided-messages-filemap-json-longcmd-20261203.md) |
 | 2026-12-03 | todo-sgb-sync-gate-refusals-diverged-nas-upstream-no-guidance-20261203 | [todo-sgb-sync-gate-refusals-diverged-nas-upstream-no-guidance-20261203](items/todo-sgb-sync-gate-refusals-diverged-nas-upstream-no-guidance-20261203.md) |
+| 2026-12-04 | todo-sgb-backend-baseline-reds-offline12-selftest3-20261204 | [todo-sgb-backend-baseline-reds-offline12-selftest3-20261204](items/todo-sgb-backend-baseline-reds-offline12-selftest3-20261204.md) |
 
 ## Blockers
 
