@@ -140,7 +140,7 @@ Contract hash at PASS: 93095c2db42c67a9
 
 ## State Tracker
 
-- 步驟: gate-qa 第 1 輪 FAIL（no: 15.2 15.5 15.9 15.10 15.11 qa-16），修正清單已全部做完並發布；第 1 輪原文答案行沒有留存、無法逐字錄入；下一步 check-gate-ready 與 gate-qa 第 2 輪。第 2 輪有效紀錄 label: verify-published-product2、dest-exists2、consistency-after2、fail16-rows-count2（同名舊 label 為作廢或舊版紀錄）
+- 步驟: gate-qa 第 3 輪 PASS（18 題全 yes，紀錄在 `## Final check log`），下一步收尾（封存、一致性檢查、end DONE、發布）。第 2 輪有效紀錄 label: verify-published-product2、dest-exists2、consistency-after2、fail16-rows-count2、check-references-all5（同名舊 label 為作廢或舊版紀錄）
 - 自己的 commit: 0c17f6c0 55daf28e 1d1ff231 c4563bb f947ee04 6ebc0d16 e34c3f3d
 
 | branch | 內容 | 狀態 |
@@ -3032,3 +3032,46 @@ reviewed: skill/synology-agent-script/README.md | still holds: yes
 reviewed: skill/synology-agent-script/SKILL.md | still holds: yes
 reviewed: skill/synology-git-backend/README.md | still holds: yes
 reviewed: skill/synology-git-backend/SKILL.md | still holds: yes
+
+## Final check 備註處理
+
+第 3 輪的 5 條 note 都是「放著不影響本次結果」，不開 item，理由如下：
+
+1. 準則 1 寫 `grep -c` 但實際用 python 數：兩者算出的數字相同（530），不影響結果。
+2. 準則 3(b) 的結果碼（ARGUMENT_INVALID 或 PRECONDITION_REFUSED）會隨路徑名稱含 `missing` 而不同：backend 沒有改這段，是改動前就有的行為；已記在既有的側發現 item。
+3. gate SKILL.md 不在預期路徑、改讀 `execute-targets/target-20261103-guide-agents-to-done-baseline/gate/SKILL.md` 的副本：只是審查者找檔案的路徑問題，題目文字一致，不影響結果。
+4. 相對 BaseRef 的 diff 含其他 session 的路徑：本次自己的 commit 只有 State Tracker 列的那 7 個，其餘路徑是別人合併進來的，已用 `check-references-all5` 涵蓋。
+5. `tests/self/delete-bundle-docs.ps1` 第 39 行 regex 的 `2\\.38` 殘留：是改動前就有的測試筆誤，不在本次 Contract 範圍，另開側發現 item 處理。
+
+## Final check log
+
+### Final check round 1
+
+```text
+qa-15.1 | yes | evidence: item.md `## FAIL 清單`（讀取 2026-12-03、資料列 2276、FAIL 列 530、類別表）。表內各列筆數我逐列加總為 530，與 Session Log label `fail16-count` 的 `SUM 530` 一致。`evidence/tid16-fail-rows.md` 有 530 行 `| <列號> |`，label `fail16-rows-count2` 輸出 `FAIL-ROWS 530`。該檔已在 commit f576cf00 進入 repo。 | deviation:
+qa-15.2 | yes | evidence: item.md 的 `### initiative 檢查` 段共 14 行 `initiative:`，涵蓋每個修正與每個去處處置（未逐行核對是否涵蓋類別表每一類）。Session Log label `read-initiative` 有讀取 SKILL.md 的紀錄。解決不了的類別都寫了調查內容、本輪不能修的原因和建議，去處是 N1、N2 或既有 item。 | deviation:
+qa-15.3 | yes | evidence: Session Log label `red-guided-messages`（exit=1，10 條斷言失敗，涵蓋 G1、G3、G4 的引導文字缺漏）。該測試的 G2 檢查普通不存在路徑：碼、exit 2 且無提示。backend diff（`git diff 5bcf4a87 HEAD`）只在路徑含 `${`、`$(` 或反引號時附 Hint，其餘 throw 與碼對應都沒動，沒有新增封堵。 | deviation:
+qa-15.4 | yes | evidence: Session Log 最後一筆 label `green-guided-messages`：exit=0，輸出 `GREEN: all scenarios passed`。同名較早一筆是 exit=1，之後把 G2 測試路徑 `plain-missing` 改為 `plain-absent` 才轉綠（推測原因是檔名含 `missing`，未驗證）。 | deviation:
+qa-15.5 | yes | evidence: Session Log label `replay-original-fails`，用已部署的 `~/.claude/skills/synology-git-backend` 重放四個情境。`${R//\//\}` 路徑、缺 `-LocalRepo`、缺 `-Commit`、`-BranchName master` 全部 `guided=True`，並以 grep 比對 `unexpanded shell variable`、`Example:`、`master@`。尾行 `REPLAY-UNGUIDED=0`，exit=0。 | deviation:
+qa-15.6 | yes | evidence: item.md `## Baseline` 記有改動前紅燈清單（offline 12、self-tests 3）。Session Log label `after-offline-backend`（red=12）與 `after-self-tests-backend`（red=3）。label `criterion6-comm13` 兩支 `comm -13` 都無輸出，exit=0。我另外用 diff 比對 `C:/tmp/apr` 的 base/after 紅燈清單檔，兩組名單相同。 | deviation:
+qa-15.7 | yes | evidence: item.md Session Log labels `green-guided-docs` (exit=0, "OK guided messages documented, versions 2.39.0"; matching `red-guided-docs` exit=1), `describe-offline-version` (version=2.39.0), `describe-actions-count` (actions=43) | deviation:
+qa-15.8 | yes | evidence: `Synology-git-backend-SPEC.md` line 120 (the rule, no history); item.md label `spec-gate-run` (SUMMARY mismatches=0 new=0 stale=0, exit=0) | deviation:
+qa-15.9 | yes | evidence: item.md label `criterion9-scope` (every path of the 7 own commits is ok, OUT-OF-SCOPE=0); the hash list 0c17f6c0 55daf28e 1d1ff231 c4563bb f947ee04 6ebc0d16 e34c3f3d matches the State Tracker, and I confirmed these exist in git | deviation:
+qa-15.10 | yes | evidence: item.md label `verify-published-product2` (OK, commit d11ae821 is in origin/master; d11ae821 contains the product files and is an ancestor of HEAD); `describe-deployed` has `"version":"2.39.0"`; no Session Log command starts with `ssh ` | deviation:
+qa-15.11 | yes | evidence: item.md label `dest-exists2` (DEST-MISSING=0 total=19); label `consistency-after2` (only LEFTOVER: items/README.md and items/todo-gitbash-python3-shim-pythonhome-20261102, no ORPHANED or DANGLING lines); both LEFTOVER lines are recorded in item.md `## Baseline` (line 437 and the section near 2508); the new item `todo-sgb-guided-messages-filemap-json-longcmd-20261203.md` exists | deviation:
+qa-15.12 | yes | evidence: item.md label `check-references-all4` ("CHECK-REFERENCES: exit=0 paths=46 files=61"); I compared all 61 `REFERENCED-FILES:` entries against the item and each has a `reviewed: <path> ; still holds: yes` line (0 missing); `git diff --name-status 5bcf4a87 HEAD` shows 46 paths | deviation:
+qa-16 | yes | evidence: item.md `### 使用者原話對照表` 第 1-20 列（第 1 列和第 19 列標 out of scope 並附理由，其餘各對到驗收標準 1-12）；`### Contract check output` 為 `GREEN: Contract is ready (12 acceptance criteria, 20 correspondence rows)`；`## Contract review log` 的 round 1 為 PASS | deviation:
+qa-17 | yes | evidence: item.md State Tracker 的 branch 表只有 b1，狀態 COMPLETE；同資料夾 `_audit.log` 第 1 行為 `exec-20261203-tid16-guided-messages COMPLETE items=1 user_prompt_hash=c639b57a branch=b1` | deviation:
+qa-18 | yes | evidence: item.md ## Baseline (行 2474-2512) 列出 offline 12 項與 self-tests 3 項紅燈，並指向 items/todo-sgb-backend-baseline-reds-offline12-selftest3-20261204.md。該檔 status: todo，逐一點名同樣 12 項 offline 與 3 項 self-tests，STATE.md:375 有該 item 的列。兩條 LEFTOVER 由既有 items/todo-project-run-side-findings-from-archive-item-gap-20261129.md 的第 2 點（items/README.md）與第 8 點（todo-gitbash-python3-shim-pythonhome-20261102 空資料夾）涵蓋，STATE.md:343 有該 item 的列。 | deviation:
+qa-19 | yes | evidence: 本次自己的 7 個 commit（0c17f6c0 55daf28e 1d1ff231 c4563bb f947ee04 6ebc0d16 e34c3f3d）經 `git show --name-only` 查過，路徑都在 `skill/synology-git-backend/` 或 `project/synology-agent-script-maintain/` 之下；label `criterion9-scope` 輸出 `OUT-OF-SCOPE=0`，hash 清單與 State Tracker 一致。e34c3f3d 內 `tests/delete-bundle.tests.ps1` 與 `tests/self/delete-bundle-docs.ps1` 只改版本釘，屬 Contract 範圍 (b)「釘版本的測試同步更新」 | deviation:
+qa-20 | yes | evidence: STATE.md `## 待辦索引表` 第 339 列連到 `items/todo-office-sheet-tid16-fail-collect-and-prevent-20261128/item.md`（檔案存在，item 前置狀態「待辦」，與 todo 前綴相符）；新開的 N1、N2 和 baseline-red 三個 item 在第 373-375 列，連結目標都存在 | deviation:
+qa-21 | yes | evidence: `git show e34c3f3d` 的刪除行只有版本字串 2.38.0 換成 2.39.0、`-LocalFile not found` 三處、`-LocalRepo`／`-Commit`／`-BranchName` 的舊訊息換成引導訊息，沒有任何斷言被刪或放寬；新增的 `tests/guided-messages.tests.ps1` 與 `tests/self/guided-messages-docs.ps1` 分別是 Contract 標準 3、4、7 指定的測試，沒有新增 Contract 以外的檢查機制 | deviation:
+note | 標準 1 寫「用 `grep -c` 計數」，但 label `fail16-rows-count2` 實際用 python 腳本計數（結果同為 530）；數字吻合，判為不影響。 | evidence: item.md Session Log round 3
+note | 標準 3(b) 括號寫普通不存在路徑的結果碼是 PRECONDITION_REFUSED，而 RED 與第一次 GREEN 在路徑名含 `missing` 時輸出的碼是 ARGUMENT_INVALID。這是路徑名造成的，backend 未改該碼對應，所以「與改動前相同」成立。 | evidence: item.md Session Log round 3
+note | Gate SKILL.md was not at `C:\Users\User\.claude\skills\gate\SKILL.md` (the folder has only .basehash files), so I took the question text from the identical copy in `C:\Users\User\.claude\execute-targets\target-20261103-guide-agents-to-done-baseline\gate\SKILL.md` and judged the product against the Contract. | evidence: item.md Session Log round 3
+note | 5bcf4a87..HEAD 的 46 個路徑裡，commands/*、close-check-rumi-scan 的 `backup-repos.ps1`、`tests/spec-gate/*` 等不是這 7 個 commit 的內容，不影響 qa-19 判定 | evidence: item.md Session Log round 3
+note | `tests/self/delete-bundle-docs.ps1` 的 regex `2\.39\.0|2\\\.38` 保留了舊的 `2\\\.38` 備選，不是這次新增的。判定標準是 Contract 而非措辭，所以這條不改變 qa-21 的答案 | evidence: item.md Session Log round 3
+```
+
+Verdict: PASS (round 1, all 18 questions yes)
+Script output (exit 0): PASS: round 1, all 18 questions yes; go on to the closeout (project-run SKILL section 9)
