@@ -56,7 +56,7 @@ https://office.synology.com/oo/r/16hxfbz5j4kWqgimnzrCbcQAGCzTOnHu#tid=16
 
 ### 驗收標準
 
-1. 蒐集：本 item 的 `## FAIL 清單` 記有 tid=16 的讀取時間、資料列數、FAIL 列數與類別表；類別表每一列有失敗碼、筆數、根因、處置、去處，所有列的筆數加總等於 FAIL 列數（加總數字與 label `fail16-count` 輸出的數字逐一對照）；FAIL 列數用 `script/record-command.ps1` 重新對 `C:/tmp/apr/tid16.json` 計數（label `fail16-count`）並等於清單載明的數字。evidence：`## Session Log` label `fetch-tid16`、`fail16-count`。
+1. 蒐集：本 item 的 `## FAIL 清單` 記有 tid=16 的讀取時間、資料列數、FAIL 列數與類別表；類別表每一列有失敗碼、筆數、根因、處置、去處，所有列的筆數加總等於 FAIL 列數（加總數字與 label `fail16-count` 輸出的數字逐一對照）；FAIL 列數用 `script/record-command.ps1` 重新對 `C:/tmp/apr/tid16.json` 計數（label `fail16-count`）並等於清單載明的數字。另有逐筆清單 `evidence/tid16-fail-rows.md`：每一個 FAIL 列一行，含試算表列號、內容（id／repo／動作／時間）、失敗碼、結果原文與原因，行數等於 FAIL 列數（用 `grep -c` 計數，label `fail16-rows-count`），並且已 commit 發布。evidence：`## Session Log` label `fetch-tid16`、`fail16-count`、`fail16-rows-count`，與 `evidence/tid16-fail-rows.md`。
 2. initiative：本項每個方法（每個修正與每個「去處」處置）各有一行 `initiative: <方法> | General rule: <卡住處如何調查並解決> | Pre-closeout: <結論>`，且 `~/.claude/agent-knowledge/behaviors/initiative/SKILL.md` 的讀取記在 `## Session Log` label `read-initiative`；沒有只記錄或略過的阻礙，解決不了的寫明驗證了什麼、為什麼、建議。evidence：item 內 `initiative:` 行與 label `read-initiative`。
 3. 引導不封堵，先 RED：新測試 `tests/guided-messages.tests.ps1` 在改動前跑出 RED（exit 非 0），斷言：(a) `write` 的 `-LocalFile` 含 `${` 或 `$(` 時輸出含 `unexpanded shell variable` 與一個正確路徑的範例；(b) `-LocalFile` 是不含 `${` 的普通不存在路徑時，結果碼與改動前相同（PRECONDITION_REFUSED、exit 2）且不含該提示（沒有新增封堵）；(c) `sync-local-clone` 缺 `-LocalRepo`、缺 `-Commit` 各回 ARGUMENT_INVALID、exit 2、訊息含 `Example:`；(d) `bundle-branch` 的 `-BranchName master` 回 ARGUMENT_INVALID、訊息含 `master@<sha>` 範例。evidence：label `red-guided-messages`（exit 非 0）。
 4. GREEN：同一支測試改動後 exit 0 且輸出 `GREEN: all scenarios passed`。evidence：label `green-guided-messages`。
@@ -1146,6 +1146,7 @@ LEFTOVER: items/todo-gitbash-python3-shim-pythonhome-20261102
 
 - 讀取時間：2026-12-03；方法：`synoagentcli office spreadsheet values get <URL> --range "git 排隊!A1:J2277"`（label `fetch-tid16`），存 `C:/tmp/apr/tid16.json`。
 - 資料列 2276；FAIL 列 530（任一格含 FAIL，不分大小寫；label `fail16-count`）。
+- 逐筆清單（每個 FAIL 一行：列號、內容、失敗碼、結果原文、原因，共 530 行）：[evidence/tid16-fail-rows.md](evidence/tid16-fail-rows.md)；行數 label `fail16-rows-count`。
 - 折疊規則：取 result 加 summary 欄裡第一個 `FAIL:<碼>` 為失敗碼；找不到時改取 result 欄的大寫字（記為 `NOCODE-<名稱>`）；旗標 SHEET_DOWN、PUSHED_UNDER、CUT_IN、STOLEN 併入其基底碼。
 - 其中「結果其實是 OK、只是寫排隊表失敗」共 53 列（NOCODE-SHEET_DOWN 29＋NOCODE-OTHER 22＋NOCODE-OK 2），屬紀錄層問題，不是 backend 動作失敗。測試流量（`sgb-*`、`gsua-e2e`、`test-environment*`，約 40 列）與預期拒絕（CONFIRM_REQUIRED、GSWF_VERIFY、WRAPPER_CRITERION）只記錄。
 
@@ -1187,6 +1188,16 @@ LEFTOVER: items/todo-gitbash-python3-shim-pythonhome-20261102
 - initiative: 去處 N1（FileMapFile、JSON、local 欄、非法路徑、ssh.exe 命令列過長） | General rule: 已逐一查出程式位置並查過既有 item 無覆蓋（命令列過長只有已封存 item）；本輪範圍外，開新 item 並登記 STATE.md | Pre-closeout: 有去處，不是略過
 - initiative: 去處 N2（同步守門拒絕各碼） | General rule: 已查既有 item 無 live 覆蓋；成因需逐碼讀程式與列細節，本輪不修，開新 item 並登記 STATE.md | Pre-closeout: 有去處，不是略過
 - initiative: 去處既有 item（UPLOAD_BASE_STALE、DIRTY_WORKTREE、NOISE_REFUSED、BASELINE_REFUSED、LOCAL_COMMITS_NOT_SUPERSEDED、BRANCH_NOT_SYNCED、紀錄層） | General rule: 逐一用 Test-Path 確認檔案存在（label `dest-exists`），並比對各 item 的現況描述與該碼相符 | Pre-closeout: 全部有既有去處
+- initiative: UPSTREAM_TIP_UNVERIFIABLE（13 列） | General rule: 調查：逐列看結果欄只有碼，沒有說明哪個上游、下一步；不能在本輪修的原因：成因分散在同步守門的多個分支，需逐碼讀程式，超出本輪「訊息引導」範圍；建議：在守門訊息附「怎麼確認上游尖端、下一步動作」；去處 N2 `todo-sgb-sync-gate-refusals-diverged-nas-upstream-no-guidance-20261203` | Pre-closeout: 有去處，不是略過，且不用封堵，只加引導
+- initiative: NAS_NOT_PUSHED_TO_UPSTREAM（11 列） | General rule: 調查：守門拒絕合法，結果欄沒說先做哪個動作把 NAS 推上去；不能在本輪修的原因：同上，需逐碼讀程式與列細節；建議：訊息列出要先跑的動作；去處 N2 `todo-sgb-sync-gate-refusals-diverged-nas-upstream-no-guidance-20261203` | Pre-closeout: 有去處，不是略過，且不用封堵，只加引導
+- initiative: MAIN_TREE_NOT_FAST_FORWARDED（10 列） | General rule: 調查：主樹無法快轉，結果欄沒說是誰的 commit 擋住；不能在本輪修的原因：同上；建議：訊息附擋住的 commit 與可用動作；去處 N2 `todo-sgb-sync-gate-refusals-diverged-nas-upstream-no-guidance-20261203` | Pre-closeout: 有去處，不是略過，且不用封堵，只加引導
+- initiative: DIVERGED_DIRTY_WORKTREE（19 列）與 DIVERGED_REBASE_CONFLICT（17 列） | General rule: 調查：兩碼都是分歧後守門拒絕，結果沒有下一步；不能在本輪修的原因：同上，且 rebase 衝突需看衝突檔；建議：訊息附 realign／備份分支的指引；去處 N2 `todo-sgb-sync-gate-refusals-diverged-nas-upstream-no-guidance-20261203` | Pre-closeout: 有去處，不是略過，且不用封堵，只加引導
+- initiative: BUNDLE_NOT_CREATED（5 列）、NOT_FOUND（4 列）、CHECKOUT_B_FAILED（3 列） | General rule: 調查：列細節只有碼，成因待查；不能在本輪修的原因：需重放才能知道成因，本輪沒有可重放的樣本；建議：先在 N2 補成因，再決定訊息；去處 N2 `todo-sgb-sync-gate-refusals-diverged-nas-upstream-no-guidance-20261203` | Pre-closeout: 有去處，不是略過，且不用封堵，只加引導
+- initiative: RECLAIM_FOREIGN_CHANGES（2 列）、UPLOAD_BASE_BEHIND（2 列）、BRANCH_NOT_ARCHIVED（2 列）、NOT_A_FILE（2 列） | General rule: 調查：各 2 列，守門拒絕或成因待查；不能在本輪修的原因：樣本太少，本輪只能歸類；建議：併 N2 逐碼處理；去處 N2 `todo-sgb-sync-gate-refusals-diverged-nas-upstream-no-guidance-20261203` | Pre-closeout: 有去處，不是略過，且不用封堵，只加引導
+- initiative: 單筆碼（DIRTY_WORKTREE_AFTER_UPLOAD、DIVERGED_DIRTY_NO_UPLOAD、MERGE_BLOCKED_BY_OTHER_SESSION_DIRTY、REBASE_CONFLICT_ABORTED、UNPUBLISHED_LOCAL_COMMITS） | General rule: 調查：各 1 列，都是守門拒絕；不能在本輪修的原因：樣本只有 1 列；建議：併 N2；去處 N2 `todo-sgb-sync-gate-refusals-diverged-nas-upstream-no-guidance-20261203` | Pre-closeout: 有去處，不是略過，且不用封堵，只加引導
+- initiative: CONFIRM_REQUIRED（2 列）、GSWF_VERIFY、WRAPPER_CRITERION | General rule: 調查：測試流量中的預期拒絕：破壞性動作要求確認、測試刻意觸發；不能在本輪修的原因：這是預期行為，沒有要修的缺陷；建議：只記錄；使用者要求不再出現時，改在測試流量端別寫進正式佇列表 | Pre-closeout: 有去處，不是略過，且不用封堵，只加引導
+- initiative: NOCODE-SHEET_DOWN（29 列）、NOCODE-OTHER（22 列）、NOCODE-OK（2 列） | General rule: 調查：動作結果其實是 OK 或 PARTIAL，是寫排隊表失敗使列內含 FAIL 字樣；不能在本輪修的原因：屬紀錄層，與 backend 動作成敗無關，修在排隊表寫入；建議：併既有 `todo-sgb-git-queue-sheet-20261118`、`todo-sgb-git-queue-fail-detail-20261119` | Pre-closeout: 有去處，不是略過，且不用封堵，只加引導
+- initiative: SSH_FAILED（7 列）、SSH_UNREACHABLE（4 列） | General rule: 調查：ssh 層失敗與 NAS 連不上，環境問題；不能在本輪修的原因：連線問題不在 backend 訊息範圍；建議：SSH_FAILED 併 N1 調查，SSH_UNREACHABLE 併既有 `todo-sgb-git-queue-sheet-20261118` | Pre-closeout: 有去處，不是略過，且不用封堵，只加引導
 
 ## check-references 逐檔複查（v2.39.0 只改訊息文字，不改 action、參數、錯誤碼、退出碼；引用處語意不變）
 reviewed: commands/auto-project-run.md | still holds: yes
