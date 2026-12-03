@@ -30,3 +30,15 @@ close-check-rumi 過程要新建立 item 的部分
 我想要之後處理方式也一樣都要經過 
 /initiative 和 
 /simply-check 審核
+
+2026-12-03（步驟 3 同步後加備份 script）：
+
+幫我在 /close-check-rumi 裡面 sync repo 的步驟在加一個 sync
+就是把這四個
+/home/jenkins/agent-framework
+/home/jenkins/agent-knowledge
+/home/jenkins/agent-space-rumi
+/home/jenkins/agent-workspace
+都備份一份到 \\10.17.173.1\File Storage - Rumi\temp
+這個步驟幫我用 script 完成
+直接覆蓋上去就可以了，不用做得太複雜
