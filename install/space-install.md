@@ -5,6 +5,10 @@ argument-hint: （無需參數；只有 CONFLICT/SOURCE_MISSING 需要停下來�
 
 執行本 repo 內 **`install/script/bootstrap-install.ps1`**，帶下列參數覆蓋預設值（其餘沿用腳本預設，含 `-RemoteUrl`、`-Branch`、`-HomeRoot`）：
 
+## 0. Read gate
+
+Read these files with the Read tool: this command file, the `[[framework-lifecycle]]` skill's `SKILL.md` and its `README.md`. Then run `check-read.ps1 -Files <all the paths read, comma-separated>` from the `[[asset-set]]` skill's `script/` folder. On `NO`, stop, re-read the missing files and run it again; go on only on `YES`.
+
 - `-ClonePath` = `$env:USERPROFILE\.claude\agent-space-rumi`
 - `-ManifestPath` = `$env:USERPROFILE\.claude\agent-space-rumi\install\manifest\install-items.json`
 
