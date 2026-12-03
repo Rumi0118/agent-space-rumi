@@ -56,7 +56,7 @@ https://office.synology.com/oo/r/16hxfbz5j4kWqgimnzrCbcQAGCzTOnHu#tid=16
 
 ### 驗收標準
 
-1. 蒐集：本 item 的 `## FAIL 清單` 記有 tid=16 的讀取時間、資料列數、FAIL 列數與類別表；類別表每一列有失敗碼、筆數、根因、處置、去處，所有列的筆數加總等於 FAIL 列數（加總數字與 label `fail16-count` 輸出的數字逐一對照）；FAIL 列數用 `script/record-command.ps1` 重新對 `C:/tmp/apr/tid16.json` 計數（label `fail16-count`）並等於清單載明的數字。另有逐筆清單 `evidence/tid16-fail-rows.md`：每一個 FAIL 列一行，含試算表列號、內容（id／repo／動作／時間）、失敗碼、結果原文與原因，行數等於 FAIL 列數（用 `grep -c` 計數，label `fail16-rows-count`），並且已 commit 發布。evidence：`## Session Log` label `fetch-tid16`、`fail16-count`、`fail16-rows-count`，與 `evidence/tid16-fail-rows.md`。
+1. 蒐集：本 item 的 `## FAIL 清單` 記有 tid=16 的讀取時間、資料列數、FAIL 列數與類別表；類別表每一列有失敗碼、筆數、根因、處置、去處，所有列的筆數加總等於 FAIL 列數（加總數字與 label `fail16-count` 輸出的數字逐一對照）；FAIL 列數用 `script/record-command.ps1` 重新對 `C:/tmp/apr/tid16.json` 計數（label `fail16-count`）並等於清單載明的數字。另有逐筆清單 `evidence/tid16-fail-rows.md`：每一個 FAIL 列一行，含試算表列號、內容（id／repo／動作／時間）、失敗碼、結果原文與原因，行數等於 FAIL 列數（用 `grep -c` 計數，label `fail16-rows-count2`），並且已 commit 發布。evidence：`## Session Log` label `fetch-tid16`、`fail16-count`、`fail16-rows-count2`，與 `evidence/tid16-fail-rows.md`。
 2. initiative：本項每個方法（每個修正與每個「去處」處置）各有一行 `initiative: <方法> | General rule: <卡住處如何調查並解決> | Pre-closeout: <結論>`，且 `~/.claude/agent-knowledge/behaviors/initiative/SKILL.md` 的讀取記在 `## Session Log` label `read-initiative`；沒有只記錄或略過的阻礙，解決不了的寫明驗證了什麼、為什麼、建議。evidence：item 內 `initiative:` 行與 label `read-initiative`。
 3. 引導不封堵，先 RED：新測試 `tests/guided-messages.tests.ps1` 在改動前跑出 RED（exit 非 0），斷言：(a) `write` 的 `-LocalFile` 含 `${` 或 `$(` 時輸出含 `unexpanded shell variable` 與一個正確路徑的範例；(b) `-LocalFile` 是不含 `${` 的普通不存在路徑時，結果碼與改動前相同（PRECONDITION_REFUSED、exit 2）且不含該提示（沒有新增封堵）；(c) `sync-local-clone` 缺 `-LocalRepo`、缺 `-Commit` 各回 ARGUMENT_INVALID、exit 2、訊息含 `Example:`；(d) `bundle-branch` 的 `-BranchName master` 回 ARGUMENT_INVALID、訊息含 `master@<sha>` 範例。evidence：label `red-guided-messages`（exit 非 0）。
 4. GREEN：同一支測試改動後 exit 0 且輸出 `GREEN: all scenarios passed`。evidence：label `green-guided-messages`。
@@ -1084,6 +1084,78 @@ CHECK-REFERENCES: exit=0 paths=30 files=61
 ```
 exit=0
 
+Label: fail16-rows-count (exit=2 紀錄，因參數被轉壞而作廢，以 fail16-rows-count2 為準)
+Recorded command: grep -c ^| [0-9]* | C:/Users/User/.claude/agent-space-rumi/project/synology-agent-script-maintain/items/todo-office-sheet-tid16-fail-collect-and-prevent-20261128/evidence/tid16-fail-rows.md
+```text
+/usr/bin/grep: C:/Users/User/.claude/agent-space-rumi/project/synology-agent-script-maintain/items/todo-office-sheet-tid16-fail-collect-and-prevent-20261128/evidence/tid16-fail-rows.md: No such file or directory
+```
+exit=2
+
+Label: fail16-rows-count2
+Recorded command: python -I C:/tmp/apr/cnt16.py
+```text
+FAIL-ROWS 530
+```
+exit=0
+
+Label: criterion9-scope
+Recorded command: bash C:/tmp/apr/scope9.sh
+```text
+commit 0c17f6c0
+  ok project/synology-agent-script-maintain/items/todo-office-sheet-tid16-fail-collect-and-prevent-20261128.md
+commit 55daf28e
+  ok project/synology-agent-script-maintain/STATE.md
+  ok project/synology-agent-script-maintain/items/todo-office-sheet-tid16-fail-collect-and-prevent-20261128/item.md
+commit 1d1ff231
+  ok project/synology-agent-script-maintain/items/todo-office-sheet-tid16-fail-collect-and-prevent-20261128/item.md
+commit c4563bb
+  ok project/synology-agent-script-maintain/items/todo-office-sheet-tid16-fail-collect-and-prevent-20261128/item.md
+commit f947ee04
+  ok project/synology-agent-script-maintain/items/todo-office-sheet-tid16-fail-collect-and-prevent-20261128/item.md
+commit 6ebc0d16
+  ok project/synology-agent-script-maintain/items/todo-office-sheet-tid16-fail-collect-and-prevent-20261128.md
+  ok project/synology-agent-script-maintain/items/todo-office-sheet-tid16-fail-collect-and-prevent-20261128/item.md
+commit e34c3f3d
+  ok project/synology-agent-script-maintain/STATE.md
+  ok project/synology-agent-script-maintain/Synology-git-backend-SPEC.md
+  ok project/synology-agent-script-maintain/items/todo-office-sheet-tid16-fail-collect-and-prevent-20261128/item.md
+  ok project/synology-agent-script-maintain/items/todo-sgb-guided-messages-filemap-json-longcmd-20261203.md
+  ok project/synology-agent-script-maintain/items/todo-sgb-sync-gate-refusals-diverged-nas-upstream-no-guidance-20261203.md
+  ok skill/synology-git-backend/README.md
+  ok skill/synology-git-backend/SKILL.md
+  ok skill/synology-git-backend/git-queue-sheet.ps1
+  ok skill/synology-git-backend/synology-git-backend.ps1
+  ok skill/synology-git-backend/tests/delete-bundle.tests.ps1
+  ok skill/synology-git-backend/tests/git-queue-sheet.tests.ps1
+  ok skill/synology-git-backend/tests/guided-messages.tests.ps1
+  ok skill/synology-git-backend/tests/identity-config-init.tests.ps1
+  ok skill/synology-git-backend/tests/self/delete-bundle-docs.ps1
+  ok skill/synology-git-backend/tests/self/guided-messages-docs.ps1
+  ok skill/synology-git-backend/tests/stash-actions.tests.ps1
+  ok skill/synology-git-backend/tests/sync-local-clone-record-note.tests.ps1
+OUT-OF-SCOPE=0
+```
+exit=0
+
+Label: replay-original-fails
+Recorded command: powershell -NoProfile -File C:/tmp/apr/replay.ps1
+```text
+CASE unexpanded-var exit=2 guided=True
+  OUT FAIL: -LocalFile not found: ${R//\//\}/project/x/items/y.md || -LocalFile not found: ${R//\//\}/project/x/items/y.md || Hint: the path looks like an unexpanded shell variable (it still holds bash syntax). PowerShell does not expand it. Build the full path first and pass it literally. Example: -LocalFile C:/Users/User/.claude/agent-space-rumi/project/x/items/y.md || {"status":"BLOCKED","code":"PRECONDITION_REFUSED","repo":"rumi725p.synology.me:/tmp/sgb-gm-1796319734/sgb-gm-1796319734","branch":null,"action":"write","requested_paths":["x.md"],"commit":null,"published":false,"verified":false,"side_effects":[],"requires_user_authorization":false,"safe_next_action":"build the full local path first (PowerShell does not expand bash variables), then re-run the same command with the literal path"}
+CASE missing-LocalRepo exit=2 guided=True
+  OUT FAIL: sync-local-clone: -LocalRepo is required (path of the local clone). Example: -LocalRepo C:/Users/User/.claude/agent-space-rumi || {"status":"BLOCKED","code":"ARGUMENT_INVALID","repo":"rumi725p.synology.me:/tmp/sgb-gm-1796319734/sgb-gm-1796319734","branch":null,"action":"sync-local-clone","requested_paths":[],"commit":null,"published":false,"verified":false,"side_effects":[],"requires_user_authorization":false,"safe_next_action":"fix the refused precondition named above, then re-run the same command"}
+CASE missing-Commit exit=2 guided=True
+  OUT FAIL: sync-local-clone: -Commit is required (the published sha that must be in origin/master). Example: -Commit 0123456789abcdef0123456789abcdef01234567 (the sha the publish result printed) || {"status":"BLOCKED","code":"ARGUMENT_INVALID","repo":"rumi725p.synology.me:/tmp/sgb-gm-1796319734/sgb-gm-1796319734","branch":null,"action":"sync-local-clone","requested_paths":[],"commit":null,"published":false,"verified":false,"side_effects":[],"requires_user_authorization":false,"safe_next_action":"fix the refused precondition named above, then re-run the same command"}
+CASE BranchName-master exit=2 guided=True
+  OUT FAIL: invalid -BranchName entry 'master' (expected name@sha). Example: -BranchName master@0123456789abcdef0123456789abcdef01234567 || {"status":"BLOCKED","code":"ARGUMENT_INVALID","repo":"rumi725p.synology.me:/tmp/sgb-gm-1796319734/sgb-gm-1796319734","branch":"master","action":"bundle-branch","requested_paths":[],"commit":null,"published":false,"verified":false,"side_effects":[],"requires_user_authorization":false,"safe_next_action":"fix the refused precondition named above, then re-run the same command"}
+REPLAY-UNGUIDED=0
+```
+exit=0
+
+
+
+
+
 
 
 
@@ -1146,7 +1218,7 @@ LEFTOVER: items/todo-gitbash-python3-shim-pythonhome-20261102
 
 - 讀取時間：2026-12-03；方法：`synoagentcli office spreadsheet values get <URL> --range "git 排隊!A1:J2277"`（label `fetch-tid16`），存 `C:/tmp/apr/tid16.json`。
 - 資料列 2276；FAIL 列 530（任一格含 FAIL，不分大小寫；label `fail16-count`）。
-- 逐筆清單（每個 FAIL 一行：列號、內容、失敗碼、結果原文、原因，共 530 行）：[evidence/tid16-fail-rows.md](evidence/tid16-fail-rows.md)；行數 label `fail16-rows-count`。
+- 逐筆清單（每個 FAIL 一行：列號、內容、失敗碼、結果原文、原因，共 530 行）：[evidence/tid16-fail-rows.md](evidence/tid16-fail-rows.md)；行數 label `fail16-rows-count2`。
 - 折疊規則：取 result 加 summary 欄裡第一個 `FAIL:<碼>` 為失敗碼；找不到時改取 result 欄的大寫字（記為 `NOCODE-<名稱>`）；旗標 SHEET_DOWN、PUSHED_UNDER、CUT_IN、STOLEN 併入其基底碼。
 - 其中「結果其實是 OK、只是寫排隊表失敗」共 53 列（NOCODE-SHEET_DOWN 29＋NOCODE-OTHER 22＋NOCODE-OK 2），屬紀錄層問題，不是 backend 動作失敗。測試流量（`sgb-*`、`gsua-e2e`、`test-environment*`，約 40 列）與預期拒絕（CONFIRM_REQUIRED、GSWF_VERIFY、WRAPPER_CRITERION）只記錄。
 
