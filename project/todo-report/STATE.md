@@ -44,6 +44,11 @@
   - 寫法：clone_week.py 的 set／after 不能處理含超連結段落、不能改清單層級，改用單次腳本 `build_wk.py`（以 WK46 段落為樣板，spec 指定保留／換字／改 ilvl／附加，`{{字|url}}` 產生新 External hyperlink），新段插在 WK46 前。My Drive 試轉 `cmp_docx.py`：只多 WK47 96 段，format diffs 1 為空白段對齊誤判（A12/B108 draw），comments 30、media 2、colored shd 170 全同；bookmarks 59→60、hyperlinks 1019→1041（複製 18＋新增 4）；試轉檔已刪；覆蓋後比對與試轉一致，permanent link 不變。WK47 段存 `reports/2026-WK47.md`。
   - 覆蓋前備份：My Drive `Rumi_2026_Weekly_Report_backup_20261204`（odoc＋import 用的 docx），本機同一份 docx 連同暫存（含 `build_wk.py`、spec、cmp 結果）打包，用 `archive-move` 搬到 NAS `\\snoopy.synology.com\homes\rumilu\tmp\ClaudeTmp\todo-report-backups-20261204.zip`（SHA256 C8321574…0BBE949B），再 `drive delete` odoc 與 docx；`drive ls --parent` 確認 My Drive 已無週報備份。
 - 待改善：新增含超連結段落的能力（`build_wk.py`）仍是單次腳本，下次再需要時併進 `tools/`。
+- 同日二版：使用者要求「內容幫我排版濃縮一下 用 /initiative 現在內容不太好閱讀 可以參考其他會議記錄的排版 也可以做成表格 另外 nano 4 的數字我填好了」，ASK 選「全部表格化」；另要求把 12/03 AI 分享會（https://office.synology.com/oo/r/1AB15qSvLakbOu1cuT5EH14DW47bGk7e ）加進週報。
+  - 寫法：單次腳本 `build.py` 把 WK47 的 Bug Status／Ongoing（SVS、SRM 以 vMerge 合併產品欄）／Autotest 改成三張表（框線 A6A6A6、表頭底 #d9e2f3、10pt），Completed 兩項各併成一段；Future Plan 之後原樣保留，「心得與分享」的改善項目後插入 AI 分享會 5 段（DP 驗證用專案、qa-wiki-editing／web-browser-control、credential-security、web-builder）。nano 4 的 13 由 assert 確認沿用使用者填的值。
+  - 轉檔地雷：`office import` 會丟掉沒有 `w:val` 的 `<w:shd w:fill="#..."/>`（舊週 170 處 #fff001 黃底），未改檔直接往返也會掉；補成 `<w:shd w:val="clear" w:color="auto" w:fill="#..."/>`（`fixshd.py`）後往返 0 差異。之後任何 import 前都要先跑這一步。
+  - 驗證：My Drive 試轉 `cmp_docx.py`：77 處 format diffs 全在 WK47 段，WK46 以下 0 差異；tables 0→3、hyperlinks 1041→1050、colored shd 170→182（＋12 格表頭）、comments 30、bookmarks 60、media 2 不變；覆蓋後線上匯出與試轉 0 差異，permanent link 不變；試轉檔已刪。`reports/2026-WK47.md` 換成線上匯出的二版段落。
+  - 覆蓋前備份：My Drive `Rumi_2026_Weekly_Report_backup_20261204b`，本機 docx 連同 `build.py`、`fixshd.py`、t3.docx、cmp 結果用 `archive-move` 搬到 NAS `\\snoopy.synology.com\homes\rumilu\tmp\ClaudeTmp\todo-report-backups-20261204b.zip`（SHA256 1818C4BE…1FC403220），再 `drive delete` My Drive 備份；`drive ls --parent` 確認已無週報備份。
 
 ### 2026-11-12
 
@@ -148,7 +153,7 @@
   - DSM 7.5 轉 checklist：12/11 前完成 review，沒完成的先標 Pending Review
   - SynoCam 定版測試 to 新版 synocamlib：code review: Hall 還要做
 - 已完成：WK42 列入 Completed 的 SRM 項目（VPN plus server 1.4.12、Android VPN plus app、Android DS router app）；WK43～WK45 Completed 寫 NA；WK46 Completed：SVS 9.3.1 + DP 6.3.2 release（11/26）；WK47 Completed：VPN Plus 1.4.13 Bug verify 全關、DSM 7.5 multiple homes 說明會（12/02）
-- WK47 Bug Status 的 SRM 1.3.2-9366 nano 4 四項留空，由使用者自己到線上填
+- WK47 Bug Status 的 SRM 1.3.2-9366 nano 4 已由使用者填入（Assigned 13、Create 0、Verified 0、Re-do 0）
 - 績效面談 11/26～11/27（WK46 Others Note）；QA 貢獻總表 SNQ 18～26 列已於 11/16 寫入，HRM 由使用者照 `reports/2026-annual-hrm.md` 自行貼上
 - Bug Status 改從 QC Dashboard 取得（2026-11-13 使用者交代，之後做）：照投影片 https://office.synology.com/oo/r/1Acw12QA9XowZjFdLNXl6Afm90rLJR31#slide_id=MSOFFICE_SLIDE_0 的方法，讓 agent 自己取數字，不再由使用者提供
 - Future Plan：嘗試改用 SQA，取代舊版 jenkins（WK44 無進度）
