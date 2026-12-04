@@ -473,6 +473,7 @@
 | [analyze-execution-log.ps1 在 [UNCHECKABLE] 段印出 Sort-Object 錯誤，cmd-subst 類別的範例行遺失](items/close-check-rumi-item-20261202-121000-b7c3-analyze-sort-object-error-cmd-subst.md) | pending |
 | [tid16 待辦 item.md 的後續紀錄只存在備份分支 backup/pre-sync-20261203-070303-clone，master 沒有](items/close-check-rumi-item-20261203-152004-a7c3-tid16-item-md-wip-only-on-backup-branch.md) | pending |
 | [tid16 待辦 item.md 被另一個 session 持續改寫，又留下三個備份分支（172909／173830／013900-commit）尚未併入 master](items/close-check-rumi-item-20261204-014500-7d2f-tid16-wip-three-more-backup-branches.md) | pending |
+| [C:\ClaudeCode\bl（本機暫存目錄）被占用，無法搬進 .trash\20261204](items/close-check-rumi-item-20261204-131500-5b3a-claudecode-bl-dir-busy-cannot-trash.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成

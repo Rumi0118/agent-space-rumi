@@ -31,6 +31,7 @@
 | [把待裁決條目寫進 item 的 `## 待裁決` 段是固定動作，應做成 auto-project-run 腳本](items/close-check-rumi-item-20261103-101600-9a2f-script-insert-ruling-entry-into-item-pending-section.md) | pending（2026-11-27 自 synology-agent-script-maintain 移入（/auto-project-run 範疇檢查）） |
 | [遠端專案要鏡像到本機才能跑 list_runnable.py](items/close-check-rumi-item-20261103-032900-7c1e-mirror-remote-project-for-list-runnable-and-backend-config.md) | pending（2026-11-27 自 synology-agent-script-maintain 移入（/auto-project-run 範疇檢查）） |
 | [基準線紅：agent-framework 的 skills/local-queue/README.md:30 提到個人指令 /auto-project-run，使 self-test-framework-no-personal-command 紅](items/todo-baseline-red-local-queue-readme-auto-project-run-20261204.md) | pending（2026-12-04 使用者指示：auto-project-run 屬個人使用，歸 space-install；原開在 agent-workspace-maintain，已移入） |
+| [auto-project-run：補回 split-all 判定與 list_runnable.classify() 的交叉比對自測（原放在 agent-framework，已移出）](items/close-check-rumi-item-20261204-131700-d4e9-auto-project-run-classify-vs-split-all-cross-check.md) | pending（2026-12-04 /close-check-rumi 收尾；agent-framework f103777 移出個人交叉比對後個人側無對應自測） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
@@ -43,6 +44,9 @@
 | [/auto-project-run 撤下本地佇列的標記沒有失效條件，BLOCKED task 不再上佇列（機制）](archive/done-auto-project-run-queue-withdraw-only-for-current-run-20261030/item.md) | done（2026-10-31，gate-qa PASS round 1） |
 | [w/install/manifest/install-items.json 只出現在本機鏡像、不在上游](items/close-check-rumi-item-20261029-140006-a1c6-install-items-json-only-in-mirror.md) | pending（2026-12-01 自 close-check-rumi 移入（範疇檢查）） |
 | [部署層 skills/initiative 是手動建立的 junction，不在任何 manifest](items/close-check-rumi-item-20261128-200700-e15a-initiative-junction-not-in-manifest.md) | pending（2026-12-01 自 close-check-rumi 移入（範疇檢查）） |
+| [items/ 說明（README）](items/README.md) | 說明檔（2026-12-04 /close-check-rumi 補列，供一致性腳本通過）|
+| [archive/ 說明（README）](archive/README.md) | 說明檔（2026-12-04 補列）|
+| [20260930 space-verify／install／publish session 封存](archive/20260930-space-verify-install-publish-session.md) | 已封存（2026-12-04 補列；見 items/todo-space-install-orphaned-archive-session）|
 
 ## Blockers
 
