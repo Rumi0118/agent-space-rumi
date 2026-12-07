@@ -134,6 +134,12 @@ if (-not (Test-Path -LiteralPath $ClonePath)) {
         }
         'OK' { }
         'LOCAL_AHEAD' { }
+        'UNREACHABLE' {
+            # Upstream unreachable is the normal state of a physically isolated machine: the clone exists, so
+            # deploy from it without syncing, and say so (framework-lifecycle Install flow, UNREACHABLE).
+            $notSynced = -join ([char[]](0x672A, 0x8207, 0x4E0A, 0x6E38, 0x540C, 0x6B65))
+            Write-Output "NOTICE: sync-status=UNREACHABLE -- $notSynced (deploy-only from the local clone, no sync with upstream)"
+        }
         'DIVERGED' {
             Write-Output 'RESULT: REFUSED (sync-status=DIVERGED) -- local clone and remote each have commits the other lacks; this needs a human decision (merge/rebase/reset), not an automatic pull, so nothing was touched'
             exit 1
@@ -193,5 +199,7 @@ if ($LASTEXITCODE -ne 0) {
     exit 1
 }
 
-Write-Output 'RESULT: OK -- all manifest items deployed and verified, hooks registered'
+$resultTail = ''
+if ($state -eq 'UNREACHABLE') { $resultTail = ' -- ' + (-join ([char[]](0x672A, 0x8207, 0x4E0A, 0x6E38, 0x540C, 0x6B65))) }
+Write-Output ('RESULT: OK -- all manifest items deployed and verified, hooks registered' + $resultTail)
 exit 0

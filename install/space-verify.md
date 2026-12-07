@@ -22,7 +22,7 @@ Read these files with the Read tool: this command file, the `[[framework-lifecyc
 
 ## 2. 部署層檢查
 
-僅當步驟 1 結果為 `OK` 時，對 `<上述 -ManifestPath>` 內每個項目執行 `script/deploy-item.ps1 -Op check -ItemId <id> -ManifestPath <上述覆蓋值> -ClonePath <上述覆蓋值>`，取得每個項目的部署狀態——`type: skill` 為 junction 狀態，`type: command` 為檔案內容比對狀態。
+僅當步驟 1 結果為 `OK` 或 `UNREACHABLE` 時（`UNREACHABLE` 是實體隔離機器的正常狀態，仍照常逐項檢查，回報標示「未與上游同步」），對 `<上述 -ManifestPath>` 內每個項目執行 `script/deploy-item.ps1 -Op check -ItemId <id> -ManifestPath <上述覆蓋值> -ClonePath <上述覆蓋值>`，取得每個項目的部署狀態——`type: skill` 為 junction 狀態，`type: command` 為檔案內容比對狀態。
 
 ## 3. Hook 註冊檢查
 
