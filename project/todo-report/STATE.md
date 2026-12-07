@@ -50,6 +50,14 @@
   - 驗證：My Drive 試轉 `cmp_docx.py`：77 處 format diffs 全在 WK47 段，WK46 以下 0 差異；tables 0→3、hyperlinks 1041→1050、colored shd 170→182（＋12 格表頭）、comments 30、bookmarks 60、media 2 不變；覆蓋後線上匯出與試轉 0 差異，permanent link 不變；試轉檔已刪。`reports/2026-WK47.md` 換成線上匯出的二版段落。
   - 覆蓋前備份：My Drive `Rumi_2026_Weekly_Report_backup_20261204b`，本機 docx 連同 `build.py`、`fixshd.py`、t3.docx、cmp 結果用 `archive-move` 搬到 NAS `\\snoopy.synology.com\homes\rumilu\tmp\ClaudeTmp\todo-report-backups-20261204b.zip`（SHA256 1818C4BE…1FC403220），再 `drive delete` My Drive 備份；`drive ls --parent` 確認已無週報備份。
 
+### 2026-12-07
+
+- 使用者要求：「在 Onging 裡面表格的 重點 裡面的項目再幫我縮排分行分類排版過」。
+  - 覆蓋前先匯出線上版：與 12/04 覆蓋後只差 mesh 格使用者多一個空段（保留不動）。
+  - 寫法：單次腳本 `restyle.py` 只換 Ongoing 表 DP 6.3.3、SVS 9.4.0、VPN Plus server 1.4.13、SRM 1.3.2 nano4、DSM 7.5 五列的「重點」儲存格：粗體分類標題（進度／時程／注意／限制／負責／待補 Release note／參考），底下用 numId 29 bullet 清單（ilvl 0／1，`w:ind` 縮成 280／560），時程箭頭拆成一行一項；既有超連結沿用原 rId。其餘列（TPS、iOS app、SRM 1.4、mesh、POE）不動。import 前照例跑 `fixshd.py`。
+  - 驗證：My Drive 試轉 `cmp_docx.py`：差異全在 A47～A94（Ongoing 五個重點格），tables 3、hyperlinks 1050、colored shd 182、comments 30、bookmarks 60、media 2 不變；覆蓋後線上匯出與試轉 format diffs 0、md 相同，permanent link 不變；試轉檔已刪。注意：`office import` 回傳的 permanent_link 不是轉好的 odoc，export 會回 57391，要用 `drive ls` 找 odoc 的連結。`reports/2026-WK47.md` 換成三版。
+  - 覆蓋前備份：My Drive `Rumi_2026_Weekly_Report_backup_20261207`，本機 docx 連同 `restyle.py`、r2.docx、cmp 結果 `archive-move` 到 NAS `\\snoopy.synology.com\homes\rumilu\tmp\ClaudeTmp\todo-report-backups-20261207.zip`（SHA256 5C7D41A6…D075273E22），再 `drive delete` My Drive 備份。
+
 ### 2026-11-12
 
 - 使用者要求整理 2026 年度報告，目標有兩處：年度表 SNQ 分頁 18～26 列（1AUlbld2etFm7mvMqlyteHfjM2InE8v6#tid=20），以及 HRM 系統表格。
