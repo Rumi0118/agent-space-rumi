@@ -390,3 +390,5 @@
 
 > 2026-12-04 補註（/close-check-rumi 步驟 2）：10401-DT-010 重新快照，74 檔，內容與 2026-12-03T14:50 快照相同（僅既有 5 處 `[REDACTED-URL]`），無新增條目；本機沒有 `_pending-removal.txt`。其餘機器的條目仍未重跑不帶參數的 `/memory-consolidate`，`--apply` 前需先重跑。
 > 2026-12-04 補註（/close-check-rumi 步驟 2）：10202-DT-005 重新快照，14 檔，內容與 2026-12-02T10:39:47 快照逐檔相同，無新增條目，無 `_pending-removal.txt`，無機密（redacted=0）。其餘機器條目仍未重跑不帶參數的 `/memory-consolidate`，`--apply` 前需先重跑。
+
+> 2026-12-07 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-12-07T10:43+0800 重新快照，74 檔，與 2026-12-04 快照相比只有 `MEMORY.md` 索引內容更新（僅既有 1 處 `[REDACTED-URL]` 維持）；無 `_pending-removal.txt`；未執行 `--apply`，本表其餘條目未重算。
