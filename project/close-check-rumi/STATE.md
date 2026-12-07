@@ -471,9 +471,11 @@
 | [D052 優先區 session 的 NAS /tmp 暫存檔與本機 .trash\20261202 待清理](items/close-check-rumi-item-20261202-104900-5c3e-d052-session-nas-tmp-and-local-trash-leftovers.md) | pending |
 | [permission-lifecycle hook 仍攔截 git reset --hard，與 SKILL v1.14.0「已移除」不符](items/close-check-rumi-item-20261202-111500-9a1f-pl-hook-still-blocks-git-reset-hard.md) | pending |
 | [analyze-execution-log.ps1 在 [UNCHECKABLE] 段印出 Sort-Object 錯誤，cmd-subst 類別的範例行遺失](items/close-check-rumi-item-20261202-121000-b7c3-analyze-sort-object-error-cmd-subst.md) | pending |
-| [tid16 待辦 item.md 的後續紀錄只存在備份分支 backup/pre-sync-20261203-070303-clone，master 沒有](items/close-check-rumi-item-20261203-152004-a7c3-tid16-item-md-wip-only-on-backup-branch.md) | pending |
-| [tid16 待辦 item.md 被另一個 session 持續改寫，又留下三個備份分支（172909／173830／013900-commit）尚未併入 master](items/close-check-rumi-item-20261204-014500-7d2f-tid16-wip-three-more-backup-branches.md) | pending |
+| [tid16 待辦 item.md 的後續紀錄只存在備份分支 backup/pre-sync-20261203-070303-clone，master 沒有](archive/close-check-rumi-item-20261203-152004-a7c3-tid16-item-md-wip-only-on-backup-branch.md) | 已解決（2026-12-07：reverify.py 判 RESOLVED，git-fix branch-absorb 確認該備份分支內容已 100% 在 master 並已三層刪除；現象不成立）|
+| [tid16 待辦 item.md 被另一個 session 持續改寫，又留下三個備份分支（172909／173830／013900-commit）尚未併入 master](archive/close-check-rumi-item-20261204-014500-7d2f-tid16-wip-three-more-backup-branches.md) | 已解決（2026-12-07：reverify.py 判 RESOLVED，git-fix branch-absorb 確認該備份分支內容已 100% 在 master 並已三層刪除；現象不成立）|
 | [C:\ClaudeCode\bl（本機暫存目錄）被占用，無法搬進 .trash\20261204](items/close-check-rumi-item-20261204-131500-5b3a-claudecode-bl-dir-busy-cannot-trash.md) | pending |
+| [兩個 backup/pre-sync 備份分支存著另一個 session 尚未完成的 permission-lifecycle 與 stray-jsonl 工作](items/close-check-rumi-item-20261207-111000-3e5a-two-pre-sync-backup-branches-hold-other-session-wip.md) | pending |
+| [backup-repos.ps1 複製到 \rumihome.synology.me\download\claude-skills 被拒（帳號或密碼錯誤）](items/close-check-rumi-item-20261207-111100-8b2d-backup-repos-smb-credential-refused.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
