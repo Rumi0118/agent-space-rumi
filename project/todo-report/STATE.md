@@ -58,6 +58,15 @@
   - 驗證：My Drive 試轉 `cmp_docx.py`：差異全在 A47～A94（Ongoing 五個重點格），tables 3、hyperlinks 1050、colored shd 182、comments 30、bookmarks 60、media 2 不變；覆蓋後線上匯出與試轉 format diffs 0、md 相同，permanent link 不變；試轉檔已刪。注意：`office import` 回傳的 permanent_link 不是轉好的 odoc，export 會回 57391，要用 `drive ls` 找 odoc 的連結。`reports/2026-WK47.md` 換成三版。
   - 覆蓋前備份：My Drive `Rumi_2026_Weekly_Report_backup_20261207`，本機 docx 連同 `restyle.py`、r2.docx、cmp 結果 `archive-move` 到 NAS `\\snoopy.synology.com\homes\rumilu\tmp\ClaudeTmp\todo-report-backups-20261207.zip`（SHA256 5C7D41A6…D075273E22），再 `drive delete` My Drive 備份。
 
+### 2026-12-08
+
+- 使用者要求：「先幫我整理這周的周報 這個 wiki 的頁面更新也加到週報裡面 http://wiki.synology.qc/doku.php?id=ai_%E4%BD%BF%E7%94%A8%E7%AD%86%E8%A8%98」，新增 WK48[12/07~12/11]。
+  - 經 ASK 裁示：Bug 數字以 QC Dashboard 為準；VPN Plus 1.4.13 還沒 release，留在 Ongoing（0705 升級測試完成、等 release，QChecker 26986／26972，#3323 Macbook Neo 掛 1.4.14）；其餘照草稿寫入。
+  - Bug Status 首次由 agent 自己從 QC Dashboard 取得（數字截至 12/08）：DP 6.3.3 8/0/0/0、VPN Plus 1.4.13 0/1/0/0、nano4 17/0/0/0、Domotz 7.2.2 1/0/0/0（新增）、SVS 9.4.0 5/0/0/0（新增）。做法：NAS clone `qc-dashboard-mcp-server` 原始碼，以 stub mcp 在本機直接呼叫查詢函式，token 由使用者當次提供、只放環境變數 `QCD_ACCESS_TOKEN`，原始回應放 repo 外暫存、用完刪除。
+  - 內容：Completed 寫「無」；Ongoing 更新 DP 6.3.3（21 筆）、SVS 9.4.0（FC2 Done、NFT2、FC3 12/18）、新增 Domotz 7.2.2（#1286）、VPN Plus、nano4（整體延一週，預定 2027/01/14）、TPS 1.3.5（Shou，12/17）；Autotest 改 SNM-307 assignee、UI autotest 下一步、DSM 7.5 轉 checklist 由 Hew & Kathy 分享；心得與分享加 AI 使用筆記 wiki 改版與 SNQ AI 協作框架；Others 加 AI 分享會 12/10。
+  - 寫法：單次腳本 `build48.py` 複製 WK47 段改寫後插在 WK47 前（新增 6 個 rels），import 前照例跑 `fixshd.py`。My Drive 試轉 `cmp_docx.py`：只多 WK48 段（draw 差異為分隔圖對齊誤判，6 個 drawing 都在），tables 3→6、hyperlinks 1050→1075、bookmarks 60→61、colored shd 182→194，comments 30、media 2 不變；試轉檔已刪；覆蓋前重新匯出 online unchanged；覆蓋後與試轉一致、format diffs 0，permanent link 不變。WK48 段存 `reports/2026-WK48.md`。
+  - 覆蓋前備份：本機 docx 連同暫存（`build48.py` 等）`archive-move` 到 NAS `\\snoopy.synology.com\homes\rumilu\tmp\ClaudeTmp\todo-report-backups-20261208.zip`（SHA256 9477083A…5B6C），再 `drive delete` My Drive 備份；週報資料夾無殘留檔。
+
 ### 2026-11-12
 
 - 使用者要求整理 2026 年度報告，目標有兩處：年度表 SNQ 分頁 18～26 列（1AUlbld2etFm7mvMqlyteHfjM2InE8v6#tid=20），以及 HRM 系統表格。
@@ -138,20 +147,21 @@
 
 ## 待辦
 
-依線上 weekly report 的 Ongoing Task 分組；細節與連結見最新的 `reports/2026-WK47.md`（已寫進線上週報）。
+依線上 weekly report 的 Ongoing Task 分組；細節與連結見最新的 `reports/2026-WK48.md`（已寫進線上週報）。
 
 - SVS
   - SVS 9.3.1 + DP 6.3.2 已於 11/26 release（WK46 移到 Completed，DP 自動升級測試 Done）
   - 留意會議記錄有沒有 DP 相關事件
   - DP 6.3.3：預定 12/29；Integration Freeze 12/21、Bug verify 12/22～12/23、Upgrade test 12/24～12/28；Milestone 14420
-  - SVS 9.4.0：預定 2027/02/23 APAC、03/02 Germany、03/16 Global；FC2 12/04；只有 x86_64 能當 CMS Host
+  - SVS 9.4.0：預定 2027/02/23 APAC、03/02 Germany、03/16 Global；FC2 12/04 Done、NFT2 12/07 起（LT 18→26 天）、FC3 12/18；只有 x86_64 能當 CMS Host
+  - Domotz 7.2.2：預定 12/24；#1286 Fixed 待驗證
 - DSM 7.5（Owner Rumi，支援 Hall、Hew；預定 2027/01/26）：Checklist 12/21～12/31、Upgrade 01/04～01/08、Internal 01/11～01/15；multiple homes 驗證原則（12/02 說明會）
 - SRM（時程：2026_Router Schedule Overview，查法見 README；以下為 11_27 分頁）
   - iOS VPN plus app（[iPhone] Synology VPN Plus 1.1.0，預定完成日 2027/01/12＝Rolling Release 起日）：Rolling 01/12～01/18
   - iOS DS router app（[iPhone] DS Router 2.2.0，預定完成日 2027/01/26）：Rolling 01/26～02/01
-  - VPN Plus server 1.4.13：Bug verify 全關（WK47 Completed）；CRITICAL #3298 後最終版改 0705，預定完成日 12/09（原 12/02），用 0705 重跑升級測試；Release note 待 RD／PM 補齊
-  - TPS 1.3.5：預定完成日 12/15（WK47 週報）
-  - SRM 1.3.2 nano4（Host：Rumi）：Bug verify 12/07～12/11、Checklist 12/14～12/18、Upgrade 12/21～12/23、Internal Test 12/24～12/30、Verify Milestone 12/31～2027/01/06、Rolling Release 2027/01/07～01/21
+  - VPN Plus server 1.4.13：0705 升級測試完成（QChecker 26986、26972），等 12/09 release；#3323 Macbook Neo 掛 1.4.14；Release note 待 RD／PM 補齊
+  - TPS 1.3.5（Shou）：預定完成日 12/17（原 12/15），Upgrade test 12/15～12/16
+  - SRM 1.3.2 nano4（Host：Rumi，整體延一週，預定 2027/01/14）：Bug verify 12/07～12/18、Checklist 12/21～12/24、Upgrade 12/28～12/30、Field test 12/31～01/06、Verify milestone 01/07～01/13
   - Draft：[For Duo][iPhone] VPN Plus 1.1.1、DS Router 2.2.1（只有 Code Freeze 日期，未列入週報）
   - SRM 1.4：週報寫 TBD；時程表沒有這個產品
   - 同仁家用 mesh 環境問題協助（長期，沒事不更新）：協助 Edward 更換 CAP RT6600ax（emmc life low）
@@ -163,7 +173,7 @@
 - 已完成：WK42 列入 Completed 的 SRM 項目（VPN plus server 1.4.12、Android VPN plus app、Android DS router app）；WK43～WK45 Completed 寫 NA；WK46 Completed：SVS 9.3.1 + DP 6.3.2 release（11/26）；WK47 Completed：VPN Plus 1.4.13 Bug verify 全關、DSM 7.5 multiple homes 說明會（12/02）
 - WK47 Bug Status 的 SRM 1.3.2-9366 nano 4 已由使用者填入（Assigned 13、Create 0、Verified 0、Re-do 0）
 - 績效面談 11/26～11/27（WK46 Others Note）；QA 貢獻總表 SNQ 18～26 列已於 11/16 寫入，HRM 由使用者照 `reports/2026-annual-hrm.md` 自行貼上
-- Bug Status 改從 QC Dashboard 取得（2026-11-13 使用者交代，之後做）：照投影片 https://office.synology.com/oo/r/1Acw12QA9XowZjFdLNXl6Afm90rLJR31#slide_id=MSOFFICE_SLIDE_0 的方法，讓 agent 自己取數字，不再由使用者提供
+- Bug Status 改從 QC Dashboard 取得：2026-12-08 起可用（NAS clone `qc-dashboard-mcp-server` 原始碼＋stub mcp 直接呼叫，見 12-08 紀錄）；每次需要使用者提供 token（只放環境變數，不寫進任何檔案），用完提醒使用者到 qc-dashboard 刪 token
 - Future Plan：嘗試改用 SQA，取代舊版 jenkins（WK44 無進度）
 - Auto 定期會議（Host，見 `meetings/auto-monthly/`）
   - 2026 十二月份：12/31（週三 14:00 前將進度寫進 Automation 會議記錄；WK47 Others Note）
