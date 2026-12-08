@@ -393,4 +393,4 @@
 
 > 2026-12-07 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-12-07T10:43+0800 重新快照，74 檔，與 2026-12-04 快照相比只有 `MEMORY.md` 索引內容更新（僅既有 1 處 `[REDACTED-URL]` 維持）；無 `_pending-removal.txt`；未執行 `--apply`，本表其餘條目未重算。
 
-> 2026-12-08 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-12-08T09:51+0800 重新快照，74 檔，與 2026-12-07 快照逐檔內容相同（只有既有 `[REDACTED-URL]` 取代字樣），無新增條目；本機沒有 `_pending-removal.txt`；未執行 `--apply`。
+> 2026-12-08 補註（/close-check-rumi 步驟 2）：10202-DT-007 於 2026-12-08T09:50:49+0800 重新快照，76 檔（C--ClaudeCode 34 檔，新增 `feedback_browser_use_system_chrome.md`，其餘為既有條目）；其他機器最新快照：10202-DT-005 2026-12-04、10401-DT-010 2026-12-07。本表仍未涵蓋這些新快照內容，`--apply` 前需重跑不帶參數的 `/memory-consolidate`；追蹤於 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md`。
