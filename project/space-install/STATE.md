@@ -32,6 +32,7 @@
 | [遠端專案要鏡像到本機才能跑 list_runnable.py](items/close-check-rumi-item-20261103-032900-7c1e-mirror-remote-project-for-list-runnable-and-backend-config.md) | pending（2026-11-27 自 synology-agent-script-maintain 移入（/auto-project-run 範疇檢查）） |
 | [基準線紅：agent-framework 的 skills/local-queue/README.md:30 提到個人指令 /auto-project-run，使 self-test-framework-no-personal-command 紅](items/todo-baseline-red-local-queue-readme-auto-project-run-20261204.md) | pending（2026-12-04 使用者指示：auto-project-run 屬個人使用，歸 space-install；原開在 agent-workspace-maintain，已移入） |
 | [auto-project-run：補回 split-all 判定與 list_runnable.classify() 的交叉比對自測（原放在 agent-framework，已移出）](items/close-check-rumi-item-20261204-131700-d4e9-auto-project-run-classify-vs-split-all-cross-check.md) | pending（2026-12-04 /close-check-rumi 收尾；agent-framework f103777 移出個人交叉比對後個人側無對應自測） |
+| [新 session 一再讀不到 git.synology.inc 的 repo、不會用 synology-git-backend（含部署的 backend SKILL.md frontmatter 被指令輸出污染）](items/todo-space-install-sgb-cannot-read-git-synology-inc-repo-20261208.md) | pending（2026-12-08 使用者指示：在 space-install 時解決，目標是不再發生） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 

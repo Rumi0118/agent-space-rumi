@@ -11,3 +11,10 @@
 > 並且幫我這個專案的管轄範圍幫我加上 /home/jenkins/agent-space-rumi/commands/auto-project-run.md
 
 （追問「這個專案」指哪個，答：「space-install（建議）」）
+
+## 2026-12-08（synology-git-backend 讀不到 repo）
+
+> 把你上面遇到的synology-git-backend問題記錄到 item
+> /home/jenkins/agent-space-rumi/project/space-install
+> 在 space-install 的時候解決
+> 目標是讓這個問題不要在發生
