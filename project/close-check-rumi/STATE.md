@@ -483,6 +483,7 @@
 | [reverify.py 對「他機本機暫存」類 item 在本機誤判 RESOLVED，兩筆保留未封存](items/close-check-rumi-item-20261208-110100-3b9a-resolved-false-positive-on-other-machine-trash-items.md) | pending |
 | [agent-knowledge 本地 clone 有他人未發布的 SKILL.md 修改（issue-verify/camera-capability-checklist-gap）](items/close-check-rumi-item-20261209-111500-5a1e-agent-knowledge-peer-wip-dirty-skill-md.md) | pending |
 | [C:\ClaudeCode\.claude\settings.local.json 累積 4629 條 allow rule，無法以合併收斂](items/close-check-rumi-item-20261209-111600-8c2d-project-settings-local-4629-rules-bloat.md) | pending |
+| [本機 clone 的 backup/pre-sync-* 分支保存他人未發布內容，待原 session 或使用者決定合併或丟棄](items/close-check-rumi-item-20261209-130000-7d3c-backup-pre-sync-branches-peer-content.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
