@@ -58,6 +58,14 @@
   - 驗證：My Drive 試轉 `cmp_docx.py`：差異全在 A47～A94（Ongoing 五個重點格），tables 3、hyperlinks 1050、colored shd 182、comments 30、bookmarks 60、media 2 不變；覆蓋後線上匯出與試轉 format diffs 0、md 相同，permanent link 不變；試轉檔已刪。注意：`office import` 回傳的 permanent_link 不是轉好的 odoc，export 會回 57391，要用 `drive ls` 找 odoc 的連結。`reports/2026-WK47.md` 換成三版。
   - 覆蓋前備份：My Drive `Rumi_2026_Weekly_Report_backup_20261207`，本機 docx 連同 `restyle.py`、r2.docx、cmp 結果 `archive-move` 到 NAS `\\snoopy.synology.com\homes\rumilu\tmp\ClaudeTmp\todo-report-backups-20261207.zip`（SHA256 5C7D41A6…D075273E22），再 `drive delete` My Drive 備份。
 
+### 2026-12-09
+
+- 使用者要求：「VPN plus 已經 release 了 /home/jenkins/agent-workspace/release/VPN_plus_1-4-13 幫我更新週報狀態」。依 NAS release 專案 STATE：PM 12/09 release，上架檢查七項 Rumi 12/09 完成。
+  - 線上週報 WK48：Completed 的「無」換成 VPN Plus server 1.4.13 - Release (12/09)（0705 升級測試 - Done＋QChecker 26986／26972、上架後檢查 - Done、已知問題 Macbook Neo #3323 掛 1.4.14），格式照 WK46 Completed（numId 11，ilvl 0／1／2）；Ongoing 表刪掉 VPN 列，把它 vMerge restart 的「SRM - 時程」格交給 nano4 列。Release note 待補項目隨 release 拿掉。Bug Status 不動（截至 12/08）。
+  - 寫法：單次腳本 `edit.py`（超連結沿用原 rId12～14），import 前跑 `fixshd.py`（tools 裡沒有，這次重寫一份，170 處補 w:val）。My Drive 試轉 `cmp_docx.py`：只有預期增刪，format diffs 0，comments 30、bookmarks 61、hyperlinks 1075、colored shd 194、media 2 不變；試轉檔已刪；覆蓋前 modified_time 未變；覆蓋後與試轉 tables 相同、format diffs 0，permanent link 不變。`reports/2026-WK48.md` 同步更新。
+  - 覆蓋前備份：本機 docx 連同暫存 `archive-move` 到 NAS `\\snoopy.synology.com\homes\rumilu\tmp\ClaudeTmp\todo-report-backups-20261209.zip`（SHA256 5AAA1F62…FE0DA4AA），再 `drive delete` My Drive 備份；`drive ls` 確認已無殘留。
+- 待改善：`fixshd.py` 每次都是單次腳本，之後併進 `tools/`。
+
 ### 2026-12-08
 
 - 使用者要求：「先幫我整理這周的周報 這個 wiki 的頁面更新也加到週報裡面 http://wiki.synology.qc/doku.php?id=ai_%E4%BD%BF%E7%94%A8%E7%AD%86%E8%A8%98」，新增 WK48[12/07~12/11]。
@@ -159,7 +167,6 @@
 - SRM（時程：2026_Router Schedule Overview，查法見 README；以下為 11_27 分頁）
   - iOS VPN plus app（[iPhone] Synology VPN Plus 1.1.0，預定完成日 2027/01/12＝Rolling Release 起日）：Rolling 01/12～01/18
   - iOS DS router app（[iPhone] DS Router 2.2.0，預定完成日 2027/01/26）：Rolling 01/26～02/01
-  - VPN Plus server 1.4.13：0705 升級測試完成（QChecker 26986、26972），等 12/09 release；#3323 Macbook Neo 掛 1.4.14；Release note 待 RD／PM 補齊
   - TPS 1.3.5（Shou）：預定完成日 12/17（原 12/15），Upgrade test 12/15～12/16
   - SRM 1.3.2 nano4（Host：Rumi，整體延一週，預定 2027/01/14）：Bug verify 12/07～12/18、Checklist 12/21～12/24、Upgrade 12/28～12/30、Field test 12/31～01/06、Verify milestone 01/07～01/13
   - Draft：[For Duo][iPhone] VPN Plus 1.1.1、DS Router 2.2.1（只有 Code Freeze 日期，未列入週報）
@@ -170,7 +177,7 @@
   - SynoCam UI autotest：12/01 起改依三個優先順序推進：(1) 正式環境測項修好、11 台 CI 跑完（含驗收 2 的 3 群錯誤、build #6 svs test_0009 登入失敗）Working；(2) 第 1 階段排除的 29 項修好、4 機 CI 跑完；(3) 文件通過成果檢查。成果投影片 Working
   - DSM 7.5 轉 checklist：12/11 前完成 review，沒完成的先標 Pending Review
   - SynoCam 定版測試 to 新版 synocamlib：code review: Hall 還要做
-- 已完成：WK42 列入 Completed 的 SRM 項目（VPN plus server 1.4.12、Android VPN plus app、Android DS router app）；WK43～WK45 Completed 寫 NA；WK46 Completed：SVS 9.3.1 + DP 6.3.2 release（11/26）；WK47 Completed：VPN Plus 1.4.13 Bug verify 全關、DSM 7.5 multiple homes 說明會（12/02）
+- 已完成：WK42 列入 Completed 的 SRM 項目（VPN plus server 1.4.12、Android VPN plus app、Android DS router app）；WK43～WK45 Completed 寫 NA；WK46 Completed：SVS 9.3.1 + DP 6.3.2 release（11/26）；WK47 Completed：VPN Plus 1.4.13 Bug verify 全關、DSM 7.5 multiple homes 說明會（12/02）；WK48 Completed：VPN Plus server 1.4.13 release（12/09，上架後檢查 Done，#3323 Macbook Neo 掛 1.4.14）
 - WK47 Bug Status 的 SRM 1.3.2-9366 nano 4 已由使用者填入（Assigned 13、Create 0、Verified 0、Re-do 0）
 - 績效面談 11/26～11/27（WK46 Others Note）；QA 貢獻總表 SNQ 18～26 列已於 11/16 寫入，HRM 由使用者照 `reports/2026-annual-hrm.md` 自行貼上
 - Bug Status 改從 QC Dashboard 取得：2026-12-08 起可用（NAS clone `qc-dashboard-mcp-server` 原始碼＋stub mcp 直接呼叫，見 12-08 紀錄）；每次需要使用者提供 token（只放環境變數，不寫進任何檔案）；qc-dashboard 只在內網、只有統計資料，不必提醒撤銷 token（2026-12-09 使用者裁示）
