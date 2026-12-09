@@ -173,7 +173,7 @@
 - 已完成：WK42 列入 Completed 的 SRM 項目（VPN plus server 1.4.12、Android VPN plus app、Android DS router app）；WK43～WK45 Completed 寫 NA；WK46 Completed：SVS 9.3.1 + DP 6.3.2 release（11/26）；WK47 Completed：VPN Plus 1.4.13 Bug verify 全關、DSM 7.5 multiple homes 說明會（12/02）
 - WK47 Bug Status 的 SRM 1.3.2-9366 nano 4 已由使用者填入（Assigned 13、Create 0、Verified 0、Re-do 0）
 - 績效面談 11/26～11/27（WK46 Others Note）；QA 貢獻總表 SNQ 18～26 列已於 11/16 寫入，HRM 由使用者照 `reports/2026-annual-hrm.md` 自行貼上
-- Bug Status 改從 QC Dashboard 取得：2026-12-08 起可用（NAS clone `qc-dashboard-mcp-server` 原始碼＋stub mcp 直接呼叫，見 12-08 紀錄）；每次需要使用者提供 token（只放環境變數，不寫進任何檔案），用完提醒使用者到 qc-dashboard 刪 token
+- Bug Status 改從 QC Dashboard 取得：2026-12-08 起可用（NAS clone `qc-dashboard-mcp-server` 原始碼＋stub mcp 直接呼叫，見 12-08 紀錄）；每次需要使用者提供 token（只放環境變數，不寫進任何檔案）；qc-dashboard 只在內網、只有統計資料，不必提醒撤銷 token（2026-12-09 使用者裁示）
 - Future Plan：嘗試改用 SQA，取代舊版 jenkins（WK44 無進度）
 - Auto 定期會議（Host，見 `meetings/auto-monthly/`）
   - 2026 十二月份：12/31（週三 14:00 前將進度寫進 Automation 會議記錄；WK47 Others Note）
