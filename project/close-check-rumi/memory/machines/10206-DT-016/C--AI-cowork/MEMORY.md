@@ -87,3 +87,4 @@
 - [feedback-simply-check-no-intermediate-churn](feedback_simply_check_no_intermediate_churn.md) — 紀錄只寫有出處（SPEC/使用者原話）的內容，不自加推論；不在中間產物反覆打轉
 - [feedback-concise-bullets-ask-for-decisions](feedback_concise_bullets_ask_for_decisions.md) — 回報條列重點、別寫長文；要決定的事用 AskUserQuestion 問
 - [reference-ssh-dpapi-cred-store](reference_ssh_dpapi_cred_store.md) — 本機 DPAPI SSH 憑證檔在 C:\ssh-creds（需 -StorePath），已存 rumi1622/admin1
+- [reference-srm-ui-login-env](reference_srm_ui_login_env.md) — 登入 SRM UI 的 proxy 工具路徑、launch.json 條目、router 位址；通用步驟見 srm-ui-operate skill

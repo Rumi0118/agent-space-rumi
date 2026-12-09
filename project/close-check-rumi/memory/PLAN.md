@@ -398,3 +398,5 @@
 > 2026-12-08 補註（/close-check-rumi 步驟 2）：10202-DT-007 於 2026-12-08T18:34:16+0800 重新快照，75 檔（C--ClaudeCode 33＋C--Users-Synology 42，與本機逐檔名一致；09:50:49 快照記 76 檔為當時計數含多餘一項，內容逐檔相同），沒有 `_pending-removal.txt`，也沒有機密（redacted=0）；計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
 
 > 2026-12-09 補註（/close-check-rumi 步驟 2）：10202-DT-007 於 2026-12-09T11:42+0800 重新快照，75 檔，內容與 2026-12-08T18:34 快照逐檔相同（只更新 `_snapshot.txt` 時間戳），無 `_pending-removal.txt`，無機密（redacted=0）。計畫表無新增待確認列；既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
+
+> 2026-12-09 補註（/close-check-rumi 步驟 2）：10206-DT-016 重新快照，94 檔，較 2026-12-02 快照多 1 檔：`C--AI-cowork/reference_srm_ui_login_env.md`（登入 SRM UI 的 proxy 工具路徑與 router 位址，屬機器專屬事實，留在 MEMORY；通用步驟已在 srm-ui-operate skill）；`MEMORY.md` 索引多該一行，無機密（redacted=0），無 `_pending-removal.txt`。計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
