@@ -400,3 +400,6 @@
 > 2026-12-09 補註（/close-check-rumi 步驟 2）：10202-DT-007 於 2026-12-09T11:42+0800 重新快照，75 檔，內容與 2026-12-08T18:34 快照逐檔相同（只更新 `_snapshot.txt` 時間戳），無 `_pending-removal.txt`，無機密（redacted=0）。計畫表無新增待確認列；既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
 
 > 2026-12-09 補註（/close-check-rumi 步驟 2）：10206-DT-016 重新快照，94 檔，較 2026-12-02 快照多 1 檔：`C--AI-cowork/reference_srm_ui_login_env.md`（登入 SRM UI 的 proxy 工具路徑與 router 位址，屬機器專屬事實，留在 MEMORY；通用步驟已在 srm-ui-operate skill）；`MEMORY.md` 索引多該一行，無機密（redacted=0），無 `_pending-removal.txt`。計畫表無新增待確認列，既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
+
+> 2026-12-09 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-12-09T12:00+0800 重新快照，74 檔，內容與 2026-12-07 快照相同（僅既有 5 處遮蔽字樣 `[REDACTED-URL]`），無 `_pending-removal.txt`；四台機器快照日期皆在 14 天內；計畫表無新增待確認列，既有待確認列由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒；執行 `--apply` 前需重跑不帶參數的 `/memory-consolidate`。
+
