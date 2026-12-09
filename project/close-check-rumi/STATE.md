@@ -486,6 +486,7 @@
 | [本機 clone 的 backup/pre-sync-* 分支保存他人未發布內容，待原 session 或使用者決定合併或丟棄](items/close-check-rumi-item-20261209-130000-7d3c-backup-pre-sync-branches-peer-content.md) | pending |
 | [本機 C:\AI_cowork\scratch\cac-work\src 收尾時被佔用，無法搬到 .trash](items/close-check-rumi-item-20261209-120000-c4f2-local-scratch-cac-work-src-in-use-not-moved.md) | pending |
 | [孤兒掃描：機器 10206-DT-016 部署目錄有、manifest 沒登記的 22 個項目](items/close-check-rumi-item-20261209-120100-8e3a-orphan-scan-10206-dt-016-22-deployed-only.md) | pending |
+| [C:\tmp 的 dp* 工作暫存殘留與 todo-archive-source-exports 過期的 State Tracker 列](items/close-check-rumi-item-20261209-153000-4d7a-local-c-tmp-dp-leftovers-and-stale-state-row.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
