@@ -477,7 +477,7 @@
 | [兩個 backup/pre-sync 備份分支存著另一個 session 尚未完成的 permission-lifecycle 與 stray-jsonl 工作](archive/close-check-rumi-item-20261207-111000-3e5a-two-pre-sync-backup-branches-hold-other-session-wip.md) | 已解決（2026-12-08：兩個備份分支已改以 bundle 封存，內容併記於 close-check-rumi-item-20261208-100000-4e7a）|
 | [backup-repos.ps1 複製到 \rumihome.synology.me\download\claude-skills 被拒（帳號或密碼錯誤）](items/close-check-rumi-item-20261207-111100-8b2d-backup-repos-smb-credential-refused.md) | pending |
 | [三個分支以 bundle 封存（未併入 master）：wip/token-saving-cherry-20261207 與兩個 agent-space-rumi 備份分支](items/close-check-rumi-item-20261208-100000-4e7a-bundle-closed-wip-token-saving-cherry-and-two-asr-backups.md) | pending |
-| [本機 .trash/20261208 存放 agent-workspace 他人未發布內容的 tar 副本，等待清除](items/close-check-rumi-item-20261208-100100-9c3b-local-trash-20261208-agent-workspace-dirty-tar.md) | pending |
+| [本機 .trash/20261208 存放 agent-workspace 他人未發布內容的 tar 副本，等待清除](archive/close-check-rumi-item-20261208-100100-9c3b-local-trash-20261208-agent-workspace-dirty-tar.md) | 2026-12-10 | 現象已不成立：`C:/ClaudeCode/tmp/.trash/20261208` 已無 agent-workspace-20261208-014124（reverify RESOLVED，2026-12-10 /close-check-rumi 步驟 6）；備份分支已於先前判 100% 吸收並刪除 |
 | [孤兒掃描：agent-space-rumi 部署目錄有、manifest 沒登記的 11 個項目](items/close-check-rumi-item-20261208-100200-1d5f-orphan-scan-deployed-only-11-entries.md) | pending |
 | [token-saving 的 /auto-project-run --run 被收尾中斷，RUNNABLE-COUNT 停在 19](items/close-check-rumi-item-20261208-110000-7d4c-token-saving-auto-run-interrupted-count-19.md) | pending |
 | [reverify.py 對「他機本機暫存」類 item 在本機誤判 RESOLVED，兩筆保留未封存](items/close-check-rumi-item-20261208-110100-3b9a-resolved-false-positive-on-other-machine-trash-items.md) | pending |
