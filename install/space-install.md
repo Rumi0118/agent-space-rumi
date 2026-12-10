@@ -24,6 +24,8 @@ powershell -NoProfile -File "$env:USERPROFILE\.claude\agent-space-rumi\install\s
 
 若 `$env:USERPROFILE\.claude\agent-space-rumi` 完全不存在（全新機器），腳本會先自動 clone，再繼續走部署檢查；若已存在，直接走 sync-status 分流（`DIRTY` 時先跑 framework-lifecycle 的 `restore-published.ps1` 逐檔和遠端比對：改動全都是遠端已有的內容就還原後 pull 繼續；有真的沒發布的改動才拒絕，輸出會列出每個檔案的 `PUBLISHED`／`UNPUBLISHED`。`UNREACHABLE` 時（實體隔離機器，連不到上游屬正常狀態）clone 存在就不拒絕，改走「只部署、不同步」：略過同步、由本機 clone 部署，輸出與最後的 `RESULT: OK` 行都帶「未與上游同步」；`DIVERGED` 會拒絕並中止，不動任何部署目標）。離線安裝程序見 agent-framework 的 `skills/framework-lifecycle/offline-install.md`。
 
+執行前先列出將被覆蓋的項目給使用者看，列出後不停下來等確認，直接往下執行；檔案複製項目覆蓋前，原檔會留成 `<目標>.bak`，輸出帶 `BACKUP:` 行，需要還原時從 `.bak` 取回。
+
 ## Hook 註冊（bootstrap 內建）
 
 bootstrap 最後一步呼叫 `install/script/ensure-hooks.ps1`，依 `install/manifest/hooks-to-ensure.json` 把 permission-lifecycle 的三個 hook（SessionStart、PreToolUse、UserPromptSubmit）冪等註冊進 user-wide `settings.json`（絕對路徑由該機 `$env:USERPROFILE` 現算；已註冊者不重複、其他既有 hook 不動；改動前先備份 `settings.json.bak-ensure-hooks-*`）；同時移除指向舊 data dir（`hooks\permission-lifecycle\` 與其 `hooks\` 子資料夾）的重複註冊，並把 data dir 及其 `hooks\`、`script\` 子資料夾內的舊程式複本搬到 `archive\stale-code-*`（不刪除）。新註冊的 hook 要**重開 session** 才生效。每台 PC（含日後新增的）pull 後重跑 `/space-install` 即收斂；`/space-verify` 會以唯讀方式回報是否有未註冊的 hook。
