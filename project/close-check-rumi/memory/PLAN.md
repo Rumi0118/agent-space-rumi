@@ -403,3 +403,5 @@
 
 > 2026-12-09 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-12-09T12:00+0800 重新快照，74 檔，內容與 2026-12-07 快照相同（僅既有 5 處遮蔽字樣 `[REDACTED-URL]`），無 `_pending-removal.txt`；四台機器快照日期皆在 14 天內；計畫表無新增待確認列，既有待確認列由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒；執行 `--apply` 前需重跑不帶參數的 `/memory-consolidate`。
 
+
+> 2026-12-10 補註（/close-check-rumi 步驟 2）：10401-DT-010 於 2026-12-10T09:58+0800 重新快照，74 檔，內容與 2026-12-07 快照相同（僅既有 5 處遮蔽字樣 `[REDACTED-URL]`），無 `_pending-removal.txt`；四台機器快照日期皆在 14 天內（10202-DT-005 為 2026-12-04，10202-DT-007 與 10206-DT-016 為 2026-12-09）；計畫表無新增待確認列，既有待確認列由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒；執行 `--apply` 前需重跑不帶參數的 `/memory-consolidate`。
