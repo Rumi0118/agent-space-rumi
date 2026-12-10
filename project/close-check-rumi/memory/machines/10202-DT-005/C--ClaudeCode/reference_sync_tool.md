@@ -1,26 +1,15 @@
 ---
 name: reference-sync-tool
 description: 當前首選的 Synology git 同步工具標記
-metadata: 
+metadata:
   node_type: memory
   type: reference
-  originSessionId: 8c6e24f2-4b1a-414e-bb15-7314604ed731
-  modified: 2026-08-07T10:49:17.890Z
+  originSessionId: cc5dc790-f446-4f4f-b937-9b2b41c2c812
+  modified: 2026-12-08T09:44:13.081Z
 ---
 
 ## 當前首選工具
 
-synology-git-backend.ps1
+synology-git-backend.ps1，路徑與呼叫方式見 [[reference-synology-git-backend-tool]]（2026-12-08：`~/.claude/skills/synology-git-backend/`，舊 `~/.claude/scripts/` v1.6.0 已退役）。
 
-## 本機路徑
-
-C:\Users\rumilu\.claude\scripts\synology-git-backend\synology-git-backend.ps1
-
-## 版本
-
-v1.6.0
-
-## 備註
-
-透過 asset-storage-path §A resolve slug `synology-git-backend-script` 取得實體路徑。
-連線 identity（host/port/sshUser/sshKey/remoteRoot）見 [[reference-asset-storage-path-claude-skills-repo]]。
+連線 identity 見 [[reference-asset-storage-path-claude-skills-repo]]。

@@ -1,40 +1,28 @@
 ---
 name: reference-synology-git-backend-tool
-description: synology-git-backend.ps1 本機安裝資訊：路徑、版本、用途與 Claude Code allow rule
-metadata: 
+description: synology-git-backend.ps1 本機安裝資訊：路徑、版本、呼叫方式（2026-12-08 更新）
+metadata:
   node_type: memory
   type: reference
-  originSessionId: 8c6e24f2-4b1a-414e-bb15-7314604ed731
-  modified: 2026-08-07T10:49:15.616Z
+  originSessionId: cc5dc790-f446-4f4f-b937-9b2b41c2c812
+  modified: 2026-12-08T09:44:10.873Z
 ---
 
-## 本機安裝路徑
+## 本機路徑（2026-12-08 確認）
 
-C:\Users\rumilu\.claude\scripts\synology-git-backend\synology-git-backend.ps1
+C:\Users\rumilu\.claude\skills\synology-git-backend\synology-git-backend.ps1（v2.39.0，以 SKILL.md 的 version 為準）
 
-## 版本
+舊的 `~/.claude/scripts/synology-git-backend/` v1.6.0（2026-08-07 SMB seed 安裝）已退役、不存在，不要再用。
 
-v1.6.0
+## 呼叫方式
 
-## 安裝日期
+從 Git Bash：`powershell -NoProfile -File "C:\Users\rumilu\.claude\skills\synology-git-backend\synology-git-backend.ps1" -Action <action> -RemoteRoot <path> ...`
 
-2026-08-07
-
-## 安裝來源
-
-SMB seed：\\10.17.173.1\File Storage - Rumi\synology-git-bootstrap\latest\scripts\synology-git-backend\
-
-## Claude Code Allow Rule
-
-已登記於 C:\Users\rumilu\.claude\settings.local.json：
-
-PowerShell(& "C:\Users\rumilu\.claude\scripts\synology-git-backend\synology-git-backend.ps1" *)
-
-## 用途說明
-
-Synology git backend script。實作 asset-storage-path SKILL 定義的 backend 契約（status/read/write/list/publish/describe 等動詞）。供 todo-management、asset-governance 等 consumer 透過 asset-storage-path §A resolve 呼叫，不直接暴露給使用者。
+- 身分（RemoteHost/Port/SshUser/SshKey）可省略，從 `%APPDATA%\synology-git-backend\config.json` 帶入。
+- `-RemoteRoot` 會自動還原 Git Bash 改寫的 `/home/...`；`/tmp/...` 要寫 `//tmp/...`。
+- 動作清單與規則看 skill 的 SKILL.md / README.md。
 
 ## 相關 MEMORY
 
-- [[reference-asset-storage-path-synology-git-backend-script]]：asset-storage-path §A resolve 用的 local slug
-- [[reference-sync-tool]]：標記此 script 為當前首選同步工具
+- [[feedback-agent-workspace-auto-commit-push]]：寫入流程
+- [[feedback-read-git-synology-inc-via-nas]]：讀 git.synology.inc 其他 repo 的方式
