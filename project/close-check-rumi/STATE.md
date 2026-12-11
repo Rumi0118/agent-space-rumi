@@ -488,6 +488,9 @@
 | [孤兒掃描：機器 10206-DT-016 部署目錄有、manifest 沒登記的 22 個項目](items/close-check-rumi-item-20261209-120100-8e3a-orphan-scan-10206-dt-016-22-deployed-only.md) | pending |
 | [C:\tmp 的 dp* 工作暫存殘留與 todo-archive-source-exports 過期的 State Tracker 列](items/close-check-rumi-item-20261209-153000-4d7a-local-c-tmp-dp-leftovers-and-stale-state-row.md) | pending |
 | [agent-workspace NAS 端有另一個 session 進行中的 snq-auto-verification 未提交變更（已備份、未對齊）](items/close-check-rumi-item-20261209-125100-9b2e-workspace-snq-auto-verification-live-wip-backup.md) | pending |
+| [close-check-rumi command 步驟 3 的備份腳本路徑寫死 C:\Users\User](items/close-check-rumi-item-20261211-121500-3a7c-command-backup-path-hardcoded-user.md) | pending |
+| [~/.claude 部署目錄的孤兒檔（orphan-scan）與 C:\tmp 暫存待清理](items/close-check-rumi-item-20261211-121600-8e41-deploy-dir-orphans-and-bak-leftovers.md) | pending |
+| [14 筆既有待辦的 reverify block 執行即 ERROR，無法自動重驗](items/close-check-rumi-item-20261211-121700-5b9d-reverify-error-blocks-need-repair.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
