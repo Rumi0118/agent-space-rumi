@@ -491,6 +491,7 @@
 | [close-check-rumi command 步驟 3 的備份腳本路徑寫死 C:\Users\User](items/close-check-rumi-item-20261211-121500-3a7c-command-backup-path-hardcoded-user.md) | pending |
 | [~/.claude 部署目錄的孤兒檔（orphan-scan）與 C:\tmp 暫存待清理](items/close-check-rumi-item-20261211-121600-8e41-deploy-dir-orphans-and-bak-leftovers.md) | pending |
 | [14 筆既有待辦的 reverify block 執行即 ERROR，無法自動重驗](items/close-check-rumi-item-20261211-121700-5b9d-reverify-error-blocks-need-repair.md) | pending |
+| [backup-repos.ps1 複製到 \rumihome.synology.me\download\claude-skills 因帳密錯誤失敗](items/close-check-rumi-item-20261211-200500-b3f7-backup-rumihome-share-credentials.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
