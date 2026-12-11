@@ -61,3 +61,15 @@ close-check-rumi 過程要新建立 item 的部分
 把它整理成省 token 可以確實跑完的樣子就可以了
 你提給我的建議和做法實際執行前用 /initiative 以及 /simply-check 檢查
 一般問題自行排除，有需要裁決的用 ASK 口語化問我
+
+2026-12-11 後續（步驟 6 範圍縮小）：
+
+改成把 close-check-rumi 的專案分類
+只限於處理這一次 close-check-rumi 建出來的新 item
+這樣其他地方就不用動了
+也省 token
+
+2026-12-11 後續（新 item 檔名規則補記出處；步驟 6「新 item 檔名一律為 `items/close-check-rumi-item-<YYYYMMDD-HHMMSS>-<4 位隨機 hex>-<slug>.md`」）：
+
+問：close-check-rumi 新 item 的檔名要用「時間戳＋4 位亂碼」，這條規則沒有記到你的原話。它是 10/8 為了解決多個 session 同時開 item 撞號（item 47/60/61/62）加的，當時的 item 94 寫「由使用者裁示」，但沒留你說的話，所以 /simply-check 判它沒出處。這條要留著並把你這次的回答記成出處，還是刪掉？
+答：留著，記成出處（建議）
