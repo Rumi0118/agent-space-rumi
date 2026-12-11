@@ -409,3 +409,5 @@
 > 2026-12-10 補註（/close-check-rumi 步驟 2）：10202-DT-005 於 2026-12-10 重新快照，16 檔（較 2026-12-04 快照 14 檔 +2：`feedback_qcd_token_no_revoke.md`（帳密不強加顧慮、不說教）、`feedback_read_git_synology_inc_via_nas.md`（git.synology.inc repo 一律經 NAS 讀；屬做法規則，應於 --apply 時歸入 `synology-git-backend` SKILL 後從 MEMORY 移除）；另 4 檔內容更新）。沒有 `_pending-removal.txt`，沒有機密。計畫表有新增待確認列，連同既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
 
 > 2026-12-11 補註（/close-check-rumi 步驟 2）：10202-DT-005 於 2026-12-11T11:19+0800 重新快照，16 檔，內容與上次快照相同，無 `[REDACTED]`；本表其餘部分不變，仍待 `/memory-consolidate --apply`。
+
+> 2026-12-11 補註（/close-check-rumi 步驟 2）：10206-DT-016 於 2026-12-11T14:26+0800 重新快照，94 檔，內容與 2026-12-09T11:43:04 快照逐檔相同（git diff 僅 `_snapshot.txt` 時間戳），無 `_pending-removal.txt`，無機密值。本表歸類不需變動；其餘機器仍未重跑不帶參數的 `/memory-consolidate`，`--apply` 前仍需重跑。
