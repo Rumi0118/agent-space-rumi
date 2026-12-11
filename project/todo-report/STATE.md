@@ -66,6 +66,15 @@
   - 覆蓋前備份：本機 docx 連同暫存 `archive-move` 到 NAS `\\snoopy.synology.com\homes\rumilu\tmp\ClaudeTmp\todo-report-backups-20261209.zip`（SHA256 5AAA1F62…FE0DA4AA），再 `drive delete` My Drive 備份；`drive ls` 確認已無殘留。
 - 待改善：`fixshd.py` 每次都是單次腳本，之後併進 `tools/`。
 
+### 2026-12-11
+
+- 使用者要求：「幫我整理本週的週報」（WK48 週五更新）。草稿經使用者確認後寫進線上週報。
+  - 查到的進度：SVS／SRM 時程表（12/04 對 12/11）SVS 9.4.0、DP 6.3.3、nano4、TPS 1.3.5、iOS 兩項時程不變；DP 6.3.3 Milestone 14420 增為 24 筆（Verified 9、Verifying 1、Fixed 3、To do 4、No longer relevant 3）；nano4 Bug verify Verified 9、Verifying 2；Domotz #1286 仍 Fixed 待驗證；SNM-307 仍 To do（bochengk）。NAS：SynoCam UI autotest 12/11 新增 WorkPlus SNQAUTOTEST-4（結果信列測試機型）、自動觸發工作紀錄 SNQAUTOTEST-2、正式環境測試機改用公用機器；VPN Plus 升級測試 Jenkins job vpn-plus-upgrade 的 server1_preflight 試跑通過、報告頁 500 查出根因（build #22）。
+  - Bug Status 由 QC Dashboard 取得（數字截至 12/11）：DP 6/0/0/0、nano4 9/0/9/0、Domotz 1/0/0/0、SVS 5/0/0/0；VPN Plus 1.4.13 event 12/10 已關閉，刪列（使用者選）。
+  - 線上週報：Bug Status 換新數字並刪 VPN Plus 列；DP 與 nano4 重點格更新；Autotest 表 UI autotest 加自動觸發與 SNQAUTOTEST-4、新增「VPN Plus 升級測試 Jenkins 整合」列；Others「AI 分享會 12/10」標 Done；DSM 7.5 轉 checklist 沒有完成證據，維持 Working（使用者選）。
+  - 做法：匯出線上 docx → 一次性腳本改 WK48 段 → `fixshd`（補 `<w:shd>` 缺的 w:val）→ My Drive 試轉 `cmp_docx.py` 只有預期差異 → 刪試轉檔 → 覆蓋前 modified_time 未變（1796874222）、備份 `Rumi_2026_Weekly_Report_backup_20261211` → 覆蓋 → 再匯出 `cmp_docx.py`：format diffs 0，tables 6、comments 30、bookmarks 61、hyperlinks 1075、colored shd 194、media 2 全同，permanent link 不變。`reports/2026-WK48.md` 同步更新。
+  - 待確認：DSM 7.5 轉 checklist 是否已完成（12/11 預定）；下週 WK49 建段時照此刪／加。
+
 ### 2026-12-08
 
 - 使用者要求：「先幫我整理這周的周報 這個 wiki 的頁面更新也加到週報裡面 http://wiki.synology.qc/doku.php?id=ai_%E4%BD%BF%E7%94%A8%E7%AD%86%E8%A8%98」，新增 WK48[12/07~12/11]。
