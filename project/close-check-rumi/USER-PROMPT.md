@@ -52,3 +52,12 @@ close-check-rumi 過程要新建立 item 的部分
 把命令檔步驟 3 的描述也更新，然後發布
 
 跑一次完整的備份 script 驗證
+
+2026-12-11（close-check-rumi 瘦身）：
+
+/home/jenkins/agent-framework/commands/close-session-check.md 還有那些部份可以做成 script 省 token 的 /home/jenkins/agent-space-rumi/commands/close-check-rumi.md 只是上面那個再套一層 差異這麼大並不合理
+
+整個流程我沒有強制要求順序
+把它整理成省 token 可以確實跑完的樣子就可以了
+你提給我的建議和做法實際執行前用 /initiative 以及 /simply-check 檢查
+一般問題自行排除，有需要裁決的用 ASK 口語化問我
