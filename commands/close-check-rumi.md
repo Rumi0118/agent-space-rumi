@@ -68,17 +68,13 @@ Read these files with the Read tool: this command file, the `SKILL.md` and `READ
 
 寫到其他專案的 item，寫完後、發布前對該目標專案跑 `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath <目標專案目錄> -FixOrphan`，讓其 `STATE.md` 有對應索引列，並與新 item 同一個 commit 發布（目標專案在 agent-workspace 時，於 agent-workspace 發布）；exit 非 0 不發布。
 
-新 item 檔名一律為 `items/close-check-rumi-item-<YYYYMMDD-HHMMSS>-<4 位隨機 hex>-<slug>.md`（以時間戳加短 hash 取代「取現有最大編號加 1」，避免併發 session 撞號；舊有數字編號的檔案維持原名；`STATE.md` 索引列由下方腳本新增，不手動編輯（下方「重驗既有待辦」自行封存時，改該 item 自己已解決列者除外）；有既有項目關聯時用 `[[slug]]` 互相參照）。記錄內容必須交代完整（現象、原因、建議下一步都要寫清楚），不能只留標題或摘要等使用者事後補完。
+新 item 檔名一律為 `items/close-check-rumi-item-<YYYYMMDD-HHMMSS>-<4 位隨機 hex>-<slug>.md`（以時間戳加短 hash 取代「取現有最大編號加 1」，避免併發 session 撞號；舊有數字編號的檔案維持原名；`STATE.md` 索引列由下方腳本新增，不手動編輯；有既有項目關聯時用 `[[slug]]` 互相參照）。
 
 本步驟是任何需要日後人工裁示（人工判斷／決定）事項的唯一合法落地機制——這類事項唯有在本步驟寫成檔案才算真正記錄下來；尚未落地到檔案的事實，不得只留在對話回覆裡、等待步驟 8 轉述。
 
-**重驗既有待辦（先於新增待辦與下方一致性核對）**：進入本步驟時，先對本輪之前就已存在於 `items/` 的每筆待辦，重驗其「現象」是否仍成立；現象已不成立者自行封存，不列入給使用者的待審清單。規則如下：
+本步驟只處理本輪新建的 item；本輪之前就存在的待辦不重驗、不封存、不改其索引列（使用者裁示 2026-12-11，見 `project/close-check-rumi/USER-PROMPT.md`）。
 
-1. 重驗只限唯讀檢查，一律先跑 `[[close-check-rumi-scan]]` 的 `reverify.py`（對象為 `agent-space-rumi/project/close-check-rumi/items`），Claude 只讀它的結果表，不逐筆讀 item 原文：`RESOLVED` 的 item 才開原文，確認現象屬事實類後再依規則 2 封存；`STILL-TRUE` 保留；`MANUAL`、`NO-BLOCK`、`ERROR` 一律保留。舊 item 沒有 reverify block（`NO-BLOCK`）者，不在本步驟自行推導重驗，保留。
-2. 現象已不成立且屬事實類（不涉及需要使用者價值裁示的取捨）→ 自行 `rename-then-archive`（`git mv` 到 `archive/`），並只修改該 item 自己在 `STATE.md` 的索引列為已解決（連結改指向 `archive/` 下的新路徑）、註明驗證依據與日期（`-FixOrphan` 只補列、不改既有列，故此列由本規則手動改）。封存與其 `STATE.md` 變更在同一個 `--only` commit 發布。
-3. 一律保留、不得自行封存：現象仍成立、需使用者價值裁示、`無法機械重驗`，或該 item／其索引列出現在步驟 3 建立的 `backup/pre-sync-*` 分支裡（他人未完成的異動、歸屬不明，判不準視為可能還在寫）者。
-4. 本步驟寫在本專案的新 item，其「現象」段須附 `reverify` block（格式與 `manual:` 寫法以 `[[close-check-rumi-scan]]` 為準），不再寫自由文字的 `重驗方式`，供日後腳本重驗使用。新 item 寫完後、進入下方一致性核對前，跑 `[[close-check-rumi-scan]]` 的 `check_block.py`（對象同為 `items` 目錄）：有任何 `FAIL` 的 item 當場補齊 block 再重跑，直到 exit 0 才算本步驟完成；不得以「待辦」或回報帶過。
-5. 自行封存的 item 於步驟 8 回報時，以其 `STATE.md` 已解決列逐項列出作為佐證。
+本步驟寫在本專案的新 item，其「現象」段須附 `reverify` block（格式與 `manual:` 寫法以 `[[close-check-rumi-scan]]` 為準），不寫自由文字的 `重驗方式`，供日後腳本重驗使用。新 item 寫完後、進入下方一致性核對前，跑 `[[close-check-rumi-scan]]` 的 `check_block.py`（對象為 `agent-space-rumi/project/close-check-rumi/items`）：有任何 `FAIL` 的 item 當場補齊 block 再重跑，直到 exit 0 才算本步驟完成。
 
 本步驟執行完畢前，固定對本專案 `STATE.md` 與 `items/`／`archive/` 目錄做一次機械化一致性核對與補列：
 1. 執行 `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath <本專案目錄> -FixOrphan`。腳本以檔名為鍵，對每個 ORPHANED 檔案補一列索引（冪等，重複執行不會重複列），並輸出 `FIXED: <path>`；排除 `README.md` 與 `_` 開頭檔案。
