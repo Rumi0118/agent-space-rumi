@@ -73,3 +73,13 @@ close-check-rumi 過程要新建立 item 的部分
 
 問：close-check-rumi 新 item 的檔名要用「時間戳＋4 位亂碼」，這條規則沒有記到你的原話。它是 10/8 為了解決多個 session 同時開 item 撞號（item 47/60/61/62）加的，當時的 item 94 寫「由使用者裁示」，但沒留你說的話，所以 /simply-check 判它沒出處。這條要留著並把你這次的回答記成出處，還是刪掉？
 答：留著，記成出處（建議）
+
+2026-12-11 後續（拿掉步驟 2 MEMORY 快照上傳）：
+
+這個可能要改
+因為整個機制都還不明朗
+我的目標是把本地端的 MEMORY 有需要留存的全部都轉成 SKILL
+避免多台電腦行為不一致，不過這個是個人項目
+幫我先把它紀錄成一個 item 在 /home/jenkins/agent-space-rumi/project/space-install
+然後把步驟二拿掉
+之後再來考慮怎麼處理這件事情

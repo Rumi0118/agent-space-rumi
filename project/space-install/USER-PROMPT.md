@@ -18,3 +18,13 @@
 > /home/jenkins/agent-space-rumi/project/space-install
 > 在 space-install 的時候解決
 > 目標是讓這個問題不要在發生
+
+2026-12-11（MEMORY 轉 SKILL，記成 item；同時拿掉 /close-check-rumi 步驟 2）：
+
+這個可能要改
+因為整個機制都還不明朗
+我的目標是把本地端的 MEMORY 有需要留存的全部都轉成 SKILL
+避免多台電腦行為不一致，不過這個是個人項目
+幫我先把它紀錄成一個 item 在 /home/jenkins/agent-space-rumi/project/space-install
+然後把步驟二拿掉
+之後再來考慮怎麼處理這件事情

@@ -4,7 +4,7 @@ description: Rumi 個人版 session 收尾：/close-session-check 疊加個人�
 
 # /close-check-rumi
 
-執行下列八步，各步驟的方法以其委派對象為準。
+執行下列七步，各步驟的方法以其委派對象為準。
 
 本 command 執行完使用者即關閉視窗、不會回覆：每一步都執行、沒有前提條件，自行判斷完成、不等使用者確認。
 
@@ -17,7 +17,7 @@ Read these files with the Read tool: this command file, the `SKILL.md` and `READ
 執行 `/close-session-check`。其既有四個 intent 的判斷邏輯不變，只在本次執行疊加下列「Session 收尾要求」作為補充規則——規則對應到既有 intent，不新增 `§X` 段落：
 
 > 【Session 收尾要求】
-> 1. Intent 2 中不需要 LLM 介入的固定動作 → 立刻加入待辦存到 `/home/jenkins/agent-space-rumi/project/synology-agent-script-maintain`，不等使用者回覆、這層沒有前提條件。「加入待辦」只是記錄該動作存在，跟「動手解決該動作本身」是兩件事——後者仍需使用者另外裁示，不因為前者已無條件執行而跳過。這筆 item 的審核閘門、一致性核對與發布同步驟 6「寫到其他專案的 item」。
+> 1. Intent 2 中不需要 LLM 介入的固定動作 → 立刻加入待辦存到 `/home/jenkins/agent-space-rumi/project/synology-agent-script-maintain`，不等使用者回覆、這層沒有前提條件。「加入待辦」只是記錄該動作存在，跟「動手解決該動作本身」是兩件事——後者仍需使用者另外裁示，不因為前者已無條件執行而跳過。這筆 item 的審核閘門、一致性核對與發布同步驟 5「寫到其他專案的 item」。
 > 2. 封存後才刪：殘留檔（Plan/Evidence/Draft）有保留價值 → 依規定封存；不知道存哪裡可以存 `/home/jenkins/agent-space-rumi/archived`。刪除原始檔＋新增 tarball 路徑必須同一個 commit 發布。
 > 3. 只刪零價值本地檔：本地檔無額外價值，或已完成封存 → 才可刪除。「遠端已有 commit」不算零價值的理由。能確定用不到 → 直接刪除；刪除本身有疑慮（無法確認是否仍被排程工作／其他 session／未來計畫依賴，或單純無法百分之百確認零價值）→ 不必停下來問使用者，直接用 `synology-agent-script` 的 `archive-move` action（壓縮→搬到 NAS 網路分享→雜湊核對→核對通過才清空本機）處理。
 > 4. 刪除被擋 → 不跳過：Hook 攔截或指令失敗 → 移到 `C:\ClaudeCode\tmp\.trash\<YYYYMMDD>\`，之後再清。
@@ -25,13 +25,7 @@ Read these files with the Read tool: this command file, the `SKILL.md` and `READ
 >    - 第一層：每個具體發現，當下直接存檔，不用等其他事做完。
 >    - 第二層：Intent 1-4 掃描一輸出完，立刻做整串對話的通盤回顧＋ `/wiki-save`。不等使用者回覆、不等 Intent 4 項目處理完，這層沒有前提條件。
 
-## 2. MEMORY 快照上傳
-
-依 `/memory-consolidate` 的步驟 1 處理本機 MEMORY：先套用本機 `machines/<COMPUTERNAME>/_pending-removal.txt`（有清單才做，依清單刪除本機對應 MEMORY 條目並回報），再上傳本機 MEMORY 快照到 `project/close-check-rumi/memory/machines/<COMPUTERNAME>/`，並更新 `project/close-check-rumi/memory/PLAN.md` 計畫表。本步驟放在四 repo 同步之前，讓快照 commit 在同一輪被同步。
-
-本步驟**不執行 `--apply`**（寫入歸宿、刪 MEMORY 需要使用者確認計畫，收尾中沒有人可確認）。計畫表有待確認列時，依步驟 6 的待辦記錄規則落地一筆待辦，提醒使用者另行執行 `/memory-consolidate --apply`。
-
-## 3. 四個 repo 的三層完全同步
+## 2. 四個 repo 的三層完全同步
 
 執行 `/git-fix` 的 Part A，對下列四個 repo 把「本地 Windows clone（若存在）／NAS 端 working tree／上游 `git.synology.inc`」三層主動拉到完全同步（處理方針、他人未發布內容先存 `backup/pre-sync-*` 分支再對齊的規則、完成標準一律以 SKILL `git-fix` 為準，本步驟不重述）。本步驟結束時四個 repo 每一層都必須乾淨；「他人 WIP 沒碰、記成待辦」不算完成：
 
@@ -40,19 +34,19 @@ Read these files with the Read tool: this command file, the `SKILL.md` and `READ
 - `/home/jenkins/agent-workspace`
 - `/home/jenkins/agent-space-rumi`
 
-存進 `backup/pre-sync-*` 分支的他人內容、本地獨有內容（備份分支）等 `/git-fix` 回報的遺留事項，依步驟 6 落地成待辦（待辦記的是備份分支名與檔案清單，供原 session 或使用者合併；不是代替對齊）。
+存進 `backup/pre-sync-*` 分支的他人內容、本地獨有內容（備份分支）等 `/git-fix` 回報的遺留事項，依步驟 5 落地成待辦（待辦記的是備份分支名與檔案清單，供原 session 或使用者合併；不是代替對齊）。
 
 **同步完成後再做一次備份**：執行 `powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\User\.claude\agent-space-rumi\skill\close-check-rumi-scan\script\backup-repos.ps1 < /dev/null`，把上列四個 repo 各打包成 `<repo>.tar.gz` 直接覆蓋到 `\\10.17.173.1\File Storage - Rumi\temp`；其中 `agent-framework.tar.gz` 與 `agent-space-rumi.tar.gz` 另多存一份到 `\\rumihome.synology.me\download\claude-skills`。
 
-## 4. agent-framework 部署驗證
+## 3. agent-framework 部署驗證
 
-執行 `/git-fix` 的 Part B 處理 agent-framework（先 `/framework-verify`，非 `OK`（含 `DIRTY`）時依 `/git-fix` 方針修復並重跑 verify），把結果一併納入步驟 8 的回報。
+執行 `/git-fix` 的 Part B 處理 agent-framework（先 `/framework-verify`，非 `OK`（含 `DIRTY`）時依 `/git-fix` 方針修復並重跑 verify），把結果一併納入步驟 7 的回報。
 
-## 5. agent-space-rumi 部署驗證
+## 4. agent-space-rumi 部署驗證
 
-執行 `/git-fix` 的 Part B 處理 agent-space-rumi（先 `/space-verify`，非 `OK`（含 `DIRTY`）時依 `/git-fix` 方針修復並重跑 verify），把結果一併納入步驟 8 的回報。
+執行 `/git-fix` 的 Part B 處理 agent-space-rumi（先 `/space-verify`，非 `OK`（含 `DIRTY`）時依 `/git-fix` 方針修復並重跑 verify），把結果一併納入步驟 7 的回報。
 
-## 6. 待辦分類記錄
+## 5. 待辦分類記錄
 
 執行過程中若遇到 agent 沒有能力直接處理的事情（例如：被 hook/自動模式權限分類器擋下、需要人工判斷才能定案的合併衝突或治理資產版本落差、其他 session 併發中尚未完成的工作等），依現象分類，逐項寫成三段式（現象／為什麼 agent 不能直接處理／建議下一步）記錄到該事項負責專案的待辦事項。
 
@@ -64,13 +58,13 @@ Read these files with the Read tool: this command file, the `SKILL.md` and `READ
 
 **審核閘門：本 command 任何步驟新建的 item（含步驟 1 收尾要求 1 的 item），寫完檔後、發布前都要通過 `/initiative` 與 `/simply-check`**（使用者裁示 2026-12-01，見 `project/close-check-rumi/USER-PROMPT.md`）：
 1. 對每個新 item 跑 `/initiative` 的收尾前自我檢查（定義見 `initiative` SKILL）。
-2. 對留下的新 item 跑 `/simply-check`（誰回答、no 怎麼修見 `simply-check` SKILL），target = 這些新 item，sources = 本步驟與各 item 負責專案的 `README.md`／`USER-PROMPT.md`；`SIMPLY FAIL` 就修正後重跑，`SIMPLY PASS` 才發布。回答行與判定逐字納入步驟 8 回報。
+2. 對留下的新 item 跑 `/simply-check`（誰回答、no 怎麼修見 `simply-check` SKILL），target = 這些新 item，sources = 本步驟與各 item 負責專案的 `README.md`／`USER-PROMPT.md`；`SIMPLY FAIL` 就修正後重跑，`SIMPLY PASS` 才發布。回答行與判定逐字納入步驟 7 回報。
 
 寫到其他專案的 item，寫完後、發布前對該目標專案跑 `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath <目標專案目錄> -FixOrphan`，讓其 `STATE.md` 有對應索引列，並與新 item 同一個 commit 發布（目標專案在 agent-workspace 時，於 agent-workspace 發布）；exit 非 0 不發布。
 
 新 item 檔名一律為 `items/close-check-rumi-item-<YYYYMMDD-HHMMSS>-<4 位隨機 hex>-<slug>.md`（以時間戳加短 hash 取代「取現有最大編號加 1」，避免併發 session 撞號；舊有數字編號的檔案維持原名；`STATE.md` 索引列由下方腳本新增，不手動編輯；有既有項目關聯時用 `[[slug]]` 互相參照）。
 
-本步驟是任何需要日後人工裁示（人工判斷／決定）事項的唯一合法落地機制——這類事項唯有在本步驟寫成檔案才算真正記錄下來；尚未落地到檔案的事實，不得只留在對話回覆裡、等待步驟 8 轉述。
+本步驟是任何需要日後人工裁示（人工判斷／決定）事項的唯一合法落地機制——這類事項唯有在本步驟寫成檔案才算真正記錄下來；尚未落地到檔案的事實，不得只留在對話回覆裡、等待步驟 7 轉述。
 
 本步驟只處理本輪新建的 item；本輪之前就存在的待辦不重驗、不封存、不改其索引列（使用者裁示 2026-12-11，見 `project/close-check-rumi/USER-PROMPT.md`）。
 
@@ -82,12 +76,12 @@ Read these files with the Read tool: this command file, the `SKILL.md` and `READ
 3. 腳本須以 exit 0 結束才算完成；索引列的摘要由腳本取自檔案第一行標題，狀態欄位若需更精確，於同一輪手動修飾該列即可。
 4. 本輪有寫到其他專案的 item 時，對每個目標專案同樣跑上述 1–3，確認沒有新增 ORPHANED 或 DANGLING。
 
-## 7. permission allow rule 稽核整理
+## 6. permission allow rule 稽核整理
 
-執行 `/permissions-organize`，依 `permission-lifecycle` SKILL §C-3 稽核並整理 allow rule 清單。本步驟會寫入 user-wide `settings.json`（新增/移除 allow rule、更新 watermark、視情況清除 audit flag），非唯讀。將其固定格式完成回報一併納入步驟 8 的回報。
+執行 `/permissions-organize`，依 `permission-lifecycle` SKILL §C-3 稽核並整理 allow rule 清單。本步驟會寫入 user-wide `settings.json`（新增/移除 allow rule、更新 watermark、視情況清除 audit flag），非唯讀。將其固定格式完成回報一併納入步驟 7 的回報。
 
-## 8. 回報
+## 7. 回報
 
 彙整本步驟之前、本次執行所有步驟的實際狀況為一份結構化報告，回報給使用者——每一個已執行的步驟都要逐項涵蓋在內，不要用固定的步驟範圍彙整（例如先前版本寫死「步驟 1-4」，導致後來新增/調整順序的待辦分類步驟被略過），以免之後步驟增減或順序調整時又遺漏。各步驟呈現實際執行結果，包括做了什麼、寫入了什麼。
 
-回報不得以「待使用者裁示」「待使用者決定」等需要使用者即時回覆才能續行的語氣收尾。開始彙整本步驟的報告前，先確認本次執行所有需要日後人工判斷的事實都已依步驟 6 落地到檔案（三段式待辦，或對應專案的 `STATE.md`／`items`）；報告只能引用這些已落地檔案的路徑作為佐證，不能把尚未落地的事實直接當作回報內容本身。
+回報不得以「待使用者裁示」「待使用者決定」等需要使用者即時回覆才能續行的語氣收尾。開始彙整本步驟的報告前，先確認本次執行所有需要日後人工判斷的事實都已依步驟 5 落地到檔案（三段式待辦，或對應專案的 `STATE.md`／`items`）；報告只能引用這些已落地檔案的路徑作為佐證，不能把尚未落地的事實直接當作回報內容本身。
