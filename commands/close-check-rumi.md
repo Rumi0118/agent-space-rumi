@@ -50,11 +50,11 @@ Read these files with the Read tool: this command file, the `SKILL.md` and `READ
 
 執行過程中若遇到 agent 沒有能力直接處理的事情（例如：被 hook/自動模式權限分類器擋下、需要人工判斷才能定案的合併衝突或治理資產版本落差、其他 session 併發中尚未完成的工作等），依現象分類，逐項寫成三段式（現象／為什麼 agent 不能直接處理／建議下一步）記錄到該事項負責專案的待辦事項。
 
-**先判定歸屬再寫檔**：每一項寫檔前，先以「要修改／處理的對象歸哪個專案維護」判定負責專案（不以「在哪一步發現」判定），依據為各候選專案的 `README.md` 範圍段與 `STATE.md` 範疇；候選專案為 `agent-space-rumi/project/*` 與 `agent-workspace/` 下含 `STATE.md` 的專案目錄。
+**先判定歸屬再寫檔**：歸屬、檔名、索引列與發布前核對的規則見 `[[project-item-classify]]`：要改的對象歸誰維護，就寫到負責專案；判不出才寫在本專案，並註明「待分流」。候選專案為 `agent-space-rumi/project/*` 與 `agent-workspace/` 下含 `STATE.md` 的專案目錄。
 - 收尾流程本身（本 command、`[[close-check-rumi-scan]]`、MEMORY 歸類），以及三層同步、本機 clone 狀態、他人未發布 WIP、`backup/pre-sync-*` 分支與 bundle 待比對、本機暫存／`.trash` 待清理 → 本專案 `agent-space-rumi/project/close-check-rumi`。
 - 要修改其他專案維護的資產（例如 synology-git-backend／synology-agent-script／permission-lifecycle、project-run／gate、local-queue／本地 AI、framework-lifecycle、業務測試專案）→ 寫到該專案的 `items/`（檔名規則同下），文中註明「來源：/close-check-rumi 收尾」。
 - 一項牽涉多個專案 → 寫到主要待辦所在專案，文中以 `[[slug]]` 或路徑註明次要歸屬。
-- 判斷不了 → 寫在本專案，「建議下一步」第一句註明「待分流：<理由>」。
+- 判斷不了 → 寫在本專案，「建議下一步」第一句註明「待分流：<理由>」（依 `[[project-item-classify]]`）。
 
 **審核閘門：本 command 任何步驟新建的 item（含步驟 1 收尾要求 1 的 item），寫完檔後、發布前都要通過 `/initiative` 與 `/simply-check`**（使用者裁示 2026-12-01，見 `project/close-check-rumi/USER-PROMPT.md`）：
 1. 對每個新 item 跑 `/initiative` 的收尾前自我檢查（定義見 `initiative` SKILL）。
