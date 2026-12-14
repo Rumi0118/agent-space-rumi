@@ -56,6 +56,8 @@ Read these files with the Read tool: this command file, the `SKILL.md` and `READ
 
 本專案新 item 檔名一律為 `items/close-check-rumi-item-<YYYYMMDD-HHMMSS>-<4 位隨機 hex>-<slug>.md`（時間戳加短 hash，避免併發 session 撞號；舊有數字編號的檔案維持原名；有既有項目關聯時用 `[[slug]]` 互相參照）。
 
+判不出負責專案時，item 留在本專案，並標「待分流」（依 `[[project-item-classify]]`）。
+
 **審核閘門：本 command 任何步驟新建的 item（含步驟 1 收尾要求 1 的 item），寫完檔後、發布前都要通過 `/initiative` 與 `/simply-check`**（使用者裁示 2026-12-01，見 `project/close-check-rumi/USER-PROMPT.md`）：
 1. 對每個新 item 跑 `/initiative` 的收尾前自我檢查（定義見 `initiative` SKILL）。
 2. 對留下的新 item 跑 `/simply-check`（誰回答、no 怎麼修見 `simply-check` SKILL），target = 這些新 item，sources = 本步驟與各 item 負責專案的 `README.md`／`USER-PROMPT.md`；`SIMPLY FAIL` 就修正後重跑，`SIMPLY PASS` 才發布。回答行與判定逐字納入步驟 7 回報。
