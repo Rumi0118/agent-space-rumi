@@ -50,19 +50,15 @@ Read these files with the Read tool: this command file, the `SKILL.md` and `READ
 
 執行過程中若遇到 agent 沒有能力直接處理的事情（例如：被 hook/自動模式權限分類器擋下、需要人工判斷才能定案的合併衝突或治理資產版本落差、其他 session 併發中尚未完成的工作等），依現象分類，逐項寫成三段式（現象／為什麼 agent 不能直接處理／建議下一步）記錄到該事項負責專案的待辦事項。
 
-**先判定歸屬再寫檔**：歸屬、檔名、索引列與發布前核對的規則見 `[[project-item-classify]]`：要改的對象歸誰維護，就寫到負責專案；判不出才寫在本專案，並註明「待分流」。候選專案為 `agent-space-rumi/project/*` 與 `agent-workspace/` 下含 `STATE.md` 的專案目錄。
-- 收尾流程本身（本 command、`[[close-check-rumi-scan]]`、MEMORY 歸類），以及三層同步、本機 clone 狀態、他人未發布 WIP、`backup/pre-sync-*` 分支與 bundle 待比對、本機暫存／`.trash` 待清理 → 本專案 `agent-space-rumi/project/close-check-rumi`。
-- 要修改其他專案維護的資產（例如 synology-git-backend／synology-agent-script／permission-lifecycle、project-run／gate、local-queue／本地 AI、framework-lifecycle、業務測試專案）→ 寫到該專案的 `items/`（檔名規則同下），文中註明「來源：/close-check-rumi 收尾」。
-- 一項牽涉多個專案 → 寫到主要待辦所在專案，文中以 `[[slug]]` 或路徑註明次要歸屬。
-- 判斷不了 → 寫在本專案，「建議下一步」第一句註明「待分流：<理由>」（依 `[[project-item-classify]]`）。
+**先判定歸屬再寫檔**：歸屬、檔名、索引列與發布前核對一律依 `[[project-item-classify]]`。候選專案為 `agent-space-rumi/project/*` 與 `agent-workspace/` 下含 `STATE.md` 的專案目錄。
+
+本專案（`agent-space-rumi/project/close-check-rumi`）負責：收尾流程本身（本 command、`[[close-check-rumi-scan]]`、MEMORY 歸類），以及三層同步、本機 clone 狀態、他人未發布 WIP、`backup/pre-sync-*` 分支與 bundle 待比對、本機暫存／`.trash` 待清理。寫到其他專案的 item，文中註明「來源：/close-check-rumi 收尾」。
 
 **審核閘門：本 command 任何步驟新建的 item（含步驟 1 收尾要求 1 的 item），寫完檔後、發布前都要通過 `/initiative` 與 `/simply-check`**（使用者裁示 2026-12-01，見 `project/close-check-rumi/USER-PROMPT.md`）：
 1. 對每個新 item 跑 `/initiative` 的收尾前自我檢查（定義見 `initiative` SKILL）。
 2. 對留下的新 item 跑 `/simply-check`（誰回答、no 怎麼修見 `simply-check` SKILL），target = 這些新 item，sources = 本步驟與各 item 負責專案的 `README.md`／`USER-PROMPT.md`；`SIMPLY FAIL` 就修正後重跑，`SIMPLY PASS` 才發布。回答行與判定逐字納入步驟 7 回報。
 
-寫到其他專案的 item，寫完後、發布前對該目標專案跑 `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath <目標專案目錄> -FixOrphan`，讓其 `STATE.md` 有對應索引列，並與新 item 同一個 commit 發布（目標專案在 agent-workspace 時，於 agent-workspace 發布）；exit 非 0 不發布。
-
-新 item 檔名一律為 `items/close-check-rumi-item-<YYYYMMDD-HHMMSS>-<4 位隨機 hex>-<slug>.md`（以時間戳加短 hash 取代「取現有最大編號加 1」，避免併發 session 撞號；舊有數字編號的檔案維持原名；`STATE.md` 索引列由下方腳本新增，不手動編輯；有既有項目關聯時用 `[[slug]]` 互相參照）。
+寫到其他專案的 item，發布前核對與發布依 `[[project-item-classify]]`（目標專案在 agent-workspace 時，於 agent-workspace 發布）。
 
 本步驟是任何需要日後人工裁示（人工判斷／決定）事項的唯一合法落地機制——這類事項唯有在本步驟寫成檔案才算真正記錄下來；尚未落地到檔案的事實，不得只留在對話回覆裡、等待步驟 7 轉述。
 
@@ -70,18 +66,4 @@ Read these files with the Read tool: this command file, the `SKILL.md` and `READ
 
 本步驟寫在本專案的新 item，其「現象」段須附 `reverify` block（格式與 `manual:` 寫法以 `[[close-check-rumi-scan]]` 為準），不寫自由文字的 `重驗方式`，供日後腳本重驗使用。新 item 寫完後、進入下方一致性核對前，跑 `[[close-check-rumi-scan]]` 的 `check_block.py`（對象為 `agent-space-rumi/project/close-check-rumi/items`）：有任何 `FAIL` 的 item 當場補齊 block 再重跑，直到 exit 0 才算本步驟完成。
 
-本步驟執行完畢前，固定對本專案 `STATE.md` 與 `items/`／`archive/` 目錄做一次機械化一致性核對與補列：
-1. 執行 `skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath <本專案目錄> -FixOrphan`。腳本以檔名為鍵，對每個 ORPHANED 檔案補一列索引（冪等，重複執行不會重複列），並輸出 `FIXED: <path>`；排除 `README.md` 與 `_` 開頭檔案。
-2. 若仍輸出 DANGLING（連結指向不存在的檔案），當場移除失效連結列或補回檔案，不留到下一輪。
-3. 腳本須以 exit 0 結束才算完成；索引列的摘要由腳本取自檔案第一行標題，狀態欄位若需更精確，於同一輪手動修飾該列即可。
-4. 本輪有寫到其他專案的 item 時，對每個目標專案同樣跑上述 1–3，確認沒有新增 ORPHANED 或 DANGLING。
-
-## 6. permission allow rule 稽核整理
-
-執行 `/permissions-organize`，依 `permission-lifecycle` SKILL §C-3 稽核並整理 allow rule 清單。本步驟會寫入 user-wide `settings.json`（新增/移除 allow rule、更新 watermark、視情況清除 audit flag），非唯讀。將其固定格式完成回報一併納入步驟 7 的回報。
-
-## 7. 回報
-
-彙整本步驟之前、本次執行所有步驟的實際狀況為一份結構化報告，回報給使用者——每一個已執行的步驟都要逐項涵蓋在內，不要用固定的步驟範圍彙整（例如先前版本寫死「步驟 1-4」，導致後來新增/調整順序的待辦分類步驟被略過），以免之後步驟增減或順序調整時又遺漏。各步驟呈現實際執行結果，包括做了什麼、寫入了什麼。
-
-回報不得以「待使用者裁示」「待使用者決定」等需要使用者即時回覆才能續行的語氣收尾。開始彙整本步驟的報告前，先確認本次執行所有需要日後人工判斷的事實都已依步驟 5 落地到檔案（三段式待辦，或對應專案的 `STATE.md`／`items`）；報告只能引用這些已落地檔案的路徑作為佐證，不能把尚未落地的事實直接當作回報內容本身。
+本步驟執行完畢前，對本專案與本輪寫到的每個目標專案，依 `[[project-item-classify]]` 的「一致性核對與發布」跑一次核對並補列，exit 0 才算完成。

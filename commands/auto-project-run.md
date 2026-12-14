@@ -28,7 +28,7 @@ Read these files with the Read tool: this command file, the `SKILL.md` and `READ
 - `--run`（可省略）：run 模式；省略就是 review 模式。
 - 其餘文字（可省略）：
   - **選題焦點**（例如「接下來要讓 project-run 可以能用」）→ review-5 排序與 run-2 選題都只在與焦點相關的項目中選。
-  - **結果來源**（例如 `/home/jenkins/SynoCam/CIENVS/logs/latest`，或「把問題記錄到 <專案> 裡面 items」）→ 只在 review 模式處理：review-1 之前先讀該來源，把發現的問題逐條記成 item（歸屬、檔名與索引列依 `[[project-item-classify]]`：歸負責專案，判不出才放本專案並註明「待分流」；已有對應 item 的就補進該 item，不重複開）。
+  - **結果來源**（例如 `/home/jenkins/SynoCam/CIENVS/logs/latest`，或「把問題記錄到 <專案> 裡面 items」）→ 只在 review 模式處理：review-1 之前先讀該來源，把發現的問題逐條記成 item。歸屬、檔名與索引列依 `[[project-item-classify]]`。
   - 其他附帶規則（例如「處理測項以 test 編號前面的開始」）→ 作為排序條件，並在 review-5 原文寫進 item 的執行指示。
 
 路徑都是 NAS 端（`/home/jenkins/...`）的路徑；本機沒有對應 clone 時，用 `synology-git-backend` 讀寫。
