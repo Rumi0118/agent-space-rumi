@@ -65,7 +65,7 @@ Read these files with the Read tool: this command file, the `SKILL.md` and `READ
 1. 對每個新 item 跑 `/initiative` 的收尾前自我檢查（定義見 `initiative` SKILL）。
 2. 對留下的新 item 跑 `/simply-check`（誰回答、no 怎麼修見 `simply-check` SKILL），target = 這些新 item，sources = 本步驟與各 item 負責專案的 `README.md`／`USER-PROMPT.md`；`SIMPLY FAIL` 就修正後重跑，`SIMPLY PASS` 才發布。回答行與判定逐字納入步驟 7 回報。
 
-寫到其他專案的 item，發布前核對與發布依 `[[project-item-classify]]`（目標專案在 agent-workspace 時，於 agent-workspace 發布）。
+寫到其他專案的 item，發布前核對與發布依 `[[project-item-classify]]`。目標專案在 agent-workspace 時，於 agent-workspace 發布。
 
 本步驟是任何需要日後人工裁示（人工判斷／決定）事項的唯一合法落地機制——這類事項唯有在本步驟寫成檔案才算真正記錄下來；尚未落地到檔案的事實，不得只留在對話回覆裡、等待步驟 7 轉述。
 
@@ -73,7 +73,7 @@ Read these files with the Read tool: this command file, the `SKILL.md` and `READ
 
 本步驟寫在本專案的新 item，其「現象」段須附 `reverify` block（格式與 `manual:` 寫法以 `[[close-check-rumi-scan]]` 為準），不寫自由文字的 `重驗方式`，供日後腳本重驗使用。新 item 寫完後、進入下方一致性核對前，跑 `[[close-check-rumi-scan]]` 的 `check_block.py`（對象為 `agent-space-rumi/project/close-check-rumi/items`）：有任何 `FAIL` 的 item 當場補齊 block 再重跑，直到 exit 0 才算本步驟完成。
 
-本步驟執行完畢前，對本專案與本輪寫到的每個目標專案，依 `[[project-item-classify]]` 的「一致性核對與發布」跑一次核對並補列，exit 0 才算完成。
+本步驟的完成條件：對本專案與本輪寫到的每個目標專案，依 `[[project-item-classify]]` 的「一致性核對與發布」核對，exit 0。
 
 ## 6. permission allow rule 稽核整理
 
