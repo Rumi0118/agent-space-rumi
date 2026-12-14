@@ -75,6 +75,11 @@
   - 做法：匯出線上 docx → 一次性腳本改 WK48 段 → `fixshd`（補 `<w:shd>` 缺的 w:val）→ My Drive 試轉 `cmp_docx.py` 只有預期差異 → 刪試轉檔 → 覆蓋前 modified_time 未變（1796874222）、備份 `Rumi_2026_Weekly_Report_backup_20261211` → 覆蓋 → 再匯出 `cmp_docx.py`：format diffs 0，tables 6、comments 30、bookmarks 61、hyperlinks 1075、colored shd 194、media 2 全同，permanent link 不變。`reports/2026-WK48.md` 同步更新。
   - 待確認：DSM 7.5 轉 checklist 是否已完成（12/11 預定）；下週 WK49 建段時照此刪／加。
 
+- 同日追加：
+  - Auto 會議記錄（`16XFPdwQk3aBKsamjabk8Ax10LFyLFUU`）新增 2026 十二月份區塊：「會議討論記錄」「個人進度及討論項目」與 Rumi 段（只寫自己的，Hew／Hall／HS 個人進度未寫）。流程同週報，覆蓋後重新匯出比對 format diffs 0。
+  - 使用者要求「SNQAUTOTEST-2 要做超連結」「我的週報裡面的也是」：會議記錄與線上週報的 SNQAUTOTEST-2 都加超連結（連 SNQAUTOTEST-4 一併加，屬我延伸）；`reports/2026-WK48.md` 同步。超連結一次性腳本整理為 `tools/add_link.py`、`tools/pack_docx.py`（回應舊「待改善：超連結要有工具」）。
+  - 使用者要求把格式要求整理成 SPEC：已在 `SPEC.md` 新增「線上文件格式」（週報、Auto 會議記錄、寫回驗收），每項附來源，供 `/spec-check` 使用；未執行 spec-check。
+
 ### 2026-12-08
 
 - 使用者要求：「先幫我整理這周的周報 這個 wiki 的頁面更新也加到週報裡面 http://wiki.synology.qc/doku.php?id=ai_%E4%BD%BF%E7%94%A8%E7%AD%86%E8%A8%98」，新增 WK48[12/07~12/11]。
