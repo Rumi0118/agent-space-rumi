@@ -52,7 +52,14 @@ Read these files with the Read tool: this command file, the `SKILL.md` and `READ
 
 **先判定歸屬再寫檔**：歸屬、內容格式、索引列與發布前核對一律依 `[[project-item-classify]]`。候選專案為 `agent-space-rumi/project/*` 與 `agent-workspace/` 下含 `STATE.md` 的專案目錄。
 
-本專案（`agent-space-rumi/project/close-check-rumi`）負責：收尾流程本身（本 command、`[[close-check-rumi-scan]]`、MEMORY 歸類），以及三層同步、本機 clone 狀態、他人未發布 WIP、`backup/pre-sync-*` 分支與 bundle 待比對、本機暫存／`.trash` 待清理。寫到其他專案的 item，文中註明「來源：/close-check-rumi 收尾」。
+本專案（`agent-space-rumi/project/close-check-rumi`）負責下列事項：
+- 收尾流程本身：本 command、`[[close-check-rumi-scan]]`、MEMORY 歸類。
+- 三層同步與本機 clone 狀態。
+- 他人未發布 WIP。
+- `backup/pre-sync-*` 分支與 bundle 待比對。
+- 本機暫存、`.trash` 待清理。
+
+寫到其他專案的 item，文中註明「來源：/close-check-rumi 收尾」。
 
 本專案新 item 檔名一律為 `items/close-check-rumi-item-<YYYYMMDD-HHMMSS>-<4 位隨機 hex>-<slug>.md`。
 時間戳加短 hash，是為了避免併發 session 撞號。
