@@ -54,7 +54,10 @@ Read these files with the Read tool: this command file, the `SKILL.md` and `READ
 
 本專案（`agent-space-rumi/project/close-check-rumi`）負責：收尾流程本身（本 command、`[[close-check-rumi-scan]]`、MEMORY 歸類），以及三層同步、本機 clone 狀態、他人未發布 WIP、`backup/pre-sync-*` 分支與 bundle 待比對、本機暫存／`.trash` 待清理。寫到其他專案的 item，文中註明「來源：/close-check-rumi 收尾」。
 
-本專案新 item 檔名一律為 `items/close-check-rumi-item-<YYYYMMDD-HHMMSS>-<4 位隨機 hex>-<slug>.md`（時間戳加短 hash，避免併發 session 撞號；舊有數字編號的檔案維持原名；有既有項目關聯時用 `[[slug]]` 互相參照）。
+本專案新 item 檔名一律為 `items/close-check-rumi-item-<YYYYMMDD-HHMMSS>-<4 位隨機 hex>-<slug>.md`。
+時間戳加短 hash，是為了避免併發 session 撞號。
+舊有數字編號的檔案維持原名。
+有既有項目關聯時，用 `[[slug]]` 互相參照。
 
 判不出負責專案時，item 留在本專案，並標「待分流」（依 `[[project-item-classify]]`）。
 
