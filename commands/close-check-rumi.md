@@ -59,7 +59,7 @@ Read these files with the Read tool: this command file, the `SKILL.md` and `READ
 舊有數字編號的檔案維持原名。
 有既有項目關聯時，用 `[[slug]]` 互相參照。
 
-判不出負責專案時，item 留在本專案，並標「待分流」（依 `[[project-item-classify]]`）。
+判不出負責專案時，item 留在本專案，標「待分流」。做法依 `[[project-item-classify]]`。
 
 **審核閘門：本 command 任何步驟新建的 item（含步驟 1 收尾要求 1 的 item），寫完檔後、發布前都要通過 `/initiative` 與 `/simply-check`**（使用者裁示 2026-12-01，見 `project/close-check-rumi/USER-PROMPT.md`）：
 1. 對每個新 item 跑 `/initiative` 的收尾前自我檢查（定義見 `initiative` SKILL）。
