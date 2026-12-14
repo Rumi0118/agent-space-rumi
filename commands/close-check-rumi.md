@@ -48,9 +48,9 @@ Read these files with the Read tool: this command file, the `SKILL.md` and `READ
 
 ## 5. 待辦分類記錄
 
-執行過程中若遇到 agent 沒有能力直接處理的事情（例如：被 hook/自動模式權限分類器擋下、需要人工判斷才能定案的合併衝突或治理資產版本落差、其他 session 併發中尚未完成的工作等），依現象分類，逐項寫成三段式（現象／為什麼 agent 不能直接處理／建議下一步）記錄到該事項負責專案的待辦事項。
+執行過程中若遇到 agent 沒有能力直接處理的事情（例如：被 hook/自動模式權限分類器擋下、需要人工判斷才能定案的合併衝突或治理資產版本落差、其他 session 併發中尚未完成的工作等），依現象分類，逐項記錄到該事項負責專案的待辦事項。
 
-**先判定歸屬再寫檔**：歸屬、檔名、索引列與發布前核對一律依 `[[project-item-classify]]`。候選專案為 `agent-space-rumi/project/*` 與 `agent-workspace/` 下含 `STATE.md` 的專案目錄。
+**先判定歸屬再寫檔**：歸屬、內容格式、索引列與發布前核對一律依 `[[project-item-classify]]`。候選專案為 `agent-space-rumi/project/*` 與 `agent-workspace/` 下含 `STATE.md` 的專案目錄。
 
 本專案（`agent-space-rumi/project/close-check-rumi`）負責：收尾流程本身（本 command、`[[close-check-rumi-scan]]`、MEMORY 歸類），以及三層同步、本機 clone 狀態、他人未發布 WIP、`backup/pre-sync-*` 分支與 bundle 待比對、本機暫存／`.trash` 待清理。寫到其他專案的 item，文中註明「來源：/close-check-rumi 收尾」。
 
