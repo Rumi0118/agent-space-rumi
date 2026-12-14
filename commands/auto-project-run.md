@@ -43,7 +43,7 @@ Read these files with the Read tool: this command file, the `SKILL.md` and `READ
   - 附帶規則：參數裡的附帶規則原文，沒有就省略。
   - 已裁決：本輪使用者對此 item 的回答原文，沒有就省略。
   新的一段取代舊的；舊段保留不刪，標題後加「（已被 <日期> 取代）」。
-- `## 待裁決`：run 寫入（run-4、run-5）。每個問題一條，格式 `- [ ] <日期> <問題：發生了什麼、卡在哪、可能的處理方式> 已試：<用過的現成工具與結果> 出處：<卡住它的 SPEC 章節或使用者原話>`，不得與該 item「已裁決」的答案矛盾（2026-11-02 使用者裁示，原文見 `skill/auto-project-run/USER-PROMPT.md`）。寫入前，理由先照 `[[project-run]]` SKILL 第 6 節過 `[[simply-check]]`，答案行附在條目下一行；答 no 的照該節不寫（2026-11-11 使用者：「agent 需要裁決的理由也要經過 /simply-check」）。review 問完後改成 `- [x]`，並在下一行縮排寫 `裁決（<日期>）：<使用者回答原文>`。
+- `## 待裁決`：run 寫入（run-4、run-5）。每個問題一條，格式見 `[[project-item-classify]]`，不得與該 item「已裁決」的答案矛盾（2026-11-02 使用者裁示，原文見 `skill/auto-project-run/USER-PROMPT.md`）。寫入前，理由先照 `[[project-run]]` SKILL 第 6 節過 `[[simply-check]]`，答案行附在條目下一行；答 no 的照該節不寫（2026-11-11 使用者：「agent 需要裁決的理由也要經過 /simply-check」）。review 問完後改成 `- [x]`，並在下一行縮排寫 `裁決（<日期>）：<使用者回答原文>`。
 
 **可跑的 item**：仍待辦、有未被取代的 `## 執行指示`、沒有 `- [ ]` 的待裁決條目。
 
