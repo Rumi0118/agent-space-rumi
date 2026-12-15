@@ -562,6 +562,7 @@ if ($Action -eq 'init-identity-config') {
 # Every member of $mutatingActions ends in Write-SgbResult (success, no-op, partial, blocked, failed): its last
 # stdout line is the 12-field JSON result and the process exit code follows the status one-to-one:
 # COMPLETED 0, ALREADY_SYNCED 0, FAILED 1, BLOCKED 2, PARTIAL 3. There is no second result-output path.
+$script:SgbObSeen = @{}; $script:SgbObDid = $false; $script:SgbObTry = $false
 $mutatingActions = @('outbox-drain', 'delete-bundle', 'stash-drop', 'write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue', 'merge-ff', 'fetch-upstream-ref', 'realign-main-tree', 'reclaim-uploads', 'push-branch', 'snapshot-backup', 'archive-branch', 'bundle-branch', 'retire-branch', 'sync-local-clone')
 $script:SgbState = @{ Commit = $null; Published = $false; Verified = $false; Noop = $false; Partial = $false; Branch = $null; SideEffects = (New-Object System.Collections.ArrayList) }
 $script:SgbExit = 0
@@ -1814,6 +1815,10 @@ if ($DryRun -and $Action -in $mutatingActions) {
     try { Invoke-SgbDryRun } catch { Write-SgbError -ErrorRecord $_ }
     exit $script:SgbExit
 }
+# ob-3: after the lock is released, an outbox-drain that did work looks at the table once more and, when rows are still pending
+# (for example a row whose registration try-lock failed), tries the lock once more; a failed try ends quietly (the holder drains).
+do {
+$obAgain = $false
 # fetch-upstream-ref writes only a private ref of a LOCAL clone: it holds no remote lock (nothing remote is mutated).
 # v2.32.0: the git queue sheet comes first (FIFO per repo across machines), then the NAS lock exactly as before.
 if ($Action -in $mutatingActions -and -not $localOnlyAction) {
@@ -1824,9 +1829,11 @@ if ($Action -in $mutatingActions -and -not $localOnlyAction) {
         if ($script:SgbLockBusyOwner) { Add-SgbQCode "CUT_IN:$($script:SgbLockBusyOwner)" }
         Set-SgbQHeld
     } catch {
-        Write-SgbError -ErrorRecord $_
+        $obBusy = $script:SgbObTry -and ($_.TargetObject -and "$($_.TargetObject.Type)" -eq 'LOCK_TIMEOUT')
+        if (-not $obBusy) { Write-SgbError -ErrorRecord $_ }
         if ($script:SgbLockBusyOwner) { Add-SgbQCode "CUT_IN:$($script:SgbLockBusyOwner)" }
         try { Complete-SgbQueue } catch { }
+        if ($obBusy) { exit 0 }
         exit $script:SgbExit
     }
 }
@@ -3061,7 +3068,7 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
         if (-not (Test-SgbQueueOn)) {
             Write-SgbResult -Status 'BLOCKED' -Code 'QUEUE_OFF' -Message 'the git queue sheet is disabled (SGB_QUEUE=off); the outbox lives on it' -SafeNext 'unset SGB_QUEUE, then re-run outbox-drain'
         } else {
-            $odRows = @(Get-SgbOutboxPending $RemoteRoot)
+            $odRows = @(Get-SgbOutboxPending $RemoteRoot | Where-Object { -not $script:SgbObSeen.ContainsKey($_.Token) })
             if ($odRows.Count -eq 0) {
                 Write-Output 'OK outbox-drain: no pending outbox rows; nothing to do.'
                 $script:SgbState.Noop = $true
@@ -3073,7 +3080,11 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
                 $odDirty = Invoke-SSH-Silent -RemoteCmd "cd '$RemoteRoot' && git status --porcelain --untracked-files=no" -ZeroExpected
                 if ($odDirty) { throw "outbox-drain refused: the NAS main tree has uncommitted changes:`n$odDirty" }
                 $odOk = 0; $odFail = 0
+                # ob-2: whoever holds the lock drains until no pending row is left: re-query after every pass (rows registered
+                # meanwhile by any machine are picked up in the same hold); a row already worked on is never taken twice.
+                do {
                 foreach ($odRow in $odRows) {
+                    $script:SgbObSeen[$odRow.Token] = $true
                     if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
                     $odRes = ''
                     $odBundle = ''; $odRef = ''
@@ -3129,6 +3140,9 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
                     Set-SgbOutboxRowResult $odRow $odRes
                     Write-Output "  row $($odRow.Token): $odRes"
                 }
+                $odRows = @(Get-SgbOutboxPending $RemoteRoot | Where-Object { -not $script:SgbObSeen.ContainsKey($_.Token) })
+                } while ($odRows.Count -gt 0)
+                $script:SgbObDid = $true
                 Write-Output "OK outbox-drain: $odOk published, $odFail failed (each result is on its own sheet row)."
                 Add-SgbSideEffect "outbox-drain: $odOk published to $UpstreamRemote/$odCur, $odFail rows marked FAIL"
                 Write-SgbResult
@@ -3645,3 +3659,18 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
     }
 }
 if ($script:SgbExit) { exit $script:SgbExit }
+if ($Action -eq 'outbox-drain' -and $script:SgbObDid -and -not $DryRun) {
+    $script:SgbObDid = $false
+    $obLeft = @(Get-SgbOutboxPending $RemoteRoot | Where-Object { -not $script:SgbObSeen.ContainsKey($_.Token) })
+    if ($obLeft.Count -gt 0) {
+        $LockTimeoutSec = 0
+        $script:SgbObTry = $true
+        $script:SgbQ.On = $false; $script:SgbQ.Token = ''; $script:SgbQ.External = $false; $script:SgbQ.Down = $false
+        $script:SgbQ.LastBeat = [datetime]::MinValue; $script:SgbQ.Repo = ''; $script:SgbQ.Action = ''; $script:SgbQ.Status = ''
+        $script:SgbQ.Finished = $false; $script:SgbQ.Enter = ''; $script:SgbQ.Held = ''; $script:SgbQ.DownWhy = ''
+        $script:SgbQ.Codes.Clear()
+        $QueueToken = ''
+        $obAgain = $true
+    }
+}
+} while ($obAgain)

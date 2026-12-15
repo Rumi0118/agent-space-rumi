@@ -77,17 +77,17 @@ v2.40.0 的 `outbox-submit` 和 `outbox-drain` 都要手動呼叫：沒有排程
 
 ## State Tracker
 
-- 目前步驟：branch 1 COMPLETE，進行 branch 2 sgb-lhd-drain
+- 目前步驟：branch 2 COMPLETE，進行 branch 3 sgb-lhd-submit
 - Branch 表：
 
 | # | branch | 狀態 |
 |---|---|---|
 | sgb-lhd-spec | sgb-lhd-spec | COMPLETE |
-| sgb-lhd-drain | sgb-lhd-drain | 待辦 |
+| sgb-lhd-drain | sgb-lhd-drain | COMPLETE |
 | sgb-lhd-submit | sgb-lhd-submit | 待辦 |
 | sgb-lhd-docs | sgb-lhd-docs | 待辦 |
 
-- 下一步：branch 2 new-context → RED → 改 outbox-drain → GREEN → close-context
+- 下一步：branch 3 new-context → RED → 改 outbox-submit 登記後試鎖一次 → GREEN → close-context
 - 備註：無
 
 ## Session Log
@@ -159,3 +159,4 @@ Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/proje
 (no output)
 ```
 exit=0
+- 2026-12-16：branch 2 COMPLETE（outbox-drain 消化到空、放鎖後重查再試鎖；RED 6 FAIL→GREEN：lock-holder-drains／drain／submit／docs 四組全 ok）。backend 改動在 skill/synology-git-backend（junction），隨本 commit 一併進 repo。
