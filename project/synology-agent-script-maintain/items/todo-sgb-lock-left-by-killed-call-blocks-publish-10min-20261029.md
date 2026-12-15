@@ -37,3 +37,9 @@ owner 的 host 與本機相同且 pid 不存在時，可立即視為過期（仍
 | task id | 產出路徑 | 狀態 |
 |---|---|---|
 | todo-sgb-lock-left-by-killed-call-blocks-publish-10min-20261029-split | `delegate/todo-sgb-lock-left-by-killed-call-blocks-publish-10min-20261029-split/out/` | 待回收 |
+
+## 2026-12-15 補充
+
+- 再次發生，這次 owner 在**別台機器**：`10206-DT-016` 的 pid 11820（queue sheet 第 4083 列，心跳停在 09:23:55）與 pid 4324（第 4095 列，心跳停在 09:41:55）sheet 心跳已停，NAS 鎖還在，擋住 `10202-DT-005` 的 agent-workspace 發布約 30 分鐘（6 次 `LOCK_TIMEOUT`；第 4092／4097／4101 列的 `CUT_IN:10206-DT-016:11820:...`／`CUT_IN:10206-DT-016:4324:...` 是 NAS 鎖持有者）。那兩個 process 是否被殺掉，未在 10206-DT-016 上確認。
+- 「建議下一步」的「同 host 且 pid 不存在即視為過期」不涵蓋這種跨機器的情況；跨機器時只能靠心跳逾時，或比對 queue sheet 該 token 的心跳。
+- 相關：sheet 前列與 NAS 鎖持有者分開顯示、SHEET_DOWN 後原列不關閉，記在 [todo-sgb-queue-sheet-orphan-rows-and-lock-timeout-owner-20261215](todo-sgb-queue-sheet-orphan-rows-and-lock-timeout-owner-20261215.md)。
