@@ -1,4 +1,5 @@
 - [reference-web-share-url](reference_web_share_url.md) — web 共用主機/Rumi_tmp 與 UNC→http 網址規律；發佈網頁後直接給網址
+- [feedback-report-section-content-placement](feedback_report_section_content_placement.md) — 結構化報告每區塊要放自己的實際內容，不可用指向其他區塊的句子代替
 - [No process log](feedback_no_process_log.md) — 不再建議/建立 project_process_log.md，用戶已廢除此慣例（2026-08-07）
 - [Contract review literal convention check](feedback_contract_review_literal_convention_check.md) — Contract 引用外部慣例檔（如檔名格式）要實際 grep 核對，不能只目測；4 輪審核仍漏掉的教訓
 - [project-srm-1-3-update](project_srm_1_3_update.md) — SRM 1.3 降 flaky 專案 pointer；權威進度見遠端 RESUME.md，本機只留入口
@@ -88,3 +89,4 @@
 - [feedback-concise-bullets-ask-for-decisions](feedback_concise_bullets_ask_for_decisions.md) — 回報條列重點、別寫長文；要決定的事用 AskUserQuestion 問
 - [reference-ssh-dpapi-cred-store](reference_ssh_dpapi_cred_store.md) — 本機 DPAPI SSH 憑證檔在 C:\ssh-creds（需 -StorePath），已存 rumi1622/admin1
 - [reference-srm-ui-login-env](reference_srm_ui_login_env.md) — 登入 SRM UI 的 proxy 工具路徑、launch.json 條目、router 位址；通用步驟見 srm-ui-operate skill
+- [feedback-reusable-scripts-in-project-repo](feedback_reusable_scripts_in_project_repo.md) — 有重用價值的輔助腳本要上傳進專案 repo 跨機同步，不留在單機本地端

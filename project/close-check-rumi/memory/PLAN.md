@@ -411,3 +411,5 @@
 > 2026-12-11 補註（/close-check-rumi 步驟 2）：10202-DT-005 於 2026-12-11T11:19+0800 重新快照，16 檔，內容與上次快照相同，無 `[REDACTED]`；本表其餘部分不變，仍待 `/memory-consolidate --apply`。
 
 > 2026-12-11 補註（/close-check-rumi 步驟 2）：10206-DT-016 於 2026-12-11T14:26+0800 重新快照，94 檔，內容與 2026-12-09T11:43:04 快照逐檔相同（git diff 僅 `_snapshot.txt` 時間戳），無 `_pending-removal.txt`，無機密值。本表歸類不需變動；其餘機器仍未重跑不帶參數的 `/memory-consolidate`，`--apply` 前仍需重跑。
+
+> 2026-12-15 補註（/close-check-rumi 步驟 2）：10206-DT-016 重新快照（2026-12-15 15:17:51 files=96），96 檔，較 2026-12-11T14:26 快照多 2 檔：`C--AI-cowork/feedback_report_section_content_placement.md`（結構化報告每區塊放自己的實際內容，屬做法規則，應於 --apply 時歸入對應報告類 SKILL 後從 MEMORY 移除）、`C--AI-cowork/feedback_reusable_scripts_in_project_repo.md`（有重用價值的輔助腳本上傳進專案 repo，屬做法規則，應於 --apply 時歸入 `project-run` 或 `asset-set` 相關 SKILL 後從 MEMORY 移除）；`MEMORY.md` 索引多這兩行。無 `_pending-removal.txt`，無機密（redacted=0）。計畫表有新增待確認列，連同既有待確認列仍由 `items/close-check-rumi-item-20261029-135600-b7e2-memory-plan-awaiting-apply.md` 提醒執行 `--apply`。
