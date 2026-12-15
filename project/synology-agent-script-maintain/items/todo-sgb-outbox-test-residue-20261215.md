@@ -7,6 +7,15 @@
 3. `outbox-submit` 寫表格失敗時，已 scp 到 NAS `/tmp` 的 bundle 會殘留（表格寫入逾時另見 `todo-sgb-queue-sheet-write-hangs-no-timeout-20261215`）。
 4. STATE.md 該列摘要寫「outbox ref＋排隊表」，實作是 bundle 放 NAS /tmp 加表格列。
 
+5. 來自 `todo-sgb-outbox-lock-holder-drains-20261215` 最終檢查的 note（均不影響該次結果）：
+   - 安靜 drain（`SGB_OB_TRY=1`）自己失敗時不再交接、也不在放鎖後重查，`SKILL.md:26` 未說明。
+   - ob-1「立即完成、只試一次」沒有測試斷言（`tests/outbox-submit.tests.ps1:62-71`）。
+   - `$script:SgbObDid` 設值後無人讀取（死變數），`synology-git-backend.ps1:569` 縮排不一致。
+   - queue-hold 區間內 `outbox-submit` 試鎖被自己的 Hold 列擋下時，多寫一列 `outbox-drain|完成|OK <sha7>`，實際沒有消化，易誤讀為已發布。
+   - J-4 只用會失敗的 `merge-ff` 當區間內持鎖者，沒有覆蓋成功的區間內持鎖呼叫。
+   - 版本號釘住的測試會讓自測變紅，`coverage-pass` 建 context 時要求測試全綠。
+
+
 ## State Tracker
 
 - 目前步驟：待辦，尚未開始。

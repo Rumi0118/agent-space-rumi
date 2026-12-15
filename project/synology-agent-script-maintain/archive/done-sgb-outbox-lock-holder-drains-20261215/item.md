@@ -2560,6 +2560,28 @@ note | 本次審查的複本 /tmp/qa-lhd-VWSN 已逐檔 rm -f、逐層 rmdir 清
 Verdict: CONTINUE (round 1, no on qa-8)
 Script output (exit 1): CONTINUE: round 1, no on qa-8; redo only the branches owning the no questions, then a new fresh agent reruns the whole final check and its lines are recorded here
 
+### Final check round 2
+
+```text
+qa-1 | yes | evidence: item.md:3-14（使用者原話）、item.md:44-48（ob-1..ob-3 確認原話「對，照這樣寫」）、item.md:50-62（11 列對應表：0a、0b、7、8、9 標為範圍外並寫理由）、Synology-git-backend-SPEC.md:198-200、item.md:2393-2398（lhd8-check-spec-map exit=0）、skill/synology-git-backend/USER-PROMPT.md:393-407 | deviation:
+qa-2 | yes | evidence: item.md:91-100（branch 表 8 列都是 COMPLETE）；items/todo-sgb-outbox-lock-holder-drains-20261215/_audit.log:1-8 與 C:\Users\User\.claude\executions\_audit.log:391-398，8 行逐字一致（最後一行 exec-20261215-sgb-lhd-hold-span-holder COMPLETE） | deviation:
+qa-3 | yes | evidence: git show b3c9f484 -- SKILL.md（只改 SKILL.md:26，加上「區間內的持鎖呼叫把 -QueueToken 傳給 drain」）對照 synology-git-backend.ps1:582（QueueToken 已加入交接參數）；item.md:2190-2391（lhd8-check-references exit=0）；item.md:2400-2444（lhd8-self-tests：SELF-TESTS: run=38 green=38 red=0、SELF-TESTS-EXIT: 0） | deviation:
+qa-4 | yes | evidence: git diff --stat 0a8aee9d..HEAD（23 個路徑）：backend、git-queue-sheet、ssh-stub、outbox 測試、SKILL/README/USER-PROMPT 都對到 ob-1..ob-3；其他 7 個測試只改釘住的版本號；b3c9f484 的成品改動只有 synology-git-backend.ps1:582、SKILL.md:26 與 J-4 測試，都屬 ob-2 | deviation:
+qa-5 | yes | evidence: project/synology-agent-script-maintain/STATE.md:384（todo- 前綴，連結指向 items/todo-sgb-outbox-lock-holder-drains-20261215/item.md，該路徑存在） | deviation:
+qa-6 | yes | evidence: git show b3c9f484（backend 只在既有交接參數清單加一個 'QueueToken'，測試加 J-4 一個斷言，沒有新增檢查題、腳本或規則）；item.md:1936-2188（green-lhd8：10 個測試檔與自測都有跑，沒有刪掉或縮小任何驗證） | deviation:
+qa-7 | yes | evidence: (ob-1) item.md:2147-2149（green-lhd8 outbox-submit-drains G-1「held lock: exit 0 COMPLETED, no LOCK_TIMEOUT」、G-2 列為 pending、G-3 upstream 沒變）、item.md:2174-2175（S1、S2 ok）；synology-git-backend.ps1:1865-1869（自己試鎖時他人持鎖 → exit 0，不寫錯誤）；本次實跑時 submit 在 Hold 列擋住時 exit=0 | deviation:
+qa-8 | yes | evidence: (ob-2) item.md:1925（red-lhd8：J-4 FAIL row=待處理）→ item.md:1966（green-lhd8：J-4 ok）；item.md:1940-1945（E-0..E-5：途中新登記的列在同一次持鎖內被處理）、item.md:2158-2166（R0-R8：3 筆都處理、FIFO、結果寫回該列、commit 在 upstream）；synology-git-backend.ps1:582；本次在工作樹外複本 /tmp/qa-lhd8-tboY 實跑：queue-hold → outbox-submit（exit=0，`outbox|待處理|`）→ 成功的 write -QueueToken <tok>（exit=0 COMPLETED，sgb-lock mkdir 2 次）→ 輸出 `outbox|完成|done 0238ccc8…`、`queue-hold|持有|`、upstream 為 `edit q.txt,seed`，也就是 queue-release 之前，區間內的持鎖呼叫就已消化完畢 | deviation:
+qa-9 | yes | evidence: (ob-3) item.md:1952（F-6 ok：放鎖後第二輪）、item.md:1963（I-2 ok：放鎖前出現的列被重查消化）、item.md:1968（J-2 ok）、item.md:1971（K-2 ok：失敗的持鎖者交接，鎖取了兩次）；對照 item.md:1359-1362（red-lhd7 的 J-2/J-3/K-2 FAIL）；synology-git-backend.ps1:3694-3713 | deviation:
+note | 在 queue-hold 區間內，outbox-submit 試鎖被自己的 Hold 列擋下時，表格仍多寫一列 `outbox-drain|完成|OK 0238ccc`，但這次其實沒有消化，H 欄的 OK 會讓人誤以為已發布 | evidence: 本次實跑的「after submit」輸出；synology-git-backend.ps1:1865-1869（obBusy 路徑先 Complete-SgbQueue 再 exit 0）
+note | J-4 只用會失敗的 merge-ff 當區間內的持鎖者，沒有測試覆蓋成功的區間內持鎖呼叫；成功情境只有本次審查一次實跑可作依據 | evidence: tests/outbox-lock-holder-drains.tests.ps1:186-188
+note | branch 7、8 的 RED/GREEN 紀錄是用 record-command 跑 `cat` 讀 C:/ClaudeCode/run-20261215/*.log 的結果，不是用 record-command 直接跑測試；log 內每個測試檔的 exit= 是手動附上的 | evidence: item.md:1897、1937
+note | 安靜 drain（SGB_OB_TRY=1）自己失敗時不會再交接，也不會在放鎖後重查；`$script:SgbObDid` 仍是沒有人讀的死變數。這兩點只有靜態依據 | evidence: synology-git-backend.ps1:566、578、3178、3694、3696
+note | 本次審查的複本 /tmp/qa-lhd8-tboY 已逐檔 rm -f、逐層 rmdir 清掉；fixture 由 Remove-OfflineFixture 移除。`ls -d` 查這三個都回 No such file or directory：複本、/tmp/sgb-offline-qas*、/tmp/.sgb-lock-*qas* | evidence: 本次 Bash 執行紀錄
+```
+
+Verdict: PASS (round 2, all 9 questions yes)
+Script output (exit 0): PASS: round 2, all 9 questions yes; go on to the closeout (project-run SKILL section 9)
+
 ## Handoff record
 
 - 第 1 輪：no 在 qa-3（USER-PROMPT.md 漏原話）、qa-7、qa-9（record-gap）、qa-8（一般持鎖動作不會消化）。
