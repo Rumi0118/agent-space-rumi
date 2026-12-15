@@ -378,7 +378,7 @@
 | 2026-12-15 | write 卡在 git queue sheet 排隊機制，超過 -LockTimeoutSec 仍不回應、不印 FAIL | [todo-sgb-queue-sheet-write-hangs-no-timeout-20261215](items/todo-sgb-queue-sheet-write-hangs-no-timeout-20261215.md) |
 | 2026-12-15 | git queue sheet：SHEET_DOWN 後原列停在持有／等待不關閉；LOCK_TIMEOUT 列的是 sheet 前列，不是實際 NAS 鎖持有者 | [todo-sgb-queue-sheet-orphan-rows-and-lock-timeout-owner-20261215](items/todo-sgb-queue-sheet-orphan-rows-and-lock-timeout-owner-20261215.md) |
 | 2026-12-15 | 本機缺 synology-git-backend 預設身分設定檔，每次呼叫都要手動帶五個身分參數 | [close-check-rumi-item-20261215-183600-7e5c-backend-identity-config-missing-on-this-machine](items/close-check-rumi-item-20261215-183600-7e5c-backend-identity-config-missing-on-this-machine.md) |
-| 2026-12-15 | 多個 session 同步等 NAS 鎖耗時又耗用量：改成需求進表、單一處理者消化的非同步發布（outbox ref＋排隊表） | [todo-sgb-async-publish-outbox-single-drainer-20261215](items/todo-sgb-async-publish-outbox-single-drainer-20261215.md) |
+| 2026-12-15 | 多個 session 同步等 NAS 鎖耗時又耗用量：改成需求進表、單一處理者消化的非同步發布（outbox ref＋排隊表） | [todo-sgb-async-publish-outbox-single-drainer-20261215](items/todo-sgb-async-publish-outbox-single-drainer-20261215/item.md) |
 
 ## Blockers
 

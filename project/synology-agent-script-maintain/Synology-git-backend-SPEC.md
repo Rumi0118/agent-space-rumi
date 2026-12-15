@@ -43,7 +43,7 @@
 - 嚴格限制提交範圍，保留其他工作檔案。
 - 發布結果不明時先檢查實際狀態，不直接重試。
 - 不得把 `-Force` 當成一般故障排除手段。
-- 多台電腦同時發布時，先在 git 排隊試算表依 repo 先到先排，輪到才取 NAS 鎖；試算表無法使用時只靠 NAS 鎖發布並印出 WARN。每筆排隊列都記下結果，供日後除錯改進。
+- 多台電腦同時發布時，先在 git 排隊試算表依 repo 先到先排，輪到才取 NAS 鎖；改用非同步發布（§11）的 session 只登記、不取 NAS 鎖；試算表無法使用時只靠 NAS 鎖發布並印出 WARN。每筆排隊列都記下結果，供日後除錯改進。
 - git 排隊分頁共 A..M 十三欄；除 H「結果」短碼外，I「摘要」（失敗時結果訊息第一行，password／token 之類字串遮掉，最多 200 字，OK 列空白）、J「細節」（branch、base、commit、after）、K「持有時間」、L「工作識別」（環境變數 SGB_QUEUE_NOTE，最多 80 字）、M「版本」（sgb 版本）幫助日後看懂每一列；舊 8 欄 sheet 仍可讀，表頭就地升級。
 
 ### VERIFY
@@ -192,3 +192,8 @@ SpecPath 預設為 synology-agent-script-maintain 專案裡的本 SPEC；BaseRef
 Baseline mode. The backend still carries known violations, so the script has `-BaselineFile <subjects.txt>` (committed as `tests/spec-gate/baseline-subjects.txt`). Every MISMATCH line is followed by `SUBJECT <check-id> <subject>` lines; a subject is a stable content key (action name, field name, file name, or the trimmed text of a code line, never a line number). With `-BaselineFile` the script compares the current subjects with the baseline and prints `NEW <check-id> <subject>` (a violation the baseline does not list) and `STALE <check-id> <subject>` (a baseline entry that has stopped occurring). Exit codes: exit 3 when any NEW exists; exit 4 when STALE exists and NEW does not; exit 1 when MISMATCH lines remain but every one is baselined; exit 0 when zero MISMATCH lines remain and nothing is STALE; exit 2 for a usage error such as a missing baseline file. Without `-BaselineFile` the exit codes are the old ones (1 on any MISMATCH, 0 otherwise).
 
 Rule: before any change to `synology-git-backend.ps1` is published, run the script with the baseline file; the run must show neither NEW nor STALE. When a change fixes a baselined violation, remove its lines from `baseline-subjects.txt` in the same change (the baseline may only shrink; never add a line to hide a new violation, fix the backend instead). `tests/self/synology-git-backend-spec-gate-no-new.ps1` enforces this through `run-self-tests.ps1`: it fails on exit 2, 3 or 4.
+
+## 11. 非同步發布
+
+- ob-1：session 要發布時，只把需求登記到表格就結束，不取 NAS 鎖、不等待、不自己處理 git。證據：別人持有 NAS 鎖時登記，立即完成、無 LOCK_TIMEOUT。
+- ob-2：只有一個專門的處理者消化表格，照「同 repo 先到先排」處理每一筆、把結果寫回該列；發布完成仍照 §3 VERIFY 驗證。證據：登記 N 筆，N 筆都被處理、結果寫回對的那列。
