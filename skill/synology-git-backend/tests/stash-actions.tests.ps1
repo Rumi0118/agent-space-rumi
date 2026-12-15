@@ -29,12 +29,12 @@ $dj = $null; try { $dj = ($d | Select-Object -Last 1) | ConvertFrom-Json } catch
 Check 'describe is JSON' ($null -ne $dj)
 if ($dj) {
     foreach ($n in 'stash-list', 'stash-show', 'stash-drop') { Check "describe capabilities has $n" (@($dj.capabilities) -contains $n) }
-    Check 'describe version is 2.39.0' ($dj.version -match '^2.39.0$') "version=$($dj.version)"
+    Check 'describe version is 2.40.0' ($dj.version -match '^2.40.0$') "version=$($dj.version)"
 }
-Check 'header version v2.39.0' ($src -match '2.39.0')
-Check 'git-queue-sheet SgbQVersion 2.39.0' ([IO.File]::ReadAllText((Join-Path $dir 'git-queue-sheet.ps1')) -match "SgbQVersion\s*=\s*'2.39.0'")
-Check 'SKILL.md frontmatter version 2.39.0' ([IO.File]::ReadAllText((Join-Path $dir 'SKILL.md')) -match '(?s)^---.*?2.39.0.*?---')
-Check 'README.md has 2.39.0' ([IO.File]::ReadAllText((Join-Path $dir 'README.md')) -match '2.39.0')
+Check 'header version v2.40.0' ($src -match '2.40.0')
+Check 'git-queue-sheet SgbQVersion 2.40.0' ([IO.File]::ReadAllText((Join-Path $dir 'git-queue-sheet.ps1')) -match "SgbQVersion\s*=\s*'2.40.0'")
+Check 'SKILL.md frontmatter version 2.40.0' ([IO.File]::ReadAllText((Join-Path $dir 'SKILL.md')) -match '(?s)^---.*?2.40.0.*?---')
+Check 'README.md has 2.40.0' ([IO.File]::ReadAllText((Join-Path $dir 'README.md')) -match '2.40.0')
 
 # ---- fixture ----
 $seed = @{ 'README.md' = "seed`n"; 'f1.txt' = "s1`n"; 'f2.txt' = "s2`n"; 'f3.txt' = "s3`n"; 'f4.txt' = "s4`n"; 'f5.txt' = "s5`n" }

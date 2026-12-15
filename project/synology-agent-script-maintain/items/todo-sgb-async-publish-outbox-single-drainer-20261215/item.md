@@ -100,8 +100,8 @@
 ## State Tracker
 
 - 目前步驟：已 start；基準線完成（self-tests 38/38 綠、STATE 一致性 exit 0，無基準線紅）；Branch 已切分，尚未派發
-- Branch 表：1 sgb-outbox-spec（COMPLETE，3 項 RED→GREEN）、2 sgb-outbox-submit（COMPLETE，1 項 RED→GREEN）、3 sgb-outbox-drain（COMPLETE，1 項 RED→GREEN）、3 sgb-outbox-drain（待）、4 sgb-outbox-docs（待）
-- 下一步：派發 branch 4 sgb-outbox-docs（execute-target：target-20261215-sgb-outbox）；branch 3 已 COMPLETE
+- Branch 表：1 sgb-outbox-spec（COMPLETE，3 項 RED→GREEN）、2 sgb-outbox-submit（COMPLETE，1 項 RED→GREEN）、3 sgb-outbox-drain（COMPLETE，1 項 RED→GREEN）、4 sgb-outbox-docs（COMPLETE，1 項 RED→GREEN）、3 sgb-outbox-drain（待）、4 sgb-outbox-docs（待）
+- 下一步：finalize execute-target，接著最終檢查（check-references、自測、check-spec-map、check-gate-ready、/spec-check）與結案；branch 1-4 皆 COMPLETE
 - 備註：branch 完成時 sgb 自測曾因別的 session 同時寫共用 audit log 而誤紅，等空檔重試後 close-context 通過；檢查腳本放在 item 的 checks/ 資料夾
 
 ## Session Log
@@ -210,3 +210,4 @@ exit=0
 - 2026-12-15：基準線 sgb self-tests 38/38 綠、STATE 一致性 exit 0；Reuse／Plan／4 個 branch 寫入 item；branch 1（SPEC §11＋§3 EXECUTE 改寫）RED→GREEN→COMPLETE（audit 行 exec-20261215-sgb-outbox-spec，items=3）
 - 2026-12-15：branch 2（outbox-submit：thin bundle 傳 NAS temp＋表格新增「待處理」列，不取鎖）RED（對 HEAD 複本 7 項失敗）→GREEN→COMPLETE（audit 行 exec-20261215-sgb-outbox-submit items=1）；為讓 spec-gate 自測維持綠，同 branch 補了 SKILL/README 動作清單與計數 44、spec-gate 的 read-only 分類、兩個自測的計數字面值；版本升級與 outbox-drain 文件留給 branch 3/4。下一步：branch 3。
 - 2026-12-15：branch 3（outbox-drain：單一 drainer 依表格順序 fast-forward／cherry-pick 套用 bundle、push 並驗證已在上游、結果寫回各自那一列，衝突列標 FAIL:CONFLICT 不影響其他列）RED（對 HEAD 複本 9 項失敗）→GREEN→COMPLETE（audit 行 exec-20261215-sgb-outbox-drain items=1）；同 branch 補動作計數 45（SKILL/README/兩個自測）。下一步：branch 4（§4 動作表、版本 v2.40.0）。
+- 2026-12-15：branch 4（文件與版本：SKILL.md／README／SPEC §4 動作表寫入 outbox-submit／outbox-drain，版本統一 v2.40.0，含各版本釘選的測試）RED（對 HEAD 複本 7 項失敗）→GREEN→COMPLETE（audit 行 exec-20261215-sgb-outbox-docs items=1）；自測 38/38 綠。下一步：finalize target、最終檢查。
