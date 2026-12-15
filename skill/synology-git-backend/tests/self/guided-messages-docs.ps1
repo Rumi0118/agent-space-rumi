@@ -20,7 +20,7 @@ if ($queue -notmatch "SgbQVersion\s*=\s*'2\.39\.0'") { Write-Output 'FAIL: SgbQV
 if (-not $readme.Contains('v2.39.0')) { Write-Output 'FAIL: README.md lacks v2.39.0'; $bad++ }
 
 # docs explain the rule and name the test
-foreach ($needle in @('unexpanded shell variable', 'Example:', 'guided-messages.tests.ps1', '43 contract actions')) {
+foreach ($needle in @('unexpanded shell variable', 'Example:', 'guided-messages.tests.ps1', '44 contract actions')) {
     if (-not $skill.Contains($needle)) { Write-Output "FAIL: SKILL.md lacks '$needle'"; $bad++ }
 }
 foreach ($needle in @('guided-messages.tests.ps1', 'unexpanded shell variable', 'Example:')) {

@@ -206,7 +206,7 @@
 #   `git fetch --prune` on their own dev machine.
 #
 # INSTALLATION NOTE (Claude Code users):
-#   This script has 43 Actions x N -RemotePath / -LocalFile / -SshKey variants.
+#   This script has 44 Actions x N -RemotePath / -LocalFile / -SshKey variants.
 #   Without a wildcard allow rule, every distinct invocation triggers a new
 #   permission prompt and the allow list explodes.
 #   See SKILL.md ("Call convention") for the PowerShell(& "...\synology-git-backend.ps1" *)
@@ -468,7 +468,7 @@
 
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('stash-list','stash-show','stash-drop','status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref','realign-main-tree','reclaim-uploads','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','queue-hold','queue-release','record-note','sync-local-clone','init-identity-config','delete-bundle')]
+    [ValidateSet('stash-list','stash-show','stash-drop','status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref','realign-main-tree','reclaim-uploads','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','queue-hold','queue-release','record-note','sync-local-clone','init-identity-config','delete-bundle','outbox-submit')]
     [string]$Action,
 
     # Connection identity (mandatory except when Action = describe)
@@ -530,7 +530,7 @@ if ($Action -eq 'describe') {
     $meta = [ordered]@{
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
-        capabilities    = @('stash-list','stash-show','stash-drop','status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','git-queue-sheet','queue-hold','queue-release','git-queue-fail-detail','record-note','sync-local-clone','init-identity-config','delete-bundle')
+        capabilities    = @('stash-list','stash-show','stash-drop','status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','git-queue-sheet','queue-hold','queue-release','git-queue-fail-detail','record-note','sync-local-clone','init-identity-config','delete-bundle','outbox-submit')
         actions         = @((Get-Command $PSCommandPath).Parameters['Action'].Attributes | Where-Object { $_ -is [System.Management.Automation.ValidateSetAttribute] } | ForEach-Object { $_.ValidValues })
         version         = '2.39.0'
     }
@@ -1747,6 +1747,56 @@ if ($Action -eq 'record-note') {
             $nc = Invoke-SgbRecordNote -Repo $RemoteRoot -Summary $Summary -Detail $Detail -Result $rn
             Add-SgbSideEffect 'note-row-written'
             Write-SgbResult -Status 'COMPLETED' -Code $nc -SafeNext 'none'
+        }
+    } catch {
+        Write-SgbError -ErrorRecord $_
+    }
+    exit $script:SgbExit
+}
+
+# ---- outbox-submit (v2.40.0) -------------------------------------------------------------------------
+# Registers one publish request and returns at once: thin git bundle of -Commit (on top of the merge-base with <upstream>/<branch>) is
+# copied to a NAS temp dir outside the work tree, and one pending row (action outbox) is appended to the git queue sheet.
+# Takes no queue turn and no NAS lock, never touches the NAS main tree. The single drainer (outbox-drain) does the git work later.
+if ($Action -eq 'outbox-submit') {
+    try {
+        if (-not (Test-SgbQueueOn)) {
+            Write-SgbResult -Status 'BLOCKED' -Code 'QUEUE_OFF' -Message 'the git queue sheet is disabled (SGB_QUEUE=off); the outbox lives on it' -SafeNext 'unset SGB_QUEUE, then re-run outbox-submit'
+        } else {
+            if (-not $LocalRepo) { throw 'outbox-submit: -LocalRepo is required (path of the local clone). Example: -LocalRepo C:/Users/User/.claude/agent-space-rumi' }
+            if (-not $Commit -or $Commit -notmatch '^[0-9a-fA-F]{7,40}$') { throw 'outbox-submit: -Commit is required and must be a sha. Example: -Commit 0123456789abcdef0123456789abcdef01234567' }
+            $obBranch = if ($BranchName) { $BranchName } else { 'master' }
+            if ($obBranch -notmatch '^[A-Za-z0-9._/-]+$') { throw "outbox-submit: invalid branch name '$obBranch'" }
+            $lr = Resolve-LocalPath $LocalRepo
+            $full = Invoke-SgbLocalGit -Repo $lr -GitArgs @('rev-parse', '--verify', "$Commit^{commit}")
+            if ($full.Code -ne 0) { throw "outbox-submit: commit $Commit not found in $lr : $($full.Out)" }
+            $obSha = $full.Out
+            $mb = Invoke-SgbLocalGit -Repo $lr -GitArgs @('merge-base', $obSha, "$UpstreamRemote/$obBranch")
+            $obBase = if ($mb.Code -eq 0) { $mb.Out } else { '' }
+            $obId = [guid]::NewGuid().ToString('N').Substring(0, 12)
+            $obRef = "refs/sgb-outbox/$obId"
+            $obLocal = Join-Path ([IO.Path]::GetTempPath()) "sgb-outbox-$obId.bundle"
+            $mk = Invoke-SgbLocalGit -Repo $lr -GitArgs @('update-ref', $obRef, $obSha)
+            if ($mk.Code -ne 0) { throw "outbox-submit: cannot create $obRef : $($mk.Out)" }
+            try {
+                $bargs = @('bundle', 'create', $obLocal, $obRef); if ($obBase) { $bargs += "^$obBase" }
+                $bc = Invoke-SgbLocalGit -Repo $lr -GitArgs $bargs
+                if ($bc.Code -ne 0 -or -not (Test-Path -LiteralPath $obLocal)) { throw "outbox-submit: git bundle create failed: $($bc.Out)" }
+            } finally { [void](Invoke-SgbLocalGit -Repo $lr -GitArgs @('update-ref', '-d', $obRef)) }
+            try {
+                $obSan = $RemoteRoot -replace '[^a-zA-Z0-9]', '_'
+                $obDir = "/tmp/sgb-outbox-$obSan"
+                $obRemote = "$obDir/$obId.bundle"
+                [void](Invoke-SSH -RemoteCmd "mkdir -p '$obDir'" -Desc 'outbox mkdir')
+                $prevEAP = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+                try { & scp -o LogLevel=ERROR -P $Port -i $sshKeyPath $obLocal "${SshUser}@${RemoteHost}:${obRemote}"; $obScp = $LASTEXITCODE } finally { $ErrorActionPreference = $prevEAP }
+                if ($obScp -ne 0) { throw "outbox-submit: scp of the bundle failed (exit $obScp)" }
+            } finally { Remove-Item -LiteralPath $obLocal -ErrorAction SilentlyContinue }
+            $obTok = Invoke-SgbOutboxSubmit -Repo $RemoteRoot -Summary "outbox $obBranch $($obSha.Substring(0, 8))" -Detail "branch=$obBranch base=$obBase commit=$obSha bundle=$obRemote"
+            Add-SgbSideEffect "outbox row $obTok registered; bundle $obRemote on the NAS temp dir"
+            $script:SgbState.Commit = $obSha
+            Write-Output "OK outbox-submit: token $obTok commit $obSha branch $obBranch (pending; the drainer will publish it)."
+            Write-SgbResult -Status 'COMPLETED' -Code 'OK' -SafeNext "none; read the result on the sheet row $obTok"
         }
     } catch {
         Write-SgbError -ErrorRecord $_

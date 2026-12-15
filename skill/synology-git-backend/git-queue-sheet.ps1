@@ -25,6 +25,7 @@ $script:SgbQL = @{
     Hold   = New-SgbQText @(0x6301, 0x6709)
     Done   = New-SgbQText @(0x5B8C, 0x6210)
     Stale  = New-SgbQText @(0x903E, 0x6642)
+    Pending = New-SgbQText @(0x5F85, 0x8655, 0x7406)
     Header = @(
         (New-SgbQText @(0x865F, 0x78BC, 0x724C)), (New-SgbQText @(0x6A5F, 0x5668)), 'repo', (New-SgbQText @(0x52D5, 0x4F5C)),
         (New-SgbQText @(0x72C0, 0x614B)), (New-SgbQText @(0x9032, 0x5834, 0x6642, 0x9593)), (New-SgbQText @(0x5FC3, 0x8DF3)),
@@ -615,4 +616,21 @@ function Invoke-SgbRecordNote {
     }
     if ($q.Down) { Add-SgbQBacklog $Result $x; return 'SHEET_DOWN' }
     return 'NOTE_RECORDED'
+}
+
+function Invoke-SgbOutboxSubmit {
+    # outbox-submit: append one pending row (action outbox, status Pending, J = branch=/base=/commit=/bundle=) and return the token.
+    # Takes no queue turn and no NAS lock. A sheet error is not hidden: it throws, so the caller reports it and the bundle is not orphaned silently.
+    param([string]$Repo, [string]$Summary, [string]$Detail)
+    $q = $script:SgbQ
+    $q.On = $true; $q.Token = (New-SgbQToken); $q.External = $false; $q.Repo = $Repo; $q.Action = 'outbox'
+    $q.Enter = Get-SgbQNow; $q.Finished = $false
+    $sum = ((Hide-SgbQSecret $Summary) -replace '\s+', ' ').Trim()
+    if ($sum.Length -gt 200) { $sum = $sum.Substring(0, 200) }
+    $det = ((Hide-SgbQSecret $Detail) -replace '\s+', ' ').Trim()
+    if ($det.Length -gt 1000) { $det = $det.Substring(0, 1000) }
+    $x = [pscustomobject]@{ I = $sum; J = $det; K = ''; L = (Get-SgbQNote); M = $script:SgbQVersion }
+    [void](Get-SgbQRows)
+    Write-SgbQOwnRow $null $script:SgbQL.Pending '' $x
+    return $q.Token
 }
