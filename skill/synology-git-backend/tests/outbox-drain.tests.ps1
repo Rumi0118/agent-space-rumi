@@ -49,6 +49,12 @@ function Get-Rows([string]$Path) { $r = Read-Sheet $Path; return @($r.ToArray())
 function Submit($Fx, $Env, [string]$Sha) {
     return (Invoke-FixtureBackend -Fixture $Fx -Backend $backend -Action outbox-submit -BackendArgs @('-LocalRepo', $Fx.Clone, '-Commit', $Sha, '-BranchName', 'master') -Env $Env)
 }
+function Set-Lock($Fx, [bool]$Held) {
+    $san = $Fx.RemoteRoot -replace '[^a-zA-Z0-9]', '_'
+    $bash = Get-OfflineGitBash
+    if ($Held) { & $bash -c "mkdir -p '/tmp/.sgb-lock-$san' && printf '%s' other-session:1:1:abcd1234 > '/tmp/.sgb-lock-$san/owner'" | Out-Null }
+    else { & $bash -c "rm -f '/tmp/.sgb-lock-$san/owner'; rmdir '/tmp/.sgb-lock-$san' 2>/dev/null; true" | Out-Null }
+}
 function Reset-Client($Fx) { Invoke-OfflineGit $Fx.Clone reset -q --hard origin/master | Out-Null }
 function New-FileCommit($Fx, [string]$Name, [string]$Text) {
     [IO.File]::WriteAllText((Join-Path $Fx.Clone $Name), $Text)
@@ -66,9 +72,11 @@ try {
     $sheet = Join-Path $fx.Root 'od-sheet.json'
     $qe = @{ SGB_QUEUE_FAKE_FILE = $sheet; SGB_QUEUE_POLL_SEC = '1'; SGB_QUEUE_BACKLOG = (Join-Path $fx.Root 'od-backlog.jsonl') }
     # three requests from three sessions, all based on the same upstream tip: A and B are independent, C conflicts with A
+    Set-Lock $fx $true   # submit now tries the lock and would drain: another session holds it while the requests are registered
     $shaA = New-FileCommit $fx 'README.md' "from A`n"; $rA = Submit $fx $qe $shaA; Reset-Client $fx
     $shaB = New-FileCommit $fx 'b.txt' "from B`n"; $rB = Submit $fx $qe $shaB; Reset-Client $fx
     $shaC = New-FileCommit $fx 'README.md' "from C`n"; $rC = Submit $fx $qe $shaC; Reset-Client $fx
+    Set-Lock $fx $false
     Check 'R0 three submits registered' ($rA.ExitCode -eq 0 -and $rB.ExitCode -eq 0 -and $rC.ExitCode -eq 0) "$(Txt $rA) $(Txt $rB) $(Txt $rC)"
     $pend = @((Get-Rows $sheet) | Where-Object { $_.Action -eq 'outbox' -and $_.Status -eq $QL.Pending })
     Check 'R1 three pending rows before the drain' ($pend.Count -eq 3) "n=$($pend.Count)"

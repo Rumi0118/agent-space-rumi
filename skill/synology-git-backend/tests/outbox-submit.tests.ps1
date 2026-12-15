@@ -64,11 +64,11 @@ try {
     $sw.Stop()
     $res = Get-Result $r
     Check 'S1 submit while another holds the lock: exit 0 COMPLETED, no LOCK_TIMEOUT' ($r.ExitCode -eq 0 -and $res -and $res.status -eq 'COMPLETED' -and (Txt $r) -notmatch 'LOCK_TIMEOUT') "exit=$($r.ExitCode) $(Txt $r)"
-    $rows = @(Read-Sheet $sheet | Where-Object { $_.Action -eq 'outbox' })
+    $rows = @((Read-Sheet $sheet).ToArray() | Where-Object { $_.Action -eq 'outbox' })
     Check 'S2 exactly one outbox row, status pending' ($rows.Count -eq 1 -and $rows[0].Status -eq $QL.Pending) "n=$($rows.Count)"
     Check 'S3 row detail names the commit and the branch' ($rows.Count -eq 1 -and $rows[0].Detail -match $sha -and $rows[0].Detail -match 'branch=master')
     $calls = @(Get-FixtureStubCalls $fx)
-    Check 'S4 no ssh call touched the NAS lock or the main tree' (@($calls | Where-Object { $_ -match 'sgb-lock|git -C|cd .*&& git' }).Count -eq 0) ($calls -join ' ; ')
+    Check 'S4 no ssh call touched the NAS main tree (the one lock try is allowed)' (@($calls | Where-Object { $_ -match 'git -C|cd .*&& git' }).Count -eq 0) ($calls -join ' ; ')
     $bpath = if ($rows.Count -eq 1 -and $rows[0].Detail -match 'bundle=(\S+)') { $Matches[1] } else { '' }
     $local = if ($bpath) { Join-Path ([IO.Path]::GetTempPath()) ($bpath.Substring(5) -replace '/', '\') } else { '' }
     Check 'S5 the bundle is on the NAS temp dir and verifies' ($local -and (Test-Path -LiteralPath $local) -and (Test-BundleOk $fx.Clone $local)) "bundle=$bpath"

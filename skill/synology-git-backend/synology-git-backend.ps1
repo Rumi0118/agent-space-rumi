@@ -563,6 +563,14 @@ if ($Action -eq 'init-identity-config') {
 # stdout line is the 12-field JSON result and the process exit code follows the status one-to-one:
 # COMPLETED 0, ALREADY_SYNCED 0, FAILED 1, BLOCKED 2, PARTIAL 3. There is no second result-output path.
 $script:SgbObSeen = @{}; $script:SgbObDid = $false; $script:SgbObTry = $false
+function Initialize-SgbObTryOnce {
+    # ob-1 / ob-3: the next pass through the lock section tries the NAS lock exactly once (no wait) and starts from a clean queue state.
+        $script:SgbObTry = $true
+    $script:SgbQ.On = $false; $script:SgbQ.Token = ''; $script:SgbQ.External = $false; $script:SgbQ.Down = $false
+    $script:SgbQ.LastBeat = [datetime]::MinValue; $script:SgbQ.Repo = ''; $script:SgbQ.Action = ''; $script:SgbQ.Status = ''
+    $script:SgbQ.Finished = $false; $script:SgbQ.Enter = ''; $script:SgbQ.Held = ''; $script:SgbQ.DownWhy = ''
+    $script:SgbQ.Codes.Clear()
+}
 $mutatingActions = @('outbox-drain', 'delete-bundle', 'stash-drop', 'write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue', 'merge-ff', 'fetch-upstream-ref', 'realign-main-tree', 'reclaim-uploads', 'push-branch', 'snapshot-backup', 'archive-branch', 'bundle-branch', 'retire-branch', 'sync-local-clone')
 $script:SgbState = @{ Commit = $null; Published = $false; Verified = $false; Noop = $false; Partial = $false; Branch = $null; SideEffects = (New-Object System.Collections.ArrayList) }
 $script:SgbExit = 0
@@ -1757,10 +1765,11 @@ if ($Action -eq 'record-note') {
     exit $script:SgbExit
 }
 
+$obRegistered = $false
 # ---- outbox-submit (v2.40.0) -------------------------------------------------------------------------
 # Registers one publish request and returns at once: thin git bundle of -Commit (on top of the merge-base with <upstream>/<branch>) is
 # copied to a NAS temp dir outside the work tree, and one pending row (action outbox) is appended to the git queue sheet.
-# Takes no queue turn and no NAS lock, never touches the NAS main tree. The single drainer (outbox-drain) does the git work later.
+# Registering takes no queue turn and no NAS lock and never touches the NAS main tree; afterwards it tries the NAS lock once (no wait) and, when it gets it, drains like outbox-drain does (SPEC section 11 ob-1, ob-2).
 if ($Action -eq 'outbox-submit') {
     try {
         if (-not (Test-SgbQueueOn)) {
@@ -1800,11 +1809,17 @@ if ($Action -eq 'outbox-submit') {
             $script:SgbState.Commit = $obSha
             Write-Output "OK outbox-submit: token $obTok commit $obSha branch $obBranch (pending; the drainer will publish it)."
             Write-SgbResult -Status 'COMPLETED' -Code 'OK' -SafeNext "none; read the result on the sheet row $obTok"
+            $obRegistered = $true
         }
     } catch {
         Write-SgbError -ErrorRecord $_
     }
-    exit $script:SgbExit
+    # ob-1 / ob-2: registered. Try the NAS lock exactly once (never wait): lock free -> this call is the drainer and falls through to
+    # the generic lock section and the outbox-drain action; lock held -> finish now, the holder drains the row (no LOCK_TIMEOUT).
+    if (-not $obRegistered -or $DryRun -or $script:SgbExit) { exit $script:SgbExit }
+    $Action = 'outbox-drain'
+    $LockTimeoutSec = 0
+    Initialize-SgbObTryOnce
 }
 
 # ---- Remote lock (v2.6.0+) ------------------------------------------------
@@ -3664,11 +3679,7 @@ if ($Action -eq 'outbox-drain' -and $script:SgbObDid -and -not $DryRun) {
     $obLeft = @(Get-SgbOutboxPending $RemoteRoot | Where-Object { -not $script:SgbObSeen.ContainsKey($_.Token) })
     if ($obLeft.Count -gt 0) {
         $LockTimeoutSec = 0
-        $script:SgbObTry = $true
-        $script:SgbQ.On = $false; $script:SgbQ.Token = ''; $script:SgbQ.External = $false; $script:SgbQ.Down = $false
-        $script:SgbQ.LastBeat = [datetime]::MinValue; $script:SgbQ.Repo = ''; $script:SgbQ.Action = ''; $script:SgbQ.Status = ''
-        $script:SgbQ.Finished = $false; $script:SgbQ.Enter = ''; $script:SgbQ.Held = ''; $script:SgbQ.DownWhy = ''
-        $script:SgbQ.Codes.Clear()
+        Initialize-SgbObTryOnce
         $QueueToken = ''
         $obAgain = $true
     }
