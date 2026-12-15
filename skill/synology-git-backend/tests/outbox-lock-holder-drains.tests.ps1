@@ -108,6 +108,27 @@ $null = Invoke-Scenario 'E' 'HEAD:refs/heads'
 $resF = Invoke-Scenario 'F' 'then rm -rf'
 Check 'F-6 the second round after the release reports its own result (two drain results)' (@($resF | Where-Object { $_.action -eq 'outbox-drain' }).Count -ge 2) "n=$(@($resF).Count)"
 
+# G: ob-2/ob-3 -- an ordinary mutating call that held the lock is a lock holder too: after it released the lock it hands the pending row
+# to a quiet drain; its own result stays the last stdout line and its exit code is its own
+$fxG = New-OfflineFixture -SeedFiles @{ 'README.md' = "seed`
+" } -Name 'lhg'
+try {
+    $sheetG = Join-Path $fxG.Root 'g-sheet.json'
+    $qeG = @{ SGB_QUEUE_FAKE_FILE = $sheetG; SGB_QUEUE_POLL_SEC = '1'; SGB_QUEUE_BACKLOG = (Join-Path $fxG.Root 'g-backlog.jsonl') }
+    Set-Lock $fxG $true
+    $shaG = New-FileCommit $fxG 'g.txt' "from G`n"; $rG = Submit $fxG $qeG $shaG; Reset-Client $fxG
+    Set-Lock $fxG $false
+    Check 'G-0 the row is registered and pending' ($rG.ExitCode -eq 0 -and @((Get-OutboxRows $sheetG) | Where-Object { $_.Status -eq $QL.Pending }).Count -eq 1) (Txt $rG)
+    $lf = Join-Path $fxG.Root 'w.txt'; [IO.File]::WriteAllText($lf, "written`n")
+    $rw = Invoke-FixtureBackend -Fixture $fxG -Backend $backend -Action write -BackendArgs @('-RemotePath', 'w.txt', '-LocalFile', $lf, '-Message', 'write w') -Env $qeG
+    $resW = @(Get-Results $rw)
+    $rowG = @(Get-OutboxRows $sheetG | Where-Object { $_.Detail -match $shaG })[0]
+    Check 'G-1 the ordinary call keeps its own result as the last result line and exit code 0' ($rw.ExitCode -eq 0 -and $resW.Count -ge 1 -and $resW[-1].action -eq 'write') "exit=$($rw.ExitCode) $(Txt $rw)"
+    Check 'G-2 the pending row was drained by the lock holder after its release' ($rowG -and $rowG.Status -eq $QL.Done -and $rowG.Result -match '^done [0-9a-f]{40}$') "row=$($rowG.Status) $($rowG.Result) :: $(Txt $rw)"
+    $subG = @(Invoke-OfflineGit $fxG.Upstream log --format=%s master) -join ','
+    Check 'G-3 upstream has the drained commit' ($subG -match 'edit g.txt') $subG
+} finally { Remove-OfflineFixture $fxG }
+
 if ($fails -gt 0) { Write-Output "FAIL: $fails check(s) failed"; exit 1 }
 Write-Output 'OUTBOX-LOCK-HOLDER-DRAINS-TESTS: all ok'
 exit 0

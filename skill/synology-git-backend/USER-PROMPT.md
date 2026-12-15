@@ -392,6 +392,10 @@ todo-sgb-sync-local-clone-and-record-note-20261119.md
 
 ## 2026-12-16 (todo-sgb-outbox-lock-holder-drains-20261215, v2.41.0)
 
+> 由一個 session 排隊消化
+> 這個實務上我怎麼呼叫還是他會自己處理
+> /initiative
+
 > 還要考慮現在會有很多台電腦會登記
 > 也不一定哪一台電腦會有那個處理的 session
 > 這些都要考量進去

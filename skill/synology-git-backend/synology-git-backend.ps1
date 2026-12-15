@@ -572,6 +572,8 @@ function Initialize-SgbObTryOnce {
     $script:SgbQ.Finished = $false; $script:SgbQ.Enter = ''; $script:SgbQ.Held = ''; $script:SgbQ.DownWhy = ''
     $script:SgbQ.Codes.Clear()
 }
+# A quiet drain started by another lock holder (ob-2) only tries the lock once.
+if ($env:SGB_OB_TRY -eq '1' -and $Action -eq 'outbox-drain') { Initialize-SgbObTryOnce }
 $mutatingActions = @('outbox-drain', 'delete-bundle', 'stash-drop', 'write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue', 'merge-ff', 'fetch-upstream-ref', 'realign-main-tree', 'reclaim-uploads', 'push-branch', 'snapshot-backup', 'archive-branch', 'bundle-branch', 'retire-branch', 'sync-local-clone')
 $script:SgbState = @{ Commit = $null; Published = $false; Verified = $false; Noop = $false; Partial = $false; Branch = $null; SideEffects = (New-Object System.Collections.ArrayList) }
 $script:SgbExit = 0
@@ -3686,3 +3688,16 @@ if ($Action -eq 'outbox-drain' -and $script:SgbObDid -and -not $DryRun) {
     }
 }
 } while ($obAgain)
+# ob-2/ob-3: any other mutating call that held the lock is a lock holder too. After it released the lock (its own result is already
+# printed, its exit code is not touched) it looks at the table and, when rows are pending, hands them to one quiet outbox-drain
+# that tries the lock once. Output of that drain is discarded, so the caller still sees its own result JSON as the last line.
+if ($Action -in $mutatingActions -and $Action -notin @('outbox-submit', 'outbox-drain') -and -not $localOnlyAction -and -not $DryRun -and $lockToken -and $env:SGB_OB_TRY -ne '1') {
+    try {
+        if ((Test-SgbQueueOn) -and @(Get-SgbOutboxPending $RemoteRoot).Count -gt 0) {
+            $obArgs = @{ Action = 'outbox-drain'; LockTimeoutSec = 0 }
+            foreach ($k in 'RemoteHost', 'Port', 'SshUser', 'SshKey', 'RemoteRoot', 'UpstreamRemote') { if ($PSBoundParameters.ContainsKey($k)) { $obArgs[$k] = $PSBoundParameters[$k] } }
+            $env:SGB_OB_TRY = '1'
+            try { $null = & $PSCommandPath @obArgs *>&1 } finally { Remove-Item Env:\SGB_OB_TRY -ErrorAction SilentlyContinue }
+        }
+    } catch { }
+}
