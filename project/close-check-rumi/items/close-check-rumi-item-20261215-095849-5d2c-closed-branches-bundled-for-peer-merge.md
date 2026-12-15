@@ -28,3 +28,8 @@ wip 分支那 2 行屬他人未發布的治理資產編輯（SKILL.md／README�
 3. agent-space-rumi 那個 bundle 沒有內容差異，可直接封存本 item 的該條；兩條都完成後封存本 item。
 
 相關：[[close-check-rumi-item-20261127-101800-e4d4-agent-workspace-no-local-clone-branches-unchecked]]
+
+## 補記 2026-12-15 18:3x（/git-fix，機器 User 帳號）
+
+- agent-framework 的 wip/peer-unpublished-20261214（adfe0faf）在這台機器的本機 clone 仍存在，`git-sync-branches` 又把它同步回三層；branch-absorb.py 量測 1/6 行已吸收、merge-tree 衝突，主線已有 project-item-classify 索引列與 project-systematize v0.3.7（後續版本）。已再以 `git-delete-branches -Bundle` 關閉，bundle：`/home/jenkins/git-bundles/agent-framework/wip__peer-unpublished-20261214-adfe0faf3c30.bundle`。原工作 item（agent-workspace `asset-maintenance/archive/done-project-systematize-spec-state-boundary-20261214`）已 done，這 1 行差異很可能已被取代，建議照上方第 1 點核對後封存。
+- 同一輪 agent-framework 的 backup/pre-b3r-align-20261215（d4415ac，100% 吸收）已直接刪除。
