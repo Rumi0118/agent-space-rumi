@@ -77,7 +77,7 @@ v2.40.0 的 `outbox-submit` 和 `outbox-drain` 都要手動呼叫：沒有排程
 
 ## State Tracker
 
-- 目前步驟：branch 3 COMPLETE，進行 branch 4 sgb-lhd-docs
+- 目前步驟：branch 4 COMPLETE，進行最終檢查
 - Branch 表：
 
 | # | branch | 狀態 |
@@ -85,9 +85,9 @@ v2.40.0 的 `outbox-submit` 和 `outbox-drain` 都要手動呼叫：沒有排程
 | sgb-lhd-spec | sgb-lhd-spec | COMPLETE |
 | sgb-lhd-drain | sgb-lhd-drain | COMPLETE |
 | sgb-lhd-submit | sgb-lhd-submit | COMPLETE |
-| sgb-lhd-docs | sgb-lhd-docs | 待辦 |
+| sgb-lhd-docs | sgb-lhd-docs | COMPLETE |
 
-- 下一步：branch 4 new-context → RED → 同步 SKILL.md/README/版本/capabilities/spec-gate baseline/USER-PROMPT.md → GREEN → close-context
+- 下一步：check-references → check-gate-ready → fresh /spec-check → 收尾封存
 - 備註：無
 
 ## Session Log
@@ -161,3 +161,4 @@ Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/proje
 exit=0
 - 2026-12-16：branch 2 COMPLETE（outbox-drain 消化到空、放鎖後重查再試鎖；RED 6 FAIL→GREEN：lock-holder-drains／drain／submit／docs 四組全 ok）。backend 改動在 skill/synology-git-backend（junction），隨本 commit 一併進 repo。
 - 2026-12-16：branch 3 COMPLETE（outbox-submit 登記後試鎖一次：拿到鎖就消化含自己的列、他人持鎖立即結束不報 LOCK_TIMEOUT；RED 2 FAIL→GREEN 五組測試全 ok；順帶修 outbox-submit.tests 既有的列讀取寫法，多列時會誤判）。
+- 2026-12-16：branch 4 COMPLETE（版本 v2.41.0：backend／git-queue-sheet／SKILL／README／USER-PROMPT 同步，七個版本釘住測試改 2.41.0；RED D4、D5 FAIL→GREEN 十組測試＋self-tests 38/38；順帶刪掉 SKILL.md 開頭誤混入的兩行 git 雜訊，stash-actions 測試因此恢復）。

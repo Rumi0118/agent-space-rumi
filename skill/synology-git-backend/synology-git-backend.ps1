@@ -1,6 +1,7 @@
-# synology-git-backend.ps1  (v2.40.0)
+# synology-git-backend.ps1  (v2.41.0)
 #
-# v2.40.0 (async publish outbox): outbox-submit registers a publish request (thin bundle to a NAS temp dir + one pending row on the queue sheet, no NAS lock, no wait); outbox-drain is the single drainer that applies pending rows oldest first (fast-forward or cherry-pick), pushes, verifies, and writes each result to its own row (done <sha> | FAIL:<CODE> <reason>).
+# v2.41.0 (lock holder drains): there is no dedicated drainer; whoever holds the NAS lock is the drainer. outbox-submit now tries the NAS lock exactly once after registering (no wait; held by another = finish at once, no LOCK_TIMEOUT, the holder drains the row); outbox-drain works the pending rows until none is left before it releases the lock and, after the release, re-checks the sheet and tries the lock once more.
+# v2.40.0 (async publish outbox): outbox-submit registers a publish request (thin bundle to a NAS temp dir + one pending row on the queue sheet, no NAS lock, no wait); outbox-drain applies pending rows oldest first (fast-forward or cherry-pick), pushes, verifies, and writes each result to its own row (done <sha> | FAIL:<CODE> <reason>).
 #
 # v2.39.0 (guided messages): caller-error messages carry an example and a next step, no new blocking. -LocalFile not found with an unexpanded shell variable
 # in the path adds a hint plus "Example: -LocalFile ..."; sync-local-clone missing -LocalRepo / -Commit and a bundle-branch -BranchName without @sha name the fix. Codes and exit codes unchanged.
@@ -534,7 +535,7 @@ if ($Action -eq 'describe') {
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
         capabilities    = @('stash-list','stash-show','stash-drop','status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','git-queue-sheet','queue-hold','queue-release','git-queue-fail-detail','record-note','sync-local-clone','init-identity-config','delete-bundle','outbox-submit','outbox-drain')
         actions         = @((Get-Command $PSCommandPath).Parameters['Action'].Attributes | Where-Object { $_ -is [System.Management.Automation.ValidateSetAttribute] } | ForEach-Object { $_.ValidValues })
-        version         = '2.40.0'
+        version         = '2.41.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
@@ -3076,7 +3077,7 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
     }
 
     'outbox-drain' {
-        # The single drainer of the async publish outbox (SPEC section 11 ob-2). Holds the queue + lock like any mutating
+        # The drain of the async publish outbox (SPEC section 11 ob-2, ob-3): the lock holder drains. Holds the queue + lock like any mutating
         # action, so a second drainer waits and then finds nothing pending. Pending outbox rows of this repo are worked
         # oldest first: fast-forward or cherry-pick the bundle onto the NAS main tree, push to upstream, verify, and write
         # the outcome back to the submitter's own row (done <sha> | FAIL:<CODE> <reason>). A row that fails never stops the others.

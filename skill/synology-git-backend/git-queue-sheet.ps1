@@ -33,7 +33,7 @@ $script:SgbQL = @{
         (New-SgbQText @(0x6458, 0x8981)), (New-SgbQText @(0x7D30, 0x7BC0)), (New-SgbQText @(0x6301, 0x6709, 0x6642, 0x9593)),
         (New-SgbQText @(0x5DE5, 0x4F5C, 0x8B58, 0x5225)), (New-SgbQText @(0x7248, 0x672C)))
 }
-$script:SgbQVersion = '2.40.0'
+$script:SgbQVersion = '2.41.0'
 $script:SgbQStaleSec = 600
 $script:SgbQBeatSec = 60
 $script:SgbQDefaultSheet = '16hxfbz5j4kWqgimnzrCbcQAGCzTOnHu'

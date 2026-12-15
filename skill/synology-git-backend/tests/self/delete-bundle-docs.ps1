@@ -13,14 +13,14 @@ $be     = Read-Utf8 'synology-git-backend.ps1'
 $queue  = Read-Utf8 'git-queue-sheet.ps1'
 
 # SKILL.md: English text, frontmatter version, action count
-if ($skill -notmatch '(?m)^version: v2\.40\.0\s*$') { Write-Output 'FAIL: SKILL.md frontmatter version is not v2.40.0'; $bad++ }
+if ($skill -notmatch '(?m)^version: v2\.41\.0\s*$') { Write-Output 'FAIL: SKILL.md frontmatter version is not v2.41.0'; $bad++ }
 foreach ($needle in @('delete-bundle', '-BundleName', '-ConfirmDelete', 'CONFIRM_REQUIRED', 'NOT_FOUND', '45 contract actions')) {
     if (-not $skill.Contains($needle)) { Write-Output "FAIL: SKILL.md lacks '$needle'"; $bad++ }
 }
 
 # README.md: action, count and version (the count wording is built from code points: ge-qi-yue-dong-zuo)
 $cnt = '45 ' + [string]::new([char[]]@(0x500B, 0x5951, 0x7D04, 0x52D5, 0x4F5C))
-foreach ($needle in @('delete-bundle', $cnt, 'v2.40.0')) {
+foreach ($needle in @('delete-bundle', $cnt, 'v2.41.0')) {
     if (-not $readme.Contains($needle)) { Write-Output "FAIL: README.md lacks '$needle'"; $bad++ }
 }
 
@@ -28,17 +28,17 @@ foreach ($needle in @('delete-bundle', $cnt, 'v2.40.0')) {
 if (-not $prompt.Contains('nas-git-bundle-delete-action-20261126')) { Write-Output 'FAIL: USER-PROMPT.md lacks the verbatim entry of the delete-bundle item'; $bad++ }
 
 # versions in the script, the describe block and the queue sheet
-if (-not $be.StartsWith('# synology-git-backend.ps1  (v2.40.0)')) { Write-Output 'FAIL: backend header is not v2.40.0'; $bad++ }
-if ($be -notmatch "version\s*=\s*'2\.40\.0'") { Write-Output 'FAIL: describe version is not 2.40.0'; $bad++ }
-if ($queue -notmatch "SgbQVersion\s*=\s*'2\.40\.0'") { Write-Output 'FAIL: SgbQVersion is not 2.40.0'; $bad++ }
+if (-not $be.StartsWith('# synology-git-backend.ps1  (v2.41.0)')) { Write-Output 'FAIL: backend header is not v2.41.0'; $bad++ }
+if ($be -notmatch "version\s*=\s*'2\.41\.0'") { Write-Output 'FAIL: describe version is not 2.41.0'; $bad++ }
+if ($queue -notmatch "SgbQVersion\s*=\s*'2\.41\.0'") { Write-Output 'FAIL: SgbQVersion is not 2.41.0'; $bad++ }
 
-# the version-pinned tests moved to 2.40.0
+# the version-pinned tests moved to 2.41.0
 foreach ($t in @('git-queue-sheet.tests.ps1', 'identity-config-init.tests.ps1', 'stash-actions.tests.ps1', 'sync-local-clone-record-note.tests.ps1')) {
     $txt = Read-Utf8 ('tests\' + $t)
     if ($txt.Contains('2.37.0') -or $txt -match '2\.37\.0|v2\\\.37') { Write-Output "FAIL: tests\$t still pins 2.37.0"; $bad++ }
-    if ($txt -notmatch '2\.40\.0|2\\\.38') { Write-Output "FAIL: tests\$t does not pin 2.40.0"; $bad++ }
+    if ($txt -notmatch '2\.41\.0|2\\\.38') { Write-Output "FAIL: tests\$t does not pin 2.41.0"; $bad++ }
 }
 
 if ($bad) { exit 1 }
-Write-Output 'OK delete-bundle documented, versions 2.40.0'
+Write-Output 'OK delete-bundle documented, versions 2.41.0'
 exit 0

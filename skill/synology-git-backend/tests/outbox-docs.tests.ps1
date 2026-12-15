@@ -16,6 +16,8 @@ $rd = ReadUtf8 (Join-Path $assetDir 'README.md')
 Check 'D1 SKILL.md describes both outbox actions' ($sk.Contains('outbox-submit') -and $sk.Contains('outbox-drain') -and $sk.Contains('FAIL:CONFLICT'))
 Check 'D2 README.md lists both outbox actions' ($rd.Contains('outbox-submit') -and $rd.Contains('outbox-drain'))
 Check 'D3 describe capabilities list both outbox actions' ($be -match "capabilities\s*=\s*@\([^)]*'outbox-submit'[^)]*'outbox-drain'")
+Check 'D4 SKILL.md and README.md describe the lock-holder-drains rule and v2.41.0' ($sk -match 'lock holder' -and $sk -match 'v2\.41\.0' -and $rd -match 'lock holder' -and $rd -match 'v2\.41\.0')
+Check 'D5 backend header and describe carry 2.41.0 and the rule' ($be.StartsWith('# synology-git-backend.ps1  (v2.41.0)') -and $be -match "version\s*=\s*'2\.41\.0'" -and $qs -match "SgbQVersion\s*=\s*'2\.41\.0'" -and $be -match 'lock holder')
 if ($fails -gt 0) { Write-Output "FAIL: $fails check(s) failed"; exit 1 }
 Write-Output 'OUTBOX-DOCS-TESTS: all ok'
 exit 0

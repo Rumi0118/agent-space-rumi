@@ -389,3 +389,15 @@ todo-sgb-sync-local-clone-and-record-note-20261119.md
 > 我的原本想法是，所有 session 都不處理 git 相關事務
 > 全部都登記到表格
 > 只有一個專門處理的 session 負責消化表格
+
+## 2026-12-16 (todo-sgb-outbox-lock-holder-drains-20261215, v2.41.0)
+
+> 還要考慮現在會有很多台電腦會登記
+> 也不一定哪一台電腦會有那個處理的 session
+> 這些都要考量進去
+> 不然就是第一個開始處理持鎖的就是負責消化的 session
+> 一直消化到沒有東西消化再處理
+> 幫我規畫一下這樣的作法可不可行
+> /initiative /simply-check
+
+> 好 建成 item 並用 /project-run 執行
