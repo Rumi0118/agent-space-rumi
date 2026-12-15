@@ -286,7 +286,7 @@
 | 2026-12-04 | 2026-12-04 gate-qa round 3 PASS (18/18 yes); guided messages v2.39.0, FAIL list collected | [archive/done-office-sheet-tid16-fail-collect-and-prevent-20261128/item.md](archive/done-office-sheet-tid16-fail-collect-and-prevent-20261128/item.md) |
 | 2026-12-15 | 2026-12-15 final check round 2 all yes, SPEC 11 ob-1/ob-2, sgb v2.40.0 | [archive/done-sgb-async-publish-outbox-single-drainer-20261215/item.md](archive/done-sgb-async-publish-outbox-single-drainer-20261215/item.md) |
 
-## 待辦索引表（91 項）
+## 待辦索引表（92 項）
 
 排序（2026-11-27 review-5／review-7）：【首要】permissions-organize 排第一（使用者指定首要；review-7 已寫執行指示並授權），其後依序為下表各列。
 
