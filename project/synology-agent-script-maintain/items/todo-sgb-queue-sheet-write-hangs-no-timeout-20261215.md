@@ -20,3 +20,44 @@
 驗收：模擬 queue sheet 端無回應（或刻意佔住同一個 row 超過正常心跳間隔）後呼叫 `write`／`write-commit`／`publish`，在 `-LockTimeoutSec` 到期的合理誤差內（例如 +30 秒緩衝）必定印出 `FAIL` 並回傳 JSON，不會無訊息掛住超過逾時值一倍以上。
 
 範圍外：不是要在呼叫端（agent/session）加更多輪詢等待邏輯去「猜」卡住與否；根因必須在 script 內部補上逾時與錯誤回報，讓行為對呼叫端透明、可預期。
+
+---
+
+## 追加發現（2026-12-15，來源：`/git-fix` 處理 `agent-space-rumi` 卡住）
+
+重現場景：對 `agent-space-rumi` 跑 `-Action merge-ff -BranchName origin/master`，印出 `QUEUE: marked stale row 10206-DT-016:14152:c9ed12a4 (no heartbeat for over 600 s)` 後，又印出 `=== git merge --ff-only origin/master (on master) ===`，接著完全無輸出、卡住超過 4 分鐘。事後用唯讀的 `nas-rev-sync` 確認 merge 其實已經成功（NAS HEAD 已對齊 upstream `2ae9068...`，`ahead:0 behind:0 dirty:false`）——代表卡住發生在 merge 完成「之後」的收尾／鎖釋放階段，操作本體沒有失敗，是回報路徑卡死。
+
+接著對同一個 repo 重試 `push-files`（`-LockTimeoutSec 300`）上傳新 item 檔案，這次正常印出 `QUEUE: waiting behind 10206-DT-016:6520:fb5feb23 in the git queue sheet`，但等了超過 330 秒（已超過 `-LockTimeoutSec 300`）仍未印出 `FAIL`，再次重現本 item 原本描述的「逾時不回報」現象。
+
+**根因位置更精確的推測**：讀 `git-queue-sheet.ps1` 的 `Enter-SgbQueue`（約 line 440-502）可以看到，逾時判斷 `if ($sw.Elapsed.TotalSeconds -ge $TimeoutSec)`（line 487）是寫在 `while` 迴圈內部、在**每一輪** `Get-SgbQRows`（line 469，背後呼叫 `Invoke-SgbQSheet`，疑似對外部 sheet API 發請求）執行完之後才檢查。也就是說：
+
+- 若某一輪 `Get-SgbQRows`／`Invoke-SgbQSheet` 本身的那次請求卡住、遲遲不回傳，迴圈根本走不到下一次的 `$sw.Elapsed` 檢查，`-LockTimeoutSec` 自然形同虛設——這能解釋為什麼「正常排隊等待」（迴圈有在跑、每輪都能測到逾時）與「完全卡死」（某一輪請求本身掛住）會是兩種截然不同的行為，且呼叫端無法區分。
+- 尚未實際確認 `Invoke-SgbQSheet`／底層 `synoagentcli` 呼叫本身是否真的缺乏逾時保護（本輪只讀到 `Enter-SgbQueue` 的呼叫端迴圈邏輯，沒有往下追 `Invoke-SgbQSheet` 的實作）。
+
+**待做（補充到原「要做」清單）**：
+4. 追查 `Invoke-SgbQSheet`（及其呼叫的 `synoagentcli` 或等效 HTTP 請求）本身有沒有逾時設定；若沒有，比照原「要做 2」補上，讓 `Enter-SgbQueue` 迴圈的每一輪請求本身都有上限，不會卡在單一輪內部無限期等待。
+5. `merge-ff` 這類「操作本體已成功、只是收尾/鎖釋放階段卡住」的案例，建議收尾路徑（`Update-RemoteLockHeartbeat`／釋放 queue row 等）也要有獨立逾時與可辨識的錯誤訊息，不能讓呼叫端誤以為整個操作失敗而重跑（目前的應對方式是靠唯讀的 `nas-rev-sync` 事後確認實際有沒有成功，屬於跑一次算一次，不是可重複的驗證手段）。
+
+## 追加發現 2（2026-12-15，同一輪，`SHEET_DOWN` fallback 路徑本身也會卡住）
+
+同樣對 `agent-space-rumi` 跑 `push-files`（`-LockTimeoutSec 600`，上傳本 item 自己與另一個新 item），這次出現新的序列：
+
+```
+QUEUE: waiting behind 10206-DT-016:8164:ebd69381 in the git queue sheet
+QUEUE: marked stale row 10206-DT-016:8164:ebd69381 (no heartbeat for over 600 s)
+WARN: git queue sheet unavailable (synoagentcli exit 1: {"success":false,"error":{"code":"COMMAND_FAILED","message":"[OfficeSpreadsheet] data request failed: PUT https://sheetapi.synology.inc/spreadsheets/16hxfbz5j4kWqgimnzrCbcQAGCzTOn); publishing with the NAS lock only. SHEET_DOWN
+```
+
+印出 `SHEET_DOWN` 後（代表 queue sheet 外部服務本身連不上，script 已決定改用「只靠 NAS 端 lock」繼續發布），**又卡住超過 6 分鐘**無任何後續輸出（沒有 scp 進度、沒有 `OK`、沒有 `FAIL`）。事後用唯讀 SSH 檢查 NAS 端：
+
+- `ps aux | grep -E 'git|flock|synology-git'`：**完全沒有符合的 process**（只有背景常駐的 `sshd`），排除「NAS 端真的有別的 process 持有 git/flock 鎖在跑」。
+- `find /tmp -iname '*sgb*lock*'`：找到大量歷史殘留的 lock 檔（`/tmp/.sgb-lock-_tmp_sgb_psd_*`、`/tmp/.sgb-lock-_tmp_sgb_pas_*` 等數十個，含本次目標 `/tmp/.sgb-lock-_home_jenkins_agent_space_rumi`），但沒有任何存活 process 持有對應 fd（`ps aux` 已確認無 process），研判是 `flock` 風格的鎖檔（檔案本身是殘留產物，不代表鎖仍被持有）。
+- `nas-rev-sync` 複查兩次（卡住中途各查一次）：NAS HEAD 全程停在 `7fd7aee6...`、`dirty:false`、`ahead:0 behind:0`，確認這次操作**沒有像先前 `merge-ff` 那樣「本體其實成功只是收尾卡住」**——這次是真的完全沒有落地，連 scp 都還沒開始的跡象都沒有看到。
+
+手動 Ctrl-C 中止該 process 後確認仍回到 prompt（代表進程確實是掛住、不是只是終端機顯示延遲）。
+
+**推測**：既然 NAS 端找不到任何在跑的 process 持鎖，卡住的位置很可能是在 Windows 本機端的 PowerShell 邏輯本身（例如 `SHEET_DOWN` fallback 分支切換到「NAS lock only」模式後，去呼叫某個建立/等待本機或遠端 flock 的函式時，邏輯寫錯或等待條件寫錯，導致在本機側死等一個永遠不會被滿足的條件），而不是「真的在排隊等別人」。這點與追加發現 1 的根因（`Enter-SgbQueue` 迴圈內逾時檢查漏洞）可能是同一個 bug 的不同症狀，也可能是 `SHEET_DOWN` fallback 分支獨有的另一個邏輯缺陷，兩者都值得追查，不能假設只有一個根因。
+
+**待做（再補充）**：
+6. 追查 `SHEET_DOWN`／`queue sheet unavailable` 的 fallback 分支（「publishing with the NAS lock only」這條訊息的來源程式碼）：確認切到 NAS-lock-only 模式後，接下來的鎖取得/等待邏輯是否呼叫到跟 `Enter-SgbQueue` 無關的另一段程式碼；若该分支本身有獨立的等待迴圈，一樣要檢查逾時檢查的位置是否在每輪實際阻塞的呼叫之後才做判斷（重蹈追加發現 1 同樣的坑）。
+7. 這次複查 NAS `/tmp/.sgb-lock-*` 發現大量歷史殘留鎖檔從未清理（數十個，橫跨不同 session/工具），即使本身不是這次卡住的根因，也建議另開或合併到 `todo-sgb-queue-sheet-orphan-rows-and-lock-timeout-owner-20261215.md` 一併追蹤清理機制。
