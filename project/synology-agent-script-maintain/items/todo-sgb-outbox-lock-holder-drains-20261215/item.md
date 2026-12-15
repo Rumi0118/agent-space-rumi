@@ -77,26 +77,85 @@ v2.40.0 的 `outbox-submit` 和 `outbox-drain` 都要手動呼叫：沒有排程
 
 ## State Tracker
 
-- 目前步驟：目標 SPEC 改寫記錄完成，待 commit 後寫 start 標記
+- 目前步驟：branch 1 COMPLETE，進行 branch 2 sgb-lhd-drain
 - Branch 表：
 
 | # | branch | 狀態 |
 |---|---|---|
-| sgb-lhd-spec | sgb-lhd-spec | 待辦 |
+| sgb-lhd-spec | sgb-lhd-spec | COMPLETE |
 | sgb-lhd-drain | sgb-lhd-drain | 待辦 |
 | sgb-lhd-submit | sgb-lhd-submit | 待辦 |
 | sgb-lhd-docs | sgb-lhd-docs | 待辦 |
 
-- 下一步：start 標記 → 基準線 → 切 branch
+- 下一步：branch 2 new-context → RED → 改 outbox-drain → GREEN → close-context
 - 備註：無
 
 ## Session Log
 
 - 2026-12-15：item 建立（27899013）；使用者逐條確認 ob-1、ob-2、ob-3（「對，照這樣寫」）；simply-check 規畫已 SIMPLY PASS。
+- 2026-12-16：start 標記後 branch 1 COMPLETE（SPEC §11 改寫 ob-1、ob-2、新增 ob-3；RED 6 FAIL→GREEN 全 ok）。注意：new-context／close-context 的 sgb 自測偶因其他 session 同時寫 asset 目錄的 audit log 而變紅，重跑即綠。
 
 Label: spec-map
 Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/project-run/script/check-spec-map.ps1 -ItemPath C:/Users/User/.claude/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-outbox-lock-holder-drains-20261215/item.md
 ```text
 GREEN: target SPEC map is complete (3 changed clauses, 9 correspondence rows)
+```
+exit=0
+- PROJECT-RUN-MARK: start at=2026-12-15T23:02:06+08:00
+
+### 基準線（Baseline）
+
+基準線結果：self-tests 38/38 綠（SELF-TESTS: run=38 green=38 red=0）、STATE 一致性 exit 0，無基準線紅。
+
+Label: baseline-self-tests
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/execute-item/script/run-self-tests.ps1 -AssetPath C:/Users/User/.claude/skills/synology-git-backend
+```text
+GREEN check-remote-sync-paths-and-eol.ps1
+GREEN delete-bundle-docs.ps1
+GREEN docs-real-upstream-tip.ps1
+GREEN fetch-upstream-ref-no-identity-config.ps1
+GREEN fetch-upstream-ref-real-tip.ps1
+GREEN git-queue-fail-detail-v2330.ps1
+GREEN git-queue-sheet-v2320.ps1
+GREEN guided-messages-docs.ps1
+GREEN merge-ff-head-verified.ps1
+GREEN no-stale-deployment-copy-pointer.ps1
+GREEN publish-restore-local-copy.ps1
+GREEN realign-main-tree-behavior.ps1
+GREEN reclaim-uploads-behavior.ps1
+GREEN record-note-result-docs.ps1
+GREEN run-regression-pull-autostash.ps1
+GREEN synology-git-backend-bullet-2.ps1
+GREEN synology-git-backend-call-convention-v2171.ps1
+GREEN synology-git-backend-merge-ff-v2190.ps1
+GREEN synology-git-backend-new-coauthoredby-fallback-removed.ps1
+GREEN synology-git-backend-new-identity-defaults-v2160.ps1
+GREEN synology-git-backend-new-invoke-publishcore-staged-fix.ps1
+GREEN synology-git-backend-new-local-path-normalizer-v2132.ps1
+GREEN synology-git-backend-new-native-publish-verify-recommend.ps1
+GREEN synology-git-backend-new-publish-staged-deletion-v2130.ps1
+GREEN synology-git-backend-new-remote-root-normalizer-v2131.ps1
+GREEN synology-git-backend-new-section-summary.ps1
+GREEN synology-git-backend-pull-autostash-v2170.ps1
+GREEN synology-git-backend-read-ref-v2200.ps1
+GREEN synology-git-backend-realign-main-tree-v2270.ps1
+GREEN synology-git-backend-rebase-continue-v2180.ps1
+GREEN synology-git-backend-reclaim-uploads-v2280.ps1
+GREEN synology-git-backend-spec-gate-no-new.ps1
+GREEN upload-guard-behavior.ps1
+GREEN upload-guard-runner-scope.ps1
+GREEN upload-guard-static.ps1
+GREEN upstream-baseline-behavior.ps1
+GREEN upstream-baseline-static.ps1
+GREEN version-above-baseline.ps1
+SELF-TESTS: run=38 green=38 red=0
+SELF-TESTS-EXIT: 0
+```
+exit=0
+
+Label: baseline-state-consistency
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath C:/Users/User/.claude/agent-space-rumi/project/synology-agent-script-maintain
+```text
+(no output)
 ```
 exit=0
