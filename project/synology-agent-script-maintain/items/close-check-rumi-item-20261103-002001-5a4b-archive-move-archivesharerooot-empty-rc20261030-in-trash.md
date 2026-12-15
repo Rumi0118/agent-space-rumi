@@ -32,3 +32,7 @@ c20261030` 都已不存在，不知是被封存或被刪除（archive 資料夾 
 - 原專案：`agent-space-rumi/project/close-check-rumi`
 - 判定不在範圍的依據：synology-agent-script 的 config archiveShareRoot 是空值，archive-move 失敗，缺口未解（trash 目錄已消失）；次要歸屬 space-install（本機 config 部署）
 - 移往：`agent-space-rumi/project/synology-agent-script-maintain/items/`（檔名不變）
+
+## 2026-12-15 補充（/close-check-rumi 收尾，主機 10206-DT-016）
+
+同一缺口在另一台機器（使用者家目錄 `C:\Users\Synology`）再次發生：`%APPDATA%\synology-agent-script\config.json` 的 `archiveShareRoot` 為空字串（程式碼預設值不會覆蓋空字串，這是刻意保留的設定），`archive-move` 失敗。本輪改帶 `-DestShare "\\10.17.173.1\File Storage - Rumi\temp\session-archive"`，封存 `nano5540`、`spec_edit` 兩個本 session 暫存目錄成功（雜湊核對通過後本機已清空）。設定缺口本身仍未解，建議下一步照上方第 1 點填入 `archiveShareRoot`。
