@@ -1833,8 +1833,9 @@ if ($DryRun -and $Action -in $mutatingActions) {
     try { Invoke-SgbDryRun } catch { Write-SgbError -ErrorRecord $_ }
     exit $script:SgbExit
 }
-# ob-3: after the lock is released, an outbox-drain that did work looks at the table once more and, when rows are still pending
+# ob-3: after the lock is released, an outbox-drain looks at the table once more and, when rows are still pending
 # (for example a row whose registration try-lock failed), tries the lock once more; a failed try ends quietly (the holder drains).
+$obExitCode = 0
 do {
 $obAgain = $false
 # fetch-upstream-ref writes only a private ref of a LOCAL clone: it holds no remote lock (nothing remote is mutated).
@@ -3676,8 +3677,8 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
         } catch { [Console]::Error.WriteLine("WARN: git queue row not closed: $($_.Exception.Message)") }
     }
 }
-if ($script:SgbExit) { exit $script:SgbExit }
-if ($Action -eq 'outbox-drain' -and $script:SgbObDid -and -not $DryRun) {
+if ($script:SgbExit) { $obExitCode = $script:SgbExit; break }
+if ($Action -eq 'outbox-drain' -and -not $DryRun) {
     $script:SgbObDid = $false
     $obLeft = @(Get-SgbOutboxPending $RemoteRoot | Where-Object { -not $script:SgbObSeen.ContainsKey($_.Token) })
     if ($obLeft.Count -gt 0) {
@@ -3701,3 +3702,5 @@ if ($Action -in $mutatingActions -and $Action -notin @('outbox-submit', 'outbox-
         }
     } catch { }
 }
+# a lock holder whose own result was not a success has handed over above; now it ends with its own exit code
+if ($obExitCode) { exit $obExitCode }

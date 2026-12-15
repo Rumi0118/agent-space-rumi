@@ -129,6 +129,49 @@ try {
     Check 'G-3 upstream has the drained commit' ($subG -match 'edit g.txt') $subG
 } finally { Remove-OfflineFixture $fxG }
 
+# H: ob-2/ob-3 -- a lock holder whose own result is not a success (here merge-ff of a branch that does not exist) is still a lock holder:
+# it hands the pending row to the quiet drain, and its own exit code and result stay as they were
+$fxH = New-OfflineFixture -SeedFiles @{ 'README.md' = "seed`n" } -Name 'lhh'
+try {
+    $sheetH = Join-Path $fxH.Root 'h-sheet.json'
+    $qeH = @{ SGB_QUEUE_FAKE_FILE = $sheetH; SGB_QUEUE_POLL_SEC = '1'; SGB_QUEUE_BACKLOG = (Join-Path $fxH.Root 'h-backlog.jsonl') }
+    Set-Lock $fxH $true
+    $shaH = New-FileCommit $fxH 'h.txt' "from H`n"; $rH = Submit $fxH $qeH $shaH; Reset-Client $fxH
+    Set-Lock $fxH $false
+    Check 'H-0 the row is registered and pending' ($rH.ExitCode -eq 0 -and @((Get-OutboxRows $sheetH) | Where-Object { $_.Status -eq $QL.Pending }).Count -eq 1) (Txt $rH)
+    $rf = Invoke-FixtureBackend -Fixture $fxH -Backend $backend -Action merge-ff -BackendArgs @('-BranchName', 'no-such-branch') -Env $qeH
+    $rowH = @(Get-OutboxRows $sheetH | Where-Object { $_.Detail -match $shaH })[0]
+    Check 'H-1 the failing holder keeps a non-zero exit code' ($rf.ExitCode -ne 0) "exit=$($rf.ExitCode) $(Txt $rf)"
+    Check 'H-2 the pending row was drained by the failing lock holder after its release' ($rowH -and $rowH.Status -eq $QL.Done -and $rowH.Result -match '^done [0-9a-f]{40}$') "row=$($rowH.Status) $($rowH.Result) :: $(Txt $rf)"
+    $subH = @(Invoke-OfflineGit $fxH.Upstream log --format=%s master) -join ','
+    Check 'H-3 upstream has the drained commit' ($subH -match 'edit h.txt') $subH
+} finally { Remove-OfflineFixture $fxH }
+
+# I: ob-3 -- an outbox-drain that found nothing pending at its first look still re-checks the table after it released the lock:
+# a row that shows up just before the release is picked up
+$fxI = New-OfflineFixture -SeedFiles @{ 'README.md' = "seed`n" } -Name 'lhi'
+try {
+    $sheetI = Join-Path $fxI.Root 'i-sheet.json'
+    $qeI = @{ SGB_QUEUE_FAKE_FILE = $sheetI; SGB_QUEUE_POLL_SEC = '1'; SGB_QUEUE_BACKLOG = (Join-Path $fxI.Root 'i-backlog.jsonl') }
+    Set-Lock $fxI $true
+    $shaI = New-FileCommit $fxI 'i.txt' "from I`n"; $rI = Submit $fxI $qeI $shaI; Reset-Client $fxI
+    Set-Lock $fxI $false
+    $rowI0 = @(Get-OutboxRows $sheetI | Where-Object { $_.Detail -match $shaI })[0]
+    $hideI = Join-Path $fxI.Root 'hide.ps1'; $showI = Join-Path $fxI.Root 'show.ps1'
+    Write-SetStatusScript $hideI $sheetI $rowI0.Token 'hidden'
+    Write-SetStatusScript $showI $sheetI $rowI0.Token 'PENDING'
+    & powershell -NoProfile -File $hideI | Out-Null
+    Check 'I-0 nothing is pending at the first look' (@((Get-OutboxRows $sheetI) | Where-Object { $_.Status -eq $QL.Pending }).Count -eq 0)
+    $envI = @{}; foreach ($k in $qeI.Keys) { $envI[$k] = $qeI[$k] }
+    $envI['SGB_STUB_HOOK_MATCH'] = 'then rm -rf'; $envI['SGB_STUB_HOOK_FILE'] = $showI
+    $ri = Invoke-FixtureBackend -Fixture $fxI -Backend $backend -Action outbox-drain -Env $envI
+    $rowI = @(Get-OutboxRows $sheetI | Where-Object { $_.Detail -match $shaI })[0]
+    Check 'I-1 the drain exits 0' ($ri.ExitCode -eq 0) "exit=$($ri.ExitCode) $(Txt $ri)"
+    Check 'I-2 the row that appeared before the release was drained by the re-check' ($rowI -and $rowI.Status -eq $QL.Done -and $rowI.Result -match '^done [0-9a-f]{40}$') "row=$($rowI.Status) $($rowI.Result) :: $(Txt $ri)"
+    $subI = @(Invoke-OfflineGit $fxI.Upstream log --format=%s master) -join ','
+    Check 'I-3 upstream has the drained commit' ($subI -match 'edit i.txt') $subI
+} finally { Remove-OfflineFixture $fxI }
+
 if ($fails -gt 0) { Write-Output "FAIL: $fails check(s) failed"; exit 1 }
 Write-Output 'OUTBOX-LOCK-HOLDER-DRAINS-TESTS: all ok'
 exit 0
