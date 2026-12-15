@@ -206,7 +206,7 @@
 #   `git fetch --prune` on their own dev machine.
 #
 # INSTALLATION NOTE (Claude Code users):
-#   This script has 44 Actions x N -RemotePath / -LocalFile / -SshKey variants.
+#   This script has 45 Actions x N -RemotePath / -LocalFile / -SshKey variants.
 #   Without a wildcard allow rule, every distinct invocation triggers a new
 #   permission prompt and the allow list explodes.
 #   See SKILL.md ("Call convention") for the PowerShell(& "...\synology-git-backend.ps1" *)
@@ -468,7 +468,7 @@
 
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('stash-list','stash-show','stash-drop','status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref','realign-main-tree','reclaim-uploads','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','queue-hold','queue-release','record-note','sync-local-clone','init-identity-config','delete-bundle','outbox-submit')]
+    [ValidateSet('stash-list','stash-show','stash-drop','status','read','write','list','remove','move','publish','describe','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','push-files','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','rebase-continue','merge-ff','fetch-upstream-ref','realign-main-tree','reclaim-uploads','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','queue-hold','queue-release','record-note','sync-local-clone','init-identity-config','delete-bundle','outbox-submit','outbox-drain')]
     [string]$Action,
 
     # Connection identity (mandatory except when Action = describe)
@@ -530,7 +530,7 @@ if ($Action -eq 'describe') {
     $meta = [ordered]@{
         backend         = 'synology-git'
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
-        capabilities    = @('stash-list','stash-show','stash-drop','status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','git-queue-sheet','queue-hold','queue-release','git-queue-fail-detail','record-note','sync-local-clone','init-identity-config','delete-bundle','outbox-submit')
+        capabilities    = @('stash-list','stash-show','stash-drop','status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','git-queue-sheet','queue-hold','queue-release','git-queue-fail-detail','record-note','sync-local-clone','init-identity-config','delete-bundle','outbox-submit','outbox-drain')
         actions         = @((Get-Command $PSCommandPath).Parameters['Action'].Attributes | Where-Object { $_ -is [System.Management.Automation.ValidateSetAttribute] } | ForEach-Object { $_.ValidValues })
         version         = '2.39.0'
     }
@@ -560,7 +560,7 @@ if ($Action -eq 'init-identity-config') {
 # Every member of $mutatingActions ends in Write-SgbResult (success, no-op, partial, blocked, failed): its last
 # stdout line is the 12-field JSON result and the process exit code follows the status one-to-one:
 # COMPLETED 0, ALREADY_SYNCED 0, FAILED 1, BLOCKED 2, PARTIAL 3. There is no second result-output path.
-$mutatingActions = @('delete-bundle', 'stash-drop', 'write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue', 'merge-ff', 'fetch-upstream-ref', 'realign-main-tree', 'reclaim-uploads', 'push-branch', 'snapshot-backup', 'archive-branch', 'bundle-branch', 'retire-branch', 'sync-local-clone')
+$mutatingActions = @('outbox-drain', 'delete-bundle', 'stash-drop', 'write', 'remove', 'move', 'publish', 'archive-plan', 'revert-and-sync', 'push-files', 'delete-branch', 'write-commit', 'remove-commit', 'nas-commit-native', 'sync-upload-ahead', 'rebase-continue', 'merge-ff', 'fetch-upstream-ref', 'realign-main-tree', 'reclaim-uploads', 'push-branch', 'snapshot-backup', 'archive-branch', 'bundle-branch', 'retire-branch', 'sync-local-clone')
 $script:SgbState = @{ Commit = $null; Published = $false; Verified = $false; Noop = $false; Partial = $false; Branch = $null; SideEffects = (New-Object System.Collections.ArrayList) }
 $script:SgbExit = 0
 $script:SgbExitCodes = @{ COMPLETED = 0; ALREADY_SYNCED = 0; FAILED = 1; BLOCKED = 2; PARTIAL = 3 }
@@ -3048,6 +3048,89 @@ Example: [ { "local": "C:/tmp/a.md", "remote": "docs/a.md" } ]
         $script:SgbState.Commit = $mfHead
         Add-SgbSideEffect "fast-forwarded $mfCur to $mfTarget on the NAS main tree (not pushed)"
         Write-SgbResult
+        }
+    }
+
+    'outbox-drain' {
+        # The single drainer of the async publish outbox (SPEC section 11 ob-2). Holds the queue + lock like any mutating
+        # action, so a second drainer waits and then finds nothing pending. Pending outbox rows of this repo are worked
+        # oldest first: fast-forward or cherry-pick the bundle onto the NAS main tree, push to upstream, verify, and write
+        # the outcome back to the submitter's own row (done <sha> | FAIL:<CODE> <reason>). A row that fails never stops the others.
+        if (-not (Test-SgbQueueOn)) {
+            Write-SgbResult -Status 'BLOCKED' -Code 'QUEUE_OFF' -Message 'the git queue sheet is disabled (SGB_QUEUE=off); the outbox lives on it' -SafeNext 'unset SGB_QUEUE, then re-run outbox-drain'
+        } else {
+            $odRows = @(Get-SgbOutboxPending $RemoteRoot)
+            if ($odRows.Count -eq 0) {
+                Write-Output 'OK outbox-drain: no pending outbox rows; nothing to do.'
+                $script:SgbState.Noop = $true
+                Write-SgbResult
+            } else {
+                $odGit = New-RemoteGitRunner
+                $odCur = Invoke-SSH-Silent -RemoteCmd "cd '$RemoteRoot' && git symbolic-ref --short -q HEAD"
+                if (-not $odCur) { throw 'outbox-drain refused: the NAS main tree is on a detached HEAD.' }
+                $odDirty = Invoke-SSH-Silent -RemoteCmd "cd '$RemoteRoot' && git status --porcelain --untracked-files=no" -ZeroExpected
+                if ($odDirty) { throw "outbox-drain refused: the NAS main tree has uncommitted changes:`n$odDirty" }
+                $odOk = 0; $odFail = 0
+                foreach ($odRow in $odRows) {
+                    if ($lockToken) { Update-RemoteLockHeartbeat -RemoteRoot $RemoteRoot -Token $lockToken }
+                    $odRes = ''
+                    $odBundle = ''; $odRef = ''
+                    try {
+                        $d = "$($odRow.Detail)"
+                        $odBr = [regex]::Match($d, 'branch=(\S+)').Groups[1].Value
+                        $odBase = [regex]::Match($d, 'base=([0-9a-f]{40})?').Groups[1].Value
+                        $odCommit = [regex]::Match($d, 'commit=([0-9a-f]{40})').Groups[1].Value
+                        $odBundle = [regex]::Match($d, 'bundle=(\S+)').Groups[1].Value
+                        if (-not $odBr -or -not $odCommit -or $odBundle -notmatch '^/tmp/sgb-outbox-[A-Za-z0-9_]+/([0-9a-f]{12})\.bundle$') { throw 'FAIL:ROW the row detail cannot be read' }
+                        $odRef = "refs/sgb-outbox/$($Matches[1])"
+                        if ($odBr -ne $odCur) { throw "FAIL:BRANCH the row targets $odBr but the NAS main tree is on $odCur" }
+                        $f = & $odGit @('fetch', '-q', $UpstreamRemote, $odBr)
+                        if ($f.Code -ne 0) { throw "FAIL:FETCH $($f.Out)" }
+                        $m = & $odGit @('merge', '--ff-only', "$UpstreamRemote/$odBr")
+                        if ($m.Code -ne 0) { throw "FAIL:TREE the NAS main tree cannot fast-forward to $UpstreamRemote/$odBr. $($m.Out)" }
+                        $b = & $odGit @('fetch', '-q', $odBundle, "+${odRef}:${odRef}")
+                        if ($b.Code -ne 0) { throw "FAIL:BUNDLE $($b.Out)" }
+                        $odBefore = "$((& $odGit @('rev-parse', 'HEAD')).Out)".Trim()
+                        $already = & $odGit @('merge-base', '--is-ancestor', $odCommit, 'HEAD')
+                        if ($already.Code -ne 0) {
+                            $isFf = & $odGit @('merge-base', '--is-ancestor', 'HEAD', $odCommit)
+                            if ($isFf.Code -eq 0) { $ap = & $odGit @('merge', '--ff-only', $odCommit) }
+                            elseif ($odBase) { $ap = & $odGit @('cherry-pick', "$odBase..$odCommit") }
+                            else { $ap = [pscustomobject]@{ Code = 1; Out = 'no base recorded for a non-fast-forward request' } }
+                            if ($ap.Code -ne 0) {
+                                [void](& $odGit @('cherry-pick', '--abort'))
+                                [void](& $odGit @('reset', '-q', '--hard', $odBefore))
+                                throw "FAIL:CONFLICT $($ap.Out -replace '\s+', ' ')"
+                            }
+                            $ps = & $odGit @('push', '-q', $UpstreamRemote, "HEAD:refs/heads/$odBr")
+                            if ($ps.Code -ne 0) {
+                                [void](& $odGit @('reset', '-q', '--hard', $odBefore))
+                                throw "FAIL:PUSH $($ps.Out -replace '\s+', ' ')"
+                            }
+                        }
+                        $odHead = "$((& $odGit @('rev-parse', 'HEAD')).Out)".Trim()
+                        $vp = Test-CommitPublished -RunGit $odGit -Remote $UpstreamRemote -Branch $odBr -Commit $odHead
+                        if (-not $vp.Ok) { throw "FAIL:VERIFY $($vp.Message)" }
+                        $odRes = "done $odHead"
+                        $script:SgbState.Commit = $odHead
+                        $script:SgbState.Branch = $odBr
+                        $odOk++
+                    } catch {
+                        $em = "$($_.Exception.Message)"
+                        $odRes = if ($em -match '^FAIL:[A-Z]+') { $em } else { "FAIL:ERROR $em" }
+                        if ($odRes.Length -gt 300) { $odRes = $odRes.Substring(0, 300) }
+                        $odFail++
+                    } finally {
+                        if ($odRef) { [void](& $odGit @('update-ref', '-d', $odRef)) }
+                        if ($odBundle -match '^/tmp/sgb-outbox-[A-Za-z0-9_]+/[0-9a-f]{12}\.bundle$') { [void](Invoke-SSH-Silent -RemoteCmd "rm -f '$odBundle'" -BestEffort) }
+                    }
+                    Set-SgbOutboxRowResult $odRow $odRes
+                    Write-Output "  row $($odRow.Token): $odRes"
+                }
+                Write-Output "OK outbox-drain: $odOk published, $odFail failed (each result is on its own sheet row)."
+                Add-SgbSideEffect "outbox-drain: $odOk published to $UpstreamRemote/$odCur, $odFail rows marked FAIL"
+                Write-SgbResult
+            }
         }
     }
 

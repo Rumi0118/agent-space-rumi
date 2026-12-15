@@ -1,5 +1,5 @@
 #requires -Version 5.1
-# synology-git-backend v2.39.0: SKILL.md and README.md describe the delete-bundle action (44 contract actions),
+# synology-git-backend v2.39.0: SKILL.md and README.md describe the delete-bundle action (45 contract actions),
 # USER-PROMPT.md carries the verbatim item text, the header / describe / SgbQVersion versions and the SKILL.md frontmatter are 2.39.0,
 # and the version-pinned test files no longer pin 2.37.0.
 $ErrorActionPreference = 'Stop'
@@ -14,12 +14,12 @@ $queue  = Read-Utf8 'git-queue-sheet.ps1'
 
 # SKILL.md: English text, frontmatter version, action count
 if ($skill -notmatch '(?m)^version: v2\.39\.0\s*$') { Write-Output 'FAIL: SKILL.md frontmatter version is not v2.39.0'; $bad++ }
-foreach ($needle in @('delete-bundle', '-BundleName', '-ConfirmDelete', 'CONFIRM_REQUIRED', 'NOT_FOUND', '44 contract actions')) {
+foreach ($needle in @('delete-bundle', '-BundleName', '-ConfirmDelete', 'CONFIRM_REQUIRED', 'NOT_FOUND', '45 contract actions')) {
     if (-not $skill.Contains($needle)) { Write-Output "FAIL: SKILL.md lacks '$needle'"; $bad++ }
 }
 
 # README.md: action, count and version (the count wording is built from code points: ge-qi-yue-dong-zuo)
-$cnt = '44 ' + [string]::new([char[]]@(0x500B, 0x5951, 0x7D04, 0x52D5, 0x4F5C))
+$cnt = '45 ' + [string]::new([char[]]@(0x500B, 0x5951, 0x7D04, 0x52D5, 0x4F5C))
 foreach ($needle in @('delete-bundle', $cnt, 'v2.39.0')) {
     if (-not $readme.Contains($needle)) { Write-Output "FAIL: README.md lacks '$needle'"; $bad++ }
 }

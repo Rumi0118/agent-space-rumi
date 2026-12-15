@@ -634,3 +634,20 @@ function Invoke-SgbOutboxSubmit {
     Write-SgbQOwnRow $null $script:SgbQL.Pending '' $x
     return $q.Token
 }
+
+function Get-SgbOutboxPending([string]$Repo) {
+    # Pending outbox rows of one repo, oldest first (sheet order). The drainer works them in this order.
+    $all = Get-SgbQRows
+    return @($all | Where-Object { $_.Repo -eq $Repo -and $_.Action -eq 'outbox' -and $_.Status -eq $script:SgbQL.Pending } | Sort-Object { [int]$_.Row })
+}
+
+function Set-SgbOutboxRowResult($Row, [string]$Result) {
+    # The drainer writes the outcome back to the submitter's own row: status done, result text. Write-SgbQOwnRow works
+    # on $q.Token, so the row's token is borrowed for the write and the drainer's own token is restored afterwards.
+    $q = $script:SgbQ
+    $keep = @($q.Token, $q.Held, $q.Status)
+    try {
+        $q.Token = $Row.Token; $q.Held = ''
+        Write-SgbQOwnRow $Row $script:SgbQL.Done (Hide-SgbQSecret $Result)
+    } finally { $q.Token = $keep[0]; $q.Held = $keep[1]; $q.Status = $keep[2] }
+}
