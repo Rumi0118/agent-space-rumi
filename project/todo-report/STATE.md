@@ -2,6 +2,8 @@
 
 ## 目前進度
 
+- 2026-12-15：使用者要求「本週開始幫我新增 SRM 1.3.2-9366 nano 4 到我的週報」。線上週報原本沒有 WK49，新增 WK49[12/14~12/18]：以 WK48 整段（含 3 張表）複製（新工具 `tools/build_week_with_tables.py`，`clone_week.py` 不支援表格），Completed 改 NA，nano4 時程依 release 專案 12/15 會後口頭協調（Bug verify 12/18、Upgrade test 12/21~24、通知 Field test 12/24、Field test 12/24~01/06）並加「Nano Update 版號尚未取得」。其餘列與 Bug Status 數字沿用 WK48（未更新，待本週補）。My Drive 試轉 `cmp_docx.py`：只多 WK49 段、tables 6→9、hyperlinks 1077→1101、bookmarks 61→62、comments 30／media 2 不變；試轉檔已刪；覆蓋前 modified_time 未變；覆蓋後 format diffs 0、與試轉相同，permanent link 不變。`reports/2026-WK49.md` 同步。
+
 - 2026-10-22：專案建立。用 synoagentcli 匯出線上 weekly report（WK01～WK41），WK41 段落存為 `reports/2026-WK41.md` 當基準；下方待辦由 WK41 的 Ongoing Task 整理而來。
 
 ### 2026-10-22 建立過程紀錄
