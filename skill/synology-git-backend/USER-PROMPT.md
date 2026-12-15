@@ -374,3 +374,18 @@ todo-sgb-sync-local-clone-and-record-note-20261119.md
 >
 > - 新動作對上述兩個 bundle 輸出刪除成功，之後 NAS 該目錄列檔看不到這兩個檔。
 > - 對 `.bundle` 以外的檔或目錄外路徑，動作拒絕並結束碼非 0。
+
+## 2026-12-15 (todo-sgb-async-publish-outbox-single-drainer-20261215, v2.40.0)
+
+> 再建一個 item
+> 我想解決鎖占用的問題
+> /initiative 幫我想解法
+> 例如把需求都加到表格之後
+> 一律由一個 session 專門處理表格
+> 或者其他的處置方法
+> 現在多個 session 都等來等去
+> 光是等就花費掉很多時間跟來回確認的用量
+
+> 我的原本想法是，所有 session 都不處理 git 相關事務
+> 全部都登記到表格
+> 只有一個專門處理的 session 負責消化表格
