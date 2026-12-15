@@ -375,6 +375,7 @@
 | 2026-12-04 | todo-sgb-backend-baseline-reds-offline12-selftest3-20261204 | [todo-sgb-backend-baseline-reds-offline12-selftest3-20261204](items/todo-sgb-backend-baseline-reds-offline12-selftest3-20261204.md) |
 | 2026-12-04 | todo-stray-jsonl-contract-review-nonconverge-20261204 | [todo-stray-jsonl-contract-review-nonconverge-20261204](items/todo-stray-jsonl-contract-review-nonconverge-20261204.md) |
 | 2026-12-15 | synology-git-backend 在 10206-DT-016 沒有 identity config，每次呼叫都得明示連線參數 | [close-check-rumi-item-20261215-153502-8138-sgb-identity-config-missing-on-10206-dt-016](items/close-check-rumi-item-20261215-153502-8138-sgb-identity-config-missing-on-10206-dt-016.md) |
+| 2026-12-15 | write 卡在 git queue sheet 排隊機制，超過 -LockTimeoutSec 仍不回應、不印 FAIL | [todo-sgb-queue-sheet-write-hangs-no-timeout-20261215](items/todo-sgb-queue-sheet-write-hangs-no-timeout-20261215.md) |
 
 ## Blockers
 
