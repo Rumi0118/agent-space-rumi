@@ -493,6 +493,7 @@
 | [14 筆既有待辦的 reverify block 執行即 ERROR，無法自動重驗](items/close-check-rumi-item-20261211-121700-5b9d-reverify-error-blocks-need-repair.md) | pending |
 | [backup-repos.ps1 複製到 \rumihome.synology.me\download\claude-skills 因帳密錯誤失敗](items/close-check-rumi-item-20261211-200500-b3f7-backup-rumihome-share-credentials.md) | pending |
 | [git-fix 收尾時以 bundle 關閉的分支：agent-framework 的 wip 分支（2 行未吸收）與 agent-space-rumi 的 clone 領先 commit，另 agent-workspace 一條舊備份分支無法量測](items/close-check-rumi-item-20261215-095849-5d2c-closed-branches-bundled-for-peer-merge.md) | pending |
+| [check-read.ps1 讀錯 transcript：cwd 不同就 transcript-not-found，同 cwd 併發 session 時取到別人的 transcript](items/close-check-rumi-item-20261215-153502-9907-check-read-gate-cwd-and-newest-transcript.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
