@@ -286,7 +286,7 @@
 | 2026-12-04 | 2026-12-04 gate-qa round 3 PASS (18/18 yes); guided messages v2.39.0, FAIL list collected | [archive/done-office-sheet-tid16-fail-collect-and-prevent-20261128/item.md](archive/done-office-sheet-tid16-fail-collect-and-prevent-20261128/item.md) |
 | 2026-12-15 | 2026-12-15 final check round 2 all yes, SPEC 11 ob-1/ob-2, sgb v2.40.0 | [archive/done-sgb-async-publish-outbox-single-drainer-20261215/item.md](archive/done-sgb-async-publish-outbox-single-drainer-20261215/item.md) |
 
-## 待辦索引表（89 項）
+## 待辦索引表（91 項）
 
 排序（2026-11-27 review-5／review-7）：【首要】permissions-organize 排第一（使用者指定首要；review-7 已寫執行指示並授權），其後依序為下表各列。
 
@@ -381,6 +381,9 @@
 | 2026-12-15 | 本機缺 synology-git-backend 預設身分設定檔，每次呼叫都要手動帶五個身分參數 | [close-check-rumi-item-20261215-183600-7e5c-backend-identity-config-missing-on-this-machine](items/close-check-rumi-item-20261215-183600-7e5c-backend-identity-config-missing-on-this-machine.md) |
 | 2026-12-15 | synology-git-backend 鎖等待的其他處置：B 量測持有時間、C wrapper 自動背景重試、D 讀寫分流（使用者選 A 後未要求） | [todo-sgb-lock-wait-other-options-bcd-20261215](items/todo-sgb-lock-wait-other-options-bcd-20261215.md) |
 | 2026-12-15 | outbox 收尾發現：測試訊息殘留 2.39.0、drain 測試 R8／R4 弱點、submit 失敗殘留 NAS /tmp bundle | [todo-sgb-outbox-test-residue-20261215](items/todo-sgb-outbox-test-residue-20261215.md) |
+| 2026-12-15 | outbox 改成「誰先拿到鎖誰消化」：drain 迴圈到空、submit 登記後試一次取鎖、放鎖後重查，不留專用 session | [todo-sgb-outbox-lock-holder-drains-20261215](items/todo-sgb-outbox-lock-holder-drains-20261215.md) |
+| 2026-12-15 | git-snapshot-backup -Align 遇到別的 session 正在 rename 的檔案會整個失敗 | [todo-git-snapshot-backup-retry-when-tree-changes-during-add-20261215](items/todo-git-snapshot-backup-retry-when-tree-changes-during-add-20261215.md) |
+| 2026-12-15 | write/publish 卡住時，agent 會跳去「手動 SSH git add/commit/push」繞過 backend 的安全機制——這是會重犯的壞習慣，要用引導而非攔截修正 | [todo-manual-ssh-bypass-when-backend-write-hangs-20261215](items/todo-manual-ssh-bypass-when-backend-write-hangs-20261215.md) |
 
 ## Blockers
 
