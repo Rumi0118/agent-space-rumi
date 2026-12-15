@@ -20,3 +20,13 @@ still-true-if: exit0
 ## 建議下一步
 
 下個 session：逐一判定孤兒檔——該入 manifest 的補進 `install-items.json`，無用的用 `synology-agent-script` `archive-move` 封存後清掉；`C:\tmp` 確認無引用後 `mv` 到 `C:\ClaudeCode\tmp\.trash\<當日>\c-tmp\`（太大或被占用就用 `archive-move`）。
+
+## 2026-12-15 補充（/close-check-rumi 收尾，機器 Synology 帳號）
+
+此機器同類殘留：
+
+- 已處理：`~/.claude/tmp/pi/lay/.../todo-project-item-skill-unify-item-classification-20261211/`（遞迴強制刪除被 hook 擋下，不繞過）與 `~/.claude/commands/project-run.md.bak`（project-run-command 修復時自動留下）已移到 `C:\ClaudeCode\tmp\.trash\20261215\`，未刪除，確認無用後再清。
+- 未處理：`~/.claude/commands/` 既有 `auto-project-run.md.bak`、`close-check-rumi.md.bak`、`framework-install.md.bak`、`space-install.md.bak`。
+- orphan-scan DEPLOYED-ONLY：`commands/{token-saving-check,gate-plan,gate-qa,sgb-spec-gate}.md`、`agents/.agent-install-manifest.json`、`skills/{contract-check,gate,grill-me,tdd,test-echo-demo,token-saving-check,_retired,poka-plugin-5.0.0.zip}`、`hooks/{background-git-pull,execute-core,execute-item-purpose-gate,workplus-confirm,hook-stop-project-run-guard.ps1.bak}`（space-verify 輸出被截斷，可能不全）。多為已退役 gate／contract-check 遺留。
+
+處理方式不變，見上方「建議下一步」。
