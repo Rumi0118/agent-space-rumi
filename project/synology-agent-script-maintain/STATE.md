@@ -19,7 +19,7 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（261 項）
+## 已完成索引表（262 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -284,8 +284,9 @@
 | 2026-12-01 | 2026-12-01 gate-qa PASS round 1 (19/19 yes); git-fix-final-check action v1.15.0 published as 607a05ec | [archive/done-gitfix-final-check-four-repo-summary-action-20261110/item.md](archive/done-gitfix-final-check-four-repo-summary-action-20261110/item.md) |
 | 2026-12-02 | 2026-12-02 gate-qa PASS round 1; delete-bundle action v2.38.0 published (2d85025c), real delete verified | [archive/done-nas-git-bundle-delete-action-20261126/item.md](archive/done-nas-git-bundle-delete-action-20261126/item.md) |
 | 2026-12-04 | 2026-12-04 gate-qa round 3 PASS (18/18 yes); guided messages v2.39.0, FAIL list collected | [archive/done-office-sheet-tid16-fail-collect-and-prevent-20261128/item.md](archive/done-office-sheet-tid16-fail-collect-and-prevent-20261128/item.md) |
+| 2026-12-15 | 2026-12-15 final check round 2 all yes, SPEC 11 ob-1/ob-2, sgb v2.40.0 | [archive/done-sgb-async-publish-outbox-single-drainer-20261215/item.md](archive/done-sgb-async-publish-outbox-single-drainer-20261215/item.md) |
 
-## 待辦索引表（88 項）
+## 待辦索引表（89 項）
 
 排序（2026-11-27 review-5／review-7）：【首要】permissions-organize 排第一（使用者指定首要；review-7 已寫執行指示並授權），其後依序為下表各列。
 
@@ -378,7 +379,8 @@
 | 2026-12-15 | write 卡在 git queue sheet 排隊機制，超過 -LockTimeoutSec 仍不回應、不印 FAIL | [todo-sgb-queue-sheet-write-hangs-no-timeout-20261215](items/todo-sgb-queue-sheet-write-hangs-no-timeout-20261215.md) |
 | 2026-12-15 | git queue sheet：SHEET_DOWN 後原列停在持有／等待不關閉；LOCK_TIMEOUT 列的是 sheet 前列，不是實際 NAS 鎖持有者 | [todo-sgb-queue-sheet-orphan-rows-and-lock-timeout-owner-20261215](items/todo-sgb-queue-sheet-orphan-rows-and-lock-timeout-owner-20261215.md) |
 | 2026-12-15 | 本機缺 synology-git-backend 預設身分設定檔，每次呼叫都要手動帶五個身分參數 | [close-check-rumi-item-20261215-183600-7e5c-backend-identity-config-missing-on-this-machine](items/close-check-rumi-item-20261215-183600-7e5c-backend-identity-config-missing-on-this-machine.md) |
-| 2026-12-15 | 多個 session 同步等 NAS 鎖耗時又耗用量：改成需求進表、單一處理者消化的非同步發布（outbox ref＋排隊表） | [todo-sgb-async-publish-outbox-single-drainer-20261215](items/todo-sgb-async-publish-outbox-single-drainer-20261215/item.md) |
+| 2026-12-15 | synology-git-backend 鎖等待的其他處置：B 量測持有時間、C wrapper 自動背景重試、D 讀寫分流（使用者選 A 後未要求） | [todo-sgb-lock-wait-other-options-bcd-20261215](items/todo-sgb-lock-wait-other-options-bcd-20261215.md) |
+| 2026-12-15 | outbox 收尾發現：測試訊息殘留 2.39.0、drain 測試 R8／R4 弱點、submit 失敗殘留 NAS /tmp bundle | [todo-sgb-outbox-test-residue-20261215](items/todo-sgb-outbox-test-residue-20261215.md) |
 
 ## Blockers
 

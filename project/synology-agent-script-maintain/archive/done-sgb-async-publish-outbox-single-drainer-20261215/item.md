@@ -99,7 +99,7 @@
 
 ## State Tracker
 
-- 目前步驟：最終檢查新週期（takeover cycle 1）；qa-3 已修（USER-PROMPT.md 已補使用者原話）、check-references-v2 與 self-tests-v2 已重跑並記錄 exit=0；尚未 publish、尚未重跑 check-gate-ready、尚未跑新一輪最終檢查
+- 目前步驟：最終檢查第 2 輪全部 yes，收尾中（一致性檢查、歸檔、publish、end 標記）
 - Branch 表：
 
 | # | branch | 狀態 |
@@ -109,7 +109,7 @@
 | sgb-outbox-drain | sgb-outbox-drain | COMPLETE |
 | sgb-outbox-docs | sgb-outbox-docs | COMPLETE |
 
-- 下一步：publish（agent-space-rumi，只含本 item、checks、skill/synology-git-backend/USER-PROMPT.md）→ check-gate-ready -BaseRef 7fd7aee6 → fresh 審查者重跑全部 qa-1..8（record-gate-round）→ 結案 §9 → run-mark end；2026-12-15 使用者中斷（另一 session 在跑），未寫 end 標記
+- 下一步：archive_item.py 歸檔 → commit／publish → run-mark end DONE
 - 備註：branch 完成時 sgb 自測曾因別的 session 同時寫共用 audit log 而誤紅，等空檔重試後 close-context 通過；檢查腳本放在 item 的 checks/ 資料夾
 
 ## Session Log
@@ -1186,6 +1186,15 @@ SELF-TESTS-EXIT: 0
 ```
 exit=0
 
+Label: closeout-consistency
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath C:/Users/User/.claude/agent-space-rumi/project/synology-agent-script-maintain
+```text
+ORPHANED: items/todo-manual-ssh-bypass-when-backend-write-hangs-20261215.md
+COUNT-MISMATCH: 待辦索引表（88 項） header=88 rows=90
+```
+exit=1
+
+
 
 
 
@@ -1248,9 +1257,44 @@ NEXT: write a non-empty '## Handoff record' section in the item (each round's re
 
 Takeover cycle 1 started. Approach: fix qa-3 first by appending the user's verbatim text to USER-PROMPT.md, rerun the recorded checks and publish, then rerun the whole final check
 
+### Final check round 1
+
+```text
+qa-1 | yes | evidence: item.md:3-12、57-60、62-76、78-81、117-118；git diff 1b183190 HEAD -- Synology-git-backend-SPEC.md 只新增 §11 兩條（SPEC:196-199），§3 和 §4 已還原；item.md:493、874-878 check-spec-map GREEN（2 changed clauses, 13 correspondence rows） | deviation:
+qa-2 | yes | evidence: item.md:105-110 branch 表 4 個 branch 都 COMPLETE；item 資料夾 _audit.log 第 1-5 行；C:\Users\User\.claude\executions\_audit.log 第 385-389 行逐字相同 | deviation:
+qa-3 | yes | evidence: git diff 1b183190 HEAD：SKILL.md／README.md 改成 v2.40.0、45 個動作；USER-PROMPT.md:377-391 已逐字附上使用者原話（commit 89042791）；SKILL.md:213；asset-set SKILL.md:237-239、285、290、421；改到的 13 個 .ps1 無非 ASCII；版本一致 2.40.0；item.md:544-825 check-references exit=0；item.md:827-871 self-tests run=38 green=38 red=0；diff -rq 工作樹與部署路徑相同 | deviation:
+qa-4 | yes | evidence: git diff --stat 1b183190 HEAD 對照 mine.txt；SPEC 只動 §11；synology-git-backend.ps1:1759-1807、3056-3137、473／535／565；git-queue-sheet.ps1 Pending 與三個函式；新增 tests/outbox-*.tests.ps1；check-sgb-spec.ps1:159-162；對到 ob-1、ob-2 與 asset-set 版本／文件同步 | deviation:
+qa-5 | yes | evidence: project/synology-agent-script-maintain/STATE.md:381 待辦表有此列，前綴 todo-，連結指向 items/todo-sgb-async-publish-outbox-single-drainer-20261215/item.md，檔案存在；舊 file-form .md 已刪除 | deviation:
+qa-6 | yes | evidence: git diff 1b183190 HEAD；新增機制只有 outbox-submit、outbox-drain、Pending 狀態和三個 helper，對到 ob-1、ob-2；tests/outbox-docs.tests.ps1:16-18 只剩 D1-D3；item.md:871 self-tests 38/38 | deviation:
+qa-7 | yes | evidence: SPEC:198；synology-git-backend.ps1:1763-1807 outbox-submit 在 1809 行 Remote lock 之前 exit；tests/outbox-submit.tests.ps1:58-75；副本執行 OUTBOX-TESTS: all ok exit=0 | deviation:
+qa-8 | yes | evidence: SPEC:199；synology-git-backend.ps1:565、3064-3131（3114 Test-CommitPublished）；git-queue-sheet.ps1:638-641、477；副本執行 OUTBOX-DRAIN-TESTS: all ok exit=0 | deviation:
+note | _audit.log 實際 5 行 COMPLETE；第 1 輪重做提示要求重做 sgb-outbox-docs，但這次重做沒有自己的 execute-item COMPLETE，編輯併在 spec-r1 的窗口內完成；USER-PROMPT.md 補寫也沒有對應 execute-item 紀錄 | evidence: _audit.log:1-5；item.md:1197-1198、102
+note | State Tracker 仍寫尚未 publish、尚未重跑 check-gate-ready，但檔案已在 HEAD 且工作樹乾淨 | evidence: item.md:102、112；git status --short 無輸出
+note | item 沒有逐字記錄 outbox-submit／outbox-drain／outbox-docs 三支測試的執行輸出 | evidence: item.md 搜尋 OUTBOX-TESTS／OUTBOX-DRAIN-TESTS 無執行紀錄
+note | outbox-submit 會在呼叫端本機跑 git 並 scp 到 NAS /tmp；ob-1「不自己處理 git」字面範圍比使用者原話窄 | evidence: synology-git-backend.ps1:1773-1795；item.md:79
+note | outbox-submit 寫表格沒有逾時保護；寫入失敗時已 scp 的 bundle 會留在 NAS /tmp | evidence: git-queue-sheet.ps1:621-636；synology-git-backend.ps1:1792-1797；STATE.md todo-sgb-queue-sheet-write-hangs-no-timeout-20261215
+note | 有幾支測試失敗訊息仍寫 2.39.0；delete-bundle-docs.ps1 第 2 行註解同時寫 v2.39.0 與 45 contract actions | evidence: tests/delete-bundle.tests.ps1:86；tests/identity-config-init.tests.ps1:38、44-45；tests/self/delete-bundle-docs.ps1:2
+note | outbox-drain.tests.ps1 的 R8 有運算子優先順序問題；R4 未確認 done sha 對應各列自己的 commit | evidence: tests/outbox-drain.tests.ps1:83、89
+note | STATE.md 這一列摘要仍寫「outbox ref＋排隊表」，實際是 bundle 放 NAS /tmp 加表格列 | evidence: STATE.md:381；synology-git-backend.ps1:1789-1791
+note | SKILL.md 第 1-2 行是殘留的 ssh 警告文字；基準 1b183190 已存在，不是這次造成 | evidence: head SKILL.md；git show 1b183190:skill/synology-git-backend/SKILL.md
+```
+
+Verdict: PASS (round 1, all 8 questions yes)
+Script output (exit 0): PASS: round 1, all 8 questions yes; go on to the closeout (project-run SKILL section 9)
+
 ## Handoff record
 
 - Round 1: no on qa-1, qa-3, qa-6. qa-1 and qa-6 were fixed before round 2.
 - Round 2: no on qa-3 only (USER-PROMPT.md of skill/synology-git-backend lacked the user's text for this update). Round 2 was dispatched before qa-3 was fixed, so qa-3 was no two rounds in a row for the same reason and the cycle ended.
 - Tried: reran the full final check after fixing qa-1 and qa-6 only, without fixing qa-3 first
 - Suggested next step: append the user's verbatim text to skill/synology-git-backend/USER-PROMPT.md (done in the working tree 2026-12-15), rerun check-references (its -Paths now includes USER-PROMPT.md) and tests/self, publish, rerun check-gate-ready, then run a new takeover cycle with a fresh final check.
+
+### 收尾：第 2 輪 note 處理
+
+- 需實際處理，已另立待辦：`todo-sgb-outbox-test-residue-20261215`（2.39.0 殘留文字、R8／R4 測試弱點、submit 失敗殘留 NAS /tmp bundle、STATE 摘要字樣——摘要已當場改正）。
+- 方案 B、C、D 不在使用者要求內，已另立 `todo-sgb-lock-wait-other-options-bcd-20261215`。
+- 不處理：_audit.log 只有 5 行（docs 重做併在 r1 窗口，已於第 1 輪重做段記錄）；State Tracker 過期（本段已更新）；三支 outbox 測試輸出未逐字記錄（審查者自行重跑皆 all ok，且 self-tests 38/38 已含這三支）；ob-1 字面範圍較窄（使用者已確認 ob-1 原文）；SKILL.md 第 1-2 行 ssh 警告是基準線既有，非本次造成；表格寫入逾時已有既存待辦。
+
+### 收尾：一致性檢查結果
+
+歸檔後 `check-state-items-consistency.ps1` 只剩 `ORPHANED: items/todo-manual-ssh-bypass-when-backend-write-hangs-20261215.md`，是別的 session 剛新增、尚未登記的 item，不是本次造成，未動它；基準線當時 exit 0（該檔當時不存在）。
