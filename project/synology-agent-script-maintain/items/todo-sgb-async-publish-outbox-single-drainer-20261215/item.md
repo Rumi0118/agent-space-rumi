@@ -47,7 +47,7 @@
 
 目標 SPEC：`project/synology-agent-script-maintain/Synology-git-backend-SPEC.md`
 
-新增第 11 節「非同步發布」，並把 §3 EXECUTE 現有「輪到才取 NAS 鎖」那句改成與 ob-1 一致。經 simply-check（2026-12-15，fresh subagent）刪掉無來源的條文後只剩兩條。
+新增第 11 節「非同步發布」。經 simply-check（2026-12-15，fresh subagent）刪掉無來源的條文後只剩兩條；§3、§4 不改（最終檢查第 1 輪 qa-1 指出這兩處改動沒有使用者確認原話，已還原）。
 
 條文內容：
 
@@ -876,6 +876,7 @@ exit=0
 
 - 最終檢查第 1 輪 qa-1 為否：目標 SPEC 這次改了 ob-1、ob-2 以外的兩處（§3 EXECUTE 那句、§4 動作表新增列），沒有使用者開跑前逐條確認的原話。重做 branch sgb-outbox-spec：把這兩處還原成改前的文字，目標 SPEC 只留使用者確認過的 ob-1、ob-2。
 - 最終檢查第 1 輪 qa-3、qa-6 為否：skill 的 USER-PROMPT.md 沒有附這次使用者原話；tests/outbox-docs.tests.ps1 的 V1-V5 與既有測試重複。重做 branch sgb-outbox-docs：USER-PROMPT.md 逐字附上使用者原話，刪掉 V1-V5，並因 branch 1 還原 §4 列而一併刪掉 S1。
+- 第 1 輪重做：branch sgb-outbox-spec 以 exec-20261215-sgb-outbox-spec-r1 重做，RED 輸出 red-b1r-1.log（exit=1）、GREEN green-b1r-1.log（exit=0），COMPLETE items=1。S1 檢查依賴 §4 列，還原後必然紅，所以 outbox-docs.tests.ps1 刪 V1-V5 與 S1 的編輯落在同一個窗口內完成（V1-V5 刪除是 qa-6 的修正，沒有 RED 可寫，因為刪重複檢查不會讓任何檢查變紅）。
 
 ## Final check log
 

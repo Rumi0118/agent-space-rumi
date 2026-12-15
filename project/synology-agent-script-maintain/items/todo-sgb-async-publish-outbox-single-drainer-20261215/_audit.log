@@ -2,3 +2,4 @@
 2026-12-15T12:24:34Z	exec-20261215-sgb-outbox-submit	COMPLETE	items=1	user_prompt_hash=7084b888
 2026-12-15T12:47:51Z	exec-20261215-sgb-outbox-drain	COMPLETE	items=1	user_prompt_hash=6cd29bca
 2026-12-15T13:20:06Z	exec-20261215-sgb-outbox-docs	COMPLETE	items=1	user_prompt_hash=fee9f428
+2026-12-15T14:25:21Z	exec-20261215-sgb-outbox-spec-r1	COMPLETE	items=1	user_prompt_hash=726c166f

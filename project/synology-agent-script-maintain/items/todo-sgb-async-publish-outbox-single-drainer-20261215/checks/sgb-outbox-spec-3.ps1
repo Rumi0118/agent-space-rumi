@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $spec = [IO.File]::ReadAllText((Join-Path $PSScriptRoot '..\..\..\Synology-git-backend-SPEC.md'), (New-Object System.Text.UTF8Encoding($false)))
 $exec = [regex]::Match($spec, '(?ms)^### EXECUTE.*?(?=^### )').Value
 $line = ($exec -split "`n" | Where-Object { $_ -match '多台電腦同時發布' } | Select-Object -First 1)

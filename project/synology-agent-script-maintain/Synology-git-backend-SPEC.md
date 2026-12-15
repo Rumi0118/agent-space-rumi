@@ -43,7 +43,7 @@
 - 嚴格限制提交範圍，保留其他工作檔案。
 - 發布結果不明時先檢查實際狀態，不直接重試。
 - 不得把 `-Force` 當成一般故障排除手段。
-- 多台電腦同時發布時，先在 git 排隊試算表依 repo 先到先排，輪到才取 NAS 鎖；改用非同步發布（§11）的 session 只登記、不取 NAS 鎖；試算表無法使用時只靠 NAS 鎖發布並印出 WARN。每筆排隊列都記下結果，供日後除錯改進。
+- 多台電腦同時發布時，先在 git 排隊試算表依 repo 先到先排，輪到才取 NAS 鎖；試算表無法使用時只靠 NAS 鎖發布並印出 WARN。每筆排隊列都記下結果，供日後除錯改進。
 - git 排隊分頁共 A..M 十三欄；除 H「結果」短碼外，I「摘要」（失敗時結果訊息第一行，password／token 之類字串遮掉，最多 200 字，OK 列空白）、J「細節」（branch、base、commit、after）、K「持有時間」、L「工作識別」（環境變數 SGB_QUEUE_NOTE，最多 80 字）、M「版本」（sgb 版本）幫助日後看懂每一列；舊 8 欄 sheet 仍可讀，表頭就地升級。
 
 ### VERIFY
@@ -80,7 +80,6 @@
 | 不會再 merge 的分支要收尾且內容不丟 | `archive-branch` |
 | 四個 repo 的本機／NAS／upstream 三層分支要比對並收斂 | `branch-heads`（唯讀）、`push-branch`；由 wrapper `git-sync-branches` 呼叫 |
 | NAS `git-bundles` 下已對照完的 bundle 檔要刪除 | `delete-bundle`（需 `-ConfirmDelete`，只刪 `.bundle` 檔） |
-| 多個 session 要發布，不想排隊等 NAS 鎖 | `outbox-submit`（登記一筆發布需求即結束，不取鎖）、`outbox-drain`（單一 drainer 依序消化，結果寫回各自那一列） |
 
 以上為選擇指引，正式契約以實際實作及測試為準。
 
