@@ -496,6 +496,7 @@
 | [check-read.ps1 讀錯 transcript：cwd 不同就 transcript-not-found，同 cwd 併發 session 時取到別人的 transcript](items/close-check-rumi-item-20261215-153502-9907-check-read-gate-cwd-and-newest-transcript.md) | pending |
 | [agent-workspace 兩條 backup/pre-sync 分支存有他 session 未提交的 snq-auto-verification 內容，待合併進 master](items/close-check-rumi-item-20261215-183500-4d2a-agent-workspace-backup-branches-snq-env-and-lessons.md) | pending |
 | [git-fix 沒有規定另一個 session 正在主分支上跑時怎麼處理（agent-workspace 本輪未對齊）](items/close-check-rumi-item-20261215-183500-a7f1-git-fix-no-rule-for-active-session-on-main-clone.md) | pending |
+| [backup-repos.ps1 把 agent-framework／agent-space-rumi 多存一份到 rumihome 時認證失敗](items/close-check-rumi-item-20261215-220645-9c3e-backup-repos-rumihome-copy-auth-fail.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成

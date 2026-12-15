@@ -22,3 +22,8 @@ git-fix README 寫「沒有例外：不論檔案多新，結束時三層都必�
 
 1. 在 git-fix README／SKILL 補一條：怎麼判定「進行中的 session」（例如 list_sessions 的 isRunning／state，或 commit 時間與 project-run 的 start／end 標記），以及判定成立時的處理（例如本輪略過該 repo、在報告列出、等它 end 後重跑；或用 git worktree 隔離）。
 2. 補上後重跑 /git-fix，處理 agent-workspace 並跑 Part A 步驟 9 的 git-sync-branches，再封存本 item。
+
+## 2026-12-15 收尾補充（/close-check-rumi）
+
+- 同樣情形再次出現：agent-workspace 本機 clone 有另一個 live session（project-running-maintain 的 project-run）正在寫入的未提交變更（STATE.md、`todo-project-run-contract-misses-completion-user-prompt-append-spec-rewrite-20261214/` 內檔案，收尾期間仍有新檔出現），因此本輪沒有備份再對齊該 clone。NAS／上游兩層與 `nas-rev-sync` 一致且乾淨（HEAD 17f1a3c8a）；三個 `backup/pre-sync-*` 分支經 branch-absorb 為 100% 已吸收，已用 git-delete-branches 刪除，四個 repo `git-sync-branches` 的 missing_count、mismatch_count 皆為 0。
+- 未對齊的只有 agent-workspace 本機 clone 的工作樹，等該 session 結束後重跑 /git-fix。
