@@ -4,3 +4,4 @@
 2026-12-15T20:34:05Z	exec-20261215-sgb-lhd-docs	COMPLETE	items=1	user_prompt_hash=27d9c99c
 2026-12-15T21:18:21Z	exec-20261215-sgb-lhd-holder-any	COMPLETE	items=1	user_prompt_hash=279100f7
 2026-12-15T22:06:14Z	exec-20261215-sgb-lhd-holder-failed-and-noop	COMPLETE	items=1	user_prompt_hash=5dc7aced
+2026-12-15T22:54:25Z	exec-20261215-sgb-lhd-queue-hold-and-failed-drain	COMPLETE	items=2	user_prompt_hash=8b681675

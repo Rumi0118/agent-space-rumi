@@ -172,6 +172,38 @@ try {
     Check 'I-3 upstream has the drained commit' ($subI -match 'edit i.txt') $subI
 } finally { Remove-OfflineFixture $fxI }
 
+# J: ob-2/ob-3 with a queue-hold span -- the caller's own Hold row blocks the quiet drain, so queue-release hands the pending row over
+# once the Hold row is closed.
+$fxJ = New-OfflineFixture -SeedFiles @{ 'README.md' = "seed`n" } -Name 'lhj'
+try {
+    $sheetJ = Join-Path $fxJ.Root 'j-sheet.json'
+    $qeJ = @{ SGB_QUEUE_FAKE_FILE = $sheetJ; SGB_QUEUE_POLL_SEC = '1'; SGB_QUEUE_BACKLOG = (Join-Path $fxJ.Root 'j-backlog.jsonl') }
+    $rh = Invoke-FixtureBackend -Fixture $fxJ -Backend $backend -Action queue-hold -Env $qeJ
+    $tokJ = ''
+    foreach ($l in $rh.Output) { if ($l -match '^QUEUE_TOKEN\s+(\S+)') { $tokJ = $Matches[1] } }
+    $shaJ = New-FileCommit $fxJ 'j.txt' "from J`n"; $rJ = Submit $fxJ $qeJ $shaJ; Reset-Client $fxJ
+    Check 'J-0 the row is registered and pending during the hold' ($tokJ -and $rJ.ExitCode -eq 0 -and @((Get-OutboxRows $sheetJ) | Where-Object { $_.Status -eq $QL.Pending }).Count -eq 1) "tok=$tokJ $(Txt $rJ)"
+    $rr = Invoke-FixtureBackend -Fixture $fxJ -Backend $backend -Action queue-release -BackendArgs @('-QueueToken', $tokJ) -Env $qeJ
+    $rowJ = @(Get-OutboxRows $sheetJ | Where-Object { $_.Detail -match $shaJ })[0]
+    Check 'J-1 queue-release keeps its own exit code' ($rr.ExitCode -eq 0) "exit=$($rr.ExitCode) $(Txt $rr)"
+    Check 'J-2 the pending row was drained after the Hold row closed' ($rowJ -and $rowJ.Status -eq $QL.Done -and $rowJ.Result -match '^done [0-9a-f]{40}$') "row=$($rowJ.Status) $($rowJ.Result) :: $(Txt $rr)"
+    $subJ = @(Invoke-OfflineGit $fxJ.Upstream log --format=%s master) -join ','
+    Check 'J-3 upstream has the drained commit' ($subJ -match 'edit j.txt') $subJ
+} finally { Remove-OfflineFixture $fxJ }
+
+# K: a drain that holds the lock and fails (the NAS main tree is on a detached HEAD) still hands over to one quiet drain after its release,
+# so it takes the lock a second time; its own exit code stays non-zero.
+$fxK = New-OfflineFixture -SeedFiles @{ 'README.md' = "seed`n" } -Name 'lhk'
+try {
+    $sheetK = Join-Path $fxK.Root 'k-sheet.json'
+    $qeK = @{ SGB_QUEUE_FAKE_FILE = $sheetK; SGB_QUEUE_POLL_SEC = '1'; SGB_QUEUE_BACKLOG = (Join-Path $fxK.Root 'k-backlog.jsonl') }
+    Invoke-OfflineGit $fxK.Nas checkout -q --detach | Out-Null
+    $shaK = New-FileCommit $fxK 'k.txt' "from K`n"; $rK = Submit $fxK $qeK $shaK
+    $locks = @(Get-FixtureStubCalls $fxK | Where-Object { $_ -match 'mkdir' -and $_ -match 'sgb-lock' }).Count
+    Check 'K-1 the failing holder keeps a non-zero exit code' ($rK.ExitCode -ne 0) "exit=$($rK.ExitCode) $(Txt $rK)"
+    Check 'K-2 the failing holder handed over (the lock was taken twice)' ($locks -ge 2) "locks=$locks"
+} finally { Remove-OfflineFixture $fxK }
+
 if ($fails -gt 0) { Write-Output "FAIL: $fails check(s) failed"; exit 1 }
 Write-Output 'OUTBOX-LOCK-HOLDER-DRAINS-TESTS: all ok'
 exit 0
