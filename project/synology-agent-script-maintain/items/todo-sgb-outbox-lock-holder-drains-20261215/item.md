@@ -81,10 +81,11 @@ v2.40.0 的 `outbox-submit` 和 `outbox-drain` 都要手動呼叫：沒有排程
 5. sgb-lhd-holder-any：最終檢查第 1 輪 ob-2/ob-3 為 no（其他會取鎖的動作放鎖後不會重查表格）——這類動作放鎖後交給一次安靜的 outbox-drain 試鎖消化；補 USER-PROMPT.md 漏掉的原話、SKILL.md 說明；補 ob-1/ob-2/ob-3 測試的 RED／GREEN 原始輸出紀錄。
 6. sgb-lhd-holder-failed-and-noop：最終檢查第 2 輪 ob-2/ob-3 仍為 no——結果不是成功的持鎖者（BLOCKED／FAILED／PARTIAL）也要在放鎖後交接給安靜 drain；`outbox-drain` 開始時沒有 pending、放鎖前才有人登記的列，放鎖後也要重查；補這兩種情境的測試（RED→GREEN）；SKILL.md 說明與行為一致；item 補逐字原話與對應表。
 7. sgb-lhd-queue-hold-and-failed-drain：最終檢查 cycle 1 第 1 輪 ob-2/ob-3 為 no——`queue-hold` 區間內登記的列被呼叫者自己的 Hold 列擋住安靜 drain，`queue-release` 後沒人消化；失敗結束的 `outbox-drain`／`outbox-submit` 持鎖者放鎖後也要交接給一次安靜 drain；補這兩種情境的測試（RED→GREEN）；SKILL.md 說明與行為一致。
+8. sgb-lhd-hold-span-holder：最終檢查 cycle 2 第 1 輪 ob-2 為 no——`queue-hold` 區間內帶 `-QueueToken` 的持鎖呼叫交接出去的安靜 drain 沒帶 token，被呼叫端自己的 Hold 列擋住，持鎖呼叫沒有消化 pending 列；安靜 drain 帶同一個 QueueToken；補區間內持鎖呼叫的測試（RED→GREEN）。
 
 ## State Tracker
 
-- 目前步驟：branch 7 COMPLETE，進行最終檢查（cycle 1 第 2 輪）
+- 目前步驟：branch 8 COMPLETE，進行最終檢查（cycle 2 第 2 輪）
 - Branch 表：
 
 | # | branch | 狀態 |
@@ -96,6 +97,7 @@ v2.40.0 的 `outbox-submit` 和 `outbox-drain` 都要手動呼叫：沒有排程
 | sgb-lhd-holder-any | sgb-lhd-holder-any | COMPLETE |
 | sgb-lhd-holder-failed-and-noop | sgb-lhd-holder-failed-and-noop | COMPLETE |
 | sgb-lhd-queue-hold-and-failed-drain | sgb-lhd-queue-hold-and-failed-drain | COMPLETE |
+| sgb-lhd-hold-span-holder | sgb-lhd-hold-span-holder | COMPLETE |
 
 - 下一步：check-references → check-gate-ready → fresh /spec-check → 收尾封存
 - 備註：無
@@ -1889,6 +1891,562 @@ exit=0
 
 - branch 6 COMPLETE：exec-20261215-sgb-lhd-holder-failed-and-noop（RED 4 FAIL H-2/H-3/I-2/I-3；GREEN 全綠、自測 38/38），commit fafa95d0 已發布；RED 原始輸出見上方 Recorded command（red-lhd6）。
 - branch 7 COMPLETE：exec-20261215-sgb-lhd-queue-hold-and-failed-drain（RED 3 FAIL J-2/J-3/K-2，見 Recorded command red-lhd7；GREEN 10 個測試檔 exit=0、自測 38/38；close-context COMPLETE items=2）。下一步：check-references、check-spec-map、自測記錄、check-gate-ready、第 4 輪審查。
+- branch 8 COMPLETE：exec-20261215-sgb-lhd-hold-span-holder（RED J-4 FAIL，見 Recorded command red-lhd8；GREEN 10 個測試檔 exit=0、自測 38/38，見 green-lhd8；close-context COMPLETE items=1）。
+
+Label: RED raw output red-lhd8
+Recorded command: C:\Program Files\Git\usr\bin\cat.exe C:/ClaudeCode/run-20261215/red-lhd8.log
+```text
+  ok   E-0 both rows registered and pending
+  ok   E-1 the drain call exits 0 and its last result is COMPLETED
+  ok   E-2 row A is done with a published sha
+  ok   E-3 row B (appeared during the drain) is done in the same call
+  ok   E-4 upstream has both commits
+  ok   E-5 the NAS lock is released at the end
+  ok   F-0 both rows registered and pending
+  ok   F-1 the drain call exits 0 and its last result is COMPLETED
+  ok   F-2 row A is done with a published sha
+  ok   F-3 row B (appeared during the drain) is done in the same call
+  ok   F-4 upstream has both commits
+  ok   F-5 the NAS lock is released at the end
+  ok   F-6 the second round after the release reports its own result (two drain results)
+  ok   G-0 the row is registered and pending
+  ok   G-1 the ordinary call keeps its own result as the last result line and exit code 0
+  ok   G-2 the pending row was drained by the lock holder after its release
+  ok   G-3 upstream has the drained commit
+  ok   H-0 the row is registered and pending
+  ok   H-1 the failing holder keeps a non-zero exit code
+  ok   H-2 the pending row was drained by the failing lock holder after its release
+  ok   H-3 upstream has the drained commit
+  ok   I-0 nothing is pending at the first look
+  ok   I-1 the drain exits 0
+  ok   I-2 the row that appeared before the release was drained by the re-check
+  ok   I-3 upstream has the drained commit
+  ok   J-0 the row is registered and pending during the hold
+  FAIL J-4 a lock-holding call inside the hold span drains the pending row itself row=待處理  :: FAIL: merge-ff: branch 'no-such-branch' does not exist in /tmp/sgb-offline-lhj-12fa9151/nas. | {"status":"BLOCKED","code":"PRECONDITION_REFUSED","repo":"nas.test.invalid:/tmp/sgb-offline-lhj-12fa9151/nas","branch":"no-such-branch","action":"merge-ff","requested_paths":[],"commit":null,"published":false,"verified":false,"side_effects":[],"requires_user_authorization":false,"safe_next_action":"fix the refused precondition named above, then re-run the same command"}
+  ok   J-1 queue-release keeps its own exit code
+  ok   J-2 the pending row was drained after the Hold row closed
+  ok   J-3 upstream has the drained commit
+  ok   K-1 the failing holder keeps a non-zero exit code
+  ok   K-2 the failing holder handed over (the lock was taken twice)
+FAIL: 1 check(s) failed
+exit=1
+```
+exit=0
+
+Label: GREEN raw output green-lhd8 (10 test files + self-tests)
+Recorded command: C:\Program Files\Git\usr\bin\cat.exe C:/ClaudeCode/run-20261215/green-lhd8.log
+```text
+== outbox-lock-holder-drains
+  ok   E-0 both rows registered and pending
+  ok   E-1 the drain call exits 0 and its last result is COMPLETED
+  ok   E-2 row A is done with a published sha
+  ok   E-3 row B (appeared during the drain) is done in the same call
+  ok   E-4 upstream has both commits
+  ok   E-5 the NAS lock is released at the end
+  ok   F-0 both rows registered and pending
+  ok   F-1 the drain call exits 0 and its last result is COMPLETED
+  ok   F-2 row A is done with a published sha
+  ok   F-3 row B (appeared during the drain) is done in the same call
+  ok   F-4 upstream has both commits
+  ok   F-5 the NAS lock is released at the end
+  ok   F-6 the second round after the release reports its own result (two drain results)
+  ok   G-0 the row is registered and pending
+  ok   G-1 the ordinary call keeps its own result as the last result line and exit code 0
+  ok   G-2 the pending row was drained by the lock holder after its release
+  ok   G-3 upstream has the drained commit
+  ok   H-0 the row is registered and pending
+  ok   H-1 the failing holder keeps a non-zero exit code
+  ok   H-2 the pending row was drained by the failing lock holder after its release
+  ok   H-3 upstream has the drained commit
+  ok   I-0 nothing is pending at the first look
+  ok   I-1 the drain exits 0
+  ok   I-2 the row that appeared before the release was drained by the re-check
+  ok   I-3 upstream has the drained commit
+  ok   J-0 the row is registered and pending during the hold
+  ok   J-4 a lock-holding call inside the hold span drains the pending row itself
+  ok   J-1 queue-release keeps its own exit code
+  ok   J-2 the pending row was drained after the Hold row closed
+  ok   J-3 upstream has the drained commit
+  ok   K-1 the failing holder keeps a non-zero exit code
+  ok   K-2 the failing holder handed over (the lock was taken twice)
+OUTBOX-LOCK-HOLDER-DRAINS-TESTS: all ok
+exit=0
+== outbox-docs
+  ok   D1 SKILL.md describes both outbox actions
+  ok   D2 README.md lists both outbox actions
+  ok   D3 describe capabilities list both outbox actions
+  ok   D4 SKILL.md and README.md describe the lock-holder-drains rule and v2.41.0
+  ok   D5 backend header and describe carry 2.41.0 and the rule
+OUTBOX-DOCS-TESTS: all ok
+exit=0
+== delete-bundle
+GREEN: all scenarios passed
+exit=0
+== git-queue-sheet
+  ok   A1 publish with the queue on succeeds
+  ok   A1 one row for our repo, status done, result OK <sha7>
+  ok   A1 the other repo hold row is untouched
+  ok   A1 entered/heartbeat are UTC yyyy-MM-ddTHH:mm:ssZ
+  ok   C0 own row has 13 cells A-M and H stays a short code
+  ok   C1 OK row: I (summary) is blank
+  ok   C2 OK row: J has branch= and commit=<sha7>
+  ok   C3 K (held-at) is a UTC timestamp
+  ok   C4 L (job note) is SGB_QUEUE_NOTE
+  ok   C5 M (version) is the backend version 2.41.0
+  ok   A1 second publish also ends OK
+  ok   A2 failed publish closes its row done with FAIL:<code>
+  ok   C1 FAIL row: I holds a one-line message of at most 200 chars
+  ok   C1 FAIL row: H stays a short code (no message text)
+  ok   A3 queue-hold prints QUEUE_TOKEN and COMPLETED QUEUE_HELD
+  ok   A3 queue-hold row is hold
+  ok   A3 publish behind the hold row is BLOCKED LOCK_TIMEOUT
+  ok   A3 its row is done with LOCK_TIMEOUT:<holder token>
+  ok   A4 stale-based write is BLOCKED UPLOAD_BASE_STALE
+  ok   A4 token row stays hold (one row) with FAIL:UPLOAD_BASE_STALE and PUSHED_UNDER:<sha author>
+  ok   C2 token row after a -BaseCommit write: J has base=<first 7 of -BaseCommit>
+  ok   A4 queue-hold -QueueToken refreshes the heartbeat: COMPLETED QUEUE_HEARTBEAT, still one hold row
+  ok   A5 queue-release without -QueueToken is BLOCKED ARGUMENT_INVALID
+  ok   A5 queue-release closes the token row done, keeps its history
+  ok   A6 lock held outside the queue: row done with LOCK_TIMEOUT:intruder-77 and CUT_IN:intruder-77
+  ok   A7 sheet down: publish still succeeds
+  ok   A7 exactly one SHEET_DOWN WARN line
+  ok   A7 one backlog line with OK <sha7>; SHEET_DOWN
+  ok   A7 the sheet was not touched
+  ok   C8 backlog line carries i/j/k/l/v
+  ok   C8 SHEET_DOWN row with no other message: i holds the SHEET_DOWN reason
+  ok   A7 next call flushes the backlog into a done row and removes the file
+  ok   C8 flushed row writes I-M back from the backlog
+  ok   A8 SGB_QUEUE=off: queue-hold is BLOCKED QUEUE_OFF and the sheet is untouched
+  ok   B1 lost row: re-appended as hold with ROW_LOST
+  ok   B2 changed row: fixed in place (still one row) with ROW_CHANGED:typo
+  ok   B3 stolen row: STOLEN:thief:9:beef recorded on a new hold row
+QUEUE: marked stale row dead:2:0002 (no heartbeat for over 600 s)
+  ok   B4 dead row ahead: we pass (no timeout)
+  ok   B4 dead row marked stale with STALE_TAKEOVER:<our token>
+QUEUE: waiting behind first:3:0003 in the git queue sheet
+  ok   B5 same-repo live row ahead: LOCK_TIMEOUT owned by it
+  ok   B5 other repo live row: not blocked
+QUEUE: waiting behind first:5:0005 in the git queue sheet
+  ok   B5 row ahead finishes: we go after it (waited, no timeout)
+  ok   B6 PARTIAL -> OTHER:PARTIAL SOME_CODE
+  ok   B6 no result at all -> OTHER:NO_RESULT
+  ok   B8 empty sheet: header is row 1, our row after it
+  ok   B7 default tab range is quoted
+  ok   C6 old 8-column row read with blank I-M
+  ok   C6 old header upgraded to 13 cells
+QUEUE: marked stale row dead:8:0008 (no heartbeat for over 600 s)
+  ok   C7 stale takeover keeps I-M
+PASS git-queue-sheet.tests
+exit=0
+== identity-config-init
+PASS identity-config-init
+exit=0
+== stash-actions
+PASS ValidateSet has stash-list
+PASS ValidateSet has stash-show
+PASS ValidateSet has stash-drop
+PASS mutatingActions has stash-drop
+PASS mutatingActions has no stash-list / stash-show
+PASS describe is JSON
+PASS describe capabilities has stash-list
+PASS describe capabilities has stash-show
+PASS describe capabilities has stash-drop
+PASS describe version is 2.41.0
+PASS header version v2.41.0
+PASS git-queue-sheet SgbQVersion 2.41.0
+PASS SKILL.md frontmatter version 2.41.0
+PASS README.md has 2.41.0
+PASS fixture has 7 stashes
+PASS stash-list exit 0
+PASS stash-list lists 7 with index/name/sha/subject
+PASS stash-list shas match git
+PASS stash-list leaves stashes, tree and HEAD unchanged
+PASS stash-list takes no remote lock
+PASS S_wt: present via work tree
+PASS S_up: present via upstream only
+PASS S_diff: differs on both sides
+PASS S_delgone: deletion, file gone from work tree
+PASS S_delstill: deletion, file still in work tree and upstream
+PASS S_untracked: stash^3 file seen as A and present
+PASS S_empty: no change at all -> all_present false, zero files
+PASS stash-show accepts stash@{N}
+PASS stash-show unknown sha: non-zero exit
+PASS stash-show leaves stashes, tree and HEAD unchanged
+PASS stash-drop refuses: differing file (S_diff)
+PASS stash-drop refuses: deletion with file still there (S_delstill)
+PASS stash-drop refuses: no change (S_empty)
+PASS stash-drop refuses: missing -Ref
+PASS stash-drop refuses: short sha
+PASS stash-drop refuses: stash@{N} name
+PASS stash-drop refuses: sha not in the stash list
+PASS stash-drop S_wt : COMPLETED, only that sha gone
+PASS stash-drop S_up : COMPLETED, only that sha gone
+PASS stash-drop S_delgone : COMPLETED, only that sha gone
+PASS stash-drop S_untracked : COMPLETED, only that sha gone
+PASS remaining stashes are S_diff, S_delstill, S_empty
+PASS stash-drop of an already-dropped sha is refused (BLOCKED)
+PASS stash-list with no stash: exit 0
+PASS stash-list with no stash: empty stashes list
+PASS
+exit=0
+== sync-local-clone-record-note
+  ok   D1 ValidateSet has record-note
+  ok   D2 describe capabilities list record-note
+  ok   N1 record-note exits 0 with COMPLETED
+  ok   N2 exactly one NOTE row
+  ok   N3 row has 13 cells and status done
+  ok   N4 I is the summary and J the detail
+  ok   N5 L is SGB_QUEUE_NOTE and M the version
+  ok   N6 K is a UTC timestamp
+  ok   M1 secrets are not in the sheet
+  ok   M2 masked markers present
+  ok   A1 missing -Summary refused non-zero
+  ok   A2 missing -Detail refused non-zero
+  ok   A3 no row written on refusal
+  ok   S1 sheet down does not fail the caller, code SHEET_DOWN
+  ok   S2 the note went to the backlog
+  ok   Q1 queue off is BLOCKED QUEUE_OFF, not an exception
+  ok   R1 -Result FAIL:<CODE> exits 0, one row with H = the value, I/J as given
+  ok   R2 bad -Result 'OK abc1234' is BLOCKED ARGUMENT_INVALID, exit non-zero, no row
+  ok   R2 bad -Result 'NOTE' is BLOCKED ARGUMENT_INVALID, exit non-zero, no row
+  ok   R2 bad -Result 'fail:x' is BLOCKED ARGUMENT_INVALID, exit non-zero, no row
+  ok   R2 bad -Result 'FAIL:' is BLOCKED ARGUMENT_INVALID, exit non-zero, no row
+  ok   R2 bad -Result 'FAIL:lower' is BLOCKED ARGUMENT_INVALID, exit non-zero, no row
+  ok   R2 bad -Result 'FAIL:A B' is BLOCKED ARGUMENT_INVALID, exit non-zero, no row
+  ok   R3 sheet down: -Result row goes to the backlog with the FAIL:<CODE> result, not NOTE
+  ok   D3 ValidateSet has sync-local-clone
+  ok   D4 describe lists sync-local-clone
+  ok   C1 success exits 0 COMPLETED
+  ok   C2 NAS main tree was aligned to the upstream tip (realign ran)
+  ok   C3 local clone reset to origin/master
+  ok   C4 exactly one backup branch with a timestamp name
+  ok   C5 backup points to the pre-reset local HEAD
+  ok   C6 output names the backup branch and before/after sha
+  ok   C7 side_effects list reset and backup
+  ok   C8 result commit is the new HEAD
+  ok   F1 realign failure stops non-zero
+  ok   F2 local HEAD unchanged, no backup
+  ok   F3 sheet row names the failed step realign
+  ok   F4 unpublished sha stops non-zero
+  ok   F5 local HEAD unchanged, no backup
+  ok   F6 sheet row names the failed step verify
+  ok   F7 backup failure stops non-zero
+  ok   F8 local HEAD unchanged
+  ok   F9 sheet row names the failed step backup
+  ok   F10 result has safe_next_action
+  ok   G1 dirty clone refused BLOCKED non-zero
+  ok   G2 HEAD and the edited file unchanged
+  ok   G3 no backup branch and NAS tree untouched
+  ok   G4 sheet row written for the refusal
+  ok   V1 header version comment is 2.41.0
+  ok   V2 SgbQVersion is 2.41.0
+  ok   V3 describe version is 2.41.0
+sync-local-clone-record-note.tests: all ok
+exit=0
+== outbox-submit-drains
+  ok   G-1 held lock: exit 0 COMPLETED, no LOCK_TIMEOUT
+  ok   G-2 held lock: row A is pending
+  ok   G-3 held lock: upstream not changed
+  ok   H-1 free lock: exit 0 COMPLETED
+  ok   H-2 free lock: both rows done with a sha, none pending
+  ok   H-3 free lock: upstream has both commits
+  ok   H-4 free lock: the NAS lock is released
+OUTBOX-SUBMIT-DRAINS-TESTS: all ok
+exit=0
+== outbox-drain
+  ok   D0 ValidateSet has outbox-drain
+  ok   R0 three submits registered
+  ok   R1 three pending rows before the drain
+  ok   R2 drain exits 0 COMPLETED
+  ok   R3 no row is left pending
+  ok   R4 row A and row B are done with the published sha
+  ok   R5 row C (conflict) carries FAIL:CONFLICT and is not pending
+  ok   R6 upstream has A then B (FIFO) and not C
+  ok   R7 the NAS main tree is clean and at the upstream tip
+  ok   R8 the result of row A names the commit now at upstream
+  ok   R9 no bundle is left on the NAS temp dir
+  ok   R10 second drain: exit 0 and nothing changed
+OUTBOX-DRAIN-TESTS: all ok
+exit=0
+== outbox-submit
+  ok   S0 ValidateSet has outbox-submit
+  ok   S0b the pending status word exists
+  ok   S1 submit while another holds the lock: exit 0 COMPLETED, no LOCK_TIMEOUT
+  ok   S2 exactly one outbox row, status pending
+  ok   S3 row detail names the commit and the branch
+  ok   S4 no ssh call touched the NAS main tree (the one lock try is allowed)
+  ok   S5 the bundle is on the NAS temp dir and verifies
+  ok   S6 the NAS main tree was not touched
+OUTBOX-TESTS: all ok
+exit=0
+== self-tests
+GREEN version-above-baseline.ps1
+SELF-TESTS: run=38 green=38 red=0
+SELF-TESTS-EXIT: 0
+alldone
+```
+exit=0
+
+Label: lhd8-check-references
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/project-run/script/check-references.ps1 -RepoRoot C:/Users/User/.claude/agent-space-rumi -Paths project/synology-agent-script-maintain/Synology-git-backend-SPEC.md,project/synology-agent-script-maintain/items/todo-sgb-outbox-lock-holder-drains-20261215/_audit.log,project/synology-agent-script-maintain/items/todo-sgb-outbox-lock-holder-drains-20261215/checks/sgb-lhd-spec.ps1,project/synology-agent-script-maintain/items/todo-sgb-outbox-lock-holder-drains-20261215/item.md,project/synology-agent-script-maintain/items/todo-sync-upload-ahead-long-deletepaths-and-failed-run-basehash-20261018.md,skill/synology-git-backend/README.md,skill/synology-git-backend/SKILL.md,skill/synology-git-backend/USER-PROMPT.md,skill/synology-git-backend/git-queue-sheet.ps1,skill/synology-git-backend/synology-git-backend.ps1,skill/synology-git-backend/tests/delete-bundle.tests.ps1,skill/synology-git-backend/tests/fixtures/ssh-stub.ps1,skill/synology-git-backend/tests/git-queue-sheet.tests.ps1,skill/synology-git-backend/tests/identity-config-init.tests.ps1,skill/synology-git-backend/tests/outbox-docs.tests.ps1,skill/synology-git-backend/tests/outbox-drain.tests.ps1,skill/synology-git-backend/tests/outbox-lock-holder-drains.tests.ps1,skill/synology-git-backend/tests/outbox-submit-drains.tests.ps1,skill/synology-git-backend/tests/outbox-submit.tests.ps1,skill/synology-git-backend/tests/self/delete-bundle-docs.ps1,skill/synology-git-backend/tests/self/guided-messages-docs.ps1,skill/synology-git-backend/tests/stash-actions.tests.ps1,skill/synology-git-backend/tests/sync-local-clone-record-note.tests.ps1
+```text
+README.md: Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+commands/auto-project-run.md: 讀 `STATE.md` 與 `items/` 底下每一項（含資料夾形式的 `items/<prefix>-<slug>/item.md`）。逐項對照核心文件與 repo／環境的實際狀態，判定為以下其一，每一種對應一個封存前綴（`[[asset-set]]` §1「Archive-only prefixes」）：
+commands/auto-project-run.md: 執行指示不寫分列、切 task 或重切的步驟：這些是本地佇列（review-4 的 split-all 與 Worker 串接）的職責；`/project-run` 在 `--handoff` 回收後直接處理 item 目標（2026-11-10 使用者：「project-run 執行的時候做回收之後就直接處理 item 目標」「分切的責任歸類是 /home/jenkins/agent-framework/commands/local-item.md 的職責」）。
+commands/auto-project-run.md: Read these files with the Read tool: this command file, the `SKILL.md` and `README.md` of each skill it delegates to (`[[auto-project-run]]`, `[[project-run]]`). Then run `check-read.ps1 -Files <all the paths read, comma-separated>` from the `[[asset-set]]` skill's `script/` folder. On `NO`, stop, re-read the missing files and run it again; go on only on `YES`.
+commands/auto-project-run.md: 1. `STATE.md`／`README.md` 明示的核心參照文件（例如 `AGENT-ENVIRONMENT-ARCHITECTURE.md`）。
+commands/auto-project-run.md: 3. 專案所維護的 asset 的 `README.md`／`SKILL.md`（以及其 command 檔）。
+commands/auto-project-run.md: 對每個仍待辦的項目，檢查它要修改的範圍（會動到的檔案、資產、環境）是不是本專案的負責範圍。負責範圍以 review-0 的核心文件為準（例如 `STATE.md` 的「範疇」段、`README.md`、`TARGET.md`）。
+commands/auto-project-run.md:   對方專案的 `README.md` 也算依據。
+commands/auto-project-run.md: Read these files with the Read tool: this command file, the `SKILL.md` and `README.md` of each skill it delegates to (`[[auto-project-run]]`, `[[project-run]]`). Then run `check-read.ps1 -Files <all the paths read, comma-separated>` from the `[[asset-set]]` skill's `script/` folder. On `NO`, stop, re-read the missing files and run it again; go on only on `YES`.
+commands/auto-project-run.md: 3. 專案所維護的 asset 的 `README.md`／`SKILL.md`（以及其 command 檔）。
+commands/auto-project-run.md: - 由沒參與本輪改動、唯讀的 fresh subagent 回答，只給位置（simply-check 的 `SKILL.md`、targets、sources），不給說明；一個 subagent 可一次答多個 item，每個 item 一行答案。主 session 不自己回答，答案行原樣帶到 review-8。
+commands/auto-project-run.md: 跑 `python3 skill/auto-project-run/script/list_runnable.py <專案根目錄> [--base <資料夾>]`，它依共用「item 內的交接段」的定義逐項判定（輸出格式見 `skill/auto-project-run/SKILL.md`）。處理過的 item 會因封存或新增 `- [ ]` 待裁決而不再列入。`RUNNABLE-COUNT 0` 就跳到 run-8。輸出最後一行 `NEXT:` 直接寫出下一步：有可跑的 item 時是排在最前面的 `RUNNABLE` 路徑，沒有時是 `run-8`；照這一行接著做就是下一步（2026-10-30 使用者裁示「先改機制／提案 1 照你說的方式修改」，原文見 `skill/auto-project-run/USER-PROMPT.md`）。
+commands/auto-project-run.md: - `## 待裁決`：run 寫入（run-4、run-5）。每個問題一條，格式見 `[[project-item-classify]]`，不得與該 item「已裁決」的答案矛盾（2026-11-02 使用者裁示，原文見 `skill/auto-project-run/USER-PROMPT.md`）。寫入前，理由先照 `[[project-run]]` SKILL 第 6 節過 `[[simply-check]]`，答案行附在條目下一行；答 no 的照該節不寫（2026-11-11 使用者：「agent 需要裁決的理由也要經過 /simply-check」）。review 問完後改成 `- [x]`，並在下一行縮排寫 `裁決（<日期>）：<使用者回答原文>`。
+commands/auto-project-run.md: - sources：review-0 的核心運作文件，以及記錄使用者裁示原話的 `USER-PROMPT.md`／item。
+commands/auto-project-run.md: - `no`：把答案行以日期標記追加到 item 文末（不改原文），照 simply-check「Fixing a no」交由該 item 的 `/project-run` 處理：刪掉沒有出處的限制，或把使用者確實說過的原話補進對應的 `USER-PROMPT.md`，不新增機制補償。
+commands/auto-project-run.md: 跑 `python3 skill/auto-project-run/script/list_runnable.py <專案根目錄> [--base <資料夾>]`，它依共用「item 內的交接段」的定義逐項判定（輸出格式見 `skill/auto-project-run/SKILL.md`）。處理過的 item 會因封存或新增 `- [ ]` 待裁決而不再列入。`RUNNABLE-COUNT 0` 就跳到 run-8。輸出最後一行 `NEXT:` 直接寫出下一步：有可跑的 item 時是排在最前面的 `RUNNABLE` 路徑，沒有時是 `run-8`；照這一行接著做就是下一步（2026-10-30 使用者裁示「先改機制／提案 1 照你說的方式修改」，原文見 `skill/auto-project-run/USER-PROMPT.md`）。
+commands/auto-project-run.md: 選定的 item 有 `## 本地佇列` 段時，由 `/project-run` 的 `--handoff` 步驟（`[[project-run]]` SKILL 第 2 節步驟 0）回收已 `PASS` 的 task、撤下還沒跑的 task，本模式不自己做；`/project-run` 用回收的成果寫 Contract、跑 gate，不重做本地佇列已做完的工作（2026-11-02 使用者裁示「也套用」，原文見 `skill/auto-project-run/USER-PROMPT.md`）。
+commands/close-check-rumi.md: Read these files with the Read tool: this command file, the `SKILL.md` and `README.md` of each skill it delegates to (`[[close-session-check]]`, `[[git-fix]]`, `[[close-check-rumi-scan]]`). Then run `check-read.ps1 -Files <all the paths read, comma-separated>` from the `[[asset-set]]` skill's `script/` folder. On `NO`, stop, re-read the missing files and run it again; go on only on `YES`.
+commands/close-check-rumi.md: 2. 對留下的新 item 跑 `/simply-check`（誰回答、no 怎麼修見 `simply-check` SKILL），target = 這些新 item，sources = 本步驟與各 item 負責專案的 `README.md`／`USER-PROMPT.md`；`SIMPLY FAIL` 就修正後重跑，`SIMPLY PASS` 才發布。回答行與判定逐字納入步驟 7 回報。
+commands/close-check-rumi.md: Read these files with the Read tool: this command file, the `SKILL.md` and `README.md` of each skill it delegates to (`[[close-session-check]]`, `[[git-fix]]`, `[[close-check-rumi-scan]]`). Then run `check-read.ps1 -Files <all the paths read, comma-separated>` from the `[[asset-set]]` skill's `script/` folder. On `NO`, stop, re-read the missing files and run it again; go on only on `YES`.
+commands/close-check-rumi.md: **審核閘門：本 command 任何步驟新建的 item（含步驟 1 收尾要求 1 的 item），寫完檔後、發布前都要通過 `/initiative` 與 `/simply-check`**（使用者裁示 2026-12-01，見 `project/close-check-rumi/USER-PROMPT.md`）：
+commands/close-check-rumi.md: 2. 對留下的新 item 跑 `/simply-check`（誰回答、no 怎麼修見 `simply-check` SKILL），target = 這些新 item，sources = 本步驟與各 item 負責專案的 `README.md`／`USER-PROMPT.md`；`SIMPLY FAIL` 就修正後重跑，`SIMPLY PASS` 才發布。回答行與判定逐字納入步驟 7 回報。
+commands/close-check-rumi.md: 本步驟只處理本輪新建的 item；本輪之前就存在的待辦不重驗、不封存、不改其索引列（使用者裁示 2026-12-11，見 `project/close-check-rumi/USER-PROMPT.md`）。
+commands/git-fix.md: Read these files with the Read tool: this command file, the `[[git-fix]]` skill's `SKILL.md` and its `README.md`. Then run `check-read.ps1 -Files <all the paths read, comma-separated>` from the `[[asset-set]]` skill's `script/` folder. On `NO`, stop, re-read the missing files and run it again; go on only on `YES`.
+commands/git-fix.md: Read these files with the Read tool: this command file, the `[[git-fix]]` skill's `SKILL.md` and its `README.md`. Then run `check-read.ps1 -Files <all the paths read, comma-separated>` from the `[[asset-set]]` skill's `script/` folder. On `NO`, stop, re-read the missing files and run it again; go on only on `YES`.
+commands/memory-consolidate.md: Read these files with the Read tool: this command file, the `[[asset-set]]` skill's `SKILL.md` and its `README.md`. Then run `check-read.ps1 -Files <all the paths read, comma-separated>` from the `[[asset-set]]` skill's `script/` folder. On `NO`, stop, re-read the missing files and run it again; go on only on `YES`.
+commands/memory-consolidate.md: Read these files with the Read tool: this command file, the `[[asset-set]]` skill's `SKILL.md` and its `README.md`. Then run `check-read.ps1 -Files <all the paths read, comma-separated>` from the `[[asset-set]]` skill's `script/` folder. On `NO`, stop, re-read the missing files and run it again; go on only on `YES`.
+commands/memory-consolidate.md: | SKILL | 描述「做某件事該怎麼做／要避開什麼」，且有對應的現有 SKILL（掃 `~/.claude/skills/*/SKILL.md` 與 agent-space-rumi、agent-framework 的 `skill/`） | 併入該 SKILL 的 SKILL.md；慣例見 `asset-set` SKILL（規則放 SKILL.md、累積的踩雷放 wiki） |
+commands/permissions-organize.md: Read these files with the Read tool: this command file, the `[[permission-lifecycle]]` skill's `SKILL.md` and its `README.md`. Then run `check-read.ps1 -Files <all the paths read, comma-separated>` from the `[[asset-set]]` skill's `script/` folder. On `NO`, stop, re-read the missing files and run it again; go on only on `YES`.
+commands/permissions-organize.md: Read these files with the Read tool: this command file, the `[[permission-lifecycle]]` skill's `SKILL.md` and its `README.md`. Then run `check-read.ps1 -Files <all the paths read, comma-separated>` from the `[[asset-set]]` skill's `script/` folder. On `NO`, stop, re-read the missing files and run it again; go on only on `YES`.
+commands/permissions-organize.md: 2. **Review gate: every handling decision passes `/initiative` and `/simply-check` before any real write** (user ruling 2026-12-01, see `skill/permission-lifecycle/USER-PROMPT.md`). In step 1, run every writing action that has `-DryRun` as DryRun only and make no other write, and write each decision as one line of a decision-list file: the item, its outcome, the SKILL 低-3 table row or step it relies on, and the exact rule text (or rewrite) it would write. Then:
+commands/permissions-organize.md:    2. Run `/simply-check` (the `simply-check` SKILL defines who answers and how a no is fixed) with target = the decision list and sources = `permission-lifecycle` SKILL 低-3 and `skill/permission-lifecycle/USER-PROMPT.md`; on `SIMPLY FAIL`, fix and rerun. Only on `SIMPLY PASS` run the same actions for real, then the closing actions.
+project/space-install/README.md:   `agent-workspace-maintain` 專案負責，見該專案 `README.md`）
+project/synology-agent-script-maintain/README.md: - `synology-git-backend` 的發布行為以專案根目錄 `Synology-git-backend-SPEC.md`（Synology Git Publish Contract）為準；修改 backend 時須符合該規格（2026-10-20 新增）
+project/synology-agent-script-maintain/delegate/todo-backend-lacks-nas-command-exec-action-split/ctx/README.md: - `synology-git-backend` 的發布行為以專案根目錄 `Synology-git-backend-SPEC.md`（Synology Git Publish Contract）為準；修改 backend 時須符合該規格（2026-10-20 新增）
+project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-dirty-worktree-no-verified-20261116-split/ctx/README.md: - `synology-git-backend` 的發布行為以專案根目錄 `Synology-git-backend-SPEC.md`（Synology Git Publish Contract）為準；修改 backend 時須符合該規格（2026-10-20 新增）
+project/synology-agent-script-maintain/delegate/todo-git-sync-wrapper-failures-not-in-queue-sheet-20261120-split-1/ctx/README.md: - `synology-git-backend` 的發布行為以專案根目錄 `Synology-git-backend-SPEC.md`（Synology Git Publish Contract）為準；修改 backend 時須符合該規格（2026-10-20 新增）
+project/synology-agent-script-maintain/delegate/todo-git-sync-wrapper-failures-not-in-queue-sheet-20261120-split-2/ctx/README.md: - `synology-git-backend` 的發布行為以專案根目錄 `Synology-git-backend-SPEC.md`（Synology Git Publish Contract）為準；修改 backend 時須符合該規格（2026-10-20 新增）
+project/synology-agent-script-maintain/delegate/todo-permission-lifecycle-audit-merged-source-20260925-split-1/ctx/README.md: - `synology-git-backend` 的發布行為以專案根目錄 `Synology-git-backend-SPEC.md`（Synology Git Publish Contract）為準；修改 backend 時須符合該規格（2026-10-20 新增）
+project/synology-agent-script-maintain/delegate/todo-permission-lifecycle-audit-merged-source-20260925-split-2/ctx/README.md: - `synology-git-backend` 的發布行為以專案根目錄 `Synology-git-backend-SPEC.md`（Synology Git Publish Contract）為準；修改 backend 時須符合該規格（2026-10-20 新增）
+project/synology-agent-script-maintain/delegate/todo-permission-lifecycle-audit-merged-source-20260925-split-3/ctx/README.md: - `synology-git-backend` 的發布行為以專案根目錄 `Synology-git-backend-SPEC.md`（Synology Git Publish Contract）為準；修改 backend 時須符合該規格（2026-10-20 新增）
+project/synology-agent-script-maintain/delegate/todo-permission-lifecycle-audit-merged-source-20260925-split-4/ctx/README.md: - `synology-git-backend` 的發布行為以專案根目錄 `Synology-git-backend-SPEC.md`（Synology Git Publish Contract）為準；修改 backend 時須符合該規格（2026-10-20 新增）
+project/synology-agent-script-maintain/delegate/todo-permission-lifecycle-audit-merged-source-20260925-split-5/ctx/README.md: - `synology-git-backend` 的發布行為以專案根目錄 `Synology-git-backend-SPEC.md`（Synology Git Publish Contract）為準；修改 backend 時須符合該規格（2026-10-20 新增）
+project/synology-agent-script-maintain/delegate/todo-permission-lifecycle-audit-merged-source-20260925-split-6/ctx/README.md: - `synology-git-backend` 的發布行為以專案根目錄 `Synology-git-backend-SPEC.md`（Synology Git Publish Contract）為準；修改 backend 時須符合該規格（2026-10-20 新增）
+project/synology-agent-script-maintain/delegate/todo-permissions-organize-uncheckable-command-prompts-20261014-split-1/ctx/README.md: - `synology-git-backend` 的發布行為以專案根目錄 `Synology-git-backend-SPEC.md`（Synology Git Publish Contract）為準；修改 backend 時須符合該規格（2026-10-20 新增）
+project/synology-agent-script-maintain/delegate/todo-permissions-organize-uncheckable-command-prompts-20261014-split-2/ctx/README.md: - `synology-git-backend` 的發布行為以專案根目錄 `Synology-git-backend-SPEC.md`（Synology Git Publish Contract）為準；修改 backend 時須符合該規格（2026-10-20 新增）
+project/synology-agent-script-maintain/delegate/todo-sgb-spec-gate-regression-guard-20261021-split-1/ctx/README.md: - `synology-git-backend` 的發布行為以專案根目錄 `Synology-git-backend-SPEC.md`（Synology Git Publish Contract）為準；修改 backend 時須符合該規格（2026-10-20 新增）
+project/synology-agent-script-maintain/delegate/todo-sgb-spec-gate-regression-guard-20261021-split-2/ctx/README.md: - `synology-git-backend` 的發布行為以專案根目錄 `Synology-git-backend-SPEC.md`（Synology Git Publish Contract）為準；修改 backend 時須符合該規格（2026-10-20 新增）
+project/synology-agent-script-maintain/delegate/todo-sgb-spec-gate-regression-guard-20261021-split-3/ctx/README.md: - `synology-git-backend` 的發布行為以專案根目錄 `Synology-git-backend-SPEC.md`（Synology Git Publish Contract）為準；修改 backend 時須符合該規格（2026-10-20 新增）
+project/synology-agent-script-maintain/delegate/todo-sgb-spec-gate-regression-guard-20261021-split-4/ctx/README.md: - `synology-git-backend` 的發布行為以專案根目錄 `Synology-git-backend-SPEC.md`（Synology Git Publish Contract）為準；修改 backend 時須符合該規格（2026-10-20 新增）
+project/synology-agent-script-maintain/delegate/todo-todo-long-term-003-8items-20260907-split/ctx/README.md: - `synology-git-backend` 的發布行為以專案根目錄 `Synology-git-backend-SPEC.md`（Synology Git Publish Contract）為準；修改 backend 時須符合該規格（2026-10-20 新增）
+project/synology-agent-script-maintain/delegate/todo-todo-long-term-003-8items-20260907-split-2/ctx/README.md: - `synology-git-backend` 的發布行為以專案根目錄 `Synology-git-backend-SPEC.md`（Synology Git Publish Contract）為準；修改 backend 時須符合該規格（2026-10-20 新增）
+skill/auto-project-run/README.md: - 封存機制（`archive_item.py`，含 `--base`，以及 `check_archive_prefixes.py`）屬公用機制，放在 agent-framework 的 `project-run`（`skills/project-run/script/`，SKILL 第 9 節），本資產不放（2026-11-02 使用者：機制類的應該要在 agent-framework，auto-project-run 只是個人習慣；原話見 `USER-PROMPT.md`）。
+skill/auto-project-run/README.md: - `hooks/hook-stop-auto-run-guard.ps1` 是 Stop hook，只讀 transcript：最後一個人輸入是 `/auto-project-run` 且參數含 `--run`、之後最後一次執行 `list_runnable.py` 的 Bash 指令印出的 `RUNNABLE-COUNT <N>` 還沒有或不是 0，就擋下結束回合；別的指令印出的數字不算，印過 0 之後 `list_runnable.py` 又印出非 0 會重新擋（2026-11-10 使用者：他上次跑也沒有跑到0就停下來了；原話見 `USER-PROMPT.md`）並在 reason 給 NEXT（run-4、run-6、run-7）；其他情況都不擋。它和 agent-framework 的 project-run hook 互不引用（2026-11-09 使用者：可以用 hook 但是兩個不要混在一起；原話見 `USER-PROMPT.md`）。自測 `tests/self/self-test-run-mode-stop-guard.ps1` 通過。
+skill/auto-project-run/SKILL.md: Run mode step run-1. Read-only. Walks `items/` (base inferred from `STATE.md` links, or given by `--base`), takes every file-form `<prefix>-x.md` and folder-form `<prefix>-x/item.md` whose prefix is `todo-`, `contract-`, `plan-`, `execute-` or `qa-`, and classifies it by the item handoff sections defined in `commands/auto-project-run.md`:
+skill/auto-project-run/SKILL.md: 1. Read `README.md` -- understand the intended outcome.
+skill/auto-project-run/SKILL.md: 4. Self-review against `README.md`'s goal bullets before declaring done.
+skill/auto-project-run/SKILL.md: 6. If the user's original text prompted this update, append it verbatim to `USER-PROMPT.md`.
+skill/close-check-rumi-scan/README.md: - 每個 item 剛好一列，格式為 `RESULT<TAB>檔名<TAB>說明`，依檔名排序；`README.md`、底線開頭的檔、非 `.md` 檔不算 item。
+skill/close-check-rumi-scan/SKILL.md: python3 script/convert_block.py extract  <item.md>
+skill/close-check-rumi-scan/SKILL.md: python3 script/convert_block.py cases    <item.md> [<item.md> ...]
+skill/close-check-rumi-scan/SKILL.md: python3 script/convert_block.py assemble <item.md> <directions.tsv>
+skill/close-check-rumi-scan/SKILL.md: python3 script/convert_block.py apply    <item.md> <directions.tsv>
+skill/close-check-rumi-scan/SKILL.md: 1. Read `README.md` to confirm what "done" looks like.
+skill/close-check-rumi-scan/SKILL.md: - Reads every `*.md` in `<items-dir>` except `README.md` and names starting with `_`.
+skill/close-check-rumi-scan/SKILL.md: - An item is enforced when its name is `close-check-rumi-item-<YYYYMMDD-HHMMSS>-<4hex>-<slug>.md` with a timestamp at or after the cutoff (default `20261021-000000`, `--from` overrides it). Every other `*.md` (legacy numbering, older timestamps, `README.md`, names starting with `_`) is skipped and only counted. `--only` limits the candidates to the named files.
+skill/close-check-rumi-scan/SKILL.md: 1. Read `README.md` -- understand the intended outcome.
+skill/close-check-rumi-scan/SKILL.md: 4. Self-review against `README.md`'s goal bullets before declaring done.
+skill/close-check-rumi-scan/SKILL.md: 6. If the user's original text prompted this update, append it verbatim to `USER-PROMPT.md`.
+skill/git-fix/SKILL.md:    - This session's own, or traceable through `git log` / `_audit.log` / STATE / items to an author session that has ended with complete content (for example an execute-item branch logged `COMPLETE`) -> publish it with wrapper `git-sync-upload-ahead` (it rebases a clean diverged clone onto `origin/<branch>` and checks the result with `verify-published`).
+skill/git-fix/SKILL.md: Anything not fixed or merely set aside (a `backup/pre-sync-*` branch with others' content, a diverged repo with backup branch, a setup smoke timeout) becomes a three-part item (phenomenon / why the agent cannot handle it / suggested next step) in the owning project's `items/` with its `STATE.md` row; publish it through Part A step 3. The owning project is the one whose item or session produced the backed-up content (find it through the commit message, `_audit.log` or the item that names the touched files), not the project of the command that called git-fix; when no owner can be found, say so in the report. The suggested next step names the merge: which commits to rebase or cherry-pick onto which branch. Items that depend on that content get a `## 待裁決` entry pointing at it. An item records what was backed up or what failed; it never replaces the alignment itself.
+skill/git-fix/SKILL.md: Read `README.md` first to confirm the goal: four repos, three layers, fully synced. Deploy-layer method details belong to agent-framework's `framework-lifecycle` skill (`## Install flow`); this file records the order and the judgment calls.
+skill/git-fix/SKILL.md: 1. Read `README.md`.
+skill/git-fix/SKILL.md: NAS access goes only through `synology-git-backend.ps1` (`~/.claude/skills/synology-git-backend`, `-RemoteRoot /home/jenkins/<repo>`) and the `synology-agent-script` wrapper (Git Bash: `MSYS_NO_PATHCONV=1`); never a native `ssh` command on the NAS. When an action this procedure needs is missing, stop, record an item in synology-agent-script-maintain and add the action; do not work around it by hand. Local clones live under `~/.claude/<repo>`.
+skill/permission-lifecycle/README.md: - 本 asset 依 asset-set 規範屬 functional kind，正式必要檔案為 `README.md`／`USER-PROMPT.md`／`SKILL.md`（2026-09-30 結構補齊）；舊式 `CHANGELOG.md`／`PURPOSE.md` 已整份刪除（2026-09-30），版本紀錄一律看 `SKILL.md` frontmatter + git history，不設獨立 CHANGELOG；使用者原文一律寫進 `USER-PROMPT.md`。刪除前已確認其設計決策/背景敘述絕大多數已重複記載於現行 `SKILL.md`，唯一不重複的操作性踩雷（PS 輸出檔案 CJK 編碼需用 `WriteAllText`+UTF8 no BOM，避免 `Set-Content` 走 CP950 產生 mojibake）已另存個人 LLM wiki `inbox/session-20260930-162258-permission-lifecycle-encoding-caveat.md`。
+skill/permission-lifecycle/README.md: - 本 asset 依 asset-set 規範屬 functional kind，正式必要檔案為 `README.md`／`USER-PROMPT.md`／`SKILL.md`（2026-09-30 結構補齊）；舊式 `CHANGELOG.md`／`PURPOSE.md` 已整份刪除（2026-09-30），版本紀錄一律看 `SKILL.md` frontmatter + git history，不設獨立 CHANGELOG；使用者原文一律寫進 `USER-PROMPT.md`。刪除前已確認其設計決策/背景敘述絕大多數已重複記載於現行 `SKILL.md`，唯一不重複的操作性踩雷（PS 輸出檔案 CJK 編碼需用 `WriteAllText`+UTF8 no BOM，避免 `Set-Content` 走 CP950 產生 mojibake）已另存個人 LLM wiki `inbox/session-20260930-162258-permission-lifecycle-encoding-caveat.md`。
+skill/permission-lifecycle/README.md: - 完整 hook 邏輯、I/O 契約、CLI 參數判準、目錄結構、從零安裝步驟見 `SKILL.md`。
+skill/permission-lifecycle/README.md: - 本 asset 依 asset-set 規範屬 functional kind，正式必要檔案為 `README.md`／`USER-PROMPT.md`／`SKILL.md`（2026-09-30 結構補齊）；舊式 `CHANGELOG.md`／`PURPOSE.md` 已整份刪除（2026-09-30），版本紀錄一律看 `SKILL.md` frontmatter + git history，不設獨立 CHANGELOG；使用者原文一律寫進 `USER-PROMPT.md`。刪除前已確認其設計決策/背景敘述絕大多數已重複記載於現行 `SKILL.md`，唯一不重複的操作性踩雷（PS 輸出檔案 CJK 編碼需用 `WriteAllText`+UTF8 no BOM，避免 `Set-Content` 走 CP950 產生 mojibake）已另存個人 LLM wiki `inbox/session-20260930-162258-permission-lifecycle-encoding-caveat.md`。
+skill/permission-lifecycle/SKILL.md: 1. Read `README.md` to confirm what "done" looks like for this session.
+skill/permission-lifecycle/SKILL.md: 1. Read `README.md` -- confirm the goal bullets are satisfied.
+skill/permission-lifecycle/SKILL.md: 5. If the user's original text prompted this update, append it verbatim to `USER-PROMPT.md`.
+skill/permission-lifecycle/SKILL.md: **Migration background** (v1.6.0): before v1.5.4 this section had a built-in Script Gateway SOP + an "add a rule vs. wrap a script" decision table. On 2026-08-02 a diagnostic pass over the exec-log's 384 entries and 14 `[NO RULE]` entries found **zero candidates matching "dynamic -> wrap in script"** -- every dynamic pattern had already been pre-processed by asset-governance into a `.ps1`/`.exe` asset (`synology-git-backend.ps1`, `asset-governance-workflow.ps1`, `claude-allow-click.exe`, ...). What was left on the permission-lifecycle side was either "already a script but without blanket-rule coverage" or a "fixed CLI" -- both just need a rule added, so 你's provisions had no remaining use. Moving the section out lets each asset own a single responsibility.
+skill/permission-lifecycle/SKILL.md: | (a) Raw ssh git write against `git.synology.inc` (`rumilu/claude-skills`) | `ssh` + `git.synology.inc` (quote-stripped scan) **and** `rumilu` + `commit\|push\|receive-pack` (raw, unstripped command) | Use `synology-git-backend.ps1 -Action write` / `push-files` instead -- raw ssh writes bypass its taxonomy check, stale-baseline guard, and mutex-lock atomicity. (The existing git-guard hook deliberately exempts `rumilu/` per Q2; this is a separate, narrower rule, not a modification of that one.) |
+skill/permission-lifecycle/SKILL.md: **Rule (b) standing exemption (v1.22.0, user ruling 2026-10-16)**: a `synology-git-backend.ps1` call whose `-RemoteRoot` is `/home/jenkins/agent-workspace` or `/home/jenkins/agent-space-rumi` may carry `-Force` without the in-chat keyword (`Test-StandingForceAuth`, repo list `$StandingForceRepos` in the hook). It applies only when `-Force` occurs exactly once in the whole command, inside the backend call's own segment (the text after the script token, cut at `;`, `|`, `&&` or a newline), and that segment has exactly one `-RemoteRoot` naming an allowed repo; any other shape falls back to the keyword check. Each pass appends one `whitelist-log.jsonl` entry with `whitelistReason` `synology-git-backend-standing-auth`, so `whitelist-log-groups` shows how often it fires. The agent still checks the baseline criterion (remote head == local parent and remote file hashes == parent blobs) before using `-Force`; the exemption only removes the per-publish keyword turn. Other repos (agent-framework, agent-knowledge, ...) keep the keyword requirement.
+skill/permission-lifecycle/archive/v1.1.0/README.md: 2. 依 SKILL.md 的「C. 稽核流程」步驟執行
+skill/permission-lifecycle/archive/v1.2.0/README.md: 1. 呼叫 `permission-lifecycle` SKILL，依 SKILL.md「§C 稽核流程」執行
+skill/permission-lifecycle/archive/v1.2.0/README.md: 完整 hook 邏輯、I/O 契約、從零安裝步驟見 `SKILL.md`。
+skill/permission-lifecycle/archive/v1.2.1/README.md: 1. 呼叫 `permission-lifecycle` SKILL，依 SKILL.md「§C 稽核流程」執行
+skill/permission-lifecycle/archive/v1.2.1/README.md: 完整 hook 邏輯、I/O 契約、從零安裝步驟見 `SKILL.md`。
+skill/permission-lifecycle/archive/v1.3.0/README.md: 1. 呼叫 `permission-lifecycle` SKILL，依 SKILL.md「§C 稽核流程」執行
+skill/permission-lifecycle/archive/v1.3.0/README.md: 完整 hook 邏輯、I/O 契約、從零安裝步驟見 `SKILL.md`。
+skill/permission-lifecycle/archive/v1.6.2/README.md: > v1.6.0 起原「Script Gateway」子系統（把重複操作包成 script）遷出至 [[asset-governance]] create-flow——那才是資產化的自然發生地。SKILL.md §A 保留為 pointer。
+skill/permission-lifecycle/archive/v1.6.2/README.md: 1. 呼叫 `permission-lifecycle` SKILL，依 SKILL.md「§C 稽核流程」執行
+skill/permission-lifecycle/archive/v1.6.2/README.md: 完整 hook 邏輯、I/O 契約、從零安裝步驟見 `SKILL.md`。
+skill/permission-lifecycle/archive/v1.6.2/SKILL.md: **遷出背景**（v1.6.0）：v1.5.4 前本節內建 Script Gateway SOP + 「加 rule vs 包 script」判準表。2026-08-02 診斷 exec-log 384 筆、`[NO RULE]` 14 條，**符合「動態→包 script」的候選為零**——所有動態 pattern 都已被 asset-governance 前置處理成 `.ps1`／`.exe` 資產（`synology-git-backend.ps1`、`asset-governance-workflow.ps1`、`claude-allow-click.exe` …），permission-lifecycle 這頭剩下的都是「已是 script 但沒 blanket rule 覆蓋」或「固定 CLI」，加 rule 即可，§A 條文無用武之地。條文遷出讓職責回歸單一。
+skill/permission-lifecycle/archive/v1.7.0/README.md: > v1.6.0 起原「Script Gateway」子系統（把重複操作包成 script）遷出至 [[asset-governance]] create-flow——那才是資產化的自然發生地。SKILL.md §A 保留為 pointer。
+skill/permission-lifecycle/archive/v1.7.0/README.md: 1. 呼叫 `permission-lifecycle` SKILL，依 SKILL.md「§C 稽核流程」執行
+skill/permission-lifecycle/archive/v1.7.0/README.md: 完整 hook 邏輯、I/O 契約、從零安裝步驟見 `SKILL.md`。
+skill/permission-lifecycle/archive/v1.7.0/SKILL.md: **遷出背景**（v1.6.0）：v1.5.4 前本節內建 Script Gateway SOP + 「加 rule vs 包 script」判準表。2026-08-02 診斷 exec-log 384 筆、`[NO RULE]` 14 條，**符合「動態→包 script」的候選為零**——所有動態 pattern 都已被 asset-governance 前置處理成 `.ps1`／`.exe` 資產（`synology-git-backend.ps1`、`asset-governance-workflow.ps1`、`claude-allow-click.exe` …），permission-lifecycle 這頭剩下的都是「已是 script 但沒 blanket rule 覆蓋」或「固定 CLI」，加 rule 即可，§A 條文無用武之地。條文遷出讓職責回歸單一。
+skill/synology-agent-script/README.md: - executions-audit 依 `_audit.log` 的 COMPLETE 紀錄列出 executions 目錄下可清理的 execution_id 目錄（預設只列出不改動）；加 `-Archive` 時每個候選只走 archive-move（壓縮、SHA256 驗證後才移除原件），目的 zip 已存在則 SKIP-EXISTS 不覆蓋，缺目錄或缺 `_audit.log` 時失敗關閉，動作本身不直接刪除
+skill/synology-agent-script/README.md: - skills-delete performs the asset-set-mandated archive flow (remote tar.gz to 08-archive/skill/, original path removed, committed, pushed) through synology-git-backend.ps1's `write` (archive upload, independent call) + `remove-commit` (original path removal and commit+push, atomic within a single remote-lock hold) actions -- see SKILL.md "skills-delete implementation note" for why write stays a separate call and what the prior three-step (write/remove/publish) design's failure gap was
+skill/synology-agent-script/README.md: - skills-delete performs the asset-set-mandated archive flow (remote tar.gz to 08-archive/skill/, original path removed, committed, pushed) through synology-git-backend.ps1's `write` (archive upload, independent call) + `remove-commit` (original path removal and commit+push, atomic within a single remote-lock hold) actions -- see SKILL.md "skills-delete implementation note" for why write stays a separate call and what the prior three-step (write/remove/publish) design's failure gap was
+skill/synology-agent-script/README.md: - All actions share a single config file; synology-git-backend.ps1 handles SSH transport
+skill/synology-agent-script/SKILL.md: whose name equals the `execution_id` of a COMPLETE record in `_audit.log`
+skill/synology-agent-script/SKILL.md: - Fail-closed: a missing `-ExecutionsDir` or a missing `_audit.log` exits
+skill/synology-agent-script/SKILL.md: 1. Read `README.md` to confirm what "done" looks like for the current session.
+skill/synology-agent-script/SKILL.md: 2. If the current task conflicts with `README.md` bullets, stop and clarify with the user before proceeding.
+skill/synology-agent-script/SKILL.md: 1. Read `README.md` -- understand the intended outcome.
+skill/synology-agent-script/SKILL.md: 4. Self-review against `README.md`'s goal bullets before declaring done.
+skill/synology-agent-script/SKILL.md: This asset is a script bundle. The AI-facing capability is `synology-agent-script.ps1` and its actions below; this SKILL.md is the entry map, not the runtime.
+skill/synology-agent-script/SKILL.md: 6. If the user's original text prompted this update, append it verbatim to `USER-PROMPT.md`.
+skill/synology-agent-script/SKILL.md: description: Unified agent CLI for general local file operations on this machine (skills-* / memory-* / archive-move / guarded-replace / git-sync-* actions). Split out of synology-git-tools -- git-* and todo-* responsibilities live elsewhere (synology-git-backend.ps1 directly, or script-steward.ps1). Boundary: this script owns local file manipulation and plain (non-git) file transfer to NAS shares, plus the local-clone-vs-NAS sync orchestration (git-sync-*) that calls into the backend for its NAS-side leg; synology-git-backend.ps1 owns the git/ssh-backed mutations themselves. The two collaborate (e.g. skills-delete and git-sync-* both call into the backend) but don't duplicate each other's scope.
+skill/synology-agent-script/SKILL.md: a plain UNC network-share path -- no git/ssh, no synology-git-backend.ps1
+skill/synology-agent-script/SKILL.md: asset's boundary (synology-git-backend.ps1 owns anything that needs a
+skill/synology-agent-script/SKILL.md: the original path, commit, push) through `synology-git-backend.ps1`'s
+skill/synology-git-backend/README.md: - SPEC 基準版本：`Synology-git-backend-SPEC.md` 目前記載的基準版本是 `v2.17.1`；本資產目前為 v2.26.0，SPEC 與較舊的 item 文字衝突時以 SPEC 為準
+skill/synology-git-backend/README.md: - 資產骨架符合 [[asset-set]] v0.9+ functional-kind 三檔（README.md / USER-PROMPT.md / SKILL.md），不保留 CHANGELOG.md / CHECKLIST.md / PURPOSE.md / KNOWLEDGE.md（git history 是 audit trail；caveat 一律進個人 LLM wiki，asset-set v0.8.0 起 KNOWLEDGE.md 退役）
+skill/synology-git-backend/README.md: - `synology-git-backend.ps1` 提供 45 個契約動作（status / read / write / list / remove / move / publish / describe / rev-parse / diff-paths / find / grep / log / archive-plan / revert-and-sync / push-files / verify-published / delete-branch / write-commit / remove-commit / nas-rev-sync / nas-commit-native / sync-upload-ahead / rebase-continue / merge-ff / fetch-upstream-ref / realign-main-tree / reclaim-uploads / branch-heads / push-branch / snapshot-backup / archive-branch / bundle-branch / retire-branch / queue-hold / queue-release / sync-local-clone / record-note / stash-list / stash-show / stash-drop / delete-bundle / outbox-submit / outbox-drain），寫入類動作全部帶 baseline-guard（`remove`/`remove-commit`/`nas-commit-native` 除外——刪除操作、以及直接 commit 既有 dirty 內容的操作，沒有單一「新內容」blob 可比對雜湊，語意由 SKILL.md 定義）
+skill/synology-git-backend/README.md: - Header 版本、`describe` 輸出的 `version`、SKILL.md frontmatter `version` 三處必須一致；三者目前已一併收斂到 v2.41.0（v2.41.0：持鎖者消化（lock holder drains），不再有專職 drainer：`outbox-submit` 登記後只試一次 NAS 鎖、不等待，拿到鎖就消化（含自己的列），他人持鎖就立即結束、不報 LOCK_TIMEOUT、列留 pending；`outbox-drain` 在持鎖期間消化到沒有 pending 才放鎖，放鎖後再查一次、仍有 pending 就再試鎖一次，測試 `tests/outbox-lock-holder-drains.tests.ps1`、`tests/outbox-submit-drains.tests.ps1`；v2.40.0：非同步發布 outbox，`outbox-submit` 登記需求立即結束、`outbox-drain` 由單一 drainer 依序消化並把結果寫回各自那一列；v2.39.0：呼叫端錯誤的訊息帶範例與下一步、不新增封堵；`-LocalFile` 路徑含 `${...}` 或 `$(...)` 時，訊息加 unexpanded shell variable 提示與 `Example:`，`sync-local-clone` 缺 `-LocalRepo`／`-Commit` 與 `bundle-branch` 的 `-BranchName` 缺 `@sha` 也附 `Example:`，失敗碼與 exit code 不變；測試 `tests\guided-messages.tests.ps1`；）v2.38.0（v2.38.0：新增 `delete-bundle`，刪除 NAS `git-bundles` 下單一 .bundle 檔，需 `-ConfirmDelete`；）v2.37.0（v2.37.0：新增 `init-identity-config`，本機建立 backend 自己的身分設定檔，已存在不覆蓋；）v2.36.0（v2.36.0：`record-note` 新增 `-Result FAIL:<CODE>`，失敗寫成 `FAIL:<CODE>` 列、不給時仍是 NOTE，其他值一律 ARGUMENT_INVALID 不寫列，表不可用時進 backlog 結果不變；）v2.35.0（v2.35.0：新增唯讀 `stash-list`／`stash-show` 與受保護的 `stash-drop`；`stash-show` 逐檔比對 stash（含 `stash^3` 未追蹤檔）與 NAS 工作樹、上游 tip，新內容相同或刪除型已不存在就算已存在，輸出每檔 `present` 與整份 `all_present`；`stash-drop -Ref <完整 sha>` 重新比對，只有 `all_present` 為 true 才丟，其餘 BLOCKED 不動 stash；）v2.34.0（v2.34.0：新增 `sync-local-clone`（realign → 驗證發布 sha 在 origin/master → 建 backup branch → 才 reset 本機 clone，任一步失敗不動 clone 並寫「git 排隊」表）與 `record-note`（`-Summary`／`-Detail` 寫一列 NOTE，密碼類字串先遮掉），測試 `tests/sync-local-clone-record-note.tests.ps1`；v2.33.0：git 排隊分頁加 I..M 欄，見下方 v2.33.0 條；v2.32.0：新增 git 排隊試算表（`git-queue-sheet.ps1`，見下一條）與 `queue-hold`／`queue-release` 兩個動作，測試 `tests/git-queue-sheet.tests.ps1`、`tests/self/git-queue-sheet-v2320.ps1`；v2.31.0：新增 `bundle-branch`（把 NAS 分支存成可還原驗證過的 git bundle 到 `/home/jenkins/git-bundles/<repo>/`）與 `retire-branch`（不 force、tip 必須吻合，在上游與 NAS 一起刪分支）；測試 `tests/bundle-retire.tests.ps1`；v2.30.0：新增 `snapshot-backup`（把 NAS 工作樹未 commit 的內容以暫存 index 備份成 `backup/pre-sync-<ts>` 分支並推上游驗證，`-Align` 另存 tar 後把工作樹清乾淨）與 `archive-branch`（不會 merge 的分支在 NAS 與上游改名為 `archive/<b>`，驗證後才刪舊名，內容不丟）；git-fix 不再需要原生 ssh；測試 `tests/snapshot-archive.tests.ps1`；v2.29.0：新增唯讀 `branch-heads`（列出 NAS 工作樹與上游的 `refs/heads`）與 `push-branch`（不 force，把指定分支在 NAS 與上游補成同一個 SHA，分歧、缺漏、被 secret scanner 擋都失敗且不動兩邊）；測試 `tests/branch-sync.tests.ps1`；v2.28.0：新增 `reclaim-uploads`——`push-files` 留在 NAS 主樹的自己的殘留，僅在工作副本與呼叫端本機檔逐位元相同時才還原／移除，任何一條無法證明是自己的就整批 BLOCKED 不動；測試 `tests/self/reclaim-uploads-behavior.ps1`、`tests/reclaim-uploads.tests.ps1`；v2.27.0：新增 `realign-main-tree`——分歧的 NAS 主工作樹，逐 commit 逐檔證明本地獨有 commit 的內容上游已有同一份 blob 才對齊到上游 tip，否則停下並列出差異，測試 `tests/self/realign-main-tree-behavior.ps1`、`tests/realign-main-tree.tests.ps1`；v2.26.0：帶 `-BaseCommit` 時上傳守門只看上游、不再看 `.basehash` sidecar，缺 sidecar、sidecar 過時或殘留舊 sidecar 都不再被拒，新測試 `tests/sidecar-free-upload.tests.ps1`；前一版 v2.25.0 讓 `fetch-upstream-ref` 與 `merge-ff` 取得真正的上游 tip：NAS 主工作樹落後時報 `MAIN TREE LAGS UPSTREAM`，`merge-ff` 以 HEAD 實測核對；前一版 v2.24.1 為 SPEC gate 最終修正：所有重試路徑先查狀態再動作（revert-and-sync、rebase-continue、merge-ff、delete-branch 無事可做回 ALREADY_SYNCED，detached push 與 temp-worktree 建立重試先探測），push 後探測未確認上游 tip 的發布回 PARTIAL / PUBLISHED_UNVERIFIED 而非 COMPLETED，SKILL.md 的 `-Force` 與 COMPLETED 敘述更正，新增 permission hook 呼叫形式測試；v2.24.0 為文件與死碼清理：移除只作用於舊 claude-skills repo 的 taxonomy rule engine 與 auto-skill-sync 死碼、companion 腳本退役移入 `archive/`、SKILL.md 新增 action 選擇表，各 action 行為不變；publish 的 pull 步驟自 AC5 起不再使用 `--autostash`（下列 v2.17.0／v2.18.1 為當時的歷史描述）；v2.23.0 在 `sync-upload-ahead` 發布成功後，對 FileMap 的 `local` 若是本機 clone 內該已發布路徑的工作副本且 blob 與發布 commit 相同就還原（印 `RESTORED:`），blob 不同只印 `LEFT:` 不動，發布流程不再在 clone 留下已發布檔的未提交副本，測試 `tests/self/publish-restore-local-copy.ps1`；v2.22.1 修正 `fetch-upstream-ref` 在沒有 config.json、不帶身分參數時仍先讀身分設定而失敗：local-only 判斷移到讀 config 之前，其他 action 行為不變，測試 `tests/self/fetch-upstream-ref-no-identity-config.ps1`；v2.22.0 新增 Upload guard（見下一條）；v2.21.0 新增 Upstream baseline rule（見下一條）；v2.20.0 新增 `read -Ref`：`-Action read -Ref <ref>` 讀取該 ref 已 commit 的內容並登記同一基準的 baseline，詳見下一條；v2.19.0 新增 `merge-ff`：NAS 主工作樹乾淨時，用 `git merge --ff-only` 把 NAS 側分支（裸名稱）或剛 fetch 的上游（`origin/<目前分支>`）快轉進目前分支，不 push；髒樹、detached HEAD、分支不存在、非 HEAD 後代一律拒絕；`delete-branch` 遇到上游沒有的 NAS 專屬分支時略過第二跳、仍刪本地；測試 `tests/merge-ff.tests.ps1`（live NAS 拋棄式 repo）；v2.18.1 為 `rebase-continue` 推送補強：卡住期間上游前進導致 push 被拒時，照 publish 的 pull 步驟（`pull --rebase --autostash`）整合一次再推，整合又衝突就停在 rebase 中並列出未合併檔，改好後再跑一次；已無 rebase 但有未推 commit 時直接走推送段、不需 `-Paths`；測試 `tests/rebase-continue.tests.ps1` R5／R6；v2.18.0 新增 `rebase-continue`：NAS 主工作樹停在 rebase 衝突時，先用 `write` 把衝突檔改好，再用本動作收尾；`-Paths` 必須剛好等於未合併檔清單、檔內不得殘留衝突標記，才會 `git add`＋`rebase --continue`＋依分支名 push，取代「請使用者允許原生 ssh」；測試 `tests/rebase-continue.tests.ps1`（live NAS 拋棄式 repo）；v2.17.1 為純文件：SKILL.md 新增 Bash 工具呼叫慣例——一律以 `powershell -NoProfile -File "<入口>" -Action ...` 直接呼叫入口，不用變數前綴＋`-Command "& $backend"`、不加 `export MSYS_NO_PATHCONV` 前綴，才會命中既有 `-File` allow rule，不新增任何 allow rule；測試 `tests/self/synology-git-backend-call-convention-v2171.ps1`；v2.17.0 為 publish 的 pull 步驟改成 `git pull --rebase --autostash origin <目前分支>`：peer session 的 unstaged／staged 髒檔不再造成 `cannot pull with rebase: You have unstaged changes`，多值 `branch.<n>.merge` 不再出現 `Cannot rebase onto multiple branches`；push 同樣指定分支名（含 `-SkipRebase`／staged 殘留而跳過 rebase 時，只要分支存在於 origin）；detached HEAD 或分支不在 origin 時退回不帶分支名的 `--autostash` 並印 WARNING；autostash 無法乾淨還原時保留 stash 並印 WARNING、commit 仍會推送；peer 原本已 staged 的變更經 autostash 還原後變成 unstaged（內容與刪除都保留，只是 index 狀態需重新 add）；`-SkipRebase` 不跑 pull 的行為不變；測試 `tests/publish-pull-autostash.tests.ps1`（live NAS 拋棄式 repo）；v2.16.0 新增連線參數預設身分：`-RemoteHost`/`-Port`/`-SshUser`/`-SshKey` 省略時由 `identity-defaults.ps1` 的 `Resolve-IdentityDefaults` 從 backend 自己的 `%APPDATA%\synology-git-backend\config.json`（`remoteHost`/`port`/`sshUser`/`sshKey`；環境變數 `SGB_CONFIG_PATH` 可覆寫路徑）補齊，只讀這一份檔、不讀其他資產的 config；顯式參數永遠優先；`-RemoteRoot` 永遠不從 config 補、仍須明示；config 不存在或缺欄位時報錯並點名欄位與預期路徑；測試 `tests/identity-defaults.tests.ps1`（離線）與 `tests/identity-defaults-live.tests.ps1`（live，在 NAS 的 /tmp/sgb-* 拋棄式 repo 內執行、結束即移除，NAS 不可達時 SKIP）；v2.15.0（v2.15.0 新增 opt-in `sync-upload-ahead -TempWorktree`：NAS 主工作樹有無關髒改動時改走一次性 detached worktree 發布；僅在髒檔與上傳/刪除範圍重疊時拒絕；`-SkipRebase` 在此模式無效、NAS 本地分支會落後 origin 直到下次 pull（`read`/`verify-published`/`diff-paths`/`nas-rev-sync` 在此之前看到舊內容）、dirty probe 與建 worktree 之間有 TOCTOU 視窗、與 peer 共用 `.git` 的 ref/worktree 鎖仍可能衝突；稽核寫入 `publish-tempworktree-audit.log` 或 `-AuditLogPath`；wrapper 一律傳 `-Force`；預設行為不變；v2.14.1 為 publish 大量 `-Paths` 分塊；v2.14.0 為 `remove`/`remove-commit` 順手清掉變空的父目錄、`write`/`write-commit` 上傳後驗證遠端檔案大小；v2.12.0 新增 `nas-rev-sync`/`nas-commit-native`/`sync-upload-ahead` 三個動作時 bump；v2.13.0 為 publish 已 staged 刪除／rename 舊路徑修復；v2.13.1 為 Git Bash `-RemoteRoot` 路徑被 MSYS 改寫的自動還原；v2.13.2 為 Git Bash 本機路徑參數 `/c/...` 自動轉 `C:\...`）
+skill/synology-git-backend/README.md: - MEMORY `[[reference-asset-storage-path-synology-git-backend-script]]` 是本機安裝路徑的權威來源；原本記載在此的兩筆舊 MEMORY slug 經 2026-10-02 全文搜尋確認已不存在、已從 SKILL.md 的 Related MEMORY slugs 表移除（細節見 SKILL.md 同表下方附註）；呼叫慣例請見本檔下方「呼叫慣例與已知陷阱」一節
+skill/synology-git-backend/README.md: - Action 選擇與阻擋處理（SPEC 第 4 節；表格與完整規則在 SKILL.md「Action selection」）：單檔更新用 `write`、單檔上傳＋提交＋發布用 `write-commit`、單路徑刪除並發布用 `remove-commit`、多檔批次發布用 `push-files`、多檔上傳 NAS 成單一 commit 用 `sync-upload-ahead`、提交遠端既有的指定路徑用 `publish -Paths`、驗證第二跳用 `verify-published`、檢查 NAS 工作樹用 `nas-rev-sync`；範圍外 dirty files 預設停止，`-IgnoreNoise` 與 `-Force` 是不同的旗標、都不是一般故障排除手段，失敗時只照結果的 `safe_next_action` 做下一步，不改用 `-Force`、盲目重試、換 action 或加寬 allow rule；呼叫端只在結果 `published: true` 且 `verified: true`、並且 `verify-published`（NAS 工作樹用 `nas-rev-sync`）通過後才可回報任務完成；後端結果的 `status: COMPLETED` 是 action status（該 action 自己的步驟做完），不是呼叫端的 completion claim：`COMPLETED` 且 `published: false` 表示什麼都沒發布（dry-run rehearsal、`merge-ff`、`write` 等），push 後探測未確認上游 tip 則回 `PARTIAL` / `PUBLISHED_UNVERIFIED`；`-Force` 只跳過三個拒絕（`.basehash` 基準檢查、`move` 目的地已存在、`archive-plan` 同日碰撞），不豁免 upload-guard
+skill/synology-git-backend/README.md: - Git Bash 呼叫本工具不需要 `export MSYS_NO_PATHCONV=1`／`MSYS2_ARG_CONV_EXCL='*'` 前綴（SKILL.md「呼叫慣例」）：`-RemoteRoot` 被 MSYS 改寫時由 `Resolve-RemoteRoot` 自動還原（v2.13.1+），本機路徑參數 `-LocalFile`/`-MessageFile`/`-SshKey`/`-FileMapFile`/`-AuditLogPath` 若收到 `/c/...` 由 `Resolve-LocalPath` 自動轉成 `C:\...`（v2.13.2+）；只有 `/tmp` 開頭的 `-RemoteRoot` 要寫成 `//tmp/...`
+skill/synology-git-backend/README.md: - 資產骨架符合 [[asset-set]] v0.9+ functional-kind 三檔（README.md / USER-PROMPT.md / SKILL.md），不保留 CHANGELOG.md / CHECKLIST.md / PURPOSE.md / KNOWLEDGE.md（git history 是 audit trail；caveat 一律進個人 LLM wiki，asset-set v0.8.0 起 KNOWLEDGE.md 退役）
+skill/synology-git-backend/README.md: - Header 版本、`describe` 輸出的 `version`、SKILL.md frontmatter `version` 三處必須一致；三者目前已一併收斂到 v2.41.0（v2.41.0：持鎖者消化（lock holder drains），不再有專職 drainer：`outbox-submit` 登記後只試一次 NAS 鎖、不等待，拿到鎖就消化（含自己的列），他人持鎖就立即結束、不報 LOCK_TIMEOUT、列留 pending；`outbox-drain` 在持鎖期間消化到沒有 pending 才放鎖，放鎖後再查一次、仍有 pending 就再試鎖一次，測試 `tests/outbox-lock-holder-drains.tests.ps1`、`tests/outbox-submit-drains.tests.ps1`；v2.40.0：非同步發布 outbox，`outbox-submit` 登記需求立即結束、`outbox-drain` 由單一 drainer 依序消化並把結果寫回各自那一列；v2.39.0：呼叫端錯誤的訊息帶範例與下一步、不新增封堵；`-LocalFile` 路徑含 `${...}` 或 `$(...)` 時，訊息加 unexpanded shell variable 提示與 `Example:`，`sync-local-clone` 缺 `-LocalRepo`／`-Commit` 與 `bundle-branch` 的 `-BranchName` 缺 `@sha` 也附 `Example:`，失敗碼與 exit code 不變；測試 `tests\guided-messages.tests.ps1`；）v2.38.0（v2.38.0：新增 `delete-bundle`，刪除 NAS `git-bundles` 下單一 .bundle 檔，需 `-ConfirmDelete`；）v2.37.0（v2.37.0：新增 `init-identity-config`，本機建立 backend 自己的身分設定檔，已存在不覆蓋；）v2.36.0（v2.36.0：`record-note` 新增 `-Result FAIL:<CODE>`，失敗寫成 `FAIL:<CODE>` 列、不給時仍是 NOTE，其他值一律 ARGUMENT_INVALID 不寫列，表不可用時進 backlog 結果不變；）v2.35.0（v2.35.0：新增唯讀 `stash-list`／`stash-show` 與受保護的 `stash-drop`；`stash-show` 逐檔比對 stash（含 `stash^3` 未追蹤檔）與 NAS 工作樹、上游 tip，新內容相同或刪除型已不存在就算已存在，輸出每檔 `present` 與整份 `all_present`；`stash-drop -Ref <完整 sha>` 重新比對，只有 `all_present` 為 true 才丟，其餘 BLOCKED 不動 stash；）v2.34.0（v2.34.0：新增 `sync-local-clone`（realign → 驗證發布 sha 在 origin/master → 建 backup branch → 才 reset 本機 clone，任一步失敗不動 clone 並寫「git 排隊」表）與 `record-note`（`-Summary`／`-Detail` 寫一列 NOTE，密碼類字串先遮掉），測試 `tests/sync-local-clone-record-note.tests.ps1`；v2.33.0：git 排隊分頁加 I..M 欄，見下方 v2.33.0 條；v2.32.0：新增 git 排隊試算表（`git-queue-sheet.ps1`，見下一條）與 `queue-hold`／`queue-release` 兩個動作，測試 `tests/git-queue-sheet.tests.ps1`、`tests/self/git-queue-sheet-v2320.ps1`；v2.31.0：新增 `bundle-branch`（把 NAS 分支存成可還原驗證過的 git bundle 到 `/home/jenkins/git-bundles/<repo>/`）與 `retire-branch`（不 force、tip 必須吻合，在上游與 NAS 一起刪分支）；測試 `tests/bundle-retire.tests.ps1`；v2.30.0：新增 `snapshot-backup`（把 NAS 工作樹未 commit 的內容以暫存 index 備份成 `backup/pre-sync-<ts>` 分支並推上游驗證，`-Align` 另存 tar 後把工作樹清乾淨）與 `archive-branch`（不會 merge 的分支在 NAS 與上游改名為 `archive/<b>`，驗證後才刪舊名，內容不丟）；git-fix 不再需要原生 ssh；測試 `tests/snapshot-archive.tests.ps1`；v2.29.0：新增唯讀 `branch-heads`（列出 NAS 工作樹與上游的 `refs/heads`）與 `push-branch`（不 force，把指定分支在 NAS 與上游補成同一個 SHA，分歧、缺漏、被 secret scanner 擋都失敗且不動兩邊）；測試 `tests/branch-sync.tests.ps1`；v2.28.0：新增 `reclaim-uploads`——`push-files` 留在 NAS 主樹的自己的殘留，僅在工作副本與呼叫端本機檔逐位元相同時才還原／移除，任何一條無法證明是自己的就整批 BLOCKED 不動；測試 `tests/self/reclaim-uploads-behavior.ps1`、`tests/reclaim-uploads.tests.ps1`；v2.27.0：新增 `realign-main-tree`——分歧的 NAS 主工作樹，逐 commit 逐檔證明本地獨有 commit 的內容上游已有同一份 blob 才對齊到上游 tip，否則停下並列出差異，測試 `tests/self/realign-main-tree-behavior.ps1`、`tests/realign-main-tree.tests.ps1`；v2.26.0：帶 `-BaseCommit` 時上傳守門只看上游、不再看 `.basehash` sidecar，缺 sidecar、sidecar 過時或殘留舊 sidecar 都不再被拒，新測試 `tests/sidecar-free-upload.tests.ps1`；前一版 v2.25.0 讓 `fetch-upstream-ref` 與 `merge-ff` 取得真正的上游 tip：NAS 主工作樹落後時報 `MAIN TREE LAGS UPSTREAM`，`merge-ff` 以 HEAD 實測核對；前一版 v2.24.1 為 SPEC gate 最終修正：所有重試路徑先查狀態再動作（revert-and-sync、rebase-continue、merge-ff、delete-branch 無事可做回 ALREADY_SYNCED，detached push 與 temp-worktree 建立重試先探測），push 後探測未確認上游 tip 的發布回 PARTIAL / PUBLISHED_UNVERIFIED 而非 COMPLETED，SKILL.md 的 `-Force` 與 COMPLETED 敘述更正，新增 permission hook 呼叫形式測試；v2.24.0 為文件與死碼清理：移除只作用於舊 claude-skills repo 的 taxonomy rule engine 與 auto-skill-sync 死碼、companion 腳本退役移入 `archive/`、SKILL.md 新增 action 選擇表，各 action 行為不變；publish 的 pull 步驟自 AC5 起不再使用 `--autostash`（下列 v2.17.0／v2.18.1 為當時的歷史描述）；v2.23.0 在 `sync-upload-ahead` 發布成功後，對 FileMap 的 `local` 若是本機 clone 內該已發布路徑的工作副本且 blob 與發布 commit 相同就還原（印 `RESTORED:`），blob 不同只印 `LEFT:` 不動，發布流程不再在 clone 留下已發布檔的未提交副本，測試 `tests/self/publish-restore-local-copy.ps1`；v2.22.1 修正 `fetch-upstream-ref` 在沒有 config.json、不帶身分參數時仍先讀身分設定而失敗：local-only 判斷移到讀 config 之前，其他 action 行為不變，測試 `tests/self/fetch-upstream-ref-no-identity-config.ps1`；v2.22.0 新增 Upload guard（見下一條）；v2.21.0 新增 Upstream baseline rule（見下一條）；v2.20.0 新增 `read -Ref`：`-Action read -Ref <ref>` 讀取該 ref 已 commit 的內容並登記同一基準的 baseline，詳見下一條；v2.19.0 新增 `merge-ff`：NAS 主工作樹乾淨時，用 `git merge --ff-only` 把 NAS 側分支（裸名稱）或剛 fetch 的上游（`origin/<目前分支>`）快轉進目前分支，不 push；髒樹、detached HEAD、分支不存在、非 HEAD 後代一律拒絕；`delete-branch` 遇到上游沒有的 NAS 專屬分支時略過第二跳、仍刪本地；測試 `tests/merge-ff.tests.ps1`（live NAS 拋棄式 repo）；v2.18.1 為 `rebase-continue` 推送補強：卡住期間上游前進導致 push 被拒時，照 publish 的 pull 步驟（`pull --rebase --autostash`）整合一次再推，整合又衝突就停在 rebase 中並列出未合併檔，改好後再跑一次；已無 rebase 但有未推 commit 時直接走推送段、不需 `-Paths`；測試 `tests/rebase-continue.tests.ps1` R5／R6；v2.18.0 新增 `rebase-continue`：NAS 主工作樹停在 rebase 衝突時，先用 `write` 把衝突檔改好，再用本動作收尾；`-Paths` 必須剛好等於未合併檔清單、檔內不得殘留衝突標記，才會 `git add`＋`rebase --continue`＋依分支名 push，取代「請使用者允許原生 ssh」；測試 `tests/rebase-continue.tests.ps1`（live NAS 拋棄式 repo）；v2.17.1 為純文件：SKILL.md 新增 Bash 工具呼叫慣例——一律以 `powershell -NoProfile -File "<入口>" -Action ...` 直接呼叫入口，不用變數前綴＋`-Command "& $backend"`、不加 `export MSYS_NO_PATHCONV` 前綴，才會命中既有 `-File` allow rule，不新增任何 allow rule；測試 `tests/self/synology-git-backend-call-convention-v2171.ps1`；v2.17.0 為 publish 的 pull 步驟改成 `git pull --rebase --autostash origin <目前分支>`：peer session 的 unstaged／staged 髒檔不再造成 `cannot pull with rebase: You have unstaged changes`，多值 `branch.<n>.merge` 不再出現 `Cannot rebase onto multiple branches`；push 同樣指定分支名（含 `-SkipRebase`／staged 殘留而跳過 rebase 時，只要分支存在於 origin）；detached HEAD 或分支不在 origin 時退回不帶分支名的 `--autostash` 並印 WARNING；autostash 無法乾淨還原時保留 stash 並印 WARNING、commit 仍會推送；peer 原本已 staged 的變更經 autostash 還原後變成 unstaged（內容與刪除都保留，只是 index 狀態需重新 add）；`-SkipRebase` 不跑 pull 的行為不變；測試 `tests/publish-pull-autostash.tests.ps1`（live NAS 拋棄式 repo）；v2.16.0 新增連線參數預設身分：`-RemoteHost`/`-Port`/`-SshUser`/`-SshKey` 省略時由 `identity-defaults.ps1` 的 `Resolve-IdentityDefaults` 從 backend 自己的 `%APPDATA%\synology-git-backend\config.json`（`remoteHost`/`port`/`sshUser`/`sshKey`；環境變數 `SGB_CONFIG_PATH` 可覆寫路徑）補齊，只讀這一份檔、不讀其他資產的 config；顯式參數永遠優先；`-RemoteRoot` 永遠不從 config 補、仍須明示；config 不存在或缺欄位時報錯並點名欄位與預期路徑；測試 `tests/identity-defaults.tests.ps1`（離線）與 `tests/identity-defaults-live.tests.ps1`（live，在 NAS 的 /tmp/sgb-* 拋棄式 repo 內執行、結束即移除，NAS 不可達時 SKIP）；v2.15.0（v2.15.0 新增 opt-in `sync-upload-ahead -TempWorktree`：NAS 主工作樹有無關髒改動時改走一次性 detached worktree 發布；僅在髒檔與上傳/刪除範圍重疊時拒絕；`-SkipRebase` 在此模式無效、NAS 本地分支會落後 origin 直到下次 pull（`read`/`verify-published`/`diff-paths`/`nas-rev-sync` 在此之前看到舊內容）、dirty probe 與建 worktree 之間有 TOCTOU 視窗、與 peer 共用 `.git` 的 ref/worktree 鎖仍可能衝突；稽核寫入 `publish-tempworktree-audit.log` 或 `-AuditLogPath`；wrapper 一律傳 `-Force`；預設行為不變；v2.14.1 為 publish 大量 `-Paths` 分塊；v2.14.0 為 `remove`/`remove-commit` 順手清掉變空的父目錄、`write`/`write-commit` 上傳後驗證遠端檔案大小；v2.12.0 新增 `nas-rev-sync`/`nas-commit-native`/`sync-upload-ahead` 三個動作時 bump；v2.13.0 為 publish 已 staged 刪除／rename 舊路徑修復；v2.13.1 為 Git Bash `-RemoteRoot` 路徑被 MSYS 改寫的自動還原；v2.13.2 為 Git Bash 本機路徑參數 `/c/...` 自動轉 `C:\...`）
+skill/synology-git-backend/README.md: - 這是 script 資產（class: script），主體是 `synology-git-backend.ps1`，透過 SSH 對 Jenkins host 上的 git working tree 做遠端 git 操作，服務 `asset-storage-path` SKILL 的 synology-git backend 契約
+skill/synology-git-backend/README.md: - `synology-git-backend.ps1` 提供 45 個契約動作（status / read / write / list / remove / move / publish / describe / rev-parse / diff-paths / find / grep / log / archive-plan / revert-and-sync / push-files / verify-published / delete-branch / write-commit / remove-commit / nas-rev-sync / nas-commit-native / sync-upload-ahead / rebase-continue / merge-ff / fetch-upstream-ref / realign-main-tree / reclaim-uploads / branch-heads / push-branch / snapshot-backup / archive-branch / bundle-branch / retire-branch / queue-hold / queue-release / sync-local-clone / record-note / stash-list / stash-show / stash-drop / delete-bundle / outbox-submit / outbox-drain），寫入類動作全部帶 baseline-guard（`remove`/`remove-commit`/`nas-commit-native` 除外——刪除操作、以及直接 commit 既有 dirty 內容的操作，沒有單一「新內容」blob 可比對雜湊，語意由 SKILL.md 定義）
+skill/synology-git-backend/README.md: - Header 版本、`describe` 輸出的 `version`、SKILL.md frontmatter `version` 三處必須一致；三者目前已一併收斂到 v2.41.0（v2.41.0：持鎖者消化（lock holder drains），不再有專職 drainer：`outbox-submit` 登記後只試一次 NAS 鎖、不等待，拿到鎖就消化（含自己的列），他人持鎖就立即結束、不報 LOCK_TIMEOUT、列留 pending；`outbox-drain` 在持鎖期間消化到沒有 pending 才放鎖，放鎖後再查一次、仍有 pending 就再試鎖一次，測試 `tests/outbox-lock-holder-drains.tests.ps1`、`tests/outbox-submit-drains.tests.ps1`；v2.40.0：非同步發布 outbox，`outbox-submit` 登記需求立即結束、`outbox-drain` 由單一 drainer 依序消化並把結果寫回各自那一列；v2.39.0：呼叫端錯誤的訊息帶範例與下一步、不新增封堵；`-LocalFile` 路徑含 `${...}` 或 `$(...)` 時，訊息加 unexpanded shell variable 提示與 `Example:`，`sync-local-clone` 缺 `-LocalRepo`／`-Commit` 與 `bundle-branch` 的 `-BranchName` 缺 `@sha` 也附 `Example:`，失敗碼與 exit code 不變；測試 `tests\guided-messages.tests.ps1`；）v2.38.0（v2.38.0：新增 `delete-bundle`，刪除 NAS `git-bundles` 下單一 .bundle 檔，需 `-ConfirmDelete`；）v2.37.0（v2.37.0：新增 `init-identity-config`，本機建立 backend 自己的身分設定檔，已存在不覆蓋；）v2.36.0（v2.36.0：`record-note` 新增 `-Result FAIL:<CODE>`，失敗寫成 `FAIL:<CODE>` 列、不給時仍是 NOTE，其他值一律 ARGUMENT_INVALID 不寫列，表不可用時進 backlog 結果不變；）v2.35.0（v2.35.0：新增唯讀 `stash-list`／`stash-show` 與受保護的 `stash-drop`；`stash-show` 逐檔比對 stash（含 `stash^3` 未追蹤檔）與 NAS 工作樹、上游 tip，新內容相同或刪除型已不存在就算已存在，輸出每檔 `present` 與整份 `all_present`；`stash-drop -Ref <完整 sha>` 重新比對，只有 `all_present` 為 true 才丟，其餘 BLOCKED 不動 stash；）v2.34.0（v2.34.0：新增 `sync-local-clone`（realign → 驗證發布 sha 在 origin/master → 建 backup branch → 才 reset 本機 clone，任一步失敗不動 clone 並寫「git 排隊」表）與 `record-note`（`-Summary`／`-Detail` 寫一列 NOTE，密碼類字串先遮掉），測試 `tests/sync-local-clone-record-note.tests.ps1`；v2.33.0：git 排隊分頁加 I..M 欄，見下方 v2.33.0 條；v2.32.0：新增 git 排隊試算表（`git-queue-sheet.ps1`，見下一條）與 `queue-hold`／`queue-release` 兩個動作，測試 `tests/git-queue-sheet.tests.ps1`、`tests/self/git-queue-sheet-v2320.ps1`；v2.31.0：新增 `bundle-branch`（把 NAS 分支存成可還原驗證過的 git bundle 到 `/home/jenkins/git-bundles/<repo>/`）與 `retire-branch`（不 force、tip 必須吻合，在上游與 NAS 一起刪分支）；測試 `tests/bundle-retire.tests.ps1`；v2.30.0：新增 `snapshot-backup`（把 NAS 工作樹未 commit 的內容以暫存 index 備份成 `backup/pre-sync-<ts>` 分支並推上游驗證，`-Align` 另存 tar 後把工作樹清乾淨）與 `archive-branch`（不會 merge 的分支在 NAS 與上游改名為 `archive/<b>`，驗證後才刪舊名，內容不丟）；git-fix 不再需要原生 ssh；測試 `tests/snapshot-archive.tests.ps1`；v2.29.0：新增唯讀 `branch-heads`（列出 NAS 工作樹與上游的 `refs/heads`）與 `push-branch`（不 force，把指定分支在 NAS 與上游補成同一個 SHA，分歧、缺漏、被 secret scanner 擋都失敗且不動兩邊）；測試 `tests/branch-sync.tests.ps1`；v2.28.0：新增 `reclaim-uploads`——`push-files` 留在 NAS 主樹的自己的殘留，僅在工作副本與呼叫端本機檔逐位元相同時才還原／移除，任何一條無法證明是自己的就整批 BLOCKED 不動；測試 `tests/self/reclaim-uploads-behavior.ps1`、`tests/reclaim-uploads.tests.ps1`；v2.27.0：新增 `realign-main-tree`——分歧的 NAS 主工作樹，逐 commit 逐檔證明本地獨有 commit 的內容上游已有同一份 blob 才對齊到上游 tip，否則停下並列出差異，測試 `tests/self/realign-main-tree-behavior.ps1`、`tests/realign-main-tree.tests.ps1`；v2.26.0：帶 `-BaseCommit` 時上傳守門只看上游、不再看 `.basehash` sidecar，缺 sidecar、sidecar 過時或殘留舊 sidecar 都不再被拒，新測試 `tests/sidecar-free-upload.tests.ps1`；前一版 v2.25.0 讓 `fetch-upstream-ref` 與 `merge-ff` 取得真正的上游 tip：NAS 主工作樹落後時報 `MAIN TREE LAGS UPSTREAM`，`merge-ff` 以 HEAD 實測核對；前一版 v2.24.1 為 SPEC gate 最終修正：所有重試路徑先查狀態再動作（revert-and-sync、rebase-continue、merge-ff、delete-branch 無事可做回 ALREADY_SYNCED，detached push 與 temp-worktree 建立重試先探測），push 後探測未確認上游 tip 的發布回 PARTIAL / PUBLISHED_UNVERIFIED 而非 COMPLETED，SKILL.md 的 `-Force` 與 COMPLETED 敘述更正，新增 permission hook 呼叫形式測試；v2.24.0 為文件與死碼清理：移除只作用於舊 claude-skills repo 的 taxonomy rule engine 與 auto-skill-sync 死碼、companion 腳本退役移入 `archive/`、SKILL.md 新增 action 選擇表，各 action 行為不變；publish 的 pull 步驟自 AC5 起不再使用 `--autostash`（下列 v2.17.0／v2.18.1 為當時的歷史描述）；v2.23.0 在 `sync-upload-ahead` 發布成功後，對 FileMap 的 `local` 若是本機 clone 內該已發布路徑的工作副本且 blob 與發布 commit 相同就還原（印 `RESTORED:`），blob 不同只印 `LEFT:` 不動，發布流程不再在 clone 留下已發布檔的未提交副本，測試 `tests/self/publish-restore-local-copy.ps1`；v2.22.1 修正 `fetch-upstream-ref` 在沒有 config.json、不帶身分參數時仍先讀身分設定而失敗：local-only 判斷移到讀 config 之前，其他 action 行為不變，測試 `tests/self/fetch-upstream-ref-no-identity-config.ps1`；v2.22.0 新增 Upload guard（見下一條）；v2.21.0 新增 Upstream baseline rule（見下一條）；v2.20.0 新增 `read -Ref`：`-Action read -Ref <ref>` 讀取該 ref 已 commit 的內容並登記同一基準的 baseline，詳見下一條；v2.19.0 新增 `merge-ff`：NAS 主工作樹乾淨時，用 `git merge --ff-only` 把 NAS 側分支（裸名稱）或剛 fetch 的上游（`origin/<目前分支>`）快轉進目前分支，不 push；髒樹、detached HEAD、分支不存在、非 HEAD 後代一律拒絕；`delete-branch` 遇到上游沒有的 NAS 專屬分支時略過第二跳、仍刪本地；測試 `tests/merge-ff.tests.ps1`（live NAS 拋棄式 repo）；v2.18.1 為 `rebase-continue` 推送補強：卡住期間上游前進導致 push 被拒時，照 publish 的 pull 步驟（`pull --rebase --autostash`）整合一次再推，整合又衝突就停在 rebase 中並列出未合併檔，改好後再跑一次；已無 rebase 但有未推 commit 時直接走推送段、不需 `-Paths`；測試 `tests/rebase-continue.tests.ps1` R5／R6；v2.18.0 新增 `rebase-continue`：NAS 主工作樹停在 rebase 衝突時，先用 `write` 把衝突檔改好，再用本動作收尾；`-Paths` 必須剛好等於未合併檔清單、檔內不得殘留衝突標記，才會 `git add`＋`rebase --continue`＋依分支名 push，取代「請使用者允許原生 ssh」；測試 `tests/rebase-continue.tests.ps1`（live NAS 拋棄式 repo）；v2.17.1 為純文件：SKILL.md 新增 Bash 工具呼叫慣例——一律以 `powershell -NoProfile -File "<入口>" -Action ...` 直接呼叫入口，不用變數前綴＋`-Command "& $backend"`、不加 `export MSYS_NO_PATHCONV` 前綴，才會命中既有 `-File` allow rule，不新增任何 allow rule；測試 `tests/self/synology-git-backend-call-convention-v2171.ps1`；v2.17.0 為 publish 的 pull 步驟改成 `git pull --rebase --autostash origin <目前分支>`：peer session 的 unstaged／staged 髒檔不再造成 `cannot pull with rebase: You have unstaged changes`，多值 `branch.<n>.merge` 不再出現 `Cannot rebase onto multiple branches`；push 同樣指定分支名（含 `-SkipRebase`／staged 殘留而跳過 rebase 時，只要分支存在於 origin）；detached HEAD 或分支不在 origin 時退回不帶分支名的 `--autostash` 並印 WARNING；autostash 無法乾淨還原時保留 stash 並印 WARNING、commit 仍會推送；peer 原本已 staged 的變更經 autostash 還原後變成 unstaged（內容與刪除都保留，只是 index 狀態需重新 add）；`-SkipRebase` 不跑 pull 的行為不變；測試 `tests/publish-pull-autostash.tests.ps1`（live NAS 拋棄式 repo）；v2.16.0 新增連線參數預設身分：`-RemoteHost`/`-Port`/`-SshUser`/`-SshKey` 省略時由 `identity-defaults.ps1` 的 `Resolve-IdentityDefaults` 從 backend 自己的 `%APPDATA%\synology-git-backend\config.json`（`remoteHost`/`port`/`sshUser`/`sshKey`；環境變數 `SGB_CONFIG_PATH` 可覆寫路徑）補齊，只讀這一份檔、不讀其他資產的 config；顯式參數永遠優先；`-RemoteRoot` 永遠不從 config 補、仍須明示；config 不存在或缺欄位時報錯並點名欄位與預期路徑；測試 `tests/identity-defaults.tests.ps1`（離線）與 `tests/identity-defaults-live.tests.ps1`（live，在 NAS 的 /tmp/sgb-* 拋棄式 repo 內執行、結束即移除，NAS 不可達時 SKIP）；v2.15.0（v2.15.0 新增 opt-in `sync-upload-ahead -TempWorktree`：NAS 主工作樹有無關髒改動時改走一次性 detached worktree 發布；僅在髒檔與上傳/刪除範圍重疊時拒絕；`-SkipRebase` 在此模式無效、NAS 本地分支會落後 origin 直到下次 pull（`read`/`verify-published`/`diff-paths`/`nas-rev-sync` 在此之前看到舊內容）、dirty probe 與建 worktree 之間有 TOCTOU 視窗、與 peer 共用 `.git` 的 ref/worktree 鎖仍可能衝突；稽核寫入 `publish-tempworktree-audit.log` 或 `-AuditLogPath`；wrapper 一律傳 `-Force`；預設行為不變；v2.14.1 為 publish 大量 `-Paths` 分塊；v2.14.0 為 `remove`/`remove-commit` 順手清掉變空的父目錄、`write`/`write-commit` 上傳後驗證遠端檔案大小；v2.12.0 新增 `nas-rev-sync`/`nas-commit-native`/`sync-upload-ahead` 三個動作時 bump；v2.13.0 為 publish 已 staged 刪除／rename 舊路徑修復；v2.13.1 為 Git Bash `-RemoteRoot` 路徑被 MSYS 改寫的自動還原；v2.13.2 為 Git Bash 本機路徑參數 `/c/...` 自動轉 `C:\...`）
+skill/synology-git-backend/README.md: - v2.32.0 新增 git 排隊：多台電腦同時發布同一個 repo 時，以 Synology Office 試算表的「git 排隊」分頁當排隊本體，每個會動到 NAS 鎖的動作在取 NAS 鎖之前先在分頁登記一列（號碼牌｜機器｜repo｜動作｜狀態｜進場時間｜心跳｜結果，時間為 UTC），同一 repo 依進場順序先到先做、不同 repo 互不阻擋；排在前面的列超過 600 秒沒有心跳就標成逾時接手（`STALE_TAKEOVER`）。動作結束時把自己那列改成完成，並在「結果」欄記錄結果：正常結束 `OK <sha7>`、失敗 `FAIL:<code>`、排隊或鎖逾時 `LOCK_TIMEOUT:<持有者>`，以及被誰插隊（`CUT_IN`）、上傳期間上游被別人推進（`PUSHED_UNDER`）、自己那列被刪（`ROW_LOST`）、被改（`ROW_CHANGED`）、被別人標逾時（`STOLEN`）等狀況，方便日後除錯。試算表讀寫失敗時只印一行 `WARN ... SHEET_DOWN`、照樣只靠 NAS 鎖發布，結果先存本機 backlog，下次試算表可用時補寫成完成列。需要跨多次呼叫保留排隊位置時用 `queue-hold` 取得號碼牌（印 `QUEUE_TOKEN <token>`，帶 `-QueueToken` 再呼叫即刷新心跳），之後的動作帶 `-QueueToken` 沿用同一列，最後 `queue-release -QueueToken <token>` 結束；`SGB_QUEUE=off` 關閉排隊（排隊動作回 `QUEUE_OFF`）。測試 `tests/git-queue-sheet.tests.ps1`（離線，假試算表檔）與 `tests/self/git-queue-sheet-v2320.ps1`
+skill/synology-git-backend/README.md: - v2.33.0 git 排隊分頁加 I..M 欄（`git-queue-fail-detail`）：欄位擴成 A..M，H「結果」仍是短碼，新增 I「摘要」（失敗時 sgb 結果訊息的第一行，password／token／secret 之類字串以 `***` 取代，單行最多 200 字，OK 列留空；`SHEET_DOWN` 列沒有其他訊息時放 SHEET_DOWN 原因）、J「細節」（`branch= base=（-BaseCommit 前 7 碼） commit=（前 7 碼） after=（最後一個 side effect，最多 80 字）`，有值才寫）、K「持有時間」（列被標成持有的 UTC 時間）、L「工作識別」（環境變數 `SGB_QUEUE_NOTE`，最多 80 字，沒設就留空）、M「版本」（sgb 版本）。舊 8 欄的 sheet 照常讀（缺的格子視為空白），表頭會就地升級成 13 格；逾時接手保留對方列的 I..M；backlog 每行帶 i/j/k/l/v，補寫時原樣寫回。`describe` 的 capabilities 多一項 `git-queue-fail-detail`。測試 `tests/git-queue-sheet.tests.ps1`（C0..C8）與 `tests/self/git-queue-fail-detail-v2330.ps1`
+skill/synology-git-backend/README.md: - v2.37.0 新增 `init-identity-config -RemoteHost <h> -Port <n> -SshKey <path> [-SshUser <u>]`：只在本機建立身分設定檔 `config.json`（路徑同 `Get-IdentityConfigPath`，環境變數 `SGB_CONFIG_PATH` 可蓋過），不連網、不需要 `-RemoteRoot`；檔案已存在就拒絕、不覆蓋；缺參數或 `-Port` 不是正整數就不寫任何東西；`-SshUser` 預設 root。找不到設定檔時的錯誤訊息會指出這個動作。測試 `tests/identity-config-init.tests.ps1`。
+skill/synology-git-backend/README.md: - Header 版本、`describe` 輸出的 `version`、SKILL.md frontmatter `version` 三處必須一致；三者目前已一併收斂到 v2.41.0（v2.41.0：持鎖者消化（lock holder drains），不再有專職 drainer：`outbox-submit` 登記後只試一次 NAS 鎖、不等待，拿到鎖就消化（含自己的列），他人持鎖就立即結束、不報 LOCK_TIMEOUT、列留 pending；`outbox-drain` 在持鎖期間消化到沒有 pending 才放鎖，放鎖後再查一次、仍有 pending 就再試鎖一次，測試 `tests/outbox-lock-holder-drains.tests.ps1`、`tests/outbox-submit-drains.tests.ps1`；v2.40.0：非同步發布 outbox，`outbox-submit` 登記需求立即結束、`outbox-drain` 由單一 drainer 依序消化並把結果寫回各自那一列；v2.39.0：呼叫端錯誤的訊息帶範例與下一步、不新增封堵；`-LocalFile` 路徑含 `${...}` 或 `$(...)` 時，訊息加 unexpanded shell variable 提示與 `Example:`，`sync-local-clone` 缺 `-LocalRepo`／`-Commit` 與 `bundle-branch` 的 `-BranchName` 缺 `@sha` 也附 `Example:`，失敗碼與 exit code 不變；測試 `tests\guided-messages.tests.ps1`；）v2.38.0（v2.38.0：新增 `delete-bundle`，刪除 NAS `git-bundles` 下單一 .bundle 檔，需 `-ConfirmDelete`；）v2.37.0（v2.37.0：新增 `init-identity-config`，本機建立 backend 自己的身分設定檔，已存在不覆蓋；）v2.36.0（v2.36.0：`record-note` 新增 `-Result FAIL:<CODE>`，失敗寫成 `FAIL:<CODE>` 列、不給時仍是 NOTE，其他值一律 ARGUMENT_INVALID 不寫列，表不可用時進 backlog 結果不變；）v2.35.0（v2.35.0：新增唯讀 `stash-list`／`stash-show` 與受保護的 `stash-drop`；`stash-show` 逐檔比對 stash（含 `stash^3` 未追蹤檔）與 NAS 工作樹、上游 tip，新內容相同或刪除型已不存在就算已存在，輸出每檔 `present` 與整份 `all_present`；`stash-drop -Ref <完整 sha>` 重新比對，只有 `all_present` 為 true 才丟，其餘 BLOCKED 不動 stash；）v2.34.0（v2.34.0：新增 `sync-local-clone`（realign → 驗證發布 sha 在 origin/master → 建 backup branch → 才 reset 本機 clone，任一步失敗不動 clone 並寫「git 排隊」表）與 `record-note`（`-Summary`／`-Detail` 寫一列 NOTE，密碼類字串先遮掉），測試 `tests/sync-local-clone-record-note.tests.ps1`；v2.33.0：git 排隊分頁加 I..M 欄，見下方 v2.33.0 條；v2.32.0：新增 git 排隊試算表（`git-queue-sheet.ps1`，見下一條）與 `queue-hold`／`queue-release` 兩個動作，測試 `tests/git-queue-sheet.tests.ps1`、`tests/self/git-queue-sheet-v2320.ps1`；v2.31.0：新增 `bundle-branch`（把 NAS 分支存成可還原驗證過的 git bundle 到 `/home/jenkins/git-bundles/<repo>/`）與 `retire-branch`（不 force、tip 必須吻合，在上游與 NAS 一起刪分支）；測試 `tests/bundle-retire.tests.ps1`；v2.30.0：新增 `snapshot-backup`（把 NAS 工作樹未 commit 的內容以暫存 index 備份成 `backup/pre-sync-<ts>` 分支並推上游驗證，`-Align` 另存 tar 後把工作樹清乾淨）與 `archive-branch`（不會 merge 的分支在 NAS 與上游改名為 `archive/<b>`，驗證後才刪舊名，內容不丟）；git-fix 不再需要原生 ssh；測試 `tests/snapshot-archive.tests.ps1`；v2.29.0：新增唯讀 `branch-heads`（列出 NAS 工作樹與上游的 `refs/heads`）與 `push-branch`（不 force，把指定分支在 NAS 與上游補成同一個 SHA，分歧、缺漏、被 secret scanner 擋都失敗且不動兩邊）；測試 `tests/branch-sync.tests.ps1`；v2.28.0：新增 `reclaim-uploads`——`push-files` 留在 NAS 主樹的自己的殘留，僅在工作副本與呼叫端本機檔逐位元相同時才還原／移除，任何一條無法證明是自己的就整批 BLOCKED 不動；測試 `tests/self/reclaim-uploads-behavior.ps1`、`tests/reclaim-uploads.tests.ps1`；v2.27.0：新增 `realign-main-tree`——分歧的 NAS 主工作樹，逐 commit 逐檔證明本地獨有 commit 的內容上游已有同一份 blob 才對齊到上游 tip，否則停下並列出差異，測試 `tests/self/realign-main-tree-behavior.ps1`、`tests/realign-main-tree.tests.ps1`；v2.26.0：帶 `-BaseCommit` 時上傳守門只看上游、不再看 `.basehash` sidecar，缺 sidecar、sidecar 過時或殘留舊 sidecar 都不再被拒，新測試 `tests/sidecar-free-upload.tests.ps1`；前一版 v2.25.0 讓 `fetch-upstream-ref` 與 `merge-ff` 取得真正的上游 tip：NAS 主工作樹落後時報 `MAIN TREE LAGS UPSTREAM`，`merge-ff` 以 HEAD 實測核對；前一版 v2.24.1 為 SPEC gate 最終修正：所有重試路徑先查狀態再動作（revert-and-sync、rebase-continue、merge-ff、delete-branch 無事可做回 ALREADY_SYNCED，detached push 與 temp-worktree 建立重試先探測），push 後探測未確認上游 tip 的發布回 PARTIAL / PUBLISHED_UNVERIFIED 而非 COMPLETED，SKILL.md 的 `-Force` 與 COMPLETED 敘述更正，新增 permission hook 呼叫形式測試；v2.24.0 為文件與死碼清理：移除只作用於舊 claude-skills repo 的 taxonomy rule engine 與 auto-skill-sync 死碼、companion 腳本退役移入 `archive/`、SKILL.md 新增 action 選擇表，各 action 行為不變；publish 的 pull 步驟自 AC5 起不再使用 `--autostash`（下列 v2.17.0／v2.18.1 為當時的歷史描述）；v2.23.0 在 `sync-upload-ahead` 發布成功後，對 FileMap 的 `local` 若是本機 clone 內該已發布路徑的工作副本且 blob 與發布 commit 相同就還原（印 `RESTORED:`），blob 不同只印 `LEFT:` 不動，發布流程不再在 clone 留下已發布檔的未提交副本，測試 `tests/self/publish-restore-local-copy.ps1`；v2.22.1 修正 `fetch-upstream-ref` 在沒有 config.json、不帶身分參數時仍先讀身分設定而失敗：local-only 判斷移到讀 config 之前，其他 action 行為不變，測試 `tests/self/fetch-upstream-ref-no-identity-config.ps1`；v2.22.0 新增 Upload guard（見下一條）；v2.21.0 新增 Upstream baseline rule（見下一條）；v2.20.0 新增 `read -Ref`：`-Action read -Ref <ref>` 讀取該 ref 已 commit 的內容並登記同一基準的 baseline，詳見下一條；v2.19.0 新增 `merge-ff`：NAS 主工作樹乾淨時，用 `git merge --ff-only` 把 NAS 側分支（裸名稱）或剛 fetch 的上游（`origin/<目前分支>`）快轉進目前分支，不 push；髒樹、detached HEAD、分支不存在、非 HEAD 後代一律拒絕；`delete-branch` 遇到上游沒有的 NAS 專屬分支時略過第二跳、仍刪本地；測試 `tests/merge-ff.tests.ps1`（live NAS 拋棄式 repo）；v2.18.1 為 `rebase-continue` 推送補強：卡住期間上游前進導致 push 被拒時，照 publish 的 pull 步驟（`pull --rebase --autostash`）整合一次再推，整合又衝突就停在 rebase 中並列出未合併檔，改好後再跑一次；已無 rebase 但有未推 commit 時直接走推送段、不需 `-Paths`；測試 `tests/rebase-continue.tests.ps1` R5／R6；v2.18.0 新增 `rebase-continue`：NAS 主工作樹停在 rebase 衝突時，先用 `write` 把衝突檔改好，再用本動作收尾；`-Paths` 必須剛好等於未合併檔清單、檔內不得殘留衝突標記，才會 `git add`＋`rebase --continue`＋依分支名 push，取代「請使用者允許原生 ssh」；測試 `tests/rebase-continue.tests.ps1`（live NAS 拋棄式 repo）；v2.17.1 為純文件：SKILL.md 新增 Bash 工具呼叫慣例——一律以 `powershell -NoProfile -File "<入口>" -Action ...` 直接呼叫入口，不用變數前綴＋`-Command "& $backend"`、不加 `export MSYS_NO_PATHCONV` 前綴，才會命中既有 `-File` allow rule，不新增任何 allow rule；測試 `tests/self/synology-git-backend-call-convention-v2171.ps1`；v2.17.0 為 publish 的 pull 步驟改成 `git pull --rebase --autostash origin <目前分支>`：peer session 的 unstaged／staged 髒檔不再造成 `cannot pull with rebase: You have unstaged changes`，多值 `branch.<n>.merge` 不再出現 `Cannot rebase onto multiple branches`；push 同樣指定分支名（含 `-SkipRebase`／staged 殘留而跳過 rebase 時，只要分支存在於 origin）；detached HEAD 或分支不在 origin 時退回不帶分支名的 `--autostash` 並印 WARNING；autostash 無法乾淨還原時保留 stash 並印 WARNING、commit 仍會推送；peer 原本已 staged 的變更經 autostash 還原後變成 unstaged（內容與刪除都保留，只是 index 狀態需重新 add）；`-SkipRebase` 不跑 pull 的行為不變；測試 `tests/publish-pull-autostash.tests.ps1`（live NAS 拋棄式 repo）；v2.16.0 新增連線參數預設身分：`-RemoteHost`/`-Port`/`-SshUser`/`-SshKey` 省略時由 `identity-defaults.ps1` 的 `Resolve-IdentityDefaults` 從 backend 自己的 `%APPDATA%\synology-git-backend\config.json`（`remoteHost`/`port`/`sshUser`/`sshKey`；環境變數 `SGB_CONFIG_PATH` 可覆寫路徑）補齊，只讀這一份檔、不讀其他資產的 config；顯式參數永遠優先；`-RemoteRoot` 永遠不從 config 補、仍須明示；config 不存在或缺欄位時報錯並點名欄位與預期路徑；測試 `tests/identity-defaults.tests.ps1`（離線）與 `tests/identity-defaults-live.tests.ps1`（live，在 NAS 的 /tmp/sgb-* 拋棄式 repo 內執行、結束即移除，NAS 不可達時 SKIP）；v2.15.0（v2.15.0 新增 opt-in `sync-upload-ahead -TempWorktree`：NAS 主工作樹有無關髒改動時改走一次性 detached worktree 發布；僅在髒檔與上傳/刪除範圍重疊時拒絕；`-SkipRebase` 在此模式無效、NAS 本地分支會落後 origin 直到下次 pull（`read`/`verify-published`/`diff-paths`/`nas-rev-sync` 在此之前看到舊內容）、dirty probe 與建 worktree 之間有 TOCTOU 視窗、與 peer 共用 `.git` 的 ref/worktree 鎖仍可能衝突；稽核寫入 `publish-tempworktree-audit.log` 或 `-AuditLogPath`；wrapper 一律傳 `-Force`；預設行為不變；v2.14.1 為 publish 大量 `-Paths` 分塊；v2.14.0 為 `remove`/`remove-commit` 順手清掉變空的父目錄、`write`/`write-commit` 上傳後驗證遠端檔案大小；v2.12.0 新增 `nas-rev-sync`/`nas-commit-native`/`sync-upload-ahead` 三個動作時 bump；v2.13.0 為 publish 已 staged 刪除／rename 舊路徑修復；v2.13.1 為 Git Bash `-RemoteRoot` 路徑被 MSYS 改寫的自動還原；v2.13.2 為 Git Bash 本機路徑參數 `/c/...` 自動轉 `C:\...`）
+skill/synology-git-backend/README.md: - Header 版本、`describe` 輸出的 `version`、SKILL.md frontmatter `version` 三處必須一致；三者目前已一併收斂到 v2.41.0（v2.41.0：持鎖者消化（lock holder drains），不再有專職 drainer：`outbox-submit` 登記後只試一次 NAS 鎖、不等待，拿到鎖就消化（含自己的列），他人持鎖就立即結束、不報 LOCK_TIMEOUT、列留 pending；`outbox-drain` 在持鎖期間消化到沒有 pending 才放鎖，放鎖後再查一次、仍有 pending 就再試鎖一次，測試 `tests/outbox-lock-holder-drains.tests.ps1`、`tests/outbox-submit-drains.tests.ps1`；v2.40.0：非同步發布 outbox，`outbox-submit` 登記需求立即結束、`outbox-drain` 由單一 drainer 依序消化並把結果寫回各自那一列；v2.39.0：呼叫端錯誤的訊息帶範例與下一步、不新增封堵；`-LocalFile` 路徑含 `${...}` 或 `$(...)` 時，訊息加 unexpanded shell variable 提示與 `Example:`，`sync-local-clone` 缺 `-LocalRepo`／`-Commit` 與 `bundle-branch` 的 `-BranchName` 缺 `@sha` 也附 `Example:`，失敗碼與 exit code 不變；測試 `tests\guided-messages.tests.ps1`；）v2.38.0（v2.38.0：新增 `delete-bundle`，刪除 NAS `git-bundles` 下單一 .bundle 檔，需 `-ConfirmDelete`；）v2.37.0（v2.37.0：新增 `init-identity-config`，本機建立 backend 自己的身分設定檔，已存在不覆蓋；）v2.36.0（v2.36.0：`record-note` 新增 `-Result FAIL:<CODE>`，失敗寫成 `FAIL:<CODE>` 列、不給時仍是 NOTE，其他值一律 ARGUMENT_INVALID 不寫列，表不可用時進 backlog 結果不變；）v2.35.0（v2.35.0：新增唯讀 `stash-list`／`stash-show` 與受保護的 `stash-drop`；`stash-show` 逐檔比對 stash（含 `stash^3` 未追蹤檔）與 NAS 工作樹、上游 tip，新內容相同或刪除型已不存在就算已存在，輸出每檔 `present` 與整份 `all_present`；`stash-drop -Ref <完整 sha>` 重新比對，只有 `all_present` 為 true 才丟，其餘 BLOCKED 不動 stash；）v2.34.0（v2.34.0：新增 `sync-local-clone`（realign → 驗證發布 sha 在 origin/master → 建 backup branch → 才 reset 本機 clone，任一步失敗不動 clone 並寫「git 排隊」表）與 `record-note`（`-Summary`／`-Detail` 寫一列 NOTE，密碼類字串先遮掉），測試 `tests/sync-local-clone-record-note.tests.ps1`；v2.33.0：git 排隊分頁加 I..M 欄，見下方 v2.33.0 條；v2.32.0：新增 git 排隊試算表（`git-queue-sheet.ps1`，見下一條）與 `queue-hold`／`queue-release` 兩個動作，測試 `tests/git-queue-sheet.tests.ps1`、`tests/self/git-queue-sheet-v2320.ps1`；v2.31.0：新增 `bundle-branch`（把 NAS 分支存成可還原驗證過的 git bundle 到 `/home/jenkins/git-bundles/<repo>/`）與 `retire-branch`（不 force、tip 必須吻合，在上游與 NAS 一起刪分支）；測試 `tests/bundle-retire.tests.ps1`；v2.30.0：新增 `snapshot-backup`（把 NAS 工作樹未 commit 的內容以暫存 index 備份成 `backup/pre-sync-<ts>` 分支並推上游驗證，`-Align` 另存 tar 後把工作樹清乾淨）與 `archive-branch`（不會 merge 的分支在 NAS 與上游改名為 `archive/<b>`，驗證後才刪舊名，內容不丟）；git-fix 不再需要原生 ssh；測試 `tests/snapshot-archive.tests.ps1`；v2.29.0：新增唯讀 `branch-heads`（列出 NAS 工作樹與上游的 `refs/heads`）與 `push-branch`（不 force，把指定分支在 NAS 與上游補成同一個 SHA，分歧、缺漏、被 secret scanner 擋都失敗且不動兩邊）；測試 `tests/branch-sync.tests.ps1`；v2.28.0：新增 `reclaim-uploads`——`push-files` 留在 NAS 主樹的自己的殘留，僅在工作副本與呼叫端本機檔逐位元相同時才還原／移除，任何一條無法證明是自己的就整批 BLOCKED 不動；測試 `tests/self/reclaim-uploads-behavior.ps1`、`tests/reclaim-uploads.tests.ps1`；v2.27.0：新增 `realign-main-tree`——分歧的 NAS 主工作樹，逐 commit 逐檔證明本地獨有 commit 的內容上游已有同一份 blob 才對齊到上游 tip，否則停下並列出差異，測試 `tests/self/realign-main-tree-behavior.ps1`、`tests/realign-main-tree.tests.ps1`；v2.26.0：帶 `-BaseCommit` 時上傳守門只看上游、不再看 `.basehash` sidecar，缺 sidecar、sidecar 過時或殘留舊 sidecar 都不再被拒，新測試 `tests/sidecar-free-upload.tests.ps1`；前一版 v2.25.0 讓 `fetch-upstream-ref` 與 `merge-ff` 取得真正的上游 tip：NAS 主工作樹落後時報 `MAIN TREE LAGS UPSTREAM`，`merge-ff` 以 HEAD 實測核對；前一版 v2.24.1 為 SPEC gate 最終修正：所有重試路徑先查狀態再動作（revert-and-sync、rebase-continue、merge-ff、delete-branch 無事可做回 ALREADY_SYNCED，detached push 與 temp-worktree 建立重試先探測），push 後探測未確認上游 tip 的發布回 PARTIAL / PUBLISHED_UNVERIFIED 而非 COMPLETED，SKILL.md 的 `-Force` 與 COMPLETED 敘述更正，新增 permission hook 呼叫形式測試；v2.24.0 為文件與死碼清理：移除只作用於舊 claude-skills repo 的 taxonomy rule engine 與 auto-skill-sync 死碼、companion 腳本退役移入 `archive/`、SKILL.md 新增 action 選擇表，各 action 行為不變；publish 的 pull 步驟自 AC5 起不再使用 `--autostash`（下列 v2.17.0／v2.18.1 為當時的歷史描述）；v2.23.0 在 `sync-upload-ahead` 發布成功後，對 FileMap 的 `local` 若是本機 clone 內該已發布路徑的工作副本且 blob 與發布 commit 相同就還原（印 `RESTORED:`），blob 不同只印 `LEFT:` 不動，發布流程不再在 clone 留下已發布檔的未提交副本，測試 `tests/self/publish-restore-local-copy.ps1`；v2.22.1 修正 `fetch-upstream-ref` 在沒有 config.json、不帶身分參數時仍先讀身分設定而失敗：local-only 判斷移到讀 config 之前，其他 action 行為不變，測試 `tests/self/fetch-upstream-ref-no-identity-config.ps1`；v2.22.0 新增 Upload guard（見下一條）；v2.21.0 新增 Upstream baseline rule（見下一條）；v2.20.0 新增 `read -Ref`：`-Action read -Ref <ref>` 讀取該 ref 已 commit 的內容並登記同一基準的 baseline，詳見下一條；v2.19.0 新增 `merge-ff`：NAS 主工作樹乾淨時，用 `git merge --ff-only` 把 NAS 側分支（裸名稱）或剛 fetch 的上游（`origin/<目前分支>`）快轉進目前分支，不 push；髒樹、detached HEAD、分支不存在、非 HEAD 後代一律拒絕；`delete-branch` 遇到上游沒有的 NAS 專屬分支時略過第二跳、仍刪本地；測試 `tests/merge-ff.tests.ps1`（live NAS 拋棄式 repo）；v2.18.1 為 `rebase-continue` 推送補強：卡住期間上游前進導致 push 被拒時，照 publish 的 pull 步驟（`pull --rebase --autostash`）整合一次再推，整合又衝突就停在 rebase 中並列出未合併檔，改好後再跑一次；已無 rebase 但有未推 commit 時直接走推送段、不需 `-Paths`；測試 `tests/rebase-continue.tests.ps1` R5／R6；v2.18.0 新增 `rebase-continue`：NAS 主工作樹停在 rebase 衝突時，先用 `write` 把衝突檔改好，再用本動作收尾；`-Paths` 必須剛好等於未合併檔清單、檔內不得殘留衝突標記，才會 `git add`＋`rebase --continue`＋依分支名 push，取代「請使用者允許原生 ssh」；測試 `tests/rebase-continue.tests.ps1`（live NAS 拋棄式 repo）；v2.17.1 為純文件：SKILL.md 新增 Bash 工具呼叫慣例——一律以 `powershell -NoProfile -File "<入口>" -Action ...` 直接呼叫入口，不用變數前綴＋`-Command "& $backend"`、不加 `export MSYS_NO_PATHCONV` 前綴，才會命中既有 `-File` allow rule，不新增任何 allow rule；測試 `tests/self/synology-git-backend-call-convention-v2171.ps1`；v2.17.0 為 publish 的 pull 步驟改成 `git pull --rebase --autostash origin <目前分支>`：peer session 的 unstaged／staged 髒檔不再造成 `cannot pull with rebase: You have unstaged changes`，多值 `branch.<n>.merge` 不再出現 `Cannot rebase onto multiple branches`；push 同樣指定分支名（含 `-SkipRebase`／staged 殘留而跳過 rebase 時，只要分支存在於 origin）；detached HEAD 或分支不在 origin 時退回不帶分支名的 `--autostash` 並印 WARNING；autostash 無法乾淨還原時保留 stash 並印 WARNING、commit 仍會推送；peer 原本已 staged 的變更經 autostash 還原後變成 unstaged（內容與刪除都保留，只是 index 狀態需重新 add）；`-SkipRebase` 不跑 pull 的行為不變；測試 `tests/publish-pull-autostash.tests.ps1`（live NAS 拋棄式 repo）；v2.16.0 新增連線參數預設身分：`-RemoteHost`/`-Port`/`-SshUser`/`-SshKey` 省略時由 `identity-defaults.ps1` 的 `Resolve-IdentityDefaults` 從 backend 自己的 `%APPDATA%\synology-git-backend\config.json`（`remoteHost`/`port`/`sshUser`/`sshKey`；環境變數 `SGB_CONFIG_PATH` 可覆寫路徑）補齊，只讀這一份檔、不讀其他資產的 config；顯式參數永遠優先；`-RemoteRoot` 永遠不從 config 補、仍須明示；config 不存在或缺欄位時報錯並點名欄位與預期路徑；測試 `tests/identity-defaults.tests.ps1`（離線）與 `tests/identity-defaults-live.tests.ps1`（live，在 NAS 的 /tmp/sgb-* 拋棄式 repo 內執行、結束即移除，NAS 不可達時 SKIP）；v2.15.0（v2.15.0 新增 opt-in `sync-upload-ahead -TempWorktree`：NAS 主工作樹有無關髒改動時改走一次性 detached worktree 發布；僅在髒檔與上傳/刪除範圍重疊時拒絕；`-SkipRebase` 在此模式無效、NAS 本地分支會落後 origin 直到下次 pull（`read`/`verify-published`/`diff-paths`/`nas-rev-sync` 在此之前看到舊內容）、dirty probe 與建 worktree 之間有 TOCTOU 視窗、與 peer 共用 `.git` 的 ref/worktree 鎖仍可能衝突；稽核寫入 `publish-tempworktree-audit.log` 或 `-AuditLogPath`；wrapper 一律傳 `-Force`；預設行為不變；v2.14.1 為 publish 大量 `-Paths` 分塊；v2.14.0 為 `remove`/`remove-commit` 順手清掉變空的父目錄、`write`/`write-commit` 上傳後驗證遠端檔案大小；v2.12.0 新增 `nas-rev-sync`/`nas-commit-native`/`sync-upload-ahead` 三個動作時 bump；v2.13.0 為 publish 已 staged 刪除／rename 舊路徑修復；v2.13.1 為 Git Bash `-RemoteRoot` 路徑被 MSYS 改寫的自動還原；v2.13.2 為 Git Bash 本機路徑參數 `/c/...` 自動轉 `C:\...`）
+skill/synology-git-backend/README.md: - Header 版本、`describe` 輸出的 `version`、SKILL.md frontmatter `version` 三處必須一致；三者目前已一併收斂到 v2.41.0（v2.41.0：持鎖者消化（lock holder drains），不再有專職 drainer：`outbox-submit` 登記後只試一次 NAS 鎖、不等待，拿到鎖就消化（含自己的列），他人持鎖就立即結束、不報 LOCK_TIMEOUT、列留 pending；`outbox-drain` 在持鎖期間消化到沒有 pending 才放鎖，放鎖後再查一次、仍有 pending 就再試鎖一次，測試 `tests/outbox-lock-holder-drains.tests.ps1`、`tests/outbox-submit-drains.tests.ps1`；v2.40.0：非同步發布 outbox，`outbox-submit` 登記需求立即結束、`outbox-drain` 由單一 drainer 依序消化並把結果寫回各自那一列；v2.39.0：呼叫端錯誤的訊息帶範例與下一步、不新增封堵；`-LocalFile` 路徑含 `${...}` 或 `$(...)` 時，訊息加 unexpanded shell variable 提示與 `Example:`，`sync-local-clone` 缺 `-LocalRepo`／`-Commit` 與 `bundle-branch` 的 `-BranchName` 缺 `@sha` 也附 `Example:`，失敗碼與 exit code 不變；測試 `tests\guided-messages.tests.ps1`；）v2.38.0（v2.38.0：新增 `delete-bundle`，刪除 NAS `git-bundles` 下單一 .bundle 檔，需 `-ConfirmDelete`；）v2.37.0（v2.37.0：新增 `init-identity-config`，本機建立 backend 自己的身分設定檔，已存在不覆蓋；）v2.36.0（v2.36.0：`record-note` 新增 `-Result FAIL:<CODE>`，失敗寫成 `FAIL:<CODE>` 列、不給時仍是 NOTE，其他值一律 ARGUMENT_INVALID 不寫列，表不可用時進 backlog 結果不變；）v2.35.0（v2.35.0：新增唯讀 `stash-list`／`stash-show` 與受保護的 `stash-drop`；`stash-show` 逐檔比對 stash（含 `stash^3` 未追蹤檔）與 NAS 工作樹、上游 tip，新內容相同或刪除型已不存在就算已存在，輸出每檔 `present` 與整份 `all_present`；`stash-drop -Ref <完整 sha>` 重新比對，只有 `all_present` 為 true 才丟，其餘 BLOCKED 不動 stash；）v2.34.0（v2.34.0：新增 `sync-local-clone`（realign → 驗證發布 sha 在 origin/master → 建 backup branch → 才 reset 本機 clone，任一步失敗不動 clone 並寫「git 排隊」表）與 `record-note`（`-Summary`／`-Detail` 寫一列 NOTE，密碼類字串先遮掉），測試 `tests/sync-local-clone-record-note.tests.ps1`；v2.33.0：git 排隊分頁加 I..M 欄，見下方 v2.33.0 條；v2.32.0：新增 git 排隊試算表（`git-queue-sheet.ps1`，見下一條）與 `queue-hold`／`queue-release` 兩個動作，測試 `tests/git-queue-sheet.tests.ps1`、`tests/self/git-queue-sheet-v2320.ps1`；v2.31.0：新增 `bundle-branch`（把 NAS 分支存成可還原驗證過的 git bundle 到 `/home/jenkins/git-bundles/<repo>/`）與 `retire-branch`（不 force、tip 必須吻合，在上游與 NAS 一起刪分支）；測試 `tests/bundle-retire.tests.ps1`；v2.30.0：新增 `snapshot-backup`（把 NAS 工作樹未 commit 的內容以暫存 index 備份成 `backup/pre-sync-<ts>` 分支並推上游驗證，`-Align` 另存 tar 後把工作樹清乾淨）與 `archive-branch`（不會 merge 的分支在 NAS 與上游改名為 `archive/<b>`，驗證後才刪舊名，內容不丟）；git-fix 不再需要原生 ssh；測試 `tests/snapshot-archive.tests.ps1`；v2.29.0：新增唯讀 `branch-heads`（列出 NAS 工作樹與上游的 `refs/heads`）與 `push-branch`（不 force，把指定分支在 NAS 與上游補成同一個 SHA，分歧、缺漏、被 secret scanner 擋都失敗且不動兩邊）；測試 `tests/branch-sync.tests.ps1`；v2.28.0：新增 `reclaim-uploads`——`push-files` 留在 NAS 主樹的自己的殘留，僅在工作副本與呼叫端本機檔逐位元相同時才還原／移除，任何一條無法證明是自己的就整批 BLOCKED 不動；測試 `tests/self/reclaim-uploads-behavior.ps1`、`tests/reclaim-uploads.tests.ps1`；v2.27.0：新增 `realign-main-tree`——分歧的 NAS 主工作樹，逐 commit 逐檔證明本地獨有 commit 的內容上游已有同一份 blob 才對齊到上游 tip，否則停下並列出差異，測試 `tests/self/realign-main-tree-behavior.ps1`、`tests/realign-main-tree.tests.ps1`；v2.26.0：帶 `-BaseCommit` 時上傳守門只看上游、不再看 `.basehash` sidecar，缺 sidecar、sidecar 過時或殘留舊 sidecar 都不再被拒，新測試 `tests/sidecar-free-upload.tests.ps1`；前一版 v2.25.0 讓 `fetch-upstream-ref` 與 `merge-ff` 取得真正的上游 tip：NAS 主工作樹落後時報 `MAIN TREE LAGS UPSTREAM`，`merge-ff` 以 HEAD 實測核對；前一版 v2.24.1 為 SPEC gate 最終修正：所有重試路徑先查狀態再動作（revert-and-sync、rebase-continue、merge-ff、delete-branch 無事可做回 ALREADY_SYNCED，detached push 與 temp-worktree 建立重試先探測），push 後探測未確認上游 tip 的發布回 PARTIAL / PUBLISHED_UNVERIFIED 而非 COMPLETED，SKILL.md 的 `-Force` 與 COMPLETED 敘述更正，新增 permission hook 呼叫形式測試；v2.24.0 為文件與死碼清理：移除只作用於舊 claude-skills repo 的 taxonomy rule engine 與 auto-skill-sync 死碼、companion 腳本退役移入 `archive/`、SKILL.md 新增 action 選擇表，各 action 行為不變；publish 的 pull 步驟自 AC5 起不再使用 `--autostash`（下列 v2.17.0／v2.18.1 為當時的歷史描述）；v2.23.0 在 `sync-upload-ahead` 發布成功後，對 FileMap 的 `local` 若是本機 clone 內該已發布路徑的工作副本且 blob 與發布 commit 相同就還原（印 `RESTORED:`），blob 不同只印 `LEFT:` 不動，發布流程不再在 clone 留下已發布檔的未提交副本，測試 `tests/self/publish-restore-local-copy.ps1`；v2.22.1 修正 `fetch-upstream-ref` 在沒有 config.json、不帶身分參數時仍先讀身分設定而失敗：local-only 判斷移到讀 config 之前，其他 action 行為不變，測試 `tests/self/fetch-upstream-ref-no-identity-config.ps1`；v2.22.0 新增 Upload guard（見下一條）；v2.21.0 新增 Upstream baseline rule（見下一條）；v2.20.0 新增 `read -Ref`：`-Action read -Ref <ref>` 讀取該 ref 已 commit 的內容並登記同一基準的 baseline，詳見下一條；v2.19.0 新增 `merge-ff`：NAS 主工作樹乾淨時，用 `git merge --ff-only` 把 NAS 側分支（裸名稱）或剛 fetch 的上游（`origin/<目前分支>`）快轉進目前分支，不 push；髒樹、detached HEAD、分支不存在、非 HEAD 後代一律拒絕；`delete-branch` 遇到上游沒有的 NAS 專屬分支時略過第二跳、仍刪本地；測試 `tests/merge-ff.tests.ps1`（live NAS 拋棄式 repo）；v2.18.1 為 `rebase-continue` 推送補強：卡住期間上游前進導致 push 被拒時，照 publish 的 pull 步驟（`pull --rebase --autostash`）整合一次再推，整合又衝突就停在 rebase 中並列出未合併檔，改好後再跑一次；已無 rebase 但有未推 commit 時直接走推送段、不需 `-Paths`；測試 `tests/rebase-continue.tests.ps1` R5／R6；v2.18.0 新增 `rebase-continue`：NAS 主工作樹停在 rebase 衝突時，先用 `write` 把衝突檔改好，再用本動作收尾；`-Paths` 必須剛好等於未合併檔清單、檔內不得殘留衝突標記，才會 `git add`＋`rebase --continue`＋依分支名 push，取代「請使用者允許原生 ssh」；測試 `tests/rebase-continue.tests.ps1`（live NAS 拋棄式 repo）；v2.17.1 為純文件：SKILL.md 新增 Bash 工具呼叫慣例——一律以 `powershell -NoProfile -File "<入口>" -Action ...` 直接呼叫入口，不用變數前綴＋`-Command "& $backend"`、不加 `export MSYS_NO_PATHCONV` 前綴，才會命中既有 `-File` allow rule，不新增任何 allow rule；測試 `tests/self/synology-git-backend-call-convention-v2171.ps1`；v2.17.0 為 publish 的 pull 步驟改成 `git pull --rebase --autostash origin <目前分支>`：peer session 的 unstaged／staged 髒檔不再造成 `cannot pull with rebase: You have unstaged changes`，多值 `branch.<n>.merge` 不再出現 `Cannot rebase onto multiple branches`；push 同樣指定分支名（含 `-SkipRebase`／staged 殘留而跳過 rebase 時，只要分支存在於 origin）；detached HEAD 或分支不在 origin 時退回不帶分支名的 `--autostash` 並印 WARNING；autostash 無法乾淨還原時保留 stash 並印 WARNING、commit 仍會推送；peer 原本已 staged 的變更經 autostash 還原後變成 unstaged（內容與刪除都保留，只是 index 狀態需重新 add）；`-SkipRebase` 不跑 pull 的行為不變；測試 `tests/publish-pull-autostash.tests.ps1`（live NAS 拋棄式 repo）；v2.16.0 新增連線參數預設身分：`-RemoteHost`/`-Port`/`-SshUser`/`-SshKey` 省略時由 `identity-defaults.ps1` 的 `Resolve-IdentityDefaults` 從 backend 自己的 `%APPDATA%\synology-git-backend\config.json`（`remoteHost`/`port`/`sshUser`/`sshKey`；環境變數 `SGB_CONFIG_PATH` 可覆寫路徑）補齊，只讀這一份檔、不讀其他資產的 config；顯式參數永遠優先；`-RemoteRoot` 永遠不從 config 補、仍須明示；config 不存在或缺欄位時報錯並點名欄位與預期路徑；測試 `tests/identity-defaults.tests.ps1`（離線）與 `tests/identity-defaults-live.tests.ps1`（live，在 NAS 的 /tmp/sgb-* 拋棄式 repo 內執行、結束即移除，NAS 不可達時 SKIP）；v2.15.0（v2.15.0 新增 opt-in `sync-upload-ahead -TempWorktree`：NAS 主工作樹有無關髒改動時改走一次性 detached worktree 發布；僅在髒檔與上傳/刪除範圍重疊時拒絕；`-SkipRebase` 在此模式無效、NAS 本地分支會落後 origin 直到下次 pull（`read`/`verify-published`/`diff-paths`/`nas-rev-sync` 在此之前看到舊內容）、dirty probe 與建 worktree 之間有 TOCTOU 視窗、與 peer 共用 `.git` 的 ref/worktree 鎖仍可能衝突；稽核寫入 `publish-tempworktree-audit.log` 或 `-AuditLogPath`；wrapper 一律傳 `-Force`；預設行為不變；v2.14.1 為 publish 大量 `-Paths` 分塊；v2.14.0 為 `remove`/`remove-commit` 順手清掉變空的父目錄、`write`/`write-commit` 上傳後驗證遠端檔案大小；v2.12.0 新增 `nas-rev-sync`/`nas-commit-native`/`sync-upload-ahead` 三個動作時 bump；v2.13.0 為 publish 已 staged 刪除／rename 舊路徑修復；v2.13.1 為 Git Bash `-RemoteRoot` 路徑被 MSYS 改寫的自動還原；v2.13.2 為 Git Bash 本機路徑參數 `/c/...` 自動轉 `C:\...`）
+skill/synology-git-backend/SKILL.md: This skill is checked against `Synology-git-backend-SPEC.md` (section 10 holds the questions, when to run the check and the baseline mode) with `/spec-check`; the SPEC wins over any older item text.
+skill/synology-git-backend/SKILL.md: 1. Read `README.md` to confirm what "done" looks like for the current session.
+skill/synology-git-backend/SKILL.md: 2. If the current task conflicts with `README.md` bullets, stop and clarify with the user before proceeding.
+skill/synology-git-backend/SKILL.md: 1. Read `README.md` -- understand the intended outcome for this session.
+skill/synology-git-backend/SKILL.md: 3. Self-review against `README.md`'s goal bullets before declaring done.
+skill/synology-git-backend/SKILL.md: 5. If the user's original text prompted this update, append it verbatim to `USER-PROMPT.md`.
+skill/synology-git-backend/SKILL.md: - **Git queue sheet and `queue-hold` / `queue-release` actions (v2.32.0, NEW)** -- `git-queue-sheet.ps1` keeps one row per publish in a Synology Office sheet tab (columns: token, machine, repo, action, status, entered, heartbeat, result; times UTC). Every mutating action that takes the NAS lock (not `-DryRun`, not `fetch-upstream-ref`) enters the queue first: FIFO per repo, rows of other repos never block; a same-repo row ahead whose heartbeat is older than 600 s is marked stale (`STALE_TAKEOVER:<token>`) and skipped; the heartbeat is refreshed at most once per 60 s while waiting or holding; waiting past `-LockTimeoutSec` ends `LOCK_TIMEOUT` naming the row ahead. On exit the row is closed done with a result: `OK <sha7>`, `FAIL:<code>`, `LOCK_TIMEOUT:<holder>` or `OTHER:<status> <code>`, plus any of `CUT_IN:<lock owner>` (NAS lock held outside the queue), `PUSHED_UNDER:<sha7 author>` (upstream moved under a stale base), `ROW_LOST`, `ROW_CHANGED:<old>`, `STOLEN:<who>`. If the sheet cannot be read or written, one `WARN: git queue sheet unavailable ... SHEET_DOWN` line is printed, the action goes on with the NAS lock only, and the result is kept in a local backlog file that the next working call appends as a done row. `queue-hold` prints `QUEUE_TOKEN <token>` and keeps the row held across several calls (pass `-QueueToken <token>` to each; `queue-hold -QueueToken` refreshes the heartbeat); `queue-release -QueueToken <token>` closes it. Environment: `SGB_QUEUE=off` disables the queue (queue actions answer `QUEUE_OFF`), `SGB_QUEUE_SHEET` / `SGB_QUEUE_TAB` / `SGB_QUEUE_CLI` select the sheet, tab and CLI, `SGB_QUEUE_POLL_SEC` / `SGB_QUEUE_BACKLOG` tune polling and the backlog path; `SGB_QUEUE_FAKE_FILE` / `SGB_QUEUE_FAKE_FAIL` are test hooks, and the offline fixture keeps the queue off unless a test sets one of them. Known limit: rows are read from row 1 of the tab (header in row 1). Tests: `tests/git-queue-sheet.tests.ps1` (offline) and `tests/self/git-queue-sheet-v2320.ps1`.
+skill/synology-git-backend/SKILL.md: description: PowerShell script asset -- synology-git backend for asset-storage-path. Main entry is `synology-git-backend.ps1`; SKILL.md documents capabilities.
+skill/synology-git-backend/SKILL.md: This asset is a script bundle. The AI-facing capability is `synology-git-backend.ps1` and its 45 contract actions; this SKILL.md is the entry map, not the runtime.
+skill/synology-git-backend/SKILL.md: $backend = Join-Path $env:USERPROFILE '.claude\skills\synology-git-backend\synology-git-backend.ps1'
+skill/synology-git-backend/SKILL.md: powershell -NoProfile -File "<home>\.claude\skills\synology-git-backend\synology-git-backend.ps1" -Action <action> -RemoteRoot <repo-abs-path> ...
+skill/synology-git-backend/SKILL.md: Why: the permission allow rules match the command prefix `powershell -NoProfile -File *synology-git-backend.ps1*` (and the same with `-ExecutionPolicy Bypass`). Only the direct `-File` shape matches; every wrapped shape misses the rule and prompts. Never answer a prompt storm by adding a broad allow rule for the wrapped shapes (`powershell -Command *`, `export *`, `cd * && git *`) -- that would allow arbitrary commands; fix the call shape instead.
+skill/synology-git-backend/SKILL.md: - **Git queue sheet and `queue-hold` / `queue-release` actions (v2.32.0, NEW)** -- `git-queue-sheet.ps1` keeps one row per publish in a Synology Office sheet tab (columns: token, machine, repo, action, status, entered, heartbeat, result; times UTC). Every mutating action that takes the NAS lock (not `-DryRun`, not `fetch-upstream-ref`) enters the queue first: FIFO per repo, rows of other repos never block; a same-repo row ahead whose heartbeat is older than 600 s is marked stale (`STALE_TAKEOVER:<token>`) and skipped; the heartbeat is refreshed at most once per 60 s while waiting or holding; waiting past `-LockTimeoutSec` ends `LOCK_TIMEOUT` naming the row ahead. On exit the row is closed done with a result: `OK <sha7>`, `FAIL:<code>`, `LOCK_TIMEOUT:<holder>` or `OTHER:<status> <code>`, plus any of `CUT_IN:<lock owner>` (NAS lock held outside the queue), `PUSHED_UNDER:<sha7 author>` (upstream moved under a stale base), `ROW_LOST`, `ROW_CHANGED:<old>`, `STOLEN:<who>`. If the sheet cannot be read or written, one `WARN: git queue sheet unavailable ... SHEET_DOWN` line is printed, the action goes on with the NAS lock only, and the result is kept in a local backlog file that the next working call appends as a done row. `queue-hold` prints `QUEUE_TOKEN <token>` and keeps the row held across several calls (pass `-QueueToken <token>` to each; `queue-hold -QueueToken` refreshes the heartbeat); `queue-release -QueueToken <token>` closes it. Environment: `SGB_QUEUE=off` disables the queue (queue actions answer `QUEUE_OFF`), `SGB_QUEUE_SHEET` / `SGB_QUEUE_TAB` / `SGB_QUEUE_CLI` select the sheet, tab and CLI, `SGB_QUEUE_POLL_SEC` / `SGB_QUEUE_BACKLOG` tune polling and the backlog path; `SGB_QUEUE_FAKE_FILE` / `SGB_QUEUE_FAKE_FAIL` are test hooks, and the offline fixture keeps the queue off unless a test sets one of them. Known limit: rows are read from row 1 of the tab (header in row 1). Tests: `tests/git-queue-sheet.tests.ps1` (offline) and `tests/self/git-queue-sheet-v2320.ps1`.
+skill/synology-git-backend/SKILL.md: - **Queue sheet I..M columns, `git-queue-fail-detail` (v2.33.0, NEW)** -- the git queue sheet tab now has 13 columns A..M: after the old A..H it adds I summary, J detail, K held-at, L job note, M version. H stays a short result code. I = first line of the sgb result message when the call did not end `OK` (password/token/secret-like strings replaced with `***`, one line, at most 200 characters; blank on an OK row; a `SHEET_DOWN` row with no other message gets the SHEET_DOWN reason). J = `branch=<name> base=<first 7 of -BaseCommit> commit=<sha7> after=<last side effect, at most 80 characters>`, only the fields that have a value. K = UTC time the row was marked held (the row's time of closing when it was never held). L = environment variable `SGB_QUEUE_NOTE` (job note, at most 80 characters, blank when unset), set it so a row says which job wrote it. M = the sgb version (`2.33.0`). Old 8-column sheets keep working: missing cells read as blank, and the header is upgraded to 13 cells in place. A stale takeover keeps the other row's I..M, and every backlog line carries i/j/k/l/v so a flushed row writes them back. `describe` lists capability `git-queue-fail-detail`. Tests: `tests/git-queue-sheet.tests.ps1` (checks C0..C8) and `tests/self/git-queue-fail-detail-v2330.ps1`.
+skill/synology-git-backend/SKILL.md: - **Guided caller-error messages (v2.39.0, NEW)** -- a caller mistake is answered with an example and the next step, never with a new block. A `-LocalFile` path that still holds bash syntax (`${...}` or `$(...)`) gets "the path looks like an unexpanded shell variable" plus `Example: -LocalFile <full path>`; plain missing paths keep the old text. `sync-local-clone` without `-LocalRepo` or `-Commit` now says "is required" with an `Example:` (code `ARGUMENT_INVALID`), and a `-BranchName` without `@sha` shows `Example: -BranchName master@<sha>`. Codes and exit codes are unchanged. The test is `tests/guided-messages.tests.ps1` (Live) and `tests/self/guided-messages-docs.ps1`.
+skill/synology-git-backend/SKILL.md: - **`stash-list` / `stash-show` / `stash-drop` actions (v2.35.0, NEW)** -- `stash-list` (read-only, no lock) prints one JSON line `{stashes:[{index,name,sha,subject}]}` (empty list, exit 0, when there is no stash). `stash-show -Ref <stash@{N}|full sha>` (read-only) fetches the upstream tip and prints one JSON line with one entry per file change of the stash (the `stash^3` untracked files count as additions): `path`, `change` (A/M/D), `same_in_worktree`, `same_in_upstream`, `present`, plus `all_present`. A file is present when the stash's new content equals the work tree file or the upstream tip file; a deletion is present when the file is already gone from the work tree or from the upstream tip; a stash with no file change has `all_present` false. `stash-drop -Ref <full 40-hex sha>` (mutating, protected) looks the sha up in the stash list, compares again, and drops only that stash when `all_present` is true (the index is looked up again right before the drop, so an earlier drop that shifted `stash@{N}` cannot drop another stash); it refuses with BLOCKED (`STASH_DROP_REFUSED`, nothing dropped, exit 2) when a file differs, `-Ref` is missing, is not a full sha (`stash@{N}` is refused), or the sha is not in the list. `-DryRun` of `stash-drop` only reports whether the sha is in the list. Tested by tests/stash-actions.tests.ps1.
+skill/synology-git-backend/SKILL.md: - **`sync-local-clone` and `record-note` actions (v2.34.0, NEW)** -- `sync-local-clone -LocalRepo <clone> -Commit <published sha>` runs realign-main-tree, checks the sha is in origin/master, creates a `backup/sync-local-clone-<timestamp>` branch at the old HEAD, and only then resets the local clone to origin/master; any failed step (or an uncommitted local clone) stops without touching the clone and writes the reason to the git queue sheet. `record-note -Summary <s> -Detail <d>` writes one NOTE row to the git queue sheet (I..M columns, `SGB_QUEUE_NOTE`), secrets masked first; it never fails the caller when the sheet is down (SHEET_DOWN, backlog). Tests: `tests/sync-local-clone-record-note.tests.ps1`.
+REFERENCED-FILES:
+commands/auto-project-run.md
+commands/close-check-rumi.md
+commands/git-fix.md
+commands/memory-consolidate.md
+commands/permissions-organize.md
+project/space-install/README.md
+project/synology-agent-script-maintain/delegate/todo-backend-lacks-nas-command-exec-action-split/ctx/README.md
+project/synology-agent-script-maintain/delegate/todo-git-sync-upload-ahead-dirty-worktree-no-verified-20261116-split/ctx/README.md
+project/synology-agent-script-maintain/delegate/todo-git-sync-wrapper-failures-not-in-queue-sheet-20261120-split-1/ctx/README.md
+project/synology-agent-script-maintain/delegate/todo-git-sync-wrapper-failures-not-in-queue-sheet-20261120-split-2/ctx/README.md
+project/synology-agent-script-maintain/delegate/todo-permission-lifecycle-audit-merged-source-20260925-split-1/ctx/README.md
+project/synology-agent-script-maintain/delegate/todo-permission-lifecycle-audit-merged-source-20260925-split-2/ctx/README.md
+project/synology-agent-script-maintain/delegate/todo-permission-lifecycle-audit-merged-source-20260925-split-3/ctx/README.md
+project/synology-agent-script-maintain/delegate/todo-permission-lifecycle-audit-merged-source-20260925-split-4/ctx/README.md
+project/synology-agent-script-maintain/delegate/todo-permission-lifecycle-audit-merged-source-20260925-split-5/ctx/README.md
+project/synology-agent-script-maintain/delegate/todo-permission-lifecycle-audit-merged-source-20260925-split-6/ctx/README.md
+project/synology-agent-script-maintain/delegate/todo-permissions-organize-uncheckable-command-prompts-20261014-split-1/ctx/README.md
+project/synology-agent-script-maintain/delegate/todo-permissions-organize-uncheckable-command-prompts-20261014-split-2/ctx/README.md
+project/synology-agent-script-maintain/delegate/todo-sgb-spec-gate-regression-guard-20261021-split-1/ctx/README.md
+project/synology-agent-script-maintain/delegate/todo-sgb-spec-gate-regression-guard-20261021-split-2/ctx/README.md
+project/synology-agent-script-maintain/delegate/todo-sgb-spec-gate-regression-guard-20261021-split-3/ctx/README.md
+project/synology-agent-script-maintain/delegate/todo-sgb-spec-gate-regression-guard-20261021-split-4/ctx/README.md
+project/synology-agent-script-maintain/delegate/todo-todo-long-term-003-8items-20260907-split/ctx/README.md
+project/synology-agent-script-maintain/delegate/todo-todo-long-term-003-8items-20260907-split-2/ctx/README.md
+project/synology-agent-script-maintain/README.md
+README.md
+skill/auto-project-run/README.md
+skill/auto-project-run/SKILL.md
+skill/close-check-rumi-scan/README.md
+skill/close-check-rumi-scan/SKILL.md
+skill/git-fix/SKILL.md
+skill/permission-lifecycle/archive/v1.1.0/README.md
+skill/permission-lifecycle/archive/v1.2.0/README.md
+skill/permission-lifecycle/archive/v1.2.1/README.md
+skill/permission-lifecycle/archive/v1.3.0/README.md
+skill/permission-lifecycle/archive/v1.6.2/README.md
+skill/permission-lifecycle/archive/v1.6.2/SKILL.md
+skill/permission-lifecycle/archive/v1.7.0/README.md
+skill/permission-lifecycle/archive/v1.7.0/SKILL.md
+skill/permission-lifecycle/README.md
+skill/permission-lifecycle/SKILL.md
+skill/synology-agent-script/README.md
+skill/synology-agent-script/SKILL.md
+skill/synology-git-backend/README.md
+skill/synology-git-backend/SKILL.md
+CHECK-REFERENCES: exit=0 paths=23 files=45
+```
+exit=0
+
+Label: lhd8-check-spec-map
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/project-run/script/check-spec-map.ps1 -ItemPath C:/Users/User/.claude/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-outbox-lock-holder-drains-20261215/item.md
+```text
+GREEN: target SPEC map is complete (3 changed clauses, 11 correspondence rows)
+```
+exit=0
+
+Label: lhd8-self-tests
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/execute-item/script/run-self-tests.ps1 -AssetPath C:/Users/User/.claude/skills/synology-git-backend
+```text
+GREEN check-remote-sync-paths-and-eol.ps1
+GREEN delete-bundle-docs.ps1
+GREEN docs-real-upstream-tip.ps1
+GREEN fetch-upstream-ref-no-identity-config.ps1
+GREEN fetch-upstream-ref-real-tip.ps1
+GREEN git-queue-fail-detail-v2330.ps1
+GREEN git-queue-sheet-v2320.ps1
+GREEN guided-messages-docs.ps1
+GREEN merge-ff-head-verified.ps1
+GREEN no-stale-deployment-copy-pointer.ps1
+GREEN publish-restore-local-copy.ps1
+GREEN realign-main-tree-behavior.ps1
+GREEN reclaim-uploads-behavior.ps1
+GREEN record-note-result-docs.ps1
+GREEN run-regression-pull-autostash.ps1
+GREEN synology-git-backend-bullet-2.ps1
+GREEN synology-git-backend-call-convention-v2171.ps1
+GREEN synology-git-backend-merge-ff-v2190.ps1
+GREEN synology-git-backend-new-coauthoredby-fallback-removed.ps1
+GREEN synology-git-backend-new-identity-defaults-v2160.ps1
+GREEN synology-git-backend-new-invoke-publishcore-staged-fix.ps1
+GREEN synology-git-backend-new-local-path-normalizer-v2132.ps1
+GREEN synology-git-backend-new-native-publish-verify-recommend.ps1
+GREEN synology-git-backend-new-publish-staged-deletion-v2130.ps1
+GREEN synology-git-backend-new-remote-root-normalizer-v2131.ps1
+GREEN synology-git-backend-new-section-summary.ps1
+GREEN synology-git-backend-pull-autostash-v2170.ps1
+GREEN synology-git-backend-read-ref-v2200.ps1
+GREEN synology-git-backend-realign-main-tree-v2270.ps1
+GREEN synology-git-backend-rebase-continue-v2180.ps1
+GREEN synology-git-backend-reclaim-uploads-v2280.ps1
+GREEN synology-git-backend-spec-gate-no-new.ps1
+GREEN upload-guard-behavior.ps1
+GREEN upload-guard-runner-scope.ps1
+GREEN upload-guard-static.ps1
+GREEN upstream-baseline-behavior.ps1
+GREEN upstream-baseline-static.ps1
+GREEN version-above-baseline.ps1
+SELF-TESTS: run=38 green=38 red=0
+SELF-TESTS-EXIT: 0
+```
+exit=0
+
+
+
+
+
 
 ## Final check log
 
@@ -1980,6 +2538,27 @@ Script output (exit 4): CYCLE-END: round 2, no on qa-8,qa-9; record gaps (fill t
 NEXT: write a non-empty '## Handoff record' section in the item (each round's result and reason, one 'Tried: <approach>' line per approach tried, the suggested next step); then a new agent runs record-gate-round.ps1 -Approach <an approach not tried yet>, redoes the branches owning the no questions and reruns the whole final check; do not judge this rule not applicable
 
 Takeover cycle 2 started. Approach: record branch 7 GREEN raw output with record-command in the item, then rerun the whole final check with a new reviewer
+
+### Final check round 1
+
+```text
+qa-1 | yes | evidence: item.md:3-14（使用者原話）、item.md:44-48（ob-1..ob-3 確認原話「對，照這樣寫」）、item.md:50-62（11 列對應表，0a、0b、7、8、9 標範圍外並寫理由）、Synology-git-backend-SPEC.md:198-200、item.md:1571-1576（lhd7-check-spec-map GREEN，exit=0）、skill/synology-git-backend/USER-PROMPT.md:393-407 | deviation:
+qa-2 | yes | evidence: item.md:90-98（branch 表 7 列都是 COMPLETE）；items/todo-sgb-outbox-lock-holder-drains-20261215/_audit.log:1-7 與 C:\Users\User\.claude\executions\_audit.log:391-397，7 行逐字一致 | deviation:
+qa-3 | yes | evidence: item.md:1368-1569（lhd7-check-references，exit=0）；item.md:1578-1622（lhd7-self-tests：SELF-TESTS: run=38 green=38 red=0，exit=0）；skill/synology-git-backend/SKILL.md:26 對照 synology-git-backend.ps1:575-589、1721、3694-3713（queue-release 與失敗的 drain/submit 交接，說明與程式一致）；item.md:1661-1668（outbox-docs D4、D5 ok） | deviation:
+qa-4 | yes | evidence: git diff --stat 0a8aee9d..HEAD（23 個路徑）：backend、git-queue-sheet、ssh-stub、outbox 測試、SKILL/README/USER-PROMPT 都對到 ob-1..ob-3；其他 7 個測試只改釘住的版本號；fb240152 只改 item.md，屬紀錄 | deviation:
+qa-5 | yes | evidence: project/synology-agent-script-maintain/STATE.md:384（todo- 前綴，連結指向 items/todo-sgb-outbox-lock-holder-drains-20261215/item.md） | deviation:
+qa-6 | yes | evidence: git show --stat e2db361c（把交接收成 Invoke-SgbObQuietDrain，synology-git-backend.ps1:575-586）、git show --stat fb240152（只改 item.md）；item.md:1624-1875 的 10 個測試檔與自測全部有跑，沒有刪掉或縮小任何驗證 | deviation:
+qa-7 | yes | evidence: (ob-1) item.md:1834-1836（G-1 held lock：exit 0 COMPLETED、no LOCK_TIMEOUT；G-2 列為 pending）、item.md:1861-1862（S1、S2 GREEN），區塊是 green-lhd7.log 的 record-command 紀錄，以 diff --strip-trailing-cr 比對，內容與來源檔完全一致；synology-git-backend.ps1:1836-1839（LockTimeoutSec=0）、1865-1869（他人持鎖時 exit 0，不寫錯誤） | deviation:
+qa-8 | no | evidence: (ob-2) item.md:1628-1633（E-0..E-5 GREEN）、item.md:1845-1851（R0-R6 GREEN）；synology-git-backend.ps1:582（交接給安靜 drain 的參數不帶 QueueToken）、3709-3711；git-queue-sheet.ps1:474-487（同 repo 排在前面的 Hold 列會擋住）；本次在工作樹外複本實跑：queue-hold → outbox-submit（exit=0，列為「待處理」）→ write -QueueToken <token>（exit=0 COMPLETED，stub log 的 sgb-lock mkdir=1，表示這個呼叫拿到 NAS 鎖）→ 結果 `after write-in-span: row=待處理`、upstream 只有 `seed` → queue-release 之後 `row=完成 done 9e8607cc…` | deviation: 照字面判斷「哪個呼叫拿到鎖就是消化者」不成立。queue-hold 期間帶 -QueueToken 的寫入類呼叫確實拿到了 NAS 鎖，但它交接出去的安靜 drain 沒有帶 token，被呼叫端自己的 Hold 列擋下，所以這個持鎖呼叫沒有消化 pending 列。那一列要等之後沒有持鎖的 queue-release 才被消化。J 測試（tests/outbox-lock-holder-drains.tests.ps1:175-191）只涵蓋 queue-hold → submit → queue-release，沒有在區間內放一個持鎖的呼叫
+qa-9 | yes | evidence: (ob-3) item.md:1640（F-6 GREEN：放鎖後第二輪有自己的結果）、item.md:1651（I-2 GREEN：放鎖前出現的列被重查消化）、item.md:1655（J-2 GREEN）、item.md:1658（K-2 GREEN：失敗的持鎖者交接，鎖取了兩次），這些 GREEN 對照 item.md:1359-1362 的 red-lhd7 RED；synology-git-backend.ps1:3694-3713 | deviation:
+note | 安靜 drain（SGB_OB_TRY=1）自己失敗時，3694 先 break，略過放鎖後的重查；578 行又直接 return，不再交接。這段期間試鎖失敗的列要等下一個持鎖者才會被處理。SKILL.md:26 沒有說明安靜 drain 不在「失敗也交接」的範圍內。這點只有靜態依據，沒有實跑 | evidence: synology-git-backend.ps1:578、3694、3709-3711；SKILL.md:26
+note | ob-1 的「立即完成」和「只試一次」仍然沒有測試斷言：outbox-submit.tests.ps1 有開 stopwatch，但沒有檢查耗時，也沒有斷言取鎖次數 | evidence: tests/outbox-submit.tests.ps1:62-71
+note | `$script:SgbObDid` 有設值，但已經沒有任何地方讀它，是留下的死變數；569 行縮排也不一致 | evidence: synology-git-backend.ps1:566、569、3178、3696
+note | 本次審查的複本 /tmp/qa-lhd-VWSN 已逐檔 rm -f、逐層 rmdir 清掉，fixture 由 Remove-OfflineFixture 移除；/tmp 下還有其他人留下的 .sgb-lock-_tmp_sgb_offline_* 目錄，不是本次產生的 | evidence: 本次執行 `ls -d /tmp/qa-lhd-VWSN /tmp/sgb-offline-qaw*` 都回 No such file or directory
+```
+
+Verdict: CONTINUE (round 1, no on qa-8)
+Script output (exit 1): CONTINUE: round 1, no on qa-8; redo only the branches owning the no questions, then a new fresh agent reruns the whole final check and its lines are recorded here
 
 ## Handoff record
 

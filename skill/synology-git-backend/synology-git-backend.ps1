@@ -579,7 +579,7 @@ function Invoke-SgbObQuietDrain {
     try {
         if ((Test-SgbQueueOn) -and @(Get-SgbOutboxPending $RemoteRoot).Count -gt 0) {
             $obArgs = @{ Action = 'outbox-drain'; LockTimeoutSec = 0 }
-            foreach ($k in 'RemoteHost', 'Port', 'SshUser', 'SshKey', 'RemoteRoot', 'UpstreamRemote') { if ($Bound.ContainsKey($k)) { $obArgs[$k] = $Bound[$k] } }
+            foreach ($k in 'RemoteHost', 'Port', 'SshUser', 'SshKey', 'RemoteRoot', 'UpstreamRemote', 'QueueToken') { if ($Bound.ContainsKey($k)) { $obArgs[$k] = $Bound[$k] } }
             $env:SGB_OB_TRY = '1'
             try { $null = & $PSCommandPath @obArgs *>&1 } finally { Remove-Item Env:\SGB_OB_TRY -ErrorAction SilentlyContinue }
         }

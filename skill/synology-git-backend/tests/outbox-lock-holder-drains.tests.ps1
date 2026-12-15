@@ -183,6 +183,9 @@ try {
     foreach ($l in $rh.Output) { if ($l -match '^QUEUE_TOKEN\s+(\S+)') { $tokJ = $Matches[1] } }
     $shaJ = New-FileCommit $fxJ 'j.txt' "from J`n"; $rJ = Submit $fxJ $qeJ $shaJ; Reset-Client $fxJ
     Check 'J-0 the row is registered and pending during the hold' ($tokJ -and $rJ.ExitCode -eq 0 -and @((Get-OutboxRows $sheetJ) | Where-Object { $_.Status -eq $QL.Pending }).Count -eq 1) "tok=$tokJ $(Txt $rJ)"
+    $rw = Invoke-FixtureBackend -Fixture $fxJ -Backend $backend -Action merge-ff -BackendArgs @('-BranchName', 'no-such-branch', '-QueueToken', $tokJ) -Env $qeJ
+    $rowW = @(Get-OutboxRows $sheetJ | Where-Object { $_.Detail -match $shaJ })[0]
+    Check 'J-4 a lock-holding call inside the hold span drains the pending row itself' ($rowW -and $rowW.Status -eq $QL.Done -and $rowW.Result -match '^done [0-9a-f]{40}$') "row=$($rowW.Status) $($rowW.Result) :: $(Txt $rw)"
     $rr = Invoke-FixtureBackend -Fixture $fxJ -Backend $backend -Action queue-release -BackendArgs @('-QueueToken', $tokJ) -Env $qeJ
     $rowJ = @(Get-OutboxRows $sheetJ | Where-Object { $_.Detail -match $shaJ })[0]
     Check 'J-1 queue-release keeps its own exit code' ($rr.ExitCode -eq 0) "exit=$($rr.ExitCode) $(Txt $rr)"
