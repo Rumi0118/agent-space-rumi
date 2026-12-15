@@ -70,3 +70,9 @@ items/todo-sync-upload-ahead-long-deletepaths-and-failed-run-basehash-20261018.m
 simply-1 | no | evidence: items/todo-sync-upload-ahead-long-deletepaths-and-failed-run-basehash-20261018.md:16 | deviation: The stop condition "需要使用者另外裁示動手" has no source. It goes against the 2026-10-27 ruling 「遇到缺口先自己走現成的工具，不把工作轉給使用者」 recorded in sibling items.
 
 - 2026-10-29（/project-run todo-sgb-sync-upload-ahead-auto-read-baseline-20261021 收尾後驗證）：本項涉及的「缺 sidecar／sidecar 過時／殘留舊 sidecar 而被拒」已由 synology-git-backend v2.26.0 處理：帶 `-BaseCommit` 時上傳守門只看上游、不看 `.basehash`（Live 測試 `tests/sidecar-free-upload.tests.ps1` PASS；本輪發布 6 個檔一次完成、沒有 `-Force`、沒有 .basehash）。本項其餘部分不屬該機制，狀態不變，仍待各自處理。
+
+## 2026-12-16 再現（project-running-maintain 封存資料夾型 item）
+
+- **現象**：`git-sync-upload-ahead`（agent-workspace，本機 commit 為 `items/todo-project-run-contract-misses-completion-user-prompt-append-spec-rewrite-20261214/` 整個資料夾 rename 到 `archive/done-...`，118 個檔案）在 117 個檔案 scp 完成後，NAS 端出現 `bash: -c: line 1: unexpected EOF while looking for matching `''`，exit 1，沒有 commit；NAS 留下 `M STATE.md` 與未追蹤的新資料夾，舊資料夾未刪。backend 第 2473 行的 `git rm -r --ignore-unmatch -- <全部 DeletePaths>` 仍是單一 ssh 指令、未分批（`git add` 已分批）。
+- **當次的處理（只用既有 action）**：backend `remove -RemotePath <舊資料夾>`，再 `nas-commit-native -BranchName master -Paths "<舊資料夾>,<新資料夾>,STATE.md"`，產生 `d1b2f517a` 並 push；本機 clone 以 `git checkout -B master origin/master` 對齊（與本機 commit 只差 7 個 json 檔結尾換行，`git diff -w` 為空）。三層 HEAD 皆為 `d1b2f517a`。
+- **建議**：Phase 4 的 `git rm` 比照 `git add` 分批（每批字元數上限），或對整個資料夾改用目錄層級的 pathspec。
