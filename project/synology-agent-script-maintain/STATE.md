@@ -287,7 +287,7 @@
 | 2026-12-15 | 2026-12-15 final check round 2 all yes, SPEC 11 ob-1/ob-2, sgb v2.40.0 | [archive/done-sgb-async-publish-outbox-single-drainer-20261215/item.md](archive/done-sgb-async-publish-outbox-single-drainer-20261215/item.md) |
 | 2026-12-16 | 2026-12-16 lock-holder drains（ob-1..ob-3）完成，最終檢查 cycle 2 第 2 輪全部 yes，sgb v2.41.0 | [archive/done-sgb-outbox-lock-holder-drains-20261215/item.md](archive/done-sgb-outbox-lock-holder-drains-20261215/item.md) |
 
-## 待辦索引表（91 項）
+## 待辦索引表（92 項）
 
 排序（2026-11-27 review-5／review-7）：【首要】permissions-organize 排第一（使用者指定首要；review-7 已寫執行指示並授權），其後依序為下表各列。
 

@@ -2442,11 +2442,7 @@ SELF-TESTS: run=38 green=38 red=0
 SELF-TESTS-EXIT: 0
 ```
 exit=0
-
-
-
-
-
+- PROJECT-RUN-MARK: end kind=DONE at=2026-12-16T07:57:56+08:00
 
 ## Final check log
 
