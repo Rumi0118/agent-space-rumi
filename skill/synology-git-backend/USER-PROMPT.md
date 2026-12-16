@@ -414,6 +414,12 @@ todo-sgb-sync-local-clone-and-record-note-20261119.md
 > 加一個 item 記錄這個需求
 > 然後用 /project-run 執行
 
+> 補成明文＋測試
+
 > 如果持鎖者只是卡住沒有死掉，有沒有辦法避免重複持鎖
+
+> 用 /simply-check 檢查這個改動
+
+> ob-5 這個要有，再檢查一次內容
 
 > 對，兩條照這樣寫
