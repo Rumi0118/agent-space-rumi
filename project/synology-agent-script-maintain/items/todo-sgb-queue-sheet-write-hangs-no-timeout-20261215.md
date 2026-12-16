@@ -61,3 +61,11 @@ WARN: git queue sheet unavailable (synoagentcli exit 1: {"success":false,"error"
 **待做（再補充）**：
 6. 追查 `SHEET_DOWN`／`queue sheet unavailable` 的 fallback 分支（「publishing with the NAS lock only」這條訊息的來源程式碼）：確認切到 NAS-lock-only 模式後，接下來的鎖取得/等待邏輯是否呼叫到跟 `Enter-SgbQueue` 無關的另一段程式碼；若该分支本身有獨立的等待迴圈，一樣要檢查逾時檢查的位置是否在每輪實際阻塞的呼叫之後才做判斷（重蹈追加發現 1 同樣的坑）。
 7. 這次複查 NAS `/tmp/.sgb-lock-*` 發現大量歷史殘留鎖檔從未清理（數十個，橫跨不同 session/工具），即使本身不是這次卡住的根因，也建議另開或合併到 `todo-sgb-queue-sheet-orphan-rows-and-lock-timeout-owner-20261215.md` 一併追蹤清理機制。
+
+## 執行指示
+
+### 2026-12-16
+
+- 目標：queue sheet 的每個子請求加逾時，逾時印 FAIL 與下一步，不再無聲卡住；以 item 文末追加的發現為驗收線索，補自測。範圍只動 synology-git-backend 與其 tests；若需改 SPEC 條文，依 project-run 規則記進待裁決，不自行改。
+- 核心運作文件：`../STATE.md` 範疇段、`../Synology-git-backend-SPEC.md`；item 舊描述與它衝突時以它為準。
+- 排序：機制 G1（queue sheet 與鎖）的根，其他症狀（manual-ssh-bypass、lock-wait、orphan-rows）依賴它，應先做。

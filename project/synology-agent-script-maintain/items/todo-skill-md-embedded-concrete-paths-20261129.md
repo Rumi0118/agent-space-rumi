@@ -11,3 +11,11 @@
 ## 執行指示
 
 把這兩處改寫成抽象說明（例如「the trash folder under the working directory」、「the Git for Windows home directory」），不改動其他行為；改後版本 bump，並讓釘住版本的自測跟著更新。
+
+## 執行指示
+
+### 2026-12-16
+
+- 目標：把 SKILL.md 內兩行寫死的具體路徑改為抽象描述，升版並更新釘版本的自測。依 asset-set 第 4 節既有規則，不改規則。
+- 核心運作文件：`../STATE.md` 範疇段、`../Synology-git-backend-SPEC.md`；item 舊描述與它衝突時以它為準。
+- 排序：獨立小項，工作量最小。
