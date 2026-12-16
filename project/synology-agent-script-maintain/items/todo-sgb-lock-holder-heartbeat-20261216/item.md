@@ -70,11 +70,11 @@
 
 | # | branch | 狀態 |
 |---|---|---|
-| sgb-hb-spec | sgb-hb-spec | PENDING |
+| sgb-hb-spec | sgb-hb-spec | COMPLETE（exec-20261216-sgb-hb-spec）|
 | sgb-hb-lock-lost | sgb-hb-lock-lost | PENDING |
 | sgb-hb-docs | sgb-hb-docs | PENDING |
 
-- 下一步：check-spec-map → 轉 item 資料夾 → start 標記 → 基線 → branch 1
+- 下一步：branch 2 sgb-hb-lock-lost
 - 備註：無
 
 ## Session Log
@@ -88,3 +88,84 @@ GREEN: target SPEC map is complete (2 changed clauses, 9 correspondence rows)
 ```
 exit=0
 - PROJECT-RUN-MARK: start at=2026-12-16T09:45:15+08:00
+
+Label: hb-baseline-self-tests
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/execute-item/script/run-self-tests.ps1 -AssetPath C:/Users/User/.claude/skills/synology-git-backend
+```text
+GREEN check-remote-sync-paths-and-eol.ps1
+GREEN delete-bundle-docs.ps1
+GREEN docs-real-upstream-tip.ps1
+GREEN fetch-upstream-ref-no-identity-config.ps1
+GREEN fetch-upstream-ref-real-tip.ps1
+GREEN git-queue-fail-detail-v2330.ps1
+GREEN git-queue-sheet-v2320.ps1
+GREEN guided-messages-docs.ps1
+GREEN merge-ff-head-verified.ps1
+GREEN no-stale-deployment-copy-pointer.ps1
+GREEN publish-restore-local-copy.ps1
+RED realign-main-tree-behavior.ps1: modified the asset directory (a self-test only reads): ~upload-guard-audit.log
+GREEN reclaim-uploads-behavior.ps1
+GREEN record-note-result-docs.ps1
+GREEN run-regression-pull-autostash.ps1
+GREEN synology-git-backend-bullet-2.ps1
+GREEN synology-git-backend-call-convention-v2171.ps1
+GREEN synology-git-backend-merge-ff-v2190.ps1
+GREEN synology-git-backend-new-coauthoredby-fallback-removed.ps1
+GREEN synology-git-backend-new-identity-defaults-v2160.ps1
+GREEN synology-git-backend-new-invoke-publishcore-staged-fix.ps1
+GREEN synology-git-backend-new-local-path-normalizer-v2132.ps1
+GREEN synology-git-backend-new-native-publish-verify-recommend.ps1
+GREEN synology-git-backend-new-publish-staged-deletion-v2130.ps1
+GREEN synology-git-backend-new-remote-root-normalizer-v2131.ps1
+GREEN synology-git-backend-new-section-summary.ps1
+GREEN synology-git-backend-pull-autostash-v2170.ps1
+GREEN synology-git-backend-read-ref-v2200.ps1
+GREEN synology-git-backend-realign-main-tree-v2270.ps1
+GREEN synology-git-backend-rebase-continue-v2180.ps1
+GREEN synology-git-backend-reclaim-uploads-v2280.ps1
+GREEN synology-git-backend-spec-gate-no-new.ps1
+GREEN upload-guard-behavior.ps1
+GREEN upload-guard-runner-scope.ps1
+GREEN upload-guard-static.ps1
+GREEN upstream-baseline-behavior.ps1
+GREEN upstream-baseline-static.ps1
+GREEN version-above-baseline.ps1
+SELF-TESTS: run=38 green=37 red=1
+SELF-TESTS-EXIT: 1
+```
+exit=1
+
+Label: hb-baseline-consistency
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/project-run/script/check-state-items-consistency.ps1 -ProjectPath C:/Users/User/.claude/agent-space-rumi/project/synology-agent-script-maintain
+```text
+(no output)
+```
+exit=0
+
+Label: red raw output hb1
+Recorded command: C:\Program Files\Git\usr\bin\cat.exe C:/ClaudeCode/run-20261216/red-hb1.log
+```text
+  ok   H1 section 11 exists
+  FAIL H2 ob-4 holder updates heartbeat after every step
+  FAIL H3 ob-4 dead holder (owner file over 600 s) is taken over by the next request
+  FAIL H4 ob-4 live holder is not taken over
+  FAIL H5 ob-5 checks the lock is still ours before the next mutating step
+  FAIL H6 ob-5 stops and reports LOCK_LOST
+  FAIL H7 ob-5 states the no-overlap guarantee does not cover check-to-step-end
+FAIL: 6 check(s) failed
+```
+exit=0
+
+Label: green raw output hb1
+Recorded command: C:\Program Files\Git\usr\bin\cat.exe C:/ClaudeCode/run-20261216/green-hb1.log
+```text
+  ok   H1 section 11 exists
+  ok   H2 ob-4 holder updates heartbeat after every step
+  ok   H3 ob-4 dead holder (owner file over 600 s) is taken over by the next request
+  ok   H4 ob-4 live holder is not taken over
+  ok   H5 ob-5 checks the lock is still ours before the next mutating step
+  ok   H6 ob-5 stops and reports LOCK_LOST
+  ok   H7 ob-5 states the no-overlap guarantee does not cover check-to-step-end
+SGB-HB-SPEC: all ok
+```
+exit=0

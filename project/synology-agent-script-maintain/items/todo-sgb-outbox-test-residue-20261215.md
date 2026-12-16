@@ -14,6 +14,7 @@
    - queue-hold 區間內 `outbox-submit` 試鎖被自己的 Hold 列擋下時，多寫一列 `outbox-drain|完成|OK <sha7>`，實際沒有消化，易誤讀為已發布。
    - J-4 只用會失敗的 `merge-ff` 當區間內持鎖者，沒有覆蓋成功的區間內持鎖呼叫。
    - 版本號釘住的測試會讓自測變紅，`coverage-pass` 建 context 時要求測試全綠。
+6. 基線紅（2026-12-16，`todo-sgb-lock-holder-heartbeat-20261216` 基線）：自測 `realign-main-tree-behavior.ps1` 在 38 支中紅 1 支，訊息「modified the asset directory (a self-test only reads): ~upload-guard-audit.log」。單獨重跑同一支為綠。原因：自測期間別的 backend 呼叫（其他 session）同時寫入資產目錄下的執行期紀錄檔 `upload-guard-audit.log`，被「自測只讀」檢查當成改動。
 
 
 ## State Tracker
