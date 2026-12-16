@@ -405,3 +405,15 @@ todo-sgb-sync-local-clone-and-record-note-20261119.md
 > /initiative /simply-check
 
 > 好 建成 item 並用 /project-run 執行
+
+## 2026-12-16 (todo-sgb-lock-holder-heartbeat-20261216, v2.42.0)
+
+> 這邊還希望加上一個東西
+> 就是持鎖要有 heartbeat，避免拿著然後死掉了
+> 然後下一個要求來的時候檢查
+> 加一個 item 記錄這個需求
+> 然後用 /project-run 執行
+
+> 如果持鎖者只是卡住沒有死掉，有沒有辦法避免重複持鎖
+
+> 對，兩條照這樣寫

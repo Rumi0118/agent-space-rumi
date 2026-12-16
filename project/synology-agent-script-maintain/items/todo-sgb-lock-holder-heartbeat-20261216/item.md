@@ -72,9 +72,9 @@
 |---|---|---|
 | sgb-hb-spec | sgb-hb-spec | COMPLETE（exec-20261216-sgb-hb-spec）|
 | sgb-hb-lock-lost | sgb-hb-lock-lost | COMPLETE（exec-20261216-sgb-hb-lock-lost）|
-| sgb-hb-docs | sgb-hb-docs | PENDING |
+| sgb-hb-docs | sgb-hb-docs | COMPLETE（exec-20261216-sgb-hb-docs）|
 
-- 下一步：branch 3 sgb-hb-docs
+- 下一步：final check（check-references、check-gate-ready、fresh reviewer）
 - 備註：無
 
 ## Session Log
@@ -260,3 +260,78 @@ exit=1
 exit=0
 
 Branch 2 note: full self-tests showed run=38 green=36 red=2; both reds ("modified the asset directory": upload-guard-audit.log / publish-ignorenoise-audit.log) are the concurrent-session runtime-log flake already filed in todo-sgb-outbox-test-residue-20261215 point 6; each passed alone (exit=0).
+
+Label: red raw output hb3
+Recorded command: C:\Program Files\Git\usr\bin\cat.exe C:/ClaudeCode/run-20261216/red-hb3.log
+```text
+  ok   D1 SKILL.md describes both outbox actions
+  ok   D2 README.md lists both outbox actions
+  ok   D3 describe capabilities list both outbox actions
+  FAIL D4 SKILL.md and README.md describe the lock-holder-drains rule and v2.42.0
+  FAIL D5 backend header and describe carry 2.42.0 and the rule
+  FAIL D6 SKILL.md and README.md describe the lock-holder heartbeat and LOCK_LOST (ob-4, ob-5)
+FAIL: 3 check(s) failed
+exit=1
+```
+exit=0
+
+Label: green raw output hb3
+Recorded command: C:\Program Files\Git\usr\bin\cat.exe C:/ClaudeCode/run-20261216/green-hb3.log
+```text
+  ok   D1 SKILL.md describes both outbox actions
+  ok   D2 README.md lists both outbox actions
+  ok   D3 describe capabilities list both outbox actions
+  ok   D4 SKILL.md and README.md describe the lock-holder-drains rule and v2.42.0
+  ok   D5 backend header and describe carry 2.42.0 and the rule
+  ok   D6 SKILL.md and README.md describe the lock-holder heartbeat and LOCK_LOST (ob-4, ob-5)
+OUTBOX-DOCS-TESTS: all ok
+exit=0
+```
+exit=0
+
+Label: branch3 self-tests
+Recorded command: C:\Program Files\Git\usr\bin\cat.exe C:/ClaudeCode/run-20261216/st3.log
+```text
+GREEN check-remote-sync-paths-and-eol.ps1
+GREEN delete-bundle-docs.ps1
+GREEN docs-real-upstream-tip.ps1
+GREEN fetch-upstream-ref-no-identity-config.ps1
+GREEN fetch-upstream-ref-real-tip.ps1
+GREEN git-queue-fail-detail-v2330.ps1
+GREEN git-queue-sheet-v2320.ps1
+GREEN guided-messages-docs.ps1
+GREEN merge-ff-head-verified.ps1
+GREEN no-stale-deployment-copy-pointer.ps1
+GREEN publish-restore-local-copy.ps1
+GREEN realign-main-tree-behavior.ps1
+GREEN reclaim-uploads-behavior.ps1
+GREEN record-note-result-docs.ps1
+GREEN run-regression-pull-autostash.ps1
+GREEN synology-git-backend-bullet-2.ps1
+GREEN synology-git-backend-call-convention-v2171.ps1
+GREEN synology-git-backend-merge-ff-v2190.ps1
+GREEN synology-git-backend-new-coauthoredby-fallback-removed.ps1
+GREEN synology-git-backend-new-identity-defaults-v2160.ps1
+GREEN synology-git-backend-new-invoke-publishcore-staged-fix.ps1
+GREEN synology-git-backend-new-local-path-normalizer-v2132.ps1
+GREEN synology-git-backend-new-native-publish-verify-recommend.ps1
+GREEN synology-git-backend-new-publish-staged-deletion-v2130.ps1
+GREEN synology-git-backend-new-remote-root-normalizer-v2131.ps1
+GREEN synology-git-backend-new-section-summary.ps1
+GREEN synology-git-backend-pull-autostash-v2170.ps1
+GREEN synology-git-backend-read-ref-v2200.ps1
+GREEN synology-git-backend-realign-main-tree-v2270.ps1
+GREEN synology-git-backend-rebase-continue-v2180.ps1
+GREEN synology-git-backend-reclaim-uploads-v2280.ps1
+GREEN synology-git-backend-spec-gate-no-new.ps1
+GREEN upload-guard-behavior.ps1
+GREEN upload-guard-runner-scope.ps1
+GREEN upload-guard-static.ps1
+GREEN upstream-baseline-behavior.ps1
+GREEN upstream-baseline-static.ps1
+GREEN version-above-baseline.ps1
+SELF-TESTS: run=38 green=38 red=0
+SELF-TESTS-EXIT: 0
+exit=0
+```
+exit=0

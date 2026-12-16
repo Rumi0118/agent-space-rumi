@@ -35,14 +35,14 @@ try {
     Expect 'c1-describe-json' ($null -ne $m) "describe output is not JSON: $($d.Out)"
     if ($m) {
         Expect 'c1-capability' (@($m.capabilities) -contains 'init-identity-config') 'describe capabilities lacks init-identity-config'
-        Expect 'c1-version' ($m.version -eq '2.41.0') "describe version is not 2.39.0 (got $($m.version))"
+        Expect 'c1-version' ($m.version -eq '2.42.0') "describe version is not 2.39.0 (got $($m.version))"
     }
     $src = [IO.File]::ReadAllText($script)
     Expect 'c1-validateset' ($src -match "ValidateSet\([^)]*'init-identity-config'") 'ValidateSet lacks init-identity-config'
     $readme = [IO.File]::ReadAllText((Join-Path $root 'README.md'))
     $skill = [IO.File]::ReadAllText((Join-Path $root 'SKILL.md'))
-    Expect 'c1-readme-version' ($readme -match 'v2.41.0') 'README.md does not carry v2.39.0'
-    Expect 'c1-skill-version' ($skill -match 'v2.41.0') 'SKILL.md does not carry v2.39.0'
+    Expect 'c1-readme-version' ($readme -match 'v2.42.0') 'README.md does not carry v2.39.0'
+    Expect 'c1-skill-version' ($skill -match 'v2.42.0') 'SKILL.md does not carry v2.39.0'
 
     # criterion 2: create, parent folder created, Resolve-IdentityDefaults reads it back
     $cfg = Join-Path $tmp 'sub\deeper\config.json'
