@@ -382,6 +382,7 @@
 | 2026-12-15 | 本機缺 synology-git-backend 預設身分設定檔，每次呼叫都要手動帶五個身分參數 | [close-check-rumi-item-20261215-183600-7e5c-backend-identity-config-missing-on-this-machine](items/close-check-rumi-item-20261215-183600-7e5c-backend-identity-config-missing-on-this-machine.md) |
 | 2026-12-15 | synology-git-backend 鎖等待的其他處置：B 量測持有時間、C wrapper 自動背景重試、D 讀寫分流（使用者選 A 後未要求） | [todo-sgb-lock-wait-other-options-bcd-20261215](items/todo-sgb-lock-wait-other-options-bcd-20261215.md) |
 | 2026-12-15 | outbox 收尾發現：測試訊息殘留 2.39.0、drain 測試 R8／R4 弱點、submit 失敗殘留 NAS /tmp bundle | [todo-sgb-outbox-test-residue-20261215](items/todo-sgb-outbox-test-residue-20261215.md) |
+| 2026-12-16 | synology-git-backend 持鎖者要有 heartbeat，避免持鎖後死掉；下一個要求來時檢查 | [todo-sgb-lock-holder-heartbeat-20261216](items/todo-sgb-lock-holder-heartbeat-20261216.md) |
 | 2026-12-15 | git-snapshot-backup -Align 遇到別的 session 正在 rename 的檔案會整個失敗 | [todo-git-snapshot-backup-retry-when-tree-changes-during-add-20261215](items/todo-git-snapshot-backup-retry-when-tree-changes-during-add-20261215.md) |
 | 2026-12-15 | write/publish 卡住時，agent 會跳去「手動 SSH git add/commit/push」繞過 backend 的安全機制——這是會重犯的壞習慣，要用引導而非攔截修正 | [todo-manual-ssh-bypass-when-backend-write-hangs-20261215](items/todo-manual-ssh-bypass-when-backend-write-hangs-20261215.md) |
 
