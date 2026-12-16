@@ -21,3 +21,8 @@
 - 目標：wrapper 補一個動作呼叫 backend 既有的 merge-ff，NAS 工作樹 dirty 時拒絕並印原因；補自測。範圍只動 synology-agent-script wrapper 與其 tests，不改 agent-framework。
 - 核心運作文件：`../STATE.md` 範疇段、`../Synology-git-backend-SPEC.md`；item 舊描述與它衝突時以它為準。
 - 排序：機制 G2（wrapper 缺固定動作）的症狀，改善效果中、工作量小。
+
+## 待裁決
+
+- [ ] 2026-12-16 run 模式：此修正要新增 wrapper 行為，而 `skill/synology-agent-script/README.md` 只有目標條列、沒有 SPEC 區，依 project-run SKILL 第 6 節第 2 款與第 15 節，新增的 SPEC 條文要先經使用者確認，run 模式不能問。實況：clone 沒有領先的 commit 時，`git-sync-upload-ahead` 在 `synology-agent-script.ps1:1270` 就以 "nothing to upload" 結束，到不了 :1277 的落後快轉。已試：讀 SKILL.md 與腳本，確認缺口真實存在（NAS 純落後 upstream 時沒有任何動作會快轉）。問題：(a) 改 `git-sync-upload-ahead`，讓純落後的 NAS 先快轉再判斷有無可上傳（建議，改動最小），或 (b) 另加一個呼叫 backend `merge-ff` 的 wrapper 動作？
+  simply-1 | yes | evidence: project-run SKILL.md:82,84,167,170；synology-agent-script README.md:1-19 無 SPEC 區 | deviation:
