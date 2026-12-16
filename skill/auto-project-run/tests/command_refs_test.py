@@ -64,22 +64,10 @@ class CommandRoutingTest(unittest.TestCase):
         self.assertNotIn("skill/auto-project-run/script/archive_item.py", self.text)
         self.assertNotIn("skill/auto-project-run/script/check_archive_prefixes.py", self.text)
 
-    def test_review4_points_to_local_item(self):
-        s = section_starting(self.secs, "review-4")
-        self.assertIn("[[local-queue]]", s)
-        self.assertIn("/local-item", s)
-
-    def test_review4_uses_split_all(self):
-        s = section_starting(self.secs, "review-4")
-        self.assertIn("split-all", s)
-
-    def test_run2_has_no_waiting_rule_and_run3_points_to_handoff(self):
+    def test_run2_has_no_waiting_rule(self):
         s2 = section_starting(self.secs, "run-2")
         for word in ("待處理", "處理中", "不選", "不等"):
             self.assertNotIn(word, s2)
-        s3 = section_starting(self.secs, "run-3")
-        self.assertIn("--handoff", s3)
-        self.assertIn("[[project-run]]", s3)
 
     def test_tool_limit_section_points_to_skill_section_6(self):
         s = section_starting(self.secs, "卡在工具或規則限制時")

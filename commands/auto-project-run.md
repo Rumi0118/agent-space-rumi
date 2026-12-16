@@ -1,5 +1,5 @@
 ---
-description: 兩種模式。review（預設，給 Opus）：盤點專案 items（含 simply-check 簡化檢查）、移出不在範圍的 item、封存、機制化、本地佇列回收與一次分列（split-all）、回收 run 留下的待裁決，有落差用 AskUserQuestion 逐條問，把執行指示與裁決寫回 item。run（--run，給 Sonnet）：依 item 內的執行指示逐項跑 /project-run，遇問題記回 item 的待裁決段後接著做下一項，沒有可跑的項目才停。
+description: 兩種模式。review（預設，給 Opus）：盤點專案 items（含 simply-check 簡化檢查）、移出不在範圍的 item、封存、機制化、回收 run 留下的待裁決，有落差用 AskUserQuestion 逐條問，把執行指示與裁決寫回 item。run（--run，給 Sonnet）：依 item 內的執行指示逐項跑 /project-run，遇問題記回 item 的待裁決段後接著做下一項，沒有可跑的項目才停。
 argument-hint: <專案路徑或其 items 路徑> [--run] [額外焦點或結果來源，例如「接下來要讓 X 可以能用」、log 路徑]
 ---
 
@@ -9,8 +9,8 @@ argument-hint: <專案路徑或其 items 路徑> [--run] [額外焦點或結果�
 
 | 模式 | 怎麼叫 | 給誰 | 做的步驟 | 不做 |
 |---|---|---|---|---|
-| **review**（整理裁決） | `/auto-project-run <專案>` | Opus | review-0 定位核心文件 → review-1 盤點 → review-2 封存 → review-3 機制化 → review-4 本地佇列 → review-5 排序並寫執行指示 → review-6 發布 → review-7 逐條確認落差 → review-8 輸出 | 不做 Contract／Plan／Execute／QA（item 的工作由 review-4 的本地佇列 task 做），不產出要貼的 prompt |
-| **run**（逐項執行） | `/auto-project-run <專案> --run` | Sonnet | run-1 列可跑的 item → run-2 選一項 → run-3 回收本地佇列 → run-4 跑 `/project-run` → run-5 處理結果 → run-6 發布 → run-7 回 run-1 → run-8 輸出 | 不用 AskUserQuestion；不做 review 的任何步驟（不封存、不機制化、不切本地 task、不寫執行指示） |
+| **review**（整理裁決） | `/auto-project-run <專案>` | Opus | review-0 定位核心文件 → review-1 盤點 → review-2 封存 → review-3 機制化 → review-5 排序並寫執行指示 → review-6 發布 → review-7 逐條確認落差 → review-8 輸出 | 不做 Contract／Plan／Execute／QA，不產出要貼的 prompt |
+| **run**（逐項執行） | `/auto-project-run <專案> --run` | Sonnet | run-1 列可跑的 item → run-2 選一項 → run-4 跑 `/project-run` → run-5 處理結果 → run-6 發布 → run-7 回 run-1 → run-8 輸出 | 不用 AskUserQuestion；不做 review 的任何步驟（不封存、不機制化、不寫執行指示） |
 
 兩個模式只透過 item 交接（見「item 內的交接段」）：需要使用者決定的事都在 review 問清楚，run 不必停下來問；run 遇到要使用者決定的事，記回 item 的 `## 待裁決`，留給下一輪 review 問。
 
@@ -74,7 +74,7 @@ review-5 排建議順序、run-2 選下一項，都依下列順序考量：
 
 # review 模式（整理裁決，預設，給 Opus）
 
-向使用者提問一律**一次一題**（AskUserQuestion 每次只放一題，答完才問下一題；授權題例外，見 review-7）：review-1 遇到不在本專案負責範圍、又不知道該移到哪個專案的 item，當場就問；review-4 遇到下一步要等使用者裁示的 item，當場就問，讓更多 item 能先交給本地佇列跑。其他判斷不了的事先記成「待你確認的落差」，在 review-7 逐條問清楚，答案寫回 item。
+向使用者提問一律**一次一題**（AskUserQuestion 每次只放一題，答完才問下一題；授權題例外，見 review-7）：review-1 遇到不在本專案負責範圍、又不知道該移到哪個專案的 item，當場就問。其他判斷不了的事先記成「待你確認的落差」，在 review-7 逐條問清楚，答案寫回 item。
 
 AskUserQuestion 只用來問真正需要使用者決定的事（範圍、取捨）。選項不得包含違反既有規定的做法，也不問「能不能允許繞過規定」（例如改用原生 ssh）。
 
@@ -167,43 +167,11 @@ AskUserQuestion 只用來問真正需要使用者決定的事（範圍、取捨�
 2. 其他併入的 item 照 review-2 封存為 `merged-`，檔內用相對連結指向保留的 item。
 3. 前綴是 `contract-`／`plan-`／`execute-`／`qa-` 的 item 正在 `/project-run` 處理中，不合併。判斷沒有把握的不合併，記成「待你確認的落差」。
 
-## review-4 本地佇列（split-all 與回收）
-
-開始前先跑 `[[local-queue]]` 的 `worker-ctl.sh status`；Worker 沒在跑就 `worker-ctl.sh start`（2026-10-23 使用者裁示）。
-
-分、切、執行由本地自己串到底，Claude 不逐項跑 `/local-item`（SPEC §3.2「不互等」；2026-11-10 使用者：「他分好切好是不是就可以直接繼續把後續處理下去?」「不是叫你手動要求跑 /local-item，要從機制規範處理」）。方法與規則都在 `[[local-queue]]` SKILL「/local-item method」，本指令不重寫：
-
-1. 收：對每個本地佇列段有 task 的 item 跑 `queue.py collect --item <item NAS 路徑>`，Claude 只檢查產出、回答「決定」列、做最終驗收；串接沒切成的列（`LQ CHAIN ERROR`、`LQ CHAIN LINT`）才依 Cut 手動切。
-2. 分：在專案目錄跑一次 `queue.py split-all --project <專案目錄> --nas <專案 NAS 路徑> <items/ 下每個仍待辦的 item 檔>`，一次把所有 item 的分列上佇列；`contract-`／`plan-`／`execute-`／`qa-` 與佇列上已有 task 的 item 由腳本略過。分列 PASS 後由 Worker 自己切、自己上佇列跑（SKILL 的 Worker 第 5 步）。決定列剛回答完的 item，依 Split 帶 `--review` 再分一次。
-
-本指令只補個人習慣：
-
-- 判斷和切都交給本地 AI，Claude 不自行判斷哪些 item 能切，也不得以「只有幾行」「省下的不抵維護成本」為由略過（2026-10-23 使用者裁示：「你乾脆連判斷跟切的動作都交給本地AI / 你做檢查就好」）。
-- 分列拆到底（2026-11-02 使用者：「最終目標是讓本地佇列能獨自完成 item」；要走 `/project-run` 的 item「也套用」）。
-- 分錯的列、本次回收的 task 結果與 J 加總，記進 item 並列入 review-8 輸出；Claude 判斷不了的列不上佇列，記成「待你確認的落差」。
-- 「決定」列只有使用者能裁示的，照下一段用 AskUserQuestion 問。
-
-item 的下一步要等使用者裁示（例如是否補走治理流程）時，先做完所有 item 的「收」，再把這類裁示用 AskUserQuestion 逐條問（一次一題，題目寫法同 review-7；屬授權題的照 review-7「授權題一次問完」併成一題），拿到回答就把回答原文以日期標記追加到該 item 文末，並依回答對該 item 再做「分」。使用者選擇暫不決定的，該 item 只做「收」。
-
-以下情況只做「收」，不切新 task：
-
-- item 的下一步仍要等使用者裁示（使用者在上面的提問中選擇暫不決定）。
-- item 的 prefix 是 `contract-`／`plan-`／`execute-`／`qa-`，表示 `/project-run` 正在處理它。
-- item 已封存。
-
-item 內「不再重上佇列」「已交 /project-run 自做」這類字樣不是跳過的理由；task 留在佇列上，只有 run 模式選到該 item 時才由 `/project-run` 的 `--handoff` 步驟撤下還沒跑的 task（2026-10-30 使用者：「這不對，還是都要上佇列，等真的 project 實作到那一項再去停止」）。
-
-這一步就是在執行 item 的工作：本地 task 做 item 的工作，Claude 回答決定列、檢查產出，最終驗收（Contract 與 gate）由 run 模式的 `/project-run` 做（2026-11-02 使用者：「最終目標是讓本地佇列能獨自完成 item」；要走 `/project-run` 的 item「也套用」）。本地 AI 真的辦不到的，Claude 才動手幫它。Claude 檢查時判斷不了的列，不上佇列，記成「待你確認的落差」。
-
 ## review-5 排序並寫執行指示
 
 對仍待辦項目（含 review-3 新增的機制 item）依共用「排序考量」排出建議順序。
 
 對每個判斷得了目標、且沒有未裁決落差的待辦 item，照「item 內的交接段」寫 `## 執行指示`（目標、核心運作文件、附帶規則、本輪的裁決原文），讓 run 模式讀 item 就能自己處理。寫之前，對每個 item 照 `[[project-run]]` SKILL 第 6 節列出的「開跑前要問使用者」的每一種情況逐條判斷（照該節現行內容，不在這裡抄條目），成立的記成「待你確認的落差」，在 review-7 問（2026-11-12 使用者：「auto-project-run 是每一項 project-run 的總集合應該都要會問」）。還有未裁決落差的 item，等 review-7 問完再寫；使用者選擇暫不決定的，不寫，該 item 不會被 run 模式選到。
-
-本地佇列的 task 不撤下；run 模式選到該 item 時，由 `/project-run` 的 `--handoff` 步驟處理（run-3）。
-
-執行指示不寫分列、切 task 或重切的步驟：這些是本地佇列（review-4 的 split-all 與 Worker 串接）的職責；`/project-run` 在 `--handoff` 回收後直接處理 item 目標（2026-11-10 使用者：「project-run 執行的時候做回收之後就直接處理 item 目標」「分切的責任歸類是 /home/jenkins/agent-framework/commands/local-item.md 的職責」）。
 
 item 的舊描述與核心文件衝突時，以核心文件為準，並把修正後的理解寫進執行指示。懷疑是核心文件本身錯了（不是 item 過時）時，不自行改寫核心文件，也不據此寫執行指示，列進「待你確認的落差」。
 
@@ -213,10 +181,10 @@ review-1（移出 item、收待裁決）、review-2～review-5（以及參數的
 
 ## review-7 逐條確認落差
 
-review-0～review-6 記下的「待你確認的落差」（含 review-1 收到的待裁決條目）不是空的時（review-1、review-4 已問過的不再重問），用 AskUserQuestion 逐條問使用者：
+review-0～review-6 記下的「待你確認的落差」（含 review-1 收到的待裁決條目）不是空的時（review-1 已問過的不再重問），用 AskUserQuestion 逐條問使用者：
 
 - 每個落差一題，**一次只問一題**，答完才問下一題。用大白話講清楚問題，選項給具體的處理方式；有建議的選項放第一個並標「（建議）」。待裁決條目要交代是哪個 item、run 模式執行時發生了什麼。
-- **授權題一次問完**：`[[project-run]]` SKILL 第 6 節「改共用治理檔」這類要使用者授權的落差（含 review-4 遇到的），先收齊本輪所有 item，併成一題問：題目列出每個 item 和它要改、要發布的 repo 與檔案，選項給「全部授權本輪改並發布（建議）／全部不授權／逐項指定」，不逐項來回。授權只對本輪寫出的執行指示有效，寫成「本輪授權」，不寫成常駐授權；下一輪 review 重新問（2026-11-12 使用者：「要改的是 auto-project-run 需要把這一輪該做的授權一次問完／不是重複來回」「改成每次 run 都單次授權，而不是永久授權」）。
+- **授權題一次問完**：`[[project-run]]` SKILL 第 6 節「改共用治理檔」這類要使用者授權的落差，先收齊本輪所有 item，併成一題問：題目列出每個 item 和它要改、要發布的 repo 與檔案，選項給「全部授權本輪改並發布（建議）／全部不授權／逐項指定」，不逐項來回。授權只對本輪寫出的執行指示有效，寫成「本輪授權」，不寫成常駐授權；下一輪 review 重新問（2026-11-12 使用者：「要改的是 auto-project-run 需要把這一輪該做的授權一次問完／不是重複來回」「改成每次 run 都單次授權，而不是永久授權」）。
 - **要改 SPEC（核心運作文件）的落差，一條一條問，不跟其他落差併成一次問**：每一題只講一處要改的條文，用口語交代前因後果（發生了什麼事、為什麼覺得現行條文有問題、改了會怎樣、不改會怎樣），選項給「照建議改／不改／改成別的寫法」；使用者答完這一題才問下一題。使用者沒點頭的 SPEC 不改，也不據此寫執行指示。**改完之後還要再問一次**：照使用者的回答改完那一條 SPEC 後，把實際改好的結果（改了哪裡、前後差在哪）用口語講給使用者看，再用 AskUserQuestion 問「改的結果是不是符合你的預期」，選項給「符合／不符合，要再改」；使用者說符合才算這一條定案並發布，說不符合就依回覆再改、改完再問，直到符合為止。
 - 每拿到一個回答就寫回 item，不等全部問完：
   - 待裁決條目：照「item 內的交接段」改成 `- [x]` 並寫裁決原文。
@@ -234,15 +202,14 @@ review-0～review-6 記下的「待你確認的落差」（含 review-1 收到�
 2. **封存、合併與移出**：先一行「待辦 本輪前 N → 本輪後 M（新開 a、結案 b）」；封存每項一行，附結案依據；合併的每組一行，寫保留哪一項、併入哪些；移出的每項一行，寫移往的專案與判定依據（沒有合併或移出就寫「無」）。
    **簡化檢查**：答 `no` 的 item 每項一行，原樣貼答案行；全部 `yes` 就寫「全部 yes（N 項）」。
 3. **新增／連結的機制 item**。
-4. **本地佇列**：每個有動到的 item 一行，寫「本地 已回收 N／`本地` 列 M，`決定` K 列（已答 k）」、本次回收（task id、結果、J 加總）、失敗後再上佇列的 task、新上佇列的 task，以及不切的理由。
-5. **候選排序**：前三名，每項一句理由（效果／工作量）。
-6. **已確認的落差**：每項一行，寫問題與使用者的回答，以及因此做的調整（沒有就寫「無」）。
-7. **執行指示**：本輪寫入或更新 `## 執行指示` 的 item 每項一行；沒寫的待辦 item 每項一行寫原因（例如使用者暫不決定）。
-8. **下一步**：可跑的 item 有幾項；有的話給一行可複製的指令 `/auto-project-run <專案 NAS 絕對路徑> --run`（開 Sonnet 執行），沒有就寫「目前沒有可跑的 item」。
+4. **候選排序**：前三名，每項一句理由（效果／工作量）。
+5. **已確認的落差**：每項一行，寫問題與使用者的回答，以及因此做的調整（沒有就寫「無」）。
+6. **執行指示**：本輪寫入或更新 `## 執行指示` 的 item 每項一行；沒寫的待辦 item 每項一行寫原因（例如使用者暫不決定）。
+7. **下一步**：可跑的 item 有幾項；有的話給一行可複製的指令 `/auto-project-run <專案 NAS 絕對路徑> --run`（開 Sonnet 執行），沒有就寫「目前沒有可跑的 item」。
 
 # run 模式（逐項執行，--run，給 Sonnet）
 
-只依 item 裡的 `## 執行指示` 自己處理，**不使用 AskUserQuestion**，也不做 review 的任何步驟（不封存、不機制化、不切本地 task、不寫執行指示）。
+只依 item 裡的 `## 執行指示` 自己處理，**不使用 AskUserQuestion**，也不做 review 的任何步驟（不封存、不機制化、不寫執行指示）。
 
 處理原則（使用者原話）：
 
@@ -267,10 +234,6 @@ project-run 預期就是 agent 可以互相協助補足各自盲點
 - prefix 是 `contract-`／`plan-`／`execute-`／`qa-`（`/project-run` 進行到一半）的先接續。
 - 其餘依共用「排序考量」排序。
 
-## run-3 本地佇列交接
-
-選定的 item 有 `## 本地佇列` 段時，由 `/project-run` 的 `--handoff` 步驟（`[[project-run]]` SKILL 第 2 節步驟 0）回收已 `PASS` 的 task、撤下還沒跑的 task，本模式不自己做；`/project-run` 用回收的成果寫 Contract、跑 gate，不重做本地佇列已做完的工作（2026-11-02 使用者裁示「也套用」，原文見 `skill/auto-project-run/USER-PROMPT.md`）。
-
 ## run-4 跑 /project-run
 
 對該 item 照 `/project-run`（`/home/jenkins/agent-framework/commands/project-run.md`）執行，目標、核心運作文件、附帶規則以 `## 執行指示` 最新一段為準，處理原則照上面。`/project-run` 規定開跑前可以問使用者一次的地方，本模式不問：照 `[[project-run]]` SKILL 第 6 節過 `[[simply-check]]` 後，把問題寫進該 item 的 `## 待裁決`，不打 `start` 標記，跳到 run-6。
@@ -280,9 +243,9 @@ project-run 預期就是 agent 可以互相協助補足各自盲點
 結果依 `/project-run`（run-4）的收尾與 `[[project-run]]` SKILL 第 16 節處理，本模式只做路由：
 
 - DONE、不收斂換做法接手、BLOCKED：`/project-run` 與 SKILL 第 16 節怎麼收就怎麼收；只有 BLOCKED 才在該 item 的 `## 待裁決` 加一條（格式見共用「item 內的交接段」）。
-- 結果不是 DONE 時，item 回到待辦，下一輪 review-4 照常處理。
+- 結果不是 DONE 時，item 回到待辦，下一輪 review 照常處理。
 - 範圍外需求、卡在工具或規則限制：照 `[[project-run]]` SKILL 第 6 節；run 模式卡住時記成該 item 的 `## 待裁決` 後換下一項。
-- 不論結果是哪一種，`/project-run` 的收尾輸出只代表這一項結束，不是本 session 結束：不呼叫 wrap_up、不輸出總結，接著做 run-6（2026-10-29 使用者回報：跑了一項就停下來）。這條由 Stop hook `skills/auto-project-run/hooks/hook-stop-auto-run-guard.ps1` 機械擋住：`--run` 之後還沒印出 `RUNNABLE-COUNT 0` 就結束回合會被退回（2026-11-09 使用者回報：只做完 run-1～run-3 就停下）。
+- 不論結果是哪一種，`/project-run` 的收尾輸出只代表這一項結束，不是本 session 結束：不呼叫 wrap_up、不輸出總結，接著做 run-6（2026-10-29 使用者回報：跑了一項就停下來）。這條由 Stop hook `skills/auto-project-run/hooks/hook-stop-auto-run-guard.ps1` 機械擋住：`--run` 之後還沒印出 `RUNNABLE-COUNT 0` 就結束回合會被退回（2026-11-09 使用者回報：只做完 run-1～run-2 就停下）。
 
 ## run-6 發布
 
