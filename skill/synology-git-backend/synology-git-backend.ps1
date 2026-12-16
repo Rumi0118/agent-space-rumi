@@ -667,6 +667,11 @@ function Write-SgbError {
         Write-SgbResult -Status 'BLOCKED' -Code 'LOCK_TIMEOUT' -SafeNext 'wait for the lock holder to finish (or for the lock to go stale), then re-run; raise -LockTimeoutSec if the holder is slow'
         return
     }
+    if ($errTarget -is [System.Management.Automation.PSCustomObject] -and $errTarget.Type -eq 'LOCK_LOST') {
+        Write-Output "FAIL: lock lost -- another session took over the NAS lock while this call was between steps; it started no further step."
+        Write-SgbResult -Status 'FAILED' -Code 'LOCK_LOST' -SafeNext 'the step that was running when the lock was taken over may have finished; run -Action status to see the NAS tree, then re-run the command'
+        return
+    }
     $first = ($msg -split "`r?`n")[0]
     Write-Output "FAIL: $first"
     if ($first -ne $msg) { Write-Output $msg }
@@ -1115,8 +1120,12 @@ function Update-RemoteLockHeartbeat {
     )
     $sanitized = $RemoteRoot -replace '[^a-zA-Z0-9]', '_'
     $ownerFile = "/tmp/.sgb-lock-$sanitized/owner"
-    $cmd = "if [ -f '$ownerFile' ] && [ ""`$(cat '$ownerFile')"" = '$Token' ]; then touch '$ownerFile'; fi"
-    Invoke-SSH-Silent -RemoteCmd $cmd -BestEffort | Out-Null
+    # v2.42.0 (SPEC section 11 ob-5): the same round trip also tells whether the lock is still ours. It runs after every step, so it is
+    # the check that comes before the next mutating step: the owner file is gone or holds another token (the lock was taken over after
+    # this holder stalled) -> LOCK_LOST, the holder starts no further step. An unanswered probe (ssh failed) is not a lost lock.
+    $cmd = "if [ -f '$ownerFile' ] && [ ""`$(cat '$ownerFile')"" = '$Token' ]; then touch '$ownerFile'; echo OURS; else echo LOST; fi"
+    $own = Invoke-SSH-Silent -RemoteCmd $cmd -BestEffort
+    if ($own -eq 'LOST') { throw ([PSCustomObject]@{ Type = 'LOCK_LOST'; Token = $Token }) }
     Update-SgbQueueBeat   # v2.32.0: git queue sheet heartbeat, throttled to one write per 60 s
 }
 

@@ -71,10 +71,10 @@
 | # | branch | 狀態 |
 |---|---|---|
 | sgb-hb-spec | sgb-hb-spec | COMPLETE（exec-20261216-sgb-hb-spec）|
-| sgb-hb-lock-lost | sgb-hb-lock-lost | PENDING |
+| sgb-hb-lock-lost | sgb-hb-lock-lost | COMPLETE（exec-20261216-sgb-hb-lock-lost）|
 | sgb-hb-docs | sgb-hb-docs | PENDING |
 
-- 下一步：branch 2 sgb-hb-lock-lost
+- 下一步：branch 3 sgb-hb-docs
 - 備註：無
 
 ## Session Log
@@ -169,3 +169,94 @@ Recorded command: C:\Program Files\Git\usr\bin\cat.exe C:/ClaudeCode/run-2026121
 SGB-HB-SPEC: all ok
 ```
 exit=0
+
+Label: red raw output hb2
+Recorded command: C:\Program Files\Git\usr\bin\cat.exe C:/ClaudeCode/run-20261216/red-hb2.log
+```text
+  ok   A-1 live holder: the request ends at once, exit 0
+  ok   A-2 live holder: the row stays pending
+  ok   A-3 live holder: the lock still belongs to it
+  ok   B-1 dead holder: the request exits 0
+  ok   B-2 dead holder: both rows are done with a published sha
+  ok   B-3 dead holder: upstream has both commits
+  ok   B-4 dead holder: the taken-over lock is released at the end
+  ok   C-1 a holder touches its owner file after a step
+  ok   C-2 an undisturbed holder ends COMPLETED
+  FAIL D-1 the holder answers FAILED LOCK_LOST with a non-zero exit exit=0 OK write: w.txt (from C:\Users\User\AppData\Local\Temp\sgb-offline-hbd-28063661\w.txt) [remote size verified] |  | File written to remote repo. To publish (commit + push), run: |   synology-git-backend.ps1 -Action publish -Message '<description>' -Paths 'w.txt' <identity params> | {"status":"COMPLETED","code":"OK","repo":"nas.test.invalid:/tmp/sgb-offline-hbd-28063661/nas","branch":null,"action":"write","requested_paths":["w.txt"],"commit":null,"published":false,"verified":false,"side_effects":["uploaded w.txt to the NAS working tree (not committed)"],"requires_user_authorization":false,"safe_next_action":"none required for this action; nothing was published, so do not report the change done. To publish a pending change run -Action publish -Paths \u003cthe changed paths\u003e, then -Action verify-published"}
+  ok   D-2 no commit step ran after the lock was lost
+  ok   D-3 the NAS main tree HEAD is unchanged
+  ok   D-4 the new holder keeps the lock (the old holder does not release it)
+FAIL: 1 check(s) failed
+exit=1
+```
+exit=0
+
+Label: green raw output hb2
+Recorded command: C:\Program Files\Git\usr\bin\cat.exe C:/ClaudeCode/run-20261216/green-hb2.log
+```text
+  ok   A-1 live holder: the request ends at once, exit 0
+  ok   A-2 live holder: the row stays pending
+  ok   A-3 live holder: the lock still belongs to it
+  ok   B-1 dead holder: the request exits 0
+  ok   B-2 dead holder: both rows are done with a published sha
+  ok   B-3 dead holder: upstream has both commits
+  ok   B-4 dead holder: the taken-over lock is released at the end
+  ok   C-1 a holder touches its owner file after a step
+  ok   C-2 an undisturbed holder ends COMPLETED
+  ok   D-1 the holder answers FAILED LOCK_LOST with a non-zero exit
+  ok   D-2 no commit step ran after the lock was lost
+  ok   D-3 the NAS main tree HEAD is unchanged
+  ok   D-4 the new holder keeps the lock (the old holder does not release it)
+LOCK-HOLDER-HEARTBEAT-TESTS: all ok
+exit=0
+```
+exit=0
+
+Label: branch2 self-tests
+Recorded command: C:\Program Files\Git\usr\bin\cat.exe C:/ClaudeCode/run-20261216/st2.log
+```text
+GREEN check-remote-sync-paths-and-eol.ps1
+GREEN delete-bundle-docs.ps1
+GREEN docs-real-upstream-tip.ps1
+GREEN fetch-upstream-ref-no-identity-config.ps1
+GREEN fetch-upstream-ref-real-tip.ps1
+GREEN git-queue-fail-detail-v2330.ps1
+GREEN git-queue-sheet-v2320.ps1
+GREEN guided-messages-docs.ps1
+GREEN merge-ff-head-verified.ps1
+GREEN no-stale-deployment-copy-pointer.ps1
+GREEN publish-restore-local-copy.ps1
+GREEN realign-main-tree-behavior.ps1
+GREEN reclaim-uploads-behavior.ps1
+GREEN record-note-result-docs.ps1
+RED run-regression-pull-autostash.ps1: modified the asset directory (a self-test only reads): ~upload-guard-audit.log
+GREEN synology-git-backend-bullet-2.ps1
+GREEN synology-git-backend-call-convention-v2171.ps1
+GREEN synology-git-backend-merge-ff-v2190.ps1
+GREEN synology-git-backend-new-coauthoredby-fallback-removed.ps1
+GREEN synology-git-backend-new-identity-defaults-v2160.ps1
+GREEN synology-git-backend-new-invoke-publishcore-staged-fix.ps1
+GREEN synology-git-backend-new-local-path-normalizer-v2132.ps1
+RED synology-git-backend-new-native-publish-verify-recommend.ps1: modified the asset directory (a self-test only reads): ~publish-ignorenoise-audit.log
+GREEN synology-git-backend-new-publish-staged-deletion-v2130.ps1
+GREEN synology-git-backend-new-remote-root-normalizer-v2131.ps1
+GREEN synology-git-backend-new-section-summary.ps1
+GREEN synology-git-backend-pull-autostash-v2170.ps1
+GREEN synology-git-backend-read-ref-v2200.ps1
+GREEN synology-git-backend-realign-main-tree-v2270.ps1
+GREEN synology-git-backend-rebase-continue-v2180.ps1
+GREEN synology-git-backend-reclaim-uploads-v2280.ps1
+GREEN synology-git-backend-spec-gate-no-new.ps1
+GREEN upload-guard-behavior.ps1
+GREEN upload-guard-runner-scope.ps1
+GREEN upload-guard-static.ps1
+GREEN upstream-baseline-behavior.ps1
+GREEN upstream-baseline-static.ps1
+GREEN version-above-baseline.ps1
+SELF-TESTS: run=38 green=36 red=2
+SELF-TESTS-EXIT: 1
+exit=1
+```
+exit=0
+
+Branch 2 note: full self-tests showed run=38 green=36 red=2; both reds ("modified the asset directory": upload-guard-audit.log / publish-ignorenoise-audit.log) are the concurrent-session runtime-log flake already filed in todo-sgb-outbox-test-residue-20261215 point 6; each passed alone (exit=0).
