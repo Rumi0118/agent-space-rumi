@@ -1,0 +1,90 @@
+# synology-git-backend 持鎖者要有 heartbeat，下一個要求來時檢查持鎖者是否已死
+
+來源：`done-sgb-outbox-lock-holder-drains-20261215` 完成後，使用者追加需求。使用者原話（2026-12-16）：
+
+> 這邊還希望加上一個東西
+> 就是持鎖要有 heartbeat，避免拿著然後死掉了
+> 然後下一個要求來的時候檢查
+> 加一個 item 記錄這個需求
+> 然後用 /project-run 執行
+> 如果持鎖者只是卡住沒有死掉，有沒有辦法避免重複持鎖
+> 用 /simply-check 檢查這個改動
+> ob-5 這個要有，再檢查一次內容
+> 補成明文＋測試
+
+## 現況（建 item 時讀 `skill/synology-git-backend/synology-git-backend.ps1`）
+
+- NAS 鎖已有 heartbeat：每個 SSH／scp 步驟之間呼叫 `Update-RemoteLockHeartbeat`（約 1108 行），owner 檔超過 600 秒沒更新，下一個取鎖者以 `STOLE_STALE` 接手（約 1049-1054 行，檔頭註解約 428-439 行）。
+- 排隊表每列有 heartbeat 欄，超過 600 秒的 wait／hold 列標成「逾時」（`git-queue-sheet.ps1` 約 478-482 行）。
+- `Update-RemoteLockHeartbeat` 遇到 owner 檔 token 不符只是靜默略過，被接手的持有者之後仍會繼續做事（ob-5 要補的缺口）。
+
+## 目標 SPEC 改寫
+
+目標 SPEC：`project/synology-agent-script-maintain/Synology-git-backend-SPEC.md`
+
+第 11 節「非同步發布」新增 ob-4、ob-5；ob-1..ob-3 不改，§3、§4 不改。
+
+條文內容：
+
+- ob-4（新增）：持鎖者每做完一個步驟就更新 heartbeat；持鎖者死掉（NAS 鎖的 owner 檔超過 600 秒沒更新）後，下一個來的登記或消化要求接手這把鎖並把 pending 的列消化完；持鎖者還活著（heartbeat 未過期）時不接手。證據：測試模擬死掉的持有者，登記一筆後該筆被消化完成；owner 檔剛更新時不接手、列維持 pending。
+- ob-5（新增）：持鎖者卡住很久、鎖已被別人接手後才恢復，它在下一個會改動 NAS 的步驟之前先檢查鎖還是不是自己的；不是就立即停手，回報 LOCK_LOST，不再開始新的步驟。從檢查完成到該步驟結束這段不保證不與新持有者重疊（backend 檔頭已記載的單步限制）。證據：測試讓鎖在持有者的步驟之間被換成別人的 token，該持有者下一個會改動的步驟沒有執行、回 LOCK_LOST、NAS 主樹沒被它改。
+
+| clause | 使用者確認原話 |
+|---|---|
+| ob-4 | 對，兩條照這樣寫 |
+| ob-5 | 對，兩條照這樣寫 |
+
+| # | 使用者原話 | 對應 |
+|---|---|---|
+| 1 | 這邊還希望加上一個東西 | 範圍外：引言，不是成品要求 |
+| 2 | 就是持鎖要有 heartbeat，避免拿著然後死掉了 | ob-4 |
+| 3 | 然後下一個要求來的時候檢查 | ob-4 |
+| 4 | 加一個 item 記錄這個需求 | 範圍外：建立 item 的指示，已執行，不是成品要求 |
+| 5 | 然後用 /project-run 執行 | 範圍外：執行指示，不是成品要求 |
+| 6 | 如果持鎖者只是卡住沒有死掉，有沒有辦法避免重複持鎖 | ob-5 |
+| 7 | 用 /simply-check 檢查這個改動 | 範圍外：對 agent 工作方式的指示，已執行（ob-5 第一版被判 no 後已改寫），不是成品要求 |
+| 8 | ob-5 這個要有，再檢查一次內容 | ob-5 |
+| 9 | 補成明文＋測試 | ob-4 |
+
+## Reuse 決定
+
+- 重用：既有 `Enter-RemoteLock`／`Update-RemoteLockHeartbeat`／`Exit-RemoteLock`、owner 檔 token、`tests/fixtures/offline-fixture.ps1` 與 `ssh-stub.ps1`（`Set-Lock`、once-only hook）、`SGB_QUEUE_FAKE_FILE`、`Invoke-SgbObQuietDrain`。
+- 不新建資產、不新增動作；ob-4 不改行為，ob-5 在既有 heartbeat 函式上加驗證。
+
+## Plan
+
+- ob-4：不改 backend 行為；新測試檔 `tests/lock-holder-heartbeat.tests.ps1` 以 fixture 模擬 owner 檔超過 600 秒與剛更新兩種情況。
+- ob-5：每個會改動 NAS 的步驟之前，驗證 owner 檔 token 仍是自己的；不是就回 `LOCK_LOST`（BLOCKED／FAILED 型別結果）並停手，不釋放新持有者的鎖（`Exit-RemoteLock` 既有 token 比對）。
+- 文件：SPEC §11、SKILL.md／README／版本 v2.42.0／USER-PROMPT.md（逐字補入本輪使用者原話）／spec-gate baseline、版本釘住的測試。
+
+## Branches
+
+1. sgb-hb-spec：SPEC §11 新增 ob-4、ob-5（內容斷言先 RED）。
+2. sgb-hb-lock-lost：新測試檔寫 ob-4（死掉接手、活著不接手；現況已成立）與 ob-5（步驟之間鎖被換成別人 token → 下一個改動步驟沒執行、回 LOCK_LOST）；backend 加 ob-5 的驗證。RED 為 ob-5 測試。
+3. sgb-hb-docs：SKILL.md／README／版本 v2.42.0／capabilities／USER-PROMPT.md／版本釘住的測試與 spec-gate baseline 同步。
+
+## State Tracker
+
+- 目前步驟：目標 SPEC 改寫已逐條確認，待記錄、轉資料夾、start 標記
+- Branch 表：
+
+| # | branch | 狀態 |
+|---|---|---|
+| sgb-hb-spec | sgb-hb-spec | PENDING |
+| sgb-hb-lock-lost | sgb-hb-lock-lost | PENDING |
+| sgb-hb-docs | sgb-hb-docs | PENDING |
+
+- 下一步：check-spec-map → 轉 item 資料夾 → start 標記 → 基線 → branch 1
+- 備註：無
+
+## Session Log
+
+- 2026-12-16：item 建立；使用者確認 ob-4、ob-5（「對，兩條照這樣寫」）；ob-5 第一版 simply-check 判 no（說過頭），改寫後依使用者裁示納入。
+
+Label: hb-check-spec-map
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/project-run/script/check-spec-map.ps1 -ItemPath C:/Users/User/.claude/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-lock-holder-heartbeat-20261216.md
+```text
+GREEN: target SPEC map is complete (2 changed clauses, 9 correspondence rows)
+```
+exit=0
+- PROJECT-RUN-MARK: start at=2026-12-16T09:45:15+08:00
