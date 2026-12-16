@@ -178,6 +178,7 @@ function Invoke-SgbQCli([string[]]$CliArgs) {
 function Invoke-SgbQFake([string]$Op, [string]$Range, $Values) {
     # File-backed fake sheet: {"values":[[...],...]}; a named mutex serialises concurrent test processes.
     if ($env:SGB_QUEUE_FAKE_FAIL -eq '1') { throw 'fake sheet failure (SGB_QUEUE_FAKE_FAIL=1)' }
+    if ($env:SGB_QUEUE_FAKE_HANG -eq '1') { Start-Sleep -Seconds 3600 }
     $path = $env:SGB_QUEUE_FAKE_FILE
     $m = New-Object System.Threading.Mutex($false, ('sgbq-fake-' + ($path -replace '[^A-Za-z0-9]', '_')))
     $owned = $false

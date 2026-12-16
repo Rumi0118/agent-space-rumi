@@ -1707,6 +1707,52 @@ function Invoke-SgbDryRun {
     Write-SgbResult -Status 'COMPLETED' -Code 'DRYRUN_OK' -SafeNext 're-run the same command without -DryRun to apply it'
 }
 
+# ---- Acquire-phase watchdog (v2.43.0, SPEC section 12 qs-1) ---------------------------------------------------------
+# Getting into the git queue sheet and the NAS lock must end within -LockTimeoutSec + 30 s whatever hangs (a sheet request, the
+# queue loop, or an ssh that never answers). A background thread waits that long; when it fires it prints FAIL plus the result JSON
+# (BLOCKED / LOCK_TIMEOUT, built beforehand) and ends the process with the BLOCKED exit code. Disarmed once the lock is held.
+if (-not ('SgbAcquireWatchdog' -as [type])) {
+    Add-Type -TypeDefinition @'
+using System;
+using System.Threading;
+public static class SgbAcquireWatchdog {
+    private static ManualResetEvent stop;
+    public static void Arm(int ms, string text, int code) {
+        Disarm();
+        ManualResetEvent ev = new ManualResetEvent(false);
+        stop = ev;
+        Thread t = new Thread(delegate() {
+            if (!ev.WaitOne(ms)) {
+                try { Console.Out.WriteLine(text); Console.Out.Flush(); } catch (Exception) { }
+                Environment.Exit(code);
+            }
+        });
+        t.IsBackground = true;
+        t.Start();
+    }
+    public static void Disarm() {
+        ManualResetEvent ev = stop;
+        stop = null;
+        if (ev != null) { ev.Set(); }
+    }
+}
+'@
+}
+
+function Start-SgbAcquireWatchdog {
+    $limit = [int]$LockTimeoutSec + 30
+    $branchOut = if ($BranchName) { [string]$BranchName } else { $null }
+    $next = 'wait for the lock holder or the NAS connection to recover (check with -Action status), then re-run the same command; raise -LockTimeoutSec if the holder is slow'
+    $json = [ordered]@{
+        status = 'BLOCKED'; code = 'LOCK_TIMEOUT'; repo = "${RemoteHost}:${RemoteRoot}"; branch = $branchOut; action = $Action
+        requested_paths = (Get-SgbRequestedPaths); commit = $null; published = $false; verified = $false; side_effects = @()
+        requires_user_authorization = $false; safe_next_action = $next
+    } | ConvertTo-Json -Compress
+    $human = "FAIL: $Action did not get the git queue / NAS lock within $limit s (-LockTimeoutSec $LockTimeoutSec + 30 s); a sheet request or the NAS ssh connection is not answering. Nothing was changed. Next: $next"
+    [SgbAcquireWatchdog]::Arm($limit * 1000, ($human + "`n" + $json), [int]$script:SgbExitCodes['BLOCKED'])
+}
+function Stop-SgbAcquireWatchdog { [SgbAcquireWatchdog]::Disarm() }
+
 # ---- Git queue sheet span actions (v2.32.0) ----------------------------------------
 # queue-hold: queue up in the git queue sheet and mark our row "hold" (no NAS lock); prints QUEUE_TOKEN <t>. Later calls pass
 # -QueueToken <t> so they keep the row instead of queueing again, and with -QueueToken queue-hold just refreshes the heartbeat.
@@ -1716,7 +1762,9 @@ if ($Action -in @('queue-hold', 'queue-release')) {
         if (-not (Test-SgbQueueOn)) {
             Write-SgbResult -Status 'BLOCKED' -Code 'QUEUE_OFF' -Message 'the git queue sheet is disabled (SGB_QUEUE=off)' -SafeNext 'unset SGB_QUEUE (or drop the queue-hold/queue-release step), then re-run'
         } elseif ($Action -eq 'queue-hold') {
+            Start-SgbAcquireWatchdog
             $qt = Invoke-SgbQueueHold -Repo $RemoteRoot -TimeoutSec $LockTimeoutSec -QueueToken $QueueToken
+            Stop-SgbAcquireWatchdog
             Write-Output "QUEUE_TOKEN $qt"
             Add-SgbSideEffect "queue-token=$qt"
             $qc = if ($script:SgbQ.Down) { 'SHEET_DOWN' } elseif ($QueueToken) { 'QUEUE_HEARTBEAT' } else { 'QUEUE_HELD' }
@@ -1731,6 +1779,7 @@ if ($Action -in @('queue-hold', 'queue-release')) {
             Invoke-SgbObQuietDrain $PSBoundParameters
         }
     } catch {
+        Stop-SgbAcquireWatchdog
         Write-SgbError -ErrorRecord $_
         try { Complete-SgbQueue } catch { }
     }
@@ -1866,12 +1915,15 @@ $obAgain = $false
 # v2.32.0: the git queue sheet comes first (FIFO per repo across machines), then the NAS lock exactly as before.
 if ($Action -in $mutatingActions -and -not $localOnlyAction) {
     try {
+        Start-SgbAcquireWatchdog
         Enter-SgbQueue -Repo $RemoteRoot -ActionName $Action -TimeoutSec $LockTimeoutSec -QueueToken $QueueToken
         $script:SgbLockBusyOwner = ''
         $lockToken = Enter-RemoteLock -RemoteRoot $RemoteRoot -LockTimeoutSec $LockTimeoutSec
         if ($script:SgbLockBusyOwner) { Add-SgbQCode "CUT_IN:$($script:SgbLockBusyOwner)" }
         Set-SgbQHeld
+        Stop-SgbAcquireWatchdog
     } catch {
+        Stop-SgbAcquireWatchdog
         $obBusy = $script:SgbObTry -and ($_.TargetObject -and "$($_.TargetObject.Type)" -eq 'LOCK_TIMEOUT')
         if (-not $obBusy) { Write-SgbError -ErrorRecord $_ }
         if ($script:SgbLockBusyOwner) { Add-SgbQCode "CUT_IN:$($script:SgbLockBusyOwner)" }

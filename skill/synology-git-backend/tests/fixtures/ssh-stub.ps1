@@ -11,6 +11,7 @@
 #      SGB_STUB_FAIL_AFTER_MATCH  regex: an ssh whose remote command matches it RUNS to completion (its effect lands) and then reports
 #                            exit 255, like a connection that dropped after the work was done (the "lost response" of SPEC section 4).
 #                            SGB_STUB_FAIL_AFTER_TEXT is the stderr text it prints (default: a connection-timeout line).
+#      SGB_STUB_HANG_MATCH   regex: an ssh whose remote command matches it never answers (sleeps 3600 s), like a dead NAS connection with no timeout.
 #      SGB_STUB_HOOK_MATCH / SGB_STUB_HOOK_FILE  regex + ps1 path: the first ssh whose remote command matches runs the ps1 once (before the
 #                            command itself), e.g. to make a sheet row appear while a drain is running.
 #      The stderr is written by a NATIVE process inside the function, so the caller's `2>$null` / $ErrorActionPreference='Stop'
@@ -30,6 +31,7 @@ function ssh {
     if ($env:SGB_STUB_STRIP_DQUOTES -eq '1') { $cmd = $cmd.Replace('"', '') }
     if ($env:SGB_STUB_FAIL -eq 'ssh') { [Console]::Error.WriteLine('ssh stub: forced failure'); $global:LASTEXITCODE = 255; return }
     if ($env:SGB_STUB_FAIL_MATCH -and $cmd -match $env:SGB_STUB_FAIL_MATCH) { Write-StubNativeStderr 'ssh: connect to host stub port 22: Connection timed out'; $global:LASTEXITCODE = 255; return }
+    if ($env:SGB_STUB_HANG_MATCH -and $cmd -match $env:SGB_STUB_HANG_MATCH) { Start-Sleep -Seconds 3600; return }
     if ($env:SGB_STUB_STDERR -and (-not $env:SGB_STUB_STDERR_MATCH -or $cmd -match $env:SGB_STUB_STDERR_MATCH)) { Write-StubNativeStderr $env:SGB_STUB_STDERR }
     $f = Join-Path ([IO.Path]::GetTempPath()) ('sgbstub-' + [guid]::NewGuid().ToString('N') + '.sh')
     [IO.File]::WriteAllText($f, $cmd + "`n", [Text.UTF8Encoding]::new($false))

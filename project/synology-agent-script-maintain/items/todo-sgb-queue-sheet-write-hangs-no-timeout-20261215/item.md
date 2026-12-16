@@ -93,13 +93,11 @@ simply-1（提問理由）| no | 唯一缺出處的是「+30 秒」，已由使�
 
 ## State Tracker
 
-- 目前步驟：B1 完成；下一步：B2 看門狗與測試（先寫 tests/queue-acquire-watchdog.tests.ps1 跑 RED）
+- 目前步驟：B1、B2 完成；下一步：第 3 節關聯檢查、run-self-tests、check-gate-ready、/spec-check、收尾
 - branch 表（依序）：
   - B1 SPEC 新增 §12 排隊逾時 qs-1 — COMPLETE（exec-20261216-sgb-b1-spec-qs-1，13 items）
-  - B2 測試樁：ssh-stub `SGB_STUB_HANG_MATCH`、`SGB_QUEUE_FAKE_HANG`、offline-fixture 環境變數名單 — 未開始
-  - B3 取得階段看門狗 + `tests/queue-acquire-watchdog.tests.ps1` — 未開始
-  - B4 SKILL.md / 版本字串 / spec-gate 基準無 NEW/STALE — 未開始
-- 待另開 item：釋放階段（merge-ff 收尾、Complete-SgbQueue、鎖釋放）無逾時
+  - B2 取得階段看門狗＋測試樁＋自我測試（原 B2–B4 合併） — COMPLETE（exec-20261216-sgb-b2-acquire-watchdog，42 items）
+- 已另開 item：`todo-sgb-release-phase-hang-no-timeout-20261216`（釋放階段無逾時）
 
 ## Session Log
 
@@ -130,3 +128,5 @@ exit=0
 - 分支：B1 SPEC §12 qs-1（文件分支，內容斷言先 RED）；B2 看門狗＋測試樁＋自我測試＋SKILL.md／版本字串（原 B2–B4 合併，因同檔同測試）。
 
 - 2026-12-16 B1：SPEC §12 qs-1 已寫入。因看門狗只覆蓋取得階段（整個呼叫若加總上限會誤殺正常的長發布），條文把「整個呼叫在上限後 30 秒內結束」窄化為「取得排隊與鎖的階段」；釋放階段卡住另開 item。內容斷言 `project/.../tests/spec-section-12-qs-1.tests.ps1` RED→GREEN。
+- 2026-12-16 B2：`synology-git-backend.ps1` 新增 `SgbAcquireWatchdog`（Add-Type 執行緒）與 `Start/Stop-SgbAcquireWatchdog`，取得階段與 `queue-hold` 外包；ssh-stub `SGB_STUB_HANG_MATCH`、`SGB_QUEUE_FAKE_HANG`、fixture 名單；`tests/queue-acquire-watchdog.tests.ps1` W1–W3 RED→GREEN；SKILL.md 加一則說明。未改版本字串（使用者話語沒有要求，改版會牽動 12 個檔案）。spec-gate 無 NEW/STALE。run-self-tests：38 跑、35 GREEN、3 RED 皆為基準既有 RED。
+- 2026-12-16：基準之外曾多一個 RED（spec-gate C13 要 `# SPEC-8.<n>` 標記），已補標記後 GREEN。
