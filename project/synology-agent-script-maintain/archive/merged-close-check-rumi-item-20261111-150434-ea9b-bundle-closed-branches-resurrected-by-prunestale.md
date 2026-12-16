@@ -27,3 +27,7 @@ manual: 分支本輪已刪，要等其他機器下次跑 git-sync-branches -Prun
 - 原專案：`agent-space-rumi/project/close-check-rumi`
 - 判定不在範圍的依據：git-sync-branches -PruneStale 會把已存 bundle 的分支還原回三層，要改 wrapper 的還原規則（11-19 又發生一次）
 - 移往：`agent-space-rumi/project/synology-agent-script-maintain/items/`（檔名不變）
+
+## 2026-12-16 併入別的 item
+
+前提：內容已被 [todo-prunestale-resurrects-bundled-branches-20261112](../items/todo-prunestale-resurrects-bundled-branches-20261112.md) 吸收（fresh agent 逐條核對：本 item 的要求該 item 都已涵蓋）。本 item 封存為 `merged-`。

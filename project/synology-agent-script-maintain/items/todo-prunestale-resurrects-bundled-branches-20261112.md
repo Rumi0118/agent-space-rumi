@@ -43,3 +43,7 @@
 
 - 本地佇列：已回收 0、待回收 1、BLOCKED 0、取消 0；下一步：等佇列回收 todo-prunestale-resurrects-bundled-branches-20261112-split
 - 回收前不要自行製作
+
+## 2026-12-16 併入 ea9b（review-2）
+
+併入 [close-check-rumi-item-20261111-150434-ea9b](../archive/merged-close-check-rumi-item-20261111-150434-ea9b-bundle-closed-branches-resurrected-by-prunestale.md)：同一個機制缺口（prune-stale 把已 bundle 的關閉分支重新還原）。ea9b 的要求本 item 都已涵蓋。ea9b 記錄的 2026-11-19 再發生（framework 17 條、space 3 條）併入此處作事實紀錄。

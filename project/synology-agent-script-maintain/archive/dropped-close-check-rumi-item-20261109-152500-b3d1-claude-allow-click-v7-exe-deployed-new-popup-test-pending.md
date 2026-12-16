@@ -23,3 +23,7 @@ manual: 需要在出現新版 Claude Desktop 彈窗的機器上人工確認；�
 - 原專案：`agent-space-rumi/project/close-check-rumi`
 - 判定不在範圍的依據：claude-allow-click 的權限彈窗自動點擊，要在會出現新彈窗的機器上實測，必要時重做 v8 樣板
 - 移往：`agent-space-rumi/project/synology-agent-script-maintain/items/`（檔名不變）
+
+## 2026-12-16 前提已不成立（dropped）
+
+原因：(1) `claude-allow-click` 不在本專案範疇（`STATE.md` 範疇段只列 synology-agent-script、synology-git-backend 邊界、安裝設定與退役資產）。(2) 「用 v7 exe 測新彈窗」的前提已不存在：agent-knowledge 的 `claude-allow-click` 已到 v1.18.0，assets 含 allow_once_v9／v10、always_allow_v8、allow_for_session_v1，exe 已多次重建（fresh agent 核對）。

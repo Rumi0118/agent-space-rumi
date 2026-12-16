@@ -19,7 +19,7 @@
 | `items/todo-<slug>.md`／`items/todo-backlog-<slug>.md` | 進行中／待辦／未落地事項，逐字保留原文，僅加簡短 header；`todo-backlog-*` 為原「## 待辦」長列表拆分出的子項 |
 | `archive/<原檔名>.md` | 已完成／已結案／歷史紀錄事件，`git mv` 自 `items/` 搬移過來、檔名不變（含移入前的 `done-`／`todo-backlog-` 前綴），逐字保留原文（依 `agent-workspace/_template` 的 items/archive 慣例，2026-09-25 起採用；此前完成項目直接原地留在 `items/` 不搬移） |
 
-## 已完成索引表（264 項）
+## 已完成索引表（266 項）
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
@@ -287,13 +287,16 @@
 | 2026-12-15 | 2026-12-15 final check round 2 all yes, SPEC 11 ob-1/ob-2, sgb v2.40.0 | [archive/done-sgb-async-publish-outbox-single-drainer-20261215/item.md](archive/done-sgb-async-publish-outbox-single-drainer-20261215/item.md) |
 | 2026-12-16 | 2026-12-16 lock-holder drains（ob-1..ob-3）完成，最終檢查 cycle 2 第 2 輪全部 yes，sgb v2.41.0 | [archive/done-sgb-outbox-lock-holder-drains-20261215/item.md](archive/done-sgb-outbox-lock-holder-drains-20261215/item.md) |
 | 2026-12-16 | 2026-12-16 final check PASS round 2, v2.42.0 (ob-4 heartbeat takeover, ob-5 LOCK_LOST) | [archive/done-sgb-lock-holder-heartbeat-20261216/item.md](archive/done-sgb-lock-holder-heartbeat-20261216/item.md) |
+| 2026-12-16 | 2026-12-16 2026-12-16 dropped：claude-allow-click 不在本專案範疇，v7 exe 前提已被 v1.18.0 取代（見 item 文末） | [archive/dropped-close-check-rumi-item-20261109-152500-b3d1-claude-allow-click-v7-exe-deployed-new-popup-test-pending.md](archive/dropped-close-check-rumi-item-20261109-152500-b3d1-claude-allow-click-v7-exe-deployed-new-popup-test-pending.md) |
+| 2026-12-16 | 2026-12-16 2026-12-16 併入 todo-prunestale-resurrects-bundled-branches-20261112 | [archive/merged-close-check-rumi-item-20261111-150434-ea9b-bundle-closed-branches-resurrected-by-prunestale.md](archive/merged-close-check-rumi-item-20261111-150434-ea9b-bundle-closed-branches-resurrected-by-prunestale.md) |
 
-## 待辦索引表（92 項）
+## 待辦索引表（91 項）
 
 排序（2026-11-27 review-5／review-7）：【首要】permissions-organize 排第一（使用者指定首要；review-7 已寫執行指示並授權），其後依序為下表各列。
 
 | 日期 | 摘要 | 檔案 |
 |---|---|---|
+| 2026-12-16 | check_state_items_consistency 把 items/README.md（資料夾說明檔）誤報為 LEFTOVER；改腳本屬 agent-framework 共用治理檔，需授權 | [todo-check-state-leftover-flags-items-readme-20261216](items/todo-check-state-leftover-flags-items-readme-20261216.md) |
 | 2026-12-16 | git-sync-upload-ahead 不帶只改換行字元（CRLF/LF）的變更，需另走 backend write+publish | [close-check-rumi-item-20261216-140000-c5d1-sync-upload-ahead-drops-eol-only-changes](items/close-check-rumi-item-20261216-140000-c5d1-sync-upload-ahead-drops-eol-only-changes.md) |
 | 2026-10-14 | **【首要】** 2026-10-14 新增待辦（使用者指定首要處理）：`/permissions-organize` 只處理缺 rule 的提示，處理不到「命令結構無法事先檢查」類提示（變數、`$'…'` 跳脫字元、`cd X;` 複合命令；加 allow rule 也擋不掉），目標是避免 allow 請求一直跳出來；要讓 analyze 新增 `[UNCHECKABLE]` 分類、`/permissions-organize` 補處置步驟與回報列、agent 規則從源頭預防。2026-10-16：步驟 1–3 已交付（v1.23.0）；驗收未達成（預防規則上線後 [UNCHECKABLE] 41.9% → 56.5%，規則在 SKILL 裡一般 session 看不到），預防規則落點依 2026-10-27 裁示「依照 SPEC 處理」，2026-11-27 review-7 已寫執行指示 | [items/todo-permissions-organize-uncheckable-command-prompts-20261014.md](items/todo-permissions-organize-uncheckable-command-prompts-20261014/item.md) |
 | 2026-12-02 | 2026-12-02 新增待辦：session 修改 agent-workspace／agent-knowledge 專案文件後不知道用 synology-git-backend 哪個 action 發布（describe 沒帶 SPEC §4 選擇表）；使用者裁示由 space-install／本專案處理好，驗收為全新 session 免問即可發布 | [items/todo-agent-workspace-publish-route-not-preset-for-sessions-20261202.md](items/todo-agent-workspace-publish-route-not-preset-for-sessions-20261202.md) |
@@ -357,10 +360,8 @@
 | 2026-12-01 | synology-agent-script archive-move 因本機 config `archiveShareRoot` 為空而失敗，`rc20261030` 改移到 .trash\20261103 | [close-check-rumi-item-20261103-002001-5a4b-archive-move-archivesharerooot-empty-rc20261030-in-trash](items/close-check-rumi-item-20261103-002001-5a4b-archive-move-archivesharerooot-empty-rc20261030-in-trash.md) |
 | 2026-12-01 | claude-allow-click 上游的 PNG 樣板與 exe 被文字轉碼損壞（v1.11.0 的 v7/v8 圖、dist exe、舊 v5 圖） | [close-check-rumi-item-20261109-113030-f458-claude-allow-click-binaries-corrupted-on-upstream](items/close-check-rumi-item-20261109-113030-f458-claude-allow-click-binaries-corrupted-on-upstream.md) |
 | 2026-12-01 | 二進位檔經 git-sync-upload-ahead 同步後損毀：根因是 wrapper 把 blob 當 UTF-8 文字改寫（PNG／exe 在上游已壞）（looks-done，待負責專案確認封存） | [close-check-rumi-item-20261109-122300-a91c-git-sync-upload-ahead-text-normalizes-binary-blobs](items/close-check-rumi-item-20261109-122300-a91c-git-sync-upload-ahead-text-normalizes-binary-blobs.md) |
-| 2026-12-01 | claude-allow-click 好的 v7 版 exe 已部署到 10206-DT-016 桌面，新彈窗實測與 v8 樣板仍待在出現新彈窗的機器上做 | [close-check-rumi-item-20261109-152500-b3d1-claude-allow-click-v7-exe-deployed-new-popup-test-pending](items/close-check-rumi-item-20261109-152500-b3d1-claude-allow-click-v7-exe-deployed-new-popup-test-pending.md) |
 | 2026-12-01 | synology-agent-script 的 archive-move 仍使用 Compress-Archive，超過 260 字元的路徑會失敗，尚無對應的維護待辦 | [close-check-rumi-item-20261109-152600-c4e8-archive-move-long-path-bug-still-in-script](items/close-check-rumi-item-20261109-152600-c4e8-archive-move-long-path-bug-still-in-script.md) |
 | 2026-12-01 | hook 的 synology-git-backend 常駐授權會放行整串複合指令，不只 backend 那一段 | [close-check-rumi-item-20261109-154200-6e2a-standing-auth-whitelists-whole-compound-command](items/close-check-rumi-item-20261109-154200-6e2a-standing-auth-whitelists-whole-compound-command.md) |
-| 2026-12-01 | 已用 bundle 關閉的分支又被推回三層（機制缺口） | [close-check-rumi-item-20261111-150434-ea9b-bundle-closed-branches-resurrected-by-prunestale](items/close-check-rumi-item-20261111-150434-ea9b-bundle-closed-branches-resurrected-by-prunestale.md) |
 | 2026-12-01 | git-sync-upload-ahead 一次上傳大批含 /items/ 路徑的檔案失敗，17 份 item 副本未發布且原因未查明 | [close-check-rumi-item-20261111-191500-c4d1-sgb-upload-ahead-large-items-batch-fails-17-copies-unpublished](items/close-check-rumi-item-20261111-191500-c4d1-sgb-upload-ahead-large-items-batch-fails-17-copies-unpublished.md) |
 | 2026-12-01 | 2026-11-17 步驟 3：git-fix 的 branch-absorb.py 對只含 `backup:` commit 的備份分支報「100% lines=0/0」，會把未吸收的他人快照判成已吸收 | [close-check-rumi-item-20261117-104511-4422-branch-absorb-backup-only-branch-reported-100-percent](items/close-check-rumi-item-20261117-104511-4422-branch-absorb-backup-only-branch-reported-100-percent.md) |
 | 2026-12-01 | 2026-11-17 步驟 1：synology-agent-script-maintain 的新待辦（遠端一致性檢查包裝腳本）因 LEFTOVER 誤報未發布，全文暫存於此 | [close-check-rumi-item-20261117-104511-618f-sasm-todo-remote-consistency-wrapper-blocked-by-leftover](items/close-check-rumi-item-20261117-104511-618f-sasm-todo-remote-consistency-wrapper-blocked-by-leftover.md) |
