@@ -28,3 +28,5 @@ source: /project-run todo-office-sheet-tid16-fail-collect-and-prevent-20261128 �
 1. 用 tid16 item 的 `## Baseline` 當起點，對每一項紅燈重跑，找出失敗原因並記在本 item。
 2. 修原因（測試環境、fixture 或產品訊息），不刪題、不併題、不標「不檢查」。
 3. 驗收：`run-offline` 與 `run-self-tests` 對 backend 資產都 exit 0。
+
+- 2026-12-16 重測（project-run sgb-queue-sheet-write-hangs 基準）：self-tests run=38 green=35 red=3，仍為 git-queue-fail-detail-v2330、git-queue-sheet-v2320（A1 publish with the queue on exit=1）、run-regression-pull-autostash。

@@ -69,3 +69,64 @@ WARN: git queue sheet unavailable (synoagentcli exit 1: {"success":false,"error"
 - 目標：queue sheet 的每個子請求加逾時，逾時印 FAIL 與下一步，不再無聲卡住；以 item 文末追加的發現為驗收線索，補自測。範圍只動 synology-git-backend 與其 tests；若需改 SPEC 條文，依 project-run 規則記進待裁決，不自行改。
 - 核心運作文件：`../STATE.md` 範疇段、`../Synology-git-backend-SPEC.md`；item 舊描述與它衝突時以它為準。
 - 排序：機制 G1（queue sheet 與鎖）的根，其他症狀（manual-ssh-bypass、lock-wait、orphan-rows）依賴它，應先做。
+
+## 目標 SPEC 改寫
+
+目標 SPEC：`project/synology-agent-script-maintain/Synology-git-backend-SPEC.md`
+
+新增條文草案（寫入 SPEC §11 之後新章節「12. 排隊逾時」，id `qs-1`）：
+
+- qs-1：呼叫經過排隊表與 NAS 鎖的 action（write、write-commit、publish、push-files、merge-ff 等）時，不管排隊表請求（讀列、更新列、心跳、放列）、排隊迴圈或對 NAS 的 ssh 連線卡在哪一步，整個呼叫都在 `-LockTimeoutSec` 到期後 30 秒內結束，印出 `FAIL` 並回傳 JSON（逾時回 LOCK_TIMEOUT）；排隊表不通照現行規則改走 SHEET_DOWN 只靠 NAS 鎖，仍受同一個上限約束。證據：自測用假的 synoagentcli 與假的 ssh 模擬無回應，呼叫在上限內印 `FAIL` 並回傳 JSON；`tests/` 該自測 GREEN。
+
+使用者本次指令原文：`todo-sgb-queue-sheet-write-hangs-no-timeout-20261215 30 秒`
+
+| clause | 使用者確認原話 |
+|---|---|
+| qs-1 | 30 秒 |
+
+| # | 使用者句子 | 對應 |
+|---|---|---|
+| 1 | todo-sgb-queue-sheet-write-hangs-no-timeout-20261215 | qs-1 |
+| 2 | 30 秒 | qs-1 |
+
+simply-1（提問理由）| no | 唯一缺出處的是「+30 秒」，已由使用者回覆「30 秒」補出處 | 其餘 yes
+
+## State Tracker
+
+- 目前步驟：B1 完成；下一步：B2 看門狗與測試（先寫 tests/queue-acquire-watchdog.tests.ps1 跑 RED）
+- branch 表（依序）：
+  - B1 SPEC 新增 §12 排隊逾時 qs-1 — COMPLETE（exec-20261216-sgb-b1-spec-qs-1，13 items）
+  - B2 測試樁：ssh-stub `SGB_STUB_HANG_MATCH`、`SGB_QUEUE_FAKE_HANG`、offline-fixture 環境變數名單 — 未開始
+  - B3 取得階段看門狗 + `tests/queue-acquire-watchdog.tests.ps1` — 未開始
+  - B4 SKILL.md / 版本字串 / spec-gate 基準無 NEW/STALE — 未開始
+- 待另開 item：釋放階段（merge-ff 收尾、Complete-SgbQueue、鎖釋放）無逾時
+
+## Session Log
+
+- 2026-12-16 使用者確認 qs-1 緩衝為 30 秒。根因線索（讀 code）：Invoke-SSH-Silent 的 ssh 無逾時；Enter-SgbQueue 的 continue 路徑略過逾時檢查；Invoke-SgbQCli 的 ReadToEndAsync().Result 無逾時。
+
+Label: spec-map
+Recorded command: powershell -NoProfile -File C:/Users/User/.claude/skills/project-run/script/check-spec-map.ps1 -ItemPath C:/Users/User/.claude/agent-space-rumi/project/synology-agent-script-maintain/items/todo-sgb-queue-sheet-write-hangs-no-timeout-20261215.md
+```text
+GREEN: target SPEC map is complete (1 changed clauses, 2 correspondence rows)
+```
+exit=0
+- PROJECT-RUN-MARK: start at=2026-12-16T18:26:25+08:00
+
+### 基準紀錄（2026-12-16，跑任何 branch 前）
+
+- `run-self-tests.ps1 -AssetPath skill/synology-git-backend`：`SELF-TESTS: run=38 green=35 red=3`，exit 1。
+  - RED `git-queue-fail-detail-v2330.ps1`（A1 publish with the queue on exit=1）
+  - RED `git-queue-sheet-v2320.ps1`（同一個 A1）
+  - RED `run-regression-pull-autostash.ps1`
+- `check_state_items_consistency.py project/synology-agent-script-maintain`：`LEFTOVER: items/README.md`（既有，另有 item `todo-check-state-leftover-flags-items-readme-20261216`）
+- 以上為本 run 之前就 RED，不擋本 run；修復另開 baseline-red item。
+
+### Reuse / Plan / 分支（execute-division，2026-12-16）
+
+- Reuse：沿用現有 `synology-git-backend.ps1`、`git-queue-sheet.ps1`、`tests/fixtures/offline-fixture.ps1`、`ssh-stub.ps1`，不新增資產；逾時以取得階段看門狗（C# Add-Type 執行緒，`LockTimeoutSec`+30 秒後印 FAIL＋JSON 並以 exit 2 結束）加在現有取得流程外。
+- 範圍決定：qs-1 只涵蓋取得排隊與鎖的階段；釋放階段卡住另開 item，不在本 run。
+- execute-target：`~/.claude/execute-targets/target-20261216-sgb-queue-acquire-timeout.json`（baseline ref 81583e4a）。
+- 分支：B1 SPEC §12 qs-1（文件分支，內容斷言先 RED）；B2 看門狗＋測試樁＋自我測試＋SKILL.md／版本字串（原 B2–B4 合併，因同檔同測試）。
+
+- 2026-12-16 B1：SPEC §12 qs-1 已寫入。因看門狗只覆蓋取得階段（整個呼叫若加總上限會誤殺正常的長發布），條文把「整個呼叫在上限後 30 秒內結束」窄化為「取得排隊與鎖的階段」；釋放階段卡住另開 item。內容斷言 `project/.../tests/spec-section-12-qs-1.tests.ps1` RED→GREEN。

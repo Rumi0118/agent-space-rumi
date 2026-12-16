@@ -200,3 +200,7 @@ Rule: before any change to `synology-git-backend.ps1` is published, run the scri
 - ob-3：消化者放鎖後再查一次表格，還有 pending 就再試取鎖，所以登記時試鎖失敗的那一筆不會被漏掉。證據：放鎖後仍有 pending 時再試取鎖一次。
 - ob-4：持鎖者每做完一個步驟就更新 heartbeat；持鎖者死掉（NAS 鎖的 owner 檔超過 600 秒沒更新）後，下一個來的登記或消化要求接手這把鎖並把 pending 的列消化完；持鎖者還活著（heartbeat 未過期）時不接手。證據：測試模擬死掉的持有者，登記一筆後該筆被消化完成；owner 檔剛更新時不接手、列維持 pending。
 - ob-5：持鎖者卡住很久、鎖已被別人接手後才恢復，它在下一個會改動 NAS 的步驟之前先檢查鎖還是不是自己的；不是就立即停手，回報 LOCK_LOST，不再開始新的步驟。從檢查完成到該步驟結束這段不保證不與新持有者重疊（backend 檔頭已記載的單步限制）。證據：測試讓鎖在持有者的步驟之間被換成別人的 token，該持有者下一個會改動的步驟沒有執行、回 LOCK_LOST、NAS 主樹沒被它改。
+
+## 12. 排隊逾時
+
+- qs-1：呼叫經過排隊表與 NAS 鎖的 action（write、write-commit、publish、push-files、merge-ff 等）時，取得排隊與鎖的階段不管卡在排隊表請求（讀列、更新列、心跳、放列）、排隊迴圈或對 NAS 的 ssh 連線哪一步，整個呼叫都在 `-LockTimeoutSec` 到期後 30 秒內結束，印出 `FAIL` 並回傳 JSON（逾時回 LOCK_TIMEOUT）；排隊表不通照現行規則改走 SHEET_DOWN 只靠 NAS 鎖，仍受同一個上限約束。證據：自測用假的 synoagentcli 與假的 ssh 模擬無回應，呼叫在上限內印 `FAIL` 並回傳 JSON；`skill/synology-git-backend/tests/queue-acquire-watchdog.tests.ps1` GREEN。

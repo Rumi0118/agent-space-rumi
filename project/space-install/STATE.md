@@ -34,6 +34,7 @@
 | [auto-project-run：補回 split-all 判定與 list_runnable.classify() 的交叉比對自測（原放在 agent-framework，已移出）](items/close-check-rumi-item-20261204-131700-d4e9-auto-project-run-classify-vs-split-all-cross-check.md) | pending（2026-12-04 /close-check-rumi 收尾；agent-framework f103777 移出個人交叉比對後個人側無對應自測） |
 | [新 session 一再讀不到 git.synology.inc 的 repo、不會用 synology-git-backend（含部署的 backend SKILL.md frontmatter 被指令輸出污染）](items/todo-space-install-sgb-cannot-read-git-synology-inc-repo-20261208.md) | pending（2026-12-08 使用者指示：在 space-install 時解決，目標是不再發生） |
 | [本機 MEMORY 需要留存的部分全部轉成 SKILL，讓多台電腦行為一致（個人項目）](items/todo-memory-to-skill-convergence-20261211.md) | pending（2026-12-11 使用者指示：先記錄，之後再考慮怎麼處理） |
+| [/auto-project-run 拿掉 --run 與 review 模式，改成「從專案挑一項 item 執行」](items/todo-auto-project-run-pick-one-item-no-run-flag-20261216.md) | pending（2026-12-16 使用者指示，用 /project-run 執行） |
 
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
