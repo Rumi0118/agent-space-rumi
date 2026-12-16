@@ -15,6 +15,7 @@
    - J-4 只用會失敗的 `merge-ff` 當區間內持鎖者，沒有覆蓋成功的區間內持鎖呼叫。
    - 版本號釘住的測試會讓自測變紅，`coverage-pass` 建 context 時要求測試全綠。
 6. 基線紅（2026-12-16，`todo-sgb-lock-holder-heartbeat-20261216` 基線）：自測 `realign-main-tree-behavior.ps1` 在 38 支中紅 1 支，訊息「modified the asset directory (a self-test only reads): ~upload-guard-audit.log」。單獨重跑同一支為綠。原因：自測期間別的 backend 呼叫（其他 session）同時寫入資產目錄下的執行期紀錄檔 `upload-guard-audit.log`，被「自測只讀」檢查當成改動。
+7. 持鎖 heartbeat 邊角（2026-12-16，`todo-sgb-lock-holder-heartbeat-20261216` 最終檢查第 2 輪備註，皆為改動前就有的行為）：(a) `write`／`write-commit` 的 mkdir ssh 步驟之後沒有 heartbeat，要到 scp 之後才更新（synology-git-backend.ps1 約 2152、2227 行）；(b) 最後一次呼叫的 heartbeat 可能在工作已完成時回報 LOCK_LOST；(c) publish 的 push try/catch 裡發生 LOCK_LOST 會印「push origin failed」警告；(d) `sync-local-clone` 以訊息包裝錯誤，會丟失 LOCK_LOST 型別。
 
 
 ## State Tracker
