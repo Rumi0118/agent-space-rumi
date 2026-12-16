@@ -920,6 +920,52 @@ CHECK-REFERENCES: exit=0 paths=23 files=60
 ```
 exit=0
 
+Label: red raw output hb2 rework
+Recorded command: C:\Program Files\Git\usr\bin\cat.exe C:/ClaudeCode/run-20261216/red-hb2r.log
+```text
+  ok   A-1 live holder: the request ends at once, exit 0
+  ok   A-2 live holder: the row stays pending
+  ok   A-3 live holder: the lock still belongs to it
+  ok   B-1 dead holder: the request exits 0
+  ok   B-2 dead holder: both rows are done with a published sha
+  ok   B-3 dead holder: upstream has both commits
+  ok   B-4 dead holder: the taken-over lock is released at the end
+  ok   C-1 a holder touches its owner file after a step
+  ok   C-2 an undisturbed holder ends COMPLETED
+  FAIL D-1 the holder answers FAILED LOCK_LOST with a non-zero exit exit=0 OK write: w.txt (from C:\Users\User\AppData\Local\Temp\sgb-offline-hbd-fb4379ce\w.txt) [remote size verified] |  | === git status (pre-commit) === |  | === classify -Paths (worktree/index/HEAD) === | === git add -A -- 'w.txt' === | === git commit === | [master 8e03260] write w |  1 file changed, 1 insertion(+) |  create mode 100644 w.txt |  | === git pull --rebase origin master === | From C:\Users\User\AppData\Local\Temp\sgb-offline-hbd-fb4379ce\upstream |  * branch            master     -> FETCH_HEAD | Current branch master is up to date. |  | === git push origin === | To C:\Users\User\AppData\Local\Temp\sgb-offline-hbd-fb4379ce\upstream.git |    d6d394f..8e03260  master -> master | OK push origin |  | === committed === | 8e03260 write w |  | ========================================== |   [POST-COMMIT JUDGMENT REMINDERS] |   Script cannot judge these -- Claude must: | ========================================== |  |   1. TODO UPDATE |      Does this commit resolve or advance a TODO item? |      - YES -> update the TODO (see todo-management SKILL) |      - NO  -> proceed | {"status":"COMPLETED","code":"OK","repo":"nas.test.invalid:/tmp/sgb-offline-hbd-fb4379ce/nas","branch":"master","action":"write-commit","requested_paths":["w.txt"],"commit":"8e03260bbbc0941b14da5c44f4e39e4a39187a52","published":true,"verified":true,"side_effects":["commit created in NAS working tree","pushed to origin (master)","uploaded w.txt to the NAS working tree and committed it"],"requires_user_authorization":false,"safe_next_action":"confirm with -Action verify-published"}
+  FAIL D-2 no commit step ran after the lock was lost ssh if mkdir '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas' 2>/dev/null; then   printf '%s' '10401-DT-010:10200:1797391009:oilhb5ea' > '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner'   echo ACQUIRED else   if [ ! -f '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner' ]; then     dir_age=$(( $(date +%s) - $(stat -c %Y '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas') ))     if [ "$dir_age" -gt 30 ]; then       rm -rf '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas'       mkdir -p '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas'       printf '%s' '10401-DT-010:10200:1797391009:oilhb5ea' > '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner'       echo STOLE_STALE:INITIALIZING_TIMEOUT     else       echo "BUSY:INITIALIZING:age=$dir_age"     fi   else     age=$(( $(date +%s) - $(stat -c %Y '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner') ))     if [ "$age" -gt 600 ]; then       old=$(cat '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner')       rm -rf '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas'       mkdir -p '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas'       printf '%s' '10401-DT-010:10200:1797391009:oilhb5ea' > '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner'       echo "STOLE_STALE:$old"     else       owner=$(cat '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner')       echo "BUSY:$owner:age=$age"     fi   fi fi // ssh sha256sum '/tmp/sgb-offline-hbd-fb4379ce/nas/w.txt' 2>/dev/null | awk '{print $1}' // ssh cd /tmp/sgb-offline-hbd-fb4379ce/nas && git 'symbolic-ref' '--short' '-q' 'HEAD' 2>&1 // ssh cd /tmp/sgb-offline-hbd-fb4379ce/nas && git 'fetch' '-q' 'origin' 'master' 2>&1 // ssh cd /tmp/sgb-offline-hbd-fb4379ce/nas && git 'rev-parse' '--verify' '-q' 'FETCH_HEAD^{commit}' 2>&1 // ssh cd /tmp/sgb-offline-hbd-fb4379ce/nas && git 'rev-parse' '--verify' '-q' 'd6d394fa33b1f00aa3d5e6517261e6f250e82fee:w.txt' 2>&1 // ssh mkdir -p '/tmp/sgb-offline-hbd-fb4379ce/nas' // scp C:\Users\User\AppData\Local\Temp\sgb-offline-hbd-fb4379ce\w.txt stub@nas.test.invalid:/tmp/sgb-offline-hbd-fb4379ce/nas/w.txt // ssh stat -c %s '/tmp/sgb-offline-hbd-fb4379ce/nas/w.txt' 2>/dev/null // ssh if [ -f '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner' ] && [ "$(cat '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner')" = '10401-DT-010:10200:1797391009:oilhb5ea' ]; then touch '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner'; fi // ssh cd /tmp/sgb-offline-hbd-fb4379ce/nas && git -c core.quotepath=false status --short --untracked-files=all // ssh if [ -f '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner' ] && [ "$(cat '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner')" = '10401-DT-010:10200:1797391009:oilhb5ea' ]; then touch '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner'; fi // ssh cd /tmp/sgb-offline-hbd-fb4379ce/nas && w=0; [ -e 'w.txt' ] && w=1; i=$(git ls-files -- 'w.txt' | head -c1); h=$(git ls-tree --name-only HEAD -- 'w.txt' 2>/dev/null | head -c1); echo ${w}:${i:+1}:${h:+1}: 'w.txt' // ssh cd /tmp/sgb-offline-hbd-fb4379ce/nas && git add -A -- 'w.txt' // ssh if [ -f '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner' ] && [ "$(cat '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner')" = '10401-DT-010:10200:1797391009:oilhb5ea' ]; then touch '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner'; fi // scp C:\Users\User\AppData\Local\Temp\sgb-commit-msg-10200.txt stub@nas.test.invalid:/tmp/sgb-commit-msg-10200.txt // ssh cd /tmp/sgb-offline-hbd-fb4379ce/nas && git diff --quiet 'HEAD' -- 'w.txt'; echo sgb-rc=$? // ssh cd /tmp/sgb-offline-hbd-fb4379ce/nas && git commit -F /tmp/sgb-commit-msg-10200.txt -- 'w.txt' // ssh cd /tmp/sgb-offline-hbd-fb4379ce/nas && git rev-parse HEAD // ssh if [ -f '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner' ] && [ "$(cat '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner')" = '10401-DT-010:10200:1797391009:oilhb5ea' ]; then touch '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner'; fi // ssh cd /tmp/sgb-offline-hbd-fb4379ce/nas && git -c core.quotepath=false diff --cached --name-only // ssh cd /tmp/sgb-offline-hbd-fb4379ce/nas && git symbolic-ref -q HEAD | sed 's#^refs/heads/##' // ssh cd /tmp/sgb-offline-hbd-fb4379ce/nas && git ls-remote --heads origin refs/heads/'master' | wc -l // ssh cd /tmp/sgb-offline-hbd-fb4379ce/nas && git status --porcelain --untracked-files=no // ssh cd /tmp/sgb-offline-hbd-fb4379ce/nas && git pull --rebase origin 'master' // ssh if [ -f '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner' ] && [ "$(cat '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner')" = '10401-DT-010:10200:1797391009:oilhb5ea' ]; then touch '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner'; fi // ssh cd /tmp/sgb-offline-hbd-fb4379ce/nas && git push origin 'master' // ssh if [ -f '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner' ] && [ "$(cat '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner')" = '10401-DT-010:10200:1797391009:oilhb5ea' ]; then touch '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner'; fi // ssh cd /tmp/sgb-offline-hbd-fb4379ce/nas && git rev-parse HEAD // ssh cd /tmp/sgb-offline-hbd-fb4379ce/nas && git ls-remote origin refs/heads/'master' // ssh cd /tmp/sgb-offline-hbd-fb4379ce/nas && git log -1 --oneline // ssh rm -f /tmp/sgb-commit-msg-10200.txt /tmp/sgb-commit-msg-10200.txt.paths // ssh if [ -f '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner' ] && [ "$(cat '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas/owner')" = '10401-DT-010:10200:1797391009:oilhb5ea' ]; then rm -rf '/tmp/.sgb-lock-_tmp_sgb_offline_hbd_fb4379ce_nas'; fi
+  FAIL D-3 the NAS main tree HEAD is unchanged d6d394fa33b1f00aa3d5e6517261e6f250e82fee 8e03260bbbc0941b14da5c44f4e39e4a39187a52
+  FAIL D-5 the commit step did not run: w.txt is not in the NAS HEAD tree README.md w.txt
+  ok   D-4 the new holder keeps the lock (the old holder does not release it)
+FAIL: 4 check(s) failed
+exit=1
+```
+exit=0
+
+Label: green raw output hb2 rework
+Recorded command: C:\Program Files\Git\usr\bin\cat.exe C:/ClaudeCode/run-20261216/green-hb2r.log
+```text
+  ok   A-1 live holder: the request ends at once, exit 0
+  ok   A-2 live holder: the row stays pending
+  ok   A-3 live holder: the lock still belongs to it
+  ok   B-1 dead holder: the request exits 0
+  ok   B-2 dead holder: both rows are done with a published sha
+  ok   B-3 dead holder: upstream has both commits
+  ok   B-4 dead holder: the taken-over lock is released at the end
+  ok   C-1 a holder touches its owner file after a step
+  ok   C-2 an undisturbed holder ends COMPLETED
+  ok   D-1 the holder answers FAILED LOCK_LOST with a non-zero exit
+  ok   D-2 no commit step ran after the lock was lost
+  ok   D-3 the NAS main tree HEAD is unchanged
+  ok   D-5 the commit step did not run: w.txt is not in the NAS HEAD tree
+  ok   D-4 the new holder keeps the lock (the old holder does not release it)
+LOCK-HOLDER-HEARTBEAT-TESTS: all ok
+exit=0
+```
+exit=0
+
+
+
 ## Baseline record
 
 Before the first branch (recorded above as hb-baseline-self-tests and hb-baseline-consistency): SELF-TESTS: run=38 green=37 red=1; the one red (realign-main-tree-behavior.ps1) is the concurrent-session runtime log write, filed as point 6 of todo-sgb-outbox-test-residue-20261215; it passed alone. check-state-items-consistency: exit=0.

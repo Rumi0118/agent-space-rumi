@@ -100,7 +100,7 @@ $fxD = New-OfflineFixture -SeedFiles @{ 'README.md' = "seed`n" } -Name 'hbd'
 try {
     $qeD = @{ SGB_QUEUE_FAKE_FILE = (Join-Path $fxD.Root 'd-sheet.json'); SGB_QUEUE_POLL_SEC = '1'; SGB_QUEUE_BACKLOG = (Join-Path $fxD.Root 'd-backlog.jsonl') }
     # the other session takes the lock between two steps of the holder: the hook swaps the owner token just before the holder's
-    # first heartbeat / ownership probe runs
+    # first heartbeat / ownership probe runs (write-commit: upload, heartbeat, then the commit step that must not run)
     $bash = Get-OfflineGitBash
     $dir = Get-LockDirName $fxD
     $hook = Join-Path $fxD.Root 'swap.ps1'
@@ -109,13 +109,15 @@ try {
     $envD['SGB_STUB_HOOK_MATCH'] = "touch '[^']*owner'"; $envD['SGB_STUB_HOOK_FILE'] = $hook
     $headBefore = [string]@(Invoke-OfflineGit $fxD.Nas rev-parse HEAD)[0]
     $lfD = Join-Path $fxD.Root 'w.txt'; [IO.File]::WriteAllText($lfD, "written`n")
-    $rD = Invoke-FixtureBackend -Fixture $fxD -Backend $backend -Action write -BackendArgs @('-RemotePath', 'w.txt', '-LocalFile', $lfD, '-Message', 'write w') -Env $envD
+    $rD = Invoke-FixtureBackend -Fixture $fxD -Backend $backend -Action write-commit -BackendArgs @('-RemotePath', 'w.txt', '-LocalFile', $lfD, '-Message', 'write w') -Env $envD
     $resD = @(Get-Results $rD)[-1]
     $callsD = @(Get-FixtureStubCalls $fxD)
     $headAfter = [string]@(Invoke-OfflineGit $fxD.Nas rev-parse HEAD)[0]
     Check 'D-1 the holder answers FAILED LOCK_LOST with a non-zero exit' ($rD.ExitCode -ne 0 -and $resD -and $resD.status -eq 'FAILED' -and $resD.code -eq 'LOCK_LOST') "exit=$($rD.ExitCode) $(Txt $rD)"
     Check 'D-2 no commit step ran after the lock was lost' (@($callsD | Where-Object { $_ -match 'git commit|git add' }).Count -eq 0) ($callsD -join ' // ')
     Check 'D-3 the NAS main tree HEAD is unchanged' ($headBefore -eq $headAfter) "$headBefore $headAfter"
+    $lsD = @(Invoke-OfflineGit $fxD.Nas ls-tree --name-only HEAD) -join ' '
+    Check 'D-5 the commit step did not run: w.txt is not in the NAS HEAD tree' ($lsD -notmatch 'w\.txt') $lsD
     Check 'D-4 the new holder keeps the lock (the old holder does not release it)' ((Get-OwnerText $fxD) -eq 'taker-over:2:2:efgh5678') (Get-OwnerText $fxD)
 } finally { Remove-OfflineFixture $fxD }
 
