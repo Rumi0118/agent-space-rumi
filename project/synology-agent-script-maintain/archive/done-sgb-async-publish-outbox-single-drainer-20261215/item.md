@@ -1193,12 +1193,7 @@ ORPHANED: items/todo-manual-ssh-bypass-when-backend-write-hangs-20261215.md
 COUNT-MISMATCH: 待辦索引表（88 項） header=88 rows=90
 ```
 exit=1
-
-
-
-
-
-
+- PROJECT-RUN-MARK: end kind=DONE at=2026-12-15T22:42:40+08:00
 
 ## 第 1 輪重做提示
 
