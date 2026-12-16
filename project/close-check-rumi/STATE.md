@@ -498,6 +498,7 @@
 | [git-fix 沒有規定另一個 session 正在主分支上跑時怎麼處理（agent-workspace 本輪未對齊）](items/close-check-rumi-item-20261215-183500-a7f1-git-fix-no-rule-for-active-session-on-main-clone.md) | pending |
 | [backup-repos.ps1 把 agent-framework／agent-space-rumi 多存一份到 rumihome 時認證失敗](items/close-check-rumi-item-20261215-220645-9c3e-backup-repos-rumihome-copy-auth-fail.md) | pending |
 | [2026-12-15 收尾對齊時存下的三個 backup/pre-sync-* 分支（他人未發布 WIP）](items/close-check-rumi-item-20261215-224800-a7c3-pre-sync-backup-branches-others-wip.md) | pending |
+| [2026-12-16 收尾對齊時存下的三個 backup/pre-sync-* 分支（framework／knowledge／workspace，他人未發布內容）](items/close-check-rumi-item-20261216-130900-a4e2-backup-pre-sync-branches-20261216.md) | pending |
 | [2026-12-15 收尾留下的 .trash 複本與 tmp-awm 暫存待清理](items/close-check-rumi-item-20261215-224900-5be2-trash-20261215-copies-and-tmp-awm-to-clean.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
