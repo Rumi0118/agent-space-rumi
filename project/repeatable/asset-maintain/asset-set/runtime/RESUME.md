@@ -18,7 +18,7 @@
 ## 已知未處理項
 
 - **`skills/execute-item/hooks/` 未在 `settings.json` 註冊**——沿用 R 側「hooks 出貨但不預設啟用」的原則，啟用 PreToolUse 硬擋是另一個需要明確確認的後續決定，本次刻意不做。
-- **`project/repeatable/asset-maintain/asset-set/agent/PROJECT.md`「已知差異」段落已過期**——該段落是升版前寫的差異盤點，現在三個 skill 都已升版，內容已成歷史記錄；下次有人讀這個專案時應該先確認現況（`skills/*/SKILL.md` 的 `version:` 欄位）而非直接採信該段落數字。
+- **`project/repeatable/asset-maintain/asset-set/SPEC.md`「已知差異」段落已過期**——該段落是升版前寫的差異盤點，現在三個 skill 都已升版，內容已成歷史記錄；下次有人讀這個專案時應該先確認現況（`skills/*/SKILL.md` 的 `version:` 欄位）而非直接採信該段落數字。
 
 ## 相關
 

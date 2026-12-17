@@ -1,8 +1,3 @@
----
-kind: project
-snapshot_date: 2026-09-08
----
-
 # PROJECT — 治理規則本體
 
 > 移植自 `R:\claude-skills\02-project\repeatable\asset-maintain\asset-set\README.md`（2026-09-08 快照），依 workflow-backup 現況調整。R 版原文是扁平目的性條目清單（無次段落結構）；本檔保留同樣的扁平條列形式，只調整內容以符合本倉庫慣例。
@@ -27,17 +22,6 @@ snapshot_date: 2026-09-08
 - coverage-pass 的驗證範圍必須完整覆蓋本次實際修改到的目標（所有被改動的檔案/欄位/規則），不能只驗證聲稱要改的子集或挑容易驗的部分；任何被實際修改但未被涵蓋進驗證範圍的部分，須列為 coverage-pass 的 FAIL 項
 - 若本次修改的 asset 透過 `[[slug]]`、委派、繼承或明文引用關聯使用到其他 SKILL，coverage-pass 必須連同覆蓋這些關聯 SKILL 本身宣告的規則，逐項重新驗證它們在本次修改後依然被滿足，不能只驗證被直接修改的 asset 本身而略過關聯規則；此項檢查不得因範圍看似超出本次修改而被省略或跳過，漏驗屬阻斷性落差，須列為 coverage-pass 的 FAIL 項
 - 過程中浮現的踩雷與非顯而易見的注意事項記錄到個人 LLM wiki（`/wiki-save` 寫入 `llm-wiki/inbox/`），不留在本專案檔案內、也不留在 asset 自己的檔案內（`skills/{asset-set,execute-division,execute-item}` 三個 skill 升版後不再使用 `KNOWLEDGE.md`，見下方「已知差異」）
-
-## 已知差異（2026-09-08 盤點時的快照 — 已執行完成，本段為歷史記錄，不代表現況）
-
-> **2026-09-08 更新**：以下差異已全數執行完成（`execute-division` v0.5.0、`asset-set` v0.10.0、`execute-item` v0.8.0，KNOWLEDGE.md 已遷移進 wiki），見 `runtime/RESUME.md`。本段保留原文供追溯，讀者要確認現況請直接看各 skill `SKILL.md` 的 `version:` 欄位，不要採信本段數字。
-
-以下規則在 R 現行版本（`asset-set` v0.10.0）已生效，但 workflow-backup 的 `skills/{asset-set,execute-division,execute-item}` 三個 skill 本體**尚未升版**（目前分別是 v0.7.5／v0.4.0／v0.7.0），本專案的治理規則已依 R 現行版本撰寫，執行時請注意規則與現況的落差：
-
-- **`KNOWLEDGE.md` 已退役**：R 側改用「個人 LLM wiki + `/wiki-save`」承載踩雷記錄，三個 skill 的 README/SKILL.md 都已同步。我方三個 skill 目前仍有 `KNOWLEDGE.md`（`asset-set` 50 行、`execute-division` 27 行、`execute-item` 34 行，合計約 18+ 條記錄），升版時需先遷移進 `llm-wiki/wiki/`（新建對應頁面，目前不存在）才能刪除，不可直接砍。
-- **`asset-set` kind 必要檔從 4 份降為 3 份**（拿掉 `KNOWLEDGE.md`）；新增 `tests/self/*.ps1` regression suite 規則（每條 README bullet 一份，由 `execute-item` 建立維護）；腳本規則從「不含 CJK」加嚴為「純 ASCII」；新增 desktop-tool `dist/` 資料夾慣例；新增腳本用環境變數解析機器特定路徑的規則。
-- **`execute-item` 新增三個 design 階段 gate**：Authority-source inclusion（防「使用者說『依 X』但 X 的 README 沒被排進 coverage」）、Asset-shape basename detection（防「新建 asset 或依過期 plan 執行時 asset-set 規範被跳過」）、Asset self-test persistence（coverage verification 產出的 script 必須落地成 `tests/self/*.ps1` 永久保留）；新增 `script/coverage-pass.ps1` 把 coverage 檢查機械化（我方目前只有 `script/verify-asset-set-compliance.ps1`）。
-- 完整差異清單、版本對照表見本專案所屬的上層追蹤專案：`project/one-shot/20260907-apply-claude-skills-workflow/runtime/RESUME.md`「待辦 5」小節。
 
 ## Boundary
 
