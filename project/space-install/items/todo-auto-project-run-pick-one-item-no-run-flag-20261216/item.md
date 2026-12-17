@@ -549,3 +549,32 @@ qa-10 | yes | evidence: python.exe -I tests/command_refs_test.py Ran 6 tests OK 
 
 Verdict: CONTINUE (round 2, no on qa-1; record gaps (fill them in yourself): qa-1)
 Script output (exit 1): CONTINUE: round 2, no on qa-1; record gaps (fill them in yourself): qa-1; redo only the branches owning the no questions, then a new fresh agent reruns the whole final check and its lines are recorded here
+
+### Final check round 3
+
+```text
+qa-1 | yes | evidence: item.md:20-24 and :30-35 at HEAD plus pre-run commit b6476d8e; 9-row correspondence table item.md:39-49; b6476d8e State Tracker line 52 records C1-C4 confirmed (AskUserQuestion answer 確認); USER-PROMPT.md 2026-12-16 section; README.md:7-10 covers C1-C4; the unconfirmed test-count clause is gone (commit 78934989) | deviation:
+qa-2 | yes | evidence: item.md:57-60 both branches COMPLETE; item _audit.log lines 1-2 asset-docs and command-cleanup COMPLETE; C:/Users/User/.claude/executions/_audit.log:409-410 identical | deviation:
+qa-3 | no | evidence: HEAD was 61212f1c because the clone was reset to origin/master mid-review (git reflog HEAD@{2} branch: Reset to origin/master); at that HEAD tests/command_refs_test.py and self-test-b4..b7.ps1 have non-ASCII bytes; asset-set SKILL.md:238-239 requires pure ASCII under tests/ | deviation: the ASCII fix commit 2e44408e was not in HEAD (only on backup/pre-sync-20261217-104158-commits2); item.md at HEAD had no self-tests-round2-ascii record
+qa-4 | no | evidence: git show HEAD:skill/auto-project-run/README.md line 10 still ends with the test-count clause that is in none of C1-C4; commit 78934989 removed it but was not in HEAD | deviation: the clause is a change outside the C1-C4 scope at that HEAD
+qa-5 | yes | evidence: git show HEAD:project/space-install/STATE.md line 37 links items/todo-auto-project-run-pick-one-item-no-run-flag-20261216/item.md with status pending; git ls-tree HEAD shows only the folder and the old single file is gone; commit 1c67b5e0 | deviation:
+qa-6 | yes | evidence: git diff da7f743c..HEAD over changed.txt deletes 877 lines and adds 157; the only added mechanisms are tests/self/self-test-b4..b7.ps1 one per README bullet (asset-set SKILL.md:217); item.md Session Log SELF-TESTS: run=4 green=4 red=0, SELF-TESTS-EXIT: 0, CHECK-REFERENCES: exit=0 paths=15 files=24 | deviation:
+qa-7 | yes | evidence: commands/auto-project-run.md at HEAD:8, :25, :27-:34, :49, :53; git grep -nE -- '--run|review-[0-9]|run-[0-9]' exit 1; USER-PROMPT.md:346-359 | deviation:
+qa-8 | yes | evidence: git ls-tree -r --name-only HEAD skill/auto-project-run lists no script/ or hooks/; hooks-to-ensure.json at HEAD has three permission-lifecycle ids; commands/auto-project-run.md:38,:40,:46; item.md Session Log ensure-hooks-check exit=0 | deviation:
+qa-9 | yes | evidence: HEAD file list has no archive_item.py or check_archive_prefixes.py; both exist in skills/project-run/script/; project-run SKILL.md:102,:107; USER-PROMPT.md:211-222; self-test-b6.ps1:11-13 | deviation:
+qa-10 | yes | evidence: tests/command_refs_test.py:28-64 has 6 tests; self-test-b7.ps1:10-12 runs it; item.md Session Log self-tests-round2-readme-trim SELF-TESTS: run=4 green=4 red=0, SELF-TESTS-EXIT: 0 | deviation:
+```
+
+Verdict: CYCLE-END (round 3, no on qa-3,qa-4; (a) the no count (2) is not lower than the previous round's (0); (c) qa-3,qa-4 was yes and is now no)
+Script output (exit 4): CYCLE-END: round 3, no on qa-3,qa-4; (a) the no count (2) is not lower than the previous round's (0); (c) qa-3,qa-4 was yes and is now no; this cycle has ended (SPEC section 5)
+NEXT: write a non-empty '## Handoff record' section in the item (each round's result and reason, one 'Tried: <approach>' line per approach tried, the suggested next step); then a new agent runs record-gate-round.ps1 -Approach <an approach not tried yet>, redoes the branches owning the no questions and reruns the whole final check; do not judge this rule not applicable
+
+Takeover cycle 1 started. Approach: publish first then reviewers read only the published commit hash through git show so a later clone reset cannot change what is reviewed
+
+## Handoff record
+
+- Round 1: no on qa-3 (non-ASCII in tests), qa-5 (STATE link to old single file); both fixed in commits 2e44408e and 1c67b5e0.
+- Round 2: no on qa-1 (README test-count clause had no user confirmation); fixed by removing it (78934989) and recording the C1-C4 confirmation words (66433ec6).
+- Round 3: no on qa-3, qa-4; cause: another session ran "Reset to origin/master" on the local clone during the review, so the reviewer read a HEAD (61212f1c) without my four unpublished commits. The product was restored by commit 3e7125ee (same content as 61e19a4a..66433ec6, from backup/pre-sync-20261217-104158-commits2) and published as bb063493. That publish also uploaded one staged file of the other session (project/synology-agent-script-maintain/items/todo-sgb-queue-sheet-write-hangs-no-timeout-20261215/item.md, 14 lines); it is theirs and was not edited by this run.
+- Tried: reviewers read the local clone HEAD while unpublished commits sat only in the local clone
+- Suggested next step: publish first, then give each reviewer the published commit hash and have it read files only through git show at that hash (git -C <clone> show <hash>:<path>), so a later reset of the clone cannot change what is reviewed; then rerun the whole final check.
