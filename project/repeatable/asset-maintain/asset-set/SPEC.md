@@ -7,7 +7,7 @@
 - 本專案只管「asset 本體怎麼做對」，不管 `_registry` 那條線（`skills/_inbox/` → `/skill-ingest` → `/skill-promote` 分類定案流程），也不管 SKILL 內容本身的寫作規範（那是 `meta-skill-writing-guide` 的職責）
 - 每個經手的 asset 最終都符合其 kind 對應的檔案規格（functional / knowledge / project，見 `skills/asset-set/SKILL.md`）
 - 每個經手的 asset 都能明確歸類到既有的 class（skill / command / subagent / script / cowork-skill / plugin / desktop-tool / knowledge），無法歸類時先停下確認
-- **新增或合併一個 skill 時，依 `TAXONOMY.md` 的扁平命名規則放置**（`skills/<category>-<name>/SKILL.md`）；不確定該用哪個分類前綴、或懷疑需要建立新的命名慣例時，先問 `meta-skill-taxonomy`，不擅自發明新前綴風格
+- **新增或合併一個 skill 時，依扁平命名規則放置**（`skills/<category>-<name>/SKILL.md`）；不確定該用哪個分類前綴、或懷疑需要建立新的命名慣例時，先問 `meta-skill-taxonomy`，不擅自發明新前綴風格
 - 新增一個 SKILL 時，先判斷其分類前綴是否已明確：明確時直接落地到對應命名；格式或分類不確定的新草稿，先進 `skills/_inbox/`，走 `/skill-ingest` → `/skill-promote` 分類流程定案（屬 `_registry` 線，不是本專案職責），本專案只接手已定案（`DISPOSITION` 已標注）的項目執行落地，不越權自行判斷分類
 - 稽核或比對任何既有 asset 時，先直接用檔案系統檢查（如 `Glob`/`ls`）確認其 canonical local path（依其 class 對應的落地位置判斷，不僅限於 skill 類別的 `~/.claude/skills/<name>/`）確實存在於本機，此為進行任何 diff 之前的獨立必要前提；local 端完全缺席（尚未部署/尚未落地）與「內容不一致」是兩種不同的失敗模式，前者必須產生一條會 FAIL 的獨立檢查項，不能被下一條「不一致時由人決定」的規則吸收掩蓋而被跳過
 - local canonical（`~/.claude/skills/<name>/`）與 remote 備份（GitHub 上對應的 repo）內容不一致時，先跑雙向 diff 攤開差異，由人決定以哪一份為準；不預設任一方自動優先
@@ -19,7 +19,7 @@
 - 新增資產時若同分類前綴下已有結構相近的既有資產，優先沿用其命名先例，不擅自另創新命名風格；找不到先例才自行定案並在執行紀錄中說明理由
 - coverage-pass 的驗證範圍必須完整覆蓋本次實際修改到的目標（所有被改動的檔案/欄位/規則），不能只驗證聲稱要改的子集或挑容易驗的部分；任何被實際修改但未被涵蓋進驗證範圍的部分，須列為 coverage-pass 的 FAIL 項
 - 若本次修改的 asset 透過 `[[slug]]`、委派、繼承或明文引用關聯使用到其他 SKILL，coverage-pass 必須連同覆蓋這些關聯 SKILL 本身宣告的規則，逐項重新驗證它們在本次修改後依然被滿足，不能只驗證被直接修改的 asset 本身而略過關聯規則；此項檢查不得因範圍看似超出本次修改而被省略或跳過，漏驗屬阻斷性落差，須列為 coverage-pass 的 FAIL 項
-- 過程中浮現的踩雷與非顯而易見的注意事項記錄到個人 LLM wiki（`/wiki-save` 寫入 `llm-wiki/inbox/`），不留在本專案檔案內、也不留在 asset 自己的檔案內（`skills/{asset-set,execute-division,execute-item}` 三個 skill 升版後不再使用 `KNOWLEDGE.md`）
+- 過程中浮現的踩雷與非顯而易見的注意事項記錄到個人 LLM wiki（`/wiki-save` 寫入 wiki 的 inbox），不留在本專案檔案內、也不留在 asset 自己的檔案內
 
 ## Boundary
 
