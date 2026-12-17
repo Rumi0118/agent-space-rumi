@@ -35,3 +35,17 @@ R:\claude-skills\02-project\repeatable\asset-maintain\asset-set 的即時內容�
   > agent/PROJECT.md（本次移植時的翻譯結果）
   > runtime/PROCESS_LOG.md 的歷史判斷
 ```
+
+## 待辦索引（items）
+
+| item | 內容 |
+|---|---|
+| [items/todo-skill-reorganize-with-new-asset-set.md](items/todo-skill-reorganize-with-new-asset-set.md) | Skill 用新版 /asset-set 重新整理 |
+| [items/todo-project-systematize-all.md](items/todo-project-systematize-all.md) | 每個 project 用 /project-systematize 整理 |
+| [items/todo-agent-knowledge-classify.md](items/todo-agent-knowledge-classify.md) | agent-knowledge 資料夾分類整理 |
+| [items/todo-space-rumi-project-classify.md](items/todo-space-rumi-project-classify.md) | agent-space-rumi/project 資料夾分類整理 |
+| [items/todo-archived-folder.md](items/todo-archived-folder.md) | 封存內容集中到 archived/ |
+| [items/todo-repos-full-backup-to-nas.md](items/todo-repos-full-backup-to-nas.md) | 三個 repo 完整備份到 NAS |
+| [items/todo-oldata-claude-archive-consolidate.md](items/todo-oldata-claude-archive-consolidate.md) | NAS 舊備份整理並防再散亂 |
+
+item 內的 NAS 位址以 `<NAS-SMB>` 表示，實際值只在本機 `asset-maintain/machine-env/ENV.md`（不進 repo）。

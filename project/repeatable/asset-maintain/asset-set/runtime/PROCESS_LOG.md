@@ -53,3 +53,18 @@
 - 未在 `settings.json` 註冊 `execute-item` 的 PreToolUse hook（沿用 R 側「出貨但不啟用」原則，啟用是需要另外明確確認的決定）。
 - 未把三個 skill 升版後的內容 push 到 GitHub/NAS 遠端——只在本機 commit。
 - 未重新確認 `project/repeatable/asset-maintain/asset-set/agent/PROJECT.md`「已知差異」段落內容，該段落現在已經過期（升版前寫的），已在 RESUME.md 記錄這個已知的文件過期狀態，留給下次讀這個專案的人注意，本次未動手更正該段落本身。
+
+## 2026-12-18 環境整理（三個 repo 改用、個資清理）
+
+**做了**
+- agent-framework、agent-knowledge、agent-space-rumi 成為唯一資產來源；workflow-backup 停用並卸載（CLAUDE.md「資產來源」）。
+- 本機 project 搬進 agent-space-rumi/project/，已推送 GitHub。
+- agent-knowledge 個資清理：email、保單號、NAS 位址／網域、使用者名、Sheet 網址與所有具體路徑換成 `<占位符>`（asset-set 第 4 節）；對照表放 `asset-maintain/machine-env/`（INDEX + ENV，ENV 已加入 .gitignore，只在本機）。
+- game-fix 的 history 與 CHANGELOG 原文搬到 `game-automation/game-fix/skill-history/`。
+- 退役 todo-management、todo-claude-scope-tag、todo-google-tasks-sync（使用者裁示；功能棄用，無接手者）；被改動的 SKILL.md 已升版。
+- agent-knowledge 本機歷史重寫成單一乾淨 commit 後推送；舊本機 master 分支需使用者手動刪除（hook 擋 `branch -D`）。
+- 獨立 simply-check 兩輪：第一輪 no（尚有具體路徑），修正後第二輪 yes。
+
+**沒有做的事 → 已記成 items**：skill 重整、project 整理、兩個 repo 分類、archived/、NAS 完整備份、OldData 整理（見 INDEX「待辦索引」）。
+
+**已知殘留**：`skills/_registry` 的索引與報告仍列已退役的 todo skill（框架自動產生，未手改）；NAS 上的 handoff 檔 `auto-project-run-...` 尚未第二輪 simply-check。
