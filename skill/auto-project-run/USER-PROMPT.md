@@ -342,3 +342,18 @@ AskUserQuestion「要走 /project-run 的 item，也要先讓本地佇列把工�
 > 我們要處理機制讓他不再這樣做
 
 對本資產的影響：`script/list_runnable.py` 最後多印一行 `NEXT:` 直接寫出下一步；`commands/auto-project-run.md` 的 run-1／run-2 指向該行，並新增一段說明每步結果寫回 item、自動壓縮後與下次 `--run` 都從 item 記錄接續；不新增 hook 或禁止句。
+
+## 2026-12-16（拿掉 --run 與 review，改成挑一項執行）
+
+> 幫我修改 /home/jenkins/agent-space-rumi/commands/auto-project-run.md 的行為
+> 原本是掃描全部
+> 然後 --run 是跑全部
+> 現在幫我改掉
+> --run 就拿掉
+> "/auto-project-run project" 就是從 project 裡面幫我挑一項 item 出來執行
+>
+> 把這件事情做成一個 ITEM
+> /home/jenkins/agent-space-rumi/project/space-install
+> 然後 /project-run 執行
+
+對本資產的影響：`/auto-project-run <專案>` 只從專案挑一項 item 執行，沒有 `--run` 與 review 模式；`script/list_runnable.py`、Stop hook 與其註冊、鎖定舊行為的自測一併移除。

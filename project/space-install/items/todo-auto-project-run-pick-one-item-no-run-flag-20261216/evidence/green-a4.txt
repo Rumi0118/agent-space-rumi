@@ -1,0 +1,2 @@
+GREEN: USER-PROMPT.md has a 2026-12-16 section
+GREEN: the section holds the user quote verbatim

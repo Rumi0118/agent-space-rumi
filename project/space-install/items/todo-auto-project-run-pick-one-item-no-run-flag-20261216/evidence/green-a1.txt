@@ -1,0 +1,6 @@
+GREEN: README names /auto-project-run <project> usage
+GREEN: README says it picks one item
+GREEN: README says the item runs through /project-run
+GREEN: README says it ends without looping
+GREEN: README cites the 2026-12-16 user ruling
+GREEN: README does not mention list_runnable or RUNNABLE

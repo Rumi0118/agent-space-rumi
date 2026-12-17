@@ -1,0 +1,4 @@
+== a3
+RED: SKILL.md version is v0.10.0
+RED: SKILL.md has no list_runnable / Stop hook / run mode text
+exit=1

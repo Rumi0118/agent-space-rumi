@@ -1,0 +1,8 @@
+== a1
+RED: README names /auto-project-run <project> usage
+RED: README says it picks one item
+GREEN: README says the item runs through /project-run
+RED: README says it ends without looping
+RED: README cites the 2026-12-16 user ruling
+RED: README does not mention list_runnable or RUNNABLE
+exit=1

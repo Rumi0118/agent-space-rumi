@@ -1,0 +1,4 @@
+GREEN: README keeps the archive-mechanics bullet pointing to agent-framework project-run
+GREEN: README names command_refs_test.py and tests/self
+GREEN: README has no Stop hook or hook registration text
+GREEN: README has exactly 4 goal bullets (found 4)

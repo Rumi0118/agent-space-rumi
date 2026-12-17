@@ -1,0 +1,2 @@
+GREEN: SKILL.md version is v0.10.0
+GREEN: SKILL.md has no list_runnable / Stop hook / run mode text

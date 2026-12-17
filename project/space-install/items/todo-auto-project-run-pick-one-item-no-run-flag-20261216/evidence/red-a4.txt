@@ -1,0 +1,4 @@
+== a4
+RED: USER-PROMPT.md has a 2026-12-16 section
+RED: the section holds the user quote verbatim
+exit=1

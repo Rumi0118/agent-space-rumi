@@ -1,47 +1,28 @@
 ---
 name: auto-project-run
-description: Script and Stop hook of the personal /auto-project-run command. Ships list_runnable.py, which lists the runnable items for run mode step run-1, and a Stop hook that keeps a --run going until RUNNABLE-COUNT 0. The archive mechanics live in [[project-run]].
-version: v0.9.0
+description: Documentation and tests of the personal /auto-project-run command, which picks one item from a project and runs it through /project-run. Ships no script and no hook. The archive mechanics live in [[project-run]].
+version: v0.10.0
 metadata:
-  asset_type: script
+  asset_type: skill
   asset_class: skill
   asset_kind: functional
 ---
 
 # auto-project-run
 
-Deterministic helper for the personal command `commands/auto-project-run.md`; shared mechanisms live in [[project-run]].
+Companion of the personal command `commands/auto-project-run.md`; shared mechanisms live in [[project-run]].
+
+## Behavior
+
+`/auto-project-run <project>` picks one pending item of the project (prefix `todo-`, `contract-`, `plan-`, `execute-` or `qa-`) by the ordering considerations in the command file, runs it through `/project-run`, commits and pushes only that item's files, and ends. It does not loop; the command has no `--run` argument and no review mode.
 
 ## Archiving and the prefix check
 
-The archive mechanics (`archive_item.py`, including `--base`, and `check_archive_prefixes.py`) are not shipped here: they belong to [[project-run]] (`skills/project-run/script/`, SKILL section 9), where `/project-run` closeout and `/auto-project-run` review-2 both use them.
-
-## list_runnable.py
-
-```
-python3 script/list_runnable.py <project-root> [--base <folder>]
-```
-
-Run mode step run-1. Read-only. Walks `items/` (base inferred from `STATE.md` links, or given by `--base`), takes every file-form `<prefix>-x.md` and folder-form `<prefix>-x/item.md` whose prefix is `todo-`, `contract-`, `plan-`, `execute-` or `qa-`, and classifies it by the item handoff sections defined in `commands/auto-project-run.md`:
-
-- `open-ruling`: a `- [ ]` line under a `## <U+5F85><U+88C1><U+6C7A>` heading.
-- `no-instruction`: no `## <U+57F7><U+884C><U+6307><U+793A>` heading with a segment title (a `#` heading line inside it, any level) lacking `<U+53D6><U+4EE3>`.
-- otherwise runnable.
-
-Output: `RUNNABLE <path>` or `SKIP <reason> <path>` per item, then `RUNNABLE-COUNT <N>`, then one guidance line `NEXT: <path>` (the first `RUNNABLE` path) or `NEXT: run-8` when the count is 0. Exit 0; 2 on bad arguments or a base that cannot be inferred.
-
-## hook-stop-auto-run-guard.ps1
-
-Stop hook, registered by the space repo's hook manifest and deployed by `/space-install`. Reads only the session transcript named in the hook input. It only counts the output of Bash tool calls whose command runs `list_runnable.py` (tool results are matched to their call by `tool_use_id`). When the last human-typed prompt is `/auto-project-run` with `--run` among its args and the last `RUNNABLE-COUNT <N>` line (a standalone line) printed by such a call since then is missing or not 0, it prints `{"decision":"block","reason":...}`; the reason names the next steps (run-4, run-6, run-7). Any other case prints nothing. A later human prompt releases it. It is independent of the shared [[project-run]] hooks and reads none of their files.
-
-## Provenance and limits
-
-- `list_runnable.py`: Python 3 standard library only. `hooks/hook-stop-auto-run-guard.ps1`: Windows PowerShell 5.1, reads only the transcript. Both pure ASCII, no machine paths.
-- The Stop hook does not look at `stop_hook_active`: run-7 keeps the run going without ending the turn, so short of `RUNNABLE-COUNT 0` only a new human prompt releases it. A count printed by any other command is ignored, and a non-zero count from `list_runnable.py` after a 0 blocks again, so a 0 printed on a broken partial copy is overridden by the next real run.
+The archive mechanics (`archive_item.py`, including `--base`, and `check_archive_prefixes.py`) are not shipped here: they belong to [[project-run]] (`skills/project-run/script/`, SKILL section 9), where the `/project-run` closeout uses them.
 
 ## Tests
 
-`python3 tests/list_runnable_test.py` (unittest, builds a throwaway project in a temp directory) and `python3 tests/command_refs_test.py` (checks `commands/auto-project-run.md` keeps routing to the shared mechanisms and this skill ships only `list_runnable.py` under `script/`). `tests/self/self-test-run-mode-stop-guard.ps1` feeds fake transcripts to the Stop hook.
+`python3 tests/command_refs_test.py` checks that `commands/auto-project-run.md` has no `--run`, review-N or run-N and routes to `/project-run`, and that this asset has no `script/` or `hooks/`. `tests/self/` holds one self-test per README goal bullet.
 
 ## Completion
 
