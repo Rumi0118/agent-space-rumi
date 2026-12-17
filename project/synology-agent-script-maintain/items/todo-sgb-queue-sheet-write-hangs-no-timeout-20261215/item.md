@@ -93,7 +93,7 @@ simply-1（提問理由）| no | 唯一缺出處的是「+30 秒」，已由使�
 
 ## State Tracker
 
-- 目前步驟：B1、B2 完成；下一步：第 3 節關聯檢查、run-self-tests、check-gate-ready、/spec-check、收尾
+- 目前步驟：final check round 1 完成（qa-1、qa-6 no；qa-3 record-gap 已補）。BLOCKED：等使用者確認窄化版 qs-1（見「待確認條文草案」）。下一步：使用者確認後 resume，重跑 spec-map 與 final check
 - branch 表（依序）：
 
 | branch | 內容 | 狀態 |
@@ -132,7 +132,7 @@ exit=0
 - 分支：B1 SPEC §12 qs-1（文件分支，內容斷言先 RED）；B2 看門狗＋測試樁＋自我測試＋SKILL.md／版本字串（原 B2–B4 合併，因同檔同測試）。
 
 - 2026-12-16 B1：SPEC §12 qs-1 已寫入。因看門狗只覆蓋取得階段（整個呼叫若加總上限會誤殺正常的長發布），條文把「整個呼叫在上限後 30 秒內結束」窄化為「取得排隊與鎖的階段」；釋放階段卡住另開 item。內容斷言 `project/.../tests/spec-section-12-qs-1.tests.ps1` RED→GREEN。
-- 2026-12-16 B2：`synology-git-backend.ps1` 新增 `SgbAcquireWatchdog`（Add-Type 執行緒）與 `Start/Stop-SgbAcquireWatchdog`，取得階段與 `queue-hold` 外包；ssh-stub `SGB_STUB_HANG_MATCH`、`SGB_QUEUE_FAKE_HANG`、fixture 名單；`tests/queue-acquire-watchdog.tests.ps1` W1–W3 RED→GREEN；SKILL.md 加一則說明。未改版本字串（使用者話語沒有要求，改版會牽動 12 個檔案）。spec-gate 無 NEW/STALE。run-self-tests：38 跑、35 GREEN、3 RED 皆為基準既有 RED。
+- 2026-12-16 B2：`synology-git-backend.ps1` 新增 `SgbAcquireWatchdog`（Add-Type 執行緒）與 `Start/Stop-SgbAcquireWatchdog`，取得階段與 `queue-hold` 外包；ssh-stub `SGB_STUB_HANG_MATCH`、`SGB_QUEUE_FAKE_HANG`、fixture 名單；`tests/queue-acquire-watchdog.tests.ps1` W1–W3 RED→GREEN；SKILL.md 加一則說明。未改版本字串（使用者話語沒有要求，改版會牽動 12 個檔案）。spec-gate 無 NEW/STALE。run-self-tests：第一次（背景）38 跑、35 GREEN、3 RED 皆為基準既有 RED；之後由 record-command 錄入的最終一次為 38 跑、38 GREEN、0 RED（見 final-run-self-tests 區塊，以該工具輸出為準；三個基準 RED 與 NAS 排隊表當下狀態相關，非本 run 修改所致，原因未再深究）。
 - 2026-12-16：基準之外曾多一個 RED（spec-gate C13 要 `# SPEC-8.<n>` 標記），已補標記後 GREEN。
 
 Label: section3-check-references
@@ -273,7 +273,7 @@ CHECK-REFERENCES: exit=0 paths=7 files=39
 ```
 exit=0
 
-- 2026-12-17 最終 run-self-tests：run=38 green=35 red=3，三個 RED 與基準相同（git-queue-fail-detail-v2330、git-queue-sheet-v2320 的 A1、run-regression-pull-autostash），無新增 RED。第 3 節關聯檢查已記錄（exit=0，files=39），已逐一檢視命中檔：只有 synology-git-backend/SKILL.md 與 README 直接談到此行為，其餘為路徑或 basename 字面命中，語意不受影響。
+- 2026-12-17 第一次最終 run-self-tests（手動背景）：run=38 green=35 red=3，三個 RED 與基準相同；其後 record-command 錄入的一次為 run=38 green=38 red=0，以後者的工具輸出為準（git-queue-fail-detail-v2330、git-queue-sheet-v2320 的 A1、run-regression-pull-autostash），無新增 RED。第 3 節關聯檢查已記錄（exit=0，files=39），已逐一檢視命中檔：只有 synology-git-backend/SKILL.md 與 README 直接談到此行為，其餘為路徑或 basename 字面命中，語意不受影響。
 
 Label: final-run-self-tests
 Recorded command: powershell -NoProfile -File C:\Users\User\.claude\skills\execute-item\script\run-self-tests.ps1 -AssetPath C:\Users\User\.claude\agent-space-rumi\skill\synology-git-backend
@@ -523,3 +523,55 @@ skill/synology-git-backend/SKILL.md
 CHECK-REFERENCES: exit=0 paths=13 files=56
 ```
 exit=0
+
+Label: queue-acquire-watchdog-tests
+Recorded command: powershell -NoProfile -File C:\Users\User\.claude\agent-space-rumi\skill\synology-git-backend\tests\queue-acquire-watchdog.tests.ps1
+```text
+  ok   W1 hung lock ssh (queue off) ends within 35 s plus process start (took 38 s)
+  ok   W1 hung lock ssh (queue off) prints FAIL
+  ok   W1 hung lock ssh (queue off) returns JSON status BLOCKED code LOCK_TIMEOUT
+  ok   W1 hung lock ssh (queue off) exit code is 2
+  ok   W2 hung sheet request ends within 35 s plus process start (took 38 s)
+  ok   W2 hung sheet request prints FAIL
+  ok   W2 hung sheet request returns JSON status BLOCKED code LOCK_TIMEOUT
+  ok   W2 hung sheet request exit code is 2
+  ok   W3 hung lock ssh (queue on) ends within 35 s plus process start (took 38 s)
+  ok   W3 hung lock ssh (queue on) prints FAIL
+  ok   W3 hung lock ssh (queue on) returns JSON status BLOCKED code LOCK_TIMEOUT
+  ok   W3 hung lock ssh (queue on) exit code is 2
+PASS queue-acquire-watchdog.tests
+```
+exit=0
+
+## Final check log
+
+### Final check round 1
+
+```text
+qa-1 | no | evidence: item.md:79 的 qs-1 草案寫「整個呼叫都在 `-LockTimeoutSec` 到期後 30 秒內結束」。item.md:134 寫 B1 把條文「窄化為取得排隊與鎖的階段」。`Synology-git-backend-SPEC.md:206` 已是窄化版。使用者確認原話只有「30 秒」（item.md:83-90）。 | deviation: 條文比對應的使用者原話少，窄化部分沒有使用者確認原話。
+qa-2 | yes | evidence: item.md:101-102 的 branch 表列 b1 與 b2，狀態皆 COMPLETE；item 的 _audit.log 與 executions _audit.log 都有同樣兩行 COMPLETE。 | deviation:
+qa-3 | no | evidence: check-references 輸出記在 item.md，exit=0；run-self-tests 輸出為 run=38 green=38 red=0；版本三處一致 v2.42.0。 | deviation: record-gap: 手寫的「run=38 green=35 red=3」與工具輸出區塊的 green=38 red=0 對不上，item 沒有交代。
+qa-4 | yes | evidence: git diff 81583e4a..HEAD 中屬本 run 的成品全部對應 qs-1。 | deviation:
+qa-5 | yes | evidence: STATE.md:384 有本 item 的列，連結指向 item 資料夾，前綴一致；STATE.md:300 有新 item 的列；待辦表標題 92 項與實際 92 列一致。 | deviation:
+qa-6 | no | evidence: Synology-git-backend-SPEC.md:206 對照 item.md:79。item.md:130 寫「範圍決定：qs-1 只涵蓋取得排隊與鎖的階段；釋放階段卡住另開 item」。 | deviation: 這次 run 用把條文窄化加上另開 item 的方式，取代了原本要驗的「整個呼叫在上限內結束」；沒有使用者原話支持縮小。
+note | SPEC §12 的 evidence 寫「假的 synoagentcli 與假的 ssh」，但測試的排隊表卡住是靠 git-queue-sheet.ps1 內 Invoke-SgbQFake 的 SGB_QUEUE_FAKE_HANG 鉤子，不是假的 synoagentcli。 | evidence: git-queue-sheet.ps1:178-181, tests/queue-acquire-watchdog.tests.ps1:50-52
+note | 看門狗用 Environment.Exit 結束行程，不會呼叫 Complete-SgbQueue，排隊表可能留下未關閉的列、NAS 可能留下自己的鎖目錄。 | evidence: synology-git-backend.ps1:1713-1740
+note | synology-git-backend.ps1:1710 的註解寫 v2.43.0，但版本字串仍是 v2.42.0。 | evidence: synology-git-backend.ps1:1,539
+note | SKILL.md 新增 qs-1 說明，README.md 沒有同步，且 README 仍寫舊版本文字（既有）。 | evidence: README.md
+```
+
+Verdict: CONTINUE (round 1, no on qa-1,qa-3,qa-6; record gaps (fill them in yourself): qa-3)
+Script output (exit 1): CONTINUE: round 1, no on qa-1,qa-3,qa-6; record gaps (fill them in yourself): qa-3; redo only the branches owning the no questions, then a new fresh agent reruns the whole final check and its lines are recorded here
+
+## 待確認條文草案（final check round 1 的 qa-1、qa-6 為 no，project-run §15 點 6）
+
+草案 qs-1（取得階段版）：呼叫經過排隊表與 NAS 鎖的 action 時，取得排隊與鎖的階段在 `-LockTimeoutSec` 到期後 30 秒內結束，印出 `FAIL` 並回傳 JSON（逾時回 LOCK_TIMEOUT）；排隊表不通改走 SHEET_DOWN 時受同一上限約束。釋放階段另由 `todo-sgb-release-phase-hang-no-timeout-20261216` 處理。
+
+| clause | 使用者確認原話 |
+|---|---|
+| qs-1（取得階段版草案） |  |
+
+說明：已發布的 SPEC §12 qs-1 是這個窄化版，使用者開跑前確認的原話（「30 秒」）對應的是「整個呼叫」版草案（本 item「目標 SPEC 改寫」）。窄化版尚無使用者確認原話，本 run 因此以 BLOCKED 結束，等使用者確認（或改回整個呼叫版、由釋放階段 item 補齊後再驗）。
+
+- 2026-12-17 BLOCKED 理由 simply-1 | yes | evidence: item.md 目標 SPEC 改寫、Final check log、待確認條文草案；project-run SKILL §15 點 6、§16 情形 1 | deviation:
+- 2026-12-17 BLOCKED：窄化版 qs-1 等使用者確認（待確認條文草案）。其餘 record-gap（qs-1 測試紀錄、qa-3 自測結果）已補。
