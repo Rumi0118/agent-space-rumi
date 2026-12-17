@@ -83,7 +83,7 @@ try {
     if ($null -ne $meta) {
         Assert-True (@($meta.actions) -contains 'delete-bundle') 'D1 describe actions lacks delete-bundle'
         Assert-True (@($meta.capabilities) -contains 'delete-bundle') 'D1 describe capabilities lacks delete-bundle'
-        Assert-True ($meta.version -eq '2.42.0') "D1 describe version is '$($meta.version)', expected 2.39.0"
+        Assert-True ($meta.version -eq '2.43.0') "D1 describe version is '$($meta.version)', expected 2.39.0"
     }
 
     # ---- live setup: a disposable repo dir + its bundle dir -----------------------

@@ -13,11 +13,11 @@ $be     = Read-Utf8 'synology-git-backend.ps1'
 $queue  = Read-Utf8 'git-queue-sheet.ps1'
 
 # versions
-if ($skill -notmatch '(?m)^version: v2\.42\.0\s*$') { Write-Output 'FAIL: SKILL.md frontmatter version is not v2.42.0'; $bad++ }
-if (-not $be.StartsWith('# synology-git-backend.ps1  (v2.42.0)')) { Write-Output 'FAIL: backend header is not v2.42.0'; $bad++ }
-if ($be -notmatch "version\s*=\s*'2\.42\.0'") { Write-Output 'FAIL: describe version is not 2.42.0'; $bad++ }
-if ($queue -notmatch "SgbQVersion\s*=\s*'2\.42\.0'") { Write-Output 'FAIL: SgbQVersion is not 2.42.0'; $bad++ }
-if (-not $readme.Contains('v2.42.0')) { Write-Output 'FAIL: README.md lacks v2.42.0'; $bad++ }
+if ($skill -notmatch '(?m)^version: v2\.43\.0\s*$') { Write-Output 'FAIL: SKILL.md frontmatter version is not v2.43.0'; $bad++ }
+if (-not $be.StartsWith('# synology-git-backend.ps1  (v2.43.0)')) { Write-Output 'FAIL: backend header is not v2.43.0'; $bad++ }
+if ($be -notmatch "version\s*=\s*'2\.43\.0'") { Write-Output 'FAIL: describe version is not 2.43.0'; $bad++ }
+if ($queue -notmatch "SgbQVersion\s*=\s*'2\.43\.0'") { Write-Output 'FAIL: SgbQVersion is not 2.43.0'; $bad++ }
+if (-not $readme.Contains('v2.43.0')) { Write-Output 'FAIL: README.md lacks v2.43.0'; $bad++ }
 
 # docs explain the rule and name the test
 foreach ($needle in @('unexpanded shell variable', 'Example:', 'guided-messages.tests.ps1', '45 contract actions')) {
@@ -39,7 +39,7 @@ foreach ($needle in @('-LocalRepo is required', '-Commit is required', 'Example:
 foreach ($t in @('git-queue-sheet.tests.ps1', 'identity-config-init.tests.ps1', 'stash-actions.tests.ps1', 'sync-local-clone-record-note.tests.ps1', 'delete-bundle.tests.ps1')) {
     $txt = Read-Utf8 ('tests\' + $t)
     if ($txt -match '2\.38\.0|2\\\.38|v2\\\.38') { Write-Output "FAIL: tests\$t still pins 2.38.0"; $bad++ }
-    if ($txt -notmatch '2\.42\.0|2\\\.42') { Write-Output "FAIL: tests\$t does not pin 2.42.0"; $bad++ }
+    if ($txt -notmatch '2\.43\.0|2\\\.43') { Write-Output "FAIL: tests\$t does not pin 2.43.0"; $bad++ }
 }
 
 if ($bad) { exit 1 }

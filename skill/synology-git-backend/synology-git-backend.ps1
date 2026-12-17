@@ -1,5 +1,6 @@
-# synology-git-backend.ps1  (v2.42.0)
+# synology-git-backend.ps1  (v2.43.0)
 #
+# v2.43.0 (acquire-phase timeout): getting into the git queue sheet and the NAS lock ends within -LockTimeoutSec + 30 s, prints FAIL and returns BLOCKED/LOCK_TIMEOUT JSON (SPEC section 12, qs-1).
 # v2.42.0 (lock holder heartbeat): a lock holder refreshes the owner file after every step (ob-4); a holder whose owner file is over 600 s old is taken over by the next register/drain request. A holder that stalled and was taken over checks, at its next heartbeat before a mutating step, that the lock is still its own; if not it stops, reports FAILED LOCK_LOST and starts no new step (ob-5). Limit: the span from the end of that check to the end of the step is not guaranteed free of overlap with the new holder.
 # v2.41.0 (lock holder drains): there is no dedicated drainer; whoever holds the NAS lock is the drainer. outbox-submit now tries the NAS lock exactly once after registering (no wait; held by another = finish at once, no LOCK_TIMEOUT, the holder drains the row); outbox-drain works the pending rows until none is left before it releases the lock and, after the release, re-checks the sheet and tries the lock once more.
 # v2.40.0 (async publish outbox): outbox-submit registers a publish request (thin bundle to a NAS temp dir + one pending row on the queue sheet, no NAS lock, no wait); outbox-drain applies pending rows oldest first (fast-forward or cherry-pick), pushes, verifies, and writes each result to its own row (done <sha> | FAIL:<CODE> <reason>).
@@ -536,7 +537,7 @@ if ($Action -eq 'describe') {
         identity_fields = @('RemoteHost','Port','SshUser','SshKey','RemoteRoot')
         capabilities    = @('stash-list','stash-show','stash-drop','status','read','write','list','remove','move','publish','describe','baseline-guard','caller-friendly-params','scoped-add','rev-parse','diff-paths','find','grep','log','archive-plan','revert-and-sync','publish-noise-guard','remote-lock','push-files','publish-partial-force','verify-published','delete-branch','write-commit','remove-commit','nas-rev-sync','nas-commit-native','sync-upload-ahead','temp-worktree-fallback','rebase-continue','merge-ff','realign-main-tree','reclaim-uploads','read-ref','fetch-upstream-ref','upstream-baseline','upload-guard','branch-heads','push-branch','snapshot-backup','archive-branch','bundle-branch','retire-branch','git-queue-sheet','queue-hold','queue-release','git-queue-fail-detail','record-note','sync-local-clone','init-identity-config','delete-bundle','outbox-submit','outbox-drain')
         actions         = @((Get-Command $PSCommandPath).Parameters['Action'].Attributes | Where-Object { $_ -is [System.Management.Automation.ValidateSetAttribute] } | ForEach-Object { $_.ValidValues })
-        version         = '2.42.0'
+        version         = '2.43.0'
     }
     $meta | ConvertTo-Json -Compress
     exit 0
