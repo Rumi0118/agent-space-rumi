@@ -56,3 +56,10 @@ agent-framework 與 agent-space-rumi 安裝來源跟狀況
 要徹底重新整理本地端的資料夾狀況
 避免路徑名稱被誤解
 這個也做成一個 item 處理
+
+## 2026-12-18（續）
+
+都記錄回專案和 item
+接著開始做第一個 item：用新版 /asset-set 重整 Skill
+
+記得我們目的是整理 https://github.com/Rumi0118/agent-knowledge 的 SKILL

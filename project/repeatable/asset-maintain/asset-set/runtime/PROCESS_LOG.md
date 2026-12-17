@@ -68,3 +68,11 @@
 **沒有做的事 → 已記成 items**：skill 重整、project 整理、兩個 repo 分類、archived/、NAS 完整備份、OldData 整理（見 INDEX「待辦索引」）。
 
 **已知殘留**：`skills/_registry` 的索引與報告仍列已退役的 todo skill（框架自動產生，未手改）；NAS 上的 handoff 檔 `auto-project-run-...` 尚未第二輪 simply-check。
+
+### 2026-12-18 simply-check 三輪
+- 第一輪 no：SPEC/AGENT/STATE 殘留 workflow-backup、plans/、CONTRACT.md 時代的限制，已刪（e0c0c9a5）。
+- 第二輪 no：SPEC 的 TAXONOMY.md 參照（檔案不存在）與舊 wiki 路徑，已修（79d54561）。
+- 第三輪 yes（SIMPLY PASS）。留的小註：SPEC 第 11、15、19 行只追到 2026-09-08「完整的機制套用」，沒有逐字原話。
+
+### 2026-12-18 開始 item：skill-reorganize-with-new-asset-set
+範圍依使用者補述縮為 agent-knowledge 的 SKILL（20 個 skills + 1 個 behavior）。agent-framework 的 skill 不在這次範圍。
