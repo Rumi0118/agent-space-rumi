@@ -290,7 +290,7 @@
 | 2026-12-16 | 2026-12-16 2026-12-16 dropped：claude-allow-click 不在本專案範疇，v7 exe 前提已被 v1.18.0 取代（見 item 文末） | [archive/dropped-close-check-rumi-item-20261109-152500-b3d1-claude-allow-click-v7-exe-deployed-new-popup-test-pending.md](archive/dropped-close-check-rumi-item-20261109-152500-b3d1-claude-allow-click-v7-exe-deployed-new-popup-test-pending.md) |
 | 2026-12-16 | 2026-12-16 2026-12-16 併入 todo-prunestale-resurrects-bundled-branches-20261112 | [archive/merged-close-check-rumi-item-20261111-150434-ea9b-bundle-closed-branches-resurrected-by-prunestale.md](archive/merged-close-check-rumi-item-20261111-150434-ea9b-bundle-closed-branches-resurrected-by-prunestale.md) |
 
-## 待辦索引表（92 項）
+## 待辦索引表（94 項）
 
 排序（2026-11-27 review-5／review-7）：【首要】permissions-organize 排第一（使用者指定首要；review-7 已寫執行指示並授權），其後依序為下表各列。
 
@@ -389,6 +389,7 @@
 | 2026-12-15 | git-snapshot-backup -Align 遇到別的 session 正在 rename 的檔案會整個失敗 | [todo-git-snapshot-backup-retry-when-tree-changes-during-add-20261215](items/todo-git-snapshot-backup-retry-when-tree-changes-during-add-20261215.md) |
 | 2026-12-15 | write/publish 卡住時，agent 會跳去「手動 SSH git add/commit/push」繞過 backend 的安全機制——這是會重犯的壞習慣，要用引導而非攔截修正 | [todo-manual-ssh-bypass-when-backend-write-hangs-20261215](items/todo-manual-ssh-bypass-when-backend-write-hangs-20261215.md) |
 | 2026-12-16 | archive-move 在這台機器沒有預設目的地；WorkPlus 多行留言要繞過 .cmd 殼，兩件都是固定動作可固化 | [todo-archive-move-default-share-and-workplus-body-via-bun-20261216](items/todo-archive-move-default-share-and-workplus-body-via-bun-20261216.md) |
+| 2026-12-17 | synology-git-backend `publish -Paths` 只限定 `git add`，會把他 session 已 staged 的檔案一起 commit | [close-check-rumi-item-20261217-112000-6e4b-publish-paths-carries-others-staged-files](items/close-check-rumi-item-20261217-112000-6e4b-publish-paths-carries-others-staged-files.md) |
 
 ## Blockers
 

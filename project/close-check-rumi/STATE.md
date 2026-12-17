@@ -494,7 +494,7 @@
 | [backup-repos.ps1 複製到 \rumihome.synology.me\download\claude-skills 因帳密錯誤失敗](items/close-check-rumi-item-20261211-200500-b3f7-backup-rumihome-share-credentials.md) | pending |
 | [git-fix 收尾時以 bundle 關閉的分支：agent-framework 的 wip 分支（2 行未吸收）與 agent-space-rumi 的 clone 領先 commit，另 agent-workspace 一條舊備份分支無法量測](items/close-check-rumi-item-20261215-095849-5d2c-closed-branches-bundled-for-peer-merge.md) | pending |
 | [check-read.ps1 讀錯 transcript：cwd 不同就 transcript-not-found，同 cwd 併發 session 時取到別人的 transcript](items/close-check-rumi-item-20261215-153502-9907-check-read-gate-cwd-and-newest-transcript.md) | pending |
-| [agent-workspace 兩條 backup/pre-sync 分支存有他 session 未提交的 snq-auto-verification 內容，待合併進 master](items/close-check-rumi-item-20261215-183500-4d2a-agent-workspace-backup-branches-snq-env-and-lessons.md) | pending |
+| [agent-workspace 兩條 backup/pre-sync 分支存有他 session 未提交的 snq-auto-verification 內容，待合併進 master](archive/close-check-rumi-item-20261215-183500-4d2a-agent-workspace-backup-branches-snq-env-and-lessons.md) | resolved 2026-12-17：reverify 兩項皆 false（ENV.md 的 10.17.52.134 與 lessons-learned.md 的 NANO-6026 已在 master），內容已於 2026-12-15 合併，/close-check-rumi 自行封存 |
 | [git-fix 沒有規定另一個 session 正在主分支上跑時怎麼處理（agent-workspace 本輪未對齊）](items/close-check-rumi-item-20261215-183500-a7f1-git-fix-no-rule-for-active-session-on-main-clone.md) | pending |
 | [backup-repos.ps1 把 agent-framework／agent-space-rumi 多存一份到 rumihome 時認證失敗](items/close-check-rumi-item-20261215-220645-9c3e-backup-repos-rumihome-copy-auth-fail.md) | pending |
 | [2026-12-15 收尾對齊時存下的三個 backup/pre-sync-* 分支（他人未發布 WIP）](items/close-check-rumi-item-20261215-224800-a7c3-pre-sync-backup-branches-others-wip.md) | pending |

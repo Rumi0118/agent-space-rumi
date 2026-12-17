@@ -41,3 +41,15 @@ still-true-if: nonempty
 
 1. `agent-workspace` 的兩個分支（第 1、2 項）：作者找不到，先跑 `branch-absorb.py` 量測，已吸收則關閉，否則用 `git merge-tree --write-tree master <branch>` 試合併，能套用就合併到 `master`，衝突就存 bundle 後關閉。
 2. `agent-space-rumi` 的四個分支（第 3 至 6 項）：作者 session 結束後，把其中屬於 `auto-project-run pick one item` 與 sgb 項目的 commit 合併到 `agent-space-rumi` 的 `master`，順序為第 4 項的 `8e3933a9` 以前的 15 個 commit，其後第 6 項的 3 個 commit，最後第 3、5 項的未提交內容；同樣先 `branch-absorb.py` 量測，衝突者存 bundle 後關閉。
+
+## 補註（2026-12-17，主機 10202-DT-005 的 /close-check-rumi 收尾）
+
+另一台機器寫這筆 item 的同時，本機也跑了收尾，並且已處理第 1 至 4 項的分支（用 `branch-absorb.py` 量測後收掉）：
+
+- 第 1、2 項（agent-workspace 的 `backup/pre-sync-20261217-015922`、`-020238-clone`）：兩條都是 100% 已吸收（lines=0/0），已用 `git-delete-branches` 在三層刪除。
+- 第 3、4 項（agent-space-rumi 的 `backup/pre-sync-20261217-020416-clone`、`-100534`）：吸收率 96%（686/709 行，1 個檔案已不在 master），與 master 衝突（`git merge-tree --write-tree` 在 space-install 的 auto-project-run item evidence 檔上 add/add 衝突），所以用 `git-delete-branches -Bundle` 存 bundle 後刪除，bundle 在 NAS：
+  - `/home/jenkins/git-bundles/agent-space-rumi/backup__pre-sync-20261217-020416-clone-55347ca72539.bundle`
+  - `/home/jenkins/git-bundles/agent-space-rumi/backup__pre-sync-20261217-100534-8e3933a9377e.bundle`
+- 第 5、6 項的分支本機 clone 看不到，沒有動。
+
+若作者 session 日後要這些內容，從上面兩個 bundle 取（`git fetch <bundle> <ref>`）。本機收尾結束時，四個 repo 三層 HEAD 一致、只剩 master。
