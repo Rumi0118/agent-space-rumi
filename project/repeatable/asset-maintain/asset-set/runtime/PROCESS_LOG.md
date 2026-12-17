@@ -76,3 +76,6 @@
 
 ### 2026-12-18 開始 item：skill-reorganize-with-new-asset-set
 範圍依使用者補述縮為 agent-knowledge 的 SKILL（20 個 skills + 1 個 behavior）。agent-framework 的 skill 不在這次範圍。
+
+### 2026-12-18 skill-reorganize 階段 A
+agent-knowledge 20 個 skill + 1 個 behavior 補齊 README／USER-PROMPT／version／Loading／Completion，已提交 44c0ae9 並推上 GitHub。階段 B（KNOWLEDGE.md 搬 wiki、路徑、英文化、流程移 command、README 重寫、claude-backup 去留）寫在 item 內。
