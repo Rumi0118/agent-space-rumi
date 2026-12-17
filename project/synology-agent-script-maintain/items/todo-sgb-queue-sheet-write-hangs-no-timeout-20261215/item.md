@@ -923,6 +923,20 @@ qa-6 | yes | evidence: SPEC :206 對照 item.md:130、577-583；窄化已有確�
 Verdict: CONTINUE (round 2, no on qa-3; record gaps (fill them in yourself): qa-3)
 Script output (exit 1): CONTINUE: round 2, no on qa-3; record gaps (fill them in yourself): qa-3; redo only the branches owning the no questions, then a new fresh agent reruns the whole final check and its lines are recorded here
 
+### Final check round 3
+
+```text
+qa-1 | no | evidence: item.md:83-85 的確認原話表只有 qs-1 列只有「30 秒」；待確認條文草案表的確認原話欄空白；item.md 沒有 resume 標記。 | deviation: record-gap: 窄化版 qs-1 的使用者確認原話和 resume 標記在 item 現況不存在（item 被重設到缺這兩筆的版本）。
+qa-2 | yes | evidence: item.md:101-102 b1、b2 皆 COMPLETE；兩份 _audit.log 皆有兩行。 | deviation:
+qa-3 | yes | evidence: header、SKILL.md:4、SgbQVersion 皆 v2.43.0；run-self-tests run=38 green=38 red=0、exit 0；check-references exit=0。 | deviation:
+qa-4 | yes | evidence: git diff 81583e4a HEAD 扣掉紀錄後的成品皆為 qs-1 服務。 | deviation:
+qa-5 | no | evidence: STATE.md:384 列尾仍標 BLOCKED，與 item.md 已 resume 紀錄矛盾。 | deviation: record-gap: item 與 STATE 列仍標 BLOCKED，與已 resume 紀錄互相矛盾。
+qa-6 | no | evidence: SPEC :206 為窄化版，確認原話在 item 現況缺。 | deviation: record-gap: 支持窄化的使用者確認原話在 item 現況不存在。
+```
+
+Verdict: CONTINUE (round 3, no on qa-1,qa-5,qa-6; record gaps (fill them in yourself): qa-1,qa-5,qa-6)
+Script output (exit 1): CONTINUE: round 3, no on qa-1,qa-5,qa-6; record gaps (fill them in yourself): qa-1,qa-5,qa-6; redo only the branches owning the no questions, then a new fresh agent reruns the whole final check and its lines are recorded here
+
 ## 待確認條文草案（final check round 1 的 qa-1、qa-6 為 no，project-run §15 點 6）
 
 草案 qs-1（取得階段版）：呼叫經過排隊表與 NAS 鎖的 action 時，取得排隊與鎖的階段在 `-LockTimeoutSec` 到期後 30 秒內結束，印出 `FAIL` 並回傳 JSON（逾時回 LOCK_TIMEOUT）；排隊表不通改走 SHEET_DOWN 時受同一上限約束。釋放階段另由 `todo-sgb-release-phase-hang-no-timeout-20261216` 處理。

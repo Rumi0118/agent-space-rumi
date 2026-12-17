@@ -1,4 +1,4 @@
-﻿# Locks README bullet 2: archive mechanics belong to project-run, not this asset.
+# Locks README bullet 2: archive mechanics belong to project-run, not this asset.
 $ErrorActionPreference = "Stop"
 $u = New-Object System.Text.UTF8Encoding($false)
 $asset = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot "..\.."))

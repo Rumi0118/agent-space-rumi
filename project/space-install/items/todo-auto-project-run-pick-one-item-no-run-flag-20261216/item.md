@@ -34,6 +34,8 @@
 | C3 | 確認 | `skill/auto-project-run/` 與 hook 註冊只留現行行為需要的東西：`script/list_runnable.py`、`tests/list_runnable_test.py`、`hooks/hook-stop-auto-run-guard.ps1`、`tests/self/self-test-run-mode-stop-guard.ps1` 不再存在，`install/manifest/hooks-to-ensure.json` 沒有該 hook 的註冊；README、SKILL 只描述現存內容；使用者原話追加到 `USER-PROMPT.md`；`run-self-tests.ps1 -AssetPath skill/auto-project-run` 以 `SELF-TESTS-EXIT: 0` 結束，`tests/command_refs_test.py` 通過。證據：這些指令的輸出記在 item 的 Session Log。 |
 | C4 | 確認 | 發布並 `/space-install` 之後成立：NAS 端 `/home/jenkins/agent-space-rumi/commands/auto-project-run.md` 與本機部署的副本都沒有 `--run`，已不存在的 hook 沒有留在本機 `~/.claude/settings.json`。證據：對兩處 `grep -- '--run'` 結束碼為 1；`ensure-hooks.ps1 -Check` 沒有回報缺漏或殘留。 |
 
+使用者確認原話（開跑前，AskUserQuestion 對 C1、C2、C3、C4 每條各一題，使用者逐條選的答案，原字）：C1「確認」、C2「確認」、C3「確認」、C4「確認」。第 2 輪總檢查指出 README 第 4 條曾有一句「tests/self/ 的自測個數等於 README 的目標 bullet 個數」，不在 C1-C4 內、無使用者原話；該句已在 commit 78934989 從 README 與 self-test-b7.ps1 拿掉。
+
 | # | verbatim sentence | pointer |
 |---|---|---|
 | 1 | 幫我修改 /home/jenkins/agent-space-rumi/commands/auto-project-run.md 的行為 | C1, C2 |
@@ -475,3 +477,75 @@ skill/synology-git-backend/SKILL.md
 CHECK-REFERENCES: exit=0 paths=52 files=58
 ```
 exit=0
+
+Label: self-tests-round2-ascii
+Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/User/.claude/skills/execute-item/script/run-self-tests.ps1 -AssetPath C:/Users/User/.claude/agent-space-rumi/skill/auto-project-run
+```text
+GREEN self-test-b4.ps1
+GREEN self-test-b5.ps1
+GREEN self-test-b6.ps1
+GREEN self-test-b7.ps1
+SELF-TESTS: run=4 green=4 red=0
+SELF-TESTS-EXIT: 0
+```
+exit=0
+
+Label: ascii-scan-and-refs-test
+Recorded command: python.exe -I -c import glob,sys;p=glob.glob(r'C:/Users/User/.claude/agent-space-rumi/skill/auto-project-run/tests/**/*',recursive=True);bad=[f for f in p if f.endswith(('.ps1','.py')) and any(b>127 for b in open(f,'rb').read())];print('NON-ASCII FILES:',bad);sys.exit(1 if bad else 0)
+```text
+NON-ASCII FILES: []
+```
+exit=0
+
+Label: self-tests-round2-readme-trim
+Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/User/.claude/skills/execute-item/script/run-self-tests.ps1 -AssetPath C:/Users/User/.claude/agent-space-rumi/skill/auto-project-run
+```text
+GREEN self-test-b4.ps1
+GREEN self-test-b5.ps1
+GREEN self-test-b6.ps1
+GREEN self-test-b7.ps1
+SELF-TESTS: run=4 green=4 red=0
+SELF-TESTS-EXIT: 0
+```
+exit=0
+
+
+
+
+## Final check log
+
+### Final check round 1
+
+```text
+qa-1 | yes | evidence: item.md 使用者原話段與對應表 9 列（item.md 37-47 行，每句都對到 C1–C4 或標為範圍外並寫了理由）；README bullet 1（README.md:7）涵蓋 C1/C2，bullet 2 涵蓋 C3；使用者原話已追加到 skill/auto-project-run/USER-PROMPT.md（2026-12-16 段）；C1–C4 逐條確認記在對應表「使用者確認原話」欄（item.md 30-35 行「確認」）和舊版 item 檔的 State Tracker（items/todo-auto-project-run-pick-one-item-no-run-flag-20261216.md 51-52 行）。 | deviation:
+qa-2 | yes | evidence: item.md 57-58 行 branch 表（asset-docs、command-cleanup 皆 COMPLETE）；item 的 _audit.log 有 exec-20261216-apr-asset-docs COMPLETE 與 exec-20261216-apr-command-cleanup COMPLETE 兩行；C:/Users/User/.claude/executions/_audit.log 有逐字相同的兩行（2026-12-16T11:04:19Z、2026-12-17T02:06:26Z）。 | deviation:
+qa-3 | no | evidence: skill/auto-project-run/tests/self/self-test-b4.ps1:1, self-test-b5.ps1, self-test-b6.ps1 and self-test-b7.ps1 start with a UTF-8 BOM and contain CJK literals; asset-set SKILL.md:239 requires every script under script/, hooks/ and tests/ to be pure ASCII | deviation: the asset-set rule at SKILL.md:239 no longer holds for the four new self-tests; not a baseline RED
+qa-4 | yes | evidence: git diff da7f743c..HEAD over the paths in changed.txt; all product changes fall inside C1-C4 | deviation:
+qa-5 | no | evidence: project/space-install/STATE.md:37 linked to the old single file items/todo-auto-project-run-pick-one-item-no-run-flag-20261216.md while the item is the folder items/todo-auto-project-run-pick-one-item-no-run-flag-20261216/ | deviation: the STATE row link was stale (fixed afterwards in commit 1c67b5e0)
+qa-6 | yes | evidence: git diff --stat da7f743c HEAD: 877 lines deleted, only tests/self/self-test-b4..b7.ps1 added, each matching one README bullet (README.md:7-10); item Session Log SELF-TESTS: run=4 green=4 red=0. | deviation:
+qa-7 | yes | evidence: commands/auto-project-run.md:8,:10,:25,:29-:34,:49,:53; grep for --run, review-N, run-N exit 1; USER-PROMPT.md:346-357. | deviation:
+qa-8 | yes | evidence: find skill/auto-project-run -type f lists no script/ or hooks/; hooks-to-ensure.json has only permission-lifecycle hooks; commands/auto-project-run.md:38,:40 route to /project-run; item Session Log ensure-hooks-check exit=0. | deviation:
+qa-9 | yes | evidence: no archive_item.py / check_archive_prefixes.py in the asset; both are in skills/project-run/script/; project-run SKILL.md:102,:107; USER-PROMPT.md 2026-11-02 quote; self-test-b6.ps1. | deviation:
+qa-10 | yes | evidence: tests/command_refs_test.py (6 tests), 4 self-tests = 4 README bullets, self-test-b7.ps1 checks the equality; item Session Log self-tests SELF-TESTS: run=4 green=4 red=0, SELF-TESTS-EXIT: 0. | deviation:
+```
+
+Verdict: CONTINUE (round 1, no on qa-3,qa-5)
+Script output (exit 1): CONTINUE: round 1, no on qa-3,qa-5; redo only the branches owning the no questions, then a new fresh agent reruns the whole final check and its lines are recorded here
+
+### Final check round 2
+
+```text
+qa-1 | no | evidence: item.md:20-24 (開跑前確認只記三個設計點), item.md:30-35 (C1-C4 的「使用者確認原話」欄每列只寫「確認」), item.md:65, README.md:10 at HEAD | deviation: record-gap: 沒有逐條確認 C1-C4 的使用者開跑前原話，欄位只有手寫的「確認」。README.md:10 的「tests/self/ 的自測個數等於本 README 的目標 bullet 個數」是這次新增或改寫的條文，不在 C1-C4 任何一條內容中，也沒有對應的使用者原話。
+qa-2 | yes | evidence: item.md:57-58 branch 表 asset-docs 與 command-cleanup 都是 COMPLETE；_audit.log 有 2026-12-16T11:04:19Z exec-20261216-apr-asset-docs COMPLETE 與 2026-12-17T02:06:26Z exec-20261216-apr-command-cleanup COMPLETE；C:/Users/User/.claude/executions/_audit.log:409-410 逐字相同 | deviation:
+qa-3 | yes | evidence: self-test-b4..b7.ps1 and tests/command_refs_test.py each have 0 non-ASCII bytes (commit 2e44408e); item.md Session Log self-tests-round2-ascii SELF-TESTS: run=4 green=4 red=0, SELF-TESTS-EXIT: 0; check-references exit=0; README.md:7-10 4 bullets and tests/self/ 4 self-tests | deviation:
+qa-4 | yes | evidence: git diff da7f743c HEAD over changed.txt; commands/auto-project-run.md C1/C2; README/SKILL/USER-PROMPT, deleted script/hook/tests, new self-test-b4..b7 are C3 (item.md:34); hooks-to-ensure.json removes only the auto-project-run-stop-guard entry (C3) | deviation:
+qa-5 | yes | evidence: git show HEAD:project/space-install/STATE.md line 37 links items/todo-auto-project-run-pick-one-item-no-run-flag-20261216/item.md then pending; folder and item.md exist at HEAD; old single file gone at HEAD; commit 1c67b5e0 | deviation:
+qa-6 | yes | evidence: git diff --stat da7f743c HEAD over changed.txt: 880 deletions and 616 insertions; the only added mechanisms are self-test-b4..b7.ps1, each locking one README bullet (README.md:7-10); item.md:481-488 SELF-TESTS: run=4 green=4 red=0, SELF-TESTS-EXIT: 0; item.md:491-496 NON-ASCII FILES: [] | deviation:
+qa-7 | yes | evidence: commands/auto-project-run.md:25, :29-34, :38, :49, :53; grep -nE -- '--run|review|run-[0-9]' exit=1 | deviation:
+qa-8 | yes | evidence: git ls-files skill/auto-project-run lists no script/ or hooks/; hooks-to-ensure.json holds only the three permission-lifecycle hooks; commands/auto-project-run.md:38,:40,:46; item.md:239-246 ensure-hooks.ps1 -Check exit=0; settings.json has 0 matches for auto-run-guard | deviation:
+qa-9 | yes | evidence: git ls-files skill/auto-project-run has no archive_item.py or check_archive_prefixes.py; both in skills/project-run/script/; project-run SKILL.md:102,:107; USER-PROMPT.md:211-223 | deviation:
+qa-10 | yes | evidence: python.exe -I tests/command_refs_test.py Ran 6 tests OK (command_refs_test.py:28-55); tests/self/ has 4 self-tests and README.md has 4 bullets; item.md:480-488 SELF-TESTS: run=4 green=4 red=0, SELF-TESTS-EXIT: 0 | deviation:
+```
+
+Verdict: CONTINUE (round 2, no on qa-1; record gaps (fill them in yourself): qa-1)
+Script output (exit 1): CONTINUE: round 2, no on qa-1; record gaps (fill them in yourself): qa-1; redo only the branches owning the no questions, then a new fresh agent reruns the whole final check and its lines are recorded here

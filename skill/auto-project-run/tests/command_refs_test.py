@@ -8,11 +8,11 @@ ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 COMMAND = os.path.join(ROOT, "commands", "auto-project-run.md")
 
 QUOTE_2026_12_16 = [
-    "幫我修改 /home/jenkins/agent-space-rumi/commands/auto-project-run.md 的行為",
-    "原本是掃描全部",
-    "然後 --run 是跑全部",
-    "--run 就拿掉",
-    "\"/auto-project-run project\" 就是從 project 裡面幫我挑一項 item 出來執行",
+    "\u5e6b\u6211\u4fee\u6539 /home/jenkins/agent-space-rumi/commands/auto-project-run.md \u7684\u884c\u70ba",
+    "\u539f\u672c\u662f\u6383\u63cf\u5168\u90e8",
+    "\u7136\u5f8c --run \u662f\u8dd1\u5168\u90e8",
+    "--run \u5c31\u62ff\u6389",
+    "\"/auto-project-run project\" \u5c31\u662f\u5f9e project \u88e1\u9762\u5e6b\u6211\u6311\u4e00\u9805 item \u51fa\u4f86\u57f7\u884c",
 ]
 
 
@@ -28,19 +28,19 @@ class CommandRefsTest(unittest.TestCase):
     def test_no_run_flag(self):
         self.assertNotIn("--run", self.cmd)
         self.assertIsNone(re.search(r"review-\d|run-\d", self.cmd))
-        self.assertNotIn("review 模式", self.cmd)
+        self.assertNotIn("review \u6a21\u5f0f", self.cmd)
 
     def test_picks_one_item(self):
         for prefix in ("todo-", "contract-", "plan-", "execute-", "qa-"):
             self.assertIn(prefix, self.cmd)
-        self.assertIn("挑一項", self.cmd)
+        self.assertIn("\u6311\u4e00\u9805", self.cmd)
         self.assertIn("/project-run", self.cmd)
-        self.assertIn("不回頭挑下一項", self.cmd)
-        self.assertNotIn("執行指示", self.cmd)
+        self.assertIn("\u4e0d\u56de\u982d\u6311\u4e0b\u4e00\u9805", self.cmd)
+        self.assertNotIn("\u57f7\u884c\u6307\u793a", self.cmd)
 
     def test_routes_to_shared_mechanisms(self):
         self.assertIn("[[project-run]]", self.cmd)
-        self.assertIn("SKILL 第 6 節", self.cmd)
+        self.assertIn("SKILL \u7b2c 6 \u7bc0", self.cmd)
         self.assertIn("synology-git-backend", self.cmd)
 
     def test_asset_ships_no_script_or_hook(self):
