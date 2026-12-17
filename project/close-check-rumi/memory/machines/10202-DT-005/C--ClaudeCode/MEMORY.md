@@ -13,3 +13,4 @@
 - [帳密不強加我的顧慮](feedback_qcd_token_no_revoke.md) — 不說教、不提醒撤銷／輪替，需要時走 credential-security
 - [synoci 個人機器資訊](reference_synoci_nas_machine.md) — NAS 725+、SSH 落在 test_master 容器、路徑對應；共用專案不寫這些
 - [git.synology.inc repo 一律經 NAS 讀](feedback_read_git_synology_inc_via_nas.md) — 本機金鑰未註冊必失敗；NAS clone 到 /tmp 再用 backend list/read，別再本機 clone
+- [建 WorkPlus 工單一律要確認](feedback_workplus_issue_create_ask.md) — 不建探針工單；settings.json 已加 ask 規則
