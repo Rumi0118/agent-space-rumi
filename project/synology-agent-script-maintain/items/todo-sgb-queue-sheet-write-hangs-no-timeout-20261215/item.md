@@ -76,13 +76,13 @@ WARN: git queue sheet unavailable (synoagentcli exit 1: {"success":false,"error"
 
 新增條文草案（寫入 SPEC §11 之後新章節「12. 排隊逾時」，id `qs-1`）：
 
-- qs-1：呼叫經過排隊表與 NAS 鎖的 action（write、write-commit、publish、push-files、merge-ff 等）時，不管排隊表請求（讀列、更新列、心跳、放列）、排隊迴圈或對 NAS 的 ssh 連線卡在哪一步，整個呼叫都在 `-LockTimeoutSec` 到期後 30 秒內結束，印出 `FAIL` 並回傳 JSON（逾時回 LOCK_TIMEOUT）；排隊表不通照現行規則改走 SHEET_DOWN 只靠 NAS 鎖，仍受同一個上限約束。證據：自測用假的 synoagentcli 與假的 ssh 模擬無回應，呼叫在上限內印 `FAIL` 並回傳 JSON；`tests/` 該自測 GREEN。
+- qs-1（2026-12-17 起以已發布 SPEC §12 的取得階段版為準，確認原話見下表；以下為最初整個呼叫版草案，已被取代）：呼叫經過排隊表與 NAS 鎖的 action（write、write-commit、publish、push-files、merge-ff 等）時，不管排隊表請求（讀列、更新列、心跳、放列）、排隊迴圈或對 NAS 的 ssh 連線卡在哪一步，整個呼叫都在 `-LockTimeoutSec` 到期後 30 秒內結束，印出 `FAIL` 並回傳 JSON（逾時回 LOCK_TIMEOUT）；排隊表不通照現行規則改走 SHEET_DOWN 只靠 NAS 鎖，仍受同一個上限約束。證據：自測用假的 synoagentcli 與假的 ssh 模擬無回應，呼叫在上限內印 `FAIL` 並回傳 JSON；`tests/` 該自測 GREEN。
 
 使用者本次指令原文：`todo-sgb-queue-sheet-write-hangs-no-timeout-20261215 30 秒`
 
 | clause | 使用者確認原話 |
 |---|---|
-| qs-1 | 30 秒 |
+| qs-1 | 30 秒；2026-12-17 resume 前對取得階段版 qs-1 再確認：「可以，用這個版本」 |
 
 | # | 使用者句子 | 對應 |
 |---|---|---|
@@ -93,7 +93,7 @@ simply-1（提問理由）| no | 唯一缺出處的是「+30 秒」，已由使�
 
 ## State Tracker
 
-- 目前步驟：final check round 1 完成（qa-1、qa-6 no；qa-3 record-gap 已補）。BLOCKED：等使用者確認窄化版 qs-1（見「待確認條文草案」）。下一步：使用者確認後 resume，重跑 spec-map 與 final check
+- 目前步驟：已 resume（使用者確認取得階段版 qs-1）；round 2 qa-3 已修；下一步：final check round 3 重跑（上一輪因 item 紀錄被重設洗掉而缺確認原話與 resume 標記，已補回）
 - branch 表（依序）：
 
 | branch | 內容 | 狀態 |
@@ -879,8 +879,14 @@ skill/synology-git-backend/SKILL.md
 CHECK-REFERENCES: exit=0 paths=21 files=59
 ```
 exit=0
+- PROJECT-RUN-MARK: resume at=2026-12-17T10:42:43+08:00
 
-
+Label: check-spec-map-resume
+Recorded command: powershell -NoProfile -File C:\Users\User\.claude\skills\project-run\script\check-spec-map.ps1 -ItemPath C:\Users\User\.claude\agent-space-rumi\project\synology-agent-script-maintain\items\todo-sgb-queue-sheet-write-hangs-no-timeout-20261215\item.md
+```text
+GREEN: target SPEC map is complete (1 changed clauses, 2 correspondence rows)
+```
+exit=0
 
 
 ## Final check log
@@ -923,7 +929,7 @@ Script output (exit 1): CONTINUE: round 2, no on qa-3; record gaps (fill them in
 
 | clause | 使用者確認原話 |
 |---|---|
-| qs-1（取得階段版草案） |  |
+| qs-1（取得階段版草案） | 可以，用這個版本 |
 
 說明：已發布的 SPEC §12 qs-1 是這個窄化版，使用者開跑前確認的原話（「30 秒」）對應的是「整個呼叫」版草案（本 item「目標 SPEC 改寫」）。窄化版尚無使用者確認原話，本 run 因此以 BLOCKED 結束，等使用者確認（或改回整個呼叫版、由釋放階段 item 補齊後再驗）。
 
