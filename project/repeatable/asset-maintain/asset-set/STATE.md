@@ -1,19 +1,34 @@
-# asset-set（資產維護治理專案）— INDEX
+---
+kind: project
+---
 
-> **持續運作專案**：定義「怎麼正確新增／修改／合併／刪除一個 SKILL 資產本身」的治理規則，綁定 `execute-division` + `execute-item` 流程、`TAXONOMY.md` 放置規則、`archive/` 封存慣例。移植自 `R:\claude-skills\02-project\repeatable\asset-maintain\asset-set`（Synology SNQ 團隊共用倉庫，唯讀參考）。
-> 骨架建立 2026-09-08｜狀態 active（治理規則已落地，`skills/{asset-set,execute-division,execute-item}` 三個 skill 本體升版工作進行中，見 `runtime/RESUME.md`）
+# asset-set（資產維護治理專案）— STATE
+
+> 持續運作專案：定義怎麼正確新增、修改、合併、刪除一個 skill 資產本身。狀態 active；治理規則在 SPEC.md，三個 skill 本體升版已完成（見 runtime/RESUME.md）。
 
 ## 這個資料夾怎麼讀
 
 | 檔案 | 放什麼 | 什麼時候讀 |
 |---|---|---|
-| `INDEX.md` | 本頁，導覽 | 第一次接觸本專案 |
-| `requirements-raw.md` | 使用者原始需求（verbatim，不改寫） | 需求有歧義時回頭查原話 |
-| `agent/AGENT.md` | **新 session 進入點**，含紅線 | 每個新 session 的第一份 |
-| `SPEC.md` | **治理規則本體**（移植自 R 版 README.md 的目的性條目清單） | 要新增/修改/合併/刪除一個 skill 資產前，先讀這份 |
-| `runtime/RESUME.md` | 最權威進度／下一步 | 想知道「現在做到哪、接下來做什麼」 |
-| `runtime/REPOS-STATE.md` | ä¸å repo çå®è£ä¾æºèç¾æ³ | è¦ç¥é repo ä¾æºãHEADãé ç«¯æ |
+| `README.md` | 專案目的，指向 SPEC | 第一次接觸本專案 |
+| `STATE.md` | 本頁：現況、索引、Blockers | 想知道現況與待辦 |
+| `SPEC.md` | 治理規則本體（唯一的指導文件） | 要新增/修改/合併/刪除一個 skill 資產前 |
+| `USER-PROMPT.md` | 使用者原話（verbatim，只往後加） | 需求有歧義時回頭查原話 |
+| `agent/AGENT.md` | 新 session 進入點，含紅線 | 每個新 session 的第一份 |
+| `runtime/RESUME.md` | 最權威進度／下一步 | 想知道現在做到哪 |
+| `runtime/REPOS-STATE.md` | 三個 repo 的安裝來源與現況 | 要知道 repo 來源、HEAD、遠端時 |
 | `runtime/PROCESS_LOG.md` | 逐 session 紀錄（append-only） | 追溯某個決定是哪次做的 |
+| `items/`、`archive/` | 待辦與已封存項目 | 見下方索引 |
+
+## Blockers
+
+無。
+
+## 已完成索引
+
+| item | 內容 |
+|---|---|
+| （尚無，`archive/` 為空） | |
 
 ## 讀取順序
 
