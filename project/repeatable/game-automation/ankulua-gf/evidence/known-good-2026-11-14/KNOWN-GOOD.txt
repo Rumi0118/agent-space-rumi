@@ -1,0 +1,1 @@
+2026-11-14 改前備份：GirlsFrontlineChangeTeam.lua（已含 11-06 加的 ResetTeam7Before）。本次只加 Snapshot：GFChange3Start、GFChangeChooseTeamFail。

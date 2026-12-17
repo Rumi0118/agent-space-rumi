@@ -1,0 +1,7 @@
+07:51:15_Bahamut_Script done.
+07:51:15_Bahamut_Finish semaphore written: D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\Bahamut_Bahamut_2026-08-29_Log.txt
+07:51:15_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\Bahamut_Bahamut_2026-08-29_Log.txt created.
+07:51:15_Bahamut_Chrome closed.
+07:51:13_Exception_CapturePic Error: [Errno 13] Permission denied: 'D:\\Dropbox\\ImageShare\\Dropbox\\Game\\Ankulua\\0AutoLogDetail\\075112_Bahamut.png'
+07:50:42_Exception_CapturePic Error: [Errno 13] Permission denied: 'D:\\Dropbox\\ImageShare\\Dropbox\\Game\\Ankulua\\0AutoLogDetail\\075041_Bahamut.png'
+07:50:01_Bahamut_Script start.

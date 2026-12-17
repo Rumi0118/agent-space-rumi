@@ -1,0 +1,287 @@
+2026 Oct 04 09:59:10 ExitGame Start
+2026 Oct 04 09:59:10 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 09:54:00 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 09:51:20 ExitGame Start
+2026 Oct 04 09:51:20 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 09:47:37 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 09:45:16 ExitGame Start
+2026 Oct 04 09:45:16 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 09:40:50 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 09:38:27 ExitGame Start
+2026 Oct 04 09:38:27 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 09:34:06 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 09:31:49 ExitGame Start
+2026 Oct 04 09:31:49 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 09:27:42 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 09:25:20 ExitGame Start
+2026 Oct 04 09:25:20 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 09:21:17 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 09:18:57 ExitGame Start
+2026 Oct 04 09:18:57 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 09:15:05 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 09:12:45 ExitGame Start
+2026 Oct 04 09:12:45 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 09:09:08 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 09:06:52 ExitGame Start
+2026 Oct 04 09:06:52 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 09:03:05 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 09:00:49 ExitGame Start
+2026 Oct 04 09:00:49 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 08:57:01 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 08:54:43 ExitGame Start
+2026 Oct 04 08:54:43 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 08:51:10 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 08:48:54 ExitGame Start
+2026 Oct 04 08:48:54 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 08:45:30 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 08:43:14 ExitGame Start
+2026 Oct 04 08:43:14 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 08:39:50 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 08:37:35 ExitGame Start
+2026 Oct 04 08:37:35 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 08:34:10 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 08:31:56 ExitGame Start
+2026 Oct 04 08:31:56 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 08:28:31 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 08:26:15 ExitGame Start
+2026 Oct 04 08:26:15 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 08:22:49 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 08:20:35 ExitGame Start
+2026 Oct 04 08:20:35 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 08:17:10 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 08:14:55 ExitGame Start
+2026 Oct 04 08:14:55 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 08:11:30 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 08:09:15 ExitGame Start
+2026 Oct 04 08:09:15 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 08:05:51 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 08:03:37 ExitGame Start
+2026 Oct 04 08:03:37 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 08:00:13 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 07:57:58 ExitGame Start
+2026 Oct 04 07:57:58 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 07:54:35 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 07:52:19 ExitGame Start
+2026 Oct 04 07:52:19 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 07:48:53 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 07:46:38 ExitGame Start
+2026 Oct 04 07:46:38 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 07:43:11 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 07:40:56 ExitGame Start
+2026 Oct 04 07:40:56 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 07:37:25 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 07:35:02 ExitGame Start
+2026 Oct 04 07:35:02 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 07:30:50 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 07:28:25 ExitGame Start
+2026 Oct 04 07:28:25 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 07:24:21 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 07:21:55 ExitGame Start
+2026 Oct 04 07:21:55 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 07:17:38 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 07:15:12 ExitGame Start
+2026 Oct 04 07:15:12 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 07:11:03 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 07:08:42 ExitGame Start
+2026 Oct 04 07:08:42 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 07:04:32 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 07:02:07 ExitGame Start
+2026 Oct 04 07:02:07 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 06:57:53 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 06:55:31 ExitGame Start
+2026 Oct 04 06:55:31 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 06:51:17 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 06:48:54 ExitGame Start
+2026 Oct 04 06:48:54 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 06:44:40 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 06:42:12 ExitGame Start
+2026 Oct 04 06:42:12 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 06:38:00 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 06:35:37 ExitGame Start
+2026 Oct 04 06:35:37 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 06:31:41 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 06:29:14 ExitGame Start
+2026 Oct 04 06:29:14 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 06:25:04 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 06:22:31 ExitGame Start
+2026 Oct 04 06:22:31 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 06:18:09 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 06:15:39 ExitGame Start
+2026 Oct 04 06:15:39 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 06:11:21 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 06:08:55 ExitGame Start
+2026 Oct 04 06:08:55 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 06:04:39 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 06:02:13 ExitGame Start
+2026 Oct 04 06:02:12 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 05:58:01 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 05:55:32 ExitGame Start
+2026 Oct 04 05:55:32 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 05:51:15 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 05:48:48 ExitGame Start
+2026 Oct 04 05:48:48 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 05:44:32 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 05:42:03 ExitGame Start
+2026 Oct 04 05:42:03 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 05:37:38 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 05:35:09 ExitGame Start
+2026 Oct 04 05:35:09 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 05:30:51 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 05:28:19 ExitGame Start
+2026 Oct 04 05:28:19 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 05:24:14 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 05:21:47 ExitGame Start
+2026 Oct 04 05:21:47 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 05:17:26 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 05:14:57 ExitGame Start
+2026 Oct 04 05:14:57 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 05:10:38 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 05:08:13 ExitGame Start
+2026 Oct 04 05:08:13 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 05:03:47 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 05:01:21 ExitGame Start
+2026 Oct 04 05:01:21 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 04:57:14 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 04:54:44 ExitGame Start
+2026 Oct 04 04:54:44 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 04:50:42 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 04:48:11 ExitGame Start
+2026 Oct 04 04:48:11 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 04:43:51 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 04:41:26 ExitGame Start
+2026 Oct 04 04:41:26 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 04:37:20 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 04:34:53 ExitGame Start
+2026 Oct 04 04:34:53 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 04:30:37 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 04:28:10 ExitGame Start
+2026 Oct 04 04:28:10 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 04:24:03 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 04:21:43 ExitGame Start
+2026 Oct 04 04:21:43 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 04:17:21 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 04:14:50 ExitGame Start
+2026 Oct 04 04:14:50 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 04:10:15 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 04:07:45 ExitGame Start
+2026 Oct 04 04:07:45 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 04:03:51 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 04:01:37 ExitGame Start
+2026 Oct 04 04:01:36 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 03:58:16 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 03:56:00 ExitGame Start
+2026 Oct 04 03:56:00 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 03:52:40 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 03:50:26 ExitGame Start
+2026 Oct 04 03:50:26 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 03:47:05 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 03:44:51 ExitGame Start
+2026 Oct 04 03:44:50 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 03:41:29 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 03:39:15 ExitGame Start
+2026 Oct 04 03:39:15 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 03:35:54 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 03:33:37 ExitGame Start
+2026 Oct 04 03:33:37 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 03:30:17 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 03:28:00 ExitGame Start
+2026 Oct 04 03:28:00 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 03:24:39 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 03:22:23 ExitGame Start
+2026 Oct 04 03:22:23 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 03:19:02 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 03:16:46 ExitGame Start
+2026 Oct 04 03:16:46 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 03:13:11 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 03:10:51 ExitGame Start
+2026 Oct 04 03:10:51 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 03:06:51 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 03:04:30 ExitGame Start
+2026 Oct 04 03:04:30 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 03:00:29 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 02:58:08 ExitGame Start
+2026 Oct 04 02:58:08 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 02:54:16 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 02:51:53 ExitGame Start
+2026 Oct 04 02:51:53 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 02:47:36 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 02:45:14 ExitGame Start
+2026 Oct 04 02:45:14 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 02:41:24 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 02:39:07 ExitGame Start
+2026 Oct 04 02:39:07 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 02:35:08 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 02:32:51 ExitGame Start
+2026 Oct 04 02:32:51 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 02:29:10 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 02:26:53 ExitGame Start
+2026 Oct 04 02:26:53 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 02:23:09 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 02:20:51 ExitGame Start
+2026 Oct 04 02:20:51 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 02:17:08 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 02:14:49 ExitGame Start
+2026 Oct 04 02:14:49 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 02:11:11 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 02:08:54 ExitGame Start
+2026 Oct 04 02:08:54 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 02:05:18 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 02:03:01 ExitGame Start
+2026 Oct 04 02:03:01 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 01:59:24 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 01:57:06 ExitGame Start
+2026 Oct 04 01:57:05 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 01:53:28 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 01:51:05 ExitGame Start
+2026 Oct 04 01:51:05 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 01:47:21 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 01:45:04 ExitGame Start
+2026 Oct 04 01:45:04 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 01:40:20 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 01:37:46 ExitGame Start
+2026 Oct 04 01:37:46 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 01:32:36 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 01:30:10 ExitGame Start
+2026 Oct 04 01:30:10 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 01:26:08 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 01:23:44 ExitGame Start
+2026 Oct 04 01:23:43 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 01:19:42 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 01:17:18 ExitGame Start
+2026 Oct 04 01:17:18 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 01:13:00 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 01:10:30 ExitGame Start
+2026 Oct 04 01:10:30 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 01:06:13 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 01:03:42 ExitGame Start
+2026 Oct 04 01:03:42 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 00:59:25 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 00:56:51 ExitGame Start
+2026 Oct 04 00:56:51 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 00:52:27 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 00:49:58 ExitGame Start
+2026 Oct 04 00:49:57 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 00:45:40 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 00:43:14 ExitGame Start
+2026 Oct 04 00:43:14 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 00:39:20 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 00:37:03 ExitGame Start
+2026 Oct 04 00:37:03 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 00:33:15 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 00:30:43 ExitGame Start
+2026 Oct 04 00:30:43 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 00:26:15 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 00:23:46 ExitGame Start
+2026 Oct 04 00:23:46 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 00:20:02 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 00:17:38 ExitGame Start
+2026 Oct 04 00:17:38 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 00:14:19 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 00:12:03 ExitGame Start
+2026 Oct 04 00:12:03 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 00:08:44 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 00:06:29 ExitGame Start
+2026 Oct 04 00:06:29 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 04 00:03:09 x--- Snapshot Alert: ExitGameFail
+2026 Oct 04 00:00:55 ExitGame Start
+2026 Oct 04 00:00:55 x--- Snapshot Alert: GFTitleGFExitGame

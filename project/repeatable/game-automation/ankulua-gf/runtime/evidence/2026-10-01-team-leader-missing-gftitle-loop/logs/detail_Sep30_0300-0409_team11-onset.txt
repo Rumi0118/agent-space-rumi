@@ -1,0 +1,390 @@
+2026 Sep 30 04:09:59 GFTitle Round 18
+2026 Sep 30 04:09:59 CancelSet End
+2026 Sep 30 04:09:55 CancelSet Start
+2026 Sep 30 04:09:55 GFHelpMode End
+2026 Sep 30 04:09:51 GFHelpMode Start
+2026 Sep 30 04:09:46 CancelSet End
+2026 Sep 30 04:09:43 CancelSet Start
+2026 Sep 30 04:09:34 GFTitle LV4
+2026 Sep 30 04:09:27 GFTitle Round 17
+2026 Sep 30 04:09:27 CancelSet End
+2026 Sep 30 04:09:24 CancelSet Start
+2026 Sep 30 04:09:24 GFHelpMode End
+2026 Sep 30 04:09:20 GFHelpMode Start
+2026 Sep 30 04:09:15 CancelSet End
+2026 Sep 30 04:09:12 CancelSet Start
+2026 Sep 30 04:09:02 GFTitle LV4
+2026 Sep 30 04:08:54 GFTitle Round 16
+2026 Sep 30 04:08:54 CancelSet End
+2026 Sep 30 04:08:51 CancelSet Start
+2026 Sep 30 04:08:51 GFHelpMode End
+2026 Sep 30 04:08:47 GFHelpMode Start
+2026 Sep 30 04:08:42 CancelSet End
+2026 Sep 30 04:08:38 CancelSet Start
+2026 Sep 30 04:08:20 GFTitle LV4
+2026 Sep 30 04:08:14 GFTitle Round 15
+2026 Sep 30 04:08:14 CancelSet End
+2026 Sep 30 04:08:10 CancelSet Start
+2026 Sep 30 04:08:10 GFHelpMode End
+2026 Sep 30 04:08:07 GFHelpMode Start
+2026 Sep 30 04:08:02 CancelSet End
+2026 Sep 30 04:07:59 CancelSet Start
+2026 Sep 30 04:07:42 GFTitle LV4
+2026 Sep 30 04:07:36 GFTitle Round 14
+2026 Sep 30 04:07:36 CancelSet End
+2026 Sep 30 04:07:32 CancelSet Start
+2026 Sep 30 04:07:32 GFHelpMode End
+2026 Sep 30 04:07:28 GFHelpMode Start
+2026 Sep 30 04:07:23 CancelSet End
+2026 Sep 30 04:07:19 CancelSet Start
+2026 Sep 30 04:07:03 GFTitle LV4
+2026 Sep 30 04:06:56 GFTitle Round 13
+2026 Sep 30 04:06:56 CancelSet End
+2026 Sep 30 04:06:52 CancelSet Start
+2026 Sep 30 04:06:52 GFHelpMode End
+2026 Sep 30 04:06:48 GFHelpMode Start
+2026 Sep 30 04:06:43 CancelSet End
+2026 Sep 30 04:06:40 CancelSet Start
+2026 Sep 30 04:06:25 GFTitle LV4
+2026 Sep 30 04:06:18 GFTitle Round 12
+2026 Sep 30 04:06:18 CancelSet End
+2026 Sep 30 04:06:14 CancelSet Start
+2026 Sep 30 04:06:14 GFHelpMode End
+2026 Sep 30 04:06:10 GFHelpMode Start
+2026 Sep 30 04:06:05 CancelSet End
+2026 Sep 30 04:06:01 CancelSet Start
+2026 Sep 30 04:05:47 GFTitle LV4
+2026 Sep 30 04:05:43 GFTitle Round 11
+2026 Sep 30 04:05:43 CancelSet End
+2026 Sep 30 04:05:40 CancelSet Start
+2026 Sep 30 04:05:40 GFHelpMode End
+2026 Sep 30 04:05:37 GFHelpMode Start
+2026 Sep 30 04:05:32 CancelSet End
+2026 Sep 30 04:05:29 CancelSet Start
+2026 Sep 30 04:05:26 GFTitle LV4
+2026 Sep 30 04:05:20 GFTitle Round 10
+2026 Sep 30 04:05:20 CancelSet End
+2026 Sep 30 04:05:17 CancelSet Start
+2026 Sep 30 04:05:17 GFHelpMode End
+2026 Sep 30 04:05:13 GFHelpMode Start
+2026 Sep 30 04:05:07 CancelSet End
+2026 Sep 30 04:05:02 CancelSet Start
+2026 Sep 30 04:04:52 GFTitle LV4
+2026 Sep 30 04:04:46 GFTitle Round 9
+2026 Sep 30 04:04:46 CancelSet End
+2026 Sep 30 04:04:43 CancelSet Start
+2026 Sep 30 04:04:43 GFHelpMode End
+2026 Sep 30 04:04:39 GFHelpMode Start
+2026 Sep 30 04:04:34 CancelSet End
+2026 Sep 30 04:04:30 CancelSet Start
+2026 Sep 30 04:04:22 GFTitle LV4
+2026 Sep 30 04:04:16 GFTitle Round 8
+2026 Sep 30 04:04:16 CancelSet End
+2026 Sep 30 04:04:13 CancelSet Start
+2026 Sep 30 04:04:13 GFHelpMode End
+2026 Sep 30 04:04:10 GFHelpMode Start
+2026 Sep 30 04:04:05 CancelSet End
+2026 Sep 30 04:04:02 CancelSet Start
+2026 Sep 30 04:03:51 GFTitle LV4
+2026 Sep 30 04:03:51 ExistClickPicAll: Back.png
+2026 Sep 30 04:03:50 ExistClickRandom: Back.png
+2026 Sep 30 04:03:49 GFTitle Round 7
+2026 Sep 30 04:03:49 CancelSet End
+2026 Sep 30 04:03:47 CancelSet Start
+2026 Sep 30 04:03:47 GFHelpMode End
+2026 Sep 30 04:03:44 GFHelpMode Start
+2026 Sep 30 04:03:39 CancelSet End
+2026 Sep 30 04:03:36 CancelSet Start
+2026 Sep 30 04:03:27 GFTitle LV4
+2026 Sep 30 04:03:22 GFTitle Round 6
+2026 Sep 30 04:03:22 CancelSet End
+2026 Sep 30 04:03:19 CancelSet Start
+2026 Sep 30 04:03:19 GFHelpMode End
+2026 Sep 30 04:03:15 GFHelpMode Start
+2026 Sep 30 04:03:09 GFTitle Round 5
+2026 Sep 30 04:03:09 CancelSet End
+2026 Sep 30 04:03:06 CancelSet Start
+2026 Sep 30 04:03:06 GFHelpMode End
+2026 Sep 30 04:03:03 GFHelpMode Start
+2026 Sep 30 04:02:58 GFTitle Round 4
+2026 Sep 30 04:02:58 CancelSet End
+2026 Sep 30 04:02:55 CancelSet Start
+2026 Sep 30 04:02:55 GFHelpMode End
+2026 Sep 30 04:02:52 GFHelpMode Start
+2026 Sep 30 04:02:47 GFTitle Round 3
+2026 Sep 30 04:02:47 CancelSet End
+2026 Sep 30 04:02:45 CancelSet Start
+2026 Sep 30 04:02:45 GFHelpMode End
+2026 Sep 30 04:02:42 GFHelpMode Start
+2026 Sep 30 04:02:37 GFTitle Round 2
+2026 Sep 30 04:02:37 CancelSet End
+2026 Sep 30 04:02:35 CancelSet Start
+2026 Sep 30 04:02:34 GFHelpMode End
+2026 Sep 30 04:02:32 GFHelpMode Start
+2026 Sep 30 04:02:27 GFTitle Round 1
+2026 Sep 30 04:02:27 CancelSet End
+2026 Sep 30 04:02:25 CancelSet Start
+2026 Sep 30 04:02:25 GFHelpMode End
+2026 Sep 30 04:02:21 GFHelpMode Start
+2026 Sep 30 04:02:15 GFTitle Start
+2026 Sep 30 04:02:01 Mission Enter: Mission: 81 ,diff: 3
+2026 Sep 30 04:02:01 Mission Start: 81n, today: 4/5
+2026 Sep 30 04:02:01 LogFileCount: MissionAutoCount81n=4
+2026 Sep 30 04:02:01 LogFileCount: TodayFight=6
+2026 Sep 30 04:02:01 LogFileCount: MissionAutoCount81n=4
+2026 Sep 30 04:02:01 x -- Mission 81n, Use Time: 45min 31sec
+2026 Sep 30 04:02:00 x--- Snapshot Alert with time: GFMissionTeamInStartfail_0401
+2026 Sep 30 04:01:54 GFMissionTeamIn, Use Time: 2min 19sec
+2026 Sep 30 04:01:54 x--- Snapshot: GFMissionTeamInStartTimeout
+2026 Sep 30 04:01:37 CancelSet End
+2026 Sep 30 04:01:35 CancelSet Start
+2026 Sep 30 04:01:33 GFMissionTeamIn Mission Start
+2026 Sep 30 04:01:21 CancelSet End
+2026 Sep 30 04:01:18 CancelSet Start
+2026 Sep 30 04:01:17 GFMissionTeamIn Mission Start
+2026 Sep 30 04:01:04 CancelSet End
+2026 Sep 30 04:00:59 CancelSet Start
+2026 Sep 30 04:00:57 GFMissionTeamIn Mission Start
+2026 Sep 30 04:00:45 CancelSet End
+2026 Sep 30 04:00:42 CancelSet Start
+2026 Sep 30 04:00:41 GFMissionTeamIn Mission Start
+2026 Sep 30 04:00:41 GFMissionTeamIn Start Mission
+2026 Sep 30 04:00:41 x--- Snapshot: GFMissionTeamInTimeout
+2026 Sep 30 03:59:35 GFMissionTeamIn Start, TeamIn: Team10.png
+2026 Sep 30 03:59:35 GFMissionTeamClick, Use Time: 9min 26sec
+2026 Sep 30 03:59:35 x--- Snapshot: TeamClickFail
+2026 Sep 30 03:59:30 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:59:30 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:57:56 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:57:56 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:56:23 GFMissionLongClick, Use Time: 1min 18sec
+2026 Sep 30 03:56:23 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:54:49 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:54:49 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:53:16 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:53:16 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:51:42 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:51:42 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:50:09 GFMissionTeamClick
+2026 Sep 30 03:50:09 GFMissionTeamIn, Use Time: 1min 6sec
+2026 Sep 30 03:50:09 x--- Snapshot: GFMissionTeamInTimeout
+2026 Sep 30 03:49:03 GFMissionTeamIn Start, TeamIn: Team9.png
+2026 Sep 30 03:49:03 GFMissionTeamClick, Use Time: 9min 26sec
+2026 Sep 30 03:49:03 x--- Snapshot: TeamClickFail
+2026 Sep 30 03:48:58 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:48:58 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:47:24 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:47:24 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:45:50 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:45:50 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:44:17 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:44:17 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:42:44 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:42:44 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:41:10 GFMissionLongClick, Use Time: 1min 16sec
+2026 Sep 30 03:41:10 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:39:37 GFMissionTeamClick
+2026 Sep 30 03:39:37 x--- Snapshot: ChangeQuickBackError
+2026 Sep 30 03:37:31 x--- Snapshot: Wait_ChangeTeamCheck.png_0337
+2026 Sep 30 03:36:56 x--- Snapshot: Wait_RetireOnlyShowCheck.png_0336
+2026 Sep 30 03:36:45 x--- Snapshot: Wait_Retire5Star.png_0336
+2026 Sep 30 03:36:37 x--- Snapshot: Wait_RetireSearchNameCheck.png_0336
+2026 Sep 30 03:36:28 x--- Snapshot: Wait_RetireSearchNameCheck.png_0336
+2026 Sep 30 03:36:11 x--- Snapshot: Wait_RetireSearchName.png_0336
+2026 Sep 30 03:35:59 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0335
+2026 Sep 30 03:35:51 x--- Snapshot: Wait_RetireSearchName.png_0335
+2026 Sep 30 03:35:43 x--- Snapshot: Wait_RetireAssRIFLE.png_0335
+2026 Sep 30 03:35:31 x--- Snapshot: Wait_RetireOnlyShow.png_0335
+2026 Sep 30 03:35:20 x--- Snapshot: Wait_RetireOnlyShowReset.png_0335
+2026 Sep 30 03:35:12 x--- Snapshot: Wait_RetireOnlyShow.png_0335
+2026 Sep 30 03:35:03 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0334
+2026 Sep 30 03:34:55 x--- Snapshot: Wait_RetireSearchName.png_0334
+2026 Sep 30 03:34:41 x--- Snapshot: Wait_RetireOnlyShowCheck.png_0334
+2026 Sep 30 03:34:29 x--- Snapshot: Wait_Retire5Star.png_0334
+2026 Sep 30 03:34:21 x--- Snapshot: Wait_RetireSearchNameCheck.png_0334
+2026 Sep 30 03:34:13 x--- Snapshot: Wait_RetireSearchNameCheck.png_0334
+2026 Sep 30 03:33:55 x--- Snapshot: Wait_RetireSearchName.png_0333
+2026 Sep 30 03:33:44 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0333
+2026 Sep 30 03:33:35 x--- Snapshot: Wait_RetireSearchName.png_0333
+2026 Sep 30 03:33:27 x--- Snapshot: Wait_RetireAssRIFLE.png_0333
+2026 Sep 30 03:33:16 x--- Snapshot: Wait_RetireOnlyShow.png_0333
+2026 Sep 30 03:33:04 x--- Snapshot: Wait_RetireOnlyShowReset.png_0332
+2026 Sep 30 03:32:56 x--- Snapshot: Wait_RetireOnlyShow.png_0332
+2026 Sep 30 03:32:47 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0332
+2026 Sep 30 03:32:39 x--- Snapshot: Wait_RetireSearchName.png_0332
+2026 Sep 30 03:32:25 x--- Snapshot: Wait_RetireOnlyShowCheck.png_0332
+2026 Sep 30 03:32:13 x--- Snapshot: Wait_Retire5Star.png_0332
+2026 Sep 30 03:32:05 x--- Snapshot: Wait_RetireSearchNameCheck.png_0331
+2026 Sep 30 03:31:56 x--- Snapshot: Wait_RetireSearchNameCheck.png_0331
+2026 Sep 30 03:31:39 x--- Snapshot: Wait_RetireSearchName.png_0331
+2026 Sep 30 03:31:28 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0331
+2026 Sep 30 03:31:19 x--- Snapshot: Wait_RetireSearchName.png_0331
+2026 Sep 30 03:31:10 x--- Snapshot: Wait_RetireAssRIFLE.png_0331
+2026 Sep 30 03:30:59 x--- Snapshot: Wait_RetireOnlyShow.png_0330
+2026 Sep 30 03:30:47 x--- Snapshot: Wait_RetireOnlyShowReset.png_0330
+2026 Sep 30 03:30:39 x--- Snapshot: Wait_RetireOnlyShow.png_0330
+2026 Sep 30 03:30:31 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0330
+2026 Sep 30 03:30:22 x--- Snapshot: Wait_RetireSearchName.png_0330
+2026 Sep 30 03:30:08 x--- Snapshot: Wait_RetireOnlyShowCheck.png_0330
+2026 Sep 30 03:29:56 x--- Snapshot: Wait_Retire5Star.png_0329
+2026 Sep 30 03:29:48 x--- Snapshot: Wait_RetireSearchNameCheck.png_0329
+2026 Sep 30 03:29:40 x--- Snapshot: Wait_RetireSearchNameCheck.png_0329
+2026 Sep 30 03:29:22 x--- Snapshot: Wait_RetireSearchName.png_0329
+2026 Sep 30 03:29:11 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0329
+2026 Sep 30 03:29:03 x--- Snapshot: Wait_RetireSearchName.png_0328
+2026 Sep 30 03:28:54 x--- Snapshot: Wait_RetireAssRIFLE.png_0328
+2026 Sep 30 03:28:43 x--- Snapshot: Wait_RetireOnlyShow.png_0328
+2026 Sep 30 03:28:31 x--- Snapshot: Wait_RetireOnlyShowReset.png_0328
+2026 Sep 30 03:28:23 x--- Snapshot: Wait_RetireOnlyShow.png_0328
+2026 Sep 30 03:28:15 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0328
+2026 Sep 30 03:28:06 x--- Snapshot: Wait_RetireSearchName.png_0328
+2026 Sep 30 03:27:52 x--- Snapshot: Wait_RetireOnlyShowCheck.png_0327
+2026 Sep 30 03:27:41 x--- Snapshot: Wait_Retire5Star.png_0327
+2026 Sep 30 03:27:32 x--- Snapshot: Wait_RetireSearchNameCheck.png_0327
+2026 Sep 30 03:27:24 x--- Snapshot: Wait_RetireSearchNameCheck.png_0327
+2026 Sep 30 03:27:06 x--- Snapshot: Wait_RetireSearchName.png_0327
+2026 Sep 30 03:26:55 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0326
+2026 Sep 30 03:26:47 x--- Snapshot: Wait_RetireSearchName.png_0326
+2026 Sep 30 03:26:38 x--- Snapshot: Wait_RetireAssRIFLE.png_0326
+2026 Sep 30 03:26:27 x--- Snapshot: Wait_RetireOnlyShow.png_0326
+2026 Sep 30 03:26:15 x--- Snapshot: Wait_RetireOnlyShowReset.png_0326
+2026 Sep 30 03:26:07 x--- Snapshot: Wait_RetireOnlyShow.png_0326
+2026 Sep 30 03:25:59 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0325
+2026 Sep 30 03:25:50 x--- Snapshot: Wait_RetireSearchName.png_0325
+2026 Sep 30 03:25:37 ChangeTeamPOS Click: 1
+2026 Sep 30 03:25:32 WaitClickRandom: Team10.png
+2026 Sep 30 03:24:58 WaitClickRandom: ChangeTeamCheck.png
+2026 Sep 30 03:24:30 WaitClickRandom: RetireOnlyShowCheck.png
+2026 Sep 30 03:24:26 WaitClickRandom: Retire5Star.png
+2026 Sep 30 03:24:24 WaitClickRandom: RetireSearchNameCheck.png
+2026 Sep 30 03:24:22 WaitClickRandom: RetireSearchNameCheck.png
+2026 Sep 30 03:24:16 ExistClickAway: RetireSearchNameBlockClear.png, away X:595 Y:380
+2026 Sep 30 03:24:14 WaitClickRandom: RetireSearchName.png
+2026 Sep 30 03:24:10 WaitClickRandom: RetireSearchNameBlockClear.png
+2026 Sep 30 03:24:06 WaitClickRandom: RetireSearchName.png
+2026 Sep 30 03:24:05 WaitClickRandom: RetireAssRIFLE.png
+2026 Sep 30 03:24:00 WaitClickRandom: RetireOnlyShow.png
+2026 Sep 30 03:23:56 WaitClickRandom: RetireOnlyShowReset.png
+2026 Sep 30 03:23:54 WaitClickRandom: RetireOnlyShow.png
+2026 Sep 30 03:23:52 WaitClickRandom: RetireSearchNameBlockClear.png
+2026 Sep 30 03:23:50 WaitClickRandom: RetireSearchName.png
+2026 Sep 30 03:23:43 ChangeTeamPOS Click: 5
+2026 Sep 30 03:23:36 WaitClickRandom: Team9.png
+2026 Sep 30 03:23:04 WaitClickRandom: ChangeTeamCheck.png
+2026 Sep 30 03:23:00 ChangeInSpe: ChangeGunG11in.png
+2026 Sep 30 03:23:00 WaitClickRandom: ChangeGunG11in.png
+2026 Sep 30 03:22:59 GetmatchScore: ChangeGunG11in.png,Score: 0.99995303153992
+2026 Sep 30 03:22:33 WaitClickRandom: RetireOnlyShowCheck.png
+2026 Sep 30 03:22:27 WaitClickRandom: RetireAssRIFLE.png
+2026 Sep 30 03:22:22 WaitClickRandom: RetireOnlyShow.png
+2026 Sep 30 03:22:18 WaitClickRandom: RetireOnlyShowReset.png
+2026 Sep 30 03:22:16 WaitClickRandom: RetireOnlyShow.png
+2026 Sep 30 03:22:15 WaitClickRandom: RetireSearchNameBlockClear.png
+2026 Sep 30 03:22:13 WaitClickRandom: RetireSearchName.png
+2026 Sep 30 03:22:06 ChangeTeamPOS Click: 1
+2026 Sep 30 03:22:00 WaitClickRandom: Team2.png
+2026 Sep 30 03:21:51 WaitClickRandom: ChangeTeamCheck.png
+2026 Sep 30 03:21:45 ChangeInSpe: ChangeGunHK416in.png
+2026 Sep 30 03:21:45 WaitClickRandom: ChangeGunHK416in.png
+2026 Sep 30 03:21:43 GetmatchScore: ChangeGunHK416in.png,Score: 0.99999457597733
+2026 Sep 30 03:21:17 WaitClickRandom: RetireOnlyShowCheck.png
+2026 Sep 30 03:21:10 WaitClickRandom: RetireAssRIFLE.png
+2026 Sep 30 03:21:05 WaitClickRandom: RetireOnlyShow.png
+2026 Sep 30 03:21:00 WaitClickRandom: RetireOnlyShowReset.png
+2026 Sep 30 03:20:58 WaitClickRandom: RetireOnlyShow.png
+2026 Sep 30 03:20:56 WaitClickRandom: RetireSearchNameBlockClear.png
+2026 Sep 30 03:20:54 WaitClickRandom: RetireSearchName.png
+2026 Sep 30 03:20:47 ChangeTeamPOS Click: 5
+2026 Sep 30 03:20:43 WaitClickRandom: Team1.png
+2026 Sep 30 03:20:20 Change Team Reset
+2026 Sep 30 03:20:19 x--- Snapshot Alert with time: GFChange3Fail_0320
+2026 Sep 30 03:20:10 WaitClickRandom: Team9.png
+2026 Sep 30 03:19:38 WaitClickRandom: ChangeTeamCheck.png
+2026 Sep 30 03:19:32 ChangeInSpe: GunChangeTeam10Leader.png
+2026 Sep 30 03:19:32 WaitClickRandom: GunChangeTeam10Leader.png
+2026 Sep 30 03:19:31 GetmatchScore: GunChangeTeam10Leader.png,Score: 0.98234111070633
+2026 Sep 30 03:19:08 WaitClickRandom: RetireOnlyShowCheck.png
+2026 Sep 30 03:19:04 WaitClickRandom: Retire5Star.png
+2026 Sep 30 03:19:02 WaitClickRandom: RetireSearchNameCheck.png
+2026 Sep 30 03:19:00 WaitClickRandom: RetireSearchNameCheck.png
+2026 Sep 30 03:18:54 ExistClickAway: RetireSearchNameBlockClear.png, away X:606 Y:343
+2026 Sep 30 03:18:52 WaitClickRandom: RetireSearchName.png
+2026 Sep 30 03:18:48 WaitClickRandom: RetireSearchNameBlockClear.png
+2026 Sep 30 03:18:44 WaitClickRandom: RetireSearchName.png
+2026 Sep 30 03:18:43 WaitClickRandom: RetireAssRIFLE.png
+2026 Sep 30 03:18:38 WaitClickRandom: RetireOnlyShow.png
+2026 Sep 30 03:18:34 WaitClickRandom: RetireOnlyShowReset.png
+2026 Sep 30 03:18:31 WaitClickRandom: RetireOnlyShow.png
+2026 Sep 30 03:18:29 WaitClickRandom: RetireSearchNameBlockClear.png
+2026 Sep 30 03:18:27 WaitClickRandom: RetireSearchName.png
+2026 Sep 30 03:18:20 ChangeTeamPOS Click: 5
+2026 Sep 30 03:18:13 Change Team
+2026 Sep 30 03:17:59 ExistClickRandom: MissionTeamEdit.png
+2026 Sep 30 03:17:53 ExistClickRandom: Team9.png
+2026 Sep 30 03:17:52 Change Team ChangeQuick
+2026 Sep 30 03:17:52 GFMissionTeamClick, Use Time: 0min 15sec
+2026 Sep 30 03:17:52 GFMissionLongClick, Use Time: 0min 2sec
+2026 Sep 30 03:17:49 ExistClickAway: MissionStep.png, away X:521 Y:598
+2026 Sep 30 03:17:37 GFMissionTeamClick
+2026 Sep 30 03:17:21 ExistClickRandom: NormalCombat.png
+2026 Sep 30 03:17:20 WaitClickRandom: Mission0001.png
+2026 Sep 30 03:17:16 ExistClickRandom: MissionNight2.png
+2026 Sep 30 03:17:05 WaitClickRandom: Mission08.png
+2026 Sep 30 03:16:51 WaitClickRandom: MissionCombatN.png
+2026 Sep 30 03:16:50 WaitClickRandom: CombatMission.png
+2026 Sep 30 03:16:45 WaitClickRandom: CombatIcon.png
+2026 Sep 30 03:16:44 x--- BackToTitle, Use Time: 0min 1sec
+2026 Sep 30 03:16:43 GFTitle Start
+2026 Sep 30 03:16:29 Mission Enter: Mission: 81 ,diff: 3
+2026 Sep 30 03:16:29 Mission Start: 81n, today: 4/5
+2026 Sep 30 03:16:29 LogFileCount: MissionAutoCount81n=4
+2026 Sep 30 03:16:29 LogFileCount: TodayFight=6
+2026 Sep 30 03:16:29 LogFileCount: MissionAutoCount81n=4
+2026 Sep 30 03:16:29 x -- Mission 81n, Use Time: 38min 36sec
+2026 Sep 30 03:16:29 x--- Snapshot Alert with time: GFMissionTeamInStartfail_0316
+2026 Sep 30 03:16:23 GFMissionTeamIn, Use Time: 2min 25sec
+2026 Sep 30 03:16:23 x--- Snapshot: GFMissionTeamInStartTimeout
+2026 Sep 30 03:16:07 CancelSet End
+2026 Sep 30 03:16:04 CancelSet Start
+2026 Sep 30 03:16:03 GFMissionTeamIn Mission Start
+2026 Sep 30 03:15:52 CancelSet End
+2026 Sep 30 03:15:50 CancelSet Start
+2026 Sep 30 03:15:49 GFMissionTeamIn Mission Start
+2026 Sep 30 03:15:37 CancelSet End
+2026 Sep 30 03:15:35 CancelSet Start
+2026 Sep 30 03:15:34 GFMissionTeamIn Mission Start
+2026 Sep 30 03:15:23 CancelSet End
+2026 Sep 30 03:15:20 CancelSet Start
+2026 Sep 30 03:15:19 GFMissionTeamIn Mission Start
+2026 Sep 30 03:15:08 CancelSet End
+2026 Sep 30 03:15:05 CancelSet Start
+2026 Sep 30 03:15:04 GFMissionTeamIn Mission Start
+2026 Sep 30 03:15:04 GFMissionTeamIn Start Mission
+2026 Sep 30 03:15:04 x--- Snapshot: GFMissionTeamInTimeout
+2026 Sep 30 03:13:58 GFMissionTeamIn Start, TeamIn: Team10.png
+2026 Sep 30 03:13:58 GFMissionTeamClick, Use Time: 9min 34sec
+2026 Sep 30 03:13:58 x--- Snapshot: TeamClickFail
+2026 Sep 30 03:13:53 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:13:53 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:12:19 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:12:19 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:10:45 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:10:45 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:09:11 GFMissionLongClick, Use Time: 1min 22sec
+2026 Sep 30 03:09:11 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:07:32 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:07:32 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:05:58 GFMissionLongClick, Use Time: 1min 18sec
+2026 Sep 30 03:05:58 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:04:24 GFMissionTeamClick
+2026 Sep 30 03:04:24 GFMissionTeamIn, Use Time: 1min 6sec
+2026 Sep 30 03:04:24 x--- Snapshot: GFMissionTeamInTimeout
+2026 Sep 30 03:03:18 GFMissionTeamIn Start, TeamIn: Team9.png
+2026 Sep 30 03:03:18 GFMissionTeamClick, Use Time: 9min 29sec
+2026 Sep 30 03:03:18 x--- Snapshot: TeamClickFail
+2026 Sep 30 03:03:13 GFMissionLongClick, Use Time: 1min 18sec
+2026 Sep 30 03:03:13 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:01:39 GFMissionLongClick, Use Time: 1min 18sec
+2026 Sep 30 03:01:39 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:00:04 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:00:04 x--- Snapshot: GFMissionLongClickFail

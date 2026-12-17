@@ -1,0 +1,1791 @@
+﻿[23:57:12] Tick skipped (paused)
+[23:57:12] SyncArchive job started
+[23:52:12] Tick skipped (paused)
+[23:52:12] SyncArchive job started
+[23:47:12] Tick skipped (paused)
+[23:47:12] SyncArchive job started
+[23:42:12] Tick skipped (paused)
+[23:42:12] SyncArchive job started
+[23:37:12] Tick skipped (paused)
+[23:37:12] SyncArchive job started
+[23:32:12] Tick skipped (paused)
+[23:32:12] SyncArchive job started
+[23:27:12] Tick skipped (paused)
+[23:27:12] SyncArchive job started
+[23:22:12] Tick skipped (paused)
+[23:22:12] SyncArchive job started
+[23:17:12] Tick skipped (paused)
+[23:17:12] SyncArchive job started
+[23:12:14] Tick skipped (paused)
+[23:12:13] SyncArchive job started
+[23:07:12] Tick skipped (paused)
+[23:07:12] SyncArchive job started
+[23:02:12] Tick skipped (paused)
+[23:02:12] SyncArchive job started
+[22:57:12] Tick skipped (paused)
+[22:57:12] SyncArchive job started
+[22:52:12] Tick skipped (paused)
+[22:52:12] SyncArchive job started
+[22:47:12] Tick skipped (paused)
+[22:47:12] SyncArchive job started
+[22:42:12] Tick skipped (paused)
+[22:42:12] SyncArchive job started
+[22:37:12] Tick skipped (paused)
+[22:37:12] SyncArchive job started
+[22:32:12] Tick skipped (paused)
+[22:32:12] SyncArchive job started
+[22:27:12] Tick skipped (paused)
+[22:27:12] SyncArchive job started
+[22:22:12] Tick skipped (paused)
+[22:22:12] SyncArchive job started
+[22:17:12] Tick skipped (paused)
+[22:17:12] SyncArchive job started
+[22:12:12] Tick skipped (paused)
+[22:12:12] SyncArchive job started
+[22:07:12] Tick skipped (paused)
+[22:07:12] SyncArchive job started
+[22:02:12] Tick skipped (paused)
+[22:02:12] SyncArchive job started
+[21:57:12] Tick skipped (paused)
+[21:57:12] SyncArchive job started
+[21:52:12] Tick skipped (paused)
+[21:52:12] SyncArchive job started
+[21:47:12] Tick skipped (paused)
+[21:47:12] SyncArchive job started
+[21:42:11] Tick skipped (paused)
+[21:42:11] SyncArchive job started
+[21:37:12] Tick skipped (paused)
+[21:37:12] SyncArchive job started
+[21:32:12] Tick skipped (paused)
+[21:32:12] SyncArchive job started
+[21:27:12] Tick skipped (paused)
+[21:27:11] SyncArchive job started
+[21:22:12] Tick skipped (paused)
+[21:22:12] SyncArchive job started
+[21:17:11] Tick skipped (paused)
+[21:17:11] SyncArchive job started
+[21:12:12] Tick skipped (paused)
+[21:12:12] GF2 finished (PID=14824)
+[21:12:12] SyncArchive job started
+[21:07:20] Scheduler paused
+[21:07:18] Triggered GF2 (PID=14824)
+[21:07:12] Tick done
+[21:07:12] Ankulua skip: semaphore busy
+[21:07:12] Bahamut skip: done today
+[21:07:12] GF2 queued: waiting for semaphore...
+[21:07:12] Triggered Nikke (PID=16808)
+[21:07:12] Tick start
+[21:07:12] Ankulua finished (PID=13784)
+[21:07:12] SyncArchive job started
+[21:02:13] Tick done
+[21:02:13] GF2 evening reset: cleared done signal (local+NAS)
+[21:02:12] Nikke evening reset: cleared done signal (local+NAS)
+[21:02:12] Triggered Ankulua (PID=13784)
+[21:02:12] Bahamut skip: done today
+[21:02:12] GF2 skip: done today
+[21:02:12] Nikke skip: done today
+[21:02:12] Tick start
+[21:02:12] Ankulua finished (PID=17776)
+[21:02:12] SyncArchive job started
+[20:57:12] Tick done
+[20:57:12] Triggered Ankulua (PID=17776)
+[20:57:12] Bahamut skip: done today
+[20:57:12] GF2 skip: done today
+[20:57:12] Nikke skip: done today
+[20:57:12] Tick start
+[20:57:12] PokeCard finished (PID=7000)
+[20:57:12] SyncArchive job started
+[20:52:47] Triggered PokeCard (PID=7000)
+[20:52:44] Stop-GameScripts: killed 3 process(es), semaphore cleared
+[20:52:38] PokeCard queued: waiting for semaphore...
+[20:52:12] Tick done
+[20:52:12] Triggered Ankulua (PID=20224)
+[20:52:12] Bahamut skip: done today
+[20:52:12] GF2 skip: done today
+[20:52:12] Nikke skip: done today
+[20:52:12] Tick start
+[20:52:12] Ankulua finished (PID=17740)
+[20:52:12] SyncArchive job started
+[20:47:12] Tick done
+[20:47:12] Triggered Ankulua (PID=17740)
+[20:47:12] Bahamut skip: done today
+[20:47:12] GF2 skip: done today
+[20:47:12] Nikke skip: done today
+[20:47:12] Tick start
+[20:47:12] Ankulua finished (PID=14064)
+[20:47:12] SyncArchive job started
+[20:42:12] Tick done
+[20:42:12] Triggered Ankulua (PID=14064)
+[20:42:12] Bahamut skip: done today
+[20:42:12] GF2 skip: done today
+[20:42:12] Nikke skip: done today
+[20:42:12] Tick start
+[20:42:12] Ankulua finished (PID=8132)
+[20:42:12] SyncArchive job started
+[20:37:12] Tick done
+[20:37:12] Triggered Ankulua (PID=8132)
+[20:37:12] Bahamut skip: done today
+[20:37:12] GF2 skip: done today
+[20:37:12] Nikke skip: done today
+[20:37:12] Tick start
+[20:37:12] Ankulua finished (PID=18416)
+[20:37:12] SyncArchive job started
+[20:32:12] Tick done
+[20:32:12] Triggered Ankulua (PID=18416)
+[20:32:12] Bahamut skip: done today
+[20:32:12] GF2 skip: done today
+[20:32:12] Nikke skip: done today
+[20:32:12] Tick start
+[20:32:12] Ankulua finished (PID=4068)
+[20:32:12] SyncArchive job started
+[20:27:12] Tick done
+[20:27:12] Triggered Ankulua (PID=4068)
+[20:27:12] Bahamut skip: done today
+[20:27:12] GF2 skip: done today
+[20:27:12] Nikke skip: done today
+[20:27:12] Tick start
+[20:27:12] Ankulua finished (PID=11668)
+[20:27:12] SyncArchive job started
+[20:22:12] Tick done
+[20:22:12] Triggered Ankulua (PID=11668)
+[20:22:12] Bahamut skip: done today
+[20:22:12] GF2 skip: done today
+[20:22:12] Nikke skip: done today
+[20:22:12] Tick start
+[20:22:12] Ankulua finished (PID=1116)
+[20:22:12] SyncArchive job started
+[20:17:12] Tick done
+[20:17:12] Triggered Ankulua (PID=1116)
+[20:17:12] Bahamut skip: done today
+[20:17:12] GF2 skip: done today
+[20:17:12] Nikke skip: done today
+[20:17:12] Tick start
+[20:17:12] Ankulua finished (PID=5800)
+[20:17:12] SyncArchive job started
+[20:12:12] Tick done
+[20:12:12] Triggered Ankulua (PID=5800)
+[20:12:12] Bahamut skip: done today
+[20:12:12] GF2 skip: done today
+[20:12:12] Nikke skip: done today
+[20:12:12] Tick start
+[20:12:12] Ankulua finished (PID=18460)
+[20:12:12] SyncArchive job started
+[20:07:13] Tick done
+[20:07:12] Triggered Ankulua (PID=18460)
+[20:07:12] Bahamut skip: done today
+[20:07:12] GF2 skip: done today
+[20:07:12] Nikke skip: done today
+[20:07:12] Tick start
+[20:07:12] Ankulua finished (PID=2732)
+[20:07:12] SyncArchive job started
+[20:02:12] Tick done
+[20:02:12] Triggered Ankulua (PID=2732)
+[20:02:12] Bahamut skip: done today
+[20:02:12] GF2 skip: done today
+[20:02:12] Nikke skip: done today
+[20:02:12] Tick start
+[20:02:12] Ankulua finished (PID=14776)
+[20:02:12] SyncArchive job started
+[19:57:12] Tick done
+[19:57:12] Triggered Ankulua (PID=14776)
+[19:57:12] Bahamut skip: done today
+[19:57:12] GF2 skip: done today
+[19:57:12] Nikke skip: done today
+[19:57:12] Tick start
+[19:57:12] Ankulua finished (PID=16972)
+[19:57:12] SyncArchive job started
+[19:52:12] Tick done
+[19:52:12] Triggered Ankulua (PID=16972)
+[19:52:12] Bahamut skip: done today
+[19:52:12] GF2 skip: done today
+[19:52:12] Nikke skip: done today
+[19:52:12] Tick start
+[19:52:12] Ankulua finished (PID=16788)
+[19:52:12] SyncArchive job started
+[19:47:12] Tick done
+[19:47:12] Triggered Ankulua (PID=16788)
+[19:47:12] Bahamut skip: done today
+[19:47:12] GF2 skip: done today
+[19:47:12] Nikke skip: done today
+[19:47:12] Tick start
+[19:47:12] Ankulua finished (PID=18080)
+[19:47:12] SyncArchive job started
+[19:42:12] Tick done
+[19:42:12] Triggered Ankulua (PID=18080)
+[19:42:12] Bahamut skip: done today
+[19:42:12] GF2 skip: done today
+[19:42:12] Nikke skip: done today
+[19:42:12] Tick start
+[19:42:12] Ankulua finished (PID=16068)
+[19:42:12] SyncArchive job started
+[19:37:12] Tick done
+[19:37:12] Triggered Ankulua (PID=16068)
+[19:37:12] Bahamut skip: done today
+[19:37:12] GF2 skip: done today
+[19:37:12] Nikke skip: done today
+[19:37:12] Tick start
+[19:37:12] Ankulua finished (PID=20072)
+[19:37:12] SyncArchive job started
+[19:32:12] Tick done
+[19:32:12] Triggered Ankulua (PID=20072)
+[19:32:12] Bahamut skip: done today
+[19:32:12] GF2 skip: done today
+[19:32:12] Nikke skip: done today
+[19:32:12] Tick start
+[19:32:12] Ankulua finished (PID=16972)
+[19:32:12] SyncArchive job started
+[19:27:13] Tick done
+[19:27:13] Triggered Ankulua (PID=16972)
+[19:27:13] Bahamut skip: done today
+[19:27:12] GF2 skip: done today
+[19:27:12] Nikke skip: done today
+[19:27:12] Tick start
+[19:27:12] Ankulua finished (PID=19808)
+[19:27:12] SyncArchive job started
+[19:22:12] Tick done
+[19:22:12] Triggered Ankulua (PID=19808)
+[19:22:12] Bahamut skip: done today
+[19:22:12] GF2 skip: done today
+[19:22:12] Nikke skip: done today
+[19:22:12] Tick start
+[19:22:12] Ankulua finished (PID=17012)
+[19:22:12] SyncArchive job started
+[19:17:12] Tick done
+[19:17:12] Triggered Ankulua (PID=17012)
+[19:17:12] Bahamut skip: done today
+[19:17:12] GF2 skip: done today
+[19:17:12] Nikke skip: done today
+[19:17:12] Tick start
+[19:17:12] Ankulua finished (PID=5552)
+[19:17:12] SyncArchive job started
+[19:12:12] Tick done
+[19:12:12] Triggered Ankulua (PID=5552)
+[19:12:12] Bahamut skip: done today
+[19:12:12] GF2 skip: done today
+[19:12:12] Nikke skip: done today
+[19:12:12] Tick start
+[19:12:12] Ankulua finished (PID=1752)
+[19:12:12] SyncArchive job started
+[19:07:12] Tick done
+[19:07:12] Triggered Ankulua (PID=1752)
+[19:07:12] Bahamut skip: done today
+[19:07:12] GF2 skip: done today
+[19:07:12] Nikke skip: done today
+[19:07:12] Tick start
+[19:07:12] Ankulua finished (PID=14388)
+[19:07:12] SyncArchive job started
+[19:02:12] Tick done
+[19:02:12] Triggered Ankulua (PID=14388)
+[19:02:12] Bahamut skip: done today
+[19:02:12] GF2 skip: done today
+[19:02:12] Nikke skip: done today
+[19:02:12] Tick start
+[19:02:12] Ankulua finished (PID=18336)
+[19:02:12] SyncArchive job started
+[18:57:12] Tick done
+[18:57:12] Triggered Ankulua (PID=18336)
+[18:57:12] Bahamut skip: done today
+[18:57:12] GF2 skip: done today
+[18:57:12] Nikke skip: done today
+[18:57:12] Tick start
+[18:57:12] Ankulua finished (PID=18900)
+[18:57:12] SyncArchive job started
+[18:52:12] Tick done
+[18:52:12] Triggered Ankulua (PID=18900)
+[18:52:12] Bahamut skip: done today
+[18:52:12] GF2 skip: done today
+[18:52:12] Nikke skip: done today
+[18:52:12] Tick start
+[18:52:12] Ankulua finished (PID=4332)
+[18:52:12] SyncArchive job started
+[18:47:12] Tick done
+[18:47:12] Triggered Ankulua (PID=4332)
+[18:47:12] Bahamut skip: done today
+[18:47:12] GF2 skip: done today
+[18:47:12] Nikke skip: done today
+[18:47:12] Tick start
+[18:47:12] Ankulua finished (PID=17940)
+[18:47:12] SyncArchive job started
+[18:42:12] Tick done
+[18:42:12] Triggered Ankulua (PID=17940)
+[18:42:12] Bahamut skip: done today
+[18:42:12] GF2 skip: done today
+[18:42:12] Nikke skip: done today
+[18:42:12] Tick start
+[18:42:12] Ankulua finished (PID=1264)
+[18:42:12] SyncArchive job started
+[18:37:12] Tick done
+[18:37:12] Triggered Ankulua (PID=1264)
+[18:37:12] Bahamut skip: done today
+[18:37:12] GF2 skip: done today
+[18:37:12] Nikke skip: done today
+[18:37:12] Tick start
+[18:37:12] Ankulua finished (PID=17512)
+[18:37:12] SyncArchive job started
+[18:32:12] Tick done
+[18:32:12] Triggered Ankulua (PID=17512)
+[18:32:12] Bahamut skip: done today
+[18:32:12] GF2 skip: done today
+[18:32:12] Nikke skip: done today
+[18:32:12] Tick start
+[18:32:12] Ankulua finished (PID=7256)
+[18:32:12] SyncArchive job started
+[18:27:12] Tick done
+[18:27:12] Triggered Ankulua (PID=7256)
+[18:27:12] Bahamut skip: done today
+[18:27:12] GF2 skip: done today
+[18:27:12] Nikke skip: done today
+[18:27:12] Tick start
+[18:27:12] Ankulua finished (PID=20288)
+[18:27:12] SyncArchive job started
+[18:22:12] Tick done
+[18:22:12] Triggered Ankulua (PID=20288)
+[18:22:12] Bahamut skip: done today
+[18:22:12] GF2 skip: done today
+[18:22:12] Nikke skip: done today
+[18:22:12] Tick start
+[18:22:12] Ankulua finished (PID=17088)
+[18:22:12] SyncArchive job started
+[18:17:12] Tick done
+[18:17:12] Triggered Ankulua (PID=17088)
+[18:17:12] Bahamut skip: done today
+[18:17:12] GF2 skip: done today
+[18:17:12] Nikke skip: done today
+[18:17:12] Tick start
+[18:17:11] PokeCard finished (PID=20444)
+[18:17:11] SyncArchive job started
+[18:14:55] PokeCard queued: waiting for semaphore...
+[18:12:13] Tick done
+[18:12:13] Ankulua skip: semaphore busy
+[18:12:13] Bahamut skip: done today
+[18:12:13] GF2 skip: done today
+[18:12:13] Nikke skip: done today
+[18:12:12] Tick start
+[18:12:12] PokeCard running (PID=20444)
+[18:12:12] SyncArchive job started
+[18:07:13] Tick done
+[18:07:13] Ankulua skip: semaphore busy
+[18:07:13] Bahamut skip: done today
+[18:07:13] GF2 skip: done today
+[18:07:13] Nikke skip: done today
+[18:07:13] Tick start
+[18:07:13] PokeCard running (PID=20444)
+[18:07:13] SyncArchive job started
+[18:02:13] Tick done
+[18:02:13] Ankulua skip: semaphore busy
+[18:02:13] Bahamut skip: done today
+[18:02:12] GF2 skip: done today
+[18:02:12] Nikke skip: done today
+[18:02:12] Tick start
+[18:02:12] PokeCard running (PID=20444)
+[18:02:12] SyncArchive job started
+[17:57:12] Tick done
+[17:57:12] Ankulua skip: semaphore busy
+[17:57:12] Bahamut skip: done today
+[17:57:12] GF2 skip: done today
+[17:57:12] Nikke skip: done today
+[17:57:12] Tick start
+[17:57:12] PokeCard running (PID=20444)
+[17:57:12] SyncArchive job started
+[17:52:12] Tick done
+[17:52:12] Ankulua skip: semaphore busy
+[17:52:12] Bahamut skip: done today
+[17:52:12] GF2 skip: done today
+[17:52:12] Nikke skip: done today
+[17:52:12] Tick start
+[17:52:12] PokeCard running (PID=20444)
+[17:52:12] SyncArchive job started
+[17:47:13] Tick done
+[17:47:12] Ankulua skip: semaphore busy
+[17:47:12] Bahamut skip: done today
+[17:47:12] GF2 skip: done today
+[17:47:12] Nikke skip: done today
+[17:47:12] Tick start
+[17:47:12] PokeCard running (PID=20444)
+[17:47:12] SyncArchive job started
+[17:42:12] Tick done
+[17:42:12] Ankulua skip: semaphore busy
+[17:42:12] Bahamut skip: done today
+[17:42:12] GF2 skip: done today
+[17:42:12] Nikke skip: done today
+[17:42:12] Tick start
+[17:42:12] PokeCard running (PID=20444)
+[17:42:12] SyncArchive job started
+[17:37:12] Tick done
+[17:37:12] Ankulua skip: semaphore busy
+[17:37:12] Bahamut skip: done today
+[17:37:12] GF2 skip: done today
+[17:37:12] Nikke skip: done today
+[17:37:12] Tick start
+[17:37:12] PokeCard running (PID=20444)
+[17:37:12] SyncArchive job started
+[17:32:13] Tick done
+[17:32:13] Ankulua skip: semaphore busy
+[17:32:13] Bahamut skip: done today
+[17:32:13] GF2 skip: done today
+[17:32:12] Nikke skip: done today
+[17:32:12] Tick start
+[17:32:12] PokeCard running (PID=20444)
+[17:32:12] SyncArchive job started
+[17:27:12] Tick done
+[17:27:12] Ankulua skip: semaphore busy
+[17:27:12] Bahamut skip: done today
+[17:27:12] GF2 skip: done today
+[17:27:12] Nikke skip: done today
+[17:27:12] Tick start
+[17:27:12] PokeCard running (PID=20444)
+[17:27:12] SyncArchive job started
+[17:22:12] Tick done
+[17:22:12] Ankulua skip: semaphore busy
+[17:22:12] Bahamut skip: done today
+[17:22:12] GF2 skip: done today
+[17:22:12] Nikke skip: done today
+[17:22:12] Tick start
+[17:22:12] PokeCard running (PID=20444)
+[17:22:12] SyncArchive job started
+[17:17:12] Tick done
+[17:17:12] Ankulua skip: semaphore busy
+[17:17:12] Bahamut skip: done today
+[17:17:12] GF2 skip: done today
+[17:17:12] Nikke skip: done today
+[17:17:12] Tick start
+[17:17:12] PokeCard running (PID=20444)
+[17:17:12] SyncArchive job started
+[17:16:33] Triggered PokeCard (PID=20444)
+[17:12:12] Tick done
+[17:12:12] Triggered Ankulua (PID=20316)
+[17:12:11] Bahamut skip: done today
+[17:12:11] GF2 skip: done today
+[17:12:11] Nikke skip: done today
+[17:12:11] Tick start
+[17:12:11] Ankulua finished (PID=18100)
+[17:12:11] SyncArchive job started
+[17:07:12] Tick done
+[17:07:12] Triggered Ankulua (PID=18100)
+[17:07:12] Bahamut skip: done today
+[17:07:12] GF2 skip: done today
+[17:07:12] Nikke skip: done today
+[17:07:12] Tick start
+[17:07:12] Ankulua finished (PID=3280)
+[17:07:12] SyncArchive job started
+[17:02:11] Tick done
+[17:02:11] Triggered Ankulua (PID=3280)
+[17:02:11] Bahamut skip: done today
+[17:02:11] GF2 skip: done today
+[17:02:11] Nikke skip: done today
+[17:02:11] Tick start
+[17:02:11] Ankulua finished (PID=18180)
+[17:02:11] SyncArchive job started
+[16:57:11] Tick done
+[16:57:11] Triggered Ankulua (PID=18180)
+[16:57:11] Bahamut skip: done today
+[16:57:11] GF2 skip: done today
+[16:57:11] Nikke skip: done today
+[16:57:11] Tick start
+[16:57:11] Ankulua finished (PID=5332)
+[16:57:11] SyncArchive job started
+[16:52:11] Tick done
+[16:52:11] Triggered Ankulua (PID=5332)
+[16:52:11] Bahamut skip: done today
+[16:52:11] GF2 skip: done today
+[16:52:11] Nikke skip: done today
+[16:52:11] Tick start
+[16:52:11] Ankulua finished (PID=11284)
+[16:52:11] SyncArchive job started
+[16:47:11] Tick done
+[16:47:11] Triggered Ankulua (PID=11284)
+[16:47:11] Bahamut skip: done today
+[16:47:11] GF2 skip: done today
+[16:47:11] Nikke skip: done today
+[16:47:11] Tick start
+[16:47:11] Ankulua finished (PID=14012)
+[16:47:11] SyncArchive job started
+[16:42:12] Tick done
+[16:42:12] Triggered Ankulua (PID=14012)
+[16:42:12] Bahamut skip: done today
+[16:42:11] GF2 skip: done today
+[16:42:11] Nikke skip: done today
+[16:42:11] Tick start
+[16:42:11] Ankulua finished (PID=19612)
+[16:42:11] SyncArchive job started
+[16:37:11] Tick done
+[16:37:11] Triggered Ankulua (PID=19612)
+[16:37:11] Bahamut skip: done today
+[16:37:11] GF2 skip: done today
+[16:37:11] Nikke skip: done today
+[16:37:11] Tick start
+[16:37:11] Ankulua finished (PID=17000)
+[16:37:11] SyncArchive job started
+[16:32:11] Tick done
+[16:32:11] Triggered Ankulua (PID=17000)
+[16:32:11] Bahamut skip: done today
+[16:32:11] GF2 skip: done today
+[16:32:11] Nikke skip: done today
+[16:32:11] Tick start
+[16:32:11] Ankulua finished (PID=19416)
+[16:32:11] SyncArchive job started
+[16:27:11] Tick done
+[16:27:11] Triggered Ankulua (PID=19416)
+[16:27:11] Bahamut skip: done today
+[16:27:11] GF2 skip: done today
+[16:27:11] Nikke skip: done today
+[16:27:11] Tick start
+[16:27:11] Ankulua finished (PID=4600)
+[16:27:11] SyncArchive job started
+[16:22:11] Tick done
+[16:22:11] Triggered Ankulua (PID=4600)
+[16:22:11] Bahamut skip: done today
+[16:22:11] GF2 skip: done today
+[16:22:11] Nikke skip: done today
+[16:22:11] Tick start
+[16:22:11] Ankulua finished (PID=8156)
+[16:22:11] SyncArchive job started
+[16:17:12] Tick done
+[16:17:11] Triggered Ankulua (PID=8156)
+[16:17:11] Bahamut skip: done today
+[16:17:11] GF2 skip: done today
+[16:17:11] Nikke skip: done today
+[16:17:11] Tick start
+[16:17:11] Ankulua finished (PID=8272)
+[16:17:11] SyncArchive job started
+[16:12:11] Tick done
+[16:12:11] Triggered Ankulua (PID=8272)
+[16:12:11] Bahamut skip: done today
+[16:12:11] GF2 skip: done today
+[16:12:11] Nikke skip: done today
+[16:12:11] Tick start
+[16:12:11] Ankulua finished (PID=16136)
+[16:12:11] SyncArchive job started
+[16:07:11] Tick done
+[16:07:11] Triggered Ankulua (PID=16136)
+[16:07:11] Bahamut skip: done today
+[16:07:11] GF2 skip: done today
+[16:07:11] Nikke skip: done today
+[16:07:11] Tick start
+[16:07:11] Ankulua finished (PID=18056)
+[16:07:11] SyncArchive job started
+[16:02:11] Tick done
+[16:02:11] Triggered Ankulua (PID=18056)
+[16:02:11] Bahamut skip: done today
+[16:02:11] GF2 skip: done today
+[16:02:11] Nikke skip: done today
+[16:02:11] Tick start
+[16:02:11] Ankulua finished (PID=19616)
+[16:02:11] SyncArchive job started
+[15:57:11] Tick done
+[15:57:11] Triggered Ankulua (PID=19616)
+[15:57:11] Bahamut skip: done today
+[15:57:11] GF2 skip: done today
+[15:57:11] Nikke skip: done today
+[15:57:11] Tick start
+[15:57:11] Ankulua finished (PID=5132)
+[15:57:11] SyncArchive job started
+[15:52:12] Tick done
+[15:52:12] Triggered Ankulua (PID=5132)
+[15:52:11] Bahamut skip: done today
+[15:52:11] GF2 skip: done today
+[15:52:11] Nikke skip: done today
+[15:52:11] Tick start
+[15:52:11] Ankulua finished (PID=232)
+[15:52:11] SyncArchive job started
+[15:47:11] Tick done
+[15:47:11] Triggered Ankulua (PID=232)
+[15:47:11] Bahamut skip: done today
+[15:47:11] GF2 skip: done today
+[15:47:11] Nikke skip: done today
+[15:47:11] Tick start
+[15:47:11] Ankulua finished (PID=14780)
+[15:47:11] SyncArchive job started
+[15:42:11] Tick done
+[15:42:11] Triggered Ankulua (PID=14780)
+[15:42:11] Bahamut skip: done today
+[15:42:11] GF2 skip: done today
+[15:42:11] Nikke skip: done today
+[15:42:11] Tick start
+[15:42:11] Ankulua finished (PID=18612)
+[15:42:11] SyncArchive job started
+[15:37:11] Tick done
+[15:37:11] Triggered Ankulua (PID=18612)
+[15:37:11] Bahamut skip: done today
+[15:37:11] GF2 skip: done today
+[15:37:11] Nikke skip: done today
+[15:37:11] Tick start
+[15:37:11] Ankulua finished (PID=12020)
+[15:37:11] SyncArchive job started
+[15:32:11] Tick done
+[15:32:11] Triggered Ankulua (PID=12020)
+[15:32:11] Bahamut skip: done today
+[15:32:11] GF2 skip: done today
+[15:32:11] Nikke skip: done today
+[15:32:11] Tick start
+[15:32:11] Ankulua finished (PID=984)
+[15:32:11] SyncArchive job started
+[15:27:11] Tick done
+[15:27:11] Triggered Ankulua (PID=984)
+[15:27:11] Bahamut skip: done today
+[15:27:11] GF2 skip: done today
+[15:27:11] Nikke skip: done today
+[15:27:11] Tick start
+[15:27:11] Ankulua finished (PID=14964)
+[15:27:11] SyncArchive job started
+[15:22:11] Tick done
+[15:22:11] Triggered Ankulua (PID=14964)
+[15:22:11] Bahamut skip: done today
+[15:22:11] GF2 skip: done today
+[15:22:11] Nikke skip: done today
+[15:22:11] Tick start
+[15:22:11] Ankulua finished (PID=14296)
+[15:22:11] SyncArchive job started
+[15:17:11] Tick done
+[15:17:11] Triggered Ankulua (PID=14296)
+[15:17:11] Bahamut skip: done today
+[15:17:11] GF2 skip: done today
+[15:17:11] Nikke skip: done today
+[15:17:11] Tick start
+[15:17:11] Ankulua finished (PID=11880)
+[15:17:11] SyncArchive job started
+[15:12:11] Tick done
+[15:12:11] Triggered Ankulua (PID=11880)
+[15:12:11] Bahamut skip: done today
+[15:12:11] GF2 skip: done today
+[15:12:11] Nikke skip: done today
+[15:12:11] Tick start
+[15:12:11] Ankulua finished (PID=13528)
+[15:12:11] SyncArchive job started
+[15:07:12] Tick done
+[15:07:12] Triggered Ankulua (PID=13528)
+[15:07:12] Bahamut skip: done today
+[15:07:12] GF2 skip: done today
+[15:07:12] Nikke skip: done today
+[15:07:12] Tick start
+[15:07:11] Ankulua finished (PID=3912)
+[15:07:11] SyncArchive job started
+[15:02:11] Tick done
+[15:02:11] Triggered Ankulua (PID=3912)
+[15:02:11] Bahamut skip: done today
+[15:02:11] GF2 skip: done today
+[15:02:11] Nikke skip: done today
+[15:02:11] Tick start
+[15:02:11] Ankulua finished (PID=2412)
+[15:02:11] SyncArchive job started
+[14:57:11] Tick done
+[14:57:11] Triggered Ankulua (PID=2412)
+[14:57:11] Bahamut skip: done today
+[14:57:11] GF2 skip: done today
+[14:57:11] Nikke skip: done today
+[14:57:11] Tick start
+[14:57:11] Ankulua finished (PID=10720)
+[14:57:11] SyncArchive job started
+[14:52:11] Tick done
+[14:52:11] Triggered Ankulua (PID=10720)
+[14:52:11] Bahamut skip: done today
+[14:52:11] GF2 skip: done today
+[14:52:11] Nikke skip: done today
+[14:52:11] Tick start
+[14:52:11] Ankulua finished (PID=8052)
+[14:52:11] SyncArchive job started
+[14:47:11] Tick done
+[14:47:11] Triggered Ankulua (PID=8052)
+[14:47:11] Bahamut skip: done today
+[14:47:11] GF2 skip: done today
+[14:47:11] Nikke skip: done today
+[14:47:11] Tick start
+[14:47:11] Ankulua finished (PID=16640)
+[14:47:11] SyncArchive job started
+[14:42:11] Tick done
+[14:42:11] Triggered Ankulua (PID=16640)
+[14:42:11] Bahamut skip: done today
+[14:42:11] GF2 skip: done today
+[14:42:11] Nikke skip: done today
+[14:42:11] Tick start
+[14:42:11] Ankulua finished (PID=14544)
+[14:42:11] SyncArchive job started
+[14:37:12] Tick done
+[14:37:11] Triggered Ankulua (PID=14544)
+[14:37:11] Bahamut skip: done today
+[14:37:11] GF2 skip: done today
+[14:37:11] Nikke skip: done today
+[14:37:11] Tick start
+[14:37:11] Ankulua finished (PID=16852)
+[14:37:11] SyncArchive job started
+[14:32:11] Tick done
+[14:32:11] Triggered Ankulua (PID=16852)
+[14:32:11] Bahamut skip: done today
+[14:32:11] GF2 skip: done today
+[14:32:11] Nikke skip: done today
+[14:32:11] Tick start
+[14:32:11] Ankulua finished (PID=8696)
+[14:32:11] SyncArchive job started
+[14:27:11] Tick done
+[14:27:11] Triggered Ankulua (PID=8696)
+[14:27:11] Bahamut skip: done today
+[14:27:11] GF2 skip: done today
+[14:27:11] Nikke skip: done today
+[14:27:11] Tick start
+[14:27:11] Ankulua finished (PID=17832)
+[14:27:11] SyncArchive job started
+[14:22:11] Tick done
+[14:22:11] Triggered Ankulua (PID=17832)
+[14:22:11] Bahamut skip: done today
+[14:22:11] GF2 skip: done today
+[14:22:11] Nikke skip: done today
+[14:22:11] Tick start
+[14:22:11] Ankulua finished (PID=19328)
+[14:22:11] SyncArchive job started
+[14:17:11] Tick done
+[14:17:11] Triggered Ankulua (PID=19328)
+[14:17:11] Bahamut skip: done today
+[14:17:11] GF2 skip: done today
+[14:17:11] Nikke skip: done today
+[14:17:11] Tick start
+[14:17:11] Ankulua finished (PID=10612)
+[14:17:11] SyncArchive job started
+[14:12:11] Tick done
+[14:12:11] Triggered Ankulua (PID=10612)
+[14:12:11] Bahamut skip: done today
+[14:12:11] GF2 skip: done today
+[14:12:11] Nikke skip: done today
+[14:12:11] Tick start
+[14:12:11] Ankulua finished (PID=14460)
+[14:12:11] SyncArchive job started
+[14:07:11] Tick done
+[14:07:11] Triggered Ankulua (PID=14460)
+[14:07:11] Bahamut skip: done today
+[14:07:11] GF2 skip: done today
+[14:07:11] Nikke skip: done today
+[14:07:11] Tick start
+[14:07:11] Ankulua finished (PID=3876)
+[14:07:11] SyncArchive job started
+[14:02:11] Tick done
+[14:02:11] Triggered Ankulua (PID=3876)
+[14:02:11] Bahamut skip: done today
+[14:02:11] GF2 skip: done today
+[14:02:11] Nikke skip: done today
+[14:02:11] Tick start
+[14:02:11] Ankulua finished (PID=8580)
+[14:02:11] SyncArchive job started
+[13:57:11] Tick done
+[13:57:11] Triggered Ankulua (PID=8580)
+[13:57:11] Bahamut skip: done today
+[13:57:11] GF2 skip: done today
+[13:57:11] Nikke skip: done today
+[13:57:11] Tick start
+[13:57:11] Ankulua finished (PID=1112)
+[13:57:11] SyncArchive job started
+[13:52:11] Tick done
+[13:52:11] Triggered Ankulua (PID=1112)
+[13:52:11] Bahamut skip: done today
+[13:52:11] GF2 skip: done today
+[13:52:11] Nikke skip: done today
+[13:52:11] Tick start
+[13:52:11] Ankulua finished (PID=12520)
+[13:52:11] SyncArchive job started
+[13:47:11] Tick done
+[13:47:11] Triggered Ankulua (PID=12520)
+[13:47:11] Bahamut skip: done today
+[13:47:11] GF2 skip: done today
+[13:47:11] Nikke skip: done today
+[13:47:11] Tick start
+[13:47:11] Ankulua finished (PID=14360)
+[13:47:11] SyncArchive job started
+[13:42:11] Tick done
+[13:42:11] Triggered Ankulua (PID=14360)
+[13:42:11] Bahamut skip: done today
+[13:42:11] GF2 skip: done today
+[13:42:11] Nikke skip: done today
+[13:42:11] Tick start
+[13:42:11] Ankulua finished (PID=12768)
+[13:42:11] SyncArchive job started
+[13:37:11] Tick done
+[13:37:11] Triggered Ankulua (PID=12768)
+[13:37:11] Bahamut skip: done today
+[13:37:11] GF2 skip: done today
+[13:37:11] Nikke skip: done today
+[13:37:11] Tick start
+[13:37:11] Ankulua finished (PID=2656)
+[13:37:11] SyncArchive job started
+[13:32:11] Tick done
+[13:32:11] Triggered Ankulua (PID=2656)
+[13:32:11] Bahamut skip: done today
+[13:32:11] GF2 skip: done today
+[13:32:11] Nikke skip: done today
+[13:32:11] Tick start
+[13:32:11] Ankulua finished (PID=17320)
+[13:32:11] SyncArchive job started
+[13:27:11] Tick done
+[13:27:11] Triggered Ankulua (PID=17320)
+[13:27:11] Bahamut skip: done today
+[13:27:11] GF2 skip: done today
+[13:27:11] Nikke skip: done today
+[13:27:11] Tick start
+[13:27:11] Ankulua finished (PID=7588)
+[13:27:11] SyncArchive job started
+[13:22:11] Tick done
+[13:22:11] Triggered Ankulua (PID=7588)
+[13:22:11] Bahamut skip: done today
+[13:22:11] GF2 skip: done today
+[13:22:11] Nikke skip: done today
+[13:22:11] Tick start
+[13:22:11] Ankulua finished (PID=19892)
+[13:22:11] SyncArchive job started
+[13:17:11] Tick done
+[13:17:11] Triggered Ankulua (PID=19892)
+[13:17:11] Bahamut skip: done today
+[13:17:11] GF2 skip: done today
+[13:17:11] Nikke skip: done today
+[13:17:11] Tick start
+[13:17:11] Ankulua finished (PID=9040)
+[13:17:11] SyncArchive job started
+[13:12:11] Tick done
+[13:12:11] Triggered Ankulua (PID=9040)
+[13:12:11] Bahamut skip: done today
+[13:12:11] GF2 skip: done today
+[13:12:11] Nikke skip: done today
+[13:12:11] Tick start
+[13:12:11] Ankulua finished (PID=2552)
+[13:12:11] SyncArchive job started
+[13:07:11] Tick done
+[13:07:11] Triggered Ankulua (PID=2552)
+[13:07:11] Bahamut skip: done today
+[13:07:11] GF2 skip: done today
+[13:07:11] Nikke skip: done today
+[13:07:11] Tick start
+[13:07:11] Ankulua finished (PID=15220)
+[13:07:11] SyncArchive job started
+[13:02:11] Tick done
+[13:02:11] Triggered Ankulua (PID=15220)
+[13:02:11] Bahamut skip: done today
+[13:02:11] GF2 skip: done today
+[13:02:11] Nikke skip: done today
+[13:02:11] Tick start
+[13:02:11] Ankulua finished (PID=1708)
+[13:02:11] SyncArchive job started
+[12:57:11] Tick done
+[12:57:11] Triggered Ankulua (PID=1708)
+[12:57:11] Bahamut skip: done today
+[12:57:11] GF2 skip: done today
+[12:57:11] Nikke skip: done today
+[12:57:11] Tick start
+[12:57:11] Ankulua finished (PID=19996)
+[12:57:11] SyncArchive job started
+[12:52:11] Tick done
+[12:52:11] Triggered Ankulua (PID=19996)
+[12:52:11] Bahamut skip: done today
+[12:52:11] GF2 skip: done today
+[12:52:11] Nikke skip: done today
+[12:52:11] Tick start
+[12:52:11] Ankulua finished (PID=20244)
+[12:52:11] SyncArchive job started
+[12:47:11] Tick done
+[12:47:11] Triggered Ankulua (PID=20244)
+[12:47:11] Bahamut skip: done today
+[12:47:11] GF2 skip: done today
+[12:47:11] Nikke skip: done today
+[12:47:11] Tick start
+[12:47:11] Ankulua finished (PID=1416)
+[12:47:11] SyncArchive job started
+[12:42:11] Tick done
+[12:42:11] Triggered Ankulua (PID=1416)
+[12:42:11] Bahamut skip: done today
+[12:42:11] GF2 skip: done today
+[12:42:11] Nikke skip: done today
+[12:42:11] Tick start
+[12:42:11] Ankulua finished (PID=4148)
+[12:42:11] SyncArchive job started
+[12:37:11] Tick done
+[12:37:11] Triggered Ankulua (PID=4148)
+[12:37:11] Bahamut skip: done today
+[12:37:11] GF2 skip: done today
+[12:37:11] Nikke skip: done today
+[12:37:11] Tick start
+[12:37:11] Ankulua finished (PID=12964)
+[12:37:11] SyncArchive job started
+[12:32:11] Tick done
+[12:32:11] Triggered Ankulua (PID=12964)
+[12:32:11] Bahamut skip: done today
+[12:32:11] GF2 skip: done today
+[12:32:11] Nikke skip: done today
+[12:32:11] Tick start
+[12:32:11] Ankulua finished (PID=15776)
+[12:32:11] SyncArchive job started
+[12:27:11] Tick done
+[12:27:11] Triggered Ankulua (PID=15776)
+[12:27:11] Bahamut skip: done today
+[12:27:11] GF2 skip: done today
+[12:27:11] Nikke skip: done today
+[12:27:11] Tick start
+[12:27:11] Ankulua finished (PID=2480)
+[12:27:11] SyncArchive job started
+[12:22:11] Tick done
+[12:22:11] Triggered Ankulua (PID=2480)
+[12:22:11] Bahamut skip: done today
+[12:22:11] GF2 skip: done today
+[12:22:11] Nikke skip: done today
+[12:22:11] Tick start
+[12:22:11] Ankulua finished (PID=16436)
+[12:22:11] SyncArchive job started
+[12:17:12] Tick done
+[12:17:12] Triggered Ankulua (PID=16436)
+[12:17:12] Bahamut skip: done today
+[12:17:12] GF2 skip: done today
+[12:17:12] Nikke skip: done today
+[12:17:12] Tick start
+[12:17:12] Ankulua finished (PID=15828)
+[12:17:11] SyncArchive job started
+[12:12:12] Tick done
+[12:12:12] Triggered Ankulua (PID=15828)
+[12:12:11] Bahamut skip: done today
+[12:12:11] GF2 skip: done today
+[12:12:11] Nikke skip: done today
+[12:12:11] Tick start
+[12:12:11] Ankulua finished (PID=17472)
+[12:12:11] SyncArchive job started
+[12:07:11] Tick done
+[12:07:11] Triggered Ankulua (PID=17472)
+[12:07:11] Bahamut skip: done today
+[12:07:11] GF2 skip: done today
+[12:07:11] Nikke skip: done today
+[12:07:11] Tick start
+[12:07:11] Ankulua finished (PID=11416)
+[12:07:11] SyncArchive job started
+[12:02:11] Tick done
+[12:02:11] Triggered Ankulua (PID=11416)
+[12:02:11] Bahamut skip: done today
+[12:02:11] GF2 skip: done today
+[12:02:11] Nikke skip: done today
+[12:02:11] Tick start
+[12:02:11] Ankulua finished (PID=19684)
+[12:02:11] SyncArchive job started
+[11:57:11] Tick done
+[11:57:11] Triggered Ankulua (PID=19684)
+[11:57:11] Bahamut skip: done today
+[11:57:11] GF2 skip: done today
+[11:57:11] Nikke skip: done today
+[11:57:11] Tick start
+[11:57:11] Ankulua finished (PID=19756)
+[11:57:11] SyncArchive job started
+[11:52:12] Tick done
+[11:52:12] Triggered Ankulua (PID=19756)
+[11:52:11] Bahamut skip: done today
+[11:52:11] GF2 skip: done today
+[11:52:11] Nikke skip: done today
+[11:52:11] Tick start
+[11:52:11] Ankulua finished (PID=18800)
+[11:52:11] SyncArchive job started
+[11:47:13] Tick done
+[11:47:13] Triggered Ankulua (PID=18800)
+[11:47:13] Bahamut skip: done today
+[11:47:13] GF2 skip: done today
+[11:47:13] Nikke skip: done today
+[11:47:13] Tick start
+[11:47:13] GF2 finished (PID=14460)
+[11:47:12] SyncArchive job started
+[11:42:41] Triggered GF2 (PID=14460)
+[11:42:11] Tick done
+[11:42:11] Ankulua skip: semaphore busy
+[11:42:11] Bahamut skip: done today
+[11:42:11] GF2 skip: done today
+[11:42:11] Nikke skip: done today
+[11:42:11] Tick start
+[11:42:11] GF2 running (PID=5076)
+[11:42:11] SyncArchive job started
+[11:37:11] Tick done
+[11:37:11] Ankulua skip: semaphore busy
+[11:37:11] Bahamut skip: done today
+[11:37:11] GF2 skip: done today
+[11:37:11] Nikke skip: done today
+[11:37:11] Tick start
+[11:37:11] GF2 running (PID=5076)
+[11:37:11] SyncArchive job started
+[11:32:11] Tick done
+[11:32:11] Ankulua skip: semaphore busy
+[11:32:11] Bahamut skip: done today
+[11:32:11] GF2 skip: done today
+[11:32:11] Nikke skip: done today
+[11:32:11] Tick start
+[11:32:11] GF2 running (PID=5076)
+[11:32:11] SyncArchive job started
+[11:27:11] Tick done
+[11:27:11] Ankulua skip: semaphore busy
+[11:27:11] Bahamut skip: done today
+[11:27:11] GF2 skip: done today
+[11:27:11] Nikke skip: done today
+[11:27:11] Tick start
+[11:27:11] GF2 running (PID=5076)
+[11:27:11] SyncArchive job started
+[11:22:11] Tick done
+[11:22:11] Ankulua skip: semaphore busy
+[11:22:11] Bahamut skip: done today
+[11:22:11] GF2 skip: done today
+[11:22:11] Nikke skip: done today
+[11:22:11] Tick start
+[11:22:11] GF2 running (PID=5076)
+[11:22:11] SyncArchive job started
+[11:17:11] Tick done
+[11:17:11] Ankulua skip: semaphore busy
+[11:17:11] Bahamut skip: done today
+[11:17:11] GF2 skip: done today
+[11:17:11] Nikke skip: done today
+[11:17:11] Tick start
+[11:17:11] GF2 running (PID=5076)
+[11:17:11] SyncArchive job started
+[11:12:11] Tick done
+[11:12:11] Ankulua skip: semaphore busy
+[11:12:11] Bahamut skip: done today
+[11:12:11] GF2 skip: done today
+[11:12:11] Nikke skip: done today
+[11:12:11] Tick start
+[11:12:11] GF2 running (PID=5076)
+[11:12:11] SyncArchive job started
+[11:07:11] Tick done
+[11:07:11] Ankulua skip: semaphore busy
+[11:07:11] Bahamut skip: done today
+[11:07:11] GF2 skip: done today
+[11:07:11] Nikke skip: done today
+[11:07:11] Tick start
+[11:07:11] GF2 running (PID=5076)
+[11:07:11] SyncArchive job started
+[11:02:11] Tick done
+[11:02:11] Ankulua skip: semaphore busy
+[11:02:11] Bahamut skip: done today
+[11:02:11] GF2 skip: done today
+[11:02:11] Nikke skip: done today
+[11:02:11] Tick start
+[11:02:11] GF2 running (PID=5076)
+[11:02:11] SyncArchive job started
+[10:57:11] Tick done
+[10:57:11] Ankulua skip: semaphore busy
+[10:57:11] Bahamut skip: done today
+[10:57:11] GF2 skip: done today
+[10:57:11] Nikke skip: done today
+[10:57:11] Tick start
+[10:57:11] GF2 running (PID=5076)
+[10:57:11] SyncArchive job started
+[10:52:11] Tick done
+[10:52:11] Ankulua skip: semaphore busy
+[10:52:11] Bahamut skip: done today
+[10:52:11] GF2 skip: done today
+[10:52:11] Nikke skip: done today
+[10:52:11] Tick start
+[10:52:11] GF2 running (PID=5076)
+[10:52:11] SyncArchive job started
+[10:47:11] Tick done
+[10:47:11] Ankulua skip: semaphore busy
+[10:47:11] Bahamut skip: done today
+[10:47:11] GF2 skip: done today
+[10:47:11] Nikke skip: done today
+[10:47:11] Tick start
+[10:47:11] GF2 running (PID=5076)
+[10:47:11] SyncArchive job started
+[10:42:12] Tick done
+[10:42:12] Ankulua skip: semaphore busy
+[10:42:11] Bahamut skip: done today
+[10:42:11] GF2 skip: done today
+[10:42:11] Nikke skip: done today
+[10:42:11] Tick start
+[10:42:11] GF2 running (PID=5076)
+[10:42:11] SyncArchive job started
+[10:37:12] Tick done
+[10:37:12] Ankulua skip: semaphore busy
+[10:37:12] Bahamut skip: done today
+[10:37:12] GF2 queued: waiting for semaphore...
+[10:37:12] Nikke skip: done today
+[10:37:12] Tick start
+[10:37:12] GF2 running (PID=5076)
+[10:37:12] SyncArchive job started
+[10:36:29] Triggered GF2 (PID=5076)
+[10:32:13] Tick done
+[10:32:13] Ankulua skip: semaphore busy
+[10:32:13] Bahamut skip: done today
+[10:32:13] Nikke skip: done today
+[10:32:13] Tick start
+[10:32:13] GF2 running (PID=15176)
+[10:32:13] SyncArchive job started
+[10:27:12] Tick done
+[10:27:12] Ankulua skip: semaphore busy
+[10:27:11] Bahamut skip: done today
+[10:27:11] Nikke skip: done today
+[10:27:11] Tick start
+[10:27:11] GF2 running (PID=15176)
+[10:27:11] SyncArchive job started
+[10:22:11] Tick done
+[10:22:11] Ankulua skip: semaphore busy
+[10:22:11] Bahamut skip: done today
+[10:22:11] Nikke skip: done today
+[10:22:11] Tick start
+[10:22:11] GF2 running (PID=15176)
+[10:22:11] SyncArchive job started
+[10:17:12] Tick done
+[10:17:12] Ankulua skip: semaphore busy
+[10:17:12] Bahamut skip: done today
+[10:17:12] Nikke skip: done today
+[10:17:12] Tick start
+[10:17:12] GF2 running (PID=15176)
+[10:17:11] SyncArchive job started
+[10:12:11] Tick done
+[10:12:11] Ankulua skip: semaphore busy
+[10:12:11] Bahamut skip: done today
+[10:12:11] Nikke skip: done today
+[10:12:11] Tick start
+[10:12:11] GF2 running (PID=15176)
+[10:12:11] SyncArchive job started
+[10:07:13] Tick done
+[10:07:13] Ankulua skip: semaphore busy
+[10:07:13] Bahamut skip: done today
+[10:07:13] Nikke skip: done today
+[10:07:13] Tick start
+[10:07:12] GF2 running (PID=15176)
+[10:07:12] SyncArchive job started
+[10:02:12] Tick done
+[10:02:12] Ankulua skip: semaphore busy
+[10:02:12] Bahamut skip: done today
+[10:02:12] Nikke skip: done today
+[10:02:12] Tick start
+[10:02:12] GF2 running (PID=15176)
+[10:02:12] SyncArchive job started
+[09:57:11] Tick done
+[09:57:11] Ankulua skip: semaphore busy
+[09:57:11] Bahamut skip: done today
+[09:57:11] Nikke skip: done today
+[09:57:11] Tick start
+[09:57:11] GF2 running (PID=15176)
+[09:57:11] SyncArchive job started
+[09:52:12] Tick done
+[09:52:12] Ankulua skip: semaphore busy
+[09:52:12] Bahamut skip: done today
+[09:52:12] Nikke skip: done today
+[09:52:12] Tick start
+[09:52:12] GF2 running (PID=15176)
+[09:52:12] SyncArchive job started
+[09:47:12] Tick done
+[09:47:12] Ankulua skip: semaphore busy
+[09:47:12] Bahamut skip: done today
+[09:47:12] Nikke skip: done today
+[09:47:12] Tick start
+[09:47:12] GF2 running (PID=15176)
+[09:47:12] SyncArchive job started
+[09:42:12] Tick done
+[09:42:12] Ankulua skip: semaphore busy
+[09:42:12] Bahamut skip: done today
+[09:42:12] Nikke skip: done today
+[09:42:12] Tick start
+[09:42:11] GF2 running (PID=15176)
+[09:42:11] SyncArchive job started
+[09:37:14] Tick done
+[09:37:14] Ankulua skip: semaphore busy
+[09:37:14] Bahamut skip: done today
+[09:37:14] Nikke skip: done today
+[09:37:14] Tick start
+[09:37:14] GF2 running (PID=15176)
+[09:37:14] SyncArchive job started
+[09:32:11] Tick done
+[09:32:11] Ankulua skip: semaphore busy
+[09:32:11] Bahamut skip: done today
+[09:32:11] Nikke skip: done today
+[09:32:11] Tick start
+[09:32:11] GF2 running (PID=15176)
+[09:32:11] SyncArchive job started
+[09:27:12] Tick done
+[09:27:12] Ankulua skip: semaphore busy
+[09:27:12] Bahamut skip: done today
+[09:27:12] Nikke skip: done today
+[09:27:12] Tick start
+[09:27:12] GF2 running (PID=15176)
+[09:27:12] SyncArchive job started
+[09:22:12] Tick done
+[09:22:12] Ankulua skip: semaphore busy
+[09:22:12] Bahamut skip: done today
+[09:22:12] GF2 queued: waiting for semaphore...
+[09:22:12] Nikke skip: done today
+[09:22:12] Tick start
+[09:22:12] GF2 running (PID=15176)
+[09:22:12] SyncArchive job started
+[09:17:11] Tick done
+[09:17:11] Ankulua skip: semaphore busy
+[09:17:11] Bahamut skip: done today
+[09:17:11] Triggered GF2 (PID=15176)
+[09:17:11] Nikke skip: done today
+[09:17:11] Tick start
+[09:17:11] GF2 finished (PID=2252)
+[09:17:11] SyncArchive job started
+[09:12:14] Tick done
+[09:12:14] Ankulua skip: semaphore busy
+[09:12:14] Bahamut skip: done today
+[09:12:14] Triggered GF2 (PID=2252)
+[09:12:14] Nikke skip: done today
+[09:12:14] Tick start
+[09:12:14] GF2 finished (PID=17588)
+[09:12:14] SyncArchive job started
+[09:07:11] Tick done
+[09:07:11] Ankulua skip: semaphore busy
+[09:07:11] Bahamut skip: done today
+[09:07:11] Triggered GF2 (PID=17588)
+[09:07:11] Nikke skip: done today
+[09:07:11] Tick start
+[09:07:11] GF2 finished (PID=9828)
+[09:07:11] SyncArchive job started
+[09:02:11] Tick done
+[09:02:11] Ankulua skip: semaphore busy
+[09:02:11] Bahamut skip: done today
+[09:02:11] Triggered GF2 (PID=9828)
+[09:02:11] Nikke skip: done today
+[09:02:11] Tick start
+[09:02:11] GF2 finished (PID=17552)
+[09:02:11] SyncArchive job started
+[08:57:11] Tick done
+[08:57:11] Ankulua skip: semaphore busy
+[08:57:11] Bahamut skip: done today
+[08:57:11] Triggered GF2 (PID=17552)
+[08:57:11] Nikke skip: done today
+[08:57:11] Tick start
+[08:57:11] GF2 finished (PID=19212)
+[08:57:11] SyncArchive job started
+[08:52:11] Tick done
+[08:52:11] Ankulua skip: semaphore busy
+[08:52:11] Bahamut skip: done today
+[08:52:11] Triggered GF2 (PID=19212)
+[08:52:11] Nikke skip: done today
+[08:52:11] Tick start
+[08:52:11] GF2 finished (PID=5824)
+[08:52:11] SyncArchive job started
+[08:47:11] Tick done
+[08:47:11] Ankulua skip: semaphore busy
+[08:47:11] Bahamut skip: done today
+[08:47:11] Triggered GF2 (PID=5824)
+[08:47:11] Nikke skip: done today
+[08:47:11] Tick start
+[08:47:11] GF2 finished (PID=6684)
+[08:47:11] SyncArchive job started
+[08:42:11] Tick done
+[08:42:11] Ankulua skip: semaphore busy
+[08:42:11] Bahamut skip: done today
+[08:42:11] Triggered GF2 (PID=6684)
+[08:42:11] Nikke skip: done today
+[08:42:11] Tick start
+[08:42:11] GF2 finished (PID=20280)
+[08:42:11] SyncArchive job started
+[08:37:11] Tick done
+[08:37:11] Ankulua skip: semaphore busy
+[08:37:11] Bahamut skip: done today
+[08:37:11] Triggered GF2 (PID=20280)
+[08:37:11] Nikke skip: done today
+[08:37:11] Tick start
+[08:37:11] GF2 finished (PID=15404)
+[08:37:11] SyncArchive job started
+[08:32:11] Tick done
+[08:32:11] Ankulua skip: semaphore busy
+[08:32:11] Bahamut skip: done today
+[08:32:11] Triggered GF2 (PID=15404)
+[08:32:11] Nikke skip: done today
+[08:32:11] Tick start
+[08:32:11] GF2 finished (PID=2284)
+[08:32:11] SyncArchive job started
+[08:27:11] Tick done
+[08:27:11] Ankulua skip: semaphore busy
+[08:27:11] Bahamut skip: done today
+[08:27:11] Triggered GF2 (PID=2284)
+[08:27:11] Nikke skip: done today
+[08:27:11] Tick start
+[08:27:11] GF2 finished (PID=5424)
+[08:27:11] SyncArchive job started
+[08:22:11] Tick done
+[08:22:11] Ankulua skip: semaphore busy
+[08:22:11] Bahamut skip: done today
+[08:22:11] Triggered GF2 (PID=5424)
+[08:22:11] Nikke skip: done today
+[08:22:11] Tick start
+[08:22:11] GF2 finished (PID=16580)
+[08:22:11] SyncArchive job started
+[08:17:11] Tick done
+[08:17:11] Ankulua skip: semaphore busy
+[08:17:11] Bahamut skip: done today
+[08:17:11] Triggered GF2 (PID=16580)
+[08:17:11] Nikke skip: done today
+[08:17:11] Tick start
+[08:17:11] GF2 finished (PID=7680)
+[08:17:11] SyncArchive job started
+[08:12:11] Tick done
+[08:12:11] Ankulua skip: semaphore busy
+[08:12:11] Bahamut skip: done today
+[08:12:11] Triggered GF2 (PID=7680)
+[08:12:11] Nikke skip: done today
+[08:12:11] Tick start
+[08:12:11] GF2 finished (PID=1188)
+[08:12:11] SyncArchive job started
+[08:07:11] Tick done
+[08:07:11] Ankulua skip: semaphore busy
+[08:07:11] Bahamut skip: done today
+[08:07:11] Triggered GF2 (PID=1188)
+[08:07:11] Nikke skip: done today
+[08:07:11] Tick start
+[08:07:11] GF2 finished (PID=14060)
+[08:07:11] SyncArchive job started
+[08:02:11] Tick done
+[08:02:11] Ankulua skip: semaphore busy
+[08:02:11] Bahamut skip: done today
+[08:02:11] Triggered GF2 (PID=14060)
+[08:02:11] Nikke skip: done today
+[08:02:11] Tick start
+[08:02:11] GF2 finished (PID=8936)
+[08:02:11] SyncArchive job started
+[07:57:11] Tick done
+[07:57:11] Ankulua skip: semaphore busy
+[07:57:11] Bahamut skip: done today
+[07:57:11] Triggered GF2 (PID=8936)
+[07:57:11] Nikke skip: done today
+[07:57:11] Tick start
+[07:57:11] GF2 finished (PID=19072)
+[07:57:11] SyncArchive job started
+[07:52:11] Tick done
+[07:52:11] Ankulua skip: semaphore busy
+[07:52:11] Bahamut skip: done today
+[07:52:11] Triggered GF2 (PID=19072)
+[07:52:11] Nikke skip: done today
+[07:52:11] Tick start
+[07:52:11] GF2 finished (PID=11776)
+[07:52:11] SyncArchive job started
+[07:47:11] Tick done
+[07:47:11] Ankulua skip: semaphore busy
+[07:47:11] Bahamut skip: done today
+[07:47:11] Triggered GF2 (PID=11776)
+[07:47:11] Nikke skip: done today
+[07:47:11] Tick start
+[07:47:11] GF2 finished (PID=12500)
+[07:47:11] SyncArchive job started
+[07:42:11] Tick done
+[07:42:11] Ankulua skip: semaphore busy
+[07:42:11] Bahamut skip: done today
+[07:42:11] Triggered GF2 (PID=12500)
+[07:42:11] Nikke skip: done today
+[07:42:11] Tick start
+[07:42:11] GF2 finished (PID=13780)
+[07:42:11] SyncArchive job started
+[07:37:11] Tick done
+[07:37:11] Ankulua skip: semaphore busy
+[07:37:11] Bahamut skip: done today
+[07:37:11] Triggered GF2 (PID=13780)
+[07:37:11] Nikke skip: done today
+[07:37:11] Tick start
+[07:37:11] GF2 finished (PID=12104)
+[07:37:11] SyncArchive job started
+[07:32:11] Tick done
+[07:32:11] Ankulua skip: semaphore busy
+[07:32:11] Bahamut skip: done today
+[07:32:11] Triggered GF2 (PID=12104)
+[07:32:11] Nikke skip: done today
+[07:32:11] Tick start
+[07:32:11] GF2 finished (PID=11272)
+[07:32:11] SyncArchive job started
+[07:27:11] Tick done
+[07:27:11] Ankulua skip: semaphore busy
+[07:27:11] Bahamut skip: done today
+[07:27:11] Triggered GF2 (PID=11272)
+[07:27:11] Nikke skip: done today
+[07:27:11] Tick start
+[07:27:11] GF2 finished (PID=15164)
+[07:27:11] SyncArchive job started
+[07:22:11] Tick done
+[07:22:11] Ankulua skip: semaphore busy
+[07:22:11] Bahamut skip: done today
+[07:22:11] Triggered GF2 (PID=15164)
+[07:22:11] Nikke skip: done today
+[07:22:11] Tick start
+[07:22:11] GF2 finished (PID=5728)
+[07:22:11] SyncArchive job started
+[07:17:11] Tick done
+[07:17:11] Ankulua skip: semaphore busy
+[07:17:11] Bahamut skip: done today
+[07:17:11] Triggered GF2 (PID=5728)
+[07:17:11] Nikke skip: done today
+[07:17:11] Tick start
+[07:17:11] GF2 finished (PID=17504)
+[07:17:11] SyncArchive job started
+[07:12:11] Tick done
+[07:12:11] Ankulua skip: semaphore busy
+[07:12:11] Bahamut skip: done today
+[07:12:11] Triggered GF2 (PID=17504)
+[07:12:11] Nikke skip: done today
+[07:12:11] Tick start
+[07:12:11] GF2 finished (PID=20280)
+[07:12:11] SyncArchive job started
+[07:07:11] Tick done
+[07:07:11] Ankulua skip: semaphore busy
+[07:07:11] Bahamut skip: done today
+[07:07:11] Triggered GF2 (PID=20280)
+[07:07:11] Nikke skip: done today
+[07:07:11] Tick start
+[07:07:11] GF2 finished (PID=15320)
+[07:07:11] SyncArchive job started
+[07:02:11] Tick done
+[07:02:11] Ankulua skip: semaphore busy
+[07:02:11] Bahamut skip: done today
+[07:02:11] Triggered GF2 (PID=15320)
+[07:02:10] Nikke skip: done today
+[07:02:10] Tick start
+[07:02:10] GF2 finished (PID=9380)
+[07:02:10] SyncArchive job started
+[06:57:11] Tick done
+[06:57:11] Ankulua skip: semaphore busy
+[06:57:11] Bahamut skip: done today
+[06:57:11] Triggered GF2 (PID=9380)
+[06:57:11] Nikke skip: done today
+[06:57:11] Tick start
+[06:57:11] GF2 finished (PID=5896)
+[06:57:11] SyncArchive job started
+[06:52:11] Tick done
+[06:52:11] Ankulua skip: semaphore busy
+[06:52:10] Bahamut skip: done today
+[06:52:10] Triggered GF2 (PID=5896)
+[06:52:10] Nikke skip: done today
+[06:52:10] Tick start
+[06:52:10] GF2 finished (PID=16528)
+[06:52:10] SyncArchive job started
+[06:47:11] Tick done
+[06:47:11] Ankulua skip: semaphore busy
+[06:47:11] Bahamut skip: done today
+[06:47:11] Triggered GF2 (PID=16528)
+[06:47:11] Nikke skip: done today
+[06:47:11] Tick start
+[06:47:11] GF2 finished (PID=18428)
+[06:47:11] SyncArchive job started
+[06:42:11] Tick done
+[06:42:11] Ankulua skip: semaphore busy
+[06:42:11] Bahamut skip: done today
+[06:42:11] Triggered GF2 (PID=18428)
+[06:42:10] Nikke skip: done today
+[06:42:10] Tick start
+[06:42:10] GF2 finished (PID=14724)
+[06:42:10] SyncArchive job started
+[06:37:11] Tick done
+[06:37:11] Ankulua skip: semaphore busy
+[06:37:11] Bahamut skip: done today
+[06:37:10] Triggered GF2 (PID=14724)
+[06:37:10] Nikke skip: done today
+[06:37:10] Tick start
+[06:37:10] GF2 finished (PID=20332)
+[06:37:10] SyncArchive job started
+[06:32:11] Tick done
+[06:32:11] Ankulua skip: semaphore busy
+[06:32:11] Bahamut skip: done today
+[06:32:11] Triggered GF2 (PID=20332)
+[06:32:11] Nikke skip: done today
+[06:32:11] Tick start
+[06:32:11] GF2 finished (PID=20356)
+[06:32:11] SyncArchive job started
+[06:27:11] Tick done
+[06:27:11] Ankulua skip: semaphore busy
+[06:27:11] Bahamut skip: done today
+[06:27:11] Triggered GF2 (PID=20356)
+[06:27:11] Nikke skip: done today
+[06:27:11] Tick start
+[06:27:11] Bahamut finished (PID=17100)
+[06:27:11] SyncArchive job started
+[06:22:30] Triggered Bahamut (PID=17100)
+[06:22:10] Tick done
+[06:22:10] Ankulua skip: semaphore busy
+[06:22:10] Bahamut queued: waiting for semaphore...
+[06:22:10] Triggered GF2 (PID=7084)
+[06:22:10] Nikke skip: done today
+[06:22:10] Tick start
+[06:22:10] GF2 finished (PID=18548)
+[06:22:10] SyncArchive job started
+[06:18:24] Triggered GF2 (PID=18548)
+[06:17:11] Tick done
+[06:17:11] Ankulua skip: semaphore busy
+[06:17:11] Bahamut deferred: GF2 already pending
+[06:17:11] GF2 queued: waiting for semaphore...
+[06:17:11] Nikke skip: done today
+[06:17:11] Tick start
+[06:17:11] GF2 running (PID=16412)
+[06:17:11] SyncArchive job started
+[06:13:34] Triggered GF2 (PID=16412)
+[06:12:11] Tick done
+[06:12:11] Ankulua skip: semaphore busy
+[06:12:10] Bahamut deferred: GF2 already pending
+[06:12:10] Nikke deferred: GF2 already pending
+[06:12:10] Tick start
+[06:12:10] Nikke running (PID=11940)
+[06:12:10] SyncArchive job started
+[06:07:10] Tick done
+[06:07:10] Ankulua skip: semaphore busy
+[06:07:10] Bahamut deferred: GF2 already pending
+[06:07:10] Nikke deferred: GF2 already pending
+[06:07:10] Tick start
+[06:07:10] Nikke running (PID=11940)
+[06:07:10] SyncArchive job started
+[06:02:11] Tick done
+[06:02:11] Ankulua skip: semaphore busy
+[06:02:11] Bahamut deferred: GF2 already pending
+[06:02:10] Nikke deferred: GF2 already pending
+[06:02:10] Tick start
+[06:02:10] Nikke running (PID=11940)
+[06:02:10] SyncArchive job started
+[05:57:10] Tick done
+[05:57:10] Ankulua skip: semaphore busy
+[05:57:10] Bahamut deferred: GF2 already pending
+[05:57:10] Nikke deferred: GF2 already pending
+[05:57:10] Tick start
+[05:57:10] Nikke running (PID=11940)
+[05:57:10] SyncArchive job started
+[05:52:11] Tick done
+[05:52:11] Ankulua skip: semaphore busy
+[05:52:11] Bahamut deferred: GF2 already pending
+[05:52:11] Nikke deferred: GF2 already pending
+[05:52:11] Tick start
+[05:52:11] Nikke running (PID=11940)
+[05:52:11] SyncArchive job started
+[05:47:11] Tick done
+[05:47:11] Ankulua skip: semaphore busy
+[05:47:11] Bahamut deferred: GF2 already pending
+[05:47:11] Nikke deferred: GF2 already pending
+[05:47:11] Tick start
+[05:47:11] Nikke running (PID=11940)
+[05:47:11] SyncArchive job started
+[05:42:11] Tick done
+[05:42:11] Ankulua skip: semaphore busy
+[05:42:11] Bahamut deferred: GF2 already pending
+[05:42:11] Nikke deferred: GF2 already pending
+[05:42:10] Tick start
+[05:42:10] Nikke running (PID=11940)
+[05:42:10] SyncArchive job started
+[05:37:11] Tick done
+[05:37:11] Ankulua skip: semaphore busy
+[05:37:10] Bahamut deferred: GF2 already pending
+[05:37:10] Nikke deferred: GF2 already pending
+[05:37:10] Tick start
+[05:37:10] Nikke running (PID=11940)
+[05:37:10] SyncArchive job started
+[05:32:11] Tick done
+[05:32:11] Ankulua skip: semaphore busy
+[05:32:10] Bahamut deferred: GF2 already pending
+[05:32:10] Nikke deferred: GF2 already pending
+[05:32:10] Tick start
+[05:32:10] Nikke running (PID=11940)
+[05:32:10] SyncArchive job started
+[05:27:10] Tick done
+[05:27:10] Ankulua skip: semaphore busy
+[05:27:10] Bahamut deferred: GF2 already pending
+[05:27:10] Nikke deferred: GF2 already pending
+[05:27:10] Tick start
+[05:27:10] Nikke running (PID=11940)
+[05:27:10] SyncArchive job started
+[05:22:11] Tick done
+[05:22:11] Ankulua skip: semaphore busy
+[05:22:11] Bahamut deferred: GF2 already pending
+[05:22:11] Nikke deferred: GF2 already pending
+[05:22:10] Tick start
+[05:22:10] Nikke running (PID=11940)
+[05:22:10] SyncArchive job started
+[05:17:11] Tick done
+[05:17:11] Ankulua skip: semaphore busy
+[05:17:10] Bahamut deferred: GF2 already pending
+[05:17:10] Nikke deferred: GF2 already pending
+[05:17:10] Tick start
+[05:17:10] Nikke running (PID=11940)
+[05:17:10] SyncArchive job started
+[05:12:11] Tick done
+[05:12:11] Ankulua skip: semaphore busy
+[05:12:11] Bahamut deferred: GF2 already pending
+[05:12:11] Nikke deferred: GF2 already pending
+[05:12:11] Tick start
+[05:12:11] Nikke running (PID=11940)
+[05:12:11] SyncArchive job started
+[05:07:11] Tick done
+[05:07:11] Ankulua skip: semaphore busy
+[05:07:11] Bahamut deferred: GF2 already pending
+[05:07:11] Nikke deferred: GF2 already pending
+[05:07:11] Tick start
+[05:07:11] Nikke running (PID=11940)
+[05:07:11] SyncArchive job started
+[05:02:11] Tick done
+[05:02:11] Ankulua skip: semaphore busy
+[05:02:11] Bahamut deferred: GF2 already pending
+[05:02:11] Nikke deferred: GF2 already pending
+[05:02:11] Tick start
+[05:02:11] Nikke running (PID=11940)
+[05:02:11] SyncArchive job started
+[04:57:11] Tick done
+[04:57:11] Ankulua skip: semaphore busy
+[04:57:11] Bahamut deferred: GF2 already pending
+[04:57:10] Nikke deferred: GF2 already pending
+[04:57:10] Tick start
+[04:57:10] Nikke running (PID=11940)
+[04:57:10] SyncArchive job started
+[04:52:11] Tick done
+[04:52:11] Ankulua skip: semaphore busy
+[04:52:10] Bahamut deferred: GF2 already pending
+[04:52:10] Nikke deferred: GF2 already pending
+[04:52:10] Tick start
+[04:52:10] Nikke running (PID=11940)
+[04:52:10] SyncArchive job started
+[04:47:10] Tick done
+[04:47:10] Ankulua skip: semaphore busy
+[04:47:10] Bahamut deferred: GF2 already pending
+[04:47:10] Nikke deferred: GF2 already pending
+[04:47:10] Tick start
+[04:47:10] Nikke running (PID=11940)
+[04:47:10] SyncArchive job started
+[04:42:11] Tick done
+[04:42:11] Ankulua skip: semaphore busy
+[04:42:10] Bahamut deferred: GF2 already pending
+[04:42:10] Nikke deferred: GF2 already pending
+[04:42:10] Tick start
+[04:42:10] Nikke running (PID=11940)
+[04:42:10] SyncArchive job started
+[04:37:10] Tick done
+[04:37:10] Ankulua skip: semaphore busy
+[04:37:10] Bahamut deferred: GF2 already pending
+[04:37:10] Nikke deferred: GF2 already pending
+[04:37:10] Tick start
+[04:37:10] Nikke running (PID=11940)
+[04:37:10] SyncArchive job started
+[04:32:10] Tick done
+[04:32:10] Ankulua skip: semaphore busy
+[04:32:10] Bahamut deferred: GF2 already pending
+[04:32:10] Nikke deferred: GF2 already pending
+[04:32:10] Tick start
+[04:32:10] Nikke running (PID=11940)
+[04:32:10] SyncArchive job started
+[04:27:11] Tick done
+[04:27:11] Ankulua skip: semaphore busy
+[04:27:10] Bahamut deferred: GF2 already pending
+[04:27:10] Nikke deferred: GF2 already pending
+[04:27:10] Tick start
+[04:27:10] Nikke running (PID=11940)
+[04:27:10] SyncArchive job started
+[04:22:10] Tick done
+[04:22:10] Ankulua skip: semaphore busy
+[04:22:10] Bahamut deferred: GF2 already pending
+[04:22:10] Nikke deferred: GF2 already pending
+[04:22:10] Tick start
+[04:22:10] Nikke running (PID=11940)
+[04:22:10] SyncArchive job started
+[04:17:10] Tick done
+[04:17:10] Ankulua skip: semaphore busy
+[04:17:10] Bahamut deferred: GF2 already pending
+[04:17:10] Nikke deferred: GF2 already pending
+[04:17:10] Tick start
+[04:17:10] Nikke running (PID=11940)
+[04:17:10] SyncArchive job started
+[04:12:11] Tick done
+[04:12:11] Ankulua skip: semaphore busy
+[04:12:11] Bahamut deferred: GF2 already pending
+[04:12:11] Nikke deferred: GF2 already pending
+[04:12:11] Tick start
+[04:12:11] Nikke running (PID=11940)
+[04:12:11] SyncArchive job started
+[04:07:11] Tick done
+[04:07:11] Ankulua skip: semaphore busy
+[04:07:11] Bahamut deferred: GF2 already pending
+[04:07:11] Nikke deferred: GF2 already pending
+[04:07:11] Tick start
+[04:07:11] Nikke running (PID=11940)
+[04:07:11] SyncArchive job started
+[04:02:10] Tick done
+[04:02:10] Ankulua skip: semaphore busy
+[04:02:10] Bahamut deferred: GF2 already pending
+[04:02:10] GF2 queued: waiting for semaphore...
+[04:02:10] Triggered Nikke (PID=11940)
+[04:02:10] Tick start
+[04:02:10] SyncArchive job started
+[04:00:50] Scheduler resumed
+[03:57:10] Tick skipped (paused)
+[03:57:10] SyncArchive job started
+[03:52:10] Tick skipped (paused)
+[03:52:10] SyncArchive job started
+[03:47:10] Tick skipped (paused)
+[03:47:10] SyncArchive job started
+[03:42:10] Tick skipped (paused)
+[03:42:10] SyncArchive job started
+[03:37:10] Tick skipped (paused)
+[03:37:10] SyncArchive job started
+[03:32:10] Tick skipped (paused)
+[03:32:10] SyncArchive job started
+[03:27:10] Tick skipped (paused)
+[03:27:10] SyncArchive job started
+[03:22:10] Tick skipped (paused)
+[03:22:10] SyncArchive job started
+[03:17:10] Tick skipped (paused)
+[03:17:10] SyncArchive job started
+[03:12:10] Tick skipped (paused)
+[03:12:10] SyncArchive job started
+[03:07:10] Tick skipped (paused)
+[03:07:10] SyncArchive job started
+[03:02:10] Tick skipped (paused)
+[03:02:10] SyncArchive job started
+[02:57:10] Tick skipped (paused)
+[02:57:10] SyncArchive job started
+[02:52:10] Tick skipped (paused)
+[02:52:10] SyncArchive job started
+[02:47:10] Tick skipped (paused)
+[02:47:10] SyncArchive job started
+[02:42:10] Tick skipped (paused)
+[02:42:10] SyncArchive job started
+[02:37:10] Tick skipped (paused)
+[02:37:10] SyncArchive job started
+[02:32:10] Tick skipped (paused)
+[02:32:10] SyncArchive job started
+[02:27:10] Tick skipped (paused)
+[02:27:10] SyncArchive job started
+[02:22:10] Tick skipped (paused)
+[02:22:10] SyncArchive job started
+[02:17:10] Tick skipped (paused)
+[02:17:10] SyncArchive job started
+[02:12:10] Tick skipped (paused)
+[02:12:10] SyncArchive job started
+[02:07:10] Tick skipped (paused)
+[02:07:10] SyncArchive job started
+[02:02:10] Tick skipped (paused)
+[02:02:10] SyncArchive job started
+[01:57:10] Tick skipped (paused)
+[01:57:10] SyncArchive job started
+[01:52:10] Tick skipped (paused)
+[01:52:10] SyncArchive job started
+[01:47:10] Tick skipped (paused)
+[01:47:10] SyncArchive job started
+[01:42:10] Tick skipped (paused)
+[01:42:10] SyncArchive job started
+[01:37:10] Tick skipped (paused)
+[01:37:10] SyncArchive job started
+[01:32:10] Tick skipped (paused)
+[01:32:10] SyncArchive job started
+[01:27:10] Tick skipped (paused)
+[01:27:10] SyncArchive job started
+[01:22:10] Tick skipped (paused)
+[01:22:10] SyncArchive job started
+[01:17:10] Tick skipped (paused)
+[01:17:10] SyncArchive job started
+[01:12:10] Tick skipped (paused)
+[01:12:10] SyncArchive job started
+[01:07:10] Tick skipped (paused)
+[01:07:10] SyncArchive job started
+[01:02:10] Tick skipped (paused)
+[01:02:10] SyncArchive job started
+[00:57:10] Tick skipped (paused)
+[00:57:10] SyncArchive job started
+[00:52:10] Tick skipped (paused)
+[00:52:10] SyncArchive job started
+[00:47:10] Tick skipped (paused)
+[00:47:10] SyncArchive job started
+[00:42:10] Tick skipped (paused)
+[00:42:10] SyncArchive job started
+[00:37:10] Tick skipped (paused)
+[00:37:10] SyncArchive job started
+[00:32:10] Tick skipped (paused)
+[00:32:10] SyncArchive job started
+[00:27:10] Tick skipped (paused)
+[00:27:10] SyncArchive job started
+[00:22:10] Tick skipped (paused)
+[00:22:10] SyncArchive job started
+[00:17:10] Tick skipped (paused)
+[00:17:10] GF2 finished (PID=2628)
+[00:17:10] SyncArchive job started
+[00:12:10] Tick skipped (paused)
+[00:12:10] GF2 running (PID=2628)
+[00:12:10] SyncArchive job started
+[00:12:06] Triggered GF2 (PID=2628)
+[00:07:10] Tick skipped (paused)
+[00:07:10] SyncArchive job started
+[00:02:10] Tick skipped (paused)
+[00:02:10] Nikke finished (PID=3924)
+[00:02:10] SyncArchive job started

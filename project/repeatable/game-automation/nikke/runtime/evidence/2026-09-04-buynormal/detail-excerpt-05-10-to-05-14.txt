@@ -1,0 +1,86 @@
+来源：D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\Nikke_2026-09-04_Log.txt
+擷取範圍：05:10:00 ~ 05:14:58（Buy() 相關區段，含前後 BackTitle 掃描噪音一併保留，未刪減）
+擷取方式：Grep -n "05:1[0-4]:" 直接輸出，未經摘要或改寫
+擷取時間：2026-09-04（本次 session 當下）
+原檔為 prepend（新記錄在最前面），本檔保留原始順序（新→舊），閱讀時間軸請由下往上看
+
+888:05:14:58_[pic_click][exist] Not Found: P(1722241572375.png) S: 0.8
+889:05:14:56_[pic_click][exist] Not Found: P(1722240545412.png) S: 0.8
+890:05:14:54_[pic_click][exist] Found: 1722240531432.png
+891:05:14:51_[pic_click][exist] Not Found: P(1734404597138.png) S: 0.9
+892:05:14:44_[pic_click][exist] Not Found: P(1734404568608.png) S: 0.8
+893:05:14:38_[pic_click][exist] Not Found: 1755663207856.png
+894:05:14:37_[pic_click][exist] Not Found: 1745540840596.png
+895:05:14:35_[pic_click][exist] Not Found: P(1722241671321.png) S: 0.8
+896:05:14:33_[pic_click][exist] Found: 1722239436497.png
+897:05:14:29_[pic_click][exist] Not Found: 1722257704285.png
+898:05:14:27_[pic_click][exist] Not Found: 1743225034086.png
+899:05:14:25_[pic_click][exist] Not Found: P(1722240072317.png) S: 0.8
+900:05:14:24_[pic_click][exist] Not Found: P(1722239898793.png) S: 0.9
+901:05:14:22_[pic_click][exist] Not Found: Enter_chrome_BX303.png
+902:05:14:20_[pic_click][exist] Not Found: 1722238042816.png
+903:05:14:17_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+904:05:14:14_[pic_click][exist] Found: P(D:/.../libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+905:05:14:13_[pic_click] Click ignoe random cause offset
+906:05:14:12_[pic_click][exist] Not Found: D:\...\libs\utility.sikuli\Enter_chrome_BX303-1.png
+907:05:14:10_OpenRemote already open
+908:05:14:08_[pic_click][exist] Not Found: P(1722239994580.png) S: 0.8
+909:05:13:52_[pic_click][wait] Found: 1753935392620.png
+910:05:13:48_[pic_click][wait] Found: P(1753935353906.png) S: 0.9
+911:05:13:44_[pic_click][wait] Found: P(1759308049291.png) S: 0.9
+912:05:13:25_[pic_click][wait] Found: P(1753935268583.png) S: 0.9
+913:05:13:19_[pic_click][wait] Found: 1722240592716.png    ← BuyDiamond() 開商店
+914:05:13:15_[pic_click][wait] Found: P(1722240300991.png) S: 0.7 T: -328,61
+915:05:13:14_[pic_click] Click ignoe random cause offset
+916:05:13:13_[pic_click][wait] Found: P(1722240300991.png) S: 0.7 T: -328,61
+917:05:13:11_[pic_click] Click ignoe random cause offset
+918:05:13:11_[pic_click][exist] Not Found: P(1722857068434.png) S: 0.8
+919:05:13:09_[pic_click][exist] Not Found: P(1722239994580.png) S: 0.8
+920:05:12:55_[pic_click][exist] Not Found: 1734405368431.png
+921:05:12:54_[pic_click][exist] Not Found: 1730607207757.png
+922:05:12:52_[pic_click][exist] Not Found: P(1730859087358.png) S: 0.8
+923:05:12:50_[pic_click][exist] Not Found: P(1722241572375.png) S: 0.8
+924:05:12:49_[pic_click][exist] Not Found: P(1722240545412.png) S: 0.8
+925:05:12:47_[pic_click][exist] Found: 1722240531432.png
+926:05:12:44_[pic_click][exist] Not Found: P(1734404597138.png) S: 0.9
+927:05:12:38_[pic_click][exist] Not Found: P(1734404568608.png) S: 0.8
+928:05:12:32_[pic_click][exist] Not Found: 1755663207856.png
+929:05:12:31_[pic_click][exist] Not Found: 1745540840596.png
+930:05:12:29_[pic_click][exist] Not Found: P(1722241671321.png) S: 0.8
+931:05:12:28_[pic_click][exist] Found: 1722239436497.png
+932:05:12:24_[pic_click][exist] Not Found: 1722257704285.png
+933:05:12:22_[pic_click][exist] Not Found: 1743225034086.png
+934:05:12:20_[pic_click][exist] Not Found: P(1722240072317.png) S: 0.8
+935:05:12:18_[pic_click][exist] Not Found: P(1722239898793.png) S: 0.9
+936:05:12:16_[pic_click][exist] Not Found: Enter_chrome_BX303.png
+937:05:12:14_[pic_click][exist] Not Found: 1722238042816.png
+938:05:12:12_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+939:05:12:09_[pic_click][exist] Found: P(D:/.../libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+940:05:12:08_[pic_click] Click ignoe random cause offset
+941:05:12:08_[pic_click][exist] Not Found: D:\...\libs\utility.sikuli\Enter_chrome_BX303-1.png
+942:05:12:06_OpenRemote already open    ← BackTitle() 掃描（BuyNormal 尾端呼叫的那次）
+943:05:11:56_[pic_click][wait][05:11:56] Failed: 1753634314360.png   ← BuyCheck() 第2次呼叫失敗，Nikke.py:270
+944:05:11:48_[pic_click][wait] Found: 1753634225781.png              ← BuyNormalStep() 第2次呼叫，Nikke.py:276
+945:05:11:37_[pic_click][wait][05:11:37] Failed: 1753635008968.png   ← BuyNormal() else 分支失敗，Nikke.py:298
+946:05:11:26_[pic_click][wait] Found: 1753634500802.png              ← BuyNormal()，Nikke.py:291
+947:05:11:15_[pic_click][wait] Found: 1753634314360.png              ← BuyCheck() 第1次呼叫成功，Nikke.py:270
+948:05:11:10_[pic_click][wait] Found: 1753634225781.png              ← BuyNormalStep() 第1次呼叫，Nikke.py:276
+949:05:10:50_[pic_click][wait] Found: 1722240592716.png              ← BuyNormal() 開商店，Nikke.py:286
+950:05:10:47_[pic_click][wait] Found: P(1722240300991.png) S: 0.7 T: -328,61
+951:05:10:45_[pic_click] Click ignoe random cause offset
+952:05:10:45_[pic_click][wait] Found: P(1722240300991.png) S: 0.7 T: -328,61
+953:05:10:44_[pic_click] Click ignoe random cause offset
+954:05:10:43_[pic_click][exist] Not Found: P(1722857068434.png) S: 0.8
+955:05:10:41_[pic_click][exist] Not Found: P(1722239994580.png) S: 0.8
+956:05:10:25_[pic_click][exist] Not Found: 1734405368431.png
+957:05:10:24_[pic_click][exist] Not Found: 1730607207757.png
+958:05:10:22_[pic_click][exist] Not Found: P(1730859087358.png) S: 0.8
+959:05:10:20_[pic_click][exist] Not Found: P(1722241572375.png) S: 0.8
+960:05:10:17_[pic_click][exist] Not Found: P(1722240545412.png) S: 0.8
+961:05:10:16_[pic_click][exist] Found: 1722240531432.png
+962:05:10:12_[pic_click][exist] Not Found: P(1734404597138.png) S: 0.9
+963:05:10:07_[pic_click][exist] Not Found: P(1734404568608.png) S: 0.8
+964:05:10:01_[pic_click][exist] Not Found: 1755663207856.png
+965:05:10:00_[pic_click][exist] Not Found: 1745540840596.png
+
+備註：行號對應到 Nikke.py 的箭頭標註（← ...），是本次 session 事後對照原始碼加註，不是原始 log 內容。

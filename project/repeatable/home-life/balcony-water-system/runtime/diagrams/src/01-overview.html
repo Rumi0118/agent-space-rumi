@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>水路總覽</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.bands{display:flex;flex-direction:column;gap:16px;margin-top:16px}
+.band{display:flex;align-items:center;border-radius:16px;padding:12px 14px;background:var(--bg);border:3px solid var(--c)}
+.lb{writing-mode:vertical-rl;text-orientation:upright;width:56px;font-size:26px;font-weight:800;color:var(--c);letter-spacing:4px;text-align:center;flex:none}
+.it{display:flex;gap:12px;align-items:center;width:332px;flex:none}
+.th{width:140px;height:187px;border-radius:10px;overflow:hidden;position:relative;flex:none;box-shadow:0 2px 8px rgba(15,23,42,.3);background:#000}
+.th img{width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transform-origin:var(--ox,50%) var(--oy,50%)}
+.th .num{position:absolute;left:6px;top:6px;border:3px solid #fff;width:36px;height:36px;font-size:20px}
+.tx{width:180px}
+.tx b{display:block;font-size:20px;font-weight:800;margin-bottom:4px;line-height:1.25}
+.tx p{font-size:16px;line-height:1.45;color:#1e293b}
+.tx .note{font-size:14px;padding:3px 7px;margin-top:5px}
+.ar{width:0;height:0;margin:0 4px 0 6px;border-left:16px solid var(--c);border-top:12px solid transparent;border-bottom:12px solid transparent;flex:none}
+.side{flex:1;margin-left:16px;background:#fff;border:2px solid var(--c);border-radius:12px;padding:12px 16px;font-size:18px;line-height:1.55}
+.side b{color:var(--c)}
+.sum{margin-top:12px;background:#0f172a;color:#fff;border-radius:14px;padding:14px 22px;font-size:20px;line-height:1.55}
+.sum b{color:#fbbf24}
+</style></head>
+<body><div class="card">
+<div class="hd"><div><h1>整套水路總覽：從廁所到陽台水桶</h1><div class="sub">陽台儲水排水系統 · 運行與配置說明（依 2026-09-12 實景照片與使用者說明整理）</div></div><div class="pg">1 / 5</div></div>
+
+<div class="bands">
+ <div class="band" style="--c:#2563eb;--bg:#eff6ff">
+  <div class="lb">進水</div>
+  <div class="it"><div class="th"><img src="../../photos/2026-09-12-01-bathroom-water-source-tap.jpg"><span class="num" style="--c:#2563eb">1</span></div><div class="tx"><b>廁所取水點</b><p>馬桶進水管路分接出兩分管</p></div></div>
+  <div class="ar"></div>
+  <div class="it"><div class="th"><img src="../../photos/2026-09-12-02-prefilter-10inch-housing.jpg"><span class="num" style="--c:#2563eb">2</span></div><div class="tx"><b>10 吋二管過濾</b><p>PP棉1微米（去顆粒）＋CTO活性碳（除氯）</p><div class="info">魚缸架子分兩條，另一條供掃拖機器人水箱</div></div></div>
+  <div class="ar"></div>
+  <div class="it"><div class="th"><img src="../../photos/2026-09-12-04-drip-line-ball-valve.jpg" style="--z:2.6;--ox:67%;--oy:75%"><span class="num" style="--c:#2563eb">3</span></div><div class="tx"><b>兩分球閥</b><p>手動開關進水</p></div></div>
+  <div class="ar"></div>
+  <div class="it"><div class="th"><img src="../../photos/2026-09-12-04-drip-line-ball-valve.jpg" style="--z:2.6;--ox:31%;--oy:17%"><span class="num" style="--c:#2563eb">4</span></div><div class="tx"><b>滴入過濾槽</b><p>滴流換水，滴在沉水過濾槽的白棉上</p></div></div>
+ </div>
+
+ <div class="band" style="--c:#0d9488;--bg:#f0fdfa">
+  <div class="lb">排水</div>
+  <div class="it"><div class="th"><img src="../../photos/2026-09-12-05-sump-overflow-hole.jpg"><span class="num" style="--c:#0d9488">5</span></div><div class="tx"><b>過濾槽溢流孔</b><p>槽內水位過高就從這裡溢流出去</p></div></div>
+  <div class="ar"></div>
+  <div class="it"><div class="th"><img src="../../photos/2026-09-12-06-level-sensor-drain-pump.jpg"><span class="num" style="--c:#0d9488">6</span></div><div class="tx"><b>水位偵測抽水馬達</b><p>溢流的水流到此，水位到就自動抽走</p></div></div>
+  <div class="ar"></div>
+  <div class="it"><div class="th"><img src="../../photos/2026-09-12-07-drain-route-shared-with-ac-line.jpg"><span class="num" style="--c:#0d9488">7</span></div><div class="tx"><b>共用冷氣排水路徑</b><p>與冷氣排水管同一處穿牆，通到陽台</p></div></div>
+  <div class="side"><b>自動運行，不用人工：</b>水位到了就抽水，抽出的水沿冷氣排水路徑通到陽台。魚缸這一端只要進水（球閥）是手動的。</div>
+ </div>
+
+ <div class="band" style="--c:#16a34a;--bg:#f0fdf4">
+  <div class="lb">儲水</div>
+  <div class="it"><div class="th"><img src="../../photos/2026-09-12-08-balcony-basin-copper-coin-hornwort.jpg"><span class="num" style="--c:#16a34a">8</span></div><div class="tx"><b>陽台水盆</b><p>種銅錢草＋從 1 尺缸分株來的金魚藻；盆底有溢水孔</p></div></div>
+  <div class="ar"></div>
+  <div class="it" style="width:400px"><div class="th"><img src="../../photos/2026-09-12-09-20L-bucket-overflow-tube.jpg"><span class="num" style="--c:#16a34a">9</span></div><div class="tx" style="width:256px"><b>20L 水桶</b><p>存水；桶內沉水馬達抽水澆花／澆多肉；桶上溢流孔拉管線併入冷氣排水管，避免水滴到鄰居</p></div></div>
+  <div class="side"><b>層層溢流，水不落地：</b>① 水盆溢水孔 → ② 水桶溢流孔 → ③ 導流管線併入冷氣排水管一起排走。外側是窄天井，直接滴水會落到樓下鄰居，所以特別拉管。</div>
+ </div>
+</div>
+
+<div class="sum"><b>一句話：</b>廁所取水到魚缸架子分兩條（一條供掃拖機器人）→ 過濾 → 球閥手動控制滴到過濾槽白棉 → 溢流孔溢出 → 水位偵測自動抽水 → 走冷氣排水路徑到陽台 → 水盆 → 20L 水桶澆多肉；<b>水盆、水桶各有溢流，最後併入冷氣排水管，水不落地</b>。</div>
+
+<div class="ft"><span class="lg">所有說明皆經使用者確認（2026-09-25 逐項確認）</span><span class="src">實景：runtime/photos/ · 整理 2026-09-25</span></div>
+</div></body></html>

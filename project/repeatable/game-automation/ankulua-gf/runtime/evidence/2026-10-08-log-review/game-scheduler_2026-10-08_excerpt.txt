@@ -1,0 +1,519 @@
+[18:56:48] Stop-GameScripts: killed 3 process(es), semaphore cleared
+[18:54:46] Tick done
+[18:54:46] Ankulua skip: already running
+[18:54:46] Bahamut skip: done today
+[18:54:46] GF2 skip: done today
+[18:54:46] Nikke skip: done today
+[18:54:46] Tick start
+[18:54:45] PokeCard running (PID=15820)
+[18:54:45] Ankulua running (PID=16408)
+[18:54:45] SyncArchive job started
+[18:49:46] Tick done
+[18:49:46] Ankulua skip: already running
+[18:49:45] Bahamut skip: done today
+[18:49:45] GF2 skip: done today
+[18:49:45] Nikke skip: done today
+[18:49:45] Tick start
+[18:49:45] PokeCard running (PID=15820)
+[18:49:45] Ankulua running (PID=16408)
+[18:49:45] SyncArchive job started
+[18:44:45] Tick done
+[18:44:45] Ankulua skip: already running
+[18:44:45] Bahamut skip: done today
+[18:44:45] GF2 skip: done today
+[18:44:45] Nikke skip: done today
+[18:44:45] Tick start
+[18:44:45] PokeCard running (PID=15820)
+[18:44:45] Ankulua running (PID=16408)
+[18:44:45] SyncArchive job started
+[18:39:45] Tick done
+[18:39:45] Ankulua skip: already running
+[18:39:45] Bahamut skip: done today
+[18:39:45] GF2 skip: done today
+[18:39:45] Nikke skip: done today
+[18:39:45] Tick start
+[18:39:45] PokeCard running (PID=15820)
+[18:39:45] Ankulua running (PID=16408)
+[18:39:45] SyncArchive job started
+[18:34:45] Tick done
+[18:34:45] Ankulua skip: already running
+[18:34:45] Bahamut skip: done today
+[18:34:45] GF2 skip: done today
+[18:34:45] Nikke skip: done today
+[18:34:45] Tick start
+[18:34:45] PokeCard running (PID=15820)
+[18:34:45] Ankulua running (PID=16408)
+[18:34:45] SyncArchive job started
+[18:29:45] Tick done
+[18:29:45] Ankulua skip: already running
+[18:29:45] Bahamut skip: done today
+[18:29:45] GF2 skip: done today
+[18:29:45] Nikke skip: done today
+[18:29:45] Tick start
+[18:29:45] PokeCard running (PID=15820)
+[18:29:45] Ankulua running (PID=16408)
+[18:29:45] SyncArchive job started
+[18:24:45] Tick done
+[18:24:45] Ankulua skip: already running
+[18:24:45] Bahamut skip: done today
+[18:24:45] GF2 skip: done today
+[18:24:45] Nikke skip: done today
+[18:24:45] Tick start
+[18:24:45] PokeCard running (PID=15820)
+[18:24:45] Ankulua running (PID=16408)
+[18:24:45] SyncArchive job started
+[18:19:45] Tick done
+[18:19:45] Ankulua skip: already running
+[18:19:45] Bahamut skip: done today
+[18:19:45] GF2 skip: done today
+[18:19:45] Nikke skip: done today
+[18:19:45] Tick start
+[18:19:45] PokeCard running (PID=15820)
+[18:19:45] Ankulua running (PID=16408)
+[18:19:45] SyncArchive job started
+[18:14:45] Tick done
+[18:14:45] Ankulua skip: already running
+[18:14:45] Bahamut skip: done today
+[18:14:45] GF2 skip: done today
+[18:14:45] Nikke skip: done today
+[18:14:45] Tick start
+[18:14:45] PokeCard running (PID=15820)
+[18:14:45] Ankulua running (PID=16408)
+[18:14:45] SyncArchive job started
+[18:09:45] Tick done
+[18:09:45] Ankulua skip: already running
+[18:09:45] Bahamut skip: done today
+[18:09:45] GF2 skip: done today
+[18:09:45] Nikke skip: done today
+[18:09:45] Tick start
+[18:09:45] PokeCard running (PID=15820)
+[18:09:45] Ankulua running (PID=16408)
+[18:09:45] SyncArchive job started
+[18:04:45] Tick done
+[18:04:45] Triggered Ankulua (PID=16408)
+[18:04:45] Bahamut skip: done today
+[18:04:45] GF2 skip: done today
+[18:04:45] Nikke skip: done today
+[18:04:45] Tick start
+[18:04:45] PokeCard running (PID=15820)
+[18:04:45] Ankulua finished (PID=14436)
+[18:04:45] SyncArchive job started
+[18:04:19] Triggered PokeCard (PID=15820)
+[17:59:45] Tick done
+[17:59:45] Triggered Ankulua (PID=14436)
+[17:59:45] Bahamut skip: done today
+[17:59:45] GF2 skip: done today
+[17:59:45] Nikke skip: done today
+[17:59:45] Tick start
+[17:59:45] SyncArchive job started
+[17:58:04] Stop-GameScripts: killed 3 process(es), semaphore cleared
+[17:56:03] Triggered PokeCard (PID=5836)
+[17:55:45] Stop-GameScripts: killed 6 process(es), semaphore cleared
+[17:54:45] Tick done
+[17:54:45] Ankulua skip: already running
+[17:54:45] Bahamut skip: done today
+[17:54:45] GF2 skip: done today
+[17:54:45] Nikke skip: done today
+[17:54:45] Tick start
+[17:54:45] PokeCard running (PID=18836)
+[17:54:45] Ankulua running (PID=8280)
+[17:54:45] SyncArchive job started
+[17:49:46] Tick done
+[17:49:46] Ankulua skip: already running
+[17:49:46] Bahamut skip: done today
+[17:49:46] GF2 skip: done today
+[17:49:46] Nikke skip: done today
+[17:49:46] Tick start
+[17:49:45] PokeCard running (PID=18836)
+[17:49:45] Ankulua running (PID=8280)
+[17:49:45] SyncArchive job started
+[17:44:45] Tick done
+[17:44:45] Ankulua skip: already running
+[17:44:45] Bahamut skip: done today
+[17:44:45] GF2 skip: done today
+[17:44:45] Nikke skip: done today
+[17:44:45] Tick start
+[17:44:45] PokeCard running (PID=18836)
+[17:44:45] Ankulua running (PID=8280)
+[17:44:45] SyncArchive job started
+[17:39:45] Tick done
+[17:39:45] Ankulua skip: already running
+[17:39:45] Bahamut skip: done today
+[17:39:45] GF2 skip: done today
+[17:39:45] Nikke skip: done today
+[17:39:45] Tick start
+[17:39:45] PokeCard running (PID=18836)
+[17:39:45] Ankulua running (PID=8280)
+[17:39:45] SyncArchive job started
+[17:34:45] Tick done
+[17:34:45] Ankulua skip: already running
+[17:34:45] Bahamut skip: done today
+[17:34:45] GF2 skip: done today
+[17:34:45] Nikke skip: done today
+[17:34:45] Tick start
+[17:34:45] PokeCard running (PID=18836)
+[17:34:45] Ankulua running (PID=8280)
+[17:34:45] SyncArchive job started
+[17:29:45] Tick done
+[17:29:45] Ankulua skip: already running
+[17:29:45] Bahamut skip: done today
+[17:29:45] GF2 skip: done today
+[17:29:45] Nikke skip: done today
+[17:29:45] Tick start
+[17:29:45] PokeCard running (PID=18836)
+[17:29:45] Ankulua running (PID=8280)
+[17:29:45] SyncArchive job started
+[17:24:45] Tick done
+[17:24:45] Ankulua skip: already running
+[17:24:45] Bahamut skip: done today
+[17:24:45] GF2 skip: done today
+[17:24:45] Nikke skip: done today
+[17:24:45] Tick start
+[17:24:45] PokeCard running (PID=18836)
+[17:24:45] Ankulua running (PID=8280)
+[17:24:45] SyncArchive job started
+[17:19:45] Tick done
+[17:19:45] Ankulua skip: already running
+[17:19:45] Bahamut skip: done today
+[17:19:45] GF2 skip: done today
+[17:19:45] Nikke skip: done today
+[17:19:45] Tick start
+[17:19:45] PokeCard running (PID=18836)
+[17:19:45] Ankulua running (PID=8280)
+[17:19:45] SyncArchive job started
+[17:14:45] Tick done
+[17:14:45] Ankulua skip: already running
+[17:14:45] Bahamut skip: done today
+[17:14:45] GF2 skip: done today
+[17:14:45] Nikke skip: done today
+[17:14:45] Tick start
+[17:14:45] PokeCard running (PID=18836)
+[17:14:45] Ankulua running (PID=8280)
+[17:14:45] SyncArchive job started
+[17:09:45] Tick done
+[17:09:45] Ankulua skip: already running
+[17:09:45] Bahamut skip: done today
+[17:09:45] GF2 skip: done today
+[17:09:45] Nikke skip: done today
+[17:09:45] Tick start
+[17:09:45] PokeCard running (PID=18836)
+[17:09:45] Ankulua running (PID=8280)
+[17:09:45] SyncArchive job started
+[17:04:45] Tick done
+[17:04:45] Ankulua skip: already running
+[17:04:45] Bahamut skip: done today
+[17:04:45] GF2 skip: done today
+[17:04:45] Nikke skip: done today
+[17:04:45] Tick start
+[17:04:45] PokeCard running (PID=18836)
+[17:04:45] Ankulua running (PID=8280)
+[17:04:45] SyncArchive job started
+[15:59:45] Tick done
+[15:59:45] Ankulua skip: already running
+[15:59:45] Bahamut skip: done today
+[15:59:45] GF2 skip: done today
+[15:59:45] Nikke skip: done today
+[15:59:45] Tick start
+[15:59:45] PokeCard running (PID=18836)
+[15:59:45] Ankulua running (PID=8280)
+[15:59:45] SyncArchive job started
+[15:54:45] Tick done
+[15:54:45] Ankulua skip: already running
+[15:54:45] Bahamut skip: done today
+[15:54:45] GF2 skip: done today
+[15:54:45] Nikke skip: done today
+[15:54:45] Tick start
+[15:54:45] PokeCard running (PID=18836)
+[15:54:45] Ankulua running (PID=8280)
+[15:54:45] SyncArchive job started
+[15:49:45] Tick done
+[15:49:45] Ankulua skip: already running
+[15:49:45] Bahamut skip: done today
+[15:49:45] GF2 skip: done today
+[15:49:45] Nikke skip: done today
+[15:49:45] Tick start
+[15:49:45] PokeCard running (PID=18836)
+[15:49:45] Ankulua running (PID=8280)
+[15:49:45] SyncArchive job started
+[15:44:45] Tick done
+[15:44:45] Ankulua skip: already running
+[15:44:45] Bahamut skip: done today
+[15:44:45] GF2 skip: done today
+[15:44:45] Nikke skip: done today
+[15:44:45] Tick start
+[15:44:45] PokeCard running (PID=18836)
+[15:44:45] Ankulua running (PID=8280)
+[15:44:45] SyncArchive job started
+[15:39:45] Tick done
+[15:39:45] Ankulua skip: already running
+[15:39:45] Bahamut skip: done today
+[15:39:45] GF2 skip: done today
+[15:39:45] Nikke skip: done today
+[15:39:45] Tick start
+[15:39:45] PokeCard running (PID=18836)
+[15:39:45] Ankulua running (PID=8280)
+[15:39:45] SyncArchive job started
+[15:34:46] Tick done
+[15:34:46] Ankulua skip: already running
+[15:34:45] Bahamut skip: done today
+[15:34:45] GF2 skip: done today
+[15:34:45] Nikke skip: done today
+[15:34:45] Tick start
+[15:34:45] PokeCard running (PID=18836)
+[15:34:45] Ankulua running (PID=8280)
+[15:34:45] SyncArchive job started
+[15:29:45] Tick done
+[15:29:45] Ankulua skip: already running
+[15:29:45] Bahamut skip: done today
+[15:29:45] GF2 skip: done today
+[15:29:45] Nikke skip: done today
+[15:29:45] Tick start
+[15:29:45] PokeCard running (PID=18836)
+[15:29:45] Ankulua running (PID=8280)
+[15:29:45] SyncArchive job started
+[15:24:46] Tick done
+[15:24:46] Ankulua skip: already running
+[15:24:46] Bahamut skip: done today
+[15:24:45] GF2 skip: done today
+[15:24:45] Nikke skip: done today
+[15:24:45] Tick start
+[15:24:45] PokeCard running (PID=18836)
+[15:24:45] Ankulua running (PID=8280)
+[15:24:45] SyncArchive job started
+[15:19:46] Tick done
+[15:19:46] Ankulua skip: already running
+[15:19:45] Bahamut skip: done today
+[15:19:45] GF2 skip: done today
+[15:19:45] Nikke skip: done today
+[15:19:45] Tick start
+[15:19:45] PokeCard running (PID=18836)
+[15:19:45] Ankulua running (PID=8280)
+[15:19:45] SyncArchive job started
+[15:14:46] Tick done
+[15:14:46] Ankulua skip: already running
+[15:14:45] Bahamut skip: done today
+[15:14:45] GF2 skip: done today
+[15:14:45] Nikke skip: done today
+[15:14:45] Tick start
+[15:14:45] PokeCard running (PID=18836)
+[15:14:45] Ankulua running (PID=8280)
+[15:14:45] SyncArchive job started
+[15:09:45] Tick done
+[15:09:45] Ankulua skip: already running
+[15:09:45] Bahamut skip: done today
+[15:09:45] GF2 skip: done today
+[15:09:45] Nikke skip: done today
+[15:09:45] Tick start
+[15:09:45] PokeCard running (PID=18836)
+[15:09:45] Ankulua running (PID=8280)
+[15:09:45] SyncArchive job started
+[15:04:45] Tick done
+[15:04:45] Ankulua skip: already running
+[15:04:45] Bahamut skip: done today
+[15:04:45] GF2 skip: done today
+[15:04:45] Nikke skip: done today
+[15:04:45] Tick start
+[15:04:45] PokeCard running (PID=18836)
+[15:04:45] Ankulua running (PID=8280)
+[15:04:45] SyncArchive job started
+[14:59:45] Tick done
+[14:59:45] Ankulua skip: already running
+[14:59:45] Bahamut skip: done today
+[14:59:45] GF2 skip: done today
+[14:59:45] Nikke skip: done today
+[14:59:45] Tick start
+[14:59:45] PokeCard running (PID=18836)
+[14:59:45] Ankulua running (PID=8280)
+[14:59:45] SyncArchive job started
+[14:54:46] Tick done
+[14:54:46] Ankulua skip: already running
+[14:54:45] Bahamut skip: done today
+[14:54:45] GF2 skip: done today
+[14:54:45] Nikke skip: done today
+[14:54:45] Tick start
+[14:54:45] PokeCard running (PID=18836)
+[14:54:45] Ankulua running (PID=8280)
+[14:54:45] SyncArchive job started
+[14:49:45] Tick done
+[14:49:45] Ankulua skip: already running
+[14:49:45] Bahamut skip: done today
+[14:49:45] GF2 skip: done today
+[14:49:45] Nikke skip: done today
+[14:49:45] Tick start
+[14:49:45] PokeCard running (PID=18836)
+[14:49:45] Ankulua running (PID=8280)
+[14:49:45] SyncArchive job started
+[14:44:46] Tick done
+[14:44:46] Ankulua skip: already running
+[14:44:45] Bahamut skip: done today
+[14:44:45] GF2 skip: done today
+[14:44:45] Nikke skip: done today
+[14:44:45] Tick start
+[14:44:45] PokeCard running (PID=18836)
+[14:44:45] Ankulua running (PID=8280)
+[14:44:45] SyncArchive job started
+[14:39:46] Tick done
+[14:39:46] Ankulua skip: already running
+[14:39:46] Bahamut skip: done today
+[14:39:46] GF2 skip: done today
+[14:39:45] Nikke skip: done today
+[14:39:45] Tick start
+[14:39:45] PokeCard running (PID=18836)
+[14:39:45] Ankulua running (PID=8280)
+[14:39:45] SyncArchive job started
+[14:34:45] Tick done
+[14:34:45] Ankulua skip: already running
+[14:34:45] Bahamut skip: done today
+[14:34:45] GF2 skip: done today
+[14:34:45] Nikke skip: done today
+[14:34:45] Tick start
+[14:34:45] PokeCard running (PID=18836)
+[14:34:45] Ankulua running (PID=8280)
+[14:34:45] SyncArchive job started
+[14:29:46] Tick done
+[14:29:46] Triggered Ankulua (PID=8280)
+[14:29:46] Bahamut skip: done today
+[14:29:46] GF2 skip: done today
+[14:29:46] Nikke skip: done today
+[14:29:46] Tick start
+[14:29:45] PokeCard running (PID=18836)
+[14:29:45] Ankulua finished (PID=5644)
+[14:29:45] SyncArchive job started
+[14:26:49] Triggered PokeCard (PID=18836)
+[14:24:45] Tick done
+[14:24:45] Triggered Ankulua (PID=5644)
+[14:24:45] Bahamut skip: done today
+[14:24:45] GF2 skip: done today
+[14:24:45] Nikke skip: done today
+[14:24:45] Tick start
+[14:24:45] SyncArchive job started
+[14:20:55] Stop-GameScripts: killed 6 process(es), semaphore cleared
+[14:19:46] Tick done
+[14:19:46] Ankulua skip: already running
+[14:19:46] Bahamut skip: done today
+[14:19:46] GF2 skip: done today
+[14:19:46] Nikke skip: done today
+[14:19:46] Tick start
+[14:19:46] PokeCard running (PID=14780)
+[14:19:45] Ankulua running (PID=2156)
+[14:19:45] SyncArchive job started
+[14:14:46] Tick done
+[14:14:46] Ankulua skip: already running
+[14:14:46] Bahamut skip: done today
+[14:14:46] GF2 skip: done today
+[14:14:46] Nikke skip: done today
+[14:14:46] Tick start
+[14:14:46] PokeCard running (PID=14780)
+[14:14:45] Ankulua running (PID=2156)
+[14:14:45] SyncArchive job started
+[14:09:46] Tick done
+[14:09:46] Ankulua skip: already running
+[14:09:46] Bahamut skip: done today
+[14:09:46] GF2 skip: done today
+[14:09:46] Nikke skip: done today
+[14:09:46] Tick start
+[14:09:46] PokeCard running (PID=14780)
+[14:09:46] Ankulua running (PID=2156)
+[14:09:46] SyncArchive job started
+[14:04:46] Tick done
+[14:04:46] Ankulua skip: already running
+[14:04:46] Bahamut skip: done today
+[14:04:46] GF2 skip: done today
+[14:04:46] Nikke skip: done today
+[14:04:46] Tick start
+[14:04:46] PokeCard running (PID=14780)
+[14:04:46] Ankulua running (PID=2156)
+[14:04:45] SyncArchive job started
+[02:59:46] Tick skipped (hour < 4)
+[02:59:46] SyncArchive job started
+[02:54:45] Tick skipped (hour < 4)
+[02:54:45] SyncArchive job started
+[02:49:45] Tick skipped (hour < 4)
+[02:49:45] SyncArchive job started
+[02:48:34] Scheduler resumed
+[02:44:45] Tick skipped (paused)
+[02:44:45] SyncArchive job started
+[02:39:45] Tick skipped (paused)
+[02:39:45] SyncArchive job started
+[02:34:43] Tick skipped (paused)
+[02:34:43] SyncArchive job started
+[02:29:43] Tick skipped (paused)
+[02:29:43] SyncArchive job started
+[02:24:42] Tick skipped (paused)
+[02:24:42] SyncArchive job started
+[02:19:43] Tick skipped (paused)
+[02:19:43] SyncArchive job started
+[02:14:42] Tick skipped (paused)
+[02:14:42] SyncArchive job started
+[02:09:42] Tick skipped (paused)
+[02:09:42] SyncArchive job started
+[02:04:42] Tick skipped (paused)
+[02:04:42] SyncArchive job started
+[01:59:42] Tick skipped (paused)
+[01:59:42] SyncArchive job started
+[01:54:42] Tick skipped (paused)
+[01:54:42] SyncArchive job started
+[01:49:42] Tick skipped (paused)
+[01:49:42] SyncArchive job started
+[01:44:42] Tick skipped (paused)
+[01:44:42] SyncArchive job started
+[01:39:42] Tick skipped (paused)
+[01:39:42] SyncArchive job started
+[01:34:42] Tick skipped (paused)
+[01:34:42] SyncArchive job started
+[01:29:42] Tick skipped (paused)
+[01:29:42] SyncArchive job started
+[01:24:42] Tick skipped (paused)
+[01:24:42] SyncArchive job started
+[01:19:42] Tick skipped (paused)
+[01:19:42] SyncArchive job started
+[01:14:42] Tick skipped (paused)
+[01:14:42] SyncArchive job started
+[01:09:42] Tick skipped (paused)
+[01:09:42] SyncArchive job started
+[01:04:42] Tick skipped (paused)
+[01:04:42] SyncArchive job started
+[00:59:42] Tick skipped (paused)
+[00:59:42] SyncArchive job started
+[00:54:42] Tick skipped (paused)
+[00:54:42] SyncArchive job started
+[00:49:42] Tick skipped (paused)
+[00:49:42] Ankulua finished (PID=3460)
+[00:49:42] SyncArchive job started
+[00:44:51] ERROR Pause: 由於另一個處理序正在使用檔案 'D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\game-scheduler_2026-10-08_Log.txt'，所以無法存取該檔案。
+[00:44:42] Tick skipped (hour < 4)
+[00:44:42] Ankulua running (PID=3460)
+[00:44:42] Nikke finished (PID=18252)
+[00:44:42] SyncArchive job started
+[00:39:42] Tick skipped (hour < 4)
+[00:39:42] Ankulua running (PID=3460)
+[00:39:42] Nikke running (PID=18252)
+[00:39:42] SyncArchive job started
+[00:34:42] Tick skipped (hour < 4)
+[00:34:42] Ankulua running (PID=3460)
+[00:34:42] Nikke running (PID=18252)
+[00:34:42] SyncArchive job started
+[00:29:43] Tick skipped (hour < 4)
+[00:29:42] Ankulua running (PID=3460)
+[00:29:42] Nikke running (PID=18252)
+[00:29:42] SyncArchive job started
+[00:24:42] Tick skipped (hour < 4)
+[00:24:42] Ankulua running (PID=3460)
+[00:24:42] Nikke running (PID=18252)
+[00:24:42] SyncArchive job started
+[00:19:42] Tick skipped (hour < 4)
+[00:19:42] Ankulua running (PID=3460)
+[00:19:42] Nikke running (PID=18252)
+[00:19:42] SyncArchive job started
+[00:14:43] Tick skipped (hour < 4)
+[00:14:43] Ankulua running (PID=3460)
+[00:14:42] Nikke running (PID=18252)
+[00:14:42] SyncArchive job started
+[00:09:42] Tick skipped (hour < 4)
+[00:09:42] Ankulua running (PID=3460)
+[00:09:42] Nikke running (PID=18252)
+[00:09:42] SyncArchive job started
+[00:04:43] Tick skipped (hour < 4)
+[00:04:43] Ankulua running (PID=3460)
+[00:04:42] Nikke running (PID=18252)
+[00:04:42] SyncArchive job started

@@ -1,0 +1,41 @@
+line	mean_per_run	n_runs	min	max
+EnterGame_StartGame	3.67	45	2.1	10.1
+Mission_FinishBattle success count: #	3.33	35	0.5	12.6
+PeakWeekly_Start	3.15	45	2.4	16.3
+unknown stage	2.96	45	1.9	6.8
+LimitEvent_Start	2.65	45	0.8	3.4
+BossWeekly_Start	2.44	45	0.8	3.4
+Button found in the specified region!	2.37	45	0.8	4.0
+LivingRoom_Get dispatch revenue reawrd	2.13	45	0.2	4.5
+MissionPVP_Already complete	2.10	45	0.3	3.6
+GetReward_Start	1.97	45	0.8	6.8
+GetRewardFriendHelp_Complete	1.95	45	1.5	2.8
+Mission_Mission success reflash list	1.87	40	0.6	7.9
+Mission_MissionPVP battle limit reached.	1.46	25	2.4	3.1
+ExitAPP_Start	1.43	45	1.2	2.2
+LivingRoom_Operations room end	1.42	45	1.2	2.1
+Mission_Start	1.32	45	0.9	1.9
+LimitEvent_#_Complete LimitEvent daily mission	1.26	28	0.8	4.2
+GetRewardDaily_Complete	1.14	26	1.2	5.5
+FinishBattle_Wait mission complete	1.08	35	0.2	3.4
+Market_Mindbuy not found	1.01	44	1.0	1.5
+Market_Furniturebuy not found	1.01	44	1.0	1.4
+Market_Schedulingbuy not found	0.97	42	1.0	1.5
+Market_Guildbuy not found	0.96	42	1.0	1.2
+Guild_Get guild reward	0.93	45	0.4	1.5
+Market_Infobuy not found	0.93	41	1.0	1.1
+(path-line)	0.91	45	0.0	3.1
+FinishMission_Mission complete	0.85	35	0.4	3.7
+LivingRoom_Break room end	0.78	41	0.7	1.2
+LimitEvent_No reward	0.78	24	0.0	1.8
+OpenRemote Click-ASUS-BX#U	0.69	40	0.1	4.6
+[pic_click][wait][#:#:#] Failed: #.png	0.64	35	0.3	2.9
+number more then #	0.60	33	0.3	2.3
+GetRewardFar_Get All	0.58	28	0.8	1.1
+LimitEvent_Get frontline pushing reward	0.57	18	0.0	1.7
+LimitEvent_Complete LimitEvent daily mission	0.57	15	0.2	3.1
+Mission_Free reflash limit reached.	0.56	10	2.3	2.8
+Market_Buy List	0.50	45	0.5	0.6
+EnterGame_StartGF#Launcher	0.48	45	0.1	1.0
+Mission_PVP get reward	0.46	23	0.8	1.1
+detect OpenDialog	0.45	8	1.8	3.2

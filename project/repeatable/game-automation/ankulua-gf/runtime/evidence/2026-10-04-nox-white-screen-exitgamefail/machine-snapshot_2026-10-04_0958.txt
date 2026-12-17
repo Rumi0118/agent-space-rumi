@@ -1,0 +1,8 @@
+機器快照 2026-10-04 09:58（PowerShell，唯讀）；對照 2026-10-01 19:50 的快照（見 2026-10-01 證據資料夾）
+RAM: total 15.9 GB, free 0.5 GB（10-01：1.8 GB）；開機已 13 天 01:19
+NoxVMHandle (PID 15492): WS 66 MB（10-01：873 MB）; 6 秒 CPU 3.28（10-01：14.02）; Responding=True; 啟動 09-28 23:45
+Nox / nox_adb / NoxVMSVC: Responding=True; Nox 6 秒 CPU 0.02
+claude (desktop): 16~17 行程, 6 秒 CPU 1.88（10-01：14 行程）
+VirtualBoxVM: 3 行程; java 2 行程 + javaw 1 行程（含 08:54 啟動的空白 SikuliX IDE PID 20624，已知）
+工作階段: console=Rumi_v4 Active（非 RDP 斷線）; 無 LogonUI／螢幕保護程式
+總 CPU% (取樣): 見 6 秒 CPU 列

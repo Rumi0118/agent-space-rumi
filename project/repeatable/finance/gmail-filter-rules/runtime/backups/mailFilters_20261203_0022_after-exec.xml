@@ -1,0 +1,829 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns='http://www.w3.org/2005/Atom' xmlns:apps='http://schemas.google.com/apps/2006'>
+	<title>Mail Filters</title>
+	<id>tag:mail.google.com,2008:filters:1366917155150,1366917165069,1404872885040,1404874004966,1407828427350,1415760263428,1415760301838,1423534835959,1423534952233,1423535200802,1423540020113,1423540072981,1423618233441,1430789588767,1434519582415,1441779117400,1441856551107,1441856587633,1454647938185,1455503191778,1479459170812,1489470110522,1494819863484,1504145178162,1505184223125,1507877521035,1509436323776,1509436366469,1509609662388,1515983200801,1518509030851,1520217849534,1522206758716,1522206817572,1522206865111,1522206904975,5333844950414424622,5464178792045839179,z0000001559124103050*7882639782305886395,z0000001592204851642*3533770737748875770,z0000001613528517055*3453345270324379120,z0000001619081125626*7510493951062829495,z0000001621408218680*6390802520451960990,z0000001635995570867*0773140430929755162,z0000001639453782608*4648357663535207483,z0000001685513535471*2045538937384430572,z0000001694509668470*3565122081305914053,z0000001697010600888*6020729834795975747,z0000001698743508547*5312168559689514772,z0000001698743614666*8948765604796286547,z0000001698743892155*7897876151490909801,z0000001722825805937*3346552217577534416,z0000001722827515802*9199732538519988229,z0000001756086086223*8211258067739813192,z0000001765176054148*5097599700588195449,z0000001765176154226*5485392537374090050,z0000001765176243722*5253640837709012027,z0000001773972759636*9033549551597964873,z0000001773973026134*0284859085545863153,z0000001773973088366*7857281476370071686,z0000001773973243017*8833189967977056414,z0000001796227859652*6516457630267484286</id>
+	<updated>2026-12-02T16:22:41Z</updated>
+	<author>
+		<name>LuRumi-奕陵爸</name>
+		<email>rumi0118@gmail.com</email>
+	</author>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1366917155150</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='104news@ms1.104.com.tw OR *@mail.taipei.gov.tw OR *@mail.ejob.gov.tw'/>
+		<apps:property name='label' value='07.求職相關'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1366917165069</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='support@4ipnet.com OR tfripro@tfri.gov.tw OR scott@solkenix.com.tw OR whwu@tfri.gov.tw OR doser.lin@gmail.com OR wayneimay@yahoo.com.tw OR jtchao@tfri.gov.tw OR tan7166@hotmail.com OR  ♫ fang@taroko.gov.tw OR wayneimay@gmail.com OR bryan660103@gmail.com OR wang@leder.com.tw OR mp5812@ms59.hinet.net'/>
+		<apps:property name='label' value='10.舊工作'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1404872885040</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*@asana.com'/>
+		<apps:property name='label' value='04.工作/Asana'/>
+		<apps:property name='shouldMarkAsRead' value='true'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1404874004966</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*@youtube.com'/>
+		<apps:property name='label' value='03.帳號通知/Youtube'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1407828427350</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='rumi0118@gmail.com OR rumi0118@hotmail.com OR rumi.lu@corel.com OR rumi0118@yahoo.com OR cins.rumi@msa.hinet.net'/>
+		<apps:property name='to' value='rumi0118@gmail.com OR rumi0118@hotmail.com'/>
+		<apps:property name='doesNotHaveTheWord' value='&quot;Download Station&quot; OR &quot;RumiHome&quot;'/>
+		<apps:property name='label' value='06.自寄紀錄'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1415760263428</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='mftsao@gmail.com OR paulhsuei@hotmail.com OR amaple0229@gmail.com OR zymase72@gmail.com OR amykuo0711@gmail.com OR nds-info@naturally-plus.com.tw OR glycan@hotmail.com OR pizzadisa@gmail.com OR amykuo0711@yahoo.com.tw OR amykuo0711@hotmail.com OR yuanyun.hsueh@gmail.com OR happy--sabrina@hotmail.com OR pinky* OR hjhsuc@tsmc.com OR npmail@naturally-plus.com OR alvinyyj@gmail.com OR h19772001@gmail.com OR hjhsuc@gmail.com OR h19772001@hotmail.com OR leo@thinkermobile.com OR grace.lee512@msa.hinet.net OR tw.yes123@msa.hinet.net OR info@npusainc.com OR boss.yes123@msa.hinet.net OR yes123.job@msa.hinet.net OR *tailscale.com'/>
+		<apps:property name='doesNotHaveTheWord' value='有新商品上架囉'/>
+		<apps:property name='label' value='04.工作'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1415760301838</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='dcepaper@epaper.dc.com.tw OR *transglobe.com.tw OR dcepaper@ms153.dc.com.tw OR dcepaper@ms143.dc.com.tw'/>
+		<apps:property name='label' value='02.銀行/全球'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1423534835959</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='service@news.mybank.com.tw'/>
+		<apps:property name='hasTheWord' value='信心調查'/>
+		<apps:property name='label' value='02.銀行/國泰'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1423534952233</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*cathaybk.com.tw OR *cathaylife.com.tw OR *cathay-ins.com.tw'/>
+		<apps:property name='label' value='02.銀行/國泰'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1423535200802</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*@ebill.banksinopac.com.tw OR *@sinopac.com OR ebillservice@newebill.banksinopac.com.tw'/>
+		<apps:property name='label' value='02.銀行/永豐'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1423540020113</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='ebill@estats.ctbcbank.com* OR bank.csc@inibr.chinatrust.com.tw OR ebill@estats.chinatrust.com.tw OR Admin@inibr.chinatrust.com.tw OR ebill@estatr.chinatrust.com.tw OR ba.inos@ctbcbank.com OR bank.csc@inib.ctbcbank.com OR bank.csc@ctbcbank.com'/>
+		<apps:property name='label' value='02.銀行/中信'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1423540072981</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='paypal@e.paypal.com OR cplan@feib.com.tw OR einvoice@fia.gov.tw OR samsungpay@samsung.com OR *paypal.com'/>
+		<apps:property name='label' value='02.銀行'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1423618233441</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='estatement@citibank.com.tw OR alerts@citibank.com OR citi@ebp.acer.com.tw'/>
+		<apps:property name='label' value='02.銀行/花旗'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1430789588767</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='fb.merchant.rp@dfm.taipeifubon.com.tw OR fb.merchant.rp@fubon.com OR creditcard_center@fubon.com OR mbank@fubon.com OR ebank@fubon.com OR mbank@dfm.taipeifubon.com.tw OR *@bhu.taipeifubon.com.tw OR *@cf.taipeifubon.com.tw'/>
+		<apps:property name='label' value='02.銀行/富邦'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1434519582415</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='icue@icue.im'/>
+		<apps:property name='label' value='04.工作/ICUE'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1441779117400</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='feedblitz@mail.feedblitz.com OR 30@cwgv.com.tw OR xuite.net@xuite.net OR yam@tracking.edm.yam.com OR donotreply@photobucket.com OR edm@ebp.eracom.com.tw OR newsletter@mail.mobile01.com OR gpea.tw@act.greenpeace.org OR hbrtaiwan@cwgv.com.tw OR do-not-reply-support@lastpass.com OR service@mail.grad.ncku.edu.tw OR admin@591.com.tw OR support@lastpass.com OR service@goyourlife.com OR visa@edm.post.gov.tw OR info.mts.tw@gmail.com OR gvm@cwgv.com.tw OR invmail.tp@blood.org.tw OR greenpeace.tw@mailing.greenpeace.org OR *@blood.org.tw OR service@mail.ntch.edu.tw OR service@9ta.com.tw OR ezding@ezding.com.tw OR wundermail@wunderlist.com OR PlayStation@eu.playstationmail.net OR msn@e.microsoft.com OR Return@news.cph.com.tw OR service@joinbao.com OR windows@communication.microsoft.com OR mailings-noreply@teamviewer.com OR noom-coach@newsletters.noom.com OR *@informationservices.hsbc.com.tw OR service@mh.taipeifubon.com.tw OR *@edm.firstbank.tw OR Citibank@emailapps.apac.citi.com OR MMA@edm.mma.com.tw OR bank.csc@inedm.ctbcbank.com* OR bank.csc@ebmail.chinatrust.com.tw OR no-reply@flipboard.com OR noreply@goyourlife.com OR news@wt9.ecrm.com.tw OR *@informationservices.hsbcdirect.com.tw OR enews@rutenedm.com.tw OR goldenmind@newermail.com OR *news.mybank.com.tw'/>
+		<apps:property name='doesNotHaveTheWord' value='信心調查'/>
+		<apps:property name='label' value='11.新聞'/>
+		<apps:property name='shouldMarkAsRead' value='true'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='smartLabelToApply' value='^smartlabel_promo'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1441856551107</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='hasTheWord' value='&quot;RumiHome 上的攝影機&quot; OR &quot;偵測到 PIR 動作&quot; OR &quot;Synology Surveillance Station&quot;'/>
+		<apps:property name='label' value='03.帳號通知/DiskStation/Camera'/>
+		<apps:property name='shouldMarkAsRead' value='true'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1441856587633</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='hasTheWord' value='&quot;Synology DiskStation&quot; OR &quot;RumiHome&quot;'/>
+		<apps:property name='doesNotHaveTheWord' value='&quot;攝影機&quot;'/>
+		<apps:property name='label' value='03.帳號通知/DiskStation'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1454647938185</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*@emailcash.com.tw OR *hits4pay.com OR noreply@donkeymails.com OR *clearvoicesurveys.com OR noreply@matrixmails.com OR donotreply@clixsense.com OR br@web1.web.pm.nordnet.fr OR admin@myclickz.info OR no-reply@websyndic.com OR advertise@bigkahunaclicks.com OR no-reply@buxjunction.com OR br@web5.web.pm.nordnet.fr OR admin@websyndic.com OR no-reply@econo-clicks.info OR noreply@ebesucher.de OR autosurfptp.com@gmail.com OR support@eobot.com OR no-reply@vagex.com'/>
+		<apps:property name='label' value='09.EmailCash'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1455503191778</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='ytcreditcard@yuanta.com OR YuantaBank@estmt.com.tw OR ebank.bank@yuanta.com OR *.yuantabank.tw'/>
+		<apps:property name='label' value='02.銀行/元大'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1479459170812</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='news@worldventures.com OR support@worldventures.biz OR WorldVenturesMarketing@globalewallet.com OR *@worldventures.com OR news@rovianews.com OR eteam@wvfoundation.org OR donotreply@f6broadcast.com OR dennisbayimd@gmail.com OR reply@email.dreamtrips.com OR payments@globalone.me'/>
+		<apps:property name='label' value='04.工作/WV'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1489470110522</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='hasTheWord' value='is:unread'/>
+		<apps:property name='label' value='00.unread'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1494819863484</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='devnull@yahoo.com OR tw-c2c-service@cctw.yahoo-inc.com OR haley@flash-inside.com OR tw-auctions-sys@cctw.yahoo-inc.com OR service@518.com.tw OR tw-auctions-payment@cc.yahoo-inc.com OR denny@l-w.com.tw OR cat.shen@l-o.com.tw OR tw-deviceid@cctw.yahoo-inc.com OR *@synology.com OR gary_li@kimo.com OR www.joshua77.com@gmail.com OR service.yes123@msa.hinet.net OR h0010@hwataibank.com.tw OR www.noah77.com@gmail.com OR service3@518.com.tw OR yes123.hr@msa.hinet.net'/>
+		<apps:property name='doesNotHaveTheWord' value='有新商品上架囉'/>
+		<apps:property name='label' value='04.工作'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1504145178162</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='service@mh.tssco.com.tw OR service@mhu.tssco.com.tw OR service@billu.tssco.com.tw OR richart@richart.tw OR *taishinbank.com.tw OR *masterlink.com.tw'/>
+		<apps:property name='label' value='02.銀行/台新'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1505184223125</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='cintia_shen@hotmail.com OR rocksteadyc@gmail.com OR cinthia@seventeam.com.tw OR cinthia.shen@askey.com.tw OR cinthia_shen@transcend.com.tw OR len.shingyi@msa.hinet.net OR jefflen@gmail.com OR cinthia_shen@dlink.com.tw OR Cinthia.Shen@dlinkcorp.com OR cintia_shen@hotmail.com OR growth.gili@msa.hinet.net OR Rumi0118.bbs@ptt.cc OR aantta@gmail.com'/>
+		<apps:property name='label' value='01.私人'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1507877521035</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='welcome@travian.hk OR edm@glog.cc OR SC2betaTW@blizzard.com OR noreply@battle.net OR accounts@mail.wowtaiwan.com.tw OR gameflier1@ms4.gameflier.com OR service@mycard520.com.tw OR blizsurvey@blizzard.com OR gameflier1@ms2.gameflier.com OR gameflier1@ms1.gameflier.com OR gameflier1@ms3.gameflier.com OR service@mail.omg.com.tw OR admin@travian.tw OR info@mail.traviangames.com OR noreply@blizzard.com OR no_spam@blizzard.co.kr OR *@email.blizzard.com OR *.blizzard.com OR gameflier1@wedm.gameflier.com OR marvelavengersalliance@playdom.com OR accounts@mail.warcraft.tw OR service@twq.com.tw OR member@tw.edm.beanfun.com OR noreply@id.banapassport.net OR *@pokemon.com OR Sony@email.sonyentertainmentnetwork.com OR pokemongoteam@mkg.pokemongolive.com OR hello@pokemongolive.com OR noreply@gamer.com.tw OR no-reply@mail-prereg.bn-ent.net OR AccountSupport@ubi.com OR news@news.ubisoft.com OR *playstation.com OR noreply@steampowered.com OR no-reply@updates.ubisoft.com OR *nintendo.com OR *epicgames.com OR *@account.levelinfinite.com OR *roblox.com OR EA@e.ea.com'/>
+		<apps:property name='label' value='08.GAME'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1509436323776</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='cse@moica.nat.gov.tw OR *@windowslivemail.com OR email@microsoft.microsoft.com OR *@dropbox.com OR ETCService@fetc.net.tw OR einvoice@einvoice.nat.gov.tw OR *@dropboxmail.com OR noreply@xmarks.com OR *@no-ip.com OR PortalAdmin@fetc.net.tw OR *@blogger.com OR *@account.microsoft.com OR appleid@id.apple.com OR service.mplus@mplusapp.com OR *@mail.ezding.com.tw OR *icloud.com OR info@ms1.hinet.net OR *7net.com.tw OR FETCService@fetc.net.tw OR email@onedrive.microsoft.com OR *@bluestacks.com OR noreply@synologynotification.com OR noreply@haveibeenpwned.com OR SignIn-noreply@teamviewer.com OR ankulua@gmail.com OR em62500nckucsie@gmail.com OR admin@eyny.com OR service@ilink1.emarketing.benesse.com.tw OR ey@join.gov.tw OR security@mail.instagram.com OR TBSFM@tbsf.tw OR team@pcloud.email OR donotreply@flickr.com OR *@accountprotection.microsoft.com OR service@mail.mobile01.com OR Mozilla@e.mozilla.org OR no-reply@spotify.com OR info@services.teamviewer.com OR noreply@box.com OR account@tmail.nvidia.com OR *lastpass.com OR non-exist.bbs@ptt.cc OR *ibon.com.tw OR *apple.com OR *itunes.com'/>
+		<apps:property name='doesNotHaveTheWord' value='記錄'/>
+		<apps:property name='label' value='03.帳號通知'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1509436366469</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*@linkedin.com OR *@twitter.com OR *@facebookmail.com OR *@plus.google.com OR no-reply@mail.instagram.com OR noreply@twoomail.com OR *@support.facebook.com OR noreply@discordapp.com OR notifications@discordapp.com OR no-reply@pixiv.net OR notify@mail.relive.cc OR no-reply@microsoft.com OR *discord.com OR *life360.com OR *mail.threads.net OR *mail.instagram.com OR notification@priority.instagram.com'/>
+		<apps:property name='doesNotHaveTheWord' value='過生日'/>
+		<apps:property name='label' value='12.社群'/>
+		<apps:property name='shouldMarkAsRead' value='true'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1509609662388</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='service@bill.firstbank.tw OR *@mail.firstbank.com.tw OR service@ebill.firstbank.tw OR *@firstbank.com.tw'/>
+		<apps:property name='label' value='02.銀行/第一'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1515983200801</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*ruten* OR notice@rutenmail.com.tw OR *@123.com.tw OR *pchome.com.tw OR *pchomepay.com.tw OR *pchome24h.com.tw OR customer_service@pizzahut.com.tw OR edm@ecfs.epaper.com.tw OR tw-auctions-sys@yahoo-inc.com OR service@buy123.com.tw OR edm@email.buy123.com.tw OR service@books.com.tw OR update@pinkoi.com OR update@pinkoimail.com OR service@momoshop.com.tw OR noreply@crazymike.tw OR vip@em.crazymike.tw OR *@yahoo-inc.com OR *mail.taobao.com OR noreply@xiaomi.com OR b2ceci@tradevan.com.tw OR orders@books.com.tw OR webmail@ecfscop.epaper.com.tw OR news@enews.etmall.com.tw OR fugo2@ehsn.com.tw OR *costco.com.tw OR uniqlo-taiwan@ml.store.uniqlo.com OR *@klook.com OR *foodpanda.com.tw OR *@promo.shopback.com.tw OR &quot;mail@newsinfo.myacg.com.tw&quot; OR *@info.shopback.com.tw OR *tradevan.com.tw OR *@books.com.tw OR service@pinkoi.com OR noreply-account@pinkoi.com OR noreply-promo@pinkoi.com'/>
+		<apps:property name='label' value='03.帳號通知/網路購物'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1518509030851</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*@mebill-mail.fetnet.net OR eshop@edm2.aptg.com.tw OR ebill@ebsmtp01.taiwanmobile.com OR ebillservice@ebillmail.vibo.com.tw OR ecare@fetnet.net OR edm@vibo.com.tw OR member@email.fetnet.net OR ebillservice@ebillmail.tstartel.com OR *fareastone.com.tw OR cht_ebpp@cht.com.tw OR invoice@cht.com.tw OR *@tstartel.com OR service@myfone.com.tw OR *aptg.com.tw OR member@cht.com.tw OR *fetnet.net OR *seed.net.tw'/>
+		<apps:property name='label' value='03.帳號通知/電信'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1520217849534</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*@eap.eletter.com.tw OR *@kgibank.e-letter.com.tw OR *@kgibank.com'/>
+		<apps:property name='label' value='02.銀行/凱基'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1522206758716</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='SCBTW.TW@sc.com OR scbebill@tw-standardchartered.com.tw OR *msg.tw.sc.com'/>
+		<apps:property name='label' value='02.銀行/渣打'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1522206817572</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='epaper@rutenedm.com.tw OR epaer@mail.yuantabank.com.tw OR *@news.spotifymail.com OR FCB@news.firstbank.tw OR hello@spotify.com OR angel008300@crm945.com OR gpea.hk@act.greenpeace.org OR epaper@mail01u.yuantabank.com.tw OR Service@mhu.taipeifubon.com.tw OR new@applemusic.com OR support@photobucket.com OR edm@rutenedm.com.tw OR mailerd@books.com.tw OR citibank@emailapps.globalcommon.citi.com OR market@asuswebstorage.com OR replies@t.logmein.com OR info@gomaji.com OR visa@mailmall.post.gov.tw OR *asus.com OR no_reply@mindjet.com OR hello@e.happycashcard.com.tw OR mailperformance@aasi.espmp-agfr.net OR *@em.feedly.com OR reply@pub.zinio.com OR services@org1-mailhunter.standardchartered.com.tw OR no-reply@yahoo.com.tw OR *@cmoney.*tw OR info@mkt.samsung.com OR noreply@mi.com OR *@greentw.greenpeace.org OR ec-system@mm.gu-global.com OR contact@info.foodpanda.hk OR *@gvm.tw OR gvm@epaper.cwgv.com.tw OR *sogo.com.tw OR *mgplay.com.tw'/>
+		<apps:property name='label' value='11.新聞'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='smartLabelToApply' value='^smartlabel_promo'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1522206865111</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='(&quot;iccs&quot;*&quot;@hsbc.com.tw&quot;) OR (*@mail.hsbcdirect.com.tw) OR *@notification.hsbc.com.tw OR *@mail.hsbc.com OR creditcard@estatement.hsbc.com.tw OR cards@estatement.hsbc.com.tw OR cards@estatements.hsbc.com.tw OR *@hsbc.com.tw'/>
+		<apps:property name='label' value='02.銀行/匯豐'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:1522206904975</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*@futurenet.club OR support@futureadpro.freshdesk.com OR no-reply@heatmails.com OR no-reply@coindeal.com OR support@coindeal.com OR news@coindeal.com OR *@bitpoint-tw.com OR *@bitopro.com OR newsletter@coindeal.com'/>
+		<apps:property name='doesNotHaveTheWord' value='&quot;Urgent: Confirm new location&quot;'/>
+		<apps:property name='label' value='03.帳號通知/BitoPro'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:5333844950414424622</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='no-reply@sonymobile-promotion.com OR MKT@asuswebstorage.com OR sub1@cw.com.tw OR service@asuswebstorage.com OR *@mail.benesse.com.tw OR help@eobot.com OR *canalplus-maurice.com OR paypal@mail.paypal.com OR no-reply-contacts@flickr.com OR service@mail01u.yuantabank.com.tw OR CTI_Service@yuanta.com OR flickrteam@arrow.flickr.com OR edm.user@u-shopping.com.tw OR no-reply@mail.ncku.edu.tw OR *@asuswebstorage.com OR crm.marketing@samsung.com OR news@updates.ubisoft.com OR hello@email.shopback.com.tw OR deals@email.shopback.com.tw OR email@edm.uniqlo.tw OR onlineservice@cht.com.tw OR ec_events@transglobe.com.tw OR *@edm.sony.com.tw OR servicepromotion@transglobe.com.tw OR no_reply@email.mindmanager.com OR hbrtaiwan@epaper.cwgv.com.tw OR service@regentint.com.tw OR crm_asia@samsung.com OR hiyesmarketing@gmail.com OR ntd-service@ap.ntdtv.com OR donotreply@zeczec.com OR *@news.nianticlabs.com OR no-reply@daily.techbang.com OR *@edm.techbang.com OR *greenpeace.org OR chanchao_edm@e-mail.chanchao.com.tw OR *info.hbrtaiwan.com OR jkosapp@jkos.com OR *@mc-vision.net OR taiwan@tw.mkt.samsung.com OR marketing-tw@mail.sony.tw'/>
+		<apps:property name='label' value='11.新聞'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='smartLabelToApply' value='^smartlabel_promo'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:5464178792045839179</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*@email.esunbank.com.tw OR *@esunbank.com.tw OR fugle@esunsec.com.tw OR epassbook@tdcc.com.tw OR *@esunsec.com.tw OR *@info.esunbank.com OR NetbankService@esunbank.com OR estatement@esunbank.com OR Service@msg.esunbank.com OR marketing@fugle.tw OR *@inbox.chatra.io'/>
+		<apps:property name='label' value='02.銀行/玉山'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:z0000001559124103050*7882639782305886395</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*google.com'/>
+		<apps:property name='label' value='03.帳號通知/Google'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:z0000001592204851642*3533770737748875770</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='service@fugle.tw'/>
+		<apps:property name='label' value='02.銀行/玉山'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:z0000001613528517055*3453345270324379120</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='tw.customerportal@aia.com'/>
+		<apps:property name='label' value='02.銀行/友邦'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:z0000001619081125626*7510493951062829495</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='noreply-epay@tp.edu.tw OR *@britishcouncil.org.tw'/>
+		<apps:property name='label' value='01.私人/奕陵'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:z0000001621408218680*6390802520451960990</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*@twmp.com.tw OR no.reply@jkopay.com'/>
+		<apps:property name='label' value='02.銀行/支付'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:z0000001635995570867*0773140430929755162</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='support@zeczec.com OR *@water.gov.taipei OR *@github.com OR taiwan@tw.email.samsung.com OR *@samsungcloud.com'/>
+		<apps:property name='label' value='03.帳號通知'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:z0000001639453782608*4648357663535207483</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*@mail.post.gov.tw OR &quot;notify@bsns.post.gov.tw&quot; OR epost@mailmall.post.gov.tw'/>
+		<apps:property name='label' value='02.銀行/郵局'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:z0000001685513535471*2045538937384430572</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*@ntpd.gov.tw OR *@tcpd.gov.tw OR *i-pass.com.tw OR moi_sys@moi.gov.tw OR *taipower.com.tw'/>
+		<apps:property name='label' value='03.帳號通知/公務機關'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:z0000001694509668470*3565122081305914053</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*@dbs.com'/>
+		<apps:property name='label' value='02.銀行/星展'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:z0000001697010600888*6020729834795975747</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*@email.nianticlabs.com'/>
+		<apps:property name='label' value='08.GAME'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:z0000001698743508547*5312168559689514772</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*shopee.tw OR *@shopeemobile.com OR *@shopee.com'/>
+		<apps:property name='label' value='03.帳號通知/網路購物/蝦皮'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:z0000001698743614666*8948765604796286547</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='em81300@email.ncku.edu.tw'/>
+		<apps:property name='label' value='01.私人/校友會'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:z0000001698743892155*7897876151490909801</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='community@photobucket.com OR member@edm.happygocard.com.tw OR *email.decathlon.tw OR *@epaper.kgibank.com OR epaper@mail.yuantabank.com.tw OR news@tt4.ecrm.com.tw OR edm@momo.com.tw'/>
+		<apps:property name='label' value='11.新聞'/>
+		<apps:property name='shouldMarkAsRead' value='true'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='smartLabelToApply' value='^smartlabel_promo'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:z0000001722825805937*3346552217577534416</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*.myactivecampaign.com OR gloriasiling@gmail.com'/>
+		<apps:property name='label' value='11.新聞/新唐人'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:z0000001722827515802*9199732538519988229</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*yahoo.net OR *@cc.yahoo-inc.com OR *@communications.yahoo.com'/>
+		<apps:property name='label' value='03.帳號通知/Yahoo'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:z0000001756086086223*8211258067739813192</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='support@email.nutraville.com OR event-news@mail.hbrtaiwan.com OR *@gu-global.com OR *@pinealxt.com OR *@clickability.com.au'/>
+		<apps:property name='label' value='11.新聞'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:z0000001765176054148*5097599700588195449</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*mcdonalds.com OR *mos.com.tw'/>
+		<apps:property name='label' value='03.帳號通知/吃飯'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:z0000001765176154226*5485392537374090050</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*ewelink.cc OR *sony.com OR *email.openai.com'/>
+		<apps:property name='label' value='03.帳號通知/數位生活'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:z0000001765176243722*5253640837709012027</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*ridegoshare.com OR *china-airlines.com OR *cpc.com.tw'/>
+		<apps:property name='label' value='03.帳號通知/交通'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:z0000001773972759636*9033549551597964873</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*tradingview.com'/>
+		<apps:property name='label' value='03.帳號通知/TradingView'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:z0000001773973026134*0284859085545863153</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*payeasycsr.com.tw'/>
+		<apps:property name='label' value='03.帳號通知/網路購物/Payeasy'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:z0000001773973088366*7857281476370071686</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*91app.com'/>
+		<apps:property name='label' value='03.帳號通知/網路購物/MUJI'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:z0000001773973243017*8833189967977056414</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='*happygocard.com.tw'/>
+		<apps:property name='label' value='03.帳號通知/網路購物/HappyGo'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='shouldNeverSpam' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+	<entry>
+		<category term='filter'></category>
+		<title>Mail Filter</title>
+		<id>tag:mail.google.com,2008:filter:z0000001796227859652*6516457630267484286</id>
+		<updated>2026-12-02T16:22:41Z</updated>
+		<content></content>
+		<apps:property name='from' value='EDM@mkt.uni-prosperity.com.tw OR digest@mailing.cgtrader.com OR team@email.feedly.com OR podcast@mail.hbrtaiwan.com OR no-reply@email.claude.com OR no-reply@mail.gryphline.net'/>
+		<apps:property name='label' value='11.新聞'/>
+		<apps:property name='shouldMarkAsRead' value='true'/>
+		<apps:property name='shouldArchive' value='true'/>
+		<apps:property name='sizeOperator' value='s_sl'/>
+		<apps:property name='sizeUnit' value='s_smb'/>
+	</entry>
+</feed>

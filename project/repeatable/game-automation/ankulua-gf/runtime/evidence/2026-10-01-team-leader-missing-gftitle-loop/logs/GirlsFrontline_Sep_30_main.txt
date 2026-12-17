@@ -1,0 +1,929 @@
+2026 Sep 30 23:59:32 ExitGame end
+2026 Sep 30 23:58:56 ExitGame Start
+2026 Sep 30 23:58:56 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 23:52:07 ExitGame end
+2026 Sep 30 23:51:33 ExitGame Start
+2026 Sep 30 23:51:33 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 23:45:04 ExitGame end
+2026 Sep 30 23:44:30 ExitGame Start
+2026 Sep 30 23:44:29 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 23:38:26 ExitGame end
+2026 Sep 30 23:37:52 ExitGame Start
+2026 Sep 30 23:37:52 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 23:31:43 ExitGame end
+2026 Sep 30 23:31:08 ExitGame Start
+2026 Sep 30 23:31:08 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 23:24:43 ExitGame end
+2026 Sep 30 23:24:07 ExitGame Start
+2026 Sep 30 23:24:07 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 23:13:33 ExitGame end
+2026 Sep 30 23:12:59 ExitGame Start
+2026 Sep 30 23:12:59 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 23:01:42 ExitGame end
+2026 Sep 30 23:01:07 ExitGame Start
+2026 Sep 30 23:01:06 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 22:52:41 ExitGame end
+2026 Sep 30 22:52:06 ExitGame Start
+2026 Sep 30 22:52:06 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 22:43:47 ExitGame end
+2026 Sep 30 22:43:12 ExitGame Start
+2026 Sep 30 22:43:12 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 22:36:44 ExitGame end
+2026 Sep 30 22:36:07 ExitGame Start
+2026 Sep 30 22:36:06 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 22:27:16 ExitGame end
+2026 Sep 30 22:26:39 ExitGame Start
+2026 Sep 30 22:26:39 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 22:18:37 ExitGame end
+2026 Sep 30 22:17:58 ExitGame Start
+2026 Sep 30 22:17:57 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 22:10:27 ExitGame end
+2026 Sep 30 22:09:52 ExitGame Start
+2026 Sep 30 22:09:52 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 22:03:44 ExitGame end
+2026 Sep 30 22:03:08 ExitGame Start
+2026 Sep 30 22:03:08 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 21:54:58 ExitGame end
+2026 Sep 30 21:54:23 ExitGame Start
+2026 Sep 30 21:54:23 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 21:48:18 ExitGame end
+2026 Sep 30 21:47:44 ExitGame Start
+2026 Sep 30 21:47:44 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 21:41:02 ExitGame end
+2026 Sep 30 21:40:27 ExitGame Start
+2026 Sep 30 21:40:27 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 21:34:14 ExitGame end
+2026 Sep 30 21:33:39 ExitGame Start
+2026 Sep 30 21:33:39 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 21:27:07 ExitGame end
+2026 Sep 30 21:26:31 ExitGame Start
+2026 Sep 30 21:26:30 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 21:14:00 ExitGame end
+2026 Sep 30 21:13:25 ExitGame Start
+2026 Sep 30 21:13:25 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 21:07:20 ExitGame end
+2026 Sep 30 21:06:45 ExitGame Start
+2026 Sep 30 21:06:45 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 21:00:27 ExitGame end
+2026 Sep 30 20:59:52 ExitGame Start
+2026 Sep 30 20:59:52 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 20:53:31 ExitGame end
+2026 Sep 30 20:52:56 ExitGame Start
+2026 Sep 30 20:52:56 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 20:46:45 ExitGame end
+2026 Sep 30 20:46:09 ExitGame Start
+2026 Sep 30 20:46:09 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 20:37:20 ExitGame end
+2026 Sep 30 20:36:44 ExitGame Start
+2026 Sep 30 20:36:44 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 20:28:24 ExitGame end
+2026 Sep 30 20:27:50 ExitGame Start
+2026 Sep 30 20:27:49 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 20:21:36 ExitGame end
+2026 Sep 30 20:20:59 ExitGame Start
+2026 Sep 30 20:20:59 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 20:11:40 ExitGame end
+2026 Sep 30 20:11:05 ExitGame Start
+2026 Sep 30 20:11:05 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 20:05:03 ExitGame end
+2026 Sep 30 20:04:27 ExitGame Start
+2026 Sep 30 20:04:27 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 19:56:26 ExitGame end
+2026 Sep 30 19:55:51 ExitGame Start
+2026 Sep 30 19:55:51 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 19:49:48 ExitGame end
+2026 Sep 30 19:49:11 ExitGame Start
+2026 Sep 30 19:49:11 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 19:40:35 ExitGame end
+2026 Sep 30 19:39:56 ExitGame Start
+2026 Sep 30 19:39:56 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 19:31:23 ExitGame end
+2026 Sep 30 19:30:38 ExitGame Start
+2026 Sep 30 19:30:37 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 19:18:32 ExitGame end
+2026 Sep 30 19:17:41 ExitGame Start
+2026 Sep 30 19:17:41 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 19:05:28 ExitGame end
+2026 Sep 30 19:04:43 ExitGame Start
+2026 Sep 30 19:04:42 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 18:54:17 ExitGame end
+2026 Sep 30 18:53:38 ExitGame Start
+2026 Sep 30 18:53:38 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 18:46:47 ExitGame end
+2026 Sep 30 18:46:13 ExitGame Start
+2026 Sep 30 18:46:13 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 18:39:53 ExitGame end
+2026 Sep 30 18:39:16 ExitGame Start
+2026 Sep 30 18:39:16 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 18:31:33 ExitGame end
+2026 Sep 30 18:30:52 ExitGame Start
+2026 Sep 30 18:30:52 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 18:22:44 ExitGame end
+2026 Sep 30 18:22:10 ExitGame Start
+2026 Sep 30 18:22:10 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 18:15:42 ExitGame end
+2026 Sep 30 18:15:01 ExitGame Start
+2026 Sep 30 18:15:01 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 18:09:00 ExitGame end
+2026 Sep 30 18:08:25 ExitGame Start
+2026 Sep 30 18:08:25 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 17:58:35 ExitGame end
+2026 Sep 30 17:57:57 ExitGame Start
+2026 Sep 30 17:57:56 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 17:49:39 ExitGame end
+2026 Sep 30 17:48:52 ExitGame Start
+2026 Sep 30 17:48:52 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 17:38:11 ExitGame end
+2026 Sep 30 17:37:25 ExitGame Start
+2026 Sep 30 17:37:25 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 17:26:17 ExitGame end
+2026 Sep 30 17:25:31 ExitGame Start
+2026 Sep 30 17:25:31 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 17:11:29 ExitGame end
+2026 Sep 30 17:10:39 ExitGame Start
+2026 Sep 30 17:10:39 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 16:57:58 ExitGame end
+2026 Sep 30 16:57:13 ExitGame Start
+2026 Sep 30 16:57:13 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 16:45:07 ExitGame end
+2026 Sep 30 16:44:18 ExitGame Start
+2026 Sep 30 16:44:17 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 16:32:21 ExitGame end
+2026 Sep 30 16:31:31 ExitGame Start
+2026 Sep 30 16:31:31 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 16:16:17 ExitGame end
+2026 Sep 30 16:15:23 ExitGame Start
+2026 Sep 30 16:15:22 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 16:03:12 ExitGame end
+2026 Sep 30 16:02:25 ExitGame Start
+2026 Sep 30 16:02:25 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 15:48:17 ExitGame end
+2026 Sep 30 15:47:21 ExitGame Start
+2026 Sep 30 15:47:20 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 15:32:06 ExitGame end
+2026 Sep 30 15:31:09 ExitGame Start
+2026 Sep 30 15:31:09 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 15:10:41 ExitGame end
+2026 Sep 30 15:09:37 ExitGame Start
+2026 Sep 30 15:09:37 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 14:51:43 ExitGame end
+2026 Sep 30 14:50:40 ExitGame Start
+2026 Sep 30 14:50:40 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 14:39:05 ExitGame end
+2026 Sep 30 14:38:19 ExitGame Start
+2026 Sep 30 14:38:19 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 14:29:26 ExitGame end
+2026 Sep 30 14:28:42 ExitGame Start
+2026 Sep 30 14:28:42 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 14:16:44 ExitGame end
+2026 Sep 30 14:15:49 ExitGame Start
+2026 Sep 30 14:15:49 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 14:01:04 ExitGame end
+2026 Sep 30 14:00:19 ExitGame Start
+2026 Sep 30 14:00:19 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 13:39:33 ExitGame end
+2026 Sep 30 13:38:28 ExitGame Start
+2026 Sep 30 13:38:27 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 13:29:32 ExitGame end
+2026 Sep 30 13:28:54 ExitGame Start
+2026 Sep 30 13:28:54 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 13:21:52 ExitGame end
+2026 Sep 30 13:21:13 ExitGame Start
+2026 Sep 30 13:21:12 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 13:14:17 ExitGame end
+2026 Sep 30 13:13:38 ExitGame Start
+2026 Sep 30 13:13:38 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 13:06:18 ExitGame end
+2026 Sep 30 13:05:36 ExitGame Start
+2026 Sep 30 13:05:35 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 12:57:33 ExitGame end
+2026 Sep 30 12:56:53 ExitGame Start
+2026 Sep 30 12:56:53 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 12:48:28 ExitGame end
+2026 Sep 30 12:47:48 ExitGame Start
+2026 Sep 30 12:47:48 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 12:39:35 ExitGame end
+2026 Sep 30 12:38:53 ExitGame Start
+2026 Sep 30 12:38:53 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 12:30:58 ExitGame end
+2026 Sep 30 12:30:17 ExitGame Start
+2026 Sep 30 12:30:17 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 12:22:01 ExitGame end
+2026 Sep 30 12:21:17 ExitGame Start
+2026 Sep 30 12:21:17 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 12:12:40 ExitGame end
+2026 Sep 30 12:11:58 ExitGame Start
+2026 Sep 30 12:11:58 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 12:00:17 ExitGame end
+2026 Sep 30 11:59:35 ExitGame Start
+2026 Sep 30 11:59:34 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 11:48:37 ExitGame end
+2026 Sep 30 11:47:53 ExitGame Start
+2026 Sep 30 11:47:53 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 11:39:30 ExitGame end
+2026 Sep 30 11:38:48 ExitGame Start
+2026 Sep 30 11:38:48 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 11:30:32 ExitGame end
+2026 Sep 30 11:29:51 ExitGame Start
+2026 Sep 30 11:29:51 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 11:22:04 ExitGame end
+2026 Sep 30 11:21:23 ExitGame Start
+2026 Sep 30 11:21:22 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 11:12:31 ExitGame end
+2026 Sep 30 11:11:49 ExitGame Start
+2026 Sep 30 11:11:49 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 11:03:11 ExitGame end
+2026 Sep 30 11:02:30 ExitGame Start
+2026 Sep 30 11:02:30 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 10:51:28 ExitGame end
+2026 Sep 30 10:50:40 ExitGame Start
+2026 Sep 30 10:50:39 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 10:42:03 ExitGame end
+2026 Sep 30 10:41:27 ExitGame Start
+2026 Sep 30 10:41:27 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 10:32:34 ExitGame end
+2026 Sep 30 10:31:59 ExitGame Start
+2026 Sep 30 10:31:59 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 10:24:34 ExitGame end
+2026 Sep 30 10:24:00 ExitGame Start
+2026 Sep 30 10:23:59 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 10:16:55 ExitGame end
+2026 Sep 30 10:16:18 ExitGame Start
+2026 Sep 30 10:16:18 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 10:07:03 ExitGame end
+2026 Sep 30 10:06:23 ExitGame Start
+2026 Sep 30 10:06:23 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 09:56:07 ExitGame end
+2026 Sep 30 09:55:26 ExitGame Start
+2026 Sep 30 09:55:25 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 09:47:47 ExitGame end
+2026 Sep 30 09:47:13 ExitGame Start
+2026 Sep 30 09:47:12 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 09:38:52 ExitGame end
+2026 Sep 30 09:38:18 ExitGame Start
+2026 Sep 30 09:38:18 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 09:32:25 ExitGame end
+2026 Sep 30 09:31:51 ExitGame Start
+2026 Sep 30 09:31:51 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 09:26:00 ExitGame end
+2026 Sep 30 09:25:26 ExitGame Start
+2026 Sep 30 09:25:26 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 09:20:11 ExitGame end
+2026 Sep 30 09:19:38 ExitGame Start
+2026 Sep 30 09:19:38 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 09:14:20 ExitGame end
+2026 Sep 30 09:13:46 ExitGame Start
+2026 Sep 30 09:13:46 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 09:08:02 ExitGame end
+2026 Sep 30 09:07:28 ExitGame Start
+2026 Sep 30 09:07:28 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 09:02:15 ExitGame end
+2026 Sep 30 09:01:41 ExitGame Start
+2026 Sep 30 09:01:41 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 08:56:06 ExitGame end
+2026 Sep 30 08:55:31 ExitGame Start
+2026 Sep 30 08:55:30 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 08:50:11 ExitGame end
+2026 Sep 30 08:49:37 ExitGame Start
+2026 Sep 30 08:49:36 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 08:42:25 ExitGame end
+2026 Sep 30 08:41:50 ExitGame Start
+2026 Sep 30 08:41:50 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 08:34:52 ExitGame end
+2026 Sep 30 08:34:19 ExitGame Start
+2026 Sep 30 08:34:19 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 08:29:12 ExitGame end
+2026 Sep 30 08:28:38 ExitGame Start
+2026 Sep 30 08:28:38 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 08:23:26 ExitGame end
+2026 Sep 30 08:22:52 ExitGame Start
+2026 Sep 30 08:22:52 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 08:17:04 ExitGame end
+2026 Sep 30 08:16:30 ExitGame Start
+2026 Sep 30 08:16:30 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 08:10:55 ExitGame end
+2026 Sep 30 08:10:21 ExitGame Start
+2026 Sep 30 08:10:21 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 08:04:52 ExitGame end
+2026 Sep 30 08:04:18 ExitGame Start
+2026 Sep 30 08:04:18 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 07:58:49 ExitGame end
+2026 Sep 30 07:58:16 ExitGame Start
+2026 Sep 30 07:58:15 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 07:53:06 ExitGame end
+2026 Sep 30 07:52:31 ExitGame Start
+2026 Sep 30 07:52:31 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 07:44:37 ExitGame Start
+2026 Sep 30 07:44:37 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 07:39:33 ExitGame end
+2026 Sep 30 07:38:59 ExitGame Start
+2026 Sep 30 07:38:59 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 07:33:12 ExitGame end
+2026 Sep 30 07:32:38 ExitGame Start
+2026 Sep 30 07:32:38 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 07:27:31 ExitGame end
+2026 Sep 30 07:26:57 ExitGame Start
+2026 Sep 30 07:26:57 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 07:21:02 ExitGame end
+2026 Sep 30 07:20:27 ExitGame Start
+2026 Sep 30 07:20:27 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 07:15:00 ExitGame end
+2026 Sep 30 07:14:27 ExitGame Start
+2026 Sep 30 07:14:27 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 07:09:18 ExitGame end
+2026 Sep 30 07:08:44 ExitGame Start
+2026 Sep 30 07:08:44 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 07:03:18 ExitGame end
+2026 Sep 30 07:02:44 ExitGame Start
+2026 Sep 30 07:02:44 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 06:55:33 ExitGame end
+2026 Sep 30 06:54:59 ExitGame Start
+2026 Sep 30 06:54:58 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 06:47:45 ExitGame end
+2026 Sep 30 06:47:10 ExitGame Start
+2026 Sep 30 06:47:10 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 06:41:16 ExitGame end
+2026 Sep 30 06:40:39 ExitGame Start
+2026 Sep 30 06:40:39 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 06:35:38 ExitGame end
+2026 Sep 30 06:35:04 ExitGame Start
+2026 Sep 30 06:35:04 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 06:29:57 ExitGame end
+2026 Sep 30 06:29:23 ExitGame Start
+2026 Sep 30 06:29:23 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 06:22:34 ExitGame end
+2026 Sep 30 06:22:00 ExitGame Start
+2026 Sep 30 06:22:00 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 06:16:06 ExitGame end
+2026 Sep 30 06:15:29 ExitGame Start
+2026 Sep 30 06:15:29 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 06:07:04 ExitGame end
+2026 Sep 30 06:06:27 ExitGame Start
+2026 Sep 30 06:06:27 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 05:59:54 ExitGame end
+2026 Sep 30 05:59:15 ExitGame Start
+2026 Sep 30 05:59:15 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 05:52:09 ExitGame end
+2026 Sep 30 05:51:31 ExitGame Start
+2026 Sep 30 05:51:31 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 05:44:42 ExitGame end
+2026 Sep 30 05:44:03 ExitGame Start
+2026 Sep 30 05:44:03 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 05:37:10 ExitGame end
+2026 Sep 30 05:36:36 ExitGame Start
+2026 Sep 30 05:36:36 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 05:30:00 ExitGame end
+2026 Sep 30 05:29:21 ExitGame Start
+2026 Sep 30 05:29:21 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 05:22:58 ExitGame end
+2026 Sep 30 05:22:19 ExitGame Start
+2026 Sep 30 05:22:19 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 05:15:08 ExitGame end
+2026 Sep 30 05:14:32 ExitGame Start
+2026 Sep 30 05:14:31 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 05:07:30 ExitGame end
+2026 Sep 30 05:06:51 ExitGame Start
+2026 Sep 30 05:06:51 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 04:59:35 ExitGame end
+2026 Sep 30 04:58:58 ExitGame Start
+2026 Sep 30 04:58:58 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 04:52:23 ExitGame end
+2026 Sep 30 04:51:47 ExitGame Start
+2026 Sep 30 04:51:47 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 04:45:18 ExitGame end
+2026 Sep 30 04:44:39 ExitGame Start
+2026 Sep 30 04:44:39 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 04:36:27 ExitGame end
+2026 Sep 30 04:35:48 ExitGame Start
+2026 Sep 30 04:35:48 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 04:29:14 ExitGame end
+2026 Sep 30 04:28:39 ExitGame Start
+2026 Sep 30 04:28:39 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 04:22:09 ExitGame end
+2026 Sep 30 04:21:31 ExitGame Start
+2026 Sep 30 04:21:31 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 04:15:11 ExitGame end
+2026 Sep 30 04:14:31 ExitGame Start
+2026 Sep 30 04:14:31 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Sep 30 04:02:01 Mission Enter: Mission: 81 ,diff: 3
+2026 Sep 30 04:02:01 Mission Start: 81n, today: 4/5
+2026 Sep 30 04:02:01 x -- Mission 81n, Use Time: 45min 31sec
+2026 Sep 30 04:02:00 x--- Snapshot Alert with time: GFMissionTeamInStartfail_0401
+2026 Sep 30 04:01:54 GFMissionTeamIn, Use Time: 2min 19sec
+2026 Sep 30 04:01:54 x--- Snapshot: GFMissionTeamInStartTimeout
+2026 Sep 30 04:00:41 GFMissionTeamIn Start Mission
+2026 Sep 30 04:00:41 x--- Snapshot: GFMissionTeamInTimeout
+2026 Sep 30 03:59:35 GFMissionTeamIn Start, TeamIn: Team10.png
+2026 Sep 30 03:59:35 GFMissionTeamClick, Use Time: 9min 26sec
+2026 Sep 30 03:59:35 x--- Snapshot: TeamClickFail
+2026 Sep 30 03:59:30 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:59:30 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:57:56 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:57:56 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:56:23 GFMissionLongClick, Use Time: 1min 18sec
+2026 Sep 30 03:56:23 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:54:49 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:54:49 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:53:16 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:53:16 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:51:42 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:51:42 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:50:09 GFMissionTeamIn, Use Time: 1min 6sec
+2026 Sep 30 03:50:09 x--- Snapshot: GFMissionTeamInTimeout
+2026 Sep 30 03:49:03 GFMissionTeamIn Start, TeamIn: Team9.png
+2026 Sep 30 03:49:03 GFMissionTeamClick, Use Time: 9min 26sec
+2026 Sep 30 03:49:03 x--- Snapshot: TeamClickFail
+2026 Sep 30 03:48:58 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:48:58 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:47:24 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:47:24 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:45:50 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:45:50 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:44:17 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:44:17 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:42:44 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:42:44 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:41:10 GFMissionLongClick, Use Time: 1min 16sec
+2026 Sep 30 03:41:10 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:39:37 x--- Snapshot: ChangeQuickBackError
+2026 Sep 30 03:37:31 x--- Snapshot: Wait_ChangeTeamCheck.png_0337
+2026 Sep 30 03:36:56 x--- Snapshot: Wait_RetireOnlyShowCheck.png_0336
+2026 Sep 30 03:36:45 x--- Snapshot: Wait_Retire5Star.png_0336
+2026 Sep 30 03:36:37 x--- Snapshot: Wait_RetireSearchNameCheck.png_0336
+2026 Sep 30 03:36:28 x--- Snapshot: Wait_RetireSearchNameCheck.png_0336
+2026 Sep 30 03:36:11 x--- Snapshot: Wait_RetireSearchName.png_0336
+2026 Sep 30 03:35:59 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0335
+2026 Sep 30 03:35:51 x--- Snapshot: Wait_RetireSearchName.png_0335
+2026 Sep 30 03:35:43 x--- Snapshot: Wait_RetireAssRIFLE.png_0335
+2026 Sep 30 03:35:31 x--- Snapshot: Wait_RetireOnlyShow.png_0335
+2026 Sep 30 03:35:20 x--- Snapshot: Wait_RetireOnlyShowReset.png_0335
+2026 Sep 30 03:35:12 x--- Snapshot: Wait_RetireOnlyShow.png_0335
+2026 Sep 30 03:35:03 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0334
+2026 Sep 30 03:34:55 x--- Snapshot: Wait_RetireSearchName.png_0334
+2026 Sep 30 03:34:41 x--- Snapshot: Wait_RetireOnlyShowCheck.png_0334
+2026 Sep 30 03:34:29 x--- Snapshot: Wait_Retire5Star.png_0334
+2026 Sep 30 03:34:21 x--- Snapshot: Wait_RetireSearchNameCheck.png_0334
+2026 Sep 30 03:34:13 x--- Snapshot: Wait_RetireSearchNameCheck.png_0334
+2026 Sep 30 03:33:55 x--- Snapshot: Wait_RetireSearchName.png_0333
+2026 Sep 30 03:33:44 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0333
+2026 Sep 30 03:33:35 x--- Snapshot: Wait_RetireSearchName.png_0333
+2026 Sep 30 03:33:27 x--- Snapshot: Wait_RetireAssRIFLE.png_0333
+2026 Sep 30 03:33:15 x--- Snapshot: Wait_RetireOnlyShow.png_0333
+2026 Sep 30 03:33:04 x--- Snapshot: Wait_RetireOnlyShowReset.png_0332
+2026 Sep 30 03:32:56 x--- Snapshot: Wait_RetireOnlyShow.png_0332
+2026 Sep 30 03:32:47 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0332
+2026 Sep 30 03:32:39 x--- Snapshot: Wait_RetireSearchName.png_0332
+2026 Sep 30 03:32:24 x--- Snapshot: Wait_RetireOnlyShowCheck.png_0332
+2026 Sep 30 03:32:13 x--- Snapshot: Wait_Retire5Star.png_0332
+2026 Sep 30 03:32:05 x--- Snapshot: Wait_RetireSearchNameCheck.png_0331
+2026 Sep 30 03:31:56 x--- Snapshot: Wait_RetireSearchNameCheck.png_0331
+2026 Sep 30 03:31:39 x--- Snapshot: Wait_RetireSearchName.png_0331
+2026 Sep 30 03:31:28 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0331
+2026 Sep 30 03:31:19 x--- Snapshot: Wait_RetireSearchName.png_0331
+2026 Sep 30 03:31:10 x--- Snapshot: Wait_RetireAssRIFLE.png_0331
+2026 Sep 30 03:30:59 x--- Snapshot: Wait_RetireOnlyShow.png_0330
+2026 Sep 30 03:30:47 x--- Snapshot: Wait_RetireOnlyShowReset.png_0330
+2026 Sep 30 03:30:39 x--- Snapshot: Wait_RetireOnlyShow.png_0330
+2026 Sep 30 03:30:31 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0330
+2026 Sep 30 03:30:22 x--- Snapshot: Wait_RetireSearchName.png_0330
+2026 Sep 30 03:30:08 x--- Snapshot: Wait_RetireOnlyShowCheck.png_0330
+2026 Sep 30 03:29:56 x--- Snapshot: Wait_Retire5Star.png_0329
+2026 Sep 30 03:29:48 x--- Snapshot: Wait_RetireSearchNameCheck.png_0329
+2026 Sep 30 03:29:40 x--- Snapshot: Wait_RetireSearchNameCheck.png_0329
+2026 Sep 30 03:29:22 x--- Snapshot: Wait_RetireSearchName.png_0329
+2026 Sep 30 03:29:11 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0329
+2026 Sep 30 03:29:03 x--- Snapshot: Wait_RetireSearchName.png_0328
+2026 Sep 30 03:28:54 x--- Snapshot: Wait_RetireAssRIFLE.png_0328
+2026 Sep 30 03:28:43 x--- Snapshot: Wait_RetireOnlyShow.png_0328
+2026 Sep 30 03:28:31 x--- Snapshot: Wait_RetireOnlyShowReset.png_0328
+2026 Sep 30 03:28:23 x--- Snapshot: Wait_RetireOnlyShow.png_0328
+2026 Sep 30 03:28:15 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0328
+2026 Sep 30 03:28:06 x--- Snapshot: Wait_RetireSearchName.png_0328
+2026 Sep 30 03:27:52 x--- Snapshot: Wait_RetireOnlyShowCheck.png_0327
+2026 Sep 30 03:27:41 x--- Snapshot: Wait_Retire5Star.png_0327
+2026 Sep 30 03:27:32 x--- Snapshot: Wait_RetireSearchNameCheck.png_0327
+2026 Sep 30 03:27:24 x--- Snapshot: Wait_RetireSearchNameCheck.png_0327
+2026 Sep 30 03:27:06 x--- Snapshot: Wait_RetireSearchName.png_0327
+2026 Sep 30 03:26:55 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0326
+2026 Sep 30 03:26:47 x--- Snapshot: Wait_RetireSearchName.png_0326
+2026 Sep 30 03:26:38 x--- Snapshot: Wait_RetireAssRIFLE.png_0326
+2026 Sep 30 03:26:27 x--- Snapshot: Wait_RetireOnlyShow.png_0326
+2026 Sep 30 03:26:15 x--- Snapshot: Wait_RetireOnlyShowReset.png_0326
+2026 Sep 30 03:26:07 x--- Snapshot: Wait_RetireOnlyShow.png_0326
+2026 Sep 30 03:25:59 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0325
+2026 Sep 30 03:25:50 x--- Snapshot: Wait_RetireSearchName.png_0325
+2026 Sep 30 03:23:00 ChangeInSpe: ChangeGunG11in.png
+2026 Sep 30 03:21:45 ChangeInSpe: ChangeGunHK416in.png
+2026 Sep 30 03:20:20 Change Team Reset
+2026 Sep 30 03:20:19 x--- Snapshot Alert with time: GFChange3Fail_0320
+2026 Sep 30 03:19:32 ChangeInSpe: GunChangeTeam10Leader.png
+2026 Sep 30 03:18:13 Change Team
+2026 Sep 30 03:17:52 Change Team ChangeQuick
+2026 Sep 30 03:16:29 Mission Enter: Mission: 81 ,diff: 3
+2026 Sep 30 03:16:29 Mission Start: 81n, today: 4/5
+2026 Sep 30 03:16:29 x -- Mission 81n, Use Time: 38min 36sec
+2026 Sep 30 03:16:29 x--- Snapshot Alert with time: GFMissionTeamInStartfail_0316
+2026 Sep 30 03:16:23 GFMissionTeamIn, Use Time: 2min 25sec
+2026 Sep 30 03:16:23 x--- Snapshot: GFMissionTeamInStartTimeout
+2026 Sep 30 03:15:04 GFMissionTeamIn Start Mission
+2026 Sep 30 03:15:04 x--- Snapshot: GFMissionTeamInTimeout
+2026 Sep 30 03:13:58 GFMissionTeamIn Start, TeamIn: Team10.png
+2026 Sep 30 03:13:58 GFMissionTeamClick, Use Time: 9min 34sec
+2026 Sep 30 03:13:58 x--- Snapshot: TeamClickFail
+2026 Sep 30 03:13:53 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:13:53 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:12:19 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:12:19 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:10:45 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:10:45 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:09:11 GFMissionLongClick, Use Time: 1min 22sec
+2026 Sep 30 03:09:11 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:07:32 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:07:32 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:05:58 GFMissionLongClick, Use Time: 1min 18sec
+2026 Sep 30 03:05:58 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:04:24 GFMissionTeamIn, Use Time: 1min 6sec
+2026 Sep 30 03:04:24 x--- Snapshot: GFMissionTeamInTimeout
+2026 Sep 30 03:03:18 GFMissionTeamIn Start, TeamIn: Team9.png
+2026 Sep 30 03:03:18 GFMissionTeamClick, Use Time: 9min 29sec
+2026 Sep 30 03:03:18 x--- Snapshot: TeamClickFail
+2026 Sep 30 03:03:13 GFMissionLongClick, Use Time: 1min 18sec
+2026 Sep 30 03:03:12 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:01:39 GFMissionLongClick, Use Time: 1min 18sec
+2026 Sep 30 03:01:39 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 03:00:04 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 03:00:04 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 02:58:31 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 02:58:31 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 02:56:57 GFMissionLongClick, Use Time: 1min 17sec
+2026 Sep 30 02:56:57 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 02:55:23 GFMissionLongClick, Use Time: 1min 18sec
+2026 Sep 30 02:55:23 x--- Snapshot: GFMissionLongClickFail
+2026 Sep 30 02:53:49 x--- Snapshot: ChangeQuickBackError
+2026 Sep 30 02:48:18 x--- BackToTitle, Use Time: 2min 24sec
+2026 Sep 30 02:45:24 x--- Snapshot: Wait_ChangeTeamCheck.png_0245
+2026 Sep 30 02:45:15 x--- Snapshot: GFChangeInSpeGun_ChangeGunG11in.png_fail
+2026 Sep 30 02:43:40 ChangeInSpe: ChangeGunHK416in.png
+2026 Sep 30 02:42:18 Change Team Reset
+2026 Sep 30 02:42:17 x--- Snapshot Alert with time: GFChange3Fail_0242
+2026 Sep 30 02:41:34 x--- Snapshot: GFChangeInSpeGun_GunChangeTeam10Leader.png_fail
+2026 Sep 30 02:41:28 ChangeInSpe not find: GunChangeTeam10Leader.png
+2026 Sep 30 02:40:40 x--- Snapshot: Wait_RetireSearchNameCheck.png_0240
+2026 Sep 30 02:40:32 x--- Snapshot: Wait_RetireSearchNameCheck.png_0240
+2026 Sep 30 02:39:35 Change Team
+2026 Sep 30 02:39:15 Change Team ChangeQuick
+2026 Sep 30 02:37:53 Mission Enter: Mission: 81 ,diff: 3
+2026 Sep 30 02:37:53 Mission Start: 81n, today: 4/5
+2026 Sep 30 02:37:52 x -- Mission 81n, Use Time: 12min 27sec
+2026 Sep 30 02:37:52 Today Fight: 6 ,Mission 81n Fight: 4 ,Friend Call: 0
+2026 Sep 30 02:37:10 Check Mission In Battle
+2026 Sep 30 02:37:04 Fight error, force end.
+2026 Sep 30 02:37:04 RemainCheck, Use Time: 3min 48sec
+2026 Sep 30 02:37:04 MissionAutoGo Run Fail break
+2026 Sep 30 02:37:04 MissionRemainCheck tmp: 19, Result: 1
+2026 Sep 30 02:32:17 x--- Snapshot: MissionTeamOutResult
+2026 Sep 30 02:31:34 MissionTeamOut
+2026 Sep 30 02:31:29 FillBattleTeam: MissionStep.png
+2026 Sep 30 02:30:49 GFMissionTeamIn, Use Time: 0min 36sec
+2026 Sep 30 02:30:30 GFMissionTeamIn Start Mission
+2026 Sep 30 02:30:26 x--- Snapshot: Team10.png
+2026 Sep 30 02:30:13 GFMissionTeamIn Start, TeamIn: Team10.png
+2026 Sep 30 02:29:59 GFMissionTeamIn, Use Time: 0min 17sec
+2026 Sep 30 02:29:56 x--- Snapshot: Team9.png
+2026 Sep 30 02:29:42 GFMissionTeamIn Start, TeamIn: Team9.png
+2026 Sep 30 02:28:25 ChangeInSpe: GunChangeTeam10Leader.png
+2026 Sep 30 02:27:07 Change Team
+2026 Sep 30 02:26:45 Change Team ChangeQuick
+2026 Sep 30 02:25:25 Mission Enter: Mission: 81 ,diff: 3
+2026 Sep 30 02:25:25 Mission Start: 81n, today: 4/5
+2026 Sep 30 02:25:25 x -- Mission 81n, Use Time: 27min 13sec
+2026 Sep 30 02:25:25 Today Fight: 6 ,Mission 81n Fight: 4 ,Friend Call: 0
+2026 Sep 30 02:25:24 Check Mission In Battle
+2026 Sep 30 02:25:17 RemainCheck, Use Time: 3min 36sec
+2026 Sep 30 02:25:17 MissionRemainCheck tmp: 14, Result: 1
+2026 Sep 30 02:20:41 x--- Snapshot: MissionTeamOutResult
+2026 Sep 30 02:19:58 MissionTeamOut
+2026 Sep 30 02:19:51 FillBattleTeam: MissionStep.png
+2026 Sep 30 02:19:13 GFMissionTeamIn, Use Time: 0min 36sec
+2026 Sep 30 02:18:54 GFMissionTeamIn Start Mission
+2026 Sep 30 02:18:51 x--- Snapshot: Team10.png
+2026 Sep 30 02:18:37 GFMissionTeamIn Start, TeamIn: Team10.png
+2026 Sep 30 02:18:23 GFMissionTeamIn, Use Time: 0min 17sec
+2026 Sep 30 02:18:20 x--- Snapshot: Team9.png
+2026 Sep 30 02:18:06 GFMissionTeamIn Start, TeamIn: Team9.png
+2026 Sep 30 02:17:00 x--- Snapshot: Wait_ChangeTeamCheck.png_0216
+2026 Sep 30 02:16:35 x--- Snapshot: Wait_Retire5Star.png_0216
+2026 Sep 30 02:16:26 x--- Snapshot: Wait_RetireSearchNameCheck.png_0216
+2026 Sep 30 02:16:18 x--- Snapshot: Wait_RetireSearchNameCheck.png_0216
+2026 Sep 30 02:15:59 x--- Snapshot: Wait_RetireSearchName.png_0215
+2026 Sep 30 02:15:48 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0215
+2026 Sep 30 02:15:39 x--- Snapshot: Wait_RetireSearchName.png_0215
+2026 Sep 30 02:15:31 x--- Snapshot: Wait_RetireAssRIFLE.png_0215
+2026 Sep 30 02:15:10 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0215
+2026 Sep 30 02:15:02 x--- Snapshot: Wait_RetireSearchName.png_0214
+2026 Sep 30 02:14:43 x--- Snapshot: Wait_Retire5Star.png_0214
+2026 Sep 30 02:14:34 x--- Snapshot: Wait_RetireSearchNameCheck.png_0214
+2026 Sep 30 02:14:26 x--- Snapshot: Wait_RetireSearchNameCheck.png_0214
+2026 Sep 30 02:14:08 x--- Snapshot: Wait_RetireSearchName.png_0214
+2026 Sep 30 02:13:56 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0213
+2026 Sep 30 02:13:48 x--- Snapshot: Wait_RetireSearchName.png_0213
+2026 Sep 30 02:13:40 x--- Snapshot: Wait_RetireAssRIFLE.png_0213
+2026 Sep 30 02:13:20 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0213
+2026 Sep 30 02:13:12 x--- Snapshot: Wait_RetireSearchName.png_0213
+2026 Sep 30 02:12:52 x--- Snapshot: Wait_Retire5Star.png_0212
+2026 Sep 30 02:12:44 x--- Snapshot: Wait_RetireSearchNameCheck.png_0212
+2026 Sep 30 02:12:35 x--- Snapshot: Wait_RetireSearchNameCheck.png_0212
+2026 Sep 30 02:12:18 x--- Snapshot: Wait_RetireSearchName.png_0212
+2026 Sep 30 02:12:06 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0212
+2026 Sep 30 02:11:58 x--- Snapshot: Wait_RetireSearchName.png_0211
+2026 Sep 30 02:11:49 x--- Snapshot: Wait_RetireAssRIFLE.png_0211
+2026 Sep 30 02:11:30 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0211
+2026 Sep 30 02:11:21 x--- Snapshot: Wait_RetireSearchName.png_0211
+2026 Sep 30 02:11:02 x--- Snapshot: Wait_Retire5Star.png_0210
+2026 Sep 30 02:10:54 x--- Snapshot: Wait_RetireSearchNameCheck.png_0210
+2026 Sep 30 02:10:45 x--- Snapshot: Wait_RetireSearchNameCheck.png_0210
+2026 Sep 30 02:10:27 x--- Snapshot: Wait_RetireSearchName.png_0210
+2026 Sep 30 02:10:15 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0210
+2026 Sep 30 02:10:07 x--- Snapshot: Wait_RetireSearchName.png_0210
+2026 Sep 30 02:09:59 x--- Snapshot: Wait_RetireAssRIFLE.png_0209
+2026 Sep 30 02:09:39 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0209
+2026 Sep 30 02:09:31 x--- Snapshot: Wait_RetireSearchName.png_0209
+2026 Sep 30 02:09:11 x--- Snapshot: Wait_Retire5Star.png_0209
+2026 Sep 30 02:09:03 x--- Snapshot: Wait_RetireSearchNameCheck.png_0208
+2026 Sep 30 02:08:55 x--- Snapshot: Wait_RetireSearchNameCheck.png_0208
+2026 Sep 30 02:08:37 x--- Snapshot: Wait_RetireSearchName.png_0208
+2026 Sep 30 02:08:25 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0208
+2026 Sep 30 02:08:17 x--- Snapshot: Wait_RetireSearchName.png_0208
+2026 Sep 30 02:08:09 x--- Snapshot: Wait_RetireAssRIFLE.png_0208
+2026 Sep 30 02:07:49 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0207
+2026 Sep 30 02:07:41 x--- Snapshot: Wait_RetireSearchName.png_0207
+2026 Sep 30 02:04:39 ChangeInSpe: ChangeGunG11in.png
+2026 Sep 30 02:03:25 ChangeInSpe: ChangeGunHK416in.png
+2026 Sep 30 02:02:02 Change Team Reset
+2026 Sep 30 02:02:02 x--- Snapshot Alert with time: GFChange3Fail_0201
+2026 Sep 30 02:01:17 ChangeInSpe: GunChangeTeam10Leader.png
+2026 Sep 30 02:00:14 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0200
+2026 Sep 30 01:59:52 Change Team
+2026 Sep 30 01:59:34 Change Team ChangeQuick
+2026 Sep 30 01:58:12 Mission Enter: Mission: 81 ,diff: 3
+2026 Sep 30 01:58:12 Mission Start: 81n, today: 3/5
+2026 Sep 30 01:58:12 x -- Mission 81n, Use Time: 11min 57sec
+2026 Sep 30 01:58:12 Today Fight: 5 ,Mission 81n Fight: 3 ,Friend Call: 0
+2026 Sep 30 01:58:12 Check Mission In Battle
+2026 Sep 30 01:58:06 RemainCheck, Use Time: 3min 51sec
+2026 Sep 30 01:58:06 MissionRemainCheck tmp: 20, Result: 1
+2026 Sep 30 01:53:17 x--- Snapshot: MissionTeamOutResult
+2026 Sep 30 01:52:33 MissionTeamOut
+2026 Sep 30 01:52:26 FillBattleTeam: MissionStep.png
+2026 Sep 30 01:51:46 GFMissionTeamIn, Use Time: 0min 38sec
+2026 Sep 30 01:51:23 x--- Snapshot: Team10.png
+2026 Sep 30 01:51:08 GFMissionTeamIn Start, TeamIn: Team10.png
+2026 Sep 30 01:50:55 GFMissionTeamIn, Use Time: 0min 17sec
+2026 Sep 30 01:50:51 x--- Snapshot: Team9.png
+2026 Sep 30 01:50:38 GFMissionTeamIn Start, TeamIn: Team9.png
+2026 Sep 30 01:49:17 ChangeInSpe: GunChangeTeam10Leader.png
+2026 Sep 30 01:47:54 Change Team
+2026 Sep 30 01:47:35 Change Team ChangeQuick
+2026 Sep 30 01:46:16 Mission Enter: Mission: 81 ,diff: 3
+2026 Sep 30 01:46:15 Mission Start: 81n, today: 2/5
+2026 Sep 30 01:46:15 x -- Mission 81n, Use Time: 18min 8sec
+2026 Sep 30 01:46:15 Today Fight: 4 ,Mission 81n Fight: 2 ,Friend Call: 0
+2026 Sep 30 01:46:15 Check Mission In Battle
+2026 Sep 30 01:46:06 RemainCheck, Use Time: 3min 39sec
+2026 Sep 30 01:46:06 MissionRemainCheck tmp: 14, Result: 1
+2026 Sep 30 01:41:29 x--- Snapshot: MissionTeamOutResult
+2026 Sep 30 01:40:44 MissionTeamOut
+2026 Sep 30 01:40:39 FillBattleTeam: MissionStep.png
+2026 Sep 30 01:40:00 GFMissionTeamIn, Use Time: 0min 36sec
+2026 Sep 30 01:39:41 GFMissionTeamIn Start Mission
+2026 Sep 30 01:39:38 x--- Snapshot: Team10.png
+2026 Sep 30 01:39:24 GFMissionTeamIn Start, TeamIn: Team10.png
+2026 Sep 30 01:39:10 GFMissionTeamIn, Use Time: 0min 17sec
+2026 Sep 30 01:39:07 x--- Snapshot: Team9.png
+2026 Sep 30 01:38:53 GFMissionTeamIn Start, TeamIn: Team9.png
+2026 Sep 30 01:34:36 ChangeInSpe: ChangeGunG11in.png
+2026 Sep 30 01:33:22 ChangeInSpe: ChangeGunHK416in.png
+2026 Sep 30 01:31:56 Change Team Reset
+2026 Sep 30 01:31:56 x--- Snapshot Alert with time: GFChange3Fail_0131
+2026 Sep 30 01:31:10 ChangeInSpe: GunChangeTeam10Leader.png
+2026 Sep 30 01:29:50 Change Team
+2026 Sep 30 01:29:28 Change Team ChangeQuick
+2026 Sep 30 01:28:07 Mission Enter: Mission: 81 ,diff: 3
+2026 Sep 30 01:28:07 Mission Start: 81n, today: 1/5
+2026 Sep 30 01:28:07 x -- Mission 81n, Use Time: 11min 41sec
+2026 Sep 30 01:28:07 Today Fight: 3 ,Mission 81n Fight: 1 ,Friend Call: 0
+2026 Sep 30 01:28:07 Check Mission In Battle
+2026 Sep 30 01:28:01 RemainCheck, Use Time: 3min 43sec
+2026 Sep 30 01:28:01 MissionRemainCheck tmp: 16, Result: 1
+2026 Sep 30 01:23:20 x--- Snapshot: MissionTeamOutResult
+2026 Sep 30 01:22:36 MissionTeamOut
+2026 Sep 30 01:22:31 FillBattleTeam: MissionStep.png
+2026 Sep 30 01:21:52 GFMissionTeamIn, Use Time: 0min 37sec
+2026 Sep 30 01:21:33 GFMissionTeamIn Start Mission
+2026 Sep 30 01:21:30 x--- Snapshot: Team10.png
+2026 Sep 30 01:21:15 GFMissionTeamIn Start, TeamIn: Team10.png
+2026 Sep 30 01:21:01 GFMissionTeamIn, Use Time: 0min 18sec
+2026 Sep 30 01:20:57 x--- Snapshot: Team9.png
+2026 Sep 30 01:20:43 GFMissionTeamIn Start, TeamIn: Team9.png
+2026 Sep 30 01:19:24 ChangeInSpe: GunChangeTeam10Leader.png
+2026 Sep 30 01:18:09 Change Team
+2026 Sep 30 01:17:51 Change Team ChangeQuick
+2026 Sep 30 01:16:26 Mission Enter: Mission: 81 ,diff: 3
+2026 Sep 30 01:16:26 Mission Start: 81n, today: 0/5
+2026 Sep 30 01:16:00 Day change, force stop mission loop.
+2026 Sep 30 01:15:36 Day change, force stop mission loop.
+2026 Sep 30 01:15:35  ---------------------- 
+2026 Sep 30 01:15:35 Today Friend Call: 0/20
+2026 Sep 30 01:15:35 Today white Fight: 0/4
+2026 Sep 30 01:15:35 Today 81n Fight: 0/5
+2026 Sep 30 01:15:35 Today 66 Fight: 0/4
+2026 Sep 30 01:15:35 Today 52 Fight: 0/6
+2026 Sep 30 01:15:35 Today Limit Fight: 0/0
+2026 Sep 30 01:15:35 Today Fight: 0
+2026 Sep 30 01:15:35  ---------------------- 
+2026 Sep 30 01:15:34 ==============================AutoMissionGo Start
+2026 Sep 30 01:15:34 BackupMissionGo, Use Time: 0min 57sec
+2026 Sep 30 01:15:34 AutoBackupMission Running Disable
+2026 Sep 30 01:15:23 Team :7 Running Disable
+2026 Sep 30 01:15:22 Team :6 Running Disable
+2026 Sep 30 01:15:22 Team :5 Running Disable
+2026 Sep 30 01:15:21 Team :4 Running Disable
+2026 Sep 30 01:15:20 Team :3 Running Disable
+2026 Sep 30 01:14:54 GFMissionRunningCheck, Use Time: 0min 17sec
+2026 Sep 30 01:14:54 x--- Snapshot: NoMissionRunning
+2026 Sep 30 01:14:37 Mission running check
+2026 Sep 30 01:14:36 ==============================BackupMissionGo Start
+2026 Sep 30 01:14:36 GetReward, Use Time: 43min 25sec
+2026 Sep 30 01:14:36 GetReward LimitQuest, Use Time: 1min 21sec
+2026 Sep 30 01:14:36 Set GetLimitQuest StartTime:01:14:36
+2026 Sep 30 01:14:23 LimitQuest2 GetReward
+2026 Sep 30 01:13:15 GetLimitQuest Check Pass: 1790701994 with:3600
+2026 Sep 30 01:13:15 GetReward TakeBackSangvisFerri, Use Time: 1min 2sec
+2026 Sep 30 01:13:15 x--- Snapshot Alert: TakeBackSangvisFerri
+2026 Sep 30 01:12:14 TakeBackSangvisFerri Check Pass: 1790701933 with:14400
+2026 Sep 30 01:12:13 LivingRoom Data Made, Use Time: 1min 16sec
+2026 Sep 30 01:12:13 Set GetDataMade StartTime:01:12:13
+2026 Sep 30 01:10:58 GetDataMade Check Pass: 1790701857 with:3600
+2026 Sep 30 01:10:57 GetReward Search, Use Time: 1min 25sec
+2026 Sep 30 01:10:57 Set GetRewardSearch StartTime:01:10:57
+2026 Sep 30 01:10:02 x--- Snapshot: SearchStatus
+2026 Sep 30 01:09:32 GetRewardSearch Check Pass: 1790701771 with:14400
+2026 Sep 30 01:09:32 GetReward InfoPointReceive, Use Time: 9min 18sec
+2026 Sep 30 01:09:32 Set GetInfoPoint StartTime:01:09:32
+2026 Sep 30 01:09:23 x--- Snapshot: GoInfoRoomFail
+2026 Sep 30 01:05:54 GetInfoPoint Check Pass: 1790701553 with:28800
+2026 Sep 30 01:05:54 GetRewardDaily not Finish yet
+2026 Sep 30 01:05:53 GetRewardDaily Remain: 0
+2026 Sep 30 01:05:53 x--- Snapshot Alert: GetRewardDailyCheck
+2026 Sep 30 01:00:39 x--- Snapshot: Wait_GetRewardPage.png_0100
+2026 Sep 30 01:00:14 GetReward GetBuyHeart, Use Time: 1min 24sec
+2026 Sep 30 01:00:14 Set GetHeart StartTime:01:00:14
+2026 Sep 30 00:58:50 GetHeart Check Pass: 1790701129 with:28800
+2026 Sep 30 00:58:50 GetReward Mail, Use Time: 3min 43sec
+2026 Sep 30 00:58:50 Set GetMail StartTime:00:58:50
+2026 Sep 30 00:58:35 x--- BackToTitle, Use Time: 2min 15sec
+2026 Sep 30 00:55:07 GetMail Check Pass: 1790700906 with:14400
+2026 Sep 30 00:55:07 GetReward Daily, Use Time: 23min 56sec
+2026 Sep 30 00:49:44 x--- Snapshot: Wait_GetRewardPage.png_0049
+2026 Sep 30 00:49:29 GetRewardAll get weekly
+2026 Sep 30 00:44:09 x--- Snapshot: Wait_GetRewardPage.png_0044
+2026 Sep 30 00:43:39 GetRewardAll change mission
+2026 Sep 30 00:38:23 x--- Snapshot: Wait_GetRewardPage.png_0038
+2026 Sep 30 00:38:08 GetRewardAll get finish
+2026 Sep 30 00:37:50 x--- BackToTitle, Use Time: 3min 30sec
+2026 Sep 30 00:34:20 ExitGame end
+2026 Sep 30 00:33:42 ExitGame Start
+2026 Sep 30 00:33:18 x--- BackToTitle, Use Time: 2min 7sec
+2026 Sep 30 00:31:11 GetShareD Check Pass: 1790699470 with:28800
+2026 Sep 30 00:31:11 ==============================GetReward Start
+2026 Sep 30 00:31:11 Combine Combat, Use Time: 0min 48sec
+2026 Sep 30 00:31:11 CombatMoni_Finish
+2026 Sep 30 00:30:24 Mission Enter: Moni: Combine ,diff: 3
+2026 Sep 30 00:30:23 MoniCombine Run 3
+2026 Sep 30 00:30:23 ==============================Combine Combat Start :3
+2026 Sep 30 00:30:23 Moni Combat, Use Time: 3min 17sec
+2026 Sep 30 00:30:23 x--- BackToTitle, Use Time: 2min 21sec
+2026 Sep 30 00:27:54 CombatMoni_Finish
+2026 Sep 30 00:27:06 Mission Enter: Moni: SkillBook ,diff: 2
+2026 Sep 30 00:27:06 Moni Combat WeekDay:3 Run SkillBook
+2026 Sep 30 00:27:06 ==============================Moni Combat Start :3
+2026 Sep 30 00:27:06 RestoreNotNeed
+2026 Sep 30 00:26:49 ==============================GunRestoreGo Start
+2026 Sep 30 00:26:49 xxxxx- Mission Run: 1/1
+2026 Sep 30 00:26:48 FairyFinish Check Time, Use Time: 0min 31sec
+2026 Sep 30 00:26:48 FairyFinish Check, 0 / 99
+2026 Sep 30 00:26:17 ==============================FairyFinish Start
+2026 Sep 30 00:26:17 SkillUp, Use Time: 2min 22sec
+2026 Sep 30 00:26:17 ==============================Skill Up Normal Skip,SkillBook remain lowest: 2865
+2026 Sep 30 00:26:17 BackupMissionGo, Use Time: 1min 17sec
+2026 Sep 30 00:26:17 AutoBackupMission Running Disable
+2026 Sep 30 00:26:05 Team :7 Running Disable
+2026 Sep 30 00:26:05 Team :6 Running Disable
+2026 Sep 30 00:26:04 Team :5 Running Disable
+2026 Sep 30 00:26:04 Team :4 Running Disable
+2026 Sep 30 00:26:03 Team :3 Running Disable
+2026 Sep 30 00:25:53 x--- Snapshot: TeamStatus
+2026 Sep 30 00:25:36 GFMissionRunningCheck, Use Time: 0min 36sec
+2026 Sep 30 00:25:36 x--- Snapshot: NoMissionRunning
+2026 Sep 30 00:25:00 Mission running check
+2026 Sep 30 00:25:00 ==============================BackupMissionGo Start
+2026 Sep 30 00:23:55 ============================Skill Up Coalition Start
+2026 Sep 30 00:23:55 ==============================Skill Up Start
+2026 Sep 30 00:23:55 Equip Made Today: 3, Use Time: 7min 4sec
+2026 Sep 30 00:23:47 EquipMade: 3 / 8
+2026 Sep 30 00:23:47 EquipMade Start,Today: 3
+2026 Sep 30 00:23:17 x--- BackToTitle, Use Time: 2min 32sec
+2026 Sep 30 00:20:30 EquipMade: 2 / 8
+2026 Sep 30 00:20:01 EquipMade: 2 / 8
+2026 Sep 30 00:20:01 EquipMade Start,Today: 2
+2026 Sep 30 00:19:36 x--- BackToTitle, Use Time: 1min 38sec
+2026 Sep 30 00:17:44 EquipMade: 1 / 8
+2026 Sep 30 00:17:15 EquipMade: 1 / 8
+2026 Sep 30 00:17:15 EquipMade Start,Today: 1
+2026 Sep 30 00:16:51 EquipMade: 0 / 8
+2026 Sep 30 00:16:51 ==============================Equip Made Start
+2026 Sep 30 00:16:51 EquipFinish Check Time, Use Time: 0min 13sec
+2026 Sep 30 00:16:51 EquipFinish Check, 0 / 8
+2026 Sep 30 00:16:38 ==============================EquipFinish Start
+2026 Sep 30 00:16:38 Gun Made Today: 2, Use Time: 1min 19sec
+2026 Sep 30 00:16:31 GunMade: 2 / 4
+2026 Sep 30 00:16:24 GunMade: 2 / 4
+2026 Sep 30 00:16:24 GunMade Start,Today: 2
+2026 Sep 30 00:15:58 GunMade: 1 / 4
+2026 Sep 30 00:15:51 GunMade: 1 / 4
+2026 Sep 30 00:15:51 GunMade Start,Today: 1
+2026 Sep 30 00:15:27 GunMade: 0 / 4
+2026 Sep 30 00:15:19 GunMade: 0 / 4
+2026 Sep 30 00:15:19 ==============================Gun Made Start
+2026 Sep 30 00:15:19 GunFinish Check Time, Use Time: 0min 12sec
+2026 Sep 30 00:15:19 GunFinish Check, 0 / 4
+2026 Sep 30 00:15:07 ==============================GunFinish Start
+2026 Sep 30 00:15:07 ResourceCount, Use Time: 4min 17sec
+2026 Sep 30 00:15:07 ResourcePK.png Now: 263309, record finish.
+2026 Sep 30 00:15:06 ResourceFD.png Now: 163022, record finish.
+2026 Sep 30 00:15:06 ResourceBL.png Now: 179585, record finish.
+2026 Sep 30 00:15:06 ResourceHR.png Now: 264525, record finish.
+2026 Sep 30 00:14:59 x--- BackToTitle, Use Time: 3min 55sec
+2026 Sep 30 00:10:50 ==============================ResourceCount Start
+2026 Sep 30 00:10:50 ==============================Script Start==============================
+2026 Sep 30 00:10:50 GFInitial Finish skip
+2026 Sep 30 00:10:50 Script Start, Wait ADpro & Arknights------run check2
+2026 Sep 30 00:10:50  ############## Round finish ############## 
+2026 Sep 30 00:10:50 Wait: 0min
+2026 Sep 30 00:10:50 ExitGame end
+2026 Sep 30 00:10:14 ExitGame Start
+2026 Sep 30 00:10:14 XXXXXXXX ----- Round finish, Use Time: 45min 40sec
+2026 Sep 30 00:10:14 BackupMissionGo, Use Time: 0min 42sec
+2026 Sep 30 00:10:14 AutoBackupMission Running Disable
+2026 Sep 30 00:10:04 Team :7 Running Disable
+2026 Sep 30 00:10:04 Team :6 Running Disable
+2026 Sep 30 00:10:04 Team :5 Running Disable
+2026 Sep 30 00:10:03 Team :4 Running Disable
+2026 Sep 30 00:10:03 Team :3 Running Disable
+2026 Sep 30 00:09:54 x--- Snapshot: TeamStatus
+2026 Sep 30 00:09:38 GFMissionRunningCheck, Use Time: 0min 6sec
+2026 Sep 30 00:09:38 x--- Snapshot: NoMissionRunning
+2026 Sep 30 00:09:32 Mission running check
+2026 Sep 30 00:09:32 ==============================BackupMissionGo Start
+2026 Sep 30 00:09:32 CancelSetFun,Pic5: 0
+2026 Sep 30 00:09:32 CancelSetFun,Pic4: 0
+2026 Sep 30 00:09:32 CancelSetFun,Pic3: 0
+2026 Sep 30 00:09:32 CancelSetFun,Pic2: 1
+2026 Sep 30 00:09:31 CancelSetFun,Pic1: 1
+2026 Sep 30 00:09:31 EquipPowerup, Use Time: 5min 36sec
+2026 Sep 30 00:08:49 Equip Powerup: 7
+2026 Sep 30 00:08:15 Equip Powerup: 6
+2026 Sep 30 00:07:41 Equip Powerup: 5
+2026 Sep 30 00:07:07 Equip Powerup: 4
+2026 Sep 30 00:06:33 Equip Powerup: 3
+2026 Sep 30 00:05:59 Equip Powerup: 2
+2026 Sep 30 00:05:26 Equip Powerup: 1
+2026 Sep 30 00:05:07 x--- Snapshot: Wait_EquipPowerupCheck.png_0005
+2026 Sep 30 00:03:55 ==============================Equip Powerup Start
+2026 Sep 30 00:03:55 xxxxx- Mission Run End
+2026 Sep 30 00:03:55 RestoreNotNeed
+2026 Sep 30 00:03:53 ==============================GunRestoreGo Start
+2026 Sep 30 00:03:53 GFMissionRunningCheck, Use Time: 1min 31sec
+2026 Sep 30 00:03:53 x--- Snapshot: NoMissionRunning
+2026 Sep 30 00:03:47 x--- BackToTitle, Use Time: 1min 25sec
+2026 Sep 30 00:02:22 Mission running check
+2026 Sep 30 00:02:22 AutoMissionGo, Use Time: 24min 5sec
+2026 Sep 30 00:02:22 Today Fight: 0
+2026 Sep 30 00:02:22 x -- Mission white, Use Time: 24min 3sec
+2026 Sep 30 00:02:22 Check Mission In Battle
+2026 Sep 30 00:02:13 RemainCheck, Use Time: 0min 7sec
+2026 Sep 30 00:02:13 MissionAutoGo Run Fail break
+2026 Sep 30 00:02:13 MissionRemainCheck tmp: 0, Result: 1
+2026 Sep 30 00:02:06 RemainCheck, Use Time: 0min 8sec
+2026 Sep 30 00:02:06 MissionRemainCheck tmp: 0, Result: 1
+2026 Sep 30 00:01:58 RemainCheck, Use Time: 0min 8sec
+2026 Sep 30 00:01:58 MissionRemainCheck tmp: 0, Result: 1
+2026 Sep 30 00:01:50 RemainCheck, Use Time: 0min 8sec
+2026 Sep 30 00:01:50 MissionRemainCheck tmp: 0, Result: 1
+2026 Sep 30 00:01:42 RemainCheck, Use Time: 0min 8sec
+2026 Sep 30 00:01:42 MissionRemainCheck tmp: 0, Result: 1
+2026 Sep 30 00:01:34 RemainCheck, Use Time: 0min 8sec
+2026 Sep 30 00:01:34 MissionRemainCheck tmp: 0, Result: 1
+2026 Sep 30 00:01:13 x--- Snapshot: Wait_MissionStepCheckMove.png_0001
+2026 Sep 30 00:00:29 GFMissionTeamIn, Use Time: 0min 29sec
+2026 Sep 30 00:00:24 x--- Snapshot: Team12.png

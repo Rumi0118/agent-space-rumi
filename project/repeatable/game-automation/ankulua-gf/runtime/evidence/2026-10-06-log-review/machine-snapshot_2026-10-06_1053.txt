@@ -1,0 +1,6 @@
+機器快照 2026-10-06 10:53（PowerShell，唯讀；腳本當下正常運作，主 log 10:51 仍在寫）
+RAM: total 15.9 GB, free 0.65 GB
+NoxVMHandle: WS 128 MB, Private 3,775 MB, Responding=True, StartTime 2026-10-04 11:33:12（已連續運作約 47 小時）
+Nox: StartTime 2026-10-04 11:33:02
+claude (desktop): 17 行程, Private 3,111 MB, 最早行程 StartTime 2026-10-06 10:49:30（desktop 剛重啟）
+對照：10-04 13:52 NoxVMHandle WS 754 MB／Private 1,911 MB；10-04 16:52 WS 922 MB／Private 2,252 MB；白屏時（10-04 09:58）WS 66 MB

@@ -1,0 +1,145 @@
+18:07:19_EnterGame_StartGF2Launcher
+18:06:17_OpenRemote Click-ASUS-BX303U
+18:05:51_OpenRemote ClickRemote
+18:05:33_LivingRoom_Start
+18:05:33_GF2_Start. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+07:49:47_GF2_End
+07:49:47_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\GF2_GF2_2026-08-29_Log.txt created.
+07:49:47_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\GF2_GF2Send_2026-08-29_Log.txt detected.
+07:48:16_ExitAPP_Start
+07:48:16_GetSpeEnergy not found
+07:47:54_GetSpeEnergy start
+07:47:41_GetRewardFriendHelp_Complete
+07:47:20_[pic_click][wait][07:47:20] Failed: 1755769139373.png
+07:44:53_GetRewardFriendHelp_Complete
+07:41:22_GetReward_Start
+07:41:22_Market_Proplebuy not found
+07:39:54_Market_Mindbuy not found
+07:38:53_Market_Infobuy not found
+07:37:50_Market_Schedulingbuy not found
+07:36:48_Market_Guildbuy not found
+07:35:45_Market_Furniturebuy not found
+07:35:14_Market_Buy List
+07:35:14_Market_No free items found.
+07:34:54_Market_Daily free
+07:34:54_Market_No free items found.
+07:32:14_Market_Week free
+07:32:14_Market_Start
+07:32:14_PeakWeekly_skip
+07:29:21_PeakWeekly_Start
+07:29:21_Mission_Market end
+07:28:05_MissionPVP_Already complete
+07:27:02_MissionPVP_Already complete
+07:24:48_Mission_Free reflash limit reached.
+07:24:34_MissionPVP_Already complete
+07:23:37_Mission_Start
+07:21:14_BossWeekly_Start
+07:21:14_LimitEvent_Guild end
+07:18:41_LimitEvent_Complete LimitEvent daily mission
+07:17:02_LimitEvent_No reward
+07:14:22_LimitEvent_Start
+07:14:22_Guild_Guild end
+07:14:22_Guild_Complete guild daily mission
+07:14:22_Guild_Guild daily mission finished already.
+07:13:56_Guild_Get guild reward
+07:13:27_Guild_Start
+07:12:40_LivingRoom_Break room end
+07:11:23_LivingRoom_Operations room end
+07:07:13_LivingRoom_Get dispatch revenue reawrd
+07:06:51_LivingRoom_Get operations room already finish
+07:06:51_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\GF2_GF2Send_2026-08-29_Log.txt detected.
+07:06:51_LivingRoom_Room end
+07:05:24_EnterGame_StartGame
+07:04:58_EnterGame_StartGF2Launcher
+07:04:11_OpenRemote Click-ASUS-BX303U
+07:03:55_OpenRemote ClickRemote
+07:03:39_LivingRoom_Start
+07:03:39_GF2_Start. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+07:03:29_GF2_End
+07:03:29_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\GF2_GF2_2026-08-29_Log.txt created.
+07:03:29_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\GF2_GF2Send_2026-08-29_Log.txt detected.
+07:02:12_ExitAPP_Start
+07:02:12_GetSpeEnergy not found
+07:01:51_GetSpeEnergy start
+07:01:39_GetRewardFriendHelp_Complete
+06:59:32_GetRewardFriendHelp_Complete
+06:58:34_GetRewardFar_Get All
+06:58:11_[pic_click][wait][06:58:11] Failed: 1781015492220.png
+06:57:41_GetRewardFar_Get Action
+06:56:20_GetRewardDaily_Complete
+06:55:25_GetReward_Start
+06:55:25_Market_Proplebuy not found
+06:54:26_Market_Mindbuy not found
+06:53:26_Market_Infobuy not found
+06:52:27_Market_Schedulingbuy not found
+06:51:28_Market_Guildbuy not found
+06:50:29_Market_Furniturebuy not found
+06:50:00_Market_Buy List
+06:50:00_Market_Complete market daily buy
+06:49:36_Market_Daily free
+06:49:36_Market_No free items found.
+06:47:23_Market_Week free
+06:47:23_Market_Start
+06:47:23_PeakWeekly_skip
+06:44:50_PeakWeekly_Start
+06:44:50_Mission_Market end
+06:43:39_MissionPVP_Already complete
+06:42:47_Mission_PVP get reward
+06:40:10_Mission_FinishBattle success count: 3
+06:40:10_FinishBattle_Mission complete
+06:39:47_FinishMission_Mission complete
+06:39:38_FinishBattle_Wait mission complete
+06:38:49_Button found in the specified region!
+06:38:35_number less then 20000
+06:38:35_NumberOCR_8527
+06:38:02_Mission_Mission success reflash list
+06:37:43_number more then 20000
+06:37:43_NumberOCR_97313
+06:37:09_Mission_Mission success reflash list
+06:36:51_number more then 20000
+06:36:51_NumberOCR_30129
+06:36:21_Mission_Mission success reflash list
+06:36:03_number more then 20000
+06:36:03_NumberOCR_64208
+06:35:33_Mission_Mission success reflash list
+06:35:01_Mission_FinishBattle success count: 2
+06:35:01_FinishBattle_Mission complete
+06:34:40_FinishMission_Mission complete
+06:34:21_FinishBattle_Wait mission complete
+06:33:31_Button found in the specified region!
+06:33:18_number less then 20000
+06:33:18_NumberOCR_3590
+06:32:45_Mission_Mission success reflash list
+06:29:52_Mission_FinishBattle success count: 1
+06:29:52_FinishBattle_Mission complete
+06:29:30_FinishMission_Mission complete
+06:29:18_FinishBattle_Wait mission complete
+06:28:28_Button found in the specified region!
+06:28:15_number less then 20000
+06:28:15_NumberOCR_7198
+06:26:37_Mission_Start
+06:24:13_BossWeekly_Start
+06:24:13_LimitEvent_Guild end
+06:23:18_LimitEvent_Complete LimitEvent daily mission
+06:21:50_LimitEvent_No reward
+06:19:15_LimitEvent_Start
+06:19:15_Guild_Guild end
+06:19:15_Guild_Complete guild daily mission
+06:19:15_FinishBattle_Mission complete
+06:18:53_FinishMission_Mission complete
+06:17:34_FinishBattle_Wait mission complete
+06:16:11_Guild_Get guild reward
+06:16:00_Guild_Guild reward get
+06:15:42_Guild_Start
+06:14:54_LivingRoom_Break room end
+06:13:17_LivingRoom_Operations room end
+06:09:07_LivingRoom_Get dispatch revenue reawrd
+06:08:15_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\GF2_GF2Send_2026-08-29_Log.txt created.
+06:07:30_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\GF2_GF2Send_2026-08-29_Log.txt not exists.
+06:07:30_LivingRoom_Room end
+06:04:30_EnterGame_StartGame
+06:04:04_EnterGame_StartGF2Launcher
+06:03:17_OpenRemote Click-ASUS-BX303U
+06:03:05_OpenRemote ClickRemote
+06:02:50_LivingRoom_Start
+06:02:50_GF2_Start. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx

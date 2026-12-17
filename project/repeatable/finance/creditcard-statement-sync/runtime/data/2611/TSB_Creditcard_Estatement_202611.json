@@ -1,0 +1,6 @@
+[
+  {"date":"2026-11-06","merchant":"NETFLIX","amount":-460,"card":"台新信用卡","category":"帳單","confidence":"high"},
+  {"date":"2026-11-06","merchant":"國外交易手續費(Netflix)","amount":-7,"card":"台新信用卡","category":"帳單","confidence":"high"},
+  {"date":"2026-11-08","merchant":"全盈支付-全家便利商店","amount":-41,"card":"台新信用卡","category":"吃飯","confidence":"high"},
+  {"date":"2026-11-16","merchant":"全盈支付-全家便利商店","amount":-29,"card":"台新信用卡","category":"吃飯","confidence":"high"}
+]

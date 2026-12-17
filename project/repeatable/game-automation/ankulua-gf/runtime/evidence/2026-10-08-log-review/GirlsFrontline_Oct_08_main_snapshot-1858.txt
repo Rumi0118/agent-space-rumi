@@ -1,0 +1,1217 @@
+2026 Oct 08 15:38:32 x--- Snapshot Alert: ExitGameFail
+2026 Oct 08 15:35:43 ExitGame Start
+2026 Oct 08 15:35:43 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 08 15:30:45 x--- Snapshot Alert: ExitGameFail
+2026 Oct 08 15:28:06 ExitGame Start
+2026 Oct 08 15:28:06 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 08 15:23:08 x--- Snapshot Alert: ExitGameFail
+2026 Oct 08 15:20:26 ExitGame Start
+2026 Oct 08 15:20:26 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 08 15:15:24 x--- Snapshot Alert: ExitGameFail
+2026 Oct 08 15:12:37 ExitGame Start
+2026 Oct 08 15:12:37 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 08 15:07:28 x--- Snapshot Alert: ExitGameFail
+2026 Oct 08 15:04:50 ExitGame Start
+2026 Oct 08 15:04:49 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 08 14:59:50 x--- Snapshot Alert: ExitGameFail
+2026 Oct 08 14:56:56 ExitGame Start
+2026 Oct 08 14:56:56 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 08 14:51:46 x--- Snapshot Alert: ExitGameFail
+2026 Oct 08 14:49:03 ExitGame Start
+2026 Oct 08 14:49:03 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 08 14:43:43 x--- Snapshot Alert: ExitGameFail
+2026 Oct 08 14:40:25 ExitGame Start
+2026 Oct 08 14:40:25 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 08 14:31:18 ExitGame end
+2026 Oct 08 14:30:36 ExitGame Start
+2026 Oct 08 14:30:34 x--- Snapshot: Wait_GetShareDFBPostCloseCheck.png_1430
+2026 Oct 08 14:30:20 x--- Snapshot: Wait_GetShareDFBPostClose.png_1430
+2026 Oct 08 14:29:09 GetShareD Check Pass: 1791440948 with:28800
+2026 Oct 08 14:29:09 ==============================GetReward Start
+2026 Oct 08 14:29:08 Combine Combat, Use Time: 1min 5sec
+2026 Oct 08 14:29:08 x--- Snapshot: CombatMoniFailMoniCombine
+2026 Oct 08 14:28:04 Mission Enter: Moni: Combine ,diff: 2
+2026 Oct 08 14:28:03 MoniCombine Run 2
+2026 Oct 08 14:28:03 ==============================Combine Combat Start :4
+2026 Oct 08 14:28:03 Moni Combat, Use Time: 0min 0sec
+2026 Oct 08 14:28:03 CombatMoniEnergyOut Skip
+2026 Oct 08 14:28:02 ==============================Moni Combat Start :4
+2026 Oct 08 14:28:02 RestoreNotNeed
+2026 Oct 08 14:27:32 ==============================GunRestoreGo Start
+2026 Oct 08 14:27:32 xxxxx- Mission Run: 1/1
+2026 Oct 08 14:27:32 FairyFinish Check Time, Use Time: 0min 40sec
+2026 Oct 08 14:27:31 FairyFinish Check, 0 / 99
+2026 Oct 08 14:26:52 ==============================FairyFinish Start
+2026 Oct 08 14:26:52 SkillUp, Use Time: 2min 27sec
+2026 Oct 08 14:26:52 ==============================Skill Up Normal Skip,SkillBook remain lowest: 4840
+2026 Oct 08 14:26:52 BackupMissionGo, Use Time: 1min 26sec
+2026 Oct 08 14:26:52 AutoBackupMission Running Disable
+2026 Oct 08 14:26:38 Team :7 Running Disable
+2026 Oct 08 14:26:38 Team :6 Running Disable
+2026 Oct 08 14:26:37 Team :5 Running Disable
+2026 Oct 08 14:26:36 Team :4 Running Disable
+2026 Oct 08 14:26:36 Team :3 Running Disable
+2026 Oct 08 14:26:24 x--- Snapshot: TeamStatus
+2026 Oct 08 14:26:06 GFMissionRunningCheck, Use Time: 0min 40sec
+2026 Oct 08 14:26:05 x--- Snapshot: NoMissionRunning
+2026 Oct 08 14:25:26 Mission running check
+2026 Oct 08 14:25:26 ==============================BackupMissionGo Start
+2026 Oct 08 14:24:25 ============================Skill Up Coalition Start
+2026 Oct 08 14:24:24 ==============================Skill Up Start
+2026 Oct 08 14:24:24 EquipFinish Check Time, Use Time: 0min 18sec
+2026 Oct 08 14:24:24 EquipFinish Check, 25 / 8
+2026 Oct 08 14:24:06 ==============================EquipFinish Start
+2026 Oct 08 14:24:06 Gun Made Today: 4, Use Time: 0min 0sec
+2026 Oct 08 14:24:06 GunMade: 4 / 4
+2026 Oct 08 14:24:06 GunMade: 4 / 4
+2026 Oct 08 14:24:06 ==============================Gun Made Start
+2026 Oct 08 14:24:06 GunFinish Check Time, Use Time: 0min 13sec
+2026 Oct 08 14:24:06 GunFinish Check, 2 / 4
+2026 Oct 08 14:23:53 ==============================GunFinish Start
+2026 Oct 08 14:23:53 ResourceCount, Use Time: 0min 21sec
+2026 Oct 08 14:23:53 ResourcePK.png Now: 254373, Today: 91
+2026 Oct 08 14:23:53 ResourceFD.png Now: 134248, Today: 5527
+2026 Oct 08 14:23:52 ResourceBL.png Now: 146661, Today: 4630
+2026 Oct 08 14:23:52 ResourceHR.png Now: 253957, Today: 6211
+2026 Oct 08 14:23:32 ==============================ResourceCount Start
+2026 Oct 08 14:23:32 ==============================Script Start==============================
+2026 Oct 08 14:23:32 GFInitial Finish skip
+2026 Oct 08 14:23:31 Script Start, Wait ADpro & Arknights------run check2
+2026 Oct 08 14:23:31  ############## Round finish ############## 
+2026 Oct 08 14:23:31 Wait: 0min
+2026 Oct 08 14:23:31 XXXXXXXX ----- Round finish, Use Time: 120min 47sec
+2026 Oct 08 14:23:31 BackupMissionGo, Use Time: 0min 53sec
+2026 Oct 08 14:23:31 AutoBackupMission Running Disable
+2026 Oct 08 14:23:21 Team :7 Running Disable
+2026 Oct 08 14:23:20 Team :6 Running Disable
+2026 Oct 08 14:23:20 Team :5 Running Disable
+2026 Oct 08 14:23:19 Team :4 Running Disable
+2026 Oct 08 14:23:19 Team :3 Running Disable
+2026 Oct 08 14:23:08 x--- Snapshot: TeamStatus
+2026 Oct 08 14:22:45 GFMissionRunningCheck, Use Time: 0min 7sec
+2026 Oct 08 14:22:45 x--- Snapshot: NoMissionRunning
+2026 Oct 08 14:22:38 Mission running check
+2026 Oct 08 14:22:38 ==============================BackupMissionGo Start
+2026 Oct 08 14:22:38 CancelSetFun,Pic5: 3
+2026 Oct 08 14:22:38 CancelSetFun,Pic4: 0
+2026 Oct 08 14:22:37 CancelSetFun,Pic3: 0
+2026 Oct 08 14:22:37 CancelSetFun,Pic2: 31
+2026 Oct 08 14:22:37 CancelSetFun,Pic1: 35
+2026 Oct 08 14:22:37 EquipPowerup, Use Time: 0min 1sec
+2026 Oct 08 14:22:36 ==============================Equip Powerup Start
+2026 Oct 08 14:22:35 xxxxx- Mission Run End
+2026 Oct 08 14:22:35 RestoreNotNeed
+2026 Oct 08 14:22:33 ==============================GunRestoreGo Start
+2026 Oct 08 14:22:32 GFMissionRunningCheck, Use Time: 2min 40sec
+2026 Oct 08 14:22:32 x--- Snapshot: NoMissionRunning
+2026 Oct 08 14:22:26 x--- BackToTitle, Use Time: 2min 34sec
+2026 Oct 08 14:19:52 Mission running check
+2026 Oct 08 14:19:52 AutoMissionGo, Use Time: 70min 25sec
+2026 Oct 08 14:19:52 Today Fight: 17
+2026 Oct 08 14:19:51 x -- Mission 66, Use Time: 16min 38sec
+2026 Oct 08 14:19:51 Today Fight: 17 ,Mission 66 Fight: 4 ,Friend Call: 4
+2026 Oct 08 14:19:50 RemainCheck, Use Time: 7min 19sec
+2026 Oct 08 14:19:50 MissionRemainCheck tmp: 17, Result: 88
+2026 Oct 08 14:11:47 GFMissionTeamSchedule, Use Time: 1min 24sec
+2026 Oct 08 14:11:19 FillBattleTeam: MissionStep.png
+2026 Oct 08 14:10:23 GFMissionTeamIn, Use Time: 0min 58sec
+2026 Oct 08 14:09:54 GFMissionTeamIn Start Mission
+2026 Oct 08 14:09:45 x--- Snapshot: Team11.png
+2026 Oct 08 14:09:25 GFMissionTeamIn Start, TeamIn: Team11.png
+2026 Oct 08 14:09:05 PicFound: Mission66eMainTeam.png
+2026 Oct 08 14:07:30 x--- BackToTitle, Use Time: 4min 1sec
+2026 Oct 08 14:03:13 Mission Enter: Mission: 66 ,diff: 1
+2026 Oct 08 14:03:13 Mission Start: 66, today: 3/4
+2026 Oct 08 14:03:12 x -- Mission 66, Use Time: 26min 40sec
+2026 Oct 08 14:03:12 Today Fight: 16 ,Mission 66 Fight: 3 ,Friend Call: 4
+2026 Oct 08 14:03:12 RemainCheck, Use Time: 6min 10sec
+2026 Oct 08 14:03:12 MissionRemainCheck tmp: 20, Result: 88
+2026 Oct 08 13:56:18 GFMissionTeamSchedule, Use Time: 1min 19sec
+2026 Oct 08 13:55:53 FillBattleTeam: MissionStep.png
+2026 Oct 08 13:54:59 GFMissionTeamIn, Use Time: 0min 56sec
+2026 Oct 08 13:54:30 GFMissionTeamIn Start Mission
+2026 Oct 08 13:54:22 x--- Snapshot: Team11.png
+2026 Oct 08 13:54:03 GFMissionTeamIn Start, TeamIn: Team11.png
+2026 Oct 08 13:53:43 PicFound: Mission66eMainTeam.png
+2026 Oct 08 13:51:51 GunPowerup, Use Time: 9min 25sec
+2026 Oct 08 13:51:25 x--- Snapshot: RetireAll.png
+2026 Oct 08 13:48:42 GunSell, Use Time: 1min 40sec
+2026 Oct 08 13:47:03 GunSell: 0 / 99
+2026 Oct 08 13:47:02 ==============================Gun Sell Start
+2026 Oct 08 13:46:25 GunPowerupOneRound
+2026 Oct 08 13:45:38 No Gun To Powerup, break
+2026 Oct 08 13:45:08 GunPowerup: 0 / 99
+2026 Oct 08 13:44:25 GunPowerupOneRound
+2026 Oct 08 13:43:40 GunPowerup: 0 / 99
+2026 Oct 08 13:43:40 GunSell, Use Time: 1min 14sec
+2026 Oct 08 13:42:27 GunSell: 0 / 99
+2026 Oct 08 13:42:26 ==============================Gun Sell Start
+2026 Oct 08 13:42:26 ==============================Gun Powerup Start
+2026 Oct 08 13:42:18 Gun Full, Sell Gun.
+2026 Oct 08 13:40:39 x--- BackToTitle, Use Time: 3min 53sec
+2026 Oct 08 13:36:32 Mission Enter: Mission: 66 ,diff: 1
+2026 Oct 08 13:36:31 Mission Start: 66, today: 2/4
+2026 Oct 08 13:36:31 x -- Mission 66, Use Time: 15min 16sec
+2026 Oct 08 13:36:31 Today Fight: 15 ,Mission 66 Fight: 2 ,Friend Call: 4
+2026 Oct 08 13:36:30 RemainCheck, Use Time: 6min 22sec
+2026 Oct 08 13:36:30 MissionRemainCheck tmp: 19, Result: 88
+2026 Oct 08 13:29:14 GFMissionTeamSchedule, Use Time: 1min 14sec
+2026 Oct 08 13:28:47 FillBattleTeam: MissionStep.png
+2026 Oct 08 13:28:00 GFMissionTeamIn, Use Time: 0min 54sec
+2026 Oct 08 13:27:35 GFMissionTeamIn Start Mission
+2026 Oct 08 13:27:25 x--- Snapshot: Team11.png
+2026 Oct 08 13:27:06 GFMissionTeamIn Start, TeamIn: Team11.png
+2026 Oct 08 13:26:46 PicFound: Mission66eMainTeam.png
+2026 Oct 08 13:25:21 x--- BackToTitle, Use Time: 3min 51sec
+2026 Oct 08 13:21:15 Mission Enter: Mission: 66 ,diff: 1
+2026 Oct 08 13:21:15 Mission Start: 66, today: 1/4
+2026 Oct 08 13:21:14 x -- Mission 66, Use Time: 11min 44sec
+2026 Oct 08 13:21:14 Today Fight: 14 ,Mission 66 Fight: 1 ,Friend Call: 4
+2026 Oct 08 13:21:13 RemainCheck, Use Time: 6min 37sec
+2026 Oct 08 13:21:13 MissionRemainCheck tmp: 19, Result: 88
+2026 Oct 08 13:13:55 GFMissionTeamSchedule, Use Time: 1min 16sec
+2026 Oct 08 13:13:29 FillBattleTeam: MissionStep.png
+2026 Oct 08 13:12:39 GFMissionTeamIn, Use Time: 1min 23sec
+2026 Oct 08 13:12:11 GFMissionTeamIn Start Mission
+2026 Oct 08 13:12:02 x--- Snapshot: Team11.png
+2026 Oct 08 13:11:34 x--- Snapshot: Team11.png
+2026 Oct 08 13:11:16 GFMissionTeamIn Start, TeamIn: Team11.png
+2026 Oct 08 13:10:59 PicFound: Mission66eMainTeam.png
+2026 Oct 08 13:09:30 Mission Enter: Mission: 66 ,diff: 1
+2026 Oct 08 13:09:30 Mission Start: 66, today: 0/4
+2026 Oct 08 13:09:30  ---------------------- 
+2026 Oct 08 13:09:29 Today Friend Call: 4/20
+2026 Oct 08 13:09:29 Today white Fight: 0/4
+2026 Oct 08 13:09:29 Today 81n Fight: 5/5
+2026 Oct 08 13:09:29 Today 66 Fight: 0/4
+2026 Oct 08 13:09:28 Today 52 Fight: 6/6
+2026 Oct 08 13:09:28 Today Limit Fight: 0/0
+2026 Oct 08 13:09:28 Today Fight: 13
+2026 Oct 08 13:09:27  ---------------------- 
+2026 Oct 08 13:09:27 ==============================AutoMissionGo Start
+2026 Oct 08 13:09:27 BackupMissionGo, Use Time: 5min 59sec
+2026 Oct 08 13:07:47 Mission Enter: Backup: 2 ,diff: 0
+2026 Oct 08 13:07:47 Team :5 Run Mission: 2
+2026 Oct 08 13:07:46 x--- BackToTitle, Use Time: 1min 0sec
+2026 Oct 08 13:04:45 Mission Enter: Auto: 74 ,diff: 3
+2026 Oct 08 13:04:24 Team :6 Running Disable
+2026 Oct 08 13:04:23 Team :4 Running Disable
+2026 Oct 08 13:04:22 Team :3 Running Disable
+2026 Oct 08 13:04:09 x--- Snapshot: TeamStatus
+2026 Oct 08 13:03:48 GFMissionRunningCheck, Use Time: 0min 20sec
+2026 Oct 08 13:03:48 x--- Snapshot: NoMissionRunning
+2026 Oct 08 13:03:28 Mission running check
+2026 Oct 08 13:03:28 ==============================BackupMissionGo Start
+2026 Oct 08 13:03:27 GetReward, Use Time: 25min 52sec
+2026 Oct 08 13:03:27 GetReward LimitQuest, Use Time: 5min 52sec
+2026 Oct 08 13:03:27 Set GetLimitQuest StartTime:13:03:27
+2026 Oct 08 13:03:13 LimitQuest2 GetReward
+2026 Oct 08 13:02:44 x--- Snapshot Alert: LimitQuest
+2026 Oct 08 13:02:09 x--- BackToTitle, Use Time: 2min 44sec
+2026 Oct 08 12:59:25 LimitQuest Get Reward Complete
+2026 Oct 08 12:59:02 LimitQuest GetReward
+2026 Oct 08 12:57:35 GetLimitQuest Check Pass: 9339 with:3600
+2026 Oct 08 12:57:35 GetReward TakeBackSangvisFerri, Use Time: 1min 20sec
+2026 Oct 08 12:57:35 x--- Snapshot Alert: TakeBackSangvisFerri
+2026 Oct 08 12:56:15 TakeBackSangvisFerri Check Pass: 1791435374 with:14400
+2026 Oct 08 12:56:15 LivingRoom Data Made, Use Time: 1min 53sec
+2026 Oct 08 12:56:15 Set GetDataMade StartTime:12:56:15
+2026 Oct 08 12:56:15 x--- Snapshot: LivingRoomDataRoomNotMade
+2026 Oct 08 12:54:23 GetDataMade Check Pass: 9486 with:3600
+2026 Oct 08 12:54:23 GetRewardSearch Need Wait, End in:14:14:35
+2026 Oct 08 12:54:22 GetReward InfoPointReceive, Use Time: 6min 24sec
+2026 Oct 08 12:54:22 Set GetInfoPoint StartTime:12:54:22
+2026 Oct 08 12:53:53 x--- Snapshot: GoInfoRoomFail
+2026 Oct 08 12:47:59 GetInfoPoint Check Pass: 31704 with:28800
+2026 Oct 08 12:47:58 GetRewardDaily Already Finish
+2026 Oct 08 12:47:58 GetReward GetBuyHeart, Use Time: 10min 23sec
+2026 Oct 08 12:47:58 Set GetHeart StartTime:12:47:58
+2026 Oct 08 12:47:36 GetHeart Check Pass: 31973 with:28800
+2026 Oct 08 12:47:35 GetMail Need Wait, End in:14:10:03
+2026 Oct 08 12:47:35 GetRewardDaily Already Finish
+2026 Oct 08 12:47:16 x--- BackToTitle, Use Time: 7min 17sec
+2026 Oct 08 12:39:59 ExitGame end
+2026 Oct 08 12:39:15 ExitGame Start
+2026 Oct 08 12:39:13 x--- Snapshot: Wait_GetShareDFBPostCloseCheck.png_1239
+2026 Oct 08 12:38:58 x--- Snapshot: Wait_GetShareDFBPostClose.png_1238
+2026 Oct 08 12:37:35 GetShareD Check Pass: 1791434254 with:28800
+2026 Oct 08 12:37:35 ==============================GetReward Start
+2026 Oct 08 12:37:35 Combine Combat, Use Time: 4min 20sec
+2026 Oct 08 12:37:35 x--- Snapshot: GFMoniQuickError
+2026 Oct 08 12:37:19 x--- Snapshot: CombatEnterFail
+2026 Oct 08 12:33:50 x--- Snapshot: Wait_MoniCombine.png_1233
+2026 Oct 08 12:33:16 Mission Enter: Moni: Combine ,diff: 2
+2026 Oct 08 12:33:16 MoniCombine Run 2
+2026 Oct 08 12:33:15 ==============================Combine Combat Start :4
+2026 Oct 08 12:33:15 Moni Combat, Use Time: 2min 23sec
+2026 Oct 08 12:32:30 x--- Snapshot: CombatMoniFailCombatMoni
+2026 Oct 08 12:31:29 x--- Snapshot: Wait_CombatMoniCloud.png_1231
+2026 Oct 08 12:30:52 Mission Enter: Moni: CloudMap ,diff: 3
+2026 Oct 08 12:30:52 Moni Combat WeekDay:4 Run CloudMap
+2026 Oct 08 12:30:52 ==============================Moni Combat Start :4
+2026 Oct 08 12:30:51 RestoreNotNeed
+2026 Oct 08 12:30:18 ==============================GunRestoreGo Start
+2026 Oct 08 12:30:18 xxxxx- Mission Run: 1/1
+2026 Oct 08 12:30:18 FairyFinish Check Time, Use Time: 0min 36sec
+2026 Oct 08 12:30:18 FairyFinish Check, 0 / 99
+2026 Oct 08 12:29:42 ==============================FairyFinish Start
+2026 Oct 08 12:29:42 SkillUp, Use Time: 3min 53sec
+2026 Oct 08 12:29:41 ==============================Skill Up Normal Skip,SkillBook remain lowest: 4840
+2026 Oct 08 12:29:41 BackupMissionGo, Use Time: 2min 3sec
+2026 Oct 08 12:29:41 AutoBackupMission Running Disable
+2026 Oct 08 12:29:27 Team :7 Running Disable
+2026 Oct 08 12:29:26 Team :6 Running Disable
+2026 Oct 08 12:29:25 Team :5 Running Disable
+2026 Oct 08 12:29:24 Team :4 Running Disable
+2026 Oct 08 12:29:24 Team :3 Running Disable
+2026 Oct 08 12:29:10 x--- Snapshot: TeamStatus
+2026 Oct 08 12:28:50 GFMissionRunningCheck, Use Time: 1min 11sec
+2026 Oct 08 12:28:50 x--- Snapshot: NoMissionRunning
+2026 Oct 08 12:28:42 x--- BackToTitle, Use Time: 1min 3sec
+2026 Oct 08 12:27:39 Mission running check
+2026 Oct 08 12:27:38 ==============================BackupMissionGo Start
+2026 Oct 08 12:27:22 x--- Snapshot: Wait_RetireOnlyShowReset.png_1227
+2026 Oct 08 12:25:49 ============================Skill Up Coalition Start
+2026 Oct 08 12:25:49 ==============================Skill Up Start
+2026 Oct 08 12:25:48 EquipFinish Check Time, Use Time: 2min 21sec
+2026 Oct 08 12:25:48 EquipFinish Check, 25 / 8
+2026 Oct 08 12:25:14 EquipMadeFinish.png get
+2026 Oct 08 12:24:08 EquipMadeFinish.png get
+2026 Oct 08 12:23:27 ==============================EquipFinish Start
+2026 Oct 08 12:23:27 Gun Made Today: 4, Use Time: 0min 1sec
+2026 Oct 08 12:23:26 GunMade: 4 / 4
+2026 Oct 08 12:23:26 GunMade: 4 / 4
+2026 Oct 08 12:23:26 ==============================Gun Made Start
+2026 Oct 08 12:23:26 GunFinish Check Time, Use Time: 0min 15sec
+2026 Oct 08 12:23:26 GunFinish Check, 2 / 4
+2026 Oct 08 12:23:11 ==============================GunFinish Start
+2026 Oct 08 12:23:11 ResourceCount, Use Time: 0min 26sec
+2026 Oct 08 12:23:11 ResourcePK.png Now: 252275, Today: -2007
+2026 Oct 08 12:23:10 ResourceFD.png Now: 130175, Today: 1454
+2026 Oct 08 12:23:10 ResourceBL.png Now: 143335, Today: 1304
+2026 Oct 08 12:23:09 ResourceHR.png Now: 244114, Today: -3632
+2026 Oct 08 12:22:44 ==============================ResourceCount Start
+2026 Oct 08 12:22:44 ==============================Script Start==============================
+2026 Oct 08 12:22:44 GFInitial Finish skip
+2026 Oct 08 12:22:44 Script Start, Wait ADpro & Arknights------run check2
+2026 Oct 08 12:22:44  ############## Round finish ############## 
+2026 Oct 08 12:19:42 Wait: 3min
+2026 Oct 08 12:19:42 XXXXXXXX ----- Round finish, Use Time: 162min 59sec
+2026 Oct 08 12:19:42 BackupMissionGo, Use Time: 1min 2sec
+2026 Oct 08 12:19:42 AutoBackupMission Running Disable
+2026 Oct 08 12:19:27 Team :7 Running Disable
+2026 Oct 08 12:19:26 Team :6 Running Disable
+2026 Oct 08 12:19:25 Team :5 Running Disable
+2026 Oct 08 12:19:25 Team :4 Running Disable
+2026 Oct 08 12:19:24 Team :3 Running Disable
+2026 Oct 08 12:19:09 x--- Snapshot: TeamStatus
+2026 Oct 08 12:18:50 GFMissionRunningCheck, Use Time: 0min 10sec
+2026 Oct 08 12:18:49 x--- Snapshot: NoMissionRunning
+2026 Oct 08 12:18:40 Mission running check
+2026 Oct 08 12:18:40 ==============================BackupMissionGo Start
+2026 Oct 08 12:18:40 CancelSetFun,Pic5: 2
+2026 Oct 08 12:18:39 CancelSetFun,Pic4: 0
+2026 Oct 08 12:18:39 CancelSetFun,Pic3: 0
+2026 Oct 08 12:18:39 CancelSetFun,Pic2: 29
+2026 Oct 08 12:18:39 CancelSetFun,Pic1: 30
+2026 Oct 08 12:18:38 EquipPowerup, Use Time: 0min 2sec
+2026 Oct 08 12:18:36 ==============================Equip Powerup Start
+2026 Oct 08 12:18:35 LivingRoomGo end,Use Time: 02min34sec
+2026 Oct 08 12:18:13 LivingRoom Click Good End,click=20
+2026 Oct 08 12:18:13 LivingRoom Click Good End,click=20
+2026 Oct 08 12:18:12 LivingRoom Friend Battery End,Today:10
+2026 Oct 08 12:18:12 LivingRoom Get Battery End
+2026 Oct 08 12:16:01 ==============================LivingRoomGo Start
+2026 Oct 08 12:16:00 xxxxx- Mission Run End
+2026 Oct 08 12:16:00 RestoreNotNeed
+2026 Oct 08 12:15:56 ==============================GunRestoreGo Start
+2026 Oct 08 12:15:56 GFMissionRunningCheck, Use Time: 3min 45sec
+2026 Oct 08 12:15:56 x--- Snapshot: NoMissionRunning
+2026 Oct 08 12:15:48 x--- BackToTitle, Use Time: 3min 37sec
+2026 Oct 08 12:12:11 Mission running check
+2026 Oct 08 12:12:11 AutoMissionGo, Use Time: 109min 3sec
+2026 Oct 08 12:12:11 Today Fight: 13
+2026 Oct 08 12:12:10 x -- Mission 52, Use Time: 20min 31sec
+2026 Oct 08 12:12:10 Today Fight: 13 ,Mission 52 Fight: 6 ,Friend Call: 4
+2026 Oct 08 12:12:09 RemainCheck, Use Time: 6min 21sec
+2026 Oct 08 12:12:09 MissionRemainCheck tmp: 17, Result: 88
+2026 Oct 08 12:04:17 FriendHelp, Use Time: 1min 21sec
+2026 Oct 08 12:03:56 Battle Friend Help Call
+2026 Oct 08 12:03:52 x--- Snapshot: Wait_BattleFriendHelpSelectCheck.png_1203
+2026 Oct 08 12:02:45 GFMissionTeamOut, Use Time: 1min 27sec
+2026 Oct 08 12:02:45 x--- Snapshot: MissionTeamOutResult
+2026 Oct 08 12:01:18 MissionTeamOut
+2026 Oct 08 12:01:12 FillBattleTeam: MissionStep.png
+2026 Oct 08 12:00:19 GFMissionTeamIn, Use Time: 0min 47sec
+2026 Oct 08 11:59:56 GFMissionTeamIn Start Mission
+2026 Oct 08 11:59:50 x--- Snapshot: Team1.png
+2026 Oct 08 11:59:32 GFMissionTeamIn Start, TeamIn: Team1.png
+2026 Oct 08 11:59:17 GFMissionTeamIn, Use Time: 0min 24sec
+2026 Oct 08 11:59:11 x--- Snapshot: Team2.png
+2026 Oct 08 11:58:53 GFMissionTeamIn Start, TeamIn: Team2.png
+2026 Oct 08 11:57:29 ChangeInSpe: GunChangeTeam2Leader.png
+2026 Oct 08 11:56:03 Change Team
+2026 Oct 08 11:55:39 Change Team ChangeQuick
+2026 Oct 08 11:54:17 x--- BackToTitle, Use Time: 2min 18sec
+2026 Oct 08 11:51:39 Mission Enter: Mission: 52 ,diff: 2
+2026 Oct 08 11:51:39 Mission Start: 52, today: 5/6
+2026 Oct 08 11:51:38 x -- Mission 52, Use Time: 16min 20sec
+2026 Oct 08 11:51:38 Today Fight: 12 ,Mission 52 Fight: 5 ,Friend Call: 4
+2026 Oct 08 11:51:35 RemainCheck, Use Time: 4min 30sec
+2026 Oct 08 11:51:35 MissionRemainCheck tmp: 13, Result: 88
+2026 Oct 08 11:45:41 FriendHelp, Use Time: 1min 13sec
+2026 Oct 08 11:45:27 Battle Friend Help Call
+2026 Oct 08 11:45:23 x--- Snapshot: Wait_BattleFriendHelpSelectCheck.png_1145
+2026 Oct 08 11:44:20 GFMissionTeamOut, Use Time: 1min 15sec
+2026 Oct 08 11:44:20 x--- Snapshot: MissionTeamOutResult
+2026 Oct 08 11:43:05 MissionTeamOut
+2026 Oct 08 11:43:00 FillBattleTeam: MissionStep.png
+2026 Oct 08 11:42:07 GFMissionTeamIn, Use Time: 0min 58sec
+2026 Oct 08 11:41:44 GFMissionTeamIn Start Mission
+2026 Oct 08 11:41:28 x--- Snapshot: Team1.png
+2026 Oct 08 11:41:08 GFMissionTeamIn Start, TeamIn: Team1.png
+2026 Oct 08 11:40:52 GFMissionTeamIn, Use Time: 0min 21sec
+2026 Oct 08 11:40:47 x--- Snapshot: Team2.png
+2026 Oct 08 11:40:30 GFMissionTeamIn Start, TeamIn: Team2.png
+2026 Oct 08 11:39:20 ChangeInSpe: GunChangeTeam2Leader.png
+2026 Oct 08 11:38:02 Change Team
+2026 Oct 08 11:37:39 Change Team ChangeQuick
+2026 Oct 08 11:35:18 Mission Enter: Mission: 52 ,diff: 2
+2026 Oct 08 11:35:18 Mission Start: 52, today: 4/6
+2026 Oct 08 11:35:18 x -- Mission 52, Use Time: 18min 41sec
+2026 Oct 08 11:35:18 Today Fight: 11 ,Mission 52 Fight: 4 ,Friend Call: 4
+2026 Oct 08 11:35:17 RemainCheck, Use Time: 4min 41sec
+2026 Oct 08 11:35:17 MissionRemainCheck tmp: 16, Result: 88
+2026 Oct 08 11:29:12 FriendHelp, Use Time: 0min 57sec
+2026 Oct 08 11:29:11 Battle Friend Help Call Today: 4
+2026 Oct 08 11:29:05 Battle Friend Help Call
+2026 Oct 08 11:28:06 GFMissionTeamOut, Use Time: 1min 15sec
+2026 Oct 08 11:28:06 x--- Snapshot: MissionTeamOutResult
+2026 Oct 08 11:26:51 MissionTeamOut
+2026 Oct 08 11:26:39 FillBattleTeam: MissionStep.png
+2026 Oct 08 11:25:44 GFMissionTeamIn, Use Time: 0min 46sec
+2026 Oct 08 11:25:21 GFMissionTeamIn Start Mission
+2026 Oct 08 11:25:16 x--- Snapshot: Team1.png
+2026 Oct 08 11:24:58 GFMissionTeamIn Start, TeamIn: Team1.png
+2026 Oct 08 11:24:40 GFMissionTeamIn, Use Time: 0min 22sec
+2026 Oct 08 11:24:35 x--- Snapshot: Team2.png
+2026 Oct 08 11:24:18 GFMissionTeamIn Start, TeamIn: Team2.png
+2026 Oct 08 11:23:12 ChangeInSpe: GunChangeTeam2Leader.png
+2026 Oct 08 11:22:00 Change Team
+2026 Oct 08 11:20:57 Change Team ChangeQuick
+2026 Oct 08 11:19:36 x--- BackToTitle, Use Time: 2min 44sec
+2026 Oct 08 11:16:37 Mission Enter: Mission: 52 ,diff: 2
+2026 Oct 08 11:16:37 Mission Start: 52, today: 3/6
+2026 Oct 08 11:16:37 x -- Mission 52, Use Time: 16min 30sec
+2026 Oct 08 11:16:36 Today Fight: 10 ,Mission 52 Fight: 3 ,Friend Call: 3
+2026 Oct 08 11:16:36 RemainCheck, Use Time: 4min 40sec
+2026 Oct 08 11:16:36 MissionRemainCheck tmp: 16, Result: 88
+2026 Oct 08 11:10:32 FriendHelp, Use Time: 1min 5sec
+2026 Oct 08 11:10:32 Battle Friend Help Call Today: 3
+2026 Oct 08 11:10:27 Battle Friend Help Call
+2026 Oct 08 11:09:19 GFMissionTeamOut, Use Time: 1min 14sec
+2026 Oct 08 11:09:19 x--- Snapshot: MissionTeamOutResult
+2026 Oct 08 11:08:05 MissionTeamOut
+2026 Oct 08 11:08:00 FillBattleTeam: MissionStep.png
+2026 Oct 08 11:07:08 GFMissionTeamIn, Use Time: 0min 47sec
+2026 Oct 08 11:06:45 GFMissionTeamIn Start Mission
+2026 Oct 08 11:06:38 x--- Snapshot: Team1.png
+2026 Oct 08 11:06:21 GFMissionTeamIn Start, TeamIn: Team1.png
+2026 Oct 08 11:06:05 GFMissionTeamIn, Use Time: 0min 23sec
+2026 Oct 08 11:05:59 x--- Snapshot: Team2.png
+2026 Oct 08 11:05:42 GFMissionTeamIn Start, TeamIn: Team2.png
+2026 Oct 08 11:04:24 ChangeInSpe: GunChangeTeam2Leader.png
+2026 Oct 08 11:03:05 Change Team
+2026 Oct 08 11:02:42 Change Team ChangeQuick
+2026 Oct 08 11:01:23 x--- BackToTitle, Use Time: 1min 2sec
+2026 Oct 08 11:00:07 Mission Enter: Mission: 52 ,diff: 2
+2026 Oct 08 11:00:07 Mission Start: 52, today: 2/6
+2026 Oct 08 11:00:06 x -- Mission 52, Use Time: 17min 56sec
+2026 Oct 08 11:00:06 Today Fight: 9 ,Mission 52 Fight: 2 ,Friend Call: 2
+2026 Oct 08 11:00:06 RemainCheck, Use Time: 4min 29sec
+2026 Oct 08 11:00:06 MissionRemainCheck tmp: 17, Result: 88
+2026 Oct 08 10:54:05 FriendHelp, Use Time: 0min 59sec
+2026 Oct 08 10:54:03 Battle Friend Help Call Today: 2
+2026 Oct 08 10:53:56 Battle Friend Help Call
+2026 Oct 08 10:52:58 GFMissionTeamOut, Use Time: 1min 14sec
+2026 Oct 08 10:52:57 x--- Snapshot: MissionTeamOutResult
+2026 Oct 08 10:51:44 MissionTeamOut
+2026 Oct 08 10:51:38 FillBattleTeam: MissionStep.png
+2026 Oct 08 10:50:42 GFMissionTeamIn, Use Time: 0min 48sec
+2026 Oct 08 10:50:19 GFMissionTeamIn Start Mission
+2026 Oct 08 10:50:13 x--- Snapshot: Team1.png
+2026 Oct 08 10:49:54 GFMissionTeamIn Start, TeamIn: Team1.png
+2026 Oct 08 10:49:36 GFMissionTeamIn, Use Time: 0min 21sec
+2026 Oct 08 10:49:31 x--- Snapshot: Team2.png
+2026 Oct 08 10:49:15 GFMissionTeamIn Start, TeamIn: Team2.png
+2026 Oct 08 10:48:07 ChangeInSpe: GunChangeTeam2Leader.png
+2026 Oct 08 10:46:36 Change Team
+2026 Oct 08 10:46:12 Change Team ChangeQuick
+2026 Oct 08 10:44:50 x--- BackToTitle, Use Time: 2min 25sec
+2026 Oct 08 10:42:10 Mission Enter: Mission: 52 ,diff: 2
+2026 Oct 08 10:42:10 Mission Start: 52, today: 1/6
+2026 Oct 08 10:42:10 x -- Mission 52, Use Time: 19min 0sec
+2026 Oct 08 10:42:10 Today Fight: 8 ,Mission 52 Fight: 1 ,Friend Call: 1
+2026 Oct 08 10:42:09 RemainCheck, Use Time: 6min 27sec
+2026 Oct 08 10:42:09 MissionRemainCheck tmp: 16, Result: 88
+2026 Oct 08 10:34:11 FriendHelp, Use Time: 1min 0sec
+2026 Oct 08 10:34:10 Battle Friend Help Call Today: 1
+2026 Oct 08 10:34:06 Battle Friend Help Call
+2026 Oct 08 10:33:01 GFMissionTeamOut, Use Time: 1min 34sec
+2026 Oct 08 10:33:01 x--- Snapshot: MissionTeamOutResult
+2026 Oct 08 10:31:27 MissionTeamOut
+2026 Oct 08 10:31:21 FillBattleTeam: MissionStep.png
+2026 Oct 08 10:30:24 GFMissionTeamIn, Use Time: 0min 50sec
+2026 Oct 08 10:30:00 GFMissionTeamIn Start Mission
+2026 Oct 08 10:29:53 x--- Snapshot: Team1.png
+2026 Oct 08 10:29:34 GFMissionTeamIn Start, TeamIn: Team1.png
+2026 Oct 08 10:29:17 GFMissionTeamIn, Use Time: 0min 26sec
+2026 Oct 08 10:29:11 x--- Snapshot: Team2.png
+2026 Oct 08 10:28:51 GFMissionTeamIn Start, TeamIn: Team2.png
+2026 Oct 08 10:27:39 ChangeInSpe: GunChangeTeam2Leader.png
+2026 Oct 08 10:25:59 Change Team
+2026 Oct 08 10:25:00 Change Team ChangeQuick
+2026 Oct 08 10:23:10 Mission Enter: Mission: 52 ,diff: 2
+2026 Oct 08 10:23:10 Mission Start: 52, today: 0/6
+2026 Oct 08 10:23:09  ---------------------- 
+2026 Oct 08 10:23:09 Today Friend Call: 0/20
+2026 Oct 08 10:23:09 Today white Fight: 0/4
+2026 Oct 08 10:23:09 Today 81n Fight: 5/5
+2026 Oct 08 10:23:09 Today 66 Fight: 0/4
+2026 Oct 08 10:23:09 Today 52 Fight: 0/6
+2026 Oct 08 10:23:09 Today Limit Fight: 0/0
+2026 Oct 08 10:23:08 Today Fight: 7
+2026 Oct 08 10:23:08  ---------------------- 
+2026 Oct 08 10:23:08 ==============================AutoMissionGo Start
+2026 Oct 08 10:23:08 BackupMissionGo, Use Time: 1min 12sec
+2026 Oct 08 10:23:08 AutoBackupMission Running Disable
+2026 Oct 08 10:22:53 Team :7 Running Disable
+2026 Oct 08 10:22:53 Team :6 Running Disable
+2026 Oct 08 10:22:52 Team :5 Running Disable
+2026 Oct 08 10:22:51 Team :4 Running Disable
+2026 Oct 08 10:22:50 Team :3 Running Disable
+2026 Oct 08 10:22:37 x--- Snapshot: TeamStatus
+2026 Oct 08 10:22:18 GFMissionRunningCheck, Use Time: 0min 22sec
+2026 Oct 08 10:22:18 x--- Snapshot: NoMissionRunning
+2026 Oct 08 10:21:56 Mission running check
+2026 Oct 08 10:21:56 ==============================BackupMissionGo Start
+2026 Oct 08 10:21:56 GetReward, Use Time: 25min 40sec
+2026 Oct 08 10:21:56 GetReward LimitQuest, Use Time: 2min 58sec
+2026 Oct 08 10:21:56 Set GetLimitQuest StartTime:10:21:56
+2026 Oct 08 10:21:38 LimitQuest2 GetReward
+2026 Oct 08 10:20:51 x--- Snapshot Alert: LimitQuest
+2026 Oct 08 10:20:23 LimitQuest GetReward
+2026 Oct 08 10:18:58 GetLimitQuest Check Pass: 9775 with:3600
+2026 Oct 08 10:18:58 GetReward TakeBackSangvisFerri, Use Time: 2min 40sec
+2026 Oct 08 10:18:57 x--- Snapshot Alert: TakeBackSangvisFerri
+2026 Oct 08 10:17:42 x--- BackToTitle, Use Time: 1min 24sec
+2026 Oct 08 10:16:18 TakeBackSangvisFerri Check Pass: 1791425777 with:14400
+2026 Oct 08 10:16:18 LivingRoom Data Made, Use Time: 1min 43sec
+2026 Oct 08 10:16:18 Set GetDataMade StartTime:10:16:18
+2026 Oct 08 10:14:36 GetDataMade Check Pass: 9796 with:3600
+2026 Oct 08 10:14:35 GetReward Search, Use Time: 4min 32sec
+2026 Oct 08 10:14:35 Set GetRewardSearch StartTime:10:14:35
+2026 Oct 08 10:13:07 x--- Snapshot: SearchStatus
+2026 Oct 08 10:11:27 x--- BackToTitle, Use Time: 1min 12sec
+2026 Oct 08 10:10:04 GetRewardSearch Check Pass: 22040 with:14400
+2026 Oct 08 10:10:04 GetInfoPoint Need Wait, End in:11:59:35
+2026 Oct 08 10:10:03 GetRewardDaily Already Finish
+2026 Oct 08 10:10:03 GetHeart Need Wait, End in:11:54:43
+2026 Oct 08 10:10:03 GetReward Mail, Use Time: 13min 47sec
+2026 Oct 08 10:10:03 Set GetMail StartTime:10:10:03
+2026 Oct 08 10:09:47 x--- BackToTitle, Use Time: 4min 15sec
+2026 Oct 08 10:03:29 GetMail Check Pass: 22202 with:14400
+2026 Oct 08 10:03:29 GetRewardDaily Already Finish
+2026 Oct 08 10:03:12 x--- BackToTitle, Use Time: 5min 6sec
+2026 Oct 08 09:58:06 ExitGame end
+2026 Oct 08 09:57:25 ExitGame Start
+2026 Oct 08 09:57:23 x--- Snapshot: Wait_GetShareDFBPostCloseCheck.png_0957
+2026 Oct 08 09:57:11 x--- Snapshot: Wait_GetShareDFBPostClose.png_0957
+2026 Oct 08 09:56:16 GetShareD Check Pass: 1791424575 with:28800
+2026 Oct 08 09:56:16 ==============================GetReward Start
+2026 Oct 08 09:56:16 Combine Combat, Use Time: 4min 22sec
+2026 Oct 08 09:56:16 x--- Snapshot: GFMoniQuickError
+2026 Oct 08 09:56:00 x--- Snapshot: CombatEnterFail
+2026 Oct 08 09:53:12 x--- Snapshot: Wait_MoniCombine.png_0953
+2026 Oct 08 09:52:31 x--- Snapshot: Wait_MoniCombine.png_0952
+2026 Oct 08 09:51:55 Mission Enter: Moni: Combine ,diff: 2
+2026 Oct 08 09:51:54 MoniCombine Run 2
+2026 Oct 08 09:51:54 ==============================Combine Combat Start :4
+2026 Oct 08 09:51:54 Moni Combat, Use Time: 2min 18sec
+2026 Oct 08 09:50:52 x--- Snapshot: CombatMoniFailCombatMoni
+2026 Oct 08 09:50:11 x--- Snapshot: Wait_CombatMoniCloud.png_0950
+2026 Oct 08 09:49:36 Mission Enter: Moni: CloudMap ,diff: 3
+2026 Oct 08 09:49:36 Moni Combat WeekDay:4 Run CloudMap
+2026 Oct 08 09:49:36 ==============================Moni Combat Start :4
+2026 Oct 08 09:49:36 RestoreNotNeed
+2026 Oct 08 09:49:15 ==============================GunRestoreGo Start
+2026 Oct 08 09:49:15 xxxxx- Mission Run: 1/1
+2026 Oct 08 09:49:14 FairyFinish Check Time, Use Time: 0min 36sec
+2026 Oct 08 09:49:14 FairyFinish Check, 0 / 99
+2026 Oct 08 09:48:38 ==============================FairyFinish Start
+2026 Oct 08 09:48:38 SkillUp, Use Time: 2min 39sec
+2026 Oct 08 09:48:38 ==============================Skill Up Normal Skip,SkillBook remain lowest: 4840
+2026 Oct 08 09:48:38 BackupMissionGo, Use Time: 1min 34sec
+2026 Oct 08 09:48:38 AutoBackupMission Running Disable
+2026 Oct 08 09:48:23 Team :7 Running Disable
+2026 Oct 08 09:48:18 Team :6 Running Disable
+2026 Oct 08 09:48:16 Team :5 Running Disable
+2026 Oct 08 09:48:14 Team :4 Running Disable
+2026 Oct 08 09:48:12 Team :3 Running Disable
+2026 Oct 08 09:47:53 x--- Snapshot: TeamStatus
+2026 Oct 08 09:47:35 GFMissionRunningCheck, Use Time: 0min 31sec
+2026 Oct 08 09:47:35 x--- Snapshot: NoMissionRunning
+2026 Oct 08 09:47:04 Mission running check
+2026 Oct 08 09:47:04 ==============================BackupMissionGo Start
+2026 Oct 08 09:45:59 ============================Skill Up Coalition Start
+2026 Oct 08 09:45:59 ==============================Skill Up Start
+2026 Oct 08 09:45:59 Equip Made Today: 8, Use Time: 4min 6sec
+2026 Oct 08 09:45:59 EquipMade: 8 / 8
+2026 Oct 08 09:45:59 EquipMade Start,Today: 8
+2026 Oct 08 09:45:23 x--- BackToTitle, Use Time: 2min 25sec
+2026 Oct 08 09:42:44 EquipMade: 7 / 8
+2026 Oct 08 09:42:15 EquipMade: 7 / 8
+2026 Oct 08 09:42:15 EquipMade Start,Today: 7
+2026 Oct 08 09:41:53 EquipMade: 6 / 8
+2026 Oct 08 09:41:53 ==============================Equip Made Start
+2026 Oct 08 09:41:53 EquipFinish Check Time, Use Time: 2min 39sec
+2026 Oct 08 09:41:53 EquipFinish Check, 6 / 8
+2026 Oct 08 09:41:22 EquipMadeFinish.png get
+2026 Oct 08 09:40:36 EquipMadeFinish.png get
+2026 Oct 08 09:39:47 EquipMadeFinish.png get
+2026 Oct 08 09:39:14 ==============================EquipFinish Start
+2026 Oct 08 09:39:14 Gun Made Today: 4, Use Time: 0min 0sec
+2026 Oct 08 09:39:14 GunMade: 4 / 4
+2026 Oct 08 09:39:14 GunMade: 4 / 4
+2026 Oct 08 09:39:14 ==============================Gun Made Start
+2026 Oct 08 09:39:13 GunFinish Check Time, Use Time: 1min 50sec
+2026 Oct 08 09:39:13 GunFinish Check, 2 / 4
+2026 Oct 08 09:37:54 GunMadeFinish.png get
+2026 Oct 08 09:37:23 ==============================GunFinish Start
+2026 Oct 08 09:37:23 ResourceCount, Use Time: 0min 40sec
+2026 Oct 08 09:37:23 ResourcePK.png Now: 252295, Today: -1987
+2026 Oct 08 09:37:22 ResourceFD.png Now: 130445, Today: 1724
+2026 Oct 08 09:37:22 ResourceBL.png Now: 143755, Today: 1724
+2026 Oct 08 09:37:22 ResourceHR.png Now: 244414, Today: -3332
+2026 Oct 08 09:36:43 ==============================ResourceCount Start
+2026 Oct 08 09:36:43 ==============================Script Start==============================
+2026 Oct 08 09:36:43 GFInitial Finish skip
+2026 Oct 08 09:36:43 Script Start, Wait ADpro & Arknights------run check2
+2026 Oct 08 09:36:43  ############## Round finish ############## 
+2026 Oct 08 09:35:43 Wait: 1min
+2026 Oct 08 09:35:43 XXXXXXXX ----- Round finish, Use Time: 148min 56sec
+2026 Oct 08 09:35:43 BackupMissionGo, Use Time: 1min 53sec
+2026 Oct 08 09:34:32 Mission Enter: Backup: 1 ,diff: 0
+2026 Oct 08 09:34:32 Team :3 Run Mission: 1
+2026 Oct 08 09:34:32 AutoBackupMission Running Disable
+2026 Oct 08 09:34:24 Team :8 Running Disable
+2026 Oct 08 09:34:23 Team :7 Running Disable
+2026 Oct 08 09:34:23 Team :6 Running Disable
+2026 Oct 08 09:34:22 Team :5 Running Disable
+2026 Oct 08 09:34:22 Team :4 Running Disable
+2026 Oct 08 09:34:13 x--- Snapshot: TeamStatus
+2026 Oct 08 09:33:56 GFMissionRunningCheck, Use Time: 0min 6sec
+2026 Oct 08 09:33:56 x--- Snapshot: NoMissionRunning
+2026 Oct 08 09:33:50 Mission running check
+2026 Oct 08 09:33:49 ==============================BackupMissionGo Start
+2026 Oct 08 09:33:49 CancelSetFun,Pic5: 2
+2026 Oct 08 09:33:49 CancelSetFun,Pic4: 0
+2026 Oct 08 09:33:49 CancelSetFun,Pic3: 0
+2026 Oct 08 09:33:49 CancelSetFun,Pic2: 21
+2026 Oct 08 09:33:48 CancelSetFun,Pic1: 16
+2026 Oct 08 09:33:48 EquipPowerup, Use Time: 3min 26sec
+2026 Oct 08 09:33:25 Equip Powerup Source high break.
+2026 Oct 08 09:32:55 Equip Powerup: 9
+2026 Oct 08 09:32:36 x--- Snapshot: Wait_EquipPowerupCheck.png_0932
+2026 Oct 08 09:31:52 Equip Powerup: 8
+2026 Oct 08 09:31:33 x--- Snapshot: Wait_EquipPowerupCheck.png_0931
+2026 Oct 08 09:30:22 ==============================Equip Powerup Start
+2026 Oct 08 09:30:21 xxxxx- Mission Run End
+2026 Oct 08 09:30:21 RestoreNotNeed
+2026 Oct 08 09:30:19 ==============================GunRestoreGo Start
+2026 Oct 08 09:30:18 GFMissionRunningCheck, Use Time: 2min 24sec
+2026 Oct 08 09:30:18 x--- Snapshot: NoMissionRunning
+2026 Oct 08 09:30:11 x--- BackToTitle, Use Time: 2min 17sec
+2026 Oct 08 09:27:54 Mission running check
+2026 Oct 08 09:27:54 AutoMissionGo, Use Time: 111min 3sec
+2026 Oct 08 09:27:54 Today Fight: 7
+2026 Oct 08 09:27:54 x -- Mission 81n, Use Time: 11min 17sec
+2026 Oct 08 09:27:54 Today Fight: 7 ,Mission 81n Fight: 5 ,Friend Call: 0
+2026 Oct 08 09:27:54 Check Mission In Battle
+2026 Oct 08 09:27:47 RemainCheck, Use Time: 3min 19sec
+2026 Oct 08 09:27:47 MissionRemainCheck tmp: 12, Result: 1
+2026 Oct 08 09:23:30 x--- Snapshot: MissionTeamOutResult
+2026 Oct 08 09:22:45 MissionTeamOut
+2026 Oct 08 09:22:39 FillBattleTeam: MissionStep.png
+2026 Oct 08 09:21:59 GFMissionTeamIn, Use Time: 0min 36sec
+2026 Oct 08 09:21:40 GFMissionTeamIn Start Mission
+2026 Oct 08 09:21:37 x--- Snapshot: Team10.png
+2026 Oct 08 09:21:22 GFMissionTeamIn Start, TeamIn: Team10.png
+2026 Oct 08 09:21:09 GFMissionTeamIn, Use Time: 0min 17sec
+2026 Oct 08 09:21:06 x--- Snapshot: Team9.png
+2026 Oct 08 09:20:52 GFMissionTeamIn Start, TeamIn: Team9.png
+2026 Oct 08 09:19:33 ChangeInSpe: GunChangeTeam10Leader.png
+2026 Oct 08 09:18:17 Change Team
+2026 Oct 08 09:17:56 Change Team ChangeQuick
+2026 Oct 08 09:16:37 Mission Enter: Mission: 81 ,diff: 3
+2026 Oct 08 09:16:37 Mission Start: 81n, today: 4/5
+2026 Oct 08 09:16:36 x -- Mission 81n, Use Time: 11min 21sec
+2026 Oct 08 09:16:36 Today Fight: 6 ,Mission 81n Fight: 4 ,Friend Call: 0
+2026 Oct 08 09:16:36 Check Mission In Battle
+2026 Oct 08 09:16:30 RemainCheck, Use Time: 3min 22sec
+2026 Oct 08 09:16:30 MissionRemainCheck tmp: 16, Result: 1
+2026 Oct 08 09:12:09 x--- Snapshot: MissionTeamOutResult
+2026 Oct 08 09:11:25 MissionTeamOut
+2026 Oct 08 09:11:19 FillBattleTeam: MissionStep.png
+2026 Oct 08 09:10:40 GFMissionTeamIn, Use Time: 0min 37sec
+2026 Oct 08 09:10:21 GFMissionTeamIn Start Mission
+2026 Oct 08 09:10:18 x--- Snapshot: Team10.png
+2026 Oct 08 09:10:03 GFMissionTeamIn Start, TeamIn: Team10.png
+2026 Oct 08 09:09:49 GFMissionTeamIn, Use Time: 0min 18sec
+2026 Oct 08 09:09:45 x--- Snapshot: Team9.png
+2026 Oct 08 09:09:31 GFMissionTeamIn Start, TeamIn: Team9.png
+2026 Oct 08 09:08:10 ChangeInSpe: GunChangeTeam10Leader.png
+2026 Oct 08 09:06:53 Change Team
+2026 Oct 08 09:06:34 Change Team ChangeQuick
+2026 Oct 08 09:05:15 Mission Enter: Mission: 81 ,diff: 3
+2026 Oct 08 09:05:15 Mission Start: 81n, today: 3/5
+2026 Oct 08 09:05:15 x -- Mission 81n, Use Time: 11min 17sec
+2026 Oct 08 09:05:15 Today Fight: 5 ,Mission 81n Fight: 3 ,Friend Call: 0
+2026 Oct 08 09:05:15 Check Mission In Battle
+2026 Oct 08 09:05:09 RemainCheck, Use Time: 3min 17sec
+2026 Oct 08 09:05:09 MissionRemainCheck tmp: 13, Result: 1
+2026 Oct 08 09:00:53 x--- Snapshot: MissionTeamOutResult
+2026 Oct 08 09:00:09 MissionTeamOut
+2026 Oct 08 09:00:03 FillBattleTeam: MissionStep.png
+2026 Oct 08 08:59:22 GFMissionTeamIn, Use Time: 0min 37sec
+2026 Oct 08 08:59:03 GFMissionTeamIn Start Mission
+2026 Oct 08 08:58:59 x--- Snapshot: Team10.png
+2026 Oct 08 08:58:45 GFMissionTeamIn Start, TeamIn: Team10.png
+2026 Oct 08 08:58:32 GFMissionTeamIn, Use Time: 0min 17sec
+2026 Oct 08 08:58:29 x--- Snapshot: Team9.png
+2026 Oct 08 08:58:15 GFMissionTeamIn Start, TeamIn: Team9.png
+2026 Oct 08 08:56:57 ChangeInSpe: GunChangeTeam10Leader.png
+2026 Oct 08 08:55:39 Change Team
+2026 Oct 08 08:55:18 Change Team ChangeQuick
+2026 Oct 08 08:53:58 Mission Enter: Mission: 81 ,diff: 3
+2026 Oct 08 08:53:58 Mission Start: 81n, today: 2/5
+2026 Oct 08 08:53:57 x -- Mission 81n, Use Time: 11min 24sec
+2026 Oct 08 08:53:57 Today Fight: 4 ,Mission 81n Fight: 2 ,Friend Call: 0
+2026 Oct 08 08:53:57 Check Mission In Battle
+2026 Oct 08 08:53:51 RemainCheck, Use Time: 3min 23sec
+2026 Oct 08 08:53:51 MissionRemainCheck tmp: 14, Result: 1
+2026 Oct 08 08:49:29 x--- Snapshot: MissionTeamOutResult
+2026 Oct 08 08:48:44 MissionTeamOut
+2026 Oct 08 08:48:38 FillBattleTeam: MissionStep.png
+2026 Oct 08 08:47:55 GFMissionTeamIn, Use Time: 0min 37sec
+2026 Oct 08 08:47:36 GFMissionTeamIn Start Mission
+2026 Oct 08 08:47:32 x--- Snapshot: Team10.png
+2026 Oct 08 08:47:18 GFMissionTeamIn Start, TeamIn: Team10.png
+2026 Oct 08 08:47:05 GFMissionTeamIn, Use Time: 0min 18sec
+2026 Oct 08 08:47:01 x--- Snapshot: Team9.png
+2026 Oct 08 08:46:47 GFMissionTeamIn Start, TeamIn: Team9.png
+2026 Oct 08 08:45:29 ChangeInSpe: GunChangeTeam10Leader.png
+2026 Oct 08 08:44:07 Change Team
+2026 Oct 08 08:43:50 Change Team ChangeQuick
+2026 Oct 08 08:42:33 Mission Enter: Mission: 81 ,diff: 3
+2026 Oct 08 08:42:33 Mission Start: 81n, today: 1/5
+2026 Oct 08 08:42:33 x -- Mission 81n, Use Time: 11min 24sec
+2026 Oct 08 08:42:33 Today Fight: 3 ,Mission 81n Fight: 1 ,Friend Call: 0
+2026 Oct 08 08:42:33 Check Mission In Battle
+2026 Oct 08 08:42:27 RemainCheck, Use Time: 3min 28sec
+2026 Oct 08 08:42:27 MissionRemainCheck tmp: 15, Result: 1
+2026 Oct 08 08:38:00 x--- Snapshot: MissionTeamOutResult
+2026 Oct 08 08:37:15 MissionTeamOut
+2026 Oct 08 08:37:10 FillBattleTeam: MissionStep.png
+2026 Oct 08 08:36:31 GFMissionTeamIn, Use Time: 0min 36sec
+2026 Oct 08 08:36:12 GFMissionTeamIn Start Mission
+2026 Oct 08 08:36:09 x--- Snapshot: Team10.png
+2026 Oct 08 08:35:54 GFMissionTeamIn Start, TeamIn: Team10.png
+2026 Oct 08 08:35:40 GFMissionTeamIn, Use Time: 0min 18sec
+2026 Oct 08 08:35:36 x--- Snapshot: Team9.png
+2026 Oct 08 08:35:22 GFMissionTeamIn Start, TeamIn: Team9.png
+2026 Oct 08 08:34:05 ChangeInSpe: GunChangeTeam10Leader.png
+2026 Oct 08 08:32:51 Change Team
+2026 Oct 08 08:32:30 Change Team ChangeQuick
+2026 Oct 08 08:31:09 Mission Enter: Mission: 81 ,diff: 3
+2026 Oct 08 08:31:09 Mission Start: 81n, today: 0/5
+2026 Oct 08 08:31:09 x -- Mission 81n, Use Time: 14min 16sec
+2026 Oct 08 08:31:09 Today Fight: 2 ,Mission 81n Fight: 0 ,Friend Call: 0
+2026 Oct 08 08:30:43 Check Mission In Battle
+2026 Oct 08 08:30:37 Fight error, force end.
+2026 Oct 08 08:30:37 RemainCheck, Use Time: 0min 11sec
+2026 Oct 08 08:30:37 MissionRemainCheck tmp: 1, Result: 89
+2026 Oct 08 08:30:37 Cancel find, break
+2026 Oct 08 08:29:26 x--- Snapshot: MissionTeamOutResult
+2026 Oct 08 08:28:41 MissionTeamOut
+2026 Oct 08 08:28:37 FillBattleTeam: MissionStep.png
+2026 Oct 08 08:27:58 GFMissionTeamIn, Use Time: 0min 37sec
+2026 Oct 08 08:27:39 GFMissionTeamIn Start Mission
+2026 Oct 08 08:27:35 x--- Snapshot: Team10.png
+2026 Oct 08 08:27:21 GFMissionTeamIn Start, TeamIn: Team10.png
+2026 Oct 08 08:27:08 GFMissionTeamIn, Use Time: 0min 18sec
+2026 Oct 08 08:27:04 x--- Snapshot: Team9.png
+2026 Oct 08 08:26:50 GFMissionTeamIn Start, TeamIn: Team9.png
+2026 Oct 08 08:26:06 x--- Snapshot: Wait_ChangeTeamCheck.png_0826
+2026 Oct 08 08:26:01 x--- Snapshot: RetireOnlyShow
+2026 Oct 08 08:23:13 ChangeInSpe: ChangeGunG11in.png
+2026 Oct 08 08:21:56 ChangeInSpe: ChangeGunHK416in.png
+2026 Oct 08 08:20:35 Change Team Reset
+2026 Oct 08 08:20:34 x--- Snapshot Alert with time: GFChange3Fail_0820
+2026 Oct 08 08:19:50 ChangeInSpe: GunChangeTeam10Leader.png
+2026 Oct 08 08:18:34 Change Team
+2026 Oct 08 08:18:15 Change Team ChangeQuick
+2026 Oct 08 08:16:53 Mission Enter: Mission: 81 ,diff: 3
+2026 Oct 08 08:16:53 Mission Start: 81n, today: 0/5
+2026 Oct 08 08:16:53 x -- Mission 81n, Use Time: 24min 44sec
+2026 Oct 08 08:16:53 Today Fight: 2 ,Mission 81n Fight: 0 ,Friend Call: 0
+2026 Oct 08 08:16:24 Check Mission In Battle
+2026 Oct 08 08:16:18 Fight error, force end.
+2026 Oct 08 08:16:18 RemainCheck, Use Time: 0min 12sec
+2026 Oct 08 08:16:18 MissionRemainCheck tmp: 1, Result: 89
+2026 Oct 08 08:16:18 Cancel find, break
+2026 Oct 08 08:15:07 x--- Snapshot: MissionTeamOutResult
+2026 Oct 08 08:14:19 MissionTeamOut
+2026 Oct 08 08:14:13 FillBattleTeam: MissionStep.png
+2026 Oct 08 08:13:34 GFMissionTeamIn, Use Time: 0min 36sec
+2026 Oct 08 08:13:15 GFMissionTeamIn Start Mission
+2026 Oct 08 08:13:11 x--- Snapshot: Team10.png
+2026 Oct 08 08:12:58 GFMissionTeamIn Start, TeamIn: Team10.png
+2026 Oct 08 08:12:44 GFMissionTeamIn, Use Time: 0min 17sec
+2026 Oct 08 08:12:41 x--- Snapshot: Team9.png
+2026 Oct 08 08:12:27 GFMissionTeamIn Start, TeamIn: Team9.png
+2026 Oct 08 08:11:23 x--- Snapshot: Wait_ChangeTeamCheck.png_0811
+2026 Oct 08 08:11:00 x--- Snapshot: Wait_Retire5Star.png_0810
+2026 Oct 08 08:10:52 x--- Snapshot: Wait_RetireSearchNameCheck.png_0810
+2026 Oct 08 08:10:43 x--- Snapshot: Wait_RetireSearchNameCheck.png_0810
+2026 Oct 08 08:10:25 x--- Snapshot: Wait_RetireSearchName.png_0810
+2026 Oct 08 08:10:14 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0810
+2026 Oct 08 08:10:06 x--- Snapshot: Wait_RetireSearchName.png_0810
+2026 Oct 08 08:09:57 x--- Snapshot: Wait_RetireAssRIFLE.png_0809
+2026 Oct 08 08:09:37 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0809
+2026 Oct 08 08:09:28 x--- Snapshot: Wait_RetireSearchName.png_0809
+2026 Oct 08 08:09:09 x--- Snapshot: Wait_Retire5Star.png_0809
+2026 Oct 08 08:09:00 x--- Snapshot: Wait_RetireSearchNameCheck.png_0808
+2026 Oct 08 08:08:52 x--- Snapshot: Wait_RetireSearchNameCheck.png_0808
+2026 Oct 08 08:08:34 x--- Snapshot: Wait_RetireSearchName.png_0808
+2026 Oct 08 08:08:22 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0808
+2026 Oct 08 08:08:14 x--- Snapshot: Wait_RetireSearchName.png_0808
+2026 Oct 08 08:08:06 x--- Snapshot: Wait_RetireAssRIFLE.png_0808
+2026 Oct 08 08:07:46 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0807
+2026 Oct 08 08:07:38 x--- Snapshot: Wait_RetireSearchName.png_0807
+2026 Oct 08 08:07:18 x--- Snapshot: Wait_Retire5Star.png_0807
+2026 Oct 08 08:07:10 x--- Snapshot: Wait_RetireSearchNameCheck.png_0807
+2026 Oct 08 08:07:01 x--- Snapshot: Wait_RetireSearchNameCheck.png_0806
+2026 Oct 08 08:06:43 x--- Snapshot: Wait_RetireSearchName.png_0806
+2026 Oct 08 08:06:32 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0806
+2026 Oct 08 08:06:23 x--- Snapshot: Wait_RetireSearchName.png_0806
+2026 Oct 08 08:06:14 x--- Snapshot: Wait_RetireAssRIFLE.png_0806
+2026 Oct 08 08:05:55 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0805
+2026 Oct 08 08:05:47 x--- Snapshot: Wait_RetireSearchName.png_0805
+2026 Oct 08 08:05:27 x--- Snapshot: Wait_Retire5Star.png_0805
+2026 Oct 08 08:05:19 x--- Snapshot: Wait_RetireSearchNameCheck.png_0805
+2026 Oct 08 08:05:11 x--- Snapshot: Wait_RetireSearchNameCheck.png_0805
+2026 Oct 08 08:04:52 x--- Snapshot: Wait_RetireSearchName.png_0804
+2026 Oct 08 08:04:40 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0804
+2026 Oct 08 08:04:31 x--- Snapshot: Wait_RetireSearchName.png_0804
+2026 Oct 08 08:04:23 x--- Snapshot: Wait_RetireAssRIFLE.png_0804
+2026 Oct 08 08:04:03 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0803
+2026 Oct 08 08:03:54 x--- Snapshot: Wait_RetireSearchName.png_0803
+2026 Oct 08 08:03:35 x--- Snapshot: Wait_Retire5Star.png_0803
+2026 Oct 08 08:03:26 x--- Snapshot: Wait_RetireSearchNameCheck.png_0803
+2026 Oct 08 08:03:18 x--- Snapshot: Wait_RetireSearchNameCheck.png_0803
+2026 Oct 08 08:03:00 x--- Snapshot: Wait_RetireSearchName.png_0802
+2026 Oct 08 08:02:48 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0802
+2026 Oct 08 08:02:40 x--- Snapshot: Wait_RetireSearchName.png_0802
+2026 Oct 08 08:02:31 x--- Snapshot: Wait_RetireAssRIFLE.png_0802
+2026 Oct 08 08:02:12 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_0802
+2026 Oct 08 08:02:03 x--- Snapshot: Wait_RetireSearchName.png_0801
+2026 Oct 08 07:59:13 ChangeInSpe: ChangeGunG11in.png
+2026 Oct 08 07:57:59 ChangeInSpe: ChangeGunHK416in.png
+2026 Oct 08 07:56:33 Change Team Reset
+2026 Oct 08 07:56:32 x--- Snapshot Alert with time: GFChange3Fail_0756
+2026 Oct 08 07:55:45 x--- Snapshot: GFChangeInSpeGun_GunChangeTeam10Leader.png_fail
+2026 Oct 08 07:55:40 ChangeInSpe not find: GunChangeTeam10Leader.png
+2026 Oct 08 07:54:49 x--- Snapshot: Wait_RetireSearchNameCheck.png_0754
+2026 Oct 08 07:54:40 x--- Snapshot: Wait_RetireSearchNameCheck.png_0754
+2026 Oct 08 07:53:47 Change Team
+2026 Oct 08 07:53:27 Change Team ChangeQuick
+2026 Oct 08 07:52:09 Mission Enter: Mission: 81 ,diff: 3
+2026 Oct 08 07:52:09 Mission Start: 81n, today: 0/5
+2026 Oct 08 07:52:08 x -- Mission 81n, Use Time: 14min 31sec
+2026 Oct 08 07:52:08 Today Fight: 2 ,Mission 81n Fight: 0 ,Friend Call: 0
+2026 Oct 08 07:51:43 Check Mission In Battle
+2026 Oct 08 07:51:38 Fight error, force end.
+2026 Oct 08 07:51:38 RemainCheck, Use Time: 0min 12sec
+2026 Oct 08 07:51:38 MissionRemainCheck tmp: 1, Result: 89
+2026 Oct 08 07:51:37 Cancel find, break
+2026 Oct 08 07:50:27 x--- Snapshot: MissionTeamOutResult
+2026 Oct 08 07:49:41 MissionTeamOut
+2026 Oct 08 07:49:35 FillBattleTeam: MissionStep.png
+2026 Oct 08 07:48:55 GFMissionTeamIn, Use Time: 0min 36sec
+2026 Oct 08 07:48:36 GFMissionTeamIn Start Mission
+2026 Oct 08 07:48:32 x--- Snapshot: Team10.png
+2026 Oct 08 07:48:19 GFMissionTeamIn Start, TeamIn: Team10.png
+2026 Oct 08 07:48:04 GFMissionTeamIn, Use Time: 0min 18sec
+2026 Oct 08 07:48:00 x--- Snapshot: Team9.png
+2026 Oct 08 07:47:46 GFMissionTeamIn Start, TeamIn: Team9.png
+2026 Oct 08 07:47:00 x--- Snapshot: Wait_ChangeTeamCheck.png_0746
+2026 Oct 08 07:46:55 x--- Snapshot: RetireOnlyShow
+2026 Oct 08 07:44:03 ChangeInSpe: ChangeGunG11in.png
+2026 Oct 08 07:42:50 ChangeInSpe: ChangeGunHK416in.png
+2026 Oct 08 07:41:25 Change Team Reset
+2026 Oct 08 07:41:25 x--- Snapshot Alert with time: GFChange3Fail_0741
+2026 Oct 08 07:40:38 ChangeInSpe: GunChangeTeam10Leader.png
+2026 Oct 08 07:39:20 Change Team
+2026 Oct 08 07:38:59 Change Team ChangeQuick
+2026 Oct 08 07:37:37 Mission Enter: Mission: 81 ,diff: 3
+2026 Oct 08 07:37:37 Mission Start: 81n, today: 0/5
+2026 Oct 08 07:37:14 Day change, force stop mission loop.
+2026 Oct 08 07:36:51 Day change, force stop mission loop.
+2026 Oct 08 07:36:51  ---------------------- 
+2026 Oct 08 07:36:51 Today Friend Call: 0/20
+2026 Oct 08 07:36:51 Today white Fight: 0/4
+2026 Oct 08 07:36:51 Today 81n Fight: 0/5
+2026 Oct 08 07:36:51 Today 66 Fight: 0/4
+2026 Oct 08 07:36:51 Today 52 Fight: 0/6
+2026 Oct 08 07:36:51 Today Limit Fight: 0/0
+2026 Oct 08 07:36:51 Today Fight: 0
+2026 Oct 08 07:36:51  ---------------------- 
+2026 Oct 08 07:36:50 ==============================AutoMissionGo Start
+2026 Oct 08 07:36:50 BackupMissionGo, Use Time: 0min 47sec
+2026 Oct 08 07:36:50 AutoBackupMission Running Disable
+2026 Oct 08 07:36:42 Team :7 Running Disable
+2026 Oct 08 07:36:42 Team :6 Running Disable
+2026 Oct 08 07:36:42 Team :5 Running Disable
+2026 Oct 08 07:36:41 Team :4 Running Disable
+2026 Oct 08 07:36:41 Team :3 Running Disable
+2026 Oct 08 07:36:33 x--- Snapshot: TeamStatus
+2026 Oct 08 07:36:17 GFMissionRunningCheck, Use Time: 0min 14sec
+2026 Oct 08 07:36:17 x--- Snapshot: NoMissionRunning
+2026 Oct 08 07:36:03 Mission running check
+2026 Oct 08 07:36:03 ==============================BackupMissionGo Start
+2026 Oct 08 07:36:03 GetReward, Use Time: 10min 27sec
+2026 Oct 08 07:36:03 GetReward LimitQuest, Use Time: 3min 40sec
+2026 Oct 08 07:36:03 Set GetLimitQuest StartTime:07:36:03
+2026 Oct 08 07:35:51 LimitQuest2 GetReward
+2026 Oct 08 07:35:41 x--- Snapshot Alert: LimitQuest
+2026 Oct 08 07:35:09 x--- BackToTitle, Use Time: 1min 25sec
+2026 Oct 08 07:33:44 LimitQuest Get Reward Complete
+2026 Oct 08 07:33:26 LimitQuest GetReward
+2026 Oct 08 07:32:23 GetLimitQuest Check Pass: 12177 with:3600
+2026 Oct 08 07:32:23 GetReward TakeBackSangvisFerri, Use Time: 1min 3sec
+2026 Oct 08 07:32:23 x--- Snapshot Alert: TakeBackSangvisFerri
+2026 Oct 08 07:31:20 TakeBackSangvisFerri Check Pass: 1791415879 with:14400
+2026 Oct 08 07:31:20 LivingRoom Data Made, Use Time: 5min 44sec
+2026 Oct 08 07:31:20 Set GetDataMade StartTime:07:31:20
+2026 Oct 08 07:31:20 x--- Snapshot: LivingRoomDataRoomNotMade
+2026 Oct 08 07:29:51 GetDataMade Check Pass: 12338 with:3600
+2026 Oct 08 07:29:50 GetRewardSearch Need Wait, End in:08:02:44
+2026 Oct 08 07:29:50 GetInfoPoint Need Wait, End in:11:59:35
+2026 Oct 08 07:29:50 GetRewardDaily Already Finish
+2026 Oct 08 07:29:50 GetHeart Need Wait, End in:11:54:43
+2026 Oct 08 07:29:50 GetMail Need Wait, End in:07:53:27
+2026 Oct 08 07:29:50 GetRewardDaily Already Finish
+2026 Oct 08 07:29:33 x--- BackToTitle, Use Time: 2min 35sec
+2026 Oct 08 07:26:58 ExitGame end
+2026 Oct 08 07:26:24 ExitGame Start
+2026 Oct 08 07:26:22 x--- Snapshot: Wait_GetShareDFBPostCloseCheck.png_0726
+2026 Oct 08 07:25:37 GetShareD Check Pass: 1791415536 with:28800
+2026 Oct 08 07:25:36 ==============================GetReward Start
+2026 Oct 08 07:25:36 Combine Combat, Use Time: 0min 49sec
+2026 Oct 08 07:25:36 x--- Snapshot: CombatMoniFailMoniCombine
+2026 Oct 08 07:24:47 Mission Enter: Moni: Combine ,diff: 2
+2026 Oct 08 07:24:47 MoniCombine Run 2
+2026 Oct 08 07:24:47 ==============================Combine Combat Start :4
+2026 Oct 08 07:24:47 Moni Combat, Use Time: 1min 17sec
+2026 Oct 08 07:24:21 x--- Snapshot: CombatMoniFailCombatMoni
+2026 Oct 08 07:23:30 Mission Enter: Moni: CloudMap ,diff: 3
+2026 Oct 08 07:23:30 Moni Combat WeekDay:4 Run CloudMap
+2026 Oct 08 07:23:30 ==============================Moni Combat Start :4
+2026 Oct 08 07:23:30 RestoreNotNeed
+2026 Oct 08 07:23:14 ==============================GunRestoreGo Start
+2026 Oct 08 07:23:14 xxxxx- Mission Run: 1/1
+2026 Oct 08 07:23:14 FairyFinish Check Time, Use Time: 2min 20sec
+2026 Oct 08 07:23:14 FairyFinish Check, 0 / 99
+2026 Oct 08 07:22:45 x--- BackToTitle, Use Time: 1min 14sec
+2026 Oct 08 07:20:54 ==============================FairyFinish Start
+2026 Oct 08 07:20:54 SkillUp, Use Time: 2min 58sec
+2026 Oct 08 07:20:54 ==============================Skill Up Normal Skip,SkillBook remain lowest: 4840
+2026 Oct 08 07:20:54 BackupMissionGo, Use Time: 2min 1sec
+2026 Oct 08 07:19:52 Mission Enter: Backup: 81 ,diff: 0
+2026 Oct 08 07:19:52 Team :6 Run Mission: 81
+2026 Oct 08 07:19:52 AutoBackupMission Running Disable
+2026 Oct 08 07:19:43 Team :8 Running Disable
+2026 Oct 08 07:19:42 Team :7 Running Disable
+2026 Oct 08 07:19:41 Team :5 Running Disable
+2026 Oct 08 07:19:41 Team :4 Running Disable
+2026 Oct 08 07:19:41 Team :3 Running Disable
+2026 Oct 08 07:19:33 x--- Snapshot: TeamStatus
+2026 Oct 08 07:19:17 GFMissionRunningCheck, Use Time: 0min 24sec
+2026 Oct 08 07:19:17 x--- Snapshot: NoMissionRunning
+2026 Oct 08 07:18:53 Mission running check
+2026 Oct 08 07:18:53 ==============================BackupMissionGo Start
+2026 Oct 08 07:17:56 ============================Skill Up Coalition Start
+2026 Oct 08 07:17:56 ==============================Skill Up Start
+2026 Oct 08 07:17:56 Equip Made Today: 6, Use Time: 1min 13sec
+2026 Oct 08 07:17:49 EquipMade: 6 / 8
+2026 Oct 08 07:17:49 EquipMade Start,Today: 6
+2026 Oct 08 07:17:27 EquipMade: 5 / 8
+2026 Oct 08 07:17:27 EquipMade Start,Today: 5
+2026 Oct 08 07:17:05 EquipMade: 4 / 8
+2026 Oct 08 07:17:05 EquipMade Start,Today: 4
+2026 Oct 08 07:16:43 EquipMade: 3 / 8
+2026 Oct 08 07:16:43 ==============================Equip Made Start
+2026 Oct 08 07:16:43 EquipFinish Check Time, Use Time: 2min 36sec
+2026 Oct 08 07:16:43 EquipFinish Check, 3 / 8
+2026 Oct 08 07:16:13 EquipMadeFinish.png get
+2026 Oct 08 07:15:27 EquipMadeFinish.png get
+2026 Oct 08 07:14:36 EquipMadeFinish.png get
+2026 Oct 08 07:14:07 ==============================EquipFinish Start
+2026 Oct 08 07:14:07 Gun Made Today: 4, Use Time: 0min 59sec
+2026 Oct 08 07:14:07 GunMade: 4 / 4
+2026 Oct 08 07:14:07 GunMade: 4 / 4
+2026 Oct 08 07:14:06 GunMade Start,Today: 4
+2026 Oct 08 07:13:45 GunMade: 3 / 4
+2026 Oct 08 07:13:38 GunMade: 3 / 4
+2026 Oct 08 07:13:38 GunMade Start,Today: 3
+2026 Oct 08 07:13:15 GunMade: 2 / 4
+2026 Oct 08 07:13:09 GunMade: 2 / 4
+2026 Oct 08 07:13:08 ==============================Gun Made Start
+2026 Oct 08 07:13:08 GunFinish Check Time, Use Time: 2min 23sec
+2026 Oct 08 07:13:08 GunFinish Check, 1 / 4
+2026 Oct 08 07:11:28 GunMadeFinish.png get
+2026 Oct 08 07:10:45 ==============================GunFinish Start
+2026 Oct 08 07:10:45 ResourceCount, Use Time: 3min 58sec
+2026 Oct 08 07:10:45 ResourcePK.png Now: 253742, Today: -540
+2026 Oct 08 07:10:45 ResourceFD.png Now: 130352, Today: 1631
+2026 Oct 08 07:10:44 ResourceBL.png Now: 143862, Today: 1831
+2026 Oct 08 07:10:44 ResourceHR.png Now: 247909, Today: 163
+2026 Oct 08 07:10:39 x--- BackToTitle, Use Time: 3min 38sec
+2026 Oct 08 07:06:47 ==============================ResourceCount Start
+2026 Oct 08 07:06:47 ==============================Script Start==============================
+2026 Oct 08 07:06:47 GFInitial Finish skip
+2026 Oct 08 07:06:47 Script Start, Wait ADpro & Arknights------run check2
+2026 Oct 08 07:06:47  ############## Round finish ############## 
+2026 Oct 08 07:06:47 TimeLimit Wait Finish
+2026 Oct 08 06:37:47 TimeLimit Wait 30 min
+2026 Oct 08 06:37:47 ==============================Script Start==============================
+2026 Oct 08 06:37:47 GFInitial Finish skip
+2026 Oct 08 06:37:47 Script Start, Wait ADpro & Arknights------run check2
+2026 Oct 08 06:37:47  ############## Round finish ############## 
+2026 Oct 08 06:37:47 TimeLimit Wait Finish
+2026 Oct 08 06:08:46 TimeLimit Wait 30 min
+2026 Oct 08 06:08:46 ==============================Script Start==============================
+2026 Oct 08 06:08:46 GFInitial Finish skip
+2026 Oct 08 06:08:46 Script Start, Wait ADpro & Arknights------run check2
+2026 Oct 08 06:08:46  ############## Round finish ############## 
+2026 Oct 08 06:08:46 TimeLimit Wait Finish
+2026 Oct 08 05:39:46 TimeLimit Wait 30 min
+2026 Oct 08 05:39:46 ==============================Script Start==============================
+2026 Oct 08 05:39:46 GFInitial Finish skip
+2026 Oct 08 05:39:46 Script Start, Wait ADpro & Arknights------run check2
+2026 Oct 08 05:39:46  ############## Round finish ############## 
+2026 Oct 08 05:39:46 TimeLimit Wait Finish
+2026 Oct 08 05:10:46 TimeLimit Wait 30 min
+2026 Oct 08 05:10:46 ==============================Script Start==============================
+2026 Oct 08 05:10:46 GFInitial Finish skip
+2026 Oct 08 05:10:46 Script Start, Wait ADpro & Arknights------run check2
+2026 Oct 08 05:10:46  ############## Round finish ############## 
+2026 Oct 08 05:10:46 TimeLimit Wait Finish
+2026 Oct 08 04:41:46 TimeLimit Wait 30 min
+2026 Oct 08 04:41:46 ==============================Script Start==============================
+2026 Oct 08 04:41:46 GFInitial Finish skip
+2026 Oct 08 04:41:46 Script Start, Wait ADpro & Arknights------run check2
+2026 Oct 08 04:41:46  ############## Round finish ############## 
+2026 Oct 08 04:41:46 TimeLimit Wait Finish
+2026 Oct 08 04:12:45 TimeLimit Wait 30 min
+2026 Oct 08 04:12:45 ExitGame end
+2026 Oct 08 04:12:07 ExitGame Start
+2026 Oct 08 04:11:42 BackupMissionGo, Use Time: 2min 16sec
+2026 Oct 08 04:10:21 Mission Enter: Backup: 1 ,diff: 0
+2026 Oct 08 04:10:21 Team :3 Run Mission: 1
+2026 Oct 08 04:10:21 AutoBackupMission Running Disable
+2026 Oct 08 04:10:11 Team :8 Running Disable
+2026 Oct 08 04:10:10 Team :7 Running Disable
+2026 Oct 08 04:10:09 Team :6 Running Disable
+2026 Oct 08 04:10:09 Team :5 Running Disable
+2026 Oct 08 04:10:08 Team :4 Running Disable
+2026 Oct 08 04:09:58 x--- Snapshot: TeamStatus
+2026 Oct 08 04:09:41 GFMissionRunningCheck, Use Time: 0min 14sec
+2026 Oct 08 04:09:41 x--- Snapshot: NoMissionRunning
+2026 Oct 08 04:09:26 Mission running check
+2026 Oct 08 04:09:26 ==============================BackupMissionGo Start
+2026 Oct 08 04:09:26 GetReward, Use Time: 33min 58sec
+2026 Oct 08 04:09:26 GetReward LimitQuest, Use Time: 3min 45sec
+2026 Oct 08 04:09:26 Set GetLimitQuest StartTime:04:09:26
+2026 Oct 08 04:09:13 LimitQuest2 GetReward
+2026 Oct 08 04:08:48 x--- Snapshot Alert: LimitQuest
+2026 Oct 08 04:08:17 x--- BackToTitle, Use Time: 1min 20sec
+2026 Oct 08 04:06:57 LimitQuest Get Reward Complete
+2026 Oct 08 04:06:39 LimitQuest GetReward
+2026 Oct 08 04:05:41 GetLimitQuest Check Pass: 1791403540 with:3600
+2026 Oct 08 04:05:41 GetReward TakeBackSangvisFerri, Use Time: 1min 28sec
+2026 Oct 08 04:05:41 x--- Snapshot Alert: TakeBackSangvisFerri
+2026 Oct 08 04:04:13 TakeBackSangvisFerri Check Pass: 1791403452 with:14400
+2026 Oct 08 04:04:13 LivingRoom Data Made, Use Time: 1min 29sec
+2026 Oct 08 04:04:13 Set GetDataMade StartTime:04:04:13
+2026 Oct 08 04:02:44 GetDataMade Check Pass: 1791403363 with:3600
+2026 Oct 08 04:02:44 GetReward Search, Use Time: 3min 9sec
+2026 Oct 08 04:02:44 Set GetRewardSearch StartTime:04:02:44
+2026 Oct 08 04:02:43 x--- Snapshot: Wait_GetRewardSearchGo.png_0402
+2026 Oct 08 04:01:49 x--- BackToTitle, Use Time: 1min 38sec
+2026 Oct 08 04:00:11 x--- Snapshot: SearchStatus
+2026 Oct 08 03:59:35 GetRewardSearch Check Pass: 1791403174 with:14400
+2026 Oct 08 03:59:35 GetReward InfoPointReceive, Use Time: 4min 52sec
+2026 Oct 08 03:59:35 Set GetInfoPoint StartTime:03:59:35
+2026 Oct 08 03:59:16 x--- Snapshot: GoInfoRoomFail
+2026 Oct 08 03:55:43 GetInfoPoint Check Pass: 1791402942 with:28800
+2026 Oct 08 03:55:43 GetRewardDailyFinish
+2026 Oct 08 03:55:43 GetRewardDailyFinish Check Weekly: (310,660)
+2026 Oct 08 03:55:43 GetRewardDailyFinish Check Weekly: (310,559)
+2026 Oct 08 03:55:43 GetRewardDailyFinish Check Weekly: (310,458)
+2026 Oct 08 03:55:43 GetRewardDailyFinish Check Weekly: (310,356)
+2026 Oct 08 03:55:43 GetRewardDailyFinish Check Weekly: (425,255)
+2026 Oct 08 03:55:43 GetRewardDailyFinish Check Weekly: (310,255)
+2026 Oct 08 03:55:43 GetRewardDailyFinish Check Weekly: (310,154)
+2026 Oct 08 03:55:42 GetRewardDaily Remain: 0
+2026 Oct 08 03:55:42 x--- Snapshot Alert: GetRewardDailyCheck
+2026 Oct 08 03:54:43 GetReward GetBuyHeart, Use Time: 1min 16sec
+2026 Oct 08 03:54:43 Set GetHeart StartTime:03:54:43
+2026 Oct 08 03:53:27 GetHeart Check Pass: 1791402806 with:28800
+2026 Oct 08 03:53:27 GetReward Mail, Use Time: 0min 34sec
+2026 Oct 08 03:53:27 Set GetMail StartTime:03:53:27
+2026 Oct 08 03:52:53 GetMail Check Pass: 1791402772 with:14400
+2026 Oct 08 03:52:53 GetReward Daily, Use Time: 17min 25sec
+2026 Oct 08 03:52:08 GetRewardAll get weekly
+2026 Oct 08 03:46:57 x--- Snapshot: Wait_GetRewardPage.png_0346
+2026 Oct 08 03:46:28 GetRewardAll change mission
+2026 Oct 08 03:41:07 GetRewardAll get finish
+2026 Oct 08 03:40:51 x--- BackToTitle, Use Time: 3min 57sec
+2026 Oct 08 03:36:54 ExitGame end
+2026 Oct 08 03:36:19 ExitGame Start
+2026 Oct 08 03:36:17 x--- Snapshot: Wait_GetShareDFBPostCloseCheck.png_0336
+2026 Oct 08 03:36:04 x--- Snapshot: Wait_GetShareDFBPostClose.png_0335
+2026 Oct 08 03:35:24 x--- Snapshot Alert: GFMoniSkillBookCheck
+2026 Oct 08 03:34:43 BackupMissionGo, Use Time: 1min 3sec
+2026 Oct 08 03:34:43 AutoBackupMission Running Disable
+2026 Oct 08 03:34:34 Team :7 Running Disable
+2026 Oct 08 03:34:34 Team :6 Running Disable
+2026 Oct 08 03:34:33 Team :5 Running Disable
+2026 Oct 08 03:34:33 Team :4 Running Disable
+2026 Oct 08 03:34:32 Team :3 Running Disable
+2026 Oct 08 03:34:25 x--- Snapshot: TeamStatus
+2026 Oct 08 03:34:08 GFMissionRunningCheck, Use Time: 0min 28sec
+2026 Oct 08 03:34:08 x--- Snapshot: NoMissionRunning
+2026 Oct 08 03:33:40 Mission running check
+2026 Oct 08 03:33:39 ==============================BackupMissionGo Start
+2026 Oct 08 03:33:02 ============================Skill Up Coalition Start
+2026 Oct 08 03:33:01 ==============================Skill Up Start
+2026 Oct 08 03:33:01 LivingRoomGo end,Use Time: 20min41sec
+2026 Oct 08 03:33:01 x--- BackToTitle, Use Time: 2min 14sec
+2026 Oct 08 03:30:47 LivingRoom Click Good End,click=20
+2026 Oct 08 03:30:47 LivingRoom Click Good End,click=20
+2026 Oct 08 03:30:36 LivingRoom Click Good: 20
+2026 Oct 08 03:30:10 LivingRoom Click Good: 19
+2026 Oct 08 03:29:47 LivingRoom Click Good Fail
+2026 Oct 08 03:29:19 LivingRoom Click Good: 18
+2026 Oct 08 03:28:54 LivingRoom Click Good: 17
+2026 Oct 08 03:28:30 LivingRoom Click Good Fail
+2026 Oct 08 03:28:03 LivingRoom Click Good: 16
+2026 Oct 08 03:27:37 LivingRoom Click Good: 15
+2026 Oct 08 03:27:16 LivingRoom Click Good Fail
+2026 Oct 08 03:26:49 LivingRoom Click Good: 14
+2026 Oct 08 03:26:22 LivingRoom Click Good: 13
+2026 Oct 08 03:25:58 LivingRoom Click Good Fail
+2026 Oct 08 03:25:29 LivingRoom Click Good: 12
+2026 Oct 08 03:25:01 LivingRoom Click Good: 11
+2026 Oct 08 03:24:41 LivingRoom Friend Battery End,Today:10
+2026 Oct 08 03:24:24 LivingRoom Click Good: 10
+2026 Oct 08 03:24:19 LivingRoom Battery
+2026 Oct 08 03:23:47 LivingRoom Click Good: 9
+2026 Oct 08 03:23:43 LivingRoom Battery
+2026 Oct 08 03:23:05 LivingRoom Click Good: 8
+2026 Oct 08 03:22:59 LivingRoom Battery
+2026 Oct 08 03:22:13 LivingRoom Click Good: 7
+2026 Oct 08 03:22:07 LivingRoom Battery
+2026 Oct 08 03:21:23 LivingRoom Click Good: 6
+2026 Oct 08 03:21:18 LivingRoom Battery
+2026 Oct 08 03:20:41 LivingRoom Click Good: 5
+2026 Oct 08 03:20:35 LivingRoom Battery
+2026 Oct 08 03:19:59 LivingRoom Click Good: 4
+2026 Oct 08 03:19:11 LivingRoom Click Good: 3
+2026 Oct 08 03:19:07 LivingRoom Battery
+2026 Oct 08 03:18:27 LivingRoom Click Good: 2
+2026 Oct 08 03:18:22 LivingRoom Battery
+2026 Oct 08 03:17:34 LivingRoom Click Good: 1
+2026 Oct 08 03:17:29 LivingRoom Battery
+2026 Oct 08 03:14:15 LivingRoom Get Heart End
+2026 Oct 08 03:14:14 x--- Snapshot: Wait_LivingRoomSelect.png_0314
+2026 Oct 08 03:13:59 LivingRoom Get Battery End
+2026 Oct 08 03:12:20 ==============================LivingRoomGo Start
+2026 Oct 08 03:12:20 EquipPowerup, Use Time: 7min 12sec
+2026 Oct 08 03:11:38 Equip Powerup: 7
+2026 Oct 08 03:11:01 Equip Powerup: 6
+2026 Oct 08 03:10:27 Equip Powerup: 5
+2026 Oct 08 03:09:54 Equip Powerup: 4
+2026 Oct 08 03:09:21 Equip Powerup: 3
+2026 Oct 08 03:08:46 Equip Powerup: 2
+2026 Oct 08 03:08:14 Equip Powerup: 1
+2026 Oct 08 03:07:55 x--- Snapshot: Wait_EquipPowerupCheck.png_0307
+2026 Oct 08 03:06:40 x--- BackToTitle, Use Time: 1min 32sec
+2026 Oct 08 03:05:08 ==============================Equip Powerup Start
+2026 Oct 08 03:05:08 Combine Combat, Use Time: 0min 39sec
+2026 Oct 08 03:05:08 CombatMoni_Finish
+2026 Oct 08 03:04:29 Mission Enter: Moni: Combine ,diff: 2
+2026 Oct 08 03:04:29 MoniCombine Run 2
+2026 Oct 08 03:04:29 ==============================Combine Combat Start :4
+2026 Oct 08 03:04:29 Moni Combat, Use Time: 2min 24sec
+2026 Oct 08 03:04:29 x--- BackToTitle, Use Time: 1min 31sec
+2026 Oct 08 03:02:50 CombatMoni_Finish
+2026 Oct 08 03:02:05 Mission Enter: Moni: CloudMap ,diff: 3
+2026 Oct 08 03:02:05 Moni Combat WeekDay:4 Run CloudMap
+2026 Oct 08 03:02:05 ==============================Moni Combat Start :4
+2026 Oct 08 03:02:05 RestoreNotNeed
+2026 Oct 08 03:01:43 ==============================GunRestoreGo Start
+2026 Oct 08 03:01:43 Equip Made Today: 3, Use Time: 1min 19sec
+2026 Oct 08 03:01:36 EquipMade: 3 / 8
+2026 Oct 08 03:01:36 EquipMade Start,Today: 3
+2026 Oct 08 03:01:12 EquipMade: 2 / 8
+2026 Oct 08 03:01:12 EquipMade Start,Today: 2
+2026 Oct 08 03:00:48 EquipMade: 1 / 8
+2026 Oct 08 03:00:48 EquipMade Start,Today: 1
+2026 Oct 08 03:00:24 EquipMade: 0 / 8
+2026 Oct 08 03:00:24 ==============================Equip Made Start
+2026 Oct 08 03:00:24 EquipFinish Check Time, Use Time: 0min 13sec
+2026 Oct 08 03:00:24 EquipFinish Check, 0 / 8
+2026 Oct 08 03:00:11 ==============================EquipFinish Start
+2026 Oct 08 03:00:11 Gun Made Today: 2, Use Time: 4min 39sec
+2026 Oct 08 03:00:04 GunMade: 2 / 4
+2026 Oct 08 02:59:57 GunMade: 2 / 4
+2026 Oct 08 02:59:57 GunMade Start,Today: 2
+2026 Oct 08 02:59:24 GunMade: 1 / 4
+2026 Oct 08 02:59:17 GunMade: 1 / 4
+2026 Oct 08 02:59:17 GunMade Start,Today: 1
+2026 Oct 08 02:58:53 GunMade: 0 / 4
+2026 Oct 08 02:58:43 x--- BackToTitle, Use Time: 2min 11sec
+2026 Oct 08 02:56:17 GunMade: 0 / 4
+2026 Oct 08 02:55:41 GunMade: 0 / 4
+2026 Oct 08 02:55:33 GunMade: 0 / 4
+2026 Oct 08 02:55:32 ==============================Gun Made Start
+2026 Oct 08 02:55:32 GunFinish Check Time, Use Time: 0min 14sec
+2026 Oct 08 02:55:32 GunFinish Check, 0 / 4
+2026 Oct 08 02:55:18 ==============================GunFinish Start
+2026 Oct 08 02:55:18 ResourceCount, Use Time: 6min 40sec
+2026 Oct 08 02:55:18 ResourcePK.png Now: 254282, record finish.
+2026 Oct 08 02:55:17 ResourceFD.png Now: 128721, record finish.
+2026 Oct 08 02:55:16 ResourceBL.png Now: 142031, record finish.
+2026 Oct 08 02:55:16 ResourceHR.png Now: 247746, record finish.
+2026 Oct 08 02:54:16 x--- BackToTitle, Use Time: 5min 24sec
+2026 Oct 08 02:48:37 ==============================ResourceCount Start
+2026 Oct 08 02:48:37 ==============================Script Start==============================
+2026 Oct 08 02:48:37 GFInitial, Use Time: 0min 3sec
+2026 Oct 08 02:48:34 ============================== GFInitial Start
+2026 Oct 08 02:48:33 Script Start, Wait ADpro & Arknights------run check2
+2026 Oct 08 02:48:33 Script Start, Wait ADpro & Arknights------run check
+2026 Oct 08 02:48:33 ==============================Script Load End==============================
+2026 Oct 08 02:48:33 ==============================Script Load==============================

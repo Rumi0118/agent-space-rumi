@@ -1,0 +1,40 @@
+10:00:17_Semaphore detected, waiting for it to be released...
+09:59:17_Semaphore detected, waiting for it to be released...
+09:59:17_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\RemoteRun_lock.txt wait.
+09:54:23_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\RemoteRun_lock.txt deleted.
+09:54:23_Ankulua_Script done.
+09:54:10_Ankulua_Script start.
+09:54:10_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\RemoteRun_lock.txt created.
+09:54:10_Semaphore released. Proceeding with execution.
+09:54:10_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\RemoteRun_lock.txt wait.
+09:49:17_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\RemoteRun_lock.txt deleted.
+09:49:17_Ankulua_Script done.
+09:49:07_Ankulua_Script start.
+09:49:07_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\RemoteRun_lock.txt created.
+09:49:07_Semaphore released. Proceeding with execution.
+09:49:07_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\RemoteRun_lock.txt wait.
+09:44:20_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\RemoteRun_lock.txt deleted.
+09:44:20_Ankulua_Script done.
+09:44:08_Ankulua_Script start.
+09:44:08_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\RemoteRun_lock.txt created.
+09:44:08_Semaphore released. Proceeding with execution.
+09:44:08_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\RemoteRun_lock.txt wait.
+09:39:22_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\RemoteRun_lock.txt deleted.
+09:39:22_Ankulua_Script done.
+09:39:11_Ankulua_Script start.
+09:39:11_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\RemoteRun_lock.txt created.
+09:39:11_Semaphore released. Proceeding with execution.
+09:39:11_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\RemoteRun_lock.txt wait.
+09:34:15_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\RemoteRun_lock.txt deleted.
+09:34:15_Ankulua_Script done.
+09:34:04_Ankulua_Script start.
+09:34:04_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\RemoteRun_lock.txt created.
+09:34:04_Semaphore released. Proceeding with execution.
+09:34:04_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\RemoteRun_lock.txt wait.
+09:29:19_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\RemoteRun_lock.txt deleted.
+09:29:19_Ankulua_Script done.
+09:29:07_Ankulua_Script start.
+09:29:07_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\RemoteRun_lock.txt created.
+09:29:07_Semaphore released. Proceeding with execution.
+09:29:07_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\RemoteRun_lock.txt wait.
+09:24:17_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\RemoteRun_lock.txt deleted.

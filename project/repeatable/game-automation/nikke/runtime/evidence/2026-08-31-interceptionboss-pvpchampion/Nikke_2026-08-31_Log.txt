@@ -1,0 +1,426 @@
+02:22:03_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\RemoteRun_lock.txt deleted.
+02:22:03_Nikke_End
+02:22:02_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\Nikke_Nikke_2026-08-31_Log.txt created.
+02:21:38_[pic_click][wait][02:21:38] Failed: 1778550144057.png
+02:21:23_BalalinkPostClick_End
+02:21:12_BalalinkPostClick_New post, adding
+02:21:11_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=8979985784158595236&post_entry=home_recommend
+02:20:50_BalalinkPostClick_visited: 4
+02:20:42_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=7612732315780278495&post_entry=home_recommend
+02:20:20_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=8287717306722204392&post_entry=home_recommend
+02:19:53_BalalinkPostClick_visited: 4
+02:19:43_BalalinkPostClick_New post, adding
+02:19:43_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=8287717306722204392&post_entry=home_recommend
+02:19:19_BalalinkPostClick_visited: 3
+02:19:09_BalalinkPostClick_New post, adding
+02:19:09_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=7612732315780278495&post_entry=home_recommend
+02:18:45_BalalinkPostClick_visited: 2
+02:18:34_BalalinkPostClick_New post, adding
+02:18:34_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=4616407955649952361&post_entry=home_recommend
+02:18:11_BalalinkPostClick_visited: 1
+02:18:00_BalalinkPostClick_New post, adding
+02:18:00_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=6159815532247093468&post_entry=home_recommend
+02:17:36_BalalinkPostClick_visited: 0
+02:17:35_[pic_click][wait][02:17:35] Failed: 1778550144057.png
+02:17:02_Balalink_Start
+02:17:02_Balalink_take Balalink x5
+02:16:24_[pic_click][wait][02:16:24] Failed: 1777975767541.png
+02:15:56_[pic_click][wait][02:15:56] Failed: 1777976182280.png
+02:15:13_Balalink_Start
+02:15:13_Balalink_take mouthly
+02:14:30_Balalink_Start
+02:14:30_Balalink_take daily
+02:14:22_ExitAPP_Start
+02:12:15_InfinitePass_enter check
+02:11:40_Infinite Enter
+02:10:57_[pic_click][wait][02:10:57] Failed: 1780481669791.png
+02:10:50_[pic_click][wait][02:10:50] Failed: 1743134065643.png
+02:10:33_[pic_click][wait][02:10:33] Failed: P(1734403843576.png) S: 0.8
+02:09:08_Infinite Enter
+02:08:57_InfinitePass_check sign
+02:08:12_InfinitePass_enter check
+02:07:30_Infinite Enter
+02:07:20_InfinitePass_Start
+02:02:18_FrontlineBaseLevelUp_start
+02:01:55_OpenBox_Check
+02:01:38_OpenBox_Not multi select
+02:01:38_OpenBox_item check
+02:01:31_OpenBox_sticker draw
+02:01:31_OpenBox_item not found
+02:01:27_OpenBox_sticker box 2
+02:01:27_OpenBox_item not found
+02:01:22_OpenBox_sticker box 1
+02:00:59_OpenBox_Check
+02:00:44_OpenBox_Not multi select
+02:00:44_OpenBox_item check
+02:00:37_OpenBox_collectibles box
+02:00:37_OpenBox_item not found
+02:00:33_OpenBox_maintainance box 2
+02:00:11_OpenBox_Check
+01:59:55_OpenBox_Not multi select
+01:59:55_OpenBox_item check
+01:59:46_OpenBox_maintainance box 1
+01:59:46_OpenBox_item not found
+01:59:42_OpenBox_skill box 3
+01:59:42_OpenBox_item not found
+01:59:38_OpenBox_skill box 2 select
+01:59:38_OpenBox_item check fail
+01:59:02_OpenBox_skill box 1 select
+01:59:02_OpenBox_item not found
+01:58:58_OpenBox_skill box 2
+01:58:58_OpenBox_item check fail
+01:58:21_OpenBox_skill box 1
+01:58:21_OpenBox_SSR confirm
+01:57:12_OpenBox_Not multi select
+01:57:12_OpenBox_item check
+01:57:05_OpenBox_company weapon
+01:57:05_OpenBox_SSR confirm
+01:55:56_OpenBox_Not multi select
+01:55:56_OpenBox_item check
+01:55:49_OpenBox_module
+01:55:49_OpenBox_item not found
+01:55:45_OpenBox_battery
+01:55:45_OpenBox_item check fail
+01:55:09_OpenBox_Recycle item II
+01:55:09_OpenBox_item not found
+01:55:05_OpenBox_item box red box
+01:54:57_OpenBox_Use
+01:54:54_OpenBox_Check
+01:54:35_OpenBox_multi select item use max
+01:54:34_OpenBox_item check
+01:54:18_OpenBox_item box red ball
+01:53:14_[pic_click][wait][01:53:14] Failed: 1786782741694.png
+01:52:15_MissionSpe_dailyget
+01:48:32_MissionSpe_challenge
+01:44:10_MissionSpe_Start mission
+01:44:08_PersonalChallenge_not detact
+01:43:51_PersonalChallenge_Start
+01:42:09_[pic_click][wait][01:42:09] Failed: 1722408019183.png
+01:42:02_[pic_click][wait][01:42:02] Failed: P(1762249843561.png) S: 0.9
+01:40:20_GetReward_GetAchievement
+01:39:03_GetReward_GetMail
+01:34:33_TribeTower_Enter: 1
+01:32:40_TribeTower_Enter: 1
+01:28:52_TribeTower_Enter: 0
+01:25:31_TribeTower_Enter: 0
+01:24:51_TribeTower_Start
+01:24:51_InterceptionBOSS_Tuesday Skip
+01:22:19_[pic_click][wait][01:22:19] Failed: 1749690867047.png
+01:22:01_[pic_click][wait][01:22:01] Failed: 1749690751102.png
+01:21:55_[pic_click][wait][01:21:55] Failed: P(1762249493677.png) S: 0.9
+01:21:48_[pic_click][wait][01:21:48] Failed: P(1762249482858.png) S: 0.8
+01:21:41_[pic_click][wait][01:21:41] Failed: 1722245109236.png
+01:20:59_SimulationRoomQuick_Start
+01:19:56_Buy_BuyJunk skip
+01:16:43_Buy_BuyDiamond
+01:14:41_Buy_Start
+01:13:08_MoneyBuy_StartMouthly
+01:12:44_MoneyBuy_StartWeekly
+01:12:04_MoneyBuy_StartDaily
+01:06:31_PVPchampion_Complete
+01:06:30_[pic_click][wait][01:06:30] Failed: P(1754296537554.png) S: 0.9
+01:02:01_PVP_Champion
+01:00:05_PVP_Rookie
+00:58:11_PVP_GetReward
+00:56:22_FrontlineBaseRecycleRoom_Sup start
+00:55:45_FrontlineBaseRecycleRoom_Def start
+00:55:07_FrontlineBaseRecycleRoom_Att start
+00:54:32_FrontlineBaseRecycleRoom_Abnormal start
+00:53:55_FrontlineBaseRecycleRoom_Pilgirm start
+00:53:19_FrontlineBaseRecycleRoom_Tetra start
+00:52:40_FrontlineBaseRecycleRoom_Missilis start
+00:51:54_detect Enter_recycle_room
+00:51:48_[pic_click][wait][00:51:48] Failed: 1753454523555.png
+00:51:21_[pic_click][wait][00:51:21] Failed: 1753454920453.png
+00:49:53_unknown stage
+00:49:52_[pic_click][wait][00:49:52] Failed: 1753454475275.png
+00:49:25_[pic_click][wait][00:49:25] Failed: 1753454523555.png
+00:48:57_[pic_click][wait][00:48:57] Failed: 1753454920453.png
+00:48:26_FrontlineBaseRecycleRoom_Elysion start
+00:48:26_FrontlineBaseRecycleRoom_Start
+00:47:58_Friend_SendGift
+00:47:42_GetRewardDefense_Start
+00:46:58_GetRewardDefense_Start
+00:46:56_GetRewardDefense_GetResourceQuick skip
+00:46:31_GetRewardDefense_GetResourceQuick
+00:45:26_FrontlineBaseGetHeartStep_WhileForceBreak
+00:45:22_FrontlineBase_PeopleCheck fail
+00:45:13_FrontlineBase_GetHeartStep
+00:45:08_FrontlineBase_PeopleCheck fail
+00:44:59_FrontlineBase_GetHeartStep
+00:44:55_FrontlineBase_PeopleCheck fail
+00:44:45_FrontlineBase_GetHeartStep
+00:44:40_FrontlineBase_PeopleCheck fail
+00:44:31_FrontlineBase_GetHeartStep
+00:44:26_FrontlineBase_PeopleCheck fail
+00:44:17_FrontlineBase_GetHeartStep
+00:44:13_FrontlineBase_PeopleCheck fail
+00:44:04_FrontlineBase_GetHeartStep
+00:44:00_FrontlineBase_PeopleCheck fail
+00:43:50_FrontlineBase_GetHeartStep
+00:43:46_FrontlineBase_PeopleCheck fail
+00:43:36_FrontlineBase_GetHeartStep
+00:43:32_FrontlineBase_PeopleCheck fail
+00:43:23_FrontlineBase_GetHeartStep
+00:43:19_FrontlineBase_PeopleCheck fail
+00:43:10_FrontlineBase_GetHeartStep
+00:43:06_FrontlineBase_PeopleCheck fail
+00:42:56_FrontlineBase_GetHeartStep
+00:42:52_FrontlineBase_PeopleCheck fail
+00:42:43_FrontlineBase_GetHeartStep
+00:42:39_FrontlineBase_PeopleCheck fail
+00:42:29_FrontlineBase_GetHeartStep
+00:40:29_FrontlineBase_GetHeartEnter
+00:40:23_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\Nikke_FrontlineBaseGetHeart_2026-08-31_Log.txt not exists.
+00:39:21_FrontlineBaseGetHeartStep_WhileForceBreak
+00:39:17_FrontlineBase_PeopleCheck fail
+00:39:08_FrontlineBase_GetHeartStep
+00:39:04_FrontlineBase_PeopleCheck fail
+00:38:55_FrontlineBase_GetHeartStep
+00:38:51_FrontlineBase_PeopleCheck fail
+00:38:41_FrontlineBase_GetHeartStep
+00:38:37_FrontlineBase_PeopleCheck fail
+00:38:28_FrontlineBase_GetHeartStep
+00:38:23_FrontlineBase_PeopleCheck fail
+00:38:14_FrontlineBase_GetHeartStep
+00:38:10_FrontlineBase_PeopleCheck fail
+00:38:00_FrontlineBase_GetHeartStep
+00:37:55_FrontlineBase_PeopleCheck fail
+00:37:45_FrontlineBase_GetHeartStep
+00:37:41_FrontlineBase_PeopleCheck fail
+00:37:31_FrontlineBase_GetHeartStep
+00:37:27_FrontlineBase_PeopleCheck fail
+00:37:17_FrontlineBase_GetHeartStep
+00:37:12_FrontlineBase_PeopleCheck fail
+00:37:03_FrontlineBase_GetHeartStep
+00:36:58_FrontlineBase_PeopleCheck fail
+00:36:48_FrontlineBase_GetHeartStep
+00:36:43_FrontlineBase_PeopleCheck fail
+00:36:34_FrontlineBase_GetHeartStep
+00:36:29_FrontlineBase_PeopleCheck fail
+00:36:20_FrontlineBase_GetHeartStep
+00:33:15_FrontlineBase_GetHeartEnter
+00:33:10_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\Nikke_FrontlineBaseGetHeart_2026-08-31_Log.txt not exists.
+00:33:10_FrontlineBaseGetHeart_Start
+00:33:10_NikkeBaseMission_NikkeBaseMission finish
+00:33:10_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\Nikke_NikkeBaseMission_2026-08-31_Log.txt detected.
+00:33:10_NikkeBaseMission_NikkeBaseMission finish
+00:33:10_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\Nikke_NikkeBaseMission_2026-08-31_Log.txt detected.
+00:33:10_FrontlineBase_Mission-Set-off
+00:33:10_NikkeBaseMission_NikkeBaseMission finish
+00:33:09_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\Nikke_NikkeBaseMission_2026-08-31_Log.txt detected.
+00:33:09_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\Nikke_NikkeBaseMission_2026-08-31_Log.txt created.
+00:29:52_EnterGame_StartGame
+00:29:47_EnterGame_StartNikkeLauncherEnter
+00:28:45_RunCMD cmd: C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+00:28:42_EnterGame_StartNikkeLauncher
+00:28:30_OpenRemote Click-ASUS-BX303U
+00:28:10_OpenRemote ClickRemote
+00:27:21_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\Nikke_NikkeBaseMission_2026-08-31_Log.txt not exists.
+00:27:21_FrontlineBase_MissionComplete
+00:27:21_Nikke_Start. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+00:27:21_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\RemoteRun_lock.txt created.
+00:27:21_Semaphore released. Proceeding with execution.
+00:27:21_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\RemoteRun_lock.txt wait.
+06:38:16_EnterGame_StartGame
+06:38:12_EnterGame_StartNikkeLauncherEnter
+06:37:13_RunCMD cmd: C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+06:35:57_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+06:34:38_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+06:33:20_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+06:32:01_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+06:30:43_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+06:29:26_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+06:28:07_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+06:26:49_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+06:25:31_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+06:24:13_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+06:23:12_EnterGame_StartNikkeLauncher
+06:23:03_OpenRemote Click-ASUS-BX303U
+06:22:50_OpenRemote ClickRemote
+06:22:47_BackTitle_WhileForceBreak
+06:22:47_CloseRemote fail
+06:22:44_EnterGame Reboot.bat XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+06:22:37_RunCMD Fail:C:\Tools\Reboot.bat
+06:21:36_ExitAPP_Fail
+06:21:32_ExitAPP_Start
+06:15:41_EnterGame RebootRemote XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+06:15:41_CapturePic_CapturePic Error: [Errno 13] Permission denied: 'D:\\Dropbox\\ImageShare\\Dropbox\\Game\\Ankulua\\0AutoLog\\Detail\\061540_D:\\Dropbox\\Imag.png'
+06:15:40_[pic_click][wait][06:15:40] Failed: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\1767841388816.png
+06:15:39_CapturePic_CapturePic Error: [Errno 13] Permission denied: 'D:\\Dropbox\\ImageShare\\Dropbox\\Game\\Ankulua\\0AutoLog\\Detail\\061539_D:\\Dropbox\\Imag.png'
+06:15:39_[pic_click][wait][06:15:39] Failed: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\1767841373487.png
+06:14:45_StartNikkeLauncher_WhileForceBreak
+06:13:45_RunCMD cmd: C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+06:13:12_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+06:11:54_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+06:10:35_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+06:08:34_RunCMD cmd: C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+06:07:22_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+06:06:02_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+06:04:44_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+06:03:25_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+06:02:05_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+06:00:45_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+05:59:24_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+05:58:04_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+05:57:03_EnterGame_StartNikkeLauncher
+05:56:53_[pic_click][wait][05:56:53] Failed: 1749691040762.png
+05:56:46_[pic_click][wait][05:56:46] Failed: 1749691022536.png
+05:56:40_FinishBattle_WhileForceBreak
+05:42:32_SimulationRoomQuick_Start
+05:40:13_EnterGame_StartGame
+05:40:09_EnterGame_StartNikkeLauncherEnter
+05:39:10_RunCMD cmd: C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+05:38:42_EnterGame_StartNikkeLauncher
+05:38:33_OpenRemote Click-ASUS-BX303U
+05:38:21_OpenRemote ClickRemote
+05:37:28_Buy_BuyJunk skip
+05:35:00_EnterGame_StartGame
+05:34:56_EnterGame_StartNikkeLauncherEnter
+05:33:57_RunCMD cmd: C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+05:32:55_RunCMD cmd: C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+05:32:30_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+05:31:10_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+05:29:51_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+05:28:51_EnterGame_StartNikkeLauncher
+05:28:41_OpenRemote Click-ASUS-BX303U
+05:28:31_OpenRemote ClickRemote
+05:28:29_BackTitle_WhileForceBreak
+05:28:29_CloseRemote fail
+05:28:28_CloseRemote fail
+05:28:27_EnterGame Reboot.bat XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+05:28:19_RunCMD Fail:C:\Tools\Reboot.bat
+05:27:18_ExitAPP_Fail
+05:27:14_ExitAPP_Start
+05:26:27_EnterGame RebootRemote Fail
+05:25:51_StartNikkeLauncher_WhileForceBreak
+05:25:33_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+05:24:15_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+05:22:57_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+05:20:56_RunCMD cmd: C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+05:20:38_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+05:19:19_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+05:18:00_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+05:16:42_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+05:14:42_RunCMD cmd: C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+05:14:16_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+05:12:57_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+05:11:39_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+05:10:21_RunCMD Fail:C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+05:09:20_EnterGame_StartNikkeLauncher
+05:08:51_Buy_BuyPVP
+05:05:22_EnterGame_StartGame
+05:05:17_EnterGame_StartNikkeLauncherEnter
+05:04:18_RunCMD cmd: C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+05:04:10_EnterGame_StartNikkeLauncher
+05:04:01_OpenRemote Click-ASUS-BX303U
+05:03:50_OpenRemote ClickRemote
+05:02:24_Buy_BuyDiamond
+05:00:11_Buy_BuyNormal again
+04:59:52_Buy_BuyNormal
+04:59:32_Buy_Start
+04:58:08_MoneyBuy_StartMouthly
+04:57:45_MoneyBuy_StartWeekly
+04:57:21_MoneyBuy_StartDaily
+04:52:37_PVPchampion_Complete
+04:49:53_PVP_Champion
+04:48:58_PVProokie_WhileForceBreak
+04:44:40_PVP_Rookie
+04:43:05_PVP_GetReward
+04:41:35_FrontlineBaseRecycleRoom_Sup start
+04:40:58_FrontlineBaseRecycleRoom_Def start
+04:40:22_FrontlineBaseRecycleRoom_Att start
+04:39:47_FrontlineBaseRecycleRoom_Abnormal start
+04:39:11_FrontlineBaseRecycleRoom_Pilgirm start
+04:38:35_FrontlineBaseRecycleRoom_Tetra start
+04:37:59_FrontlineBaseRecycleRoom_Missilis start
+04:37:17_detect Enter_recycle_room
+04:37:13_[pic_click][wait][04:37:13] Failed: 1753454523555.png
+04:36:47_[pic_click][wait][04:36:47] Failed: 1753454920453.png
+04:35:23_unknown stage
+04:35:22_[pic_click][wait][04:35:22] Failed: 1753454475275.png
+04:34:56_[pic_click][wait][04:34:56] Failed: 1753454523555.png
+04:34:29_[pic_click][wait][04:34:29] Failed: 1753454920453.png
+04:33:58_FrontlineBaseRecycleRoom_Elysion start
+04:33:58_FrontlineBaseRecycleRoom_Start
+04:33:41_Friend_SendGift
+04:33:16_GetRewardDefense_Start
+04:32:32_GetRewardDefense_Start
+04:31:55_GetRewardDefense_GetResourceQuick
+04:30:59_FrontlineBaseGetHeartStep_WhileForceBreak
+04:30:55_FrontlineBase_PeopleCheck fail
+04:30:46_FrontlineBase_GetHeartStep
+04:30:42_FrontlineBase_PeopleCheck fail
+04:30:34_FrontlineBase_GetHeartStep
+04:30:30_FrontlineBase_PeopleCheck fail
+04:30:21_FrontlineBase_GetHeartStep
+04:30:17_FrontlineBase_PeopleCheck fail
+04:30:08_FrontlineBase_GetHeartStep
+04:30:05_FrontlineBase_PeopleCheck fail
+04:29:56_FrontlineBase_GetHeartStep
+04:29:52_FrontlineBase_PeopleCheck fail
+04:29:43_FrontlineBase_GetHeartStep
+04:29:39_FrontlineBase_PeopleCheck fail
+04:29:30_FrontlineBase_GetHeartStep
+04:29:26_FrontlineBase_PeopleCheck fail
+04:29:17_FrontlineBase_GetHeartStep
+04:29:13_FrontlineBase_PeopleCheck fail
+04:29:04_FrontlineBase_GetHeartStep
+04:29:00_FrontlineBase_PeopleCheck fail
+04:28:51_FrontlineBase_GetHeartStep
+04:28:47_FrontlineBase_PeopleCheck fail
+04:28:39_FrontlineBase_GetHeartStep
+04:28:35_FrontlineBase_PeopleCheck fail
+04:28:26_FrontlineBase_GetHeartStep
+04:28:22_FrontlineBase_PeopleCheck fail
+04:28:14_FrontlineBase_GetHeartStep
+04:26:14_FrontlineBase_GetHeartEnter
+04:26:09_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\Nikke_FrontlineBaseGetHeart_2026-08-31_Log.txt not exists.
+04:25:14_FrontlineBaseGetHeartStep_WhileForceBreak
+04:25:11_FrontlineBase_PeopleCheck fail
+04:25:02_FrontlineBase_GetHeartStep
+04:24:58_FrontlineBase_PeopleCheck fail
+04:24:50_FrontlineBase_GetHeartStep
+04:24:46_FrontlineBase_PeopleCheck fail
+04:24:37_FrontlineBase_GetHeartStep
+04:23:58_FrontlineBase_PeopleCheck
+04:23:53_FrontlineBase_GetHeartStep
+04:23:02_FrontlineBase_PeopleCheck
+04:22:58_FrontlineBase_GetHeartStep
+04:22:21_FrontlineBase_PeopleCheck
+04:22:17_FrontlineBase_GetHeartStep
+04:21:40_FrontlineBase_PeopleCheck
+04:21:36_FrontlineBase_GetHeartStep
+04:20:58_FrontlineBase_PeopleCheck
+04:20:54_FrontlineBase_GetHeartStep
+04:20:04_FrontlineBase_PeopleCheck
+04:20:00_FrontlineBase_GetHeartStep
+04:19:21_FrontlineBase_PeopleCheck
+04:19:17_FrontlineBase_GetHeartStep
+04:18:40_FrontlineBase_PeopleCheck
+04:18:36_FrontlineBase_GetHeartStep
+04:17:59_FrontlineBase_PeopleCheck
+04:17:55_FrontlineBase_GetHeartStep
+04:17:14_FrontlineBase_PeopleCheck
+04:17:10_FrontlineBase_GetHeartStep
+04:14:15_FrontlineBase_GetHeartEnter
+04:14:09_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\Nikke_FrontlineBaseGetHeart_2026-08-31_Log.txt not exists.
+04:14:09_FrontlineBaseGetHeart_Start
+04:14:04_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\Nikke_NikkeBaseMission_2026-08-31_Log.txt Invalid semaphore action: SetOff not found
+04:11:54_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\Nikke_NikkeBaseMission_2026-08-31_Log.txt not exists.
+04:09:43_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\Nikke_NikkeBaseMission_2026-08-31_Log.txt not exists.
+04:09:43_FrontlineBase_Mission-Set-off
+04:07:24_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\Nikke_NikkeBaseMission_2026-08-31_Log.txt not exists.
+04:04:26_EnterGame_StartGame
+04:04:22_EnterGame_StartNikkeLauncherEnter
+04:03:25_RunCMD cmd: C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+04:03:23_EnterGame_StartNikkeLauncher
+04:03:14_OpenRemote Click-ASUS-BX303U
+04:03:03_OpenRemote ClickRemote
+04:02:16_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\Nikke_NikkeBaseMission_2026-08-31_Log.txt not exists.
+04:02:16_FrontlineBase_MissionComplete
+04:02:16_Nikke_Start. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+04:02:16_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\RemoteRun_lock.txt created.
+04:02:16_Semaphore released. Proceeding with execution.
+04:01:16_Semaphore detected, waiting for it to be released...
+04:01:16_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\RemoteRun_lock.txt wait.

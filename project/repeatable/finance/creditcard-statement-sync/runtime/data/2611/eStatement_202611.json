@@ -1,0 +1,20 @@
+[
+  {"date":"2026-10-18","merchant":"匯豐信用卡現金回饋自動折抵","amount":86,"card":"匯豐信用卡","category":"非薪水收入","confidence":"high"},
+  {"date":"2026-10-18","merchant":"連加*紅茶幫-麻豆中山","amount":-90,"card":"匯豐信用卡","category":"吃飯","confidence":"high"},
+  {"date":"2026-10-21","merchant":"連加*麥當勞","amount":-379,"card":"匯豐信用卡","category":"吃飯","confidence":"high"},
+  {"date":"2026-10-29","merchant":"連加*桶江軍(尊賢店)","amount":-180,"card":"匯豐信用卡","category":"吃飯","confidence":"medium"},
+  {"date":"2026-10-31","merchant":"連加*兩良紅茶","amount":-30,"card":"匯豐信用卡","category":"吃飯","confidence":"high"},
+  {"date":"2026-11-01","merchant":"連加*麥當勞","amount":-452,"card":"匯豐信用卡","category":"吃飯","confidence":"high"},
+  {"date":"2026-11-07","merchant":"中油Pay-豐裕加油站","amount":-126,"card":"匯豐信用卡","category":"交通","confidence":"high"},
+  {"date":"2026-11-08","merchant":"連加*麥當勞","amount":-97,"card":"匯豐信用卡","category":"吃飯","confidence":"high"},
+  {"date":"2026-11-10","merchant":"連加*LINE Store","amount":-42,"card":"匯豐信用卡","category":"娛樂","confidence":"low"},
+  {"date":"2026-11-13","merchant":"STEAM PURCHASE","amount":-754,"card":"匯豐信用卡","category":"娛樂","confidence":"high"},
+  {"date":"2026-11-13","merchant":"國外交易手續費(Steam)","amount":-11,"card":"匯豐信用卡","category":"帳單","confidence":"high"},
+  {"date":"2026-11-13","merchant":"連加*麥當勞","amount":-179,"card":"匯豐信用卡","category":"吃飯","confidence":"high"},
+  {"date":"2026-11-13","merchant":"街口電支-博客來","amount":-350,"card":"匯豐信用卡","category":"娛樂","confidence":"low"},
+  {"date":"2026-11-14","merchant":"連加*歐特儀股份有限公司","amount":-60,"card":"匯豐信用卡","category":"其他","confidence":"low"},
+  {"date":"2026-11-14","merchant":"連加*關渡宮金紙服務處","amount":-100,"card":"匯豐信用卡","category":"其他","confidence":"low"},
+  {"date":"2026-11-16","merchant":"台電電費","amount":-4383,"card":"匯豐信用卡","category":"帳單","confidence":"high"},
+  {"date":"2026-11-17","merchant":"ANTHROPIC*CLAUDESUB","amount":-630,"card":"匯豐信用卡","category":"帳單","confidence":"high"},
+  {"date":"2026-11-17","merchant":"國外交易手續費(Anthropic)","amount":-9,"card":"匯豐信用卡","category":"帳單","confidence":"high"}
+]

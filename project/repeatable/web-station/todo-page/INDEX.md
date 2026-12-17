@@ -1,0 +1,18 @@
+# Todo Page — INDEX
+
+> **持續專案**：NAS `\\192.168.14.14\web` 上的待辦頁（網址 `http://192.168.14.14:8001`）。
+> 建立 2026-10-28｜狀態 active｜目前階段：**只記錄現況，不修改**
+> 上層總綱：[`../overview/`](../overview/INDEX.md)
+
+| 檔案 | 放什麼 | 什麼時候讀 |
+|---|---|---|
+| `requirements-raw.md` | 使用者原話 | 需求有歧義時 |
+| `agent/AGENT.md` | 新 session 進入點＋紅線 | 每個新 session 第一份 |
+| `agent/PROJECT.md` | **現況記錄**（實測／推測分開） | 要回答或動手前 |
+| `runtime/RESUME.md` | 進度、待確認事項 | 想知道做到哪 |
+| `runtime/PROCESS_LOG.md` | 逐 session 紀錄 | 追溯決定 |
+
+## 程式與資料位置
+
+- 線上程式：`\\192.168.14.14\web\todo-app\`（現役）、`\\192.168.14.14\web\ipad-todo-app\`（舊版）。
+- 本機：`C:\ClaudeCode\work-script\ipad-todo-app\` 存在（未盤點）；`todo-app` 沒有同名的本機資料夾。

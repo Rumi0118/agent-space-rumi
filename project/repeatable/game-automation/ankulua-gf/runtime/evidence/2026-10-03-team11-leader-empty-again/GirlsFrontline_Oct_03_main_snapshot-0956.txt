@@ -1,0 +1,87 @@
+2026 Oct 03 00:55:37 x--- BackToTitle, Use Time: 8min 42sec
+2026 Oct 03 00:46:41 Mission Enter: Mission: 81 ,diff: 3
+2026 Oct 03 00:46:41 Mission Start: 81n, today: 1/5
+2026 Oct 03 00:46:41 x -- Mission 81n, Use Time: 34min 20sec
+2026 Oct 03 00:46:41 x--- Snapshot Alert with time: GFMissionTeamInStartfail_0046
+2026 Oct 03 00:46:35 GFMissionTeamIn, Use Time: 2min 30sec
+2026 Oct 03 00:46:35 x--- Snapshot: GFMissionTeamInStartTimeout
+2026 Oct 03 00:45:12 GFMissionTeamIn Start Mission
+2026 Oct 03 00:45:12 x--- Snapshot: GFMissionTeamInTimeout
+2026 Oct 03 00:44:05 GFMissionTeamIn Start, TeamIn: Team10.png
+2026 Oct 03 00:44:05 GFMissionTeamClick, Use Time: 9min 34sec
+2026 Oct 03 00:44:05 x--- Snapshot: TeamClickFail
+2026 Oct 03 00:43:59 GFMissionLongClick, Use Time: 1min 19sec
+2026 Oct 03 00:43:59 x--- Snapshot: GFMissionLongClickFail
+2026 Oct 03 00:42:24 GFMissionLongClick, Use Time: 1min 19sec
+2026 Oct 03 00:42:24 x--- Snapshot: GFMissionLongClickFail
+2026 Oct 03 00:40:48 GFMissionLongClick, Use Time: 1min 18sec
+2026 Oct 03 00:40:48 x--- Snapshot: GFMissionLongClickFail
+2026 Oct 03 00:39:14 GFMissionLongClick, Use Time: 1min 18sec
+2026 Oct 03 00:39:14 x--- Snapshot: GFMissionLongClickFail
+2026 Oct 03 00:37:40 GFMissionLongClick, Use Time: 1min 18sec
+2026 Oct 03 00:37:40 x--- Snapshot: GFMissionLongClickFail
+2026 Oct 03 00:36:06 GFMissionLongClick, Use Time: 1min 19sec
+2026 Oct 03 00:36:06 x--- Snapshot: GFMissionLongClickFail
+2026 Oct 03 00:34:31 GFMissionTeamIn, Use Time: 1min 6sec
+2026 Oct 03 00:34:31 x--- Snapshot: GFMissionTeamInTimeout
+2026 Oct 03 00:33:25 GFMissionTeamIn Start, TeamIn: Team9.png
+2026 Oct 03 00:33:25 GFMissionTeamClick, Use Time: 9min 35sec
+2026 Oct 03 00:33:25 x--- Snapshot: TeamClickFail
+2026 Oct 03 00:33:20 GFMissionLongClick, Use Time: 1min 19sec
+2026 Oct 03 00:33:20 x--- Snapshot: GFMissionLongClickFail
+2026 Oct 03 00:31:45 GFMissionLongClick, Use Time: 1min 18sec
+2026 Oct 03 00:31:45 x--- Snapshot: GFMissionLongClickFail
+2026 Oct 03 00:30:10 GFMissionLongClick, Use Time: 1min 20sec
+2026 Oct 03 00:30:10 x--- Snapshot: GFMissionLongClickFail
+2026 Oct 03 00:28:34 GFMissionLongClick, Use Time: 1min 18sec
+2026 Oct 03 00:28:34 x--- Snapshot: GFMissionLongClickFail
+2026 Oct 03 00:26:59 GFMissionLongClick, Use Time: 1min 18sec
+2026 Oct 03 00:26:59 x--- Snapshot: GFMissionLongClickFail
+2026 Oct 03 00:25:24 GFMissionLongClick, Use Time: 1min 17sec
+2026 Oct 03 00:25:24 x--- Snapshot: GFMissionLongClickFail
+2026 Oct 03 00:23:50 x--- Snapshot: ChangeQuickBackError
+2026 Oct 03 00:21:41 x--- Snapshot: Wait_ChangeTeamCheck.png_0021
+2026 Oct 03 00:21:35 x--- Snapshot: RetireOnlyShow
+2026 Oct 03 00:18:46 ChangeInSpe: ChangeGunG11in.png
+2026 Oct 03 00:17:29 ChangeInSpe: ChangeGunHK416in.png
+2026 Oct 03 00:16:06 Change Team Reset
+2026 Oct 03 00:16:06 x--- Snapshot Alert with time: GFChange3Fail_0016
+2026 Oct 03 00:15:18 ChangeInSpe: GunChangeTeam10Leader.png
+2026 Oct 03 00:13:59 Change Team
+2026 Oct 03 00:13:39 Change Team ChangeQuick
+2026 Oct 03 00:12:21 Mission Enter: Mission: 81 ,diff: 3
+2026 Oct 03 00:12:21 Mission Start: 81n, today: 1/5
+2026 Oct 03 00:12:21 x -- Mission 81n, Use Time: 11min 28sec
+2026 Oct 03 00:12:21 Today Fight: 3 ,Mission 81n Fight: 1 ,Friend Call: 0
+2026 Oct 03 00:12:21 Check Mission In Battle
+2026 Oct 03 00:12:15 RemainCheck, Use Time: 3min 30sec
+2026 Oct 03 00:12:15 MissionRemainCheck tmp: 15, Result: 1
+2026 Oct 03 00:07:47 x--- Snapshot: MissionTeamOutResult
+2026 Oct 03 00:07:02 MissionTeamOut
+2026 Oct 03 00:06:57 FillBattleTeam: MissionStep.png
+2026 Oct 03 00:06:17 GFMissionTeamIn, Use Time: 0min 37sec
+2026 Oct 03 00:05:58 GFMissionTeamIn Start Mission
+2026 Oct 03 00:05:54 x--- Snapshot: Team10.png
+2026 Oct 03 00:05:40 GFMissionTeamIn Start, TeamIn: Team10.png
+2026 Oct 03 00:05:26 GFMissionTeamIn, Use Time: 0min 17sec
+2026 Oct 03 00:05:23 x--- Snapshot: Team9.png
+2026 Oct 03 00:05:09 GFMissionTeamIn Start, TeamIn: Team9.png
+2026 Oct 03 00:03:51 ChangeInSpe: GunChangeTeam10Leader.png
+2026 Oct 03 00:02:32 Change Team
+2026 Oct 03 00:02:15 Change Team ChangeQuick
+2026 Oct 03 00:00:53 Mission Enter: Mission: 81 ,diff: 3
+2026 Oct 03 00:00:53 Mission Start: 81n, today: 0/5
+2026 Oct 03 00:00:30 Day change, force stop mission loop.
+2026 Oct 03 00:00:08 Day change, force stop mission loop.
+2026 Oct 03 00:00:07  ---------------------- 
+2026 Oct 03 00:00:07 Today Friend Call: 0/20
+2026 Oct 03 00:00:07 Today white Fight: 0/4
+2026 Oct 03 00:00:07 Today 81n Fight: 0/5
+2026 Oct 03 00:00:07 Today 66 Fight: 0/4
+2026 Oct 03 00:00:07 Today 52 Fight: 0/6
+2026 Oct 03 00:00:07 Today Limit Fight: 0/0
+2026 Oct 03 00:00:07 Today Fight: 0
+2026 Oct 03 00:00:07  ---------------------- 
+2026 Oct 03 00:00:07 ==============================AutoMissionGo Start
+2026 Oct 03 00:00:07 BackupMissionGo, Use Time: 0min 47sec
+2026 Oct 03 00:00:07 AutoBackupMission Running Disable

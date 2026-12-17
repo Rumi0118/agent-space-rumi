@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>未來構想</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.g{display:grid;grid-template-columns:380px 32px 1fr;margin-top:16px;align-items:start}
+.ph{width:380px;height:507px}
+.badge{display:inline-block;background:#ea580c;color:#fff;font-size:20px;font-weight:800;padding:4px 16px;border-radius:20px}
+.cmp{display:grid;grid-template-columns:.85fr 46px 1.15fr;align-items:stretch;margin-bottom:16px}
+.run{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;margin-top:6px}
+.rc{border-radius:8px;padding:6px 11px;font-size:18px;font-weight:700;border:2px solid var(--k);background:var(--b);color:#0f172a}
+.rc.n{border-style:dashed}
+.run i{display:block;width:0;height:0;border-left:11px solid #64748b;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.bx{border-radius:12px;padding:14px 18px;font-size:19px;line-height:1.55}
+.bx h3{font-size:24px;margin-bottom:6px}
+.now{background:#eff6ff;border:3px solid #2563eb}
+.now h3{color:#2563eb}
+.fut{background:#fff7ed;border:3px dashed #ea580c}
+.fut h3{color:#ea580c}
+.mid{display:flex;align-items:center;justify-content:center}
+.mid i{display:block;width:0;height:0;border-left:22px solid #ea580c;border-top:17px solid transparent;border-bottom:17px solid transparent}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.chip{background:#fff;border:2px dashed #ea580c;border-radius:8px;padding:3px 9px;font-size:17px;font-weight:700}
+.chain i{display:block;width:0;height:0;border-left:10px solid #ea580c;border-top:7px solid transparent;border-bottom:7px solid transparent}
+ol{list-style:none;counter-reset:c;font-size:19px;line-height:1.5}
+ol li{counter-increment:c;display:flex;gap:12px;align-items:flex-start;padding:7px 0}
+ol li:before{content:counter(c);flex:none;width:32px;height:32px;border-radius:50%;background:#ea580c;color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+ol small{display:block;color:#64748b;font-size:15px}
+</style></head>
+<body><div class="card" style="--c:#ea580c">
+<div class="hd"><div><h1>未來構想：球閥換電磁閥，交給 Home Assistant</h1><div class="sub">陽台儲水排水系統 · 運行與配置說明 · <span class="badge">構想階段：尚未選型、未購買、未施工</span></div></div><div class="pg">5 / 5</div></div>
+
+<div class="g">
+ <div class="cap">
+  <div class="photo ph"><img src="../../photos/2026-09-12-04-drip-line-ball-valve.jpg">
+   <div class="pin f" style="left:67%;top:75%">?</div><div class="tag l" style="left:67%;top:75%">預定換裝位置（構想）</div></div>
+  <div class="note" style="margin-top:14px">◌ 照片為現況（手動兩分球閥）；橘色虛線標示的是構想中的換裝位置，實際能否原位換裝尚未評估</div>
+ </div>
+ <div></div>
+ <div>
+  <div class="cmp">
+   <div class="bx now"><h3>現況（已運作）</h3>兩分球閥，<b>手動</b>開關進水。<br>開關時間不固定，靠人記得去開、去關。<br><small style="font-size:16px;color:#475569">fishtank 記載：忘記關 = 一天換掉兩倍以上水量</small></div>
+   <div class="mid"><i></i></div>
+   <div class="bx fut"><h3>構想（尚未施工）</h3>由 Home Assistant 控制開關，用排程或遠端觸發換水：
+    <div class="chain"><span class="chip">Home Assistant</span><i></i><span class="chip">控制模組（待選型）</span><i></i><span class="chip">電磁閥（待選型）</span></div>
+   </div>
+  </div>
+  <div class="panel" style="--c:#ea580c">
+   <h3>落地前要先確認</h3>
+   <ol>
+    <li><div>現有球閥位置能否原位換裝<small>供電、防水、安裝空間</small></div></li>
+    <li><div>HA 端需要什麼控制模組（例如繼電器）<small>目前 HA 沒有任何水閥控制能力（2026-09-12 使用者確認）</small></div></li>
+    <li><div>排水端要可靠，否則自動進水有淹水風險<small>fishtank 專案記載：自動進水前須先確認排水端不會堵塞；本系統已有溢流孔與水位偵測抽水（第 3 張）</small></div></li>
+    <li><div>選型定案後，裝置規格登記到 home-devices 專案<small>不記在本專案；自動化流程放 home-assistant-maintain</small></div></li>
+   </ol>
+  </div>
+  <div class="panel" style="margin-top:16px;--c:#0f172a">
+   <h3>改裝後整套怎麼運行（示意）</h3>
+   <div class="run">
+    <span class="rc n" style="--k:#ea580c;--b:#fff7ed">HA 排程／遠端</span><i></i>
+    <span class="rc n" style="--k:#ea580c;--b:#fff7ed">電磁閥開啟</span><i></i>
+    <span class="rc" style="--k:#2563eb;--b:#eff6ff">10 吋過濾</span><i></i>
+    <span class="rc" style="--k:#2563eb;--b:#eff6ff">滴到過濾槽白棉</span><i></i>
+    <span class="rc" style="--k:#0d9488;--b:#f0fdfa">溢流孔</span><i></i>
+    <span class="rc" style="--k:#0d9488;--b:#f0fdfa">水位偵測抽水</span><i></i>
+    <span class="rc" style="--k:#16a34a;--b:#f0fdf4">陽台水盆／水桶</span>
+   </div>
+   <p style="font-size:15px;color:#64748b;margin-top:10px">橘色虛線＝新增（構想）；實線＝現有設備，不需要改動</p>
+  </div>
+ </div>
+</div>
+
+<div class="ft"><span class="lg"><span class="sw f"></span>橘色虛線＝構想，不是現況</span><span class="src">實景：runtime/photos/ 04 · 整理 2026-09-25</span></div>
+</div></body></html>

@@ -1,0 +1,25 @@
+def AttachScanTrialNew(n=12):
+    # items/todo-weapon-attachment-value-filter-1208 第 4 步：唯讀試抓。只點格子選取並拍畫面，
+    # 不點鎖定開關／快速解鎖／鎖定方案／精調／詳情／拆解／合成。座標出處＝item 12-09 探查段。
+    common.savelog(1,'AttachScan','Start n=%d' % n)
+    BackTitle()
+    click(Location(163,832))   # 大廳左下 NOXR 圖示
+    sleep(4)
+    click(Location(627,442))   # 智慧導航投影 → 倉庫
+    sleep(4)
+    click(Location(134,380))   # 側欄「武器配件」
+    sleep(4)
+    common.CapturePic("AttachScanList")
+    _xs = [273,392,511,631,750,869,989,1108,1228]
+    _ys = [235,355]
+    _k = 0
+    for _y in _ys:
+        for _x in _xs:
+            if _k >= n:
+                break
+            click(Location(_x,_y))
+            sleep(2)
+            _k = _k + 1
+            common.CapturePic("AttachScan%02d" % _k)
+    common.savelog(1,'AttachScan','End captured=%d' % _k)
+    BackTitle()

@@ -1,0 +1,278 @@
+2026 Oct 01 13:19:59 CancelSet Start
+2026 Oct 01 13:19:51 GFTitle LV4
+2026 Oct 01 13:19:40 GFTitle Round 8
+2026 Oct 01 13:19:40 CancelSet End
+2026 Oct 01 13:19:34 CancelSet Start
+2026 Oct 01 13:19:34 GFHelpMode End
+2026 Oct 01 13:19:26 GFHelpMode Start
+2026 Oct 01 13:19:21 CancelSet End
+2026 Oct 01 13:19:16 CancelSet Start
+2026 Oct 01 13:18:56 GFTitle LV4
+2026 Oct 01 13:18:44 GFTitle Round 7
+2026 Oct 01 13:18:44 CancelSet End
+2026 Oct 01 13:18:38 CancelSet Start
+2026 Oct 01 13:18:38 GFHelpMode End
+2026 Oct 01 13:18:30 GFHelpMode Start
+2026 Oct 01 13:18:25 CancelSet End
+2026 Oct 01 13:18:19 CancelSet Start
+2026 Oct 01 13:18:13 GFTitle LV4
+2026 Oct 01 13:18:01 GFTitle Round 6
+2026 Oct 01 13:18:01 CancelSet End
+2026 Oct 01 13:17:55 CancelSet Start
+2026 Oct 01 13:17:55 GFHelpMode End
+2026 Oct 01 13:17:48 GFHelpMode Start
+2026 Oct 01 13:17:38 GFTitle Round 5
+2026 Oct 01 13:17:37 CancelSet End
+2026 Oct 01 13:17:32 CancelSet Start
+2026 Oct 01 13:17:31 GFHelpMode End
+2026 Oct 01 13:17:25 GFHelpMode Start
+2026 Oct 01 13:17:15 GFTitle Round 4
+2026 Oct 01 13:17:15 CancelSet End
+2026 Oct 01 13:17:09 CancelSet Start
+2026 Oct 01 13:17:09 GFHelpMode End
+2026 Oct 01 13:17:02 GFHelpMode Start
+2026 Oct 01 13:16:52 GFTitle Round 3
+2026 Oct 01 13:16:52 CancelSet End
+2026 Oct 01 13:16:46 CancelSet Start
+2026 Oct 01 13:16:46 GFHelpMode End
+2026 Oct 01 13:16:40 GFHelpMode Start
+2026 Oct 01 13:16:29 GFTitle Round 2
+2026 Oct 01 13:16:29 CancelSet End
+2026 Oct 01 13:16:22 CancelSet Start
+2026 Oct 01 13:16:22 GFHelpMode End
+2026 Oct 01 13:16:15 GFHelpMode Start
+2026 Oct 01 13:16:05 GFTitle Round 1
+2026 Oct 01 13:16:05 CancelSet End
+2026 Oct 01 13:15:59 CancelSet Start
+2026 Oct 01 13:15:59 GFHelpMode End
+2026 Oct 01 13:15:52 GFHelpMode Start
+2026 Oct 01 13:15:40 GFTitle Start
+2026 Oct 01 13:15:25 Mission Enter: Mission: 52 ,diff: 2
+2026 Oct 01 13:15:25 Mission Start: 52, today: 1/6
+2026 Oct 01 13:15:25 LogFileCount: MissionAutoCount52=1
+2026 Oct 01 13:15:25 LogFileCount: TodayFight=3
+2026 Oct 01 13:15:24 LogFileCount: MissionAutoCount52=1
+2026 Oct 01 13:15:24 x -- Mission 52, Use Time: 52min 42sec
+2026 Oct 01 13:15:24 x--- Snapshot Alert with time: GFMissionTeamInStartfail_1315
+2026 Oct 01 13:15:18 GFMissionTeamIn, Use Time: 2min 21sec
+2026 Oct 01 13:15:18 x--- Snapshot: GFMissionTeamInStartTimeout
+2026 Oct 01 13:14:59 CancelSet End
+2026 Oct 01 13:14:53 CancelSet Start
+2026 Oct 01 13:14:50 GFMissionTeamIn Mission Start
+2026 Oct 01 13:14:37 CancelSet End
+2026 Oct 01 13:14:31 CancelSet Start
+2026 Oct 01 13:14:28 GFMissionTeamIn Mission Start
+2026 Oct 01 13:14:14 CancelSet End
+2026 Oct 01 13:14:08 CancelSet Start
+2026 Oct 01 13:14:05 GFMissionTeamIn Mission Start
+2026 Oct 01 13:14:05 GFMissionTeamIn Start Mission
+2026 Oct 01 13:14:04 x--- Snapshot: GFMissionTeamInTimeout
+2026 Oct 01 13:12:57 GFMissionTeamIn Start, TeamIn: Team1.png
+2026 Oct 01 13:12:56 GFMissionTeamClick, Use Time: 11min 40sec
+2026 Oct 01 13:12:56 x--- Snapshot: TeamClickFail
+2026 Oct 01 13:12:50 GFMissionLongClick, Use Time: 1min 39sec
+2026 Oct 01 13:12:50 x--- Snapshot: GFMissionLongClickFail
+2026 Oct 01 13:10:52 GFMissionLongClick, Use Time: 1min 37sec
+2026 Oct 01 13:10:51 x--- Snapshot: GFMissionLongClickFail
+2026 Oct 01 13:08:54 GFMissionLongClick, Use Time: 1min 35sec
+2026 Oct 01 13:08:54 x--- Snapshot: GFMissionLongClickFail
+2026 Oct 01 13:06:59 GFMissionLongClick, Use Time: 1min 35sec
+2026 Oct 01 13:06:59 x--- Snapshot: GFMissionLongClickFail
+2026 Oct 01 13:05:05 GFMissionLongClick, Use Time: 1min 36sec
+2026 Oct 01 13:05:05 x--- Snapshot: GFMissionLongClickFail
+2026 Oct 01 13:03:10 GFMissionLongClick, Use Time: 1min 35sec
+2026 Oct 01 13:03:10 x--- Snapshot: GFMissionLongClickFail
+2026 Oct 01 13:01:16 GFMissionTeamClick
+2026 Oct 01 13:01:16 GFMissionTeamIn, Use Time: 1min 7sec
+2026 Oct 01 13:01:16 x--- Snapshot: GFMissionTeamInTimeout
+2026 Oct 01 13:00:09 GFMissionTeamIn Start, TeamIn: Team2.png
+2026 Oct 01 13:00:08 GFMissionTeamClick, Use Time: 11min 56sec
+2026 Oct 01 13:00:08 x--- Snapshot: TeamClickFail
+2026 Oct 01 13:00:02 GFMissionLongClick, Use Time: 1min 37sec
+2026 Oct 01 13:00:02 x--- Snapshot: GFMissionLongClickFail
+2026 Oct 01 12:48:12 GFMissionTeamClick
+2026 Oct 01 12:48:11 x--- Snapshot: ChangeQuickBackError
+2026 Oct 01 12:46:14 ExistClickRandom: Back.png
+2026 Oct 01 12:45:54 WaitClickRandom: ChangeTeamCheck.png
+2026 Oct 01 12:45:01 WaitClickRandom: RetireOnlyShowCheck.png
+2026 Oct 01 12:44:53 WaitClickRandom: Retire5Star.png
+2026 Oct 01 12:44:49 WaitClickRandom: RetireSearchNameCheck.png
+2026 Oct 01 12:44:45 WaitClickRandom: RetireSearchNameCheck.png
+2026 Oct 01 12:44:35 ExistClickAway: RetireSearchNameBlockClear.png, away X:605 Y:359
+2026 Oct 01 12:44:30 x--- Snapshot: Wait_RetireSearchName.png_1244
+2026 Oct 01 12:44:17 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_1244
+2026 Oct 01 12:44:08 WaitClickRandom: RetireSearchName.png
+2026 Oct 01 12:44:03 WaitClickRandom: RetireAssRIFLE.png
+2026 Oct 01 12:43:55 WaitClickRandom: RetireOnlyShow.png
+2026 Oct 01 12:43:48 WaitClickRandom: RetireOnlyShowReset.png
+2026 Oct 01 12:43:42 WaitClickRandom: RetireOnlyShow.png
+2026 Oct 01 12:43:39 WaitClickRandom: RetireSearchNameBlockClear.png
+2026 Oct 01 12:43:34 WaitClickRandom: RetireSearchName.png
+2026 Oct 01 12:43:23 ChangeTeamPOS Click: 1
+2026 Oct 01 12:43:15 WaitClickRandom: Team10.png
+2026 Oct 01 12:42:13 WaitClickRandom: ChangeTeamCheck.png
+2026 Oct 01 12:41:16 WaitClickRandom: RetireOnlyShowCheck.png
+2026 Oct 01 12:41:09 WaitClickRandom: Retire5Star.png
+2026 Oct 01 12:41:04 WaitClickRandom: RetireSearchNameCheck.png
+2026 Oct 01 12:41:00 WaitClickRandom: RetireSearchNameCheck.png
+2026 Oct 01 12:40:49 ExistClickAway: RetireSearchNameBlockClear.png, away X:581 Y:357
+2026 Oct 01 12:40:45 x--- Snapshot: Wait_RetireSearchName.png_1240
+2026 Oct 01 12:40:33 x--- Snapshot: Wait_RetireSearchNameBlockClear.png_1240
+2026 Oct 01 12:40:24 WaitClickRandom: RetireSearchName.png
+2026 Oct 01 12:40:21 WaitClickRandom: RetireAssRIFLE.png
+2026 Oct 01 12:40:14 WaitClickRandom: RetireOnlyShow.png
+2026 Oct 01 12:40:07 WaitClickRandom: RetireOnlyShowReset.png
+2026 Oct 01 12:40:02 WaitClickRandom: RetireOnlyShow.png
+2026 Oct 01 12:39:58 WaitClickRandom: RetireSearchNameBlockClear.png
+2026 Oct 01 12:39:53 WaitClickRandom: RetireSearchName.png
+2026 Oct 01 12:39:40 ChangeTeamPOS Click: 5
+2026 Oct 01 12:39:29 WaitClickRandom: Team9.png
+2026 Oct 01 12:38:35 WaitClickRandom: ChangeTeamCheck.png
+2026 Oct 01 12:38:27 ChangeInSpe: ChangeGunG11in.png
+2026 Oct 01 12:38:27 WaitClickRandom: ChangeGunG11in.png
+2026 Oct 01 12:38:23 GetmatchScore: ChangeGunG11in.png,Score: 0.99997764825821
+2026 Oct 01 12:37:39 WaitClickRandom: RetireOnlyShowCheck.png
+2026 Oct 01 12:37:29 WaitClickRandom: RetireAssRIFLE.png
+2026 Oct 01 12:37:23 WaitClickRandom: RetireOnlyShow.png
+2026 Oct 01 12:37:16 WaitClickRandom: RetireOnlyShowReset.png
+2026 Oct 01 12:37:12 WaitClickRandom: RetireOnlyShow.png
+2026 Oct 01 12:37:09 WaitClickRandom: RetireSearchNameBlockClear.png
+2026 Oct 01 12:37:05 WaitClickRandom: RetireSearchName.png
+2026 Oct 01 12:36:54 ChangeTeamPOS Click: 1
+2026 Oct 01 12:36:44 WaitClickRandom: Team2.png
+2026 Oct 01 12:36:30 WaitClickRandom: ChangeTeamCheck.png
+2026 Oct 01 12:36:23 ChangeInSpe: ChangeGunHK416in.png
+2026 Oct 01 12:36:23 WaitClickRandom: ChangeGunHK416in.png
+2026 Oct 01 12:36:19 GetmatchScore: ChangeGunHK416in.png,Score: 0.99999487400055
+2026 Oct 01 12:35:42 WaitClickRandom: RetireOnlyShowCheck.png
+2026 Oct 01 12:35:32 WaitClickRandom: RetireAssRIFLE.png
+2026 Oct 01 12:35:24 WaitClickRandom: RetireOnlyShow.png
+2026 Oct 01 12:35:16 WaitClickRandom: RetireOnlyShowReset.png
+2026 Oct 01 12:35:09 WaitClickRandom: RetireOnlyShow.png
+2026 Oct 01 12:35:04 WaitClickRandom: RetireSearchNameBlockClear.png
+2026 Oct 01 12:34:57 WaitClickRandom: RetireSearchName.png
+2026 Oct 01 12:34:44 ChangeTeamPOS Click: 5
+2026 Oct 01 12:34:32 WaitClickRandom: Team1.png
+2026 Oct 01 12:34:26 Change Team Reset
+2026 Oct 01 12:34:25 x--- Snapshot Alert with time: GFChange3Fail_1234
+2026 Oct 01 12:34:15 WaitClickRandom: Team1.png
+2026 Oct 01 12:34:00 WaitClickRandom: ChangeTeamCheck.png
+2026 Oct 01 12:33:52 x--- Snapshot: GFChangeInSpeGun_GunChangeTeam2Leader.png_fail
+2026 Oct 01 12:33:46 ChangeInSpe not find: GunChangeTeam2Leader.png
+2026 Oct 01 12:33:45 GetmatchScore: GunChangeTeam2Leader.png,Score: 0
+2026 Oct 01 12:32:38 WaitClickRandom: RetireOnlyShowCheck.png
+2026 Oct 01 12:32:28 WaitClickRandom: RetireAssRIFLE.png
+2026 Oct 01 12:32:20 WaitClickRandom: RetireOnlyShow.png
+2026 Oct 01 12:32:14 WaitClickRandom: RetireOnlyShowReset.png
+2026 Oct 01 12:32:08 WaitClickRandom: RetireOnlyShow.png
+2026 Oct 01 12:32:05 WaitClickRandom: RetireSearchNameBlockClear.png
+2026 Oct 01 12:32:00 WaitClickRandom: RetireSearchName.png
+2026 Oct 01 12:31:48 ChangeTeamPOS Click: 5
+2026 Oct 01 12:31:33 Change Team
+2026 Oct 01 12:30:42 ExistClickRandom: MissionTeamEdit.png
+2026 Oct 01 12:30:36 ExistClickRandom: Team1.png
+2026 Oct 01 12:30:33 Change Team ChangeQuick
+2026 Oct 01 12:30:32 GFMissionTeamClick, Use Time: 0min 23sec
+2026 Oct 01 12:30:31 GFMissionLongClick, Use Time: 0min 4sec
+2026 Oct 01 12:30:24 ExistClickAway: MissionStep.png, away X:233 Y:545
+2026 Oct 01 12:30:09 GFMissionTeamClick
+2026 Oct 01 12:29:21 ExistClickRandom: NormalCombat.png
+2026 Oct 01 12:29:18 WaitClickRandom: Mission0002.png
+2026 Oct 01 12:29:08 ExistClickRandom: MissionEmer2.png
+2026 Oct 01 12:28:56 WaitClickRandom: Mission05.png
+2026 Oct 01 12:28:29 WaitClickRandom: MissionCombatN.png
+2026 Oct 01 12:28:25 WaitClickRandom: CombatMission.png
+2026 Oct 01 12:28:15 WaitClickRandom: CombatIcon.png
+2026 Oct 01 12:28:10 x--- BackToTitle, Use Time: 5min 12sec
+2026 Oct 01 12:28:08 GFTitle Round 8
+2026 Oct 01 12:28:08 CancelSet End
+2026 Oct 01 12:27:58 CancelSet Start
+2026 Oct 01 12:27:58 GFHelpMode End
+2026 Oct 01 12:27:44 GFHelpMode Start
+2026 Oct 01 12:27:38 CancelSet End
+2026 Oct 01 12:27:23 CancelSet Start
+2026 Oct 01 12:27:01 GFTitle LV4
+2026 Oct 01 12:27:00 ExistClickPicAll: Back.png
+2026 Oct 01 12:26:56 ExistClickRandom: Back.png
+2026 Oct 01 12:26:51 GFTitle Round 7
+2026 Oct 01 12:26:51 CancelSet End
+2026 Oct 01 12:26:40 CancelSet Start
+2026 Oct 01 12:26:39 GFHelpMode End
+2026 Oct 01 12:26:22 GFHelpMode Start
+2026 Oct 01 12:26:17 CancelSet End
+2026 Oct 01 12:26:13 CancelSet Start
+2026 Oct 01 12:26:01 GFTitle LV4
+2026 Oct 01 12:25:48 GFTitle Round 6
+2026 Oct 01 12:25:48 CancelSet End
+2026 Oct 01 12:25:40 CancelSet Start
+2026 Oct 01 12:25:40 GFHelpMode End
+2026 Oct 01 12:25:31 GFHelpMode Start
+2026 Oct 01 12:25:21 GFTitle Round 5
+2026 Oct 01 12:25:21 CancelSet End
+2026 Oct 01 12:25:13 CancelSet Start
+2026 Oct 01 12:25:13 GFHelpMode End
+2026 Oct 01 12:25:05 GFHelpMode Start
+2026 Oct 01 12:24:49 GFTitle Round 4
+2026 Oct 01 12:24:49 CancelSet End
+2026 Oct 01 12:24:41 CancelSet Start
+2026 Oct 01 12:24:41 GFHelpMode End
+2026 Oct 01 12:24:32 GFHelpMode Start
+2026 Oct 01 12:24:15 GFTitle Round 3
+2026 Oct 01 12:24:15 CancelSet End
+2026 Oct 01 12:24:09 CancelSet Start
+2026 Oct 01 12:24:08 GFHelpMode End
+2026 Oct 01 12:24:00 GFHelpMode Start
+2026 Oct 01 12:23:48 GFTitle Round 2
+2026 Oct 01 12:23:48 CancelSet End
+2026 Oct 01 12:23:42 CancelSet Start
+2026 Oct 01 12:23:42 GFHelpMode End
+2026 Oct 01 12:23:35 GFHelpMode Start
+2026 Oct 01 12:23:25 GFTitle Round 1
+2026 Oct 01 12:23:24 CancelSet End
+2026 Oct 01 12:23:18 CancelSet Start
+2026 Oct 01 12:23:18 GFHelpMode End
+2026 Oct 01 12:23:10 GFHelpMode Start
+2026 Oct 01 12:22:58 GFTitle Start
+2026 Oct 01 12:22:42 Mission Enter: Mission: 52 ,diff: 2
+2026 Oct 01 12:22:42 Mission Start: 52, today: 1/6
+2026 Oct 01 12:22:41 LogFileCount: MissionAutoCount52=1
+2026 Oct 01 12:22:41 LogFileCount: TodayFight=3
+2026 Oct 01 12:22:41 LogFileCount: MissionAutoCount52=1
+2026 Oct 01 12:22:41 x -- Mission 52, Use Time: 25min 31sec
+2026 Oct 01 12:22:41 Today Fight: 3 ,Mission 52 Fight: 1 ,Friend Call: 0
+2026 Oct 01 12:22:41 LogFileCount: BattleFriendHelpCount=0
+2026 Oct 01 12:22:40 LogFileCount: MissionAutoCount52=1
+2026 Oct 01 12:22:40 LogFileCount: TodayFight=3
+2026 Oct 01 12:22:40 LogFileCount: TodayFight=3
+2026 Oct 01 12:22:40 LogFileCount: MissionAutoCount52=1
+2026 Oct 01 12:22:39 RemainCheck, Use Time: 8min 48sec
+2026 Oct 01 12:22:39 LogFileCount: MissionStepTmpCount=1
+2026 Oct 01 12:22:39 MissionRemainCheck tmp: 13, Result: 88
+2026 Oct 01 12:22:39 LogFileCount: MissionStepTmpCount=1
+2026 Oct 01 12:22:38 MissionRemainCheckWaitFinish: 0
+2026 Oct 01 12:22:38 LogFileCount: returnnum=0
+2026 Oct 01 12:22:37 ExistClickPicAll: Mission21EndCount2.png
+2026 Oct 01 12:22:33 ExistClickRandom: Mission21EndCount2.png
+2026 Oct 01 12:22:30 GFMissionRemainCheck Loop Round----
+2026 Oct 01 12:22:30 CancelSet End
+2026 Oct 01 12:22:26 CancelSet Start
+2026 Oct 01 12:22:23 GFHelpMode End
+2026 Oct 01 12:22:15 GFHelpMode Start
+2026 Oct 01 12:21:54 ExistFindPicAll: MissionBattleEnterLoading.png
+2026 Oct 01 12:21:46 GFMissionRemainCheck Loop Round----
+2026 Oct 01 12:21:45 CancelSet End
+2026 Oct 01 12:21:41 CancelSet Start
+2026 Oct 01 12:21:40 GFHelpMode End
+2026 Oct 01 12:21:34 GFHelpMode Start
+2026 Oct 01 12:21:22 GFMissionRemainCheck Loop Round----
+2026 Oct 01 12:21:22 CancelSet End
+2026 Oct 01 12:21:18 CancelSet Start
+2026 Oct 01 12:21:17 GFHelpMode End
+2026 Oct 01 12:21:09 GFHelpMode Start
+2026 Oct 01 12:20:54 ExistFindPicAll: MissionBattleEnterLoading.png
+2026 Oct 01 12:20:47 GFMissionRemainCheck Loop Round----
+2026 Oct 01 12:20:47 CancelSet End
+2026 Oct 01 12:20:43 CancelSet Start
+2026 Oct 01 12:20:42 GFHelpMode End
+2026 Oct 01 12:20:34 GFHelpMode Start
+2026 Oct 01 12:20:03 ExistFindPicAll: MissionBattleEnterLoading.png

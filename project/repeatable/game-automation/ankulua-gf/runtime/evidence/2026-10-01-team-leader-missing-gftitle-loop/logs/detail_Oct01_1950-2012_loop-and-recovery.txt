@@ -1,0 +1,470 @@
+2026 Oct 01 20:12:51 WaitClickRandom: Mission05.png
+2026 Oct 01 20:12:30 WaitClickRandom: MissionCombatN.png
+2026 Oct 01 20:12:28 WaitClickRandom: CombatMission.png
+2026 Oct 01 20:12:21 WaitClickRandom: CombatIcon.png
+2026 Oct 01 20:12:19 x--- BackToTitle, Use Time: 416min 39sec
+2026 Oct 01 20:12:19 GFTitle Round 1
+2026 Oct 01 20:12:19 CancelSet End
+2026 Oct 01 20:12:15 CancelSet Start
+2026 Oct 01 20:12:15 GFHelpMode End
+2026 Oct 01 20:12:10 GFHelpMode Start
+2026 Oct 01 20:11:24 ExistClickAway: Desktop.png, away X:343 Y:336
+2026 Oct 01 20:11:23 ExistFindPicAll: Desktop.png
+2026 Oct 01 20:11:21 GFTitle Round 0
+2026 Oct 01 20:11:20 ExitGame end
+2026 Oct 01 20:10:28 ExitGame Start
+2026 Oct 01 20:10:28 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 01 20:10:22 CancelSet End
+2026 Oct 01 20:10:19 CancelSet Start
+2026 Oct 01 20:10:19 GFHelpMode End
+2026 Oct 01 20:10:15 GFHelpMode Start
+2026 Oct 01 20:10:08 GFTitle Round 25
+2026 Oct 01 20:10:08 CancelSet End
+2026 Oct 01 20:10:05 CancelSet Start
+2026 Oct 01 20:10:05 GFHelpMode End
+2026 Oct 01 20:10:01 GFHelpMode Start
+2026 Oct 01 20:09:54 GFTitle Round 24
+2026 Oct 01 20:09:54 CancelSet End
+2026 Oct 01 20:09:51 CancelSet Start
+2026 Oct 01 20:09:50 GFHelpMode End
+2026 Oct 01 20:09:46 GFHelpMode Start
+2026 Oct 01 20:09:40 GFTitle Round 23
+2026 Oct 01 20:09:40 CancelSet End
+2026 Oct 01 20:09:36 CancelSet Start
+2026 Oct 01 20:09:36 GFHelpMode End
+2026 Oct 01 20:09:32 GFHelpMode Start
+2026 Oct 01 20:09:27 GFTitle Round 22
+2026 Oct 01 20:09:26 CancelSet End
+2026 Oct 01 20:09:22 CancelSet Start
+2026 Oct 01 20:09:22 GFHelpMode End
+2026 Oct 01 20:09:14 GFHelpMode Start
+2026 Oct 01 20:09:05 GFTitle Round 21
+2026 Oct 01 20:09:04 CancelSet End
+2026 Oct 01 20:08:59 CancelSet Start
+2026 Oct 01 20:08:59 GFHelpMode End
+2026 Oct 01 20:08:55 GFHelpMode Start
+2026 Oct 01 20:08:49 GFTitle Round 20
+2026 Oct 01 20:08:48 CancelSet End
+2026 Oct 01 20:08:45 CancelSet Start
+2026 Oct 01 20:08:45 GFHelpMode End
+2026 Oct 01 20:08:41 GFHelpMode Start
+2026 Oct 01 20:08:35 GFTitle Round 19
+2026 Oct 01 20:08:35 CancelSet End
+2026 Oct 01 20:08:31 CancelSet Start
+2026 Oct 01 20:08:31 GFHelpMode End
+2026 Oct 01 20:08:27 GFHelpMode Start
+2026 Oct 01 20:08:20 GFTitle Round 18
+2026 Oct 01 20:08:20 CancelSet End
+2026 Oct 01 20:08:17 CancelSet Start
+2026 Oct 01 20:08:17 GFHelpMode End
+2026 Oct 01 20:08:13 GFHelpMode Start
+2026 Oct 01 20:08:08 GFTitle Round 17
+2026 Oct 01 20:08:07 CancelSet End
+2026 Oct 01 20:08:04 CancelSet Start
+2026 Oct 01 20:08:04 GFHelpMode End
+2026 Oct 01 20:07:59 GFHelpMode Start
+2026 Oct 01 20:07:53 GFTitle Round 16
+2026 Oct 01 20:07:53 CancelSet End
+2026 Oct 01 20:07:50 CancelSet Start
+2026 Oct 01 20:07:50 GFHelpMode End
+2026 Oct 01 20:07:46 GFHelpMode Start
+2026 Oct 01 20:07:39 GFTitle Round 15
+2026 Oct 01 20:07:39 CancelSet End
+2026 Oct 01 20:07:36 CancelSet Start
+2026 Oct 01 20:07:36 GFHelpMode End
+2026 Oct 01 20:07:32 GFHelpMode Start
+2026 Oct 01 20:07:25 GFTitle Round 14
+2026 Oct 01 20:07:25 CancelSet End
+2026 Oct 01 20:07:22 CancelSet Start
+2026 Oct 01 20:07:22 GFHelpMode End
+2026 Oct 01 20:07:19 GFHelpMode Start
+2026 Oct 01 20:07:12 GFTitle Round 13
+2026 Oct 01 20:07:12 CancelSet End
+2026 Oct 01 20:07:08 CancelSet Start
+2026 Oct 01 20:07:08 GFHelpMode End
+2026 Oct 01 20:07:01 GFHelpMode Start
+2026 Oct 01 20:06:47 GFTitle Round 12
+2026 Oct 01 20:06:46 CancelSet End
+2026 Oct 01 20:06:41 CancelSet Start
+2026 Oct 01 20:06:41 GFHelpMode End
+2026 Oct 01 20:06:37 GFHelpMode Start
+2026 Oct 01 20:06:37 ExistClickAway: LoginChangeAccount.png, away X:1190 Y:125
+2026 Oct 01 20:06:34 ExistFindPicAll: LoginChangeAccount.png
+2026 Oct 01 20:06:30 GFTitle Round 11
+2026 Oct 01 20:06:30 CancelSet End
+2026 Oct 01 20:06:27 CancelSet Start
+2026 Oct 01 20:06:27 GFHelpMode End
+2026 Oct 01 20:06:23 GFHelpMode Start
+2026 Oct 01 20:06:23 ExistClickAway: LoginChangeAccount.png, away X:1206 Y:127
+2026 Oct 01 20:06:20 ExistFindPicAll: LoginChangeAccount.png
+2026 Oct 01 20:06:16 GFTitle Round 10
+2026 Oct 01 20:06:15 CancelSet End
+2026 Oct 01 20:06:12 CancelSet Start
+2026 Oct 01 20:06:12 GFHelpMode End
+2026 Oct 01 20:06:07 GFHelpMode Start
+2026 Oct 01 20:06:07 ExistClickAway: LoginChangeAccount.png, away X:1223 Y:110
+2026 Oct 01 20:06:03 ExistFindPicAll: LoginChangeAccount.png
+2026 Oct 01 20:05:54 GFTitle Round 9
+2026 Oct 01 20:05:54 CancelSet End
+2026 Oct 01 20:05:50 CancelSet Start
+2026 Oct 01 20:05:50 GFHelpMode End
+2026 Oct 01 20:05:45 GFHelpMode Start
+2026 Oct 01 20:05:45 ExistClickAway: LoginChangeAccount.png, away X:1198 Y:128
+2026 Oct 01 20:05:42 ExistFindPicAll: LoginChangeAccount.png
+2026 Oct 01 20:05:38 GFTitle Round 8
+2026 Oct 01 20:05:38 CancelSet End
+2026 Oct 01 20:05:34 CancelSet Start
+2026 Oct 01 20:05:34 GFHelpMode End
+2026 Oct 01 20:05:31 GFHelpMode Start
+2026 Oct 01 20:05:31 ExistClickPicAll: Login.png
+2026 Oct 01 20:05:29 ExistClickRandom: Login.png
+2026 Oct 01 20:05:24 GFTitle Round 7
+2026 Oct 01 20:05:24 CancelSet End
+2026 Oct 01 20:05:21 CancelSet Start
+2026 Oct 01 20:05:21 GFHelpMode End
+2026 Oct 01 20:05:16 GFHelpMode Start
+2026 Oct 01 20:05:15 ExistClickPicAll: Login.png
+2026 Oct 01 20:05:14 ExistClickRandom: Login.png
+2026 Oct 01 20:05:09 GFTitle Round 6
+2026 Oct 01 20:05:09 CancelSet End
+2026 Oct 01 20:05:06 CancelSet Start
+2026 Oct 01 20:05:06 GFHelpMode End
+2026 Oct 01 20:05:02 GFHelpMode Start
+2026 Oct 01 20:05:02 ExistClickPicAll: Login.png
+2026 Oct 01 20:04:59 ExistClickRandom: Login.png
+2026 Oct 01 20:04:55 GFTitle Round 5
+2026 Oct 01 20:04:55 CancelSet End
+2026 Oct 01 20:04:53 CancelSet Start
+2026 Oct 01 20:04:53 GFHelpMode End
+2026 Oct 01 20:04:50 GFHelpMode Start
+2026 Oct 01 20:04:49 ExistClickPicAll: Login.png
+2026 Oct 01 20:04:48 ExistClickRandom: Login.png
+2026 Oct 01 20:04:44 GFTitle Round 4
+2026 Oct 01 20:04:44 CancelSet End
+2026 Oct 01 20:04:40 CancelSet Start
+2026 Oct 01 20:04:40 GFHelpMode End
+2026 Oct 01 20:04:36 GFHelpMode Start
+2026 Oct 01 20:04:30 GFTitle Round 3
+2026 Oct 01 20:04:29 CancelSet End
+2026 Oct 01 20:04:27 CancelSet Start
+2026 Oct 01 20:04:27 GFHelpMode End
+2026 Oct 01 20:04:24 GFHelpMode Start
+2026 Oct 01 20:04:18 GFTitle Round 2
+2026 Oct 01 20:04:18 CancelSet End
+2026 Oct 01 20:04:14 CancelSet Start
+2026 Oct 01 20:04:14 GFHelpMode End
+2026 Oct 01 20:04:09 GFHelpMode Start
+2026 Oct 01 20:03:59 GFTitle Round 1
+2026 Oct 01 20:03:59 CancelSet End
+2026 Oct 01 20:03:55 CancelSet Start
+2026 Oct 01 20:03:55 GFHelpMode End
+2026 Oct 01 20:03:51 GFHelpMode Start
+2026 Oct 01 20:03:05 ExistClickAway: Desktop.png, away X:360 Y:341
+2026 Oct 01 20:03:04 ExistFindPicAll: Desktop.png
+2026 Oct 01 20:03:03 GFTitle Round 0
+2026 Oct 01 20:03:02 ExitGame end
+2026 Oct 01 20:02:28 ExitGame Start
+2026 Oct 01 20:02:28 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 01 20:02:23 CancelSet End
+2026 Oct 01 20:02:20 CancelSet Start
+2026 Oct 01 20:02:20 GFHelpMode End
+2026 Oct 01 20:02:17 GFHelpMode Start
+2026 Oct 01 20:02:11 GFTitle Round 25
+2026 Oct 01 20:02:11 CancelSet End
+2026 Oct 01 20:02:09 CancelSet Start
+2026 Oct 01 20:02:09 GFHelpMode End
+2026 Oct 01 20:02:05 GFHelpMode Start
+2026 Oct 01 20:01:59 GFTitle Round 24
+2026 Oct 01 20:01:59 CancelSet End
+2026 Oct 01 20:01:57 CancelSet Start
+2026 Oct 01 20:01:57 GFHelpMode End
+2026 Oct 01 20:01:54 GFHelpMode Start
+2026 Oct 01 20:01:48 GFTitle Round 23
+2026 Oct 01 20:01:48 CancelSet End
+2026 Oct 01 20:01:45 CancelSet Start
+2026 Oct 01 20:01:45 GFHelpMode End
+2026 Oct 01 20:01:42 GFHelpMode Start
+2026 Oct 01 20:01:37 GFTitle Round 22
+2026 Oct 01 20:01:36 CancelSet End
+2026 Oct 01 20:01:33 CancelSet Start
+2026 Oct 01 20:01:33 GFHelpMode End
+2026 Oct 01 20:01:30 GFHelpMode Start
+2026 Oct 01 20:01:24 GFTitle Round 21
+2026 Oct 01 20:01:24 CancelSet End
+2026 Oct 01 20:01:21 CancelSet Start
+2026 Oct 01 20:01:21 GFHelpMode End
+2026 Oct 01 20:01:18 GFHelpMode Start
+2026 Oct 01 20:01:12 GFTitle Round 20
+2026 Oct 01 20:01:12 CancelSet End
+2026 Oct 01 20:01:09 CancelSet Start
+2026 Oct 01 20:01:09 GFHelpMode End
+2026 Oct 01 20:01:06 GFHelpMode Start
+2026 Oct 01 20:01:00 GFTitle Round 19
+2026 Oct 01 20:01:00 CancelSet End
+2026 Oct 01 20:00:57 CancelSet Start
+2026 Oct 01 20:00:57 GFHelpMode End
+2026 Oct 01 20:00:54 GFHelpMode Start
+2026 Oct 01 20:00:49 GFTitle Round 18
+2026 Oct 01 20:00:48 CancelSet End
+2026 Oct 01 20:00:46 CancelSet Start
+2026 Oct 01 20:00:45 GFHelpMode End
+2026 Oct 01 20:00:42 GFHelpMode Start
+2026 Oct 01 20:00:37 GFTitle Round 17
+2026 Oct 01 20:00:36 CancelSet End
+2026 Oct 01 20:00:34 CancelSet Start
+2026 Oct 01 20:00:34 GFHelpMode End
+2026 Oct 01 20:00:30 GFHelpMode Start
+2026 Oct 01 20:00:24 GFTitle Round 16
+2026 Oct 01 20:00:24 CancelSet End
+2026 Oct 01 20:00:21 CancelSet Start
+2026 Oct 01 20:00:21 GFHelpMode End
+2026 Oct 01 20:00:18 GFHelpMode Start
+2026 Oct 01 20:00:13 GFTitle Round 15
+2026 Oct 01 20:00:13 CancelSet End
+2026 Oct 01 20:00:10 CancelSet Start
+2026 Oct 01 20:00:10 GFHelpMode End
+2026 Oct 01 20:00:07 GFHelpMode Start
+2026 Oct 01 19:59:59 GFTitle Round 14
+2026 Oct 01 19:59:59 CancelSet End
+2026 Oct 01 19:59:55 CancelSet Start
+2026 Oct 01 19:59:55 GFHelpMode End
+2026 Oct 01 19:59:51 GFHelpMode Start
+2026 Oct 01 19:59:41 GFTitle Round 13
+2026 Oct 01 19:59:41 CancelSet End
+2026 Oct 01 19:59:38 CancelSet Start
+2026 Oct 01 19:59:38 GFHelpMode End
+2026 Oct 01 19:59:35 GFHelpMode Start
+2026 Oct 01 19:59:35 ExistClickAway: LoginChangeAccount.png, away X:1203 Y:123
+2026 Oct 01 19:59:33 ExistFindPicAll: LoginChangeAccount.png
+2026 Oct 01 19:59:30 GFTitle Round 12
+2026 Oct 01 19:59:30 CancelSet End
+2026 Oct 01 19:59:27 CancelSet Start
+2026 Oct 01 19:59:27 GFHelpMode End
+2026 Oct 01 19:59:24 GFHelpMode Start
+2026 Oct 01 19:59:24 ExistClickAway: LoginChangeAccount.png, away X:1197 Y:124
+2026 Oct 01 19:59:21 ExistFindPicAll: LoginChangeAccount.png
+2026 Oct 01 19:59:17 GFTitle Round 11
+2026 Oct 01 19:59:17 CancelSet End
+2026 Oct 01 19:59:14 CancelSet Start
+2026 Oct 01 19:59:14 GFHelpMode End
+2026 Oct 01 19:59:09 GFHelpMode Start
+2026 Oct 01 19:59:09 ExistClickPicAll: Login.png
+2026 Oct 01 19:59:07 ExistClickRandom: Login.png
+2026 Oct 01 19:59:00 GFTitle Round 10
+2026 Oct 01 19:59:00 CancelSet End
+2026 Oct 01 19:58:57 CancelSet Start
+2026 Oct 01 19:58:57 GFHelpMode End
+2026 Oct 01 19:58:53 GFHelpMode Start
+2026 Oct 01 19:58:53 ExistClickPicAll: Login.png
+2026 Oct 01 19:58:51 ExistClickRandom: Login.png
+2026 Oct 01 19:58:48 GFTitle Round 9
+2026 Oct 01 19:58:48 CancelSet End
+2026 Oct 01 19:58:46 CancelSet Start
+2026 Oct 01 19:58:46 GFHelpMode End
+2026 Oct 01 19:58:43 GFHelpMode Start
+2026 Oct 01 19:58:43 ExistClickPicAll: Login.png
+2026 Oct 01 19:58:41 ExistClickRandom: Login.png
+2026 Oct 01 19:58:38 GFTitle Round 8
+2026 Oct 01 19:58:38 CancelSet End
+2026 Oct 01 19:58:36 CancelSet Start
+2026 Oct 01 19:58:36 GFHelpMode End
+2026 Oct 01 19:58:33 GFHelpMode Start
+2026 Oct 01 19:58:33 ExistClickAway: LoginChangeAccount.png, away X:1218 Y:111
+2026 Oct 01 19:58:31 ExistFindPicAll: LoginChangeAccount.png
+2026 Oct 01 19:58:28 GFTitle Round 7
+2026 Oct 01 19:58:27 CancelSet End
+2026 Oct 01 19:58:25 CancelSet Start
+2026 Oct 01 19:58:25 GFHelpMode End
+2026 Oct 01 19:58:22 GFHelpMode Start
+2026 Oct 01 19:58:22 ExistClickPicAll: Login.png
+2026 Oct 01 19:58:20 ExistClickRandom: Login.png
+2026 Oct 01 19:58:17 GFTitle Round 6
+2026 Oct 01 19:58:17 CancelSet End
+2026 Oct 01 19:58:14 CancelSet Start
+2026 Oct 01 19:58:14 GFHelpMode End
+2026 Oct 01 19:58:11 GFHelpMode Start
+2026 Oct 01 19:58:11 ExistClickPicAll: Login.png
+2026 Oct 01 19:58:10 ExistClickRandom: Login.png
+2026 Oct 01 19:58:07 GFTitle Round 5
+2026 Oct 01 19:58:07 CancelSet End
+2026 Oct 01 19:58:04 CancelSet Start
+2026 Oct 01 19:58:04 GFHelpMode End
+2026 Oct 01 19:58:00 GFHelpMode Start
+2026 Oct 01 19:58:00 ExistClickPicAll: Login.png
+2026 Oct 01 19:57:58 ExistClickRandom: Login.png
+2026 Oct 01 19:57:55 GFTitle Round 4
+2026 Oct 01 19:57:55 CancelSet End
+2026 Oct 01 19:57:52 CancelSet Start
+2026 Oct 01 19:57:52 GFHelpMode End
+2026 Oct 01 19:57:48 GFHelpMode Start
+2026 Oct 01 19:57:43 GFTitle Round 3
+2026 Oct 01 19:57:43 CancelSet End
+2026 Oct 01 19:57:41 CancelSet Start
+2026 Oct 01 19:57:41 GFHelpMode End
+2026 Oct 01 19:57:38 GFHelpMode Start
+2026 Oct 01 19:57:33 GFTitle Round 2
+2026 Oct 01 19:57:33 CancelSet End
+2026 Oct 01 19:57:29 CancelSet Start
+2026 Oct 01 19:57:29 GFHelpMode End
+2026 Oct 01 19:57:25 GFHelpMode Start
+2026 Oct 01 19:57:19 GFTitle Round 1
+2026 Oct 01 19:57:19 CancelSet End
+2026 Oct 01 19:57:16 CancelSet Start
+2026 Oct 01 19:57:16 GFHelpMode End
+2026 Oct 01 19:57:13 GFHelpMode Start
+2026 Oct 01 19:56:28 ExistClickAway: Desktop.png, away X:384 Y:335
+2026 Oct 01 19:56:27 ExistFindPicAll: Desktop.png
+2026 Oct 01 19:56:25 GFTitle Round 0
+2026 Oct 01 19:56:25 ExitGame end
+2026 Oct 01 19:55:51 ExitGame Start
+2026 Oct 01 19:55:51 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 01 19:55:45 CancelSet End
+2026 Oct 01 19:55:43 CancelSet Start
+2026 Oct 01 19:55:43 GFHelpMode End
+2026 Oct 01 19:55:40 GFHelpMode Start
+2026 Oct 01 19:55:35 GFTitle Round 25
+2026 Oct 01 19:55:35 CancelSet End
+2026 Oct 01 19:55:33 CancelSet Start
+2026 Oct 01 19:55:32 GFHelpMode End
+2026 Oct 01 19:55:30 GFHelpMode Start
+2026 Oct 01 19:55:25 GFTitle Round 24
+2026 Oct 01 19:55:25 CancelSet End
+2026 Oct 01 19:55:22 CancelSet Start
+2026 Oct 01 19:55:22 GFHelpMode End
+2026 Oct 01 19:55:19 GFHelpMode Start
+2026 Oct 01 19:55:13 GFTitle Round 23
+2026 Oct 01 19:55:13 CancelSet End
+2026 Oct 01 19:55:11 CancelSet Start
+2026 Oct 01 19:55:11 GFHelpMode End
+2026 Oct 01 19:55:08 GFHelpMode Start
+2026 Oct 01 19:55:04 GFTitle Round 22
+2026 Oct 01 19:55:03 CancelSet End
+2026 Oct 01 19:55:01 CancelSet Start
+2026 Oct 01 19:55:01 GFHelpMode End
+2026 Oct 01 19:54:58 GFHelpMode Start
+2026 Oct 01 19:54:54 GFTitle Round 21
+2026 Oct 01 19:54:54 CancelSet End
+2026 Oct 01 19:54:51 CancelSet Start
+2026 Oct 01 19:54:51 GFHelpMode End
+2026 Oct 01 19:54:48 GFHelpMode Start
+2026 Oct 01 19:54:44 GFTitle Round 20
+2026 Oct 01 19:54:44 CancelSet End
+2026 Oct 01 19:54:42 CancelSet Start
+2026 Oct 01 19:54:42 GFHelpMode End
+2026 Oct 01 19:54:39 GFHelpMode Start
+2026 Oct 01 19:54:34 GFTitle Round 19
+2026 Oct 01 19:54:34 CancelSet End
+2026 Oct 01 19:54:31 CancelSet Start
+2026 Oct 01 19:54:31 GFHelpMode End
+2026 Oct 01 19:54:29 GFHelpMode Start
+2026 Oct 01 19:54:25 GFTitle Round 18
+2026 Oct 01 19:54:24 CancelSet End
+2026 Oct 01 19:54:22 CancelSet Start
+2026 Oct 01 19:54:22 GFHelpMode End
+2026 Oct 01 19:54:18 GFHelpMode Start
+2026 Oct 01 19:54:11 GFTitle Round 17
+2026 Oct 01 19:54:11 CancelSet End
+2026 Oct 01 19:54:08 CancelSet Start
+2026 Oct 01 19:54:07 GFHelpMode End
+2026 Oct 01 19:54:04 GFHelpMode Start
+2026 Oct 01 19:53:57 GFTitle Round 16
+2026 Oct 01 19:53:57 CancelSet End
+2026 Oct 01 19:53:55 CancelSet Start
+2026 Oct 01 19:53:55 GFHelpMode End
+2026 Oct 01 19:53:52 GFHelpMode Start
+2026 Oct 01 19:53:47 GFTitle Round 15
+2026 Oct 01 19:53:47 CancelSet End
+2026 Oct 01 19:53:45 CancelSet Start
+2026 Oct 01 19:53:45 GFHelpMode End
+2026 Oct 01 19:53:42 GFHelpMode Start
+2026 Oct 01 19:52:57 ExistFindPicAll: LoginChangeAccount.png
+2026 Oct 01 19:52:54 GFTitle Round 14
+2026 Oct 01 19:52:53 CancelSet End
+2026 Oct 01 19:52:51 CancelSet Start
+2026 Oct 01 19:52:51 GFHelpMode End
+2026 Oct 01 19:52:48 GFHelpMode Start
+2026 Oct 01 19:52:48 ExistClickAway: LoginChangeAccount.png, away X:1236 Y:124
+2026 Oct 01 19:52:47 ExistFindPicAll: LoginChangeAccount.png
+2026 Oct 01 19:52:43 GFTitle Round 13
+2026 Oct 01 19:52:43 CancelSet End
+2026 Oct 01 19:52:41 CancelSet Start
+2026 Oct 01 19:52:41 GFHelpMode End
+2026 Oct 01 19:52:38 GFHelpMode Start
+2026 Oct 01 19:52:38 ExistClickPicAll: Login.png
+2026 Oct 01 19:52:37 ExistClickRandom: Login.png
+2026 Oct 01 19:52:34 GFTitle Round 12
+2026 Oct 01 19:52:34 CancelSet End
+2026 Oct 01 19:52:31 CancelSet Start
+2026 Oct 01 19:52:31 GFHelpMode End
+2026 Oct 01 19:52:27 GFHelpMode Start
+2026 Oct 01 19:52:27 ExistClickAway: LoginChangeAccount.png, away X:1179 Y:110
+2026 Oct 01 19:52:25 ExistFindPicAll: LoginChangeAccount.png
+2026 Oct 01 19:52:22 GFTitle Round 11
+2026 Oct 01 19:52:22 CancelSet End
+2026 Oct 01 19:52:20 CancelSet Start
+2026 Oct 01 19:52:20 GFHelpMode End
+2026 Oct 01 19:52:17 GFHelpMode Start
+2026 Oct 01 19:52:17 ExistClickPicAll: Login.png
+2026 Oct 01 19:52:16 ExistClickRandom: Login.png
+2026 Oct 01 19:52:13 GFTitle Round 10
+2026 Oct 01 19:52:13 CancelSet End
+2026 Oct 01 19:52:11 CancelSet Start
+2026 Oct 01 19:52:10 GFHelpMode End
+2026 Oct 01 19:52:08 GFHelpMode Start
+2026 Oct 01 19:52:08 ExistClickPicAll: Login.png
+2026 Oct 01 19:52:06 ExistClickRandom: Login.png
+2026 Oct 01 19:52:04 GFTitle Round 9
+2026 Oct 01 19:52:03 CancelSet End
+2026 Oct 01 19:52:01 CancelSet Start
+2026 Oct 01 19:52:00 GFHelpMode End
+2026 Oct 01 19:51:58 GFHelpMode Start
+2026 Oct 01 19:51:58 ExistClickPicAll: Login.png
+2026 Oct 01 19:51:57 ExistClickRandom: Login.png
+2026 Oct 01 19:51:54 GFTitle Round 8
+2026 Oct 01 19:51:54 CancelSet End
+2026 Oct 01 19:51:51 CancelSet Start
+2026 Oct 01 19:51:51 GFHelpMode End
+2026 Oct 01 19:51:48 GFHelpMode Start
+2026 Oct 01 19:51:48 ExistClickPicAll: Login.png
+2026 Oct 01 19:51:47 ExistClickRandom: Login.png
+2026 Oct 01 19:51:44 GFTitle Round 7
+2026 Oct 01 19:51:44 CancelSet End
+2026 Oct 01 19:51:42 CancelSet Start
+2026 Oct 01 19:51:42 GFHelpMode End
+2026 Oct 01 19:51:38 GFHelpMode Start
+2026 Oct 01 19:51:38 ExistClickPicAll: Login.png
+2026 Oct 01 19:51:37 ExistClickRandom: Login.png
+2026 Oct 01 19:51:34 GFTitle Round 6
+2026 Oct 01 19:51:34 CancelSet End
+2026 Oct 01 19:51:32 CancelSet Start
+2026 Oct 01 19:51:32 GFHelpMode End
+2026 Oct 01 19:51:29 GFHelpMode Start
+2026 Oct 01 19:51:29 ExistClickPicAll: Login.png
+2026 Oct 01 19:51:28 ExistClickRandom: Login.png
+2026 Oct 01 19:51:25 GFTitle Round 5
+2026 Oct 01 19:51:25 CancelSet End
+2026 Oct 01 19:51:23 CancelSet Start
+2026 Oct 01 19:51:22 GFHelpMode End
+2026 Oct 01 19:51:20 GFHelpMode Start
+2026 Oct 01 19:51:20 ExistClickPicAll: Login.png
+2026 Oct 01 19:51:18 ExistClickRandom: Login.png
+2026 Oct 01 19:51:15 GFTitle Round 4
+2026 Oct 01 19:51:15 CancelSet End
+2026 Oct 01 19:51:13 CancelSet Start
+2026 Oct 01 19:51:13 GFHelpMode End
+2026 Oct 01 19:51:10 GFHelpMode Start
+2026 Oct 01 19:51:04 GFTitle Round 3
+2026 Oct 01 19:51:04 CancelSet End
+2026 Oct 01 19:51:02 CancelSet Start
+2026 Oct 01 19:51:02 GFHelpMode End
+2026 Oct 01 19:50:59 GFHelpMode Start
+2026 Oct 01 19:50:54 GFTitle Round 2
+2026 Oct 01 19:50:54 CancelSet End
+2026 Oct 01 19:50:51 CancelSet Start
+2026 Oct 01 19:50:51 GFHelpMode End
+2026 Oct 01 19:50:48 GFHelpMode Start
+2026 Oct 01 19:50:42 GFTitle Round 1
+2026 Oct 01 19:50:42 CancelSet End
+2026 Oct 01 19:50:40 CancelSet Start
+2026 Oct 01 19:50:39 GFHelpMode End
+2026 Oct 01 19:50:36 GFHelpMode Start

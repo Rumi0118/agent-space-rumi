@@ -1,0 +1,224 @@
+00:49:32_EnterGame_StartGame
+00:49:06_EnterGame_StartGF2Launcher
+00:48:16_OpenRemote Click-ASUS-BX303U
+00:48:02_OpenRemote ClickRemote
+12:36:05_GF2_End
+12:36:05_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\GF2_GF2_2026-08-28_Log.txt created.
+12:36:05_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\GF2_GF2Send_2026-08-28_Log.txt detected.
+12:34:24_ExitAPP_Start
+12:34:24_GetSpeEnergy not found
+12:34:02_GetSpeEnergy start
+12:33:49_GetRewardFriendHelp_Complete
+12:33:29_[pic_click][wait][12:33:29] Failed: 1755769139373.png
+12:31:01_GetRewardFriendHelp_Complete
+12:29:58_GetRewardFar_Get All
+12:29:32_[pic_click][wait][12:29:32] Failed: 1781015492220.png
+12:26:51_GetReward_Start
+12:26:51_Market_Proplebuy not found
+12:25:50_Market_Mindbuy not found
+12:24:47_Market_Infobuy not found
+12:23:46_Market_Schedulingbuy not found
+12:22:44_Market_Guildbuy not found
+12:21:40_Market_Furniturebuy not found
+12:21:10_Market_Buy List
+12:21:10_Market_No free items found.
+12:20:51_Market_Daily free
+12:20:51_Market_No free items found.
+12:18:11_Market_Week free
+12:18:11_Market_Start
+12:18:11_PeakWeekly_skip
+12:15:03_PeakWeekly_Start
+12:15:03_Mission_Market end
+12:13:35_MissionPVP_Already complete
+12:12:26_MissionPVP_Already complete
+12:09:31_Mission_MissionPVP battle limit reached.
+12:07:30_Button found in the specified region!
+12:07:16_number less then 20000
+12:07:16_NumberOCR_3271
+12:06:38_MissionPVP_Already complete
+12:05:35_Mission_Start
+12:02:47_BossWeekly_Start
+12:02:47_LimitEvent_No reward
+11:59:51_LimitEvent_Start
+11:59:51_Guild_Guild end
+11:59:51_Guild_Complete guild daily mission
+11:59:51_Guild_Guild daily mission finished already.
+11:59:24_Guild_Get guild reward
+11:58:53_Guild_Start
+11:57:54_LivingRoom_Break room end
+11:56:32_LivingRoom_Operations room end
+11:51:15_LivingRoom_Get dispatch revenue reawrd
+11:50:48_LivingRoom_Get operations room already finish
+11:50:48_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\GF2_GF2Send_2026-08-28_Log.txt detected.
+11:50:48_LivingRoom_Room end
+11:48:59_EnterGame_StartGame
+11:48:31_EnterGame_StartGF2Launcher
+11:48:22_OpenRemote Click-ASUS-BX303U
+11:48:11_OpenRemote ClickRemote
+11:47:50_LivingRoom_Start
+11:47:50_GF2_Start. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+10:38:48_GF2_End
+10:38:47_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\GF2_GF2_2026-08-28_Log.txt created.
+10:38:47_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\GF2_GF2Send_2026-08-28_Log.txt detected.
+10:38:36_EnterGame_StartGF2Launcher
+10:37:02_ExitAPP_Start
+10:37:02_GetSpeEnergy not found
+10:36:50_LivingRoom_Start
+10:36:50_GF2_Start. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+10:36:39_GetSpeEnergy start
+10:36:03_Market_Buy List
+10:36:03_Market_No free items found.
+10:35:31_GetRewardFriendHelp_Complete
+10:35:09_Market_Daily free
+10:35:09_Market_No free items found.
+10:34:58_[pic_click][wait][10:34:58] Failed: 1783304109419.png
+10:34:41_[pic_click][wait][10:34:41] Failed: 1753839324111.png
+10:33:35_GetRewardFriendHelp_Complete
+10:33:05_Market_Week free
+10:33:05_Market_Start
+10:33:05_PeakWeekly_skip
+10:32:52_[pic_click][wait][10:32:52] Failed: 1763973675474.png
+10:30:23_GetRewardFar_Get Action
+10:28:36_PeakWeekly_Start
+10:28:36_Mission_Market end
+10:28:12_GetRewardDaily_Complete
+10:27:19_GetReward_Start
+10:27:19_Market_Proplebuy not found
+10:26:18_Market_Mindbuy not found
+10:25:21_Market_Infobuy not found
+10:24:22_Market_Schedulingbuy not found
+10:23:17_Market_Guildbuy not found
+10:22:12_Market_Furniturebuy not found
+10:21:42_Market_Buy List
+10:21:42_Market_Complete market daily buy
+10:21:14_Market_Daily free
+10:21:14_Market_No free items found.
+10:19:24_Market_Week free
+10:19:24_Market_Start
+10:19:24_PeakWeekly_skip
+10:17:46_Mission_PVP get schedule reward
+10:17:16_[pic_click][wait][10:17:16] Failed: 1764694874713.png
+10:16:36_[pic_click][wait][10:16:36] Failed: 1753840816713.png
+10:16:08_PeakWeekly_Start
+10:16:08_Mission_Market end
+10:15:53_Mission_PVP get reward
+10:12:32_Mission_MissionPVP battle limit reached.
+10:12:30_Mission_MissionPVP battle limit reached.
+10:10:31_number less then 20000
+10:10:31_NumberOCR_321
+10:10:27_Button not found in the specified region.
+10:09:26_[pic_click][wait][10:09:26] Failed: 1753840816713.png
+10:08:33_Mission_Mission success reflash list
+10:08:16_[pic_click][wait][10:08:16] Failed: 1753845447163.png
+10:07:56_Mission_Mission success reflash list
+10:06:13_Mission_Mission success reflash list
+10:05:47_Mission_FinishBattle success count: 1
+10:05:47_FinishBattle_Mission complete
+10:05:16_FinishMission_Mission complete
+10:05:00_FinishBattle_Wait mission complete
+10:04:36_number less then 20000
+10:04:36_NumberOCR_2
+10:04:12_Button not found in the specified region.
+10:03:22_[pic_click][wait][10:03:22] Failed: 1753840816713.png
+10:03:05_[pic_click][wait][10:03:05] Failed: 1753840793977.png
+10:02:19_Mission_Mission success reflash list
+10:02:01_[pic_click][wait][10:02:01] Failed: 1753845447163.png
+10:00:25_Mission_PVP OCS fail
+10:00:25_Failed to recognize any number.
+10:00:25_Failed to recognize any number
+09:59:40_Mission_Mission success reflash list
+09:59:09_Mission_FinishBattle success count: 2
+09:59:09_FinishBattle_Mission complete
+09:58:44_FinishMission_Mission complete
+09:58:29_FinishBattle_Wait mission complete
+09:57:52_number less then 20000
+09:57:52_NumberOCR_220
+09:57:38_Button found in the specified region!
+09:57:25_number less then 20000
+09:57:25_NumberOCR_2620
+09:57:12_Mission_Mission success reflash list
+09:56:52_number more then 20000
+09:56:52_NumberOCR_64518
+09:56:48_Mission_Mission success reflash list
+09:56:28_number more then 20000
+09:56:28_NumberOCR_79294
+09:56:22_[pic_click][wait][09:56:22] Failed: 1753840933456.png
+09:55:23_[pic_click][wait][09:55:23] Failed: 1753840816713.png
+09:54:29_Mission_Mission success reflash list
+09:54:11_[pic_click][wait][09:54:11] Failed: 1753845447163.png
+09:53:53_Mission_Mission success reflash list
+09:53:27_Mission_Mission success reflash list
+09:53:11_[pic_click][wait][09:53:11] Failed: 1753845447163.png
+09:52:48_Mission_FinishBattle success count: 1
+09:52:48_FinishBattle_Mission complete
+09:52:22_FinishMission_Mission complete
+09:52:03_FinishBattle_Wait mission complete
+09:51:55_Mission_PVP OCS fail
+09:51:55_Failed to recognize any number.
+09:51:55_Failed to recognize any number
+09:51:15_number less then 20000
+09:51:15_NumberOCR_3026
+09:50:09_[pic_click][wait][09:50:09] Failed: 1753840816713.png
+09:49:57_Mission_Start
+09:49:52_[pic_click][wait][09:49:52] Failed: 1753840793977.png
+09:49:07_Mission_Mission success reflash list
+09:48:50_[pic_click][wait][09:48:50] Failed: 1753845447163.png
+09:46:10_Mission_PVP OCS fail
+09:46:10_Failed to recognize any number.
+09:46:10_Failed to recognize any number
+09:45:22_Mission_PVP OCS fail
+09:45:22_Failed to recognize any number.
+09:45:14_Failed to recognize any number
+09:44:27_Mission_Mission success reflash list
+09:44:11_[pic_click][wait][09:44:11] Failed: 1753845447163.png
+09:43:59_BossWeekly_Start
+09:43:58_LimitEvent_No reward
+09:43:57_[pic_click][wait][09:43:57] Failed: 1753840933456.png
+09:43:20_[pic_click][wait][09:43:20] Failed: 1753840816713.png
+09:43:02_[pic_click][wait][09:43:02] Failed: 1753840793977.png
+09:42:18_Mission_Mission success reflash list
+09:42:02_[pic_click][wait][09:42:02] Failed: 1753845447163.png
+09:40:32_Mission_Start
+09:39:24_[pic_click][wait][09:39:24] Failed: 1753838966706.png
+09:38:55_LimitEvent_Start
+09:38:55_Guild_Guild end
+09:38:55_Guild_Complete guild daily mission
+09:38:55_FinishBattle_Mission complete
+09:38:53_FinishMission_Mission complete
+09:38:27_FinishMission_Mission complete
+09:36:02_FinishBattle_Wait mission complete
+09:33:47_Guild_Get guild reward
+09:33:36_[pic_click][wait][09:33:36] Failed: 1753838479564.png
+09:33:06_BossWeekly_Start
+09:33:06_LimitEvent_No reward
+09:32:43_[pic_click][wait][09:32:43] Failed: 1753840012312.png
+09:32:04_Guild_Start
+09:31:46_LimitEvent_Start
+09:31:46_Guild_Guild end
+09:31:46_Guild_Complete guild daily mission
+09:31:08_[pic_click][wait][09:31:08] Failed: 1753838602480.png
+09:30:02_LivingRoom_Break room end
+09:29:40_[pic_click][wait][09:29:40] Failed: 1767585524934.png
+09:28:29_LivingRoom_Operations room end
+09:26:02_LivingRoom_Get dispatch revenue reawrd
+09:25:27_Guild_Get guild reward
+09:25:06_Guild_Guild reward get
+09:24:45_Guild_Start
+09:24:01_LivingRoom_Get operations room already finish
+09:24:01_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\GF2_GF2Send_2026-08-28_Log.txt detected.
+09:24:00_LivingRoom_Room end
+09:23:40_LivingRoom_Break room end
+09:23:19_[pic_click][wait][09:23:19] Failed: 1767585524934.png
+09:21:52_LivingRoom_Operations room end
+09:19:33_LivingRoom_Get dispatch revenue reawrd
+09:18:34_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\GF2_GF2Send_2026-08-28_Log.txt created.
+09:17:44_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\GF2_GF2Send_2026-08-28_Log.txt not exists.
+09:17:44_LivingRoom_Room end
+09:17:41_LivingRoom_Start
+09:17:41_GF2_Start. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+09:14:45_LivingRoom_Start
+09:14:45_GF2_Start. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+06:15:19_EnterGame_StartGame
+06:14:53_EnterGame_StartGF2Launcher
+06:14:02_OpenRemote Click-ASUS-BX303U
+06:13:53_OpenRemote ClickRemote

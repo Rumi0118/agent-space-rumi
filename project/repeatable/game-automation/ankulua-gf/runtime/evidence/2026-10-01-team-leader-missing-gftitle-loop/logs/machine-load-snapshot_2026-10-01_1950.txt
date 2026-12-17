@@ -1,0 +1,8 @@
+機器負載快照（2026-10-01 約 19:50，腳本正在 GFTitle 空轉時；PowerShell 取樣，Claude desktop 於 19:05 重啟）
+CPU: Intel i5-4460 3.20GHz, 4 cores / 4 logical
+RAM: total 15.9 GB, free 1.8 GB
+NoxVMHandle (PID 15492): WS 873 MB; 6 秒內 CPU 14.02 秒 (~2.3 核 ≈ 總 CPU 58%)
+claude (desktop): 14 行程, 合計 WS ~1754 MB; 6 秒內合計 ~1.7 CPU 秒 (~0.3 核); StartTime 19:05:08~19:06:10
+claude-allow-click.exe: 2 行程 (PID 8764/9736, 啟動於 09-21 08:40), 累計 CPU ~207003 秒; 6 秒內 1.59 CPU 秒 (~0.27 核)
+行程優先權: Nox 與 claude 皆 Normal; 電源計畫: 平衡
+Nox 啟動時間: 09-28 23:45 (Nox PID 9428 / NoxVMHandle 15492 / NoxVMSVC 9844 / nox_adb 14820)

@@ -1,0 +1,6 @@
+[
+  {"date":"2026-11-22","merchant":"元大信用卡鑽金紅利回饋","amount":7,"card":"元大信用卡","category":"非薪水收入","confidence":"high"},
+  {"date":"2026-11-09","merchant":"代繳遠傳帳單(8690897630)","amount":-22,"card":"元大信用卡","category":"帳單","confidence":"high"},
+  {"date":"2026-11-09","merchant":"代繳遠傳帳單(8690907580)","amount":-198,"card":"元大信用卡","category":"帳單","confidence":"high"},
+  {"date":"2026-11-16","merchant":"中華電信(10月)","amount":-1354,"card":"元大信用卡","category":"帳單","confidence":"high"}
+]

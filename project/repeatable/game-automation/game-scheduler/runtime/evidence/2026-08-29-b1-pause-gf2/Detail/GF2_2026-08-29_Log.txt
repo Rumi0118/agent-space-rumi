@@ -1,0 +1,1778 @@
+18:07:19_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+18:07:16_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+18:07:15_[pic_click] Click ignoe random cause offset
+18:07:14_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+18:07:13_OpenRemote already open
+18:07:09_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+18:07:07_[pic_click][exist] Not Found: 1753838850004.png
+18:07:05_[pic_click][exist] Not Found: 1766018300684.png
+18:07:03_[pic_click][exist] Not Found: 1753839090102.png
+18:07:02_[pic_click][exist] Not Found: 1753837222969.png
+18:07:00_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+18:06:58_[pic_click][exist] Not Found: 1753947942083.png
+18:06:57_[pic_click][exist] Not Found: 1753837333869.png
+18:06:55_[pic_click][exist] Not Found: 1758791257304.png
+18:06:53_[pic_click][exist] Not Found: 1765280699141.png
+18:06:52_[pic_click][exist] Not Found: 1754361946024.png
+18:06:50_[pic_click][exist] Not Found: 1753840890885.png
+18:06:48_[pic_click][exist] Not Found: 1753837175128.png
+18:06:33_[pic_click][exist] Not Found: 1753836972243.png
+18:06:31_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+18:06:29_[pic_click][exist] Not Found: 1753836949990.png
+18:06:23_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+18:06:20_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+18:06:19_[pic_click] Click ignoe random cause offset
+18:06:17_OpenRemote Click-ASUS-BX303U
+18:06:17_[pic_click][exist] Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+18:06:07_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\1756267837785-1.png
+18:05:52_[pic_click][wait] Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_icon-1.png
+18:05:51_OpenRemote ClickRemote
+18:05:46_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+18:05:44_[pic_click][exist] Not Found: 1758791257304.png
+07:49:47_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\GF2_GF2_2026-08-29_Log.txt created.
+07:49:47_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\GF2_GF2Send_2026-08-29_Log.txt detected.
+07:49:47_[pic_click][wait] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-3.png) S: 0.7 T: 133,4
+07:49:46_[pic_click] Click ignoe random cause offset
+07:49:43_[pic_click][wait] Found: 1753847720061.png
+07:49:38_[pic_click][wait] Found: 1753847699925.png
+07:49:34_[pic_click][wait] Found: 1753847686627.png
+07:49:30_[pic_click][wait] Found: 1753847669792.png
+07:49:26_[pic_click][wait] Found: 1753847651417.png
+07:49:21_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:49:17_[pic_click][exist] Not Found: 1753838850004.png
+07:49:15_[pic_click][exist] Not Found: 1766018300684.png
+07:49:14_[pic_click][exist] Not Found: 1753839090102.png
+07:49:12_[pic_click][exist] Not Found: 1753837222969.png
+07:49:11_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:49:09_[pic_click][exist] Not Found: 1753947942083.png
+07:49:08_[pic_click][exist] Found: 1753837333869.png
+07:49:03_[pic_click][exist] Not Found: 1758791257304.png
+07:49:01_[pic_click][exist] Not Found: 1765280699141.png
+07:48:59_[pic_click][exist] Not Found: 1754361946024.png
+07:48:58_[pic_click][exist] Not Found: 1753840890885.png
+07:48:56_[pic_click][exist] Not Found: 1753837175128.png
+07:48:42_[pic_click][exist] Not Found: 1753836972243.png
+07:48:40_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:48:39_[pic_click][exist] Not Found: 1753836949990.png
+07:48:33_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:48:30_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:48:29_[pic_click] Click ignoe random cause offset
+07:48:29_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:48:27_OpenRemote already open
+07:48:23_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:48:22_[pic_click][exist] Not Found: 1758791257304.png
+07:48:16_GetSpeEnergy not found
+07:48:16_[pic_click][exist] Not Found: P(1779464594427.png) S: 0.9
+07:48:10_[pic_click][exist] Found: 1779464266084.png
+07:47:59_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:47:55_[pic_click][exist] Not Found: 1758791257304.png
+07:47:54_GetSpeEnergy start
+07:47:53_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:47:45_[pic_click][exist] Found: 1758791257304.png
+07:47:41_[pic_click][exist] Not Found: 1765280699141.png
+07:47:40_[pic_click][exist] Not Found: 1754361946024.png
+07:47:38_[pic_click][exist] Not Found: 1753840890885.png
+07:47:36_[pic_click][exist] Not Found: 1753837175128.png
+07:47:20_[pic_click][wait][07:47:20] Failed: 1755769139373.png
+07:47:10_[pic_click][wait] Found: 1755769090766.png
+07:47:00_[pic_click][exist] Found: 1755769033765.png
+07:46:55_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:46:51_[pic_click][exist] Not Found: 1753838850004.png
+07:46:49_[pic_click][exist] Not Found: 1766018300684.png
+07:46:48_[pic_click][exist] Not Found: 1753839090102.png
+07:46:46_[pic_click][exist] Not Found: 1753837222969.png
+07:46:45_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:46:43_[pic_click][exist] Found: 1753947942083.png
+07:46:39_[pic_click][exist] Not Found: 1753837333869.png
+07:46:38_[pic_click][exist] Not Found: 1758791257304.png
+07:46:36_[pic_click][exist] Not Found: 1765280699141.png
+07:46:35_[pic_click][exist] Not Found: 1754361946024.png
+07:46:33_[pic_click][exist] Not Found: 1753840890885.png
+07:46:32_[pic_click][exist] Not Found: 1753837175128.png
+07:46:17_[pic_click][exist] Not Found: 1753836972243.png
+07:46:15_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:46:14_[pic_click][exist] Not Found: 1753836949990.png
+07:46:08_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:46:06_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:46:05_[pic_click] Click ignoe random cause offset
+07:46:05_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:46:03_OpenRemote already open
+07:45:59_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:45:58_[pic_click][exist] Not Found: 1753838850004.png
+07:45:57_[pic_click][exist] Not Found: 1766018300684.png
+07:45:55_[pic_click][exist] Not Found: 1753839090102.png
+07:45:54_[pic_click][exist] Not Found: 1753837222969.png
+07:45:52_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:45:51_[pic_click][exist] Found: 1753947942083.png
+07:45:46_[pic_click][exist] Not Found: 1753837333869.png
+07:45:45_[pic_click][exist] Not Found: 1758791257304.png
+07:45:44_[pic_click][exist] Not Found: 1765280699141.png
+07:45:42_[pic_click][exist] Not Found: 1754361946024.png
+07:45:40_[pic_click][exist] Not Found: 1753840890885.png
+07:45:38_[pic_click][exist] Not Found: 1753837175128.png
+07:45:23_[pic_click][exist] Not Found: 1753836972243.png
+07:45:21_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:45:20_[pic_click][exist] Not Found: 1753836949990.png
+07:45:15_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:45:13_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:45:12_[pic_click] Click ignoe random cause offset
+07:45:11_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:45:10_OpenRemote already open
+07:45:06_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:45:05_[pic_click][exist] Not Found: 1758791257304.png
+07:44:53_[pic_click][exist] Not Found: 1765280699141.png
+07:44:51_[pic_click][exist] Not Found: 1754361946024.png
+07:44:49_[pic_click][exist] Not Found: 1753840890885.png
+07:44:48_[pic_click][exist] Not Found: 1753837175128.png
+07:44:33_[pic_click][wait] Found: 1755244030359.png
+07:44:28_[pic_click][exist] Found: 1778046663197.png
+07:44:18_[pic_click][exist] Found: 1753847651417.png
+07:44:13_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:44:05_[pic_click][exist] Found: 1758791257304.png
+07:43:50_[pic_click][exist] Not Found: 1778046278143.png
+07:43:44_[pic_click][exist] Not Found: 1754359851211.png
+07:43:37_[pic_click][wait] Found: 1754359833504.png
+07:43:27_[pic_click][wait] Found: 1754359773529.png
+07:43:17_[pic_click][exist] Found: 1754359440904.png
+07:43:11_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:43:07_[pic_click][exist] Not Found: 1753838850004.png
+07:43:05_[pic_click][exist] Not Found: 1766018300684.png
+07:43:04_[pic_click][exist] Not Found: 1753839090102.png
+07:43:03_[pic_click][exist] Not Found: 1753837222969.png
+07:43:01_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:43:00_[pic_click][exist] Found: 1753947942083.png
+07:42:56_[pic_click][exist] Not Found: 1753837333869.png
+07:42:55_[pic_click][exist] Not Found: 1758791257304.png
+07:42:53_[pic_click][exist] Not Found: 1765280699141.png
+07:42:52_[pic_click][exist] Not Found: 1754361946024.png
+07:42:50_[pic_click][exist] Not Found: 1753840890885.png
+07:42:48_[pic_click][exist] Not Found: 1753837175128.png
+07:42:34_[pic_click][exist] Not Found: 1753836972243.png
+07:42:32_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:42:31_[pic_click][exist] Not Found: 1753836949990.png
+07:42:25_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:42:22_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:42:21_[pic_click] Click ignoe random cause offset
+07:42:21_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:42:19_OpenRemote already open
+07:42:15_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:42:14_[pic_click][exist] Not Found: 1758791257304.png
+07:41:49_[pic_click][exist] Found: 1754359428680.png
+07:41:44_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:41:37_[pic_click][exist] Found: 1758791257304.png
+07:41:06_[pic_click][wait] Found: 1773072342778.png
+07:41:02_[pic_click][wait] Found: 1773071857741.png
+07:40:57_[pic_click][wait] Found: 1753839324111.png
+07:40:48_[pic_click][exist] Found: 1753839239791.png
+07:40:42_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:40:39_[pic_click][exist] Not Found: 1758791257304.png
+07:40:22_[pic_click][exist] Found: 1753839239791.png
+07:40:16_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:40:10_[pic_click][exist] Found: 1758791257304.png
+07:39:38_[pic_click][wait] Found: 1773072332639.png
+07:39:34_[pic_click][wait] Found: 1773071857741.png
+07:39:29_[pic_click][wait] Found: 1753839324111.png
+07:39:19_[pic_click][exist] Found: 1753839239791.png
+07:39:14_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:39:08_[pic_click][exist] Found: 1758791257304.png
+07:38:35_[pic_click][wait] Found: 1773072322892.png
+07:38:31_[pic_click][wait] Found: 1773071857741.png
+07:38:27_[pic_click][wait] Found: 1753839324111.png
+07:38:17_[pic_click][exist] Found: 1753839239791.png
+07:38:12_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:38:05_[pic_click][exist] Found: 1758791257304.png
+07:37:34_[pic_click][wait] Found: 1773072313530.png
+07:37:29_[pic_click][wait] Found: 1773071857741.png
+07:37:25_[pic_click][wait] Found: 1753839324111.png
+07:37:16_[pic_click][exist] Found: 1753839239791.png
+07:37:10_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:37:04_[pic_click][exist] Found: 1758791257304.png
+07:36:31_[pic_click][wait] Found: 1773072302284.png
+07:36:27_[pic_click][wait] Found: 1773071857741.png
+07:36:23_[pic_click][wait] Found: 1753839324111.png
+07:36:13_[pic_click][exist] Found: 1753839239791.png
+07:36:08_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:36:00_[pic_click][exist] Found: 1758791257304.png
+07:35:29_[pic_click][wait] Found: 1773072126197.png
+07:35:24_[pic_click][wait] Found: 1773071857741.png
+07:35:18_[pic_click][wait] Found: 1753839324111.png
+07:35:03_[pic_click][wait] Found: 1753839431793.png
+07:34:59_[pic_click][wait] Found: 1753839324111.png
+07:34:43_[pic_click][wait] Found: 1783304109419.png
+07:34:39_[pic_click][wait] Found: 1753839324111.png
+07:34:29_[pic_click][exist] Found: 1753839239791.png
+07:34:23_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:34:20_[pic_click][exist] Not Found: 1753838850004.png
+07:34:18_[pic_click][exist] Not Found: 1766018300684.png
+07:34:16_[pic_click][exist] Not Found: 1753839090102.png
+07:34:15_[pic_click][exist] Not Found: 1753837222969.png
+07:34:13_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:34:11_[pic_click][exist] Found: 1753947942083.png
+07:34:07_[pic_click][exist] Not Found: 1753837333869.png
+07:34:05_[pic_click][exist] Not Found: 1758791257304.png
+07:34:04_[pic_click][exist] Not Found: 1765280699141.png
+07:34:02_[pic_click][exist] Not Found: 1754361946024.png
+07:34:01_[pic_click][exist] Not Found: 1753840890885.png
+07:33:59_[pic_click][exist] Not Found: 1753837175128.png
+07:33:45_[pic_click][exist] Not Found: 1753836972243.png
+07:33:43_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:33:41_[pic_click][exist] Not Found: 1753836949990.png
+07:33:36_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:33:33_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:33:32_[pic_click] Click ignoe random cause offset
+07:33:32_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:33:30_OpenRemote already open
+07:33:25_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:33:24_[pic_click][exist] Not Found: 1753838850004.png
+07:33:22_[pic_click][exist] Not Found: 1766018300684.png
+07:33:20_[pic_click][exist] Not Found: 1753839090102.png
+07:33:19_[pic_click][exist] Not Found: 1753837222969.png
+07:33:17_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:33:16_[pic_click][exist] Found: 1753947942083.png
+07:33:12_[pic_click][exist] Not Found: 1753837333869.png
+07:33:10_[pic_click][exist] Not Found: 1758791257304.png
+07:33:09_[pic_click][exist] Not Found: 1765280699141.png
+07:33:07_[pic_click][exist] Not Found: 1754361946024.png
+07:33:06_[pic_click][exist] Not Found: 1753840890885.png
+07:33:04_[pic_click][exist] Not Found: 1753837175128.png
+07:32:48_[pic_click][exist] Not Found: 1753836972243.png
+07:32:47_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:32:45_[pic_click][exist] Not Found: 1753836949990.png
+07:32:39_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:32:36_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:32:35_[pic_click] Click ignoe random cause offset
+07:32:35_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:32:33_OpenRemote already open
+07:32:30_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:32:26_[pic_click][exist] Not Found: 1758791257304.png
+07:32:03_[pic_click][wait] Found: 1763973675474.png
+07:31:54_[pic_click][wait] Found: 1753840793977.png
+07:31:45_[pic_click][wait] Found: 1753837251289.png
+07:31:40_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:31:36_[pic_click][exist] Not Found: 1753838850004.png
+07:31:35_[pic_click][exist] Not Found: 1766018300684.png
+07:31:33_[pic_click][exist] Not Found: 1753839090102.png
+07:31:32_[pic_click][exist] Not Found: 1753837222969.png
+07:31:30_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:31:28_[pic_click][exist] Found: 1753947942083.png
+07:31:24_[pic_click][exist] Not Found: 1753837333869.png
+07:31:23_[pic_click][exist] Not Found: 1758791257304.png
+07:31:22_[pic_click][exist] Not Found: 1765280699141.png
+07:31:20_[pic_click][exist] Not Found: 1754361946024.png
+07:31:19_[pic_click][exist] Not Found: 1753840890885.png
+07:31:17_[pic_click][exist] Not Found: 1753837175128.png
+07:31:02_[pic_click][exist] Not Found: 1753836972243.png
+07:31:00_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:30:59_[pic_click][exist] Not Found: 1753836949990.png
+07:30:53_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:30:51_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:30:50_[pic_click] Click ignoe random cause offset
+07:30:49_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:30:48_OpenRemote already open
+07:30:45_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:30:43_[pic_click][exist] Not Found: 1753838850004.png
+07:30:42_[pic_click][exist] Not Found: 1766018300684.png
+07:30:41_[pic_click][exist] Not Found: 1753839090102.png
+07:30:39_[pic_click][exist] Not Found: 1753837222969.png
+07:30:38_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:30:37_[pic_click][exist] Found: 1753947942083.png
+07:30:33_[pic_click][exist] Not Found: 1753837333869.png
+07:30:31_[pic_click][exist] Not Found: 1758791257304.png
+07:30:30_[pic_click][exist] Not Found: 1765280699141.png
+07:30:28_[pic_click][exist] Not Found: 1754361946024.png
+07:30:26_[pic_click][exist] Not Found: 1753840890885.png
+07:30:25_[pic_click][exist] Not Found: 1753837175128.png
+07:30:10_[pic_click][exist] Not Found: 1753836972243.png
+07:30:08_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:30:07_[pic_click][exist] Not Found: 1753836949990.png
+07:30:01_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:29:59_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:29:57_[pic_click] Click ignoe random cause offset
+07:29:57_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:29:56_OpenRemote already open
+07:29:52_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:29:51_[pic_click][exist] Not Found: 1758791257304.png
+07:29:50_[pic_click][wait] Found: 1763973675474.png
+07:29:41_[pic_click][wait] Found: 1753840793977.png
+07:29:32_[pic_click][wait] Found: 1753837251289.png
+07:29:26_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:29:23_[pic_click][exist] Not Found: 1758791257304.png
+07:29:20_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:29:17_[pic_click][exist] Not Found: 1753838850004.png
+07:29:15_[pic_click][exist] Not Found: 1766018300684.png
+07:29:14_[pic_click][exist] Not Found: 1753839090102.png
+07:29:12_[pic_click][exist] Not Found: 1753837222969.png
+07:29:11_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:29:10_[pic_click][exist] Not Found: 1753947942083.png
+07:29:08_[pic_click][exist] Not Found: 1753837333869.png
+07:29:07_[pic_click][exist] Found: 1758791257304.png
+07:29:03_[pic_click][exist] Not Found: 1765280699141.png
+07:29:01_[pic_click][exist] Not Found: 1754361946024.png
+07:28:59_[pic_click][exist] Not Found: 1753840890885.png
+07:28:58_[pic_click][exist] Not Found: 1753837175128.png
+07:28:42_[pic_click][exist] Not Found: 1753836972243.png
+07:28:41_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:28:40_[pic_click][exist] Not Found: 1753836949990.png
+07:28:35_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:28:33_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:28:32_[pic_click] Click ignoe random cause offset
+07:28:32_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:28:31_OpenRemote already open
+07:28:28_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:28:24_[pic_click][exist] Found: 1758791257304.png
+07:28:20_[pic_click][exist] Not Found: 1764694900601.png
+07:28:09_[pic_click][wait] Found: 1764694874713.png
+07:28:05_[pic_click][exist] Not Found: 1765280699141.png
+07:28:04_[pic_click][exist] Not Found: 1754361946024.png
+07:28:03_[pic_click][exist] Not Found: 1753840890885.png
+07:28:01_[pic_click][exist] Not Found: 1753837175128.png
+07:27:46_[pic_click][wait] Found: 1753840816713.png
+07:27:38_[pic_click][wait] Found: 1753840793977.png
+07:27:29_[pic_click][wait] Found: 1753837251289.png
+07:27:24_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:27:17_[pic_click][exist] Found: 1758791257304.png
+07:27:13_[pic_click][exist] Not Found: P(1753949450759.png) S: 0.9
+07:27:02_[pic_click][exist] Not Found: 1765280699141.png
+07:27:01_[pic_click][exist] Not Found: 1754361946024.png
+07:26:59_[pic_click][exist] Not Found: 1753840890885.png
+07:26:58_[pic_click][exist] Not Found: 1753837175128.png
+07:26:44_[pic_click][wait] Found: 1753840816713.png
+07:26:35_[pic_click][wait] Found: 1753840793977.png
+07:26:26_[pic_click][wait] Found: 1753837251289.png
+07:26:21_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:26:18_[pic_click][exist] Not Found: 1753838850004.png
+07:26:17_[pic_click][exist] Not Found: 1766018300684.png
+07:26:15_[pic_click][exist] Not Found: 1753839090102.png
+07:26:14_[pic_click][exist] Not Found: 1753837222969.png
+07:26:13_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:26:12_[pic_click][exist] Not Found: 1753947942083.png
+07:26:11_[pic_click][exist] Not Found: 1753837333869.png
+07:26:10_[pic_click][exist] Found: 1758791257304.png
+07:26:06_[pic_click][exist] Not Found: 1765280699141.png
+07:26:05_[pic_click][exist] Not Found: 1754361946024.png
+07:26:04_[pic_click][exist] Not Found: 1753840890885.png
+07:26:03_[pic_click][exist] Not Found: 1753837175128.png
+07:25:49_[pic_click][exist] Not Found: 1753836972243.png
+07:25:48_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:25:47_[pic_click][exist] Not Found: 1753836949990.png
+07:25:41_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:25:39_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:25:38_[pic_click] Click ignoe random cause offset
+07:25:38_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:25:37_OpenRemote already open
+07:25:34_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:25:33_[pic_click][exist] Not Found: 1753838850004.png
+07:25:32_[pic_click][exist] Not Found: 1766018300684.png
+07:25:31_[pic_click][exist] Not Found: 1753839090102.png
+07:25:30_[pic_click][exist] Not Found: 1753837222969.png
+07:25:29_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:25:28_[pic_click][exist] Not Found: 1753947942083.png
+07:25:27_[pic_click][exist] Found: 1753837333869.png
+07:25:23_[pic_click][exist] Not Found: 1758791257304.png
+07:25:21_[pic_click][exist] Not Found: 1765280699141.png
+07:25:20_[pic_click][exist] Not Found: 1754361946024.png
+07:25:19_[pic_click][exist] Not Found: 1753840890885.png
+07:25:18_[pic_click][exist] Not Found: 1753837175128.png
+07:25:03_[pic_click][exist] Not Found: 1753836972243.png
+07:25:02_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:25:01_[pic_click][exist] Not Found: 1753836949990.png
+07:24:56_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:24:54_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:24:53_[pic_click] Click ignoe random cause offset
+07:24:53_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:24:52_OpenRemote already open
+07:24:49_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:24:48_[pic_click][exist] Not Found: 1758791257304.png
+07:24:48_[pic_click][wait] Found: 1753949163433.png
+07:24:42_[pic_click][wait] Found: 1753845447163.png
+07:24:38_[pic_click][wait] Found: 1753840933456.png
+07:24:34_[pic_click][exist] Not Found: 1765280699141.png
+07:24:33_[pic_click][exist] Not Found: 1754361946024.png
+07:24:32_[pic_click][exist] Not Found: 1753840890885.png
+07:24:30_[pic_click][exist] Not Found: 1753837175128.png
+07:24:16_[pic_click][wait] Found: 1753840816713.png
+07:24:07_[pic_click][wait] Found: 1753840793977.png
+07:23:58_[pic_click][wait] Found: 1753837251289.png
+07:23:53_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:23:49_[pic_click][exist] Not Found: 1758791257304.png
+07:23:36_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:23:32_[pic_click][exist] Not Found: 1753838850004.png
+07:23:31_[pic_click][exist] Not Found: 1766018300684.png
+07:23:30_[pic_click][exist] Not Found: 1753839090102.png
+07:23:29_[pic_click][exist] Not Found: 1753837222969.png
+07:23:28_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:23:27_[pic_click][exist] Found: 1753947942083.png
+07:23:23_[pic_click][exist] Not Found: 1753837333869.png
+07:23:22_[pic_click][exist] Not Found: 1758791257304.png
+07:23:21_[pic_click][exist] Not Found: 1765280699141.png
+07:23:19_[pic_click][exist] Not Found: 1754361946024.png
+07:23:18_[pic_click][exist] Not Found: 1753840890885.png
+07:23:17_[pic_click][exist] Not Found: 1753837175128.png
+07:23:02_[pic_click][exist] Not Found: 1753836972243.png
+07:23:01_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:23:00_[pic_click][exist] Not Found: 1753836949990.png
+07:22:55_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:22:53_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:22:52_[pic_click] Click ignoe random cause offset
+07:22:52_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:22:51_OpenRemote already open
+07:22:48_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:22:46_[pic_click][exist] Not Found: 1753838850004.png
+07:22:45_[pic_click][exist] Not Found: 1766018300684.png
+07:22:44_[pic_click][exist] Not Found: 1753839090102.png
+07:22:43_[pic_click][exist] Not Found: 1753837222969.png
+07:22:42_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:22:41_[pic_click][exist] Found: 1753947942083.png
+07:22:37_[pic_click][exist] Not Found: 1753837333869.png
+07:22:36_[pic_click][exist] Not Found: 1758791257304.png
+07:22:35_[pic_click][exist] Not Found: 1765280699141.png
+07:22:34_[pic_click][exist] Not Found: 1754361946024.png
+07:22:33_[pic_click][exist] Not Found: 1753840890885.png
+07:22:32_[pic_click][exist] Not Found: 1753837175128.png
+07:22:17_[pic_click][exist] Not Found: 1753836972243.png
+07:22:16_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:22:15_[pic_click][exist] Not Found: 1753836949990.png
+07:22:10_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:22:08_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:22:07_[pic_click] Click ignoe random cause offset
+07:22:07_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:22:05_OpenRemote already open
+07:22:02_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:22:01_[pic_click][exist] Not Found: 1758791257304.png
+07:22:00_[pic_click][exist] Not Found: 1763973499652.png
+07:21:49_[pic_click][wait] Found: 1763973459722.png
+07:21:48_[pic_click][exist] Not Found: 1763973432188.png
+07:21:37_[pic_click][wait] Found: 1763973330239.png
+07:21:31_[pic_click][wait] Found: 1753840793977.png
+07:21:25_[pic_click][wait] Found: 1753837251289.png
+07:21:19_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:21:15_[pic_click][exist] Not Found: 1758791257304.png
+07:21:13_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:21:10_[pic_click][exist] Not Found: 1753838850004.png
+07:21:09_[pic_click][exist] Not Found: 1766018300684.png
+07:21:07_[pic_click][exist] Not Found: 1753839090102.png
+07:21:06_[pic_click][exist] Not Found: 1753837222969.png
+07:21:06_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:21:04_[pic_click][exist] Not Found: 1753947942083.png
+07:21:04_[pic_click][exist] Not Found: 1753837333869.png
+07:21:03_[pic_click][exist] Found: 1758791257304.png
+07:20:58_[pic_click][exist] Not Found: 1765280699141.png
+07:20:57_[pic_click][exist] Not Found: 1754361946024.png
+07:20:56_[pic_click][exist] Not Found: 1753840890885.png
+07:20:55_[pic_click][exist] Not Found: 1753837175128.png
+07:20:41_[pic_click][exist] Not Found: 1753836972243.png
+07:20:40_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:20:39_[pic_click][exist] Not Found: 1753836949990.png
+07:20:34_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:20:32_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:20:31_[pic_click] Click ignoe random cause offset
+07:20:31_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:20:30_OpenRemote already open
+07:20:27_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:20:26_[pic_click][exist] Not Found: 1753838850004.png
+07:20:24_[pic_click][exist] Not Found: 1766018300684.png
+07:20:23_[pic_click][exist] Not Found: 1753839090102.png
+07:20:22_[pic_click][exist] Not Found: 1753837222969.png
+07:20:21_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:20:20_[pic_click][exist] Not Found: 1753947942083.png
+07:20:20_[pic_click][exist] Found: 1753837333869.png
+07:20:16_[pic_click][exist] Found: 1758791257304.png
+07:20:12_[pic_click][exist] Not Found: 1765280699141.png
+07:20:10_[pic_click][exist] Not Found: 1754361946024.png
+07:20:09_[pic_click][exist] Not Found: 1753840890885.png
+07:20:08_[pic_click][exist] Not Found: 1753837175128.png
+07:19:53_[pic_click][exist] Not Found: 1753836972243.png
+07:19:52_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:19:51_[pic_click][exist] Not Found: 1753836949990.png
+07:19:47_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:19:44_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:19:43_[pic_click] Click ignoe random cause offset
+07:19:43_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:19:42_OpenRemote already open
+07:19:39_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:19:38_[pic_click][exist] Not Found: 1753838850004.png
+07:19:37_[pic_click][exist] Not Found: 1766018300684.png
+07:19:36_[pic_click][exist] Not Found: 1753839090102.png
+07:19:35_[pic_click][exist] Not Found: 1753837222969.png
+07:19:34_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:19:33_[pic_click][exist] Found: 1753947942083.png
+07:19:28_[pic_click][exist] Found: 1753837333869.png
+07:19:24_[pic_click][exist] Found: 1758791257304.png
+07:19:20_[pic_click][exist] Not Found: 1765280699141.png
+07:19:19_[pic_click][exist] Not Found: 1754361946024.png
+07:19:18_[pic_click][exist] Not Found: 1753840890885.png
+07:19:17_[pic_click][exist] Not Found: 1753837175128.png
+07:19:02_[pic_click][exist] Not Found: 1753836972243.png
+07:19:01_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:19:00_[pic_click][exist] Not Found: 1753836949990.png
+07:18:56_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:18:54_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:18:53_[pic_click] Click ignoe random cause offset
+07:18:53_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:18:51_OpenRemote already open
+07:18:49_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:18:45_[pic_click][exist] Found: 1758791257304.png
+07:18:41_[pic_click][exist] Not Found: 1765280699141.png
+07:18:40_[pic_click][exist] Not Found: 1754361946024.png
+07:18:39_[pic_click][exist] Not Found: 1753840890885.png
+07:18:37_[pic_click][exist] Not Found: 1753837175128.png
+07:18:09_[pic_click][wait] Found: 1753840599708.png
+07:18:05_[pic_click][wait] Found: 1753840575956.png
+07:18:01_[pic_click][wait] Found: 1753840575956.png
+07:17:57_[pic_click][wait] Found: 1753840552895.png
+07:17:53_[pic_click][exist] Found: 1787936073972.png
+07:17:49_[pic_click][wait] Found: 1787936062134.png
+07:17:45_[pic_click][wait] Found: 1787936046369.png
+07:17:39_[pic_click][exist] Found: 1787936027431.png
+07:17:29_[pic_click][exist] Found: 1753839789616.png
+07:17:24_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:17:17_[pic_click][exist] Found: 1758791257304.png
+07:16:41_[pic_click][wait] Found: 1753840012312.png
+07:16:27_[pic_click][wait] Found: 1753839932534.png
+07:16:17_[pic_click][exist] Found: 1753839789616.png
+07:16:12_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:16:09_[pic_click][exist] Not Found: 1753838850004.png
+07:16:07_[pic_click][exist] Not Found: 1766018300684.png
+07:16:06_[pic_click][exist] Not Found: 1753839090102.png
+07:16:05_[pic_click][exist] Not Found: 1753837222969.png
+07:16:04_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:16:03_[pic_click][exist] Not Found: 1753947942083.png
+07:16:02_[pic_click][exist] Not Found: 1753837333869.png
+07:16:01_[pic_click][exist] Found: 1758791257304.png
+07:15:57_[pic_click][exist] Not Found: 1765280699141.png
+07:15:56_[pic_click][exist] Not Found: 1754361946024.png
+07:15:55_[pic_click][exist] Not Found: 1753840890885.png
+07:15:54_[pic_click][exist] Not Found: 1753837175128.png
+07:15:39_[pic_click][exist] Not Found: 1753836972243.png
+07:15:38_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:15:37_[pic_click][exist] Not Found: 1753836949990.png
+07:15:33_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:15:31_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:15:30_[pic_click] Click ignoe random cause offset
+07:15:30_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:15:28_OpenRemote already open
+07:15:25_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:15:24_[pic_click][exist] Not Found: 1753838850004.png
+07:15:23_[pic_click][exist] Not Found: 1766018300684.png
+07:15:22_[pic_click][exist] Not Found: 1753839090102.png
+07:15:21_[pic_click][exist] Not Found: 1753837222969.png
+07:15:20_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:15:13_[pic_click][exist] Found: 1753947942083.png
+07:15:08_[pic_click][exist] Not Found: 1753837333869.png
+07:15:07_[pic_click][exist] Not Found: 1758791257304.png
+07:15:07_[pic_click][exist] Not Found: 1765280699141.png
+07:15:05_[pic_click][exist] Not Found: 1754361946024.png
+07:15:04_[pic_click][exist] Not Found: 1753840890885.png
+07:15:03_[pic_click][exist] Not Found: 1753837175128.png
+07:14:49_[pic_click][exist] Not Found: 1753836972243.png
+07:14:47_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:14:46_[pic_click][exist] Not Found: 1753836949990.png
+07:14:41_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:14:39_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:14:38_[pic_click] Click ignoe random cause offset
+07:14:38_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:14:37_OpenRemote already open
+07:14:35_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:14:34_[pic_click][exist] Not Found: 1758791257304.png
+07:14:22_[pic_click][wait] Found: 1753838567117.png
+07:14:13_[pic_click][wait] Found: 1753838441447.png
+07:14:08_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:14:01_[pic_click][exist] Found: 1758791257304.png
+07:13:46_[pic_click][wait] Found: 1753838479564.png
+07:13:37_[pic_click][wait] Found: 1753838441447.png
+07:13:32_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:13:28_[pic_click][exist] Not Found: 1758791257304.png
+07:13:26_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:13:23_[pic_click][exist] Not Found: 1753838850004.png
+07:13:21_[pic_click][exist] Not Found: 1766018300684.png
+07:13:20_[pic_click][exist] Not Found: 1753839090102.png
+07:13:19_[pic_click][exist] Not Found: 1753837222969.png
+07:13:18_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:13:17_[pic_click][exist] Not Found: 1753947942083.png
+07:13:15_[pic_click][exist] Not Found: 1753837333869.png
+07:13:14_[pic_click][exist] Not Found: 1758791257304.png
+07:13:13_[pic_click][exist] Not Found: 1765280699141.png
+07:13:12_[pic_click][exist] Not Found: 1754361946024.png
+07:13:11_[pic_click][exist] Not Found: 1753840890885.png
+07:13:09_[pic_click][exist] Not Found: 1753837175128.png
+07:12:55_[pic_click][exist] Not Found: 1753836972243.png
+07:12:53_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:12:52_[pic_click][exist] Not Found: 1753836949990.png
+07:12:48_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:12:46_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:12:45_[pic_click] Click ignoe random cause offset
+07:12:45_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:12:44_OpenRemote already open
+07:12:41_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:12:41_[pic_click][exist] Not Found: 1758791257304.png
+07:12:40_[pic_click][wait] Found: 1767585566999.png
+07:12:27_[pic_click][exist] Found: P(1767586701821.png) S: 0.7 T: -144,64
+07:12:26_[pic_click] Click ignoe random cause offset
+07:12:23_[pic_click][wait] Found: 1767585524934.png
+07:12:18_[pic_click][exist] Not Found: 1765280699141.png
+07:12:17_[pic_click][exist] Not Found: 1754361946024.png
+07:12:16_[pic_click][exist] Not Found: 1753840890885.png
+07:12:15_[pic_click][exist] Not Found: 1753837175128.png
+07:12:00_[pic_click][wait] Found: 1767585456836.png
+07:11:33_[pic_click][wait] Found: 1767585021413.png
+07:11:28_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:11:24_[pic_click][exist] Not Found: 1758791257304.png
+07:11:23_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:11:19_[pic_click][exist] Not Found: 1753838850004.png
+07:11:18_[pic_click][exist] Not Found: 1766018300684.png
+07:11:17_[pic_click][exist] Not Found: 1753839090102.png
+07:11:16_[pic_click][exist] Not Found: 1753837222969.png
+07:11:15_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:11:13_[pic_click][exist] Not Found: 1753947942083.png
+07:11:13_[pic_click][exist] Not Found: 1753837333869.png
+07:11:11_[pic_click][exist] Found: 1758791257304.png
+07:11:07_[pic_click][exist] Not Found: 1765280699141.png
+07:11:06_[pic_click][exist] Not Found: 1754361946024.png
+07:11:05_[pic_click][exist] Not Found: 1753840890885.png
+07:11:04_[pic_click][exist] Not Found: 1753837175128.png
+07:10:49_[pic_click][exist] Not Found: 1753836972243.png
+07:10:48_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:10:46_[pic_click][exist] Not Found: 1753836949990.png
+07:10:42_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:10:40_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:10:39_[pic_click] Click ignoe random cause offset
+07:10:39_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:10:37_OpenRemote already open
+07:10:35_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:10:34_[pic_click][exist] Not Found: 1753838850004.png
+07:10:32_[pic_click][exist] Not Found: 1766018300684.png
+07:10:31_[pic_click][exist] Not Found: 1753839090102.png
+07:10:30_[pic_click][exist] Not Found: 1753837222969.png
+07:10:29_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:10:28_[pic_click][exist] Not Found: 1753947942083.png
+07:10:27_[pic_click][exist] Found: 1753837333869.png
+07:10:22_[pic_click][exist] Not Found: 1758791257304.png
+07:10:22_[pic_click][exist] Not Found: 1765280699141.png
+07:10:20_[pic_click][exist] Not Found: 1754361946024.png
+07:10:19_[pic_click][exist] Not Found: 1753840890885.png
+07:10:18_[pic_click][exist] Not Found: 1753837175128.png
+07:10:04_[pic_click][exist] Not Found: 1753836972243.png
+07:10:03_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:10:02_[pic_click][exist] Not Found: 1753836949990.png
+07:09:57_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:09:54_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:09:53_[pic_click] Click ignoe random cause offset
+07:09:53_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:09:52_OpenRemote already open
+07:09:50_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:09:49_[pic_click][exist] Not Found: 1758791257304.png
+07:09:48_[pic_click][exist] Not Found: 1765280699141.png
+07:09:47_[pic_click][exist] Not Found: 1754361946024.png
+07:09:46_[pic_click][exist] Not Found: 1753840890885.png
+07:09:44_[pic_click][exist] Not Found: 1753837175128.png
+07:09:30_[pic_click][exist] Not Found: 1764694778770.png
+07:09:20_[pic_click][wait] Found: P(1764309017387.png) S: 0.7 T: 357,52
+07:09:19_[pic_click] Click ignoe random cause offset
+07:09:17_[pic_click][wait] Found: P(1764308797771.png) S: 0.7 T: 141,266
+07:09:16_[pic_click] Click ignoe random cause offset
+07:09:11_[pic_click][exist] Found: 1754359428680.png
+07:09:06_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:09:02_[pic_click][exist] Not Found: 1758791257304.png
+07:08:50_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:08:46_[pic_click][exist] Not Found: 1753838850004.png
+07:08:45_[pic_click][exist] Not Found: 1766018300684.png
+07:08:44_[pic_click][exist] Not Found: 1753839090102.png
+07:08:43_[pic_click][exist] Not Found: 1753837222969.png
+07:08:42_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:08:41_[pic_click][exist] Found: 1753947942083.png
+07:08:37_[pic_click][exist] Not Found: 1753837333869.png
+07:08:36_[pic_click][exist] Not Found: 1758791257304.png
+07:08:35_[pic_click][exist] Not Found: 1765280699141.png
+07:08:34_[pic_click][exist] Not Found: 1754361946024.png
+07:08:32_[pic_click][exist] Not Found: 1753840890885.png
+07:08:31_[pic_click][exist] Not Found: 1753837175128.png
+07:08:16_[pic_click][exist] Not Found: 1753836972243.png
+07:08:15_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:08:14_[pic_click][exist] Not Found: 1753836949990.png
+07:08:09_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:08:07_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:08:06_[pic_click] Click ignoe random cause offset
+07:08:06_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:08:05_OpenRemote already open
+07:08:02_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:08:01_[pic_click][exist] Not Found: 1753838850004.png
+07:08:00_[pic_click][exist] Not Found: 1766018300684.png
+07:07:59_[pic_click][exist] Not Found: 1753839090102.png
+07:07:58_[pic_click][exist] Not Found: 1753837222969.png
+07:07:57_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:07:56_[pic_click][exist] Found: 1753947942083.png
+07:07:51_[pic_click][exist] Not Found: 1753837333869.png
+07:07:50_[pic_click][exist] Not Found: 1758791257304.png
+07:07:49_[pic_click][exist] Not Found: 1765280699141.png
+07:07:48_[pic_click][exist] Not Found: 1754361946024.png
+07:07:47_[pic_click][exist] Not Found: 1753840890885.png
+07:07:45_[pic_click][exist] Not Found: 1753837175128.png
+07:07:31_[pic_click][exist] Not Found: 1753836972243.png
+07:07:30_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:07:28_[pic_click][exist] Not Found: 1753836949990.png
+07:07:23_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:07:21_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:07:20_[pic_click] Click ignoe random cause offset
+07:07:20_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:07:18_OpenRemote already open
+07:07:15_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:07:14_[pic_click][exist] Not Found: 1758791257304.png
+07:07:13_[pic_click][wait] Found: 1764433372881.png
+07:07:09_[pic_click][wait] Found: 1764433355552.png
+07:07:04_[pic_click][wait] Found: P(1764308797771.png) S: 0.7 T: 242,68
+07:07:03_[pic_click] Click ignoe random cause offset
+07:07:02_[pic_click][exist] Not Found: 1765280699141.png
+07:07:01_[pic_click][exist] Not Found: 1754361946024.png
+07:07:00_[pic_click][exist] Not Found: 1753840890885.png
+07:06:59_[pic_click][exist] Found: 1753837175128.png
+07:06:53_[pic_click][wait] Found: P(1764308797771.png) S: 0.7 T: 243,126
+07:06:52_[pic_click] Click ignoe random cause offset
+07:06:51_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\GF2_GF2Send_2026-08-29_Log.txt detected.
+07:06:35_[pic_click][exist] Found: 1754359428680.png
+07:06:30_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:06:26_[pic_click][exist] Not Found: 1753838850004.png
+07:06:24_[pic_click][exist] Not Found: 1766018300684.png
+07:06:23_[pic_click][exist] Not Found: 1753839090102.png
+07:06:23_[pic_click][exist] Not Found: 1753837222969.png
+07:06:22_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:06:21_[pic_click][exist] Not Found: 1753947942083.png
+07:06:20_[pic_click][exist] Not Found: 1753837333869.png
+07:06:19_[pic_click][exist] Found: 1758791257304.png
+07:06:14_[pic_click][exist] Not Found: 1765280699141.png
+07:06:13_[pic_click][exist] Not Found: 1754361946024.png
+07:06:12_[pic_click][exist] Not Found: 1753840890885.png
+07:06:11_[pic_click][exist] Not Found: 1753837175128.png
+07:05:56_[pic_click][exist] Found: 1753836949990.png
+07:05:52_[pic_click][exist] Found: 1753836949990.png
+07:05:48_[pic_click][exist] Not Found: 1722237985536.png
+07:05:47_[pic_click][exist] Not Found: 1753836816430.png
+07:05:43_[pic_click][exist] Not Found: 1753836972243.png
+07:05:42_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:05:41_[pic_click][exist] Not Found: 1753836949990.png
+07:05:40_[pic_click][exist] Not Found: 1722237985536.png
+07:05:38_[pic_click][exist] Not Found: 1753836816430.png
+07:05:34_[pic_click][exist] Not Found: 1753836972243.png
+07:05:33_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:05:32_[pic_click][exist] Not Found: 1753836949990.png
+07:05:31_[pic_click][exist] Found: 1722237985536.png
+07:05:26_[pic_click][exist] Not Found: 1753836816430.png
+07:04:57_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:04:55_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:04:54_[pic_click] Click ignoe random cause offset
+07:04:54_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:04:53_OpenRemote already open
+07:04:50_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:04:49_[pic_click][exist] Not Found: 1753838850004.png
+07:04:48_[pic_click][exist] Not Found: 1766018300684.png
+07:04:47_[pic_click][exist] Not Found: 1753839090102.png
+07:04:46_[pic_click][exist] Not Found: 1753837222969.png
+07:04:45_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:04:44_[pic_click][exist] Not Found: 1753947942083.png
+07:04:43_[pic_click][exist] Not Found: 1753837333869.png
+07:04:42_[pic_click][exist] Not Found: 1758791257304.png
+07:04:41_[pic_click][exist] Not Found: 1765280699141.png
+07:04:40_[pic_click][exist] Not Found: 1754361946024.png
+07:04:39_[pic_click][exist] Not Found: 1753840890885.png
+07:04:38_[pic_click][exist] Not Found: 1753837175128.png
+07:04:23_[pic_click][exist] Not Found: 1753836972243.png
+07:04:21_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:04:20_[pic_click][exist] Not Found: 1753836949990.png
+07:04:16_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:04:14_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:04:12_[pic_click] Click ignoe random cause offset
+07:04:11_OpenRemote Click-ASUS-BX303U
+07:04:11_[pic_click][exist] Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:04:09_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\1756267837785-1.png
+07:03:57_[pic_click][wait] Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_icon-1.png
+07:03:55_OpenRemote ClickRemote
+07:03:52_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:03:51_[pic_click][exist] Not Found: 1758791257304.png
+07:03:29_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\GF2_GF2_2026-08-29_Log.txt created.
+07:03:29_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\GF2_GF2Send_2026-08-29_Log.txt detected.
+07:03:29_[pic_click][wait] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-3.png) S: 0.7 T: 133,4
+07:03:28_[pic_click] Click ignoe random cause offset
+07:03:26_[pic_click][wait] Found: 1753847720061.png
+07:03:22_[pic_click][wait] Found: 1753847699925.png
+07:03:18_[pic_click][wait] Found: 1753847686627.png
+07:03:14_[pic_click][wait] Found: 1753847669792.png
+07:03:10_[pic_click][wait] Found: 1753847651417.png
+07:03:05_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:03:01_[pic_click][exist] Not Found: 1753838850004.png
+07:03:00_[pic_click][exist] Not Found: 1766018300684.png
+07:02:59_[pic_click][exist] Not Found: 1753839090102.png
+07:02:58_[pic_click][exist] Not Found: 1753837222969.png
+07:02:57_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:02:56_[pic_click][exist] Not Found: 1753947942083.png
+07:02:55_[pic_click][exist] Found: 1753837333869.png
+07:02:51_[pic_click][exist] Not Found: 1758791257304.png
+07:02:50_[pic_click][exist] Not Found: 1765280699141.png
+07:02:48_[pic_click][exist] Not Found: 1754361946024.png
+07:02:47_[pic_click][exist] Not Found: 1753840890885.png
+07:02:46_[pic_click][exist] Not Found: 1753837175128.png
+07:02:32_[pic_click][exist] Not Found: 1753836972243.png
+07:02:31_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:02:30_[pic_click][exist] Not Found: 1753836949990.png
+07:02:24_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:02:22_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:02:21_[pic_click] Click ignoe random cause offset
+07:02:21_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:02:20_OpenRemote already open
+07:02:17_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:02:16_[pic_click][exist] Not Found: 1758791257304.png
+07:02:12_GetSpeEnergy not found
+07:02:11_[pic_click][exist] Not Found: P(1779464594427.png) S: 0.9
+07:02:06_[pic_click][exist] Found: 1779464266084.png
+07:01:56_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:01:52_[pic_click][exist] Not Found: 1758791257304.png
+07:01:51_GetSpeEnergy start
+07:01:50_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:01:43_[pic_click][exist] Found: 1758791257304.png
+07:01:39_[pic_click][exist] Not Found: 1765280699141.png
+07:01:38_[pic_click][exist] Not Found: 1754361946024.png
+07:01:37_[pic_click][exist] Not Found: 1753840890885.png
+07:01:36_[pic_click][exist] Found: 1753837175128.png
+07:01:32_[pic_click][wait] Found: 1755769139373.png
+07:01:28_[pic_click][wait] Found: 1755769090766.png
+07:01:18_[pic_click][exist] Found: 1755769033765.png
+07:01:13_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+07:01:10_[pic_click][exist] Not Found: 1753838850004.png
+07:01:09_[pic_click][exist] Not Found: 1766018300684.png
+07:01:08_[pic_click][exist] Not Found: 1753839090102.png
+07:01:06_[pic_click][exist] Not Found: 1753837222969.png
+07:01:05_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:01:04_[pic_click][exist] Found: 1753947942083.png
+07:01:00_[pic_click][exist] Not Found: 1753837333869.png
+07:00:59_[pic_click][exist] Not Found: 1758791257304.png
+07:00:59_[pic_click][exist] Not Found: 1765280699141.png
+07:00:57_[pic_click][exist] Not Found: 1754361946024.png
+07:00:56_[pic_click][exist] Not Found: 1753840890885.png
+07:00:55_[pic_click][exist] Not Found: 1753837175128.png
+07:00:41_[pic_click][exist] Not Found: 1753836972243.png
+07:00:40_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+07:00:38_[pic_click][exist] Not Found: 1753836949990.png
+07:00:34_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+07:00:32_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+07:00:31_[pic_click] Click ignoe random cause offset
+07:00:31_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+07:00:30_OpenRemote already open
+07:00:28_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+07:00:27_[pic_click][exist] Not Found: 1753838850004.png
+07:00:25_[pic_click][exist] Not Found: 1766018300684.png
+07:00:24_[pic_click][exist] Not Found: 1753839090102.png
+07:00:23_[pic_click][exist] Not Found: 1753837222969.png
+07:00:22_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+07:00:21_[pic_click][exist] Found: 1753947942083.png
+07:00:17_[pic_click][exist] Not Found: 1753837333869.png
+07:00:16_[pic_click][exist] Not Found: 1758791257304.png
+07:00:15_[pic_click][exist] Not Found: 1765280699141.png
+07:00:14_[pic_click][exist] Not Found: 1754361946024.png
+07:00:13_[pic_click][exist] Not Found: 1753840890885.png
+07:00:12_[pic_click][exist] Not Found: 1753837175128.png
+06:59:58_[pic_click][exist] Not Found: 1753836972243.png
+06:59:57_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:59:56_[pic_click][exist] Not Found: 1753836949990.png
+06:59:51_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:59:49_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:59:48_[pic_click] Click ignoe random cause offset
+06:59:48_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:59:47_OpenRemote already open
+06:59:44_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:59:43_[pic_click][exist] Not Found: 1758791257304.png
+06:59:32_[pic_click][exist] Not Found: 1765280699141.png
+06:59:31_[pic_click][exist] Not Found: 1754361946024.png
+06:59:30_[pic_click][exist] Not Found: 1753840890885.png
+06:59:29_[pic_click][exist] Not Found: 1753837175128.png
+06:59:15_[pic_click][wait] Found: 1755244030359.png
+06:59:10_[pic_click][exist] Found: 1778046663197.png
+06:59:01_[pic_click][exist] Found: 1753847651417.png
+06:58:56_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:58:49_[pic_click][exist] Found: 1758791257304.png
+06:58:34_[pic_click][exist] Not Found: 1765280699141.png
+06:58:32_[pic_click][exist] Not Found: 1754361946024.png
+06:58:31_[pic_click][exist] Not Found: 1753840890885.png
+06:58:30_[pic_click][exist] Found: 1753837175128.png
+06:58:26_[pic_click][exist] Not Found: 1755574967376.png
+06:58:15_[pic_click][wait] Found: 1755575009965.png
+06:58:11_[pic_click][wait][06:58:11] Failed: 1781015492220.png
+06:58:00_[pic_click][exist] Found: 1755574967376.png
+06:57:59_[pic_click][wait] Found: 1754359936237.png
+06:57:55_[pic_click][exist] Found: 1778046278143.png
+06:57:51_[pic_click][exist] Not Found: 1754359851211.png
+06:57:45_[pic_click][wait] Found: 1754359833504.png
+06:57:41_[pic_click][wait] Found: 1754359793174.png
+06:57:35_[pic_click][wait] Found: 1754359773529.png
+06:57:25_[pic_click][exist] Found: 1754359440904.png
+06:57:19_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:57:16_[pic_click][exist] Not Found: 1753838850004.png
+06:57:14_[pic_click][exist] Not Found: 1766018300684.png
+06:57:13_[pic_click][exist] Not Found: 1753839090102.png
+06:57:12_[pic_click][exist] Not Found: 1753837222969.png
+06:57:11_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+06:57:10_[pic_click][exist] Found: 1753947942083.png
+06:57:06_[pic_click][exist] Not Found: 1753837333869.png
+06:57:05_[pic_click][exist] Not Found: 1758791257304.png
+06:57:04_[pic_click][exist] Not Found: 1765280699141.png
+06:57:03_[pic_click][exist] Not Found: 1754361946024.png
+06:57:02_[pic_click][exist] Not Found: 1753840890885.png
+06:57:01_[pic_click][exist] Not Found: 1753837175128.png
+06:56:46_[pic_click][exist] Not Found: 1753836972243.png
+06:56:45_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:56:44_[pic_click][exist] Not Found: 1753836949990.png
+06:56:39_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:56:37_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:56:36_[pic_click] Click ignoe random cause offset
+06:56:36_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:56:35_OpenRemote already open
+06:56:32_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:56:31_[pic_click][exist] Not Found: 1758791257304.png
+06:56:20_[pic_click][exist] Not Found: 1765280699141.png
+06:56:18_[pic_click][exist] Not Found: 1754361946024.png
+06:56:17_[pic_click][exist] Not Found: 1753840890885.png
+06:56:16_[pic_click][exist] Found: 1753837175128.png
+06:56:12_[pic_click][wait] Found: 1754359655007.png
+06:56:02_[pic_click][wait] Found: 1754359611421.png
+06:55:52_[pic_click][exist] Found: 1754359428680.png
+06:55:47_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:55:40_[pic_click][exist] Found: 1758791257304.png
+06:55:09_[pic_click][wait] Found: 1773072342778.png
+06:55:05_[pic_click][wait] Found: 1773071857741.png
+06:55:01_[pic_click][wait] Found: 1753839324111.png
+06:54:51_[pic_click][exist] Found: 1753839239791.png
+06:54:47_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:54:40_[pic_click][exist] Found: 1758791257304.png
+06:54:09_[pic_click][wait] Found: 1773072332639.png
+06:54:05_[pic_click][wait] Found: 1773071857741.png
+06:54:01_[pic_click][wait] Found: 1753839324111.png
+06:53:52_[pic_click][exist] Found: 1753839239791.png
+06:53:47_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:53:40_[pic_click][exist] Found: 1758791257304.png
+06:53:10_[pic_click][wait] Found: 1773072322892.png
+06:53:06_[pic_click][wait] Found: 1773071857741.png
+06:53:02_[pic_click][wait] Found: 1753839324111.png
+06:52:53_[pic_click][exist] Found: 1753839239791.png
+06:52:48_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:52:41_[pic_click][exist] Found: 1758791257304.png
+06:52:10_[pic_click][wait] Found: 1773072313530.png
+06:52:06_[pic_click][wait] Found: 1773071857741.png
+06:52:02_[pic_click][wait] Found: 1753839324111.png
+06:51:53_[pic_click][exist] Found: 1753839239791.png
+06:51:48_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:51:42_[pic_click][exist] Found: 1758791257304.png
+06:51:12_[pic_click][wait] Found: 1773072302284.png
+06:51:08_[pic_click][wait] Found: 1773071857741.png
+06:51:04_[pic_click][wait] Found: 1753839324111.png
+06:50:54_[pic_click][exist] Found: 1753839239791.png
+06:50:49_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:50:43_[pic_click][exist] Found: 1758791257304.png
+06:50:13_[pic_click][wait] Found: 1773072126197.png
+06:50:09_[pic_click][wait] Found: 1773071857741.png
+06:50:05_[pic_click][wait] Found: 1753839324111.png
+06:50:00_[pic_click][exist] Not Found: 1765280699141.png
+06:49:59_[pic_click][exist] Not Found: 1754361946024.png
+06:49:58_[pic_click][exist] Not Found: 1753840890885.png
+06:49:57_[pic_click][exist] Found: 1753837175128.png
+06:49:53_[pic_click][wait] Found: 1753839474180.png
+06:49:49_[pic_click][wait] Found: P(1753839451945.png) S: 0.9
+06:49:45_[pic_click][wait] Found: 1753839431793.png
+06:49:41_[pic_click][wait] Found: 1753839324111.png
+06:49:26_[pic_click][wait] Found: 1783304109419.png
+06:49:22_[pic_click][wait] Found: 1753839324111.png
+06:49:12_[pic_click][exist] Found: 1753839239791.png
+06:49:08_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:49:04_[pic_click][exist] Not Found: 1753838850004.png
+06:49:03_[pic_click][exist] Not Found: 1766018300684.png
+06:49:02_[pic_click][exist] Not Found: 1753839090102.png
+06:49:01_[pic_click][exist] Not Found: 1753837222969.png
+06:49:00_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+06:48:59_[pic_click][exist] Found: 1753947942083.png
+06:48:55_[pic_click][exist] Not Found: 1753837333869.png
+06:48:54_[pic_click][exist] Not Found: 1758791257304.png
+06:48:53_[pic_click][exist] Not Found: 1765280699141.png
+06:48:51_[pic_click][exist] Not Found: 1754361946024.png
+06:48:50_[pic_click][exist] Not Found: 1753840890885.png
+06:48:49_[pic_click][exist] Not Found: 1753837175128.png
+06:48:35_[pic_click][exist] Not Found: 1753836972243.png
+06:48:33_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:48:32_[pic_click][exist] Not Found: 1753836949990.png
+06:48:28_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:48:26_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:48:25_[pic_click] Click ignoe random cause offset
+06:48:25_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:48:23_OpenRemote already open
+06:48:21_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:48:19_[pic_click][exist] Not Found: 1753838850004.png
+06:48:18_[pic_click][exist] Not Found: 1766018300684.png
+06:48:17_[pic_click][exist] Not Found: 1753839090102.png
+06:48:16_[pic_click][exist] Not Found: 1753837222969.png
+06:48:15_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+06:48:14_[pic_click][exist] Found: 1753947942083.png
+06:48:10_[pic_click][exist] Not Found: 1753837333869.png
+06:48:09_[pic_click][exist] Not Found: 1758791257304.png
+06:48:08_[pic_click][exist] Not Found: 1765280699141.png
+06:48:07_[pic_click][exist] Not Found: 1754361946024.png
+06:48:06_[pic_click][exist] Not Found: 1753840890885.png
+06:48:04_[pic_click][exist] Not Found: 1753837175128.png
+06:47:49_[pic_click][exist] Not Found: 1753836972243.png
+06:47:48_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:47:47_[pic_click][exist] Not Found: 1753836949990.png
+06:47:43_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:47:41_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:47:40_[pic_click] Click ignoe random cause offset
+06:47:40_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:47:39_OpenRemote already open
+06:47:36_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:47:35_[pic_click][exist] Not Found: 1758791257304.png
+06:47:12_[pic_click][wait] Found: 1763973675474.png
+06:47:03_[pic_click][wait] Found: 1753840793977.png
+06:46:54_[pic_click][wait] Found: 1753837251289.png
+06:46:49_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:46:46_[pic_click][exist] Not Found: 1753838850004.png
+06:46:45_[pic_click][exist] Not Found: 1766018300684.png
+06:46:44_[pic_click][exist] Not Found: 1753839090102.png
+06:46:43_[pic_click][exist] Not Found: 1753837222969.png
+06:46:42_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+06:46:41_[pic_click][exist] Found: 1753947942083.png
+06:46:37_[pic_click][exist] Not Found: 1753837333869.png
+06:46:36_[pic_click][exist] Not Found: 1758791257304.png
+06:46:35_[pic_click][exist] Not Found: 1765280699141.png
+06:46:34_[pic_click][exist] Not Found: 1754361946024.png
+06:46:33_[pic_click][exist] Not Found: 1753840890885.png
+06:46:31_[pic_click][exist] Not Found: 1753837175128.png
+06:46:17_[pic_click][exist] Not Found: 1753836972243.png
+06:46:16_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:46:15_[pic_click][exist] Not Found: 1753836949990.png
+06:46:10_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:46:08_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:46:07_[pic_click] Click ignoe random cause offset
+06:46:07_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:46:06_OpenRemote already open
+06:46:04_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:46:03_[pic_click][exist] Not Found: 1753838850004.png
+06:46:01_[pic_click][exist] Not Found: 1766018300684.png
+06:46:00_[pic_click][exist] Not Found: 1753839090102.png
+06:46:00_[pic_click][exist] Not Found: 1753837222969.png
+06:45:59_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+06:45:58_[pic_click][exist] Found: 1753947942083.png
+06:45:54_[pic_click][exist] Not Found: 1753837333869.png
+06:45:53_[pic_click][exist] Not Found: 1758791257304.png
+06:45:52_[pic_click][exist] Not Found: 1765280699141.png
+06:45:51_[pic_click][exist] Not Found: 1754361946024.png
+06:45:49_[pic_click][exist] Not Found: 1753840890885.png
+06:45:48_[pic_click][exist] Not Found: 1753837175128.png
+06:45:34_[pic_click][exist] Not Found: 1753836972243.png
+06:45:33_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:45:31_[pic_click][exist] Not Found: 1753836949990.png
+06:45:26_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:45:24_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:45:23_[pic_click] Click ignoe random cause offset
+06:45:23_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:45:22_OpenRemote already open
+06:45:20_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:45:19_[pic_click][exist] Not Found: 1758791257304.png
+06:45:18_[pic_click][wait] Found: 1763973675474.png
+06:45:09_[pic_click][wait] Found: 1753840793977.png
+06:45:00_[pic_click][wait] Found: 1753837251289.png
+06:44:55_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:44:51_[pic_click][exist] Not Found: 1758791257304.png
+06:44:49_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:44:46_[pic_click][exist] Not Found: 1753838850004.png
+06:44:44_[pic_click][exist] Not Found: 1766018300684.png
+06:44:43_[pic_click][exist] Not Found: 1753839090102.png
+06:44:42_[pic_click][exist] Not Found: 1753837222969.png
+06:44:41_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+06:44:40_[pic_click][exist] Not Found: 1753947942083.png
+06:44:39_[pic_click][exist] Not Found: 1753837333869.png
+06:44:38_[pic_click][exist] Found: 1758791257304.png
+06:44:34_[pic_click][exist] Not Found: 1765280699141.png
+06:44:33_[pic_click][exist] Not Found: 1754361946024.png
+06:44:32_[pic_click][exist] Not Found: 1753840890885.png
+06:44:31_[pic_click][exist] Not Found: 1753837175128.png
+06:44:16_[pic_click][exist] Not Found: 1753836972243.png
+06:44:14_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:44:13_[pic_click][exist] Not Found: 1753836949990.png
+06:44:08_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:44:06_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:44:05_[pic_click] Click ignoe random cause offset
+06:44:05_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:44:04_OpenRemote already open
+06:44:01_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:43:57_[pic_click][exist] Found: 1758791257304.png
+06:43:54_[pic_click][exist] Not Found: 1764694900601.png
+06:43:43_[pic_click][wait] Found: 1764694874713.png
+06:43:39_[pic_click][exist] Not Found: 1765280699141.png
+06:43:38_[pic_click][exist] Not Found: 1754361946024.png
+06:43:37_[pic_click][exist] Not Found: 1753840890885.png
+06:43:35_[pic_click][exist] Not Found: 1753837175128.png
+06:43:20_[pic_click][wait] Found: 1753840816713.png
+06:43:12_[pic_click][wait] Found: 1753840793977.png
+06:43:03_[pic_click][wait] Found: 1753837251289.png
+06:42:58_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:42:51_[pic_click][exist] Found: 1758791257304.png
+06:42:47_[pic_click][exist] Not Found: 1765280699141.png
+06:42:46_[pic_click][exist] Not Found: 1754361946024.png
+06:42:45_[pic_click][exist] Not Found: 1753840890885.png
+06:42:43_[pic_click][exist] Found: 1753837175128.png
+06:42:40_[pic_click][exist] Found: P(1753949450759.png) S: 0.9
+06:42:30_[pic_click][exist] Not Found: 1765280699141.png
+06:42:29_[pic_click][exist] Not Found: 1754361946024.png
+06:42:28_[pic_click][exist] Not Found: 1753840890885.png
+06:42:27_[pic_click][exist] Not Found: 1753837175128.png
+06:42:12_[pic_click][wait] Found: 1753840816713.png
+06:42:03_[pic_click][wait] Found: 1753840793977.png
+06:41:54_[pic_click][wait] Found: 1753837251289.png
+06:41:50_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:41:46_[pic_click][exist] Not Found: 1753838850004.png
+06:41:45_[pic_click][exist] Not Found: 1766018300684.png
+06:41:44_[pic_click][exist] Not Found: 1753839090102.png
+06:41:43_[pic_click][exist] Not Found: 1753837222969.png
+06:41:42_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+06:41:41_[pic_click][exist] Not Found: 1753947942083.png
+06:41:40_[pic_click][exist] Not Found: 1753837333869.png
+06:41:39_[pic_click][exist] Found: 1758791257304.png
+06:41:35_[pic_click][exist] Not Found: 1765280699141.png
+06:41:33_[pic_click][exist] Not Found: 1754361946024.png
+06:41:32_[pic_click][exist] Not Found: 1753840890885.png
+06:41:31_[pic_click][exist] Not Found: 1753837175128.png
+06:41:17_[pic_click][exist] Not Found: 1753836972243.png
+06:41:16_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:41:15_[pic_click][exist] Not Found: 1753836949990.png
+06:41:10_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:41:08_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:41:07_[pic_click] Click ignoe random cause offset
+06:41:07_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:41:06_OpenRemote already open
+06:41:03_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:41:02_[pic_click][exist] Not Found: 1753838850004.png
+06:41:01_[pic_click][exist] Not Found: 1766018300684.png
+06:41:00_[pic_click][exist] Not Found: 1753839090102.png
+06:40:59_[pic_click][exist] Not Found: 1753837222969.png
+06:40:58_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+06:40:57_[pic_click][exist] Not Found: 1753947942083.png
+06:40:56_[pic_click][exist] Found: 1753837333869.png
+06:40:52_[pic_click][exist] Not Found: 1758791257304.png
+06:40:51_[pic_click][exist] Not Found: 1765280699141.png
+06:40:50_[pic_click][exist] Not Found: 1754361946024.png
+06:40:49_[pic_click][exist] Not Found: 1753840890885.png
+06:40:48_[pic_click][exist] Not Found: 1753837175128.png
+06:40:33_[pic_click][exist] Not Found: 1753836972243.png
+06:40:32_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:40:31_[pic_click][exist] Not Found: 1753836949990.png
+06:40:26_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:40:24_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:40:23_[pic_click] Click ignoe random cause offset
+06:40:23_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:40:22_OpenRemote already open
+06:40:19_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:40:15_[pic_click][exist] Found: 1758791257304.png
+06:40:10_[pic_click][wait] Found: 1753838966706.png
+06:40:06_[pic_click][exist] Not Found: 1765280699141.png
+06:40:04_[pic_click][exist] Not Found: 1754361946024.png
+06:40:03_[pic_click][exist] Not Found: 1753840890885.png
+06:40:02_[pic_click][exist] Not Found: 1753837175128.png
+06:39:47_[pic_click][exist] Found: 1753838850004.png
+06:39:43_[pic_click][exist] Not Found: 1753838850004.png
+06:39:42_[pic_click][exist] Not Found: 1753838850004.png
+06:39:41_[pic_click][exist] Not Found: 1753838850004.png
+06:39:40_[pic_click][exist] Not Found: 1753838850004.png
+06:39:24_[pic_click][exist] Found: 1753838636249.png
+06:38:55_[pic_click][wait] Found: 1753844625145.png
+06:38:49_Button found in the specified region!
+06:38:35_number less then 20000
+06:37:47_[pic_click][wait] Found: 1753845447163.png
+06:37:43_number more then 20000
+06:36:55_[pic_click][wait] Found: 1753845447163.png
+06:36:51_number more then 20000
+06:36:07_[pic_click][wait] Found: 1753845447163.png
+06:36:03_number more then 20000
+06:35:17_[pic_click][wait] Found: 1753845447163.png
+06:35:01_[pic_click][wait] Found: 1753838966706.png
+06:34:57_[pic_click][exist] Not Found: 1765280699141.png
+06:34:56_[pic_click][exist] Not Found: 1754361946024.png
+06:34:55_[pic_click][exist] Not Found: 1753840890885.png
+06:34:54_[pic_click][exist] Not Found: 1753837175128.png
+06:34:39_[pic_click][exist] Found: 1753838850004.png
+06:34:35_[pic_click][exist] Not Found: 1753838850004.png
+06:34:34_[pic_click][exist] Not Found: 1753838850004.png
+06:34:33_[pic_click][exist] Not Found: 1753838850004.png
+06:34:32_[pic_click][exist] Not Found: 1753838850004.png
+06:34:30_[pic_click][exist] Not Found: 1753838850004.png
+06:34:29_[pic_click][exist] Not Found: 1753838850004.png
+06:34:28_[pic_click][exist] Not Found: 1753838850004.png
+06:34:27_[pic_click][exist] Not Found: 1753838850004.png
+06:34:26_[pic_click][exist] Not Found: 1753838850004.png
+06:34:25_[pic_click][exist] Not Found: 1753838850004.png
+06:34:24_[pic_click][exist] Not Found: 1753838850004.png
+06:34:22_[pic_click][exist] Not Found: 1753838850004.png
+06:34:07_[pic_click][exist] Found: 1753838636249.png
+06:33:38_[pic_click][wait] Found: 1753844625145.png
+06:33:31_Button found in the specified region!
+06:33:18_number less then 20000
+06:32:31_[pic_click][wait] Found: 1753845447163.png
+06:32:27_[pic_click][wait] Found: 1753840933456.png
+06:32:17_[pic_click][exist] Not Found: 1765280699141.png
+06:32:16_[pic_click][exist] Not Found: 1754361946024.png
+06:32:15_[pic_click][exist] Not Found: 1753840890885.png
+06:32:13_[pic_click][exist] Not Found: 1753837175128.png
+06:31:59_[pic_click][wait] Found: 1753840816713.png
+06:31:50_[pic_click][wait] Found: 1753840793977.png
+06:31:41_[pic_click][wait] Found: 1753837251289.png
+06:31:37_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:31:33_[pic_click][exist] Not Found: 1753838850004.png
+06:31:32_[pic_click][exist] Not Found: 1766018300684.png
+06:31:30_[pic_click][exist] Not Found: 1753839090102.png
+06:31:30_[pic_click][exist] Not Found: 1753837222969.png
+06:31:29_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+06:31:28_[pic_click][exist] Not Found: 1753947942083.png
+06:31:27_[pic_click][exist] Not Found: 1753837333869.png
+06:31:26_[pic_click][exist] Found: 1758791257304.png
+06:31:22_[pic_click][exist] Not Found: 1765280699141.png
+06:31:20_[pic_click][exist] Not Found: 1754361946024.png
+06:31:19_[pic_click][exist] Not Found: 1753840890885.png
+06:31:18_[pic_click][exist] Not Found: 1753837175128.png
+06:31:04_[pic_click][exist] Not Found: 1753836972243.png
+06:31:02_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:31:01_[pic_click][exist] Not Found: 1753836949990.png
+06:30:57_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:30:55_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:30:54_[pic_click] Click ignoe random cause offset
+06:30:54_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:30:52_OpenRemote already open
+06:30:50_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:30:49_[pic_click][exist] Not Found: 1753838850004.png
+06:30:48_[pic_click][exist] Not Found: 1766018300684.png
+06:30:47_[pic_click][exist] Not Found: 1753839090102.png
+06:30:46_[pic_click][exist] Not Found: 1753837222969.png
+06:30:45_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+06:30:44_[pic_click][exist] Not Found: 1753947942083.png
+06:30:43_[pic_click][exist] Found: 1753837333869.png
+06:30:39_[pic_click][exist] Not Found: 1758791257304.png
+06:30:38_[pic_click][exist] Not Found: 1765280699141.png
+06:30:36_[pic_click][exist] Not Found: 1754361946024.png
+06:30:35_[pic_click][exist] Not Found: 1753840890885.png
+06:30:34_[pic_click][exist] Not Found: 1753837175128.png
+06:30:19_[pic_click][exist] Not Found: 1753836972243.png
+06:30:18_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:30:16_[pic_click][exist] Not Found: 1753836949990.png
+06:30:12_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:30:10_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:30:08_[pic_click] Click ignoe random cause offset
+06:30:08_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:30:07_OpenRemote already open
+06:30:05_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:30:04_[pic_click][exist] Not Found: 1758791257304.png
+06:29:52_[pic_click][wait] Found: 1753838966706.png
+06:29:48_[pic_click][exist] Not Found: 1765280699141.png
+06:29:46_[pic_click][exist] Not Found: 1754361946024.png
+06:29:45_[pic_click][exist] Not Found: 1753840890885.png
+06:29:44_[pic_click][exist] Not Found: 1753837175128.png
+06:29:30_[pic_click][exist] Found: 1753838850004.png
+06:29:26_[pic_click][exist] Not Found: 1753838850004.png
+06:29:25_[pic_click][exist] Not Found: 1753838850004.png
+06:29:24_[pic_click][exist] Not Found: 1753838850004.png
+06:29:22_[pic_click][exist] Not Found: 1753838850004.png
+06:29:21_[pic_click][exist] Not Found: 1753838850004.png
+06:29:20_[pic_click][exist] Not Found: 1753838850004.png
+06:29:19_[pic_click][exist] Not Found: 1753838850004.png
+06:29:04_[pic_click][exist] Found: 1753838636249.png
+06:28:35_[pic_click][wait] Found: 1753844625145.png
+06:28:28_Button found in the specified region!
+06:28:15_number less then 20000
+06:27:43_[pic_click][wait] Found: 1753840933456.png
+06:27:33_[pic_click][exist] Not Found: 1765280699141.png
+06:27:32_[pic_click][exist] Not Found: 1754361946024.png
+06:27:31_[pic_click][exist] Not Found: 1753840890885.png
+06:27:30_[pic_click][exist] Not Found: 1753837175128.png
+06:27:15_[pic_click][wait] Found: 1753840816713.png
+06:27:06_[pic_click][wait] Found: 1753840793977.png
+06:26:57_[pic_click][wait] Found: 1753837251289.png
+06:26:52_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:26:48_[pic_click][exist] Not Found: 1758791257304.png
+06:26:36_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:26:32_[pic_click][exist] Not Found: 1753838850004.png
+06:26:31_[pic_click][exist] Not Found: 1766018300684.png
+06:26:30_[pic_click][exist] Not Found: 1753839090102.png
+06:26:29_[pic_click][exist] Not Found: 1753837222969.png
+06:26:28_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+06:26:27_[pic_click][exist] Found: 1753947942083.png
+06:26:23_[pic_click][exist] Not Found: 1753837333869.png
+06:26:22_[pic_click][exist] Not Found: 1758791257304.png
+06:26:21_[pic_click][exist] Not Found: 1765280699141.png
+06:26:19_[pic_click][exist] Not Found: 1754361946024.png
+06:26:18_[pic_click][exist] Not Found: 1753840890885.png
+06:26:17_[pic_click][exist] Not Found: 1753837175128.png
+06:26:02_[pic_click][exist] Not Found: 1753836972243.png
+06:26:01_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:26:00_[pic_click][exist] Not Found: 1753836949990.png
+06:25:55_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:25:53_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:25:52_[pic_click] Click ignoe random cause offset
+06:25:52_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:25:50_OpenRemote already open
+06:25:48_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:25:47_[pic_click][exist] Not Found: 1753838850004.png
+06:25:45_[pic_click][exist] Not Found: 1766018300684.png
+06:25:44_[pic_click][exist] Not Found: 1753839090102.png
+06:25:43_[pic_click][exist] Not Found: 1753837222969.png
+06:25:42_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+06:25:41_[pic_click][exist] Found: 1753947942083.png
+06:25:37_[pic_click][exist] Not Found: 1753837333869.png
+06:25:36_[pic_click][exist] Not Found: 1758791257304.png
+06:25:35_[pic_click][exist] Not Found: 1765280699141.png
+06:25:33_[pic_click][exist] Not Found: 1754361946024.png
+06:25:32_[pic_click][exist] Not Found: 1753840890885.png
+06:25:31_[pic_click][exist] Not Found: 1753837175128.png
+06:25:17_[pic_click][exist] Not Found: 1753836972243.png
+06:25:16_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:25:13_[pic_click][exist] Not Found: 1753836949990.png
+06:25:08_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:25:06_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:25:05_[pic_click] Click ignoe random cause offset
+06:25:05_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:25:04_OpenRemote already open
+06:25:01_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:25:00_[pic_click][exist] Not Found: 1758791257304.png
+06:24:59_[pic_click][exist] Not Found: 1763973499652.png
+06:24:48_[pic_click][wait] Found: 1763973459722.png
+06:24:47_[pic_click][exist] Not Found: 1763973432188.png
+06:24:36_[pic_click][wait] Found: 1763973330239.png
+06:24:30_[pic_click][wait] Found: 1753840793977.png
+06:24:24_[pic_click][wait] Found: 1753837251289.png
+06:24:18_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:24:14_[pic_click][exist] Not Found: 1758791257304.png
+06:24:12_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:24:09_[pic_click][exist] Not Found: 1753838850004.png
+06:24:07_[pic_click][exist] Not Found: 1766018300684.png
+06:24:06_[pic_click][exist] Not Found: 1753839090102.png
+06:24:05_[pic_click][exist] Not Found: 1753837222969.png
+06:24:04_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+06:24:03_[pic_click][exist] Not Found: 1753947942083.png
+06:24:02_[pic_click][exist] Not Found: 1753837333869.png
+06:24:01_[pic_click][exist] Found: 1758791257304.png
+06:23:57_[pic_click][exist] Not Found: 1765280699141.png
+06:23:56_[pic_click][exist] Not Found: 1754361946024.png
+06:23:55_[pic_click][exist] Not Found: 1753840890885.png
+06:23:54_[pic_click][exist] Not Found: 1753837175128.png
+06:23:39_[pic_click][exist] Not Found: 1753836972243.png
+06:23:38_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:23:37_[pic_click][exist] Not Found: 1753836949990.png
+06:23:32_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:23:30_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:23:29_[pic_click] Click ignoe random cause offset
+06:23:29_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:23:28_OpenRemote already open
+06:23:25_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:23:22_[pic_click][exist] Found: 1758791257304.png
+06:23:18_[pic_click][exist] Not Found: 1765280699141.png
+06:23:16_[pic_click][exist] Not Found: 1754361946024.png
+06:23:15_[pic_click][exist] Not Found: 1753840890885.png
+06:23:14_[pic_click][exist] Found: 1753837175128.png
+06:22:56_[pic_click][wait] Found: 1753840599708.png
+06:22:52_[pic_click][wait] Found: 1753840575956.png
+06:22:48_[pic_click][wait] Found: 1753840575956.png
+06:22:44_[pic_click][wait] Found: 1753840552895.png
+06:22:40_[pic_click][exist] Found: 1787936073972.png
+06:22:36_[pic_click][wait] Found: 1787936062134.png
+06:22:32_[pic_click][wait] Found: 1787936046369.png
+06:22:26_[pic_click][exist] Found: 1787936027431.png
+06:22:16_[pic_click][exist] Found: 1753839789616.png
+06:22:11_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:22:04_[pic_click][exist] Found: 1758791257304.png
+06:21:29_[pic_click][wait] Found: 1753840012312.png
+06:21:15_[pic_click][wait] Found: 1753839932534.png
+06:21:04_[pic_click][exist] Found: 1753839789616.png
+06:20:59_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:20:56_[pic_click][exist] Not Found: 1753838850004.png
+06:20:55_[pic_click][exist] Not Found: 1766018300684.png
+06:20:53_[pic_click][exist] Not Found: 1753839090102.png
+06:20:53_[pic_click][exist] Not Found: 1753837222969.png
+06:20:52_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+06:20:51_[pic_click][exist] Not Found: 1753947942083.png
+06:20:50_[pic_click][exist] Not Found: 1753837333869.png
+06:20:49_[pic_click][exist] Found: 1758791257304.png
+06:20:45_[pic_click][exist] Not Found: 1765280699141.png
+06:20:44_[pic_click][exist] Not Found: 1754361946024.png
+06:20:42_[pic_click][exist] Not Found: 1753840890885.png
+06:20:41_[pic_click][exist] Not Found: 1753837175128.png
+06:20:27_[pic_click][exist] Not Found: 1753836972243.png
+06:20:25_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:20:24_[pic_click][exist] Not Found: 1753836949990.png
+06:20:20_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:20:18_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:20:17_[pic_click] Click ignoe random cause offset
+06:20:17_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:20:15_OpenRemote already open
+06:20:13_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:20:12_[pic_click][exist] Not Found: 1753838850004.png
+06:20:10_[pic_click][exist] Not Found: 1766018300684.png
+06:20:09_[pic_click][exist] Not Found: 1753839090102.png
+06:20:08_[pic_click][exist] Not Found: 1753837222969.png
+06:20:07_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+06:20:06_[pic_click][exist] Found: 1753947942083.png
+06:20:01_[pic_click][exist] Not Found: 1753837333869.png
+06:20:00_[pic_click][exist] Not Found: 1758791257304.png
+06:19:59_[pic_click][exist] Not Found: 1765280699141.png
+06:19:58_[pic_click][exist] Not Found: 1754361946024.png
+06:19:57_[pic_click][exist] Not Found: 1753840890885.png
+06:19:56_[pic_click][exist] Not Found: 1753837175128.png
+06:19:41_[pic_click][exist] Not Found: 1753836972243.png
+06:19:40_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:19:39_[pic_click][exist] Not Found: 1753836949990.png
+06:19:34_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:19:32_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:19:31_[pic_click] Click ignoe random cause offset
+06:19:31_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:19:30_OpenRemote already open
+06:19:27_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:19:26_[pic_click][exist] Not Found: 1758791257304.png
+06:19:15_[pic_click][wait] Found: 1753838966706.png
+06:19:11_[pic_click][exist] Not Found: 1765280699141.png
+06:19:10_[pic_click][exist] Not Found: 1754361946024.png
+06:19:09_[pic_click][exist] Not Found: 1753840890885.png
+06:19:08_[pic_click][exist] Not Found: 1753837175128.png
+06:18:53_[pic_click][exist] Found: 1753838850004.png
+06:18:49_[pic_click][exist] Not Found: 1753838850004.png
+06:18:48_[pic_click][exist] Not Found: 1753838850004.png
+06:18:47_[pic_click][exist] Not Found: 1753838850004.png
+06:18:46_[pic_click][exist] Not Found: 1753838850004.png
+06:18:44_[pic_click][exist] Not Found: 1753838850004.png
+06:18:43_[pic_click][exist] Not Found: 1753838850004.png
+06:18:42_[pic_click][exist] Not Found: 1753838850004.png
+06:18:41_[pic_click][exist] Not Found: 1753838850004.png
+06:18:40_[pic_click][exist] Not Found: 1753838850004.png
+06:18:39_[pic_click][exist] Not Found: 1753838850004.png
+06:18:38_[pic_click][exist] Not Found: 1753838850004.png
+06:18:37_[pic_click][exist] Not Found: 1753838850004.png
+06:18:35_[pic_click][exist] Not Found: 1753838850004.png
+06:18:34_[pic_click][exist] Not Found: 1753838850004.png
+06:18:33_[pic_click][exist] Not Found: 1753838850004.png
+06:18:32_[pic_click][exist] Not Found: 1753838850004.png
+06:18:30_[pic_click][exist] Not Found: 1753838850004.png
+06:18:29_[pic_click][exist] Not Found: 1753838850004.png
+06:18:28_[pic_click][exist] Not Found: 1753838850004.png
+06:18:27_[pic_click][exist] Not Found: 1753838850004.png
+06:18:26_[pic_click][exist] Not Found: 1753838850004.png
+06:18:25_[pic_click][exist] Not Found: 1753838850004.png
+06:18:24_[pic_click][exist] Not Found: 1753838850004.png
+06:18:22_[pic_click][exist] Not Found: 1753838850004.png
+06:18:21_[pic_click][exist] Not Found: 1753838850004.png
+06:18:20_[pic_click][exist] Not Found: 1753838850004.png
+06:18:19_[pic_click][exist] Not Found: 1753838850004.png
+06:18:18_[pic_click][exist] Not Found: 1753838850004.png
+06:18:17_[pic_click][exist] Not Found: 1753838850004.png
+06:18:16_[pic_click][exist] Not Found: 1753838850004.png
+06:18:15_[pic_click][exist] Not Found: 1753838850004.png
+06:18:13_[pic_click][exist] Not Found: 1753838850004.png
+06:18:12_[pic_click][exist] Not Found: 1753838850004.png
+06:18:11_[pic_click][exist] Not Found: 1753838850004.png
+06:18:10_[pic_click][exist] Not Found: 1753838850004.png
+06:18:09_[pic_click][exist] Not Found: 1753838850004.png
+06:18:08_[pic_click][exist] Not Found: 1753838850004.png
+06:18:07_[pic_click][exist] Not Found: 1753838850004.png
+06:18:05_[pic_click][exist] Not Found: 1753838850004.png
+06:18:04_[pic_click][exist] Not Found: 1753838850004.png
+06:18:03_[pic_click][exist] Not Found: 1753838850004.png
+06:18:02_[pic_click][exist] Not Found: 1753838850004.png
+06:18:01_[pic_click][exist] Not Found: 1753838850004.png
+06:18:00_[pic_click][exist] Not Found: 1753838850004.png
+06:17:59_[pic_click][exist] Not Found: 1753838850004.png
+06:17:57_[pic_click][exist] Not Found: 1753838850004.png
+06:17:56_[pic_click][exist] Not Found: 1753838850004.png
+06:17:55_[pic_click][exist] Not Found: 1753838850004.png
+06:17:54_[pic_click][exist] Not Found: 1753838850004.png
+06:17:53_[pic_click][exist] Not Found: 1753838850004.png
+06:17:52_[pic_click][exist] Not Found: 1753838850004.png
+06:17:50_[pic_click][exist] Not Found: 1753838850004.png
+06:17:49_[pic_click][exist] Not Found: 1753838850004.png
+06:17:48_[pic_click][exist] Not Found: 1753838850004.png
+06:17:47_[pic_click][exist] Not Found: 1753838850004.png
+06:17:46_[pic_click][exist] Not Found: 1753838850004.png
+06:17:44_[pic_click][exist] Not Found: 1753838850004.png
+06:17:43_[pic_click][exist] Not Found: 1753838850004.png
+06:17:42_[pic_click][exist] Not Found: 1753838850004.png
+06:17:41_[pic_click][exist] Not Found: 1753838850004.png
+06:17:40_[pic_click][exist] Not Found: 1753838850004.png
+06:17:39_[pic_click][exist] Not Found: 1753838850004.png
+06:17:38_[pic_click][exist] Not Found: 1753838850004.png
+06:17:37_[pic_click][exist] Not Found: 1753838850004.png
+06:17:35_[pic_click][exist] Not Found: 1753838850004.png
+06:17:20_[pic_click][exist] Found: 1753838636249.png
+06:16:51_[pic_click][wait] Found: 1753838602480.png
+06:16:36_[pic_click][wait] Found: 1753838567117.png
+06:16:28_[pic_click][wait] Found: 1753838441447.png
+06:16:23_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:16:16_[pic_click][exist] Found: 1758791257304.png
+06:16:11_[pic_click][exist] Not Found: 1765280699141.png
+06:16:10_[pic_click][exist] Not Found: 1754361946024.png
+06:16:09_[pic_click][exist] Not Found: 1753840890885.png
+06:16:08_[pic_click][exist] Found: 1753837175128.png
+06:16:04_[pic_click][wait] Found: 1753838496194.png
+06:16:00_[pic_click][wait] Found: 1753838479564.png
+06:15:51_[pic_click][wait] Found: 1753838441447.png
+06:15:46_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:15:43_[pic_click][exist] Not Found: 1758791257304.png
+06:15:41_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:15:37_[pic_click][exist] Not Found: 1753838850004.png
+06:15:36_[pic_click][exist] Not Found: 1766018300684.png
+06:15:35_[pic_click][exist] Not Found: 1753839090102.png
+06:15:34_[pic_click][exist] Not Found: 1753837222969.png
+06:15:33_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+06:15:32_[pic_click][exist] Not Found: 1753947942083.png
+06:15:31_[pic_click][exist] Not Found: 1753837333869.png
+06:15:30_[pic_click][exist] Not Found: 1758791257304.png
+06:15:29_[pic_click][exist] Not Found: 1765280699141.png
+06:15:28_[pic_click][exist] Not Found: 1754361946024.png
+06:15:27_[pic_click][exist] Not Found: 1753840890885.png
+06:15:25_[pic_click][exist] Not Found: 1753837175128.png
+06:15:10_[pic_click][exist] Not Found: 1753836972243.png
+06:15:09_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:15:08_[pic_click][exist] Not Found: 1753836949990.png
+06:15:03_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:15:01_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:15:00_[pic_click] Click ignoe random cause offset
+06:14:59_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:14:58_OpenRemote already open
+06:14:56_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:14:55_[pic_click][exist] Not Found: 1758791257304.png
+06:14:54_[pic_click][wait] Found: 1767585566999.png
+06:14:41_[pic_click][exist] Found: P(1767586701821.png) S: 0.7 T: -144,64
+06:14:40_[pic_click] Click ignoe random cause offset
+06:14:37_[pic_click][wait] Found: 1767585524934.png
+06:14:33_[pic_click][exist] Not Found: 1765280699141.png
+06:14:32_[pic_click][exist] Not Found: 1754361946024.png
+06:14:31_[pic_click][exist] Not Found: 1753840890885.png
+06:14:29_[pic_click][exist] Not Found: 1753837175128.png
+06:14:15_[pic_click][wait] Found: 1767585456836.png
+06:13:27_[pic_click][wait] Found: 1767585021413.png
+06:13:23_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:13:18_[pic_click][exist] Not Found: 1758791257304.png
+06:13:16_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:13:13_[pic_click][exist] Not Found: 1753838850004.png
+06:13:12_[pic_click][exist] Not Found: 1766018300684.png
+06:13:11_[pic_click][exist] Not Found: 1753839090102.png
+06:13:09_[pic_click][exist] Not Found: 1753837222969.png
+06:13:08_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+06:13:07_[pic_click][exist] Not Found: 1753947942083.png
+06:13:06_[pic_click][exist] Not Found: 1753837333869.png
+06:13:05_[pic_click][exist] Found: 1758791257304.png
+06:13:01_[pic_click][exist] Not Found: 1765280699141.png
+06:13:00_[pic_click][exist] Not Found: 1754361946024.png
+06:12:59_[pic_click][exist] Not Found: 1753840890885.png
+06:12:57_[pic_click][exist] Not Found: 1753837175128.png
+06:12:43_[pic_click][exist] Not Found: 1753836972243.png
+06:12:42_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:12:40_[pic_click][exist] Not Found: 1753836949990.png
+06:12:36_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:12:34_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:12:33_[pic_click] Click ignoe random cause offset
+06:12:33_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:12:31_OpenRemote already open
+06:12:29_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:12:28_[pic_click][exist] Not Found: 1753838850004.png
+06:12:26_[pic_click][exist] Not Found: 1766018300684.png
+06:12:25_[pic_click][exist] Not Found: 1753839090102.png
+06:12:24_[pic_click][exist] Not Found: 1753837222969.png
+06:12:23_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+06:12:22_[pic_click][exist] Not Found: 1753947942083.png
+06:12:21_[pic_click][exist] Found: 1753837333869.png
+06:12:17_[pic_click][exist] Not Found: 1758791257304.png
+06:12:16_[pic_click][exist] Not Found: 1765280699141.png
+06:12:14_[pic_click][exist] Not Found: 1754361946024.png
+06:12:13_[pic_click][exist] Not Found: 1753840890885.png
+06:12:12_[pic_click][exist] Not Found: 1753837175128.png
+06:11:57_[pic_click][exist] Not Found: 1753836972243.png
+06:11:56_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:11:55_[pic_click][exist] Not Found: 1753836949990.png
+06:11:50_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:11:48_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:11:47_[pic_click] Click ignoe random cause offset
+06:11:47_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:11:46_OpenRemote already open
+06:11:43_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:11:43_[pic_click][exist] Not Found: 1758791257304.png
+06:11:42_[pic_click][exist] Not Found: 1765280699141.png
+06:11:41_[pic_click][exist] Not Found: 1754361946024.png
+06:11:40_[pic_click][exist] Not Found: 1753840890885.png
+06:11:38_[pic_click][exist] Not Found: 1753837175128.png
+06:11:24_[pic_click][exist] Not Found: 1764694778770.png
+06:11:13_[pic_click][wait] Found: P(1764309017387.png) S: 0.7 T: 357,52
+06:11:12_[pic_click] Click ignoe random cause offset
+06:11:11_[pic_click][wait] Found: P(1764308797771.png) S: 0.7 T: 141,266
+06:11:10_[pic_click] Click ignoe random cause offset
+06:11:04_[pic_click][exist] Found: 1754359428680.png
+06:10:59_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:10:55_[pic_click][exist] Not Found: 1758791257304.png
+06:10:43_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:10:40_[pic_click][exist] Not Found: 1753838850004.png
+06:10:38_[pic_click][exist] Not Found: 1766018300684.png
+06:10:37_[pic_click][exist] Not Found: 1753839090102.png
+06:10:36_[pic_click][exist] Not Found: 1753837222969.png
+06:10:35_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+06:10:34_[pic_click][exist] Found: 1753947942083.png
+06:10:30_[pic_click][exist] Not Found: 1753837333869.png
+06:10:29_[pic_click][exist] Not Found: 1758791257304.png
+06:10:28_[pic_click][exist] Not Found: 1765280699141.png
+06:10:27_[pic_click][exist] Not Found: 1754361946024.png
+06:10:25_[pic_click][exist] Not Found: 1753840890885.png
+06:10:24_[pic_click][exist] Not Found: 1753837175128.png
+06:10:09_[pic_click][exist] Not Found: 1753836972243.png
+06:10:08_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:10:07_[pic_click][exist] Not Found: 1753836949990.png
+06:10:02_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:10:00_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:09:59_[pic_click] Click ignoe random cause offset
+06:09:59_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:09:58_OpenRemote already open
+06:09:55_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:09:54_[pic_click][exist] Not Found: 1753838850004.png
+06:09:52_[pic_click][exist] Not Found: 1766018300684.png
+06:09:51_[pic_click][exist] Not Found: 1753839090102.png
+06:09:50_[pic_click][exist] Not Found: 1753837222969.png
+06:09:49_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+06:09:48_[pic_click][exist] Found: 1753947942083.png
+06:09:43_[pic_click][exist] Not Found: 1753837333869.png
+06:09:42_[pic_click][exist] Not Found: 1758791257304.png
+06:09:41_[pic_click][exist] Not Found: 1765280699141.png
+06:09:40_[pic_click][exist] Not Found: 1754361946024.png
+06:09:39_[pic_click][exist] Not Found: 1753840890885.png
+06:09:37_[pic_click][exist] Not Found: 1753837175128.png
+06:09:23_[pic_click][exist] Not Found: 1753836972243.png
+06:09:22_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:09:21_[pic_click][exist] Not Found: 1753836949990.png
+06:09:15_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:09:13_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:09:12_[pic_click] Click ignoe random cause offset
+06:09:12_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:09:11_OpenRemote already open
+06:09:09_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:09:08_[pic_click][exist] Not Found: 1758791257304.png
+06:09:07_[pic_click][wait] Found: 1764433372881.png
+06:09:03_[pic_click][wait] Found: 1764433355552.png
+06:08:58_[pic_click][wait] Found: P(1764308797771.png) S: 0.7 T: 242,68
+06:08:57_[pic_click] Click ignoe random cause offset
+06:08:56_[pic_click][exist] Not Found: 1765280699141.png
+06:08:55_[pic_click][exist] Not Found: 1754361946024.png
+06:08:54_[pic_click][exist] Not Found: 1753840890885.png
+06:08:53_[pic_click][exist] Found: 1753837175128.png
+06:08:47_[pic_click][wait] Found: P(1764308797771.png) S: 0.7 T: 243,126
+06:08:46_[pic_click] Click ignoe random cause offset
+06:08:41_[pic_click][exist] Found: 1754359428680.png
+06:08:36_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:08:29_[pic_click][exist] Found: 1758791257304.png
+06:08:15_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\GF2_GF2Send_2026-08-29_Log.txt created.
+06:08:15_[pic_click][wait] Found: 1753837863116.png
+06:08:05_[pic_click][exist] Found: 1753837787588.png
+06:07:56_[pic_click][wait] Found: P(1764308797771.png) S: 0.7 T: 141,266
+06:07:55_[pic_click] Click ignoe random cause offset
+06:07:50_[pic_click][exist] Found: 1754359428680.png
+06:07:45_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:07:41_[pic_click][exist] Not Found: 1758791257304.png
+06:07:30_D:\Dropbox\ImageShare\Dropbox\Game\Ankulua\0AutoLog\Detail\GF2_GF2Send_2026-08-29_Log.txt not exists.
+06:07:29_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:07:25_[pic_click][exist] Not Found: 1753838850004.png
+06:07:24_[pic_click][exist] Not Found: 1766018300684.png
+06:07:23_[pic_click][exist] Not Found: 1753839090102.png
+06:07:22_[pic_click][exist] Not Found: 1753837222969.png
+06:07:21_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+06:07:20_[pic_click][exist] Found: 1753947942083.png
+06:07:16_[pic_click][exist] Found: 1753837333869.png
+06:07:12_[pic_click][exist] Not Found: 1758791257304.png
+06:07:11_[pic_click][exist] Not Found: 1765280699141.png
+06:07:10_[pic_click][exist] Not Found: 1754361946024.png
+06:07:09_[pic_click][exist] Not Found: 1753840890885.png
+06:07:07_[pic_click][exist] Not Found: 1753837175128.png
+06:06:53_[pic_click][exist] Not Found: 1753836972243.png
+06:06:52_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:06:51_[pic_click][exist] Not Found: 1753836949990.png
+06:06:46_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:06:44_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:06:43_[pic_click] Click ignoe random cause offset
+06:06:43_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:06:42_OpenRemote already open
+06:06:39_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:06:38_[pic_click][exist] Not Found: 1758791257304.png
+06:06:37_[pic_click][wait] Found: P(1764308585107.png) S: 0.8 T: 1031,-16
+06:06:36_[pic_click] Click ignoe random cause offset
+06:06:31_[pic_click][exist] Found: 1754359428680.png
+06:06:26_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+06:06:22_[pic_click][exist] Not Found: 1753838850004.png
+06:06:20_[pic_click][exist] Not Found: 1766018300684.png
+06:06:19_[pic_click][exist] Not Found: 1753839090102.png
+06:06:18_[pic_click][exist] Not Found: 1753837222969.png
+06:06:17_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+06:06:16_[pic_click][exist] Not Found: 1753947942083.png
+06:06:16_[pic_click][exist] Found: 1753837333869.png
+06:06:12_[pic_click][exist] Not Found: 1758791257304.png
+06:06:11_[pic_click][exist] Not Found: 1765280699141.png
+06:06:09_[pic_click][exist] Not Found: 1754361946024.png
+06:06:08_[pic_click][exist] Not Found: 1753840890885.png
+06:06:07_[pic_click][exist] Found: 1753837175128.png
+06:06:02_[pic_click][exist] Not Found: 1753836972243.png
+06:06:01_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:05:59_[pic_click][exist] Not Found: 1753836949990.png
+06:05:55_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:05:53_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:05:52_[pic_click] Click ignoe random cause offset
+06:05:51_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:05:50_OpenRemote already open
+06:05:47_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:05:46_[pic_click][exist] Not Found: 1753838850004.png
+06:05:45_[pic_click][exist] Not Found: 1766018300684.png
+06:05:44_[pic_click][exist] Not Found: 1753839090102.png
+06:05:43_[pic_click][exist] Not Found: 1753837222969.png
+06:05:42_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+06:05:42_[pic_click][exist] Not Found: 1753947942083.png
+06:05:41_[pic_click][exist] Not Found: 1753837333869.png
+06:05:40_[pic_click][exist] Found: 1758791257304.png
+06:05:35_[pic_click][exist] Not Found: 1765280699141.png
+06:05:34_[pic_click][exist] Not Found: 1754361946024.png
+06:05:33_[pic_click][exist] Not Found: 1753840890885.png
+06:05:31_[pic_click][exist] Not Found: 1753837175128.png
+06:05:13_[pic_click][exist] Found: 1753836949990.png
+06:05:09_[pic_click][exist] Found: 1753836949990.png
+06:05:05_[pic_click][exist] Not Found: 1722237985536.png
+06:05:03_[pic_click][exist] Not Found: 1753836816430.png
+06:04:59_[pic_click][exist] Not Found: 1753836972243.png
+06:04:58_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:04:56_[pic_click][exist] Not Found: 1753836949990.png
+06:04:55_[pic_click][exist] Not Found: 1722237985536.png
+06:04:54_[pic_click][exist] Not Found: 1753836816430.png
+06:04:49_[pic_click][exist] Not Found: 1753836972243.png
+06:04:48_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:04:47_[pic_click][exist] Not Found: 1753836949990.png
+06:04:46_[pic_click][exist] Not Found: 1722237985536.png
+06:04:45_[pic_click][exist] Not Found: 1753836816430.png
+06:04:40_[pic_click][exist] Not Found: 1753836972243.png
+06:04:39_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:04:38_[pic_click][exist] Not Found: 1753836949990.png
+06:04:37_[pic_click][exist] Found: 1722237985536.png
+06:04:33_[pic_click][exist] Not Found: 1753836816430.png
+06:04:03_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:04:01_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:04:00_[pic_click] Click ignoe random cause offset
+06:04:00_[pic_click][exist] Not Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:03:59_OpenRemote already open
+06:03:57_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:03:56_[pic_click][exist] Not Found: 1753838850004.png
+06:03:55_[pic_click][exist] Not Found: 1766018300684.png
+06:03:54_[pic_click][exist] Not Found: 1753839090102.png
+06:03:52_[pic_click][exist] Not Found: 1753837222969.png
+06:03:52_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+06:03:51_[pic_click][exist] Not Found: 1753947942083.png
+06:03:50_[pic_click][exist] Not Found: 1753837333869.png
+06:03:49_[pic_click][exist] Not Found: 1758791257304.png
+06:03:48_[pic_click][exist] Not Found: 1765280699141.png
+06:03:47_[pic_click][exist] Not Found: 1754361946024.png
+06:03:45_[pic_click][exist] Not Found: 1753840890885.png
+06:03:44_[pic_click][exist] Not Found: 1753837175128.png
+06:03:29_[pic_click][exist] Not Found: 1753836972243.png
+06:03:28_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:03:27_[pic_click][exist] Not Found: 1753836949990.png
+06:03:22_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:03:20_[pic_click][exist] Found: P(D:/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:03:19_[pic_click] Click ignoe random cause offset
+06:03:17_OpenRemote Click-ASUS-BX303U
+06:03:17_[pic_click][exist] Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:03:07_[pic_click][wait] Found: D:\Dropbox\ImageShare\Dropbox\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_icon-1.png
+06:03:05_OpenRemote ClickRemote
+06:03:02_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:03:01_[pic_click][exist] Not Found: 1758791257304.png

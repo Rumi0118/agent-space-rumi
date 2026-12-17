@@ -1,0 +1,137 @@
+12-08 04:16:04.264 I/ActivityManager( 1680): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tw.txwy.and.snqx/com.txwy.
+12-08 04:16:04.420 I/ActivityManager( 1680): Start proc 3738:tw.txwy.and.snqx/u0a55 for activity tw.txwy.and.snqx/com.txwy.passport.xdsdk.permission.PermissionsActivityLa
+12-08 04:16:07.684 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/.UnityPlayerActivity} from uid 10055
+12-08 04:23:22.172 I/ActivityManager( 1680): Killing 3738:tw.txwy.and.snqx/u0a55 (adj 900): remove task
+12-08 04:23:52.711 I/ActivityManager( 1680): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tw.txwy.and.snqx/com.txwy.
+12-08 04:23:53.041 I/ActivityManager( 1680): Start proc 4966:tw.txwy.and.snqx/u0a55 for activity tw.txwy.and.snqx/com.txwy.passport.xdsdk.permission.PermissionsActivityLa
+12-08 04:23:55.859 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/.UnityPlayerActivity} from uid 10055
+12-08 04:26:51.185 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/com.txwy.passport.model.MainActivity (has extras)} from uid 10055
+12-08 04:38:18.736 E/AndroidRuntime( 4966): FATAL EXCEPTION: UnityMain
+12-08 04:38:18.736 E/AndroidRuntime( 4966): java.lang.Error: signal 4 (SIGILL), code 0 (?), fault addr 00007e0f00001366
+12-08 04:38:18.736 E/AndroidRuntime( 4966): 	at libhoudini.(:0)
+12-08 04:38:19.363 I/ActivityManager( 1680): Process tw.txwy.and.snqx (pid 4966) has died: vis  +99TOP 
+12-08 04:38:31.696 I/ActivityManager( 1680): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tw.txwy.and.snqx/com.txwy.
+12-08 04:38:31.924 I/ActivityManager( 1680): Start proc 9098:tw.txwy.and.snqx/u0a55 for activity tw.txwy.and.snqx/com.txwy.passport.xdsdk.permission.PermissionsActivityLa
+12-08 04:38:33.970 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/.UnityPlayerActivity} from uid 10055
+12-08 04:43:26.104 E/AndroidRuntime( 9098): FATAL EXCEPTION: UnityMain
+12-08 04:43:26.104 E/AndroidRuntime( 9098): java.lang.Error: signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0000000000000001
+12-08 04:43:26.104 E/AndroidRuntime( 9098): 	at libhoudini.(:0)
+12-08 04:43:26.440 I/ActivityManager( 1680): Process tw.txwy.and.snqx (pid 9098) has died: vis  +99TOP 
+12-08 04:44:10.185 I/ActivityManager( 1680): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tw.txwy.and.snqx/com.txwy.
+12-08 04:44:10.271 I/ActivityManager( 1680): Start proc 9881:tw.txwy.and.snqx/u0a55 for activity tw.txwy.and.snqx/com.txwy.passport.xdsdk.permission.PermissionsActivityLa
+12-08 04:44:13.084 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/.UnityPlayerActivity} from uid 10055
+12-08 04:50:38.897 I/ActivityManager( 1680): Killing 9881:tw.txwy.and.snqx/u0a55 (adj 900): remove task
+12-08 04:51:10.418 I/ActivityManager( 1680): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tw.txwy.and.snqx/com.txwy.
+12-08 04:51:10.584 I/ActivityManager( 1680): Start proc 10650:tw.txwy.and.snqx/u0a55 for activity tw.txwy.and.snqx/com.txwy.passport.xdsdk.permission.PermissionsActivityL
+12-08 04:51:12.957 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/.UnityPlayerActivity} from uid 10055
+12-08 05:23:22.386 I/ActivityManager( 1680): Killing 10650:tw.txwy.and.snqx/u0a55 (adj 900): remove task
+12-08 05:23:53.976 I/ActivityManager( 1680): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tw.txwy.and.snqx/com.txwy.
+12-08 05:23:54.188 I/ActivityManager( 1680): Start proc 19607:tw.txwy.and.snqx/u0a55 for activity tw.txwy.and.snqx/com.txwy.passport.xdsdk.permission.PermissionsActivityL
+12-08 05:23:56.534 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/.UnityPlayerActivity} from uid 10055
+12-08 05:50:38.368 E/AndroidRuntime(19607): FATAL EXCEPTION: UnityMain
+12-08 05:50:38.368 E/AndroidRuntime(19607): java.lang.Error: signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0000069800000000
+12-08 05:50:38.368 E/AndroidRuntime(19607): 	at libhoudini.(:0)
+12-08 05:50:38.811 I/ActivityManager( 1680): Process tw.txwy.and.snqx (pid 19607) has died: vis  +99TOP 
+12-08 05:50:57.653 I/ActivityManager( 1680): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tw.txwy.and.snqx/com.txwy.
+12-08 05:50:58.045 I/ActivityManager( 1680): Start proc 24796:tw.txwy.and.snqx/u0a55 for activity tw.txwy.and.snqx/com.txwy.passport.xdsdk.permission.PermissionsActivityL
+12-08 05:51:00.488 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/.UnityPlayerActivity} from uid 10055
+12-08 05:55:52.214 I/ActivityManager( 1680): Killing 24796:tw.txwy.and.snqx/u0a55 (adj 900): remove task
+12-08 05:56:24.376 I/ActivityManager( 1680): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tw.txwy.and.snqx/com.txwy.
+12-08 05:56:24.464 I/ActivityManager( 1680): Start proc 25549:tw.txwy.and.snqx/u0a55 for activity tw.txwy.and.snqx/com.txwy.passport.xdsdk.permission.PermissionsActivityL
+12-08 05:56:26.975 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/.UnityPlayerActivity} from uid 10055
+12-08 05:58:30.533 E/AndroidRuntime(25549): FATAL EXCEPTION: UnityMain
+12-08 05:58:30.533 E/AndroidRuntime(25549): java.lang.Error: signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 00007e0f0b99190c
+12-08 05:58:30.533 E/AndroidRuntime(25549): 	at libhoudini.(:0)
+12-08 05:58:30.846 I/ActivityManager( 1680): Process tw.txwy.and.snqx (pid 25549) has died: vis  +99TOP 
+12-08 05:58:47.287 I/ActivityManager( 1680): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tw.txwy.and.snqx/com.txwy.
+12-08 05:58:47.428 I/ActivityManager( 1680): Start proc 25780:tw.txwy.and.snqx/u0a55 for activity tw.txwy.and.snqx/com.txwy.passport.xdsdk.permission.PermissionsActivityL
+12-08 05:58:49.878 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/.UnityPlayerActivity} from uid 10055
+12-08 06:04:05.959 I/ActivityManager( 1680): Killing 25780:tw.txwy.and.snqx/u0a55 (adj 900): remove task
+12-08 06:04:38.251 I/ActivityManager( 1680): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tw.txwy.and.snqx/com.txwy.
+12-08 06:04:38.554 I/ActivityManager( 1680): Start proc 26528:tw.txwy.and.snqx/u0a55 for activity tw.txwy.and.snqx/com.txwy.passport.xdsdk.permission.PermissionsActivityL
+12-08 06:04:41.099 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/.UnityPlayerActivity} from uid 10055
+12-08 06:13:24.482 E/AndroidRuntime(26528): FATAL EXCEPTION: UnityMain
+12-08 06:13:24.482 E/AndroidRuntime(26528): java.lang.Error: signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0000000000000000
+12-08 06:13:24.482 E/AndroidRuntime(26528): 	at libhoudini.(:0)
+12-08 06:13:24.794 I/ActivityManager( 1680): Process tw.txwy.and.snqx (pid 26528) has died: vis  +99TOP 
+12-08 06:17:23.581 I/ActivityManager( 1680): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tw.txwy.and.snqx/com.txwy.
+12-08 06:17:23.692 I/ActivityManager( 1680): Start proc 29991:tw.txwy.and.snqx/u0a55 for activity tw.txwy.and.snqx/com.txwy.passport.xdsdk.permission.PermissionsActivityL
+12-08 06:17:25.769 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/.UnityPlayerActivity} from uid 10055
+12-08 06:21:35.637 E/AndroidRuntime(29991): FATAL EXCEPTION: UnityMain
+12-08 06:21:35.637 E/AndroidRuntime(29991): java.lang.Error: signal 11 (SIGSEGV), code 128 (?), fault addr 0000000000000000
+12-08 06:21:35.637 E/AndroidRuntime(29991): 	at libhoudini.(:0)
+12-08 06:21:36.154 I/ActivityManager( 1680): Process tw.txwy.and.snqx (pid 29991) has died: vis  +99TOP 
+12-08 06:22:03.241 I/ActivityManager( 1680): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tw.txwy.and.snqx/com.txwy.
+12-08 06:22:03.328 I/ActivityManager( 1680): Start proc 30586:tw.txwy.and.snqx/u0a55 for activity tw.txwy.and.snqx/com.txwy.passport.xdsdk.permission.PermissionsActivityL
+12-08 06:22:05.479 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/.UnityPlayerActivity} from uid 10055
+12-08 06:22:34.028 E/AndroidRuntime(30586): FATAL EXCEPTION: UnityMain
+12-08 06:22:34.028 E/AndroidRuntime(30586): java.lang.Error: signal 11 (SIGSEGV), code 128 (?), fault addr 0000000000000000
+12-08 06:22:34.028 E/AndroidRuntime(30586): 	at libhoudini.(:0)
+12-08 06:22:46.292 I/ActivityManager( 1680): Process tw.txwy.and.snqx (pid 30586) has died: cch  CRE 
+12-08 06:23:02.858 I/ActivityManager( 1680): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tw.txwy.and.snqx/com.txwy.
+12-08 06:23:02.995 I/ActivityManager( 1680): Start proc 30795:tw.txwy.and.snqx/u0a55 for activity tw.txwy.and.snqx/com.txwy.passport.xdsdk.permission.PermissionsActivityL
+12-08 06:23:05.534 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/.UnityPlayerActivity} from uid 10055
+12-08 06:24:56.353 E/AndroidRuntime(30795): FATAL EXCEPTION: UnityMain
+12-08 06:24:56.353 E/AndroidRuntime(30795): java.lang.Error: signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 00007e0f0b99190c
+12-08 06:24:56.353 E/AndroidRuntime(30795): 	at libhoudini.(:0)
+12-08 06:24:56.649 I/ActivityManager( 1680): Process tw.txwy.and.snqx (pid 30795) has died: vis  +99TOP 
+12-08 06:25:05.291 I/ActivityManager( 1680): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tw.txwy.and.snqx/com.txwy.
+12-08 06:25:05.499 I/ActivityManager( 1680): Start proc 31026:tw.txwy.and.snqx/u0a55 for activity tw.txwy.and.snqx/com.txwy.passport.xdsdk.permission.PermissionsActivityL
+12-08 06:25:08.071 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/.UnityPlayerActivity} from uid 10055
+12-08 06:29:08.520 E/AndroidRuntime(31026): FATAL EXCEPTION: UnityMain
+12-08 06:29:08.520 E/AndroidRuntime(31026): java.lang.Error: signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0000069800000000
+12-08 06:29:08.520 E/AndroidRuntime(31026): 	at libhoudini.(:0)
+12-08 06:29:08.822 I/ActivityManager( 1680): Process tw.txwy.and.snqx (pid 31026) has died: vis  +99TOP 
+12-08 06:29:17.089 I/ActivityManager( 1680): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tw.txwy.and.snqx/com.txwy.
+12-08 06:29:17.349 I/ActivityManager( 1680): Start proc 31618:tw.txwy.and.snqx/u0a55 for activity tw.txwy.and.snqx/com.txwy.passport.xdsdk.permission.PermissionsActivityL
+12-08 06:29:19.513 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/.UnityPlayerActivity} from uid 10055
+12-08 06:32:26.047 I/ActivityManager( 1680): Killing 31618:tw.txwy.and.snqx/u0a55 (adj 900): remove task
+12-08 06:32:53.996 I/ActivityManager( 1680): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tw.txwy.and.snqx/com.txwy.
+12-08 06:32:54.125 I/ActivityManager( 1680): Start proc 32476:tw.txwy.and.snqx/u0a55 for activity tw.txwy.and.snqx/com.txwy.passport.xdsdk.permission.PermissionsActivityL
+12-08 06:32:56.548 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/.UnityPlayerActivity} from uid 10055
+12-08 06:38:53.142 E/AndroidRuntime(32476): FATAL EXCEPTION: UnityMain
+12-08 06:38:53.142 E/AndroidRuntime(32476): java.lang.Error: signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0000000000000000
+12-08 06:38:53.142 E/AndroidRuntime(32476): 	at libhoudini.(:0)
+12-08 06:38:53.596 I/ActivityManager( 1680): Process tw.txwy.and.snqx (pid 32476) has died: vis  +99TOP 
+12-08 06:40:15.996 I/ActivityManager( 1680): Start proc 2129:tw.txwy.and.snqx/u0a55 for service tw.txwy.and.snqx/com.google.android.datatransport.runtime.scheduling.jobsc
+12-08 06:42:38.339 I/ActivityManager( 1680): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tw.txwy.and.snqx/com.txwy.
+12-08 06:42:38.848 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/.UnityPlayerActivity} from uid 10055
+12-08 06:48:15.934 I/ActivityManager( 1680): Killing 2129:tw.txwy.and.snqx/u0a55 (adj 900): remove task
+12-08 06:48:44.308 I/ActivityManager( 1680): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tw.txwy.and.snqx/com.txwy.
+12-08 06:48:44.395 I/ActivityManager( 1680): Start proc 3466:tw.txwy.and.snqx/u0a55 for activity tw.txwy.and.snqx/com.txwy.passport.xdsdk.permission.PermissionsActivityLa
+12-08 06:48:46.263 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/.UnityPlayerActivity} from uid 10055
+12-08 06:57:30.543 I/ActivityManager( 1680): Killing 3466:tw.txwy.and.snqx/u0a55 (adj 900): remove task
+12-08 06:57:54.987 I/ActivityManager( 1680): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tw.txwy.and.snqx/com.txwy.
+12-08 06:57:55.232 I/ActivityManager( 1680): Start proc 5970:tw.txwy.and.snqx/u0a55 for activity tw.txwy.and.snqx/com.txwy.passport.xdsdk.permission.PermissionsActivityLa
+12-08 06:57:57.386 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/.UnityPlayerActivity} from uid 10055
+12-08 07:04:55.914 I/ActivityManager( 1680): Killing 5970:tw.txwy.and.snqx/u0a55 (adj 900): remove task
+12-08 07:05:33.393 I/ActivityManager( 1680): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tw.txwy.and.snqx/com.txwy.
+12-08 07:05:33.611 I/ActivityManager( 1680): Start proc 6740:tw.txwy.and.snqx/u0a55 for activity tw.txwy.and.snqx/com.txwy.passport.xdsdk.permission.PermissionsActivityLa
+12-08 07:05:36.641 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/.UnityPlayerActivity} from uid 10055
+12-08 07:12:00.809 I/ActivityManager( 1680): Killing 6740:tw.txwy.and.snqx/u0a55 (adj 900): remove task
+12-08 07:12:34.453 I/ActivityManager( 1680): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tw.txwy.and.snqx/com.txwy.
+12-08 07:12:34.588 I/ActivityManager( 1680): Start proc 7530:tw.txwy.and.snqx/u0a55 for activity tw.txwy.and.snqx/com.txwy.passport.xdsdk.permission.PermissionsActivityLa
+12-08 07:12:36.999 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/.UnityPlayerActivity} from uid 10055
+12-08 07:18:01.482 I/ActivityManager( 1680): Killing 7530:tw.txwy.and.snqx/u0a55 (adj 900): remove task
+12-08 07:18:27.935 I/ActivityManager( 1680): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tw.txwy.and.snqx/com.txwy.
+12-08 07:18:28.094 I/ActivityManager( 1680): Start proc 8483:tw.txwy.and.snqx/u0a55 for activity tw.txwy.and.snqx/com.txwy.passport.xdsdk.permission.PermissionsActivityLa
+12-08 07:18:29.805 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/.UnityPlayerActivity} from uid 10055
+12-08 07:23:53.192 I/ActivityManager( 1680): Killing 8483:tw.txwy.and.snqx/u0a55 (adj 900): remove task
+12-08 07:24:19.021 I/ActivityManager( 1680): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tw.txwy.and.snqx/com.txwy.
+12-08 07:24:19.081 I/ActivityManager( 1680): Start proc 9256:tw.txwy.and.snqx/u0a55 for activity tw.txwy.and.snqx/com.txwy.passport.xdsdk.permission.PermissionsActivityLa
+12-08 07:24:20.724 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/.UnityPlayerActivity} from uid 10055
+12-08 07:29:37.465 I/ActivityManager( 1680): Killing 9256:tw.txwy.and.snqx/u0a55 (adj 900): remove task
+12-08 07:30:10.480 I/ActivityManager( 1680): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tw.txwy.and.snqx/com.txwy.
+12-08 07:30:10.760 I/ActivityManager( 1680): Start proc 10131:tw.txwy.and.snqx/u0a55 for activity tw.txwy.and.snqx/com.txwy.passport.xdsdk.permission.PermissionsActivityL
+12-08 07:30:12.615 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/.UnityPlayerActivity} from uid 10055
+12-08 08:30:29.465 I/ActivityManager( 1680): Killing 10131:tw.txwy.and.snqx/u0a55 (adj 900): remove task
+12-08 08:30:50.633 I/ActivityManager( 1680): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tw.txwy.and.snqx/com.txwy.
+12-08 08:30:50.718 I/ActivityManager( 1680): Start proc 17539:tw.txwy.and.snqx/u0a55 for activity tw.txwy.and.snqx/com.txwy.passport.xdsdk.permission.PermissionsActivityL
+12-08 08:30:52.782 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/.UnityPlayerActivity} from uid 10055
+12-08 08:38:33.428 E/AndroidRuntime(17539): FATAL EXCEPTION: UnityMain
+12-08 08:38:33.428 E/AndroidRuntime(17539): java.lang.Error: signal 4 (SIGILL), code 0 (?), fault addr 00007e0f00004483
+12-08 08:38:33.428 E/AndroidRuntime(17539): 	at libhoudini.(:0)
+12-08 08:38:33.905 I/ActivityManager( 1680): Process tw.txwy.and.snqx (pid 17539) has died: vis  +99TOP 
+12-08 08:39:16.490 I/ActivityManager( 1680): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tw.txwy.and.snqx/com.txwy.
+12-08 08:39:16.630 I/ActivityManager( 1680): Start proc 19253:tw.txwy.and.snqx/u0a55 for activity tw.txwy.and.snqx/com.txwy.passport.xdsdk.permission.PermissionsActivityL
+12-08 08:39:18.480 I/ActivityManager( 1680): START u0 {cmp=tw.txwy.and.snqx/.UnityPlayerActivity} from uid 10055

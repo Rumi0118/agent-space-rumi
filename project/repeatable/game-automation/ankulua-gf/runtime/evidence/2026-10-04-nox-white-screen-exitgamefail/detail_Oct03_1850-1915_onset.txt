@@ -1,0 +1,441 @@
+2026 Oct 03 19:14:59 CancelSet Start
+2026 Oct 03 19:14:59 GFHelpMode End
+2026 Oct 03 19:14:56 GFHelpMode Start
+2026 Oct 03 19:14:51 GFTitle Round 13
+2026 Oct 03 19:14:51 CancelSet End
+2026 Oct 03 19:14:48 CancelSet Start
+2026 Oct 03 19:14:48 GFHelpMode End
+2026 Oct 03 19:14:45 GFHelpMode Start
+2026 Oct 03 19:14:40 GFTitle Round 12
+2026 Oct 03 19:14:40 CancelSet End
+2026 Oct 03 19:14:38 CancelSet Start
+2026 Oct 03 19:14:38 GFHelpMode End
+2026 Oct 03 19:14:35 GFHelpMode Start
+2026 Oct 03 19:14:30 GFTitle Round 11
+2026 Oct 03 19:14:30 CancelSet End
+2026 Oct 03 19:14:28 CancelSet Start
+2026 Oct 03 19:14:27 GFHelpMode End
+2026 Oct 03 19:14:25 GFHelpMode Start
+2026 Oct 03 19:14:20 GFTitle Round 10
+2026 Oct 03 19:14:20 CancelSet End
+2026 Oct 03 19:14:17 CancelSet Start
+2026 Oct 03 19:14:17 GFHelpMode End
+2026 Oct 03 19:14:14 GFHelpMode Start
+2026 Oct 03 19:14:10 GFTitle Round 9
+2026 Oct 03 19:14:09 CancelSet End
+2026 Oct 03 19:14:07 CancelSet Start
+2026 Oct 03 19:14:06 GFHelpMode End
+2026 Oct 03 19:14:03 GFHelpMode Start
+2026 Oct 03 19:13:58 GFTitle Round 8
+2026 Oct 03 19:13:58 CancelSet End
+2026 Oct 03 19:13:56 CancelSet Start
+2026 Oct 03 19:13:55 GFHelpMode End
+2026 Oct 03 19:13:53 GFHelpMode Start
+2026 Oct 03 19:13:48 GFTitle Round 7
+2026 Oct 03 19:13:48 CancelSet End
+2026 Oct 03 19:13:45 CancelSet Start
+2026 Oct 03 19:13:45 GFHelpMode End
+2026 Oct 03 19:13:42 GFHelpMode Start
+2026 Oct 03 19:13:38 GFTitle Round 6
+2026 Oct 03 19:13:37 CancelSet End
+2026 Oct 03 19:13:35 CancelSet Start
+2026 Oct 03 19:13:35 GFHelpMode End
+2026 Oct 03 19:13:32 GFHelpMode Start
+2026 Oct 03 19:13:27 GFTitle Round 5
+2026 Oct 03 19:13:27 CancelSet End
+2026 Oct 03 19:13:24 CancelSet Start
+2026 Oct 03 19:13:24 GFHelpMode End
+2026 Oct 03 19:13:21 GFHelpMode Start
+2026 Oct 03 19:13:17 GFTitle Round 4
+2026 Oct 03 19:13:17 CancelSet End
+2026 Oct 03 19:13:14 CancelSet Start
+2026 Oct 03 19:13:14 GFHelpMode End
+2026 Oct 03 19:13:11 GFHelpMode Start
+2026 Oct 03 19:13:06 GFTitle Round 3
+2026 Oct 03 19:13:06 CancelSet End
+2026 Oct 03 19:13:03 CancelSet Start
+2026 Oct 03 19:13:03 GFHelpMode End
+2026 Oct 03 19:13:00 GFHelpMode Start
+2026 Oct 03 19:12:56 GFTitle Round 2
+2026 Oct 03 19:12:56 CancelSet End
+2026 Oct 03 19:12:53 CancelSet Start
+2026 Oct 03 19:12:53 GFHelpMode End
+2026 Oct 03 19:12:50 GFHelpMode Start
+2026 Oct 03 19:12:45 GFTitle Round 1
+2026 Oct 03 19:12:45 CancelSet End
+2026 Oct 03 19:12:43 CancelSet Start
+2026 Oct 03 19:12:42 GFHelpMode End
+2026 Oct 03 19:12:40 GFHelpMode Start
+2026 Oct 03 19:12:35 GFTitle Round 0
+2026 Oct 03 19:12:29 x--- Snapshot Alert: ExitGameFail
+2026 Oct 03 19:09:53 ExitGame Start
+2026 Oct 03 19:09:53 x--- Snapshot Alert: GFTitleGFExitGame
+2026 Oct 03 19:09:47 CancelSet End
+2026 Oct 03 19:09:42 CancelSet Start
+2026 Oct 03 19:09:42 GFHelpMode End
+2026 Oct 03 19:09:37 GFHelpMode Start
+2026 Oct 03 19:09:28 GFTitle Round 25
+2026 Oct 03 19:09:28 CancelSet End
+2026 Oct 03 19:09:24 CancelSet Start
+2026 Oct 03 19:09:24 GFHelpMode End
+2026 Oct 03 19:09:18 GFHelpMode Start
+2026 Oct 03 19:09:10 GFTitle Round 24
+2026 Oct 03 19:09:10 CancelSet End
+2026 Oct 03 19:09:05 CancelSet Start
+2026 Oct 03 19:09:05 GFHelpMode End
+2026 Oct 03 19:09:00 GFHelpMode Start
+2026 Oct 03 19:08:52 GFTitle Round 23
+2026 Oct 03 19:08:52 CancelSet End
+2026 Oct 03 19:08:48 CancelSet Start
+2026 Oct 03 19:08:47 GFHelpMode End
+2026 Oct 03 19:08:42 GFHelpMode Start
+2026 Oct 03 19:08:34 GFTitle Round 22
+2026 Oct 03 19:08:34 CancelSet End
+2026 Oct 03 19:08:29 CancelSet Start
+2026 Oct 03 19:08:29 GFHelpMode End
+2026 Oct 03 19:08:23 GFHelpMode Start
+2026 Oct 03 19:08:15 GFTitle Round 21
+2026 Oct 03 19:08:15 CancelSet End
+2026 Oct 03 19:08:11 CancelSet Start
+2026 Oct 03 19:08:11 GFHelpMode End
+2026 Oct 03 19:08:04 GFHelpMode Start
+2026 Oct 03 19:07:55 GFTitle Round 20
+2026 Oct 03 19:07:55 CancelSet End
+2026 Oct 03 19:07:51 CancelSet Start
+2026 Oct 03 19:07:51 GFHelpMode End
+2026 Oct 03 19:07:45 GFHelpMode Start
+2026 Oct 03 19:07:36 GFTitle Round 19
+2026 Oct 03 19:07:36 CancelSet End
+2026 Oct 03 19:07:33 CancelSet Start
+2026 Oct 03 19:07:33 GFHelpMode End
+2026 Oct 03 19:07:29 GFHelpMode Start
+2026 Oct 03 19:07:22 GFTitle Round 18
+2026 Oct 03 19:07:22 CancelSet End
+2026 Oct 03 19:07:19 CancelSet Start
+2026 Oct 03 19:07:19 GFHelpMode End
+2026 Oct 03 19:07:15 GFHelpMode Start
+2026 Oct 03 19:07:08 GFTitle Round 17
+2026 Oct 03 19:07:08 CancelSet End
+2026 Oct 03 19:07:04 CancelSet Start
+2026 Oct 03 19:07:04 GFHelpMode End
+2026 Oct 03 19:07:00 GFHelpMode Start
+2026 Oct 03 19:06:53 GFTitle Round 16
+2026 Oct 03 19:06:53 CancelSet End
+2026 Oct 03 19:06:50 CancelSet Start
+2026 Oct 03 19:06:50 GFHelpMode End
+2026 Oct 03 19:06:46 GFHelpMode Start
+2026 Oct 03 19:06:40 GFTitle Round 15
+2026 Oct 03 19:06:39 CancelSet End
+2026 Oct 03 19:06:36 CancelSet Start
+2026 Oct 03 19:06:36 GFHelpMode End
+2026 Oct 03 19:06:32 GFHelpMode Start
+2026 Oct 03 19:06:26 GFTitle Round 14
+2026 Oct 03 19:06:25 CancelSet End
+2026 Oct 03 19:06:13 CancelSet Start
+2026 Oct 03 19:06:13 GFHelpMode End
+2026 Oct 03 19:06:05 GFHelpMode Start
+2026 Oct 03 19:05:53 GFTitle Round 13
+2026 Oct 03 19:05:53 CancelSet End
+2026 Oct 03 19:05:49 CancelSet Start
+2026 Oct 03 19:05:49 GFHelpMode End
+2026 Oct 03 19:05:44 GFHelpMode Start
+2026 Oct 03 19:05:44 ExistClickPicAll: Login.png
+2026 Oct 03 19:05:42 ExistClickRandom: Login.png
+2026 Oct 03 19:05:39 GFTitle Round 12
+2026 Oct 03 19:05:39 CancelSet End
+2026 Oct 03 19:05:36 CancelSet Start
+2026 Oct 03 19:05:36 GFHelpMode End
+2026 Oct 03 19:05:32 GFHelpMode Start
+2026 Oct 03 19:05:32 ExistClickPicAll: Login.png
+2026 Oct 03 19:05:30 ExistClickRandom: Login.png
+2026 Oct 03 19:05:26 GFTitle Round 11
+2026 Oct 03 19:05:26 CancelSet End
+2026 Oct 03 19:05:23 CancelSet Start
+2026 Oct 03 19:05:23 GFHelpMode End
+2026 Oct 03 19:05:20 GFHelpMode Start
+2026 Oct 03 19:05:19 ExistClickAway: LoginChangeAccount.png, away X:1224 Y:108
+2026 Oct 03 19:05:17 ExistFindPicAll: LoginChangeAccount.png
+2026 Oct 03 19:05:11 GFTitle Round 10
+2026 Oct 03 19:05:11 CancelSet End
+2026 Oct 03 19:05:06 CancelSet Start
+2026 Oct 03 19:05:06 GFHelpMode End
+2026 Oct 03 19:05:02 GFHelpMode Start
+2026 Oct 03 19:05:01 ExistClickPicAll: Login.png
+2026 Oct 03 19:05:00 ExistClickRandom: Login.png
+2026 Oct 03 19:04:55 GFTitle Round 9
+2026 Oct 03 19:04:55 CancelSet End
+2026 Oct 03 19:04:52 CancelSet Start
+2026 Oct 03 19:04:52 GFHelpMode End
+2026 Oct 03 19:04:48 GFHelpMode Start
+2026 Oct 03 19:04:48 ExistClickAway: LoginChangeAccount.png, away X:1176 Y:110
+2026 Oct 03 19:04:46 ExistFindPicAll: LoginChangeAccount.png
+2026 Oct 03 19:04:42 GFTitle Round 8
+2026 Oct 03 19:04:42 CancelSet End
+2026 Oct 03 19:04:38 CancelSet Start
+2026 Oct 03 19:04:38 GFHelpMode End
+2026 Oct 03 19:04:33 GFHelpMode Start
+2026 Oct 03 19:04:32 ExistClickPicAll: Login.png
+2026 Oct 03 19:04:30 ExistClickRandom: Login.png
+2026 Oct 03 19:04:26 GFTitle Round 7
+2026 Oct 03 19:04:26 CancelSet End
+2026 Oct 03 19:04:23 CancelSet Start
+2026 Oct 03 19:04:23 GFHelpMode End
+2026 Oct 03 19:04:19 GFHelpMode Start
+2026 Oct 03 19:04:19 ExistClickPicAll: Login.png
+2026 Oct 03 19:04:17 ExistClickRandom: Login.png
+2026 Oct 03 19:04:14 GFTitle Round 6
+2026 Oct 03 19:04:13 CancelSet End
+2026 Oct 03 19:04:10 CancelSet Start
+2026 Oct 03 19:04:10 GFHelpMode End
+2026 Oct 03 19:04:02 GFHelpMode Start
+2026 Oct 03 19:04:02 ExistClickPicAll: Login.png
+2026 Oct 03 19:04:00 ExistClickRandom: Login.png
+2026 Oct 03 19:03:56 GFTitle Round 5
+2026 Oct 03 19:03:55 CancelSet End
+2026 Oct 03 19:03:51 CancelSet Start
+2026 Oct 03 19:03:51 GFHelpMode End
+2026 Oct 03 19:03:46 GFHelpMode Start
+2026 Oct 03 19:03:37 GFTitle Round 4
+2026 Oct 03 19:03:37 CancelSet End
+2026 Oct 03 19:03:33 CancelSet Start
+2026 Oct 03 19:03:33 GFHelpMode End
+2026 Oct 03 19:03:29 GFHelpMode Start
+2026 Oct 03 19:03:23 GFTitle Round 3
+2026 Oct 03 19:03:22 CancelSet End
+2026 Oct 03 19:03:18 CancelSet Start
+2026 Oct 03 19:03:18 GFHelpMode End
+2026 Oct 03 19:03:14 GFHelpMode Start
+2026 Oct 03 19:03:04 GFTitle Round 2
+2026 Oct 03 19:03:04 CancelSet End
+2026 Oct 03 19:03:00 CancelSet Start
+2026 Oct 03 19:02:59 GFHelpMode End
+2026 Oct 03 19:02:53 GFHelpMode Start
+2026 Oct 03 19:02:47 GFTitle Round 1
+2026 Oct 03 19:02:47 CancelSet End
+2026 Oct 03 19:02:44 CancelSet Start
+2026 Oct 03 19:02:44 GFHelpMode End
+2026 Oct 03 19:02:41 GFHelpMode Start
+2026 Oct 03 19:01:55 ExistClickAway: Desktop.png, away X:384 Y:341
+2026 Oct 03 19:01:53 ExistFindPicAll: Desktop.png
+2026 Oct 03 19:01:50 GFTitle Start
+2026 Oct 03 19:01:50 ExitGame end
+2026 Oct 03 19:01:09 ExitGame Start
+2026 Oct 03 19:01:07 x--- Snapshot: Wait_GetShareDFBPostCloseCheck.png_1901
+2026 Oct 03 19:00:54 x--- Snapshot: Wait_GetShareDFBPostClose.png_1900
+2026 Oct 03 19:00:41 WaitClickRandom: GetShareDFB.png
+2026 Oct 03 19:00:35 WaitClickRandom: GetShareDButton.png
+2026 Oct 03 19:00:30 WaitClickRandom: GetShareDPage.png
+2026 Oct 03 19:00:26 x--- BackToTitle, Use Time: 0min 1sec
+2026 Oct 03 19:00:25 GFTitle Start
+2026 Oct 03 19:00:25 GetShareD Check Pass: 1791025224 with:28800
+2026 Oct 03 19:00:25 No File: /storage/emulated/0/Pictures/Dropbox/Game/Ankulua/0AutoLog/Detail/GirlsFrontlineGetShareD1003.txt
+2026 Oct 03 19:00:24 No File: /storage/emulated/0/Pictures/Dropbox/Game/Ankulua/0AutoLog/Detail/GirlsFrontlineGetShareD1003.txt
+2026 Oct 03 19:00:24 ==============================GetReward Start
+2026 Oct 03 19:00:24 Combine Combat, Use Time: 0min 1sec
+2026 Oct 03 19:00:24 MoniCombine Skip
+2026 Oct 03 19:00:23 LogFileCount: MoniCombine=3
+2026 Oct 03 19:00:23 ==============================Combine Combat Start :6
+2026 Oct 03 19:00:23 Moni Combat, Use Time: 2min 0sec
+2026 Oct 03 19:00:23 x--- BackToTitle, Use Time: 0min 37sec
+2026 Oct 03 19:00:22 GFTitle Round 2
+2026 Oct 03 19:00:21 CancelSet End
+2026 Oct 03 19:00:14 CancelSet Start
+2026 Oct 03 19:00:14 GFHelpMode End
+2026 Oct 03 19:00:00 GFHelpMode Start
+2026 Oct 03 19:00:00 ExistClickPicAll: Back.png
+2026 Oct 03 18:59:59 ExistClickRandom: Back.png
+2026 Oct 03 18:59:57 GFTitle Round 1
+2026 Oct 03 18:59:56 CancelSet End
+2026 Oct 03 18:59:53 CancelSet Start
+2026 Oct 03 18:59:53 GFHelpMode End
+2026 Oct 03 18:59:49 GFHelpMode Start
+2026 Oct 03 18:59:49 ExistClickPicAll: BackGet.png
+2026 Oct 03 18:59:47 ExistClickRandom: BackGet.png
+2026 Oct 03 18:59:46 GFTitle Start
+2026 Oct 03 18:59:46 CancelSet End
+2026 Oct 03 18:59:42 CancelSet Start
+2026 Oct 03 18:59:37 LogFileCount: CombatMoni=3
+2026 Oct 03 18:59:37 x--- Snapshot: CombatMoniFailCombatMoni
+2026 Oct 03 18:59:21 WaitClickRandom: CombatMoniQuickCheck.png
+2026 Oct 03 18:59:18 WaitClickRandom: CombatMoniQuickAdd.png
+2026 Oct 03 18:59:16 WaitClickRandom: CombatMoniQuickAdd.png
+2026 Oct 03 18:59:14 WaitClickRandom: CombatMoniQuickAdd.png
+2026 Oct 03 18:59:12 WaitClickRandom: CombatMoniQuickAdd.png
+2026 Oct 03 18:59:09 WaitClickRandom: CombatMoniQuickAdd.png
+2026 Oct 03 18:59:07 WaitClickRandom: CombatMoniQuickAdd.png
+2026 Oct 03 18:58:57 WaitClickRandom: CombatMoni_3.png
+2026 Oct 03 18:58:55 WaitClickRandom: CombatMoniCloud.png
+2026 Oct 03 18:58:50 WaitClickRandom: CombatMoni.png
+2026 Oct 03 18:58:41 WaitClickRandom: CombatIcon.png
+2026 Oct 03 18:58:39 x--- BackToTitle, Use Time: 0min 1sec
+2026 Oct 03 18:58:39 GFTitle Start
+2026 Oct 03 18:58:23 Mission Enter: Moni: CloudMap ,diff: 3
+2026 Oct 03 18:58:23 Moni Combat WeekDay:6 Run CloudMap
+2026 Oct 03 18:58:23 LogFileCount: CombatMoni=2
+2026 Oct 03 18:58:23 ==============================Moni Combat Start :6
+2026 Oct 03 18:58:22 RestoreNotNeed
+2026 Oct 03 18:58:20 x--- BackToTitle, Use Time: 0min 16sec
+2026 Oct 03 18:58:19 GFTitle Round 1
+2026 Oct 03 18:58:19 CancelSet End
+2026 Oct 03 18:58:14 CancelSet Start
+2026 Oct 03 18:58:14 GFHelpMode End
+2026 Oct 03 18:58:07 GFHelpMode Start
+2026 Oct 03 18:58:07 ExistClickPicAll: Back.png
+2026 Oct 03 18:58:05 ExistClickRandom: Back.png
+2026 Oct 03 18:58:04 GFTitle Start
+2026 Oct 03 18:58:04 ==============================GunRestoreGo Start
+2026 Oct 03 18:58:03 xxxxx- Mission Run: 1/1
+2026 Oct 03 18:58:03 LogFileCount: LivingRoomGo=4
+2026 Oct 03 18:58:03 FairyFinish Check Time, Use Time: 1min 3sec
+2026 Oct 03 18:58:03 FairyFinish Check, 0 / 99
+2026 Oct 03 18:58:03 LogFileCount: FairyFinish=0
+2026 Oct 03 18:58:03 LogFileCount: FairyFinish=0
+2026 Oct 03 18:57:52 WaitClickRandom: FairyMade.png
+2026 Oct 03 18:57:48 WaitClickRandom: FactoryIcon.png
+2026 Oct 03 18:57:43 x--- BackToTitle, Use Time: 0min 28sec
+2026 Oct 03 18:57:42 GFTitle Round 1
+2026 Oct 03 18:57:42 CancelSet End
+2026 Oct 03 18:57:28 CancelSet Start
+2026 Oct 03 18:57:27 GFHelpMode End
+2026 Oct 03 18:57:18 GFHelpMode Start
+2026 Oct 03 18:57:18 ExistClickPicAll: Back.png
+2026 Oct 03 18:57:17 ExistClickRandom: Back.png
+2026 Oct 03 18:57:15 GFTitle Start
+2026 Oct 03 18:57:01 LogFileCount: FairyMadeFinish.png=0
+2026 Oct 03 18:57:00 ==============================FairyFinish Start
+2026 Oct 03 18:57:00 SkillUp, Use Time: 4min 30sec
+2026 Oct 03 18:57:00 ==============================Skill Up Normal Skip,SkillBook remain lowest: 2865
+2026 Oct 03 18:57:00 BackupMissionGo, Use Time: 3min 2sec
+2026 Oct 03 18:57:00 WaitClickRandom: Check.png
+2026 Oct 03 18:56:57 WaitClickRandom: CombatSupportTimesAdd.png
+2026 Oct 03 18:56:55 WaitClickRandom: CombatSupportTimesAdd.png
+2026 Oct 03 18:56:52 WaitClickRandom: CombatSupportTimesAdd.png
+2026 Oct 03 18:56:50 WaitClickRandom: CombatSupportTimesAdd.png
+2026 Oct 03 18:56:48 WaitClickRandom: CombatSupportTimesAdd.png
+2026 Oct 03 18:56:45 WaitClickRandom: CombatSupportTimesAdd.png
+2026 Oct 03 18:56:42 WaitClickRandom: Team5.png
+2026 Oct 03 18:56:23 ExistClickAway: CombatSupportCheck.png, away X:709 Y:653
+2026 Oct 03 18:56:17 WaitClickRandom: Mission00.png
+2026 Oct 03 18:55:52 WaitClickRandom: CombatSupport.png
+2026 Oct 03 18:55:43 WaitClickRandom: CombatIcon.png
+2026 Oct 03 18:55:41 x--- BackToTitle, Use Time: 0min 1sec
+2026 Oct 03 18:55:40 GFTitle Start
+2026 Oct 03 18:55:26 Mission Enter: Backup: 2 ,diff: 0
+2026 Oct 03 18:55:25 Team :5 Run Mission: 2
+2026 Oct 03 18:55:25 AutoBackupMission Running Disable
+2026 Oct 03 18:55:25 GetmatchScore: TeamScheduleCheckTeam5.png,Score: 0
+2026 Oct 03 18:55:13 GetmatchScore: TeamScheduleCheckTeam10.png,Score: 0
+2026 Oct 03 18:55:12 GetmatchScore: TeamScheduleCheckTeam9.png,Score: 0
+2026 Oct 03 18:55:12 Team :8 Running Disable
+2026 Oct 03 18:55:11 GetmatchScore: TeamScheduleCheckTeam8.png,Score: 0.99878615140915
+2026 Oct 03 18:55:11 Team :7 Running Disable
+2026 Oct 03 18:55:11 GetmatchScore: TeamScheduleCheckTeam7.png,Score: 0.99993246793747
+2026 Oct 03 18:55:10 Team :6 Running Disable
+2026 Oct 03 18:55:10 GetmatchScore: TeamScheduleCheckTeam6.png,Score: 0.99993520975113
+2026 Oct 03 18:55:10 GetmatchScore: TeamScheduleCheckTeam5.png,Score: 0
+2026 Oct 03 18:55:09 Team :4 Running Disable
+2026 Oct 03 18:55:09 GetmatchScore: TeamScheduleCheckTeam4.png,Score: 0.99995583295822
+2026 Oct 03 18:55:08 Team :3 Running Disable
+2026 Oct 03 18:55:08 GetmatchScore: TeamScheduleCheckTeam3.png,Score: 0.99993735551834
+2026 Oct 03 18:55:07 GetmatchScore: TeamScheduleCheckTeam2.png,Score: 0
+2026 Oct 03 18:55:07 GetmatchScore: TeamScheduleCheckTeam1.png,Score: 0
+2026 Oct 03 18:54:56 x--- Snapshot: TeamStatus
+2026 Oct 03 18:54:45 ExistClickRandom: TeamSchedule.png
+2026 Oct 03 18:54:44 x--- BackToTitle, Use Time: 0min 0sec
+2026 Oct 03 18:54:44 GFTitle Start
+2026 Oct 03 18:54:39 x--- BackToTitle, Use Time: 0min 1sec
+2026 Oct 03 18:54:38 GFTitle Start
+2026 Oct 03 18:54:38 GFMissionRunningCheck, Use Time: 0min 38sec
+2026 Oct 03 18:54:37 x--- Snapshot: NoMissionRunning
+2026 Oct 03 18:54:29 x--- BackToTitle, Use Time: 0min 29sec
+2026 Oct 03 18:54:28 GFTitle Round 2
+2026 Oct 03 18:54:27 CancelSet End
+2026 Oct 03 18:54:21 CancelSet Start
+2026 Oct 03 18:54:21 GFHelpMode End
+2026 Oct 03 18:54:14 GFHelpMode Start
+2026 Oct 03 18:54:14 ExistClickPicAll: Back.png
+2026 Oct 03 18:54:13 ExistClickRandom: Back.png
+2026 Oct 03 18:54:11 GFTitle Round 1
+2026 Oct 03 18:54:11 CancelSet End
+2026 Oct 03 18:54:07 GFHelpMode End
+2026 Oct 03 18:54:03 GFHelpMode Start
+2026 Oct 03 18:54:02 ExistClickPicAll: Back.png
+2026 Oct 03 18:54:01 ExistClickRandom: Back.png
+2026 Oct 03 18:53:59 GFTitle Start
+2026 Oct 03 18:53:58 Mission running check
+2026 Oct 03 18:53:58 ==============================BackupMissionGo Start
+2026 Oct 03 18:53:51 ExistClickRandom: RetireOnlyShowCheck.png
+2026 Oct 03 18:53:48 ExistClickRandom: RetireOnlyShowInitial3Star.png
+2026 Oct 03 18:53:47 WaitClickRandom: RetireOnlyShow.png
+2026 Oct 03 18:53:45 x--- Snapshot: Wait_RetireOnlyShowReset.png_1853
+2026 Oct 03 18:53:34 WaitClickRandom: RetireOnlyShow.png
+2026 Oct 03 18:53:29 WaitClickRandom: RetireOnlyShow.png
+2026 Oct 03 18:53:26 WaitClickRandom: SkillUpCoalition.png
+2026 Oct 03 18:53:24 WaitClickRandom: SkillUpChoose.png
+2026 Oct 03 18:53:14 WaitClickRandom: ResearchIcon.png
+2026 Oct 03 18:53:09 x--- BackToTitle, Use Time: 0min 24sec
+2026 Oct 03 18:53:08 GFTitle Round 1
+2026 Oct 03 18:53:07 CancelSet End
+2026 Oct 03 18:52:52 CancelSet Start
+2026 Oct 03 18:52:51 GFHelpMode End
+2026 Oct 03 18:52:48 GFHelpMode Start
+2026 Oct 03 18:52:48 ExistClickPicAll: Back.png
+2026 Oct 03 18:52:46 ExistClickRandom: Back.png
+2026 Oct 03 18:52:45 GFTitle Start
+2026 Oct 03 18:52:30 ============================Skill Up Coalition Start
+2026 Oct 03 18:52:30 ==============================Skill Up Start
+2026 Oct 03 18:52:30 LogFileCount: EquipMade=8
+2026 Oct 03 18:52:30 LogFileCount: EquipFinish=25
+2026 Oct 03 18:52:29 EquipFinish Check Time, Use Time: 0min 14sec
+2026 Oct 03 18:52:29 EquipFinish Check, 25 / 8
+2026 Oct 03 18:52:29 LogFileCount: EquipFinish=25
+2026 Oct 03 18:52:29 LogFileCount: EquipFinish=25
+2026 Oct 03 18:52:29 LogFileCount: EquipFinish=25
+2026 Oct 03 18:52:18 WaitClickRandom: EquipMade.png
+2026 Oct 03 18:52:16 LogFileCount: EquipMadeFinish.png=0
+2026 Oct 03 18:52:16 ==============================EquipFinish Start
+2026 Oct 03 18:52:15 Gun Made Today: 4, Use Time: 0min 1sec
+2026 Oct 03 18:52:15 LogFileCount: GunMade=4
+2026 Oct 03 18:52:15 LogFileCount: GunMade=4
+2026 Oct 03 18:52:15 GunMade: 4 / 4
+2026 Oct 03 18:52:15 LogFileCount: GunMade=4
+2026 Oct 03 18:52:15 LogFileCount: GunMade=4
+2026 Oct 03 18:52:14 GunMade: 4 / 4
+2026 Oct 03 18:52:14 LogFileCount: GunMade=4
+2026 Oct 03 18:52:14 ==============================Gun Made Start
+2026 Oct 03 18:52:14 LogFileCount: GunFinish=2
+2026 Oct 03 18:52:14 GunFinish Check Time, Use Time: 0min 15sec
+2026 Oct 03 18:52:14 GunFinish Check, 2 / 4
+2026 Oct 03 18:52:13 LogFileCount: GunFinish=2
+2026 Oct 03 18:52:13 LogFileCount: GunFinish=2
+2026 Oct 03 18:52:03 WaitClickRandom: GunMadePage.png
+2026 Oct 03 18:51:59 LogFileCount: GunMadeFinish.png=0
+2026 Oct 03 18:51:59 ==============================GunFinish Start
+2026 Oct 03 18:51:59 ResourceCount, Use Time: 0min 42sec
+2026 Oct 03 18:51:59 ResourcePK.png Now: 272769, Today: 1844
+2026 Oct 03 18:51:58 LogFileCount: ResourcePK.png=270925
+2026 Oct 03 18:51:58 LogFileCount: ResourcePK.png=270925
+2026 Oct 03 18:51:57 ResourceFD.png Now: 155333, Today: -3053
+2026 Oct 03 18:51:57 LogFileCount: ResourceFD.png=158386
+2026 Oct 03 18:51:57 LogFileCount: ResourceFD.png=158386
+2026 Oct 03 18:51:56 ResourceBL.png Now: 172663, Today: -2712
+2026 Oct 03 18:51:56 LogFileCount: ResourceBL.png=175375
+2026 Oct 03 18:51:56 LogFileCount: ResourceBL.png=175375
+2026 Oct 03 18:51:55 ResourceHR.png Now: 277128, Today: 1578
+2026 Oct 03 18:51:55 LogFileCount: ResourceHR.png=275550
+2026 Oct 03 18:51:54 LogFileCount: ResourceHR.png=275550
+2026 Oct 03 18:51:50 WaitClickRandom: FactoryIcon.png
+2026 Oct 03 18:51:47 x--- BackToTitle, Use Time: 0min 16sec
+2026 Oct 03 18:51:46 GFTitle Round 1
+2026 Oct 03 18:51:46 CancelSet End
+2026 Oct 03 18:51:40 CancelSet Start
+2026 Oct 03 18:51:40 GFHelpMode End
+2026 Oct 03 18:51:35 GFHelpMode Start
+2026 Oct 03 18:51:35 ExistClickPicAll: Back.png
+2026 Oct 03 18:51:33 ExistClickRandom: Back.png
+2026 Oct 03 18:51:31 GFTitle Start
+2026 Oct 03 18:51:17 ==============================ResourceCount Start
+2026 Oct 03 18:51:17 ==============================Script Start==============================
+2026 Oct 03 18:51:17 GFInitial Finish skip
+2026 Oct 03 18:51:16 Script Start, Wait ADpro & Arknights------run check2
+2026 Oct 03 18:51:16  ############## Round finish ############## 

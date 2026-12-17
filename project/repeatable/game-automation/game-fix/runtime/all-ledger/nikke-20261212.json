@@ -1,0 +1,517 @@
+﻿{
+    "project":  "nikke",
+    "startedAt":  "2026-12-12T19:39:10",
+    "entries":  [
+                    {
+                        "item":  "todo-pvpchampion-fail-0831-f11.md",
+                        "status":  "closed",
+                        "note":  "8/31 應援症狀 11-30 起未再現；12-08 的戰鬥期間鎖定分支 12-10 21:50:38 live 印出 PVPchampion_skip cheer locked。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:32"
+                    },
+                    {
+                        "item":  "todo-2026-09-16-peoplecheck-fail-repeat.md",
+                        "status":  "closed",
+                        "note":  "PeopleCheck fail 是名單中已諮詢者灰鈕的正常 fail（12-05～12-12 共 23 次，同期多日 CountReached）；真正的諮詢失敗另由 todo-2026-12-10-getheart 追。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:33"
+                    },
+                    {
+                        "item":  "todo-balalinkpostclick-15min-timeout-visited-stuck.md",
+                        "status":  "closed",
+                        "note":  "舊函式 BalalinkPostClick 已不在主流程（現為 BalalinkLikeFlowNew）；12-05～12-12 無逾時、每日 End ok=True visited 6～7。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:33"
+                    },
+                    {
+                        "item":  "todo-balalinkpostclick-f15-fix-triggered-still-failing-f17.md",
+                        "status":  "closed",
+                        "note":  "舊函式 BalalinkPostClick／New 已不在主流程，由 BalalinkLikeFlowNew 取代（12-05～12-12 每日 visited 6～7）。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:34"
+                    },
+                    {
+                        "item":  "todo-2026-11-16-infiniteenter-all-images-failed.md",
+                        "status":  "closed",
+                        "note":  "12-04 晉升新版後，12-05～12-12 enter fail leave 0 次。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:34"
+                    },
+                    {
+                        "item":  "todo-simulationroomquicknew-result-false-then-backtitle-timeout-1104.md",
+                        "status":  "closed",
+                        "note":  "12-05～12-12 SimulationRoomQuick Result True 41 次、Result False 0 次。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:34"
+                    },
+                    {
+                        "item":  "todo-2026-11-20-simnew-start-fail-gf2-console-window-covers-button.md",
+                        "status":  "closed",
+                        "note":  "排程器 12-05 起載入新版；12-05～12-12 每日 Result True、無 Result False（超過 5 日）。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:34"
+                    },
+                    {
+                        "item":  "todo-pvprookie-enter-arena-wait-failed-1122.md",
+                        "status":  "closed",
+                        "note":  "11-22 症狀未再現；12-05～12-08、12-10～12-12 有 Daily 5 battles done，完成標記表已涵蓋。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:35"
+                    },
+                    {
+                        "item":  "todo-log-review-key-function-completion-check.md",
+                        "status":  "closed",
+                        "note":  "本輪 /game-log-review nikke 已依 LOG-COMPLETION-MARKERS 實際核對過一次。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:35"
+                    },
+                    {
+                        "item":  "todo-wait-click-fail-reduction-pointer.md",
+                        "status":  "closed",
+                        "note":  "只是指向系統層計畫 plans/game-wait-click-fail-reduction 的指標，無 Nikke 待辦；該計畫在 game-sikulix-index 有登錄。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:36"
+                    },
+                    {
+                        "item":  "todo-2026-10-06-backtitle-15min-timeout-after-infinitepass.md",
+                        "status":  "advanced",
+                        "note":  "12-05～12-12 BackTitle_WhileForceBreak 6 次（12-05:1、06:1、09:2、10:2），12-11、12-12 0 次；仍依各次畫面分開判定，保持開啟。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:36"
+                    },
+                    {
+                        "item":  "todo-2026-10-20-nikke-window-black-border-layout-shift.md",
+                        "status":  "advanced",
+                        "note":  "12-05～12-12 未再有版面偏移回報；探針保留，等復發時對照。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:37"
+                    },
+                    {
+                        "item":  "todo-2026-10-23-simulationroom-buff-select-dialog-stuck.md",
+                        "status":  "advanced",
+                        "note":  "12-05～12-12 無 Result False／WhileForceBreak；重試分支仍未在自然事件出現。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:37"
+                    },
+                    {
+                        "item":  "todo-2026-10-27-entergame-launcher-not-appearing.md",
+                        "status":  "advanced",
+                        "note":  "12-05～12-12 StartNikkeLauncher_WhileForceBreak 只 12-06 一次。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:38"
+                    },
+                    {
+                        "item":  "todo-2026-11-02-ark-rank-reward-claim.md",
+                        "status":  "advanced",
+                        "note":  "12-05～12-12 每日兩次 ArkRankReward 有執行；領取後畫面證據仍沒有。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:38"
+                    },
+                    {
+                        "item":  "todo-2026-11-03-evening-startgame-then-100min-silent-stall-edge-bing-search.md",
+                        "status":  "advanced",
+                        "note":  "12-05～12-12 停滯偵測無 StallDump 紀錄，靜默停滯未再抓到。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:38"
+                    },
+                    {
+                        "item":  "todo-2026-11-12-solo-raid-day-progression-feature.md",
+                        "status":  "advanced",
+                        "note":  "12-10 晚起 SoloRaidEnter 進得去（見 todo-2026-12-10-solo-raid）；結算頁省時屬優化，未做。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:39"
+                    },
+                    {
+                        "item":  "todo-2026-11-14-balalink-daily-tasks-not-completed.md",
+                        "status":  "advanced",
+                        "note":  "12-05～12-12 按讚流程每日 visited 6～7；與 LIP 重複區塊移除一併在本輪處理。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:39"
+                    },
+                    {
+                        "item":  "todo-2026-11-16-personalchallengenew-enter-battle-greyed-180s-wait.md",
+                        "status":  "advanced",
+                        "note":  "12-05～12-10 event not open，12-11、12-12 活動開放後 PersonalChallenge 有執行紀錄。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:40"
+                    },
+                    {
+                        "item":  "todo-2026-11-18-runcmd-fail-loop-remote-cmd-window.md",
+                        "status":  "advanced",
+                        "note":  "12-05～12-12 RunCMD Fail 13 次全在 12-06；之後 0。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:40"
+                    },
+                    {
+                        "item":  "todo-2026-11-24-missionspe-mission-bonus-popup-blocks-normal-tab.md",
+                        "status":  "advanced",
+                        "note":  "12-05～12-12 無 mission not run 回報；挑戰段 wait Failed 依 AGENT.md 3b 為預期。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:40"
+                    },
+                    {
+                        "item":  "todo-2026-12-01-remote-prereq-cmd-ime-edge-after-reboot.md",
+                        "status":  "advanced",
+                        "note":  "12-05～12-12 每日有 RemotePrep 紀錄，12-07 起無 RunCMD Fail。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:41"
+                    },
+                    {
+                        "item":  "todo-2026-12-02-enter-game-crd-offline-retry-button-idle-loop.md",
+                        "status":  "advanced",
+                        "note":  "CrdOfflineRetry 分支 12-05～12-12 未觸發（沒有斷線畫面）。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:41"
+                    },
+                    {
+                        "item":  "todo-2026-12-02-pvpspecialnew-flow-failed-3-tries.md",
+                        "status":  "advanced",
+                        "note":  "12-09～12-12 有賽季相關紀錄；賽季間 skip 分支仍待下次賽季間排程 log 確認。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:42"
+                    },
+                    {
+                        "item":  "todo-2026-12-03-launcher-update-button-reboot-loop.md",
+                        "status":  "advanced",
+                        "note":  "12-05～12-12 LauncherUpdate 分支未觸發；check 為 lambda False 的缺口保留，需更新畫面才能寫真正的 check。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:42"
+                    },
+                    {
+                        "item":  "todo-2026-12-03-server-maintenance-popup-not-handled.md",
+                        "status":  "advanced",
+                        "note":  "12-05～12-12 無維修畫面觸發。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:43"
+                    },
+                    {
+                        "item":  "todo-2026-12-04-exitapp-rightclick-opens-taskbar-menu.md",
+                        "status":  "advanced",
+                        "note":  "12-05～12-12 ExitAPP fail／ForceBreak 4 次（12-06:2、09:1、11:1），成因仍未逐次判定。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:43"
+                    },
+                    {
+                        "item":  "todo-2026-12-04-launcher-stuck-logging-in-reboot.md",
+                        "status":  "advanced",
+                        "note":  "歷史數據結論不變（未改該段）。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:43"
+                    },
+                    {
+                        "item":  "todo-2026-12-05-game-window-frozen-moneybuy-missed.md",
+                        "status":  "advanced",
+                        "note":  "次數出口改用「確實無法完成」證據仍無可靠判準；本輪未改碼。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:44"
+                    },
+                    {
+                        "item":  "todo-2026-12-05-pvp-arena-tile-template-champion-banner.md",
+                        "status":  "advanced",
+                        "note":  "樣板 1754626062761 Failed：12-05 17、12-10 2、12-11 1、12-12 0；繼續看。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:44"
+                    },
+                    {
+                        "item":  "todo-2026-12-05-recycleroom-elysion-panel-not-open.md",
+                        "status":  "advanced",
+                        "note":  "12-05～12-12 只有 12-10 有 RecycleRoom ForceBreak（屬另一 item），Elysion 面板症狀未再現。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:44"
+                    },
+                    {
+                        "item":  "todo-2026-12-06-entergame-gray-crd-idle-loop.md",
+                        "status":  "advanced",
+                        "note":  "重連分支 12-07～12-12 未觸發，無 live 證據。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:45"
+                    },
+                    {
+                        "item":  "todo-2026-12-06-reboot-clicks-on-local-desktop.md",
+                        "status":  "advanced",
+                        "note":  "OpenRemote 前置已接線；12-07～12-12 Reboot 相關紀錄 12-09、12-11 各 1，未再有點到本機的回報。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:45"
+                    },
+                    {
+                        "item":  "todo-buy-series-f12.md",
+                        "status":  "advanced",
+                        "note":  "12-05～12-09 早班各 1 次 Buy check fail（餘額不足即整批不買，屬硬性規則 12），12-10～12-12 0 次。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:46"
+                    },
+                    {
+                        "item":  "todo-frontlinebasegetheart-finish-never-increments-loop-exhausts-cap.md",
+                        "status":  "advanced",
+                        "note":  "12-12 04:36 CountReached；正名併 todo-2026-12-10-getheart 的改動一起做。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:47"
+                    },
+                    {
+                        "item":  "todo-game-fix-rules-observation-check-20261128.md",
+                        "status":  "advanced",
+                        "note":  "本輪照規則用 observation-check、flow-check、dup-check、all-gate 執行；次數上限無出處一事併入 todo-2026-12-05-game-window-frozen。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:47"
+                    },
+                    {
+                        "item":  "todo-infinitepassgetcheck-undefined.md",
+                        "status":  "advanced",
+                        "note":  "NameError 程式碼已移除；12-05～12-12 無 enter fail leave，第二階段仍等失敗畫面。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:47"
+                    },
+                    {
+                        "item":  "todo-interceptionboss-daily-lock-0of3.md",
+                        "status":  "closed",
+                        "note":  "12-05～12-12 有 InterceptionBOSS 戰鬥（每日 5 次）與 DailyDone Skip，當日完成鎖路徑兩條都走到。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:48"
+                    },
+                    {
+                        "item":  "todo-missionspe-enddate-f6.md",
+                        "status":  "advanced",
+                        "note":  "12-05～12-12 每日有 MissionSpe 紀錄；本期結束日 12-17 起才會看到 mission end date skip。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:48"
+                    },
+                    {
+                        "item":  "todo-nikke-flow-state-candidates.md",
+                        "status":  "advanced",
+                        "note":  "本輪已把 MoneyBuy 晉升為 state flow 正式版。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:45:49"
+                    },
+                    {
+                        "item":  "todo-2026-12-03-openremote-return-ignored-in-entergame.md",
+                        "status":  "advanced",
+                        "note":  "12-05～12-12 log 沒有可判斷此分支是否出過問題的紀錄（OpenRemote already open 0 次）；只能確認沒有新的回報。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:46:04"
+                    },
+                    {
+                        "item":  "todo-f13-popup-hang-rootcause.md",
+                        "status":  "advanced",
+                        "note":  "主 log 沒有可直接辨識好友詢問彈窗卡住的字串，本輪只能說沒有新的回報；根因仍未查到。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:46:04"
+                    },
+                    {
+                        "item":  "todo-2026-11-01-windows10-eol-fullscreen-notice-blocks-remote-desktop-HIGH.md",
+                        "status":  "advanced",
+                        "note":  "log 無法判斷是否又跳通知，本輪沒有新的回報；需在遠端 PC 上處理。",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:46:05"
+                    },
+                    {
+                        "item":  "todo-2026-10-22-backtitle-stuck-scrap-shop-after-buyjunk.md",
+                        "status":  "user-deferred",
+                        "note":  "使用者本輪裁示",
+                        "userQuote":  "繼續掛著",
+                        "at":  "2026-12-12T19:46:05"
+                    },
+                    {
+                        "item":  "todo-2026-10-22-backtitle-timeout-after-pvprookie-defeat-screen.md",
+                        "status":  "user-deferred",
+                        "note":  "使用者本輪裁示",
+                        "userQuote":  "繼續掛著",
+                        "at":  "2026-12-12T19:46:05"
+                    },
+                    {
+                        "item":  "todo-2026-10-25-evening-interceptionboss-backtitle-ark-lobby-stall.md",
+                        "status":  "user-deferred",
+                        "note":  "使用者本輪裁示",
+                        "userQuote":  "繼續掛著",
+                        "at":  "2026-12-12T19:46:05"
+                    },
+                    {
+                        "item":  "todo-2026-10-28-evening-missionspe-dailyget-backtitle-stall.md",
+                        "status":  "user-deferred",
+                        "note":  "使用者本輪裁示",
+                        "userQuote":  "繼續掛著",
+                        "at":  "2026-12-12T19:46:06"
+                    },
+                    {
+                        "item":  "todo-2026-10-29-entergame-announcement-popup-backtitle-timeout.md",
+                        "status":  "user-deferred",
+                        "note":  "使用者本輪裁示",
+                        "userQuote":  "繼續掛著",
+                        "at":  "2026-12-12T19:46:06"
+                    },
+                    {
+                        "item":  "todo-2026-12-09-arena-shop-not-bought.md",
+                        "status":  "observing",
+                        "note":  "observation-check 未滿",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:46:07"
+                    },
+                    {
+                        "item":  "todo-2026-12-09-normal-shop-not-bought.md",
+                        "status":  "observing",
+                        "note":  "observation-check 未滿",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:46:07"
+                    },
+                    {
+                        "item":  "todo-2026-12-10-solo-raid-entry-not-detected-all-day.md",
+                        "status":  "observing",
+                        "note":  "observation-check 未滿",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:46:07"
+                    },
+                    {
+                        "item":  "todo-2026-12-10-weekly-mission-tab-never-claimed.md",
+                        "status":  "observing",
+                        "note":  "observation-check 未滿",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:46:08"
+                    },
+                    {
+                        "item":  "todo-2026-12-11-mission-pass-claimed-twice-tasks-still-claimable.md",
+                        "status":  "observing",
+                        "note":  "observation-check 未滿",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:46:08"
+                    },
+                    {
+                        "item":  "todo-2026-12-08-missionspe-event-task-reward-claim.md",
+                        "status":  "observing",
+                        "note":  "observation-check 未滿",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T19:46:08"
+                    },
+                    {
+                        "item":  "todo-2026-12-06-launcher-logging-in-state-falls-into-reboot-branch.md",
+                        "status":  "observing",
+                        "note":  "5/5 reached; promotion waits for later launcher items",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T23:58:11"
+                    },
+                    {
+                        "item":  "todo-2026-12-08-multiple-mission-pass-claim.md",
+                        "status":  "observing",
+                        "note":  "5/5 reached; promotion waits for pass-claimed-twice item",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T23:58:12"
+                    },
+                    {
+                        "item":  "todo-2026-12-09-backtitle-timer-includes-launcher-hang.md",
+                        "status":  "advanced",
+                        "note":  "code in since 12-09; no cold-start timeout event observed",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T23:58:12"
+                    },
+                    {
+                        "item":  "todo-2026-12-10-defense-base-storage-not-collected-in-morning.md",
+                        "status":  "advanced",
+                        "note":  "new flow was reverted 12-11; needs morning popup measurement",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T23:58:12"
+                    },
+                    {
+                        "item":  "todo-2026-12-10-getheart-consult-skipped-dialog-no-signal.md",
+                        "status":  "advanced",
+                        "note":  "12-12 morning GetHeart ran without FailStreakBreak; EnterList result check still to do",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T23:58:12"
+                    },
+                    {
+                        "item":  "todo-2026-12-10-hidden-badge-pass-tasks-not-claimed.md",
+                        "status":  "advanced",
+                        "note":  "same cause as pass-claimed-twice item",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T23:58:13"
+                    },
+                    {
+                        "item":  "todo-2026-12-10-pvpchampion-cheer-false-locked.md",
+                        "status":  "advanced",
+                        "note":  "12-11/12 no false-locked recurrence seen; needs live cheer event",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T23:58:13"
+                    },
+                    {
+                        "item":  "todo-2026-12-10-pvpspecial-new-season-result-template-not-found.md",
+                        "status":  "advanced",
+                        "note":  "offseason 12-12; next round branch needs season open",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T23:58:13"
+                    },
+                    {
+                        "item":  "todo-2026-12-10-quick-sweep-skipped-while-game-loading.md",
+                        "status":  "advanced",
+                        "note":  "state flow version reverted 12-11; 12-12 04:37 ran normally",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T23:58:13"
+                    },
+                    {
+                        "item":  "todo-2026-12-10-recycleroom-template-failures-2h.md",
+                        "status":  "advanced",
+                        "note":  "12-12 RecycleRoom passed, no repeat",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T23:58:14"
+                    },
+                    {
+                        "item":  "todo-2026-12-11-getrewardquick-endless-retry-morning-stall.md",
+                        "status":  "advanced",
+                        "note":  "old version restored; redo with restart exit pending morning measurement",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T23:58:14"
+                    },
+                    {
+                        "item":  "todo-2026-12-11-launcher-retry-loop-4h-no-end-leaves-launcher-window.md",
+                        "status":  "advanced",
+                        "note":  "LauncherCloseNew after Retry added 12-11; no repeat on 12-12",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T23:58:14"
+                    },
+                    {
+                        "item":  "todo-2026-12-11-launcher-running-state-loops-forever.md",
+                        "status":  "advanced",
+                        "note":  "fixed and single-run 12-11; waits for scheduled occurrence",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T23:58:14"
+                    },
+                    {
+                        "item":  "todo-2026-12-11-morning-defense-popup-wont-open.md",
+                        "status":  "advanced",
+                        "note":  "12-12 morning no repeat; root cause needs a failing morning",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T23:58:15"
+                    },
+                    {
+                        "item":  "todo-2026-12-12-missionspe-new-challenge-outcome-unlogged.md",
+                        "status":  "advanced",
+                        "note":  "AGENT 3b explains wait fail; result capture needs next new challenge",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T23:58:15"
+                    },
+                    {
+                        "item":  "todo-2026-12-12-pvpchampion-final-grey-cheer-button-60s.md",
+                        "status":  "advanced",
+                        "note":  "offline 0.965 on grey button; colour discriminator recorded; wire at next finals formation",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T23:58:15"
+                    },
+                    {
+                        "item":  "todo-launcher-login-expired-reboot-loop-1027.md",
+                        "status":  "advanced",
+                        "note":  "auto login kept; user runs set-launcher-password.bat",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T23:58:16"
+                    },
+                    {
+                        "item":  "todo-2026-12-13-pvpchampion-lobby-fail-evening.md",
+                        "status":  "advanced",
+                        "note":  "new item from 12-12 evening log; needs failing screenshot",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T23:58:16"
+                    },
+                    {
+                        "item":  "todo-2026-11-16-runtime-speedup-longterm.md",
+                        "status":  "advanced",
+                        "note":  "web LIP removal ~99s per run; InfinitePassNew wired; verify on 12-13 morning log",
+                        "userQuote":  "",
+                        "at":  "2026-12-12T23:58:36"
+                    }
+                ]
+}

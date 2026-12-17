@@ -1,0 +1,98 @@
+﻿{
+    "project":  "game-fix",
+    "startedAt":  "2026-12-11T16:30:18",
+    "entries":  [
+                    {
+                        "item":  "todo-skipped-observation-items-never-progress-20261211.md",
+                        "status":  "advanced",
+                        "note":  "12-11 新增 observation-check.ps1，宣告 Nikke 6 項+GF2 4 項，simply-1 yes（item 內有記錄）",
+                        "userQuote":  "",
+                        "at":  "2026-12-11T16:30:37"
+                    },
+                    {
+                        "item":  "todo-game-fix-rules-observation-check-note-20261211.md",
+                        "status":  "advanced",
+                        "note":  "12-11 掃 Nikke log 補 LevelUp/RemotePrepNew/PVPSpecial/Balalink 進度，腳本實跑 5/5",
+                        "userQuote":  "",
+                        "at":  "2026-12-11T16:30:38"
+                    },
+                    {
+                        "item":  "todo-all-mode-deferred-due-item-and-never-started-20261211.md",
+                        "status":  "advanced",
+                        "note":  "all-gate.ps1 本輪 start 實跑，列出【到期】項並建帳檔",
+                        "userQuote":  "",
+                        "at":  "2026-12-11T16:30:39"
+                    },
+                    {
+                        "item":  "todo-retry-conversion-removed-restart-exit-stalled-daily-run-20261211.md",
+                        "status":  "advanced",
+                        "note":  "12-11 查 Nikke_2026-12-10_Log 20:09→21:29 空轉約75分，結論寫入 item；程式已回復舊版",
+                        "userQuote":  "",
+                        "at":  "2026-12-11T16:30:40"
+                    },
+                    {
+                        "item":  "todo-popup-windows-block-clicks-cross-project-20261202.md",
+                        "status":  "advanced",
+                        "note":  "讀 gs-start.ps1:32 確認 Minimized 仍在，查證寫入 item",
+                        "userQuote":  "",
+                        "at":  "2026-12-11T16:42:20"
+                    },
+                    {
+                        "item":  "todo-game-fix-start-with-game-log-review-20261211.md",
+                        "status":  "advanced",
+                        "note":  "改正過期的『尚未修改』狀態行，對齊 SKILL 流程表第 1 列已改",
+                        "userQuote":  "",
+                        "at":  "2026-12-11T16:42:21"
+                    },
+                    {
+                        "item":  "todo-ask-before-initiative-audit-of-fix-20261201.md",
+                        "status":  "advanced",
+                        "note":  "記錄 12-11 第 3 次重犯與使用者糾正原話",
+                        "userQuote":  "",
+                        "at":  "2026-12-11T16:42:22"
+                    },
+                    {
+                        "item":  "todo-force-break-exit-skips-finish-file-rerun-20261202.md",
+                        "status":  "closed",
+                        "note":  "game-fix 部分（規則19）已完成，改碼歸 gf2 item 承接並已指向",
+                        "userQuote":  "",
+                        "at":  "2026-12-11T16:42:38"
+                    },
+                    {
+                        "item":  "todo-2026-11-27-fix-details-must-persist-to-resident-docs.md",
+                        "status":  "advanced",
+                        "note":  "本輪細節寫進 SPEC 規則11列與 requirements-raw，非只放 item",
+                        "userQuote":  "",
+                        "at":  "2026-12-11T16:42:39"
+                    },
+                    {
+                        "item":  "todo-all-mode-skipped-efficiency-longterm-item-20261122.md",
+                        "status":  "advanced",
+                        "note":  "補規則16結案成效段，observation-check 成效具體數字",
+                        "userQuote":  "",
+                        "at":  "2026-12-11T16:42:51"
+                    },
+                    {
+                        "item":  "todo-fix-plan-omitted-state-flow-rule18-20261206.md",
+                        "status":  "advanced",
+                        "note":  "SKILL 流程表第3列已接 flow-check.ps1（腳本存在），確認事件待下次改多步驟函式",
+                        "userQuote":  "",
+                        "at":  "2026-12-11T16:42:52"
+                    },
+                    {
+                        "item":  "todo-review-state-flow-miss-mechanism-20261208.md",
+                        "status":  "advanced",
+                        "note":  "同上，flow-check.ps1 與 SKILL 第3列在位，待下次改碼自然事件",
+                        "userQuote":  "",
+                        "at":  "2026-12-11T16:42:53"
+                    },
+                    {
+                        "item":  "todo-giveup-exit-needs-evidence-not-attempt-count-20261204.md",
+                        "status":  "observing",
+                        "note":  "已加觀察檢查宣告（排程 log retry 事件）",
+                        "userQuote":  "",
+                        "at":  "2026-12-11T17:22:32"
+                    }
+                ],
+    "finishedAt":  "2026-12-11T19:07:26"
+}

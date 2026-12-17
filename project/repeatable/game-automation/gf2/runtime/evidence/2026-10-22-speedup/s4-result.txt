@@ -1,0 +1,71 @@
+detail runs=44
+
+(A) OpenRemote-already-open (= EnterGame call inside BackTitle pass) by main-log context
+fn	total	runs	per_run_mean
+Mission	168	43	3.82
+LimitEvent	161	43	3.66
+LivingRoom	160	43	3.64
+PeakWeekly	105	42	2.39
+Market	104	42	2.36
+EnterGame	94	43	2.14
+BossWeekly	88	43	2.00
+GetRewardFriendHelp	53	41	1.20
+MissionPVP	41	41	0.93
+ExitAPP	40	40	0.91
+GetRewardDaily	24	24	0.55
+GetReward	19	19	0.43
+FinishMission	5	2	0.11
+BackTitle	2	2	0.05
+Guild	2	1	0.05
+FinishBattle	2	1	0.05
+NumberOCR	2	1	0.05
+
+(B) 1753837175128 probe latency, only when prev line = 1753836972243 probe (gap = this probe alone)
+Found n=10 p50=12 p90=15 p99=15 max=15 ; values: 9,9,10,10,12,12,13,14,15,15
+NotFound n=1044 p50=15 p90=15 min=14
+
+(C) Market Week free: BackTitle passes in recover
+run	passes	secs	prev main line
+2026-10-01 10:29	2	182	PeakWeekly_Start
+2026-10-01 21:10	2	133	PeakWeekly_Start
+2026-10-02 05:59	2	110	PeakWeekly_Start
+2026-10-02 07:00	2	127	PeakWeekly_Start
+2026-10-02 21:10	2	132	PeakWeekly_Start
+2026-10-03 07:25	2	125	PeakWeekly_Start
+2026-10-04 06:39	2	117	PeakWeekly_Start
+2026-10-04 21:26	2	144	PeakWeekly_Start
+2026-10-05 07:20	3	191	PeakWeekly_Start
+2026-10-05 21:10	2	127	PeakWeekly_Start
+2026-10-06 06:21	2	108	PeakWeekly_Start
+2026-10-06 21:11	2	144	PeakWeekly_Start
+2026-10-07 06:09	2	108	PeakWeekly_Start
+2026-10-07 12:51	2	136	PeakWeekly_Start
+2026-10-07 21:50	2	126	PeakWeekly_Start
+2026-10-08 06:13	2	134	PeakWeekly_Start
+2026-10-09 23:06	2	148	PeakWeekly_Start
+2026-10-10 06:18	2	120	PeakWeekly_Start
+2026-10-10 21:10	2	134	PeakWeekly_Start
+2026-10-11 06:17	2	109	PeakWeekly_Start
+2026-10-11 21:21	2	126	PeakWeekly_Start
+2026-10-12 06:11	3	174	PeakWeekly_Start
+2026-10-12 02:33	2	128	PeakWeekly_Start
+2026-10-13 05:06	2	129	PeakWeekly_Start
+2026-10-13 22:44	2	136	EnterGame_StartGame
+2026-10-14 06:18	2	128	PeakWeekly_Start
+2026-10-14 22:11	2	155	PeakWeekly_Start
+2026-10-15 06:35	2	128	PeakWeekly_Start
+2026-10-16 06:20	2	133	PeakWeekly_skip
+2026-10-16 18:53	2	132	PeakWeekly_Start
+2026-10-17 06:18	2	137	PeakWeekly_Start
+2026-10-17 20:46	2	130	PeakWeekly_Start
+2026-10-18 06:49	2	134	PeakWeekly_Start
+2026-10-18 21:43	2	142	PeakWeekly_Start
+2026-10-19 06:44	3	172	PeakWeekly_Start
+2026-10-19 18:59	2	146	PeakWeekly_Start
+2026-10-20 09:30	2	144	PeakWeekly_Start
+2026-10-20 20:30	2	145	PeakWeekly_Start
+2026-10-21 06:51	2	110	PeakWeekly_Start
+2026-10-21 21:02	2	132	PeakWeekly_Start
+2026-10-22 08:57	2	126	PeakWeekly_Start
+2026-10-22 18:37	2	184	PeakWeekly_Start
+passes distribution: {"2":39,"3":3}
