@@ -15,7 +15,7 @@
 
 ## 階段 B 待做（逐項處理，每項處理完要重跑盤點）
 
-1. 帶 KNOWLEDGE.md 的 9 個：claude-backup、delegation-enhance、delegation-maintenance、game-sikulix-gf2、game-sikulix-index、gemini-cli-deploy、start-mission、qa-execution-mode。新版規定踩雷記到 wiki，不放 asset 內。要把內容搬進 wiki inbox，再移除檔案與 SKILL.md 的 KNOWLEDGE INDEX 段。
+1. 帶 KNOWLEDGE.md 的 8 個：claude-backup、delegation-enhance、delegation-maintenance、game-sikulix-gf2、game-sikulix-index、gemini-cli-deploy、start-mission、qa-execution-mode。新版規定踩雷記到 wiki，不放 asset 內。要把內容搬進 wiki inbox，再移除檔案與 SKILL.md 的 KNOWLEDGE INDEX 段。
 2. SKILL.md 含具體路徑：finance-verify-twse-data、gemini-cli-deploy，改成 `[[slug]]` 或占位符。
 3. SKILL.md 要全英文：中文為主的有 creditcard-statement-sync、finance-verify-twse-data、game-fix、game-log-bridge、game-scheduler-index、meta-create-skill、meta-crystallize-workflow、meta-skill-taxonomy、meta-skill-writing-guide、weather-cwa-commute 等。
 4. 責任檢查：SKILL.md 內夾帶流程步驟的（例如 game-fix、weather-cwa-commute、meta-create-skill 的「執行流程（SOP）」），流程要移到 command，SKILL 留能力。
