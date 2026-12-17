@@ -12,3 +12,4 @@ skill/permission-lifecycle/pending-audit.json
 skill/permission-lifecycle/analysis-check-state.json
 skill/permission-lifecycle/analysis-reminded-*.flag
 __pycache__/
+project/repeatable/asset-maintain/machine-env/
