@@ -30,28 +30,6 @@ kind: project
 |---|---|
 | （尚無，`archive/` 為空） | |
 
-## 讀取順序
-
-```
-新 session 開場       → agent/AGENT.md → runtime/RESUME.md
-要新增/改/合併/刪 skill → SPEC.md（治理規則）
-收尾                 → 更新 runtime/RESUME.md + append runtime/PROCESS_LOG.md
-```
-
-## 與其他資產的關係
-
-- 本專案**只管「asset 本體怎麼做對」**，不管 `_registry` 那條線（`skills/_inbox/` → `/skill-ingest` → `/skill-promote` 分類定案流程），也不管 SKILL 內容本身的寫作規範（那是 `meta-skill-writing-guide` 的職責）。
-- 依賴的三個能力型 skill：`asset-set`（檔案規格本體）、`execute-division`（Reuse→Plan→Divide→Dispatch）、`execute-item`（design→coverage-pass→verify TDD 迴圈）。
-- 姐妹專案：`project/repeatable/asset-maintain/claude-fail-count/`（另一個 session 2026-09-08 同步匯入，Claude Code 失敗事件帳本，與本專案同屬 `asset-maintain` 領域但職責不同）。
-
-## 真相優先序
-
-```
-R:\claude-skills\02-project\repeatable\asset-maintain\asset-set 的即時內容（唯讀參考，可能持續變動）
-  > SPEC.md（本次移植時的翻譯結果）
-  > runtime/PROCESS_LOG.md 的歷史判斷
-```
-
 ## 待辦索引（items）
 
 | item | 內容 |
@@ -62,7 +40,7 @@ R:\claude-skills\02-project\repeatable\asset-maintain\asset-set 的即時內容�
 | [items/todo-space-rumi-project-classify.md](items/todo-space-rumi-project-classify.md) | agent-space-rumi/project 資料夾分類整理 |
 | [items/todo-archived-folder.md](items/todo-archived-folder.md) | 封存內容集中到 archived/ |
 | [items/todo-repos-full-backup-to-nas.md](items/todo-repos-full-backup-to-nas.md) | 三個 repo 完整備份到 NAS |
-| [items/todo-local-folder-path-cleanup.md](items/todo-local-folder-path-cleanup.md) | å¾¹åºæ´çæ¬å°ç«¯è³æå¤¾ãé¿åèè·¯å¾è¢«èª¤è§£ |
+| [items/todo-local-folder-path-cleanup.md](items/todo-local-folder-path-cleanup.md) | 徹底整理本地端資料夾、避免舊路徑被誤解 |
 | [items/todo-oldata-claude-archive-consolidate.md](items/todo-oldata-claude-archive-consolidate.md) | NAS 舊備份整理並防再散亂 |
 
 item 內的 NAS 位址以 `<NAS-SMB>` 表示，實際值只在本機 `asset-maintain/machine-env/ENV.md`（不進 repo）。
