@@ -501,6 +501,7 @@
 | [2026-12-16 收尾對齊時存下的三個 backup/pre-sync-* 分支（framework／knowledge／workspace，他人未發布內容）](items/close-check-rumi-item-20261216-130900-a4e2-backup-pre-sync-branches-20261216.md) | pending |
 | [2026-12-15 收尾留下的 .trash 複本與 tmp-awm 暫存待清理](items/close-check-rumi-item-20261215-224900-5be2-trash-20261215-copies-and-tmp-awm-to-clean.md) | pending |
 | [backup-repos.ps1 的第二份副本（rumihome 共用）在這台機器因帳密不符而失敗](items/close-check-rumi-item-20261216-183500-c7d1-backup-repos-rumihome-copy-auth-fails.md) | pending |
+| [2026-12-17 收尾留下四個他人內容的 backup/pre-sync 分支待合併，且 agent-space-rumi 本機 clone 仍有進行中 session 的未提交檔](items/close-check-rumi-item-20261217-101800-9d3b-backup-pre-sync-branches-20261217.md) | pending |
 若待辦項目變多、或單一項目內容變長，改把該項目移到 `items/`（見 `items/README.md`），這裡只留索引。
 
 ## 已完成
