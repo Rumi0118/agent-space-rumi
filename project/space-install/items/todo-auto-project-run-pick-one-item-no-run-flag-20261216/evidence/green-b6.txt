@@ -1,0 +1,3 @@
+GREEN: asset holds no archive_item.py or check_archive_prefixes.py
+GREEN: README points the archive mechanics to agent-framework project-run
+GREEN: command does not call archive_item.py itself

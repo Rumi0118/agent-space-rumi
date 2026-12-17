@@ -1,0 +1,16 @@
+GREEN: command_refs_test.py has the pick-one tests
+GREEN: command_refs_test.py no longer references list_runnable / review-2 / run-5
+python.exe : ......
+¦ì©ó C:\Users\User\.claude\agent-space-rumi\project\space-install\items\todo-auto-project-run-pick-one-item-no-run-flag-2
+0261216\evidence\check-b3.ps1:10 ¦r¤¸:46
++ ... ctionPreference = "Continue"; $out = (& python.exe -I $p 2>&1 | Out-S ...
++                                           ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (......:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK
+
+GREEN: python3 command_refs_test.py exits 0

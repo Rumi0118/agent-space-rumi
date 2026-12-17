@@ -1,0 +1,11 @@
+RED: removed: skill/auto-project-run/script/list_runnable.py
+RED: removed: skill/auto-project-run/tests/list_runnable_test.py
+RED: removed: skill/auto-project-run/hooks/hook-stop-auto-run-guard.ps1
+RED: removed: skill/auto-project-run/tests/self/self-test-run-mode-stop-guard.ps1
+RED: removed old review self-test: self-test-item-scope-ownership.ps1
+RED: removed old review self-test: self-test-no-ask-allow-violation.ps1
+RED: removed old review self-test: self-test-simply-check-in-inventory.ps1
+RED: removed old review self-test: self-test-spec-change-asked-one-by-one.ps1
+GREEN: hooks-to-ensure.json readable
+GREEN: hooks-to-ensure.json is valid JSON
+RED: hooks-to-ensure.json has no auto-project-run hook

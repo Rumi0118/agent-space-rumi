@@ -1,0 +1,11 @@
+GREEN: removed: skill/auto-project-run/script/list_runnable.py
+GREEN: removed: skill/auto-project-run/tests/list_runnable_test.py
+GREEN: removed: skill/auto-project-run/hooks/hook-stop-auto-run-guard.ps1
+GREEN: removed: skill/auto-project-run/tests/self/self-test-run-mode-stop-guard.ps1
+GREEN: removed old review self-test: self-test-item-scope-ownership.ps1
+GREEN: removed old review self-test: self-test-no-ask-allow-violation.ps1
+GREEN: removed old review self-test: self-test-simply-check-in-inventory.ps1
+GREEN: removed old review self-test: self-test-spec-change-asked-one-by-one.ps1
+GREEN: hooks-to-ensure.json readable
+GREEN: hooks-to-ensure.json is valid JSON
+GREEN: hooks-to-ensure.json has no auto-project-run hook

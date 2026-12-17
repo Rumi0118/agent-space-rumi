@@ -1,0 +1,6 @@
+-File 參數的 'C:/Users/User/.claude/agent-space-rumi/skill/auto-project-run/tests/self/self-test-b4.ps1' 引數不存在。請為 -File 參數指定現有 '.ps1' 檔案的路徑。
+Windows PowerShell
+Copyright (C) Microsoft Corporation. 著作權所有，並保留一切權利。
+
+請嘗試新的跨平台 PowerShell https://aka.ms/pscore6
+

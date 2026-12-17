@@ -1,0 +1,4 @@
+GREEN: asset has no script/
+GREEN: asset has no hooks/
+GREEN: hooks-to-ensure.json registers no auto-project-run hook
+GREEN: README states no script and no hook

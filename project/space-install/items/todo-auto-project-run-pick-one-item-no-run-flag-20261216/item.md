@@ -54,15 +54,16 @@
 
 | order | branch | 內容 | 狀態 |
 |---|---|---|---|
-| 1 | asset-docs | README／SKILL／USER-PROMPT 改寫 | pending |
-| 2 | command-and-cleanup | 指令檔改寫、刪 list_runnable／Stop hook／舊自測／hook 註冊、新自測與 command_refs_test | pending（依賴 asset-docs） |
+| 1 | asset-docs | README／SKILL／USER-PROMPT 改寫 | COMPLETE（exec-20261216-apr-asset-docs，commit 4d8c4e82）|
+| 2 | command-and-cleanup | 指令檔改寫、刪 list_runnable／Stop hook／舊自測／hook 註冊、新自測與 command_refs_test | COMPLETE（exec-20261216-apr-command-cleanup，commit 1b84fa93）|
 
-- 下一步：派 asset-docs 進 execute-item design。
+- 下一步：逐路徑發布 → /space-install 與 ensure-hooks -Check（C4）→ check-references → run-self-tests → check-gate-ready → /spec-check → 收尾。
 - 阻塞：無。
 
 ## Session Log
 
 - 2026-12-16：建立 item；與使用者確認三個設計點（見上）。
+- 2026-12-17：分支 asset-docs、command-and-cleanup 皆 COMPLETE（_audit.log 有兩行 COMPLETE）。分支發布延後為一次逐路徑合併發布（本機 master 夾有另一 session 的 commit，不能 upload-ahead）。10:06 另一 session 對本機 clone 做 reset --hard，分支 B 未提交的改動被清掉；已依 transcript 重建並以 commit 1b84fa93 提交，RED/GREEN 證據檔重跑後補齊。
 
 Label: spec-map
 Recorded command: powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/User/.claude/skills/project-run/script/check-spec-map.ps1 -ItemPath C:/Users/User/.claude/agent-space-rumi/project/space-install/items/todo-auto-project-run-pick-one-item-no-run-flag-20261216.md

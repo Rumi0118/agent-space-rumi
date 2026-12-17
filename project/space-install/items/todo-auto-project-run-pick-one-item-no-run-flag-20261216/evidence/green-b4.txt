@@ -1,0 +1,5 @@
+GREEN: command has no --run
+GREEN: command has no review-N / run-N steps
+GREEN: command picks one item and runs /project-run
+GREEN: command ends after one item
+GREEN: README states pick-one and no loop

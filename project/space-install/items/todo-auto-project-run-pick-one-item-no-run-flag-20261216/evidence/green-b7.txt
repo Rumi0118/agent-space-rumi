@@ -1,0 +1,3 @@
+GREEN: tests/self count (4) equals README bullet count (4)
+GREEN: tests/command_refs_test.py exists
+GREEN: command_refs_test.py passes

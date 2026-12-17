@@ -1,0 +1,8 @@
+GREEN: command file exists
+GREEN: command file has no --run
+GREEN: command file has no review/run mode steps
+GREEN: command file lists the five candidate prefixes
+GREEN: command file picks one item and runs /project-run
+GREEN: command file ends after one item (no loop)
+GREEN: command file requires no °õ¦æ«ü¥Ü
+GREEN: command file adds no AskUserQuestion of its own

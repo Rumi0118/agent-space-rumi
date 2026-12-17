@@ -17,12 +17,6 @@
       "event": "UserPromptSubmit",
       "matcher": "",
       "script_subpath": "skills/permission-lifecycle/hooks/hook-userpromptsubmit-analysis-check.ps1"
-    },
-    {
-      "id": "auto-project-run-stop-guard",
-      "event": "Stop",
-      "matcher": null,
-      "script_subpath": "skills/auto-project-run/hooks/hook-stop-auto-run-guard.ps1"
     }
   ]
 }
