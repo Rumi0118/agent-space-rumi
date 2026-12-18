@@ -81,3 +81,14 @@ NAS IP 已換成占位符（29 個檔案、48 處；換完後 email、帳號、�
 4. `skills\_inbox\game-scheduler` 指向 Dropbox，不在三個 repo 內，確認不要再用。
 
 封存方式：整個資料夾改名為明確的封存名稱，放在不會被誤讀的位置，並在 CLAUDE.md 註明「已封存、不可讀寫」。
+
+## 進度 2026-12-19（第三批）
+
+- llm-wiki、desktop-tools 已搬進 agent-knowledge（commit `bdf7eee`，個資已換佔位符，已推送）。
+- 107 份舊 plans 已分到各專案：有 `(done)` 或全 GREEN 的進 `archive/done-*`，其餘進 `items/todo-*`；多數 plan 沒有 status 記錄，標「完成與否待判定」，沒有猜成完成。證據文字檔在各專案 `runtime/plan-evidence/`，圖片與超過 1 MB 的檔案沒帶入。
+- 舊 `TODO.md` 97 條依性質拆成 `oldtodo-<行號>` item（待辦進 `items/`、已完成進 `archive/`）；兩條個人提醒放 `project/one-shot/20261219-old-todo-reminders`。
+- TAXONOMY、CONTRACT 與兩個 rules.json 封存在 asset-set `runtime/legacy-archived/`。skill 內仍以名字引用它們的地方（claude-backup、delegation-enhance、gemini-cli-deploy、start-mission、asset-set、close-session-check、project-run 等）尚未改。
+- 以上全部在 agent-space-rumi commit `8061d05f`，已推送。
+- 舊檔 `TODO.md` 的 CWA API key 條目已進 commute-weather，內文已掃描無金鑰字串；該 key 已進舊 git 歷史需換發仍是待辦。
+- 掃描時發現 comic、overview、todo-page、gf2、nikke 的既有 STATE/INDEX 仍有 NAS IP 與 `\\<NAS>` 路徑（先前就存在，公開 repo），需另外清。
+- 仍擋住整個舊資料夾封存：`work-script`、`commands\game-shared-change-guard.md`、`skills\_inbox\game-scheduler`，以及 CLAUDE.md 標示封存與改名（需使用者同意）。
