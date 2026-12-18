@@ -32,4 +32,25 @@
 
 活文件（各專案 AGENT.md、STATE 等）內的舊路徑，等整理該專案時順手改；USER-PROMPT 與歷史記錄不改。
 
-**狀態**：問題與解法已記錄；第 1、2 層待使用者同意後動手，第 3 層待排。
+**狀態**：問題與解法已記錄；範圍已更正為所有專案（見下一段）。
+
+## 範圍更正：要解決所有專案，不只漫畫（2026-12-19，使用者原話：「workflow-backup這個問題　我不只是要解決漫畫專案　我是要解決所有的專案」）
+
+上一段把漫畫當成案例，解法也以漫畫為例；實際範圍是 workflow-backup 底下所有專案。盤點（2026-12-19，唯讀）：
+
+| 項目 | 現況 |
+|---|---|
+| `workflow-backup\project\` 的專案 | 26 個舊路徑（含整個 `one-shot`）全是 junction，都指向 agent-space-rumi 的同路徑，真身已在三個 repo |
+| `pokecard` | 唯一還是真實內容（約 182 個檔案，items 約 106 個、archive、evidence），agent-space-rumi 內沒有 |
+| agent-space-rumi 的 `machine-env` | 舊路徑下沒有對應 junction（本機專用、不入 git，正常） |
+| 專案內文 | 約 83 個檔案仍寫 `workflow-backup`，多數是 USER-PROMPT 原話與歷史記錄 |
+| `C:\ClaudeCode\work-script` | junction，真身在 `workflow-backup\work-script`（約 25000 個檔案，排程與腳本在用） |
+| 專案以外的舊路徑 | `skills\` 50 個 junction，另有 `_inbox`、`_registry` 是真實內容；`commands\`、`agents\`、`knowledge\`、`settings\`、`llm-wiki\`、`plans\`、`desktop-tools\`、`archive\` 為真實內容（`commands\`、`agents\` 內容是否已在三個 repo，動手前要逐個比對） |
+
+**因此解法對所有專案適用，且有兩處要調整**
+1. CLAUDE.md 的對照不寫「某專案在某路徑」，只寫規則：專案一律在 `~/.claude/agent-space-rumi/project/` 下用專案名稱找，不再用舊路徑；看到 junction 先解析真身。這樣不論之後專案資料夾層級怎麼改（見 `todo-space-rumi-project-classify.md` 拿掉 one-shot／repeatable 層），對照都不會再過期。
+2. 移除舊路徑 junction 要涵蓋全部 26 個專案與 `one-shot`，一次處理完，不是只刪漫畫；`pokecard` 先搬進 agent-space-rumi 再刪，不能直接刪。
+
+**動手順序**：(a) `pokecard` 搬進 agent-space-rumi 並確認內容一致 → (b) 移除 26 個專案舊路徑 junction → (c) CLAUDE.md 補規則 → (d) `work-script` 與專案以外的資料夾，另列步驟逐個確認後搬或封存。(a)(b)(c) 動到 workflow-backup 與全域 CLAUDE.md，先取得使用者同意。
+
+**完成標準補充**：workflow-backup 下沒有任何專案路徑；任何專案在 agent-space-rumi 以名稱找得到，且 session 不會再因舊路徑停下來問使用者。
