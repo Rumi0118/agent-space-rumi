@@ -62,3 +62,7 @@
 - 搬後掃描：29 個檔案含 NAS IP 共 48 處（其餘 email、帳號、主機名為 0）。agent-space-rumi 是公開 repo，推上去前要先把 NAS IP 換成占位符（`<NAS-IP>`、`\\<NAS-SMB>` 形式，與其他資產一致）。
 - 現況：pokecard 只在本機，尚未換占位符、尚未提交、尚未推上 GitHub。換占位符與推送的動作被自動模式的敏感資訊檢查擋下，待使用者放行。
 - 下一步：放行後換占位符、提交、推上 GitHub；再做 (b) 移除 26 個專案舊路徑 junction、(c) CLAUDE.md 補規則。
+
+### 步驟 (a) 完成（2026-12-19）
+
+NAS IP 已換成占位符（29 個檔案、48 處；換完後 email、帳號、主機名、NAS IP 掃描皆為 0），`pokecard` 共 182 個檔案已提交並推上 GitHub（`9afa8116`）。下一步：(b) 移除 26 個專案舊路徑 junction，(c) CLAUDE.md 補規則，兩者仍待使用者同意。
