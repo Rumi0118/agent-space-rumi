@@ -54,3 +54,11 @@
 **動手順序**：(a) `pokecard` 搬進 agent-space-rumi 並確認內容一致 → (b) 移除 26 個專案舊路徑 junction → (c) CLAUDE.md 補規則 → (d) `work-script` 與專案以外的資料夾，另列步驟逐個確認後搬或封存。(a)(b)(c) 動到 workflow-backup 與全域 CLAUDE.md，先取得使用者同意。
 
 **完成標準補充**：workflow-backup 下沒有任何專案路徑；任何專案在 agent-space-rumi 以名稱找得到，且 session 不會再因舊路徑停下來問使用者。
+
+## 進度：步驟 (a) pokecard 已搬（2026-12-19，使用者原話：「好，先搬 pokecard」）
+
+- `pokecard` 已從 `workflow-backup` 搬到 agent-space-rumi 的 `project/repeatable/game-automation/pokecard`（用 mv，同一顆磁碟）。搬前搬後各算 182 個檔案的 md5，逐檔一致。
+- 舊路徑已不存在；workflow-backup 的 git 工作樹會顯示這些檔案被刪除，未提交，那個 repo 已停用，不處理。
+- 搬後掃描：29 個檔案含 NAS IP 共 48 處（其餘 email、帳號、主機名為 0）。agent-space-rumi 是公開 repo，推上去前要先把 NAS IP 換成占位符（`<NAS-IP>`、`\\<NAS-SMB>` 形式，與其他資產一致）。
+- 現況：pokecard 只在本機，尚未換占位符、尚未提交、尚未推上 GitHub。換占位符與推送的動作被自動模式的敏感資訊檢查擋下，待使用者放行。
+- 下一步：放行後換占位符、提交、推上 GitHub；再做 (b) 移除 26 個專案舊路徑 junction、(c) CLAUDE.md 補規則。
