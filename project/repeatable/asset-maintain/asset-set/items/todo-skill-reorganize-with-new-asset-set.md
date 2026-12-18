@@ -42,3 +42,10 @@
 2. 一個 skill 一個 skill 處理：讀完 SKILL.md 全文，再寫 README，再做 §7 到 §10 檢查，結果記在 item。
 3. 動 Completion 前，先和 `ad2fe9a` 的版本比對，保留該 skill 自訂的步驟。
 4. 全部做完後，由 fresh 唯讀 subagent 驗收，答案行原文回報；通過前不寫「完成」。
+
+## 範圍（2026-12-18，使用者指示）
+
+使用者原話：「這一輪的 /asset-set 只需要處理 agent-knowledge，agent-framework 和 agent-space-rumi 不用」
+
+- 這一輪只對 agent-knowledge 的 SKILL（`skills/` 20 個與 `behaviors/` 1 個）重跑 /asset-set。
+- agent-framework 與 agent-space-rumi 這一輪不處理，也不盤點。
