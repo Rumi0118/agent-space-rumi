@@ -1,0 +1,94 @@
+﻿
+date       start    branch         finished full_run min_start_to_fc min_friend_click min_daily_get min_daily_reward min_mail_receive
+----       -----    ------         -------- -------- --------------- ---------------- ------------- ---------------- ----------------
+2026-10-20 15:12:20 SelfPVP+Pool50     True     True              42               30             3                4                5
+2026-10-21 17:32:33 SelfPVP+Pool50     True     True              34               37             2                3                5
+2026-10-22 14:13:23 SelfPVP+Pool50     True     True              47               33             3                4                8
+2026-10-23 16:14:25 SelfPVP+Pool50     True     True              48               28             3                5               19
+2026-10-23 20:37:52 SelfPVP+Pool50    False    False              59               27             2                3                 
+2026-10-24 15:58:06 SelfPVP+Pool50     True     True              45               28             3                3                5
+2026-10-25 15:40:55 SelfPVP+Pool50     True     True              60               33             3                4                7
+2026-10-26 14:37:46 SelfPVP+Pool50     True     True              36               32             3                3               16
+2026-10-27 14:08:26 SelfPVP+Pool50     True     True              38               30             3                5                6
+2026-10-28 14:41:27 SelfPVP+Pool50     True     True              68               29             3                5                6
+2026-10-29 14:30:28 SelfPVP+Pool50    False    False                                                                                 
+2026-10-29 20:05:26 SelfPVP+Pool50    False    False                                                                                 
+2026-10-29 21:33:24 SelfPVP+Pool50    False    False                                                                                 
+2026-10-29 01:52:45 SelfPVP+Pool50    False    False                                                                                 
+2026-10-29 08:52:12                   False    False                                                                                 
+2026-10-29 08:59:49 SelfPVP+Pool50    False    False                                                                                 
+2026-10-29 12:21:22                   False    False                                                                                 
+2026-10-29 12:27:00 SelfPVP+Pool50    False    False              60                                                                 
+2026-10-30 14:12:09 SelfPVP+Pool50    False    False              88               36             2                5               20
+2026-10-30 10:07:49 SelfPVP+Pool50    False    False               8               29             3                2                2
+2026-10-31 14:33:13 SelfPVP+Pool50    False    False              48               34             2                3               11
+2026-10-31 18:56:52 SelfPVP+Pool50    False    False              22                                                                 
+2026-11-01 12:23:54                   False    False                                                                                 
+2026-11-01 12:34:01                   False    False                                                                                 
+2026-11-01 12:40:00                   False    False                                                                                 
+2026-11-02 14:52:24 SelfPVP+Pool50     True     True              61               33             2                9               10
+2026-11-02 08:46:43 RandomPool20      False    False                                                                                 
+2026-11-02 11:33:07 RandomPool20      False    False                                                                                 
+2026-11-03 14:15:29 SelfPVP+Pool50    False    False                                                                                 
+2026-11-03 14:21:57 SelfPVP+Pool50    False    False              64               36             3                5               19
+2026-11-03 17:56:07                   False    False              20                                                                 
+2026-11-03 18:20:39                   False    False                                                                                 
+2026-11-03 18:21:19                   False    False                                                                                 
+2026-11-03 18:26:19                   False    False                                                                                 
+2026-11-03 18:33:55                   False    False              45               30                                                
+2026-11-03 19:51:38                   False    False                                                                                 
+2026-11-04 16:36:48 SelfPVP+Pool50    False    False                                                                                 
+2026-11-04 22:32:45 SelfPVP+Pool50    False    False                                                                                 
+2026-11-04 23:04:43 SelfPVP+Pool50     True     True              50               35             3                5               20
+2026-11-05 16:14:21 SelfPVP+Pool50     True     True             105               36             2               10               14
+2026-11-05 08:30:03 SelfPVP+Pool50    False    False               8               34             2                2                2
+2026-11-05 09:52:56                   False    False                                                                                 
+2026-11-06 15:05:20 SelfPVP+Pool50    False    False              59               36             2                9               16
+2026-11-06 22:08:15 SelfPVP+Pool50    False    False                                                                                 
+2026-11-07 15:06:50 SelfPVP+Pool50     True     True              93               35             2                7               14
+2026-11-08 18:25:53 SelfPVP+Pool50     True     True              56               33             2               10               14
+2026-11-08 13:38:20                   False    False                                                                                 
+2026-11-09 15:40:15 SelfPVP+Pool50     True     True              73               33             2                9               16
+2026-11-09 09:45:08 SelfPVP+Pool50    False    False                                                                                 
+2026-11-09 11:05:51 SelfPVP+Pool50    False    False                                                                                 
+2026-11-10 08:31:53 SelfPVP+Pool50     True     True              72               33             1                3                2
+2026-11-11 16:09:27 SelfPVP+Pool50     True     True              50               34             3                5               20
+2026-11-11 10:44:23 SelfPVP+Pool50     True    False               8               31             2                2                4
+2026-11-12 14:33:21 SelfPVP+Pool50     True     True              50               34             2                9               47
+2026-11-12 09:50:30 RandomPool20      False    False                                                                                 
+2026-11-13 16:26:58 SelfPVP+Pool50    False    False                                                                                 
+2026-11-13 22:31:14 SelfPVP+Pool50    False    False                                                                                 
+2026-11-13 23:55:08 SelfPVP+Pool50     True     True              35               34             2                3                6
+2026-11-14 15:42:17 SelfPVP+Pool50    False    False                                                                                 
+2026-11-14 16:51:09 SelfPVP+Pool50    False    False                                                                                 
+2026-11-14 17:46:44                   False    False                                                                                 
+2026-11-14 21:47:34                   False    False                                                                                 
+2026-11-14 22:08:46                   False    False                                                                                 
+2026-11-14 22:36:09                   False    False                                                                                 
+2026-11-15 15:27:26 SelfPVP+Pool50     True     True              58               33             2                8               42
+2026-11-15 23:08:20                   False    False                                                                                 
+2026-11-15 11:20:30 RandomPool20      False    False                                                                                 
+2026-11-16 15:22:03 SelfPVP+Pool50    False    False              59               35             2                8                 
+
+
+
+
+--- full_run (finished + selfPVP 5/5 done in this run): n=20 ---
+min_start_to_fc   n=20 min= 34 p25= 42 median= 50 p75= 61 max=105
+min_friend_click  n=20 min= 28 p25= 30 median= 33 p75= 34 max= 37
+min_daily_get     n=20 min=  1 p25=  2 median=  2 p75=  3 max=  3
+min_daily_reward  n=20 min=  3 p25=  3 median=  5 p75=  8 max= 10
+min_mail_receive  n=20 min=  2 p25=  6 median= 10 p75= 16 max= 47
+min_spvp_total    n=20 min= 80 p25= 84 median=111 p75=115 max=167
+min_pool50        n=20 min=  2 p25= 15 median= 47 p75= 96 max=190
+min_total         n=20 min= 82 p25=129 median=153 p75=210 max=301
+
+--- finished (any finished SelfPVP+Pool50 run): n=21 ---
+min_start_to_fc   n=21 min=  8 p25= 42 median= 50 p75= 61 max=105
+min_friend_click  n=21 min= 28 p25= 31 median= 33 p75= 34 max= 37
+min_daily_get     n=21 min=  1 p25=  2 median=  2 p75=  3 max=  3
+min_daily_reward  n=21 min=  2 p25=  3 median=  5 p75=  8 max= 10
+min_mail_receive  n=21 min=  2 p25=  6 median= 10 p75= 16 max= 47
+min_spvp_total    n=21 min= 48 p25= 84 median=111 p75=115 max=167
+min_pool50        n=21 min=  2 p25= 15 median= 54 p75=108 max=190
+min_total         n=21 min= 82 p25=135 median=153 p75=210 max=301
