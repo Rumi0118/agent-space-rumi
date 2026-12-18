@@ -1,0 +1,16 @@
+# skip-worktree 護欄 scratch 實測（2026-09-30，scratch repo：core.autocrlf=true, core.symlinks=false，junction work/gs -> real/，a.txt 追蹤並 skip-worktree，real/other.txt 為 ignore 的未追蹤檔）
+# 情境：部署端把 a.txt 改成 v2-deployed（模擬 deploy），HEAD 內容為 base
+擋得住（部署檔未被覆寫，仍為 v2-deployed）：
+  git restore work/gs/a.txt            -> error: pathspec did not match（skip-worktree 檔不視為已知路徑）
+  git checkout -- work/gs/a.txt        -> 同上
+  git checkout HEAD -- work/gs/a.txt   -> 同上
+  git stash                            -> No local changes to save
+  git reset --hard（同 commit）         -> HEAD is now at base，部署檔仍為 v2-deployed
+擋不住（部署檔被 HEAD 內容覆寫）：
+  git checkout <另一 branch，該 branch 的 a.txt 內容不同>  -> 部署檔被換成 v3-branchonly
+  git reset --hard <內容不同的 commit>                     -> 部署檔被換成 v3-branchonly
+其他：
+  git stash -u -> No local changes to save（未動 other.txt）
+  git clean -fdx -n -> 會列出 Would remove work/gs/other.txt（被 ignore 的部署目錄未追蹤檔）；-fd（無 x）不會碰被 ignore 的檔
+  commit 流程：git update-index --no-skip-worktree → git add → git commit → git update-index --skip-worktree，可正常運作；skip-worktree 期間 git status 不顯示差異（備份落後不會被看見）
+補充（QA 於 scratch 實測）：git 寫回檔案時依 autocrlf 改換行（LF blob → CRLF）；PowerShell 5.1 Remove-Item -LiteralPath <junction> 拋 NullReferenceException 且不移除，安全失敗。

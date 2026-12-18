@@ -1,0 +1,379 @@
+ M plans/gf2-livingroom-dispatch-confirm-guard/gf2-livingroom-dispatch-confirm-guard.md
+ M plans/gf2-livingroom-dispatch-weekly-claim/gf2-livingroom-dispatch-weekly-claim.md
+ M plans/gf2-market-weekfree-tier-selected-check/gf2-market-weekfree-tier-selected-check.md
+ M plans/nikke-flow-state-candidate-audit/nikke-flow-state-candidate-audit.md
+ M plans/nikke-log-review-round2-efficiency/nikke-log-review-round2-efficiency.md
+ M plans/pokecard-dailyget-claim-gift-confirm-guard/evidence/O5_status.txt
+ M plans/pokecard-friendclick-check-region-scope/pokecard-friendclick-check-region-scope.md
+ M project/repeatable/game-automation/game-scheduler/agent/PROJECT.md
+ M project/repeatable/game-automation/game-scheduler/runtime/PROCESS_LOG.md
+ M project/repeatable/game-automation/gf2/STATE.md
+ M project/repeatable/game-automation/gf2/USER-PROMPT.md
+ M project/repeatable/game-automation/gf2/agent/PROJECT.md
+ M project/repeatable/game-automation/gf2/items/todo-f3-special-event-dates.md
+ M project/repeatable/game-automation/gf2/items/todo-f6-0827-reboot-loop-rootcause.md
+ M project/repeatable/game-automation/gf2/items/todo-livingroom-dispatch-confirm-optional-wait.md
+ M project/repeatable/game-automation/gf2/items/todo-market-weekfree-mon-thu-reset-logic-unknown.md
+ M project/repeatable/game-automation/gf2/runtime/PROCESS_LOG.md
+ M project/repeatable/game-automation/gf2/runtime/wait-click-fails.md
+ M project/repeatable/game-automation/nikke/STATE.md
+ M project/repeatable/game-automation/nikke/USER-PROMPT.md
+ M project/repeatable/game-automation/nikke/agent/PROJECT.md
+ M project/repeatable/game-automation/nikke/items/done-client-load-failure-incident-f14.md
+ M project/repeatable/game-automation/nikke/items/done-frontlinebase-getheart-hang-fix-f13.md
+ D project/repeatable/game-automation/nikke/items/todo-balalinkpostclick-sec0-risk-f15.md
+ M project/repeatable/game-automation/nikke/items/todo-blank-sikulix-ide-f5.md
+ D project/repeatable/game-automation/nikke/items/todo-counter-threshold-time-conversion-f14.md
+ M project/repeatable/game-automation/nikke/items/todo-infinitepassgetcheck-undefined.md
+ M project/repeatable/game-automation/nikke/items/todo-wait-click-fail-reduction-pointer.md
+ M project/repeatable/game-automation/pokecard/STATE.md
+ M project/repeatable/game-automation/pokecard/items/todo-dailyget-claim-gift-step3-fail-but-done-logged.md
+ M project/repeatable/game-automation/pokecard/items/todo-friendclick-slow-efficiency-measurement.md
+ M project/repeatable/game-automation/pokecard/items/todo-mumu-store-window-covers-account2-startup-reboot.md
+ M project/repeatable/game-automation/pokecard/runtime/PROCESS_LOG.md
+ M project/repeatable/game-automation/sikulix-maintain-method/INDEX.md
+ M project/repeatable/game-automation/sikulix-maintain-method/agent/AGENT.md
+ M project/repeatable/game-automation/sikulix-maintain-method/requirements-raw.md
+ M project/repeatable/game-automation/sikulix-maintain-method/runtime/PROCESS_LOG.md
+ M project/repeatable/home-assistant/audio-system/agent/PROJECT.md
+ M project/repeatable/home-assistant/audio-system/runtime/RESUME.md
+ M project/repeatable/home-assistant/home-assistant-maintain/agent/AGENT.md
+ M project/repeatable/home-assistant/home-assistant-maintain/agent/PROJECT.md
+ M project/repeatable/home-assistant/home-assistant-maintain/runtime/PROCESS_LOG.md
+ M project/repeatable/home-assistant/home-assistant-maintain/runtime/RESUME.md
+ M project/repeatable/home-life/fishtank/agent/PROJECT.md
+ M project/repeatable/home-life/fishtank/runtime/PROCESS_LOG.md
+ M project/repeatable/home-life/fishtank/runtime/RESUME.md
+ D project/repeatable/home-life/home-devices/INDEX.md
+ D project/repeatable/home-life/home-devices/agent/AGENT.md
+ D project/repeatable/home-life/home-devices/agent/PROJECT.md
+ D project/repeatable/home-life/home-devices/requirements-raw.md
+ D project/repeatable/home-life/home-devices/runtime/PROCESS_LOG.md
+ D project/repeatable/home-life/home-devices/runtime/RESUME.md
+ M skills/_inbox/game-scheduler/SKILL.md
+ M skills/_inbox/game-scheduler/game-scheduler.ps1
+ M work-script/creditcard-statement-sync/token.json
+ M work-script/dropbox-game-bridge/CHANGELOG.md
+ M work-script/game-log-query/CHANGELOG.md
+ M work-script/game-log-query/game-log-query.ps1
+?? commands/game-log-review.md
+?? commands/sikulix-maintain-method.md
+?? plans/dropbox-game-bridge-changelog-align/dropbox-game-bridge-changelog-align.md
+?? plans/dropbox-game-bridge-changelog-align/evidence/CHANGELOG.before.md
+?? plans/dropbox-game-bridge-changelog-align/evidence/O1_changelog_audit.md
+?? plans/dropbox-game-bridge-changelog-align/evidence/O1_hunk_audit.md
+?? plans/dropbox-game-bridge-changelog-align/evidence/O1_hunk_source.txt
+?? plans/dropbox-game-bridge-changelog-align/evidence/O1_out_of_scope.md
+?? plans/dropbox-game-bridge-changelog-align/evidence/O1_snapshot_hash.txt
+?? plans/dropbox-game-bridge-changelog-align/evidence/O1_sources.txt
+?? plans/dropbox-game-bridge-changelog-align/evidence/O2_before_after.txt
+?? plans/dropbox-game-bridge-changelog-align/evidence/O2_eol.txt
+?? plans/dropbox-game-bridge-changelog-align/evidence/O2_format.md
+?? plans/dropbox-game-bridge-changelog-align/evidence/O2_paths.md
+?? plans/dropbox-game-bridge-changelog-align/evidence/O2_required_tokens.txt
+?? plans/dropbox-game-bridge-changelog-align/evidence/O2_unchanged.txt
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/GF2.py.pre-edit.txt
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/crop-milestones.png
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/frames/archive-main-GF2_2026-09-28_Log.txt
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/frames/archive-main-GF2_2026-09-29_Log.txt
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/frames/pre-0928-230239_wait-failed.png
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/frames/pre-0929-065112_wait-failed.png
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/frames/pre-0929-211247_wait-failed.png
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/gf2py-wip-diff-vs-HEAD.txt
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/nccscan.ps1
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/o1-1-grep.txt
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/o1-2-7z-listing-2607-09.txt
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/o1-2-census-postdeploy.txt
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/o1-2-prepuard-raw-0928-0929.txt
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/o1-3-206-census.txt
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/o1-3-206-per-click.txt
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/o1-4-geometry-4frames.txt
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/o1-5a-title-scan.txt
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/o1-5b-header-on-dispatch-page-scan.txt
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/o1-5c-icon-geometry.txt
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/o1-8-scheduler-lines.txt
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/o1-report.md
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/o2-diff-vs-pre-edit.txt
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/o2-p1-before-after.txt
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/o2-stubtest-output.txt
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/o2-stubtest.py
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/sanity-host-header.txt
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/sha256-pre.txt
+?? plans/gf2-market-weekfree-tier-selected-check/evidence/1791303854742.png
+?? plans/gf2-market-weekfree-tier-selected-check/evidence/GF2.py.pre-edit
+?? plans/gf2-market-weekfree-tier-selected-check/evidence/o1-11-sha256-pre-edit.txt
+?? plans/gf2-market-weekfree-tier-selected-check/evidence/o1-11-wip-diff-vs-HEAD.txt
+?? plans/gf2-market-weekfree-tier-selected-check/evidence/o1-2-match21-result.txt
+?? plans/gf2-market-weekfree-tier-selected-check/evidence/o1-3-weekfree-recount.txt
+?? plans/gf2-market-weekfree-tier-selected-check/evidence/o1-4-selected-tmpl-7shots-fullimage.txt
+?? plans/gf2-market-weekfree-tier-selected-check/evidence/o1-5-selected-tmpl-5decimals.txt
+?? plans/gf2-market-weekfree-tier-selected-check/evidence/o1-6-badge-synthetic.txt
+?? plans/gf2-market-weekfree-tier-selected-check/evidence/o1-7-detail-png-list.txt
+?? plans/gf2-market-weekfree-tier-selected-check/evidence/o1-7-scan-v1.txt
+?? plans/gf2-market-weekfree-tier-selected-check/evidence/o1-8-region-oldtmpl-7shots.txt
+?? plans/gf2-market-weekfree-tier-selected-check/evidence/o1-8b-region-seltmpl-7shots.txt
+?? plans/gf2-market-weekfree-tier-selected-check/evidence/o1-report.md
+?? plans/gf2-market-weekfree-tier-selected-check/evidence/o1-tool-match21.py.txt
+?? plans/gf2-market-weekfree-tier-selected-check/evidence/o1-tool-matchn5.py.txt
+?? plans/gf2-market-weekfree-tier-selected-check/evidence/o1-tool-scan.py.txt
+?? plans/gf2-market-weekfree-tier-selected-check/evidence/o2-a-diff-vs-pre-edit.diff
+?? plans/gf2-market-weekfree-tier-selected-check/evidence/o2-d-compile.txt
+?? plans/gf2-market-weekfree-tier-selected-check/evidence/o2-e-stubtest.txt
+?? plans/gf2-market-weekfree-tier-selected-check/evidence/o2-g-deploy-sha256.txt
+?? plans/gf2-market-weekfree-tier-selected-check/evidence/o2-tool-apply_o2.ps1.txt
+?? plans/gf2-market-weekfree-tier-selected-check/evidence/o2-tool-compilechk.py.txt
+?? plans/gf2-market-weekfree-tier-selected-check/evidence/o2-tool-stubtest.py.txt
+?? plans/gf2-market-weekfree-tier-selected-check/evidence/template_selected_crop_from_1001_620_140_210x43.png
+?? plans/pokecard-backtitle-loop-fix/pokecard-backtitle-loop-fix.md
+?? plans/pokecard-dailyget-claim-gift-confirm-guard/evidence/O5_run_20261012.txt
+?? plans/pokecard-dailyget-claim-gift-confirm-guard/evidence/O5_run_20261012_run2.txt
+?? plans/pokecard-dailyget-claim-gift-confirm-guard/evidence/O5_run_20261013.txt
+?? plans/pokecard-dailyget-claim-gift-confirm-guard/evidence/O5_run_20261014.txt
+?? plans/pokecard-friendclick-check-region-scope/evidence/O4_observation_1009.txt
+?? plans/pokecard-friendclick-check-region-scope/evidence/O4_observation_1010.txt
+?? plans/pokecard-friendclick-check-region-scope/evidence/O4_observation_1012.txt
+?? plans/pokecard-friendclick-check-region-scope/evidence/O4_observation_1012_run2.txt
+?? plans/pokecard-friendclick-check-region-scope/evidence/O4_observation_1013.txt
+?? plans/pokecard-friendclick-check-region-scope/evidence/O4_observation_1014.txt
+?? plans/pokecard-home-close-window-restart/pokecard-home-close-window-restart.md
+?? project/repeatable/game-automation/ankulua-gf/README.md
+?? project/repeatable/game-automation/ankulua-gf/STATE.md
+?? project/repeatable/game-automation/ankulua-gf/USER-PROMPT.md
+?? project/repeatable/game-automation/ankulua-gf/agent/AGENT.md
+?? project/repeatable/game-automation/ankulua-gf/agent/PROJECT.md
+?? project/repeatable/game-automation/ankulua-gf/items/done-project-setup.md
+?? project/repeatable/game-automation/ankulua-gf/items/todo-auto1-dead-project-branches.md
+?? project/repeatable/game-automation/ankulua-gf/items/todo-change3fail-chain-precedes-leader-empty.md
+?? project/repeatable/game-automation/ankulua-gf/items/todo-claude-desktop-load-sensitivity.md
+?? project/repeatable/game-automation/ankulua-gf/items/todo-code-index-unread-sections.md
+?? project/repeatable/game-automation/ankulua-gf/items/todo-exitgame-frequency-expected.md
+?? project/repeatable/game-automation/ankulua-gf/items/todo-game-log-query-girlsfrontline-unsupported.md
+?? project/repeatable/game-automation/ankulua-gf/items/todo-gftitle-no-escape-for-unknown-dialog.md
+?? project/repeatable/game-automation/ankulua-gf/items/todo-gunchangeteam2leader-not-found-1233.md
+?? project/repeatable/game-automation/ankulua-gf/items/todo-livingroomgo-1939-after-restart.md
+?? project/repeatable/game-automation/ankulua-gf/items/todo-log-health-baseline.md
+?? project/repeatable/game-automation/ankulua-gf/items/todo-mission-white-long-run-and-teamclickfail-0919.md
+?? project/repeatable/game-automation/ankulua-gf/items/todo-mission52-remaincheck-251min-1005.md
+?? project/repeatable/game-automation/ankulua-gf/items/todo-mission52-today-counter-stays-1-of-6-1013.md
+?? project/repeatable/game-automation/ankulua-gf/items/todo-nox-white-screen-exitgamefail-since-1003-1855.md
+?? project/repeatable/game-automation/ankulua-gf/items/todo-round-2051min-stuck-0930-1001.md
+?? project/repeatable/game-automation/ankulua-gf/items/todo-script-silent-stop-nox-home-lock-starved-1008.md
+?? project/repeatable/game-automation/ankulua-gf/items/todo-stray-root-log-files.md
+?? project/repeatable/game-automation/ankulua-gf/items/todo-team-tab-click-selects-neighbor.md
+?? project/repeatable/game-automation/ankulua-gf/items/todo-team11-leader-missing-stuck-1009-1052.md
+?? project/repeatable/game-automation/ankulua-gf/items/todo-team2-leader-dialog-stuck-since-1315.md
+?? project/repeatable/game-automation/ankulua-gf/items/todo-untracked-diagnostic-images.md
+?? project/repeatable/game-automation/ankulua-gf/items/todo-wait-snapshots-retire-equippowerup-getshared.md
+?? project/repeatable/game-automation/ankulua-gf/items/todo-wiki-ankulua-section-stale.md
+?? project/repeatable/game-automation/ankulua-gf/runtime/PROCESS_LOG.md
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-01-team-leader-missing-gftitle-loop/MANIFEST.md
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-01-team-leader-missing-gftitle-loop/logs/GirlsFrontline_Oct_01_main_snapshot-2012.txt
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-01-team-leader-missing-gftitle-loop/logs/GirlsFrontline_Sep_30_main.txt
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-01-team-leader-missing-gftitle-loop/logs/detail_Oct01_1220-1319_team-change-to-stuck.txt
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-01-team-leader-missing-gftitle-loop/logs/detail_Oct01_1950-2012_loop-and-recovery.txt
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-01-team-leader-missing-gftitle-loop/logs/detail_Sep30_0300-0409_team11-onset.txt
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-01-team-leader-missing-gftitle-loop/logs/machine-load-snapshot_2026-10-01_1950.txt
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-01-team-leader-missing-gftitle-loop/screenshots/1233_GFChangeInSpeGun_GunChangeTeam2Leader.png_fail.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-01-team-leader-missing-gftitle-loop/screenshots/1234_GFChange3Fail.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-01-team-leader-missing-gftitle-loop/screenshots/1248_ChangeQuickBackError.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-01-team-leader-missing-gftitle-loop/screenshots/1312_GFMissionLongClickFail.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-01-team-leader-missing-gftitle-loop/screenshots/1313_GFMissionTeamInTimeout.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-01-team-leader-missing-gftitle-loop/screenshots/1315_GFMissionTeamInStartTimeout.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-01-team-leader-missing-gftitle-loop/screenshots/1315_GFMissionTeamInStartfail.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-01-team-leader-missing-gftitle-loop/screenshots/1940_GFTitleGFExitGame_dialog.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-02-log-review/1930_TeamClickFail_whitemap.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-02-log-review/GirlsFrontline_Oct_01_main_final.txt
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-02-log-review/GirlsFrontline_Oct_02_main_snapshot-1933.txt
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-02-log-review/MANIFEST.md
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-03-team11-leader-empty-again/0016_GFChange3Fail.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-03-team11-leader-empty-again/0046_GFMissionTeamInStartfail_dollinfo.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-03-team11-leader-empty-again/GirlsFrontline_Oct_03_main_snapshot-0956.txt
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-03-team11-leader-empty-again/MANIFEST.md
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-03-team11-leader-empty-again/detail_Oct03_0010-0956_changefail-to-recovery.txt
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-04-log-review-pm/1004_1319_GFChange3Fail.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-04-log-review-pm/Detail_Team10.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-04-log-review-pm/Detail_Team11.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-04-log-review-pm/Detail_Team9.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-04-log-review-pm/MANIFEST.md
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-04-log-review-pm/NAS_1002_0119_Wait_ChangeTeamCheck.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-04-log-review-pm/NAS_1003_0021_Wait_ChangeTeamCheck.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-04-log-review-pm/NAS_ChangeQuickBackError_1003_0023.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-04-log-review-pm/NAS_Detail_GirlsFrontlineRetireOnlyShow.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-04-log-review-pm/NAS_Detail_GirlsFrontlineWait_RetireSearchName.png_1240.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-04-log-review-pm/NAS_Detail_GirlsFrontlineWait_RetireSearchName.png_1324.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-04-log-review-pm/NAS_Detail_GirlsFrontlineWait_RetireSearchNameBlockClear.png_1240.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-04-log-review-pm/NAS_Detail_GirlsFrontlineWait_RetireSearchNameBlockClear.png_1324.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-04-log-review-pm/NAS_GFChange3Fail_0059.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-04-log-review-pm/NAS_GFChange3Fail_0113.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-04-log-review-pm/NAS_GFMissionTeamInStartfail_0145.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-04-log-review-pm/tabstrips_1234_0113_0016_0059.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-04-nox-white-screen-exitgamefail/0951_GFTitleGFExitGame_white.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-04-nox-white-screen-exitgamefail/0953_ExitGameFail_white.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-04-nox-white-screen-exitgamefail/Ankulua_2026-10-04_head40.txt
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-04-nox-white-screen-exitgamefail/GirlsFrontline_Oct_03_main_final.txt
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-04-nox-white-screen-exitgamefail/GirlsFrontline_Oct_04_main_snapshot-1000.txt
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-04-nox-white-screen-exitgamefail/MANIFEST.md
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-04-nox-white-screen-exitgamefail/detail_Oct03_1850-1915_onset.txt
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-04-nox-white-screen-exitgamefail/machine-snapshot_2026-10-04_0958.txt
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-06-log-review/1005_2000_CombatMoniScheduleRun_Fail.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-06-log-review/GirlsFrontline_Oct_05_main_final.txt
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-06-log-review/GirlsFrontline_Oct_06_main_snapshot-1055.txt
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-06-log-review/MANIFEST.md
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-06-log-review/machine-snapshot_2026-10-06_1053.txt
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-08-log-review/0108_nox_now.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-08-log-review/0741_GFChange3Fail.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-08-log-review/0756_GFChange3Fail.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-08-log-review/0820_GFChange3Fail.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-08-log-review/1535_GFTitleGFExitGame_blank.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-08-log-review/1538_ExitGameFail_blank.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-08-log-review/1858_nox_window_android_home.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-08-log-review/2113_nox_after_manual_tap.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-08-log-review/Ankulua_2026-10-08_Log_snapshot-1858.txt
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-08-log-review/Desktop_new_20261009.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-08-log-review/Desktop_orig_20180907.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-08-log-review/GirlsFrontline_Oct_07_main_final.txt
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-08-log-review/GirlsFrontline_Oct_08_main_snapshot-1858.txt
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-08-log-review/MANIFEST.md
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-08-log-review/game-scheduler_2026-10-08_excerpt.txt
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-09-team11-leader/0839_GFChange3Fail.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-09-team11-leader/0916_GFMissionTeamInStartfail.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-09-team11-leader/0953_GFChange3Fail.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-09-team11-leader/1010_GFChange3Fail.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-09-team11-leader/1016_Wait_RetireOnlyShow.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-09-team11-leader/1027_Wait_ChangeTeamCheck.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-09-team11-leader/1052_GFMissionTeamInStartfail.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-09-team11-leader/1511_GFTitleGFExitGame.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-09-team11-leader/1513_nox_window.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-09-team11-leader/1720_user_team11_normal.webp
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-09-team11-leader/1720_user_team9_normal.webp
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-09-team11-leader/1721_user_coalition_pick_page.webp
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-09-team11-leader/MANIFEST.md
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-10-team10-click-recurrence/1044_Wait_RetireSearchName.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-10-team10-click-recurrence/1046_Wait_RetireAssRIFLE.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-10-team10-click-recurrence/1119_GFMissionTeamInStartfail.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-10-team10-click-recurrence/MANIFEST.md
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-12-team10-empty-leader-dialog/0122_GFChange3Fail.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-12-team10-empty-leader-dialog/0150_GFChange3Fail.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-12-team10-empty-leader-dialog/0226_GFChange3Fail.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-12-team10-empty-leader-dialog/0232_Wait_ChangeTeamCheck.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-12-team10-empty-leader-dialog/0256_GFMissionTeamInStartfail.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-12-team10-empty-leader-dialog/1015_GFTitleGFExitGame.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-12-team10-empty-leader-dialog/2357_GFChange3Fail.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-12-team10-empty-leader-dialog/MANIFEST.md
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-13-team11-team9pos5-team1pos5/GirlsFrontlineGFChange3Fail_2005.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-13-team11-team9pos5-team1pos5/GirlsFrontlineGFMissionTeamInStartfail_1548.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-13-team11-team9pos5-team1pos5/GirlsFrontlineWait_ChangeTeamCheck.png_1518.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-13-team11-team9pos5-team1pos5/GirlsFrontlineWait_ChangeTeamCheck.png_2011.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-13-team11-team9pos5-team1pos5/MANIFEST.md
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-14-team10-signature-6th-dialog-0355-0923/GirlsFrontlineGFChange3Fail_0228.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-14-team10-signature-6th-dialog-0355-0923/GirlsFrontlineGFChange3Fail_0304.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-14-team10-signature-6th-dialog-0355-0923/GirlsFrontlineGFTitleGFExitGame.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-14-team10-signature-6th-dialog-0355-0923/GirlsFrontlineWait_ChangeTeamCheck.png_0234.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-14-team10-signature-6th-dialog-0355-0923/GirlsFrontlineWait_RetireOnlyShowReset.png_0310.png
+?? project/repeatable/game-automation/ankulua-gf/runtime/evidence/2026-10-14-team10-signature-6th-dialog-0355-0923/MANIFEST.md
+?? project/repeatable/game-automation/gf2/items/todo-finishbattle-guild-150-loop-cap-1006.md
+?? project/repeatable/game-automation/gf2/items/todo-getreward-daily-claimall-not-found.md
+?? project/repeatable/game-automation/gf2/items/todo-getreward-voyage-enterpage-force-break-1007.md
+?? project/repeatable/game-automation/gf2/items/todo-livingroom-break-room-not-enter-120s-wait.md
+?? project/repeatable/game-automation/gf2/items/todo-livingroom-excess-points-popup-icon-not-found.md
+?? project/repeatable/game-automation/gf2/items/todo-livingroom-operations-room-claim-force-break-rerun.md
+?? project/repeatable/game-automation/gf2/items/todo-market-weekfree-tier-template-matches-left-menu.md
+?? project/repeatable/game-automation/gf2/items/todo-missionpvp-numberocr-slow-gap.md
+?? project/repeatable/game-automation/gf2/items/todo-openremote-wait-fail-1004-evening.md
+?? project/repeatable/game-automation/gf2/items/todo-peakweekly-new-cycle-overlay-reconnect-loop-1013.md
+?? project/repeatable/game-automation/gf2/items/todo-remote-desktop-error-dialog-covers-screen-1005.md
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-02-wait-click-fails/074114_1754359655007.p.png
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-02-wait-click-fails/211426_1764433355552.p.png
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-02-wait-click-fails/MANIFEST.md
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-06-market-weekfree/1001_113018_tier-selected.png
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-06-market-weekfree/1004_072349_tier-selected.png
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-06-market-weekfree/1004_221004_landing.png
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-06-market-weekfree/1005_081926_landing-with-rdp-dialog.png
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-06-market-weekfree/1005_222239_landing.png
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-06-market-weekfree/1005_222300_period-tier-has-dot.png
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-06-market-weekfree/1006_070408_landing.png
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-06-market-weekfree/MANIFEST.md
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-06-market-weekfree/offline-match-result.txt
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-06-market-weekfree/offline-match.py
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-06-market-weekfree/template_1783304109419_tier.png
+?? "project/repeatable/game-automation/gf2/runtime/evidence/2026-10-06-wait-click-fails/063550_FinishBattle Fa.png"
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-06-wait-click-fails/073347_1764433355552.p.png
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-06-wait-click-fails/074927_1753840933456.p.png
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-06-wait-click-fails/075013_OCSfail.png
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-06-wait-click-fails/214245_RebootRemoteByC.png
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-08-dispatch-weekly-page/user-screenshot-weekly-dispatch-20of25.png
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-09-dispatch-guard-false/061246_DispatchGuardFa.png
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-09-dispatch-guard-false/065738_1781015492220.p.png
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-09-dispatch-guard-false/user-screenshot-weekly-dispatch-25of25.png
+?? project/repeatable/game-automation/nikke/items/done-balalinkpostclick-sec0-risk-f15.md
+?? project/repeatable/game-automation/nikke/items/done-capturepic-permission-denied-fullpath.md
+?? project/repeatable/game-automation/nikke/items/done-counter-threshold-time-conversion-f14.md
+?? project/repeatable/game-automation/nikke/items/done-rebootremotebychrome-runcmd-cmdwindow-investigation.md
+?? project/repeatable/game-automation/nikke/items/todo-1778550144057-context-mismatch.md
+?? project/repeatable/game-automation/nikke/items/todo-1780481669791-infinitepass-location-lead.md
+?? project/repeatable/game-automation/nikke/items/todo-2026-09-16-peoplecheck-fail-repeat.md
+?? project/repeatable/game-automation/nikke/items/todo-2026-09-16-run-silent-termination.md
+?? project/repeatable/game-automation/nikke/items/todo-2026-09-26-27-runs-incomplete.md
+?? project/repeatable/game-automation/nikke/items/todo-2026-09-29-2221-run-silent-termination-f18.md
+?? project/repeatable/game-automation/nikke/items/todo-2026-10-03-0533-run-ended-without-nikke-end-after-tribetower.md
+?? project/repeatable/game-automation/nikke/items/todo-2026-10-05-remote-desktop-error-dialog-covering-game-screen.md
+?? project/repeatable/game-automation/nikke/items/todo-2026-10-06-backtitle-15min-timeout-after-infinitepass.md
+?? project/repeatable/game-automation/nikke/items/todo-2026-10-08-finishbattle-100-cap-0531-0542.md
+?? project/repeatable/game-automation/nikke/items/todo-balalink-chrome-not-logged-in.md
+?? project/repeatable/game-automation/nikke/items/todo-balalinkpostclick-f15-fix-triggered-still-failing-f17.md
+?? project/repeatable/game-automation/nikke/items/todo-detect-account-logout-stop-retry.md
+?? project/repeatable/game-automation/nikke/items/todo-f13-concurrent-file-edit-mystery.md
+?? project/repeatable/game-automation/nikke/items/todo-f13-popup-hang-rootcause.md
+?? project/repeatable/game-automation/nikke/items/todo-frontlinebasegetheart-finish-never-increments-loop-exhausts-cap.md
+?? project/repeatable/game-automation/nikke/items/todo-nikke-flow-state-candidates.md
+?? project/repeatable/game-automation/nikke/runtime/evidence/2026-10-07-backtitle-timeout/230805_BackTitleBreak.png
+?? project/repeatable/game-automation/nikke/runtime/evidence/2026-10-07-backtitle-timeout/MANIFEST.md
+?? project/repeatable/game-automation/pokecard/items/todo-account2-home-stall-loading-spinner-20min.md
+?? project/repeatable/game-automation/sikulix-maintain-method/sop-known-good-snapshot.md
+?? project/repeatable/home-assistant/home-devices/INDEX.md
+?? project/repeatable/home-assistant/home-devices/agent/AGENT.md
+?? project/repeatable/home-assistant/home-devices/agent/PROJECT.md
+?? project/repeatable/home-assistant/home-devices/requirements-raw.md
+?? project/repeatable/home-assistant/home-devices/runtime/PROCESS_LOG.md
+?? project/repeatable/home-assistant/home-devices/runtime/RESUME.md
+?? project/repeatable/home-life/fishtank/runtime/evidence/2026-10-04-crayfish-feeding/01-2chi-gang-both-crayfish-wide.jpg
+?? project/repeatable/home-life/fishtank/runtime/evidence/2026-10-04-crayfish-feeding/02-both-crayfish-mid.jpg
+?? project/repeatable/home-life/fishtank/runtime/evidence/2026-10-04-crayfish-feeding/03-both-crayfish-closeup.jpg
+?? project/repeatable/home-life/fishtank/runtime/evidence/2026-10-04-crayfish-feeding/04-male-sideview-female-behind.jpg
+?? project/repeatable/home-life/fishtank/runtime/evidence/2026-10-04-crayfish-feeding/MANIFEST.md
+?? work-script/creditcard-statement-sync/_staging/diag1.ps1
+?? "work-script/creditcard-statement-sync/_staging/extracted/115\345\271\26409\346\234\210.txt"
+?? work-script/creditcard-statement-sync/_staging/extracted/160963842081150916C.txt
+?? work-script/creditcard-statement-sync/_staging/extracted/160963842081150916RD.txt
+?? work-script/creditcard-statement-sync/_staging/extracted/ESUN_Estatement_11508.txt
+?? work-script/creditcard-statement-sync/_staging/extracted/TSB_Creditcard_Estatement_202609.txt
+?? work-script/creditcard-statement-sync/_staging/extracted/Yuanta-CreditCard_estatement_11507.txt
+?? work-script/creditcard-statement-sync/_staging/extracted/Yuanta-CreditCard_estatement_11508.txt
+?? work-script/creditcard-statement-sync/_staging/extracted/eStatement_202609.txt
+?? "work-script/creditcard-statement-sync/_staging/extracted/\344\277\241\347\224\250\345\215\241\351\233\273\345\255\220\345\270\263\345\226\256\346\266\210\350\262\273\346\230\216\347\264\260_11509.txt"
+?? "work-script/creditcard-statement-sync/_staging/extracted/\347\254\254\344\270\200\351\212\200\350\241\214\351\233\273\345\255\220\345\260\215\345\270\263\345\226\2562026\345\271\26409\346\234\210.txt"
+?? work-script/creditcard-statement-sync/_staging/fix1_overview_taborder.ps1
+?? work-script/creditcard-statement-sync/_staging/fix2_taborder_nudge.ps1
+?? work-script/creditcard-statement-sync/_staging/fix3_data_corrections.ps1
+?? "work-script/creditcard-statement-sync/_staging/transactions/115\345\271\26409\346\234\210.json"
+?? work-script/creditcard-statement-sync/_staging/transactions/ESUN_Estatement_11508.json
+?? work-script/creditcard-statement-sync/_staging/transactions/TSB_Creditcard_Estatement_202609.json
+?? work-script/creditcard-statement-sync/_staging/transactions/Yuanta-CreditCard_estatement_11507.json
+?? work-script/creditcard-statement-sync/_staging/transactions/Yuanta-CreditCard_estatement_11508.json
+?? work-script/creditcard-statement-sync/_staging/transactions/eStatement_202609.json
+?? work-script/creditcard-statement-sync/_staging/transactions/esun-202608-batch1.json
+?? work-script/creditcard-statement-sync/_staging/transactions/esun-2607-backfill.json
+?? work-script/creditcard-statement-sync/_staging/transactions/esun-bank-2609.json
+?? work-script/creditcard-statement-sync/_staging/transactions/esun-fixed-2609.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-2607-clear-mortgage-insurance.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-2607-fixedblock.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-2607-per-user-screenshot.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-2607-salary-split.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-2608-sept-rollover.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-encoding-rows54-60-E.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-encoding-rows54-60.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-fixedblock-dates.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-taobao-typo.json
+?? work-script/creditcard-statement-sync/_staging/transactions/shopee-item-fix-2608.json
+?? "work-script/creditcard-statement-sync/_staging/transactions/\344\277\241\347\224\250\345\215\241\351\233\273\345\255\220\345\270\263\345\226\256\346\266\210\350\262\273\346\230\216\347\264\260_11509.json"
+?? work-script/sikulix-known-good/known-good.ps1

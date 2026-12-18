@@ -1,0 +1,31 @@
+2026-11-01 14:38:21 RUN_START run_id=20261101_143821 prewarm=False postwalk=True exit_strict=True list_min=250 tab_min=100 epoch=1793515101
+2026-11-01 14:38:22 lock acquired
+2026-11-01 14:38:26 DetectWindows -> []
+2026-11-01 14:38:26 windows missing -> EnterGame()
+2026-11-01 14:56:19 after EnterGame DetectWindows -> ['account1', 'account2']
+2026-11-01 14:59:26 ready=True
+2026-11-01 14:59:28 LOBBY_PROOF account1 anchor_present=True file=20261101_143821_account1_lobby_before_v2.png
+2026-11-01 14:59:28 RESET account1 daily_reward_claimed=False -> False ; status=idle -> STATUS_DAILY_REWARD (same as PokeCardTest harness)
+2026-11-01 14:59:28 V2 START account1
+2026-11-01 15:03:30 V2 END account1 status=mail_receive mail_receive=True claimed=True secs=241
+2026-11-01 15:03:30 POSTWALK skipped for account1: 1508s since lock > cap 1500s
+2026-11-01 15:03:31 LOBBY_PROOF account2 anchor_present=True file=20261101_143821_account2_lobby_before_v2.png
+2026-11-01 15:03:31 RESET account2 daily_reward_claimed=False -> False ; status=idle -> STATUS_DAILY_REWARD (same as PokeCardTest harness)
+2026-11-01 15:03:31 V2 START account2
+2026-11-01 15:05:42 V2 END account2 status=daily_reward mail_receive=False claimed=False secs=130
+2026-11-01 15:05:42 POSTWALK skipped for account2: 1640s since lock > cap 1500s
+2026-11-01 15:05:45 HARVEST copied 48 DRv2 CapturePic images
+2026-11-01 15:05:45 HARVEST mainlog slice 6064 bytes from <DROPBOX-ROOT>\Game\Ankulua\0AutoLog\PokeCard_2026-11-01_Log.txt offset 403
+2026-11-01 15:05:45 HARVEST detaillog slice 41364 bytes from <DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\PokeCard_2026-11-01_Log.txt offset 403
+2026-11-01 15:05:45 CLOSE_BEGIN (lock still held)
+2026-11-01 15:05:46 CLOSE ExitAPP(account1) START strict=True close_btn_before=True
+2026-11-01 15:05:51 CLOSE ExitAPP(account1) RETURN=True secs=5 close_btn_after=False -> CLOSED_BTN_GONE
+2026-11-01 15:05:52 CLOSE ExitAPP(account2) START strict=True close_btn_before=False
+2026-11-01 15:05:55 CLOSE ExitAPP(account2) RETURN=False secs=3 close_btn_after=False -> CLOSED_BTN_GONE
+2026-11-01 15:05:59 CLOSE after ExitAPP DetectWindows -> []
+2026-11-01 15:06:00 CLOSE full-screen CapturePic taken (state after ExitAPP, before CloseRemote): *ProbeO4aAfterExit
+2026-11-01 15:06:01 CLOSE CloseRemote START toolbar_close_tpl_before=True toolbar_tab_tpl_before=True
+2026-11-01 15:06:08 CLOSE CloseRemote RETURN secs=7 toolbar_close_tpl_after=False toolbar_tab_tpl_after=False -> TEMPLATE_GONE
+2026-11-01 15:06:08 CLOSE_VERIFIED_BY_CHECKS (close_btn_after False for all accounts, DetectWindows lists no account, CloseRemote template gone)
+2026-11-01 15:06:08 CLOSE_END
+2026-11-01 15:06:08 lock released run_id=20261101_143821

@@ -1,0 +1,7 @@
+diff --git a/project/repeatable/game-automation/gf2/README.md b/project/repeatable/game-automation/gf2/README.md
+index 5312ce8..237f52c 100644
+--- a/project/repeatable/game-automation/gf2/README.md
++++ b/project/repeatable/game-automation/gf2/README.md
+@@ -9 +9 @@ description: "GF2 長期專案——少女前線2追放 SikuliX 點擊腳本（G
+-- 協助修改與維護 `GF2.sikuli/GF2.py` 這支 24hr 常駐 SikuliX 遊戲點擊腳本——邏輯、圖片資源、`.skl` 打包部署、GF2 自身的 log 健康度
++- 協助修改與維護 `GF2.sikuli/GF2.py` 這支 24hr 常駐 SikuliX 遊戲點擊腳本——邏輯、圖片資源、資料夾模式部署（`SKL\GF2.bat` 直接跑 `GF2.sikuli`，不打包 `.skl`；2026-10-15 實測）、GF2 自身的 log 健康度

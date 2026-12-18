@@ -1,0 +1,59 @@
+## Evidence commit Thu Oct 15 11:27:52     2026
+pre-cached (expect empty):
+cached after add:
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O1_G4_status_before.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O1_a_variant.sh
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O1_a_variant.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O1_abc_grep.sh
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O1_abc_grep.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O1_b_module_sample.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O1_baseline_diff_U0_Ankulua.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O1_baseline_diff_U0_Bahamut.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O1_baseline_diff_U0_GF2.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O1_d_h_sources.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O1_efh_enumeration.md
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O1_f4_processes.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O1_g_baseline.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O2_P1_gate_GF2.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O2_after_checks.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O2_after_diff_U0_GF2.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O2_before_snapshot_sha.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O2_jython_compile.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O3_Ankulua_after_checks.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O3_Ankulua_before_snapshot_sha.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O3_Ankulua_git_status_before.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O3_Ankulua_wait_log.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O3_Bahamut_after_checks.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O3_Bahamut_before_snapshot_sha.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O3_Bahamut_git_status_before.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O3_P1_gate_Ankulua.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O3_P1_gate_Ankulua_2.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O3_P1_gate_Bahamut.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O4_Ankulua_commit.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O4_Bahamut_commit.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O4_STATE_row_before_after.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O4_USERPROMPT_check.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O4_docs_commit.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O4_docs_diff.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O4_docs_forbidden_and_eol.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O4_evidence_commit.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O4_post_ankulua_checks.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O4_post_bahamut_checks.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O4_status_after_bahamut.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/ankulua_wait.ps1
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/contract-block-sha.txt
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/jy_compile.py
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/jy_pathexpr.py
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/o3_after.sh
+plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/p1_check.ps1
+plans/gf2-dispatch-click-frame-and-capturepic-path/gf2-dispatch-click-frame-and-capturepic-path.md
+non-plan-folder paths staged: 0
+commit exit=0
+1ab42bf evidence: gf2-dispatch-click-frame-and-capturepic-path（O1–O4 Evidence 與 evidence/ 原始輸出）
+aec930e gf2: 派遣點擊後存證幀＋Bahamut/Ankulua CapturePic 路徑修的文件同步（STATE／item／PROCESS_LOG／USER-PROMPT）
+a8b58d9 evidence: 補 O1_semaphore_hits.txt（上個 commit 漏加的新檔）
+ .../evidence/o3_after.sh                           |  30 +++
+ .../evidence/p1_check.ps1                          |  15 ++
+ ...gf2-dispatch-click-frame-and-capturepic-path.md |  66 ++++++
+ 46 files changed, 1610 insertions(+)
+ M plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/O4_evidence_commit.txt

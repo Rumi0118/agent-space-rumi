@@ -1,0 +1,23 @@
+## S1 2026-10-15 02:48:27（redo；第一筆寫入前，含 PROCESS_LOG.md／STATE.md）
+e0f2b433e72a9849cc731083a8253e02ea328e285ea8cf36320b0adaca7de303 143746 2026-07-21 20:10:44.797186100 +0800 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/image/0000.png
+3ae54c876a78e1fa971096ffb79fb7dfc60222813d4f21064fbbc94315c22d92 2181 2026-10-09 01:14:11.678652900 +0800 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/image/Desktop.png
+4a14d04e696732773bf93bf5ba4f34830ddde8dbe68bbb4181c4350f5be46ab1 3395 2018-09-07 14:13:57.000000000 +0800 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/image/Desktop_orig_20180907.png
+c541f1f361c4a15b81f8b9f0afa08359820cca237920663d439dc56bb488b975 2287 2026-08-02 21:08:48.177628900 +0800 /d/Dropbox/ImageShare/Dropbox/Game/.gitignore
+d6772a5bd41feb817261677f44152945a21cc06e0f1ddc88dd3dfe844c31ca23 13843 2026-04-27 10:16:00.222873900 +0800 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GeneralFunction.lua
+c058f025c24dd8614411930fcaf1cf4bb3f208330c98272a39d4301cd5a629c8 13949 2026-05-29 18:53:51.682350600 +0800 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/Auto1.lua
+0f5938ee9118f4c6ff12cb79190302b8c43f10b7304b9f931bc60b84fd7e16ab 13425 2025-09-12 22:28:21.337960900 +0800 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0ld Store/GeneralFunction250912.lua
+9fe3592fe3736af9c15e92a0ac3d37f05870df49481959064a3b0e3010d1aecd 2838 2026-10-04 22:28:30.144691000 +0800 /c/ClaudeCode/workflow-backup/project/repeatable/game-automation/ankulua-gf/agent/AGENT.md
+# volatile
+7de9e12e712691493eb443a236a2c5710ce8c6582784bd433ff794ba735406d7 21614 2026-10-14 09:40:07.915722600 +0800 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/GirlsFrontline.lua
+8a059791d7af8551d5f0a5a97521e1fd1490447797558ca34c0fdf1960f42842 12648 2026-10-14 09:27:45.173631800 +0800 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/GirlsFrontlineChangeTeam.lua
+5ce9f6b7f43552944531a953e859d482620e4ba9cb4740d90a2ab9f8842e04bc 20939 2025-09-22 20:27:14.877239500 +0800 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/GirlsFrontlineMissionFunction.lua
+# workflow-backup 不入 targets 的專案檔（V5 要求寫入前後各記一次）
+2026-10-14 09:40:08.254173500 +0800 31718 /c/ClaudeCode/workflow-backup/project/repeatable/game-automation/ankulua-gf/runtime/PROCESS_LOG.md
+2026-10-14 09:24:35.302858400 +0800 22787 /c/ClaudeCode/workflow-backup/project/repeatable/game-automation/ankulua-gf/STATE.md
+# repo state
+<GIT-DATA-ROOT>/game-automation.git/index 267969 2026-10-08 20:30:42.158098000 +0800
+<GIT-DATA-ROOT>/game-automation.git/HEAD 21 2026-07-20 07:12:05.690143700 +0800
+<GIT-DATA-ROOT>/game-automation.git/refs/heads/main 41 2026-10-08 20:30:42.223706200 +0800
+d274376915d32fdd783b5c5a148a91f2ae536a1a
+# item 現況（第 1 次執行成品，尚未復原）
+4fc8e8c47d224b3b5862161936a65953295ae63b9e8b3dcb52953af6f36231ca 9364 2026-10-15 02:36:59.785590500 +0800 lines=81

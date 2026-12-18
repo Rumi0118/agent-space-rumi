@@ -1,0 +1,8 @@
+--- plans/skill-index-pokecard-desc-fix/evidence/SKILL.before.md	2026-10-15 02:31:58.437091600 +0800
++++ skills/game-sikulix-index/SKILL.md	2026-10-15 02:34:38.133352800 +0800
+@@ -5 +5 @@
+-version: v1.3.4
++version: v1.3.5
+@@ -52 +52 @@
+-| `PokeCard.py` | Pokemon TCG Pocket | Active | CRD to remote laptop, MUMU emulator on laptop; includes LimitEndDate guard |
++| `PokeCard.py` | Pokemon TCG Pocket | Active | CRD to remote laptop, MUMU emulator on laptop; `RunSelfPVP(win_target)` runs self-PVP for all configured accounts in a single `Game_run()` loop (accounts interleaved); `RunPool(target, win_target, run_account1, run_account2)` runs the selected accounts one after another |

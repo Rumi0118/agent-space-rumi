@@ -1,0 +1,5 @@
+521:def Enter_battle(acc, sec=0, clear_ad=False, stuck_capture_label=None):
+617:                Enter_battle(acc),
+654:    if not Enter_battle(acc, sec=15, clear_ad=True, stuck_capture_label="{}EBStuck".format(account_name or "unknown")):
+710:                Enter_battle(acc),
+765:            "action": lambda: Enter_battle(acc, stuck_capture_label="{}EBSP".format(account_name or "unknown")),  # 純診斷截圖（pokecard/items/todo-run-time-breakdown-20261018-selfpvp-friendclick.md）

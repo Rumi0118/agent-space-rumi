@@ -1,0 +1,5 @@
+--- plans/llm-wiki-ingest-lint-mandatory/evidence/CLAUDE.before.md	2026-10-15 14:04:32.748529000 +0800
++++ llm-wiki/.claude/CLAUDE.md	2026-10-15 14:06:23.540229400 +0800
+@@ -54,0 +55,2 @@
++> **強制**：每次 ingest 完成後必須立即執行 Lint（Step 3.f 之後），確認無孤兒頁再回報。
++

@@ -1,0 +1,1 @@
+804:            common.pic_click("1780562428575.png", method="click_all")

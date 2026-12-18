@@ -1,0 +1,2 @@
+template size 46 34
+diff_pixels 0

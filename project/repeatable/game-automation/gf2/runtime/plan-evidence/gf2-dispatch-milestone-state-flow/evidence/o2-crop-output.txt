@@ -1,0 +1,7 @@
+### O2 crop 2026-10-18 00:09:07
+cmd: java -cp D:/Tools/sikulixide-2.0.5.jar org.python.util.jython o2-crop.py <src> <dst> 478 306 142 36
+written <DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/gf2-itemdetail-title.png 142 36 True
+-rw-r--r-- 1 <HOME-MACHINE> 197121 12492 Oct 18 00:09 /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/gf2-itemdetail-title.png
+062943eff01f90ebdaf834c29cbf3958629db5ce364bb82077caf928fe71310b */d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/gf2-itemdetail-title.png
+candidate:
+062943eff01f90ebdaf834c29cbf3958629db5ce364bb82077caf928fe71310b */c/ClaudeCode/workflow-backup/plans/gf2-dispatch-milestone-state-flow/evidence/o1-template-candidate.png

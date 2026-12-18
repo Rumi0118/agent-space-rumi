@@ -25,3 +25,11 @@
 ## 對應 TODO
 
 `workflow-backup/TODO.md`「`[家用][提醒]` 升級電視音響」項目。
+
+## 舊 plans 與 TODO.md 轉入（2026-12-19）
+
+舊備份 repo 的 `plans/` 與 `TODO.md` 依內容性質分到本專案。plan 的完成狀態只認 plan 內的 `status` 記錄：全 GREEN 或帶 `(done)` 才放 `archive/`；有 RED 或沒有 status 記錄的放 `items/`，備註欄寫明。證據檔放 `runtime/plan-evidence/<名稱>/`，圖片與超過 1 MB 的檔案沒有帶入。
+
+| item | 內容 | 備註 |
+|---|---|---|
+| [items/todo-oldtodo-760.md](items/todo-oldtodo-760.md) | 舊 TODO.md： 升級電視音響（已購入，待安裝確認）  | 待辦 |

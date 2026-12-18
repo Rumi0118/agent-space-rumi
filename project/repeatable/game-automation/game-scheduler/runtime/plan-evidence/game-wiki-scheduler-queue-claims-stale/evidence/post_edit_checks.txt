@@ -1,0 +1,15 @@
+== S2/post-edit checks 2026-10-14 18:15:43
+numstat: 2	2	llm-wiki/wiki/game-automation-system.md
+wc -l: 691  CR: 691
+hit count after: 39
+hitlines same as frozen: YES
+diff hunks: 445c445 469c469 
+unqualified guidance gone: 0 (0=gone)
+banned in + lines (退役|棄用|不再使用|已修復|已解決|修好): 0
+frontmatter lines 1-30 same: YES
+non-fix lines identical: YES
+after sha: 286bdc1012260ccd32e2b34dd8354991b6c506c699044d4fedf0e5111a51aaf4
+S2 ps1: cdfd74b1af847c0ffebbf24c3ccbf27a881e82e5fa9186a9f5ff573083014c49
+S2 CHANGELOG: 8de7474ec2e5a56fde52c9a96fa01ec91fe887ace0cc9548a91999900629e296
+S2 RebootV4.py: cb880e6cb49e97b9690430da473281726f20fa93f521343ef4a429afb10860ca 2026-07-31 23:03:17.086249400
+S2 RebootV4.bat: 3fccfc08babbec1c31d176497669795a7105914141d88840329706d5c1247baf 2026-08-04 04:32:33.178131400

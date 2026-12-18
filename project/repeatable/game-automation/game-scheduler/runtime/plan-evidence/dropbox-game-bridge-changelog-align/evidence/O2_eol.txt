@@ -1,0 +1,10 @@
+# O2(f) 換行檢查（位元組級）— 插入後 (2026-10-14)
+(插入一次完成，無其他 Edit；檢查在插入後立即執行)
+CR count        : 36
+LF count (wc -l): 36
+equal?          : PASS
+first 3 bytes   :  23 20 43  (BOM would be 'ef bb bf') -> PASS-no-BOM
+bytes sans CR + CR = 3777 + 36 = 3813 ; wc -c = 3813 -> PASS
+last 4 bytes    :  200 202 \r \n  (expect ... \r \n)
+git ls-files --eol: i/lf    w/crlf  attr/                 	work-script/dropbox-game-bridge/CHANGELOG.md
+numstat: 7	0	work-script/dropbox-game-bridge/CHANGELOG.md   file lines=36  -> not whole-file rewrite: PASS

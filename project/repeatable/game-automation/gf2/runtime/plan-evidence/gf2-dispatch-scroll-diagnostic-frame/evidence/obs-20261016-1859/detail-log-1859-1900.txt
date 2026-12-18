@@ -1,0 +1,16 @@
+653:19:00:29_[pic_click] Click ignoe random cause offset
+654:19:00:29_[pic_click][exist] Not Found: <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+655:19:00:28_OpenRemote already open
+656:19:00:25_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+657:19:00:24_[pic_click][exist] Not Found: 1758791257304.png
+658:19:00:22_[pic_click][exist] Not Found: 1765280699141.png
+659:19:00:21_[pic_click][exist] Not Found: 1754361946024.png
+660:19:00:19_[pic_click][exist] Not Found: 1753840890885.png
+661:19:00:18_[pic_click][exist] Not Found: 1753837175128.png
+662:19:00:01_[pic_click][exist] Not Found: 1764694778770.png
+663:18:59:51_[pic_click][wait] Found: P(1764309017387.png) S: 0.7 T: 355,49
+664:18:59:50_[pic_click] Click ignoe random cause offset
+665:18:59:50_[pic_click][exist] Not Found: 1765280699141.png
+666:18:59:48_[pic_click][exist] Not Found: 1754361946024.png
+667:18:59:46_[pic_click][exist] Not Found: 1753840890885.png
+668:18:59:45_[pic_click][exist] Not Found: 1753837175128.png

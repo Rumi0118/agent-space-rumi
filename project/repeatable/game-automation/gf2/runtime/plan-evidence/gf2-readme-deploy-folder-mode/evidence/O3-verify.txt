@@ -1,0 +1,105 @@
+# O3 驗證（2026-10-15；Git Bash；git 的 'LF will be replaced by CRLF' 警告為 autocrlf 提示，已略過重複）
+
+## (1) item 檔
+$ ls -l item
+-rw-r--r-- 1 <HOME-MACHINE> 197121 4914 Oct 15 20:38 project/repeatable/game-automation/gf2/items/done-readme-deploy-folder-mode.md
+$ perl CR/LF
+CR=0 LF=50
+$ grep -nE "^\| F-[1-6] \|" item
+29:| F-1 | `agent/PROJECT.md:20` 同格「排隊不 skip」機制歸屬不精確（見下方重新分類） | defer（需另一個 Contract 
+30:| F-2 | `agent/AGENT.md` P1（:20）「不要重打包 `.skl`」與 P2（:21）「打包衝突」字面 | defer（硬性規則檔，P1 �
+31:| F-3 | `skills/game-sikulix-index/SKILL.md` 整檔 `.skl` 說法（:98–100 `Ankulua.skl`／`Bahamut.skl`／`PokeCard.skl`、:150 `git 
+32:| F-4 | `llm-wiki/wiki/game-automation-system.md:605` 歷史敘述 | accept（描述封存當時狀況） |
+33:| F-5 | `SKL\GF2.skl` 檔案殘留 | accept（不刪、不動） |
+34:| F-6 | `archive/2026-09-17-old-storage-style/INDEX.md:20` 與 `RESUME.md`、`archive/2026-09-20-item-split/**` 的 `.skl` 說法 | accep
+$ grep -c "^\| F-[1-6] \|"
+6
+$ grep -n "F-1 重新分類說明\|checked\|= 48" item
+19:- O1 `checked` = 48（(a)1＋(b)35＋(c)5＋(d)3＋(e)4），計數與 Contract 預期全部相符，無差異；(b) 35 列逐列分類�
+38:## F-1 重新分類說明
+$ grep -n "RemoteRun_lock\|機制歸屬不精確\|不修改" item | head
+29:| F-1 | `agent/PROJECT.md:20` 同格「排隊不 skip」機制歸屬不精確（見下方重新分類） | defer（�
+43:- 但 GF2 腳本自己在 `RemoteRun_lock` 等待：`libs/common.py:608` `Semaphore(..., "wait")` 是 `while os.path.
+44:- 結論：「semaphore 忙時排隊」在行為上大致成立，只是機制歸屬（排程器 vs 腳本）寫得�
+$ grep -n "F-6 即本次 O2" item
+10:本 Contract 的 F-編號獨立於前一個 Contract：前一個 Contract 的 F-6 即本次 O2 的修正對象（`README.md:9`）；本 C
+
+## (2) STATE.md
+$ git diff -U0 -- STATE.md | grep "^@@"
+@@ -75,0 +76 @@
+$ git diff --numstat -- STATE.md
+1	0	project/repeatable/game-automation/gf2/STATE.md
+$ git diff -U0 -- STATE.md | grep -c "^-[^-]"（刪除行數）
+0
+$ CR/LF
+CR=0 LF=119
+$ 位置：新列行號與相鄰行
+新列在第 76 行
+第 75 行起頭: | `agent/PROJECT.md` 部署形式說法更正（`.skl` 重�
+第 77 行: []
+第 78 行: ## 待辦索引（依優先順序，最優先在最上方）
+
+## (3) PROCESS_LOG.md
+$ git diff -U0 -- PROCESS_LOG.md | grep "^@@"
+@@ -816,0 +817,7 @@
+$ git diff --numstat
+7	0	project/repeatable/game-automation/gf2/runtime/PROCESS_LOG.md
+$ 改前(HEAD) CR/LF
+CR=0 LF=816
+$ 改後 CR/LF
+CR=823 LF=823
+
+## (4) USER-PROMPT.md
+$ git diff --numstat
+6	0	project/repeatable/game-automation/gf2/USER-PROMPT.md
+$ git diff -U0 | grep "^@@"
+@@ -105,0 +106,6 @@
+$ 改前(HEAD) CR/LF
+CR=0 LF=105
+$ 改後 CR/LF
+CR=0 LF=111
+$ grep -F queue-operation + 整句 content | wc -l
+6
+$ 同上，列出 operation 與 timestamp
+"operation":"enqueue"	"timestamp":"2026-10-14T09:56:58.776Z"
+"operation":"enqueue"	"timestamp":"2026-10-14T11:19:56.864Z"
+"operation":"enqueue"	"timestamp":"2026-10-14T13:40:38.306Z"
+"operation":"enqueue"	"timestamp":"2026-10-14T18:11:24.306Z"
+"operation":"enqueue"	"timestamp":"2026-10-15T05:41:38.546Z"
+"operation":"enqueue"	"timestamp":"2026-10-15T12:25:47.627Z"
+最後一列時間戳記: "timestamp":"2026-10-15T12:25:47.627Z"
+$ 逐字比對：jsonl 最後一列 content 值 vs USER-PROMPT 最後一行去掉 "> "
+jsonl content = [/project-run 再選一個有把握的項目處理]
+USER-PROMPT 引文 = [/project-run 再選一個有把握的項目處理]
+IDENTICAL
+
+## (5) 禁用詞（已修復／已解決／已領取）計數
+item 全檔: 0
+STATE.md 新增行: 0
+PROCESS_LOG.md 新增行: 0
+USER-PROMPT.md 新增行: 0
+README.md 新增行: 0
+
+## (6) commit 範圍（文件同步 commit 後補記）
+$ git log --oneline -4 -- plans/gf2-readme-deploy-folder-mode project/repeatable/game-automation/gf2
+b9c8d01 gf2: README.md 部署形式說法更正（.skl 打包部署 → 資料夾模式部署）+ 文件同步
+7a56e39 contract: gf2-readme-deploy-folder-mode（README.md 部署說法更正，QA 第 2 輪核准）
+cd73bc2 gf2: PROJECT.md 部署形式說法更正為資料夾模式（plans/gf2-project-md-deploy-folder-mode O2／O3 文件同步）
+5c2915d gf2: USER-PROMPT 2026-10-15 條目改為三行逐字原文（QA 執行後審核 K1）
+$ git show --stat --format="%h %s" b9c8d01
+b9c8d01 gf2: README.md 部署形式說法更正（.skl 打包部署 → 資料夾模式部署）+ 文件同步
+
+ project/repeatable/game-automation/gf2/README.md   |  2 +-
+ project/repeatable/game-automation/gf2/STATE.md    |  1 +
+ .../repeatable/game-automation/gf2/USER-PROMPT.md  |  6 +++
+ .../gf2/items/done-readme-deploy-folder-mode.md    | 50 ++++++++++++++++++++++
+ .../game-automation/gf2/runtime/PROCESS_LOG.md     |  7 +++
+ 5 files changed, 65 insertions(+), 1 deletion(-)
+$ git show --stat --format="%h %s" 7a56e39
+7a56e39 contract: gf2-readme-deploy-folder-mode（README.md 部署說法更正，QA 第 2 輪核准）
+
+ .../gf2-readme-deploy-folder-mode.md               | 44 ++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+$ git status --short -- project/repeatable/game-automation/gf2 plans/gf2-readme-deploy-folder-mode （Evidence commit 前：只剩 Contract 檔尾 Evidence 與 evidence/ 尚未 commit）
+?? plans/gf2-readme-deploy-folder-mode/evidence/
+(HEAD blob 注意) HEAD 版 PROCESS_LOG 因 core.autocrlf 以 LF 存放（CR=0 LF=816）；工作樹版改前 CR=816/LF=816（O1-raw.txt），改後 CR=823/LF=823。

@@ -1,0 +1,23 @@
+F6（MissionSpeEndDate）唯讀查證結果（2026-10-14，plan：nikke-f6-missionspe-enddate-status）
+
+核對 F6 item 的 8 個主張（C1–C8），判定：fix 3（C1、C3、C7）、accept 4（C2、C4、C5、C8）、defer 1（C6）。
+
+現況（log 快照 19:45:36）：
+- Nikke.py:36 工作樹值為 2026-10-08；game repo HEAD 為 2026-10-01，差異是未 commit 的修改，實際執行的是工作樹。
+- game_day 10-08～10-14 每天只有 MissionSpe_skip、沒有 Start mission；由守門條件推得 10-03～10-14 的生效 EndDate 為 10-08，與工作樹一致。
+- 跳過時 log 有一行 MissionSpe_skip，不是完全沒有 log；但它不是錯誤訊號。
+- 「跳過」不等於「停擺」：遊戲內目前有沒有限時活動本次未查。
+- 09-11～09-30 兩處來源皆無 log 檔，無資料。
+- 10-02 同日 Start（23:06:30）與 skip（05:30:58）並存，表示兩輪 run 讀到的 EndDate 不同；不判定誰、為何、何時改。
+
+defer：C6／Q1「到期前有沒有走 SKILL 換圖」缺操作紀錄，需要你回答。
+
+待你決定：
+1. Q1 是否依 SKILL 換過圖與 EndDate。
+2. 是否換下一輪限時活動樣板圖與 EndDate。
+3. Nikke.py 未 commit 差異（EndDate、MissionSpeMissionRepeat）是否 commit（game repo 規則 6）。
+4. STATE.md、agent/PROJECT.md 過期敘述是否更新。
+
+未 commit：F6 item 與 runtime/PROCESS_LOG.md 的修改僅在工作區，等你確認；plan 的 Contract／Evidence commit 屬 project-run 流程，未 push。
+未稽核範圍：本次不主張 MissionSpe 其餘流程（MissionSpeEnter、挑戰、簽到步驟）正確；F1（死開關）、F9（註解錯字）各有自己的 item，本次未處理。
+未動：Nikke.py、game repo、STATE.md、agent/PROJECT.md。

@@ -1,0 +1,22 @@
+﻿COMPILE OK (2.7.1 (default:0df7adb1b397, Jun 30 2017, 19:02:43) )
+block lines: 22 (source lines 233-254)
+case | hdr_click | hdr_exists0 | title_exists | ms_click | claim_exist | GRC | caps | write_log | BackTitle | result
+A  1st try enters | 1 | 0 | 1 | 4 | 4 | 4 | DispatchPageIn,DispatchClaimed | 0 | 1 | PASS
+    offsets=['HDR@141,245', 'TTL@31,49', 'TTL@139,49', 'TTL@247,49', 'TTL@355,49'] all_pic_click_method_wait=True
+B  1st fails, 2nd enters (hdr present) | 2 | 1 | 2 | 4 | 4 | 4 | DispatchPageIn,DispatchClaimed | 0 | 1 | PASS
+    offsets=['HDR@141,245', 'HDR@141,245', 'TTL@31,49', 'TTL@139,49', 'TTL@247,49', 'TTL@355,49'] all_pic_click_method_wait=True
+C  both tries fail | 2 | 1 | 2 | 0 | 0 | 0 | DispatchGuardFalse | 1 | 1 | PASS
+    offsets=['HDR@141,245', 'HDR@141,245'] all_pic_click_method_wait=True
+D  slow entry: hdr gone, title found | 1 | 1 | 2 | 4 | 4 | 4 | DispatchPageIn,DispatchClaimed | 0 | 1 | PASS
+    offsets=['HDR@141,245', 'TTL@31,49', 'TTL@139,49', 'TTL@247,49', 'TTL@355,49'] all_pic_click_method_wait=True
+E  slow entry: hdr gone, title absent | 1 | 1 | 2 | 0 | 0 | 0 | DispatchGuardFalse | 1 | 1 | PASS
+    offsets=['HDR@141,245'] all_pic_click_method_wait=True
+F  2nd milestone wait fails -> break | 1 | 0 | 1 | 2 | 1 | 1 | DispatchPageIn,DispatchClaimed | 0 | 1 | PASS
+    offsets=['HDR@141,245', 'TTL@31,49', 'TTL@139,49'] all_pic_click_method_wait=True
+F1 1st milestone wait fails -> break | 1 | 0 | 1 | 1 | 0 | 0 | DispatchPageIn,DispatchClaimed | 0 | 1 | PASS
+    offsets=['HDR@141,245', 'TTL@31,49'] all_pic_click_method_wait=True
+G  alias of A (claimed-icon preview: no separate branch; in-game reaction unknown) | 1 | 0 | 1 | 4 | 4 | 4 | DispatchPageIn,DispatchClaimed | 0 | 1 | PASS
+    offsets=['HDR@141,245', 'TTL@31,49', 'TTL@139,49', 'TTL@247,49', 'TTL@355,49'] all_pic_click_method_wait=True
+H  alias of A (all four already claimed: no separate branch; in-game reaction unknown) | 1 | 0 | 1 | 4 | 4 | 4 | DispatchPageIn,DispatchClaimed | 0 | 1 | PASS
+    offsets=['HDR@141,245', 'TTL@31,49', 'TTL@139,49', 'TTL@247,49', 'TTL@355,49'] all_pic_click_method_wait=True
+independent branches: A-F + F1 = 7 ; aliases: G,H ; FAIL count = 0

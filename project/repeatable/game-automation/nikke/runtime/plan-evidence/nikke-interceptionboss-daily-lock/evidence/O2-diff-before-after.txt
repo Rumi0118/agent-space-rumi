@@ -1,0 +1,7 @@
+946a947,950
+>     # plans/nikke-interceptionboss-daily-lock（2026-10-22）：當日已打完就不進場
+>     if common.CheckDailyFinish('InterceptionBOSS_' + target, "exists"):
+>         common.savelog(1, 'InterceptionBOSS', 'DailyDone Skip')
+>         return 0
+957a962
+>             common.CheckDailyFinish('InterceptionBOSS_' + target, "lock")

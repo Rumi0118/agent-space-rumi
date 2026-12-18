@@ -1,0 +1,19 @@
+== O2_precheck 2026-10-11 10:24:31 ==
+-- P1 java command lines containing PokeCard.sikuli --
+-- P1 PokeCard.sikuli match count --
+0
+-- P1 semaphore --
+semaphore free
+-- P3 workflow-backup git status (non-pokecard-dailyget lines count) --
+138
+1169f9b contract: pokecard-dailyget-claim-gift-confirm-guard（_claim_free_gift step2/step3 失敗不再記 daily_get done 並回 True；QA 計畫審核第4輪核准）
+56d485e contract-draft: gf2-livingroom-dispatch-weekly-claim QA round-1 revisions
+6063505 contract: gf2-livingroom-dispatch-weekly-claim（本週派遣次數里程碑領取失敗：進頁中心偏移＋有界重試＋里程碑逐一領取＋前後存證）
+-- P3 game repo diff --stat HEAD -- PokeCard.py --
+warning: in the working copy of 'Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard.py', LF will be replaced by CRLF the next time Git touches it
+ .../Sikulix-new/PokeCard.sikuli/PokeCard.py        | 168 +++++++++++----------
+ 1 file changed, 87 insertions(+), 81 deletions(-)
+-- P4 disclosure (sent to user in chat before edit, 2026-10-11) --
+本次修改不啟動任何 PokeCard 執行（手動觸發）。修後若領取持續失敗：帳號停在 daily_get 重試最長 14 分鐘 -> STATUS_EXIT+secondary_timeout -> 跳過 daily_reward 鎖 -> 再跑 RunSelfPVP(5)（每輪重設計時，總等待可能遠超 14 分鐘）-> 仍未鎖則 utility.RebootRemote() 整台遠端重開機一次；後續階段(daily_reward、mail_receive)被跳過。
+-- md5 --
+4ceccef66fe5dbaadce25e44f5b399f1 *<DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard.py

@@ -1,0 +1,55 @@
+﻿O1 summary (script: o1-audit.ps1; days=23; setup lines(N)=147; setup check(M, per attempt)=124)
+days with MISSING log: 
+sum of per-day Setup lines = 147 ; sum of per-day 'setup check' lines = 128
+10-22 cutoff (newest line time at read) = 16:35:44
+
+R4 x success
+  a, False : 14
+  ALLOK, True : 120
+  b, True : 4
+  c, False : 4
+  e, False : 5
+
+Q1a (host X and guest X but setup check present) = 0
+Q1b: attempts with a Found = 133; min=0; max=12
+Q1b distribution (5s buckets):
+   [0,5) : 128
+   [5,10) : 1
+   [10,15) : 4
+Q1b >= 17s (ALL, success or not) = 0
+
+Q2 host F + guest X, or (host/guest F + ok X):
+   count = 4
+   2026-10-02 17:07:24 account2 R4=c success=False
+   2026-10-03 16:15:53 account2 R4=c success=False
+   2026-10-06 16:59:23 account1 R4=c success=False
+   2026-10-07 18:55:24 account2 R4=c success=False
+
+Q3 N-M = 23 ; classes:
+   R4=c: 4
+   R4=a: 14
+   R4=e: 5
+   unclassified (should be 0 outside f): f count = 0
+
+R4b (host X, guest F) success/fail:
+   2026-10-02 17:08:12 account2 guest@15 ok=F success=True dur=34
+   2026-10-03 16:16:42 account2 guest@15 ok=F success=True dur=34
+   2026-10-06 17:00:12 account1 guest@14 ok=F success=True dur=33
+   2026-10-07 18:56:13 account2 guest@15 ok=F success=True dur=34
+
+F8: failure-path duration (setup -> outer fail/BackTitle) distribution for non-success attempts:
+   n=22 min=26 max=51 avg=43.5
+   class a: n=14 min=47 max=51
+   class c: n=4 min=41 max=42
+   class e: n=4 min=26 max=26
+   non-success attempts WITHOUT an outer fail/BackTitle line within 120 s: 2026-10-11 12:34:47 R4=e
+   success path (setup -> setup check): n=124 min=25 max=38 avg=26.7
+
+entries that did not reach setup: 445 (run->fail with no setup: 441); set_btn Not Found lines total = 441
+
+per-day set_btn NF and setup counts: see o1-days.csv
+
+Decision (rules frozen in Contract):
+   D1 (Q1a>=1 OR Q1b>=17 attempts>=1) = False
+   D2 (Q1a=0 AND Q1b max <17)         = True
+

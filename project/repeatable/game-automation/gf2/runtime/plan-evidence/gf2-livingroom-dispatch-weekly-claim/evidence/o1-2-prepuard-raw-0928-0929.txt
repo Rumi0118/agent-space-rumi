@@ -1,0 +1,49 @@
+﻿===== 09-28 main (430 lines)
+06:25:30_LivingRoom_Start
+06:35:56_LivingRoom_Get dispatch revenue reawrd
+06:40:03_LivingRoom_Operations room end
+07:41:09_LivingRoom_Start
+07:46:16_LivingRoom_Get dispatch revenue reawrd
+07:50:54_LivingRoom_Operations room end
+22:58:10_LivingRoom_Start
+23:02:28_LivingRoom_Get dispatch revenue reawrd
+23:02:39_[pic_click][wait][23:02:39] Failed: P(1764309017387.png) S: 0.7 T: 357,52
+23:03:46_LivingRoom_Operations room end
+===== 09-28 detail (2917 lines)
+06:32:15_[pic_click][wait] Found: P(1764308797771.png) S: 0.7 T: 141,266
+06:32:31_[pic_click][exist] Not Found: 1753837787588.png
+06:33:05_[pic_click][wait] Found: P(1764308797771.png) S: 0.7 T: 141,266
+06:33:20_[pic_click][exist] Not Found: 1753837787588.png
+06:33:53_[pic_click][wait] Found: P(1764308797771.png) S: 0.7 T: 141,266
+06:34:09_[pic_click][exist] Not Found: 1753837787588.png
+06:34:44_[pic_click][wait] Found: P(1764308797771.png) S: 0.7 T: 141,266
+06:35:00_[pic_click][exist] Not Found: 1753837787588.png
+06:38:21_[pic_click][wait] Found: P(1764308797771.png) S: 0.7 T: 141,266
+06:38:24_[pic_click][wait] Found: P(1764309017387.png) S: 0.7 T: 357,52
+06:38:35_[pic_click][exist] Not Found: 1764694778770.png
+07:44:58_[pic_click][wait] Found: P(1764308797771.png) S: 0.7 T: 141,266
+07:45:07_[pic_click][exist] Found: 1753837787588.png
+07:48:42_[pic_click][wait] Found: P(1764308797771.png) S: 0.7 T: 141,266
+07:48:45_[pic_click][wait] Found: P(1764309017387.png) S: 0.7 T: 357,52
+07:48:50_[pic_click][exist] Found: 1764694778770.png
+23:02:29_[pic_click][wait] Found: P(1764308797771.png) S: 0.7 T: 141,266
+23:02:39_[pic_click][wait][23:02:39] Failed: P(1764309017387.png) S: 0.7 T: 357,52
+23:02:45_[pic_click][exist] Found: 1764694778770.png
+===== 09-29 main (265 lines)
+06:43:15_LivingRoom_Start
+06:50:59_LivingRoom_Get dispatch revenue reawrd
+06:51:12_[pic_click][wait][06:51:12] Failed: P(1764309017387.png) S: 0.7 T: 357,52
+06:52:36_LivingRoom_Operations room end
+21:06:18_LivingRoom_Start
+21:12:35_LivingRoom_Get dispatch revenue reawrd
+21:12:47_[pic_click][wait][21:12:47] Failed: P(1764309017387.png) S: 0.7 T: 357,52
+21:14:10_LivingRoom_Operations room end
+===== 09-29 detail (2168 lines)
+06:49:45_[pic_click][wait] Found: P(1764308797771.png) S: 0.7 T: 141,266
+06:49:54_[pic_click][exist] Found: 1753837787588.png
+06:51:01_[pic_click][wait] Found: P(1764308797771.png) S: 0.7 T: 141,266
+06:51:12_[pic_click][wait][06:51:12] Failed: P(1764309017387.png) S: 0.7 T: 357,52
+06:51:19_[pic_click][exist] Found: 1764694778770.png
+21:12:37_[pic_click][wait] Found: P(1764308797771.png) S: 0.7 T: 141,266
+21:12:47_[pic_click][wait][21:12:47] Failed: P(1764309017387.png) S: 0.7 T: 357,52
+21:12:53_[pic_click][exist] Found: 1764694778770.png

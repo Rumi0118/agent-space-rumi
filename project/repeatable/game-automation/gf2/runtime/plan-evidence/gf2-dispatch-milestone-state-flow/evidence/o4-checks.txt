@@ -1,0 +1,40 @@
+### (1) numstat
+1	0	project/repeatable/game-automation/gf2/STATE.md
+7	0	project/repeatable/game-automation/gf2/USER-PROMPT.md
+10	0	project/repeatable/game-automation/gf2/items/todo-livingroom-dispatch-confirm-optional-wait.md
+7	0	project/repeatable/game-automation/gf2/runtime/PROCESS_LOG.md
+### (2) EOL (CR/LF/lines)
+project/repeatable/game-automation/gf2/STATE.md CR=0 LF=124
+project/repeatable/game-automation/gf2/USER-PROMPT.md CR=0 LF=137
+project/repeatable/game-automation/gf2/items/todo-livingroom-dispatch-confirm-optional-wait.md CR=0 LF=314
+project/repeatable/game-automation/gf2/runtime/PROCESS_LOG.md CR=860 LF=860
+### (3) affirmative-word grep on + lines
+15:+- **判讀注意**：(a) `unknown stage` 每輪 4 行（每個里程碑 1 行）是預期輸出，因為每個階段的 `check` 都是 `lambda: False`（沒有可用的正向畫面標記），不是異常。(b) 沒有 `_DispatchPopup` 不等於領取成功，只代表那個彈窗標題沒被偵測到；偵測到並關閉也不等於領取；出現領取鈕或「!」也不等於領取成功。(
+(end grep)
+### (5) STATE rows 14-16 heads
+14: | **10-07 更正：下列「2 輪皆乾淨」漏看一件事——`Lim
+15: | **10-17～10-18：使用者要求把派遣里程碑那段改成 stat
+16: | **10-17 21:xx：`/game-log-review gf2`（第十三次，補 10-16 �
+### (6) item points line numbers
+135:## 2026-10-08 20:1x 使用者再回報＋存證改動（未 commit、未驗證）
+140:- `GF2.py` 現含三個未 commit 改動（Market、`<=`、本存證）＋樣板 `1791303854742.png`；com
+254:- **改了什麼（事實）**：`GF2.py` `LivingRoom()` 派遣迴圈（`for dx in (31, 139, 247, 355):`�
+257:- **判讀注意**：(a) 這次只是部署診斷，尚未被含「!」里程碑的真實輪次觸發，�
+258:- **GF2.py 狀態**：GF2.py 已改工作區、未 commit，待使用者決定（派遣區塊自 2026-10-0
+276:- **改了什麼（事實）**：依使用者裁示「先做第一個，加診斷存幀」，`GF2.py` `Liv
+278:- **判讀注意**：(a) 滾輪經 Chrome 遠端桌面是否真的捲動遊戲內對話框，沒有證據�
+281:- **狀態**：`plans/gf2-livingroom-dispatch-weekly-claim` 的 O3 仍 RED。`GF2.py` 仍是未 commit 的
+292:- **關鍵對照（事實）**：沒有診斷區塊的 10-15 23:27 與 10-16 06:29 兩輪，`_DispatchClai
+294:- **狀態**：`plans/gf2-livingroom-dispatch-weekly-claim` 的 O3 仍 RED（失敗側證據多一輪；�
+304:- **狀態**：`plans/gf2-livingroom-dispatch-weekly-claim` 的 O3 仍 RED。程式沒動；`GF2.py` 仍�
+308:- **改了什麼（事實）**：`GF2.py` 的 `LivingRoom()` 派遣迴圈（`for dx in (31, 139, 247, 355)
+310:- **下一輪真實輪次後去哪看**：`<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\<HHM
+311:- **判讀注意**：(a) `unknown stage` 每輪 4 行（每個里程碑 1 行）是預期輸出，因為�
+312:- **「彈窗在診斷部署前就出現」這個事實**：沒有診斷區塊的兩輪 `prev-1015-2327_Di
+314:- **狀態**：`GF2.py` 與新 PNG 為未 commit 的工作區內容（編輯前 `GF2.py` 已有 12 個未 
+### (3) annotation of every hit
+- + line 15 (item「判讀注意」, item file lines 311): 兩處「領取成功」都在「不等於…」的否定句內（「沒有 _DispatchPopup 不等於領取成功」「出現領取鈕或「!」也不等於領取成功」）→ 否定／限定句。肯定句數 = 0。
+### (4) USER-PROMPT byte compare
+- o4-userprompt-canon.txt vs o4-userprompt-actual.txt: cmp IDENTICAL (2 行、68 bytes)
+### (6) 6 要點在 item 新增行（item 檔）的行號
+- 改了什麼 308；去哪看 310；`unknown stage` 預期 311（判讀注意 a）；沒有彈窗存幀不等於成功 311（判讀注意 b）；診斷前就出現的事實與檔名 312；未 commit 314

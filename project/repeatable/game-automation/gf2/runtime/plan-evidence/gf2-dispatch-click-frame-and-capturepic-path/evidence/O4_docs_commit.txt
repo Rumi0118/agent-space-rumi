@@ -1,0 +1,23 @@
+## workflow-backup docs commit Thu Oct 15 11:24:49     2026
+pre-cached (expect empty):
+warning: in the working copy of 'project/repeatable/game-automation/gf2/STATE.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'project/repeatable/game-automation/gf2/USER-PROMPT.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'project/repeatable/game-automation/gf2/items/todo-livingroom-dispatch-confirm-optional-wait.md', LF will be replaced by CRLF the next time Git touches it
+cached after add:
+project/repeatable/game-automation/gf2/STATE.md
+project/repeatable/game-automation/gf2/USER-PROMPT.md
+project/repeatable/game-automation/gf2/items/todo-livingroom-dispatch-confirm-optional-wait.md
+project/repeatable/game-automation/gf2/runtime/PROCESS_LOG.md
+warning: in the working copy of 'project/repeatable/game-automation/gf2/STATE.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'project/repeatable/game-automation/gf2/USER-PROMPT.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'project/repeatable/game-automation/gf2/items/todo-livingroom-dispatch-confirm-optional-wait.md', LF will be replaced by CRLF the next time Git touches it
+commit exit=0
+aec930e gf2: 派遣點擊後存證幀＋Bahamut/Ankulua CapturePic 路徑修的文件同步（STATE／item／PROCESS_LOG／USER-PROMPT）
+a8b58d9 evidence: 補 O1_semaphore_hits.txt（上個 commit 漏加的新檔）
+aec930ee3d325eec4bff252e3ebf03015c2827a9
+
+ project/repeatable/game-automation/gf2/STATE.md                  | 2 +-
+ project/repeatable/game-automation/gf2/USER-PROMPT.md            | 6 ++++++
+ .../gf2/items/todo-livingroom-dispatch-confirm-optional-wait.md  | 9 +++++++++
+ project/repeatable/game-automation/gf2/runtime/PROCESS_LOG.md    | 7 +++++++
+ 4 files changed, 23 insertions(+), 1 deletion(-)

@@ -1,0 +1,18 @@
+# O3 邏輯層模擬（替身環境，非真實遊戲）
+# 產生時間: 2026-10-11 10:27:52
+## pre-fix (PokeCard.pre-fix.py)
+S1 file=pre ret=True has_done=True BackTitle=1 outer_已兌換_pic_click=0 done_exists_calls=2 expect=(True, True, 1, 0) MATCH
+S2 file=pre ret=True has_done=True BackTitle=1 outer_已兌換_pic_click=0 done_exists_calls=2 expect=(True, True, 1, 0) MATCH
+S3 file=pre ret=True has_done=True BackTitle=1 outer_已兌換_pic_click=0 done_exists_calls=2 expect=(True, True, 1, 0) MATCH
+S4 file=pre ret=True has_done=True BackTitle=1 outer_已兌換_pic_click=0 done_exists_calls=2 expect=(True, True, 1, 0) MATCH
+S5 file=pre ret=False has_done=False BackTitle=0 outer_已兌換_pic_click=1 done_exists_calls=2 expect=(False, False, 0, 1) MATCH
+RESULT pre mismatches=0
+## post-fix (PokeCard.py 現況)
+S1 file=post ret=True has_done=True BackTitle=1 outer_已兌換_pic_click=0 done_exists_calls=2 expect=(True, True, 1, 0) MATCH
+S2 file=post ret=False has_done=False BackTitle=0 outer_已兌換_pic_click=1 done_exists_calls=2 expect=(False, False, 0, 1) MATCH
+S3 file=post ret=False has_done=False BackTitle=0 outer_已兌換_pic_click=1 done_exists_calls=2 expect=(False, False, 0, 1) MATCH
+S4 file=post ret=True has_done=False BackTitle=0 outer_已兌換_pic_click=1 done_exists_calls=2 expect=(True, False, 0, 1) MATCH
+S5 file=post ret=False has_done=False BackTitle=0 outer_已兌換_pic_click=1 done_exists_calls=2 expect=(False, False, 0, 1) MATCH
+RESULT post mismatches=0
+md5 post: 625fe885831af96b508d83bf0de6c6dc
+md5 common.py: 68289ecca0d08a36eb9cb69f6901b44b

@@ -1,0 +1,13 @@
+== (i) sha256sum raw bytes ==
+861e0861ec4cccae2ec08a78875c723c85c4abc165ab5c674774b4e6e83015fe *plans/dropbox-game-bridge-readme-align/evidence/README.before.md
+861e0861ec4cccae2ec08a78875c723c85c4abc165ab5c674774b4e6e83015fe *work-script/dropbox-game-bridge/README.md
+== (ii) git hash-object vs HEAD blob ==
+8bd307516c350d1c3c4117fadf26c3cf77cdc3c3
+8bd307516c350d1c3c4117fadf26c3cf77cdc3c3
+8bd307516c350d1c3c4117fadf26c3cf77cdc3c3
+== wc ==
+135
+9255
+CR=135
+== autocrlf ==
+file:C:/Program Files/Git/etc/gitconfig	true

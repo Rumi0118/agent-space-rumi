@@ -1,0 +1,127 @@
+# o1-d savelog 字串字面值枚舉（由 parse-logs.ps1 對 Nikke.py 產生；註解內的 savelog 不取）
+# Nikke.py sha256 = 6e30e84214dbce1d1c9a114fe50fffcfa8268a689c963a341bc48a2ad0a63d31
+# code savelog( 呼叫行數 = 122；OpenBox2 label 展開 = 17 個
+line	kind	item	message-or-expr	prefix
+94	literal	EnterGame	StartNikkeLauncher	
+105	literal	StartNikkeLauncher	WhileForceBreak	
+108	literal	EnterGame	StartNikkeLauncherEnter	
+117	literal	EnterGame	StartGame	
+138	literal	Start Game	over time	
+157	literal	BackTitle	WhileForceBreak	
+208	literal	MoneyBuy	StartDaily	
+210	literal	MoneyBuy	StartWeekly	
+212	literal	MoneyBuy	StartMouthly	
+239	literal	InfinitePass	enter fail	
+242	literal	InfinitePass	enter check	
+245	literal	InfinitePass	Start	
+251	literal	InfinitePass	check login	
+253	literal	InfinitePass	login not found	
+256	literal	InfinitePass	check fail	
+261	literal	InfinitePass	check sign	
+284	literal	Buy	no item fail	
+291	literal	Buy	BuyNormal	
+293	literal	Buy	BuyNormal again	
+299	literal	Buy	BuyNormal skip	
+311	literal	Buy	BuyPVP	
+319	literal	Buy	BuyPVP skip	
+325	literal	Buy	Buy check fail	
+333	literal	Buy	BuyDiamond	
+339	literal	Buy	BuyDiamond skip	
+347	literal	Buy	BuyJunk	
+361	literal	Buy	BuyJunk no item skip	
+367	literal	Buy	Buy check fail	
+369	literal	Buy	BuyJunk skip	
+373	literal	Buy	Start	
+391	literal	GetRewardDefense	GetResourceQuick	
+398	literal	GetRewardDefense	GetResourceQuick skip	
+402	literal	GetRewardDefense	Start	
+415	literal	FrontlineBase	EnterBase fail	
+421	literal	NikkeBaseMission	NikkeBaseMission finish	
+434	literal	NikkeBaseMission	NikkeBaseMission finish	
+449	literal	FrontlineBase	GetHeartAutoFail	
+462	literal	FrontlineBaseGetHeartPeopleAsk	WhileForceBreak	
+467	literal	FrontlineBase	GetHeartEnter	
+480	literal	FrontlineBase	GetHeartStep	
+483	literal	FrontlineBase	PeopleCheck	
+489	literal	FrontlineBase	PeopleCheck fail	
+507	literal	FrontlineBaseGetHeartStep	WhileForceBreak	
+563	literal	FrontlineBaseRecycleRoom	Start	
+564	literal	FrontlineBaseRecycleRoom	Elysion start	
+566	literal	FrontlineBaseRecycleRoom	Missilis start	
+568	literal	FrontlineBaseRecycleRoom	Tetra start	
+570	literal	FrontlineBaseRecycleRoom	Pilgirm start	
+572	literal	FrontlineBaseRecycleRoom	Abnormal start	
+574	literal	FrontlineBaseRecycleRoom	Att start	
+576	literal	FrontlineBaseRecycleRoom	Def start	
+578	literal	FrontlineBaseRecycleRoom	Sup start	
+582	literal	FrontlineBaseLevelUp	start	
+603	literal	FrontlineBase	MissionComplete	
+607	literal	FrontlineBase	Mission-Set-off	
+611	literal	FrontlineBaseGetHeart	Start	
+622	literal	Friend	SendGift	
+627	literal	FriendSendGift	WhileForceBreak	
+635	literal	FriendSendGift	sand not found	
+648	literal	PVP	GetReward	
+658	literal	PVP	Rookie	
+672	literal	PVProokie	WhileForceBreak	
+696	literal	PVPchampion	Complete	
+702	literal	PVP	Champion	
+719	literal	FinishBattle	WhileForceBreak	
+738	literal	TribeTower	Start	
+749	dynamic	TribeTower	'Enter: '+str(tmp)	Enter: 
+770	literal	SimulationRoom	FinishFind	
+777	literal	SimulationRoom	EnterBattle	
+782	literal	SimulationRoom	EnterBOSS	
+790	literal	SimulationRoom	EnterHeal	
+800	literal	SimulationRoom	Start	
+811	literal	SimulationRoom	WhileForceBreak	
+818	literal	SimulationRoomQuick	Start	
+828	literal	SimulationRoomQuick	BIOS update reset	
+843	literal	GetReward	GetMail	
+855	literal	GetReward	GetAchievement	
+894	dynamic	InterceptionBOSS	'switch to:' + str(name)	switch to:
+898	literal	InterceptionBOSS	check	
+901	literal	InterceptionBOSS	check fail skip	
+906	literal	InterceptionBOSS	Tuesday Skip	
+909	literal	InterceptionBOSS	Start	
+940	literal	MissionSpe	Start mission	
+949	literal	MissionSpe	mission not run	
+953	literal	MissionSpe	challenge	
+958	literal	MissionSpe	new challenge	
+974	literal	MissionSpe	clear stage not found	
+976	literal	MissionSpe	dailyget	
+982	literal	MissionSpe	skip	
+999	literal	OpenBox	WhileForceBreak	
+1003	literal	OpenBox	item not found	
+1008	literal	OpenBox	item check fail	
+1010	literal	OpenBox	item check	
+1013	literal	OpenBox	multi select item use max	
+1015	literal	OpenBox	Not multi select	
+1028	literal	OpenBox	Check	
+1030	literal	OpenBox	Use	
+1033	literal	OpenBox	SSR confirm	
+1057	dynamic	OpenBox	label	
+1063	literal	PersonalChallenge	Start	
+1066	literal	PersonalChallenge	detact	
+1072	literal	PersonalChallenge	end	
+1074	literal	PersonalChallenge	not enter	
+1076	literal	PersonalChallenge	not detact	
+1082	literal	Balalink	Start	
+1086	literal	Balalink	Start	
+1161	dynamic	BalalinkPostClick	"visited: "+ str(len(visited))	visited: 
+1197	literal	BalalinkPostClick	get_current_url fail	
+1202	dynamic	BalalinkPostClick	"URL: "+ url	URL: 
+1216	literal	BalalinkPostClick	New post, adding	
+1230	literal	BalalinkPostClick	End	
+1233	literal	Balalink	take daily	
+1239	literal	Balalink	take mouthly	
+1251	literal	Balalink	take Balalink x5	
+1258	literal	Balalink	take Balalink daily, check levelinfinite login	
+1263	literal	ExitAPP	Start	
+1272	literal	ExitAPP	right click fail	
+1274	literal	ExitAPP	right click WhileForceBreak	
+1278	literal	ExitAPP	Fail	
+1306	literal	Nikke	Start. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx	
+1326	literal	Nikke	End	
+1331	dynamic	Exception	err_msg	
+# OpenBox2 labels (item=OpenBox, exact): item box red ball | item box red box | Recycle item II | battery | module | company weapon | skill box 1 | skill box 2 | skill box 1 select | skill box 2 select | skill box 3 | maintainance box 1 | maintainance box 2 | collectibles box | sticker box 1 | sticker box 2 | sticker draw

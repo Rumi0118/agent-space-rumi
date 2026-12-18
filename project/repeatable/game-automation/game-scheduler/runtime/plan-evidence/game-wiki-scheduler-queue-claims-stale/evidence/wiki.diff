@@ -1,0 +1,8 @@
+445c445
+< ### Invoke-Tick queue fix（2026-08-26）
+---
+> ### Invoke-Tick queue fix（2026-08-26；已被 2026-08-30 v1.4.0 取代，見本節「（2026-10-14 實測）」說明）
+469c469
+< 修改 game-scheduler semaphore 行為前，先對照此表確認 queue/skip/timeout 是否符合設計意圖。
+---
+> （2026-10-14 實測）本節描述的是 2026-08-26 的設計，已被 2026-08-30 game-scheduler v1.4.0 取代：`PendingGame`／`PendingQueuedAt`／`Test-SemFree`／`pendingTimer` 與 `Invoke-Bat` 的 queued／deferred 分支已移除（來源：`CHANGELOG.md` v1.4.0 Removed；`game-scheduler.ps1` 以這些識別字 grep 無輸出）；現行 `Invoke-Bat` 只擋同專案重複啟動（log `skip: already running`），等鎖由各遊戲腳本自己的 `Semaphore(..., "wait")` 負責。修改 game-scheduler semaphore 行為前，先對照 `CHANGELOG.md` v1.4.0 與 `game-scheduler.ps1` 現行的 `Invoke-Bat`／`Invoke-Tick`，不要依本節的表。

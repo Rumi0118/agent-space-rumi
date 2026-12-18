@@ -1,0 +1,9 @@
+217a218
+>     tmp=0
+218a220,225
+>         # plans/nikke-closeremotechrome-loop-cap（2026-10-22）：迴圈上限
+>         tmp=tmp+1
+>         if tmp>10:
+>             savelog(1,'CloseRemoteChrome','WhileForceBreak')
+>             common.CapturePic(str(time.strftime('%H%M%S'))+"_CloseRemoteChromeWhileForceBreak")
+>             break

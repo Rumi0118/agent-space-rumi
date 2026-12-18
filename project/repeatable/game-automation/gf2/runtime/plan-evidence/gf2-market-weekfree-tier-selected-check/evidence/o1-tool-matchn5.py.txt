@@ -1,0 +1,21 @@
+# offline: Finder on saved screenshots only. argv: template-basename outfile floor [shot ...]
+import sys
+from sikuli import *
+base = r"<USER-HOME>\AppData\Local\Temp\claude\C--ClaudeCode\66231e7a-5661-4eb7-8809-bf4fbd433dba\scratchpad\o1"
+t = sys.argv[1]; outp = sys.argv[2]; floor = float(sys.argv[3]); shots = sys.argv[4:]
+out = open(base + "\\" + outp, "w")
+for s in shots:
+    try:
+        f = Finder(base + "\\" + s + ".png")
+        f.findAll(Pattern(base + "\\" + t + ".png").similar(floor))
+        res = []
+        while f.hasNext():
+            m = f.next()
+            res.append((m.getScore(), m.getX(), m.getY()))
+        res.sort(reverse=True)
+        top = ["%.5f@(%d,%d)" % r for r in res[:3]]
+        out.write("%s | %s | n=%d | %s\n" % (s, t, len(res), "  ".join(top)))
+    except Exception, e:
+        out.write("%s | %s | ERROR %s\n" % (s, t, e))
+    out.flush()
+out.close()

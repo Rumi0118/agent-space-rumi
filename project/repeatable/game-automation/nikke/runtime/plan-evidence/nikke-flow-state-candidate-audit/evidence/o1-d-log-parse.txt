@@ -1,0 +1,1170 @@
+# o1-d 11 個日期 log 解析（parse-logs.ps1 產生）
+# 規則：_Nikke_Start / _Nikke_End 以子字串比對（Start 其後尚有文字）；Failed: 為含 'Failed:' 的行；savelog 字串為 'HH:MM:SS_<item>_<message>' 整行精確比對（大小寫敏感）
+
+## 2026-10-01  來源=NAS  <NAS-SMB>\OldData\00 Old Game Log\Record\Nikke_2026-10-01_Log.txt
+bytes=32904 lines=618 sha256=85c8639b53a5de5f8c1d73e31f8ea32a39922310de1463addbc1f6c86ac878cb
+_Nikke_Start(substring)=2  _Nikke_End(substring)=2  (anchored-prefix form: Start=2 End=2)
+Failed: total=63
+  top1: 1778040700414.png  x23
+  top2: 1753454523555.png  x8
+  top3: 1753454920453.png  x5
+  top4: 1778550144057.png  x4
+  top5: 1722408019183.png  x2
+savelog 字串字面值出現次數（精確整行；僅列 >0 者；0 次者另計個數）:
+  EnterGame_StartNikkeLauncher  x2
+  EnterGame_StartNikkeLauncherEnter  x2
+  EnterGame_StartGame  x2
+  MoneyBuy_StartDaily  x2
+  MoneyBuy_StartWeekly  x2
+  MoneyBuy_StartMouthly  x2
+  InfinitePass_enter check  x4
+  InfinitePass_Start  x2
+  InfinitePass_check sign  x2
+  Buy_BuyNormal  x1
+  Buy_BuyNormal again  x1
+  Buy_BuyPVP  x1
+  Buy_BuyDiamond  x2
+  Buy_BuyJunk skip  x2
+  Buy_Start  x2
+  GetRewardDefense_GetResourceQuick  x2
+  GetRewardDefense_GetResourceQuick skip  x1
+  GetRewardDefense_Start  x4
+  FrontlineBaseGetHeartPeopleAsk_WhileForceBreak  x1
+  FrontlineBase_GetHeartEnter  x5
+  FrontlineBase_GetHeartStep  x52
+  FrontlineBase_PeopleCheck  x10
+  FrontlineBase_PeopleCheck fail  x42
+  FrontlineBaseGetHeartStep_WhileForceBreak  x4
+  FrontlineBaseRecycleRoom_Start  x2
+  FrontlineBaseRecycleRoom_Elysion start  x2
+  FrontlineBaseRecycleRoom_Missilis start  x2
+  FrontlineBaseRecycleRoom_Tetra start  x2
+  FrontlineBaseRecycleRoom_Pilgirm start  x2
+  FrontlineBaseRecycleRoom_Abnormal start  x2
+  FrontlineBaseRecycleRoom_Att start  x2
+  FrontlineBaseRecycleRoom_Def start  x2
+  FrontlineBaseRecycleRoom_Sup start  x2
+  FrontlineBaseLevelUp_start  x2
+  FrontlineBase_MissionComplete  x2
+  FrontlineBase_Mission-Set-off  x2
+  FrontlineBaseGetHeart_Start  x2
+  Friend_SendGift  x2
+  PVP_GetReward  x2
+  PVP_Rookie  x2
+  PVProokie_WhileForceBreak  x1
+  PVPchampion_Complete  x2
+  PVP_Champion  x2
+  TribeTower_Start  x2
+  SimulationRoomQuick_Start  x2
+  GetReward_GetMail  x2
+  GetReward_GetAchievement  x2
+  InterceptionBOSS_check  x2
+  InterceptionBOSS_Start  x2
+  MissionSpe_skip  x2
+  OpenBox_item not found  x20
+  OpenBox_item check fail  x3
+  OpenBox_item check  x10
+  OpenBox_Not multi select  x10
+  OpenBox_Check  x5
+  OpenBox_SSR confirm  x6
+  PersonalChallenge_Start  x2
+  PersonalChallenge_not detact  x2
+  Balalink_Start  x6
+  BalalinkPostClick_New post, adding  x10
+  BalalinkPostClick_End  x2
+  Balalink_take daily  x2
+  Balalink_take mouthly  x2
+  Balalink_take Balalink x5  x2
+  ExitAPP_Start  x2
+  Nikke_Start. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  x2
+  Nikke_End  x2
+  OpenBox_item box red ball  x2
+  OpenBox_item box red box  x2
+  OpenBox_Recycle item II  x2
+  OpenBox_battery  x2
+  OpenBox_module  x2
+  OpenBox_company weapon  x2
+  OpenBox_skill box 1  x2
+  OpenBox_skill box 2  x2
+  OpenBox_skill box 1 select  x2
+  OpenBox_skill box 2 select  x2
+  OpenBox_skill box 3  x2
+  OpenBox_maintainance box 1  x2
+  OpenBox_maintainance box 2  x2
+  OpenBox_collectibles box  x2
+  OpenBox_sticker box 1  x2
+  OpenBox_sticker box 2  x2
+  OpenBox_sticker draw  x2
+  (其餘 46 個精確字串當日 0 次)
+  [prefix] TribeTower_Enter: * (L749)  x7
+  [prefix] InterceptionBOSS_switch to:* (L894)  x0
+  [prefix] OpenBox_* (L1057)  x88
+  [prefix] BalalinkPostClick_visited: * (L1161)  x16
+  [prefix] BalalinkPostClick_URL: * (L1202)  x32
+  [prefix] Exception_* (L1331)  x0
+
+## 2026-10-02  來源=NAS  <NAS-SMB>\OldData\00 Old Game Log\Record\Nikke_2026-10-02_Log.txt
+bytes=26086 lines=530 sha256=1b4e2dc0da31cd374ee2dde672065f5e75be2ee795c58ce3a558e988c14ffc76
+_Nikke_Start(substring)=2  _Nikke_End(substring)=2  (anchored-prefix form: Start=2 End=2)
+Failed: total=65
+  top1: 1778040700414.png  x22
+  top2: 1753454523555.png  x5
+  top3: 1753454920453.png  x4
+  top4: 1778550144057.png  x4
+  top5: 1778037886190.png  x4
+savelog 字串字面值出現次數（精確整行；僅列 >0 者；0 次者另計個數）:
+  EnterGame_StartNikkeLauncher  x2
+  EnterGame_StartNikkeLauncherEnter  x2
+  EnterGame_StartGame  x2
+  MoneyBuy_StartDaily  x2
+  MoneyBuy_StartWeekly  x2
+  MoneyBuy_StartMouthly  x2
+  InfinitePass_enter check  x4
+  InfinitePass_Start  x2
+  InfinitePass_check sign  x2
+  Buy_BuyNormal  x1
+  Buy_BuyNormal again  x1
+  Buy_BuyPVP  x1
+  Buy_BuyDiamond  x2
+  Buy_BuyJunk skip  x2
+  Buy_Start  x2
+  GetRewardDefense_GetResourceQuick  x2
+  GetRewardDefense_GetResourceQuick skip  x1
+  GetRewardDefense_Start  x4
+  NikkeBaseMission_NikkeBaseMission finish  x3
+  FrontlineBase_GetHeartEnter  x4
+  FrontlineBase_GetHeartStep  x52
+  FrontlineBase_PeopleCheck  x10
+  FrontlineBase_PeopleCheck fail  x42
+  FrontlineBaseGetHeartStep_WhileForceBreak  x4
+  FrontlineBaseRecycleRoom_Start  x2
+  FrontlineBaseRecycleRoom_Elysion start  x2
+  FrontlineBaseRecycleRoom_Missilis start  x2
+  FrontlineBaseRecycleRoom_Tetra start  x2
+  FrontlineBaseRecycleRoom_Pilgirm start  x2
+  FrontlineBaseRecycleRoom_Abnormal start  x2
+  FrontlineBaseRecycleRoom_Att start  x2
+  FrontlineBaseRecycleRoom_Def start  x2
+  FrontlineBaseRecycleRoom_Sup start  x2
+  FrontlineBaseLevelUp_start  x2
+  FrontlineBase_MissionComplete  x2
+  FrontlineBase_Mission-Set-off  x2
+  FrontlineBaseGetHeart_Start  x2
+  Friend_SendGift  x2
+  PVP_GetReward  x2
+  PVP_Rookie  x2
+  PVProokie_WhileForceBreak  x1
+  PVPchampion_Complete  x2
+  PVP_Champion  x2
+  TribeTower_Start  x2
+  SimulationRoomQuick_Start  x2
+  GetReward_GetMail  x2
+  GetReward_GetAchievement  x2
+  InterceptionBOSS_check  x2
+  InterceptionBOSS_Start  x2
+  MissionSpe_Start mission  x1
+  MissionSpe_challenge  x1
+  MissionSpe_new challenge  x1
+  MissionSpe_dailyget  x1
+  MissionSpe_skip  x1
+  OpenBox_item not found  x20
+  OpenBox_item check fail  x2
+  OpenBox_item check  x12
+  OpenBox_multi select item use max  x2
+  OpenBox_Not multi select  x10
+  OpenBox_Check  x7
+  OpenBox_Use  x2
+  OpenBox_SSR confirm  x5
+  PersonalChallenge_Start  x2
+  PersonalChallenge_not detact  x2
+  Balalink_Start  x6
+  BalalinkPostClick_New post, adding  x10
+  BalalinkPostClick_End  x2
+  Balalink_take daily  x2
+  Balalink_take mouthly  x2
+  Balalink_take Balalink x5  x2
+  ExitAPP_Start  x2
+  Nikke_Start. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  x2
+  Nikke_End  x2
+  OpenBox_item box red ball  x2
+  OpenBox_item box red box  x2
+  OpenBox_Recycle item II  x2
+  OpenBox_battery  x2
+  OpenBox_module  x2
+  OpenBox_company weapon  x2
+  OpenBox_skill box 1  x2
+  OpenBox_skill box 2  x2
+  OpenBox_skill box 1 select  x2
+  OpenBox_skill box 2 select  x2
+  OpenBox_skill box 3  x2
+  OpenBox_maintainance box 1  x2
+  OpenBox_maintainance box 2  x2
+  OpenBox_collectibles box  x2
+  OpenBox_sticker box 1  x2
+  OpenBox_sticker box 2  x2
+  OpenBox_sticker draw  x2
+  (其餘 40 個精確字串當日 0 次)
+  [prefix] TribeTower_Enter: * (L749)  x6
+  [prefix] InterceptionBOSS_switch to:* (L894)  x0
+  [prefix] OpenBox_* (L1057)  x94
+  [prefix] BalalinkPostClick_visited: * (L1161)  x10
+  [prefix] BalalinkPostClick_URL: * (L1202)  x23
+  [prefix] Exception_* (L1331)  x0
+
+## 2026-10-03  來源=NAS  <NAS-SMB>\OldData\00 Old Game Log\Record\Nikke_2026-10-03_Log.txt
+bytes=17181 lines=356 sha256=b4a55b31c5b8d859d4a891a4d59b4de6ccc448dc57e593b15b03016a2e56033b
+_Nikke_Start(substring)=2  _Nikke_End(substring)=1  (anchored-prefix form: Start=2 End=1)
+Failed: total=36
+  top1: 1778040700414.png  x10
+  top2: 1753454920453.png  x4
+  top3: 1753454523555.png  x4
+  top4: 1734405466597.png  x3
+  top5: 1753454475275.png  x2
+savelog 字串字面值出現次數（精確整行；僅列 >0 者；0 次者另計個數）:
+  EnterGame_StartNikkeLauncher  x1
+  EnterGame_StartNikkeLauncherEnter  x1
+  EnterGame_StartGame  x1
+  MoneyBuy_StartDaily  x2
+  MoneyBuy_StartWeekly  x2
+  MoneyBuy_StartMouthly  x2
+  InfinitePass_enter check  x2
+  InfinitePass_Start  x1
+  InfinitePass_check sign  x1
+  Buy_BuyNormal  x1
+  Buy_BuyNormal again  x1
+  Buy_BuyPVP  x1
+  Buy_BuyDiamond  x2
+  Buy_BuyJunk skip  x2
+  Buy_Start  x2
+  GetRewardDefense_GetResourceQuick  x2
+  GetRewardDefense_GetResourceQuick skip  x1
+  GetRewardDefense_Start  x4
+  FrontlineBaseGetHeartPeopleAsk_WhileForceBreak  x3
+  FrontlineBase_GetHeartEnter  x7
+  FrontlineBase_GetHeartStep  x52
+  FrontlineBase_PeopleCheck  x10
+  FrontlineBase_PeopleCheck fail  x42
+  FrontlineBaseGetHeartStep_WhileForceBreak  x4
+  FrontlineBaseRecycleRoom_Start  x2
+  FrontlineBaseRecycleRoom_Elysion start  x2
+  FrontlineBaseRecycleRoom_Missilis start  x2
+  FrontlineBaseRecycleRoom_Tetra start  x2
+  FrontlineBaseRecycleRoom_Pilgirm start  x2
+  FrontlineBaseRecycleRoom_Abnormal start  x2
+  FrontlineBaseRecycleRoom_Att start  x2
+  FrontlineBaseRecycleRoom_Def start  x2
+  FrontlineBaseRecycleRoom_Sup start  x2
+  FrontlineBaseLevelUp_start  x1
+  FrontlineBase_MissionComplete  x2
+  FrontlineBase_Mission-Set-off  x2
+  FrontlineBaseGetHeart_Start  x2
+  Friend_SendGift  x2
+  PVP_GetReward  x2
+  PVP_Rookie  x2
+  PVProokie_WhileForceBreak  x1
+  PVP_Champion  x2
+  TribeTower_Start  x2
+  SimulationRoomQuick_Start  x2
+  GetReward_GetMail  x1
+  GetReward_GetAchievement  x1
+  InterceptionBOSS_check  x2
+  InterceptionBOSS_Start  x2
+  MissionSpe_Start mission  x1
+  MissionSpe_challenge  x1
+  MissionSpe_dailyget  x1
+  OpenBox_item not found  x10
+  OpenBox_item check fail  x2
+  OpenBox_item check  x5
+  OpenBox_multi select item use max  x1
+  OpenBox_Not multi select  x4
+  OpenBox_Check  x4
+  OpenBox_Use  x1
+  OpenBox_SSR confirm  x1
+  PersonalChallenge_Start  x1
+  PersonalChallenge_not detact  x1
+  Balalink_Start  x3
+  BalalinkPostClick_New post, adding  x5
+  BalalinkPostClick_End  x1
+  Balalink_take daily  x1
+  Balalink_take mouthly  x1
+  Balalink_take Balalink x5  x1
+  ExitAPP_Start  x1
+  Nikke_Start. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  x2
+  Nikke_End  x1
+  OpenBox_item box red ball  x1
+  OpenBox_item box red box  x1
+  OpenBox_Recycle item II  x1
+  OpenBox_battery  x1
+  OpenBox_module  x1
+  OpenBox_company weapon  x1
+  OpenBox_skill box 1  x1
+  OpenBox_skill box 2  x1
+  OpenBox_skill box 1 select  x1
+  OpenBox_skill box 2 select  x1
+  OpenBox_skill box 3  x1
+  OpenBox_maintainance box 1  x1
+  OpenBox_maintainance box 2  x1
+  OpenBox_collectibles box  x1
+  OpenBox_sticker box 1  x1
+  OpenBox_sticker box 2  x1
+  OpenBox_sticker draw  x1
+  (其餘 43 個精確字串當日 0 次)
+  [prefix] TribeTower_Enter: * (L749)  x7
+  [prefix] InterceptionBOSS_switch to:* (L894)  x0
+  [prefix] OpenBox_* (L1057)  x45
+  [prefix] BalalinkPostClick_visited: * (L1161)  x5
+  [prefix] BalalinkPostClick_URL: * (L1202)  x11
+  [prefix] Exception_* (L1331)  x0
+
+## 2026-10-04  來源=NAS  <NAS-SMB>\OldData\00 Old Game Log\Record\Nikke_2026-10-04_Log.txt
+bytes=27988 lines=562 sha256=6e1751a351d39df77d2f15f6711dcae7e839312453efdc91f55ab2f3ffdddd0b
+_Nikke_Start(substring)=2  _Nikke_End(substring)=2  (anchored-prefix form: Start=2 End=2)
+Failed: total=64
+  top1: 1778040700414.png  x22
+  top2: 1753454523555.png  x5
+  top3: 1778550144057.png  x4
+  top4: 1753454920453.png  x4
+  top5: 1777976182280.png  x2
+savelog 字串字面值出現次數（精確整行；僅列 >0 者；0 次者另計個數）:
+  EnterGame_StartNikkeLauncher  x2
+  EnterGame_StartNikkeLauncherEnter  x2
+  EnterGame_StartGame  x2
+  MoneyBuy_StartDaily  x2
+  MoneyBuy_StartWeekly  x2
+  MoneyBuy_StartMouthly  x2
+  InfinitePass_enter check  x4
+  InfinitePass_Start  x2
+  InfinitePass_check sign  x2
+  Buy_BuyNormal  x1
+  Buy_BuyNormal again  x1
+  Buy_BuyPVP  x1
+  Buy_BuyDiamond  x2
+  Buy_BuyJunk skip  x2
+  Buy_Start  x2
+  GetRewardDefense_GetResourceQuick  x2
+  GetRewardDefense_GetResourceQuick skip  x1
+  GetRewardDefense_Start  x4
+  NikkeBaseMission_NikkeBaseMission finish  x3
+  FrontlineBaseGetHeartPeopleAsk_WhileForceBreak  x1
+  FrontlineBase_GetHeartEnter  x5
+  FrontlineBase_GetHeartStep  x52
+  FrontlineBase_PeopleCheck  x10
+  FrontlineBase_PeopleCheck fail  x42
+  FrontlineBaseGetHeartStep_WhileForceBreak  x4
+  FrontlineBaseRecycleRoom_Start  x2
+  FrontlineBaseRecycleRoom_Elysion start  x2
+  FrontlineBaseRecycleRoom_Missilis start  x2
+  FrontlineBaseRecycleRoom_Tetra start  x2
+  FrontlineBaseRecycleRoom_Pilgirm start  x2
+  FrontlineBaseRecycleRoom_Abnormal start  x2
+  FrontlineBaseRecycleRoom_Att start  x2
+  FrontlineBaseRecycleRoom_Def start  x2
+  FrontlineBaseRecycleRoom_Sup start  x2
+  FrontlineBaseLevelUp_start  x2
+  FrontlineBase_MissionComplete  x2
+  FrontlineBase_Mission-Set-off  x2
+  FrontlineBaseGetHeart_Start  x2
+  Friend_SendGift  x2
+  PVP_GetReward  x2
+  PVP_Rookie  x2
+  PVProokie_WhileForceBreak  x1
+  PVP_Champion  x2
+  TribeTower_Start  x2
+  SimulationRoomQuick_Start  x2
+  GetReward_GetMail  x2
+  GetReward_GetAchievement  x2
+  InterceptionBOSS_check  x2
+  InterceptionBOSS_Start  x2
+  MissionSpe_Start mission  x2
+  MissionSpe_mission not run  x1
+  MissionSpe_challenge  x2
+  MissionSpe_dailyget  x2
+  OpenBox_item not found  x18
+  OpenBox_item check fail  x4
+  OpenBox_item check  x12
+  OpenBox_multi select item use max  x2
+  OpenBox_Not multi select  x10
+  OpenBox_Check  x8
+  OpenBox_Use  x2
+  OpenBox_SSR confirm  x4
+  PersonalChallenge_Start  x2
+  PersonalChallenge_not detact  x2
+  Balalink_Start  x6
+  BalalinkPostClick_New post, adding  x10
+  BalalinkPostClick_End  x2
+  Balalink_take daily  x2
+  Balalink_take mouthly  x2
+  Balalink_take Balalink x5  x2
+  ExitAPP_Start  x2
+  Nikke_Start. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  x2
+  Nikke_End  x2
+  OpenBox_item box red ball  x2
+  OpenBox_item box red box  x2
+  OpenBox_Recycle item II  x2
+  OpenBox_battery  x2
+  OpenBox_module  x2
+  OpenBox_company weapon  x2
+  OpenBox_skill box 1  x2
+  OpenBox_skill box 2  x2
+  OpenBox_skill box 1 select  x2
+  OpenBox_skill box 2 select  x2
+  OpenBox_skill box 3  x2
+  OpenBox_maintainance box 1  x2
+  OpenBox_maintainance box 2  x2
+  OpenBox_collectibles box  x2
+  OpenBox_sticker box 1  x2
+  OpenBox_sticker box 2  x2
+  OpenBox_sticker draw  x2
+  (其餘 41 個精確字串當日 0 次)
+  [prefix] TribeTower_Enter: * (L749)  x15
+  [prefix] InterceptionBOSS_switch to:* (L894)  x0
+  [prefix] OpenBox_* (L1057)  x94
+  [prefix] BalalinkPostClick_visited: * (L1161)  x12
+  [prefix] BalalinkPostClick_URL: * (L1202)  x25
+  [prefix] Exception_* (L1331)  x0
+
+## 2026-10-05  來源=NAS  <NAS-SMB>\OldData\00 Old Game Log\Record\Nikke_2026-10-05_Log.txt
+bytes=47214 lines=935 sha256=7e9473f0371804b4bcdb1bc17ccb0888617ff9e548f54de73aa761fc544a97f9
+_Nikke_Start(substring)=3  _Nikke_End(substring)=2  (anchored-prefix form: Start=3 End=2)
+Failed: total=156
+  top1: 1778040700414.png  x20
+  top2: 1743134065643.png  x14
+  top3: P(1734403843576.png) S: 0.8  x14
+  top4: 1753454523555.png  x14
+  top5: 1780481669791.png  x14
+savelog 字串字面值出現次數（精確整行；僅列 >0 者；0 次者另計個數）:
+  EnterGame_StartNikkeLauncher  x5
+  EnterGame_StartNikkeLauncherEnter  x4
+  EnterGame_StartGame  x6
+  BackTitle_WhileForceBreak  x1
+  MoneyBuy_StartDaily  x3
+  MoneyBuy_StartWeekly  x3
+  MoneyBuy_StartMouthly  x3
+  InfinitePass_enter fail  x1
+  InfinitePass_enter check  x4
+  InfinitePass_Start  x3
+  InfinitePass_check sign  x2
+  Buy_BuyNormal  x1
+  Buy_BuyNormal again  x1
+  Buy_BuyPVP  x1
+  Buy_BuyDiamond  x3
+  Buy_BuyJunk skip  x3
+  Buy_Start  x3
+  GetRewardDefense_GetResourceQuick  x3
+  GetRewardDefense_GetResourceQuick skip  x2
+  GetRewardDefense_Start  x6
+  NikkeBaseMission_NikkeBaseMission finish  x7
+  FrontlineBase_GetHeartEnter  x7
+  FrontlineBase_GetHeartStep  x78
+  FrontlineBase_PeopleCheck  x10
+  FrontlineBase_PeopleCheck fail  x68
+  FrontlineBaseGetHeartStep_WhileForceBreak  x6
+  FrontlineBaseRecycleRoom_Start  x3
+  FrontlineBaseRecycleRoom_Elysion start  x3
+  FrontlineBaseRecycleRoom_Missilis start  x3
+  FrontlineBaseRecycleRoom_Tetra start  x3
+  FrontlineBaseRecycleRoom_Pilgirm start  x3
+  FrontlineBaseRecycleRoom_Abnormal start  x3
+  FrontlineBaseRecycleRoom_Att start  x3
+  FrontlineBaseRecycleRoom_Def start  x3
+  FrontlineBaseRecycleRoom_Sup start  x3
+  FrontlineBaseLevelUp_start  x3
+  FrontlineBase_MissionComplete  x3
+  FrontlineBase_Mission-Set-off  x3
+  FrontlineBaseGetHeart_Start  x3
+  Friend_SendGift  x3
+  PVP_GetReward  x3
+  PVP_Rookie  x3
+  PVProokie_WhileForceBreak  x1
+  PVP_Champion  x3
+  FinishBattle_WhileForceBreak  x5
+  TribeTower_Start  x3
+  SimulationRoomQuick_Start  x3
+  GetReward_GetMail  x3
+  GetReward_GetAchievement  x3
+  InterceptionBOSS_check  x3
+  InterceptionBOSS_Start  x3
+  MissionSpe_Start mission  x3
+  MissionSpe_mission not run  x2
+  MissionSpe_challenge  x3
+  MissionSpe_new challenge  x1
+  MissionSpe_dailyget  x3
+  OpenBox_item not found  x32
+  OpenBox_item check fail  x5
+  OpenBox_item check  x14
+  OpenBox_multi select item use max  x1
+  OpenBox_Not multi select  x13
+  OpenBox_Check  x3
+  OpenBox_Use  x1
+  OpenBox_SSR confirm  x11
+  PersonalChallenge_Start  x3
+  PersonalChallenge_not detact  x3
+  Balalink_Start  x6
+  BalalinkPostClick_New post, adding  x10
+  BalalinkPostClick_End  x2
+  Balalink_take daily  x2
+  Balalink_take mouthly  x2
+  Balalink_take Balalink x5  x2
+  ExitAPP_Start  x3
+  Nikke_Start. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  x3
+  Nikke_End  x2
+  OpenBox_item box red ball  x3
+  OpenBox_item box red box  x3
+  OpenBox_Recycle item II  x3
+  OpenBox_battery  x3
+  OpenBox_module  x3
+  OpenBox_company weapon  x3
+  OpenBox_skill box 1  x3
+  OpenBox_skill box 2  x3
+  OpenBox_skill box 1 select  x3
+  OpenBox_skill box 2 select  x3
+  OpenBox_skill box 3  x3
+  OpenBox_maintainance box 1  x3
+  OpenBox_maintainance box 2  x3
+  OpenBox_collectibles box  x3
+  OpenBox_sticker box 1  x3
+  OpenBox_sticker box 2  x3
+  OpenBox_sticker draw  x3
+  (其餘 38 個精確字串當日 0 次)
+  [prefix] TribeTower_Enter: * (L749)  x8
+  [prefix] InterceptionBOSS_switch to:* (L894)  x0
+  [prefix] OpenBox_* (L1057)  x131
+  [prefix] BalalinkPostClick_visited: * (L1161)  x11
+  [prefix] BalalinkPostClick_URL: * (L1202)  x22
+  [prefix] Exception_* (L1331)  x1
+
+## 2026-10-06  來源=NAS  <NAS-SMB>\OldData\00 Old Game Log\Record\Nikke_2026-10-06_Log.txt
+bytes=25972 lines=528 sha256=864878527bda850b7897ed128f468949bd48c22f0098b05d6dfbd34cf0150973
+_Nikke_Start(substring)=2  _Nikke_End(substring)=2  (anchored-prefix form: Start=2 End=2)
+Failed: total=55
+  top1: 1778040700414.png  x21
+  top2: 1753454523555.png  x5
+  top3: 1753454920453.png  x4
+  top4: 1778550144057.png  x4
+  top5: 1722408019183.png  x2
+savelog 字串字面值出現次數（精確整行；僅列 >0 者；0 次者另計個數）:
+  EnterGame_StartNikkeLauncher  x3
+  EnterGame_StartNikkeLauncherEnter  x3
+  EnterGame_StartGame  x3
+  BackTitle_WhileForceBreak  x1
+  MoneyBuy_StartDaily  x2
+  MoneyBuy_StartWeekly  x2
+  MoneyBuy_StartMouthly  x2
+  InfinitePass_enter check  x4
+  InfinitePass_Start  x2
+  InfinitePass_check sign  x2
+  Buy_BuyNormal  x1
+  Buy_BuyNormal again  x1
+  Buy_BuyPVP  x1
+  Buy_BuyDiamond  x2
+  Buy_BuyJunk  x1
+  Buy_BuyJunk skip  x1
+  Buy_Start  x2
+  GetRewardDefense_GetResourceQuick  x2
+  GetRewardDefense_GetResourceQuick skip  x1
+  GetRewardDefense_Start  x4
+  NikkeBaseMission_NikkeBaseMission finish  x3
+  FrontlineBase_GetHeartEnter  x4
+  FrontlineBase_GetHeartStep  x52
+  FrontlineBase_PeopleCheck  x10
+  FrontlineBase_PeopleCheck fail  x42
+  FrontlineBaseGetHeartStep_WhileForceBreak  x4
+  FrontlineBaseRecycleRoom_Start  x2
+  FrontlineBaseRecycleRoom_Elysion start  x2
+  FrontlineBaseRecycleRoom_Missilis start  x2
+  FrontlineBaseRecycleRoom_Tetra start  x2
+  FrontlineBaseRecycleRoom_Pilgirm start  x2
+  FrontlineBaseRecycleRoom_Abnormal start  x2
+  FrontlineBaseRecycleRoom_Att start  x2
+  FrontlineBaseRecycleRoom_Def start  x2
+  FrontlineBaseRecycleRoom_Sup start  x2
+  FrontlineBaseLevelUp_start  x2
+  FrontlineBase_MissionComplete  x2
+  FrontlineBase_Mission-Set-off  x2
+  FrontlineBaseGetHeart_Start  x2
+  Friend_SendGift  x2
+  PVP_GetReward  x2
+  PVP_Rookie  x2
+  PVProokie_WhileForceBreak  x1
+  PVP_Champion  x2
+  TribeTower_Start  x2
+  SimulationRoomQuick_Start  x2
+  SimulationRoomQuick_BIOS update reset  x1
+  GetReward_GetMail  x2
+  GetReward_GetAchievement  x2
+  InterceptionBOSS_Tuesday Skip  x2
+  MissionSpe_Start mission  x2
+  MissionSpe_mission not run  x1
+  MissionSpe_challenge  x2
+  MissionSpe_dailyget  x2
+  OpenBox_item not found  x21
+  OpenBox_item check fail  x2
+  OpenBox_item check  x11
+  OpenBox_multi select item use max  x1
+  OpenBox_Not multi select  x10
+  OpenBox_Check  x4
+  OpenBox_Use  x1
+  OpenBox_SSR confirm  x7
+  PersonalChallenge_Start  x2
+  PersonalChallenge_not detact  x2
+  Balalink_Start  x6
+  BalalinkPostClick_New post, adding  x10
+  BalalinkPostClick_End  x2
+  Balalink_take daily  x2
+  Balalink_take mouthly  x2
+  Balalink_take Balalink x5  x2
+  ExitAPP_Start  x3
+  Nikke_Start. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  x2
+  Nikke_End  x2
+  OpenBox_item box red ball  x2
+  OpenBox_item box red box  x2
+  OpenBox_Recycle item II  x2
+  OpenBox_battery  x2
+  OpenBox_module  x2
+  OpenBox_company weapon  x2
+  OpenBox_skill box 1  x2
+  OpenBox_skill box 2  x2
+  OpenBox_skill box 1 select  x2
+  OpenBox_skill box 2 select  x2
+  OpenBox_skill box 3  x2
+  OpenBox_maintainance box 1  x2
+  OpenBox_maintainance box 2  x2
+  OpenBox_collectibles box  x2
+  OpenBox_sticker box 1  x2
+  OpenBox_sticker box 2  x2
+  OpenBox_sticker draw  x2
+  (其餘 40 個精確字串當日 0 次)
+  [prefix] TribeTower_Enter: * (L749)  x7
+  [prefix] InterceptionBOSS_switch to:* (L894)  x0
+  [prefix] OpenBox_* (L1057)  x91
+  [prefix] BalalinkPostClick_visited: * (L1161)  x12
+  [prefix] BalalinkPostClick_URL: * (L1202)  x24
+  [prefix] Exception_* (L1331)  x0
+
+## 2026-10-07  來源=NAS  <NAS-SMB>\OldData\00 Old Game Log\Record\Nikke_2026-10-07_Log.txt
+bytes=31332 lines=609 sha256=24b9dadc8e7d5f232272dcab14fa731870c89f7a4ec1a9148c74d90c74725e59
+_Nikke_Start(substring)=2  _Nikke_End(substring)=2  (anchored-prefix form: Start=2 End=2)
+Failed: total=75
+  top1: 1778040700414.png  x32
+  top2: 1753454523555.png  x5
+  top3: 1778037886190.png  x5
+  top4: 1753454920453.png  x4
+  top5: 1778550144057.png  x4
+savelog 字串字面值出現次數（精確整行；僅列 >0 者；0 次者另計個數）:
+  EnterGame_StartNikkeLauncher  x3
+  EnterGame_StartNikkeLauncherEnter  x3
+  EnterGame_StartGame  x3
+  BackTitle_WhileForceBreak  x1
+  MoneyBuy_StartDaily  x2
+  MoneyBuy_StartWeekly  x2
+  MoneyBuy_StartMouthly  x2
+  InfinitePass_enter check  x4
+  InfinitePass_Start  x2
+  InfinitePass_check sign  x2
+  Buy_BuyNormal  x1
+  Buy_BuyNormal again  x1
+  Buy_BuyPVP  x1
+  Buy_BuyDiamond  x2
+  Buy_BuyJunk skip  x2
+  Buy_Start  x2
+  GetRewardDefense_GetResourceQuick  x2
+  GetRewardDefense_GetResourceQuick skip  x1
+  GetRewardDefense_Start  x4
+  NikkeBaseMission_NikkeBaseMission finish  x3
+  FrontlineBase_GetHeartEnter  x4
+  FrontlineBase_GetHeartStep  x52
+  FrontlineBase_PeopleCheck  x10
+  FrontlineBase_PeopleCheck fail  x42
+  FrontlineBaseGetHeartStep_WhileForceBreak  x4
+  FrontlineBaseRecycleRoom_Start  x2
+  FrontlineBaseRecycleRoom_Elysion start  x2
+  FrontlineBaseRecycleRoom_Missilis start  x2
+  FrontlineBaseRecycleRoom_Tetra start  x2
+  FrontlineBaseRecycleRoom_Pilgirm start  x2
+  FrontlineBaseRecycleRoom_Abnormal start  x2
+  FrontlineBaseRecycleRoom_Att start  x2
+  FrontlineBaseRecycleRoom_Def start  x2
+  FrontlineBaseRecycleRoom_Sup start  x2
+  FrontlineBaseLevelUp_start  x2
+  FrontlineBase_MissionComplete  x2
+  FrontlineBase_Mission-Set-off  x2
+  FrontlineBaseGetHeart_Start  x2
+  Friend_SendGift  x2
+  PVP_GetReward  x2
+  PVP_Rookie  x2
+  PVProokie_WhileForceBreak  x1
+  PVP_Champion  x2
+  TribeTower_Start  x2
+  SimulationRoomQuick_Start  x2
+  GetReward_GetMail  x2
+  GetReward_GetAchievement  x2
+  InterceptionBOSS_check  x2
+  InterceptionBOSS_Start  x2
+  MissionSpe_Start mission  x2
+  MissionSpe_mission not run  x1
+  MissionSpe_challenge  x2
+  MissionSpe_dailyget  x2
+  OpenBox_item not found  x19
+  OpenBox_item check fail  x4
+  OpenBox_item check  x11
+  OpenBox_multi select item use max  x1
+  OpenBox_Not multi select  x10
+  OpenBox_Check  x5
+  OpenBox_Use  x1
+  OpenBox_SSR confirm  x6
+  PersonalChallenge_Start  x2
+  PersonalChallenge_not detact  x2
+  Balalink_Start  x6
+  BalalinkPostClick_New post, adding  x10
+  BalalinkPostClick_End  x2
+  Balalink_take daily  x2
+  Balalink_take mouthly  x2
+  Balalink_take Balalink x5  x2
+  ExitAPP_Start  x3
+  Nikke_Start. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  x2
+  Nikke_End  x2
+  OpenBox_item box red ball  x2
+  OpenBox_item box red box  x2
+  OpenBox_Recycle item II  x2
+  OpenBox_battery  x2
+  OpenBox_module  x2
+  OpenBox_company weapon  x2
+  OpenBox_skill box 1  x2
+  OpenBox_skill box 2  x2
+  OpenBox_skill box 1 select  x2
+  OpenBox_skill box 2 select  x2
+  OpenBox_skill box 3  x2
+  OpenBox_maintainance box 1  x2
+  OpenBox_maintainance box 2  x2
+  OpenBox_collectibles box  x2
+  OpenBox_sticker box 1  x2
+  OpenBox_sticker box 2  x2
+  OpenBox_sticker draw  x2
+  (其餘 41 個精確字串當日 0 次)
+  [prefix] TribeTower_Enter: * (L749)  x9
+  [prefix] InterceptionBOSS_switch to:* (L894)  x0
+  [prefix] OpenBox_* (L1057)  x91
+  [prefix] BalalinkPostClick_visited: * (L1161)  x17
+  [prefix] BalalinkPostClick_URL: * (L1202)  x35
+  [prefix] Exception_* (L1331)  x0
+
+## 2026-10-08  來源=NAS  <NAS-SMB>\OldData\00 Old Game Log\Record\Nikke_2026-10-08_Log.txt
+bytes=11575 lines=238 sha256=b69e461cbf461b811a148cffd432192fd08e15edf7ce654bb6e02fefe21d87f2
+_Nikke_Start(substring)=1  _Nikke_End(substring)=1  (anchored-prefix form: Start=1 End=1)
+Failed: total=30
+  top1: 1778040700414.png  x12
+  top2: 1753454523555.png  x2
+  top3: 1753454920453.png  x2
+  top4: 1778550144057.png  x2
+  top5: 1778037886190.png  x2
+savelog 字串字面值出現次數（精確整行；僅列 >0 者；0 次者另計個數）:
+  EnterGame_StartNikkeLauncher  x1
+  EnterGame_StartNikkeLauncherEnter  x1
+  EnterGame_StartGame  x1
+  MoneyBuy_StartDaily  x1
+  MoneyBuy_StartWeekly  x1
+  MoneyBuy_StartMouthly  x1
+  InfinitePass_enter check  x2
+  InfinitePass_Start  x1
+  InfinitePass_check sign  x1
+  Buy_BuyNormal  x1
+  Buy_BuyNormal again  x1
+  Buy_BuyPVP  x1
+  Buy_BuyDiamond  x1
+  Buy_BuyJunk skip  x1
+  Buy_Start  x1
+  GetRewardDefense_GetResourceQuick  x1
+  GetRewardDefense_Start  x2
+  FrontlineBase_GetHeartEnter  x2
+  FrontlineBase_GetHeartStep  x26
+  FrontlineBase_PeopleCheck  x10
+  FrontlineBase_PeopleCheck fail  x16
+  FrontlineBaseGetHeartStep_WhileForceBreak  x2
+  FrontlineBaseRecycleRoom_Start  x1
+  FrontlineBaseRecycleRoom_Elysion start  x1
+  FrontlineBaseRecycleRoom_Missilis start  x1
+  FrontlineBaseRecycleRoom_Tetra start  x1
+  FrontlineBaseRecycleRoom_Pilgirm start  x1
+  FrontlineBaseRecycleRoom_Abnormal start  x1
+  FrontlineBaseRecycleRoom_Att start  x1
+  FrontlineBaseRecycleRoom_Def start  x1
+  FrontlineBaseRecycleRoom_Sup start  x1
+  FrontlineBaseLevelUp_start  x1
+  FrontlineBase_MissionComplete  x1
+  FrontlineBase_Mission-Set-off  x1
+  FrontlineBaseGetHeart_Start  x1
+  Friend_SendGift  x1
+  PVP_GetReward  x1
+  PVP_Rookie  x1
+  PVProokie_WhileForceBreak  x1
+  PVP_Champion  x1
+  FinishBattle_WhileForceBreak  x2
+  TribeTower_Start  x1
+  SimulationRoomQuick_Start  x1
+  GetReward_GetMail  x1
+  GetReward_GetAchievement  x1
+  InterceptionBOSS_check  x1
+  InterceptionBOSS_Start  x1
+  MissionSpe_skip  x1
+  OpenBox_item not found  x12
+  OpenBox_item check fail  x1
+  OpenBox_item check  x4
+  OpenBox_Not multi select  x4
+  OpenBox_Check  x2
+  OpenBox_SSR confirm  x2
+  PersonalChallenge_Start  x1
+  PersonalChallenge_not detact  x1
+  Balalink_Start  x3
+  BalalinkPostClick_New post, adding  x5
+  BalalinkPostClick_End  x1
+  Balalink_take daily  x1
+  Balalink_take mouthly  x1
+  Balalink_take Balalink x5  x1
+  ExitAPP_Start  x1
+  Nikke_Start. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  x1
+  Nikke_End  x1
+  OpenBox_item box red ball  x1
+  OpenBox_item box red box  x1
+  OpenBox_Recycle item II  x1
+  OpenBox_battery  x1
+  OpenBox_module  x1
+  OpenBox_company weapon  x1
+  OpenBox_skill box 1  x1
+  OpenBox_skill box 2  x1
+  OpenBox_skill box 1 select  x1
+  OpenBox_skill box 2 select  x1
+  OpenBox_skill box 3  x1
+  OpenBox_maintainance box 1  x1
+  OpenBox_maintainance box 2  x1
+  OpenBox_collectibles box  x1
+  OpenBox_sticker box 1  x1
+  OpenBox_sticker box 2  x1
+  OpenBox_sticker draw  x1
+  (其餘 48 個精確字串當日 0 次)
+  [prefix] TribeTower_Enter: * (L749)  x3
+  [prefix] InterceptionBOSS_switch to:* (L894)  x0
+  [prefix] OpenBox_* (L1057)  x42
+  [prefix] BalalinkPostClick_visited: * (L1161)  x6
+  [prefix] BalalinkPostClick_URL: * (L1202)  x13
+  [prefix] Exception_* (L1331)  x0
+
+## 2026-10-09  來源=NAS  <NAS-SMB>\OldData\00 Old Game Log\Record\Nikke_2026-10-09_Log.txt
+bytes=20183 lines=414 sha256=f0a91bdaf9f5cb0138dde89bd19f0b8e77bd8d3b151ba318e82cf46717a123a1
+_Nikke_Start(substring)=2  _Nikke_End(substring)=1  (anchored-prefix form: Start=2 End=1)
+Failed: total=35
+  top1: 1753454523555.png  x8
+  top2: 1778040700414.png  x7
+  top3: 1753454920453.png  x6
+  top4: 1753454475275.png  x2
+  top5: 1778550144057.png  x2
+savelog 字串字面值出現次數（精確整行；僅列 >0 者；0 次者另計個數）:
+  EnterGame_StartNikkeLauncher  x2
+  EnterGame_StartNikkeLauncherEnter  x2
+  EnterGame_StartGame  x2
+  MoneyBuy_StartDaily  x2
+  MoneyBuy_StartWeekly  x2
+  MoneyBuy_StartMouthly  x2
+  InfinitePass_enter check  x2
+  InfinitePass_Start  x1
+  InfinitePass_check sign  x1
+  Buy_BuyNormal  x1
+  Buy_BuyNormal again  x1
+  Buy_BuyPVP  x1
+  Buy_BuyDiamond  x2
+  Buy_BuyJunk skip  x2
+  Buy_Start  x2
+  GetRewardDefense_GetResourceQuick  x2
+  GetRewardDefense_GetResourceQuick skip  x1
+  GetRewardDefense_Start  x4
+  NikkeBaseMission_NikkeBaseMission finish  x3
+  FrontlineBaseGetHeartPeopleAsk_WhileForceBreak  x1
+  FrontlineBase_GetHeartEnter  x5
+  FrontlineBase_GetHeartStep  x52
+  FrontlineBase_PeopleCheck  x10
+  FrontlineBase_PeopleCheck fail  x42
+  FrontlineBaseGetHeartStep_WhileForceBreak  x4
+  FrontlineBaseRecycleRoom_Start  x2
+  FrontlineBaseRecycleRoom_Elysion start  x2
+  FrontlineBaseRecycleRoom_Missilis start  x2
+  FrontlineBaseRecycleRoom_Tetra start  x2
+  FrontlineBaseRecycleRoom_Pilgirm start  x2
+  FrontlineBaseRecycleRoom_Abnormal start  x2
+  FrontlineBaseRecycleRoom_Att start  x2
+  FrontlineBaseRecycleRoom_Def start  x2
+  FrontlineBaseRecycleRoom_Sup start  x2
+  FrontlineBaseLevelUp_start  x1
+  FrontlineBase_MissionComplete  x2
+  FrontlineBase_Mission-Set-off  x2
+  FrontlineBaseGetHeart_Start  x2
+  Friend_SendGift  x2
+  PVP_GetReward  x2
+  PVP_Rookie  x2
+  PVProokie_WhileForceBreak  x1
+  PVP_Champion  x2
+  TribeTower_Start  x2
+  SimulationRoomQuick_Start  x2
+  GetReward_GetMail  x2
+  GetReward_GetAchievement  x2
+  InterceptionBOSS_check  x2
+  InterceptionBOSS_Start  x2
+  MissionSpe_skip  x1
+  OpenBox_item not found  x8
+  OpenBox_item check fail  x2
+  OpenBox_item check  x7
+  OpenBox_multi select item use max  x1
+  OpenBox_Not multi select  x6
+  OpenBox_Check  x5
+  OpenBox_Use  x1
+  OpenBox_SSR confirm  x2
+  PersonalChallenge_Start  x1
+  PersonalChallenge_not detact  x1
+  Balalink_Start  x3
+  BalalinkPostClick_New post, adding  x5
+  BalalinkPostClick_End  x1
+  Balalink_take daily  x1
+  Balalink_take mouthly  x1
+  Balalink_take Balalink x5  x1
+  ExitAPP_Start  x1
+  Nikke_Start. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  x2
+  Nikke_End  x1
+  OpenBox_item box red ball  x1
+  OpenBox_item box red box  x1
+  OpenBox_Recycle item II  x1
+  OpenBox_battery  x1
+  OpenBox_module  x1
+  OpenBox_company weapon  x1
+  OpenBox_skill box 1  x1
+  OpenBox_skill box 2  x1
+  OpenBox_skill box 1 select  x1
+  OpenBox_skill box 2 select  x1
+  OpenBox_skill box 3  x1
+  OpenBox_maintainance box 1  x1
+  OpenBox_maintainance box 2  x1
+  OpenBox_collectibles box  x1
+  OpenBox_sticker box 1  x1
+  OpenBox_sticker box 2  x1
+  OpenBox_sticker draw  x1
+  (其餘 44 個精確字串當日 0 次)
+  [prefix] TribeTower_Enter: * (L749)  x6
+  [prefix] InterceptionBOSS_switch to:* (L894)  x0
+  [prefix] OpenBox_* (L1057)  x49
+  [prefix] BalalinkPostClick_visited: * (L1161)  x4
+  [prefix] BalalinkPostClick_URL: * (L1202)  x8
+  [prefix] Exception_* (L1331)  x0
+
+## 2026-10-10  來源=local(0AutoLog)  <DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Nikke_2026-10-10_Log.txt
+bytes=25037 lines=512 sha256=15b5221b445e97e7fc5222cab644799d06fdb0279463878c7d6aa56abdc35bdc
+_Nikke_Start(substring)=2  _Nikke_End(substring)=2  (anchored-prefix form: Start=2 End=2)
+Failed: total=51
+  top1: 1778040700414.png  x20
+  top2: 1753454920453.png  x4
+  top3: 1753454523555.png  x4
+  top4: 1778550144057.png  x4
+  top5: 1722408019183.png  x2
+savelog 字串字面值出現次數（精確整行；僅列 >0 者；0 次者另計個數）:
+  EnterGame_StartNikkeLauncher  x2
+  EnterGame_StartNikkeLauncherEnter  x2
+  EnterGame_StartGame  x2
+  MoneyBuy_StartDaily  x2
+  MoneyBuy_StartWeekly  x2
+  MoneyBuy_StartMouthly  x2
+  InfinitePass_enter check  x4
+  InfinitePass_Start  x2
+  InfinitePass_check sign  x2
+  Buy_BuyNormal  x1
+  Buy_BuyNormal again  x1
+  Buy_BuyPVP  x1
+  Buy_BuyDiamond  x1
+  Buy_BuyDiamond skip  x1
+  Buy_BuyJunk skip  x2
+  Buy_Start  x2
+  GetRewardDefense_GetResourceQuick  x2
+  GetRewardDefense_GetResourceQuick skip  x1
+  GetRewardDefense_Start  x4
+  NikkeBaseMission_NikkeBaseMission finish  x3
+  FrontlineBase_GetHeartEnter  x4
+  FrontlineBase_GetHeartStep  x52
+  FrontlineBase_PeopleCheck  x10
+  FrontlineBase_PeopleCheck fail  x42
+  FrontlineBaseGetHeartStep_WhileForceBreak  x4
+  FrontlineBaseRecycleRoom_Start  x2
+  FrontlineBaseRecycleRoom_Elysion start  x2
+  FrontlineBaseRecycleRoom_Missilis start  x2
+  FrontlineBaseRecycleRoom_Tetra start  x2
+  FrontlineBaseRecycleRoom_Pilgirm start  x2
+  FrontlineBaseRecycleRoom_Abnormal start  x2
+  FrontlineBaseRecycleRoom_Att start  x2
+  FrontlineBaseRecycleRoom_Def start  x2
+  FrontlineBaseRecycleRoom_Sup start  x2
+  FrontlineBaseLevelUp_start  x2
+  FrontlineBase_MissionComplete  x2
+  FrontlineBase_Mission-Set-off  x2
+  FrontlineBaseGetHeart_Start  x2
+  Friend_SendGift  x2
+  PVP_GetReward  x2
+  PVP_Rookie  x2
+  PVProokie_WhileForceBreak  x1
+  PVP_Champion  x2
+  TribeTower_Start  x2
+  SimulationRoomQuick_Start  x2
+  GetReward_GetMail  x2
+  GetReward_GetAchievement  x2
+  InterceptionBOSS_check  x2
+  InterceptionBOSS_Start  x2
+  MissionSpe_skip  x2
+  OpenBox_item not found  x20
+  OpenBox_item check fail  x4
+  OpenBox_item check  x10
+  OpenBox_Not multi select  x10
+  OpenBox_Check  x5
+  OpenBox_SSR confirm  x5
+  PersonalChallenge_Start  x2
+  PersonalChallenge_not detact  x2
+  Balalink_Start  x6
+  BalalinkPostClick_New post, adding  x10
+  BalalinkPostClick_End  x2
+  Balalink_take daily  x2
+  Balalink_take mouthly  x2
+  Balalink_take Balalink x5  x2
+  ExitAPP_Start  x2
+  Nikke_Start. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  x2
+  Nikke_End  x2
+  OpenBox_item box red ball  x2
+  OpenBox_item box red box  x2
+  OpenBox_Recycle item II  x2
+  OpenBox_battery  x2
+  OpenBox_module  x2
+  OpenBox_company weapon  x2
+  OpenBox_skill box 1  x2
+  OpenBox_skill box 2  x2
+  OpenBox_skill box 1 select  x2
+  OpenBox_skill box 2 select  x2
+  OpenBox_skill box 3  x2
+  OpenBox_maintainance box 1  x2
+  OpenBox_maintainance box 2  x2
+  OpenBox_collectibles box  x2
+  OpenBox_sticker box 1  x2
+  OpenBox_sticker box 2  x2
+  OpenBox_sticker draw  x2
+  (其餘 46 個精確字串當日 0 次)
+  [prefix] TribeTower_Enter: * (L749)  x9
+  [prefix] InterceptionBOSS_switch to:* (L894)  x0
+  [prefix] OpenBox_* (L1057)  x88
+  [prefix] BalalinkPostClick_visited: * (L1161)  x11
+  [prefix] BalalinkPostClick_URL: * (L1202)  x20
+  [prefix] Exception_* (L1331)  x0
+[使用中日誌快照] lines=512 sha256=15b5221b445e97e7fc5222cab644799d06fdb0279463878c7d6aa56abdc35bdc （讀取時間 2026-10-11 15:28:50）
+
+## 2026-10-11  來源=local(0AutoLog)  <DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Nikke_2026-10-11_Log.txt
+bytes=10974 lines=235 sha256=a02987e69fa8d2b5f242060a30f9df07403130f895357bacb73f9fb14dd30828
+_Nikke_Start(substring)=1  _Nikke_End(substring)=1  (anchored-prefix form: Start=1 End=1)
+Failed: total=27
+  top1: 1778040700414.png  x10
+  top2: 1753454920453.png  x2
+  top3: 1753454523555.png  x2
+  top4: 1778550144057.png  x2
+  top5: P(1762249843561.png) S: 0.9  x1
+savelog 字串字面值出現次數（精確整行；僅列 >0 者；0 次者另計個數）:
+  EnterGame_StartNikkeLauncher  x1
+  EnterGame_StartNikkeLauncherEnter  x1
+  EnterGame_StartGame  x1
+  MoneyBuy_StartDaily  x1
+  MoneyBuy_StartWeekly  x1
+  MoneyBuy_StartMouthly  x1
+  InfinitePass_enter check  x2
+  InfinitePass_Start  x1
+  InfinitePass_check sign  x1
+  Buy_BuyNormal  x1
+  Buy_BuyNormal again  x1
+  Buy_BuyPVP  x1
+  Buy_BuyDiamond  x1
+  Buy_BuyJunk skip  x1
+  Buy_Start  x1
+  GetRewardDefense_GetResourceQuick  x1
+  GetRewardDefense_Start  x2
+  FrontlineBase_GetHeartEnter  x2
+  FrontlineBase_GetHeartStep  x26
+  FrontlineBase_PeopleCheck  x10
+  FrontlineBase_PeopleCheck fail  x16
+  FrontlineBaseGetHeartStep_WhileForceBreak  x2
+  FrontlineBaseRecycleRoom_Start  x1
+  FrontlineBaseRecycleRoom_Elysion start  x1
+  FrontlineBaseRecycleRoom_Missilis start  x1
+  FrontlineBaseRecycleRoom_Tetra start  x1
+  FrontlineBaseRecycleRoom_Pilgirm start  x1
+  FrontlineBaseRecycleRoom_Abnormal start  x1
+  FrontlineBaseRecycleRoom_Att start  x1
+  FrontlineBaseRecycleRoom_Def start  x1
+  FrontlineBaseRecycleRoom_Sup start  x1
+  FrontlineBaseLevelUp_start  x1
+  FrontlineBase_MissionComplete  x1
+  FrontlineBase_Mission-Set-off  x1
+  FrontlineBaseGetHeart_Start  x1
+  Friend_SendGift  x1
+  PVP_GetReward  x1
+  PVP_Rookie  x1
+  PVProokie_WhileForceBreak  x1
+  PVPchampion_Complete  x1
+  PVP_Champion  x1
+  TribeTower_Start  x1
+  SimulationRoomQuick_Start  x1
+  GetReward_GetMail  x1
+  GetReward_GetAchievement  x1
+  InterceptionBOSS_check  x1
+  InterceptionBOSS_Start  x1
+  MissionSpe_skip  x1
+  OpenBox_item not found  x11
+  OpenBox_item check fail  x2
+  OpenBox_item check  x4
+  OpenBox_Not multi select  x4
+  OpenBox_Check  x2
+  OpenBox_SSR confirm  x2
+  PersonalChallenge_Start  x1
+  PersonalChallenge_not detact  x1
+  Balalink_Start  x3
+  BalalinkPostClick_New post, adding  x5
+  BalalinkPostClick_End  x1
+  Balalink_take daily  x1
+  Balalink_take mouthly  x1
+  Balalink_take Balalink x5  x1
+  ExitAPP_Start  x1
+  Nikke_Start. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  x1
+  Nikke_End  x1
+  OpenBox_item box red ball  x1
+  OpenBox_item box red box  x1
+  OpenBox_Recycle item II  x1
+  OpenBox_battery  x1
+  OpenBox_module  x1
+  OpenBox_company weapon  x1
+  OpenBox_skill box 1  x1
+  OpenBox_skill box 2  x1
+  OpenBox_skill box 1 select  x1
+  OpenBox_skill box 2 select  x1
+  OpenBox_skill box 3  x1
+  OpenBox_maintainance box 1  x1
+  OpenBox_maintainance box 2  x1
+  OpenBox_collectibles box  x1
+  OpenBox_sticker box 1  x1
+  OpenBox_sticker box 2  x1
+  OpenBox_sticker draw  x1
+  (其餘 48 個精確字串當日 0 次)
+  [prefix] TribeTower_Enter: * (L749)  x10
+  [prefix] InterceptionBOSS_switch to:* (L894)  x0
+  [prefix] OpenBox_* (L1057)  x42
+  [prefix] BalalinkPostClick_visited: * (L1161)  x5
+  [prefix] BalalinkPostClick_URL: * (L1202)  x10
+  [prefix] Exception_* (L1331)  x0
+[使用中日誌快照] lines=235 sha256=a02987e69fa8d2b5f242060a30f9df07403130f895357bacb73f9fb14dd30828 （讀取時間 2026-10-11 15:28:50）
+
+## 彙總
+2026-10-01 NAS lines=618 Start=2 End=2 Failed=63 missing=False
+2026-10-02 NAS lines=530 Start=2 End=2 Failed=65 missing=False
+2026-10-03 NAS lines=356 Start=2 End=1 Failed=36 missing=False
+2026-10-04 NAS lines=562 Start=2 End=2 Failed=64 missing=False
+2026-10-05 NAS lines=935 Start=3 End=2 Failed=156 missing=False
+2026-10-06 NAS lines=528 Start=2 End=2 Failed=55 missing=False
+2026-10-07 NAS lines=609 Start=2 End=2 Failed=75 missing=False
+2026-10-08 NAS lines=238 Start=1 End=1 Failed=30 missing=False
+2026-10-09 NAS lines=414 Start=2 End=1 Failed=35 missing=False
+2026-10-10 local(0AutoLog) lines=512 Start=2 End=2 Failed=51 missing=False
+2026-10-11 local(0AutoLog) lines=235 Start=1 End=1 Failed=27 missing=False

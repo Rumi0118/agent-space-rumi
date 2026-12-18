@@ -1,0 +1,45 @@
+O8 (contract=0eb7251 gitignore=37bfb3a docs=cd7d189) 2026-09-30T14:55:39
+git log --reverse --format='%h %s' ba89dd8..HEAD --grep='\[B7b\]':
+0eb7251 contract: [B7b] game-scheduler repo path -> junction (single physical copy)
+37bfb3a docs: [B7b] gitignore work-script/game-scheduler/* before junction
+cd7d189 docs: [B7b] RESUME - junction, git guard, residual risks, rollback
+checked=3
+contract->gitignore ancestor: yes
+gitignore->docs ancestor: yes
+
+0eb7251 contract: [B7b] game-scheduler repo path -> junction (single physical copy) (committer 2026-09-30T14:48:54+08:00)
+
+ .../game-scheduler-junction-single-copy.md         | 92 ++++++++++++++++++++++
+ 1 file changed, 92 insertions(+)
+
+37bfb3a docs: [B7b] gitignore work-script/game-scheduler/* before junction (committer 2026-09-30T14:50:00+08:00)
+
+ .gitignore | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+cd7d189 docs: [B7b] RESUME - junction, git guard, residual risks, rollback (committer 2026-09-30T14:55:12+08:00)
+
+ .../game-scheduler/runtime/RESUME.md               | 38 ++++++++++++++++++++--
+ 1 file changed, 35 insertions(+), 3 deletions(-)
+
+.gitignore commit removed lines: 0
+git log --diff-filter=D ba89dd8..HEAD -- work-script/game-scheduler: []
+gitignore commit committer time UTC: 2026-09-30T06:50:00Z
+junction CreationTime UTC (from execute-log): CreationTimeUTC=2026-09-30T06:50:35.0705259Z
+pre-commit cached lists: contract=[plan file only]; gitignore=[.gitignore]; docs=[RESUME.md] (see docs-precommit.txt)
+WIP numstat now (baseline 14/0 PROJECT.md, 10/0 PROCESS_LOG.md):
+14	0	project/repeatable/game-automation/game-scheduler/agent/PROJECT.md
+10	0	project/repeatable/game-automation/game-scheduler/runtime/PROCESS_LOG.md
+any B7b commit touching PROCESS_LOG/agent/PROJECT.md: 0
+
+== FINAL state 2026-09-30T14:55:50
+ls-files -v:
+S work-script/game-scheduler/CHANGELOG.md
+S work-script/game-scheduler/README.md
+S work-script/game-scheduler/game-scheduler.ps1
+S work-script/game-scheduler/gs-start.ps1
+S work-script/game-scheduler/gs-stop.ps1
+status: []
+deployed ps1 sha: 09a86b09c81d377a
+PID=6220 StartTime=2026-09-21T08:40:39
+PID=9984 StartTime=2026-09-21T08:40:39

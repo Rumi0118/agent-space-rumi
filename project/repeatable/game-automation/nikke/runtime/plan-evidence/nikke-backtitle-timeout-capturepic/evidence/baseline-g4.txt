@@ -1,0 +1,28 @@
+== G4 baseline (before O2 edit) 2026-10-07 12:19:11 ==
+-- sha256 before:
+5dc72970b3ef26ffe51ef1e92426117e1c4ea860533784ac67bb021cb26a149c
+-- git status -sb (head line):
+## main...origin/main
+-- git status --short count:
+244
+-- git diff --cached --name-only (G1, must be empty):
+-- git diff -U0 -- Nikke.py:
+diff --git a/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py b/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py
+index d2ef07d..803de70 100644
+--- a/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py
++++ b/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py
+@@ -36 +36 @@ semaphore_file = os.path.join(LogPath, "RemoteRun_lock.txt")
+-MissionSpeEndDate = datetime.date(2026,10,1)
++MissionSpeEndDate = datetime.date(2026,10,8)
+@@ -42 +42 @@ MissionSpeMissionEnter = "1790416610515.png"
+-MissionSpeMissionRepeat = Pattern("1790416638956.png").similar(0.80)
++MissionSpeMissionRepeat = Pattern("1790941405289.png").similar(0.90)
+-- hunk count (-U0):
+2
+-- HEAD:
+a3c16bc969526b07554a813efb7b69e2938f76a4
+-- common.py / game-scheduler.ps1 status (e3):
+ M game-scheduler/game-scheduler.ps1
+-- bytes: CR count / LF count / tab-in-line152-155:
+0
+1332

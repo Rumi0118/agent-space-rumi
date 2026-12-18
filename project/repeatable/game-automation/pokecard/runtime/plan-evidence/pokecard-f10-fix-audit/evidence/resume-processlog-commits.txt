@@ -1,0 +1,360 @@
+=== b7a413e ===
+commit b7a413e3169d34cbc8ebab8c7f9344c871ca01c4
+Author: <HOME-MACHINE> <<ACCOUNT-EMAIL>>
+Date:   Wed Sep 9 11:49:32 2026 +0800
+
+    docs: F10 根因由使用者定案並修復 — BackTitle 單次嘗試 vs 迴圈架構差異
+    
+    Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+    X-Claude-Session: 545f25a8-f04f-42d6-b300-aa3bdc8c72b6
+
+diff --git a/project/repeatable/game-automation/pokecard/runtime/RESUME.md b/project/repeatable/game-automation/pokecard/runtime/RESUME.md
+index 0f59d3d..ed5e305 100644
+--- a/project/repeatable/game-automation/pokecard/runtime/RESUME.md
++++ b/project/repeatable/game-automation/pokecard/runtime/RESUME.md
+@@ -110,7 +110,15 @@ F8 這次沒有機會驗證（全程沒有帳號因逾時被迫 EXIT），仍是
+ 4. `BackTitle()` 的復原機制本質是「依序檢查 7 種已知彈窗、點掉」+ `PassClick()`（也是同一套「點已知 X 關閉鈕」邏輯），**完全沒有「從任意深度的導覽子頁面按返回鍵回標題」這種通用機制**。「朋友的收藏」是靠好友清單/收藏瀏覽功能鑽進去的完整子頁面，不是疊在標題上的彈窗，`BackTitle()` 現有的 7 個已知彈窗樣板圖裡沒有一個看起來對應這個畫面
+ 5. 所以 `daily_get()` 開始執行時，畫面根本不在它預期的地方，它自己的 `pic_click` 全部落空，10 分鐘後逾時
+ 
+-**這只是這一次的畫面證據（n=1）**，還沒有其他次的截圖可以確認是不是每次卡住都會停在這個特定畫面，或者只是這次剛好；也還沒有獨立驗證這個假說。**下一步待使用者裁示**：要不要先實作修法（候選方向：(a) 幫 `BackTitle()` 補一個「按返回鍵直到回標題」的通用逃生機制，(b) 讓 `handle_friend_click()` 真的檢查 `BackTitle()` 的回傳結果，回不去就不要推進 status），還是先累積更多次截圖證據再動手。
++**這只是這一次的畫面證據（n=1）**，還沒有其他次的截圖可以確認是不是每次卡住都會停在這個特定畫面，或者只是這次剛好。
++
++**根因由使用者親自定案（2026-09-09）**：使用者指出 PokeCard 的 `BackTitle()` 跟 Nikke/GF2 的 `BackTitle()` 架構完全不同——Nikke.py 的 `BackTitle()`（`Nikke.py:147`）是 `while(1>0):` 迴圈，會一直重試到真的確認回到標題（或 15 分鐘強制跳出）才返回；PokeCard 的 `BackTitle()`（`PokeCard.py:307`）只是單次嘗試，做完一輪已知彈窗檢查+點主頁圖示就返回，多數路徑回傳 `False`。獨立查證確認：PokeCard 全檔唯一正確處理這個回傳值的地方是 `handle_home()`（`PokeCard.py:810`，`if BackTitle(acc): status = STATUS_ENTER`）——靠 `Game_run()` 外層迴圈每個 tick 重新呼叫 `handle_home()` 來達成「重試到成功為止」的效果。另外 `MaintainAccount()`（`PokeCard.py:1102`）甚至已經寫過 `while not BackTitle(acc): sleep(2)` 這種手動重試迴圈，證明原作者其實知道這個函式需要重試，只是這幾個 handler 沒有比照辦理。
++
++`handle_friend_click()`（921-924）跟 `handle_daily_get()`（941-944）都是呼叫 `BackTitle(acc)` 後**完全不檢查回傳值**，不管有沒有真的回到標題就直接推進到下一個 status——這跟 F10 觀察到的兩個卡點（`friend_click`／`daily_get`）完全對上。
++
++**已修復（commit `d88628a`，已 push origin+nas）**：`handle_friend_click`/`handle_daily_get` 改成檢查 `BackTitle(acc)` 回傳值，`True` 才推進狀態；`False` 就維持原狀態、不重設 `status_time`，讓下一輪 tick 重新呼叫該 handler 再試一次，比照 `handle_home()` 既有的正確用法。`handle_daily_reward`/`handle_mail_receive` 這兩個 handler 本身不直接呼叫 `BackTitle()`（`daily_reward()` 函式自己在內部某個成功分支呼叫），不受影響、不需要改。
++
++**已派獨立 subagent 審核**（含直接讀取截圖驗證卡住畫面、檢查重試 `friend_click()`/`daily_get()` 整個函式重跑會不會有副作用、檢查不重設 `status_time` 的選擇是否正確、質疑「這個修法只是換一種卡死方式」的可能性），尚未拿到結果。**尚未經真實情境驗證**——要等下次帳號卡住時，看 detail log 是否出現重試後成功推進的訊號，而不是又卡滿 10 分鐘逾時。
+ 
+ **GF2 補充的兩個重點（2026-09-08 23:24，已獨立驗證）**：
+ 1. **自動截圖也可能踩到「CRD 沒聚焦→截到本機桌面」這個雷**——不只人工監看有這個風險，`common.CapturePic()` 底層是 `capture(Screen())`，截的是家用機自己的螢幕；如果那一刻 CRD 視窗剛好不在前景（不論是被什麼東西搶走焦點），腳本自動截圖一樣會靜默拍到錯的畫面，不會報錯。**下次真的拿到截圖時，第一步要先確認畫面內容是不是 CRD 遠端畫面，不是本機桌面**，不能直接當成有效證據。
+
+=== 9cc4977 ===
+commit 9cc49774b14612f86c732291cec89046d79a2974
+Author: <HOME-MACHINE> <<ACCOUNT-EMAIL>>
+Date:   Wed Sep 9 12:17:08 2026 +0800
+
+    docs: F10 續修記錄 — daily_reward/friend_click BackTitle 缺口與 bb3216d
+    
+    記錄第一輪獨立審核抓到的兩個缺口（handle_daily_reward 未修、friend_click
+    自身再入邏輯造成的 livelock 風險）、續修內容（commit bb3216d）、以及第二輪
+    獨立審核已派出但尚未回來。兩輪修法均未經真實情境驗證。
+    
+    Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+    X-Claude-Session: 545f25a8-f04f-42d6-b300-aa3bdc8c72b6
+
+diff --git a/project/repeatable/game-automation/pokecard/runtime/PROCESS_LOG.md b/project/repeatable/game-automation/pokecard/runtime/PROCESS_LOG.md
+index 4335368..2151f5c 100644
+--- a/project/repeatable/game-automation/pokecard/runtime/PROCESS_LOG.md
++++ b/project/repeatable/game-automation/pokecard/runtime/PROCESS_LOG.md
+@@ -365,3 +365,37 @@
+ - SyncArchive 是否真的是凍結原因——只是時間上的巧合觀察，還沒證實因果關係
+ - 診斷截圖仍未真的拍到任何一張——下次卡住（不管是哪個帳號、哪個 secondary phase）應該都會有畫面證據，屆時要同時查是不是又是這種「10 分鐘凍結、被卡的那個帳號背鍋」的模式，不要又跳回「這個帳號特有問題」的舊框架
+ - ~~跟 Nikke/GF2 討論出的 command 內容，等對方回覆後要記錄並實作~~ **已完成**：三邊討論後在 `commands/game-shared-change-guard.md` 加了 B-1 小節（commit `9278171`），Nikke、GF2 都逐項核對過內容並確認無誤才結案，不是走個過場。GF2 額外驗證了「為什麼四次都是 account1 中獎、從沒 account2 先中獎」——查證 `898b8ed` 確認是 account1 每次都比 account2 早打完戰鬥（`WIN TARGET REACHED` 時間差佐證）的確定性原因，不是純運氣，這個細節完整版在本頁、command 只留流程摘要
++
++---
++
++## 2026-09-09（續）F10 根因由使用者親自定案 + 修復 + 第一輪審核抓到缺口 + 續修
++
++**目標**：第 5 次重現終於拿到截圖證據（`105256_account1DGStuck.png`，account1 卡在「朋友的收藏」瀏覽子頁面）後，使用者自己比對 Nikke.py 的 `BackTitle()` 跟 PokeCard.py 的 `BackTitle()`，親自定案根因並要求驗證/修復。
++
++**做了什麼**
++
++1. 使用者指出 PokeCard 的 `BackTitle()`（`PokeCard.py:307`）是單次嘗試就回傳，不像 Nikke/GF2 的 `BackTitle()`（`Nikke.py:147`）是 `while(1>0):` 迴圈跑到真的回到標題才返回；PokeCard 這個迴圈式的重試被包去 `handle_home()` 裡面了，其他 handler 沒有比照辦理
++2. 讀 `Nikke.py:147` 確認迴圈架構屬實，讀 `PokeCard.py:307-355` 確認 `BackTitle()` 多數路徑回傳 `False`、只有已在標題畫面時才回傳 `True`，讀 `handle_home()`（810）確認是全檔唯一正確檢查回傳值的地方，讀 `MaintainAccount()`（1102）確認原作者其實寫過 `while not BackTitle(acc): sleep(2)`，證明作者知道這個函式需要重試
++3. **第一次修復（commit `d88628a`）**：`handle_friend_click`/`handle_daily_get` 改成檢查 `BackTitle(acc)` 回傳值，`True` 才推進狀態，`False` 就維持原狀態等下一輪 tick 重試。commit message 誤判 `handle_daily_reward`/`handle_mail_receive` 不受影響。已用 reverse-patch 隔離掉工作區裡跟本次無關的 `self_pvp_win`/`RunSelfPVP(25)` WIP，push origin+nas 皆成功
++4. `RESUME.md` 同步更新根因與修復內容，commit `b7a413e`（透過 `workflow-backup-git.ps1`），push origin+nas 成功
++5. 派第一輪獨立 subagent 審核，回報 **CORRECT-BUT-INCOMPLETE**：
++   - Gap A：`handle_daily_reward` 其實也受影響——`daily_reward()` 內部第 758 行自己呼叫 `BackTitle(acc)`，丟棄回傳值、無條件 `return True`，跟已修的兩個 handler 同一類缺陷，只是深一層 call frame
++   - Gap B（較嚴重，livelock 風險）：`friend_click()` 自己（713-715 行）不管 `BackTitle(acc)` 有沒有成功都無條件點進好友列表——d88628a 讓卡住的帳號留在原 status 等重試，但下一輪 tick 重呼叫 `friend_click()` 會直接把帳號拖回卡住的畫面，讓外層新加的檢查幾乎等不到 `True`。審核直接看過截圖，確認畫面底部導覽列（含可能的 home 按鈕）是露出來的，`BackTitle()` 理論上點得到，但 `friend_click()` 的再入邏輯可能先一步把它蓋掉
++6. **續修（commit `bb3216d`）**：
++   - `friend_click()`：marker 不存在時先 `if not BackTitle(acc): return False`，成功才繼續點進好友頁，不再「先斬後奏」
++   - `daily_reward()`：拿掉「只在 claim 成功那格 tick 才呼叫 BackTitle 且丟棄回傳值」的邏輯，改成每次都呼叫 `BackTitle(acc)` 並直接把回傳值當作自己的回傳值，`handle_daily_reward` 完全不用改
++   - 同樣用 reverse-patch 隔離無關 WIP，push origin+nas 皆成功
++7. `RESUME.md` 同步更新這一輪的完整審核結論與續修內容（本次未經獨立 workflow-backup 這條 commit，見下方產出）
++8. 派第二輪獨立 subagent 審核，比對這次修法是否真的堵住上面兩個缺口、`daily_reward()` 無條件呼叫 `BackTitle` 會不會製造新的死路、`friend_click()` 深處 40 次 drag 迴圈是否還有其他 livelock 可能、全檔是否還有其他同類「丟棄 BackTitle 回傳值」的地方——**尚未拿到結果**
++
++**產出**
++
++- `PokeCard.py`：commit `d88628a`（第一次修復）→ commit `bb3216d`（續修 daily_reward + friend_click），均已 push origin+nas
++- `RESUME.md`：commit `b7a413e`（第一次修復的根因/修法記錄），這次續修的記錄尚待跟本頁一起 commit + push
++- 兩輪修法**均未經真實情境驗證**
++
++**未完成 / 交棒**
++
++- 第二輪獨立審核結果尚未回來——收到後要據實更新 `RESUME.md`（不預設一定是 CORRECT，上一輪教訓是不能預設審核會過）
++- 不管審核結果如何，最終都要等 account1 真的再次卡在這條每日任務鏈路上，看 detail log/截圖是否出現「重試後成功推進」的訊號，而不是又卡滿 10 分鐘逾時，才能真正視為 F10 解決——目前只是「腳本邏輯上更接近正確」，不是「已驗證修好」
++- 工作區裡跟本次無關的 `self_pvp_win` 帳號互換 + `RunSelfPVP(25)` WIP 仍未 commit、仍未查出是誰、為何而改，每次都靠 reverse-patch 隔離，尚待有人認領處理
+diff --git a/project/repeatable/game-automation/pokecard/runtime/RESUME.md b/project/repeatable/game-automation/pokecard/runtime/RESUME.md
+index ed5e305..10d425f 100644
+--- a/project/repeatable/game-automation/pokecard/runtime/RESUME.md
++++ b/project/repeatable/game-automation/pokecard/runtime/RESUME.md
+@@ -1,6 +1,6 @@
+ # RESUME — 最權威進度／下一步
+ 
+-> **最後更新**：2026-09-07（session 3）
++> **最後更新**：2026-09-09（F10 續修 commit `bb3216d`，第二輪獨立審核進行中）
+ > 這頁是進度的唯一權威。與其他文件不符時以本頁為準。
+ 
+ ---
+@@ -116,9 +116,17 @@ F8 這次沒有機會驗證（全程沒有帳號因逾時被迫 EXIT），仍是
+ 
+ `handle_friend_click()`（921-924）跟 `handle_daily_get()`（941-944）都是呼叫 `BackTitle(acc)` 後**完全不檢查回傳值**，不管有沒有真的回到標題就直接推進到下一個 status——這跟 F10 觀察到的兩個卡點（`friend_click`／`daily_get`）完全對上。
+ 
+-**已修復（commit `d88628a`，已 push origin+nas）**：`handle_friend_click`/`handle_daily_get` 改成檢查 `BackTitle(acc)` 回傳值，`True` 才推進狀態；`False` 就維持原狀態、不重設 `status_time`，讓下一輪 tick 重新呼叫該 handler 再試一次，比照 `handle_home()` 既有的正確用法。`handle_daily_reward`/`handle_mail_receive` 這兩個 handler 本身不直接呼叫 `BackTitle()`（`daily_reward()` 函式自己在內部某個成功分支呼叫），不受影響、不需要改。
++**已修復（commit `d88628a`，已 push origin+nas）**：`handle_friend_click`/`handle_daily_get` 改成檢查 `BackTitle(acc)` 回傳值，`True` 才推進狀態；`False` 就維持原狀態、不重設 `status_time`，讓下一輪 tick 重新呼叫該 handler 再試一次，比照 `handle_home()` 既有的正確用法。commit message 裡誤判 `handle_daily_reward`/`handle_mail_receive` 不受影響——事後獨立審核證實這是錯的（見下方）。
+ 
+-**已派獨立 subagent 審核**（含直接讀取截圖驗證卡住畫面、檢查重試 `friend_click()`/`daily_get()` 整個函式重跑會不會有副作用、檢查不重設 `status_time` 的選擇是否正確、質疑「這個修法只是換一種卡死方式」的可能性），尚未拿到結果。**尚未經真實情境驗證**——要等下次帳號卡住時，看 detail log 是否出現重試後成功推進的訊號，而不是又卡滿 10 分鐘逾時。
++**第一輪獨立 subagent 審核結論：CORRECT-BUT-INCOMPLETE**，抓到兩個缺口：
++1. **`handle_daily_reward` 其實也受影響**：`daily_reward()`（`PokeCard.py:752-760` 舊版）內部第 758 行自己也呼叫 `BackTitle(acc)`，一樣丟棄回傳值、成功就無條件 `return True`——跟已修的兩個 handler 是同一類缺陷，只是深了一層 call frame，d88628a 完全沒碰到這裡。
++2. **更嚴重：`friend_click()` 自己有 livelock 風險**（`PokeCard.py:713-715` 舊版）：不管 `BackTitle(acc)` 有沒有真的回到標題，都無條件點進好友列表子頁面。d88628a 的修法讓 `handle_friend_click` 卡住時維持在 `STATUS_FRIEND_CLICK` 等下一輪 tick 重試，但下一輪 tick 重新呼叫 `friend_click(acc)` 時，這段邏輯會**直接把帳號拖回卡住的「朋友的收藏」畫面**（跟截圖 `105256_account1DGStuck.png` 的畫面吻合），讓外層新加的 `if BackTitle(acc):` 判斷幾乎等不到 `True`。審核結論：d88628a 對 `friend_click` 這條路徑「很可能沒有真正解決 F10，只是換了個地方卡滿 10 分鐘」。
++
++**續修（commit `bb3216d`，已 push origin+nas，已隔離掉工作區裡跟本次無關的 `self_pvp_win` WIP）**：
++1. `friend_click()`：好友頁 marker 不存在時，先 `if not BackTitle(acc): return False`，`BackTitle` 沒成功就不再點進好友頁，直接讓這次呼叫失敗、交給下一輪 tick 單純重試 `BackTitle`，不再有「先斬後奏」的再入陷阱。
++2. `daily_reward()`：拿掉原本「只在 claim 成功那格 tick 才呼叫 `BackTitle` 且丟棄回傳值、無條件 `return True`」的邏輯，改成每次呼叫都嘗試 `BackTitle(acc)` 並直接把它的回傳值當作 `daily_reward()` 自己的回傳值——`handle_daily_reward` 本身邏輯（`if daily_reward(acc): 推進`）完全不用改就能吃到正確的回傳值。
++
++**已派第二輪獨立 subagent 審核**（比對這次修法是否真的堵住上面兩個缺口、`daily_reward()` 改成無條件呼叫 `BackTitle` 會不會製造新的死路、`friend_click()` 深處 40 次 drag 迴圈是否還有其他 livelock 可能、全檔是否還有其他同類「丟棄 BackTitle 回傳值」的地方），尚未拿到結果。**兩輪修法目前都尚未經真實情境驗證**——要等下次帳號真的卡在這條鏈路上，看 detail log/截圖是否出現重試後成功推進的訊號，而不是又卡滿 10 分鐘逾時。
+ 
+ **GF2 補充的兩個重點（2026-09-08 23:24，已獨立驗證）**：
+ 1. **自動截圖也可能踩到「CRD 沒聚焦→截到本機桌面」這個雷**——不只人工監看有這個風險，`common.CapturePic()` 底層是 `capture(Screen())`，截的是家用機自己的螢幕；如果那一刻 CRD 視窗剛好不在前景（不論是被什麼東西搶走焦點），腳本自動截圖一樣會靜默拍到錯的畫面，不會報錯。**下次真的拿到截圖時，第一步要先確認畫面內容是不是 CRD 遠端畫面，不是本機桌面**，不能直接當成有效證據。
+
+=== 5a6e986 ===
+commit 5a6e986da84d3bfbf927f1da2215e0395ccfd3a8
+Author: <HOME-MACHINE> <<ACCOUNT-EMAIL>>
+Date:   Wed Sep 9 15:09:37 2026 +0800
+
+    docs: F10 第二輪獨立審核結果 — 仍 CORRECT-BUT-INCOMPLETE
+    
+    daily_reward() 的 return BackTitle(acc) 可能靜默漏抓獎勵、friend_click()
+    guard 沒覆蓋 line 723 起的深層拖拉迴圈，兩個新發現尚未修復，已回報使用者
+    裁決是否要在真實情境驗證前先預防性補強。
+    
+    Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+
+diff --git a/project/repeatable/game-automation/pokecard/runtime/PROCESS_LOG.md b/project/repeatable/game-automation/pokecard/runtime/PROCESS_LOG.md
+index 2151f5c..f90626f 100644
+--- a/project/repeatable/game-automation/pokecard/runtime/PROCESS_LOG.md
++++ b/project/repeatable/game-automation/pokecard/runtime/PROCESS_LOG.md
+@@ -396,6 +396,36 @@
+ 
+ **未完成 / 交棒**
+ 
+-- 第二輪獨立審核結果尚未回來——收到後要據實更新 `RESUME.md`（不預設一定是 CORRECT，上一輪教訓是不能預設審核會過）
+-- 不管審核結果如何，最終都要等 account1 真的再次卡在這條每日任務鏈路上，看 detail log/截圖是否出現「重試後成功推進」的訊號，而不是又卡滿 10 分鐘逾時，才能真正視為 F10 解決——目前只是「腳本邏輯上更接近正確」，不是「已驗證修好」
++- 工作區裡跟本次無關的 `self_pvp_win` 帳號互換 + `RunSelfPVP(25)` WIP 仍未 commit、仍未查出是誰、為何而改，每次都靠 reverse-patch 隔離，尚待有人認領處理
++
++---
++
++## 2026-09-09（續）第二輪獨立審核結果：仍是 CORRECT-BUT-INCOMPLETE
++
++**目標**：第二輪獨立 subagent 審核（第一次因 session 額度限制中途失敗，重派後完成）回報結果，需要據實更新文件並回報使用者，不能因為前一輪已經改過就預設這輪會過。
++
++**做了什麼**
++
++1. 收到審核結果，直接讀過現行程式碼＋卡點截圖＋四張相關模板圖後逐項核對：
++   - Gap B（friend_click livelock）：就這次截圖捕捉到的實際卡點狀態，確認已解掉
++   - Gap A（daily_reward 無條件 return True）：死結風險解掉了，但**新引入一個中等嚴重度風險**——`return BackTitle(acc)` 無條件執行，可能在彈窗還沒出現/領取鏈失敗的 tick 也回傳 True，導致獎勵未真正領取就被判定完成、推進到 STATUS_MAIL_RECEIVE（靜默漏抓，不是 hang）
++   - **新發現**：`friend_click()` 的 guard 只包在 `if not region.exists("1780840242900.png",0):` block 裡，`PokeCard.py:723` 起的「點他人收藏→40 次拖拉迴圈」在 block 外無條件執行、完全不呼叫 BackTitle——只要卡點發生在「社群 banner 仍可見」的畫面（這次截圖剛好不是這個狀態），guard 會被整段繞過，同款 livelock 可能在更深一層重演
++   - 次要發現：`handle_mail_receive` 收尾不像其他三步一樣檢查 BackTitle，跟其餘三步不對稱，但目前無證據是 active bug；`daily_get()` 內部丟棄 BackTitle 回傳值不算同款缺陷，因為外層 `handle_daily_get` 有獨立 gate
++2. 更新 `RESUME.md` 記錄完整審核結論，兩個新發現的風險**尚未修復**
++3. 把結果據實回報使用者，明確標出「這兩個新發現要不要在拿到真實 runtime 證據前先預防性補強，還是先擱置」是使用者要裁決的事，不擅自繼續往下改
++
++**產出**
++
++- `RESUME.md` 更新完畢，記錄第二輪審核的完整結論與兩個殘留風險
++- 尚未 commit + push（跟本頁一起處理）
++
++**使用者裁決**
++
++- 待定——已回報，等使用者指示是否要繼續修 `daily_reward` 漏抓風險跟 `friend_click` guard 覆蓋範圍，還是先擱置等下次真的卡到再處理
++
++**未完成 / 交棒**
++
++- `daily_reward()` 的「無條件 return BackTitle(acc)」可能導致獎勵靜默漏抓的風險，尚未修復
++- `friend_click()` 的 guard 沒覆蓋 `PokeCard.py:723` 起的深層拖拉迴圈，若卡點發生在「社群 banner 仍可見」的畫面，可能重演同款 livelock，尚未修復
++- 不管上面兩點怎麼處理，最終都要等 account1 真的再次卡在這條每日任務鏈路上，看 detail log/截圖是否出現「重試後成功推進」的訊號，而不是又卡滿 10 分鐘逾時或悄悄漏收獎勵，才能真正視為 F10 解決——目前只是「腳本邏輯上更接近正確」，不是「已驗證修好」
+ - 工作區裡跟本次無關的 `self_pvp_win` 帳號互換 + `RunSelfPVP(25)` WIP 仍未 commit、仍未查出是誰、為何而改，每次都靠 reverse-patch 隔離，尚待有人認領處理
+diff --git a/project/repeatable/game-automation/pokecard/runtime/RESUME.md b/project/repeatable/game-automation/pokecard/runtime/RESUME.md
+index 10d425f..1c15b3c 100644
+--- a/project/repeatable/game-automation/pokecard/runtime/RESUME.md
++++ b/project/repeatable/game-automation/pokecard/runtime/RESUME.md
+@@ -126,7 +126,14 @@ F8 這次沒有機會驗證（全程沒有帳號因逾時被迫 EXIT），仍是
+ 1. `friend_click()`：好友頁 marker 不存在時，先 `if not BackTitle(acc): return False`，`BackTitle` 沒成功就不再點進好友頁，直接讓這次呼叫失敗、交給下一輪 tick 單純重試 `BackTitle`，不再有「先斬後奏」的再入陷阱。
+ 2. `daily_reward()`：拿掉原本「只在 claim 成功那格 tick 才呼叫 `BackTitle` 且丟棄回傳值、無條件 `return True`」的邏輯，改成每次呼叫都嘗試 `BackTitle(acc)` 並直接把它的回傳值當作 `daily_reward()` 自己的回傳值——`handle_daily_reward` 本身邏輯（`if daily_reward(acc): 推進`）完全不用改就能吃到正確的回傳值。
+ 
+-**已派第二輪獨立 subagent 審核**（比對這次修法是否真的堵住上面兩個缺口、`daily_reward()` 改成無條件呼叫 `BackTitle` 會不會製造新的死路、`friend_click()` 深處 40 次 drag 迴圈是否還有其他 livelock 可能、全檔是否還有其他同類「丟棄 BackTitle 回傳值」的地方），尚未拿到結果。**兩輪修法目前都尚未經真實情境驗證**——要等下次帳號真的卡在這條鏈路上，看 detail log/截圖是否出現重試後成功推進的訊號，而不是又卡滿 10 分鐘逾時。
++**第二輪獨立 subagent 審核結論（2026-09-09）：仍是 CORRECT-BUT-INCOMPLETE**，逐項核對 `friend_click`/`daily_get`/`daily_reward`/`mail_receive`/`BackTitle`/四個 handler 現行程式碼，並直接比對過卡點截圖 `105256_account1DGStuck.png` 跟四張相關模板圖（`1780840242900.png`=「社群」banner、`1780562096236.png`=「他人的收藏」按鈕、`1780562135525.png`=「朋友的收藏」列表、`1778643843124.png`=首頁圖示）：
++
++- **Gap B（friend_click livelock）：就這次截圖捕捉到的實際卡點狀態，確認已解掉**——卡點畫面上「社群」banner（`1780840242900.png`）不可見，觸發的是 `if not BackTitle(acc): return False` 這條有 guard 保護的路徑，不會再把帳號拖回好友頁；截圖底部首頁圖示確實可見，`BackTitle()` 的逃脫點擊有機會生效。
++- **Gap A（daily_reward 無條件 return True）：已解掉死結風險**，但**引入一個新的中等嚴重度風險**：`return BackTitle(acc)` 改成每次呼叫都無條件執行，不再要求「廣告/彈窗鏈真的跑完、最後領取鍵真的點擊成功」才算數——如果某個 tick 彈窗還沒渲染出來、或領取鏈中任一步驟找不到目標而 silently 失敗，只要 BackTitle 這次剛好回到標題（甚至可能是它自己的關廣告/點首頁圖示動作把畫面帶回標題），`handle_daily_reward` 就會直接推進到 `STATUS_MAIL_RECEIVE`——**獎勵可能從未真正被領取，卻被判定完成**。不會卡死（原本的 hang 風險確實排除了），但換成了「靜默漏抓當天獎勵」的風險，方向對但不完整。
++- **新發現：friend_click() 的 guard 覆蓋範圍不完整**——新加的 `if not BackTitle(acc): return False` 只包在 `if not region.exists("1780840242900.png", 0):` 這個 block 裡；`PokeCard.py:723` 起的「點『他人的收藏』→ 等『朋友的收藏』出現 → 40 次 drag 迴圈」在這個 block **外面**，無條件執行，完全不呼叫 `BackTitle`。只要卡點發生在「社群 banner 仍可見」的畫面（跟這次截圖的狀態不同），guard 會被整段繞過，重新出現「retry 沒有進度、10 分鐘後才被迫逾時」的同款 livelock，只是換到更深一層、不受 `bb3216d` 保護的路徑。這次沒有觸發是因為這次卡點的畫面剛好符合「banner 不可見」的前提，不代表所有可能的卡點都會符合。
++- **次要發現**：`handle_mail_receive`（`PokeCard.py:985-998`）在 `mail_receive()` 成功後直接 `STATUS_EXIT`，沒有像其他三個 handler 一樣先檢查 `BackTitle`——因為 `STATUS_EXIT` 是整條鏈的終點，目前沒證據顯示是 active bug，但跟其他三步的修法不對稱，記一筆供之後參考。`daily_get()` 內部也有丟棄 `BackTitle` 回傳值的呼叫，但外層 `handle_daily_get` 本身有獨立的 `BackTitle` gate 把關，不構成同款缺陷，只是冗餘。
++
++**兩輪修法目前都尚未經真實情境驗證**——要等下次帳號真的卡在這條鏈路上，看 detail log/截圖是否出現重試後成功推進的訊號，而不是又卡滿 10 分鐘逾時或悄悄漏收獎勵。上面兩個新發現（daily_reward 漏抓風險、friend_click guard 覆蓋不全）**尚未修復，待使用者裁示是否要在拿到真實 runtime 證據前先預防性補強，還是先擱置等下次真的卡到再處理**。
+ 
+ **GF2 補充的兩個重點（2026-09-08 23:24，已獨立驗證）**：
+ 1. **自動截圖也可能踩到「CRD 沒聚焦→截到本機桌面」這個雷**——不只人工監看有這個風險，`common.CapturePic()` 底層是 `capture(Screen())`，截的是家用機自己的螢幕；如果那一刻 CRD 視窗剛好不在前景（不論是被什麼東西搶走焦點），腳本自動截圖一樣會靜默拍到錯的畫面，不會報錯。**下次真的拿到截圖時，第一步要先確認畫面內容是不是 CRD 遠端畫面，不是本機桌面**，不能直接當成有效證據。
+
+=== 49ac4c9 ===
+commit 49ac4c9780fec74f14070e76c10d6355e14947eb
+Author: <HOME-MACHINE> <<ACCOUNT-EMAIL>>
+Date:   Wed Sep 9 15:20:25 2026 +0800
+
+    docs: F10 續修 v2 記錄 — 使用者否決殘留風險，補強後派第三輪審核
+    
+    使用者明確不接受第二輪審核抓到的 daily_reward 靜默漏抓與 friend_click guard
+    覆蓋不全兩個風險，要求確實修好；記錄 c05a187 的修法內容與第三輪審核派出。
+    
+    Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+
+diff --git a/project/repeatable/game-automation/pokecard/runtime/PROCESS_LOG.md b/project/repeatable/game-automation/pokecard/runtime/PROCESS_LOG.md
+index f90626f..026f573 100644
+--- a/project/repeatable/game-automation/pokecard/runtime/PROCESS_LOG.md
++++ b/project/repeatable/game-automation/pokecard/runtime/PROCESS_LOG.md
+@@ -421,11 +421,41 @@
+ 
+ **使用者裁決**
+ 
+-- 待定——已回報，等使用者指示是否要繼續修 `daily_reward` 漏抓風險跟 `friend_click` guard 覆蓋範圍，還是先擱置等下次真的卡到再處理
++- **兩個新發現都不接受，明確要求確實修好**：「daily_reward() 可能靜默漏收獎勵...沒收到不就跟修之前一樣」「卡死也不允許，現在反而不會卡，越修越糟不行」——不是先擱置等下次卡到再說
+ 
+ **未完成 / 交棒**
+ 
+-- `daily_reward()` 的「無條件 return BackTitle(acc)」可能導致獎勵靜默漏抓的風險，尚未修復
+-- `friend_click()` 的 guard 沒覆蓋 `PokeCard.py:723` 起的深層拖拉迴圈，若卡點發生在「社群 banner 仍可見」的畫面，可能重演同款 livelock，尚未修復
+-- 不管上面兩點怎麼處理，最終都要等 account1 真的再次卡在這條每日任務鏈路上，看 detail log/截圖是否出現「重試後成功推進」的訊號，而不是又卡滿 10 分鐘逾時或悄悄漏收獎勵，才能真正視為 F10 解決——目前只是「腳本邏輯上更接近正確」，不是「已驗證修好」
++- 工作區裡跟本次無關的 `self_pvp_win` 帳號互換 + `RunSelfPVP(25)` WIP 仍未 commit、仍未查出是誰、為何而改，每次都靠 reverse-patch 隔離，尚待有人認領處理
++
++---
++
++## 2026-09-09（續）F10 續修 v2：使用者否決第二輪審核殘留的兩個風險，補強後派第三輪審核
++
++**目標**：使用者不接受第二輪審核抓到的兩個殘留風險（daily_reward 靜默漏抓、friend_click guard 覆蓋不全），要求確實修好再繼續，不是先擱置。
++
++**做了什麼**
++
++1. `daily_reward()` 改用新欄位 `acc["daily_reward_claimed"]` 標記「這輪有沒有真的點到最終領取鍵」：
++   - 彈窗不存在、或領取鏈中任一步點擊失敗（廣告鏈、最終領取鍵）都直接 `return False`，不呼叫 `BackTitle`——避免 `BackTitle` 自己的關廣告/點首頁動作把畫面帶回標題、卻被誤判成「獎勵已領」
++   - 只有真的點到領取鍵那一格 tick 才設 `claimed=True`；之後（不管這格 tick 剛設的還是之前 tick 留下的）才會往下呼叫 `BackTitle` 並把它的回傳值當作 `daily_reward()` 自己的回傳值——同時滿足「真的領到」跟「真的回到標題」兩個條件才推進狀態
++   - 新欄位加進 `accounts` dict 初始值（`"daily_reward_claimed": False,`，跟 `secondary_timeout` 同位置），並在 `RunSelfPVP()` 每輪開始時重置，避免跨輪殘留
++2. `friend_click()`：40 次拖拉迴圈裡原本完全不呼叫 `BackTitle` 的兩個 `return False` 出口（沒東西可拖 / 等不到「朋友的收藏」清單），都在 return 前先呼叫一次 `BackTitle(acc)`（回傳值丟棄，純粹當作放棄這次前的最後一次逃脫嘗試，不影響原本 True/False 語意，也不會有「繼續點進好友頁」的再入陷阱，因為後面就是 return 了）
++3. 已用 reverse-patch 隔離掉工作區裡跟本次無關的 `self_pvp_win` WIP（這次因為新加了 `daily_reward_claimed` 欄位改變了 hunk 上下文，舊的隔離 patch 檔案套用失敗，重新針對目前 index 內容產生新的 reverse patch 才成功）
++4. commit `c05a187`，push origin+nas 皆成功
++5. `RESUME.md` 同步更新這輪修法內容（尚待跟本頁一起 commit + push）
++6. 派第三輪獨立 subagent 審核（逐一走過 `daily_reward()` 新旗標邏輯在各種 tick 序列下是否正確、`RunPool()` 不重置 `daily_reward_claimed` 會不會有殘留風險、`friend_click()` 是否真的每個「放棄」出口都補到了、呼叫 `BackTitle` 會不會誤傷正常進行中的瀏覽流程）——**尚未拿到結果**
++
++**產出**
++
++- `PokeCard.py`：commit `c05a187`（v2 續修），已 push origin+nas
++- `RESUME.md`：本輪修法記錄已寫入，尚待 commit + push
++
++**使用者裁決**
++
++- 沿用上面「兩個新發現都不接受」的裁決，本輪就是照裁決去修的
++
++**未完成 / 交棒**
++
++- 第三輪獨立審核結果尚未回來
++- **三輪修法（d88628a → bb3216d → c05a187）目前全部尚未經真實情境驗證**——要等 account1 真的再次卡在這條每日任務鏈路上，看 detail log/截圖是否出現「重試後成功推進」的訊號，而不是又卡滿 10 分鐘逾時或悄悄漏收獎勵，才能真正視為 F10 解決
+ - 工作區裡跟本次無關的 `self_pvp_win` 帳號互換 + `RunSelfPVP(25)` WIP 仍未 commit、仍未查出是誰、為何而改，每次都靠 reverse-patch 隔離，尚待有人認領處理
+diff --git a/project/repeatable/game-automation/pokecard/runtime/RESUME.md b/project/repeatable/game-automation/pokecard/runtime/RESUME.md
+index 1c15b3c..801d6fe 100644
+--- a/project/repeatable/game-automation/pokecard/runtime/RESUME.md
++++ b/project/repeatable/game-automation/pokecard/runtime/RESUME.md
+@@ -133,7 +133,13 @@ F8 這次沒有機會驗證（全程沒有帳號因逾時被迫 EXIT），仍是
+ - **新發現：friend_click() 的 guard 覆蓋範圍不完整**——新加的 `if not BackTitle(acc): return False` 只包在 `if not region.exists("1780840242900.png", 0):` 這個 block 裡；`PokeCard.py:723` 起的「點『他人的收藏』→ 等『朋友的收藏』出現 → 40 次 drag 迴圈」在這個 block **外面**，無條件執行，完全不呼叫 `BackTitle`。只要卡點發生在「社群 banner 仍可見」的畫面（跟這次截圖的狀態不同），guard 會被整段繞過，重新出現「retry 沒有進度、10 分鐘後才被迫逾時」的同款 livelock，只是換到更深一層、不受 `bb3216d` 保護的路徑。這次沒有觸發是因為這次卡點的畫面剛好符合「banner 不可見」的前提，不代表所有可能的卡點都會符合。
+ - **次要發現**：`handle_mail_receive`（`PokeCard.py:985-998`）在 `mail_receive()` 成功後直接 `STATUS_EXIT`，沒有像其他三個 handler 一樣先檢查 `BackTitle`——因為 `STATUS_EXIT` 是整條鏈的終點，目前沒證據顯示是 active bug，但跟其他三步的修法不對稱，記一筆供之後參考。`daily_get()` 內部也有丟棄 `BackTitle` 回傳值的呼叫，但外層 `handle_daily_get` 本身有獨立的 `BackTitle` gate 把關，不構成同款缺陷，只是冗餘。
+ 
+-**兩輪修法目前都尚未經真實情境驗證**——要等下次帳號真的卡在這條鏈路上，看 detail log/截圖是否出現重試後成功推進的訊號，而不是又卡滿 10 分鐘逾時或悄悄漏收獎勵。上面兩個新發現（daily_reward 漏抓風險、friend_click guard 覆蓋不全）**尚未修復，待使用者裁示是否要在拿到真實 runtime 證據前先預防性補強，還是先擱置等下次真的卡到再處理**。
++**使用者裁決：兩個新發現都不接受，要求確實修好，不是先擱置**——「daily_reward() 可能靜默漏收獎勵...沒收到不就跟修之前一樣」「卡死也不允許，現在反而不會卡，越修越糟不行」。
++
++**續修 v2（commit `c05a187`，已 push origin+nas，已隔離掉工作區裡跟本次無關的 `self_pvp_win` WIP）**：
++1. `daily_reward()`：拿掉「無條件 `return BackTitle(acc)`」，改用新欄位 `acc["daily_reward_claimed"]` 標記「這輪有沒有真的點到最終領取鍵」——彈窗不存在或領取鏈中任一步點擊失敗都直接 `return False`（不呼叫 `BackTitle`，維持原本「必須真的領到」的把關）；只有真的點到領取鍵那一格 tick 才設 `claimed=True`；`claimed` 之後才會往下呼叫 `BackTitle` 並把它的回傳值當作 `daily_reward()` 的回傳值——同時滿足「真的領到」跟「真的回到標題」兩個條件才推進狀態。`daily_reward_claimed` 加進 `accounts` dict 初始值，並在 `RunSelfPVP()` 每輪開始時重置（跟 `secondary_timeout` 同一個位置）。
++2. `friend_click()`：40 次拖拉迴圈裡原本完全不呼叫 `BackTitle` 的兩個 `return False` 出口（沒東西可拖 / 等不到「朋友的收藏」清單），現在都在 return 前先呼叫一次 `BackTitle(acc)`（回傳值丟棄，純粹當作放棄這次前的最後一次逃脫嘗試）——不管卡點發生在哪個子畫面，每輪 tick 至少都會有一次逃脫嘗試，不會再有「完全不呼叫 BackTitle、只能乾等 10 分鐘」的路徑。
++
++**已派第三輪獨立 subagent 審核**（逐一走過 `daily_reward()` 新的旗標邏輯在各種 tick 序列下是否正確、`RunPool()` 不重置 `daily_reward_claimed` 會不會有殘留風險、`friend_click()` 是否真的每個「放棄」出口都補到了、呼叫 `BackTitle` 會不會誤傷正常進行中的瀏覽流程），尚未拿到結果。**三輪修法目前都尚未經真實情境驗證**。
+ 
+ **GF2 補充的兩個重點（2026-09-08 23:24，已獨立驗證）**：
+ 1. **自動截圖也可能踩到「CRD 沒聚焦→截到本機桌面」這個雷**——不只人工監看有這個風險，`common.CapturePic()` 底層是 `capture(Screen())`，截的是家用機自己的螢幕；如果那一刻 CRD 視窗剛好不在前景（不論是被什麼東西搶走焦點），腳本自動截圖一樣會靜默拍到錯的畫面，不會報錯。**下次真的拿到截圖時，第一步要先確認畫面內容是不是 CRD 遠端畫面，不是本機桌面**，不能直接當成有效證據。
+
+=== 0ea6bc8 ===
+commit 0ea6bc81454f41913e0e43ef85ab30a9dfd2fc23
+Author: <HOME-MACHINE> <<ACCOUNT-EMAIL>>
+Date:   Wed Sep 9 15:24:32 2026 +0800
+
+    docs: F10 第三輪獨立審核結果 — CORRECT，三輪修法邏輯面全過關
+    
+    daily_reward 靜默漏抓、friend_click 殘留卡死路徑兩個使用者否決的問題，
+    c05a187 均確認解掉，無新缺陷。三輪修法仍待真實情境驗證。
+    
+    Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+
+diff --git a/project/repeatable/game-automation/pokecard/runtime/PROCESS_LOG.md b/project/repeatable/game-automation/pokecard/runtime/PROCESS_LOG.md
+index 026f573..b871776 100644
+--- a/project/repeatable/game-automation/pokecard/runtime/PROCESS_LOG.md
++++ b/project/repeatable/game-automation/pokecard/runtime/PROCESS_LOG.md
+@@ -456,6 +456,34 @@
+ 
+ **未完成 / 交棒**
+ 
+-- 第三輪獨立審核結果尚未回來
+-- **三輪修法（d88628a → bb3216d → c05a187）目前全部尚未經真實情境驗證**——要等 account1 真的再次卡在這條每日任務鏈路上，看 detail log/截圖是否出現「重試後成功推進」的訊號，而不是又卡滿 10 分鐘逾時或悄悄漏收獎勵，才能真正視為 F10 解決
++- 工作區裡跟本次無關的 `self_pvp_win` 帳號互換 + `RunSelfPVP(25)` WIP 仍未 commit、仍未查出是誰、為何而改，每次都靠 reverse-patch 隔離，尚待有人認領處理
++
++---
++
++## 2026-09-09（續）第三輪獨立審核結果：CORRECT，F10 三輪修法邏輯面全部過關
++
++**目標**：第三輪獨立 subagent 審核回報結果，需要據實更新文件並回報使用者。
++
++**做了什麼**
++
++1. 收到審核結果，逐一核對 c05a187 是否真的關掉使用者否決的兩個問題：
++   - Problem 1（daily_reward 靜默漏抓）：**確認解掉**——審核逐一走過三種 tick 情境（彈窗不存在／領取鏈點擊失敗／領取成功但 BackTitle 這次失敗）都正確；額外查證 `RunPool()` 不重置 `daily_reward_claimed` 這件事，因為呼叫鏈結構（`handle_enter` 的 `CheckDailyFinish` 守衛 + `RunSelfPVP` 每 process 只跑一次）不構成現行風險，但屬於「靠其他呼叫點紀律隱性保證」的脆弱點，記一筆
++   - Problem 2（friend_click 殘留卡死路徑）：**確認解掉**——函式全部 3 個 return 出口都核對過，都有補上 `BackTitle` 逃脫嘗試，且都只在「這個 tick 本來就要放棄」的路徑上執行，不會誤傷正常瀏覽
++   - 次要發現（`daily_get`/`mail_receive` 正確性借用下游函式把關）屬於既有、非本輪引入，不在這次兩個問題範圍內，只是記錄下來供之後留意
++2. 更新 `RESUME.md` 記錄第三輪審核的完整結論，把「最後更新」摘要改成三輪修法全部通過獨立審核、尚待真實情境驗證
++3. 據實回報使用者：邏輯面已經過三輪獨立審核都過關，但這只代表「程式碼推理層面正確」，不是「已驗證修好」——F10 真正結案還是要等 account1 下次真的卡在這條鏈路，看 detail log/截圖是否出現重試後成功推進、獎勵真的收到的訊號
++
++**產出**
++
++- `RESUME.md` 更新完畢，記錄第三輪審核的完整結論
++- 尚未 commit + push（跟本頁一起處理）
++
++**使用者裁決**
++
++- 無新裁決，本輪是回報第三輪審核通過的結果
++
++**未完成 / 交棒**
++
++- **F10 三輪修法（d88628a → bb3216d → c05a187）邏輯面已通過三輪獨立審核，但全部尚未經真實情境驗證**——這是目前最重要的懸而未決事項，下次 account1 真的卡在 friend_click/daily_get/daily_reward/mail_receive 任一步時，要重點確認：(a) 有沒有出現「重試後成功推進」而不是又卡滿 10 分鐘逾時，(b) daily_reward 這步如果卡過，事後要確認獎勵真的有入帳，不是被誤判完成
++- `daily_get()`/`mail_receive()` 的正確性依賴下游函式（`handle_daily_get`/`handle_home`）把關而非自己內建驗證——目前不是活著的 bug，但屬於同一種脆弱模式，之後若這兩處出現新卡點可優先檢查
+ - 工作區裡跟本次無關的 `self_pvp_win` 帳號互換 + `RunSelfPVP(25)` WIP 仍未 commit、仍未查出是誰、為何而改，每次都靠 reverse-patch 隔離，尚待有人認領處理
+diff --git a/project/repeatable/game-automation/pokecard/runtime/RESUME.md b/project/repeatable/game-automation/pokecard/runtime/RESUME.md
+index 801d6fe..1bd1c84 100644
+--- a/project/repeatable/game-automation/pokecard/runtime/RESUME.md
++++ b/project/repeatable/game-automation/pokecard/runtime/RESUME.md
+@@ -1,6 +1,6 @@
+ # RESUME — 最權威進度／下一步
+ 
+-> **最後更新**：2026-09-09（F10 續修 commit `bb3216d`，第二輪獨立審核進行中）
++> **最後更新**：2026-09-09（F10 三輪修法 `d88628a`→`bb3216d`→`c05a187` 全部通過獨立審核，尚待真實情境驗證）
+ > 這頁是進度的唯一權威。與其他文件不符時以本頁為準。
+ 
+ ---
+@@ -139,7 +139,12 @@ F8 這次沒有機會驗證（全程沒有帳號因逾時被迫 EXIT），仍是
+ 1. `daily_reward()`：拿掉「無條件 `return BackTitle(acc)`」，改用新欄位 `acc["daily_reward_claimed"]` 標記「這輪有沒有真的點到最終領取鍵」——彈窗不存在或領取鏈中任一步點擊失敗都直接 `return False`（不呼叫 `BackTitle`，維持原本「必須真的領到」的把關）；只有真的點到領取鍵那一格 tick 才設 `claimed=True`；`claimed` 之後才會往下呼叫 `BackTitle` 並把它的回傳值當作 `daily_reward()` 的回傳值——同時滿足「真的領到」跟「真的回到標題」兩個條件才推進狀態。`daily_reward_claimed` 加進 `accounts` dict 初始值，並在 `RunSelfPVP()` 每輪開始時重置（跟 `secondary_timeout` 同一個位置）。
+ 2. `friend_click()`：40 次拖拉迴圈裡原本完全不呼叫 `BackTitle` 的兩個 `return False` 出口（沒東西可拖 / 等不到「朋友的收藏」清單），現在都在 return 前先呼叫一次 `BackTitle(acc)`（回傳值丟棄，純粹當作放棄這次前的最後一次逃脫嘗試）——不管卡點發生在哪個子畫面，每輪 tick 至少都會有一次逃脫嘗試，不會再有「完全不呼叫 BackTitle、只能乾等 10 分鐘」的路徑。
+ 
+-**已派第三輪獨立 subagent 審核**（逐一走過 `daily_reward()` 新的旗標邏輯在各種 tick 序列下是否正確、`RunPool()` 不重置 `daily_reward_claimed` 會不會有殘留風險、`friend_click()` 是否真的每個「放棄」出口都補到了、呼叫 `BackTitle` 會不會誤傷正常進行中的瀏覽流程），尚未拿到結果。**三輪修法目前都尚未經真實情境驗證**。
++**第三輪獨立 subagent 審核結論（2026-09-09）：CORRECT**，針對使用者要求確實修好的兩個問題逐一驗證：
++- **Problem 1（daily_reward 靜默漏抓）：確認解掉**——逐一走過三種 tick 情境（彈窗不存在／領取鏈點擊失敗／領取成功但 BackTitle 這次失敗，下一輪 tick 會跳過整段領取鏈直接重試 BackTitle，不會重覆點擊、不會重複 claim）都正確。額外查證 `RunPool()` 不重置 `daily_reward_claimed` 這件事實際上不構成風險——`friend_click→daily_get→daily_reward` 這條鏈只能透過 `handle_enter` 在 `CheckDailyFinish('daily_reward','exists')` 為 False 時才會進，`RunSelfPVP()` 成功後會鎖上這個旗標、且主流程每個 process 只呼叫一次 `RunSelfPVP()`，所以殘留的 `claimed=True` 結構上不會被下一次讀到——但這是靠其他呼叫點的紀律隱性保證，不是 `daily_reward()` 自己內建的保護，記一筆但不算現行 bug。
++- **Problem 2（friend_click 殘留卡死路徑）：確認解掉**——函式裡總共只有 3 個 return 出口（頂端 guard、40 迴圈「沒東西可拖」、`m` 30 秒等不到），逐一核對過全部 3 個現在都會在 `return False` 前先呼叫一次 `BackTitle`，沒有漏掉的路徑；也確認這兩個新呼叫點都只會在「這個 tick 本來就要放棄」的路徑上執行，不會打斷正常進行中的瀏覽（不存在「正常成功中途被 BackTitle 打斷」的路徑）。
++- **未觸及本次兩個問題範圍、屬於既有、非本輪引入的次要觀察**：`daily_get()`（758 行）跟 `mail_receive()`（無 BackTitle 呼叫）的正確性都是「借用下游函式（`handle_daily_get`/`handle_home`）的把關」而非自己內建驗證——目前控制流程下不是活著的 bug，但屬於同一種「正確性靠外部呼叫順序保證」的脆弱模式，值得之後留意。
++
++**c05a187 本身沒有引入新缺陷。三輪修法（`d88628a`→`bb3216d`→`c05a187`）目前全部尚未經真實情境驗證**——要等 account1 真的再次卡在這條每日任務鏈路上，看 detail log/截圖是否出現「重試後成功推進」的訊號，而不是又卡滿 10 分鐘逾時或悄悄漏收獎勵，才能真正視為 F10 解決。
+ 
+ **GF2 補充的兩個重點（2026-09-08 23:24，已獨立驗證）**：
+ 1. **自動截圖也可能踩到「CRD 沒聚焦→截到本機桌面」這個雷**——不只人工監看有這個風險，`common.CapturePic()` 底層是 `capture(Screen())`，截的是家用機自己的螢幕；如果那一刻 CRD 視窗剛好不在前景（不論是被什麼東西搶走焦點），腳本自動截圖一樣會靜默拍到錯的畫面，不會報錯。**下次真的拿到截圖時，第一步要先確認畫面內容是不是 CRD 遠端畫面，不是本機桌面**，不能直接當成有效證據。
+

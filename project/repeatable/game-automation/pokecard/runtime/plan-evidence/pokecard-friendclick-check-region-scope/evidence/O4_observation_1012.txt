@@ -1,0 +1,6 @@
+# O4 observation run: 2026-10-12 (run 11:23:18-13:28:57)
+# input: <DROPBOX-ROOT>/Game/Ankulua/0AutoLog/Detail/PokeCard_2026-10-11_Log.txt（遊戲日 10-11 的檔，內含 10-12 這個 run；檔內另有 10-11 16:50:30 的 start，該次停在 OpenRemote、沒有 friend_click tick）
+# md5: 0b4353f5b84b2e479403442f88f03ed0  lines: 6438
+# cmd: java -cp $JAR org.python.util.jython classify_friendclick_ticks.py <log>
+account1 friend_click ticks=17 zero_click_nonnav=0 zero_secs=0 zero_sig=0 nav_ticks=3 productive_ticks=14 overlap_q_ticks=0 overlap_q_zero=0 overlap_q_nav=0 overlap_q_productive=0
+account2 friend_click ticks=15 zero_click_nonnav=0 zero_secs=0 zero_sig=0 nav_ticks=1 productive_ticks=14 overlap_q_ticks=9 overlap_q_zero=0 overlap_q_nav=0 overlap_q_productive=9

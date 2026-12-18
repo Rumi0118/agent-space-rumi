@@ -1,0 +1,5 @@
+--- plans/skill-index-pokecard-desc-fix/evidence/TODO.full.before.md	2026-10-15 02:31:58.616601600 +0800
++++ TODO.md	2026-10-15 02:34:37.813861600 +0800
+@@ -120 +120 @@
+-- [ ] **[遊戲點擊][Claude] 修正 game-sikulix-index PokeCard 描述錯誤**
++- [x] **[遊戲點擊][Claude] 修正 game-sikulix-index PokeCard 描述錯誤**（已完成 2026-10-15：SKILL.md 第 52 行已更正並 bump v1.3.5，見 plans/skill-index-pokecard-desc-fix；Notes 中「並行化（selfpvp_s1~s4）」為舊描述，現行 PokeCard.py 已無 handle_selfpvp_s*，未採用）

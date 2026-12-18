@@ -1,0 +1,143 @@
+# exits_raw: frozen patterns applied (python re, equivalent to ripgrep default regex for these patterns) to lines inside the function ranges above
+
+## G1  pattern: return True   hits=7
+967:        return True
+987:        return True
+1001:        return True  # 找不到不算失敗，原始碼語意——導覽動作本身不因單一按鈕沒找到而中斷
+1018:        return True
+1149:        return True
+1183:        return True
+1191:            return True  # plans/pokecard-completion-screenshot-reliability（09-14）：CapturePic移到函式結尾統一處理
+
+## G2  pattern: write_log\(.*(done|complete)   hits=5
+966:        common.write_log('daily_get done')
+998:            common.write_log('daily_reward done')
+1098:            common.write_log('daily_reward done')
+1139:            common.write_log("DRv2 pass%d visited=%d claims=%d notdone=%d" % (p, nv, claims, notdone))
+1182:            common.write_log('mail_receive done')
+
+## G3  pattern: _claimed"?\]?\s*=\s*True   hits=2
+1015:        acc["daily_reward_claimed"] = True
+1148:        acc["daily_reward_claimed"] = True
+
+## G4  pattern: \["status"\]\s*=\s*STATUS_   hits=6
+1370:        acc["status"] = STATUS_EXIT
+1385:            acc["status"] = STATUS_DAILY_REWARD
+1394:        acc["status"] = STATUS_EXIT
+1401:        acc["status"] = STATUS_MAIL_RECEIVE
+1410:        acc["status"] = STATUS_EXIT
+1416:        acc["status"] = STATUS_EXIT
+
+## G5  pattern: daily_reward_v2\(   hits=2
+1037:def daily_reward_v2(account_name, acc):
+1399:    if daily_reward_v2(account_name, acc):  # items/todo-daily-reward-rerun-20261031（2026-11-01）：改呼叫v2，舊daily_reward()保留
+
+## G6  pattern: "check"\s*:\s*lambda   hits=8
+972:            "check": lambda: bool(region.exists("1780569123868.png", 0)),
+977:            "check": lambda: bool(region.exists(Pattern("1780563047420.png").similar(0.80), 0)),
+1023:            "check": lambda: bool(region.exists("1778061107345.png", 0)) or bool(acc.get("daily_reward_claimed")),
+1028:            "check": lambda: bool(acc.get("daily_reward_claimed")),
+1154:            "check": lambda: bool(region.exists("1778061107345.png", 0)) or bool(acc.get("daily_reward_claimed")),
+1159:            "check": lambda: bool(acc.get("daily_reward_claimed")),
+1198:            "check": lambda: bool(region.exists("1778061107345.png", 0)),
+1203:            "check": lambda: bool(region.exists("1782816052356.png", 0)),
+
+## G7  pattern: \breturn\b   hits=34
+955:            return False
+956:        return common.pic_click("1778643797854.png", region=region)
+960:            return False
+964:        if not (step2 and step3): return False
+967:        return True
+987:        return True
+988:    return False
+1001:        return True  # 找不到不算失敗，原始碼語意——導覽動作本身不因單一按鈕沒找到而中斷
+1005:            return False
+1014:            return False
+1018:        return True
+1033:        return False
+1035:    return BackTitle(acc)
+1045:        return AwtRobot().createScreenCapture(AwtRect(region.x + 5, region.y + 815, region.w - 10, 30))
+1048:        return AwtRobot().createScreenCapture(AwtRect(region.x + 30, region.y + 64, region.w - 60, 70))
+1058:        return n
+1066:                return
+1075:            return (0, True)
+1093:        return (done, btn_teal() < 30)
+1102:        return opened
+1129:        return (len(visited), claims, notdone)
+1133:            return False
+1147:            return False
+1149:        return True
+1164:        return False
+1165:    return BackTitle(acc)
+1183:        return True
+1189:            return False
+1191:            return True  # plans/pokecard-completion-screenshot-reliability（09-14）：CapturePic移到函式結尾統一處理
+1193:        return False
+1211:    return result
+1373:        return
+1397:        return
+1413:        return
+
+## G8  pattern: final_ok\s*=\s*True   hits=1
+1141:                final_ok = True
+
+## unique lines (G1-G8 union) = 58
+line	innermost_function	top_function	G-ids	text
+955	_enter_shop_redeem_panel	daily_get	G7	return False
+956	_enter_shop_redeem_panel	daily_get	G7	return common.pic_click("1778643797854.png", region=region)
+960	_claim_free_gift	daily_get	G7	return False
+964	_claim_free_gift	daily_get	G7	if not (step2 and step3): return False
+966	_claim_free_gift	daily_get	G2	common.write_log('daily_get done')
+967	_claim_free_gift	daily_get	G1+G7	return True
+972	daily_get	daily_get	G6	"check": lambda: bool(region.exists("1780569123868.png", 0)),
+977	daily_get	daily_get	G6	"check": lambda: bool(region.exists(Pattern("1780563047420.png").similar(0.80), 0)),
+987	daily_get	daily_get	G1+G7	return True
+988	daily_get	daily_get	G7	return False
+998	_open_reward_track_panel	daily_reward	G2	common.write_log('daily_reward done')
+1001	_open_reward_track_panel	daily_reward	G1+G7	return True  # 找不到不算失敗，原始碼語意——導覽動作本身不因單一按鈕沒找到而中斷
+1005	_claim_all_reward_tracks	daily_reward	G7	return False
+1014	_claim_all_reward_tracks	daily_reward	G7	return False
+1015	_claim_all_reward_tracks	daily_reward	G3	acc["daily_reward_claimed"] = True
+1018	_claim_all_reward_tracks	daily_reward	G1+G7	return True
+1023	daily_reward	daily_reward	G6	"check": lambda: bool(region.exists("1778061107345.png", 0)) or bool(acc.get("daily_reward_claimed")),
+1028	daily_reward	daily_reward	G6	"check": lambda: bool(acc.get("daily_reward_claimed")),
+1033	daily_reward	daily_reward	G7	return False
+1035	daily_reward	daily_reward	G7	return BackTitle(acc)
+1037	daily_reward_v2	daily_reward_v2	G5	def daily_reward_v2(account_name, acc):
+1045	snap_row	daily_reward_v2	G7	return AwtRobot().createScreenCapture(AwtRect(region.x + 5, region.y + 815, region.w - 10, 30))
+1048	snap_header	daily_reward_v2	G7	return AwtRobot().createScreenCapture(AwtRect(region.x + 30, region.y + 64, region.w - 60, 70))
+1058	btn_teal	daily_reward_v2	G7	return n
+1066	to_left	daily_reward_v2	G7	return
+1075	claim_page	daily_reward_v2	G7	return (0, True)
+1093	claim_page	daily_reward_v2	G7	return (done, btn_teal() < 30)
+1098	_open_reward_track_panel	daily_reward_v2	G2	common.write_log('daily_reward done')
+1102	_open_reward_track_panel	daily_reward_v2	G7	return opened
+1129	walk_pass	daily_reward_v2	G7	return (len(visited), claims, notdone)
+1133	_claim_tabs	daily_reward_v2	G7	return False
+1139	_claim_tabs	daily_reward_v2	G2	common.write_log("DRv2 pass%d visited=%d claims=%d notdone=%d" % (p, nv, claims, notdone))
+1141	_claim_tabs	daily_reward_v2	G8	final_ok = True
+1147	_claim_tabs	daily_reward_v2	G7	return False
+1148	_claim_tabs	daily_reward_v2	G3	acc["daily_reward_claimed"] = True
+1149	_claim_tabs	daily_reward_v2	G1+G7	return True
+1154	daily_reward_v2	daily_reward_v2	G6	"check": lambda: bool(region.exists("1778061107345.png", 0)) or bool(acc.get("daily_reward_claimed")),
+1159	daily_reward_v2	daily_reward_v2	G6	"check": lambda: bool(acc.get("daily_reward_claimed")),
+1164	daily_reward_v2	daily_reward_v2	G7	return False
+1165	daily_reward_v2	daily_reward_v2	G7	return BackTitle(acc)
+1182	_open_mail_panel	mail_receive	G2	common.write_log('mail_receive done')
+1183	_open_mail_panel	mail_receive	G1+G7	return True
+1189	_claim_all_mail	mail_receive	G7	return False
+1191	_claim_all_mail	mail_receive	G1+G7	return True  # plans/pokecard-completion-screenshot-reliability（09-14）：CapturePic移到函式結尾統一處理
+1193	_claim_all_mail	mail_receive	G7	return False
+1198	mail_receive	mail_receive	G6	"check": lambda: bool(region.exists("1778061107345.png", 0)),
+1203	mail_receive	mail_receive	G6	"check": lambda: bool(region.exists("1782816052356.png", 0)),
+1211	mail_receive	mail_receive	G7	return result
+1370	handle_daily_get	handle_daily_get	G4	acc["status"] = STATUS_EXIT
+1373	handle_daily_get	handle_daily_get	G7	return
+1385	handle_daily_get	handle_daily_get	G4	acc["status"] = STATUS_DAILY_REWARD
+1394	handle_daily_reward	handle_daily_reward	G4	acc["status"] = STATUS_EXIT
+1397	handle_daily_reward	handle_daily_reward	G7	return
+1399	handle_daily_reward	handle_daily_reward	G5	if daily_reward_v2(account_name, acc):  # items/todo-daily-reward-rerun-20261031（2026-11-01）：改呼叫v2，舊daily_reward()保留
+1401	handle_daily_reward	handle_daily_reward	G4	acc["status"] = STATUS_MAIL_RECEIVE
+1410	handle_mail_receive	handle_mail_receive	G4	acc["status"] = STATUS_EXIT
+1413	handle_mail_receive	handle_mail_receive	G7	return
+1416	handle_mail_receive	handle_mail_receive	G4	acc["status"] = STATUS_EXIT

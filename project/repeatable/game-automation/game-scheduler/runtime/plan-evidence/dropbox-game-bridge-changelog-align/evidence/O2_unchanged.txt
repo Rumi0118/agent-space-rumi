@@ -1,0 +1,21 @@
+# O2(a) 純插入證明 (2026-10-14)
+before lines=29 after lines=36 added=7 -> expect after = before + 7: 36
+## git diff -U0 --patience hunk headers (expect exactly 1, old length 0)
+@@ -2,0 +3,7 @@
+hunk count: 1
+## git diff --numstat (expect 7 0)
+7	0	work-script/dropbox-game-bridge/CHANGELOG.md
+## diff <(before sans CR) <(after minus lines 3-9, sans CR)  (expect empty)
+DIFF EMPTY (existing content byte-identical modulo CR)
+## raw-bytes proof: insertion offset=39 bytes (end of old line 2), inserted bytes=1136; after = head(39) + inserted + tail
+cmp: IDENTICAL (raw bytes incl. CR)
+sha256 after-minus-inserted: e80bd56700650c6bf06c2137571ba997602d87f0447f5b640ec99afa2690d251
+sha256 before snapshot     : e80bd56700650c6bf06c2137571ba997602d87f0447f5b640ec99afa2690d251
+## sed -n 3,9p (added section, no CR)
+## v1.3.1 — 2026-08-21
+補記 v1.3.0 之後腳本實際指向的路徑與 log 位置：`push-log.ps1` 的 `$dst` 由 `<DROPBOX-REAL-ROOT>\Game\Ankulua\0AutoLog` 改為 `<NAS-DROPBOX-ROOT>\Game\Ankulua\0AutoLog`；`pull-scripts.ps1` 的 `$src` 由 `<DROPBOX-REAL-ROOT>\Game` 改為 `<NAS-DROPBOX-ROOT>\Game`，`/XD` 排除的 0AutoLog 路徑同步改為 `<NAS-DROPBOX-ROOT>\Game\Ankulua\0AutoLog`；兩支腳本的 `$logFile` 由 `<WORK-SCRIPT>\dropbox-game-bridge` 底下的 `push-log_run.log`、`pull-scripts_run.log` 改到 `<DROPBOX-ROOT>\Game\Ankulua\0AutoLog`。
+
+**Purpose**：記錄 v1.3.0 之後腳本實際使用的位置，避免只看 CHANGELOG 時誤以為仍在使用 `D:\DropboxRealSync`（該目錄未連接任何 Dropbox 客戶端，從未實際同步）。
+
+**注意**：v1.3.0 移除的是指向 `D:\DropboxRealSync` 的舊鏡像段；現行 `push-log.ps1` 步驟 1 的 `robocopy $src $dst /MIR` 仍存在，目的端是 `<NAS-DROPBOX-ROOT>\Game\Ankulua\0AutoLog`，腳本註解標明此步驟「不可移除」。
+

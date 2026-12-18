@@ -1,0 +1,7 @@
+FAIL: item lacks ## ?êÂ?
+FAIL: item lacks ## ?ïÁΩÆ
+timeout-keyword hits=0 expected=1
+FAIL: hit count differs
+SKILL.md mtime=12/15/2026 20:14:44
+game-scheduler.ps1 mtime=12/15/2026 20:14:57
+RESULT: RED fail=3

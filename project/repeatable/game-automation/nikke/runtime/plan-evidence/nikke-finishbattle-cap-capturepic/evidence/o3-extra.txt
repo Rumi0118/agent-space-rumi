@@ -1,0 +1,29 @@
+# O3 補充核對 2026-10-08 20:30:55
+-- 提交後 status --short 與 G4 基線全清單比對（diff 空 = 相同）
+24a25
+> ?? Ankulua/GirlsFrontline/image/00ExitGameFail.png
+32d32
+< ?? Ankulua/GirlsFrontline/image/00GFTitleGFExitGame.png
+-- commit blob 與 headplus2 hash 對照: 2f6a018265d1d1f149d8d01990b37badf4b8e4d6 vs hash-object 2f6a018265d1d1f149d8d01990b37badf4b8e4d6
+-- git log -1 --format=fuller d274376
+commit d274376915d32fdd783b5c5a148a91f2ae536a1a
+Author:     <HOME-MACHINE> <<ACCOUNT-EMAIL>>
+AuthorDate: Thu Oct 8 20:30:42 2026 +0800
+Commit:     <HOME-MACHINE> <<ACCOUNT-EMAIL>>
+CommitDate: Thu Oct 8 20:30:42 2026 +0800
+
+    nikke: FinishBattle 100 輪上限分支補診斷截圖 CapturePic（診斷-only，不改流程）
+    
+    撞到 tmp>100 時，在 savelog(WhileForceBreak) 之前補一張 *_FinishBattleCap.png 到 0AutoLog\Detail\。
+    只新增 1 行指標註解 + 1 行 common.CapturePic；不改上限值、控制流程與回傳值，不判斷根因。
+    狀態：診斷已部署、尚未被真實上限觸發、截圖效果未驗證、根因未知。
+    Contract／Evidence：plans/nikke-finishbattle-cap-capturepic（workflow-backup）
+    
+    Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+-- 無 push：origin/main = a3c16bc969526b07554a813efb7b69e2938f76a4
+-- 工作區 Nikke.py 仍含 2 行新增與 2 處 WIP：
+36:MissionSpeEndDate = datetime.date(2026,10,8)
+42:MissionSpeMissionRepeat = Pattern("1790941405289.png").similar(0.90)
+718:            common.CapturePic(str(time.strftime('%H%M%S'))+"_FinishBattleCap")
+-- cached: []  HEAD now: d274376
+-- 註記：與 G4 基線（20:23）相比，status 清單有 2 條差異，皆在 `Ankulua/GirlsFrontline/image/`（?? 未追蹤 png：新增 00ExitGameFail.png、00GFTitleGFExitGame.png 消失，疑為他人／GF 專案在 live Dropbox 的改名）。與本任務無關，且 o3-postcommit.txt (3) 證明「提交前（20:30:39）vs 提交後」清單完全相同，故差異發生在 G4 基線與 commit 之間且非本 commit 造成。disposition：accept（他人並行 WIP，不碰）。

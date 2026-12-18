@@ -1,0 +1,47 @@
+== O2 (g) 一次性證據，於任何 TODO.md／evidence commit 之前執行（HEAD=b45dba2） ==
+
+(i) sha256sum（與 O1_snapshot_hash.txt (v) 比對）
+db1b2664ddbe1c0753f1ff9d130815a55bb7efcfc8a8a90f36bd1278c8849b1d *TAXONOMY.md
+5b33cb8b69692f28dafd534034ba66ccc44f53849c543f169b7c5f49c6f4b6bb *TAXONOMY.rules.json
+78bd2701324137b89f05aebac3af3e262bbf577c27485966826112d17daebd1c *plans/project-bucket-restructure/project-bucket-restructure.md
+O1 (v) 記下：
+db1b2664ddbe1c0753f1ff9d130815a55bb7efcfc8a8a90f36bd1278c8849b1d *TAXONOMY.md
+5b33cb8b69692f28dafd534034ba66ccc44f53849c543f169b7c5f49c6f4b6bb *TAXONOMY.rules.json
+78bd2701324137b89f05aebac3af3e262bbf577c27485966826112d17daebd1c *plans/project-bucket-restructure/project-bucket-restructure.md
+（三行逐字相同，無差異）
+
+(ii) git status --short，兩邊先排除 plans/todo-repeatable-empty-stale/ 開頭的行後的差集 diff(before, after)：
+8a9
+>  M TODO.md
+15d15
+<  M project/repeatable/game-automation/nikke/STATE.md
+22d21
+<  M project/repeatable/game-automation/nikke/items/todo-missionspe-enddate-f6.md
+24,25d22
+<  M project/repeatable/game-automation/nikke/runtime/PROCESS_LOG.md
+<  M project/repeatable/game-automation/pokecard/STATE.md
+28,29d24
+<  M project/repeatable/game-automation/pokecard/items/todo-mumu-store-window-covers-account2-startup-reboot.md
+<  M project/repeatable/game-automation/pokecard/runtime/PROCESS_LOG.md
+56d50
+< ?? plans/ankulua-gf-stray-root-logs-audit/
+83d76
+< ?? project/repeatable/game-automation/nikke/items/todo-2026-10-08-finishbattle-100-cap-0531-0542.md
+
+解讀：after 側新增（> 開頭）只有 ' M TODO.md'；其餘 < 行是 O1 時有、現在已不在 status 的項目，經查是已被 commit 的內容（本 session 於 29acad2 commit 了 gf2/nikke/pokecard 的 game-log-review 文件；nikke STATE／PROCESS_LOG／missionspe 等為其他 session 的 commit），不是本案造成、也不是本案新增。本案未對上述任何檔案下過寫入命令。
+
+(iii) git diff --cached --name-only（空＝無任何暫存）：
+(end)
+
+(iv) 本案以外、且為本案造成的 modified/untracked：
+git diff --name-only 含 TODO.md：1 筆；其餘檔案見 (ii) 差集，新增為 0。本案造成的非本案路徑檔案：0
+
+(ii) 補充逐項對照（QA 建議，commit 前補）：
+project/repeatable/game-automation/nikke/STATE.md => 2875a8d 2026-10-15 01:53:34 +0800 docs(nikke): 10-14 run2 log review, F6 missionspe status record | status: []
+project/repeatable/game-automation/nikke/items/todo-missionspe-enddate-f6.md => 2875a8d 2026-10-15 01:53:34 +0800 docs(nikke): 10-14 run2 log review, F6 missionspe status record | status: []
+project/repeatable/game-automation/nikke/runtime/PROCESS_LOG.md => 2875a8d 2026-10-15 01:53:34 +0800 docs(nikke): 10-14 run2 log review, F6 missionspe status record | status: []
+project/repeatable/game-automation/pokecard/STATE.md => 29acad2 2026-10-15 02:03:37 +0800 game-log-review: 10-14/10-15 Nikke FinishBattleCap first trigger, GF2 10th check, PokeCard evening runs | status: []
+project/repeatable/game-automation/pokecard/items/todo-mumu-store-window-covers-account2-startup-reboot.md => 29acad2 2026-10-15 02:03:37 +0800 game-log-review: 10-14/10-15 Nikke FinishBattleCap first trigger, GF2 10th check, PokeCard evening runs | status: []
+project/repeatable/game-automation/pokecard/runtime/PROCESS_LOG.md => 29acad2 2026-10-15 02:03:37 +0800 game-log-review: 10-14/10-15 Nikke FinishBattleCap first trigger, GF2 10th check, PokeCard evening runs | status: []
+project/repeatable/game-automation/nikke/items/todo-2026-10-08-finishbattle-100-cap-0531-0542.md => 29acad2 2026-10-15 02:03:37 +0800 game-log-review: 10-14/10-15 Nikke FinishBattleCap first trigger, GF2 10th check, PokeCard evening runs | status: []
+plans/ankulua-gf-stray-root-logs-audit => b45dba2 2026-10-15 02:05:46 +0800 evidence: ankulua-gf-stray-root-logs-audit 稽核與 item 追加段（O1 checked=10、O2 fix 六項） | status: []

@@ -1,0 +1,101 @@
+05:37_DRv2 pass4 step3 click relx=428 seen=True teal=0
+15:05:31_DRv2 pass4 step2 click relx=460 seen=True teal=0
+15:05:27_DRv2 pass4 step1 click relx=304 seen=True teal=0
+15:05:22_DRv2 pass4 step0 click relx=117 seen=False teal=0
+15:05:15_DRv2 pass3 visited=1 claims=0 notdone=0
+15:05:15_DRv2 pass3 step3 click relx=428 seen=True teal=0
+15:05:10_DRv2 pass3 step2 click relx=460 seen=True teal=0
+15:05:06_DRv2 pass3 step1 click relx=304 seen=True teal=0
+15:05:01_DRv2 pass3 step0 click relx=117 seen=False teal=0
+15:04:54_DRv2 pass2 visited=1 claims=0 notdone=0
+15:04:54_DRv2 pass2 step3 click relx=428 seen=True teal=0
+15:04:49_DRv2 pass2 step2 click relx=460 seen=True teal=0
+15:04:45_DRv2 pass2 step1 click relx=304 seen=True teal=0
+15:04:40_DRv2 pass2 step0 click relx=117 seen=False teal=0
+15:04:33_DRv2 pass1 visited=1 claims=0 notdone=0
+15:04:33_DRv2 pass1 step3 click relx=428 seen=True teal=0
+15:04:28_DRv2 pass1 step2 click relx=460 seen=True teal=0
+15:04:24_DRv2 pass1 step1 click relx=304 seen=True teal=0
+15:04:20_DRv2 pass1 step0 click relx=117 seen=False teal=0
+15:04:12_DRv2 pass0 visited=2 claims=1 notdone=0
+15:04:12_DRv2 pass0 step4 click relx=428 seen=True teal=0
+15:04:08_DRv2 pass0 step3 click relx=428 seen=False teal=0
+15:04:03_DRv2 p0s2 claim click teal 2814 -> 0 ok=True in 4s
+15:03:58_DRv2 pass0 step2 click relx=460 seen=True teal=0
+15:03:53_DRv2 pass0 step1 click relx=304 seen=True teal=0
+15:03:49_DRv2 pass0 step0 click relx=117 seen=False teal=0
+15:03:41_DRv2 panel opened=True
+15:03:32_unknown stage
+15:03:31_account2 daily_reward
+15:03:31_ProbeO4a V2 START account2
+15:03:31_ProbeO4a RESET account2 daily_reward_claimed=False -> False ; status=idle -> STATUS_DAILY_REWARD (same as PokeCardTest harness)
+15:03:31_ProbeO4a LOBBY_PROOF account2 anchor_present=True file=20261101_143821_account2_lobby_before_v2.png
+15:03:30_ProbeO4a POSTWALK skipped for account1: 1508s since lock > cap 1500s
+15:03:30_ProbeO4a V2 END account1 status=mail_receive mail_receive=True claimed=True secs=241
+15:03:30_ProbeO4a handler account1 status=mail_receive -> True
+15:03:23_DRv2 end total_claims=5 final_ok=True
+15:03:06_DRv2 pass4 visited=6 claims=0 notdone=0
+15:03:06_DRv2 pass4 step6 click relx=428 seen=True teal=0
+15:03:01_DRv2 pass4 step5 click relx=428 seen=False teal=0
+15:02:57_DRv2 pass4 step4 click relx=428 seen=False teal=0
+15:02:52_DRv2 pass4 step3 click relx=428 seen=False teal=0
+15:02:47_DRv2 pass4 step2 click relx=460 seen=False teal=0
+15:02:43_DRv2 pass4 step1 click relx=304 seen=False teal=0
+15:02:38_DRv2 pass4 step0 click relx=117 seen=False teal=0
+15:02:23_DRv2 pass3 visited=5 claims=1 notdone=0
+15:02:23_DRv2 pass3 step6 click relx=428 seen=True teal=0
+15:02:19_DRv2 pass3 step5 click relx=428 seen=False teal=0
+15:02:14_DRv2 pass3 step4 click relx=428 seen=False teal=0
+15:02:10_DRv2 pass3 step3 click relx=428 seen=False teal=0
+15:02:06_DRv2 pass3 step2 click relx=460 seen=False teal=0
+15:02:01_DRv2 pass3 step1 click relx=304 seen=True teal=0
+15:01:57_DRv2 p3s0 claim click teal 945 -> 0 ok=True in 6s
+15:01:49_DRv2 pass3 step0 click relx=117 seen=False teal=945
+15:01:41_DRv2 pass2 visited=3 claims=1 notdone=0
+15:01:41_DRv2 pass2 step3 click relx=428 seen=True teal=945
+15:01:37_DRv2 pass2 step2 click relx=460 seen=False teal=0
+15:01:32_DRv2 p2s1 claim click teal 953 -> 0 ok=True in 2s
+15:01:29_DRv2 pass2 step1 click relx=304 seen=False teal=953
+15:01:24_DRv2 pass2 step0 click relx=117 seen=False teal=0
+15:01:01_DRv2 pass1 visited=3 claims=1 notdone=0
+15:01:01_DRv2 pass1 step4 click relx=428 seen=True teal=0
+15:00:56_DRv2 pass1 step3 click relx=428 seen=False teal=0
+15:00:52_DRv2 pass1 step2 click relx=460 seen=False teal=0
+15:00:47_DRv2 pass1 step1 click relx=304 seen=True teal=0
+15:00:43_DRv2 p1s0 claim click teal 945 -> 0 ok=True in 4s
+15:00:37_DRv2 pass1 step0 click relx=117 seen=False teal=945
+15:00:29_DRv2 pass0 visited=4 claims=2 notdone=0
+15:00:29_DRv2 pass0 step5 click relx=428 seen=True teal=945
+15:00:25_DRv2 pass0 step4 click relx=428 seen=False teal=0
+15:00:20_DRv2 p0s3 claim click teal 947 -> 0 ok=True in 2s
+15:00:16_DRv2 pass0 step3 click relx=428 seen=False teal=947
+15:00:12_DRv2 p0s2 claim click teal 947 -> 0 ok=True in 16s
+14:59:54_DRv2 pass0 step2 click relx=460 seen=False teal=947
+14:59:50_DRv2 pass0 step1 click relx=304 seen=True teal=0
+14:59:45_DRv2 pass0 step0 click relx=117 seen=False teal=0
+14:59:38_DRv2 panel opened=True
+14:59:28_unknown stage
+14:59:28_account1 daily_reward
+14:59:28_ProbeO4a V2 START account1
+14:59:28_ProbeO4a RESET account1 daily_reward_claimed=False -> False ; status=idle -> STATUS_DAILY_REWARD (same as PokeCardTest harness)
+14:59:28_ProbeO4a LOBBY_PROOF account1 anchor_present=True file=20261101_143821_account1_lobby_before_v2.png
+14:59:27_ProbeO4a ready=True
+14:56:44_BackTitle ad found
+14:56:19_ProbeO4a after EnterGame DetectWindows -> ['account1', 'account2']
+14:56:19_EnterGame retry OK
+14:53:20_RunCMD cmd: "C:\Program Files\Netease\MuMuPlayer\nx_main\MuMuNxMain.exe" -p jp.pokemon.pokemontcgp -v 1
+14:53:18_EnterGame retry missing: ['account2']
+14:41:14_RunCMD cmd: "C:\Program Files\Netease\MuMuPlayer\nx_main\MuMuNxMain.exe" -p jp.pokemon.pokemontcgp -v 1
+14:41:13_EnterGame launching account2
+14:39:17_RunCMD cmd: "C:\Program Files\Netease\MuMuPlayer\nx_main\MuMuNxMain.exe" -p jp.pokemon.pokemontcgp -v 0
+14:39:16_EnterGame launching account1
+14:38:45_OpenRemote Click-ASUS-BX303U
+14:38:27_OpenRemote ClickRemote
+14:38:26_ProbeO4a windows missing -> EnterGame()
+14:38:26_ProbeO4a DetectWindows -> []
+14:38:22_ProbeO4a lock acquired
+14:38:22_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt created.
+14:38:21_Semaphore released. Proceeding with execution.
+14:38:21_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt wait.
+14:38:21_ProbeO4a waiting lock
+14:38:21_ProbeO4a RUN_START run_id=20261101_143821 prewarm=False postwalk=True exit_strict=True list_min=250 tab_min=100 epoch=1793515101

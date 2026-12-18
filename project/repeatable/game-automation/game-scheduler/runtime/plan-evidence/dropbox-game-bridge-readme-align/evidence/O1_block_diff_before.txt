@@ -1,0 +1,82 @@
+=== push-log.ps1  (block lines=10, disk lines=20)
+--- README:push-log.ps1
++++ disk:push-log.ps1
+@@ -1,9 +1,19 @@
++# push-log.ps1
++# See README.md for full explanation of flags and design rationale.
+ $src     = "<DROPBOX-ROOT>\Game\Ankulua\0AutoLog"
+-$logFile = "<WORK-SCRIPT>\dropbox-game-bridge\push-log_run.log"
++$dst     = "<NAS-DROPBOX-ROOT>\Game\Ankulua\0AutoLog"
++$logFile = "<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\push-log_run.log"
+ 
++# 1. 鏡像（MIR）— <NAS-DROPBOX-ROOT>（NAS Cloud Sync 監控路徑）→ Dropbox cloud → 手機
++# ⚠️ 此步驟是今日 log 遠端可視性的唯一路徑，不可移除
++# 頻率由 Task Scheduler 控制（現為每 10 分鐘），2 分鐘時頻繁上傳會導致 NAS Cloud Sync auth 被撤銷
++robocopy $src $dst /MIR /MT:2 /R:1 /W:2 /NFL /NDL /NP /NJH /NJS "/LOG+:$logFile"
++
++# 2. NAS 封存（MOV）— Detail 先於主目錄（⛔ 不可移除 /MINAGE:1）
+ $nasRecord = "<NAS-SMB>\OldData\00 Old Game Log\Record"
+ $nasDetail = "$nasRecord\Detail"
+ $srcDetail = "$src\Detail"
++
+ if (Test-Path $nasRecord) {
+     robocopy $srcDetail $nasDetail /MOV /MINAGE:1 /R:1 /W:3 /NFL /NJH /NJS "/LOG+:$logFile"
+     robocopy $src       $nasRecord /MOV /MINAGE:1 /R:1 /W:3 /NFL /NJH /NJS "/LOG+:$logFile"
+DIFF NON-EMPTY (rc=1)
+=== pull-scripts.ps1  (block lines=6, disk lines=9)
+--- README:pull-scripts.ps1
++++ disk:pull-scripts.ps1
+@@ -1,6 +1,9 @@
+-$src = "<DROPBOX-REAL-ROOT>\Game"
++# pull-scripts.ps1
++# See README.md for full explanation of flags and design rationale.
++$src = "<NAS-DROPBOX-ROOT>\Game"
+ $dst = "<DROPBOX-ROOT>\Game"
+-$logFile = "<WORK-SCRIPT>\dropbox-game-bridge\pull-scripts_run.log"
++$logFile = "<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\pull-scripts_run.log"
++
+ robocopy $src $dst /E /XO /MT:2 /R:1 /W:2 /NFL /NDL /NP /NJH /NJS `
+-  /XD "<DROPBOX-REAL-ROOT>\Game\Ankulua\0AutoLog" `
++  /XD "<NAS-DROPBOX-ROOT>\Game\Ankulua\0AutoLog" `
+   "/LOG+:$logFile"
+DIFF NON-EMPTY (rc=1)
+=== sync-both.ps1  (block lines=3, disk lines=5)
+--- README:sync-both.ps1
++++ disk:sync-both.ps1
+@@ -1,3 +1,5 @@
++# sync-both.ps1
++# Runs push then pull sequentially. See README.md for design rationale.
+ $toolDir = "<WORK-SCRIPT>\dropbox-game-bridge"
+ & "$toolDir\push-log.ps1"
+ & "$toolDir\pull-scripts.ps1"
+DIFF NON-EMPTY (rc=1)
+=== _run-hidden.vbs  (block lines=3, disk lines=3)
+DIFF EMPTY
+=== register-tasks.ps1  (block lines=24, disk lines=29)
+--- README:register-tasks.ps1
++++ disk:register-tasks.ps1
+@@ -1,3 +1,6 @@
++# register-tasks.ps1
++# Idempotent: unregisters same-named tasks before recreating.
++# See README.md for full explanation of each setting.
+ $toolDir = "<WORK-SCRIPT>\dropbox-game-bridge"
+ $vbs = "$toolDir\_run-hidden.vbs"
+ 
+@@ -8,8 +11,8 @@
+ 
+     $action = New-ScheduledTaskAction -Execute "wscript.exe" `
+         -Argument "`"$vbs`" `"$toolDir\$Ps1`""
+-    # [TimeSpan]::MaxValue overflows the Task Scheduler XML duration schema (HRESULT 0x80041318,
+-    # actually hit during real validation) -- 3650 days (~10 years) is effectively indefinite and valid.
++    # [TimeSpan]::MaxValue overflows the Task Scheduler XML duration schema (HRESULT 0x80041318).
++    # 3650 days (~10 years) is effectively indefinite for this tool and stays within the valid range.
+     $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes($StartDelayMinutes) `
+         -RepetitionInterval (New-TimeSpan -Minutes $IntervalMinutes) `
+         -RepetitionDuration (New-TimeSpan -Days 3650)
+@@ -22,3 +25,5 @@
+ 
+ Register-BridgeTask -Name "GameLogBridge_Push" -Ps1 "push-log.ps1"      -IntervalMinutes 10 -StartDelayMinutes 0
+ Register-BridgeTask -Name "GameLogBridge_Pull" -Ps1 "pull-scripts.ps1" -IntervalMinutes 10 -StartDelayMinutes 1
++
++Write-Output "Registered: GameLogBridge_Push (every 10 min), GameLogBridge_Pull (every 10 min, +1 min offset)"
+DIFF NON-EMPTY (rc=1)

@@ -1,0 +1,34 @@
+== O2(g) 2026-10-14 20:41，本計畫尚未做任何 commit ==
+
+-- (i) work-script/dropbox-game-bridge/ 目錄雜湊 --
+命令：find work-script/dropbox-game-bridge -type f -print0 | sort -z | xargs -0 sha256sum > evidence/O2_dir_after.txt
+比對：sed -n '2,15p' evidence/O1_before_state.txt | diff - evidence/O2_dir_after.txt
+結果：無差異，輸出 "DIR HASH IDENTICAL: 14 files"（改前 14 檔 == 改後 14 檔，逐檔 sha256 全相同）。
+→ README.md、CHANGELOG.md、5 支腳本、PURPOSE.md、.lnk 等皆未被動到。
+
+-- (ii) git status --short，排除本計畫資料夾，改前（O1_before_state.txt 第 17 行起）vs 改後 --
+命令：diff <(sed -n '17,$p' evidence/O1_before_state.txt | grep -v "$P") <(git status --short | grep -v "$P")
+結果（逐字）：
+  0a1    >  M TODO.md
+  27a29  >  M project/repeatable/game-automation/nikke/items/todo-missionspe-enddate-f6.md
+  28a31  >  M project/repeatable/game-automation/nikke/runtime/PROCESS_LOG.md
+  62d64  <  ?? plans/nikke-f6-missionspe-enddate-status/
+  117a120 > ?? project/repeatable/home-life/fishtank/runtime/evidence/2026-10-14-guppy-illness/
+
+說明：Contract 預期差異為「恰好 ` M TODO.md`」。實測除 TODO.md 外多 4 筆，全部來自其他 session 在本計畫執行期間的並行工作，不是本 session 所為。核對依據：
+- 本 session 唯一寫入的 tracked 檔是 TODO.md（mtime 2026-10-14 19:37:45，與 O2_guard.txt 的 19:37:46 相符）。
+- nikke/items/todo-missionspe-enddate-f6.md：mtime 20:08:39（本 session 在此之後未寫入任何 project/ 檔）。
+- nikke/runtime/PROCESS_LOG.md：mtime 19:48:44（同上）。
+- fishtank/runtime/evidence/2026-10-14-guppy-illness/：mtime 20:37:45，屬魚缸專案。
+- plans/nikke-f6-missionspe-enddate-status/：改前為 `??`（未追蹤），改後消失＝其他 session 已 commit：`git log -1 -- plans/nikke-f6-missionspe-enddate-status` ＝ 3da54fc 2026-10-14 20:11:48「qa-record: nikke-f6-missionspe-enddate-status 執行後審核（第 2 輪核准）」。
+結論：屬於本計畫的差異只有 ` M TODO.md`；其餘 4 筆為共用工作樹的並行變動，與本計畫無關，不納入本計畫 commit（commit 一律用 pathspec）。
+
+-- (iii) git diff --cached --name-only --
+結果：0 個檔案（暫存區為空，TODO.md 與本計畫路徑皆不在其中）。
+
+-- (iv) work-script/dropbox-game-bridge/ 內被改動的 tracked 檔 --
+命令：git diff --name-only | grep -c '^work-script/dropbox-game-bridge/'
+結果：0。
+
+-- HEAD --
+3da54fc（O1 時為其他值；期間其他 session 有新增 commit，本計畫未 commit）。

@@ -1,0 +1,13 @@
+(i) hash-object: 5cc1e6561e021b93a3f67b8777ca981be466b51a
+    HEAD:TODO.md : 5cc1e6561e021b93a3f67b8777ca981be466b51a
+(ii) sha256 file: df83dc37f5abce10df911e019b272958fb8e8555380f1f677d5797c806f9d286
+     sha256 HEAD: df83dc37f5abce10df911e019b272958fb8e8555380f1f677d5797c806f9d286
+(iii) sha256 full.before: df83dc37f5abce10df911e019b272958fb8e8555380f1f677d5797c806f9d286
+(iv) CR count: 0
+bytes: 79338 lines: 802
+x=20 open=76
+(v) taxonomy sha256:
+db1b2664ddbe1c0753f1ff9d130815a55bb7efcfc8a8a90f36bd1278c8849b1d *TAXONOMY.md
+5b33cb8b69692f28dafd534034ba66ccc44f53849c543f169b7c5f49c6f4b6bb *TAXONOMY.rules.json
+78bd2701324137b89f05aebac3af3e262bbf577c27485966826112d17daebd1c *plans/project-bucket-restructure/project-bucket-restructure.md
+HEAD: 459580a

@@ -1,0 +1,19 @@
+# O5 真實 run 觀察 #5：2026-10-15 14:48:12 起的 run（該 run 載入的 PokeCard.py 版本未直接確認：10-14 晚間已知 mtime 為 10-14 12:16:02，10-16 13:59:26 已變，中間是否有其他修改無證據）
+# 輸入檔：<DROPBOX-ROOT>/Game/Ankulua/0AutoLog/Detail/PokeCard_2026-10-15_Log.txt（31596 行；內含 3 個 PokeCard start：10-15 14:48:12 主流程、19:51:45 手動 RunPool(limit)、10-16 08:33:42 手動 RunPool(limit)）；md5：7474b42a1a08aa413a21246586014129
+# 指令：java -cp $JAR org.python.util.jython check_claim_gift_ticks.py <輸入檔> run_10-15 - -（整檔；daily_get tick 全部落在 14:48 run 的 RunSelfPVP 段 16:29–16:36，後兩個手動 RunPool 不走 daily_get）
+# run 結束：14:48 run 的 RunSelfPVP COMPLETE 16:42:23，接著 RunPool(limit,50) 16:42:27 起，主 log 最後一行 18:32:06 `BattleRepeat wheel target`，之後無 `RunPool COMPLETE`／`GREEN LIGHT complete run`／鎖刪除行，下一行為 19:51:45 手動 start（`RemoteRun_lock.txt wait`→`Semaphore released`）。為何停在 18:32:06 無證據。Exception|Traceback 0 筆。
+# ---------------- 分類器輸出（原樣，已 tr -d '\r'）----------------
+INPUT path=<DROPBOX-ROOT>/Game/Ankulua/0AutoLog/Detail/PokeCard_2026-10-15_Log.txt lines=31596 label=run_10-15 min_time=- run_start_line=1 run_start_time=-
+TICK account2 16:29:36 class=R2 stage_hit=False run_claim=True step1=False step2=False step3=False done=False fail2=False fail3=False claim_fail=True next_status=daily_get
+TICK account2 16:31:08 class=R1 stage_hit=False run_claim=True step1=True step2=True step3=True done=True fail2=False fail3=False claim_fail=False next_status=daily_reward
+TICK account1 16:33:56 class=R2 stage_hit=False run_claim=True step1=False step2=False step3=False done=False fail2=False fail3=False claim_fail=True next_status=daily_get
+TICK account1 16:34:39 class=R2 stage_hit=False run_claim=True step1=False step2=False step3=False done=False fail2=False fail3=False claim_fail=True next_status=daily_get
+TICK account1 16:36:02 class=R1 stage_hit=False run_claim=True step1=True step2=True step3=True done=True fail2=False fail3=False claim_fail=False next_status=daily_reward
+COUNTS R1=2 R2=3 R3=0 R4=0 unclassified=0 daily_get_ticks=5
+SCAN (資訊性，範圍=run 起點之後的 log 行)
+  KEY 'EnterGame Reboot.bat' hits=1
+    line 405: 15:09:31_EnterGame Reboot.bat XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+  KEY 'daily_get timeout' hits=0
+  KEY 'RunSelfPVP: secondary phase timed out' hits=0
+  KEY 'BackTitle WhileForceBreak_Reboot' hits=1
+    line 402: 15:04:02_BackTitle WhileForceBreak_Reboot #1

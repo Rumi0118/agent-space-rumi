@@ -1,0 +1,16 @@
+收尾檢查輸出 2026-10-27T01:04:34
+memory dir=2026-10-25T23:32:45 MEMORY.md=2026-10-25T23:32:45
+java(all)=0; java without -r (IDE-like)=0
+lock exists=False
+anchor items\todo-2026-10-26-evening-launcher-not-starting-then-silent-hang.md = 6
+anchor STATE.md = 1
+anchor runtime\PROCESS_LOG.md = 3
+main log lines matching Exception|Traceback with time >= 00:40 : 0
+main log lines total=551; newest lines:
+00:49:05_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt deleted.
+00:49:05_StallWatchdogTest_End
+00:46:35_StallWatchdogTest_A beat 4
+00:46:15_StallWatchdogTest_A beat 3
+00:45:55_StallWatchdogTest_A beat 2
+00:45:35_StallWatchdogTest_A beat 1
+UtilityPyClass (Jython cache, auto-generated): 2026-10-27T00:44:55; utility.py LastWriteTime=08/01/2026 00:41:24

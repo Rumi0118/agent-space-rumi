@@ -1,0 +1,39 @@
+## C0 staged before commit
+plans/llm-wiki-ingest-lint-mandatory/llm-wiki-ingest-lint-mandatory.md
+C0=dca41bfda49ac89be141a0a9e505c2a7e8cfe6da
+## C0 diff-tree
+plans/llm-wiki-ingest-lint-mandatory/llm-wiki-ingest-lint-mandatory.md
+
+## C1 staged before commit
+llm-wiki/.claude/CLAUDE.md
+C1=4ce54e6dae6526ac61d84c4fd64449112e2f9cbd
+## C1 diff-tree
+llm-wiki/.claude/CLAUDE.md
+
+## sha256 rerun (must equal O1_snapshot)
+04a9024865ac84ffd4b0ecefcde39b5206f441f54e7e60a079fd9e52e3b6fa88 *llm-wiki/wiki/log.md
+a39ee9c31151e8090b40f9a82988a8a065a0f88eb72fb2a8d483fb37d85c1749 *llm-wiki/wiki/index.md
+SHA_SAME
+
+## C2 staged before commit
+TODO.md
+plans/llm-wiki-ingest-lint-mandatory/evidence/CLAUDE.before.md
+plans/llm-wiki-ingest-lint-mandatory/evidence/O1_findings.md
+plans/llm-wiki-ingest-lint-mandatory/evidence/O1_ingest_steps.md
+plans/llm-wiki-ingest-lint-mandatory/evidence/O1_log_tail.md
+plans/llm-wiki-ingest-lint-mandatory/evidence/O1_orphans.md
+plans/llm-wiki-ingest-lint-mandatory/evidence/O1_out_of_scope.md
+plans/llm-wiki-ingest-lint-mandatory/evidence/O1_snapshot.txt
+plans/llm-wiki-ingest-lint-mandatory/evidence/O2_diff_claude.txt
+plans/llm-wiki-ingest-lint-mandatory/evidence/O2_diff_todo.txt
+plans/llm-wiki-ingest-lint-mandatory/evidence/O2_eol.txt
+plans/llm-wiki-ingest-lint-mandatory/evidence/O2_expected_claude_line.txt
+plans/llm-wiki-ingest-lint-mandatory/evidence/O2_expected_title.txt
+plans/llm-wiki-ingest-lint-mandatory/evidence/O2_format.md
+plans/llm-wiki-ingest-lint-mandatory/evidence/O2_guard_claude.txt
+plans/llm-wiki-ingest-lint-mandatory/evidence/O2_guard_todo.txt
+plans/llm-wiki-ingest-lint-mandatory/evidence/O2_process.md
+plans/llm-wiki-ingest-lint-mandatory/evidence/O2_status.txt
+plans/llm-wiki-ingest-lint-mandatory/evidence/O2_unchanged.txt
+plans/llm-wiki-ingest-lint-mandatory/evidence/TODO.full.before.md
+plans/llm-wiki-ingest-lint-mandatory/llm-wiki-ingest-lint-mandatory.md

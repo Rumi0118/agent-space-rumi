@@ -1,0 +1,20 @@
+(1) PROJECT.md row (Contract 修復索引 table) count / commit col
+1
+  未 commit（WIP） 
+(2) item exists non-empty + baseline lines grep -F
+4790 project/repeatable/game-automation/pokecard/items/todo-friendclick-slow-efficiency-measurement.md
+1
+1
+(3) 已修復|已解決 count
+0
+(4) STATE count
+1
+(5) PROCESS_LOG title count
+1
+(6) USER-PROMPT
+1
+1
+(7) checklist rows in Contract Evidence
+11
+| 2 | `detect_stage()` check-fallback 導致步驟被呼叫兩次 | 適用，不處理 | 理由：本次沒有調整任何步驟的等待時間或新增 action 參數。被改的第 3 步已有獨立 `check`，只是 check 的搜尋範圍從全螢幕縮到自己視窗（探測次數不變）；第 4 步 `check` 為 `lambda: False`，不依賴 fallback；`region=region` 只加在 `click_all` 與 check 的呼叫上，沒有改共用 action 函式。 |
+| 10 | 跨帳號長呼叫佔用單執行緒主迴圈 | 適用，不處理 | 理由：修後 account2 在 account1 佇列期間改走導航，而不是空等 30 秒；但導航仍是同步長呼叫（含 90 秒 `find`），仍會佔用單執行緒主迴圈，這屬於選項 C／分段設計的範圍，使用者只裁示 A，故不處理；已在 item 記為待裁示。 |

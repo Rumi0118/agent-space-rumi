@@ -1,0 +1,64 @@
+# O2 驗證（2026-10-15，編輯後；Git Bash）
+
+## 編輯前基線（O1(e)，改前副本 README.before.md 與 HEAD 版本一致）
+$ git show HEAD:"$GF2DIR/README.md" | sha256sum
+c14c5750dba7e8ae64413cc7f31b3a790eec92dab8e54473b18e783ed83d2483 *-
+$ sha256sum $E/README.before.md
+c14c5750dba7e8ae64413cc7f31b3a790eec92dab8e54473b18e783ed83d2483 *plans/gf2-readme-deploy-folder-mode/evidence/README.before.md
+$ perl (before)
+CR=0 LF=24
+
+## (1) git diff
+$ git diff -U0 -- "$GF2DIR/README.md"   （全文見 O2-diff.txt）
+warning: in the working copy of 'project/repeatable/game-automation/gf2/README.md', LF will be replaced by CRLF the next time Git touches it
+diff --git a/project/repeatable/game-automation/gf2/README.md b/project/repeatable/game-automation/gf2/README.md
+index 5312ce8..237f52c 100644
+--- a/project/repeatable/game-automation/gf2/README.md
++++ b/project/repeatable/game-automation/gf2/README.md
+@@ -9 +9 @@ description: "GF2 長期專案——少女前線2追放 SikuliX 點擊腳本（G
+-- 協助修改與維護 `GF2.sikuli/GF2.py` 這支 24hr 常駐 SikuliX 遊戲點擊腳本——邏輯、圖片資源、`.skl` 打包部署、GF2 自身的 log 健康度
++- 協助修改與維護 `GF2.sikuli/GF2.py` 這支 24hr 常駐 SikuliX 遊戲點擊腳本——邏輯、圖片資源、資料夾模式部署（`SKL\GF2.bat` 直接跑 `GF2.sikuli`，不打包 `.skl`；2026-10-15 實測）、GF2 自身的 log 健康度
+$ git diff --numstat -- "$GF2DIR/README.md"
+warning: in the working copy of 'project/repeatable/game-automation/gf2/README.md', LF will be replaced by CRLF the next time Git touches it
+1^I1^Iproject/repeatable/game-automation/gf2/README.md$
+$ git diff -U0 -- "$GF2DIR/README.md" | grep -c "^@@"
+warning: in the working copy of 'project/repeatable/game-automation/gf2/README.md', LF will be replaced by CRLF the next time Git touches it
+1
+
+## (2) grep -n '\.skl'
+$ grep -n '\.skl' "$GF2DIR/README.md"
+9:- 協助修改與維護 `GF2.sikuli/GF2.py` 這支 24hr 常駐 SikuliX 遊戲點擊腳本——邏輯、圖片資源、資料夾模式部署（`SKL\GF2.bat` 直接跑 `GF2.sikuli`，不打包 `.skl`；2026-10-15 實測）、GF2 自身的 log 健康度
+
+## (3) CR/LF
+$ perl (after)
+CR=0 LF=24
+
+## (4) 其餘 23 行逐行相同
+$ diff <(sed '9d' plans/gf2-readme-deploy-folder-mode/evidence/README.before.md) <(sed '9d' "$GF2DIR/README.md")
+[exit=0]
+(比對行數: 23)
+
+## (5) 第 9 行保留段落逐字相同（腳本 /c/Users/<HOME-MACHINE>/AppData/Local/Temp/claude/C--ClaudeCode/8f9207fe-4cbc-4a32-8223-61a6122947a7/scratchpad/o2-5.sh，內容如下）
+    | GF2DIR=project/repeatable/game-automation/gf2
+    | cd /c/ClaudeCode/workflow-backup
+    | E=plans/gf2-readme-deploy-folder-mode/evidence
+    | b=$(sed -n 9p $E/README.before.md); a=$(sed -n 9p "$GF2DIR/README.md")
+    | old='`.skl` 打包部署'
+    | new='資料夾模式部署（`SKL\GF2.bat` 直接跑 `GF2.sikuli`，不打包 `.skl`；2026-10-15 實測）'
+    | [ "${b/"$old"/}" = "${a/"$new"/}" ] && echo SAME || echo DIFFERENT
+$ bash o2-5.sh
+SAME
+
+## (5b) 反斜線沒掉
+$ sed -n 9p "$GF2DIR/README.md" | grep -cF 'SKL\GF2.bat'
+1
+$ sed -n 9p "$GF2DIR/README.md"
+- 協助修改與維護 `GF2.sikuli/GF2.py` 這支 24hr 常駐 SikuliX 遊戲點擊腳本——邏輯、圖片資源、資料夾模式部署（`SKL\GF2.bat` 直接跑 `GF2.sikuli`，不打包 `.skl`；2026-10-15 實測）、GF2 自身的 log 健康度
+
+## (6) 新增文字禁用詞計數
+$ git diff -U0 -- "$GF2DIR/README.md" | grep "^+" | grep -v "^+++" | grep -cE "已修復|已解決|已領取"
+warning: in the working copy of 'project/repeatable/game-automation/gf2/README.md', LF will be replaced by CRLF the next time Git touches it
+0
+
+## 補充 sha256 (after)
+4725d16da4b93b0bd9ffbe19a79ff9bf30e414d0aae3007823cb969ee749f529 *project/repeatable/game-automation/gf2/README.md

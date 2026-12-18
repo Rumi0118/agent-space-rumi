@@ -1,0 +1,68 @@
+# O3 verification (2026-10-22)
+## (i) PROJECT.md fix-index row
+122:| `Self_pvp_password()` 改為 inner STATE FLOW（`PW_FLOW` 2 步 `pwd_dialog_open`／`pwd_fill_and_ok`＋尾端 marker 確認，`PokeCard.py` ~750–790行，game-automation repo 工作副本） 
+2
+124:**「已知 bug pattern」段不需更新（2026-10-22）**：本次未發現新的 bug pattern——是把既有「
+## (ii) new item headings + log comparison
+6:## 事實
+43:## 不能說
+51:## 被動觀察條件（僅描述，下次 selfPVP 真實 run 看 Detail log；不比成功率）
+53:### 新舊 log 字串對照
+69:## 待裁示
+56:| 對話框 host 偵測失敗 | `[pic_click][wait][HH:MM:SS] Failed: pvp_password_input_host.png`（並截圖） | `[
+58:| 流程階段偵測 | 無 | `detect pwd_*`（`detect_stage` 命中時寫一般層級 log，`common.py:744`）、`cur
+64:2. `Self_pvp_password setup` 之後出現兩筆 `[pic_click][find] Not Found`（host、guest）→ `pwd_dialog_open f
+65:3. **誤判判讀（取捨 (4)）**：log 出現 `current stage = pwd_dialog_open`，但緊接前面**沒有任何** 
+66:4. 取捨 (2)：若 `current stage = pwd_dialog_open` 出現時前一輪有部分輸入的跡象（同一輪 `Self_pv
+## (iii) banned words in all new text
+4:狀態：**離線 harness 行為符合預期；未實跑；遊戲 repo 未 commit。** 本檔不宣稱任何有效性。
+44:- 不能說「已修復」「有效」「已縮短失敗耗時」——沒有實跑；23 秒是算式。
+49:- 不能把後續 run 的成功率拿去跟 O1 的 147 次基準比，作為「有效／無效」的判定（樣本小、環境條件不同）。
+64:2. `Self_pvp_password setup` 之後出現兩筆 `[pic_click][find] Not Found`（host、guest）→ `pwd_dialog_open fail` → outer fail ＝ R4a 提早結束路徑；這種情況之後不應再有 `slow_type`／`pvp_password_ok_btn` 的 wait。對應的 `se
+-- PROJECT.md new lines
+-- STATE.md new row
+-- PROCESS_LOG new section / old item new section / USER-PROMPT new para
+7:**未完成／不能說**：未實跑（偏離規則 10，已列待裁示）；不宣稱有效；對話框為何不出現成因未知；F3／F4／F5、快速 `set_btn` Not Found 迴圈不被本修�
+4:- **不能說**：本 item 的 21 分鐘卡住（10-07）成因仍**未知**；對話框為何有時不出現、`set_btn` 為何快速 Not Found，都沒有畫面證據（host Failed 的失敗截圖
+## (iii) 判讀：item 4、44、49、64 行與 PROCESS_LOG／舊 item 新節各 1 行，全部為否定句或引用「不能宣稱」（不宣稱有效／不能說已修復／不作有效結論），無肯定句；PROJECT.md、STATE.md、USER-PROMPT 新增文字 0 命中。
+## (iv) trade-offs (1)-(4) in new item (and O2(i) other docs)
+38:- **取捨 (1)**：成功路徑 host 多一次不點的 `find`、log 多出新字串；
+39:- **取捨 (2)**：「對話框已開（host 或 guest 可見）」時新碼直接進 s
+40:- **取捨 (3)**：失敗路徑縮短後，outer recover（`BackTitle`→重進）在�
+41:- **取捨 (4)**：state 0 的 `check` 以 host／guest 被動可見判定「對話框�
+65:3. **誤判判讀（取捨 (4)）**：log 出現 `current stage = pwd_dialog_open`，�
+66:4. 取捨 (2)：若 `current stage = pwd_dialog_open` 出現時前一輪有部分輸入
+67:5. 取捨 (1)：R4b 晚到路徑若再出現，記 `setup`→`setup check` 秒數，與
+70:1. **取捨 (2)(4) 的誤判風險是否接受**：離線無法證明這兩項，只能
+-- O2(i): all docs
+project/repeatable/game-automation/pokecard/agent/PROJECT.md:122:| `Self_pvp_password()` 改為 inner STATE FLOW（`PW_FLOW` 2 步 `pwd_dial
+project/repeatable/game-automation/pokecard/STATE.md:152:| 2026-10-22 `/project-run` 找有把握的修正：`Self_pvp_password()` 改 inner
+project/repeatable/game-automation/pokecard/runtime/PROCESS_LOG.md:2379:**事實**：失敗路徑（R4a）最壞算式舊 47 秒→新 23 �
+project/repeatable/game-automation/pokecard/runtime/PROCESS_LOG.md:2380:**未完成／不能說**：未實跑（偏離規則 10，已列待�
+## (vi) USER-PROMPT verbatim
+202:> /project-run 找一個有把握的問題修正
+203:> 如果是點擊流程最好是可以修改成 STATE FLOW
+## (vii) user original words for no-live / no-commit-game-repo
+USER-PROMPT.md: no match
+## sha PokeCard.py vs after-o2
+7b0236fe0324f036e7993be93ec87b8051c10fd763c37d66739041af09f6ecbd */d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard.py
+7b0236fe0324f036e7993be93ec87b8051c10fd763c37d66739041af09f6ecbd *plans/pokecard-selfpvp-password-state-flow/evidence/PokeCard.after-o2.py
+## (v) git status set difference
+-- after-before:
+project/repeatable/game-automation/pokecard/STATE.md
+project/repeatable/game-automation/pokecard/USER-PROMPT.md
+project/repeatable/game-automation/pokecard/agent/PROJECT.md
+project/repeatable/game-automation/pokecard/items/todo-selfpvp-account1-reenter-private-room-stall-21min.md
+project/repeatable/game-automation/pokecard/items/todo-selfpvp-password-state-flow-passive-observation.md
+project/repeatable/game-automation/pokecard/runtime/PROCESS_LOG.md
+-- before-after:
+## (iv) 修正後重跑（取捨 (1)–(4) 在 item 內各只以標籤出現一次，其餘為描述性交叉引用）
+38:- **取捨 (1)**：成功路徑 host 多一次不點的 `find`、lo
+39:- **取捨 (2)**：「對話框已開（host 或 guest 可見）」
+40:- **取捨 (3)**：失敗路徑縮短後，outer recover（`BackTit
+41:- **取捨 (4)**：state 0 的 `check` 以 host／guest 被動可�
+## (iii) 重跑（行 65–70 改動後）
+4:狀態：**離線 harness 行為符合預期；未實跑�
+44:- 不能說「已修復」「有效」「已縮短失敗�
+49:- 不能把後續 run 的成功率拿去跟 O1 的 147 �
+64:2. `Self_pvp_password setup` 之後出現兩筆 `[pic_cli

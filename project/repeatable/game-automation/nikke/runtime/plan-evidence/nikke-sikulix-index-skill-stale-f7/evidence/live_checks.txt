@@ -1,0 +1,367 @@
+##### L1 game-scheduler.ps1
+--- grep IntervalMin
+60:$IntervalMin = 5
+171:                        Write-SchedLog "WARNING: $n screen unchanged for $c ticks (~$($c * $IntervalMin)min), possible freeze. Use Stop button."
+309:$FreezeDebounceTicks    = 3     # 連續3次tick(=15分鐘，IntervalMin=5)畫面幾乎不變才判定疑似凍結。
+579:$timer.Interval = $IntervalMin * 60 * 1000
+595:Write-SchedLog "GameScheduler started (interval: ${IntervalMin} min)"
+--- grep PendingGame|Test-SemFree (expect empty)
+rc=1
+--- Test-GameRunning / Invoke-Bat / Invoke-Tick / Invoke-SyncAndArchive defs
+93:function Test-GameRunning($name) {
+116:function Invoke-SyncAndArchive {
+226:function Invoke-Bat($name) {
+364:function Invoke-Tick {
+--- lines 84-100
+function Get-FinishSemPath($project, $resetHour) {
+    $day   = Get-GameDay $resetHour
+    $fname = "{0}_{0}_{1}_Log.txt" -f $project, $day.ToString("yyyy-MM-dd")
+    Join-Path $LogPath "Detail\$fname"
+}
+
+# scheduler 的唯一守門職責：同一個專案不要被重複啟動。
+# 「等鎖」由各遊戲腳本自己的 common.Semaphore(..., "wait") 負責，scheduler 不介入。
+# 用行程命令列判斷（不是內部狀態），gs-start.ps1 或手動雙擊 bat 啟動的也算得到。
+function Test-GameRunning($name) {
+    $hit = Get-CimInstance Win32_Process -Filter "name='java.exe' or name='cmd.exe'" |
+        Where-Object { $_.CommandLine -like "*$name.sikuli*" -or $_.CommandLine -like "*$name.bat*" }
+    [bool]$hit
+}
+
+function Write-SchedLog($msg) {
+    if (-not (Test-Path $LogPath)) { New-Item -ItemType Directory -Path $LogPath -Force | Out-Null }
+--- Invoke-Bat 226-245
+function Invoke-Bat($name) {
+    if (Test-GameRunning $name) {
+        Write-SchedLog "$name skip: already running"
+        return
+    }
+    try {
+        $bat = $Bats[$name]
+        $ws = if ($name -eq "Ankulua") { "Hidden" } else { "Normal" }
+        $proc = Start-Process "cmd.exe" -ArgumentList "/c `"$bat`"" -WindowStyle $ws -PassThru
+        $script:RunningProcs[$name] = $proc
+        Write-SchedLog "Triggered $name (PID=$($proc.Id))"
+        Update-TrayMenu
+    } catch {
+        Write-SchedLog "ERROR: Failed to start $name — $_"
+    }
+}
+
+function Stop-GameScripts {
+    $killed = 0
+    foreach ($n in @($script:RunningProcs.Keys)) {
+--- stale-lock cleanup 183-198
+            }
+        }
+    }
+    # 殘留鎖清理 —— 這是 Semaphore("wait") 無 timeout 的唯一補償，不可移除。
+    # 注意：腳本正常結束時由它自己的 finally release，scheduler 不在行程結束時刪鎖，
+    # 否則會誤刪剛接手的下一支腳本剛建立的鎖。
+    if ($script:RunningProcs.Count -eq 0 -and (Test-Path $SemFile)) {
+        $sikulixRunning = Get-CimInstance Win32_Process -Filter "name='java.exe'" |
+            Where-Object { $_.CommandLine -like '*-r *' }
+        if ($sikulixRunning) {
+            Write-SchedLog "WARNING: orphan lock + untracked java.exe. Use Stop button."
+        } else {
+            Remove-Item $SemFile -Force -ErrorAction SilentlyContinue
+            Write-SchedLog "Orphan lock cleared"
+        }
+    }
+--- Invoke-SyncAndArchive def 114-135
+}
+
+function Invoke-SyncAndArchive {
+    if (-not (Test-NASReachable)) { Write-SchedLog "SyncArchive skip: NAS not reachable"; return }
+    $existing = Get-Job -Name "SyncArchive" -ErrorAction SilentlyContinue | Where-Object State -eq Running
+    if ($existing) { Write-SchedLog "SyncArchive skip: previous job still running"; return }
+    $dateLf = Join-Path $LogPath ("game-sync_" + (Get-Date -Format "yyyy-MM-dd") + ".log")
+    Start-Job -Name "SyncArchive" -ScriptBlock {
+        param($localGame, $nasGame, $localLog, $nasOld, $lf)
+        $detail    = "$localLog\Detail"
+        $nasDetail = "$nasOld\Detail"
+        $cutoff    = (Get-Date).AddDays(-1)
+        if (-not (Test-Path $nasOld))    { New-Item -ItemType Directory $nasOld    -Force | Out-Null }
+        if (-not (Test-Path $nasDetail)) { New-Item -ItemType Directory $nasDetail -Force | Out-Null }
+
+        # Step 1: Pull — NAS Game -> local (get latest from NAS); lock file is local-only, never pull
+        robocopy $nasGame $localGame /E /XO /MT:2 /R:1 /W:2 /NJH /NJS /XF "RemoteRun_lock.txt" "/LOG+:$lf"
+
+        # Step 2: Archive — copy old logs to OldData, then delete from local via .NET
+        # /MOV skips when dest already has same file (exit 0, no delete); this approach always deletes local
+        robocopy $detail $nasDetail /MINAGE:1 /XD "$detail\KEEP" /R:1 /W:3 /NJH /NJS "/LOG+:$lf"
+        Get-ChildItem $detail -File | Where-Object {
+--- Invoke-Tick 364-380
+function Invoke-Tick {
+    try {
+        $script:LastTickTime = Get-Date
+        Update-TrayMenu
+
+        Invoke-SyncCleanup
+        Invoke-SyncAndArchive
+        Watch-RunningProcess
+
+        if ($script:Paused) { Write-SchedLog "Tick skipped (paused)"; return }
+
+        $hour = (Get-Date).Hour
+        if ($hour -lt 4) { Write-SchedLog "Tick skipped (hour < 4)"; return }
+
+        Write-SchedLog "Tick start"
+
+        if (-not (Test-Path (Get-FinishSemPath "Nikke" 4))) {
+--- Invoke-SyncAndArchive call sites
+7:# 同時管理本機與 NAS 的 Game 資料夾三段同步（Invoke-SyncAndArchive）：
+21:# 注意：code 裡 Invoke-SyncAndArchive 的執行順序是 Pull→Archive→Push，
+116:function Invoke-SyncAndArchive {
+370:        Invoke-SyncAndArchive
+548:$menuSync.add_Click({     try { Invoke-SyncAndArchive }  catch { Write-SchedLog "ERROR Sync: $_"     } })
+--- header 44-52
+# NAS 封存區（OldData share）
+#   <NAS-SMB>\OldData\00 Old Game Log\Record   ← 純封存，不接 Cloud Sync
+#   ≥1 天的舊 log 由 dropbox-game-bridge\push-log.ps1 /MOV 移到此處。
+#
+# dropbox-game-bridge（每 10 分鐘，Task Scheduler GameLogBridge_Push/Pull）
+#   push-log.ps1 : 本機 0AutoLog → R:\CloudData\...\0AutoLog（/MIR，Dropbox 上傳用）
+#                + 本機 0AutoLog → NAS OldData（/MOV /MINAGE:1，封存用）
+#   pull-scripts.ps1 : R:\CloudData\...\Game → 本機 Game（/XO，從外部改稿同步回來）
+#
+--- CHANGELOG v1.4.0
+1:﻿## v1.4.0 - 2026-08-30 - 移除 scheduler 端的等鎖／排隊層
+2-
+3-### 架構決定（使用者裁決）
+4-
+5-等鎖是各遊戲腳本自己的事：每支腳本開頭 common.Semaphore(..., "wait") 就會在那邊等，
+6-scheduler 不需要再包一層。scheduler 的唯一守門職責是「同一個專案不要被重複啟動」。
+7-
+8-前置作業（同批完成）：GF2.py / Bahamut.py / Ankulua.py 補回 wait/lock/finally release
+9-（先前只有 Nikke.py、PokeCard.py 有）。
+10-
+11-### Removed
+12-
+13-- `Test-SemFree`
+14-- `$script:PendingGame` / `$script:PendingQueuedAt`
+15-- `$pendingTimer`（2 秒輪詢的補觸發），連同 menuExit 裡的 .Stop()
+16-- `Invoke-Bat` 的 queued / deferred 分支
+17-- `Update-TrayMenu` 的「排隊」顯示
+
+##### L2 push-log
+--- push-log.ps1 src/dst/robocopy/freq
+3:$src     = "<DROPBOX-ROOT>\Game\Ankulua\0AutoLog"
+4:$dst     = "<NAS-DROPBOX-ROOT>\Game\Ankulua\0AutoLog"
+9:# 頻率由 Task Scheduler 控制（現為每 10 分鐘），2 分鐘時頻繁上傳會導致 NAS Cloud Sync auth 被撤銷
+10:robocopy $src $dst /MIR /MT:2 /R:1 /W:2 /NFL /NDL /NP /NJH /NJS "/LOG+:$logFile"
+12:# 2. NAS 封存（MOV）— Detail 先於主目錄（⛔ 不可移除 /MINAGE:1）
+15:$srcDetail = "$src\Detail"
+18:    robocopy $srcDetail $nasDetail /MOV /MINAGE:1 /R:1 /W:3 /NFL /NJH /NJS "/LOG+:$logFile"
+19:    robocopy $src       $nasRecord /MOV /MINAGE:1 /R:1 /W:3 /NFL /NJH /NJS "/LOG+:$logFile"
+--- game-scheduler.ps1 mentions dropbox-game-bridge
+46:#   ≥1 天的舊 log 由 dropbox-game-bridge\push-log.ps1 /MOV 移到此處。
+48:# dropbox-game-bridge（每 10 分鐘，Task Scheduler GameLogBridge_Push/Pull）
+49:#   push-log.ps1 : 本機 0AutoLog → R:\CloudData\...\0AutoLog（/MIR，Dropbox 上傳用）
+51:#   pull-scripts.ps1 : R:\CloudData\...\Game → 本機 Game（/XO，從外部改稿同步回來）
+##### L2 (cont.) scheduled tasks / Test-Path
+GameLogBridge_Pull State=Ready Interval=PT10M Exec=wscript.exe Args="<WORK-SCRIPT>\dropbox-game-bridge\_run-hidden.vbs" "<WORK-SCRIPT>\dropbox-game-bridge\pull-scripts.ps1"
+GameLogBridge_Push State=Ready Interval=PT10M Exec=wscript.exe Args="<WORK-SCRIPT>\dropbox-game-bridge\_run-hidden.vbs" "<WORK-SCRIPT>\dropbox-game-bridge\push-log.ps1"
+Test-Path <NAS-DROPBOX-ROOT>\Game\Ankulua\0AutoLog = True
+Test-Path <DROPBOX-REAL-ROOT>\Game\Ankulua\0AutoLog\ = False
+Test-Path D:\DropboxRealSync = False
+
+##### L3 RebootV4 (4 surfaces)
+(a) processes with CommandLine~RebootV4 (excluding this PID 14628 and any CommandLine containing 'Get-CimInstance'): count=0
+    resident game processes (powershell/java/javaw CommandLine, trimmed):
+    6220 powershell.exe "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -WindowStyle Hidden -ExecutionPolicy Bypass -File "<DROPBOX-ROOT>\Game\game
+    13560 powershell.exe "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -WindowStyle Hidden -ExecutionPolicy Bypass -File "<DROPBOX-ROOT>\Game\game
+    8416 javaw.exe "C:\Program Files (x86)\Java\jre1.8.0_503\bin\javaw.exe" -jar "<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar" 
+    16568 java.exe java -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsikuli.FromCommandLine -jar "<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikuli
+    7516 java.exe "C:\Program Files (x86)\Java\jre1.8.0_503\bin\java.exe" -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsikuli.FromCommandLine -jar D:\Dropbox\ImageShare\Dro
+    13300 java.exe java -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsikuli.FromCommandLine -jar "<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikuli
+    10336 java.exe "C:\Program Files (x86)\Java\jre1.8.0_503\bin\java.exe" -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsikuli.FromCommandLine -jar D:\Dropbox\ImageShare\Dro
+(b) scheduled tasks with Actions~RebootV4: count=0 (total tasks scanned: 163)
+(c) startup folder <USER-HOME>\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup
+    claude-allow-click.exe - 捷徑.lnk -> <USER-HOME>\Desktop\claude-tools\claude-allow-click.exe   [RebootV4 match: False]
+    GameScheduler-Watcher.lnk -> C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -WindowStyle Hidden -ExecutionPolicy Bypass -File "<DROPBOX-ROOT>\Game\game-scheduler\gs-watcher.ps1"  [RebootV4 match: False]
+    GameScheduler.lnk -> C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -WindowStyle Hidden -ExecutionPolicy Bypass -File "<DROPBOX-ROOT>\Game\game-scheduler\game-scheduler.ps1"  [RebootV4 match: False]
+    Home Assistant.lnk -> C:\Program Files\Oracle\VirtualBox\VirtualBoxVM.exe --comment "Home Assistant" --startvm "{a7508f1d-f989-4742-8d15-dcbcfdbc7975}"  [RebootV4 match: False]
+(c) startup folder C:\ProgramData\Microsoft\Windows\Start Menu\Programs\StartUp
+(d) HKCU:\Software\Microsoft\Windows\CurrentVersion\Run
+(d) HKLM:\Software\Microsoft\Windows\CurrentVersion\Run
+    SecurityHealth = C:\Windows\system32\SecurityHealthSystray.exe  [RebootV4 match: False]
+    Logitech Download Assistant = C:\Windows\system32\rundll32.exe C:\Windows\System32\LogiLDA.dll,LogiFetch  [RebootV4 match: False]
+    Logi Download Assistant = "C:\Program Files\LogiDownloadAssistant\bin\logi_download_assistant.exe" -system-restarted  [RebootV4 match: False]
+(d) HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Run
+    SunJavaUpdateSched = "C:\Program Files (x86)\Common Files\Java\Java Update\jusched.exe"  [RebootV4 match: False]
+
+(e) SKL\RebootV4.bat
+    mtime=2026-08-04 04:32:33 size=198
+    | cd /d <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\
+    | call "<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\runsikulix.cmd" -r ..\RebootV4.sikuli
+    | pause
+(f) RebootV4.py
+    mtime=2026-07-31 23:03:17 size=14555
+    105: def restartNox():
+(g) callers: grep -rnE \brestartNox\( (non-_archived .py under Sikulix-new)
+    <SK>\RebootV4.sikuli\RebootV4.py:105: def restartNox():
+    <SK>\RebootV4.sikuli\RebootV4.py:245: restartNox()
+    <SK>\RebootV4.sikuli\RebootV4.py:268: restartNox()
+    <SK>\RebootV4.sikuli\RebootV4.py:275: restartNox()
+    <SK>\RebootV4.sikuli\RebootV4.py:290: restartNox()
+(g2) restartNox_inner( occurrences (NOT RebootV4's function):
+    <SK>\Ankulua.sikuli\Ankulua.py:78: def restartNox_inner():
+    <SK>\Ankulua.sikuli\Ankulua.py:118: restartNox_inner()
+    <SK>\Ankulua.sikuli\Ankulua.py:136: restartNox_inner()
+    <SK>\Ankulua.sikuli\Ankulua.py:143: restartNox_inner()
+(h) grep RebootV4 in game-scheduler.ps1: count=0
+
+##### L4 supplementary (needed for rows 36/72/90/91/92/229)
+--- game-scheduler.ps1 Invoke-Tick 364-440
+function Invoke-Tick {
+    try {
+        $script:LastTickTime = Get-Date
+        Update-TrayMenu
+
+        Invoke-SyncCleanup
+        Invoke-SyncAndArchive
+        Watch-RunningProcess
+
+        if ($script:Paused) { Write-SchedLog "Tick skipped (paused)"; return }
+
+        $hour = (Get-Date).Hour
+        if ($hour -lt 4) { Write-SchedLog "Tick skipped (hour < 4)"; return }
+
+        Write-SchedLog "Tick start"
+
+        if (-not (Test-Path (Get-FinishSemPath "Nikke" 4))) {
+            Invoke-Bat "Nikke"
+        } else { Write-SchedLog "Nikke skip: done today" }
+
+        if (-not (Test-Path (Get-FinishSemPath "GF2" 5))) {
+            Invoke-Bat "GF2"
+        } else { Write-SchedLog "GF2 skip: done today" }
+
+        if (-not (Test-Path (Get-FinishSemPath "Bahamut" 0))) {
+            Invoke-Bat "Bahamut"
+        } else { Write-SchedLog "Bahamut skip: done today" }
+
+        Invoke-Bat "Ankulua"
+
+        if ($hour -ge 21) {
+            $today = (Get-Date).Date
+            if ($script:EveningResetDate -ne $today) {
+                $nasDetail = Join-Path $NASGamePath "Ankulua\0AutoLog\Detail"
+                foreach ($proj in @(
+                    [PSCustomObject]@{ Name = "Nikke"; Reset = 4 },
+                    [PSCustomObject]@{ Name = "GF2";   Reset = 5 }
+                )) {
+                    $finish = Get-FinishSemPath $proj.Name $proj.Reset
+                    $nasFinish = Join-Path $nasDetail (Split-Path $finish -Leaf)
+                    $deleted = $false
+                    if (Test-Path $finish)    { Remove-Item $finish    -Force -ErrorAction SilentlyContinue; $deleted = $true }
+                    if (Test-Path $nasFinish) { Remove-Item $nasFinish -Force -ErrorAction SilentlyContinue; $deleted = $true }
+                    if ($deleted) { Write-SchedLog "$($proj.Name) evening reset: cleared done signal (local+NAS)" }
+                }
+                $script:EveningResetDate = $today
+            }
+        }
+
+        # 季末自動壓縮（每年 1/1, 4/1, 7/1, 10/1 各觸發一次）
+        $todayDate = (Get-Date).Date
+        $isQDay    = (@(1, 4, 7, 10) -contains (Get-Date).Month) -and ((Get-Date).Day -eq 1)
+        if ($isQDay -and $script:CompressRunDate -ne $todayDate) {
+            $script:CompressRunDate = $todayDate
+            Write-SchedLog "Quarterly compress: triggering"
+            Invoke-CompressGameLogs
+        }
+
+        Write-SchedLog "Tick done"
+    } catch {
+        Write-SchedLog "ERROR in Tick: $_"
+    }
+}
+
+# -- 開機啟動管理 ---------------------------------------------------------------
+
+function Test-StartupEnabled { Test-Path $StartupLnk }
+
+function Enable-Startup {
+    $wsh = New-Object -ComObject WScript.Shell
+    $lnk = $wsh.CreateShortcut($StartupLnk)
+    $lnk.TargetPath       = "powershell.exe"
+    $lnk.Arguments        = "-WindowStyle Hidden -ExecutionPolicy Bypass -File `"$ScriptPath`""
+    $lnk.WorkingDirectory = Split-Path $ScriptPath
+    $lnk.IconLocation     = "powershell.exe,0"
+    $lnk.Save()
+    Write-SchedLog "Startup shortcut enabled"
+--- $Bats definition
+64:$Bats = @{
+65:    Ankulua  = Join-Path $SKLDir "Ankulua.bat"
+66:    Bahamut  = Join-Path $SKLDir "Bahamut.bat"
+67:    Nikke    = Join-Path $SKLDir "Nikke.bat"
+68:    GF2      = Join-Path $SKLDir "GF2.bat"
+69:    PokeCard = Join-Path $SKLDir "PokeCard.bat"
+--- RebootV4.py image names (row 72)
+81:        while (exists("1697446410799.png")):
+84:            common.pic_click("1697446410799.png", sec=1, method="wait", random_click=False); wait(3); tmp=tmp+1;
+85:#            wait_click(Pattern("1697446410799.png").targetOffset(-1,-48)); wait(3); tmp=tmp+1;
+276:        if (exists(Pattern("1697446584877.png").similar(0.80))):
+279:            common.pic_click(Pattern("1697446584877.png").similar(0.80), sec=1, method="wait", random_click=False)
+--- Semaphore use in Ankulua.py / Bahamut.py (rows 90/91)
+109:    common.Semaphore(semaphore_file, "wait")
+111:    common.Semaphore(semaphore_file, "lock")
+160:    common.Semaphore(semaphore_file, "release")
+..
+41:def get_finish_semaphore_path():
+43:    filename = "Bahamut_Bahamut_{}_Log.txt".format(day)
+50:    common.Semaphore(semaphore_file, "wait")
+52:    common.Semaphore(semaphore_file, "lock")
+75:    finish_path = get_finish_semaphore_path()
+76:    common.Semaphore(finish_path, "lock")
+77:    common.savelog(1, "Bahamut", "Finish semaphore written: " + finish_path)
+89:    common.Semaphore(semaphore_file, "release")
+--- restartNox in game-scheduler.ps1 (row 95 'not yet moved')
+0
+--- plan path row 229
+ls: cannot access '/c/Users/<HOME-MACHINE>/.claude/plans/glittery-hopping-forest.md': No such file or directory
+
+##### L5 supplementary (rows 35/36/69/79/229 + wiki out-of-scope finding)
+--- Ankulua.py (independent SKL launched by Invoke-Bat) uses the same Ankulua icon / start-button images
+69:    while exists("1697446410799.png"):
+72:        common.pic_click("1697446410799.png", sec=1, method="wait", random_click=False)
+145:    if exists(Pattern("1697446584877.png").similar(0.80)):
+148:        common.pic_click(Pattern("1697446584877.png").similar(0.80), sec=1, method="wait", random_click=False)
+--- non-_archived .py files containing these images
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootV4.py
+--- RebootV4.py trigger code (check_project_need_start region 290-300)
+            restartNox()
+            common.savelog(1,"====reboot=============\nRebootCheck","Over 100 min not modify\n=============reboot=============")  #check (0=>存檔並記log ,1=>只記log
+    
+        if check_project_need_start("Bahamut", reset_hour=0):
+            Bahamut()
+        if check_project_need_start("Nikke", reset_hour=4):
+            bat_file = r"<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\Nikke.bat" # 4點換日
+            os.system('start cmd /c "{}"'.format(bat_file))
+            sleep(300)
+        if check_project_need_start("GF2", reset_hour=5):
+            bat_file = r"<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\GF2.bat" # 5點換日
+--- Lua scripts under Ankulua/GirlsFrontline mentioning restartNox (empty = none)
+(end)
+--- find glittery-hopping-forest* under ~/.claude and workflow-backup (maxdepth 4; empty = none)
+(end)
+--- wiki out-of-scope finding: wiki still describes the queue layer (PendingGame / 排隊) that CHANGELOG v1.4.0 removed
+449:**根因**：`Invoke-Tick` 對 Nikke/GF2/Bahamut 的邏輯是 `if (Test-SemFree) { Invoke-Bat } else { skip }`，semaphore 忙時直接跳過，不排隊。
+452:1. `Invoke-Tick`：Nikke/GF2/Bahamut 改為直接呼叫 `Invoke-Bat`（移除 Test-SemFree 判斷），由 `Invoke-Bat` 內部處理 queue
+453:2. `Invoke-Bat`：若 PendingGame 已是其他遊戲 → log "deferred"，不覆蓋 slot；同一遊戲重複呼叫 → 靜默 no-op
+461:| Nikke / GF2 / Bahamut | 每日一次 | **排隊等待，no timeout**（`Invoke-Tick` 直接呼叫 `Invoke-Bat`，不先判斷 `Test-SemFree`） |
+462:| Ankulua | 每 5 分鐘重試 | **skip**（`Invoke-Tick` 保留 `if (Test-SemFree)` 判斷，不排隊） |
+463:| PokeCard | manual-only | **排隊**（tray click 觸發 pending 機制） |
+484:**同批的其他改動**：`Update-TrayMenu` 新增 PendingGame 顯示（tray 顯示 `[Nikke 排隊]`）；SKILL.md 第 24-29 行的注釋從「scheduler 獨佔鎖，wait/lock/release 已移除�
+539:**Phase 1（scheduler 端）**：移除 `Set-Content`（deadlock 根源）；開頭加 `Test-SemFree` 守衛（防手動觸發疊跑）；加 `try/catch` 包 `Start-Process`；鎖的生命週期�
+576:**`game-log-query.ps1` 新增 `hotspots` action（第 7 個）**：讀 `Detail\<Project>_<date>_Log.txt`，計算相鄰事件時間差找耗時缺口 Top N、統計 `Failed`/`Not Found` 排行。�
+--- same-path occurrence outside R scope (J7): SKILL line with 'Main plan'
+109:- Main plan: `~/.claude/plans/glittery-hopping-forest.md`
+229:| Schedule split main plan | `~/.claude/plans/glittery-hopping-forest.md` | RebootV4 schedule responsibility split architecture, 5 sub-task status |
+
+##### L6 game-scheduler.ps1 process (supports 'tray resident' claims in rows 37/41)
+6220 -File "<DROPBOX-ROOT>\Game\game-scheduler\gs-watcher.ps1"
+13560 -File "<DROPBOX-ROOT>\Game\game-scheduler\game-scheduler.ps1"
+count=2

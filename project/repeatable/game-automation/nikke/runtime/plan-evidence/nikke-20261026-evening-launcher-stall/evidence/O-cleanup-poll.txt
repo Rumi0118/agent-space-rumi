@@ -1,0 +1,55 @@
+start 2026-10-27T01:00:06 (Dropbox restored both folders after earlier delete; QA round 6 found them present at 00:59:56)
+deleted NikkeLauncherProbeTest.sikuli
+deleted NikkeStallWatchdogTest.sikuli
+1 01:00:11 probe=False stall=False
+2 01:00:16 probe=False stall=False
+3 01:00:21 probe=False stall=False
+4 01:00:26 probe=False stall=False
+5 01:00:31 probe=False stall=False
+6 01:00:36 probe=False stall=False
+7 01:00:41 probe=False stall=False
+8 01:00:46 probe=False stall=False
+9 01:00:51 probe=False stall=False
+10 01:00:56 probe=False stall=False
+11 01:01:01 probe=False stall=False
+12 01:01:06 probe=False stall=False
+13 01:01:11 probe=False stall=False
+14 01:01:16 probe=False stall=False
+15 01:01:21 probe=False stall=False
+16 01:01:26 probe=False stall=False
+17 01:01:31 probe=False stall=False
+18 01:01:36 probe=False stall=False
+19 01:01:41 probe=False stall=False
+20 01:01:46 probe=False stall=False
+21 01:01:51 probe=True stall=True
+  re-deleted NikkeLauncherProbeTest.sikuli
+  re-deleted NikkeStallWatchdogTest.sikuli
+22 01:01:56 probe=False stall=False
+23 01:02:01 probe=False stall=False
+24 01:02:06 probe=False stall=False
+25 01:02:11 probe=False stall=False
+26 01:02:16 probe=False stall=False
+27 01:02:21 probe=False stall=False
+28 01:02:26 probe=False stall=False
+29 01:02:31 probe=False stall=False
+30 01:02:36 probe=False stall=False
+31 01:02:41 probe=False stall=False
+32 01:02:46 probe=False stall=False
+33 01:02:51 probe=False stall=False
+34 01:02:56 probe=False stall=False
+35 01:03:01 probe=False stall=False
+36 01:03:06 probe=False stall=False
+37 01:03:11 probe=False stall=False
+38 01:03:16 probe=False stall=False
+39 01:03:21 probe=False stall=False
+40 01:03:26 probe=False stall=False
+41 01:03:31 probe=False stall=False
+42 01:03:36 probe=False stall=False
+43 01:03:41 probe=False stall=False
+44 01:03:46 probe=False stall=False
+45 01:03:51 probe=False stall=False
+46 01:03:56 probe=False stall=False
+47 01:04:01 probe=False stall=False
+48 01:04:06 probe=False stall=False
+IDE-like java (no -r): 0
+lock=False

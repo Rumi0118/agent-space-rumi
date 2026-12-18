@@ -1,0 +1,43 @@
+ad1364e 2026-09-08 taxonomy: project-bucket-restructure Checkpoint C — TAXONOMY + MEMORY + 收尾
+
+diff --git a/TAXONOMY.md b/TAXONOMY.md
+index 690da80..e07456e 100644
+--- a/TAXONOMY.md
++++ b/TAXONOMY.md
+@@ -14,9 +14,8 @@
+ | `skills/_inbox/` | 待審核 skill 草稿；不套用格式檢查 | 任何格式 |
+ | `knowledge/` | Knowledge 類資產（PURPOSE frontmatter `kind: knowledge`） | `<name>/CONTENT.md` |
+ | `plans/<name>/` | 一次執行的計畫文件（Contract + Evidence 兩段，含 `evidence/` 子目錄） | 見 CONTRACT.md |
+-| `project/longterm/<name>/` | **長期專案**——持續存在、隨世界變動更新，沒有結束日（魚缸、健身、陽台多肉等） | **目錄形式**，見下方六檔骨架；不需日期前綴 |
+-| `project/repeatable/<name>/` | **可重複執行的小項目**——同一套動作會反覆跑，記的是做法與狀態 | **目錄形式**，同上；不需日期前綴 |
+-| `project/onetime/<YYYYMMDD-name>/` | **一次性專案**——做完就結束，需要能看出何時發生 | **目錄形式**，同上；目錄名開頭加日期 |
++| `project/one-shot/<YYYYMMDD-name>/` | **一次性專案**——做完就結束，需要能看出何時發生 | **目錄形式**，見下方六檔骨架；目錄名開頭加日期 |
++| `project/repeatable/<domain>/<topic>/` | **持續存在或反覆執行的項目**（含原本區分的「長期」與「可重複」兩種語意，2026-09-08 合併）——沒有結束日，或同一套動作會反覆跑；`<domain>` 是領域分組（例：`game-automation`／`home-life`／`finance`），`<topic>` 是實際專案 | **目錄形式**，同上；`<domain>` 層純目錄容器不建骨架、不需日期前綴，`<topic>` 層才是六檔骨架 |
+ | `agents/` | Subagent 定義（`name`/`description`/`tools` frontmatter） | MD |
+ | `process-logs/` | 個人專案工作日誌 | MD |
+ | `settings/` | `global-permissions-allowlist.json`（settings.json 的 allow 清單備份） | JSON |
+@@ -38,10 +37,10 @@
+ - **不得新增 root 層目錄**（`skills/`、`project/`、`plans/` 等以外）——需先提出理由並等待確認。
+ - **skills/** 維持 **flat 一層**結構（`skills/<name>/`），不准巢狀。
+ - **plans/** 採**目錄形式**（`plans/<name>/`），內含 `<name>.md`（Contract + Evidence 兩段）與 `evidence/` 子目錄。
+-- **project/** 三個 bucket 一律採**目錄形式**，**不得放單一 .md**。每個專案目錄固定六檔骨架：
++- **project/** 兩個 bucket（`one-shot/`、`repeatable/`）一律採**目錄形式**，**不得放單一 .md**。`one-shot/<name>/` 與 `repeatable/<domain>/<topic>/` 固定六檔骨架：
+ 
+   ```
+-  project/<bucket>/<name>/
++  project/one-shot/<name>/                  或  project/repeatable/<domain>/<topic>/
+   ├── INDEX.md               導覽索引 + 真相優先序
+   ├── requirements-raw.md    使用者原始需求（verbatim，不改寫）
+   ├── agent/
+@@ -52,8 +51,9 @@
+       └── PROCESS_LOG.md     逐 session 紀錄（append-only）
+   ```
+ 
+-  - `onetime/` 已結案專案同樣建完整骨架；完工時依 `commands/close-one-shot.md` 收尾，資料夾改名加 `(done)YYYYMMDD-` 前綴（`YYYYMMDD` 為完工確認日期，非建立日期），`RESUME.md` 內容同步改寫為結案狀態記錄。未完工的 onetime 專案不得加 `(done)` 前綴。
+-  - 目錄名：`longterm/`、`repeatable/` 不加日期；`onetime/` 建立時加 `YYYYMMDD-` 前綴（建立日期），完工後前面再加 `(done)`，變成 `(done)YYYYMMDD-<name>/`。
++  - `repeatable/<domain>/`（領域層，例：`game-automation/`）**不建六檔骨架**，純粹是分組容器；六檔骨架只在 `<topic>` 層。目前已有三個領域：`game-automation`（遊戲自動化腳本與排程）、`home-life`（家居生活管理）、`finance`（財務/記帳）。新增領域前先確認現有三個都不合適。
++  - `one-shot/` 已結案專案同樣建完整骨架；完工時依 `commands/close-one-shot.md` 收尾，資料夾改名加 `(done)YYYYMMDD-` 前綴（`YYYYMMDD` 為完工確認日期，非建立日期），`RESUME.md` 內容同步改寫為結案狀態記錄。未完工的 one-shot 專案不得加 `(done)` 前綴。`repeatable/` 底下的專案沒有 `(done)` 完工標記機制。
++  - 目錄名：`repeatable/<domain>/<topic>/` 兩層皆不加日期；`one-shot/` 建立時加 `YYYYMMDD-` 前綴（建立日期），完工後前面再加 `(done)`，變成 `(done)YYYYMMDD-<name>/`。
+   - **單一事實、清單、參考資料不屬於 project/**——那些應進 `knowledge/` 或 `llm-wiki/`。
+ 
+ ---

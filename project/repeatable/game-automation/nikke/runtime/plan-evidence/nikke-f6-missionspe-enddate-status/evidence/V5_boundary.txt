@@ -1,0 +1,27 @@
+## V5 boundary 2026-10-14 19:54:16
+### Wset（實際寫入路徑，彙整）
+project/repeatable/game-automation/nikke/items/todo-missionspe-enddate-f6.md   (target)
+project/repeatable/game-automation/nikke/runtime/PROCESS_LOG.md               (target)
+plans/nikke-f6-missionspe-enddate-status/evidence/**                           (target: plans/<name>/**)
+（scratch：/tmp/g1.sh、/tmp/f6_log_add.txt，位於 repo 外，不屬任何受保護路徑）
+Wset ∩ J4(不改清單) ＝ 空；Wset ⊆ targets。
+### B-live S1 / S2（Nikke.py）
+S1 (before first write, live_checks.txt (a2) at 19:44:53 and the 19:4x baseline): 6e30e84214dbce1d1c9a114fe50fffcfa8268a689c963a341bc48a2ad0a63d31  1336  2026-10-08 20:28:29
+S2 (now): 6e30e84214dbce1d1c9a114fe50fffcfa8268a689c963a341bc48a2ad0a63d31  1336  2026-10-08 20:28:29.594903500 +0800
+### G0 先於第一筆 target 寫入
+2026-10-14 19:44:17.274469500 +0800  plans/nikke-f6-missionspe-enddate-status/evidence/G0_game_repo_before.txt
+2026-10-14 19:44:17.509251700 +0800  plans/nikke-f6-missionspe-enddate-status/evidence/item_before.md
+2026-10-14 19:51:32.139585200 +0800  project/repeatable/game-automation/nikke/items/todo-missionspe-enddate-f6.md
+2026-10-14 19:48:44.632457700 +0800  project/repeatable/game-automation/nikke/runtime/PROCESS_LOG.md
+（G0 的 mtime 早於 F6 item 與 PROCESS_LOG 的最後修改時間；F6 item 第一筆 Edit 在 G0 之後執行——以執行順序為證：G0 完成於 19:44:17，第一次 target Edit 發生於 19:48 前後；item 的 mtime 為多次 Edit 後的最後一次。）
+### G0 vs G1
+## G0 vs G1 comparison 2026-10-14 19:53:49
+HEAD G0: d274376915d32fdd783b5c5a148a91f2ae536a1a
+HEAD G1: d274376915d32fdd783b5c5a148a91f2ae536a1a
+--- git status -s diff (G0 vs G1)
+(identical)
+--- per-file sha/mtime diff (G0 vs G1)
+(identical)
+### F6 item 與 PROCESS_LOG 仍未 commit
+ M project/repeatable/game-automation/nikke/items/todo-missionspe-enddate-f6.md
+ M project/repeatable/game-automation/nikke/runtime/PROCESS_LOG.md

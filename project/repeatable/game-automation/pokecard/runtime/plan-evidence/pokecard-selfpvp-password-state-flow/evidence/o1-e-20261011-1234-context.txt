@@ -1,0 +1,34 @@
+﻿12:34:43_[pic_click][find] Found: pvp_private_room_header.png
+12:34:43_run Enter_self_pvp_password
+12:34:47_[pic_click][exist] Found: pvp_password_set_btn.png
+12:34:47_Self_pvp_password setup
+12:34:51_[pic_click][wait] Found: pvp_password_input_host.png
+12:34:54_[pic_click][wait] Found: pvp_password_input_guest.png
+12:35:06_[pic_click][wait] Found: pvp_password_ok_btn.png
+12:35:13_battle self ready
+12:35:13_[pic_click][find_all] Found: P(pvp_password_ready_marker.png) S: 0.9 - count: 2
+12:35:13_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\PokeCard_battle_self_start_2026-10-11_Log.txt created.
+12:35:19_[pic_click][click_all] Clicked 2 of 2: 1780300945077.png
+12:35:19_battle self start
+12:35:20_account2 run. ########################################
+12:35:20_Status: battle
+12:35:20_account2 battle
+12:35:20_battle self BattleSurrender
+12:35:20_check Battle_surrender_confirm
+12:35:21_check Battle_surrender_item
+12:35:21_check Battle_menu
+12:35:21_unknown stage
+12:35:21_check Battle_surrender_confirm
+12:35:21_check Battle_surrender_item
+12:35:21_check Battle_menu
+12:35:22_unknown after recover, start from step 0
+12:35:22_run Battle_menu
+12:35:22_[pic_click][exist] Not Found: 1778133451268.png
+12:35:23_BattleResult fail, battle not found
+12:35:23_Battle_menu fail
+12:35:23_[pic_click][exist] Not Found: 1778062207441.png
+12:35:24_[pic_click][exist] Not Found: P(1778143464557.png) S: 0.8
+12:35:24_[pic_click][exist] Not Found: 1778060669371.png
+12:35:24_[pic_click][exist] Not Found: 1778648527681.png
+12:35:24_[pic_click][exist] Not Found: 1778061107345.png
+12:35:24_account1 run. ########################################

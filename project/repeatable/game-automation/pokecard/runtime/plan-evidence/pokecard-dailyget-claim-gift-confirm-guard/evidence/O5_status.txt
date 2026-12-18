@@ -1,0 +1,21 @@
+# O5 狀態（2026-10-11）：RED（待使用者手動觸發修後的 PokeCard 執行）
+
+- 本 Contract 不啟動 PokeCard（AGENT.md P2 手動觸發）；尚無修後 `PokeCard.py` 載入的新 run，沒有新 run 的 detail log 可供判定。
+- 已備妥：`check_claim_gift_ticks.py`（R1–R4 分類、無法分類報錯、F2／F6 掃描）；10-10 基線 `O5_baseline_20261010.txt` 顯示 R4=1（17:15:15 account1）、R1 含 17:13:05 account2、無法分類 0，證明分類器有鑑別力。
+- 修後 PokeCard.py mtime 與 md5 見 `O2_gamerepo_after.txt`，新 run 以 mtime 之後最後一次 `PokeCard start.` 為起點。
+- 使用者觸發 run 後的驗證指令（Jython）：
+  java -cp <JAR> org.python.util.jython check_claim_gift_ticks.py <Detail\PokeCard_<遊戲日>_Log.txt> new-run <mtime 的 HH:MM:SS> <Detail 目錄>
+- GREEN 條件：(a) R4=0 且 (b) 至少 1 個 R1；若當日禮物已領完則只有 R3，(b) 不成立，維持 RED 並寫「當日已領取，未走到領取動作」。
+- 即使 O5 GREEN，也只證明 log 輸出與 `_claim_free_gift` 回傳的對應關係，不證明遊戲內禮物確實領取。
+
+## 2026-10-12 追加（不改上方原文）
+- 10-11 16:50:30 的手動觸發：run 停在 16:52:06 `OpenRemote`（沒有 account tick，不是修補驗證材料；原因無證據）。
+- 10-12 11:23:18 的手動觸發：run 走完（13:28:57 `GREEN LIGHT complete run`），R1=2、R2=2、R3=0、R4=0、無法分類 0；機械判準 (a)(b) 成立。完整輸出與人工複核見 `O5_run_20261012.txt`。
+- 仍須 QA 對 O5 複核後才可改寫 Contract 的完成狀態；「禮物是否真的領到」不在 O5 範圍，待使用者目視。
+- 2026-10-12 14:56:55 的第二個修後 run（17:06:08 結束）：R1=2、R2=2、R3=0、R4=0、無法分類 0；(a)(b) 再次成立。輸出與核對見 `O5_run_20261012_run2.txt`。累計 2 個修後 run 的 R4＝0。QA 複核與遊戲內領取實況仍待處理。
+
+## 2026-10-16 追加（不改上方原文）
+- 10-15 14:48 run（`O5_run_20261015.txt`）：R1=2、R2=3、R3=0、R4=0、無法分類 0。
+- 10-16 14:16 run（`O5_run_20261016.txt`）：R1=2、R2=3、R3=0、R4=0、無法分類 0。
+- 累計 6 個修後 run（10-12 ×2、10-13、10-14、10-15、10-16）R4 皆為 0；10-14、10-15、10-16 三輪 tick 序列相同（account2 R2→R1、account1 R2→R2→R1，R2 皆 step1 Not Found）。
+- 仍只證明 log 輸出與 `_claim_free_gift` 回傳值對應；遊戲內禮物是否確實領取待使用者目視，QA 複核 O5 尚未做。

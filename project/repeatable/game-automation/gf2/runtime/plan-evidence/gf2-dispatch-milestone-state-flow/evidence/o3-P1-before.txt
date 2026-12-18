@@ -1,0 +1,4 @@
+### O3 P1 before 2026-10-18 00:29:59
+11052 "C:\Program Files (x86)\Java\jre1.8.0_503\bin\javaw.exe" -jar "<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar" 
+GF2 -r count: 0
+a072bfe9566385cab910c3ef1fa7851259f62817934cd94db7819651dcd3f5ac *<DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py

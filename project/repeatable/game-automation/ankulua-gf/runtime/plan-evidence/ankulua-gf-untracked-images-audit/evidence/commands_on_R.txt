@@ -1,0 +1,66 @@
+# 作用在 R（<DROPBOX-ROOT>\Game）與其 git-dir 上的指令，由 wrapper L() 於每次執行前逐次追加（redo；環境 GIT_DIR=<GIT-DATA-ROOT>/game-automation.git GIT_WORK_TREE=<DROPBOX-ROOT>/Game GIT_OPTIONAL_LOCKS=0，cwd=R）。
+# 含 NAS 讀取與 ls／grep；不含對 evidence 檔案做的後處理（sort／comm／awk，非作用在 R）。
+stat -c %y <GIT-DATA-ROOT>/game-automation.git/index
+git -c core.quotepath=false status --short -- Ankulua > /c/ClaudeCode/workflow-backup/plans/ankulua-gf-untracked-images-audit/evidence/git_status_Ankulua.txt
+ls -l --time-style=long-iso /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/image/00*.png > /c/ClaudeCode/workflow-backup/plans/ankulua-gf-untracked-images-audit/evidence/ls_00png_raw.txt
+stat -c %y <GIT-DATA-ROOT>/game-automation.git/index
+stat -c %y <GIT-DATA-ROOT>/game-automation.git/index
+git diff --numstat -- Ankulua/GirlsFrontline/GirlsFrontline.lua
+stat -c '%s %y' /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/GirlsFrontline.lua
+git diff --numstat -- Ankulua/GirlsFrontline/GirlsFrontlineChangeTeam.lua
+stat -c '%s %y' /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/GirlsFrontlineChangeTeam.lua
+stat -c %y <GIT-DATA-ROOT>/game-automation.git/index
+ls -l --time-style=long-iso /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/image/00CombatEnterFail.png
+ls -l --time-style=long-iso /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/image/00ExitGameFail.png
+ls -l --time-style=long-iso /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/image/00GFMissionLongClickFail.png
+grep -n '' /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GeneralFunction.lua | sed -n '150,180p'
+grep -rn 'SnapshotCore' /d/Dropbox/ImageShare/Dropbox/Game/Ankulua --include=*.lua
+grep -n '' '/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0ld Store/GeneralFunction250912.lua' | sed -n '116,131p'
+diff <(sed -n '155,165p' /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GeneralFunction.lua) <(sed -n '117,127p' '/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0ld Store/GeneralFunction250912.lua') && echo 'diff: identical (exit 0)'
+ls '/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0AutoLog' | grep -E '^GirlsFrontline_[A-Za-z]{3}_[0-9]{2}\.txt$' > /c/Users/<HOME-MACHINE>/AppData/Local/Temp/claude/C--ClaudeCode/bc711829-9e4a-469a-884f-ab8cc542e7b9/scratchpad/redo/lst_one.txt
+grep -c 'Snapshot Fail' '/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0AutoLog/GirlsFrontline_Oct_14.txt'
+grep -c 'Snapshot Fail' '/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0AutoLog/GirlsFrontline_Oct_15.txt'
+ls '/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0AutoLog' | grep -E '^GirlsFrontline2_[A-Za-z]{3}_[0-9]{2}\.txt$' > /c/Users/<HOME-MACHINE>/AppData/Local/Temp/claude/C--ClaudeCode/bc711829-9e4a-469a-884f-ab8cc542e7b9/scratchpad/redo/lst_one.txt
+ls '//<NAS-IP>/OldData/00 Old Game Log/Record' | grep -E '^GirlsFrontline_[A-Za-z]{3}_[0-9]{2}\.txt$' > /c/Users/<HOME-MACHINE>/AppData/Local/Temp/claude/C--ClaudeCode/bc711829-9e4a-469a-884f-ab8cc542e7b9/scratchpad/redo/lst_one.txt
+grep -c 'Snapshot Fail' '//<NAS-IP>/OldData/00 Old Game Log/Record/GirlsFrontline_Oct_01.txt'
+grep -c 'Snapshot Fail' '//<NAS-IP>/OldData/00 Old Game Log/Record/GirlsFrontline_Oct_02.txt'
+grep -c 'Snapshot Fail' '//<NAS-IP>/OldData/00 Old Game Log/Record/GirlsFrontline_Oct_03.txt'
+grep -c 'Snapshot Fail' '//<NAS-IP>/OldData/00 Old Game Log/Record/GirlsFrontline_Oct_04.txt'
+grep -c 'Snapshot Fail' '//<NAS-IP>/OldData/00 Old Game Log/Record/GirlsFrontline_Oct_05.txt'
+grep -c 'Snapshot Fail' '//<NAS-IP>/OldData/00 Old Game Log/Record/GirlsFrontline_Oct_06.txt'
+grep -c 'Snapshot Fail' '//<NAS-IP>/OldData/00 Old Game Log/Record/GirlsFrontline_Oct_07.txt'
+grep -c 'Snapshot Fail' '//<NAS-IP>/OldData/00 Old Game Log/Record/GirlsFrontline_Oct_08.txt'
+grep -c 'Snapshot Fail' '//<NAS-IP>/OldData/00 Old Game Log/Record/GirlsFrontline_Oct_09.txt'
+grep -c 'Snapshot Fail' '//<NAS-IP>/OldData/00 Old Game Log/Record/GirlsFrontline_Oct_10.txt'
+grep -c 'Snapshot Fail' '//<NAS-IP>/OldData/00 Old Game Log/Record/GirlsFrontline_Oct_11.txt'
+grep -c 'Snapshot Fail' '//<NAS-IP>/OldData/00 Old Game Log/Record/GirlsFrontline_Oct_12.txt'
+grep -c 'Snapshot Fail' '//<NAS-IP>/OldData/00 Old Game Log/Record/GirlsFrontline_Oct_13.txt'
+grep -c 'Snapshot Fail' '//<NAS-IP>/OldData/00 Old Game Log/Record/GirlsFrontline_Sep_30.txt'
+ls '//<NAS-IP>/OldData/00 Old Game Log/Record' | grep -E '^GirlsFrontline2_[A-Za-z]{3}_[0-9]{2}\.txt$' > /c/Users/<HOME-MACHINE>/AppData/Local/Temp/claude/C--ClaudeCode/bc711829-9e4a-469a-884f-ab8cc542e7b9/scratchpad/redo/lst_one.txt
+git -c core.quotepath=false status --short | wc -l
+stat -c %y <GIT-DATA-ROOT>/game-automation.git/index
+sha256sum /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/image/0000.png
+stat -c '%s %y' /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/image/0000.png
+file /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/image/0000.png
+git cat-file -s HEAD:Ankulua/GirlsFrontline/image/0000.png
+git log --oneline -- Ankulua/GirlsFrontline/image/0000.png
+git show HEAD:Ankulua/GirlsFrontline/image/0000.png > /c/Users/<HOME-MACHINE>/AppData/Local/Temp/claude/C--ClaudeCode/bc711829-9e4a-469a-884f-ab8cc542e7b9/scratchpad/redo/0000_HEAD.png
+sha256sum /c/Users/<HOME-MACHINE>/AppData/Local/Temp/claude/C--ClaudeCode/bc711829-9e4a-469a-884f-ab8cc542e7b9/scratchpad/redo/0000_HEAD.png
+stat -c %s /c/Users/<HOME-MACHINE>/AppData/Local/Temp/claude/C--ClaudeCode/bc711829-9e4a-469a-884f-ab8cc542e7b9/scratchpad/redo/0000_HEAD.png
+file /c/Users/<HOME-MACHINE>/AppData/Local/Temp/claude/C--ClaudeCode/bc711829-9e4a-469a-884f-ab8cc542e7b9/scratchpad/redo/0000_HEAD.png
+stat -c %y <GIT-DATA-ROOT>/game-automation.git/index
+grep -n 'debugtest\|^end' /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/Auto1.lua
+grep -rn '0000\.png' --include=*.lua /d/Dropbox/ImageShare/Dropbox/Game/Ankulua
+grep -rn '0000\.png' --include=*.lua --exclude-dir='0ld Store' /d/Dropbox/ImageShare/Dropbox/Game/Ankulua
+grep -n '' /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/Auto1.lua | sed -n '56p'
+grep -n '' /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/GirlsFrontlineMissionFunction.lua | sed -n '56,66p'
+grep -n '' /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GeneralFunction.lua | sed -n '470p'
+grep -n '' '/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0ld Store/GeneralFunction250912.lua' | sed -n '418p'
+grep -n -i 'ankulua' /d/Dropbox/ImageShare/Dropbox/Game/.gitignore
+wc -l < /d/Dropbox/ImageShare/Dropbox/Game/.gitignore
+git check-ignore -v Ankulua/GirlsFrontline/image/00CombatEnterFail.png
+# --- S2 快照（redo，item 最終寫入後）：對 R 與 git-dir 的唯讀指令 ---
+sha256sum / stat -c '%s %y'  對 S1 同一組檔（image/0000.png、image/Desktop.png、image/Desktop_orig_20180907.png、.gitignore、GeneralFunction.lua、Auto1.lua、0ld Store/GeneralFunction250912.lua、GirlsFrontline.lua、GirlsFrontlineChangeTeam.lua、GirlsFrontlineMissionFunction.lua）
+stat -c '%n %s %y' <GIT-DATA-ROOT>/game-automation.git/index、HEAD、refs/heads/main
+cat <GIT-DATA-ROOT>/game-automation.git/refs/heads/main
+git rev-parse HEAD

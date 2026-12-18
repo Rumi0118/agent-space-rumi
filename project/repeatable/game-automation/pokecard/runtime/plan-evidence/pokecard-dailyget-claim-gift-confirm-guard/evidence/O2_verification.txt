@@ -1,0 +1,28 @@
+== O2 verification 2026-10-11 10:26:03 ==
+post-fix md5: 625fe885831af96b508d83bf0de6c6dc *<DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard.py
+(1) diff counts
+  '<' lines: 0  (expect 0)
+  '>' lines: 2  (expect 2)
+873a874,875
+>         # plans/pokecard-dailyget-claim-gift-confirm-guard（2026-10-11）：step2/3失敗不報完成
+>         if not (step2 and step3): return False
+(2) restore test
+  snapshot guard-string count: 0  pointer count: 0 (expect 0 0)
+  diff output lines (expect 0): 0
+(3) guard placement
+875:        if not (step2 and step3): return False
+869:    def _claim_free_gift():
+873:        step3 = common.pic_click("1780563024597.png", method="wait", sec=10, delay=3, region=region)
+876:        BackTitle(acc)
+877:        common.write_log('daily_get done')
+(4) syntax
+SYNTAX_OK <DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard.py
+(5) def count: snapshot 53 vs now 53
+(6) 9a context
+872-        step2 = common.pic_click("1780563002355.png", method="wait", sec=10, delay=3, region=region)
+873-        step3 = common.pic_click("1780563024597.png", method="wait", sec=10, delay=3, region=region)
+874:        # plans/pokecard-dailyget-claim-gift-confirm-guard（2026-10-11）：step2/3失敗不報完成
+875-        if not (step2 and step3): return False
+876-        BackTitle(acc)
+(7) comment length
+SUMMARY_CHARS 13 : step2/3失敗不報完成

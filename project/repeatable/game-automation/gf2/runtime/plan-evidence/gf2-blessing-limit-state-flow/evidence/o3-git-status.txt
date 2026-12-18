@@ -1,0 +1,5 @@
+ M GF2.sikuli/GF2.py
+?? GF2.sikuli/gf2-bless-limit.png
+8d53785 GF2: guard LivingRoom() dispatch-count confirm click (line 234)
+ Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py | 124 +++++++++++++++++++-----
+ 1 file changed, 100 insertions(+), 24 deletions(-)

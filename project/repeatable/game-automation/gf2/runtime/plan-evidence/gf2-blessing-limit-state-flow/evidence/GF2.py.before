@@ -1,0 +1,834 @@
+try:
+    import random
+    import datetime
+    import os,time
+    import shutil
+    import re
+    from java.lang import Runtime, ProcessBuilder
+    # 先加上公用函式資料夾路徑然後 import 裡面的 common.py
+    import sys
+    sys.path.append(r"<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\libs")
+    import common
+    sys.path.append(r"<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli")
+    import utility
+    from sikuli import *
+
+except Exception as e:
+    import traceback
+    err_msg = "Import Error: " + str(e)
+    print(err_msg)  # 記錄詳細錯誤訊息 (0=>存檔並記log ,1=>只記log)
+    traceback.print_exc()  # 印出完整 stack trace
+
+# ----------------------------- Initial Items
+day = datetime.date.today()
+BasePath = r"<DROPBOX-ROOT>\Game"
+reset_hour=5
+
+common.init_paths(BasePath, "GF2", reset_hour=reset_hour)
+
+LogPath = common.LogPath
+LogFile = common.LogFile
+
+# 設定 semaphore 檔案的路徑 RemoteRun_lock
+semaphore_file = os.path.join(LogPath, "RemoteRun_lock.txt")
+
+# 活動一進入
+SpecialEndDate1 = datetime.date(2026,10, 7)
+SpecialEnter1_run = True # True, False
+SpecialEnter1 = "SpecialEnter1.png"
+SpecialEnter2Enable = True
+SpecialEnter2 = "1789703642925.png"
+SpecialRepeatPage = Pattern("1787936062134.png").similar(0.80)
+SpecialRepeatEnter = "1789703678429.png"
+# 活動二進入
+SpecialEndDate2 = datetime.date(2026,10,29)
+SpecialEnter2_run = True # True, False
+SpecialEnter1_2 = "SpecialEnter1.png"
+SpecialEnter2Enable_2 = False
+SpecialEnter2_2 = "1778833866210.png" #XXXXXXXXXXX
+SpecialRepeatPage_2 = "1791484599698.png"
+SpecialRepeatEnter_2 = "1791484621025.png"
+
+# ----------------------------- base functions
+
+# ----------------------------- game functions
+
+def LoginCheck():
+    if (common.pic_click("1753836949990.png", sec=0, method="exist", delay=3)):
+        return True
+    if (common.pic_click(Pattern("1753836960206.png").similar(0.80), sec=0, method="exist", delay=3)):
+        return True
+    if (common.pic_click("1753836972243.png", sec=0, method="exist", delay=3)):
+        return True
+    return False
+
+def EnterGame():
+    utility.OpenRemote()
+    tmp=0
+    if (exists(Pattern("1734311968999.png").similar(0.80))):
+        common.savelog(1,'EnterGame','StartGF2Launcher')
+        while (1>0): 
+            if (exists("1753836463116.png",10)):
+                break
+            if (not exists("1758330873564.png")):
+                utility.RebootRemoteByChrome()
+                utility.OpenRemote()
+            else:
+                doubleClick("1758330873564.png")
+            if (exists("1722237985536.png",10)):
+                click("1722237985536.png")
+                break
+            tmp=tmp+1
+            if tmp>12:
+                common.write_log("doubleClick game icon error")
+                utility.RebootRemoteByChrome()
+                break
+        wait("1753836463116.png",30)
+        sleep(3)
+        tmp=0
+        while (1>0):
+            if (exists("1753836463116.png")):
+                common.savelog(1,'EnterGame','StartGame')
+                click("1753836463116.png")
+                sleep(1)
+                tmp=0
+            common.pic_click("1753836816430.png", sec=0, method="exist", delay=3)
+            common.pic_click("1722237985536.png", sec=0, method="exist", delay=3)
+#            common.pic_click("1723004924927.png", sec=0, method="exist", delay=3) # 檔案下載
+            if (LoginCheck()):
+                break
+            tmp=tmp+1
+            if tmp>360:                
+                # 關閉瀏覽器
+                type(Key.F4, Key.ALT)  # ALT+F4 關閉當前視窗
+
+def GetRewardClick():
+    common.pic_click("1753837175128.png", sec=14, method="exist", delay=3)
+    common.pic_click("1753840890885.png", sec=0, method="exist", delay=3)
+    common.pic_click("1754361946024.png", sec=0, method="exist", delay=3)
+    common.pic_click("1765280699141.png", sec=0, method="exist", delay=3)
+
+def DispatchPopupClose(stage, do_close=True):
+    # plans/gf2-dispatch-milestone-state-flow（2026-10-17）：偵測物品詳情彈窗並記下是在哪個階段發現的；do_close=True 才點彈窗自己的 X
+    if exists(Pattern("gf2-itemdetail-title.png").similar(0.90), 1):
+        common.write_log("[LivingRoom] dispatch popup found at " + stage, "detail")
+        common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchPopup")
+        if do_close:
+            common.pic_click(Pattern("gf2-itemdetail-title.png").similar(0.90).targetOffset(883,0), sec=10, method="wait", random_click=False)
+            sleep(1)
+            if exists(Pattern("gf2-itemdetail-title.png").similar(0.90), 0):
+                common.write_log("[LivingRoom] dispatch popup still present after close at " + stage, "detail")
+    return True
+
+def DispatchScrollDiag():
+    # plans/gf2-dispatch-scroll-diagnostic-frame（2026-10-16）：捲動後存證（原樣搬入 FLOW）
+    hover(Location(960, 560))
+    wheel(WHEEL_DOWN, 3)
+    sleep(1)
+    common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchScroll")
+    return True
+
+def DispatchDialogLoop():
+    # plans/gf2-dispatch-milestone-state-flow（2026-10-18）：本週派遣收益對話框依畫面狀態轉移（彈窗→關閉；領取獎勵畫面→GetRewardClick；領取鈕→領取；都沒有→捲一次再看；最多 6 輪）
+    if not exists(Pattern("gf2-dispatch-dialog-title.png").similar(0.90), 5):
+        common.write_log("[LivingRoom] dispatch dialog not shown", "detail")
+        return True
+    scrolled = False
+    for _i in range(6):
+        if exists(Pattern("gf2-itemdetail-title.png").similar(0.90), 0):
+            common.write_log("[LivingRoom] dispatch state: popup", "detail")
+            DispatchPopupClose("state")
+        elif exists("1753837175128.png", 0):
+            common.write_log("[LivingRoom] dispatch state: reward", "detail")
+            GetRewardClick()
+        elif exists("1764694778770.png", 3 if _i == 0 else 0):
+            common.write_log("[LivingRoom] dispatch state: claim", "detail")
+            common.pic_click("1764694778770.png", sec=10, method="exist", delay=3)
+            GetRewardClick()
+        elif not scrolled:
+            common.write_log("[LivingRoom] dispatch state: scroll", "detail")
+            scrolled = True
+            DispatchScrollDiag()
+        else:
+            common.write_log("[LivingRoom] dispatch state: settled", "detail")
+            break
+    return True
+
+def FinishMission():
+    if (common.pic_click("1753838850004.png", sec=0, method="exist", delay=3)):
+        common.savelog(1,'FinishMission','Mission complete')
+        GetRewardClick()
+        common.pic_click("1753838966706.png", sec=10, method="wait", delay=3)
+        return True
+    return False
+
+def FinishBattle(EnterPic):
+    common.pic_click(EnterPic, sec=10, method="wait", delay=3)
+    sleep(25)
+    if (not common.pic_click("1753838636249.png", sec=10, method="exist", delay=3)):
+        return "NoEnter"
+    sleep(14)
+#    common.pic_click("1753838678033.png", sec=10, method="wait", delay=3)
+    tmp=0
+    common.savelog(1,'FinishBattle','Wait mission complete')
+    while (1>0):
+        tmp=tmp+1
+        if tmp>150:
+            common.savelog(1,'FinishBattle','WhileForceBreak')
+            break
+        if (FinishMission()):
+            common.savelog(1,'FinishBattle','Mission complete')
+            return "Win"
+#        if (exists(EnterPic,0)):
+#            break
+    common.CapturePic(str(time.strftime('%H%M%S'))+"_FinishBattle Fail")
+    return "Lose"
+
+def BackTitle():
+    start_time = time.time()      # 記錄開始時間
+    timeout = 15 * 60             # 15 分鐘（秒數）
+    if (common.pic_click("1758791257304.png", sec=0, method="exist", delay=3)):
+        sleep(3)
+    while (1>0):
+        common.pic_click(Pattern("1763977167769.png").similar(0.90), sec=0, method="exist", delay=3) # 避免滑鼠移動讓按鈕變大
+        # check title
+        if (exists("1753837251289.png",0) or exists("1753847651417.png",0)):
+            if (exists("1764217243900.png",0)):
+                break
+        # Login Get
+        if time.time() - start_time > timeout:
+            utility.RebootRemoteByChrome()
+            start_time = time.time()      # 重設開始時間
+            common.savelog(1,'BackTitle','WhileForceBreak_Reboot')
+        EnterGame()
+        LoginCheck()
+        GetRewardClick()
+        # Normal Check
+        common.pic_click("1758791257304.png", sec=0, method="exist", delay=3)
+        common.pic_click("1753837333869.png", sec=0, method="exist", delay=3)
+        common.pic_click("1753947942083.png", sec=0, method="exist", delay=3)
+        common.pic_click(Pattern("1755150371864.png").similar(0.85), sec=0, method="exist", delay=3)
+        common.pic_click("1753837222969.png", sec=0, method="exist", delay=3) # 活動公告 X
+        common.pic_click("1753839090102.png", sec=0, method="exist", delay=3) # 每日要務 X
+        common.pic_click("1766018300684.png", sec=0, method="exist", delay=3) # 每日要務 X
+        # Battle Check
+        FinishMission()
+
+def EnterPage(checkIcon, enterPic):
+    tmp=0
+    while (not exists(checkIcon,10)):
+        tmp=tmp+1
+        if tmp>10:
+            common.savelog(1,'EnterPage','WhileForceBreak')
+            common.CapturePic(str(time.strftime('%H%M%S'))+"_EnterPageError")
+            return False
+        BackTitle()
+        common.pic_click(enterPic, sec=10, method="exist", delay=3)
+        sleep(5)
+    return True
+
+def EnterRewardPage():
+    EnterPage("1754359550951.png", "1754359428680.png")
+
+def EnterOperationsRoomPage():
+    EnterRewardPage()
+    common.pic_click(Pattern("1764308797771.png").targetOffset(141,266), sec=10, method="wait", random_click=False)
+
+def LivingRoom():
+    common.savelog(1,'LivingRoom','Start')
+    # 每日任務 "進去休息室一次"
+    EnterRewardPage()
+    if (exists(Pattern("1764308585107.png").similar(0.80),10)):
+        common.pic_click(Pattern("1764308585107.png").similar(0.80).targetOffset(1031,-16), sec=10, method="wait", random_click=False)
+        BackTitle()
+    common.savelog(1,'LivingRoom','Room end')
+    # 收資源任務
+    tmp = 0
+    while True: 
+        if (common.CheckDailyFinish('GF2Send', "exists")):
+            common.savelog(1,'LivingRoom','Get operations room already finish')
+            break
+        EnterRewardPage()
+        common.pic_click(Pattern("1764308797771.png").targetOffset(141,266), sec=10, method="wait", random_click=False)
+        sleep(5)
+        if (common.pic_click("1753837787588.png", sec=10, method="exist", delay=3)):
+            sleep(5)
+            if (exists("1753837863116.png",10)):
+                common.pic_click("1753837863116.png", sec=10, method="wait", delay=3)
+                common.CheckDailyFinish('GF2Send', "lock")
+                break
+            common.savelog(1,'LivingRoom','Get operations room reawrd')
+        tmp = tmp + 1
+        if tmp > 3:
+            common.savelog(1,'LivingRoom','Get operations room force break')
+            break
+    # 收生產資源
+    EnterRewardPage()
+    common.pic_click(Pattern("1764308797771.png").targetOffset(243,126), sec=10, method="wait", random_click=False)
+    GetRewardClick()
+    # 收過剩點數
+    EnterRewardPage()
+    common.pic_click(Pattern("1764308797771.png").targetOffset(242,68), sec=10, method="wait", random_click=False)
+    common.pic_click("1764433355552.png", sec=10, method="wait", delay=3)
+    common.pic_click("1764433372881.png", sec=10, method="wait", delay=3)
+    common.savelog(1,'LivingRoom','Get dispatch revenue reawrd')
+    # 收派遣次數獎勵
+    if not exists(Pattern("1764308797771.png"), 0):
+        BackTitle()
+    EnterRewardPage()
+    # plans/gf2-livingroom-dispatch-weekly-claim（2026-10-09）：進頁重試＋里程碑領取
+    entered = False
+    for _try in range(2):
+        if _try == 1 and not exists(Pattern("1764308797771.png"), 0):
+            entered = exists(Pattern("1764309017387.png"), 5)
+            break
+        common.pic_click(Pattern("1764308797771.png").targetOffset(141,245), sec=10, method="wait", random_click=False)
+        if exists(Pattern("1764309017387.png"), 5):
+            entered = True
+            break
+    if entered:
+        common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchPageIn")
+        for dx in (31, 139, 247, 355):
+            # plans/gf2-dispatch-milestone-state-flow（2026-10-18）：對話框已開（標題在畫面上）就不再點里程碑；對話框內的狀態轉移見 DispatchDialogLoop
+            FLOW = [
+                {
+                    "name": "OpenDialog",
+                    "check": lambda: exists(Pattern("gf2-dispatch-dialog-title.png").similar(0.90), 0),
+                    "action": lambda:
+                        common.pic_click(Pattern("1764309017387.png").targetOffset(dx,49), sec=10, method="wait", random_click=False)
+                        and (common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchM%d" % dx) or True), # plans/gf2-dispatch-click-frame-and-capturepic-path（2026-10-15）：點擊後存證
+                },
+                {"name": "DialogLoop", "check": lambda: False, "action": lambda: DispatchDialogLoop()},  # 迴圈內每輪重看畫面，沒有「做完了」的單一正向標記
+            ]
+            if not common.run_flow(FLOW, lambda: None):
+                break
+        common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchClaimed")
+    else:
+        common.write_log("[LivingRoom] dispatch confirm guard: not found after 2 tries, skip", "detail")
+        common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchGuardFalse") # items/todo-livingroom-dispatch-confirm-optional-wait（2026-10-08）：else 分支存證
+    BackTitle()
+    common.savelog(1,'LivingRoom','Operations room end')
+    # 收休息室好感度
+    common.pic_click("1767585021413.png", sec=10, method="wait", delay=3)
+    if (exists("1767586701821.png",120)):
+        type(Key.F3)
+        sleep(5)
+        common.pic_click("1767585456836.png", sec=10, method="wait", delay=3)
+        GetRewardClick()
+        common.pic_click("1767585524934.png", sec=10, method="wait", delay=3)
+        start_time = time.time()      # 記錄開始時間
+        timeout = 15 * 60             # 15 分鐘（秒數）
+        while (not exists("1768746358394.png")):
+            if time.time() - start_time > timeout:
+                common.savelog(1,'LivingRoom','Break room timeout')
+                break
+            common.pic_click(Pattern("1767586701821.png").targetOffset(-144,64))
+            type(Key.ESC)
+            sleep(8)
+        common.pic_click("1767585566999.png", sec=10, method="wait", delay=3)
+        common.savelog(1,'LivingRoom','Break room end')
+    else:
+        common.savelog(1,'LivingRoom','Break room not enter')
+    BackTitle()
+
+def Guild():
+    common.savelog(1,'Guild','Start')
+    # 收公會獎勵
+    BackTitle()
+    common.pic_click("1753838441447.png", sec=10, method="wait", delay=3)
+    sleep(5)
+    common.pic_click("1753838479564.png", sec=10, method="wait", delay=3)
+    if (exists("1753838496194.png",10)):
+        common.savelog(1,'Guild','Guild reward get')
+        common.pic_click("1753838496194.png", sec=10, method="wait", delay=3)
+        GetRewardClick()
+    common.savelog(1,'Guild','Get guild reward')
+    # 打公會要務 - 若仍在公會頁，省去 BackTitle() + 重進
+    if not exists("1753838567117.png", 0):
+        BackTitle()
+        common.pic_click("1753838441447.png", sec=10, method="wait", delay=3)
+        sleep(5)
+    common.pic_click("1753838567117.png", sec=10, method="wait", delay=3)
+    if (exists("1753934759544.png",10)):
+        common.savelog(1,'Guild','Guild daily mission finished already.')
+    else:
+        FinishBattle("1753838602480.png")
+    common.savelog(1,'Guild','Complete guild daily mission')
+    common.savelog(1,'Guild','Guild end')
+
+def MarketEnter():
+    EnterPage(Pattern("1754298548412.png").similar(0.80), "1753839239791.png")
+    if (not exists("1753839324111.png",14)):
+        common.pic_click("1753839349276.png", sec=14, method="wait", delay=3)
+    else:
+        common.pic_click("1753839324111.png", sec=10, method="wait", delay=3)
+
+def MarketEnterFree(Item, Selected=None, TabRegion=None):
+    # gf2/items/done-market-weekfree-flow-check-regression-fix.md（2026-09-18）：FLOW/STATE設計
+    FLOW = [
+        {
+            "name": "Enter_ItemTab",
+            # plans/gf2-market-freeitem-flow-check-fix（2026-09-19）：分頁列常駐，check 會誤判
+            "check": lambda: False,
+            # plans/gf2-market-weekfree-tier-selected-check（2026-10-07）：臻品已選中先探測
+            "action": lambda:
+                (Selected and TabRegion.exists(Pattern(Selected).similar(0.967), 3))
+                or (common.pic_click(Item, sec=14, method="wait", delay=3, region=TabRegion) if TabRegion
+                    else common.pic_click(Item, sec=14, method="wait", delay=3)),
+        },
+        {
+            "name": "ClaimFree",
+            "check": lambda: False,  # 沒有「今天已領過」的正向畫面標記，每次都真的驗證一次
+            "action": lambda:
+                common.pic_click(Pattern("1753839451945.png").similar(0.90), sec=10, method="find")
+                and common.pic_click(Pattern("1753839451945.png").similar(0.90), sec=10, method="wait", delay=3)
+                and common.pic_click("1753839474180.png", sec=10, method="wait", delay=3)
+                and (GetRewardClick() or True),  # GetRewardClick() 沒有 return，恆強制視為成功
+        },
+    ]
+    if common.run_flow(FLOW, lambda: MarketEnter()):
+        common.savelog(1,'Market','Complete market daily buy')
+    else:
+        common.savelog(1,'Market','No free items found.')
+
+def BuyResult(): 
+        if (exists(Pattern("1763974410656.png").similar(0.90),10)):
+            common.pic_click("1763974398599.png", sec=10, method="wait", delay=3)
+            common.pic_click(Pattern("1763974410656.png").similar(0.90), sec=10, method="wait", delay=3)
+            GetRewardClick()
+            sleep(5)
+            common.savelog(1,'Market','Market Buy.')
+            return True
+        elif (exists(Pattern("1763975344476.png").similar(0.80),10)):
+            common.savelog(1,'Market','Market Buy empty.')
+            return False
+        else:
+            common.savelog(1,'Market','Market Buy fail skip.')
+            return False
+
+def MarketLivingRoom(): 
+    tmp=0
+    while True:
+        tmp=tmp+1
+        if tmp>14:
+            common.savelog(1,'MarketLivingRoom','over')
+            break
+        MarketEnter()
+        common.pic_click("1763974073123.png", sec=10, method="wait", delay=3)
+        common.pic_click(Pattern("1763974096551.png").similar(0.90), sec=10, method="wait", delay=3)
+        common.pic_click(Pattern("1763974170519.png").similar(0.90).targetOffset(318,74), sec=10, method="wait", random_click=False)
+        if (not BuyResult()):
+            break
+
+def MarketSingleBuy(Page, Item):
+    MarketEnter()
+    common.pic_click("1763974073123.png", sec=10, method="wait", delay=3)
+    common.pic_click(Page, sec=10, method="wait", delay=3)
+    sleep(5)
+    hover("1763979559273.png")
+    common.pic_click(Item, sec=10, method="wait", delay=3)
+    BuyResult()
+
+def MarketListBuy(Page, Item):
+    MarketEnter()
+    common.pic_click("1773071857741.png", sec=10, method="wait", delay=3)
+    common.pic_click(Page, sec=10, method="wait", delay=3)
+    sleep(5)
+    hover("1763979559273.png")
+    if (exists("1773071952285.png",10)):
+        common.pic_click("1773071952285.png", sec=10, method="wait", delay=3)
+        common.pic_click("1773071984984.png", sec=10, method="wait", delay=3)
+        common.savelog(1,'Market',Item + 'buy success')
+    else:
+        common.savelog(1,'Market',Item + 'buy not found')
+
+def Market():
+    common.savelog(1,'Market','Start')
+    common.savelog(1,'Market','Week free') # 每周獎勵
+#    MarketEnterFree("1754298782335.png")
+    MarketEnterFree("1783304109419.png", "1791303854742.png", Region(612,130,250,60))
+    common.savelog(1,'Market','Daily free') # 每日獎勵
+    MarketEnterFree("1753839431793.png")
+    common.savelog(1,'Market','Buy List') # 每周班組商店
+    MarketListBuy("1773072126197.png", "Furniture")
+    MarketListBuy("1773072302284.png", "Guild")
+    MarketListBuy("1773072313530.png", "Scheduling")
+    MarketListBuy("1773072322892.png", "Info")
+    MarketListBuy("1773072332639.png", "Mind")
+    MarketListBuy("1773072342778.png", "Prople")
+
+def LimitEvent():
+    common.savelog(1,'LimitEvent','Start') 
+    EnterPage("1753839932534.png", "1753839789616.png")
+    common.pic_click("1753839932534.png", sec=10, method="wait", delay=3)
+    wait(10)
+    common.pic_click("1753840012312.png", sec=10, method="wait", delay=3)
+    if (not exists("1753840102959.png",10)):
+        if (exists(Pattern("1753840033170.png").similar(0.80),10)):
+            common.pic_click("1753840033170.png", sec=10, method="wait", delay=3)
+            GetRewardClick()
+            common.savelog(1,'LimitEvent','Get frontline pushing reward')
+        else:
+            common.savelog(1,'LimitEvent','No reward')
+    else:
+        common.pic_click("1753840102959.png", sec=10, method="wait", delay=3)
+        common.savelog(1,'LimitEvent','Frontline pushing deployment')
+    # 活動每天三場資源 
+    game_day = common.get_game_day(reset_hour)
+    if SpecialEnter1_run and game_day <= SpecialEndDate1: # 到期日當天仍執行（items/todo-f3-special-event-dates 2026-10-07）
+        EnterPage("1753839932534.png", "1753839789616.png")
+        if (common.pic_click(SpecialEnter1, sec=10, method="exist", delay=3)): # 每次新活動要重抓
+            if SpecialEnter2Enable:
+                common.pic_click(SpecialEnter2, sec=10, method="wait", delay=3) # 沒有這一層的話再註解掉
+            common.pic_click(SpecialRepeatPage, sec=10, method="wait", delay=3) # 物資全完成後再重抓圖
+            if (common.pic_click(SpecialRepeatEnter, sec=10, method="exist", delay=3)): # 物資全完成後再重抓圖
+                common.pic_click("1753840552895.png", sec=10, method="wait", delay=3)
+                common.pic_click("1753840575956.png", sec=10, method="wait", delay=3)
+                common.pic_click("1753840575956.png", sec=10, method="wait", delay=3)
+                common.pic_click("1753840599708.png", sec=10, method="wait", delay=3)
+                sleep(14)
+                GetRewardClick()
+        common.savelog(1,'LimitEvent','Complete LimitEvent daily mission')
+        BackTitle()
+        common.savelog(1,'LimitEvent','Guild end')
+    # 活動同時來兩個每天三場資源 
+    if SpecialEnter2_run and game_day < SpecialEndDate2:
+        EnterPage("1753839932534.png", "1753839789616.png")
+        if (common.pic_click(SpecialEnter1_2, sec=10, method="exist", delay=3)): # 每次新活動要重抓
+            if SpecialEnter2Enable_2:
+                common.pic_click(SpecialEnter2_2, sec=10, method="wait", delay=3) # 沒有這一層的話再註解掉
+            common.pic_click(SpecialRepeatPage_2, sec=10, method="wait", delay=3) # 物資全完成後再重抓圖
+            if (common.pic_click(SpecialRepeatEnter_2, sec=10, method="exist", delay=3)): # 物資全完成後再重抓圖
+                common.pic_click("1753840552895.png", sec=10, method="wait", delay=3)
+                common.pic_click("1753840575956.png", sec=10, method="wait", delay=3)
+                common.pic_click("1753840575956.png", sec=10, method="wait", delay=3)
+                common.pic_click("1753840599708.png", sec=10, method="wait", delay=3)
+                sleep(14)
+                GetRewardClick()
+        common.savelog(1,'LimitEvent_2','Complete LimitEvent daily mission')
+        BackTitle()
+        common.savelog(1,'LimitEvent','Guild end')
+
+def read_number_by_image_matching(region):
+#    從 Region 中比對所有 digit_0.png ~ digit_9.png
+#    根據 X 座標排序，組合成完整數字，回傳 int
+    # 初始化
+    digit_0 = "1753843072199.png"
+    digit_1 = "1753843088511.png"
+    digit_2 = "1753843137561.png"
+    digit_3 = "1753843150452.png"
+    digit_4 = "1753843164556.png"
+    digit_5 = "1753843174830.png"
+    digit_6 = "1753843192448.png"
+    digit_7 = "1753843206325.png"
+    digit_8 = "1753843223293.png"
+    digit_9 = "1753843361407.png"
+    matches = []
+
+    region.highlight(1)  # 顯示掃描區域
+
+    # 數字圖片對應的變數名與數字值
+    digit_images = {
+        0: digit_0,
+        1: digit_1,
+        2: digit_2,
+        3: digit_3,
+        4: digit_4,
+        5: digit_5,
+        6: digit_6,
+        7: digit_7,
+        8: digit_8,
+        9: digit_9
+    }
+
+    for digit, image_path in digit_images.items():
+        pattern = Pattern(image_path).similar(0.85)
+        try:
+            found = region.findAll(pattern)
+            for m in found:
+                matches.append((m.getX(), digit))
+        except FindFailed:
+            # No match for this digit, skip
+            continue
+
+    if not matches:
+        common.write_log("Failed to recognize any number")
+        return None
+
+    # 根據 X 軸排序
+    matches.sort(key=lambda x: x[0])
+
+    # 組合數字字串並轉 int
+    number_str = ''.join(str(d) for x, d in matches)
+    common.savelog(1,'NumberOCR',number_str)
+    return int(number_str)
+
+def PVP_NumberOCR():
+    # 定義 OCR 區域，這裡你可以用 Region(x, y, w, h)
+    region = Region(290,580,100,30)
+    region.highlight(2)
+    number = read_number_by_image_matching(region)
+    
+    if number is not None:
+        common.write_log("Recognized number:", number)
+        # 你現在可以比較大小
+        if number > 20000:
+            common.write_log("number more then 20000")
+            #popup("greater: "+ str(number))
+            return "greater"
+        else:
+            common.write_log("number less then 20000")
+            #popup("less: "+ str(number))
+            return "less"
+    else:
+        common.write_log("Failed to recognize any number.")
+        #popup("no number")
+        return "none"
+
+def MissionPVPEnter():
+    BackTitle()
+    common.pic_click("1753837251289.png", sec=10, method="wait", delay=3)
+    sleep(5)
+    common.pic_click("1753840793977.png", sec=10, method="wait", delay=3)
+    sleep(5)
+    common.pic_click("1753840816713.png", sec=10, method="wait", delay=3)
+    GetRewardClick()
+    if (exists(Pattern("1753949595368.png").similar(0.90),5)):
+        common.savelog(1,'MissionPVP','Already complete')
+
+def MissionPVPreflashList(): 
+    common.pic_click("1753845447163.png", sec=10, method="wait", delay=3)
+    if (exists("1753949149123.png",14)):
+        common.pic_click("1753949163433.png", sec=10, method="wait", delay=3)
+        common.savelog(1,'Mission',"Free reflash limit reached.")
+        return False
+    else:
+        common.savelog(1,'Mission',"Mission success reflash list")
+        return True
+
+def MissionPVP():
+    battle_count = 0
+    reflash_count = 0
+    success_count = 0
+    max_success = 3
+    try_count = 0
+    max_try = 10  # 最大嘗試次數
+    
+#    MissionPVPEnter()
+#    common.pic_click("1764434043302.png", sec=10, method="wait", delay=3)
+    
+    while success_count < max_success and try_count < max_try:
+        if (not exists("1753845447163.png",10)):
+            MissionPVPEnter()
+            common.pic_click("1753840933456.png", sec=10, method="wait", delay=3)
+        if (exists("1753845387440.png",10)):
+            if MissionPVPreflashList():
+                reflash_count += 1
+            else:
+                break
+        else:
+            result = PVP_NumberOCR()
+    
+            if result == "greater":
+                if MissionPVPreflashList():
+                    reflash_count += 1
+                else:
+                    break
+            elif result == "less":
+                tmp = 0
+                while (not exists("1753844625145.png",10)):
+                    tmp += 1
+                    if tmp>10:
+                        common.savelog(1,'EnterPVPBattle','WhileForceBreak')
+                        common.CapturePic(str(time.strftime('%H%M%S'))+"_EnterEnterPVPBattle")
+                        break
+                    if (not exists("1753845447163.png",10)):
+                        MissionPVPEnter()
+                        common.pic_click("1753840933456.png", sec=10, method="wait", delay=3)
+                    region = Region(290,380,100,230)
+                    region.highlight(2)
+                    if region.exists("1753844501937.png", 5):
+                        common.write_log("Button found in the specified region!")
+                        region.click("1753844501937.png")
+                    else:
+                        common.write_log("Button not found in the specified region.")
+                if (FinishBattle("1753844625145.png") == "Win"):
+                    success_count += 1
+                    common.savelog(1,'Mission',"FinishBattle success count: " + str(success_count))
+                elif (FinishBattle("1753844625145.png") == "Lose"):
+                    common.savelog(1,'Mission',"FinishBattle Fail")
+                elif (FinishBattle("1753844625145.png") == "NoEnter"):
+                    common.savelog(1,'Mission',"MissionPVP battle limit reached.")
+                    break
+                battle_count += 1
+            else:
+                common.savelog(1,'Mission',"PVP OCS fail")
+                common.CapturePic(str(time.strftime('%H%M%S'))+"_OCSfail")
+            try_count += 1
+            wait(1)  # 等待1秒，避免頻繁執行
+    MissionPVPEnter()
+    if (common.pic_click(Pattern("1753949450759.png").similar(0.90), sec=10, method="exist", delay=3)):    
+        GetRewardClick()
+        common.savelog(1,'Mission',"PVP get reward")
+    MissionPVPEnter()
+    common.pic_click("1764694874713.png", sec=10, method="wait", delay=3)
+    if (common.pic_click("1764694900601.png", sec=10, method="exist", delay=3)):    
+        GetRewardClick()
+        common.savelog(1,'Mission',"PVP get schedule reward")
+
+def Mission():
+    common.savelog(1,'Mission','Start')
+    # 每日 PVP 三場
+    MissionPVP()
+    BackTitle()
+    common.savelog(1,'Mission','Market end')
+
+def GetReward():
+    common.savelog(1,'GetReward','Start') 
+    EnterRewardPage()
+    if (exists("1754359611421.png",5)):
+        common.pic_click("1754359611421.png", sec=10, method="wait", delay=3)
+        common.pic_click("1754359655007.png", sec=10, method="wait", delay=3)
+        GetRewardClick()
+        common.savelog(1,'GetRewardDaily','Complete')
+    if (EnterPage("1764309635022.png", "1754359440904.png")):
+        common.pic_click("1754359773529.png", sec=10, method="wait", delay=3)
+        if (exists("1754359793174.png",5)):
+            common.pic_click("1754359793174.png", sec=10, method="wait", delay=3)
+            common.savelog(1,'GetRewardFar','Get Action')
+        common.pic_click("1754359833504.png", sec=10, method="wait", delay=3)
+        if (common.pic_click("1754359851211.png", sec=5, method="exist", delay=3) or common.pic_click("1778046278143.png", sec=5, method="exist", delay=3)):
+            common.pic_click("1754359936237.png", sec=10, method="wait", delay=3)
+            tmp = 0
+            while common.pic_click("1755574967376.png", sec=10):
+                common.pic_click("1781015492220.png", sec=10, method="wait", delay=3)
+                common.pic_click("1755575009965.png", sec=10, method="wait", delay=3)
+                tmp += 1
+                if tmp > 10:
+                    common.write_log('GetRewardFar force break')
+                    break
+            GetRewardClick()
+            common.savelog(1,'GetRewardFar','Get All')
+    if (EnterPage("1755243738857.png","1753847651417.png")):
+        common.pic_click("1778046663197.png", sec=10, method="exist", delay=3)
+        common.pic_click("1755244030359.png", sec=10, method="wait", delay=3)
+        GetRewardClick()
+        common.savelog(1,'GetRewardFriendHelp','Complete')
+    if (EnterPage("1755769118446.png","1755769033765.png")):
+        common.pic_click("1755769090766.png", sec=10, method="wait", delay=3)
+        common.pic_click("1755769139373.png", sec=10, method="wait", delay=3)
+        GetRewardClick()
+        common.savelog(1,'GetRewardFriendHelp','Complete')
+    BackTitle()
+
+def GetSpeEnergy():
+    common.write_log('GetSpeEnergy start')
+    BackTitle()
+    common.pic_click("1779464266084.png", delay=8)
+    if (common.pic_click(Pattern("1779464594427.png").similar(0.90), sec=5, delay=3)):
+        common.write_log('GetSpeEnergy detectd')
+        if (common.pic_click(Pattern("1779464379854.png").similar(0.90), sec=3, delay=1)):
+            common.write_log('GetSpeEnergy get!!!!')
+            GetRewardClick()
+        if (common.pic_click(Pattern("1779464379854.png").similar(0.90), sec=3, delay=1)):
+            common.write_log('GetSpeEnergy get!!!!')
+            GetRewardClick()
+    else:
+        common.write_log('GetSpeEnergy not found')
+
+def BossWeekly():
+    common.savelog(1,'BossWeekly','Start')
+    BackTitle()
+    common.pic_click("1753837251289.png", method="wait", sec=10, delay=5)
+    common.pic_click("1753840793977.png", method="wait", sec=10, delay=5)
+    common.pic_click("1763973330239.png", method="wait", sec=10, delay=5)
+    common.pic_click("1763973432188.png", sec=10)
+    common.pic_click("1763973459722.png", method="wait", sec=10)
+    if (common.pic_click("1763973499652.png", sec=10, method="exist", delay=3)):
+        common.pic_click("1763973510280.png", sec=10, method="wait", delay=3)
+        GetRewardClick()
+        common.savelog(1,'BossWeekly','Finish')
+    else:
+        common.CapturePic(str(time.strftime('%H%M%S'))+"_BossWeeklyFail")
+    BackTitle()
+
+def PeakWeeklyEnter():
+    BackTitle()
+    common.pic_click("1753837251289.png", sec=10, method="wait", delay=3)
+    sleep(5)
+    common.pic_click("1753840793977.png", sec=10, method="wait", delay=3)
+    sleep(5)
+    common.pic_click("1763973675474.png", sec=10, method="wait", delay=3)
+
+def PeakWeekly():
+    common.savelog(1,'PeakWeekly','Start')
+    PeakWeeklyEnter()
+    PeakWeeklyEnter()
+    sleep(5)
+    if (exists("1763973764265.png",5)):
+        common.pic_click("1763973764265.png", sec=10, method="wait", delay=3)
+        common.pic_click("1763973793598.png", sec=10, method="wait", delay=3)
+        GetRewardClick()
+    else:
+        common.savelog(1,'PeakWeekly','skip')
+
+def ExitAPP():
+    common.savelog(1,'ExitAPP','Start')
+    tmp=0
+    # 跳出遊戲
+    while (not exists("1734311968999.png")):
+        tmp=tmp+1
+        if tmp>10:
+            common.savelog(1,'ExitAPP','WhileForceBreak')
+            break
+        BackTitle()
+        common.pic_click("1753847651417.png", sec=10, method="wait", delay=3)
+        common.pic_click("1753847669792.png", sec=10, method="wait", delay=3)
+        common.pic_click("1753847686627.png", sec=10, method="wait", delay=3)
+        common.pic_click("1753847699925.png", sec=10, method="wait", delay=3)
+    # 關閉啟動器
+    common.pic_click("1753847720061.png", sec=10, method="wait", delay=3)
+    if (exists("1764209475305.png",5)):
+        hover("1764209475305.png")
+    utility.CloseRemote()
+
+# ----------------------------- game run
+try:
+    #BackTitle()
+    #LivingRoom()
+    #LimitEvent()
+    #BossWeekly()
+    #PeakWeekly()
+    #Market()
+    #GetReward()
+    #GetSpeEnergy()
+    #exit(0)
+    # 等待 semaphore 檔案消失（代表其他程序已完成）
+    common.Semaphore(semaphore_file, "wait")
+    # 建立 semaphore 檔案，表示這個程序正在執行
+    common.Semaphore(semaphore_file, "lock")
+
+    common.savelog(1,'GF2','Start. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')
+    LivingRoom()
+    Guild()
+    LimitEvent()
+    BossWeekly()
+    Mission()
+    PeakWeekly()
+    Market()
+    GetReward()
+    GetSpeEnergy()
+    ExitAPP()
+    if (common.CheckDailyFinish('GF2Send', "exists")):
+        common.CheckDailyFinish('GF2', "lock")
+    common.savelog(1,'GF2','End')
+
+except Exception as e:
+    import traceback
+    err_msg = "Exception Error: " + str(e)
+    common.savelog(1, "Exception", err_msg)  # 記錄詳細錯誤訊息 (0=>存檔並記log ,1=>只記log)
+    traceback.print_exc()  # 印出完整 stack trace
+
+finally:
+    # 無論發生什麼狀況，都確保移除 semaphore 檔
+    common.Semaphore(semaphore_file, "release")

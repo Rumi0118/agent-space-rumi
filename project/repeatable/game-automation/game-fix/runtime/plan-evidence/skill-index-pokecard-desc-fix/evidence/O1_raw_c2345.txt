@@ -1,0 +1,95 @@
+-- accounts keys
+accounts = {
+    "account1": {
+    "account2": {
+    "account1": {
+    "account2": {
+-- RunPool 1269-1300
+L+1	def RunPool(target="pool", win_target=1, run_account1=True, run_account2=True):
+L+2	    common.write_log("RunPool START target={} win_target={}".format(target, win_target))
+L+3	    for account_name, acc in accounts.items():
+L+4	        acc["enable"] = False
+L+5	        acc["status"] = "home"
+L+6	        acc["status_time"] = time.time()
+L+7	        acc["target"] = target
+L+8	        acc["win_target"] = win_target
+L+9	
+L+10	    run_list = []
+L+11	
+L+12	    if run_account1:
+L+13	        run_list.append("account1")
+L+14	    if run_account2:
+L+15	        run_list.append("account2")
+L+16	    for account in run_list:
+L+17	        accounts[account]["enable"] = True
+L+18	        common.write_log("RunPool account={} START".format(account))
+L+19	        Game_run()
+L+20	        accounts[account]["enable"] = False
+L+21	        common.write_log("RunPool account={} DONE".format(account))
+L+22	    common.write_log("RunPool COMPLETE target={}".format(target))
+L+23	
+L+24	def RunSelfPVP(win_target):
+L+25	    common.write_log("RunSelfPVP START win_target={}".format(win_target))
+L+26	    common.CheckDailyFinish('battle_self_end', "release")
+L+27	    common.CheckDailyFinish('battle_self_start', "release")
+L+28	    for account_name, acc in accounts.items():
+L+29	        acc["enable"] = True
+L+30	        acc["status"] = "home"
+L+31	        acc["status_time"] = time.time()
+L+32	        acc["target"] = "self_pvp"
+L+33	        acc["win_target"] = win_target
+L+34	        acc["secondary_timeout"] = False
+L+35	        acc["daily_reward_claimed"] = False
+-- Game_run 1228-1268
+def Game_run():
+    EnterGame()
+    while True:
+        for account_name, acc in accounts.items(): 
+            common.write_log(account_name + " run. ########################################")
+            if not acc["enable"]:
+                continue
+    
+            status = acc["status"] 
+            # plans/pokecard-morning-run-completion-regression（2026-10-06）：region 為 None 時不進需 region 的 handler，轉 HOME 交給 BackTitle→EnterGame
+            if acc["region"] is None and status not in (STATUS_IDLE, STATUS_HOME, STATUS_EXIT):
+                common.write_log("{} region missing in {} -> STATUS_HOME".format(account_name, status))
+                acc["status"] = STATUS_HOME
+                acc["status_time"] = time.time()
+                continue
+            handler = STATUS_HANDLER.get(status)
+    
+            if handler:
+                common.write_log(
+                    "Status: " + status
+                ) 
+                handler(account_name, acc) 
+            else:
+                common.write_log(
+                    "Unknown status: " + status
+                ) 
+#            common.write_log(account_name + " run End. ########################################")
+        # =================================================
+        # 全部 idle -> 結束
+        # =================================================
+        all_idle = True
+        for _acc in accounts.values():
+            if _acc["enable"] and _acc["status"] != "idle":
+                all_idle = False
+                break
+
+        if all_idle:
+            common.write_log("All account idle, stop loop")
+            break
+        sleep(1)
+
+### c4
+hits=0
+commit
+- [x] 4-A：架構改回 blocking `PersonalEnterSelfPVP`，timeout 30→90s（commit `9a8ed10`）；`handle_selfpvp_s1~s4` 已整個移除（commit `1e8f64f`）
+### c5
+skills/game-sikulix-index/SKILL.md:10:    related_skills: [game-sikulix-run-validate, game-sikulix-template-recapture, game-sikulix-nikke-limited-event-recapture, game-log-bridge]
+skills/game-sikulix-index/SKILL.md:52:| `PokeCard.py` | Pokemon TCG Pocket | Active | CRD to remote laptop, MUMU emulator on laptop; includes LimitEndDate guard |
+skills/game-sikulix-index/SKILL.md:197:| `game-sikulix-nikke-limited-event-recapture` | NIKKE limited-event recapture (MissionSpe etc.) | NIKKE limited event updated, EndDate expired |
+skills/game-sikulix-index/SKILL.md:216:- `game-sikulix-screen-capture` — content now lives in the wiki page **Game Automation System** (screenshot limits, CRD open/close validation, lock boundary). 
+### asset-set 177
+Version lives in this file's frontmatter (`version: vX.Y.Z`). **Bump the version whenever the asset is updated** — that is the whole point of having a version number here. No separate CHANGELOG file — git history is the audit trail.

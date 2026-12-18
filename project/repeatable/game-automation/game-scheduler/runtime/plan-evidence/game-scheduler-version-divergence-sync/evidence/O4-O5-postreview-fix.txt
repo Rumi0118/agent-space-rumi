@@ -1,0 +1,15 @@
+post-review fix (2026-09-30T11:03:07): F6 accept->defer; RESUME B7 defer list += 2 retired files
+真相 => 2
+鏡像 => 4
+deploy.ps1 => 5
+gs-watcher.ps1 => 1
+PROJECT.md §2 => 1
+PROCESS_LOG => 1
+2026-09-30 => 4
+b23ea54 => 1
+llm-wiki/inbox/session-20260827-2058-memory-full-archive.md => 1
+llm-wiki/sources/2026-08-20-001-memory-import/feedback_game_scheduler_deploy_missing.md => 1
+llm-wiki/sources/2026-08-26-082-memory-home-feedback-game-scheduler-deploy-missing/memory-home-feedback_game_scheduler_deploy_missing.md => 1
+work-script/_retired/memory-manager-2026-08-13/_staging/body_game_scheduler_deploy_v2.md => 1
+work-script/_retired/memory-manager-2026-08-13/_staging/body_game_scheduler_reference_v2.md => 1
+O4 command re-run after sync: 9 files (was 10 pre-sync)

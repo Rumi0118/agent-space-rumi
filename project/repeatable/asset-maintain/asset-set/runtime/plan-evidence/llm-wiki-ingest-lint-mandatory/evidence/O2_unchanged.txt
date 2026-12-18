@@ -1,0 +1,6 @@
+$ cmp <(sed "578d" TODO.full.before.md) <(sed "578d" TODO.md)
+IDENTICAL
+$ cmp <(sed "55,56d" CLAUDE.md) CLAUDE.before.md
+IDENTICAL
+TODO lines before/after: 802/802 bytes: 80086/80404
+CLAUDE lines before/after: 108/110 bytes: 4850/4967

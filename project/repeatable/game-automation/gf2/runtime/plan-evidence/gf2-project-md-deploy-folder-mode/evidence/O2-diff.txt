@@ -1,0 +1,12 @@
+diff --git a/project/repeatable/game-automation/gf2/agent/PROJECT.md b/project/repeatable/game-automation/gf2/agent/PROJECT.md
+index e402674..6e80ee2 100644
+--- a/project/repeatable/game-automation/gf2/agent/PROJECT.md
++++ b/project/repeatable/game-automation/gf2/agent/PROJECT.md
+@@ -20 +20 @@
+-| 觸發 | `game-scheduler.ps1` → `SKL\GF2.bat` → `SKL\GF2.skl`；每日一次，semaphore 忙時**排隊不 skip** |
++| 觸發 | `game-scheduler.ps1` → `SKL\GF2.bat`（`runsikulix.cmd -r ..\GF2.sikuli`，資料夾模式；2026-10-15 實測）；每日一次，semaphore 忙時**排隊不 skip** |
+@@ -101,2 +101,2 @@ LivingRoom → Guild → LimitEvent → BossWeekly → Mission
+-3. `Compress-Archive` 重打包覆蓋 `SKL\GF2.skl`
+-4. 解壓驗證內容正確
++3. 不需重打包：`SKL\GF2.bat` 直接跑 `GF2.sikuli` 資料夾，工作區 `GF2.py` 即部署版，存檔後下次啟動生效；`SKL\GF2.skl`（2026-07-21 之後未更新）不在執行路徑上，不要重打包（2026-10-15 實測）
++4. 確認改動：`git diff` 只含預期行（舊的「解壓驗證 `.skl`」已隨 `.skl` 不再使用而取消）

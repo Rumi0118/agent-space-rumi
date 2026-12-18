@@ -1,0 +1,8 @@
+# before
+COMPILE_OK
+# after (actual file)
+COMPILE_OK
+# negative control (line 118 'sleep(1)' dedented to 10 spaces)
+    sleep(1)
+    ^
+IndentationError: unindent does not match any outer indentation level

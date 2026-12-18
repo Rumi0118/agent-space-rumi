@@ -1,0 +1,15 @@
+# final_report.md ban check（LC_ALL=C.UTF-8）
+-- LB:
+(無)
+-- LA:
+(無)
+-- LC:
+(無)
+-- 『…』片段數: 0
+-- V6 必含項目檢查:
+未蒐集: 1
+J5: 2
+裁示: 1
+\.gitignore: 2
+第 92 行: 1
+PROCESS_LOG: 3

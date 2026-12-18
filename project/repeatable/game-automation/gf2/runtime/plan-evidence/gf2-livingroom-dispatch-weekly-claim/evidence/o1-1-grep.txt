@@ -1,0 +1,29 @@
+﻿# O1(1) git grep 盤點（2026-10-09，--git-dir=<GIT-DATA-ROOT>/game-automation.git --work-tree=<DROPBOX-ROOT>/Game，工作樹）
+## 1764308797771
+[GF2.html] Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.html:261:    common.pic_click(Pattern(<img src="1764308797771.png" />).targetOffset(<span class="dig">141</span>,<span class="dig">266</span>), sec=<span class="dig
+[GF2.html] Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.html:278:        common.pic_click(Pattern(<img src="1764308797771.png" />).targetOffset(<span class="dig">141</span>,<span class="dig">266</span>), sec=<span class=
+[GF2.html] Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.html:293:    common.pic_click(Pattern(<img src="1764308797771.png" />).targetOffset(<span class="dig">243</span>,<span class="dig">126</span>), sec=<span class="dig
+[GF2.html] Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.html:297:    common.pic_click(Pattern(<img src="1764308797771.png" />).targetOffset(<span class="dig">242</span>,<span class="dig">68</span>), sec=<span class="dig"
+[GF2.html] Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.html:302:    <span class="kw">if</span> <span class="kw">not</span> exists(Pattern(<img src="1764308797771.png" />), <span class="dig">0</span>):
+[GF2.html] Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.html:305:    common.pic_click(Pattern(<img src="1764308797771.png" />).targetOffset(<span class="dig">141</span>,<span class="dig">266</span>), sec=<span class="dig
+[.py 活碼] Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py:189:    common.pic_click(Pattern("1764308797771.png").targetOffset(141,266), sec=10, method="wait", random_click=False)
+[.py 活碼] Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py:206:        common.pic_click(Pattern("1764308797771.png").targetOffset(141,266), sec=10, method="wait", random_click=False)
+[.py 活碼] Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py:221:    common.pic_click(Pattern("1764308797771.png").targetOffset(243,126), sec=10, method="wait", random_click=False)
+[.py 活碼] Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py:225:    common.pic_click(Pattern("1764308797771.png").targetOffset(242,68), sec=10, method="wait", random_click=False)
+[.py 活碼] Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py:230:    if not exists(Pattern("1764308797771.png"), 0):
+[.py 活碼] Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py:236:        if _try == 1 and not exists(Pattern("1764308797771.png"), 0):
+[.py 活碼] Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py:239:        common.pic_click(Pattern("1764308797771.png").targetOffset(141,245), sec=10, method="wait", random_click=False)
+## 1764309017387
+[GF2.html] Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.html:306:    <span class="kw">if</span> exists(Pattern(<img src="1764309017387.png" />), <span class="dig">5</span>):
+[GF2.html] Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.html:307:        common.pic_click(Pattern(<img src="1764309017387.png" />).targetOffset(<span class="dig">357</span>,<span class="dig">52</span>), sec=<span class="
+[.py 活碼] Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py:237:            entered = exists(Pattern("1764309017387.png"), 5)
+[.py 活碼] Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py:240:        if exists(Pattern("1764309017387.png"), 5):
+[.py 活碼] Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py:246:            if not common.pic_click(Pattern("1764309017387.png").targetOffset(dx,49), sec=10, method="wait", random_click=False):
+## 1764694778770
+[GF2.html] Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.html:311:    common.pic_click(<img src="1764694778770.png" />, sec=<span class="dig">10</span>, method=<span class="str">"exist"</span>, delay=<span class="dig">3</
+[.py 活碼] Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py:248:            common.pic_click("1764694778770.png", sec=10, method="exist", delay=3)
+## targetOffset(141,266) 活碼 .py
+Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py:189:    common.pic_click(Pattern("1764308797771.png").targetOffset(141,266), sec=10, method="wait", random_click=False)
+Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py:206:        common.pic_click(Pattern("1764308797771.png").targetOffset(141,266), sec=10, method="wait", random_click=False)
+## EnterOperationsRoomPage 呼叫者（全專案 .py）
+Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py:187:def EnterOperationsRoomPage():

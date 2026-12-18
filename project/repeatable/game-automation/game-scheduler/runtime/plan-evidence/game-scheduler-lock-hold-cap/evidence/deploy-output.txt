@@ -1,0 +1,20 @@
+﻿
+=== game-scheduler deploy ===
+  1. 確認 SKILL.md...
+  [OK] SKILL.md 存在
+  2. 部署 ps1（UTF-8 BOM）...
+  [OK] 寫入 <DROPBOX-ROOT>\Game\game-scheduler\game-scheduler.ps1 (32.1 KB)
+  3. Parse 驗證...
+  [OK] Parse 通過，無語法錯誤
+  4. 停掉舊的 game-scheduler process（若有）...
+  [OK] 已停止 1 個舊 process
+  5. 啟動 game-scheduler...
+  [OK] Process 存活 PID=12928
+  6. 確認 log 有寫入...
+  [OK] Log 最後 3 行：
+     [00:04:30] Tick skipped (hour < 4)
+     [00:04:30] Ankulua running (PID=7472)
+     [00:04:30] SyncArchive job started
+
+=== 部署完成 ===
+

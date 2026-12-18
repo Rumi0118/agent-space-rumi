@@ -1,0 +1,40 @@
+﻿# baseline 2026-10-26T23:17:09
+memory dir LastWriteTime: 2026-10-25T23:32:45; MEMORY.md: 2026-10-25T23:32:45
+S1=7
+  Ankulua_2026-10-26_Log.txt  84042
+  Bahamut_2026-10-26_Log.txt  669
+  game-scheduler_2026-10-26_Log.txt  72904
+  game-sync_2026-10-26.log  176744494
+  GF2_2026-10-26_Log.txt  11293
+  Nikke_2026-10-26_Log.txt  23270
+  PokeCard_2026-10-26_Log.txt  62039
+S2=20
+  19:41:48 GirlsFrontlineWait_RetireDCheck.png_1941.png
+  19:46:49 GirlsFrontlineEnterWhiteNoMissionEnter3.png
+  19:47:15 GirlsFrontlineEnterWhiteNoMissionEnter4.png
+  19:56:01 195600_RebootRemoteByC.png
+  19:56:21 195621_1767841373487.p.png
+  19:56:23 195622_1767841388816.p.png
+  20:02:25 200225_BackTitleBreak.png
+  20:02:30 200229_RebootRemote.png
+  20:08:47 GirlsFrontlineGFMissionTeamSelFail_Team7.png_2008.png
+  20:11:05 GirlsFrontlineWait_MissionStepCheckMove.png_2011.png
+  20:17:37 201736_RebootRemoteByC.png
+  20:17:57 201756_1767841373487.p.png
+  20:17:59 201759_1767841388816.p.png
+  20:19:31 GirlsFrontlineWait_GetShareDFBPostClose.png_2019.png
+  20:19:43 GirlsFrontlineWait_GetShareDFBPostCloseCheck.png_2019.png
+  20:25:43 GirlsFrontlineLivingRoomDataRoomNotMade.png
+  20:28:26 GirlsFrontlineNoMissionRunning.png
+  20:28:42 GirlsFrontlineTeamStatus.png
+  20:30:24 GirlsFrontlineNoGunSell.png
+  20:30:34 GirlsFrontlineWait_RetireDCheck.png_2030.png
+S3:
+  libs\utility.sikuli\utility.py:40 def CloseRemote():
+  libs\utility.sikuli\utility.py:46 def OpenRemote():
+  libs\utility.sikuli\utility.py:88 def RunCMDexe(cmd, idle=0):
+  libs\utility.sikuli\utility.py:105 def RunCMD(cmd, idle):
+  libs\utility.sikuli\utility.py:128 def RebootRemoteByChrome():
+  Nikke.sikuli\Nikke.py:89 def EnterGame():
+  Nikke.sikuli\Nikke.py:148 def BackTitle():
+  libs\common.py:219 def pic_click(pic,

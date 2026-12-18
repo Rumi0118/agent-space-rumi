@@ -1,0 +1,20 @@
+### i5 git status --short -- GF2.sikuli libs  (2026-10-18 00:04:52)
+ M Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.html
+ M Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py
+ M Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/utility$py.class
+?? Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/1786325650000.png
+?? Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/1786325678118.png
+?? Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/1786325739089.png
+?? Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/1787936027431.png
+?? Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/1787936046369.png
+?? Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/1787936062134.png
+?? Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/1787936073972.png
+?? Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/1789703642925.png
+?? Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/1789703678429.png
+?? Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/1791303854742.png
+?? Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/1791484599698.png
+?? Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/1791484621025.png
+?? Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/SpecialEnter1.png
+### GF2.py sha256/mtime now
+a072bfe9566385cab910c3ef1fa7851259f62817934cd94db7819651dcd3f5ac *Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py
+-rw-r--r-- 1 <HOME-MACHINE> 197121 33644 2026-10-16 11:09:01.825480900 +0800 Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py

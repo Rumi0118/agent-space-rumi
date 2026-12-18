@@ -1,0 +1,4 @@
+$ cmp <(sed "261d" TODO.full.before.md) <(sed "261d" TODO.md) && echo IDENTICAL
+IDENTICAL
+lines before=802 after=802
+bytes before=79783 after=80086

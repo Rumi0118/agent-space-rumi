@@ -1,0 +1,150 @@
+== (a) grep -n 'FinishBattle(' Nikke.py
+669:        FinishBattle("1749126451819.png")
+711:def FinishBattle(EnterPic):
+755:        if (not FinishBattle("1722242925650.png")):
+756:            FinishBattle("1722242925650.png")
+766:        FinishBattle("1722242925650.png")
+776:        FinishBattle("1722242925650.png")
+781:        FinishBattle("1722242925650.png")
+834:        FinishBattle("1722242925650.png")
+915:#        FinishBattle("1729577307006.png")
+916:            FinishBattle("1729577685063.png")
+917:            FinishBattle("1729577685063.png")
+918:            FinishBattle("1729577685063.png")
+COUNT=12
+
+== (a2) grep -n 'FinishBattle' Nikke.py (含字串)
+669:        FinishBattle("1749126451819.png")
+711:def FinishBattle(EnterPic):
+717:            savelog(1,'FinishBattle','WhileForceBreak')
+755:        if (not FinishBattle("1722242925650.png")):
+756:            FinishBattle("1722242925650.png")
+766:        FinishBattle("1722242925650.png")
+776:        FinishBattle("1722242925650.png")
+781:        FinishBattle("1722242925650.png")
+834:        FinishBattle("1722242925650.png")
+915:#        FinishBattle("1729577307006.png")
+916:            FinishBattle("1729577685063.png")
+917:            FinishBattle("1729577685063.png")
+918:            FinishBattle("1729577685063.png")
+
+== (a3) 函式體全文 Nikke.py:711-733
+1	def FinishBattle(EnterPic):
+2	    common.pic_click(EnterPic, sec=10, method="exist", delay=2, click_away=True)
+3	    tmp=0
+4	    while (1>0):
+5	        tmp=tmp+1
+6	        if tmp>100:
+7	            savelog(1,'FinishBattle','WhileForceBreak')
+8	            break
+9	        common.pic_click("1722244380656.png", sec=0, method="exist", delay=2, click_away=True)
+10	        CloseLevelUpBuy()
+11	        if (common.pic_click("1722243109526.png", sec=0, method="exist", delay=2, click_away=True)):
+12	            sleep(5)
+13	            return False
+14	        if (common.pic_click("1722255763597.png", sec=0, method="exist", delay=2, click_away=True)):
+15	            sleep(14)
+16	            return True
+17	        if (common.pic_click("1749126561682.png", sec=0, method="exist", delay=2, click_away=True)):
+18	            sleep(14)
+19	            return True
+20	        if (exists(EnterPic,0)):
+21	            break
+22	        if (exists("1722240531432.png",0) and exists("1739067732540.png",0)):
+23	            break
+
+== (a4) :755-756 呼叫端
+        common.pic_click("1722242925650.png", sec=0, method="exist", delay=2, click_away=True)
+        if (not FinishBattle("1722242925650.png")):
+            FinishBattle("1722242925650.png")
+            tmp=tmp+1
+    BackTitle()
+
+== (b) grep -n 'CapturePic(' Nikke.py
+154:            common.CapturePic(str(time.strftime('%H%M%S'))+"_BackTitleBreak")
+387:            common.CapturePic(str(time.strftime('%H%M%S'))+"_GetRewardOpenFail")
+399:        common.CapturePic(str(time.strftime('%H%M%S'))+"_GetResourceQuickSkip")
+628:            common.CapturePic(str(time.strftime('%H%M%S'))+"_FriendSendGiftWhileForceBreak")
+698:        common.CapturePic(str(time.strftime('%H%M%S'))+"_PVPchampion Fail")
+1105:    #common.CapturePic(str(time.strftime('%H%M%S'))+"_BalalinkOpen")
+COUNT_Nikke=6
+== (b) grep -n 'CapturePic(' libs/common.py
+199:def CapturePic(item):
+354:                CapturePic(
+402:            CapturePic(
+COUNT_common=3
+
+== (b2) common.py:199-217 全文
+def CapturePic(item):
+    try:
+        item=str(item)
+        # project/repeatable/game-automation/nikke/items/done-capturepic-permission-denied-fullpath.md（2026-09-28）：item防呆消毒，防路徑字元＋保留時間戳前綴
+        if "_" in item:
+            prefix, rest = item.split("_", 1)
+            item = prefix + "_" + os.path.basename(rest)
+        else:
+            item = os.path.basename(item)
+        content = item[0:22]
+#        focusWindow = App.focusedWindow()
+#        Tmp_cap = capture(focusWindow)
+        Tmp_cap = capture(Screen())
+        New_spath = os.path.join(str(LogPath), "Detail", str(content) + ".png")
+        #Tmp_cap = Screen(0).capture(643,307,300,20)
+        shutil.move (Tmp_cap, New_spath)
+    except Exception as e:
+        err_msg = "CapturePic Error: " + str(e)
+        savelog(1, "CapturePic", err_msg)  # 記錄詳細錯誤訊息 (0=>存檔並記log ,1=>只記log)
+
+== (b3) common.py :350-356, :400-404 呼叫端
+            if m:
+                write_log("[pic_click][find] Found: {}".format(pic))
+            else:
+                write_log("[pic_click][find] Not Found: {}".format(pic), "detail")
+                CapturePic(
+                    "{}_{}".format(
+                        time.strftime('%H%M%S'),
+                "[pic_click][wait][{}] Failed: {}".format(timestamp, pic)
+            )
+            CapturePic(
+                "{}_{}".format(
+                    time.strftime('%H%M%S'),
+
+== (b4) Nikke.py :626-629 先例(同型 WhileForceBreak 內補截圖)
+        if tmp>10:
+            savelog(1,'FriendSendGift','WhileForceBreak')
+            common.CapturePic(str(time.strftime('%H%M%S'))+"_FriendSendGiftWhileForceBreak")
+            break
+
+== (b5) Nikke.py :152-157 先例(b8f9548)
+        if time.time() - start_time > timeout:
+            # plans/nikke-backtitle-timeout-capturepic（2026-10-07）：timeout 前補診斷截圖
+            common.CapturePic(str(time.strftime('%H%M%S'))+"_BackTitleBreak")
+            ExitAPP()
+            start_time = time.time()      # 重設開始時間
+            common.savelog(1,'BackTitle','WhileForceBreak')
+
+== (b6) Nikke.py 開頭 import common / savelog
+52:def savelog(check,item,message): #check (0=>存檔並記log ,1=>只記log)
+
+== (f) 檔名長度計算
+
+== (g) 事證來源檔
+-rw-r--r-- 1 <HOME-MACHINE> 197121 2236991 2026-10-07 23:08:06.866674900 +0800 <DROPBOX-ROOT>/Game/Ankulua/0AutoLog/Detail/230805_BackTitleBreak.png
+daf70b819f1a14e1da3582e2ec367ab1d09822d55e3f927a164235c5a9766542 *<DROPBOX-ROOT>/Game/Ankulua/0AutoLog/Detail/230805_BackTitleBreak.png
+2236991
+
+== (b6) Nikke.py 的 common import 與 savelog 定義
+10:    # 先加上公用函式資料夾路徑然後 import 裡面的 common.py
+13:    import common
+28:common.init_paths(BasePath, "Nikke", reset_hour=reset_hour)
+def savelog(check,item,message): #check (0=>存檔並記log ,1=>只記log)
+#    (str(fileName))
+#    print(str(LogFile))
+    try:
+        if (check<1):
+            f = open(fileName, 'a')
+            f.write(time.strftime("%H:%M:%S")+str(message)+"\n")
+
+== (f) 檔名長度計算 (python 在本機不可用，改用 bash 字串長度)
+len('HHMMSS_FinishBattleCap')=22; 6+1+len('FinishBattleCap')=22
+item.split('_',1) -> prefix='123456', rest='FinishBattleCap'; os.path.basename(rest)='FinishBattleCap'(無路徑字元); item=prefix+'_'+rest='123456_FinishBattleCap'; item[0:22]='123456_FinishBattleCap' 長度 22 = 22 邊界，不截斷

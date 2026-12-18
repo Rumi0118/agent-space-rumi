@@ -36,3 +36,30 @@
 - 2026-12-13 game-fix 的 `items/` 只放機制本身（SPEC 規則 2）：utility OpenRemote 移到 gf2、popup-windows 移到 game-scheduler、giveup-exit 移到 nikke；force-break、retry-conversion 結案（遊戲端改碼由各遊戲 item 承接）。
 - 2026-12-13 結案 4 個機制 item（verify-only、start-with-game-log-review、ask-before-initiative：規則在位；all-mode 效率 item：已觀察到，Nikke 晉升前置移到 nikke speedup item）。（2026-12-13 當時）game-fix 無未結 item。
 - 2026-12-14 結案 shared-precondition（流程第 3 列寫明分層判斷與共用入口）；unsourced-retry-counts 觀察中（檢查併入流程第 3 列、第 6 列迴圈回第 3 列；等下一次改腳本的 `/game-fix gf2`）。
+
+## 舊 plans 與 TODO.md 轉入（2026-12-19）
+
+舊備份 repo 的 `plans/` 與 `TODO.md` 依內容性質分到本專案。plan 的完成狀態只認 plan 內的 `status` 記錄：全 GREEN 或帶 `(done)` 才放 `archive/`；有 RED 或沒有 status 記錄的放 `items/`，備註欄寫明。證據檔放 `runtime/plan-evidence/<名稱>/`，圖片與超過 1 MB 的檔案沒有帶入。
+
+| item | 內容 | 備註 |
+|---|---|---|
+| [items/todo-dismantle-sikulix-game-automation.md](items/todo-dismantle-sikulix-game-automation.md) | 舊 plan：dismantle-sikulix-game-automation | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-dismantle-sikulix-runcmd-dependency.md](items/todo-dismantle-sikulix-runcmd-dependency.md) | 舊 plan：dismantle-sikulix-runcmd-dependency | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-game-fix-consolidate-spec.md](items/todo-game-fix-consolidate-spec.md) | 舊 plan：game-fix-consolidate-spec | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-game-fix-wiring-order-20261214.md](items/todo-game-fix-wiring-order-20261214.md) | 舊 plan：game-fix-wiring-order-20261214 | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-game-script-semaphore-restore.md](items/todo-game-script-semaphore-restore.md) | 舊 plan：game-script-semaphore-restore | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-game-wait-click-fail-reduction.md](items/todo-game-wait-click-fail-reduction.md) | 舊 plan：game-wait-click-fail-reduction | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-sikulix-maintain-method-consolidate-sop-skills.md](items/todo-sikulix-maintain-method-consolidate-sop-skills.md) | 舊 plan：sikulix-maintain-method-consolidate-sop-skills | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-sikulix-maintain-method-reorganize-checklist.md](items/todo-sikulix-maintain-method-reorganize-checklist.md) | 舊 plan：sikulix-maintain-method-reorganize-checklist | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-skill-index-pokecard-desc-fix.md](items/todo-skill-index-pokecard-desc-fix.md) | 舊 plan：skill-index-pokecard-desc-fix | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-utility-openremote-window-check.md](items/todo-utility-openremote-window-check.md) | 舊 plan：utility-openremote-window-check | plan 內沒有 status 記錄，完成與否待判定 |
+| [archive/done-oldtodo-40.md](archive/done-oldtodo-40.md) | 舊 TODO.md： 建立 game-automation-ops SKILL（2026-08-20） | 已完成 |
+| [items/todo-oldtodo-142.md](items/todo-oldtodo-142.md) | 舊 TODO.md： 評估用VM跑腳本避免佔用桌機 | 待辦 |
+| [items/todo-oldtodo-158.md](items/todo-oldtodo-158.md) | 舊 TODO.md： 改善遊戲腳本執行效率(exists/while防呆 vs wait/while完整 | 待辦 |
+| [archive/done-oldtodo-196.md](archive/done-oldtodo-196.md) | 舊 TODO.md： SikuliX截圖預設數字檔名難以辨識，想解決命名問題� | 已完成 |
+| [items/todo-oldtodo-203.md](items/todo-oldtodo-203.md) | 舊 TODO.md： 清查並封存用不到的圖片資源（家用機負責）：遊戲 | 待辦 |
+| [archive/done-oldtodo-261.md](archive/done-oldtodo-261.md) | 舊 TODO.md： 確認 game-automation-ops-skill 計畫是否完成（已確認 2026- | 已完成 |
+| [archive/done-oldtodo-307.md](archive/done-oldtodo-307.md) | 舊 TODO.md： F9：battle_self_start 標記檔補逐場 release（2026-09-07 lock r | 已完成 |
+| [items/todo-oldtodo-345.md](items/todo-oldtodo-345.md) | 舊 TODO.md： F10：account1 每日任務卡在 friend_click（連續 3 天重現� | 待辦 |
+| [items/todo-oldtodo-363.md](items/todo-oldtodo-363.md) | 舊 TODO.md： wait-click fail 逐步收斂（長期工程，一步步來）  | 待辦 |
+| [items/todo-oldtodo-439.md](items/todo-oldtodo-439.md) | 舊 TODO.md： sikulix-maintain-method：確認 daily_get 是否撞到「成功後� | 待辦 |

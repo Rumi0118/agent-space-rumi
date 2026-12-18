@@ -1,0 +1,1 @@
+719:        common.pic_click("1755769139373.png", sec=10, method="wait", delay=3)

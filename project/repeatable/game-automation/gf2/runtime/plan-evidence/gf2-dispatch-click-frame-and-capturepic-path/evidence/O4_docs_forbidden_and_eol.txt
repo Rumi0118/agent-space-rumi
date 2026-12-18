@@ -1,0 +1,14 @@
+## forbidden-word grep over '>' (added) lines of all 4 docs diffs
+STATE.md: added_lines=1 removed_lines=1 forbidden_matches=0
+items/todo-livingroom-dispatch-confirm-optional-wait.md: added_lines=9 removed_lines=0 forbidden_matches=0
+runtime/PROCESS_LOG.md: added_lines=7 removed_lines=0 forbidden_matches=0
+USER-PROMPT.md: added_lines=6 removed_lines=0 forbidden_matches=0
+## CR/LF
+STATE.md CR=0 LF=117
+todo-livingroom-dispatch-confirm-optional-wait.md CR=0 LF=259
+PROCESS_LOG.md CR=809 LF=809
+USER-PROMPT.md CR=0 LF=97
+before STATE.md CR=0 LF=117
+before todo-livingroom-dispatch-confirm-optional-wait.md CR=0 LF=250
+before PROCESS_LOG.md CR=802 LF=802
+before USER-PROMPT.md CR=0 LF=91

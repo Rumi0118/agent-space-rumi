@@ -1,0 +1,9 @@
+== before
+COMPILE_OK <USER-HOME>\AppData\Local\Temp\claude\C--ClaudeCode\8589f8ba-b739-4050-838b-19857c808394\scratchpad\Nikke.before.py
+== after
+COMPILE_OK <USER-HOME>\AppData\Local\Temp\claude\C--ClaudeCode\8589f8ba-b739-4050-838b-19857c808394\scratchpad\Nikke.after.py
+== negative (new 'return 0' line 950 mis-indented to 6 spaces)
+  File "<USER-HOME>\AppData\Local\Temp\claude\C--ClaudeCode\8589f8ba-b739-4050-838b-19857c808394\scratchpad\Nikke.neg2.py", line 950
+    return 0
+    ^
+IndentationError: unindent does not match any outer indentation level

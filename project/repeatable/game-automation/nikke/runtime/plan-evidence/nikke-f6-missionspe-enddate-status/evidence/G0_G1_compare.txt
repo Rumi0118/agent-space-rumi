@@ -1,0 +1,7 @@
+## G0 vs G1 comparison 2026-10-14 19:53:49
+HEAD G0: d274376915d32fdd783b5c5a148a91f2ae536a1a
+HEAD G1: d274376915d32fdd783b5c5a148a91f2ae536a1a
+--- git status -s diff (G0 vs G1)
+(identical)
+--- per-file sha/mtime diff (G0 vs G1)
+(identical)

@@ -1,0 +1,7 @@
+== O2 (before deleting sources)
+比對：基準 backup/2026-09-25T07-07-40 vs 最新 <LEGACY-BACKUP-REPO>\work-script\spotify\backup\2026-09-26T10-14-29；來源 70 首已在目標中
+GREEN 全部檢查通過（歌單 32 個；Mandarin 788、TWN 184、Eng 361、Jpn 488）
+
+== O3 (after deleting sources)
+比對：基準 backup/2026-09-25T07-07-40 vs 最新 <LEGACY-BACKUP-REPO>\work-script\spotify\backup\2026-09-26T10-14-52；來源 70 首已在目標中
+GREEN 全部檢查通過（歌單 29 個；Mandarin 788、TWN 184、Eng 361、Jpn 488）

@@ -1,0 +1,8 @@
+COMPILE_OK <USER-HOME>\AppData\Local\Temp\claude\C--ClaudeCode\bc711829-9e4a-469a-884f-ab8cc542e7b9\scratchpad\o2\Nikke.before.py
+    x = 1
+    ^
+SyntaxError: mismatched input 'x' expecting INDENT
+-- negative control #2 (unexpected indent):
+    y = 2
+    ^
+SyntaxError: mismatched input '' expecting EOF

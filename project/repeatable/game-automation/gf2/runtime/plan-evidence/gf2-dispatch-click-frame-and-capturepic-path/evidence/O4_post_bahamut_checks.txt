@@ -1,0 +1,12 @@
+## post Bahamut commit checks Thu Oct 15 10:39:17     2026
+status lines before=263 after=263
+diff before vs after (status --short):
+(exit 0)
+GF2 status:  M Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py
+GF2 hunks: 12
+reflog check for pushes:
+27ca60c HEAD@{0}: commit: Bahamut: CapturePic 路徑改 os.path.join（LogPath 與 Detail 之間缺分隔符號，Errno 13）
+d274376 HEAD@{1}: commit: nikke: FinishBattle 100 輪上限分支補診斷截圖 CapturePic（診斷-only，不改流程）
+7e97299 HEAD@{2}: commit: pokecard: BattleSurrender() as run_flow FLOW (menu / surrender item / confirm), resumes from whichever page is showing
+b8f9548 HEAD@{3}: commit: nikke: BackTitle 15分鐘 timeout 分支補診斷截圖 CapturePic（診斷-only，不改流程）
+a3c16bc HEAD@{4}: 

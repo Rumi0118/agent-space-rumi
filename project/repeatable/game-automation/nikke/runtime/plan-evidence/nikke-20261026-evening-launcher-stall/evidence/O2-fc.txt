@@ -1,0 +1,24 @@
+﻿Comparing files <TEMP>\o.txt and <TEMP>\C.TXT
+***** <TEMP>\o.txt
+ 1679:  
+ 1680:  # ----------------------------- game run
+***** <TEMP>\C.TXT
+ 1679:  
+ 1680:  # plans/nikke-20261026-evening-launcher-stall O2i??2026-10-27i??i??e�Loa?�Pc?�Li??a?aa?�De�2a�M?a�g?c�L?a�?
+ 1681:  # e�?a�M�a?! launcher a??a??i??e�L?e??a??a??a??a??e??c?��c??e?�Fi??a??a�M�a?�gi??a�?e??e?��a??a�?e??e??ec|a�?
+ 1682:  def LauncherStartProbeNew():
+ 1683:      if exists("1722238017424.png") or exists("1722237985536.png", 0):
+ 1684:          savelog(1,'LauncherProbe','PreExisting')
+ 1685:          return "pre"
+ 1686:      common.CapturePic(str(time.strftime('%H%M%S'))+"_LauncherProbeBefore")
+ 1687:      utility.RunCMD(r"C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe",10)
+ 1688:      found = exists("1722237985536.png", 10)
+ 1689:      common.CapturePic(str(time.strftime('%H%M%S'))+"_LauncherProbeAfter")
+ 1690:      if found:
+ 1691:          savelog(1,'LauncherProbe','Found')
+ 1692:          return "found"
+ 1693:      savelog(1,'LauncherProbe','NotFound')
+ 1694:      return "notfound"
+ 1695:  # ----------------------------- game run
+*****
+

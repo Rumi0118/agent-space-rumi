@@ -1,0 +1,26 @@
+## O1(g) baseline  Thu Oct 15 10:34:55     2026
+--- GF2.sikuli/GF2.py
+CR=0 LF=779 TAB=0
+dd224d32a30dc62f58234600a5338325a5f20523e8df2f899ab02b6cf3dd8b7e *<DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py
+warning: in the working copy of 'Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py', LF will be replaced by CRLF the next time Git touches it
+hunks=12  difflines=74
+--- Bahamut.sikuli/Bahamut.py
+CR=0 LF=89 TAB=0
+a89360d60e0ed23d634fd4ed40fa7a45f2303f06714737f0b1459054b0eb2350 *<DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/Bahamut.sikuli/Bahamut.py
+hunks=0  difflines=0
+--- Ankulua.sikuli/Ankulua.py
+CR=0 LF=160 TAB=0
+62dfe4041c1d8305141b1bc911d6018a9c8d39819b63e51d810add6524497cec *<DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py
+hunks=0  difflines=0
+--- git status --short -- Bahamut.sikuli Ankulua.sikuli (path-limited)
+(end; empty above = clean)
+--- git status -sb (G4) head
+## main...origin/main [ahead 3]
+--- git status --short full list (G4), 263 lines -> O1_G4_status_before.txt
+--- git status --short -- libs/common.py (f3)
+(end; empty above = clean)
+--- mtimes
+-rw-r--r-- 1 <HOME-MACHINE> 197121  5917 2026-08-29 23:49:09.377418900 +0800 <DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py
+-rw-r--r-- 1 <HOME-MACHINE> 197121  2627 2026-08-29 23:49:09.375466700 +0800 <DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/Bahamut.sikuli/Bahamut.py
+-rw-r--r-- 1 <HOME-MACHINE> 197121 33186 2026-10-09 16:23:39.530928000 +0800 <DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py
+-rw-r--r-- 1 <HOME-MACHINE> 197121 27723 2026-09-28 19:07:27.306026300 +0800 <DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/libs/common.py

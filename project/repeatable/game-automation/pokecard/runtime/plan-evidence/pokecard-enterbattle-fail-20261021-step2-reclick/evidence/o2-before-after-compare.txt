@@ -1,0 +1,14 @@
+SAME  C1 (1 lines)
+SAME  C2 (4 lines)
+SAME  C5 (2 lines)
+SAME  C6 (4 lines)
+SAME  C8c_step1_fail_nolabel (2 lines)
+SAME  C8d_step3_fail_nolabel (4 lines)
+SAME  C9n_sec15 (4 lines)
+SAME  C9n_sec0 (4 lines)
+SAME  C10n (5 lines)
+SAME  C10n_fail_step1 (3 lines)
+--- changed-path cases (informational, expected to differ)
+after C3: result=True clicks=2 wait=[10] caps=0 logs=['Enter_battle: step2 re-click 1'] left=0
+after C4: result=False clicks=3 wait=[] caps=1 logs=['Enter_battle: step2 re-click 1', 'Enter_battle: step2 re-click 2'] left=0
+after C7_False: result=False clicks=2 wait=[] caps=1 logs=['Enter_battle: step2 re-click 1'] left=0

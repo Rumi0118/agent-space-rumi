@@ -1,0 +1,33 @@
+### c1
+-- grep -rn LimitEndDate --include=*.py (Game repo)
+hits=0
+-- git log -S LimitEndDate --all --oneline
+(end)
+-- grep -n LimitEndDate SKILL.md
+52:| `PokeCard.py` | Pokemon TCG Pocket | Active | CRD to remote laptop, MUMU emulator on laptop; includes LimitEndDate guard |
+-- common.py locations
+Sikulix.dota.v1.4/Sikulix-new/libs/common.py
+-- grep -n -i enddate|end_date|expire|deadline|limit PokeCard.py
+515:    # plans/pokecard-personalenterlimit-enterbattle-zerowait（2026-09-15）：新增可選參數，預設值等同修復前行為
+550:    # plans/pokecard-personalenterlimit-wheeltarget-timeout（2026-09-14）：新增可選參數，預設None時行為不變
+641:def PersonalEnterLimit(acc, account_name=None):
+645:        common.write_log("PersonalEnterLimit: Enter_battle FAIL -> BackTitle")
+648:    common.write_log("PersonalEnterLimit: Enter_battle OK")
+651:        common.write_log("PersonalEnterLimit: Enter_personal FAIL -> BackTitle")
+654:    common.write_log("PersonalEnterLimit: Enter_personal OK")
+657:        common.write_log("PersonalEnterLimit: CRD gone -> STATUS_EXIT")
+661:    common.write_log("PersonalEnterLimit: CRD found -> FLOW start")
+665:            "name": "Enter_battie_limit",
+671:            # plans/pokecard-personalenterlimit-wheeltarget-timeout（2026-09-14）：check沿用短等待，action才加長等待
+689:        common.write_log("PersonalEnterLimit: GREEN LIGHT - FLOW complete")
+691:        common.write_log("PersonalEnterLimit: RED LIGHT - FLOW failed")
+1058:    elif acc["target"] == "limit":
+1059:        if PersonalEnterLimit(acc, account_name):
+1370:        common.write_log("MAIN: daily_reward NOT done -> RunSelfPVP(5) then RunPool(limit,50)")
+1376:        common.write_log("MAIN: RunSelfPVP done -> RunPool(limit,50)")
+1377:        RunPool(target="limit", win_target=50)
+1378:        common.write_log("MAIN: RunPool(limit) done -> CloseRemote -> GREEN LIGHT complete run")
+1383:#        RunPool(target="limit", win_target=50)
+1387:#        RunPool(target="limit", win_target=50)
+1395:#    BattleRepeatLimit(5)
+-- grep -rn -i enddate|end_date|expire|deadline in PokeCard.sikuli *.py

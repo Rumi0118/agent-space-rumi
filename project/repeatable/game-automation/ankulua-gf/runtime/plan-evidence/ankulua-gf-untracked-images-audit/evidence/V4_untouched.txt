@@ -1,0 +1,31 @@
+# V4 唯讀不動（redo）
+## (1) S1/S2 對照（B-live 要求相等的檔）
+S1：evidence/S1_snapshot.txt（02:48:27，取得於 Contract amend 與任何 redo 寫入之前；副本在 scratchpad redo/S1_snapshot.txt）
+S2：evidence/S2_snapshot.txt
+→ 兩者（sha256、大小、mtime；含 volatile 三檔、PROCESS_LOG／STATE、index／HEAD／refs 的 stat）逐行相等，diff 結果為空
+HEAD hash：S1 1 行、S2 2 行，值皆為 d274376915d32fdd783b5c5a148a91f2ae536a1a（S2 多記一行 git rev-parse HEAD，與 refs/heads/main 內容相同）
+index mtime（S1）：<GIT-DATA-ROOT>/game-automation.git/index 267969 2026-10-08 20:30:42.158098000 +0800
+index mtime（S2）：<GIT-DATA-ROOT>/game-automation.git/index 267969 2026-10-08 20:30:42.158098000 +0800
+index mtime（live_checks 的 status 前後記錄）：
+5:index mtime before: 2026-10-08 20:30:42.158098000 +0800
+9:index mtime after: 2026-10-08 20:30:42.158098000 +0800
+12:index mtime before: 2026-10-08 20:30:42.158098000 +0800
+21:index mtime after: 2026-10-08 20:30:42.158098000 +0800
+119:index mtime before: 2026-10-08 20:30:42.158098000 +0800
+132:index mtime after: 2026-10-08 20:30:42.158098000 +0800
+
+## (2) commands_on_R.txt 共 66 行；排除 evidence 重導行
+-- 被排除的行（含 plans/ankulua-gf-untracked-images-audit/evidence/）：
+4:git -c core.quotepath=false status --short -- Ankulua > /c/ClaudeCode/workflow-backup/plans/ankulua-gf-untracked-images-audit/evidence/git_status_Ankulua.txt
+5:ls -l --time-style=long-iso /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/image/00*.png > /c/ClaudeCode/workflow-backup/plans/ankulua-gf-untracked-images-audit/evidence/ls_00png_raw.txt
+被排除行數: 2
+-- 剩餘行以 V4 正規式 grep -nE：
+(空)
+-- 被排除的行另跑 git 動詞支：
+(空)
+-- 被排除的行另跑 (rm|mv|cp|touch|tee|sed -i) 支：
+(空)
+
+## (3) G\image\ 下未被建立、刪除、改名
+commands_on_R.txt 內全為唯讀指令（stat／ls／grep／sha256sum／git status／diff／show／rev-parse／cat-file／log／check-ignore／file／head）；上列正規式結果為空。
+image 目錄 00*.png 現況：ls 含 0000.png 共 119 筆（redo 開工時 119；Sd 118），0000.png／Desktop.png／Desktop_orig_20180907.png 的 sha256、mtime 於 S1＝S2。

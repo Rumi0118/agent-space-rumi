@@ -1,0 +1,3 @@
+# baseline: 舊 log（未修）PokeCard_2026-10-07_Log.txt（27546 行，md5 0c29d1e539e619ffe6164577935c8b80，全檔）
+account1 friend_click ticks=32 zero_click_nonnav=0 zero_secs=0 zero_sig=0 nav_ticks=4 productive_ticks=28 overlap_q_ticks=0 overlap_q_zero=0 overlap_q_nav=0 overlap_q_productive=0
+account2 friend_click ticks=61 zero_click_nonnav=27 zero_secs=855 zero_sig=27 nav_ticks=6 productive_ticks=28 overlap_q_ticks=29 overlap_q_zero=27 overlap_q_nav=2 overlap_q_productive=0

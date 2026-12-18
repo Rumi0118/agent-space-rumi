@@ -1,0 +1,12 @@
+﻿### i3 gate snapshot 2026-10-18 00:04:50
+
+
+ProcessId    : 11052
+CreationDate : 2026/10/16 下午 01:57:34
+CommandLine  : "C:\Program Files (x86)\Java\jre1.8.0_503\bin\javaw.exe" -jar "<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar" 
+
+
+
+
+has '-r ..\GF2' : 0
+RemoteRun_lock.txt absent

@@ -1,0 +1,5 @@
+Contract block = bytes 1..24296 of gf2-dispatch-click-frame-and-capturepic-path.md (entire file at Evidence-write time, ends with the 修訂記錄 section)
+sha256 BEFORE evidence append: c6dfb213b348f09a3749952a1d8663e07dfa1ed1b60b6dad7b70500d996a6364
+bytes BEFORE: 24296
+sha256 AFTER evidence append (first 24296 bytes): c6dfb213b348f09a3749952a1d8663e07dfa1ed1b60b6dad7b70500d996a6364
+match: YES

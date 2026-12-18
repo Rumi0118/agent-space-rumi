@@ -1,0 +1,12 @@
+== O2(c) diff -U0 before vs TODO.md ==
+--- plans/todo-dropbox-bridge-stale-items/evidence/TODO.full.before.md	2026-10-14 19:34:07.578186200 +0800
++++ TODO.md	2026-10-14 19:37:45.412548700 +0800
+@@ -247 +247 @@
+-- [ ] **[遊戲點擊][Claude] dropbox-game-bridge README.md 對齊現況** <haiku>
++- [x] **[遊戲點擊][Claude] dropbox-game-bridge README.md 對齊現況**（已完成 2026-10-14：commit 756e092；計畫 plans/dropbox-game-bridge-readme-align；對齊 TODO 所列四處；下列 Notes 為 2026-08 撰寫時的歷史描述） <haiku>
+@@ -255 +255 @@
+-- [ ] **[遊戲點擊][Claude] dropbox-game-bridge CHANGELOG.md 補 v1.3.0** <haiku>
++- [x] **[遊戲點擊][Claude] dropbox-game-bridge CHANGELOG.md 補 v1.3.0**（已完成 2026-10-14：commit 2db121a、15618ed；計畫 plans/dropbox-game-bridge-changelog-align；補記 TODO 所列三項於 CHANGELOG 現有條目；下列 Notes 為 2026-08 撰寫時的歷史描述） <haiku>
+hunks: 2
+hunk headers:
+minus lines: 0  plus lines: 2

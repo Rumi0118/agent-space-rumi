@@ -1,0 +1,38 @@
+# O4 編輯後驗證 2026-10-08 20:33:32
+-- PROJECT.md  after sha256=379ce18bfc57b5744e5fbda33c296f15e8ced9d5b41a61b620630ad6b292c563 lines=232 CR=232 LF=232  diff: added=1 removed=0  (diff 的 < 與 > 計數含 STATE.md 被改列的 1 刪 1 增)
+-- todo-2026-10-08-finishbattle-100-cap-0531-0542.md  after sha256=ee1ac992b79e9a80f042307203fbe94f3239c7672180a128c95b06cad4442ac2 lines=34 CR=0 LF=34  diff: added=11 removed=4  (diff 的 < 與 > 計數含 STATE.md 被改列的 1 刪 1 增)
+-- STATE.md  after sha256=d6b170bf17ac311e4023cf9c687aa799b895b9414c3c9c65e5cb7f02147bb0ee lines=133 CR=133 LF=133  diff: added=1 removed=1  (diff 的 < 與 > 計數含 STATE.md 被改列的 1 刪 1 增)
+-- PROCESS_LOG.md  after sha256=be6f891f5a0b1329340fda024fb587828458b50bc82e42d38e1f0592030389fc lines=960 CR=880 LF=960  diff: added=16 removed=0  (diff 的 < 與 > 計數含 STATE.md 被改列的 1 刪 1 增)
+
+(a) PROJECT.md §9 表格資料列數：before=5 after=6（須多恰好 1）
+    新列 commit 欄= `d274376` ；O3 hash=d274376；git rev-parse --short d274376（game 倉）= d274376
+    新列程式碼位置 Nikke.py:717-718；實際行號開檔核對：
+1:711:def FinishBattle(EnterPic):
+2:716:        if tmp>100:
+3:718:            common.CapturePic(str(time.strftime('%H%M%S'))+"_FinishBattleCap")
+            # plans/nikke-finishbattle-cap-capturepic（2026-10-08）：撞上限前補診斷截圖
+            common.CapturePic(str(time.strftime('%H%M%S'))+"_FinishBattleCap")
+(b) item：關鍵字計數（>=1 為含）
+    含 尚未被真實 : 3
+    含 _FinishBattleCap : 2
+    含 :755-756 : 1
+    檔頭狀態行（:3）: **狀態**：診斷已部署、未驗證；根因未知（2026-10-08 已在 `tmp>100` 分支補診斷 `CapturePic`，gam  含診斷已部署=1
+    全檔 未動手 : 0
+    全檔 已修復 : 0
+    全檔 已解決 : 0
+    全檔 尚未實作 : 0
+    全檔 未裁示 : 0
+(c) STATE.md :91 未動手/已修復/已解決: 0；:25 逐字未動: yes；其餘行逐字未動（diff 只有 91c91）: 91c91
+(d) PROCESS_LOG.md 新段落含 2026-10-08 與 plans 路徑：2、1；純追加（diff 只有 944a945,960）: 944a945,960
+(g) 文件已改工作區、未 commit，待使用者決定
+    git status --short（4 檔 + O5 檔 + O5 資料夾）:
+ M project/repeatable/game-automation/nikke/STATE.md
+ M project/repeatable/game-automation/nikke/agent/PROJECT.md
+ M project/repeatable/game-automation/nikke/runtime/PROCESS_LOG.md
+?? project/repeatable/game-automation/nikke/items/todo-2026-10-06-backtitle-15min-timeout-after-infinitepass.md
+?? project/repeatable/game-automation/nikke/items/todo-2026-10-08-finishbattle-100-cap-0531-0542.md
+?? project/repeatable/game-automation/nikke/runtime/evidence/2026-10-07-backtitle-timeout/
+    HEAD 最近 3 commit（無我的文件 commit）:
+b5de23e contract: nikke-finishbattle-cap-capturepic（FinishBattle 上限分支補診斷截圖＋保存 BackTitle 事證）
+3163f7d pokecard: 2026-10-07 game-log-review records (self_pvp surrender FLOW, password retries, mail_receive, RunPool)
+37f072a todo: GF2 10-07 驗證與 known-good 快照（使用者操作項）

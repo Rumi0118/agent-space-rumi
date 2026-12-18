@@ -1,0 +1,1 @@
+- [x] **[maintenance][Claude] llm-wiki ingest SOP 加強制 lint 語氣**（已完成 2026-10-15：已在 llm-wiki/.claude/CLAUDE.md 的 Ingest 段 Step 3 與 Step 4 之間加入強制 Lint 說明，commit 4ce54e6；文字已加入，尚未在實際 ingest 觀察是否被遵守；審計與證據見 plans/llm-wiki-ingest-lint-mandatory；下列 Notes 為 2026-08 撰寫時的原始描述） <haiku>

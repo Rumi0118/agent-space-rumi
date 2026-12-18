@@ -1,0 +1,48 @@
+﻿diff --git a/Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py b/Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py
+index d96488d..59c4ba5 100644
+--- a/Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py
++++ b/Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py
+@@ -36 +36 @@ semaphore_file = os.path.join(LogPath, "RemoteRun_lock.txt")
+-SpecialEndDate1 = datetime.date(2026, 9,17)
++SpecialEndDate1 = datetime.date(2026,10, 7)
+@@ -38 +38 @@ SpecialEnter1_run = True # True, False
+-SpecialEnter1 = "1787936027431.png"
++SpecialEnter1 = "SpecialEnter1.png"
+@@ -40,3 +40,3 @@ SpecialEnter2Enable = True
+-SpecialEnter2 = "1787936046369.png"
+-SpecialRepeatPage = "1787936062134.png"
+-SpecialRepeatEnter = "1787936073972.png"
++SpecialEnter2 = "1789703642925.png"
++SpecialRepeatPage = Pattern("1787936062134.png").similar(0.80)
++SpecialRepeatEnter = "1789703678429.png"
+@@ -44 +44 @@ SpecialRepeatEnter = "1787936073972.png"
+-SpecialEndDate2 = datetime.date(2026, 8,26)
++SpecialEndDate2 = datetime.date(2026,10,29)
+@@ -46 +46 @@ SpecialEnter2_run = True # True, False
+-SpecialEnter1_2 = "1786325650000.png"
++SpecialEnter1_2 = "SpecialEnter1.png"
+@@ -48,3 +48,3 @@ SpecialEnter2Enable_2 = False
+-SpecialEnter2_2 = "1778833866210.png"
+-SpecialRepeatPage_2 = "1786325678118.png"
+-SpecialRepeatEnter_2 = "1786325739089.png"
++SpecialEnter2_2 = "1778833866210.png" #XXXXXXXXXXX
++SpecialRepeatPage_2 = "1791484599698.png"
++SpecialRepeatEnter_2 = "1791484621025.png"
+@@ -237,0 +238 @@ def LivingRoom():
++        common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchGuardFalse") # items/todo-livingroom-dispatch-confirm-optional-wait（2026-10-08）：else 分支存證
+@@ -297 +298 @@ def MarketEnter():
+-def MarketEnterFree(Item):
++def MarketEnterFree(Item, Selected=None, TabRegion=None):
+@@ -304 +305,5 @@ def MarketEnterFree(Item):
+-            "action": lambda: common.pic_click(Item, sec=14, method="wait", delay=3),
++            # plans/gf2-market-weekfree-tier-selected-check（2026-10-07）：臻品已選中先探測
++            "action": lambda:
++                (Selected and TabRegion.exists(Pattern(Selected).similar(0.967), 3))
++                or (common.pic_click(Item, sec=14, method="wait", delay=3, region=TabRegion) if TabRegion
++                    else common.pic_click(Item, sec=14, method="wait", delay=3)),
+@@ -376 +381 @@ def Market():
+-    MarketEnterFree("1783304109419.png")
++    MarketEnterFree("1783304109419.png", "1791303854742.png", Region(612,130,250,60))
+@@ -405 +410 @@ def LimitEvent():
+-    if SpecialEnter1_run and game_day < SpecialEndDate1:
++    if SpecialEnter1_run and game_day <= SpecialEndDate1: # 到期日當天仍執行（items/todo-f3-special-event-dates 2026-10-07）

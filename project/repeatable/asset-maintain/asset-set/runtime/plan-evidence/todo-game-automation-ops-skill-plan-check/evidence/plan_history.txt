@@ -1,0 +1,11 @@
+$ git log --format=... --name-status -- plans/game-automation-ops-skill.md
+96f22ae 2026-08-23 chore: archive completed plan files to _retired (2026-08-20)
+
+D	plans/game-automation-ops-skill.md
+2db121a 2026-08-23 session 2026-08-21: NAS log 路徑修正、TODO 新增、memory 清理
+
+A	plans/game-automation-ops-skill.md
+
+_retired copy sha256 (CR stripped):
+5ef0c480c9129ad916f632cc8f55223acbdb6644058d26be398b243398a560ec *-
+snapshot: 5ef0c480c9129ad916f632cc8f55223acbdb6644058d26be398b243398a560ec *-

@@ -1,0 +1,2 @@
+S1 vs S2 (after all item writes, 2026-10-15 02:05:07)
+S1==S2: 10 files (2 residual logs, 4 lua, 4 py) identical in sha256, size, mtime

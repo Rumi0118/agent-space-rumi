@@ -1,0 +1,233 @@
+# live_checks (J2 a-c,f) captured 2026-10-14 19:44:53
+
+## (a1) Nikke.py grep
+26:reset_hour=4
+28:common.init_paths(BasePath, "Nikke", reset_hour=reset_hour)
+36:MissionSpeEndDate = datetime.date(2026,10,8)
+925:def MissionSpeEnter():
+937:def MissionSpe():  # 限時活動；"挑戰"步驟見下方 savelog(...,"challenge")
+938:    game_day = common.get_game_day(reset_hour)
+939:    if MissionSpe and game_day < MissionSpeEndDate:
+940:        common.savelog(1, "MissionSpe", "Start mission")
+949:            common.savelog(1, "MissionSpe", "mission not run")
+953:        common.savelog(1, "MissionSpe", "challenge")
+958:            common.savelog(1, "MissionSpe", "new challenge")
+974:                common.savelog(1, "MissionSpe", "clear stage not found")
+976:        common.savelog(1, "MissionSpe", "dailyget")
+982:        common.savelog(1, "MissionSpe", "skip")
+
+## (a2) sha256 / wc -l / mtime
+6e30e84214dbce1d1c9a114fe50fffcfa8268a689c963a341bc48a2ad0a63d31 *<DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py
+1336
+2026-10-08 20:28:29.594903500 +0800
+
+## (a3) git diff -U0 (worktree vs HEAD) for Nikke.py
+warning: in the working copy of 'Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py', LF will be replaced by CRLF the next time Git touches it
+diff --git a/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py b/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py
+index 2f6a018..7f04a95 100644
+--- a/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py
++++ b/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py
+@@ -36 +36 @@ semaphore_file = os.path.join(LogPath, "RemoteRun_lock.txt")
+-MissionSpeEndDate = datetime.date(2026,10,1)
++MissionSpeEndDate = datetime.date(2026,10,8)
+@@ -42 +42 @@ MissionSpeMissionEnter = "1790416610515.png"
+-MissionSpeMissionRepeat = Pattern("1790416638956.png").similar(0.80)
++MissionSpeMissionRepeat = Pattern("1790941405289.png").similar(0.90)
+
+## (a4) git log -G'MissionSpeEndDate = ' and value at each commit
+== 88845a0 2026-09-28 nikke: F15 BalalinkPostClick real wait + F14 counter-to-time (EnterGame/GetRewardOpen)
+36:MissionSpeEndDate = datetime.date(2026,10,1)
+== 74c6273 2026-09-07 Nikke: 補 Buy() 診斷截圖 + FrontlineBaseGetHeartPeopleAsk 逾時修復
+36:MissionSpeEndDate = datetime.date(2026, 9,11)
+== 42f18fb 2026-08-20 refactor(Nikke): replace OpenBox with data-driven OpenBox2
+36:MissionSpeEndDate = datetime.date(2026, 8,20)
+== 66221b6 2026-08-08 fix: game-scheduler semaphore 獨佔鎖，移除 game script 端 lock 呼叫
+35:MissionSpeEndDate = datetime.date(2026, 8, 6)
+== e3acf62 2026-07-31 refactor: 移除 MoveLog.bat / Dropbox.exe 整合，重打包三支 SKL
+36:MissionSpeEndDate = datetime.date(2026, 7, 30)
+== 1173c94 2026-07-25 Nikke MissionSpe: refresh PROJECT MATIS 活動樣板圖+結束日期
+36:MissionSpeEndDate = datetime.date(2026, 8, 12)
+== d835f5c 2026-07-20 Initial backup: Sikulix/Ankulua game-automation code + image assets
+36:MissionSpeEndDate = datetime.date(2026, 7, 23)
+
+## (a5) git log -G template variables
+88845a0 2026-09-28 nikke: F15 BalalinkPostClick real wait + F14 counter-to-time (EnterGame/GetRewardOpen)
+74c6273 2026-09-07 Nikke: 補 Buy() 診斷截圖 + FrontlineBaseGetHeartPeopleAsk 逾時修復
+42f18fb 2026-08-20 refactor(Nikke): replace OpenBox with data-driven OpenBox2
+66221b6 2026-08-08 fix: game-scheduler semaphore 獨佔鎖，移除 game script 端 lock 呼叫
+1173c94 2026-07-25 Nikke MissionSpe: refresh PROJECT MATIS 活動樣板圖+結束日期
+2f6bbfb 2026-07-20 [Migration Stage F] Fully migrate Nikke.py's 226 legacy click calls
+d835f5c 2026-07-20 Initial backup: Sikulix/Ankulua game-automation code + image assets
+
+## (a6) skip log line first appearance
+d835f5c 2026-07-20 Initial backup: Sikulix/Ankulua game-automation code + image assets
+total commits touching Nikke.py:
+23
+initial commit:
+d835f5cc6f4a8d262589d1739c2f5bc9cfd5689e
+skip line at initial commit:
+1038:        common.savelog(1, "MissionSpe", "skip")
+
+## (a7) template png existence + mtime (all referenced by MissionSpe* variables at lines 38-46, plus png in git diff -U0)
+2026-09-20 13:34:57.578253100 +0800  1789882497563.png
+2026-09-20 13:48:00.026111200 +0800  MissionSpeEnterPage.png
+2026-09-26 17:56:05.229697000 +0800  1790416565217.png
+2026-09-26 17:56:50.519624600 +0800  1790416610515.png
+2026-09-26 17:57:18.960612900 +0800  1790416638956.png
+2026-10-02 19:43:25.312880500 +0800  1790941405289.png
+2026-09-20 13:49:53.699663800 +0800  MissionSpeChallenge.png
+2026-09-20 13:50:03.398053700 +0800  1789883403393.png
+2026-09-20 13:50:37.652441000 +0800  1789883437649.png
+
+## (b) SKL\Nikke.bat
+cd /d <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\
+"<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\runsikulix.cmd" -r ..\Nikke.sikuli
+echo [%date% %time%] Done. >> D:\GF2.txt
+exit /b
+
+## (c1) libs/common.py get_game_day
+def get_game_day(reset_hour):
+    """Return today's date adjusted by reset hour (e.g., 4 = 4 AM reset)."""
+    now = datetime.datetime.now()
+    if now.hour < reset_hour:
+        day = (now - datetime.timedelta(days=1)).date()
+    else:
+        day = now.date()
+    return day
+
+def init_paths(base_path, project_name, reset_hour=0):
+## (c2) common.py init_paths / ensure_logfile_current excerpts
+14:LogFile = None
+21:def get_game_day(reset_hour):
+30:def init_paths(base_path, project_name, reset_hour=0):
+48:    day = get_game_day(ResetHour)
+49:    LogFile = os.path.join(LogPath, "%s_%s_Log.txt" % (ProjectName, day))
+59:    current_day = get_game_day(ResetHour)
+61:        LogFile = os.path.join(LogPath, "%s_%s_Log.txt" % (ProjectName, current_day))
+692:    day = get_game_day(ResetHour)
+
+## (c3) MissionSpe guard (Nikke.py 937-983)
+def MissionSpe():  # 限時活動；"挑戰"步驟見下方 savelog(...,"challenge")
+    game_day = common.get_game_day(reset_hour)
+    if MissionSpe and game_day < MissionSpeEndDate:
+        common.savelog(1, "MissionSpe", "Start mission")
+        MissionSpeEnter()
+        common.pic_click(MissionSpeMission, method="wait", sec=14, delay=14, click_away=True)
+        common.pic_click(MissionSpeMissionEnter, method="wait", sec=30, delay=14, click_away=True)
+        common.pic_click(MissionSpeMissionRepeat, method="wait", sec=5, delay=10, click_away=True)
+        common.pic_click("1778204300605.png", sec=5, method="wait", delay=2, click_away=True)
+        if common.pic_click(Pattern("1778204311964.png").similar(0.80), sec=5, method="exist", delay=2, click_away=True):
+            common.pic_click("1778204322415.png", sec=5, method="wait", delay=2, click_away=True)
+        else:
+            common.savelog(1, "MissionSpe", "mission not run")
+        wait(10)
+        common.pic_click("1778206621858.png", sec=5, method="exist", delay=2, click_away=True)
+        BackTitle()
+        common.savelog(1, "MissionSpe", "challenge")
+        MissionSpeEnter()
+        common.pic_click(MissionSpeChallenge, sec=25, method="wait", delay=2, click_away=True)
+        wait(10)
+        if common.pic_click("ChallengeStageNew.png", sec=5, method="exist", delay=2, click_away=True): # 有新關卡：紅色「CHALLENGE STAGE」字幅（2026-07-26 PROJECT MATIS 改版重抓）
+            common.savelog(1, "MissionSpe", "new challenge")
+            common.pic_click("1778204322415.png", sec=10, method="wait", delay=2, click_away=True)
+            common.pic_click("1778985410326.png", sec=10, method="wait", delay=2, click_away=True)
+            wait(10)
+        else:
+            # 沒有新關卡：找最下面那個已通關關卡（紅色「WARNING」字幅=可重複快速通關，2026-07-26 PROJECT MATIS 改版重抓）
+            matches = common.pic_click("ChallengeStageCleared.png", method="find_all")
+            if matches:
+                bottom_match = max(matches, key=lambda m: m.y) 
+                bottom_match.highlight(2) 
+                click(bottom_match)
+                common.pic_click("1778204300605.png", sec=5, method="wait", delay=2, click_away=True)
+                common.pic_click("1778204322415.png", sec=5, method="wait", delay=2, click_away=True)
+                wait(10)
+                common.pic_click("1778206621858.png", sec=5, method="exist", delay=2, click_away=True)
+            else:
+                common.savelog(1, "MissionSpe", "clear stage not found")
+        BackTitle()
+        common.savelog(1, "MissionSpe", "dailyget")
+        MissionSpeEnter()
+        common.pic_click(MissionSpeDailyGet, method="wait", sec=14, delay=14, click_away=True)
+        common.pic_click(MissionSpeDailyGetCheck, method="wait", sec=14, delay=14, click_away=True)
+        BackTitle()
+    else:
+        common.savelog(1, "MissionSpe", "skip")
+
+
+## (f1) ls skills/game-sikulix-nikke-limited-event-recapture/
+total 28
+drwxr-xr-x 1 <HOME-MACHINE> 197121    0 Sep 22 11:55 .
+drwxr-xr-x 1 <HOME-MACHINE> 197121    0 Aug 27 11:37 ..
+-rw-r--r-- 1 <HOME-MACHINE> 197121 3193 Jul 31 03:09 README.md
+-rw-r--r-- 1 <HOME-MACHINE> 197121 2281 Sep 22 11:55 SKILL.md
+
+## (f2) C5 date arithmetic
+item_before.md line 14:
+`MissionSpeEndDate = 2026-09-11` 已過期 6 天（今日 2026-09-17），**尚未查證**：
+python n/a
+date arithmetic (bash): 2026-09-17 minus 2026-09-11 = 6 days
+
+## (d0) log snapshot taken 2026-10-14 19:45:36
+### local ls (Nikke_*_Log.txt in /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0AutoLog)
+-rw-r--r-- 1 <HOME-MACHINE> 197121 26461 2026-10-13 22:44:15.640213000 +0800 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0AutoLog/Nikke_2026-10-13_Log.txt
+-rw-r--r-- 1 <HOME-MACHINE> 197121 11444 2026-10-14 06:17:14.244057400 +0800 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0AutoLog/Nikke_2026-10-14_Log.txt
+### NAS ls (Nikke_*_Log.txt in Record)
+-rw-r--r-- 1 <HOME-MACHINE> 197121 21994 2026-06-26 07:03:43.000000000 +0800 //<NAS-IP>/OldData/00 Old Game Log/Record/Nikke_2026-06-25_Log.txt
+-rw-r--r-- 1 <HOME-MACHINE> 197121 32904 2026-10-01 23:46:24.091006600 +0800 //<NAS-IP>/OldData/00 Old Game Log/Record/Nikke_2026-10-01_Log.txt
+-rw-r--r-- 1 <HOME-MACHINE> 197121 26086 2026-10-02 23:44:34.685528000 +0800 //<NAS-IP>/OldData/00 Old Game Log/Record/Nikke_2026-10-02_Log.txt
+-rw-r--r-- 1 <HOME-MACHINE> 197121 17181 2026-10-03 07:24:42.456681500 +0800 //<NAS-IP>/OldData/00 Old Game Log/Record/Nikke_2026-10-03_Log.txt
+-rw-r--r-- 1 <HOME-MACHINE> 197121 27988 2026-10-05 00:17:12.152549900 +0800 //<NAS-IP>/OldData/00 Old Game Log/Record/Nikke_2026-10-04_Log.txt
+-rw-r--r-- 1 <HOME-MACHINE> 197121 47214 2026-10-06 00:37:22.784766200 +0800 //<NAS-IP>/OldData/00 Old Game Log/Record/Nikke_2026-10-05_Log.txt
+-rw-r--r-- 1 <HOME-MACHINE> 197121 25972 2026-10-06 23:45:29.528510100 +0800 //<NAS-IP>/OldData/00 Old Game Log/Record/Nikke_2026-10-06_Log.txt
+-rw-r--r-- 1 <HOME-MACHINE> 197121 31332 2026-10-08 00:42:20.196554900 +0800 //<NAS-IP>/OldData/00 Old Game Log/Record/Nikke_2026-10-07_Log.txt
+-rw-r--r-- 1 <HOME-MACHINE> 197121 11575 2026-10-08 21:09:59.225185200 +0800 //<NAS-IP>/OldData/00 Old Game Log/Record/Nikke_2026-10-08_Log.txt
+-rw-r--r-- 1 <HOME-MACHINE> 197121 20183 2026-10-10 01:10:52.313510700 +0800 //<NAS-IP>/OldData/00 Old Game Log/Record/Nikke_2026-10-09_Log.txt
+-rw-r--r-- 1 <HOME-MACHINE> 197121 25037 2026-10-10 23:47:23.530711800 +0800 //<NAS-IP>/OldData/00 Old Game Log/Record/Nikke_2026-10-10_Log.txt
+-rw-r--r-- 1 <HOME-MACHINE> 197121 23969 2026-10-12 00:00:00.567598500 +0800 //<NAS-IP>/OldData/00 Old Game Log/Record/Nikke_2026-10-11_Log.txt
+-rw-r--r-- 1 <HOME-MACHINE> 197121 40776 2026-10-13 05:00:28.487664100 +0800 //<NAS-IP>/OldData/00 Old Game Log/Record/Nikke_2026-10-12_Log.txt
+
+## (a8) template-variable lines changed in the two EndDate commits (git show -U0)
+== 74c6273
+-MissionSpeMission = Pattern("1786782608618.png").targetOffset(-6,-19)  # 大活動才有入口 Enter
+-MissionSpeMissionEnter = "1786782642847.png"
+-MissionSpeMissionRepeat = "1786782660011.png"
++MissionSpeMission = Pattern("1787846804203.png").targetOffset(-25,19)  # 大活動才有入口 Enter
++MissionSpeMissionEnter = "MissionSpeMissionEnter.png"
++MissionSpeMissionRepeat = "MissionSpeMissionRepeat.png"
+== 88845a0
+-MissionSpeIcon = "1786782558602.png"
+-MissionSpeEnterPage = "1786782585938.png"
+-MissionSpeMission = Pattern("1787846804203.png").targetOffset(-25,19)  # 大活動才有入口 Enter
+-MissionSpeMissionEnter = "MissionSpeMissionEnter.png"
+-MissionSpeMissionRepeat = "MissionSpeMissionRepeat.png"
+-MissionSpeChallenge = "1786782698673.png"
+-MissionSpeDailyGet = "1786782717549.png"  # 大活動才有簽到
+-MissionSpeDailyGetCheck = "1786782741694.png"  # 大活動才有簽到
++MissionSpeIcon = "1789882497563.png"
++MissionSpeEnterPage = "MissionSpeEnterPage.png"  # 大活動才有入口 Enter
++MissionSpeMission = Pattern("1790416565217.png").targetOffset(-3,16)
++MissionSpeMissionEnter = "1790416610515.png"
++MissionSpeMissionRepeat = Pattern("1790416638956.png").similar(0.80)
++MissionSpeChallenge = "MissionSpeChallenge.png"
++MissionSpeDailyGet = "1789883403393.png"  # 大活動才有簽到
++MissionSpeDailyGetCheck = "1789883437649.png"  # 大活動才有簽到
+
+## (d1) grep -c 計數（對 log_snapshot/ 內全部檔，含窗外 06-25；補於 QA 執行後審核 B1，2026-10-14 20:07:58）
+說明：06-25 檔為 (d0) 快照時刻 NAS ls 已列（21994 bytes、mtime 2026-06-26 07:03:43），補審時複製入 log_snapshot/nas/，大小與 mtime 與 (d0) 相同；Contract 預先已知 NAS 有 06-25。
+欄位：Start mission / skip / challenge / dailyget / mission not run
+log_snapshot/local/Nikke_2026-10-13_Log.txt  0 3 0 0 0
+log_snapshot/local/Nikke_2026-10-14_Log.txt  0 1 0 0 0
+log_snapshot/nas/Nikke_2026-06-25_Log.txt  0 1 0 0 0
+log_snapshot/nas/Nikke_2026-10-01_Log.txt  0 2 0 0 0
+log_snapshot/nas/Nikke_2026-10-02_Log.txt  1 1 1 1 0
+log_snapshot/nas/Nikke_2026-10-03_Log.txt  1 0 1 1 0
+log_snapshot/nas/Nikke_2026-10-04_Log.txt  2 0 2 2 1
+log_snapshot/nas/Nikke_2026-10-05_Log.txt  3 0 3 3 2
+log_snapshot/nas/Nikke_2026-10-06_Log.txt  2 0 2 2 1
+log_snapshot/nas/Nikke_2026-10-07_Log.txt  2 0 2 2 1
+log_snapshot/nas/Nikke_2026-10-08_Log.txt  0 1 0 0 0
+log_snapshot/nas/Nikke_2026-10-09_Log.txt  0 1 0 0 0
+log_snapshot/nas/Nikke_2026-10-10_Log.txt  0 2 0 0 0
+log_snapshot/nas/Nikke_2026-10-11_Log.txt  0 2 0 0 0
+log_snapshot/nas/Nikke_2026-10-12_Log.txt  0 1 0 0 0

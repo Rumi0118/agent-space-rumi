@@ -1,0 +1,14 @@
+### git log --name-status (docs/plan, 2026-10-16)
+ba7428a gf2: 派遣 dx==355 捲動後診斷存幀部署的文件同步（STATE／item／PROCESS_LOG／USER-PROMPT）
+
+M	project/repeatable/game-automation/gf2/STATE.md
+M	project/repeatable/game-automation/gf2/USER-PROMPT.md
+M	project/repeatable/game-automation/gf2/items/todo-livingroom-dispatch-confirm-optional-wait.md
+M	project/repeatable/game-automation/gf2/runtime/PROCESS_LOG.md
+172d386 plans: gf2-dispatch-scroll-diagnostic-frame Contract（QA 第3輪核准）
+
+A	plans/gf2-dispatch-scroll-diagnostic-frame/gf2-dispatch-scroll-diagnostic-frame.md
+721ed68 gf2: record user report - dispatch 25 milestone claim failed 10-16
+
+M	project/repeatable/game-automation/gf2/items/todo-livingroom-dispatch-confirm-optional-wait.md
+M	project/repeatable/game-automation/gf2/runtime/PROCESS_LOG.md

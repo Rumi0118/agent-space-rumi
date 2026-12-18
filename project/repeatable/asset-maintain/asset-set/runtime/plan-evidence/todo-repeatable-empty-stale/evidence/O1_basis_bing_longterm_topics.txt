@@ -1,0 +1,12 @@
+balcony-succulent -> home-life/balcony-succulent
+fishtank -> home-life/fishtank
+fitness -> home-life/fitness
+game-scheduler -> game-automation/game-scheduler
+gf2 -> game-automation/gf2
+home-devices -> home-life/home-devices
+nikke -> game-automation/nikke
+pokecard -> game-automation/pokecard
+sikulix-game-automation -> game-automation/sikulix-game-automation
+sikulix-runcmd-dependency -> game-automation/sikulix-runcmd-dependency
+stock-query-tool -> finance/stock-query-tool
+tw-stock-holdings -> finance/tw-stock-holdings

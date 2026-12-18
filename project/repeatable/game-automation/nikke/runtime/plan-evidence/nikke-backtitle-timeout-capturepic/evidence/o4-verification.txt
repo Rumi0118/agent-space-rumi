@@ -1,0 +1,67 @@
+== O4 verification 2026-10-07 12:22:24
+4 個文件已改工作區、未 commit，待使用者決定
+-- (a) §9 table rows (Nikke.py|libs rows) before/after:
+4
+5
+231:| `Nikke.py:153-154` `BackTitle()` timeout 分支 | `../items/todo-2026-10-06-backtitle-15min-timeout-after-infinitepass.md` | 診斷-only：`ExitAPP()` 之前補 `CapturePic(..._BackTitleBreak)`�
+Nikke.py lines 152-155:
+     1	        if time.time() - start_time > timeout:
+     2	            # plans/nikke-backtitle-timeout-capturepic（2026-10-07）：timeout 前補診
+     3	            common.CapturePic(str(time.strftime('%H%M%S'))+"_BackTitleBreak")
+     4	            ExitAPP()
+-- (b) item: 尚未被真實 / _BackTitleBreak / forbidden counts:
+2
+2
+未動手: 0  已修復: 0  已解決: 0
+**狀態**：待辦（open；2026-10-07 診斷截圖已部署、尚未被真實 timeout 觸發、效果未驗證；根因**未知**）
+-- (c) STATE row 89:
+26:| 10-06 | 2 | 2（run1 04:0
+89:| 10-06 `InfinitePass()` �
+0
+-- (d) PROCESS_LOG:
+1
+1
+-- (e) per-file diff before vs after (full):
+### STATE.md
+89c89
+< | 10-06 `InfinitePass()` 結尾 `BackTitle()` 連兩次（10-05 run#3、10-06 run#1）跑滿 15 分鐘才被 `ExitAPP()` 強制離開、遊戲重啟 | 沒有畫面證據、根因未知；每次約 15 分鐘＋一次遊
+---
+> | 10-06 `InfinitePass()` 結尾 `BackTitle()` 連兩次（10-05 run#3、10-06 run#1）跑滿 15 分鐘才被 `ExitAPP()` 強制離開、遊戲重啟 | 沒有畫面證據、根因未知；每次約 15 分鐘＋一次遊
+sha256 after: 8dea5a21bf2d1fa3a6e07e9fcd1053e94e264fc92b350d9d5f442f2a8ad8746a
+### agent/PROJECT.md
+230a231
+> | `Nikke.py:153-154` `BackTitle()` timeout 分支 | `../items/todo-2026-10-06-backtitle-15min-timeout-after-infinitepass.md` | 診斷-only：`ExitAPP()` 之前補 `CapturePic(..._BackTitleBreak)`，不改流程；尚�
+sha256 after: fe4597d5a2072dab3fcf1d98f2feb193e53c5e1826ede457c4d71721a8cde4fd
+### runtime/PROCESS_LOG.md
+899a900,915
+> 
+> ## 2026-10-07 `/project-run`：Nikke `BackTitle()` 15 分鐘 timeout 補診斷截圖
+> 
+> **目標**：從待辦中挑「最有信心處理」的項目——選 `todo-2026-10-06-backtitle-15min-timeout-after-infinitepass.md` 的低風險診斷選項（同檔 `:626` 有同款先例、`CapturePic` 已被 `pic
+> 
+> **做了什麼**：Contract 經 QA subagent 3 輪審核核准（第 1 輪 D1–D9、第 2 輪 N1–N5 修訂）；`Nikke.py:153-154` 在 `ExitAPP()` 前新增 2 行；用 HEAD 快照隔離只 commit 這 2 行（game �
+> 
+> **產出**：`plans/nikke-backtitle-timeout-capturepic/`（Contract＋`evidence/`）；`PROJECT.md` §9 新增 1 列；item 追加 2026-10-07 段落；`STATE.md` 待辦索引該列更新。
+> 
+> **未完成 / 交棒**
+> - 診斷**尚未被真實 timeout 觸發、效果未驗證**，根因仍未知；下次出現 `BackTitle_WhileForceBreak` 時查 `0AutoLog\Detail\*_BackTitleBreak.png`
+> - `STATE.md`／`PROJECT.md`／`PROCESS_LOG.md`／這個 item（untracked）都有其他 session 或先前未 commit 的修改，本任務只改工作區、**不 commit**，待使用者決定
+> - game 倉 `b8f9548` 為本地 commit、未 push；Jython 的負向對照回報的是 `SyntaxError`（不是 Contract 寫的 `IndentationError` 字樣），檢查仍有效（見 evidence）
+> 
+> **方法備註**
+> - `sed -i` 在 Dropbox 資料夾會因暫存檔 rename 失敗（`Device or resource busy`），檔案不受影響；改成在 scratchpad 產生新版再 `cat >` 覆寫同一個 inode
+sha256 after: 4a7b719a7e38e3f479f0f6098d0c794acab598644527246ffd537c7acf459256
+### items/todo-2026-10-06-backtitle-15min-timeout-after-infinitepass.md
+3c3
+< **狀態**：待辦（open；沒有畫面證據、根因**未知**，未動手）
+---
+> **狀態**：待辦（open；2026-10-07 診斷截圖已部署、尚未被真實 timeout 觸發、效果未驗證；根因**未知**）
+26a27,33
+> 
+> ## 2026-10-07 追加：診斷截圖已部署（`/project-run`，plans/nikke-backtitle-timeout-capturepic）
+> 
+> - 做了什麼：`Nikke.py` `BackTitle()` 的 15 分鐘 timeout 分支、`ExitAPP()` **之前**新增 2 行（一行指標註解＋`common.CapturePic(str(time.strftime('%H%M%S'))+"_BackTitleBreak")`，`Nikke.py:153-154
+> - 狀態：**尚未被真實 timeout 觸發、截圖效果未驗證**；`CapturePic` 只保證攔住 Python 層 `Exception` 並寫 log，Java 層例外沒有證據（已記為 accept 的殘餘風險）。**根因仍未
+> - 下次重現時去哪裡看：本機 `0AutoLog\Detail\<HHMMSS>_BackTitleBreak.png`（已封存日在 NAS `Record\Detail\`），時間要對得上主 log 的 `BackTitle_WhileForceBreak` 前一刻；若沒有這張圖�
+> - 完整 Contract／Evidence：`plans/nikke-backtitle-timeout-capturepic/`。
+sha256 after: 33d044a1b71ecb4a9176187df7eb1370393e97d70fd995b059d7a472de487856

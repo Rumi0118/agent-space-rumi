@@ -1,0 +1,6 @@
+# O4 觀察 #7：2026-10-15 14:48 run 的 friend_click 段（PokeCard.py 載入版本未直接確認，最後已知 mtime 10-14 12:16:02）
+# 輸入：Detail\PokeCard_2026-10-15_Log.txt（md5 7474b42a1a08aa413a21246586014129）；區間 15:00:00–16:42:30（只含 14:48 run 的 RunSelfPVP 段；其後的 account1 進戰鬥迴圈與 19:51／10-16 08:33 兩個手動 RunPool 在區間外）
+# 指令：java ... classify_friendclick_ticks.py <輸入檔> 15:00:00 16:42:30
+account1 friend_click ticks=17 zero_click_nonnav=0 zero_secs=0 zero_sig=0 nav_ticks=3 productive_ticks=14 overlap_q_ticks=0 overlap_q_zero=0 overlap_q_nav=0 overlap_q_productive=0
+account2 friend_click ticks=16 zero_click_nonnav=0 zero_secs=0 zero_sig=0 nav_ticks=2 productive_ticks=14 overlap_q_ticks=11 overlap_q_zero=0 overlap_q_nav=0 overlap_q_productive=11
+# 事實：account2 零點擊 tick=0；overlap_q_nav=0，Contract 條件仍未達（累計 7 個 run 維持 RED）。

@@ -1,0 +1,650 @@
+andler account2 status=daily_reward -> False
+15:05:42_ClaimAllTabs fail
+15:05:42_DRv2 end total_claims=1 final_ok=False
+15:05:37_DRv2 pass4 visited=1 claims=0 notdone=0
+15:05:37_DRv2 pass4 step3 click relx=428 seen=True teal=0
+15:05:31_DRv2 pass4 step2 click relx=460 seen=True teal=0
+15:05:27_DRv2 pass4 step1 click relx=304 seen=True teal=0
+15:05:22_DRv2 pass4 step0 click relx=117 seen=False teal=0
+15:05:15_DRv2 pass3 visited=1 claims=0 notdone=0
+15:05:15_DRv2 pass3 step3 click relx=428 seen=True teal=0
+15:05:10_DRv2 pass3 step2 click relx=460 seen=True teal=0
+15:05:06_DRv2 pass3 step1 click relx=304 seen=True teal=0
+15:05:01_DRv2 pass3 step0 click relx=117 seen=False teal=0
+15:04:54_DRv2 pass2 visited=1 claims=0 notdone=0
+15:04:54_DRv2 pass2 step3 click relx=428 seen=True teal=0
+15:04:49_DRv2 pass2 step2 click relx=460 seen=True teal=0
+15:04:45_DRv2 pass2 step1 click relx=304 seen=True teal=0
+15:04:40_DRv2 pass2 step0 click relx=117 seen=False teal=0
+15:04:33_DRv2 pass1 visited=1 claims=0 notdone=0
+15:04:33_DRv2 pass1 step3 click relx=428 seen=True teal=0
+15:04:28_DRv2 pass1 step2 click relx=460 seen=True teal=0
+15:04:24_DRv2 pass1 step1 click relx=304 seen=True teal=0
+15:04:20_DRv2 pass1 step0 click relx=117 seen=False teal=0
+15:04:12_DRv2 pass0 visited=2 claims=1 notdone=0
+15:04:12_DRv2 pass0 step4 click relx=428 seen=True teal=0
+15:04:08_DRv2 pass0 step3 click relx=428 seen=False teal=0
+15:04:03_DRv2 p0s2 claim click teal 2814 -> 0 ok=True in 4s
+15:03:58_DRv2 pass0 step2 click relx=460 seen=True teal=0
+15:03:53_DRv2 pass0 step1 click relx=304 seen=True teal=0
+15:03:49_DRv2 pass0 step0 click relx=117 seen=False teal=0
+15:03:41_run ClaimAllTabs
+15:03:41_DRv2 panel opened=True
+15:03:33_[pic_click][exist] Not Found: 1780563024597.png
+15:03:33_[pic_click][exist] Found: P(1778643797854.png) S: 0.7 T: 90,128
+15:03:32_[pic_click] Click ignoe random cause offset
+15:03:32_run OpenRewardTrackPanel
+15:03:32_unknown after recover, start from step 0
+15:03:32_check OpenRewardTrackPanel
+15:03:32_check ClaimAllTabs
+15:03:32_unknown stage
+15:03:31_check OpenRewardTrackPanel
+15:03:31_check ClaimAllTabs
+15:03:31_account2 daily_reward
+15:03:31_ProbeO4a V2 START account2
+15:03:31_ProbeO4a RESET account2 daily_reward_claimed=False -> False ; status=idle -> STATUS_DAILY_REWARD (same as PokeCardTest harness)
+15:03:31_ProbeO4a LOBBY_PROOF account2 anchor_present=True file=20261101_143821_account2_lobby_before_v2.png
+15:03:30_ProbeO4a POSTWALK skipped for account1: 1508s since lock > cap 1500s
+15:03:30_ProbeO4a V2 END account1 status=mail_receive mail_receive=True claimed=True secs=241
+15:03:30_ProbeO4a handler account1 status=mail_receive -> True
+15:03:29_[pic_click][exist] Not Found: P(1788410217108.png) S: 0.96
+15:03:29_[pic_click][exist] Not Found: P(1788410216887.png) S: 0.96
+15:03:29_[pic_click][exist] Not Found: 1778648527681.png
+15:03:29_[pic_click][exist] Not Found: 1778060669371.png
+15:03:28_[pic_click][exist] Not Found: 1778143464557.png
+15:03:28_[pic_click][exist] Not Found: P(1778060997333.png) S: 0.8
+15:03:28_[pic_click][exist] Not Found: 1778062207441.png
+15:03:28_[pic_click][exist] Found: 1778061107345.png
+15:03:26_[pic_click][exist] Not Found: 1780456418811.png
+15:03:23_[pic_click][exist] Not Found: 1778643843124.png
+15:03:23_[pic_click][exist] Not Found: P(1790755161824.png) S: 0.85 T: -216,394
+15:03:23_DRv2 end total_claims=5 final_ok=True
+15:03:06_DRv2 pass4 visited=6 claims=0 notdone=0
+15:03:06_DRv2 pass4 step6 click relx=428 seen=True teal=0
+15:03:01_DRv2 pass4 step5 click relx=428 seen=False teal=0
+15:02:57_DRv2 pass4 step4 click relx=428 seen=False teal=0
+15:02:52_DRv2 pass4 step3 click relx=428 seen=False teal=0
+15:02:47_DRv2 pass4 step2 click relx=460 seen=False teal=0
+15:02:43_DRv2 pass4 step1 click relx=304 seen=False teal=0
+15:02:38_DRv2 pass4 step0 click relx=117 seen=False teal=0
+15:02:23_DRv2 pass3 visited=5 claims=1 notdone=0
+15:02:23_DRv2 pass3 step6 click relx=428 seen=True teal=0
+15:02:19_DRv2 pass3 step5 click relx=428 seen=False teal=0
+15:02:14_DRv2 pass3 step4 click relx=428 seen=False teal=0
+15:02:10_DRv2 pass3 step3 click relx=428 seen=False teal=0
+15:02:06_DRv2 pass3 step2 click relx=460 seen=False teal=0
+15:02:01_DRv2 pass3 step1 click relx=304 seen=True teal=0
+15:01:57_DRv2 p3s0 claim click teal 945 -> 0 ok=True in 6s
+15:01:49_DRv2 pass3 step0 click relx=117 seen=False teal=945
+15:01:41_DRv2 pass2 visited=3 claims=1 notdone=0
+15:01:41_DRv2 pass2 step3 click relx=428 seen=True teal=945
+15:01:37_DRv2 pass2 step2 click relx=460 seen=False teal=0
+15:01:32_DRv2 p2s1 claim click teal 953 -> 0 ok=True in 2s
+15:01:29_DRv2 pass2 step1 click relx=304 seen=False teal=953
+15:01:24_DRv2 pass2 step0 click relx=117 seen=False teal=0
+15:01:01_DRv2 pass1 visited=3 claims=1 notdone=0
+15:01:01_DRv2 pass1 step4 click relx=428 seen=True teal=0
+15:00:56_DRv2 pass1 step3 click relx=428 seen=False teal=0
+15:00:52_DRv2 pass1 step2 click relx=460 seen=False teal=0
+15:00:47_DRv2 pass1 step1 click relx=304 seen=True teal=0
+15:00:43_DRv2 p1s0 claim click teal 945 -> 0 ok=True in 4s
+15:00:37_DRv2 pass1 step0 click relx=117 seen=False teal=945
+15:00:29_DRv2 pass0 visited=4 claims=2 notdone=0
+15:00:29_DRv2 pass0 step5 click relx=428 seen=True teal=945
+15:00:25_DRv2 pass0 step4 click relx=428 seen=False teal=0
+15:00:20_DRv2 p0s3 claim click teal 947 -> 0 ok=True in 2s
+15:00:16_DRv2 pass0 step3 click relx=428 seen=False teal=947
+15:00:12_DRv2 p0s2 claim click teal 947 -> 0 ok=True in 16s
+14:59:54_DRv2 pass0 step2 click relx=460 seen=False teal=947
+14:59:50_DRv2 pass0 step1 click relx=304 seen=True teal=0
+14:59:45_DRv2 pass0 step0 click relx=117 seen=False teal=0
+14:59:38_run ClaimAllTabs
+14:59:38_DRv2 panel opened=True
+14:59:30_[pic_click][exist] Not Found: 1780563024597.png
+14:59:30_[pic_click][exist] Found: P(1778643797854.png) S: 0.7 T: 90,128
+14:59:29_[pic_click] Click ignoe random cause offset
+14:59:29_run OpenRewardTrackPanel
+14:59:29_unknown after recover, start from step 0
+14:59:28_check OpenRewardTrackPanel
+14:59:28_check ClaimAllTabs
+14:59:28_unknown stage
+14:59:28_check OpenRewardTrackPanel
+14:59:28_check ClaimAllTabs
+14:59:28_account1 daily_reward
+14:59:28_ProbeO4a V2 START account1
+14:59:28_ProbeO4a RESET account1 daily_reward_claimed=False -> False ; status=idle -> STATUS_DAILY_REWARD (same as PokeCardTest harness)
+14:59:28_ProbeO4a LOBBY_PROOF account1 anchor_present=True file=20261101_143821_account1_lobby_before_v2.png
+14:59:27_ProbeO4a ready=True
+14:59:26_[pic_click][exist] Not Found: P(1788410217108.png) S: 0.96
+14:59:26_[pic_click][exist] Not Found: P(1788410216887.png) S: 0.96
+14:59:26_[pic_click][exist] Not Found: 1778648527681.png
+14:59:25_[pic_click][exist] Not Found: 1778060669371.png
+14:59:25_[pic_click][exist] Not Found: 1778143464557.png
+14:59:25_[pic_click][exist] Not Found: P(1778060997333.png) S: 0.8
+14:59:25_[pic_click][exist] Not Found: 1778062207441.png
+14:59:24_[pic_click][exist] Not Found: 1778061107345.png
+14:59:24_[pic_click][exist] Not Found: 1780456418811.png
+14:59:21_[pic_click][exist] Not Found: 1778643843124.png
+14:59:21_[pic_click][exist] Not Found: P(1790755161824.png) S: 0.85 T: -216,394
+14:59:07_[pic_click][exist] Not Found: P(1788410217108.png) S: 0.96
+14:59:06_[pic_click][exist] Not Found: P(1788410216887.png) S: 0.96
+14:59:06_[pic_click][exist] Not Found: 1778648527681.png
+14:59:06_[pic_click][exist] Not Found: 1778060669371.png
+14:59:05_[pic_click][exist] Not Found: 1778143464557.png
+14:59:05_[pic_click][exist] Not Found: P(1778060997333.png) S: 0.8
+14:59:05_[pic_click][exist] Not Found: 1778062207441.png
+14:59:04_[pic_click][exist] Not Found: 1778061107345.png
+14:59:04_[pic_click][exist] Not Found: 1780456418811.png
+14:59:01_[pic_click][exist] Not Found: 1778643843124.png
+14:59:01_[pic_click][exist] Not Found: P(1790755161824.png) S: 0.85 T: -216,394
+14:58:47_[pic_click][exist] Not Found: P(1788410217108.png) S: 0.96
+14:58:46_[pic_click][exist] Not Found: P(1788410216887.png) S: 0.96
+14:58:46_[pic_click][exist] Not Found: 1778648527681.png
+14:58:46_[pic_click][exist] Not Found: 1778060669371.png
+14:58:45_[pic_click][exist] Not Found: 1778143464557.png
+14:58:45_[pic_click][exist] Not Found: P(1778060997333.png) S: 0.8
+14:58:45_[pic_click][exist] Not Found: 1778062207441.png
+14:58:45_[pic_click][exist] Not Found: 1778061107345.png
+14:58:44_[pic_click][exist] Not Found: 1780456418811.png
+14:58:41_[pic_click][exist] Not Found: 1778643843124.png
+14:58:41_[pic_click][exist] Found: 1790755102280.png
+14:58:40_[pic_click][exist] Found: P(1790755161824.png) S: 0.85 T: -216,394
+14:58:38_[pic_click] Click ignoe random cause offset
+14:58:25_[pic_click][exist] Not Found: P(1788410217108.png) S: 0.96
+14:58:25_[pic_click][exist] Not Found: P(1788410216887.png) S: 0.96
+14:58:24_[pic_click][exist] Not Found: 1778648527681.png
+14:58:24_[pic_click][exist] Not Found: 1778060669371.png
+14:58:24_[pic_click][exist] Not Found: 1778143464557.png
+14:58:24_[pic_click][exist] Not Found: P(1778060997333.png) S: 0.8
+14:58:23_[pic_click][exist] Not Found: 1778062207441.png
+14:58:23_[pic_click][exist] Not Found: 1778061107345.png
+14:58:22_[pic_click][exist] Not Found: 1780456418811.png
+14:58:19_[pic_click][exist] Not Found: 1778643843124.png
+14:58:19_[pic_click][exist] Found: 1790755102280.png
+14:58:18_[pic_click][exist] Found: P(1790755161824.png) S: 0.85 T: -216,394
+14:58:17_[pic_click] Click ignoe random cause offset
+14:58:03_[pic_click][exist] Not Found: P(1788410217108.png) S: 0.96
+14:58:03_[pic_click][exist] Not Found: P(1788410216887.png) S: 0.96
+14:58:02_[pic_click][exist] Not Found: 1778648527681.png
+14:58:02_[pic_click][exist] Not Found: 1778060669371.png
+14:58:02_[pic_click][exist] Not Found: 1778143464557.png
+14:58:01_[pic_click][exist] Not Found: P(1778060997333.png) S: 0.8
+14:58:01_[pic_click][exist] Not Found: 1778062207441.png
+14:58:01_[pic_click][exist] Not Found: 1778061107345.png
+14:58:00_[pic_click][exist] Not Found: 1780456418811.png
+14:57:57_[pic_click][exist] Not Found: 1778643843124.png
+14:57:56_[pic_click][exist] Not Found: P(1790755161824.png) S: 0.85 T: -216,394
+14:57:42_[pic_click][exist] Not Found: P(1788410217108.png) S: 0.96
+14:57:42_[pic_click][exist] Not Found: P(1788410216887.png) S: 0.96
+14:57:42_[pic_click][exist] Not Found: 1778648527681.png
+14:57:41_[pic_click][exist] Not Found: 1778060669371.png
+14:57:41_[pic_click][exist] Not Found: 1778143464557.png
+14:57:41_[pic_click][exist] Not Found: P(1778060997333.png) S: 0.8
+14:57:40_[pic_click][exist] Not Found: 1778062207441.png
+14:57:40_[pic_click][exist] Not Found: 1778061107345.png
+14:57:39_[pic_click][exist] Not Found: 1780456418811.png
+14:57:36_[pic_click][exist] Not Found: 1778643843124.png
+14:57:36_[pic_click][exist] Not Found: P(1790755161824.png) S: 0.85 T: -216,394
+14:57:22_[pic_click][exist] Not Found: P(1788410217108.png) S: 0.96
+14:57:21_[pic_click][exist] Not Found: P(1788410216887.png) S: 0.96
+14:57:21_[pic_click][exist] Not Found: 1778648527681.png
+14:57:20_[pic_click][exist] Not Found: 1778060669371.png
+14:57:20_[pic_click][exist] Not Found: 1778143464557.png
+14:57:20_[pic_click][exist] Not Found: P(1778060997333.png) S: 0.8
+14:57:19_[pic_click][exist] Not Found: 1778062207441.png
+14:57:19_[pic_click][exist] Not Found: 1778061107345.png
+14:57:19_[pic_click][exist] Not Found: 1780456418811.png
+14:57:15_[pic_click][exist] Not Found: 1778643843124.png
+14:57:15_[pic_click][exist] Not Found: P(1790755161824.png) S: 0.85 T: -216,394
+14:57:11_[pic_click][exist] Not Found: P(1788410217108.png) S: 0.96
+14:57:11_[pic_click][exist] Not Found: P(1788410216887.png) S: 0.96
+14:57:10_[pic_click][exist] Not Found: 1778648527681.png
+14:57:10_[pic_click][exist] Not Found: 1778060669371.png
+14:57:10_[pic_click][exist] Not Found: 1778143464557.png
+14:57:09_[pic_click][exist] Not Found: P(1778060997333.png) S: 0.8
+14:57:09_[pic_click][exist] Not Found: 1778062207441.png
+14:57:09_[pic_click][exist] Not Found: 1778061107345.png
+14:57:08_[pic_click][exist] Not Found: 1780456418811.png
+14:57:05_[pic_click][exist] Not Found: 1778643843124.png
+14:57:04_[pic_click][exist] Not Found: P(1790755161824.png) S: 0.85 T: -216,394
+14:56:50_[pic_click][exist] Not Found: P(1788410217108.png) S: 0.96
+14:56:50_[pic_click][exist] Not Found: P(1788410216887.png) S: 0.96
+14:56:49_[pic_click][exist] Not Found: 1778648527681.png
+14:56:49_[pic_click][exist] Not Found: 1778060669371.png
+14:56:49_[pic_click][exist] Not Found: 1778143464557.png
+14:56:49_[pic_click][exist] Not Found: P(1778060997333.png) S: 0.8
+14:56:48_[pic_click][exist] Not Found: 1778062207441.png
+14:56:48_[pic_click][exist] Not Found: 1778061107345.png
+14:56:48_[pic_click][exist] Not Found: 1780456418811.png
+14:56:44_[pic_click][exist] Not Found: 1778643843124.png
+14:56:44_BackTitle ad found
+14:56:44_[pic_click][exist] Not Found: 1790755102280.png
+14:56:44_[pic_click][exist] Found: P(1790755161824.png) S: 0.85 T: -216,394
+14:56:43_[pic_click] Click ignoe random cause offset
+14:56:29_[pic_click][exist] Not Found: P(1788410217108.png) S: 0.96
+14:56:28_[pic_click][exist] Not Found: P(1788410216887.png) S: 0.96
+14:56:28_[pic_click][exist] Not Found: 1778648527681.png
+14:56:28_[pic_click][exist] Not Found: 1778060669371.png
+14:56:27_[pic_click][exist] Not Found: 1778143464557.png
+14:56:27_[pic_click][exist] Not Found: P(1778060997333.png) S: 0.8
+14:56:26_[pic_click][exist] Not Found: 1778062207441.png
+14:56:26_[pic_click][exist] Not Found: 1778061107345.png
+14:56:26_[pic_click][exist] Not Found: 1780456418811.png
+14:56:22_[pic_click][exist] Not Found: 1778643843124.png
+14:56:22_[pic_click][exist] Found: 1790755102280.png
+14:56:21_[pic_click][exist] Found: P(1790755161824.png) S: 0.85 T: -216,394
+14:56:20_[pic_click] Click ignoe random cause offset
+14:56:19_ProbeO4a after EnterGame DetectWindows -> ['account1', 'account2']
+14:56:19_[DetectWindows] Save Region account1 (293,26,516,965)
+14:56:19_[DetectWindows] Save Region account2 (1114,26,516,965)
+14:56:19_EnterGame retry OK
+14:56:19_[DetectWindows] Save Region account1 (293,26,516,965)
+14:56:18_[DetectWindows] Save Region account2 (1114,26,516,965)
+14:56:17_[DetectWindows] Save Region account1 (293,26,516,965)
+14:56:15_[DetectWindows] Save Region account1 (293,26,516,965)
+14:56:13_[DetectWindows] Save Region account1 (293,26,516,965)
+14:56:12_[DetectWindows] Save Region account1 (293,26,516,965)
+14:56:10_[DetectWindows] Save Region account1 (293,26,516,965)
+14:56:08_[DetectWindows] Save Region account1 (293,26,516,965)
+14:56:07_[DetectWindows] Save Region account1 (293,26,516,965)
+14:56:05_[DetectWindows] Save Region account1 (293,26,516,965)
+14:56:03_[DetectWindows] Save Region account1 (293,26,516,965)
+14:56:02_[DetectWindows] Save Region account1 (293,26,516,965)
+14:56:00_[DetectWindows] Save Region account1 (293,26,516,965)
+14:55:58_[DetectWindows] Save Region account1 (293,26,516,965)
+14:55:56_[DetectWindows] Save Region account1 (293,26,516,965)
+14:55:55_[DetectWindows] Save Region account1 (293,26,516,965)
+14:55:54_[DetectWindows] Save Region account1 (293,26,516,965)
+14:55:52_[DetectWindows] Save Region account1 (293,26,516,965)
+14:55:50_[DetectWindows] Save Region account1 (293,26,516,965)
+14:55:49_[DetectWindows] Save Region account1 (293,26,516,965)
+14:55:47_[DetectWindows] Save Region account1 (293,26,516,965)
+14:55:45_[DetectWindows] Save Region account1 (293,26,516,965)
+14:55:43_[DetectWindows] Save Region account1 (293,26,516,965)
+14:55:42_[DetectWindows] Save Region account1 (293,26,516,965)
+14:55:40_[DetectWindows] Save Region account1 (293,26,516,965)
+14:55:38_[DetectWindows] Save Region account1 (293,26,516,965)
+14:55:36_[DetectWindows] Save Region account1 (293,26,516,965)
+14:55:34_[DetectWindows] Save Region account1 (293,26,516,965)
+14:55:32_[DetectWindows] Save Region account1 (293,26,516,965)
+14:55:31_[DetectWindows] Save Region account1 (293,26,516,965)
+14:55:29_[DetectWindows] Save Region account1 (293,26,516,965)
+14:55:27_[DetectWindows] Save Region account1 (293,26,516,965)
+14:55:26_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+14:55:24_[pic_click][exist] Found: P(<DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+14:55:23_[pic_click] Click ignoe random cause offset
+14:55:23_[pic_click][exist] Not Found: <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+14:55:22_OpenRemote already open
+14:53:20_RunCMD cmd: "C:\Program Files\Netease\MuMuPlayer\nx_main\MuMuNxMain.exe" -p jp.pokemon.pokemontcgp -v 1
+14:53:20_[pic_click][exist] Found: <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\1734311968999.png
+14:53:18_EnterGame retry missing: ['account2']
+14:53:18_[DetectWindows] Save Region account1 (293,26,516,965)
+14:53:18_[DetectWindows] Save Region account1 (293,26,516,965)
+14:53:16_[DetectWindows] Save Region account1 (293,26,516,965)
+14:53:14_[DetectWindows] Save Region account1 (293,26,516,965)
+14:53:12_[DetectWindows] Save Region account1 (293,26,516,965)
+14:53:11_[DetectWindows] Save Region account1 (293,26,516,965)
+14:53:09_[DetectWindows] Save Region account1 (293,26,516,965)
+14:53:07_[DetectWindows] Save Region account1 (293,26,516,965)
+14:53:05_[DetectWindows] Save Region account1 (293,26,516,965)
+14:53:04_[DetectWindows] Save Region account1 (293,26,516,965)
+14:53:02_[DetectWindows] Save Region account1 (293,26,516,965)
+14:53:00_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:58_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:56_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:55_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:53_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:51_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:50_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:48_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:46_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:44_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:43_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:41_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:39_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:38_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:36_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:34_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:33_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:31_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:29_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:28_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:26_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:24_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:23_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:21_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:20_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:18_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:16_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:15_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:13_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:11_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:09_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:07_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:06_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:04_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:02_[DetectWindows] Save Region account1 (293,26,516,965)
+14:52:00_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:59_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:57_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:55_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:53_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:51_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:49_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:48_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:46_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:44_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:42_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:41_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:39_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:37_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:36_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:34_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:32_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:31_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:29_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:27_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:26_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:24_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:22_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:21_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:19_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:17_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:15_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:14_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:12_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:10_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:09_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:07_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:05_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:03_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:02_[DetectWindows] Save Region account1 (293,26,516,965)
+14:51:00_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:58_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:56_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:55_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:53_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:51_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:49_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:48_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:46_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:44_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:42_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:41_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:39_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:37_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:35_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:33_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:32_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:30_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:28_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:27_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:25_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:23_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:21_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:20_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:18_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:16_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:15_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:13_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:11_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:09_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:08_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:06_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:04_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:03_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:01_[DetectWindows] Save Region account1 (293,26,516,965)
+14:50:00_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:58_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:56_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:55_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:53_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:52_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:50_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:48_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:46_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:44_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:43_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:41_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:40_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:38_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:36_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:35_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:33_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:31_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:29_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:28_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:26_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:24_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:22_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:20_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:19_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:17_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:15_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:14_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:12_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:10_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:09_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:07_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:05_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:04_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:02_[DetectWindows] Save Region account1 (293,26,516,965)
+14:49:00_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:58_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:56_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:54_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:53_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:51_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:49_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:47_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:46_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:44_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:42_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:40_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:38_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:37_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:35_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:33_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:31_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:29_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:28_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:26_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:24_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:22_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:21_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:19_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:17_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:15_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:14_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:12_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:10_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:09_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:07_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:05_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:03_[DetectWindows] Save Region account1 (293,26,516,965)
+14:48:01_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:59_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:57_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:55_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:54_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:52_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:50_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:48_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:46_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:45_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:43_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:41_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:39_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:38_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:36_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:34_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:32_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:31_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:29_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:27_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:26_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:24_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:22_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:18_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:13_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:12_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:10_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:08_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:06_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:04_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:03_[DetectWindows] Save Region account1 (293,26,516,965)
+14:47:01_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:59_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:56_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:55_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:53_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:51_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:49_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:47_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:46_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:44_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:42_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:41_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:39_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:37_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:35_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:33_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:32_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:30_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:28_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:27_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:25_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:23_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:22_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:20_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:18_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:17_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:15_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:13_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:11_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:09_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:07_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:06_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:04_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:02_[DetectWindows] Save Region account1 (293,26,516,965)
+14:46:00_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:58_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:57_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:55_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:53_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:51_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:50_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:48_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:46_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:44_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:42_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:41_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:39_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:37_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:35_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:33_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:31_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:30_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:28_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:26_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:24_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:22_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:21_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:19_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:17_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:15_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:13_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:11_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:10_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:08_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:06_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:05_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:03_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:01_[DetectWindows] Save Region account1 (293,26,516,965)
+14:45:00_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:58_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:56_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:54_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:52_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:51_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:49_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:47_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:45_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:44_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:42_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:40_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:38_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:37_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:35_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:33_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:31_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:30_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:28_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:26_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:25_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:23_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:21_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:20_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:18_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:16_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:14_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:13_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:11_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:09_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:07_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:05_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:04_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:02_[DetectWindows] Save Region account1 (293,26,516,965)
+14:44:00_[DetectWindows] Save Region account1 (293,26,516,965)
+14:43:59_[DetectWindows] Save Region account1 (293,26,516,965)
+14:43:57_[DetectWindows] Save Region account1 (293,26,516,965)
+14:43:55_[DetectWindows] Save Region account1 (293,26,516,965)
+14:43:54_[DetectWindows] Save Region account1 (293,26,516,965)
+14:43:52_[DetectWindows] Save Region account1 (293,26,516,965)
+14:43:50_[DetectWindows] Save Region account1 (293,26,516,965)
+14:43:49_[DetectWindows] Save Region account1 (293,26,516,965)
+14:43:47_[DetectWindows] Save Region account1 (293,26,516,965)
+14:43:45_[DetectWindows] Save Region account1 (293,26,516,965)
+14:43:44_[DetectWindows] Save Region account1 (293,26,516,965)
+14:43:42_[DetectWindows] Save Region account1 (293,26,516,965)
+14:43:40_[DetectWindows] Save Region account1 (293,26,516,965)
+14:43:38_[DetectWindows] Save Region account1 (293,26,516,965)
+14:43:36_[DetectWindows] Save Region account1 (293,26,516,965)
+14:43:35_[DetectWindows] Save Region account1 (293,26,516,965)
+14:43:33_[DetectWindows] Save Region account1 (293,26,516,965)
+14:43:31_[DetectWindows] Save Region account1 (293,26,516,965)
+14:43:30_[DetectWindows] Save Region account1 (293,26,516,965)
+14:43:28_[DetectWindows] Save Region account1 (293,26,516,965)
+14:43:26_[DetectWindows] Save Region account1 (293,26,516,965)
+14:43:24_[DetectWindows] Save Region account1 (293,26,516,965)
+14:43:23_[DetectWindows] Save Region account1 (293,26,516,965)
+14:43:21_[DetectWindows] Save Region account1 (293,26,516,965)
+14:43:19_[DetectWindows] Save Region account1 (293,26,516,965)
+14:43:17_[DetectWindows] Save Region account1 (293,26,516,965)
+14:43:16_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+14:43:14_[pic_click][exist] Found: P(<DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+14:43:13_[pic_click] Click ignoe random cause offset
+14:43:13_[pic_click][exist] Not Found: <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+14:43:11_OpenRemote already open
+14:41:14_RunCMD cmd: "C:\Program Files\Netease\MuMuPlayer\nx_main\MuMuNxMain.exe" -p jp.pokemon.pokemontcgp -v 1
+14:41:14_[pic_click][exist] Found: <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\1734311968999.png
+14:41:13_EnterGame launching account2
+14:39:17_RunCMD cmd: "C:\Program Files\Netease\MuMuPlayer\nx_main\MuMuNxMain.exe" -p jp.pokemon.pokemontcgp -v 0
+14:39:17_[pic_click][exist] Found: <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\1734311968999.png
+14:39:16_EnterGame launching account1
+14:38:51_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+14:38:47_[pic_click][exist] Found: P(<DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+14:38:46_[pic_click] Click ignoe random cause offset
+14:38:45_OpenRemote Click-ASUS-BX303U
+14:38:45_[pic_click][exist] Found: <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+14:38:42_[pic_click][exist] Not Found: <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\1756267837785-1.png
+14:38:29_[pic_click][wait] Found: <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_icon-1.png
+14:38:27_OpenRemote ClickRemote
+14:38:26_ProbeO4a windows missing -> EnterGame()
+14:38:26_ProbeO4a DetectWindows -> []
+14:38:22_ProbeO4a lock acquired
+14:38:22_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt created.
+14:38:21_Semaphore released. Proceeding with execution.
+14:38:21_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt wait.
+14:38:21_ProbeO4a waiting lock
+14:38:21_ProbeO4a RUN_START run_id=20261101_143821 prewarm=False postwalk=True exit_strict=True list_min=250 tab_min=100 epoch=1793515101

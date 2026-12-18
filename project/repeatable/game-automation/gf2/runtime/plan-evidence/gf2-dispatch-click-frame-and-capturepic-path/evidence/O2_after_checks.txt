@@ -1,0 +1,66 @@
+## (1) diff before after
+247a248
+>             common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchM%d" % dx) # plans/gf2-dispatch-click-frame-and-capturepic-path（2026-10-15）：點擊後存證
+diff exit=1
+## (2) hunks
+baseline hunks=12 after hunks=12
+-- baseline headers
+@@ -36 +36 @@ semaphore_file = os.path.join(LogPath, "RemoteRun_lock.txt")
+@@ -38 +38 @@ SpecialEnter1_run = True # True, False
+@@ -40,3 +40,3 @@ SpecialEnter2Enable = True
+@@ -44 +44 @@ SpecialRepeatEnter = "1787936073972.png"
+@@ -46 +46 @@ SpecialEnter2_run = True # True, False
+@@ -48,3 +48,3 @@ SpecialEnter2Enable_2 = False
+@@ -233,3 +233,18 @@ def LivingRoom():
+@@ -237,3 +252,2 @@ def LivingRoom():
+@@ -297 +311 @@ def MarketEnter():
+@@ -304 +318,5 @@ def MarketEnterFree(Item):
+@@ -376 +394 @@ def Market():
+@@ -405 +423 @@ def LimitEvent():
+-- after headers
+@@ -36 +36 @@ semaphore_file = os.path.join(LogPath, "RemoteRun_lock.txt")
+@@ -38 +38 @@ SpecialEnter1_run = True # True, False
+@@ -40,3 +40,3 @@ SpecialEnter2Enable = True
+@@ -44 +44 @@ SpecialRepeatEnter = "1787936073972.png"
+@@ -46 +46 @@ SpecialEnter2_run = True # True, False
+@@ -48,3 +48,3 @@ SpecialEnter2Enable_2 = False
+@@ -233,3 +233,19 @@ def LivingRoom():
+@@ -237,3 +253,2 @@ def LivingRoom():
+@@ -297 +312 @@ def MarketEnter():
+@@ -304 +319,5 @@ def MarketEnterFree(Item):
+@@ -376 +395 @@ def Market():
+@@ -405 +424 @@ def LimitEvent():
+-- diff of baseline vs after with @@ lines stripped:
+2c2
+< index d96488d..5a023e6 100644
+---
+> index d96488d..b03f527 100644
+42a43
+> +            common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchM%d" % dx) # plans/gf2-dispatch-click-frame-and-capturepic-path（2026-10-15）：點擊後存證
+diff-minus-headers exit(1 = differences listed above)=1
+-- dispatch hunk + / - line counts
+O1_baseline_diff_U0_GF2: dispatch hunk plus=18 minus=3
+O2_after_diff_U0_GF2: dispatch hunk plus=19 minus=3
+## (4) bytes
+CR=0 LF=780 TAB=0
+9a7c5aace6abb91f4886d1f35985f0817f2a622be5a2fa0e95800871a62c0df5 *<DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py
+-- new line indentation (awk match(/^ */)) and tab check
+line 248: leading_spaces=12
+has_tab=0
+-- neighbors
+        common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchPageIn")
+        for dx in (31, 139, 247, 355):
+            if not common.pic_click(Pattern("1764309017387.png").targetOffset(dx,49), sec=10, method="wait", random_click=False):
+                break
+            common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchM%d" % dx) # plans/gf2-dispatch-click-frame-and-capturepic-path（2026-10-15）：點擊後存證
+            common.pic_click("1764694778770.png", sec=10, method="exist", delay=3)
+            GetRewardClick()
+## (5) filename length
+dx=31 name=HHMMSS_DispatchM31 len=18 <=22: yes
+dx=139 name=HHMMSS_DispatchM139 len=19 <=22: yes
+dx=247 name=HHMMSS_DispatchM247 len=19 <=22: yes
+dx=355 name=HHMMSS_DispatchM355 len=19 <=22: yes
+## git status GF2 line
+ M Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py
+## grep marker
+248:            common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchM%d" % dx) # plans/gf2-dispatch-click-frame-and-capturepic-path（2026-10-15）：點擊後存證

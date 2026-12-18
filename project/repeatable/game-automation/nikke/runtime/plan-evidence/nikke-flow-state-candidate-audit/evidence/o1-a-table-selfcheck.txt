@@ -1,0 +1,8 @@
+# o1-a-table-selfcheck: recomputed from o1-a-function-table.md (rows matching "| <1-2 digit n> | " in section 1), by PowerShell
+rows = 63
+rows with <13 cells or empty C-cell = 5
+category counts: FLOW 候選=2, 已是 FLOW=1, 不做清單=32, 不適用=23
+disposition counts: accept=28, defer=30 ; fix = 0
+C4=P rows: 27 FrontlineBaseGetHeartStep; 32 FrontlineBaseLevelUp; 37 PVPchampionCheck; 41 SimulationRoomBattle; 48 MissionSpe
+row numbers 1..58 each present once = True
+note: rows = 63 = 58 function rows + 5 ranking rows of section 6 (those 5 have <13 cells and are excluded from the counts; bad = 5 refers to them). Function rows counted = 58.

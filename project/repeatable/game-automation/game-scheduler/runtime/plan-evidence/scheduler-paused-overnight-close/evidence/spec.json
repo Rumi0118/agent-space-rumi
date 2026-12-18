@@ -1,0 +1,12 @@
+{
+  "id": "exec-20261217-b1-scheduler-paused-close",
+  "prompt_file": "<LEGACY-BACKUP-REPO>/plans/scheduler-paused-overnight-close/evidence/prompt.md",
+  "purposes": [{"slug": "plan-result", "source_path": "<LEGACY-BACKUP-REPO>/plans/scheduler-paused-overnight-close/evidence/plan-result.md"}],
+  "items": [{
+    "id": "item-001", "title": "paused cause recorded, no code change",
+    "statement": "The closed item records the pause cause (tray click only) and the game-scheduler source holds no pause-timeout mechanism and was not modified.",
+    "verification": {"kind": "script", "spec": "powershell -File chk-paused.ps1 -ExpectTimeoutHits 0", "artifact": "<LEGACY-BACKUP-REPO>/plans/scheduler-paused-overnight-close/evidence/chk-paused.ps1"},
+    "covers": ["plan-result#0"],
+    "allowed_paths": ["<LEGACY-BACKUP-REPO>/plans/scheduler-paused-overnight-close/evidence/chk-paused.ps1"]
+  }]
+}

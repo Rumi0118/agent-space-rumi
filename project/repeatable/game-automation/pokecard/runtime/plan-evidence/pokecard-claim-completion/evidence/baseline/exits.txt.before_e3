@@ -1,0 +1,592 @@
+# exits.txt -- plan pokecard-claim-completion, O2 (E0 draft; disposition column intentionally blank per Contract L15)
+PokeCard.py baseline copy: evidence/baseline/PokeCard.py  sha256=A14498D7B4F8B1CB18EBAE7D1268CBADA30FFA6327C77EBBFB374E0C6C723376  lines=1618
+Live-file sha256 at E0 start (recorded in baseline_sha256.txt) = A14498D7B4F8B1CB18EBAE7D1268CBADA30FFA6327C77EBBFB374E0C6C723376
+
+## Commands (frozen patterns G1-G8, applied by evidence/exits_audit.py with Python re over the baseline copy; function ranges in evidence/baseline/func_ranges.txt)
+  G1 return True | G2 write_log\(.*(done|complete) | G3 _claimed"?\]?\s*=\s*True | G4 \["status"\]\s*=\s*STATUS_ | G5 daily_reward_v2\( | G6 "check"\s*:\s*lambda | G7 \breturn\b | G8 final_ok\s*=\s*True
+  Cross-check with the Grep tool (ripgrep) over the whole baseline file with the union pattern of G2..G6,G8: in-range hits identical to exits_raw (G2: 966/998/1098/1139/1182; G3: 1015/1148; G4: 1370/1385/1394/1401/1410/1416; G5: 1037/1399; G6: 972/977/1023/1028/1154/1159/1198/1203; G8: 1141); out-of-range hits (e.g. 428-937, 1250-1341, 1425-1589) are excluded by the frozen function ranges.
+
+## Raw output (verbatim from evidence/exits_raw.txt)
+# exits_raw: frozen patterns applied (python re, equivalent to ripgrep default regex for these patterns) to lines inside the function ranges above
+
+## G1  pattern: return True   hits=7
+967:        return True
+987:        return True
+1001:        return True  # 找不到不算失敗，原始碼語意——導覽動作本身不因單一按鈕沒找到而中斷
+1018:        return True
+1149:        return True
+1183:        return True
+1191:            return True  # plans/pokecard-completion-screenshot-reliability（09-14）：CapturePic移到函式結尾統一處理
+
+## G2  pattern: write_log\(.*(done|complete)   hits=5
+966:        common.write_log('daily_get done')
+998:            common.write_log('daily_reward done')
+1098:            common.write_log('daily_reward done')
+1139:            common.write_log("DRv2 pass%d visited=%d claims=%d notdone=%d" % (p, nv, claims, notdone))
+1182:            common.write_log('mail_receive done')
+
+## G3  pattern: _claimed"?\]?\s*=\s*True   hits=2
+1015:        acc["daily_reward_claimed"] = True
+1148:        acc["daily_reward_claimed"] = True
+
+## G4  pattern: \["status"\]\s*=\s*STATUS_   hits=6
+1370:        acc["status"] = STATUS_EXIT
+1385:            acc["status"] = STATUS_DAILY_REWARD
+1394:        acc["status"] = STATUS_EXIT
+1401:        acc["status"] = STATUS_MAIL_RECEIVE
+1410:        acc["status"] = STATUS_EXIT
+1416:        acc["status"] = STATUS_EXIT
+
+## G5  pattern: daily_reward_v2\(   hits=2
+1037:def daily_reward_v2(account_name, acc):
+1399:    if daily_reward_v2(account_name, acc):  # items/todo-daily-reward-rerun-20261031（2026-11-01）：改呼叫v2，舊daily_reward()保留
+
+## G6  pattern: "check"\s*:\s*lambda   hits=8
+972:            "check": lambda: bool(region.exists("1780569123868.png", 0)),
+977:            "check": lambda: bool(region.exists(Pattern("1780563047420.png").similar(0.80), 0)),
+1023:            "check": lambda: bool(region.exists("1778061107345.png", 0)) or bool(acc.get("daily_reward_claimed")),
+1028:            "check": lambda: bool(acc.get("daily_reward_claimed")),
+1154:            "check": lambda: bool(region.exists("1778061107345.png", 0)) or bool(acc.get("daily_reward_claimed")),
+1159:            "check": lambda: bool(acc.get("daily_reward_claimed")),
+1198:            "check": lambda: bool(region.exists("1778061107345.png", 0)),
+1203:            "check": lambda: bool(region.exists("1782816052356.png", 0)),
+
+## G7  pattern: \breturn\b   hits=34
+955:            return False
+956:        return common.pic_click("1778643797854.png", region=region)
+960:            return False
+964:        if not (step2 and step3): return False
+967:        return True
+987:        return True
+988:    return False
+1001:        return True  # 找不到不算失敗，原始碼語意——導覽動作本身不因單一按鈕沒找到而中斷
+1005:            return False
+1014:            return False
+1018:        return True
+1033:        return False
+1035:    return BackTitle(acc)
+1045:        return AwtRobot().createScreenCapture(AwtRect(region.x + 5, region.y + 815, region.w - 10, 30))
+1048:        return AwtRobot().createScreenCapture(AwtRect(region.x + 30, region.y + 64, region.w - 60, 70))
+1058:        return n
+1066:                return
+1075:            return (0, True)
+1093:        return (done, btn_teal() < 30)
+1102:        return opened
+1129:        return (len(visited), claims, notdone)
+1133:            return False
+1147:            return False
+1149:        return True
+1164:        return False
+1165:    return BackTitle(acc)
+1183:        return True
+1189:            return False
+1191:            return True  # plans/pokecard-completion-screenshot-reliability（09-14）：CapturePic移到函式結尾統一處理
+1193:        return False
+1211:    return result
+1373:        return
+1397:        return
+1413:        return
+
+## G8  pattern: final_ok\s*=\s*True   hits=1
+1141:                final_ok = True
+
+## unique lines (G1-G8 union) = 58
+line	innermost_function	top_function	G-ids	text
+955	_enter_shop_redeem_panel	daily_get	G7	return False
+956	_enter_shop_redeem_panel	daily_get	G7	return common.pic_click("1778643797854.png", region=region)
+960	_claim_free_gift	daily_get	G7	return False
+964	_claim_free_gift	daily_get	G7	if not (step2 and step3): return False
+966	_claim_free_gift	daily_get	G2	common.write_log('daily_get done')
+967	_claim_free_gift	daily_get	G1+G7	return True
+972	daily_get	daily_get	G6	"check": lambda: bool(region.exists("1780569123868.png", 0)),
+977	daily_get	daily_get	G6	"check": lambda: bool(region.exists(Pattern("1780563047420.png").similar(0.80), 0)),
+987	daily_get	daily_get	G1+G7	return True
+988	daily_get	daily_get	G7	return False
+998	_open_reward_track_panel	daily_reward	G2	common.write_log('daily_reward done')
+1001	_open_reward_track_panel	daily_reward	G1+G7	return True  # 找不到不算失敗，原始碼語意——導覽動作本身不因單一按鈕沒找到而中斷
+1005	_claim_all_reward_tracks	daily_reward	G7	return False
+1014	_claim_all_reward_tracks	daily_reward	G7	return False
+1015	_claim_all_reward_tracks	daily_reward	G3	acc["daily_reward_claimed"] = True
+1018	_claim_all_reward_tracks	daily_reward	G1+G7	return True
+1023	daily_reward	daily_reward	G6	"check": lambda: bool(region.exists("1778061107345.png", 0)) or bool(acc.get("daily_reward_claimed")),
+1028	daily_reward	daily_reward	G6	"check": lambda: bool(acc.get("daily_reward_claimed")),
+1033	daily_reward	daily_reward	G7	return False
+1035	daily_reward	daily_reward	G7	return BackTitle(acc)
+1037	daily_reward_v2	daily_reward_v2	G5	def daily_reward_v2(account_name, acc):
+1045	snap_row	daily_reward_v2	G7	return AwtRobot().createScreenCapture(AwtRect(region.x + 5, region.y + 815, region.w - 10, 30))
+1048	snap_header	daily_reward_v2	G7	return AwtRobot().createScreenCapture(AwtRect(region.x + 30, region.y + 64, region.w - 60, 70))
+1058	btn_teal	daily_reward_v2	G7	return n
+1066	to_left	daily_reward_v2	G7	return
+1075	claim_page	daily_reward_v2	G7	return (0, True)
+1093	claim_page	daily_reward_v2	G7	return (done, btn_teal() < 30)
+1098	_open_reward_track_panel	daily_reward_v2	G2	common.write_log('daily_reward done')
+1102	_open_reward_track_panel	daily_reward_v2	G7	return opened
+1129	walk_pass	daily_reward_v2	G7	return (len(visited), claims, notdone)
+1133	_claim_tabs	daily_reward_v2	G7	return False
+1139	_claim_tabs	daily_reward_v2	G2	common.write_log("DRv2 pass%d visited=%d claims=%d notdone=%d" % (p, nv, claims, notdone))
+1141	_claim_tabs	daily_reward_v2	G8	final_ok = True
+1147	_claim_tabs	daily_reward_v2	G7	return False
+1148	_claim_tabs	daily_reward_v2	G3	acc["daily_reward_claimed"] = True
+1149	_claim_tabs	daily_reward_v2	G1+G7	return True
+1154	daily_reward_v2	daily_reward_v2	G6	"check": lambda: bool(region.exists("1778061107345.png", 0)) or bool(acc.get("daily_reward_claimed")),
+1159	daily_reward_v2	daily_reward_v2	G6	"check": lambda: bool(acc.get("daily_reward_claimed")),
+1164	daily_reward_v2	daily_reward_v2	G7	return False
+1165	daily_reward_v2	daily_reward_v2	G7	return BackTitle(acc)
+1182	_open_mail_panel	mail_receive	G2	common.write_log('mail_receive done')
+1183	_open_mail_panel	mail_receive	G1+G7	return True
+1189	_claim_all_mail	mail_receive	G7	return False
+1191	_claim_all_mail	mail_receive	G1+G7	return True  # plans/pokecard-completion-screenshot-reliability（09-14）：CapturePic移到函式結尾統一處理
+1193	_claim_all_mail	mail_receive	G7	return False
+1198	mail_receive	mail_receive	G6	"check": lambda: bool(region.exists("1778061107345.png", 0)),
+1203	mail_receive	mail_receive	G6	"check": lambda: bool(region.exists("1782816052356.png", 0)),
+1211	mail_receive	mail_receive	G7	return result
+1370	handle_daily_get	handle_daily_get	G4	acc["status"] = STATUS_EXIT
+1373	handle_daily_get	handle_daily_get	G7	return
+1385	handle_daily_get	handle_daily_get	G4	acc["status"] = STATUS_DAILY_REWARD
+1394	handle_daily_reward	handle_daily_reward	G4	acc["status"] = STATUS_EXIT
+1397	handle_daily_reward	handle_daily_reward	G7	return
+1399	handle_daily_reward	handle_daily_reward	G5	if daily_reward_v2(account_name, acc):  # items/todo-daily-reward-rerun-20261031（2026-11-01）：改呼叫v2，舊daily_reward()保留
+1401	handle_daily_reward	handle_daily_reward	G4	acc["status"] = STATUS_MAIL_RECEIVE
+1410	handle_mail_receive	handle_mail_receive	G4	acc["status"] = STATUS_EXIT
+1413	handle_mail_receive	handle_mail_receive	G7	return
+1416	handle_mail_receive	handle_mail_receive	G4	acc["status"] = STATUS_EXIT
+
+## Classification entries (one per unique hit line; count must equal the union count above)
+columns: [n] L行號 | 所屬函式(innermost/top) | G編號 | 判定依據 | 可證明領完 | finding | disposition(空白) 
+依據 closed enum = {畫面樣板, 像素代理, 旗標, 計時, 無, 不適用（非完成判定）}; 可證明領完 ∈ {是, 否, —}; "—" only for 依據=不適用.
+理由來源 (only for 不適用): 封閉清單 = Contract L103 closed list; 呼叫者指示 = reason supplied by the E0 caller (failure-path returns, G2 false hit), NOT in the Contract closed list; 本人擴充 = executor extension, NOT in the closed list, needs ruling.
+
+[01] L955 | _enter_shop_redeem_panel/daily_get | G7 | 不適用（非完成判定） | — | finding=N | disposition=
+     excerpt: 955:            return False
+     理由來源: 呼叫者指示(失敗/未完成路徑return或G2假命中；不在Contract封閉清單)
+     note: 失敗路徑 return False（商店卡在錯誤分頁，已呼叫 BackTitle 回收）
+
+[02] L956 | _enter_shop_redeem_panel/daily_get | G7 | 不適用（非完成判定） | — | finding=N | disposition=
+     excerpt: 956:        return common.pic_click("1778643797854.png", region=region)
+     理由來源: 本人擴充(不在封閉清單，需裁示)
+     note: 導覽動作 return：回傳 pic_click(1778643797854.png) 結果（進入商店兌換面板步驟的 action 回傳值；該步驟完成由 972 的 check 判定）
+
+[03] L960 | _claim_free_gift/daily_get | G7 | 不適用（非完成判定） | — | finding=N | disposition=
+     excerpt: 960:            return False
+     理由來源: 呼叫者指示(失敗/未完成路徑return或G2假命中；不在Contract封閉清單)
+     note: 失敗路徑 return False（找不到 1780569059301.png）
+
+[04] L964 | _claim_free_gift/daily_get | G7 | 不適用（非完成判定） | — | finding=N | disposition=
+     excerpt: 964:        if not (step2 and step3): return False
+     理由來源: 呼叫者指示(失敗/未完成路徑return或G2假命中；不在Contract封閉清單)
+     note: 失敗路徑 return False（step2/step3 任一失敗）
+
+[05] L966 | _claim_free_gift/daily_get | G2 | 無 | 否 | finding=Y | disposition=
+     excerpt: 966:        common.write_log('daily_get done')
+     note: 寫 `daily_get done` 的條件僅為 step2 and step3（兩次 pic_click wait：1780563002355.png、1780563024597.png=OK鈕）；條件式內沒有領取後畫面檢查（已兌換樣板 1780563047420.png 在 977/983/986，不在此條件式內）
+     proof-context (verbatim lines 958-966):
+       958:    def _claim_free_gift():
+       959:        if not common.pic_click(Pattern("1780569059301.png").similar(0.80), sec=10, delay=3, region=region):
+       960:            return False
+       961:        step2 = common.pic_click("1780563002355.png", method="wait", sec=10, delay=3, region=region)
+       962:        step3 = common.pic_click("1780563024597.png", method="wait", sec=10, delay=3, region=region)
+       963:        # plans/pokecard-dailyget-claim-gift-confirm-guard（2026-10-11）：step2/3失敗不報完成
+       964:        if not (step2 and step3): return False
+       965:        BackTitle(acc)
+       966:        common.write_log('daily_get done')
+     proof-grep: grep -nE '1780563047420|1780843837230|1782816052356|btn_teal' baseline/PokeCard.py lines 958-966
+       (no match) => _claim_free_gift 958-966 內找不到領取後畫面檢查
+
+[06] L967 | _claim_free_gift/daily_get | G1+G7 | 無 | 否 | finding=Y | disposition=
+     excerpt: 967:        return True
+     note: `return True` 與 966 同一閘門（step2 and step3 click 序列走完）
+     proof-context (verbatim lines 958-967):
+       958:    def _claim_free_gift():
+       959:        if not common.pic_click(Pattern("1780569059301.png").similar(0.80), sec=10, delay=3, region=region):
+       960:            return False
+       961:        step2 = common.pic_click("1780563002355.png", method="wait", sec=10, delay=3, region=region)
+       962:        step3 = common.pic_click("1780563024597.png", method="wait", sec=10, delay=3, region=region)
+       963:        # plans/pokecard-dailyget-claim-gift-confirm-guard（2026-10-11）：step2/3失敗不報完成
+       964:        if not (step2 and step3): return False
+       965:        BackTitle(acc)
+       966:        common.write_log('daily_get done')
+       967:        return True
+     proof-grep: grep -nE '1780563047420|1780843837230|1782816052356|btn_teal' baseline/PokeCard.py lines 958-967
+       (no match) => _claim_free_gift 958-967 內找不到領取後畫面檢查
+
+[07] L972 | daily_get/daily_get | G6 | 畫面樣板 | 否 | finding=N | disposition=
+     excerpt: 972:            "check": lambda: bool(region.exists("1780569123868.png", 0)),
+     note: EnterShopRedeemPanel 的 check：exists(1780569123868.png)=進入商店兌換面板狀態，不是領取後狀態
+     proof-context (verbatim lines 971-973):
+       971:            "name": "EnterShopRedeemPanel",
+       972:            "check": lambda: bool(region.exists("1780569123868.png", 0)),
+       973:            "action": _enter_shop_redeem_panel,
+     proof-grep: grep -nE '1780563047420|1780843837230|1782816052356|btn_teal' baseline/PokeCard.py lines 971-973
+       (no match) => 972 check 式內找不到領取後畫面檢查
+
+[08] L977 | daily_get/daily_get | G6 | 畫面樣板 | 是 | finding=N | disposition=
+     excerpt: 977:            "check": lambda: bool(region.exists(Pattern("1780563047420.png").similar(0.80), 0)),
+     note: ClaimFreeDailyGift 的 check：exists(1780563047420.png 0.80)；該圖內容為「已兌換」（領取後狀態）
+
+[09] L987 | daily_get/daily_get | G1+G7 | 畫面樣板 | 是 | finding=N | disposition=
+     excerpt: 987:        return True
+     note: `if flow_done or pic_click(1780563047420.png「已兌換」, sec=10)`：條件式內含領取後樣板；注意 `flow_done or` 短路，flow_done 為真時樣板點擊不被評估（flow_done 語意在 common.run_flow，範圍外）
+
+[10] L988 | daily_get/daily_get | G7 | 不適用（非完成判定） | — | finding=N | disposition=
+     excerpt: 988:    return False
+     理由來源: 呼叫者指示(失敗/未完成路徑return或G2假命中；不在Contract封閉清單)
+     note: 失敗路徑 return False（flow_done 假且已兌換樣板點擊失敗）
+
+[11] L998 | _open_reward_track_panel/daily_reward | G2 | 無 | 否 | finding=Y | disposition=
+     excerpt: 998:            common.write_log('daily_reward done')
+     note: 寫 `daily_reward done` 的條件僅為 pic_click(1780563024597.png=OK鈕) 找到並點擊；沒有領取後畫面檢查。Contract L67 已述：導覽步驟點到確認彈窗，不等於領完。此為舊 daily_reward()，handler 於 1399 已不呼叫它
+     proof-context (verbatim lines 995-998):
+       995:    def _open_reward_track_panel():
+       996:        common.pic_click(Pattern("1778643797854.png").targetOffset(90,128), region=region)
+       997:        if common.pic_click("1780563024597.png", region=region):
+       998:            common.write_log('daily_reward done')
+     proof-grep: grep -nE '1780563047420|1780843837230|1782816052356|btn_teal' baseline/PokeCard.py lines 995-998
+       (no match) => _open_reward_track_panel 995-998 內找不到領取後畫面檢查
+
+[12] L1001 | _open_reward_track_panel/daily_reward | G1+G7 | 無 | 否 | finding=Y | disposition=
+     excerpt: 1001:        return True  # 找不到不算失敗，原始碼語意——導覽動作本身不因單一按鈕沒找到而中斷
+     note: `return True` 無條件（註解：找不到不算失敗）；OpenRewardTrackPanel 步驟的 action 永遠回 True
+     proof-context (verbatim lines 995-1001):
+       995:    def _open_reward_track_panel():
+       996:        common.pic_click(Pattern("1778643797854.png").targetOffset(90,128), region=region)
+       997:        if common.pic_click("1780563024597.png", region=region):
+       998:            common.write_log('daily_reward done')
+       999:        if common.pic_click("1780563265646.png", region=region):
+       1000:            common.write_log('get_reward')
+       1001:        return True  # 找不到不算失敗，原始碼語意——導覽動作本身不因單一按鈕沒找到而中斷
+     proof-grep: grep -nE '1780563047420|1780843837230|1782816052356|btn_teal' baseline/PokeCard.py lines 995-1001
+       (no match) => _open_reward_track_panel 995-1001 內找不到領取後畫面檢查
+
+[13] L1005 | _claim_all_reward_tracks/daily_reward | G7 | 不適用（非完成判定） | — | finding=N | disposition=
+     excerpt: 1005:            return False
+     理由來源: 呼叫者指示(失敗/未完成路徑return或G2假命中；不在Contract封閉清單)
+     note: 失敗路徑 return False（X 鈕 1778061107345.png 不存在）
+
+[14] L1014 | _claim_all_reward_tracks/daily_reward | G7 | 不適用（非完成判定） | — | finding=N | disposition=
+     excerpt: 1014:            return False
+     理由來源: 呼叫者指示(失敗/未完成路徑return或G2假命中；不在Contract封閉清單)
+     note: 失敗路徑 return False（1780843837230.png「已獲得所有報酬。」10 秒內沒點到）
+
+[15] L1015 | _claim_all_reward_tracks/daily_reward | G3 | 畫面樣板 | 是 | finding=N | disposition=
+     excerpt: 1015:        acc["daily_reward_claimed"] = True
+     note: 旗標賦值 `daily_reward_claimed=True`；其閘門為 1013 `pic_click(1780843837230.png「已獲得所有報酬。」, sec=10)` 成功（領取後文字樣板）
+
+[16] L1018 | _claim_all_reward_tracks/daily_reward | G1+G7 | 畫面樣板 | 是 | finding=N | disposition=
+     excerpt: 1018:        return True
+     note: `return True`，與 1015 同一閘門（1013 領取後樣板）
+
+[17] L1023 | daily_reward/daily_reward | G6 | 旗標 | 否 | finding=Y | disposition=
+     excerpt: 1023:            "check": lambda: bool(region.exists("1778061107345.png", 0)) or bool(acc.get("daily_reward_claimed")),
+     note: OpenRewardTrackPanel 的 check：`exists(X 鈕) or acc.get("daily_reward_claimed")`；樣板部分是面板開啟狀態、`or` 旗標分支不看畫面
+     proof-context (verbatim lines 1023-1023):
+       1023:            "check": lambda: bool(region.exists("1778061107345.png", 0)) or bool(acc.get("daily_reward_claimed")),
+     proof-grep: grep -nE '1780563047420|1780843837230|1782816052356|btn_teal' baseline/PokeCard.py lines 1023-1023
+       (no match) => 1023 check 式內找不到領取後畫面檢查
+
+[18] L1028 | daily_reward/daily_reward | G6 | 旗標 | 否 | finding=Y | disposition=
+     excerpt: 1028:            "check": lambda: bool(acc.get("daily_reward_claimed")),
+     note: ClaimAllRewardTracks 的 check：僅 `acc.get("daily_reward_claimed")`；旗標於 1015 設定（閘門＝1013 樣板）
+     proof-context (verbatim lines 1028-1028):
+       1028:            "check": lambda: bool(acc.get("daily_reward_claimed")),
+     proof-grep: grep -nE '1780563047420|1780843837230|1782816052356|btn_teal' baseline/PokeCard.py lines 1028-1028
+       (no match) => 1028 check 式內找不到領取後畫面檢查
+
+[19] L1033 | daily_reward/daily_reward | G7 | 不適用（非完成判定） | — | finding=N | disposition=
+     excerpt: 1033:        return False
+     理由來源: 呼叫者指示(失敗/未完成路徑return或G2假命中；不在Contract封閉清單)
+     note: 失敗路徑 return False（run_flow 回假）
+
+[20] L1035 | daily_reward/daily_reward | G7 | 旗標 | 否 | finding=Y | disposition=
+     excerpt: 1035:    return BackTitle(acc)
+     note: `return BackTitle(acc)`：前一行 1032 run_flow 通過（取決於 1028 旗標 check），BackTitle 檢查回到標題畫面，不是領取後畫面
+     proof-context (verbatim lines 1032-1035):
+       1032:    if not common.run_flow(FLOW, lambda: BackTitle(acc)):
+       1033:        return False
+       1034:    # 對應原本結尾 863 行：同時滿足「真的領到」跟「真的回到標題」兩個條件才推進狀態。
+       1035:    return BackTitle(acc)
+     proof-grep: grep -nE '1780563047420|1780843837230|1782816052356|btn_teal' baseline/PokeCard.py lines 1032-1035
+       (no match) => 1032-1035 內找不到領取後畫面檢查
+
+[21] L1037 | daily_reward_v2/daily_reward_v2 | G5 | 不適用（非完成判定） | — | finding=N | disposition=
+     excerpt: 1037:def daily_reward_v2(account_name, acc):
+     理由來源: 本人擴充(不在封閉清單，需裁示)
+     note: G5 定義行（函式定義，非出口）。變更歷史見本檔 G5 一節
+
+[22] L1045 | snap_row/daily_reward_v2 | G7 | 不適用（非完成判定） | — | finding=N | disposition=
+     excerpt: 1045:        return AwtRobot().createScreenCapture(AwtRect(region.x + 5, region.y + 815, region.w - 10, 30))
+     理由來源: 封閉清單
+     note: helper 回傳截圖（snap_row）：helper 回傳截圖／數值
+
+[23] L1048 | snap_header/daily_reward_v2 | G7 | 不適用（非完成判定） | — | finding=N | disposition=
+     excerpt: 1048:        return AwtRobot().createScreenCapture(AwtRect(region.x + 30, region.y + 64, region.w - 60, 70))
+     理由來源: 封閉清單
+     note: helper 回傳截圖（snap_header）：helper 回傳截圖／數值
+
+[24] L1058 | btn_teal/daily_reward_v2 | G7 | 不適用（非完成判定） | — | finding=N | disposition=
+     excerpt: 1058:        return n
+     理由來源: 封閉清單
+     note: helper 回傳數值（btn_teal 的青綠像素數 n）：helper 回傳截圖／數值
+
+[25] L1066 | to_left/daily_reward_v2 | G7 | 不適用（非完成判定） | — | finding=N | disposition=
+     excerpt: 1066:                return
+     理由來源: 本人擴充(不在封閉清單，需裁示)
+     note: to_left 迴圈內無值 return（列表不再移動時離開；導覽輔助，非完成判定；不是 timeout 早退，故不屬封閉清單）
+
+[26] L1075 | claim_page/daily_reward_v2 | G7 | 像素代理 | 否 | finding=Y | disposition=
+     excerpt: 1075:            return (0, True)
+     note: claim_page 的 `if n < 30: return (0, True)`：n 為點擊前 btn_teal() 的青綠像素數（1073），此出口在任何領取點擊之前就回報 done=True，不經領取
+     proof-context (verbatim lines 1072-1075):
+       1072:    def claim_page(tag):
+       1073:        n = btn_teal()
+       1074:        if n < 30:
+       1075:            return (0, True)
+     proof-grep: grep -nE 'click\(' baseline/PokeCard.py lines 1072-1075
+       (no match) => 1072-1075 內找不到任何 click：該像素判定發生在領取點擊之前，不是領取後檢查
+
+[27] L1093 | claim_page/daily_reward_v2 | G7 | 像素代理 | 是 | finding=Y | disposition=
+     excerpt: 1093:        return (done, btn_teal() < 30)
+     note: `return (done, btn_teal() < 30)`：領取點擊迴圈（1077-1091）之後再讀青綠像素數；為領取後像素檢查（代理：青綠「全部領取」鈕消失）
+
+[28] L1098 | _open_reward_track_panel/daily_reward_v2 | G2 | 無 | 否 | finding=Y | disposition=
+     excerpt: 1098:            common.write_log('daily_reward done')
+     note: 寫 `daily_reward done` 的條件僅為 pic_click(1780563024597.png=OK鈕)；與 998 同型。v2 內此行之後由 1100 exists(X,25) 等面板開啟
+     proof-context (verbatim lines 1095-1098):
+       1095:    def _open_reward_track_panel():
+       1096:        common.pic_click(Pattern("1778643797854.png").targetOffset(90,128), region=region)
+       1097:        if common.pic_click("1780563024597.png", region=region):
+       1098:            common.write_log('daily_reward done')
+     proof-grep: grep -nE '1780563047420|1780843837230|1782816052356|btn_teal' baseline/PokeCard.py lines 1095-1098
+       (no match) => _open_reward_track_panel(v2) 1095-1098 內找不到領取後畫面檢查
+
+[29] L1102 | _open_reward_track_panel/daily_reward_v2 | G7 | 畫面樣板 | 否 | finding=N | disposition=
+     excerpt: 1102:        return opened
+     note: `return opened`：opened=exists(1778061107345.png X鈕, 25秒)＝面板已開啟狀態，不是領取後狀態
+     proof-context (verbatim lines 1095-1102):
+       1095:    def _open_reward_track_panel():
+       1096:        common.pic_click(Pattern("1778643797854.png").targetOffset(90,128), region=region)
+       1097:        if common.pic_click("1780563024597.png", region=region):
+       1098:            common.write_log('daily_reward done')
+       1099:        # 任務面板從大廳開啟實測 6~12 秒，等面板出現再往下
+       1100:        opened = bool(region.exists("1778061107345.png", 25))
+       1101:        common.write_log("DRv2 panel opened=%s" % opened)
+       1102:        return opened
+     proof-grep: grep -nE '1780563047420|1780843837230|1782816052356|btn_teal' baseline/PokeCard.py lines 1095-1102
+       (no match) => 1095-1102 內找不到領取後畫面檢查
+
+[30] L1129 | walk_pass/daily_reward_v2 | G7 | 不適用（非完成判定） | — | finding=N | disposition=
+     excerpt: 1129:        return (len(visited), claims, notdone)
+     理由來源: 封閉清單
+     note: helper 回傳數值（walk_pass 回傳 (走訪頁數, 領取次數, 沒領完頁數)）：helper 回傳截圖／數值
+
+[31] L1133 | _claim_tabs/daily_reward_v2 | G7 | 不適用（非完成判定） | — | finding=N | disposition=
+     excerpt: 1133:            return False
+     理由來源: 呼叫者指示(失敗/未完成路徑return或G2假命中；不在Contract封閉清單)
+     note: 失敗路徑 return False（X 鈕不存在）
+
+[32] L1139 | _claim_tabs/daily_reward_v2 | G2 | 不適用（非完成判定） | — | finding=N | disposition=
+     excerpt: 1139:            common.write_log("DRv2 pass%d visited=%d claims=%d notdone=%d" % (p, nv, claims, notdone))
+     理由來源: 呼叫者指示(失敗/未完成路徑return或G2假命中；不在Contract封閉清單)
+     note: G2 假命中：write_log("DRv2 pass%d visited=%d claims=%d notdone=%d")，命中來自子字串 notdone（Contract L99 已知假命中）
+
+[33] L1141 | _claim_tabs/daily_reward_v2 | G8 | 像素代理 | 是 | finding=Y | disposition=
+     excerpt: 1141:                final_ok = True
+     note: `final_ok=True` 位於 `if claims == 0 and notdone == 0 and nv >= 2`；notdone 來自 claim_page 領取後 btn_teal()<30 的像素判定（1093→1127），為領取後像素檢查（代理）；事實：claims==0 的頁多半走 1075 的點擊前 n<30 出口
+
+[34] L1147 | _claim_tabs/daily_reward_v2 | G7 | 不適用（非完成判定） | — | finding=N | disposition=
+     excerpt: 1147:            return False
+     理由來源: 呼叫者指示(失敗/未完成路徑return或G2假命中；不在Contract封閉清單)
+     note: 失敗路徑 return False（final_ok 假）
+
+[35] L1148 | _claim_tabs/daily_reward_v2 | G3 | 像素代理 | 是 | finding=Y | disposition=
+     excerpt: 1148:        acc["daily_reward_claimed"] = True
+     note: 旗標賦值 `daily_reward_claimed=True`；閘門＝final_ok（1141 像素代理）
+
+[36] L1149 | _claim_tabs/daily_reward_v2 | G1+G7 | 像素代理 | 是 | finding=Y | disposition=
+     excerpt: 1149:        return True
+     note: `return True`，與 1148 同一閘門（final_ok）
+
+[37] L1154 | daily_reward_v2/daily_reward_v2 | G6 | 旗標 | 否 | finding=Y | disposition=
+     excerpt: 1154:            "check": lambda: bool(region.exists("1778061107345.png", 0)) or bool(acc.get("daily_reward_claimed")),
+     note: v2 OpenRewardTrackPanel 的 check：`exists(X 鈕) or 旗標`；同 1023
+     proof-context (verbatim lines 1154-1154):
+       1154:            "check": lambda: bool(region.exists("1778061107345.png", 0)) or bool(acc.get("daily_reward_claimed")),
+     proof-grep: grep -nE '1780563047420|1780843837230|1782816052356|btn_teal' baseline/PokeCard.py lines 1154-1154
+       (no match) => 1154 check 式內找不到領取後畫面檢查
+
+[38] L1159 | daily_reward_v2/daily_reward_v2 | G6 | 旗標 | 否 | finding=Y | disposition=
+     excerpt: 1159:            "check": lambda: bool(acc.get("daily_reward_claimed")),
+     note: v2 ClaimAllTabs 的 check：僅 `acc.get("daily_reward_claimed")`；旗標於 1148 設定（閘門＝final_ok 像素代理）
+     proof-context (verbatim lines 1159-1159):
+       1159:            "check": lambda: bool(acc.get("daily_reward_claimed")),
+     proof-grep: grep -nE '1780563047420|1780843837230|1782816052356|btn_teal' baseline/PokeCard.py lines 1159-1159
+       (no match) => 1159 check 式內找不到領取後畫面檢查
+
+[39] L1164 | daily_reward_v2/daily_reward_v2 | G7 | 不適用（非完成判定） | — | finding=N | disposition=
+     excerpt: 1164:        return False
+     理由來源: 呼叫者指示(失敗/未完成路徑return或G2假命中；不在Contract封閉清單)
+     note: 失敗路徑 return False（run_flow 回假）
+
+[40] L1165 | daily_reward_v2/daily_reward_v2 | G7 | 旗標 | 否 | finding=Y | disposition=
+     excerpt: 1165:    return BackTitle(acc)
+     note: `return BackTitle(acc)`：前一行 1163 run_flow 通過（取決於 1159 旗標 check），BackTitle 檢查回到標題畫面
+     proof-context (verbatim lines 1163-1165):
+       1163:    if not common.run_flow(FLOW, lambda: BackTitle(acc)):
+       1164:        return False
+       1165:    return BackTitle(acc)
+     proof-grep: grep -nE '1780563047420|1780843837230|1782816052356|btn_teal' baseline/PokeCard.py lines 1163-1165
+       (no match) => 1163-1165 內找不到領取後畫面檢查
+
+[41] L1182 | _open_mail_panel/mail_receive | G2 | 無 | 否 | finding=Y | disposition=
+     excerpt: 1182:            common.write_log('mail_receive done')
+     note: 寫 `mail_receive done` 的條件僅為 pic_click(1780563024597.png=OK鈕)；沒有領取後畫面檢查。兩日 log 中 `mail_receive done` 零次出現（見 exits_table.md）
+     proof-context (verbatim lines 1172-1182):
+       1172:    def _open_mail_panel():
+       1173:        if common.pic_click(Pattern("1778643797854.png").targetOffset(81,-586), region=region):
+       1174:            region.exists("1786292185924.png", 0)
+       1175:            wait(5)
+       1176:        common.pic_click("1782815831946.png", region=region)
+       1177:        common.pic_click("1782815938424.png", region=region)
+       1178:        common.pic_click(Pattern("1778060997333.png").similar(0.80), region=region)
+       1179:        if common.pic_click("1782815708055.png", region=region):
+       1180:            common.write_log('mail_receive get card')
+       1181:        if common.pic_click("1780563024597.png", region=region):
+       1182:            common.write_log('mail_receive done')
+     proof-grep: grep -nE '1780563047420|1780843837230|1782816052356|btn_teal' baseline/PokeCard.py lines 1172-1182
+       (no match) => _open_mail_panel 1172-1182 內找不到領取後畫面檢查
+
+[42] L1183 | _open_mail_panel/mail_receive | G1+G7 | 無 | 否 | finding=Y | disposition=
+     excerpt: 1183:        return True
+     note: `return True` 無條件（OpenMailPanel 步驟的 action 永遠回 True）
+     proof-context (verbatim lines 1172-1183):
+       1172:    def _open_mail_panel():
+       1173:        if common.pic_click(Pattern("1778643797854.png").targetOffset(81,-586), region=region):
+       1174:            region.exists("1786292185924.png", 0)
+       1175:            wait(5)
+       1176:        common.pic_click("1782815831946.png", region=region)
+       1177:        common.pic_click("1782815938424.png", region=region)
+       1178:        common.pic_click(Pattern("1778060997333.png").similar(0.80), region=region)
+       1179:        if common.pic_click("1782815708055.png", region=region):
+       1180:            common.write_log('mail_receive get card')
+       1181:        if common.pic_click("1780563024597.png", region=region):
+       1182:            common.write_log('mail_receive done')
+       1183:        return True
+     proof-grep: grep -nE '1780563047420|1780843837230|1782816052356|btn_teal' baseline/PokeCard.py lines 1172-1183
+       (no match) => _open_mail_panel 1172-1183 內找不到領取後畫面檢查
+
+[43] L1189 | _claim_all_mail/mail_receive | G7 | 不適用（非完成判定） | — | finding=N | disposition=
+     excerpt: 1189:            return False
+     理由來源: 呼叫者指示(失敗/未完成路徑return或G2假命中；不在Contract封閉清單)
+     note: 失敗路徑 return False（X 鈕不存在）
+
+[44] L1191 | _claim_all_mail/mail_receive | G1+G7 | 畫面樣板 | 是 | finding=N | disposition=
+     excerpt: 1191:            return True  # plans/pokecard-completion-screenshot-reliability（09-14）：CapturePic移到函式結尾統一處理
+     note: `if pic_click(1782816052356.png「沒有可領取的道具。」, sec=10): return True`：條件式內含領取後樣板
+
+[45] L1193 | _claim_all_mail/mail_receive | G7 | 不適用（非完成判定） | — | finding=N | disposition=
+     excerpt: 1193:        return False
+     理由來源: 呼叫者指示(失敗/未完成路徑return或G2假命中；不在Contract封閉清單)
+     note: 失敗路徑 return False（樣板沒點到，已點 X 鈕）
+
+[46] L1198 | mail_receive/mail_receive | G6 | 畫面樣板 | 否 | finding=N | disposition=
+     excerpt: 1198:            "check": lambda: bool(region.exists("1778061107345.png", 0)),
+     note: OpenMailPanel 的 check：exists(1778061107345.png X鈕)＝面板已開啟狀態，不是領取後狀態
+     proof-context (verbatim lines 1198-1198):
+       1198:            "check": lambda: bool(region.exists("1778061107345.png", 0)),
+     proof-grep: grep -nE '1780563047420|1780843837230|1782816052356|btn_teal' baseline/PokeCard.py lines 1198-1198
+       (no match) => 1198 check 式內找不到領取後畫面檢查
+
+[47] L1203 | mail_receive/mail_receive | G6 | 畫面樣板 | 是 | finding=N | disposition=
+     excerpt: 1203:            "check": lambda: bool(region.exists("1782816052356.png", 0)),
+     note: ClaimAllMail 的 check：exists(1782816052356.png「沒有可領取的道具。」)（Contract L96：mail 路徑唯一的畫面樣板判定）
+
+[48] L1211 | mail_receive/mail_receive | G7 | 畫面樣板 | 是 | finding=N | disposition=
+     excerpt: 1211:    return result
+     note: `return result`：result=run_flow 結果，轉傳；其完成判定為 1203 領取後樣板（run_flow 語意在 libs\common.py，範圍外）
+
+[49] L1370 | handle_daily_get/handle_daily_get | G4 | 計時 | 否 | finding=Y | disposition=
+     excerpt: 1370:        acc["status"] = STATUS_EXIT
+     note: handle_daily_get timeout 分支：`time.time()-acc["status_time"] > SECONDARY_TIMEOUT` 後 `status=STATUS_EXIT`；以計時離開，非領取判定；同時 secondary_timeout=True（1372）
+     proof-context (verbatim lines 1366-1370):
+       1366:    if time.time() - acc["status_time"] > SECONDARY_TIMEOUT:
+       1367:        common.write_log("{} daily_get timeout -> STATUS_EXIT".format(account_name))
+       1368:        # F10（2026-09-09）：四個secondary phase同款自動截圖，見friend_click/daily_reward/mail_receive對應分支。
+       1369:        common.CapturePic("{}_{}DGStuck".format(time.strftime('%H%M%S'), account_name))
+       1370:        acc["status"] = STATUS_EXIT
+     proof-grep: grep -nE 'exists\(|pic_click\(|btn_teal\(' baseline/PokeCard.py lines 1366-1370
+       (no match) => 1366-1370 內找不到任何畫面檢查（exists/pic_click/btn_teal）
+
+[50] L1373 | handle_daily_get/handle_daily_get | G7 | 不適用（非完成判定） | — | finding=N | disposition=
+     excerpt: 1373:        return
+     理由來源: 封閉清單
+     note: timeout 早退的空 return（handle_daily_get）
+
+[51] L1385 | handle_daily_get/handle_daily_get | G4 | 不適用（非完成判定） | — | finding=N | disposition=
+     excerpt: 1385:            acc["status"] = STATUS_DAILY_REWARD
+     理由來源: 封閉清單
+     note: 狀態賦值 STATUS_DAILY_REWARD，同函式另有判定列（1375 `if daily_get(...)`、1379 BackTitle 迴圈）；正常接續 daily_get→daily_reward
+
+[52] L1394 | handle_daily_reward/handle_daily_reward | G4 | 計時 | 否 | finding=Y | disposition=
+     excerpt: 1394:        acc["status"] = STATUS_EXIT
+     note: handle_daily_reward timeout 分支：同 1370
+     proof-context (verbatim lines 1390-1394):
+       1390:    if time.time() - acc["status_time"] > SECONDARY_TIMEOUT:
+       1391:        common.write_log("{} daily_reward timeout -> STATUS_EXIT".format(account_name))
+       1392:        # F10 診斷用（2026-09-09），見 handle_daily_get 同款註解
+       1393:        common.CapturePic("{}_{}DRStuck".format(time.strftime('%H%M%S'), account_name))
+       1394:        acc["status"] = STATUS_EXIT
+     proof-grep: grep -nE 'exists\(|pic_click\(|btn_teal\(' baseline/PokeCard.py lines 1390-1394
+       (no match) => 1390-1394 內找不到任何畫面檢查（exists/pic_click/btn_teal）
+
+[53] L1397 | handle_daily_reward/handle_daily_reward | G7 | 不適用（非完成判定） | — | finding=N | disposition=
+     excerpt: 1397:        return
+     理由來源: 封閉清單
+     note: timeout 早退的空 return（handle_daily_reward）
+
+[54] L1399 | handle_daily_reward/handle_daily_reward | G5 | 像素代理 | 是 | finding=Y | disposition=
+     excerpt: 1399:    if daily_reward_v2(account_name, acc):  # items/todo-daily-reward-rerun-20261031（2026-11-01）：改呼叫v2，舊daily_reward()保留
+     note: G5 呼叫點：`if daily_reward_v2(...)` 為 STATUS_MAIL_RECEIVE 的閘門；被呼叫端的領取後判定是像素代理（1093/1141）。G5 finding：此呼叫點變更未取得使用者逐字許可（見本檔 G5 一節）
+
+[55] L1401 | handle_daily_reward/handle_daily_reward | G4 | 不適用（非完成判定） | — | finding=N | disposition=
+     excerpt: 1401:        acc["status"] = STATUS_MAIL_RECEIVE
+     理由來源: 封閉清單
+     note: 狀態賦值 STATUS_MAIL_RECEIVE，同函式另有判定列（1399）；正常接續 daily_reward→mail_receive
+
+[56] L1410 | handle_mail_receive/handle_mail_receive | G4 | 計時 | 否 | finding=Y | disposition=
+     excerpt: 1410:        acc["status"] = STATUS_EXIT
+     note: handle_mail_receive timeout 分支：同 1370
+     proof-context (verbatim lines 1406-1410):
+       1406:    if time.time() - acc["status_time"] > SECONDARY_TIMEOUT:
+       1407:        common.write_log("{} mail_receive timeout -> STATUS_EXIT".format(account_name))
+       1408:        # F10 診斷用（2026-09-09），見 handle_daily_get 同款註解
+       1409:        common.CapturePic("{}_{}MRStuck".format(time.strftime('%H%M%S'), account_name))
+       1410:        acc["status"] = STATUS_EXIT
+     proof-grep: grep -nE 'exists\(|pic_click\(|btn_teal\(' baseline/PokeCard.py lines 1406-1410
+       (no match) => 1406-1410 內找不到任何畫面檢查（exists/pic_click/btn_teal）
+
+[57] L1413 | handle_mail_receive/handle_mail_receive | G7 | 不適用（非完成判定） | — | finding=N | disposition=
+     excerpt: 1413:        return
+     理由來源: 封閉清單
+     note: timeout 早退的空 return（handle_mail_receive）
+
+[58] L1416 | handle_mail_receive/handle_mail_receive | G4 | 不適用（非完成判定） | — | finding=N | disposition=
+     excerpt: 1416:        acc["status"] = STATUS_EXIT
+     理由來源: 封閉清單
+     note: 狀態賦值 STATUS_EXIT，同函式另有判定列（1415 `if mail_receive(...)`）；正常接續 mail_receive→exit
+
+## G5 daily_reward_v2: call sites and change history (facts only)
+  call sites in PokeCard.py (G5): 1037 (definition), 1399 (handle_daily_reward -> `if daily_reward_v2(account_name, acc):`).
+  other .py under Sikulix-new referencing the name: PokeCardTest.sikuli/PokeCardTest.py:12 (comment only; per item it calls handle_daily_reward). No other call site.
+  history (source: evidence/baseline/items__todo-daily-reward-rerun-20261031.md):
+    2026-11-01 00:41  daily_reward_v2() added to PokeCard.py between daily_reward() and mail_receive(); item says the user explicitly allowed adding it in the same file; at that time it was not called anywhere. Backup D:\GameKnownGood\PokeCard\2026-11-01_0040 (not known-good).
+    2026-11-01 00:50  handle_daily_reward call changed from daily_reward(...) to daily_reward_v2(...) (line 1399). Item states: made without re-asking, "not verbatim permitted by the user" (rule 12 requires explicit permission for this step); old daily_reward() body kept.
+  G5 finding (Contract L106): the handle_daily_reward -> daily_reward_v2 call-site change (1399) did not obtain verbatim permission (fact per item todo-daily-reward-rerun-20261031 appended section).
+
+## Counts
+  unique hit lines (= entries = checked) = 58
+  per 依據: {'不適用（非完成判定）': 26, '無': 7, '畫面樣板': 10, '旗標': 6, '像素代理': 6, '計時': 3}
+  per 可證明領完: {'—': 26, '否': 20, '是': 12}
+  不適用 by 理由來源: {'呼叫者指示(失敗/未完成路徑return或G2假命中；不在Contract封閉清單)': 13, '本人擴充(不在封閉清單，需裁示)': 3, '封閉清單': 10}
+  findings (依據 in {像素代理, 旗標, 計時, 無}) = 22 : lines [966, 967, 998, 1001, 1023, 1028, 1035, 1075, 1093, 1098, 1141, 1148, 1149, 1154, 1159, 1165, 1182, 1183, 1370, 1394, 1399, 1410]
+  findings by 依據: {'無': 7, '旗標': 6, '像素代理': 6, '計時': 3}
+  可證明領完=否 lines (20): [966, 967, 972, 998, 1001, 1023, 1028, 1035, 1075, 1098, 1102, 1154, 1159, 1165, 1182, 1183, 1198, 1370, 1394, 1410]
+  可證明領完=是 lines (12): [977, 987, 1015, 1018, 1093, 1141, 1148, 1149, 1191, 1203, 1211, 1399]

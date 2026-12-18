@@ -1,0 +1,7 @@
+png_total=379 list=379 scores=379
+sizes:
+    112 1280x720
+    267 1920x1080
+<0.50	-	1280x720	<DROPBOX-ROOT>/Game/Ankulua/0AutoLog/Detail/GirlsFrontlineEnterWhiteNoMissionEnter1.png
+<0.50	-	1280x720	<DROPBOX-ROOT>/Game/Ankulua/0AutoLog/Detail/GirlsFrontlineEnterWhiteNoMissionEnter2.png
+<0.50	-	1280x720	<DROPBOX-ROOT>/Game/Ankulua/0AutoLog/Detail/GirlsFrontlineEnterWhiteNoMissionEnter3.png

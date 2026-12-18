@@ -1,0 +1,5 @@
+CR=0
+BOM head:  23 20 e5
+tail:   \n
+title bytes old=93 new=396 diff=303
+file bytes diff=303

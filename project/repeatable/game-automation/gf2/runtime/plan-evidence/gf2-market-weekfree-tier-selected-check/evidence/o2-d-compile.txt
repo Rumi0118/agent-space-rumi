@@ -1,0 +1,10 @@
+﻿java.exe : console: Failed to install 'org.python.util.JLineConsole': java.nio.charset.UnsupportedCharsetException: cp6
+5001.
+At line:16 char:1
++ & java -cp $jar org.python.util.jython "$sp\compilechk.py" 2>&1 | Tee ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (console: Failed...ption: cp65001.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+console: Failed to install 'org.python.util.JLineConsole': java.nio.charset.UnsupportedCharsetException: cp65001.
+COMPILE OK, chars=32322

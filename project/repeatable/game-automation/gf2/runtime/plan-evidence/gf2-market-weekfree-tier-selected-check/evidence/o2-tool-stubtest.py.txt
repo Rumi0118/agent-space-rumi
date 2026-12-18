@@ -1,0 +1,233 @@
+# -*- coding: utf-8 -*-
+# offline stub behaviour test for MarketEnterFree (no screen, no game). argv: post_src_path S_expected
+import sys, re
+base = r"<USER-HOME>\AppData\Local\Temp\claude\C--ClaudeCode\66231e7a-5661-4eb7-8809-bf4fbd433dba\scratchpad\o1"
+COMMON = r"<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\libs\common.py"
+POST = sys.argv[1]
+S_EXPECT = float(sys.argv[2])
+PRE = base + r"\pre_src.py.txt"
+
+
+def read(p):
+    return open(p).read().replace('\r\n', '\n')
+
+
+def extract_func(src, name):
+    lines = src.split('\n')
+    start = None
+    for i, l in enumerate(lines):
+        if l.startswith('def ' + name + '('):
+            start = i
+            break
+    end = len(lines)
+    for j in range(start + 1, len(lines)):
+        if lines[j].startswith('def '):
+            end = j
+            break
+    return '\n'.join(lines[start:end]) + '\n', start + 1, end
+
+
+res = []
+
+
+def check(label, cond, detail=""):
+    res.append((label, bool(cond)))
+    print("  [%s] %s %s" % ("PASS" if cond else "FAIL", label, detail))
+
+
+class Pat(object):
+    def __init__(self, f):
+        self.f = f
+        self.sim = None
+
+    def similar(self, s):
+        self.sim = s
+        return self
+
+    def __repr__(self):
+        return "Pattern(%s,sim=%s)" % (self.f, self.sim)
+
+
+class Match(object):
+    def __nonzero__(self):
+        return True
+
+    def __repr__(self):
+        return "<Match>"
+
+
+class StubRegion(object):
+    def __init__(self, tag, hit):
+        self.tag = tag
+        self.hit = hit
+        self.calls = []
+
+    def exists(self, pat, sec):
+        self.calls.append((self, pat, sec))
+        if self.hit:
+            return Match()
+        return None
+
+    def __repr__(self):
+        return "<StubRegion %s>" % self.tag
+
+
+def build_env(func_src, log):
+    env = {}
+    env['Pattern'] = Pat
+
+    def write_log(msg, kind=None):
+        log.append(('write_log', msg))
+    env['write_log'] = write_log
+    cs, c_a, c_b = extract_func(read(COMMON), 'detect_stage')
+    exec cs in env
+    rs, r_a, r_b = extract_func(read(COMMON), 'run_flow')
+    exec rs in env
+
+    class Common(object):
+        pass
+    common = Common()
+    common.run_flow = env['run_flow']
+    common.detect_stage = env['detect_stage']
+    env['common'] = common
+    env['MarketEnter'] = lambda: log.append(('MarketEnter',))
+    env['GetRewardClick'] = lambda: log.append(('GetRewardClick',))
+    exec func_src in env
+    return env, common, (c_a, c_b, r_a, r_b)
+
+
+def make_pic_click(log, tab_ret):
+    def pic_click(*args, **kw):
+        log.append(('pic_click', args, tuple(sorted(kw.items()))))
+        tgt = args[0]
+        if isinstance(tgt, Pat) and tgt.f == '1753839451945.png':
+            return Match()
+        if tgt == '1753839474180.png':
+            return Match()
+        return tab_ret
+    return pic_click
+
+
+def run_case(src_path, Item, Selected, Reg, tab_ret, capture=None):
+    log = []
+    fsrc, a, b = extract_func(read(src_path), 'MarketEnterFree')
+    env, common, rng = build_env(fsrc, log)
+    common.pic_click = make_pic_click(log, tab_ret)
+    common.savelog = lambda *a: log.append(('savelog', a))
+    if capture is not None:
+        orig = common.run_flow
+
+        def cap(FLOW, recover):
+            capture['FLOW'] = FLOW
+            return orig(FLOW, recover)
+        common.run_flow = cap
+    if Selected is None and Reg is None:
+        env['MarketEnterFree'](Item)
+    else:
+        env['MarketEnterFree'](Item, Selected, Reg)
+    return log, env, (a, b)
+
+
+ITEM = "1783304109419.png"
+SEL = "sel_tmpl.png"
+_log = []
+_env, _c, rng = build_env('def MarketEnterFree(Item):\n    pass\n', _log)
+print("extracted from common.py: detect_stage lines %d-%d, run_flow lines %d-%d (1-based, end exclusive)" % rng)
+
+
+def tabcalls(log):
+    return [e for e in log if e[0] == 'pic_click' and e[1] and e[1][0] == ITEM]
+
+
+def sl(log):
+    return [e[1] for e in log if e[0] == 'savelog']
+
+
+def claimfind(log):
+    return [e for e in log if e[0] == 'pic_click' and isinstance(e[1][0], Pat) and e[1][0].f == '1753839451945.png']
+
+
+print("case (i): Selected=None, Region=None (post-edit call shape vs current)")
+log, env, ab = run_case(POST, ITEM, None, None, Match())
+tc = tabcalls(log)
+check("(i) tab pic_click args identical to current", len(tc) == 1 and tc[0][1] == (ITEM,) and tc[0][2] == (('delay', 3), ('method', 'wait'), ('sec', 14)), str(tc))
+check("(i) no region key", len(tc) == 1 and not any(k == 'region' for k, v in tc[0][2]))
+
+print("case (vi): Daily call -- pre-edit function vs post-edit function under same stubs")
+logpre, _, abpre = run_case(PRE, ITEM, None, None, Match())
+logpost, _, abpost = run_case(POST, ITEM, None, None, Match())
+
+
+def norm(l):
+    return [repr(e) for e in l if e[0] in ('pic_click', 'savelog', 'MarketEnter', 'GetRewardClick')]
+
+
+check("(vi) full pic_click/savelog/MarketEnter/GetRewardClick sequence identical (pre vs post)", norm(logpre) == norm(logpost), "len=%d/%d" % (len(norm(logpre)), len(norm(logpost))))
+print("   pre-edit sequence: %s" % [x[:100] for x in norm(logpre)])
+print("   function line ranges: pre %s, post %s" % (abpre, abpost))
+
+print("case (ii): Selected given, Region.exists hits")
+reg = StubRegion('R2', True)
+cap = {}
+log, env, ab = run_case(POST, ITEM, SEL, reg, None, capture=cap)
+check("(ii) tab pic_click NOT called", len(tabcalls(log)) == 0)
+check("(ii) probe called once on the passed Region object (same object)", len(reg.calls) == 1 and reg.calls[0][0] is reg)
+check("(ii) probe timeout == 3", len(reg.calls) == 1 and reg.calls[0][2] == 3)
+check("(ii) probe pattern file and similar == S", len(reg.calls) == 1 and reg.calls[0][1].f == SEL and reg.calls[0][1].sim is not None and abs(reg.calls[0][1].sim - S_EXPECT) < 1e-9, str(reg.calls[0][1]) if reg.calls else "")
+reg_b = StubRegion('R2b', True)
+log_b = []
+fsrc, a, b = extract_func(read(POST), 'MarketEnterFree')
+env_b, common_b, _ = build_env(fsrc, log_b)
+common_b.pic_click = make_pic_click(log_b, None)
+common_b.savelog = lambda *a: log_b.append(('savelog', a))
+cap_b = {}
+orig_b = common_b.run_flow
+
+
+def cap_run(FLOW, recover):
+    cap_b['FLOW'] = FLOW
+    return orig_b(FLOW, recover)
+
+
+common_b.run_flow = cap_run
+env_b['MarketEnterFree'](ITEM, SEL, reg_b)
+act_ret = cap_b['FLOW'][0]['action']()
+check("(ii) Enter_ItemTab action return value is truthy", bool(act_ret), repr(act_ret))
+check("(ii) ClaimFree called (find on 1753839451945.png)", len(claimfind(log)) >= 1)
+check("(ii) GetRewardClick called", any(e[0] == 'GetRewardClick' for e in log))
+check("(ii) final savelog == Complete market daily buy", len(sl(log)) > 0 and sl(log)[-1][-1] == 'Complete market daily buy', str(sl(log)))
+check("(ii) recover (MarketEnter) called exactly once", len([e for e in log if e[0] == 'MarketEnter']) == 1)
+
+print("case (iii): Selected given, probe misses, pic_click true")
+reg = StubRegion('R3', False)
+log, env, ab = run_case(POST, ITEM, SEL, reg, Match())
+tc = tabcalls(log)
+kw = dict(tc[0][2]) if tc else {}
+check("(iii) probe called once, timeout 3", len(reg.calls) == 1 and reg.calls[0][2] == 3)
+check("(iii) pic_click once with region=<same Region>, method=wait, sec=14, delay=3", len(tc) == 1 and kw.get('region') is reg and kw.get('method') == 'wait' and kw.get('sec') == 14 and kw.get('delay') == 3, str(tc))
+check("(iii) ClaimFree called", len(claimfind(log)) >= 1)
+check("(iii) final savelog == Complete market daily buy", len(sl(log)) > 0 and sl(log)[-1][-1] == 'Complete market daily buy')
+
+print("case (iv): check lambdas always False")
+fl = cap_b['FLOW']
+check("(iv) Enter_ItemTab check() is False", fl[0]['check']() is False)
+check("(iv) ClaimFree check() is False", fl[1]['check']() is False)
+post_func = extract_func(read(POST), 'MarketEnterFree')[0]
+check("(iv) source: Enter_ItemTab check is 'lambda: False'", re.search(r'"name": "Enter_ItemTab",[^}]*?"check": lambda: False', post_func, re.S) is not None)
+
+print("case (v): probe misses and pic_click returns None (Failed)")
+reg = StubRegion('R5', False)
+log, env, ab = run_case(POST, ITEM, SEL, reg, None)
+check("(v) final savelog == No free items found.", len(sl(log)) > 0 and sl(log)[-1][-1] == 'No free items found.', str(sl(log)))
+check("(v) ClaimFree NOT called", len(claimfind(log)) == 0 and not any(e[0] == 'GetRewardClick' for e in log))
+check("(v) tab pic_click got region=<same Region>", len(tabcalls(log)) == 1 and dict(tabcalls(log)[0][2]).get('region') is reg)
+
+print("source facts on post-edit function")
+check("method=\"wait\" kept and no method=\"exist\"", 'method="wait"' in post_func and 'method="exist"' not in post_func)
+check("probe is a Region method call (.exists on the passed region), not a global exists(", '.exists(' in post_func and re.search(r'(?<![.\w])exists\(', post_func) is None)
+
+n = len(res)
+p = len([1 for x in res if x[1]])
+print("")
+print("SUMMARY: %d/%d checks passed" % (p, n))
+sys.exit(0 if p == n else 1)

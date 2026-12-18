@@ -1,0 +1,32 @@
+﻿# O2 P1 與 Jython 前後比對（2026-10-09；QA 第 3 輪 D3 補記，第二版）
+更正：第一版補跑（及先前 O2 當下的 compile／stub）把 GF2.py 完整路徑放在 Jython 的 argv，命令列因此含 'GF2.sikuli\GF2.py'，與 Contract O1(10)『命令列為中性名稱』不符；當時 P1 檢查（Hits）是在 Jython 執行前後各查一次，執行期間未查，所以沒有違反實際的 P1 保護（那些短命 JVM 已結束），但不符合手法要求。本版改傳中性檔名複本 target_module_copy.txt（sha256 與 GF2.py 相同），並在 Jython 執行期間同時查 P1。
+O2 寫入當下的 P1 輸出未留存；O2 寫入前已於同一命令序列確認 0 筆（transcript），本檔為補跑的可重現記錄。
+## 前
+1988 java.exe "C:\Program Files (x86)\Java\jre1.8.0_503\bin\java.exe" -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsik
+4352 cmd.exe "C:\Windows\system32\cmd.exe" /c "<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\S
+11448 cmd.exe C:\Windows\system32\cmd.exe /d /s /c ""<USER-HOME>\AppData\Local\Packages\Claude_pzs8sxrjxfjjc\
+14088 java.exe "C:\Program Files (x86)\Java\jre1.8.0_503\bin\java.exe" -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsik
+15324 cmd.exe C:\Windows\System32\cmd.exe /d /s /c ""C:\Windows\System32\chcp.com" 65001 >nul & "C:\Windows\System
+19200 java.exe java  -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsikuli.FromCommandLine -jar "D:\Dropbox\ImageShare\Dr
+20196 cmd.exe "C:\Windows\system32\cmd.exe" /c "<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\S
+20900 java.exe java  -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsikuli.FromCommandLine -jar "D:\Dropbox\ImageShare\Dr
+21284 cmd.exe C:\Windows\system32\cmd.exe /d /s /c ""C:\Program Files (x86)\Google\Chrome Remote Desktop\154.0.803
+P1 命中數 = 0
+## Jython 指令列
+java -Xmx256m -Dfile.encoding=UTF-8 -cp "<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar" org.python.util.jython "<USER-HOME>\AppData\Local\Temp\claude\C--ClaudeCode\66231e7a-5661-4eb7-8809-bf4fbd433dba\scratchpad\o2\stubtest_neutral.py" "<USER-HOME>\AppData\Local\Temp\claude\C--ClaudeCode\66231e7a-5661-4eb7-8809-bf4fbd433dba\scratchpad\o2\target_module_copy.txt"
+## 執行期間（Jython PID 16948）
+16948 java cmdline contains GF2: False
+執行期間 P1 命中數 = 0
+jython exit code = (Start-Process 未回傳 ExitCode；以輸出末行 "FAIL count = 0" 與 COMPILE OK 作為成功依據)
+## 後
+1988 java.exe "C:\Program Files (x86)\Java\jre1.8.0_503\bin\java.exe" -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsik
+4352 cmd.exe "C:\Windows\system32\cmd.exe" /c "<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\S
+11448 cmd.exe C:\Windows\system32\cmd.exe /d /s /c ""<USER-HOME>\AppData\Local\Packages\Claude_pzs8sxrjxfjjc\
+14088 java.exe "C:\Program Files (x86)\Java\jre1.8.0_503\bin\java.exe" -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsik
+15324 cmd.exe C:\Windows\System32\cmd.exe /d /s /c ""C:\Windows\System32\chcp.com" 65001 >nul & "C:\Windows\System
+19200 java.exe java  -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsikuli.FromCommandLine -jar "D:\Dropbox\ImageShare\Dr
+20196 cmd.exe "C:\Windows\system32\cmd.exe" /c "<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\S
+20900 java.exe java  -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsikuli.FromCommandLine -jar "D:\Dropbox\ImageShare\Dr
+21284 cmd.exe C:\Windows\system32\cmd.exe /d /s /c ""C:\Program Files (x86)\Google\Chrome Remote Desktop\154.0.803
+P1 命中數 = 0
+## 與排程器互動：Jython 用 sikulix.jar 起短命 java；game-scheduler.ps1:254 Stop-GameScripts 以 CommandLine -like '*sikulix*' 殺 java，但只由手動 Stop 按鈕觸發（:547），測試期間無人按；:95 Test-GameRunning 只比對 *GF2.sikuli*／*GF2.bat*，不命中。見 o1-8-scheduler-lines.txt。

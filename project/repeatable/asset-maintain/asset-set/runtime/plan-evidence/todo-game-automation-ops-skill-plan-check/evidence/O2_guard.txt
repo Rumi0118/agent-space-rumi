@@ -1,0 +1,4 @@
+$ [ "$(sha256sum TODO.md | cut -d' ' -f1)" = "4e1aeb44aa20271099ec4521fb6b525ff320b656dde712cd8563352e7189cd9d" ] && cp "$SC/todo-staging.md" TODO.md && sha256sum TODO.md
+be555180beb438422bb05b59d0ddd4940bd2304ba21936ea7aec7a1a794fdf53 *TODO.md
+exit=0
+staging sha256: be555180beb438422bb05b59d0ddd4940bd2304ba21936ea7aec7a1a794fdf53 *-

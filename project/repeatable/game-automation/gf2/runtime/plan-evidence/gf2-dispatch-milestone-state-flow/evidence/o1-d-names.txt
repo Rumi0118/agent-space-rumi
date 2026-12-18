@@ -1,0 +1,42 @@
+### d names（執行於 2026-10-18 00:04:20，cwd=Sikulix-new）
+## d1 Pattern — 匯入來源 GF2.py:14 'from sikuli import *'；GF2.py 內既有用法：
+14:    from sikuli import *
+41:SpecialRepeatPage = Pattern("1787936062134.png").similar(0.80)
+59:    if (common.pic_click(Pattern("1753836960206.png").similar(0.80), sec=0, method="exist", delay=3)):
+68:    if (exists(Pattern("1734311968999.png").similar(0.80))):
+## d2 exists — 同上匯入；既有用法：
+68:    if (exists(Pattern("1734311968999.png").similar(0.80))):
+71:            if (exists("1753836463116.png",10)):
+73:            if (not exists("1758330873564.png")):
+78:            if (exists("1722237985536.png",10)):
+## d3 sleep：
+87:        sleep(3)
+93:                sleep(1)
+121:    sleep(25)
+124:    sleep(14)
+## d4 time — GF2.py:4 import os,time；既有用法：
+    import os,time
+138:    common.CapturePic(str(time.strftime('%H%M%S'))+"_FinishBattle Fail")
+177:            common.CapturePic(str(time.strftime('%H%M%S'))+"_EnterPageError")
+244:        common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchPageIn")
+## d5 common.write_log — GF2.py:11 import common；定義：
+    import common
+92:def write_log(message=None, level="normal"):
+83:                common.write_log("doubleClick game icon error")
+258:        common.write_log("[LivingRoom] dispatch confirm guard: not found after 2 tries, skip", "detail")
+506:        common.write_log("Failed to recognize any number")
+## d6 common.CapturePic 定義：
+199:def CapturePic(item):
+138:    common.CapturePic(str(time.strftime('%H%M%S'))+"_FinishBattle Fail")
+177:            common.CapturePic(str(time.strftime('%H%M%S'))+"_EnterPageError")
+244:        common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchPageIn")
+## d7 common.run_flow 定義：
+733:def detect_stage(FLOW):
+748:def run_flow(FLOW, recover):
+340:    if common.run_flow(FLOW, lambda: MarketEnter()):
+## 其他新程式碼會用到（非 7 項，附帶）hover/wheel/Location/WHEEL_DOWN 來自 from sikuli import *（GF2.py:14）：
+251:                hover(Location(960, 560))
+252:                wheel(WHEEL_DOWN, 3)
+379:    hover("1763979559273.png")
+388:    hover("1763979559273.png")
+743:        hover("1764209475305.png")

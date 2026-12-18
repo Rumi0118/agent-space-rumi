@@ -1,0 +1,317 @@
+11:43:48_[pic_click][exist] Not Found: 1758791257304.png
+11:43:49_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+11:43:54_OpenRemote ClickRemote
+11:43:56_[pic_click][wait] Found: <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_icon-1.png
+11:44:09_[pic_click][exist] Not Found: <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\1756267837785-1.png
+11:44:11_[pic_click][exist] Found: <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+11:44:11_OpenRemote Click-ASUS-BX303U
+11:44:16_[pic_click] Click ignoe random cause offset
+11:44:17_[pic_click][exist] Found: P(<DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+11:44:20_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+11:44:57_[pic_click][exist] Found: 1753836816430.png
+11:45:01_[pic_click][exist] Found: 1722237985536.png
+11:45:03_[pic_click][exist] Not Found: 1753836949990.png
+11:45:04_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+11:45:06_[pic_click][exist] Not Found: 1753836972243.png
+11:45:11_[pic_click][exist] Not Found: 1753836816430.png
+11:45:12_[pic_click][exist] Not Found: 1722237985536.png
+11:45:14_[pic_click][exist] Not Found: 1753836949990.png
+11:45:15_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+11:45:17_[pic_click][exist] Not Found: 1753836972243.png
+11:45:30_[pic_click][exist] Found: 1753836816430.png
+11:45:32_[pic_click][exist] Not Found: 1722237985536.png
+11:45:36_[pic_click][exist] Found: 1753836949990.png
+11:45:40_[pic_click][exist] Found: 1753836949990.png
+11:45:55_[pic_click][exist] Not Found: 1753837175128.png
+11:45:57_[pic_click][exist] Not Found: 1753840890885.png
+11:45:58_[pic_click][exist] Not Found: 1754361946024.png
+11:45:59_[pic_click][exist] Not Found: 1765280699141.png
+11:46:00_[pic_click][exist] Not Found: 1758791257304.png
+11:46:01_[pic_click][exist] Not Found: 1753837333869.png
+11:46:03_[pic_click][exist] Not Found: 1753947942083.png
+11:46:04_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+11:46:05_[pic_click][exist] Not Found: 1753837222969.png
+11:46:07_[pic_click][exist] Not Found: 1753839090102.png
+11:46:08_[pic_click][exist] Not Found: 1766018300684.png
+11:46:09_[pic_click][exist] Not Found: 1753838850004.png
+11:46:10_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+11:46:15_[pic_click][exist] Found: 1754359428680.png
+11:46:25_[pic_click] Click ignoe random cause offset
+11:46:26_[pic_click][wait] Found: P(1764308585107.png) S: 0.8 T: 1031,-16
+11:46:27_[pic_click][exist] Not Found: 1758791257304.png
+11:46:27_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+11:46:30_OpenRemote already open
+11:46:32_[pic_click][exist] Not Found: <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+11:46:32_[pic_click] Click ignoe random cause offset
+11:46:33_[pic_click][exist] Found: P(<DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+11:46:35_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+11:46:40_[pic_click][exist] Not Found: 1753836949990.png
+11:46:42_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+11:46:43_[pic_click][exist] Not Found: 1753836972243.png
+11:46:58_[pic_click][exist] Not Found: 1753837175128.png
+11:47:00_[pic_click][exist] Not Found: 1753840890885.png
+11:47:01_[pic_click][exist] Not Found: 1754361946024.png
+11:47:02_[pic_click][exist] Not Found: 1765280699141.png
+11:47:03_[pic_click][exist] Not Found: 1758791257304.png
+11:47:04_[pic_click][exist] Not Found: 1753837333869.png
+11:47:08_[pic_click][exist] Found: 1753947942083.png
+11:47:09_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+11:47:11_[pic_click][exist] Not Found: 1753837222969.png
+11:47:12_[pic_click][exist] Not Found: 1753839090102.png
+11:47:14_[pic_click][exist] Not Found: 1766018300684.png
+11:47:15_[pic_click][exist] Not Found: 1753838850004.png
+11:47:19_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+11:47:21_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\GF2_GF2Send_2026-10-18_Log.txt detected.
+11:47:33_[pic_click][exist] Not Found: 1758791257304.png
+11:47:38_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+11:47:44_[pic_click][exist] Found: 1754359428680.png
+11:47:51_[pic_click] Click ignoe random cause offset
+11:47:52_[pic_click][wait] Found: P(1764308797771.png) S: 0.7 T: 243,126
+11:47:59_[pic_click][exist] Found: 1753837175128.png
+11:48:01_[pic_click][exist] Not Found: 1753840890885.png
+11:48:03_[pic_click][exist] Not Found: 1754361946024.png
+11:48:05_[pic_click][exist] Not Found: 1765280699141.png
+11:48:06_[pic_click] Click ignoe random cause offset
+11:48:07_[pic_click][wait] Found: P(1764308797771.png) S: 0.7 T: 242,68
+11:48:13_[pic_click][wait] Found: 1764433355552.png
+11:48:17_[pic_click][wait] Found: 1764433372881.png
+11:48:17_[pic_click] Click ignoe random cause offset
+11:48:18_[pic_click][wait] Found: P(1764308797771.png) S: 0.7 T: 141,245
+11:48:25_[pic_click] Click ignoe random cause offset
+11:48:26_[pic_click][wait] Found: P(1764308797771.png) S: 0.7 T: 141,245
+11:48:28_check ClosePopupAfterReward
+11:48:28_check GetReward
+11:48:28_check ClaimAfterScroll
+11:48:28_check ClosePopupAfterScroll
+11:48:28_check ScrollDiag
+11:48:28_check ProbeAfterClaim
+11:48:29_check Claim
+11:48:29_check ClosePopupAfterOpen
+11:48:29_check OpenMilestone
+11:48:29_unknown stage
+11:48:29_check ClosePopupAfterReward
+11:48:29_check GetReward
+11:48:29_check ClaimAfterScroll
+11:48:29_check ClosePopupAfterScroll
+11:48:29_check ScrollDiag
+11:48:29_check ProbeAfterClaim
+11:48:29_check Claim
+11:48:29_check ClosePopupAfterOpen
+11:48:29_check OpenMilestone
+11:48:29_unknown after recover, start from step 0
+11:48:29_run OpenMilestone
+11:48:30_[pic_click] Click ignoe random cause offset
+11:48:31_[pic_click][wait] Found: P(1764309017387.png) S: 0.7 T: 31,49
+11:48:31_run ClosePopupAfterOpen
+11:48:34_run Claim
+11:48:45_[pic_click][exist] Not Found: 1764694778770.png
+11:48:45_run ProbeAfterClaim
+11:48:46_run ScrollDiag
+11:48:46_run ClosePopupAfterScroll
+11:48:47_run ClaimAfterScroll
+11:48:47_run GetReward
+11:49:02_[pic_click][exist] Not Found: 1753837175128.png
+11:49:03_[pic_click][exist] Not Found: 1753840890885.png
+11:49:05_[pic_click][exist] Not Found: 1754361946024.png
+11:49:06_[pic_click][exist] Not Found: 1765280699141.png
+11:49:06_run ClosePopupAfterReward
+11:49:08_check ClosePopupAfterReward
+11:49:08_check GetReward
+11:49:08_check ClaimAfterScroll
+11:49:08_check ClosePopupAfterScroll
+11:49:08_check ScrollDiag
+11:49:08_check ProbeAfterClaim
+11:49:08_check Claim
+11:49:08_check ClosePopupAfterOpen
+11:49:08_check OpenMilestone
+11:49:08_unknown stage
+11:49:08_check ClosePopupAfterReward
+11:49:08_check GetReward
+11:49:08_check ClaimAfterScroll
+11:49:08_check ClosePopupAfterScroll
+11:49:08_check ScrollDiag
+11:49:08_check ProbeAfterClaim
+11:49:08_check Claim
+11:49:08_check ClosePopupAfterOpen
+11:49:08_check OpenMilestone
+11:49:08_unknown after recover, start from step 0
+11:49:08_run OpenMilestone
+11:49:09_[pic_click] Click ignoe random cause offset
+11:49:10_[pic_click][wait] Found: P(1764309017387.png) S: 0.7 T: 139,49
+11:49:11_run ClosePopupAfterOpen
+11:49:12_run Claim
+11:49:23_[pic_click][exist] Not Found: 1764694778770.png
+11:49:23_run ProbeAfterClaim
+11:49:25_run ScrollDiag
+11:49:25_run ClosePopupAfterScroll
+11:49:26_run ClaimAfterScroll
+11:49:26_run GetReward
+11:49:42_[pic_click][exist] Not Found: 1753837175128.png
+11:49:43_[pic_click][exist] Not Found: 1753840890885.png
+11:49:45_[pic_click][exist] Not Found: 1754361946024.png
+11:49:46_[pic_click][exist] Not Found: 1765280699141.png
+11:49:46_run ClosePopupAfterReward
+11:49:47_check ClosePopupAfterReward
+11:49:47_check GetReward
+11:49:47_check ClaimAfterScroll
+11:49:47_check ClosePopupAfterScroll
+11:49:47_check ScrollDiag
+11:49:47_check ProbeAfterClaim
+11:49:47_check Claim
+11:49:47_check ClosePopupAfterOpen
+11:49:47_check OpenMilestone
+11:49:47_unknown stage
+11:49:48_check ClosePopupAfterReward
+11:49:48_check GetReward
+11:49:48_check ClaimAfterScroll
+11:49:48_check ClosePopupAfterScroll
+11:49:48_check ScrollDiag
+11:49:48_check ProbeAfterClaim
+11:49:48_check Claim
+11:49:48_check ClosePopupAfterOpen
+11:49:48_check OpenMilestone
+11:49:48_unknown after recover, start from step 0
+11:49:48_run OpenMilestone
+11:49:48_[pic_click] Click ignoe random cause offset
+11:49:49_[pic_click][wait] Found: P(1764309017387.png) S: 0.7 T: 247,49
+11:49:49_run ClosePopupAfterOpen
+11:49:51_run Claim
+11:50:02_[pic_click][exist] Not Found: 1764694778770.png
+11:50:02_run ProbeAfterClaim
+11:50:03_run ScrollDiag
+11:50:04_run ClosePopupAfterScroll
+11:50:05_run ClaimAfterScroll
+11:50:05_run GetReward
+11:50:19_[pic_click][exist] Not Found: 1753837175128.png
+11:50:21_[pic_click][exist] Not Found: 1753840890885.png
+11:50:22_[pic_click][exist] Not Found: 1754361946024.png
+11:50:23_[pic_click][exist] Not Found: 1765280699141.png
+11:50:23_run ClosePopupAfterReward
+11:50:24_check ClosePopupAfterReward
+11:50:24_check GetReward
+11:50:24_check ClaimAfterScroll
+11:50:24_check ClosePopupAfterScroll
+11:50:24_check ScrollDiag
+11:50:24_check ProbeAfterClaim
+11:50:24_check Claim
+11:50:25_check ClosePopupAfterOpen
+11:50:25_check OpenMilestone
+11:50:25_unknown stage
+11:50:25_check ClosePopupAfterReward
+11:50:25_check GetReward
+11:50:25_check ClaimAfterScroll
+11:50:25_check ClosePopupAfterScroll
+11:50:25_check ScrollDiag
+11:50:25_check ProbeAfterClaim
+11:50:25_check Claim
+11:50:25_check ClosePopupAfterOpen
+11:50:25_check OpenMilestone
+11:50:25_unknown after recover, start from step 0
+11:50:25_run OpenMilestone
+11:50:25_[pic_click] Click ignoe random cause offset
+11:50:26_[pic_click][wait] Found: P(1764309017387.png) S: 0.7 T: 355,49
+11:50:27_run ClosePopupAfterOpen
+11:50:28_run Claim
+11:50:39_[pic_click][exist] Not Found: 1764694778770.png
+11:50:39_run ProbeAfterClaim
+11:50:40_[LivingRoom] dispatch popup found at after-claim
+11:50:40_[pic_click] Click ignoe random cause offset
+11:50:41_[pic_click][wait] Found: P(gf2-itemdetail-title.png) S: 0.9 T: 883,0
+11:50:43_run ScrollDiag
+11:50:46_run ClosePopupAfterScroll
+11:50:47_run ClaimAfterScroll
+11:50:51_[pic_click][exist] Found: 1764694778770.png
+11:50:51_run GetReward
+11:50:55_[pic_click][exist] Found: 1753837175128.png
+11:50:57_[pic_click][exist] Not Found: 1753840890885.png
+11:50:58_[pic_click][exist] Not Found: 1754361946024.png
+11:51:00_[pic_click][exist] Not Found: 1765280699141.png
+11:51:00_run ClosePopupAfterReward
+11:51:03_[pic_click][exist] Not Found: 1758791257304.png
+11:51:04_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+11:51:07_OpenRemote already open
+11:51:08_[pic_click][exist] Not Found: <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+11:51:08_[pic_click] Click ignoe random cause offset
+11:51:09_[pic_click][exist] Found: P(<DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+11:51:12_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+11:51:17_[pic_click][exist] Not Found: 1753836949990.png
+11:51:18_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+11:51:20_[pic_click][exist] Not Found: 1753836972243.png
+11:51:34_[pic_click][exist] Not Found: 1753837175128.png
+11:51:36_[pic_click][exist] Not Found: 1753840890885.png
+11:51:37_[pic_click][exist] Not Found: 1754361946024.png
+11:51:38_[pic_click][exist] Not Found: 1765280699141.png
+11:51:39_[pic_click][exist] Not Found: 1758791257304.png
+11:51:44_[pic_click][exist] Found: 1753837333869.png
+11:51:45_[pic_click][exist] Not Found: 1753947942083.png
+11:51:47_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+11:51:48_[pic_click][exist] Not Found: 1753837222969.png
+11:51:49_[pic_click][exist] Not Found: 1753839090102.png
+11:51:51_[pic_click][exist] Not Found: 1766018300684.png
+11:51:53_[pic_click][exist] Not Found: 1753838850004.png
+11:51:54_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+11:51:58_OpenRemote already open
+11:52:00_[pic_click][exist] Not Found: <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+11:52:00_[pic_click] Click ignoe random cause offset
+11:52:01_[pic_click][exist] Found: P(<DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+11:52:04_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+11:52:10_[pic_click][exist] Not Found: 1753836949990.png
+11:52:11_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+11:52:13_[pic_click][exist] Not Found: 1753836972243.png
+11:52:28_[pic_click][exist] Not Found: 1753837175128.png
+11:52:30_[pic_click][exist] Not Found: 1753840890885.png
+11:52:32_[pic_click][exist] Not Found: 1754361946024.png
+11:52:34_[pic_click][exist] Not Found: 1765280699141.png
+11:52:39_[pic_click][exist] Found: 1758791257304.png
+11:52:41_[pic_click][exist] Not Found: 1753837333869.png
+11:52:43_[pic_click][exist] Not Found: 1753947942083.png
+11:52:44_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+11:52:46_[pic_click][exist] Not Found: 1753837222969.png
+11:52:47_[pic_click][exist] Not Found: 1753839090102.png
+11:52:49_[pic_click][exist] Not Found: 1766018300684.png
+11:52:58_[pic_click][exist] Not Found: 1753838850004.png
+11:53:01_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+11:53:07_[pic_click][wait] Found: 1767585021413.png
+11:53:36_[pic_click][wait] Found: 1767585456836.png
+11:53:50_[pic_click][exist] Not Found: 1753837175128.png
+11:53:52_[pic_click][exist] Not Found: 1753840890885.png
+11:53:53_[pic_click][exist] Not Found: 1754361946024.png
+11:53:55_[pic_click][exist] Not Found: 1765280699141.png
+11:53:59_[pic_click][wait] Found: 1767585524934.png
+11:54:04_[pic_click] Click ignoe random cause offset
+11:54:05_[pic_click][exist] Found: P(1767586701821.png) S: 0.7 T: -144,64
+11:54:17_[pic_click][wait] Found: 1767585566999.png
+11:54:18_[pic_click][exist] Not Found: 1758791257304.png
+11:54:19_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+11:54:22_OpenRemote already open
+11:54:23_[pic_click][exist] Not Found: <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+11:54:23_[pic_click] Click ignoe random cause offset
+11:54:24_[pic_click][exist] Found: P(<DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+11:54:27_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+11:54:32_[pic_click][exist] Not Found: 1753836949990.png
+11:54:34_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+11:54:35_[pic_click][exist] Not Found: 1753836972243.png
+11:54:50_[pic_click][exist] Not Found: 1753837175128.png
+11:54:52_[pic_click][exist] Not Found: 1753840890885.png
+11:54:54_[pic_click][exist] Not Found: 1754361946024.png
+11:54:55_[pic_click][exist] Not Found: 1765280699141.png
+11:55:00_[pic_click][exist] Found: 1758791257304.png
+11:55:02_[pic_click][exist] Not Found: 1753837333869.png
+11:55:03_[pic_click][exist] Not Found: 1753947942083.png
+11:55:05_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+11:55:06_[pic_click][exist] Not Found: 1753837222969.png
+11:55:07_[pic_click][exist] Not Found: 1753839090102.png
+11:55:08_[pic_click][exist] Not Found: 1766018300684.png
+11:55:10_[pic_click][exist] Not Found: 1753838850004.png
+11:55:14_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+11:55:22_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt deleted.
+11:56:04_[pic_click][exist] Not Found: 1758791257304.png
+11:56:08_[pic_click][exist] Found: P(1763977167769.png) S: 0.9
+11:56:13_[pic_click][wait] Found: 1753847651417.png
+11:56:18_[pic_click][wait] Found: 1753847669792.png
+11:56:22_[pic_click][wait] Found: 1753847686627.png
+11:56:26_[pic_click][wait] Found: 1753847699925.png
+11:56:31_[pic_click][wait] Found: 1753847720061.png
+11:56:33_[pic_click] Click ignoe random cause offset
+11:56:34_[pic_click][wait] Found: P(<DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-3.png) S: 0.7 T: 133,4
+11:56:34_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt deleted.

@@ -1,0 +1,7 @@
+== O2(a) atomic guard+write 2026-10-14 19:37:44 ==
+command: [ "$(sha256sum TODO.md | cut -d' ' -f1)" = "04db665fb463dc8e4cdf6b396f7f0f5456a92291349d34f44eb40a320d2f8fc3" ] && cp "$S" TODO.md && sha256sum TODO.md
+--- output ---
+df83dc37f5abce10df911e019b272958fb8e8555380f1f677d5797c806f9d286 *TODO.md
+exit status of guarded command: 0
+staging sha256: df83dc37f5abce10df911e019b272958fb8e8555380f1f677d5797c806f9d286
+TODO.md sha256 now: df83dc37f5abce10df911e019b272958fb8e8555380f1f677d5797c806f9d286

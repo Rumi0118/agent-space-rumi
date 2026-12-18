@@ -1,0 +1,12 @@
+### before
+COMPILE_OK
+### after
+COMPILE_OK
+### negative control (bad indent on line 253)
+Traceback (most recent call last):
+  File "<LEGACY-BACKUP-REPO>/plans/gf2-dispatch-scroll-diagnostic-frame/evidence/jy_compile.py", line 4, in <module>
+    compile(open(f, 'rb').read(), f, 'exec')
+  File "<USER-HOME>/AppData/Local/Temp/claude/C--ClaudeCode/8f9207fe-4cbc-4a32-8223-61a6122947a7/scratchpad/GF2_badindent.py", line 254
+    common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchScroll")
+    ^
+SyntaxError: mismatched input '' expecting EOF

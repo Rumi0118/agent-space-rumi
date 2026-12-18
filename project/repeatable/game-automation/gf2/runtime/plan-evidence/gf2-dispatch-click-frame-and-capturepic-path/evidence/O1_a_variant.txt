@@ -1,0 +1,20 @@
+## 指令腳本 O1_a_variant.sh 原文
+cd "/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new"
+echo '# (a) variant: single backslash pattern (Detail followed by one literal backslash)'
+grep -rnF --include=*.py -e 'Detail\' . | grep -v '/_archived/'
+echo '# (a) variant 2: ERE, matches Detail then one-or-more backslashes'
+grep -rnE --include=*.py 'Detail\\+' . | grep -v '/_archived/'
+
+## 原輸出
+# (a) variant: single backslash pattern (Detail followed by one literal backslash)
+./Ankulua.sikuli/Ankulua.py:29:        New_spath = str(common.LogPath) + "Detail\\" + str(content) + ".png"
+./Bahamut.sikuli/Bahamut.py:29:        New_spath = str(common.LogPath) + "Detail\\" + str(content) + ".png"
+./EBFixTest.sikuli/EBFixTest.py:17:BATTLE_TAB_SHOT = r"<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\171948_account1EBStuck.png"
+./EBFixTest.sikuli/EBFixTest.py:18:HOME_SHOT = r"<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\171917_account1EBStuck.png"
+./RebootV4.sikuli/RebootV4.py:36:        New_spath = str(common.LogPath)+ "Detail\\" + str(content)+ ".png"
+# (a) variant 2: ERE, matches Detail then one-or-more backslashes
+./Ankulua.sikuli/Ankulua.py:29:        New_spath = str(common.LogPath) + "Detail\\" + str(content) + ".png"
+./Bahamut.sikuli/Bahamut.py:29:        New_spath = str(common.LogPath) + "Detail\\" + str(content) + ".png"
+./EBFixTest.sikuli/EBFixTest.py:17:BATTLE_TAB_SHOT = r"<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\171948_account1EBStuck.png"
+./EBFixTest.sikuli/EBFixTest.py:18:HOME_SHOT = r"<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\171917_account1EBStuck.png"
+./RebootV4.sikuli/RebootV4.py:36:        New_spath = str(common.LogPath)+ "Detail\\" + str(content)+ ".png"

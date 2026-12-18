@@ -1,0 +1,14 @@
+diff --git a/Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py b/Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py
+index d96488d..5396ead 100644
+--- a/Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py
++++ b/Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py
+@@ -36 +36 @@ semaphore_file = os.path.join(LogPath, "RemoteRun_lock.txt")
+-SpecialEndDate1 = datetime.date(2026, 9,17)
++SpecialEndDate1 = datetime.date(2026,10, 7)
+@@ -40,3 +40,3 @@ SpecialEnter2Enable = True
+-SpecialEnter2 = "1787936046369.png"
+-SpecialRepeatPage = "1787936062134.png"
+-SpecialRepeatEnter = "1787936073972.png"
++SpecialEnter2 = "1789703642925.png"
++SpecialRepeatPage = Pattern("1787936062134.png").similar(0.80)
++SpecialRepeatEnter = "1789703678429.png"

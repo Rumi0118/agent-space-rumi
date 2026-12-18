@@ -1,0 +1,14 @@
+﻿# O2(b) Jython compile (facts), 2026-10-22 18:02:41
+java: C:\Program Files (x86)\Common Files\Oracle\Java\java8path\java.exe
+Game launcher: SKL\PokeCard.bat -> SKL\runsikulix.cmd -r ..\PokeCard.sikuli -> java -jar %SIKULIX_HOME%sikulix.jar (SIKULIX_HOME = SKL\ dir) => SKL\sikulix.jar (2018-04-10, sha256 a8cb6cd4...92b6)
+Other jar: Sikulix-new\sikulix.jar (2015-10-08, sha256 212c6542...a020)
+--- jar: <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\sikulix.jar
+cmd: java -cp <jar> org.python.util.jython compile_check.py <PokeCard.py>
+console: Failed to install 'org.python.util.JLineConsole': java.nio.charset.UnsupportedCharsetException: cp65001.
+console: Failed to install 'org.python.util.JLineConsole': java.nio.charset.UnsupportedCharsetException: cp65001.
+COMPILE OK <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\PokeCard.sikuli\PokeCard.py jython=2.7b3 (default:e81256215fb0, Aug 4 2014, 02:39:51) 
+--- jar: <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar
+cmd: java -cp <jar> org.python.util.jython compile_check.py <PokeCard.py>
+console: Failed to install 'org.python.util.JLineConsole': java.nio.charset.UnsupportedCharsetException: cp65001.
+console: Failed to install 'org.python.util.JLineConsole': java.nio.charset.UnsupportedCharsetException: cp65001.
+COMPILE OK <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\PokeCard.sikuli\PokeCard.py jython=2.7.1 (default:0df7adb1b397, Jun 30 2017, 19:02:43) 

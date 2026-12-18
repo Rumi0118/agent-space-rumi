@@ -1,0 +1,22 @@
+# offline: Finder on saved screenshots only (no screen / no remote)
+from sikuli import *
+base = r"<USER-HOME>\AppData\Local\Temp\claude\C--ClaudeCode\66231e7a-5661-4eb7-8809-bf4fbd433dba\scratchpad\o1"
+shots = ["s_1001_tier","s_1004_tier","s_1004_landing","s_1005_rdp","s_1005_landing","s_1005_period","s_1006_landing"]
+tmpls = ["t_tier","t_period","t_quality"]
+out = open(base + r"\match21_result.txt", "w")
+for s in shots:
+    for t in tmpls:
+        try:
+            f = Finder(base + "\\" + s + ".png")
+            f.findAll(Pattern(base + "\\" + t + ".png").similar(0.45))
+            res = []
+            while f.hasNext():
+                m = f.next()
+                res.append((m.getScore(), m.getX(), m.getY()))
+            res.sort(reverse=True)
+            top = ["%.3f@(%d,%d)" % r for r in res[:4]]
+            out.write("%s | %s | n=%d | %s\n" % (s, t, len(res), "  ".join(top)))
+        except Exception, e:
+            out.write("%s | %s | ERROR %s\n" % (s, t, e))
+        out.flush()
+out.close()

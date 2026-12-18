@@ -1,0 +1,116 @@
+# recount（redo；年份假設 2026，取 live_checks.txt 開頭 run at）
+st00 lines: 118; Sd lines: 118
+comm -23 (only in status):
+comm -13 (only in Sd):
+--- git_status_Ankulua.txt 重算: 總 123 / ?? 119 / ' M' 4 / ??且/image/00 118 / ??非/image/00:
+?? Ankulua/GirlsFrontline/image/Desktop_orig_20180907.png
+--- ' M' 逐行:
+ M Ankulua/GirlsFrontline/GirlsFrontline.lua
+ M Ankulua/GirlsFrontline/GirlsFrontlineChangeTeam.lua
+ M Ankulua/GirlsFrontline/image/0000.png
+ M Ankulua/GirlsFrontline/image/Desktop.png
+--- ls raw 總數 119；Sd 118；差集 raw-Sd:
+-rw-r--r-- 1 <HOME-MACHINE> 197121 143746 2026-07-21 20:10 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/image/0000.png
+--- Sd mtime 範圍（ls -l long-iso 欄 6,7，依 mtime 排序）
+2026-07-27 18:49
+2026-10-14 21:50
+first/last lines of ls raw:
+-rw-r--r-- 1 <HOME-MACHINE> 197121 143746 2026-07-21 20:10 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/image/0000.png
+-rw-r--r-- 1 <HOME-MACHINE> 197121 358704 2026-10-02 19:18 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/image/00Wait_Team11.png_1919.png
+--- double ext \.png\.png$: 6
+-rw-r--r-- 1 <HOME-MACHINE> 197121 419896 2026-09-19 16:38 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/image/00RetireAll.png.png
+-rw-r--r-- 1 <HOME-MACHINE> 197121 392806 2026-10-14 21:50 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/image/00Team9.png.png
+--- \.png_[0-9]+\.png$: 82
+-rw-r--r-- 1 <HOME-MACHINE> 197121 372237 2026-08-29 15:22 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/image/00Wait_Back.png_1522.png
+-rw-r--r-- 1 <HOME-MACHINE> 197121 358704 2026-10-02 19:18 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/image/00Wait_Team11.png_1919.png
+--- git status --short total repo: 263
+
+## (f2) log 涵蓋與 Sd 逐日對應（年份假設 2026，取 run at）
+log 日期（依日曆日排序，最早～最晚）: 2026-09-30 ～ 2026-10-15；檔案共 16（本機＋NAS 去重前 16）
+Sd mtime 日期分布（日期 張數）:
+2026-07-27 1
+2026-08-08 1
+2026-08-09 1
+2026-08-10 2
+2026-08-11 2
+2026-08-13 2
+2026-08-14 4
+2026-08-16 1
+2026-08-17 1
+2026-08-18 1
+2026-08-20 1
+2026-08-22 1
+2026-08-23 6
+2026-08-29 1
+2026-08-30 4
+2026-08-31 2
+2026-09-01 1
+2026-09-02 1
+2026-09-03 3
+2026-09-04 1
+2026-09-05 2
+2026-09-08 2
+2026-09-09 1
+2026-09-10 2
+2026-09-12 9
+2026-09-13 6
+2026-09-15 5
+2026-09-18 2
+2026-09-19 5
+2026-09-20 3
+2026-09-21 2
+2026-09-22 3
+2026-09-23 1
+2026-09-27 1
+2026-09-30 4
+2026-10-02 4
+2026-10-03 2
+2026-10-04 1
+2026-10-05 1
+2026-10-06 3
+2026-10-07 2
+2026-10-08 1
+2026-10-09 5
+2026-10-10 1
+2026-10-11 2
+2026-10-12 2
+2026-10-14 9
+-- 無對應日期 log 的日期與張數（Sd 日期不在 log 日期集合；含年）:
+2026-07-27 1
+2026-08-08 1
+2026-08-09 1
+2026-08-10 2
+2026-08-11 2
+2026-08-13 2
+2026-08-14 4
+2026-08-16 1
+2026-08-17 1
+2026-08-18 1
+2026-08-20 1
+2026-08-22 1
+2026-08-23 6
+2026-08-29 1
+2026-08-30 4
+2026-08-31 2
+2026-09-01 1
+2026-09-02 1
+2026-09-03 3
+2026-09-04 1
+2026-09-05 2
+2026-09-08 2
+2026-09-09 1
+2026-09-10 2
+2026-09-12 9
+2026-09-13 6
+2026-09-15 5
+2026-09-18 2
+2026-09-19 5
+2026-09-20 3
+2026-09-21 2
+2026-09-22 3
+2026-09-23 1
+2026-09-27 1
+TOTAL_no_log_day: 81
+-- 有對應日期 log 的 Sd 張數:
+37
+（暫存檔位置：scratchpad redo/，無 /tmp 寫入）

@@ -1,0 +1,19 @@
+            # plans/gf2-dispatch-milestone-state-flow（2026-10-17）：每個里程碑改 FLOW；彈窗依畫面狀態偵測／關閉
+            FLOW = [
+                {
+                    "name": "OpenMilestone",
+                    "check": lambda: False,  # 沒有「這個里程碑已點過」的正向畫面標記
+                    "action": lambda:
+                        common.pic_click(Pattern("1764309017387.png").targetOffset(dx,49), sec=10, method="wait", random_click=False)
+                        and (common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchM%d" % dx) or True), # plans/gf2-dispatch-click-frame-and-capturepic-path（2026-10-15）：點擊後存證
+                },
+                {"name": "ClosePopupAfterOpen", "check": lambda: False, "action": lambda: DispatchPopupClose("open")},
+                {"name": "Claim", "check": lambda: False, "action": lambda: (common.pic_click("1764694778770.png", sec=10, method="exist", delay=3) or True)},
+                {"name": "ProbeAfterClaim", "check": lambda: False, "action": lambda: DispatchPopupClose("after-claim", False)},
+                {"name": "ScrollDiag", "check": lambda: False, "action": lambda: dx != 355 or DispatchScrollDiag()},
+                {"name": "ClosePopupAfterScroll", "check": lambda: False, "action": lambda: DispatchPopupClose("after-scroll")},
+                {"name": "GetReward", "check": lambda: False, "action": lambda: (GetRewardClick() or True)},
+                {"name": "ClosePopupAfterReward", "check": lambda: False, "action": lambda: DispatchPopupClose("after-reward")},
+            ]
+            if not common.run_flow(FLOW, lambda: None):
+                break

@@ -1,0 +1,25 @@
+﻿
+
+ProcessId    : 16184
+CreationDate : 2026/10/16 上午 10:54:04
+CommandLine  : "C:\Program Files (x86)\Java\jre1.8.0_503\bin\javaw.exe" -jar "<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar" 
+
+ProcessId    : 16732
+CreationDate : 2026/10/16 上午 10:57:23
+CommandLine  : java  -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsikuli.FromCommandLine -jar "<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar" -r ..\Nikke.sikuli
+
+ProcessId    : 14960
+CreationDate : 2026/10/16 上午 10:57:23
+CommandLine  : "C:\Program Files (x86)\Java\jre1.8.0_503\bin\java.exe" -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsikuli.FromCommandLine -jar <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar -r ..\Nikke.sikuli
+
+ProcessId    : 20688
+CreationDate : 2026/10/16 上午 10:59:59
+CommandLine  : java  -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsikuli.FromCommandLine -jar "<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar" -r ..\Ankulua.sikuli
+
+ProcessId    : 18544
+CreationDate : 2026/10/16 上午 10:59:59
+CommandLine  : "C:\Program Files (x86)\Java\jre1.8.0_503\bin\java.exe" -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsikuli.FromCommandLine -jar <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar -r ..\Ankulua.sikuli
+
+
+
+

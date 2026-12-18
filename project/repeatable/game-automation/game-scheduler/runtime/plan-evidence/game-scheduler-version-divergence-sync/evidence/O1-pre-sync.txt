@@ -1,0 +1,13 @@
+﻿O1 enumeration (pre-sync, 2026-09-30T10:58:17)
+checked=5
+CHANGELOG.md | repo=8356513618fb dep=8de7474ec2e5 | repo:[BOM=False CRLF=122 LF=0] dep:[BOM=True CRLF=171 LF=0] | DIFF
+README.md | repo=c21f81d0f78b dep=5f4fe95fbd77 | repo:[BOM=True CRLF=0 LF=46] dep:[BOM=False CRLF=160 LF=0] | DIFF
+game-scheduler.ps1 | repo=09b897a39834 dep=09a86b09c81d | repo:[BOM=True CRLF=505 LF=0] dep:[BOM=True CRLF=505 LF=0] | DIFF
+gs-start.ps1 | repo=4854307973fd dep=4854307973fd | repo:[BOM=False CRLF=0 LF=35] dep:[BOM=False CRLF=0 LF=35] | SAME
+gs-stop.ps1 | repo=8bfd20e2d603 dep=8bfd20e2d603 | repo:[BOM=False CRLF=0 LF=27] dep:[BOM=False CRLF=0 LF=27] | SAME
+--- git ls-files --eol
+i/lf    w/crlf  attr/                 	work-script/game-scheduler/CHANGELOG.md
+i/lf    w/lf    attr/                 	work-script/game-scheduler/README.md
+i/lf    w/crlf  attr/                 	work-script/game-scheduler/game-scheduler.ps1
+i/lf    w/lf    attr/                 	work-script/game-scheduler/gs-start.ps1
+i/lf    w/lf    attr/                 	work-script/game-scheduler/gs-stop.ps1

@@ -1,0 +1,31 @@
+# V1 修改後各 fix 行全文（<D>=2026-10-14；CR 已去除）
+
+[35] | Automation framework | Ankulua | Ankulua scripts run inside Nox; SikuliX/Ankulua intersection is the SikuliX click on the Ankulua app icon / start button, present in both `RebootV4.py` and `Ankulua.py` (see section below) (2026-10-14 實測) |
+
+[36] | Watchdog | RebootV4.py | Scheduler watchdog script (running status: see "RebootV4 Is Not an Obstacle" section; 2026-10-14 實測); NIKKE/GF2 are triggered by game-scheduler.ps1 `Invoke-Tick` via `Invoke-Bat` (2026-10-14 實測); Ankulua/Bahamut click responsibility moved to independent SKLs |
+
+[37] | PS scheduler | game-scheduler.ps1 | Replaces RebootV4's "when to trigger" logic; WinForms tray resident, auto-ticks every 5 minutes (`$IntervalMin = 5`; 2026-10-14 實測) |
+
+[39] **Current flow (legacy):** RebootV4 5-min loop → calls game scripts conditionally → scripts screenshot-click in their own environment → log written to Dropbox/0AutoLog → push-log.ps1 (Task Scheduler `GameLogBridge_Push`, every 10 min) mirrors to `<NAS-DROPBOX-ROOT>\Game\Ankulua\0AutoLog` + archives ≥1-day-old logs to NAS (`/MOV /MINAGE:1`) (2026-10-14 實測); game-scheduler.ps1 also runs its own separate `Invoke-SyncAndArchive` (NAS pull/archive steps, called in each tick).
+
+[41] **Current flow (new architecture, deployed):** game-scheduler.ps1 tray resident → auto-tick every 5 min (`$IntervalMin = 5`; 2026-10-14 實測) → evaluate trigger conditions → invoke `.bat` to launch independent SikuliX SKL (non-blocking) → SKLs coexist safely via semaphore.
+
+[49] | `RebootV4.py` | — | File present, mtime 2026-07-31 23:03 (running status: see "RebootV4 Is Not an Obstacle" section; 2026-10-14 實測) | Main control flow; periodically restarts Nox; triggers game scripts conditionally |
+
+[69] SikuliX and Ankulua **do not share a framework**. The only intersection: SikuliX clicks the Ankulua app icon and floating start button (done in both `RebootV4.py` and `Ankulua.py`; 2026-10-14 實測), then Ankulua runs autonomously.
+
+[89] | When to trigger | RebootV4 5-min loop | game-scheduler.ps1 (tray resident, every 5 min; `$IntervalMin = 5`, 2026-10-14 實測) |
+
+[92] | NIKKE / GF2 scheduling | RebootV4 embedded | game-scheduler.ps1 `Invoke-Tick` triggers Nikke and GF2 via `Invoke-Bat`, skipping a project whose finish semaphore for today exists (2026-10-14 實測) |
+
+[106] - game-scheduler does not wait on or queue for the semaphore (queue layer removed in v1.4.0). `Invoke-Bat` only blocks launching the same project twice (`Test-GameRunning` → log `skip: already running`); waiting is done by each game script's own `common.Semaphore(..., "wait")`, which has no timeout. When it tracks no running process and the lock file exists, the scheduler clears an orphan lock (if no `java.exe -r` process is running; otherwise it logs a WARNING). (2026-10-14 實測)
+
+[122] | Log mirror (push-log.ps1 `$dst`) | `<NAS-DROPBOX-ROOT>\Game\Ankulua\0AutoLog\` (2026-10-14 實測: the former `D:\DropboxRealSync\...` path does not exist) |
+
+[164] Any CRD open/close operation (`OpenRemote()`/`CloseRemote()`) must acquire the `RemoteRun_lock.txt` lock first; release it in `try/finally`. This lets scripts coexist safely with other scripts holding the lock, and with RebootV4 if it is started (its running status: see "RebootV4 Is Not an Obstacle" section; 2026-10-14 實測). See `game-sikulix-run-validate` Semaphore section for details.
+
+[168] RebootV4 is not something to stop. 2026-10-14 實測: no RebootV4 was found in (a) running processes' CommandLine, (b) Task Scheduler Actions, (c) startup folders (user and all-users), (d) Run keys (HKCU / HKLM); `SKL\RebootV4.bat` (mtime 2026-08-04 04:32) and `RebootV4.sikuli\RebootV4.py` (mtime 2026-07-31 23:03) still exist, and `restartNox` is still defined in the latter. If RebootV4 is detected during agent work, do not stop it. Correct approach:
+
+[169] - Scheduling tasks: wait for game-scheduler.ps1 poll window (every 5 min; `$IntervalMin = 5`, 2026-10-14 實測); do not try to stop RebootV4
+
+[229] | Schedule split main plan | `~/.claude/plans/glittery-hopping-forest.md` (2026-10-14 實測: file not found) | RebootV4 schedule responsibility split architecture, 5 sub-task status |

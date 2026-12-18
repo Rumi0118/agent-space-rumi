@@ -1,0 +1,15 @@
+# O2(h) 必要內容（grep -F 於新增區段 CHANGELOG.md 第 3-9 行）
+## token: <NAS-DROPBOX-ROOT>\Game
+  hit: 2:補記 v1.3.0 之後腳本實際指向的路徑與 log 位置：`push-log.ps1`
+  hit: 6:**注意**：v1.3.0 移除的是指向 `D:\DropboxRealSync` 的舊鏡像段；
+  count=2
+## token: 0AutoLog
+  hit: 2:補記 v1.3.0 之後腳本實際指向的路徑與 log 位置：`push-log.ps1`
+  hit: 6:**注意**：v1.3.0 移除的是指向 `D:\DropboxRealSync` 的舊鏡像段；
+  count=2
+## token: push-log_run.log
+  hit: 2:補記 v1.3.0 之後腳本實際指向的路徑與 log 位置：`push-log.ps1`
+  count=1
+## token: pull-scripts_run.log
+  hit: 2:補記 v1.3.0 之後腳本實際指向的路徑與 log 位置：`push-log.ps1`
+  count=1

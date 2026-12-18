@@ -1,0 +1,5 @@
+# scratch 實測（2026-09-30）：先設 skip-worktree、再移除追蹤檔與目錄、最後建 junction（core.autocrlf=true）
+狀態 A（2 檔已 skip-worktree 且實體已刪、junction 尚未建立）：git status --porcelain -> 空
+git add -A -> cached 空；git commit -a -> "nothing to commit, working tree clean"；HEAD tree 仍含 a.txt、b.txt（沒有記錄刪除）
+狀態 B（junction 建好，目標目錄含同名檔）：git status --porcelain -> 空；git ls-files -v -> 兩檔皆為 S
+結論：此順序關閉「檔已刪、junction 未建」與「junction 已建、skip-worktree 未設」兩個窗口；採用。

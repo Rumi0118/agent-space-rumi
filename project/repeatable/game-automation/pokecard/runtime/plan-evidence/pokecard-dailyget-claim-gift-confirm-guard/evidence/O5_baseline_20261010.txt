@@ -1,0 +1,29 @@
+# O5 基線：2026-10-10 detail log（改檔前，用來證明分類器有鑑別力；不是新 run 的驗證）
+# 輸入 <DROPBOX-ROOT>/Game/Ankulua/0AutoLog/Detail/PokeCard_2026-10-10_Log.txt md5=28acd8f4ee3fb0ffbf07670b9b57e6a7 產生=2026-10-11 10:29:11
+INPUT path=<DROPBOX-ROOT>/Game/Ankulua/0AutoLog/Detail/PokeCard_2026-10-10_Log.txt lines=5928 label=baseline-2026-10-10 min_time=- run_start_line=1 run_start_time=-
+TICK account2 17:08:44 class=R2 stage_hit=False run_claim=True step1=False step2=False step3=False done=False fail2=False fail3=False claim_fail=True next_status=daily_get
+TICK account2 17:10:11 class=R2 stage_hit=False run_claim=True step1=False step2=False step3=False done=False fail2=False fail3=False claim_fail=True next_status=daily_get
+TICK account2 17:11:38 class=R2 stage_hit=False run_claim=True step1=False step2=False step3=False done=False fail2=False fail3=False claim_fail=True next_status=daily_get
+TICK account2 17:13:05 class=R1 stage_hit=False run_claim=True step1=True step2=True step3=True done=True fail2=False fail3=False claim_fail=False next_status=daily_reward
+TICK account1 17:13:25 class=R2 stage_hit=False run_claim=True step1=False step2=False step3=False done=False fail2=False fail3=False claim_fail=True next_status=daily_get
+TICK account1 17:13:53 class=R2 stage_hit=False run_claim=True step1=False step2=False step3=False done=False fail2=False fail3=False claim_fail=True next_status=daily_get
+TICK account1 17:14:31 class=R2 stage_hit=False run_claim=True step1=False step2=False step3=False done=False fail2=False fail3=False claim_fail=True next_status=daily_get
+TICK account1 17:15:15 class=R4 stage_hit=False run_claim=True step1=True step2=True step3=False done=True fail2=False fail3=True claim_fail=False next_status=daily_reward
+COUNTS R1=1 R2=6 R3=0 R4=1 unclassified=0 daily_get_ticks=8
+SCAN (資訊性，範圍=run 起點之後的 log 行)
+  KEY 'EnterGame Reboot.bat' hits=3
+    line 538: 15:23:23_EnterGame Reboot.bat XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+    line 555: 15:29:39_EnterGame Reboot.bat XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+    line 1332: 15:56:43_EnterGame Reboot.bat XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+  KEY 'daily_get timeout' hits=0
+  KEY 'RunSelfPVP: secondary phase timed out' hits=0
+  KEY 'BackTitle WhileForceBreak_Reboot' hits=3
+    line 535: 15:17:56_BackTitle WhileForceBreak_Reboot #1
+    line 552: 15:24:11_BackTitle WhileForceBreak_Reboot #1
+    line 1329: 15:51:16_BackTitle WhileForceBreak_Reboot #2
+  SHOTS RebootRemote count=3
+    151756_RebootRemote.png
+    152411_RebootRemote.png
+    155116_RebootRemote.png
+  SHOTS DGDone count=0
+EXIT=0

@@ -1,0 +1,29 @@
+# o1-e 基線與閘門證據（稽核期間 Nikke.py 不得變動）
+# 誠實聲明：P1 與 ListAgents 的「session 開頭原始輸出」在 context 壓縮後未保留；下列為 2026-10-11 15:35 與 15:41 的「重跑」輸出，
+#           重跑結果與 Contract 基線一致，但不是開頭那次的原始輸出。
+
+## e1. Nikke.py 基線（Bash, GIT_DIR=<GIT-DATA-ROOT>/game-automation.git, GIT_WORK_TREE=<DROPBOX-ROOT>/Game，於工作樹根目錄）
+sha256  = 6e30e84214dbce1d1c9a114fe50fffcfa8268a689c963a341bc48a2ad0a63d31   （與 Contract 基線一致）
+HEAD    = d274376915d32fdd783b5c5a148a91f2ae536a1a
+status  = ## main...origin/main [ahead 3]   /   " M Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py"
+git diff --cached --name-only 行數 = 0（staged 為空）
+git diff -U0 hunk 清單（= 使用者 2 個 WIP hunk，未動）：
+  @@ -36 +36 @@ semaphore_file = os.path.join(LogPath, "RemoteRun_lock.txt")
+  @@ -42 +42 @@ MissionSpeMissionEnter = "1790416610515.png"
+ls-files --eol = i/lf w/lf
+wc -l = 1336；grep -c '^def ' = 58（與 Contract 一致）
+common.py sha256 = fd26317ef65f665b148d23a00e73e0c232e562b13a138b5636ffe2eb54050fec（唯讀，未動）
+
+## e2. game-sikulix-index 載入紀錄
+本 session 已載入 skill game-sikulix-index（含 Loading：README.md 讀取；見 skill 內容）與 qa-execution-mode。
+
+## e3. ListAgents（重跑摘要；非開頭原始輸出）
+主 session「Nikke 日誌檢查與失敗記錄 [b9c749]」；subagent ac3fe4730db1ea60f（general-purpose, completed）、af47ec2fcc5a035b4（running，即本程序）；
+同儕 session：Pokecard [09e7ff] idle、Ankulua-gf [18f7a3] idle、Pokecard [df867f] Remote Control offline。
+無其他 session 正在對 Nikke.py 作業的跡象（僅就上述清單判斷）。
+
+## e4. P1 原始輸出（重跑）
+2026-10-11 15:35:36  Test-Path RemoteRun_lock.txt => False ; Get-CimInstance Win32_Process（SikuliX IDE 篩選）count => 0
+2026-10-11 15:41:14  Test-Path RemoteRun_lock.txt => False ; CommandLine -match 'sikulix' 命中 2 個，皆為本 session 自己的 bash.exe
+                     （其命令列含 .claude/shell-snapshots 與路徑中的 Sikulix 字樣，已逐一檢視 ProcessId 20336、15624；非 SikuliX 執行程序）
+結論：無 SikuliX 執行程序、無 RemoteRun_lock.txt；本稽核全程純靜態讀取（未呼叫任何會截圖／點擊的操作）。

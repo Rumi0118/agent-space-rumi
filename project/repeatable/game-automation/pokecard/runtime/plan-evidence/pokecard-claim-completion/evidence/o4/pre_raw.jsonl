@@ -1,0 +1,19 @@
+{"account": "account1", "clicked": true, "kind": "open", "ok_popup": false, "opened": true, "run_id": "20261101_025413"}
+{"account": "account1", "file": "pre_account1_s0.png", "kind": "tab", "relx": 117, "run_id": "20261101_025413", "seen": false, "step": 0, "teal_btn_rect": 0}
+{"account": "account1", "file": "pre_account1_s1.png", "kind": "tab", "relx": 304, "run_id": "20261101_025413", "seen": true, "step": 1, "teal_btn_rect": 0}
+{"account": "account1", "file": "pre_account1_s2.png", "kind": "tab", "relx": 460, "run_id": "20261101_025413", "seen": true, "step": 2, "teal_btn_rect": 0}
+{"account": "account1", "file": "pre_account1_s3.png", "kind": "tab", "relx": 428, "run_id": "20261101_025413", "seen": false, "step": 3, "teal_btn_rect": 0}
+{"account": "account1", "file": "pre_account1_s4.png", "kind": "tab", "relx": 428, "run_id": "20261101_025413", "seen": false, "step": 4, "teal_btn_rect": 0}
+{"account": "account1", "file": "pre_account1_s5.png", "kind": "tab", "relx": 428, "run_id": "20261101_025413", "seen": false, "step": 5, "teal_btn_rect": 0}
+{"account": "account1", "file": "pre_account1_s6.png", "kind": "tab", "relx": 428, "run_id": "20261101_025413", "seen": false, "step": 6, "teal_btn_rect": 0}
+{"account": "account1", "file": "pre_account1_s7.png", "kind": "tab", "relx": 428, "run_id": "20261101_025413", "seen": false, "step": 7, "teal_btn_rect": 0}
+{"account": "account1", "file": "pre_account1_s8.png", "kind": "tab", "relx": 428, "run_id": "20261101_025413", "seen": true, "step": 8, "teal_btn_rect": 0}
+{"account": "account2", "clicked": true, "kind": "open", "ok_popup": false, "opened": true, "run_id": "20261101_025413"}
+{"account": "account2", "file": "pre_account2_s0.png", "kind": "tab", "relx": 117, "run_id": "20261101_025413", "seen": false, "step": 0, "teal_btn_rect": 0}
+{"account": "account2", "file": "pre_account2_s1.png", "kind": "tab", "relx": 304, "run_id": "20261101_025413", "seen": true, "step": 1, "teal_btn_rect": 0}
+{"account": "account2", "file": "pre_account2_s2.png", "kind": "tab", "relx": 460, "run_id": "20261101_025413", "seen": false, "step": 2, "teal_btn_rect": 0}
+{"account": "account2", "file": "pre_account2_s3.png", "kind": "tab", "relx": 428, "run_id": "20261101_025413", "seen": false, "step": 3, "teal_btn_rect": 0}
+{"account": "account2", "file": "pre_account2_s4.png", "kind": "tab", "relx": 428, "run_id": "20261101_025413", "seen": false, "step": 4, "teal_btn_rect": 0}
+{"account": "account2", "file": "pre_account2_s5.png", "kind": "tab", "relx": 428, "run_id": "20261101_025413", "seen": false, "step": 5, "teal_btn_rect": 0}
+{"account": "account2", "file": "pre_account2_s6.png", "kind": "tab", "relx": 428, "run_id": "20261101_025413", "seen": false, "step": 6, "teal_btn_rect": 0}
+{"account": "account2", "file": "pre_account2_s7.png", "kind": "tab", "relx": 428, "run_id": "20261101_025413", "seen": true, "step": 7, "teal_btn_rect": 0}

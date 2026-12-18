@@ -1,0 +1,199 @@
+run at: 2026-10-15 02:50:59
+
+## (a)+(d) back-to-back
+run at: 2026-10-15 02:50:59
+index mtime before: 2026-10-08 20:30:42.158098000 +0800
+t_status: 02:50:59
+t_ls: 02:50:59
+t_end: 02:51:00
+index mtime after: 2026-10-08 20:30:42.158098000 +0800
+
+## (b) .lua 變更
+index mtime before: 2026-10-08 20:30:42.158098000 +0800
+-- GirlsFrontline.lua
+warning: in the working copy of 'Ankulua/GirlsFrontline/GirlsFrontline.lua', LF will be replaced by CRLF the next time Git touches it
+1	1	Ankulua/GirlsFrontline/GirlsFrontline.lua
+21614 2026-10-14 09:40:07.915722600 +0800
+-- GirlsFrontlineChangeTeam.lua
+warning: in the working copy of 'Ankulua/GirlsFrontline/GirlsFrontlineChangeTeam.lua', LF will be replaced by CRLF the next time Git touches it
+4	2	Ankulua/GirlsFrontline/GirlsFrontlineChangeTeam.lua
+12648 2026-10-14 09:27:45.173631800 +0800
+index mtime after: 2026-10-08 20:30:42.158098000 +0800
+
+## (c) 例名存在性
+-rw-r--r-- 1 <HOME-MACHINE> 197121 456335 2026-09-15 18:53 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/image/00CombatEnterFail.png
+-rw-r--r-- 1 <HOME-MACHINE> 197121 2508 2026-10-09 00:59 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/image/00ExitGameFail.png
+-rw-r--r-- 1 <HOME-MACHINE> 197121 404185 2026-10-14 02:49 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/image/00GFMissionLongClickFail.png
+
+## (e) 原始碼 GeneralFunction.lua 150-180
+150:	if (match) then z=match:getScore() end
+151:	LogFileDetail("GetmatchScore: "..Pic..",Score: "..z)
+152:	return z
+153:end
+154:
+155:function SnapshotCore(Name,FileTo)
+156:	local A=Region(0,0,1280,720)
+157:	A:save("00"..Name..".png"); wait(5);
+158:	local file = io.open(LogPath..LogName..os.date("_%b_%d")..".txt", "a")
+159:	if (file~=nil) then
+160:		FileFrom=rootPath..ProjectName.."/image/00"..Name..".png"
+161:		os.rename(FileFrom,FileTo)
+162:		os.remove(FileFrom)
+163:	else LogFile("Snapshot Fail: "..Name)
+164:	end
+165:end
+166:
+167:function Snapshot(Name,Alert,Time)
+168:	local Path=nil; local logstring="Snapshot"
+169:	if Time then Name=Name..os.date("_%H%M") end
+170:	if Alert then Path=LogPath..LogName..Name..".png"
+171:	else Path=LogPath.."Detail/"..LogName..Name..".png"
+172:	end
+173:	SnapshotCore(Name,Path)
+174:	if Alert then logstring=logstring.." Alert" end
+175:	if Time then logstring=logstring.." with time" end
+176:	LogFile("x--- "..logstring..": "..Name)
+177:end
+178:
+179:-- 核心寫入日誌（最新在檔頭）
+180:local function WriteLogTop(text, isDetail)
+-- grep -rn SnapshotCore
+/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0ld Store/GeneralFunction250912.lua:117:function SnapshotCore(Name,FileTo)
+/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0ld Store/GeneralFunction250912.lua:135:	SnapshotCore(Name,Path)
+/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GeneralFunction.lua:155:function SnapshotCore(Name,FileTo)
+/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GeneralFunction.lua:173:	SnapshotCore(Name,Path)
+-- 0ld Store GeneralFunction250912.lua 對應區段
+116:
+117:function SnapshotCore(Name,FileTo)
+118:	local A=Region(0,0,1280,720)
+119:	A:save("00"..Name..".png"); wait(5);
+120:	local file = io.open(LogPath..LogName..os.date("_%b_%d")..".txt", "a")
+121:	if (file~=nil) then
+122:		FileFrom=rootPath..ProjectName.."/image/00"..Name..".png"
+123:		os.rename(FileFrom,FileTo)
+124:		os.remove(FileFrom)
+125:	else LogFile("Snapshot Fail: "..Name)
+126:	end
+127:end
+128:
+129:function Snapshot(Name,Alert,Time)
+130:	local Path=nil; local logstring="Snapshot"
+131:	if Time then Name=Name..os.date("_%H%M") end
+
+## (e2) SnapshotCore 本體 diff（新 155-165 vs 舊 117-127）
+diff: identical (exit 0)
+
+## (f) log
+NAS dir reachable: //<NAS-IP>/OldData/00 Old Game Log/Record
+-- /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0AutoLog/GirlsFrontline_*.txt
+files: 2
+GirlsFrontline_Oct_14.txt	0
+GirlsFrontline_Oct_15.txt	0
+-- /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0AutoLog/GirlsFrontline2_*.txt
+files: 0
+（0 檔）
+-- //<NAS-IP>/OldData/00 Old Game Log/Record/GirlsFrontline_*.txt
+files: 14
+GirlsFrontline_Oct_01.txt	0
+GirlsFrontline_Oct_02.txt	0
+GirlsFrontline_Oct_03.txt	0
+GirlsFrontline_Oct_04.txt	0
+GirlsFrontline_Oct_05.txt	0
+GirlsFrontline_Oct_06.txt	0
+GirlsFrontline_Oct_07.txt	0
+GirlsFrontline_Oct_08.txt	0
+GirlsFrontline_Oct_09.txt	0
+GirlsFrontline_Oct_10.txt	0
+GirlsFrontline_Oct_11.txt	0
+GirlsFrontline_Oct_12.txt	0
+GirlsFrontline_Oct_13.txt	0
+GirlsFrontline_Sep_30.txt	0
+-- //<NAS-IP>/OldData/00 Old Game Log/Record/GirlsFrontline2_*.txt
+files: 0
+（0 檔）
+
+## (f2) 見 recount.txt 的「log 涵蓋與 Sd 逐日對應」
+log 日期（依日曆日排序，最早～最晚）: 2026-09-30 ～ 2026-10-15；檔案共 16（本機＋NAS 去重前 16）
+
+## (g) 0000.png
+index mtime before: 2026-10-08 20:30:42.158098000 +0800
+-- worktree
+e0f2b433e72a9849cc731083a8253e02ea328e285ea8cf36320b0adaca7de303 */d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/image/0000.png
+143746 2026-07-21 20:10:44.797186100 +0800
+/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/image/0000.png: PNG image data, 1920 x 919, 8-bit/color RGB, non-interlaced
+-- HEAD blob size
+1796
+-- git log --oneline -- path
+d835f5c Initial backup: Sikulix/Ankulua game-automation code + image assets
+-- HEAD blob (scratchpad redo/0000_HEAD.png)
+73aeebbb12731c84715eaa6e1aefb2c0ced16b21e79f22b37156aced4435b2f9 */c/Users/<HOME-MACHINE>/AppData/Local/Temp/claude/C--ClaudeCode/bc711829-9e4a-469a-884f-ab8cc542e7b9/scratchpad/redo/0000_HEAD.png
+1796
+/c/Users/<HOME-MACHINE>/AppData/Local/Temp/claude/C--ClaudeCode/bc711829-9e4a-469a-884f-ab8cc542e7b9/scratchpad/redo/0000_HEAD.png: PNG image data, 67 x 49, 8-bit/color RGB, non-interlaced
+index mtime after: 2026-10-08 20:30:42.158098000 +0800
+-- grep -n 'debugtest\|^end' Auto1.lua
+23:end
+31:end
+40:end
+45:function debugtest()
+245:end
+246:if (Test) then xpcall(debugtest, GlobalErrorHandler) --debugtest()
+299:end
+309:end
+319:end
+-- grep -rn 0000.png --include=*.lua A (含 0ld Store)
+/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0ld Store/GeneralFunction250912.lua:418:	local PicB="0000.png"
+/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/Auto1.lua:56:--	FindPicSet("0000.png"); scriptExit("Stop") 
+/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GeneralFunction.lua:470:--	local PicB="0000.png"
+/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/GirlsFrontlineMissionFunction.lua:60:	GFCancelSet(1); local Pic="0000.png";
+-- 同上，排除 0ld Store
+/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/Auto1.lua:56:--	FindPicSet("0000.png"); scriptExit("Stop") 
+/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GeneralFunction.lua:470:--	local PicB="0000.png"
+/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/GirlsFrontlineMissionFunction.lua:60:	GFCancelSet(1); local Pic="0000.png";
+-- Auto1.lua:56
+56:--	FindPicSet("0000.png"); scriptExit("Stop") 
+-- GirlsFrontlineMissionFunction.lua:56-66
+56:	GFCancelSet(2);
+57:end
+58:
+59:function GFMissionRunningClose(fun) -- in battle 1=close 2=restart
+60:	GFCancelSet(1); local Pic="0000.png";
+61:	if (fun==1)then Pic="MissionQuitCheck.png" 
+62:	elseif (fun==2)then Pic="MissionRestart.png" end
+63:	if (ExistClickRandom("MissionQuit.png",10))then
+64:		if (not exists("MissionQuitCheck.png",10))then
+65:			WaitClickRandom("CombatMoniSchedule.png" , 10)
+66:			WaitClickRandom("MissionQuit.png" , 10)
+-- GeneralFunction.lua:470
+470:--	local PicB="0000.png"
+-- 0ld Store GeneralFunction250912.lua:418
+418:	local PicB="0000.png"
+
+## (h) .gitignore 與規則
+-- .gitignore 與 Ankulua 有關的行
+2:# automation code + image assets for the Sikulix/Ankulua game-clicking
+10:!/Ankulua/
+43:# Ankulua: keep our own lua code + image assets, drop logs / old
+46:/Ankulua/0AutoLog/
+47:/Ankulua/0ld Store/
+48:/Ankulua/captured_images/
+49:/Ankulua/*.txt
+50:/Ankulua/Mutou.Csv
+51:/Ankulua/GirlsFrontline/AllVersion/
+-- 全部 .gitignore 行數: 57
+-- git check-ignore -v 00CombatEnterFail.png
+exit=1 (1=無規則命中)
+-- AGENT.md grep -n 'git add'
+22:1. **禁止 `git add -A` / `git add .`**——work-tree 是活的遊戲資料夾，混有其他遊戲的圖與 `utility$py.class`。
+
+## (i) 既有紀錄
+-- STATE.md 提到本 item
+92:| 99 張未追蹤診斷截圖＋`0000.png` 被修改 | `image\00*.png` 殘留，commit／ignore／清掉待裁示；殘留原因未查 | [items/todo-untracked-diagnostic-images.md](items/todo-untracked-diagnostic-images.md) |
+-- grep -rn untracked-diagnostic W --include=*.md（排除本 plan 目錄）
+/c/ClaudeCode/workflow-backup/plans/ankulua-gf-stray-root-logs-audit/ankulua-gf-stray-root-logs-audit.md:64:  J5 範圍邊界：本 Contract 只核 item 的 C1–C10；不處理 `todo-untracked-diagnostic-images.md`、`todo-wiki-ankulua-section-stale.md` 等其他 item，不處理同專案進行中的 GirlsFrontline 修改。
+/c/ClaudeCode/workflow-backup/plans/ankulua-gf-stray-root-logs-audit/evidence/final_report.md:7:- 未稽核範圍：只核了 `push-log.ps1`、`game-log-query.ps1`、`game-scheduler.ps1` 三支已知工具不讀根目錄，其他讀取者未稽核；J5 之外的 item（`todo-untracked-diagnostic-images.md`、`todo-wiki-ankulua-section-stale.md`）與同專案進行中的 GirlsFrontline 修改未碰。
+/c/ClaudeCode/workflow-backup/project/repeatable/game-automation/ankulua-gf/items/todo-stray-root-log-files.md:74:- 本次只核 C1–C10；2025-10-31 實際執行者與當時原始碼版本未知；game repo 歷史從 2026-07-20 起；其他讀取者未稽核；不處理 `todo-untracked-diagnostic-images.md`、`todo-wiki-ankulua-section-stale.md` 等其他 item。〔Contract J2 末段、J5〕
+/c/ClaudeCode/workflow-backup/project/repeatable/game-automation/ankulua-gf/STATE.md:92:| 99 張未追蹤診斷截圖＋`0000.png` 被修改 | `image\00*.png` 殘留，commit／ignore／清掉待裁示；殘留原因未查 | [items/todo-untracked-diagnostic-images.md](items/todo-untracked-diagnostic-images.md) |
+
+## (d2) Sd mtime 最早／最晚（依 mtime 排序，逐字取自 ls_00png.txt）
+-rw-r--r-- 1 <HOME-MACHINE> 197121 377020 2026-07-27 18:49 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/image/00Wait_CombatIcon.png_1849.png
+-rw-r--r-- 1 <HOME-MACHINE> 197121 392806 2026-10-14 21:50 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GirlsFrontline/image/00Team9.png.png

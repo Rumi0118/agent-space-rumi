@@ -1,0 +1,53 @@
+# O4 逐檔 diff 全文（編輯前複本 vs 編輯後；2026-10-08 20:33:38）
+
+=================== PROJECT.md ===================
+231a232
+> | `Nikke.py:717-718` `FinishBattle()` 上限分支（`tmp>100`） | `../items/todo-2026-10-08-finishbattle-100-cap-0531-0542.md` | 診斷-only：`savelog(...WhileForceBreak)` 之前補 `CapturePic(..._FinishBattleCap)`，不改上限值／控制流程／回傳值；診斷已部署、尚未被真實上限觸發、截圖效果未驗證；根因未知（game 倉，未 push） | `d274376` |
+
+=================== todo-2026-10-08-finishbattle-100-cap-0531-0542.md ===================
+3c3
+< **狀態**：待辦（open；只有 log 證據、沒有失敗畫面；**根因未知**）
+---
+> **狀態**：診斷已部署、未驗證；根因未知（2026-10-08 已在 `tmp>100` 分支補診斷 `CapturePic`，game 倉 `d274376`、未 push；尚未被真實上限觸發，截圖效果未驗證）
+24c24
+< ## 可能的方向（僅列選項，**未裁示、尚未實作**）
+---
+> ## 可能的方向（選項(1)已實作為診斷；選項(2)保留）
+26,27c26,34
+< - (1) 在 `FinishBattle()` 的 `tmp>100` 分支（`savelog` 之前）補一張 `common.CapturePic(...)`，下次重現就有畫面——只加診斷、不改流程（比照 `plans/nikke-backtitle-timeout-capturepic`，需走 Contract＋QA，並過 `sikulix-maintain-checklist.md` 11 組）。
+< - (2) 先累積樣本，看是否只在遠端桌面異常那天才出現。
+---
+> - (1) 已實作（2026-10-08，`plans/nikke-finishbattle-cap-capturepic`；game 倉 `d274376`，未 push）：在 `FinishBattle()` 的 `tmp>100` 分支（`savelog` 之前）補一張 `common.CapturePic(str(time.strftime('%H%M%S'))+"_FinishBattleCap")`（`Nikke.py:717-718`），只加診斷、不改上限值、控制流程與回傳值。
+> - (2) 先累積樣本，看是否只在遠端桌面異常那天才出現（保留，尚無動作）。
+> 
+> ## 2026-10-08 診斷已部署（尚未被真實上限觸發、截圖效果未驗證）
+> 
+> - 狀態：診斷已部署；**尚未被真實上限觸發**，所以「撞上限時真的有留下畫面」**未驗證**；根因未知。
+> - 下次重現去哪裡看：`0AutoLog\Detail\*_FinishBattleCap.png`（檔名 `HHMMSS_FinishBattleCap.png`，22 字元，不被 `CapturePic` 的 `item[0:22]` 截斷）。沒有圖就查主 log 有無 `CapturePic Error`（`CapturePic` 自身攔住 Python 層 `Exception` 並寫 log；Java 層例外是否被攔住沒有證據）。
+> - 限制：一次上限只截 1 張「撞上限當下」的畫面，看不到之前約 11 分鐘內的畫面變化。
+> - 程式碼事實（只記錄）：上限 `break` 後函式沒有 `return`，回傳 `None`；`TribeTower()` 的 `:755-756` 是 `if (not FinishBattle(...)): FinishBattle(...)`，`None` 會讓該呼叫端再呼叫一次。**不能因此推論 10-08 兩次上限的成因**（呼叫者不能由 log 唯一確定，見事實 4；兩次相隔約 11 分鐘與「再呼叫一次」是否有關沒有證據）。
+
+=================== STATE.md ===================
+91c91
+< | `FinishBattle()` 撞到 100 輪上限（`FinishBattle_WhileForceBreak`；10-05 ×5、10-08 ×2） | 每次約 11～12 分鐘；10-08 兩次落在 `TribeTower_Enter: 1`（05:20:29）之後、`GetReward_GetMail`（05:42:50）之前，**沒有失敗畫面**（`FinishBattle` 內是 `exist` 探測、無自動截圖），呼叫者不能由 log 唯一確定；10-01～10-07 的 NAS／本機 log 只有 10-05 出現過（遠端桌面對話框那天，見上方該列），10-08 無畫面證據可判斷是否同因，分開記錄 | [items/todo-2026-10-08-finishbattle-100-cap-0531-0542.md](items/todo-2026-10-08-finishbattle-100-cap-0531-0542.md) |
+---
+> | `FinishBattle()` 撞到 100 輪上限（`FinishBattle_WhileForceBreak`；10-05 ×5、10-08 ×2） | 每次約 11～12 分鐘；10-08 兩次落在 `TribeTower_Enter: 1`（05:20:29）之後、`GetReward_GetMail`（05:42:50）之前，**沒有失敗畫面**（`FinishBattle` 內是 `exist` 探測、無自動截圖），呼叫者不能由 log 唯一確定；10-01～10-07 的 NAS／本機 log 只有 10-05 出現過（遠端桌面對話框那天，見上方該列），10-08 無畫面證據可判斷是否同因，分開記錄；**2026-10-08 已在 `tmp>100` 分支補診斷 `CapturePic`（game 倉 `d274376`、未 push）：診斷已部署、尚未被真實上限觸發、截圖效果未驗證；根因未知**，下次重現看 `0AutoLog\Detail\*_FinishBattleCap.png`（沒有圖就查主 log 有無 `CapturePic Error`） | [items/todo-2026-10-08-finishbattle-100-cap-0531-0542.md](items/todo-2026-10-08-finishbattle-100-cap-0531-0542.md) |
+
+=================== PROCESS_LOG.md ===================
+944a945,960
+> 
+> ## 2026-10-08 `/project-run`：`FinishBattle()` 上限分支補診斷截圖＋BackTitle 事證複製
+> 
+> **目標**：使用者下 `/project-run 照你建議的做`，詮釋為上一輪回報的 (1) `FinishBattle()` 診斷 `CapturePic` 與 (5) 複製 `230805_BackTitleBreak.png` 事證；其餘三項（docs commit、push `b8f9548`、F17 捲到底截圖、BackTitle 諮詢頁行為修改）待使用者決定，未做。Contract／Evidence：`plans/nikke-finishbattle-cap-capturepic`（Contract commit `b5de23e`）。
+> **做了什麼**：
+> - O1 盤點 39 項（`FinishBattle(` 12、`CapturePic(` 9、checklist 11 組、跨 session 3、`Nikke.py` WIP hunk 2、檔名長度 1、來源 png 1），無 fix 類 finding。
+> - O5（先做）：複製 `230805_BackTitleBreak.png` 到 `runtime/evidence/2026-10-07-backtitle-timeout/`（sha256 與來源相同、原檔未動）並新增 `MANIFEST.md`（含主 log 兩行原文與畫面所見）；`todo-2026-10-06-backtitle-…` 追加 1 行指標。
+> - O2：`Nikke.py` `FinishBattle()` `tmp>100` 分支新增 2 行（`:717-718`，指標註解＋`common.CapturePic(...+"_FinishBattleCap")`），Jython `compile()` 通過（負向對照 `SyntaxError`）。
+> - O3：game 倉用 HEAD 快照隔離只 commit 這 2 行：`d274376`（`1 file changed, 2 insertions(+)`，未 push），使用者 WIP（`MissionSpeEndDate`、`MissionSpeMissionRepeat`）原樣保留在工作區。
+> - O4：本文件同步（`PROJECT.md` §9 新增 1 列、`todo-2026-10-08-finishbattle-…` 狀態與選項改寫、`STATE.md` 該待辦列、本節）。
+> **結果／事實**：
+> - 狀態：診斷已部署；**尚未被真實上限觸發**、截圖效果未驗證、根因未知。下次 `FinishBattle_WhileForceBreak` 重現時，看 `0AutoLog\Detail\*_FinishBattleCap.png`，沒有圖就查主 log 有無 `CapturePic Error`。
+> - 程式碼事實（只記錄、不當成因）：上限 `break` 後回傳 `None`，`TribeTower()` `:755-756` 因此會再呼叫一次。
+> **未完成 / 交棒**：
+> - 文件（`PROJECT.md`、兩個 item、`STATE.md`、本檔、`runtime/evidence/2026-10-07-backtitle-timeout/`）都只改工作區、未 commit（含他人／先前 WIP），待使用者決定；game 倉 `b8f9548`、`d274376` 皆未 push。
+> - 仍待使用者決定：push game 倉、F17 捲到底截圖、`BackTitle()` 諮詢頁行為修改（含 return-check）。

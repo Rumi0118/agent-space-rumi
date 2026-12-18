@@ -1,0 +1,10 @@
+﻿# rollback scratch test (scratch repo, autocrlf=true; junction work/gs -> real/) 2026-09-30T14:53:03
+--- positive case
+deployed target before: deployed-version
+precheck ok, junction removed with cmd /c rmdir, path gone -> git checkout
+restored content: head-version
+deployed target after (must be untouched): deployed-version
+repo path now: LinkType=[] (a real directory)
+--- negative case (run again; the path is now a real directory, not a junction)
+ABORT: precheck failed - <USER-HOME>\AppData\Local\Temp\claude\C--ClaudeCode\5da3b685-8e63-4834-8eb1-dd24cefa9bca\scratchpad\rb3\repo\work\gs is not a Junction (LinkType=); checkout NOT executed
+repo file untouched by negative case: head-version

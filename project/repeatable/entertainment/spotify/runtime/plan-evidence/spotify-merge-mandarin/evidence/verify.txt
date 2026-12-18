@@ -1,0 +1,6 @@
+== after merge+rename (vs baseline 2026-09-25T06-12-54, latest=06-39-29)
+GREEN 全部檢查通過 (Mandarin 759 items, playlists 38)
+
+== after unfollow (re-run now against latest=06-39-57)
+比對：基準 backup/2026-09-25T06-12-54 vs 最新 <LEGACY-BACKUP-REPO>\work-script\spotify\backup\2026-09-25T06-39-57
+GREEN 全部檢查通過

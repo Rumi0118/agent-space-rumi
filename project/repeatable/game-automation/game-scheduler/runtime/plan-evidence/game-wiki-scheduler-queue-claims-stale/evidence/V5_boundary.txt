@@ -1,0 +1,17 @@
+== V5 2026-10-14 18:18:08
+session write window: Contract commit 7d8b491 at 2026-10-14 18:11:27 +0800 ; first target write after gates at 18:11:36 (S1)
+Wset (paths I wrote, from my write actions):
+  plans/game-wiki-scheduler-queue-claims-stale/** (evidence/*, plan .md)
+  llm-wiki/wiki/game-automation-system.md
+  project/repeatable/game-automation/nikke/items/todo-wiki-scheduler-queue-claims-stale.md (new)
+  project/repeatable/game-automation/nikke/items/todo-game-sikulix-index-skill-stale-f7.md
+  project/repeatable/game-automation/nikke/runtime/PROCESS_LOG.md
+Wset ∩ J5 = (empty): wiki page is the only llm-wiki path written; no skills/, PROJECT.md, STATE.md, Nikke.py, common.py, ps1, CHANGELOG, push-log, CONTRACT.md, TAXONOMY.md, game repo written.
+W0-vs-W1 differences outside Wset (other sessions' concurrent work), with mtime:
+  2026-10-14 18:13:07.167416700 plans/dropbox-game-bridge-changelog-align/dropbox-game-bridge-changelog-align.md
+  2026-10-14 18:12:15.373419400 plans/dropbox-game-bridge-changelog-align/evidence/O2_fix_map.md
+  2026-10-14 18:12:29.498872600 plans/dropbox-game-bridge-changelog-align/evidence/O2_hunk_coverage.md
+  (these belong to plan 'dropbox-game-bridge-changelog-align' — different topic, not a J5 path; not written by this run)
+J5 paths differing between W0 and W1: none (diff above lists only Wset paths and the other-plan files)
+game repo status line count now (G1): 262  (note: G0 was NOT captured before the first write this run — gap; the claim rests on Wset containing no game-repo path; F7's G0/G1 was 260 lines earlier today)
+targets uncommitted:  M llm-wiki/wiki/game-automation-system.md; M project/repeatable/game-automation/nikke/items/todo-game-sikulix-index-skill-stale-f7.md; M project/repeatable/game-automation/nikke/runtime/PROCESS_LOG.md;?? project/repeatable/game-automation/nikke/items/todo-wiki-scheduler-queue-claims-stale.md;

@@ -1,0 +1,17 @@
+## V2 post-edit checks (final, 重跑於 QA B1 修補後) 2026-10-14 20:09:06
+item_before sha256: c6ae588945deb3f346dc56269d729250d699247cd3855a4c2ce2bf6264888fa2  (B-item expects c6ae588945deb3f346dc56269d729250d699247cd3855a4c2ce2bf6264888fa2)
+item now: f6ce76b271f66c996e44a0d4eebbdd05861bf9d0f228afba7ec63548bfc4861d  lines=69  CR=0
+--- git diff --numstat (item) (expect del 1, add 1+appended)
+52	1	project/repeatable/game-automation/nikke/items/todo-missionspe-enddate-f6.md
+--- diff hunk headers
+3c3
+18a19,69
+--- lines 1-2 and 4-18 identical to before?
+(no DIFF lines above = identical)
+--- PROCESS_LOG
+sha256: 90dcb128a9a0324152c965db8ad92d64372dd6e92d3b67925677310b2d25b557  lines=1094  CR=1094  (expect 1087+7=1094)
+7	0	project/repeatable/game-automation/nikke/runtime/PROCESS_LOG.md
+head -n 1087 sha256 (must equal B-log a3100975…5231): a3100975d5d6cca34afaa20c56a13bb30f45ad972ade21f72965bafa3cfa5231
+--- git status porcelain for the two targets (expect ' M' = uncommitted)
+ M project/repeatable/game-automation/nikke/items/todo-missionspe-enddate-f6.md
+ M project/repeatable/game-automation/nikke/runtime/PROCESS_LOG.md

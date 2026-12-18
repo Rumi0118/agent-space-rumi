@@ -1,0 +1,3 @@
+COMMAND: [ "$(sha256sum TODO.md | cut -d' ' -f1)" = "df83dc37f5abce10df911e019b272958fb8e8555380f1f677d5797c806f9d286" ] && cp <staging> TODO.md && sha256sum TODO.md
+0d7f11d92052bcf451b4400e249bdb3707a4772bcfda52a7153ebb09b83e016d *TODO.md
+exit=0

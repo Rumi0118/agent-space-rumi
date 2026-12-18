@@ -1,0 +1,25 @@
+PokeCard.py (baseline copy) sha256=A14498D7B4F8B1CB18EBAE7D1268CBADA30FFA6327C77EBBFB374E0C6C723376 expected=A14498D7B4F8B1CB18EBAE7D1268CBADA30FFA6327C77EBBFB374E0C6C723376 match=True lines=1617
+
+## function ranges (start-end inclusive, 1-based; end = last non-blank line of the body)
+top  daily_get              946-988
+top  daily_reward           990-1035
+top  daily_reward_v2        1037-1165
+top  mail_receive           1167-1211
+top  handle_daily_get       1363-1385
+top  handle_daily_reward    1387-1401
+top  handle_mail_receive    1403-1416
+nest _enter_shop_redeem_panel 949-956  (inside daily_get)
+nest _claim_free_gift       958-967  (inside daily_get)
+nest _open_reward_track_panel 995-1001  (inside daily_reward)
+nest _claim_all_reward_tracks 1003-1018  (inside daily_reward)
+nest snap_row               1044-1045  (inside daily_reward_v2)
+nest snap_header            1047-1048  (inside daily_reward_v2)
+nest btn_teal               1050-1058  (inside daily_reward_v2)
+nest to_left                1060-1066  (inside daily_reward_v2)
+nest click_tab              1068-1070  (inside daily_reward_v2)
+nest claim_page             1072-1093  (inside daily_reward_v2)
+nest _open_reward_track_panel 1095-1102  (inside daily_reward_v2)
+nest walk_pass              1104-1129  (inside daily_reward_v2)
+nest _claim_tabs            1131-1149  (inside daily_reward_v2)
+nest _open_mail_panel       1172-1183  (inside mail_receive)
+nest _claim_all_mail        1185-1193  (inside mail_receive)

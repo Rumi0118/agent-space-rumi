@@ -1,0 +1,19 @@
+def DispatchPopupClose(stage, do_close=True):
+    # plans/gf2-dispatch-milestone-state-flow（2026-10-17）：偵測物品詳情彈窗並記下是在哪個階段發現的；do_close=True 才點彈窗自己的 X
+    if exists(Pattern("gf2-itemdetail-title.png").similar(0.90), 1):
+        common.write_log("[LivingRoom] dispatch popup found at " + stage, "detail")
+        common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchPopup")
+        if do_close:
+            common.pic_click(Pattern("gf2-itemdetail-title.png").similar(0.90).targetOffset(883,0), sec=10, method="wait", random_click=False)
+            sleep(1)
+            if exists(Pattern("gf2-itemdetail-title.png").similar(0.90), 0):
+                common.write_log("[LivingRoom] dispatch popup still present after close at " + stage, "detail")
+    return True
+
+def DispatchScrollDiag():
+    # plans/gf2-dispatch-scroll-diagnostic-frame（2026-10-16）：捲動後存證（原樣搬入 FLOW）
+    hover(Location(960, 560))
+    wheel(WHEEL_DOWN, 3)
+    sleep(1)
+    common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchScroll")
+    return True

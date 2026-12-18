@@ -1,0 +1,12 @@
+# O2(a) 五個 fenced block 對磁碟檔 diff（修改後，QA D1 修正後重跑 2026-10-14 10:48:56；正規化：去 \r 與行尾空白，磁碟檔忽略尾端空行）
+# block 定位：每個 ### 標題後第一個 fence。腳本 blockdiff.sh 輸出；diff 為空＝逐行相同。
+=== push-log.ps1  (block lines=20, disk lines=20)
+DIFF EMPTY
+=== pull-scripts.ps1  (block lines=9, disk lines=9)
+DIFF EMPTY
+=== sync-both.ps1  (block lines=5, disk lines=5)
+DIFF EMPTY
+=== _run-hidden.vbs  (block lines=3, disk lines=3)
+DIFF EMPTY
+=== register-tasks.ps1  (block lines=29, disk lines=29)
+DIFF EMPTY

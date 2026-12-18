@@ -1,0 +1,10 @@
+﻿== EXECUTE 2026-09-30T14:50:30
+3a skip-worktree set: 0
+S work-script/game-scheduler/CHANGELOG.md
+S work-script/game-scheduler/README.md
+S work-script/game-scheduler/game-scheduler.ps1
+S work-script/game-scheduler/gs-start.ps1
+S work-script/game-scheduler/gs-stop.ps1
+3b freeze-detection commits: 1 -> ba89dd8 contract: draft game-scheduler-freeze-detection
+assertions passed (not reparse, 5 items, 5 hashes equal deployed)
+junction: LinkType=Junction Target=<DROPBOX-ROOT>\Game\game-scheduler CreationTimeUTC=2026-09-30T06:50:35.0705259Z

@@ -1,0 +1,37 @@
+﻿$ErrorActionPreference = 'Stop'
+$g   = '<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new'
+$py  = "$g\GF2.sikuli\GF2.py"
+$ev  = '<LEGACY-BACKUP-REPO>\plans\gf2-market-weekfree-tier-selected-check\evidence'
+$png = '1791303854742.png'
+function P1 { $p = Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^(java|javaw)\.exe$' }; return @($p) }
+$pre = P1
+"P1 pre-check: java/javaw count = $($pre.Count)"
+if ($pre.Count -ne 0) { throw 'P1 FAIL: java/javaw running, abort without writing' }
+$h0 = (Get-FileHash $py -Algorithm SHA256).Hash
+$hp = (Get-FileHash "$ev\GF2.py.pre-edit" -Algorithm SHA256).Hash
+"GF2.py sha256 now = $h0 ; pre-edit copy = $hp"
+if ($h0 -ne $hp) { throw 'GF2.py changed since pre-edit copy, abort' }
+# 1) png first
+Copy-Item "$ev\$png" "$g\GF2.sikuli\$png"
+"png written: " + (Get-FileHash "$g\GF2.sikuli\$png" -Algorithm SHA256).Hash
+# 2) then py
+$enc = New-Object System.Text.UTF8Encoding($false)
+$t = [System.IO.File]::ReadAllText($py, $enc)
+$old1 = "def MarketEnterFree(Item):`n"
+$new1 = "def MarketEnterFree(Item, Selected=None, TabRegion=None):`n"
+$old2 = "            `"check`": lambda: False,`n            `"action`": lambda: common.pic_click(Item, sec=14, method=`"wait`", delay=3),`n"
+$new2 = "            `"check`": lambda: False,`n" +
+        "            # plans/gf2-market-weekfree-tier-selected-check（2026-10-07）：臻品已選中先探測`n" +
+        "            `"action`": lambda:`n" +
+        "                (Selected and TabRegion.exists(Pattern(Selected).similar(0.967), 3))`n" +
+        "                or (common.pic_click(Item, sec=14, method=`"wait`", delay=3, region=TabRegion) if TabRegion`n" +
+        "                    else common.pic_click(Item, sec=14, method=`"wait`", delay=3)),`n"
+$old3 = "    MarketEnterFree(`"1783304109419.png`")`n"
+$new3 = "    MarketEnterFree(`"1783304109419.png`", `"$png`", Region(612,130,250,60))`n"
+foreach ($o in @($old1,$old2,$old3)) { $n = ([regex]::Matches($t, [regex]::Escape($o))).Count; if ($n -ne 1) { throw "pattern count $n != 1 : $o" } }
+$t = $t.Replace($old1,$new1).Replace($old2,$new2).Replace($old3,$new3)
+[System.IO.File]::WriteAllText($py, $t, $enc)
+$post = P1
+"P1 post-check: java/javaw count = $($post.Count)"
+"GF2.py sha256 after = " + (Get-FileHash $py -Algorithm SHA256).Hash
+"common.py sha256 = " + (Get-FileHash "$g\libs\common.py" -Algorithm SHA256).Hash

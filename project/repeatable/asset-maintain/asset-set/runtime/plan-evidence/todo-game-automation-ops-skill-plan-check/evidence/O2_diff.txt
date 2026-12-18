@@ -1,0 +1,9 @@
+--- plans/todo-game-automation-ops-skill-plan-check/evidence/TODO.full.before.md	2026-10-15 10:23:49.069174400 +0800
++++ TODO.md	2026-10-15 10:28:48.197219700 +0800
+@@ -261 +261 @@
+-- [ ] **[遊戲點擊][Claude] 確認 game-automation-ops-skill 計畫是否完成** <haiku>
++- [x] **[遊戲點擊][Claude] 確認 game-automation-ops-skill 計畫是否完成**（已確認 2026-10-15：SKILL 建立於 commit ef5575b、計畫檔移出 plans/ 於 commit 96f22ae、SKILL 因 frontmatter 損壞停放於 commit 2807673；計畫內容落地情況與殘留項目見 plans/todo-game-automation-ops-skill-plan-check；下列 Notes 為 2026-08 撰寫時的歷史描述） <haiku>
+hunks=1 plus=1 minus=0
+--- recount (headers '---'/'+++' excluded by line prefix match on exact header form) ---
+minus_lines=1  plus_lines=1  hunks=1
+3:@@ -261 +261 @@

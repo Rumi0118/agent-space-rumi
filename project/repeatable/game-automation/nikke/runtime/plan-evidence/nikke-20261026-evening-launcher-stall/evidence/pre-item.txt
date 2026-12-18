@@ -1,0 +1,33 @@
+# 2026-10-26 晚班：遊戲沒開、launcher 連試 13 次沒出現、重啟兩輪後 20:23:28 起 log 靜默至 23:02 仍未結束
+
+來源：2026-10-26 23:0x `/game-log-review`（使用者：「又卡到 11 點」）。priority：高（同症狀 10-25 晚班也出現過，見 [[done-nikke-20261025-evening-stall]]，該專案已封存）。
+
+## 事實（log／截圖／程序證據，2026-10-26 23:02 查）
+
+**第一個停止前進的點**：19:41:19 `Nikke_Start` 後主 log 的第一個功能就是 `FrontlineBase_MissionComplete`（19:41:19，新函式 `FrontlineBaseMissionCompleteNew`，10-26 17:46 接線後的第一次排程實跑）；19:41:22 `check Enter` → 19:41:23 `unknown stage` → recover（`FrontlineBaseEnterBase`）→ `BackTitle` → `EnterGame`。之後再沒有任何功能的 log。
+
+1. 19:42:11 `OpenRemote ClickRemote`（= 遠端桌面分頁當時沒開，要重開）；19:42:21 `Click-ASUS-BX303U`。
+2. 19:42:31 `EnterGame_StartNikkeLauncher`；`RunCMD cmd: nikke_launcher_hmt.exe` 每分鐘一次共 13 輪（19:42:33～19:54:30），每輪 `RunCMD need check`，`1722237985536.png`（launcher 視窗）每輪都 Not Found。19:55:29 `StartNikkeLauncher_WhileForceBreak`。
+3. 19:56:00 `1782985532182.png` Not Found → `RebootRemoteByChrome`（19:56:23 `EnterGame RebootRemote`，內含 sleep 300）。截圖 `Detail\195600_RebootRemoteByC.png`：遠端 PC 桌面乾淨（只有圖示，無 launcher、無遊戲），遠端時間 07:56。
+4. 20:02:25 `ExitAPP_Start`／`ExitAPP_Fail`、20:03:31 `RunCMD Fail:Reboot.bat`（`1734311968999.png` 找不到）、20:03:37 `EnterGame Reboot.bat`、20:03:40 `BackTitle_WhileForceBreak`。截圖 `200225_BackTitleBreak.png`：本機螢幕前景是 SikuliX cmd 視窗＋Nox 的 GF2 地圖畫面，沒有遠端桌面。
+5. 20:03:42 `OpenRemote ClickRemote` → 又一輪 launcher：`RunCMD cmd` 14 輪（20:04:05～20:17:04），`WhileForceBreak` 20:17:04，20:17:59 第二次 `RebootRemote`（截圖 `201736_RebootRemoteByC.png` 同樣是乾淨桌面）。
+6. 20:18:01 CloseRemote 點擊後 sleep 300 → 20:23:02～20:23:28 Detail log 出現 BackTitle「Normal Check」一輪 Not Found（最後一筆是 `BackTitle` :185 的 `1730859087358.png` 指揮中心）。**:186 的 `1730607207757.png` 之後沒有任何 log**。主 log 最後一行 20:17:59、Detail 最後一行 20:23:28。
+7. 23:02 現況：Nikke 的 java（PID 18376，`-r ..\Nikke.sikuli`）仍存活，5 秒 CPU 增量 0（累計 663 s，無變化）；`RemoteRun_lock.txt` 仍在（建立於 19:41:19）；排程器每 5 分鐘 `Nikke skip: already running`（PID 15140）。**Ankulua 自 19:41:56 起一直 `Semaphore detected, waiting`，被 Nikke 的 lock 擋住至今**（20:26、23:0x 皆仍在等）。
+8. 對照：同日 04:04 run、17:31 單跑，launcher 都是第 1 輪就成功（`StartNikkeLauncherEnter`）；17:46 我的單跑結束時遊戲仍開著。17:46～19:41 之間遠端遊戲／遠端桌面分頁何時被關掉，主 log 沒有記錄（該段是 GF2 持有 lock，18:37～19:41）。
+
+## 不能說
+
+- 不能說「遊戲沒開」的成因（17:46 結束時是開著的；中間沒有 Nikke log）。
+- 不能說 launcher 沒出現的原因：每輪 `RunCMD` 都有輸入指令，`exist` 探測失敗沒有截圖，沒有畫面證據顯示指令輸入後遠端發生了什麼。
+- 不能說 20:23:28 後為什麼無 log：只有「java 存活、CPU 不動、:186 之後無 log」，不知道卡在哪個呼叫；也沒有執行緒傾印。
+- 不能說跟新函式 `FrontlineBaseMissionCompleteNew` 有關或無關：它只是第一個被呼叫、遇到「遊戲不在」的功能；`FrontlineBaseEnterBase`／`BackTitle`／`EnterGame` 路徑舊函式也一樣會走。10-25 晚班（舊函式、未接線）也有同款「launcher／救援循環」。
+- 不能把「launcher 連試 13 次」「重啟遠端」「20:23 後靜默」併成單一因果：三個是不同症狀，分開記錄。
+
+## 待裁示
+
+1. 目前這輪要不要手動處理（Stop 鈕或關閉該 java）？它持有 lock，Ankulua 被擋 3.5 小時以上。處理前需要先決定是否保留現場（先看遠端桌面／本機螢幕現況）。
+2. 20:23:28 之後的「靜默」是否要加診斷（例如在 `BackTitle` 迴圈每圈印一行心跳、或對卡住的 java 取執行緒傾印）——屬 sop-default-fix-flow 範圍，新函式單跑，不改使用者原函式。
+3. launcher 沒出現時要不要補一張 `RunCMD` 之後的截圖（`1722237985536.png` 逾時那刻），目前沒有畫面證據。
+4. 17:46～19:41 遠端遊戲被關掉的原因要不要往 GF2／Ankulua／排程器 log 查（目前沒查）。
+
+相關：[[todo-2026-10-26-frontlinebase-mission-stateflow]]（新函式接線，未驗證）、[[todo-2026-10-06-backtitle-15min-timeout-after-infinitepass]]。

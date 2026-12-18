@@ -1,0 +1,31 @@
+## 指令腳本 O1_abc_grep.sh 原文（Git Bash 下以 bash O1_abc_grep.sh 執行；shell: GNU bash 5.3.15）
+cd "/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new"
+echo '# (a)'
+grep -rnF --include=*.py -e 'Detail\\' . | grep -v '/_archived/'
+echo '# (a2)'
+grep -rnE --include=*.py 'LogPath\)? *\+ *str\(content\)' . | grep -v '/_archived/'
+echo '# (b)'
+grep -rn --include=*.py 'def CapturePic' . | grep -v '/_archived/'
+echo '# (c)'
+grep -n 'CapturePic(' Bahamut.sikuli/Bahamut.py Ankulua.sikuli/Ankulua.py
+
+## 原輸出
+# (a)
+./Ankulua.sikuli/Ankulua.py:29:        New_spath = str(common.LogPath) + "Detail\\" + str(content) + ".png"
+./Bahamut.sikuli/Bahamut.py:29:        New_spath = str(common.LogPath) + "Detail\\" + str(content) + ".png"
+./RebootV4.sikuli/RebootV4.py:36:        New_spath = str(common.LogPath)+ "Detail\\" + str(content)+ ".png"
+# (a2)
+./RebootV4.sikuli/RebootGun.py:15:        New_spath = str(LogPath) + str(content)+ ".png"
+# (b)
+./Ankulua.sikuli/Ankulua.py:24:def CapturePic(item):
+./Bahamut.sikuli/Bahamut.py:24:def CapturePic(item):
+./libs/common.py:199:def CapturePic(item):
+./module.sikuli/module.py:7:def CapturePic(Path):
+./RebootV4.sikuli/RebootGun.py:9:def CapturePic(item):
+./RebootV4.sikuli/RebootV4.py:29:def CapturePic(item):
+./sample.sikuli/sample.py:8:def CapturePic(item):
+# (c)
+Bahamut.sikuli/Bahamut.py:24:def CapturePic(item):
+Bahamut.sikuli/Bahamut.py:67:    CapturePic(str(time.strftime('%H%M%S')) + "_Bahamut")
+Bahamut.sikuli/Bahamut.py:70:    CapturePic(str(time.strftime('%H%M%S')) + "_Bahamut")
+Ankulua.sikuli/Ankulua.py:24:def CapturePic(item):

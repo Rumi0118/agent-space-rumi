@@ -1,0 +1,101 @@
+# O1 原始輸出（逐字；Git Bash；cwd=<LEGACY-BACKUP-REPO>；2026-10-15）
+
+## (a)
+$ grep -rn 'GF2\.skl' project/repeatable/game-automation/gf2/
+project/repeatable/game-automation/gf2/agent/PROJECT.md:20:| 觸發 | `game-scheduler.ps1` → `SKL\GF2.bat` → `SKL\GF2.skl`；每日一次，semaphore 忙時**排隊不 skip** |
+project/repeatable/game-automation/gf2/agent/PROJECT.md:101:3. `Compress-Archive` 重打包覆蓋 `SKL\GF2.skl`
+[exit=0]
+
+## (b)
+$ grep -rnE '重打包|Compress-Archive|\.skl' project/repeatable/game-automation/gf2/ --include=*.md | grep -v '^project/repeatable/game-automation/gf2/runtime/evidence'
+project/repeatable/game-automation/gf2/agent/AGENT.md:20:| P1 | GF2 是否正在跑 | 見下方指令 | **正在跑就不要改 `GF2.py`、不要重打包 `.skl`**，等這輪結束 |
+project/repeatable/game-automation/gf2/agent/PROJECT.md:20:| 觸發 | `game-scheduler.ps1` → `SKL\GF2.bat` → `SKL\GF2.skl`；每日一次，semaphore 忙時**排隊不 skip** |
+project/repeatable/game-automation/gf2/agent/PROJECT.md:101:3. `Compress-Archive` 重打包覆蓋 `SKL\GF2.skl`
+project/repeatable/game-automation/gf2/archive/2026-09-17-old-storage-style/INDEX.md:20:| **管** | `GF2.sikuli/GF2.py` 的邏輯、圖片資源、`.skl` 打包部署、GF2 自身的 log 健康度 |
+project/repeatable/game-automation/gf2/archive/2026-09-17-old-storage-style/RESUME.md:41:| F4 | 執行環境 | 校對當下 GF2 正在跑（PID 20412/11932，09:14:28，帶 `-r`）→ 不可改碼／重打包 | **accept**（正常運作，非缺陷；每次動手前重檢） |
+project/repeatable/game-automation/gf2/archive/2026-09-17-old-storage-style/RESUME.md:54:`game-scheduler/agent/PROJECT.md` §8 記載的風險描述仍然成立、不衝突：`打包衝突`／`點擊失準` 只在**有人嘗試對同一份 `.sikuli` 打包部署，或它剛好搶走滑鼠鍵盤控制權**時才會真的撞到，不是「IDE 開著」本身就是問題。GF2 這邊唯一要延續的規則是 `AGENT.md` P2：**改 `GF2.py`／重打包 `.skl` 前，一律先檢查它在不在**——如果在，按 P2 先問使用者，不要自己決定殺掉；平常它單純開著不影響 GF2 運作，不需要通報或處理。
+project/repeatable/game-automation/gf2/archive/2026-09-20-item-split/todo-market-weekfree-not-found-mon-thu.md:92:**狀態**：已改 `GF2.sikuli/GF2.py`（folder mode 直接生效，不用打包 `.skl`），**尚未 commit**（依 `agent/AGENT.md` 規則6 待使用者確認，且改動在 game-automation repo，跟 workflow-backup repo 的文件更新是兩個獨立 repo 要分開問），**尚未經過真實排程驗證**（依規則4 不即時連遠端測試，被動等下次排程跑到 `MarketEnterFree()` 再查 log/截圖）。
+project/repeatable/game-automation/gf2/items/done-f4-execution-environment-check.md:8:校對當下 GF2 正在跑（PID 20412/11932，09:14:28，帶 `-r`）→ 不可改碼／重打包。
+project/repeatable/game-automation/gf2/items/done-f5-blank-sikulix-ide.md:12:`game-scheduler/agent/PROJECT.md` §8 記載的風險描述仍然成立、不衝突：打包衝突／點擊失準只在有人嘗試對同一份 `.sikuli` 打包部署，或它剛好搶走滑鼠鍵盤控制權時才會真的撞到，不是「IDE 開著」本身就是問題。GF2 這邊唯一要延續的規則是 `agent/AGENT.md` P2：改 `GF2.py`／重打包 `.skl` 前，一律先檢查它在不在——如果在，按 P2 先問使用者，不要自己決定殺掉；平常它單純開著不影響 GF2 運作，不需要通報或處理。
+project/repeatable/game-automation/gf2/items/todo-f3-special-event-dates.md:38:**處理（2026-10-07 12:46，使用者回報後）**：只改 `GF2.py:409` 一行 `game_day < SpecialEndDate1` → `game_day <= SpecialEndDate1`，行尾加一行指標註解；`SpecialEndDate1` 日期值（10-07）、`SpecialEndDate2` 區塊（`<`、早已過期）、其餘邏輯都沒動。過 11 組 checklist：與本改動相關的是群組 1（註解只留一行指標）、群組 5（派遣次數是另案，不併入）、群組 6（日後 commit 用 HEAD 快照隔離；本次未 commit）；其餘不適用。改前 P1 通過（GF2 沒在跑，今天主 log 最新是 07:02:00 `GF2_End`）；P2 有一個無 `-r` 的空白 IDE（javaw 21232，12:04:41 起）——依 AGENT.md 要殺必須先問使用者，沒有動它。`GF2.py` 就地生效，不需要重打包 `.skl`（10-07 06:44 的排程輪次已證實直接跑 `GF2.sikuli` 內的新碼）。離線只驗了日期邏輯：10-06／10-07 為 True、10-08 為 False。
+project/repeatable/game-automation/gf2/README.md:9:- 協助修改與維護 `GF2.sikuli/GF2.py` 這支 24hr 常駐 SikuliX 遊戲點擊腳本——邏輯、圖片資源、`.skl` 打包部署、GF2 自身的 log 健康度
+project/repeatable/game-automation/gf2/runtime/PROCESS_LOG.md:287:5. 依 `game-sikulix-run-validate` SKILL：GF2 folder mode 直接生效，不用打包 `.skl`；依 `agent/AGENT.md` 規則4 不即時連遠端測試，被動等下次真實排程
+project/repeatable/game-automation/gf2/runtime/PROCESS_LOG.md:650:2. O2：P1（無 java/javaw）→ 先放 png → 再改 `GF2.py`（原地、不重打包 `.skl`）；diff 僅 `MarketEnterFree` 與 Week free 呼叫行；compile OK；stub 測試 24/24（`run_flow`／`detect_stage` 取自 `common.py` 原始碼）；`common.py` sha256 不變。
+project/repeatable/game-automation/gf2/STATE.md:14:| **10-07 更正：下列「2 輪皆乾淨」漏看一件事——`LimitEvent()`「活動每天三場資源」區塊 10-07 被日期條件跳過（使用者遊戲內回報沒成功）** | `GF2.py:36` `SpecialEndDate1=2026-10-07`、`:409` `game_day < SpecialEndDate1`，10-07 的 `game_day` 就是 10-07 → 條件 False，整段靜默跳過；主 log 10-07 06:24:56 `Get frontline pushing reward` 後同秒接 `BossWeekly_Start`，缺 `Complete LimitEvent daily mission`／`Guild end`（10-06 兩輪皆有）。上一輪 review 只對 wait-Failed／WhileForceBreak／Exception 關鍵字，沒核對「預期該出現的行有沒有出現」，所以漏了。使用者回報活動到 10-07 當天仍可進行 → 12:46 只改 `GF2.py:409` `<` → `<=`（未 commit；GF2 沒在跑才改；`.skl` 不用重打包）；樣板進去後是否還對得上畫面沒有證據，**10-07 晚上輪次主 log 要出現 `Complete LimitEvent daily mission` 且使用者遊戲內確認三場資源有領到，才能說修好**。見 [items/todo-f3-special-event-dates.md](items/todo-f3-special-event-dates.md) 2026-10-07 段。 |
+[列數=14]
+
+## (c1)
+$ for n in GF2 Bahamut Ankulua Nikke PokeCard; do grep -n 'runsikulix.cmd" -r' $SKL/$n.bat; done   （注意：行內是 runsikulix.cmd" -r，引號在 cmd 與 -r 之間；第一次用 'runsikulix.cmd -r' 字面 grep 為 0 命中，原因是引號，不是缺該行）
+[GF2.bat]
+2:"<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\runsikulix.cmd" -r ..\GF2.sikuli
+[Bahamut.bat]
+2:"<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\runsikulix.cmd" -r ..\Bahamut.sikuli
+[Ankulua.bat]
+2:"<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\runsikulix.cmd" -r ..\Ankulua.sikuli
+[Nikke.bat]
+2:"<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\runsikulix.cmd" -r ..\Nikke.sikuli
+[PokeCard.bat]
+2:"<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\runsikulix.cmd" -r ..\PokeCard.sikuli
+$ cat $SKL/GF2.bat
+cd /d <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\
+"<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\runsikulix.cmd" -r ..\GF2.sikuli
+echo [%date% %time%] Done. >> D:\GF2.txt
+exit /b
+
+## (c2)
+$ ls -l --time-style=long-iso $SKL/GF2.skl
+-rw-r--r-- 1 <HOME-MACHINE> 197121 1451801 2026-07-21 01:17 <DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/SKL/GF2.skl
+
+## (c3)
+$ grep -c '\.skl' <DROPBOX-ROOT>/Game/game-scheduler/game-scheduler.ps1
+0
+[exit=1]
+$ grep -n 'GF2.bat' game-scheduler.ps1（補充：確認排程器確實指向 GF2.bat）
+68:    GF2      = Join-Path $SKLDir "GF2.bat"
+
+## (c4)
+$ grep -rl 'GF2\.skl' <DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/SKL/*.bat <DROPBOX-ROOT>/Game/game-scheduler/*.ps1
+[exit=1（1＝無命中）]
+
+## (c5)
+$ sed -n '24p' plans/gf2-market-weekfree-tier-selected-check/gf2-market-weekfree-tier-selected-check.md
+5. **部署定義**：`GF2.bat` 是 `runsikulix.cmd -r ..\GF2.sikuli` 直接跑資料夾，`SKL\GF2.skl` 已停在 07-21、不重打包；「部署」＝原地改 `GF2.sikuli/GF2.py` 與新增樣板圖，存檔即生效（連同使用者未 commit WIP）。`GF2.html`（IDE 產物）與 `_archived/residual-copies/` 內的副本含 `MarketEnterFree`，**不手動改、與 `.py` 不一致為已知接受**。
+$ grep -n 'F-5' plans/gf2-dispatch-click-frame-and-capturepic-path/gf2-dispatch-click-frame-and-capturepic-path.md | cut -c1-400
+5:部署事實（以活的狀態為準，與文件衝突時活的狀態勝）：`SKL\GF2.bat`／`Bahamut.bat`／`Ankulua.bat` 都是 `runsikulix.cmd -r ..\<Name>.sikuli`（folder mode），所以**工作區的 `.py` 就是部署版**，改檔即生效於下一次啟動；`gf2/agent/PROJECT.md` §5 寫的「`Compress-Archive` 重打包 `SKL\GF2.skl`」與此衝突（`GF2.skl` mtime 2026-07-21，不
+33:      O1 須登記的 findings（每筆都要 disposition）：F-1 RebootV4.py:36 同型 bug＝defer；F-2 RebootGun.py:15 缺分隔符號＝defer；F-3 EBFixTest 兩列＝accept；F-4 Ankulua `CapturePic` 無呼叫處（休眠）＝accept，O3 只能驗證路徑運算式；F-5 `gf2/agent/PROJECT.md` §5 重打包 `.skl` 與實際 folder mode 衝突＝defer；F-6 空白 IDE PID＝accept（f4）
+34:    verification: evidence 的 `checked` 等於 (a)5＋(a2)1＋(b)7＋(c)4＋(d)4＋(e)11＋(f)4＋(g)3＋(h)2＝41，並逐項列出枚舉（上列指令與原輸出、11 組逐組「適用／不適用＋一句理由」、`ListAgents` 輸出、基線數字與基線全文檔案路徑）；任一項實際計數與 scope 不符要在 evidence 明寫差異與原因（例如 (a) 多出第 6 列就�
+56:- 2026-10-15 QA 第 1 輪不核准後修訂（Evidence 尚未存在、Contract 尚未進 git）：F1 O1 scope 凍結 (a)(a2)(c) 的 grep 指令與預期列數（5／1／4）、EBFixTest 分類 accept、RebootGun.py:15 登記 defer；F2 O1(g) 改存 `-U0` 基線全文、O2(2) 改為忽略 `@@` 行號、給出可判定的 hunk 行數；F3 O3 寫入等待協定（2 分鐘輪詢、最長 60 分鐘�
+88:| F-5 | `gf2/agent/PROJECT.md` §5「重打包 `.skl`」與實際 folder mode 部署衝突 | defer（共享文件，不改） |
+121:4. `RebootV4.py:36`、`RebootGun.py:15`（F-1、F-2）與 `PROJECT.md` §5（F-5）：defer 給使用者。
+
+## (d)
+$ sed -n '150p' skills/game-sikulix-index/SKILL.md
+git add GF2.sikuli/GF2.py GF2.sikuli/GF2.skl
+$ sed -n '98,100p' skills/game-sikulix-index/SKILL.md
+- `SKL\Ankulua.skl` + `SKL\Ankulua.bat`
+- `SKL\Bahamut.skl` + `SKL\Bahamut.bat`
+- `SKL\PokeCard.skl` + `SKL\PokeCard.bat` (manual trigger only)
+$ sed -n '605p' llm-wiki/wiki/game-automation-system.md
+封存過程完全沒有動到 `GF2.py`/`GF2.html`/`SKL/GF2.skl`，GF2 維持原封不動持續運作。
+
+## (e)
+$ perl -0777 -ne 'print tr/\r//, " ", tr/\n//' project/repeatable/game-automation/gf2/agent/PROJECT.md
+CR LF = 139 139
+$ git status --short -- project/repeatable/game-automation/gf2/agent/PROJECT.md
+[]
+$ perl -0777 -ne 'print tr/\r//, " ", tr/\n//' project/repeatable/game-automation/gf2/STATE.md
+CR LF = 0 117
+$ git status --short -- project/repeatable/game-automation/gf2/STATE.md
+[]
+$ perl -0777 -ne 'print tr/\r//, " ", tr/\n//' project/repeatable/game-automation/gf2/USER-PROMPT.md
+CR LF = 0 99
+$ git status --short -- project/repeatable/game-automation/gf2/USER-PROMPT.md
+[]
+$ perl -0777 -ne 'print tr/\r//, " ", tr/\n//' project/repeatable/game-automation/gf2/runtime/PROCESS_LOG.md
+CR LF = 809 809
+$ git status --short -- project/repeatable/game-automation/gf2/runtime/PROCESS_LOG.md
+[]
+$ sha256sum project/repeatable/game-automation/gf2/agent/PROJECT.md
+b5ed32f1ca923d134409aa2c1b8a5aa7d1cc12f99ac7f290136fcd73a093e147 *project/repeatable/game-automation/gf2/agent/PROJECT.md
+$ sha256sum plans/gf2-project-md-deploy-folder-mode/evidence/PROJECT.before.md
+b5ed32f1ca923d134409aa2c1b8a5aa7d1cc12f99ac7f290136fcd73a093e147 *plans/gf2-project-md-deploy-folder-mode/evidence/PROJECT.before.md

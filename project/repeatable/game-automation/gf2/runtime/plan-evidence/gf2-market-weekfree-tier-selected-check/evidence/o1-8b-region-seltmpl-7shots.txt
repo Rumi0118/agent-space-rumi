@@ -1,0 +1,7 @@
+r_s_1001_tier | t_sel_v1 | n=1 | 1.00000@(8,10)
+r_s_1004_tier | t_sel_v1 | n=1 | 0.99907@(8,10)
+r_s_1004_landing | t_sel_v1 | n=0 | 
+r_s_1005_rdp | t_sel_v1 | n=0 | 
+r_s_1005_landing | t_sel_v1 | n=0 | 
+r_s_1005_period | t_sel_v1 | n=0 | 
+r_s_1006_landing | t_sel_v1 | n=0 | 

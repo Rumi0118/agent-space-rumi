@@ -176,3 +176,12 @@
 ## 2026-12-13 `/game-fix --all gf`
 
 盤點完成、暫停中，等使用者指示開工。處理順序與前置條件見 [items/todo-processing-order-20261213.md](items/todo-processing-order-20261213.md)。
+
+## 舊 plans 與 TODO.md 轉入（2026-12-19）
+
+舊備份 repo 的 `plans/` 與 `TODO.md` 依內容性質分到本專案。plan 的完成狀態只認 plan 內的 `status` 記錄：全 GREEN 或帶 `(done)` 才放 `archive/`；有 RED 或沒有 status 記錄的放 `items/`，備註欄寫明。證據檔放 `runtime/plan-evidence/<名稱>/`，圖片與超過 1 MB 的檔案沒有帶入。
+
+| item | 內容 | 備註 |
+|---|---|---|
+| [items/todo-ankulua-gf-stray-root-logs-audit.md](items/todo-ankulua-gf-stray-root-logs-audit.md) | 舊 plan：ankulua-gf-stray-root-logs-audit | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-ankulua-gf-untracked-images-audit.md](items/todo-ankulua-gf-untracked-images-audit.md) | 舊 plan：ankulua-gf-untracked-images-audit | plan 內沒有 status 記錄，完成與否待判定 |

@@ -1,0 +1,53 @@
+### diff of the two -U0 diffs (baseline vs after), @@ lines excluded
+22a23,42
+> +def DispatchPopupClose(stage, do_close=True):
+> +    # plans/gf2-dispatch-milestone-state-flow（2026-10-17）：偵測物品詳情彈窗並記下是在哪個階段發現的；do_close=T
+> +    if exists(Pattern("gf2-itemdetail-title.png").similar(0.90), 1):
+> +        common.write_log("[LivingRoom] dispatch popup found at " + stage, "detail")
+> +        common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchPopup")
+> +        if do_close:
+> +            common.pic_click(Pattern("gf2-itemdetail-title.png").similar(0.90).targetOffset(883,0), sec=10, method="wait", random_click=F
+> +            sleep(1)
+> +            if exists(Pattern("gf2-itemdetail-title.png").similar(0.90), 0):
+> +                common.write_log("[LivingRoom] dispatch popup still present after close at " + stage, "detail")
+> +    return True
+> +
+> +def DispatchScrollDiag():
+> +    # plans/gf2-dispatch-scroll-diagnostic-frame（2026-10-16）：捲動後存證（原樣搬入 FLOW）
+> +    hover(Location(960, 560))
+> +    wheel(WHEEL_DOWN, 3)
+> +    sleep(1)
+> +    common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchScroll")
+> +    return True
+> +
+39c59,76
+< +            if not common.pic_click(Pattern("1764309017387.png").targetOffset(dx,49), sec=10, method="wait", random_click=False):
+---
+> +            # plans/gf2-dispatch-milestone-state-flow（2026-10-17）：每個里程碑改 FLOW；彈窗依畫面狀態偵測／關閉
+> +            FLOW = [
+> +                {
+> +                    "name": "OpenMilestone",
+> +                    "check": lambda: False,  # 沒有「這個里程碑已點過」的正向畫面標記
+> +                    "action": lambda:
+> +                        common.pic_click(Pattern("1764309017387.png").targetOffset(dx,49), sec=10, method="wait", random_click=False)
+> +                        and (common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchM%d" % dx) or True), # plans/gf2-dispatch-click-fra
+> +                },
+> +                {"name": "ClosePopupAfterOpen", "check": lambda: False, "action": lambda: DispatchPopupClose("open")},
+> +                {"name": "Claim", "check": lambda: False, "action": lambda: (common.pic_click("1764694778770.png", sec=10, method="exist"
+> +                {"name": "ProbeAfterClaim", "check": lambda: False, "action": lambda: DispatchPopupClose("after-claim", False)},
+> +                {"name": "ScrollDiag", "check": lambda: False, "action": lambda: dx != 355 or DispatchScrollDiag()},
+> +                {"name": "ClosePopupAfterScroll", "check": lambda: False, "action": lambda: DispatchPopupClose("after-scroll")},
+> +                {"name": "GetReward", "check": lambda: False, "action": lambda: (GetRewardClick() or True)},
+> +                {"name": "ClosePopupAfterReward", "check": lambda: False, "action": lambda: DispatchPopupClose("after-reward")},
+> +            ]
+> +            if not common.run_flow(FLOW, lambda: None):
+41,48d77
+< +            common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchM%d" % dx) # plans/gf2-dispatch-click-frame-and-capturepic-path（20
+< +            common.pic_click("1764694778770.png", sec=10, method="exist", delay=3)
+< +            if dx == 355: # plans/gf2-dispatch-scroll-diagnostic-frame（2026-10-16）：捲動後存證
+< +                hover(Location(960, 560))
+< +                wheel(WHEEL_DOWN, 3)
+< +                sleep(1)
+< +                common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchScroll")
+< +            GetRewardClick()
+### counts: lines in diff output (diff exit shown)

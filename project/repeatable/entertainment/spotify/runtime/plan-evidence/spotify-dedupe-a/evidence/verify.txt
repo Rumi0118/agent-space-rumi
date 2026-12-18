@@ -1,0 +1,4 @@
+比對：基準 backup/2026-09-25T06-51-22 vs 最新 <LEGACY-BACKUP-REPO>\work-script\spotify\backup\2026-09-25T06-58-18
+GREEN 全部檢查通過（歌單 32 個）
+OK A=0 組, B=138 組, C=115 首 → <LEGACY-BACKUP-REPO>\work-script\spotify\backup\2026-09-25T06-58-18\dupes.md
+我地最愛 [ 88 ] owned 16 total 32

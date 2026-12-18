@@ -1,0 +1,7 @@
+## B-item（redo：復原後判定；mtime 欄位依 contract-amend 不適用，改記復原時刻）
+sha256: e63a44ff56503b57b80c62641e6753d9c581cf112683b5fe2955f73d0cb3e7d3（基準 e63a44ff56503b57b80c62641e6753d9c581cf112683b5fe2955f73d0cb3e7d3）
+wc -l: 21（基準 21）
+CR 數: 0（基準 0）
+大小: 1328（基準 1328）
+mtime（復原時刻）: 2026-10-15 02:50:57.127158200 +0800
+item_before.md sha256: e63a44ff56503b57b80c62641e6753d9c581cf112683b5fe2955f73d0cb3e7d3

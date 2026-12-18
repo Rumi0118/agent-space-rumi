@@ -1,0 +1,8 @@
+- [Do before asking](feedback_do_before_asking.md) — exhaust self-service/automatable paths before interrupting the user with questions
+- [Respond in Traditional Chinese](feedback_respond_in_traditional_chinese.md) — default all replies to 繁體中文, don't drift into English mid-session
+- [Verify against live state, not docs](feedback_verify_against_live_state_not_docs.md) — when a doc conflicts with observed live data before a write, live data wins
+- [Re-read loaded docs before re-deriving](feedback_reread_loaded_docs_before_rederiving.md) — before re-deriving anything about a known project, check both the loaded skill AND llm-wiki/wiki/<project>.md, not just one
+- [No "done" claim before runtime test](feedback_no_done_claim_before_runtime_test.md) — code review passing ≠ fixed; don't say 完成/done until actually run and observed working
+- [Persist to project docs continuously](feedback_persist_to_project_docs_continuously.md) — write findings/commits into project/longterm/<name>/runtime docs as they happen, not at session end
+- [project/longterm/<name>/ structure](reference_project_longterm_structure.md) — recurring projects have an agent/AGENT.md-led doc skeleton, separate from any SKILL's own asset-set docs; Glob for it before assuming you've found "the project"
+- [TODO.md sync target](common/reference_todo_sync_target.md) — local-folder at workflow-backup\TODO.md, auto git commit (no push) to match other sessions' convention

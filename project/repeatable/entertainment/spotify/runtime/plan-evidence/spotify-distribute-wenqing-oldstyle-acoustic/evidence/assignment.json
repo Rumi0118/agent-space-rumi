@@ -1,0 +1,604 @@
+{
+  "baseline": "backup/2026-09-25T07-07-40",
+  "targets": {
+    "Mandarin": "3eElf6LPh3HhmJWS3ucv5H",
+    "TWN": "23P94dKtlzCAy46XvGBvu2",
+    "Eng": "2lCuqsAIUx5Jx4IldMCicr",
+    "Jpn": "5fxMLvFD80CkNTebIEp3MK"
+  },
+  "sources": [
+    {
+      "id": "77bCGx32jowhSUVCfmjsao",
+      "name": "文青",
+      "assign": [
+        {
+          "i": 0,
+          "uri": "spotify:track:7EoyERNueJuFlQbyrRB0US",
+          "name": "慢慢喜歡你",
+          "artist": "Karen Mok",
+          "target": "Mandarin"
+        },
+        {
+          "i": 1,
+          "uri": "spotify:track:6Lx7TdESAilNqcQl3GkE3C",
+          "name": "愛, 很簡單",
+          "artist": "David Tao",
+          "target": "(already)",
+          "found_in": [
+            "Mandarin"
+          ]
+        },
+        {
+          "i": 2,
+          "uri": "spotify:track:5aHDLo1MY6y15fWz1BfK2M",
+          "name": "白天不懂夜的黑",
+          "artist": "那英",
+          "target": "Mandarin"
+        },
+        {
+          "i": 3,
+          "uri": "spotify:track:5YrYp3AntV4Pmd6O0qT4zH",
+          "name": "淚海",
+          "artist": "Valen Hsu",
+          "target": "(already)",
+          "found_in": [
+            "Mandarin"
+          ]
+        },
+        {
+          "i": 4,
+          "uri": "spotify:track:39ocNer9nHQfSZhtHVxMvE",
+          "name": "愛我",
+          "artist": "林志炫",
+          "target": "Mandarin"
+        },
+        {
+          "i": 5,
+          "uri": "spotify:track:0rUiL3L1lurq2lzcfUCSji",
+          "name": "味道",
+          "artist": "Winnie Hsin",
+          "target": "Mandarin"
+        },
+        {
+          "i": 6,
+          "uri": "spotify:track:69bdhBcI3aTFA8KhooWBI3",
+          "name": "關於我愛你",
+          "artist": "Deserts Chang",
+          "target": "Mandarin"
+        },
+        {
+          "i": 7,
+          "uri": "spotify:track:0PloXzAA1d7TJGp0Rue2OQ",
+          "name": "永和 (Live At 寶藏巖)",
+          "artist": "Shallow Levée",
+          "target": "Mandarin"
+        },
+        {
+          "i": 8,
+          "uri": "spotify:track:2InMEtwjGW4EGyqX2yCQXB",
+          "name": "親密愛人",
+          "artist": "Jam Hsiao",
+          "target": "Mandarin"
+        },
+        {
+          "i": 9,
+          "uri": "spotify:track:5JcdsOUCLPfDb0q4hlWlTj",
+          "name": "親密愛人",
+          "artist": "Joanna Wang",
+          "target": "Mandarin"
+        },
+        {
+          "i": 10,
+          "uri": "spotify:track:00Pawae4ozSMD3EOVLSiDD",
+          "name": "謝謝你的愛",
+          "artist": "李心潔",
+          "target": "Mandarin"
+        },
+        {
+          "i": 11,
+          "uri": "spotify:track:1WHzHtbCV4OoB0TLgG7eMD",
+          "name": "彼個所在",
+          "artist": "Waa Wei",
+          "target": "(already)",
+          "found_in": [
+            "Mandarin"
+          ]
+        },
+        {
+          "i": 12,
+          "uri": "spotify:track:5bcbAT32LJS87hklgOxUqM",
+          "name": "明天會更好",
+          "artist": "Tsai Chin",
+          "target": "Mandarin"
+        },
+        {
+          "i": 13,
+          "uri": "spotify:track:7srnaq70y4u8Q5Hh6SNY5z",
+          "name": "Everyday Is Christmas",
+          "artist": "Jacky Cheung",
+          "target": "Eng"
+        },
+        {
+          "i": 14,
+          "uri": "spotify:track:7lebDIBcvVfXIvDam81whI",
+          "name": "Pink Panther / New York New York",
+          "artist": "Jacky Cheung",
+          "target": "Eng"
+        },
+        {
+          "i": 15,
+          "uri": "spotify:track:5dxmGSwSAeyxLUKQLIGC8s",
+          "name": "Somewhere Over The Rainbow",
+          "artist": "Jacky Cheung",
+          "target": "(already)",
+          "found_in": [
+            "Mandarin",
+            "Eng"
+          ]
+        },
+        {
+          "i": 16,
+          "uri": "spotify:track:2IfCfvuWVExEltYXAGcC0j",
+          "name": "情人的眼淚",
+          "artist": "Jacky Cheung",
+          "target": "Mandarin"
+        },
+        {
+          "i": 17,
+          "uri": "spotify:track:0RERCzvxsSvdq5i20Gguxr",
+          "name": "Double Trouble",
+          "artist": "Jacky Cheung",
+          "target": "Eng"
+        },
+        {
+          "i": 18,
+          "uri": "spotify:track:5RAkMNrhyQBBGXaXKCKUbk",
+          "name": "李香蘭",
+          "artist": "Jacky Cheung",
+          "target": "(already)",
+          "found_in": [
+            "Mandarin"
+          ]
+        },
+        {
+          "i": 19,
+          "uri": "spotify:track:3T4xzv1iRa7BoyBLlzrPGO",
+          "name": "祝褔",
+          "artist": "Jacky Cheung",
+          "target": "(already)",
+          "found_in": [
+            "Mandarin"
+          ]
+        },
+        {
+          "i": 20,
+          "uri": "spotify:track:4nyO1azSuhT5JrETvzEahs",
+          "name": "你啊你啊 - 電視劇「用九柑仔店」插曲",
+          "artist": "Waa Wei",
+          "target": "(already)",
+          "found_in": [
+            "Mandarin"
+          ]
+        },
+        {
+          "i": 21,
+          "uri": "spotify:track:7KJQsuGFRclzFzwtGXy1OC",
+          "name": "你",
+          "artist": "Dadado Huang",
+          "target": "Mandarin"
+        },
+        {
+          "i": 22,
+          "uri": "spotify:track:65o7zOY79D5vqOJJNm1l3T",
+          "name": "下雨的晚上",
+          "artist": "Dadado Huang",
+          "target": "Mandarin"
+        },
+        {
+          "i": 23,
+          "uri": "spotify:track:7D9yBn5ivJUao1v4jmVdgG",
+          "name": "25歲",
+          "artist": "Dadado Huang",
+          "target": "Mandarin"
+        },
+        {
+          "i": 24,
+          "uri": "spotify:track:13XImQFLYbIvtXP1kQC76F",
+          "name": "最寂寞的時候",
+          "artist": "Crowd Lu",
+          "target": "Mandarin"
+        },
+        {
+          "i": 25,
+          "uri": "spotify:track:3p02ss31ywBaZcqh7Vq9sx",
+          "name": "Time To Say Goodbye",
+          "artist": "Sarah Brightman",
+          "target": "Eng"
+        },
+        {
+          "i": 26,
+          "uri": "spotify:track:0m55Tvobwyhrzl8Nv8AFoL",
+          "name": "放個假",
+          "artist": "Dadado Huang",
+          "target": "(already)",
+          "found_in": [
+            "Mandarin"
+          ]
+        },
+        {
+          "i": 27,
+          "uri": "spotify:track:5XSU59wtE5CRCAEyHmmGy4",
+          "name": "Stand By Me",
+          "artist": "Florence + The Machine",
+          "target": "Eng"
+        },
+        {
+          "i": 28,
+          "uri": "spotify:track:3ntrdR24dLkKrzSGRv1FlH",
+          "name": "Stand By Me - Remastered 2010",
+          "artist": "John Lennon",
+          "target": "(already)",
+          "found_in": [
+            "Eng"
+          ]
+        },
+        {
+          "i": 29,
+          "uri": "spotify:track:068qo0w1Ki0cjnFYOUhAm2",
+          "name": "Stand by Me",
+          "artist": "Boyce Avenue",
+          "target": "Eng"
+        },
+        {
+          "i": 30,
+          "uri": "spotify:track:4bbhdQvJCtOO5RCSRekUQu",
+          "name": "行かないで",
+          "artist": "島津亜矢",
+          "target": "Jpn"
+        },
+        {
+          "i": 31,
+          "uri": "spotify:track:57BDkiOeMRJTQbgtER5e4T",
+          "name": "李香蘭",
+          "artist": "Jacky Cheung",
+          "target": "Mandarin"
+        },
+        {
+          "i": 32,
+          "uri": "spotify:track:6eJ0qhctR7doDBkS9SL9cy",
+          "name": "Think Of Me - From 'The Phantom Of The Opera' Motion Picture",
+          "artist": "Andrew Lloyd Webber",
+          "target": "Eng"
+        },
+        {
+          "i": 33,
+          "uri": "spotify:track:1j9MURo72q6bimIEGJ0FHg",
+          "name": "津軽海峡冬景色",
+          "artist": "Teresa Teng",
+          "target": "Jpn"
+        }
+      ]
+    },
+    {
+      "id": "6CKn1nNoSveGdAdKtvEACj",
+      "name": "OldStyle",
+      "assign": [
+        {
+          "i": 0,
+          "uri": "spotify:track:49AQAXswd32dFJUWOegVWO",
+          "name": "Last Dance",
+          "artist": "Wu Bai",
+          "target": "(already)",
+          "found_in": [
+            "Mandarin"
+          ]
+        },
+        {
+          "i": 1,
+          "uri": "spotify:track:5KdZLYyoBP0qsjDTDP28do",
+          "name": "挪威的森林",
+          "artist": "Wu Bai",
+          "target": "(already)",
+          "found_in": [
+            "Mandarin"
+          ]
+        },
+        {
+          "i": 2,
+          "uri": "spotify:track:6WttjgrcxCq1CZnydPVVvt",
+          "name": "浪人情歌",
+          "artist": "Wu Bai",
+          "target": "(already)",
+          "found_in": [
+            "Mandarin"
+          ]
+        },
+        {
+          "i": 3,
+          "uri": "spotify:track:5XhE0o2mWyd597AVl5a8ry",
+          "name": "被動 - Live",
+          "artist": "Wu Bai",
+          "target": "(already)",
+          "found_in": [
+            "Mandarin"
+          ]
+        },
+        {
+          "i": 4,
+          "uri": "spotify:track:4LfmwxBjnk9vzBAg2AgbSb",
+          "name": "隨風而去",
+          "artist": "Wu Bai",
+          "target": "Mandarin"
+        },
+        {
+          "i": 5,
+          "uri": "spotify:track:5tHz03tJXb0lDDGgLPixSD",
+          "name": "背叛",
+          "artist": "Wu Bai",
+          "target": "Mandarin"
+        },
+        {
+          "i": 6,
+          "uri": "spotify:track:3mkZwD5EM5M3Koft1YXn2j",
+          "name": "牽掛",
+          "artist": "Wu Bai",
+          "target": "(already)",
+          "found_in": [
+            "Mandarin"
+          ]
+        },
+        {
+          "i": 7,
+          "uri": "spotify:track:22jVtJszu5Tf9C8puVkcHB",
+          "name": "鋼鐵男子",
+          "artist": "Wu Bai",
+          "target": "(already)",
+          "found_in": [
+            "Mandarin"
+          ]
+        },
+        {
+          "i": 8,
+          "uri": "spotify:track:51fGtLs5vdK2NOumVhMXru",
+          "name": "夢醒時分",
+          "artist": "Wu Bai",
+          "target": "(already)",
+          "found_in": [
+            "Mandarin"
+          ]
+        },
+        {
+          "i": 9,
+          "uri": "spotify:track:5wp5L3tw0du7nbsHtb7eyg",
+          "name": "妳是我的花朵",
+          "artist": "Wu Bai",
+          "target": "Mandarin"
+        },
+        {
+          "i": 10,
+          "uri": "spotify:track:61Fg8RSYeJASCrdebAkiVZ",
+          "name": "可愛的馬",
+          "artist": "Wu Bai",
+          "target": "(already)",
+          "found_in": [
+            "TWN"
+          ]
+        },
+        {
+          "i": 11,
+          "uri": "spotify:track:6MfglbM0kLbYnj4cjeZ6CB",
+          "name": "牽掛",
+          "artist": "Wu Bai",
+          "target": "Mandarin"
+        },
+        {
+          "i": 12,
+          "uri": "spotify:track:3M0kLRqlprzve3KEGqQPgy",
+          "name": "愛妳一萬年",
+          "artist": "Wu Bai",
+          "target": "Mandarin"
+        },
+        {
+          "i": 13,
+          "uri": "spotify:track:3q8ec8fXNr6evYRavMCjWY",
+          "name": "樹枝孤鳥",
+          "artist": "Wu Bai",
+          "target": "TWN"
+        },
+        {
+          "i": 14,
+          "uri": "spotify:track:3gLPCfTUB5g4lbPXErsSPc",
+          "name": "痛哭的人",
+          "artist": "Wu Bai",
+          "target": "Mandarin"
+        },
+        {
+          "i": 15,
+          "uri": "spotify:track:2mLurC6f92nsHW9EvYvObq",
+          "name": "一生最愛的人",
+          "artist": "Wu Bai",
+          "target": "Mandarin"
+        },
+        {
+          "i": 16,
+          "uri": "spotify:track:40fcXSuSb80MekMZM1ei2J",
+          "name": "溫柔 #MaydayBlue20th - feat.孫燕姿",
+          "artist": "Mayday",
+          "target": "Mandarin"
+        },
+        {
+          "i": 17,
+          "uri": "spotify:track:2fc2vUA5H3mTAr9rQoBDKt",
+          "name": "愛我別走",
+          "artist": "Zhang Zhen Yue",
+          "target": "(already)",
+          "found_in": [
+            "Mandarin"
+          ]
+        },
+        {
+          "i": 18,
+          "uri": "spotify:track:21fWASyoV05Ck9alNFykvH",
+          "name": "解脫",
+          "artist": "A-Mei Chang",
+          "target": "(already)",
+          "found_in": [
+            "Mandarin"
+          ]
+        },
+        {
+          "i": 19,
+          "uri": "spotify:track:16l3BegHbLtk40Pbi1KQI1",
+          "name": "別愛我 - 國",
+          "artist": "Ronald Cheng",
+          "target": "(already)",
+          "found_in": [
+            "Mandarin"
+          ]
+        },
+        {
+          "i": 20,
+          "uri": "spotify:track:6e1HlJ41TRRqXVv8Wc25HI",
+          "name": "不甘心不放手",
+          "artist": "Power Station",
+          "target": "(already)",
+          "found_in": [
+            "Mandarin"
+          ]
+        },
+        {
+          "i": 21,
+          "uri": "spotify:track:7jqrgcmsmzJCPglfLEb3zG",
+          "name": "輸了你贏了世界又如何",
+          "artist": "優客李林",
+          "target": "(already)",
+          "found_in": [
+            "Mandarin"
+          ]
+        },
+        {
+          "i": 22,
+          "uri": "spotify:track:1XWyTJQgyYS1gz4bl1maGw",
+          "name": "你看你看月亮的臉",
+          "artist": "孟庭葦",
+          "target": "Mandarin"
+        },
+        {
+          "i": 23,
+          "uri": "spotify:track:31xFm6EuErUjw8ZqJ1L0P7",
+          "name": "飄洋過海來看你",
+          "artist": "娃娃",
+          "target": "(already)",
+          "found_in": [
+            "Mandarin"
+          ]
+        },
+        {
+          "i": 24,
+          "uri": "spotify:track:1PVZCOp1NYXQ5TwxYmw4SM",
+          "name": "紅蜻蜓",
+          "artist": "小虎隊",
+          "target": "Mandarin"
+        },
+        {
+          "i": 25,
+          "uri": "spotify:track:31tZJyXMJaWBYStW7QmE5t",
+          "name": "夢醒時分",
+          "artist": "Sarah Chen",
+          "target": "(already)",
+          "found_in": [
+            "Mandarin"
+          ]
+        },
+        {
+          "i": 26,
+          "uri": "spotify:track:40vFZwhh4pWNwGeGSuRDjO",
+          "name": "情難忱 - Remastered",
+          "artist": "林慧萍",
+          "target": "Mandarin"
+        },
+        {
+          "i": 27,
+          "uri": "spotify:track:2dj6TorhKDlNMcbWlMQmoR",
+          "name": "我是不是你最疼愛的人",
+          "artist": "潘越雲",
+          "target": "Mandarin"
+        },
+        {
+          "i": 28,
+          "uri": "spotify:track:1WVMXowGnVTm3glTOWM7U3",
+          "name": "野百合也有春天",
+          "artist": "潘越雲",
+          "target": "Mandarin"
+        },
+        {
+          "i": 29,
+          "uri": "spotify:track:17M1JFSr2eEvo5dQnCIQim",
+          "name": "More Than I Can Say - Remastered",
+          "artist": "Leo Sayer",
+          "target": "(already)",
+          "found_in": [
+            "Eng"
+          ]
+        },
+        {
+          "i": 30,
+          "uri": "spotify:track:2epbL7s3RFV81K5UhTgZje",
+          "name": "Lemon Tree",
+          "artist": "Fools Garden",
+          "target": "Eng"
+        }
+      ]
+    },
+    {
+      "id": "0BD2mbyA5EaA2zMYe3zQrT",
+      "name": "Acoustic ",
+      "assign": [
+        {
+          "i": 0,
+          "uri": "spotify:track:2hEQRGEAx4YKGh0Kg7djab",
+          "name": "Creep",
+          "artist": "Daniela Andrade",
+          "target": "Eng"
+        },
+        {
+          "i": 1,
+          "uri": "spotify:track:2kwzU6wZ01idotqIPdQC2p",
+          "name": "数センチメンタル - Acoustic Ver.",
+          "artist": "こはならむ",
+          "target": "(already)",
+          "found_in": [
+            "Jpn"
+          ]
+        },
+        {
+          "i": 2,
+          "uri": "spotify:track:2VEt42QSQxILgEf9B50xxm",
+          "name": "不是因為天氣晴朗才愛你",
+          "artist": "理想混蛋",
+          "target": "(already)",
+          "found_in": [
+            "Mandarin"
+          ]
+        },
+        {
+          "i": 3,
+          "uri": "spotify:track:1G9KctNOyAM8wMkCFhR3EZ",
+          "name": "寶貝(In The Night)",
+          "artist": "Deserts Chang",
+          "target": "(already)",
+          "found_in": [
+            "Mandarin"
+          ]
+        },
+        {
+          "i": 4,
+          "uri": "spotify:track:45WYgIA8VuPs1ABfzs3SIf",
+          "name": "Nothing's Gonna Change My Love for You",
+          "artist": "Music Travel Love",
+          "target": "Eng"
+        }
+      ]
+    }
+  ]
+}

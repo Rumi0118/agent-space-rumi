@@ -1,0 +1,32 @@
+﻿diff --git "a/<LEGACY-BACKUP-REPO>\\plans\\gf2-livingroom-dispatch-weekly-claim\\evidence\\GF2.py.pre-edit.txt" "b/<DROPBOX-ROOT>\\Game\\Sikulix.dota.v1.4\\Sikulix-new\\GF2.sikuli\\GF2.py"
+index 59c4ba5..5a023e6 100644
+--- "a/<LEGACY-BACKUP-REPO>\\plans\\gf2-livingroom-dispatch-weekly-claim\\evidence\\GF2.py.pre-edit.txt"
++++ "b/<DROPBOX-ROOT>\\Game\\Sikulix.dota.v1.4\\Sikulix-new\\GF2.sikuli\\GF2.py"
+@@ -233,3 +233,18 @@ def LivingRoom():
+-    common.pic_click(Pattern("1764308797771.png").targetOffset(141,266), sec=10, method="wait", random_click=False)
+-    if exists(Pattern("1764309017387.png"), 5):
+-        common.pic_click(Pattern("1764309017387.png").targetOffset(357,52), sec=10, method="wait", random_click=False)
++    # plans/gf2-livingroom-dispatch-weekly-claim（2026-10-09）：進頁重試＋里程碑領取
++    entered = False
++    for _try in range(2):
++        if _try == 1 and not exists(Pattern("1764308797771.png"), 0):
++            entered = exists(Pattern("1764309017387.png"), 5)
++            break
++        common.pic_click(Pattern("1764308797771.png").targetOffset(141,245), sec=10, method="wait", random_click=False)
++        if exists(Pattern("1764309017387.png"), 5):
++            entered = True
++            break
++    if entered:
++        common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchPageIn")
++        for dx in (31, 139, 247, 355):
++            if not common.pic_click(Pattern("1764309017387.png").targetOffset(dx,49), sec=10, method="wait", random_click=False):
++                break
++            common.pic_click("1764694778770.png", sec=10, method="exist", delay=3)
++            GetRewardClick()
++        common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchClaimed")
+@@ -237 +252 @@ def LivingRoom():
+-        common.write_log("[LivingRoom] dispatch confirm guard: not found within 5s, skip", "detail")
++        common.write_log("[LivingRoom] dispatch confirm guard: not found after 2 tries, skip", "detail")
+@@ -239,2 +253,0 @@ def LivingRoom():
+-    common.pic_click("1764694778770.png", sec=10, method="exist", delay=3)
+-    GetRewardClick()

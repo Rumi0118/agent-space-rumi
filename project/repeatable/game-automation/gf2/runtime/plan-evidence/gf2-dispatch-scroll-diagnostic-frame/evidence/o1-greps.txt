@@ -1,0 +1,118 @@
+### a1
+./Nikke.sikuli/Nikke.py:1171:            wheel(WHEEL_DOWN, SCROLL_STEP)
+./Nikke.sikuli/Nikke.py:1227:        wheel(WHEEL_DOWN, SCROLL_STEP)
+./PokeCard.sikuli/PokeCard.py:570:            wheel(WHEEL_DOWN, SCROLL_STEP)
+./PokeCard.sikuli/PokeCard.py:798:        wheel(WHEEL_UP, 40)
+./PokeCard.sikuli/PokeCard.py:800:        wheel(WHEEL_DOWN, 30)
+./PokeCard.sikuli/PokeCard.py:813:                wheel(WHEEL_DOWN, 10)
+### a2
+./ClaudeAllowOnce.sikuli/ClaudeAllowOnce.py:7:        hover(Location(10, 10))
+./ClaudeAllowOnce.sikuli/ClaudeAllowOnce.py:14:        hover(Location(10, 10))
+./GF2.sikuli/GF2.py:374:    hover("1763979559273.png")
+./GF2.sikuli/GF2.py:383:    hover("1763979559273.png")
+./GF2.sikuli/GF2.py:738:        hover("1764209475305.png")
+./PokeCard.sikuli/PokeCard.py:566:                hover(m)
+./PokeCard.sikuli/PokeCard.py:797:        hover(m)
+./PokeCard.sikuli/PokeCard.py:812:                hover(m)
+### g1
+4:    import os,time
+14:    from sikuli import *
+### g2
+87:        sleep(3)
+93:                sleep(1)
+121:    sleep(25)
+124:    sleep(14)
+145:        sleep(3)
+181:        sleep(5)
+207:        sleep(5)
+209:            sleep(5)
+261:        sleep(5)
+273:            sleep(8)
+285:    sleep(5)
+296:        sleep(5)
+345:            sleep(5)
+373:    sleep(5)
+382:    sleep(5)
+435:                sleep(14)
+452:                sleep(14)
+537:    sleep(5)
+539:    sleep(5)
+704:    sleep(5)
+706:    sleep(5)
+713:    sleep(5)
+### g3
+327:                click(Location(match.getX() + x,
+335:                click(Location(100,100))
+530:        start = Location(
+536:        end = Location(
+### g4
+./Nikke.sikuli/Nikke.py:1171:            wheel(WHEEL_DOWN, SCROLL_STEP)
+./Nikke.sikuli/Nikke.py:1227:        wheel(WHEEL_DOWN, SCROLL_STEP)
+./PokeCard.sikuli/PokeCard.py:570:            wheel(WHEEL_DOWN, SCROLL_STEP)
+./PokeCard.sikuli/PokeCard.py:800:        wheel(WHEEL_DOWN, 30)
+./PokeCard.sikuli/PokeCard.py:813:                wheel(WHEEL_DOWN, 10)
+### b
+    # 收派遣次數獎勵
+    if not exists(Pattern("1764308797771.png"), 0):
+        BackTitle()
+    EnterRewardPage()
+    # plans/gf2-livingroom-dispatch-weekly-claim（2026-10-09）：進頁重試＋里程碑領取
+    entered = False
+    for _try in range(2):
+        if _try == 1 and not exists(Pattern("1764308797771.png"), 0):
+            entered = exists(Pattern("1764309017387.png"), 5)
+            break
+        common.pic_click(Pattern("1764308797771.png").targetOffset(141,245), sec=10, method="wait", random_click=False)
+        if exists(Pattern("1764309017387.png"), 5):
+            entered = True
+            break
+    if entered:
+        common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchPageIn")
+        for dx in (31, 139, 247, 355):
+            if not common.pic_click(Pattern("1764309017387.png").targetOffset(dx,49), sec=10, method="wait", random_click=False):
+                break
+            common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchM%d" % dx) # plans/gf2-dispatch-click-frame-and-capturepic-path（2026-10-15）：點擊後存證
+            common.pic_click("1764694778770.png", sec=10, method="exist", delay=3)
+            GetRewardClick()
+        common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchClaimed")
+    else:
+        common.write_log("[LivingRoom] dispatch confirm guard: not found after 2 tries, skip", "detail")
+        common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchGuardFalse") # items/todo-livingroom-dispatch-confirm-optional-wait（2026-10-08）：else 分支存證
+    BackTitle()
+    common.savelog(1,'LivingRoom','Operations room end')
+### c-GetRewardClick
+def GetRewardClick():
+    common.pic_click("1753837175128.png", sec=14, method="exist", delay=3)
+    common.pic_click("1753840890885.png", sec=0, method="exist", delay=3)
+    common.pic_click("1754361946024.png", sec=0, method="exist", delay=3)
+    common.pic_click("1765280699141.png", sec=0, method="exist", delay=3)
+### c-BackTitle
+def BackTitle():
+    start_time = time.time()      # 記錄開始時間
+    timeout = 15 * 60             # 15 分鐘（秒數）
+    if (common.pic_click("1758791257304.png", sec=0, method="exist", delay=3)):
+        sleep(3)
+    while (1>0):
+        common.pic_click(Pattern("1763977167769.png").similar(0.90), sec=0, method="exist", delay=3) # 避免滑鼠移動讓按鈕變大
+        # check title
+        if (exists("1753837251289.png",0) or exists("1753847651417.png",0)):
+            if (exists("1764217243900.png",0)):
+                break
+        # Login Get
+        if time.time() - start_time > timeout:
+            utility.RebootRemoteByChrome()
+            start_time = time.time()      # 重設開始時間
+            common.savelog(1,'BackTitle','WhileForceBreak_Reboot')
+        EnterGame()
+        LoginCheck()
+        GetRewardClick()
+        # Normal Check
+        common.pic_click("1758791257304.png", sec=0, method="exist", delay=3)
+        common.pic_click("1753837333869.png", sec=0, method="exist", delay=3)
+        common.pic_click("1753947942083.png", sec=0, method="exist", delay=3)
+        common.pic_click(Pattern("1755150371864.png").similar(0.85), sec=0, method="exist", delay=3)
+        common.pic_click("1753837222969.png", sec=0, method="exist", delay=3) # 活動公告 X
+        common.pic_click("1753839090102.png", sec=0, method="exist", delay=3) # 每日要務 X
+        common.pic_click("1766018300684.png", sec=0, method="exist", delay=3) # 每日要務 X
+        # Battle Check
+        FinishMission()

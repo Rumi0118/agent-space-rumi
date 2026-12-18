@@ -1,0 +1,62 @@
+# V5 邊界（redo）
+
+## Wset（本次 redo 實際寫入路徑，逐次寫入彙整）
+1. [target] project/repeatable/game-automation/ankulua-gf/items/todo-untracked-diagnostic-images.md —— 寫入 2 次：(a) 02:50:57 以 item_before.md 復原（B_item_check.txt 驗 sha256＝e63a44ff…）；(b) 02:53:28 寫入新版，02:54:04 補一個錨點（〔live_checks.txt (e)〕加在『逐行』引導行），最終 sha256＝56185336296d918b750ed899bcb6ee7f7956167955314c5f1a504ed4cb5a8112、93 行。
+2. [target] plans/ankulua-gf-untracked-images-audit/evidence/ 下檔案（redo 全部重建）：
+     B_item_check.txt
+     S1_snapshot.txt
+     S2_snapshot.txt
+     V3_ban_check.txt
+     V4_untouched.txt
+     V5_boundary.txt
+     audit_table.md
+     commands_on_R.txt
+     git_status_Ankulua.txt
+     item.diff
+     item.numstat
+     item_anchor_check.md
+     item_before.md
+     live_checks.txt
+     ls_00png.txt
+     ls_00png_raw.txt
+     recount.txt
+     redo_note.md
+3. [target] plans/ankulua-gf-untracked-images-audit/ankulua-gf-untracked-images-audit.md —— 已於 redo 開工時以 contract-amend commit b8588a2 寫入（先於本批 evidence）。
+4. [targets 之外的 git 內部寫入] 之後的 path-limited Evidence commit 會寫 workflow-backup 的 .git（index／objects／refs），這是 commit 本身的機制；commit 不帶入非 targets 檔案（I-1-6，commit 前以 git diff --cached --stat 確認）。
+
+## Wset 扣除 Wtmp ⊆ targets ？
+上列 1、2、3 皆為 Contract targets（item、plans/ankulua-gf-untracked-images-audit/**）。與 J4（G\image\、所有 .lua／.py、game repo index／工作樹／commit／ref、.gitignore、STATE.md、runtime/PROCESS_LOG.md、agent/**、wiki、skills/**、CONTRACT.md、TAXONOMY.md）的交集：空（見下方 stat 與 V4_untouched.txt）。
+
+## Wtmp（scratchpad 內暫存檔）
+scratchpad：/c/Users/<HOME-MACHINE>/AppData/Local/Temp/claude/C--ClaudeCode/bc711829-9e4a-469a-884f-ab8cc542e7b9/scratchpad
+  scratchpad/redo/0000_HEAD.png
+  scratchpad/redo/S1_snapshot.txt
+  scratchpad/redo/item_before_from_git.md
+  scratchpad/redo/item_new.md
+  scratchpad/redo/item_round1.md
+  scratchpad/redo/logdates.txt
+  scratchpad/redo/logfiles.txt
+  scratchpad/redo/lst_one.txt
+  scratchpad/redo/redo_live.sh
+  scratchpad/redo/sd.txt
+  scratchpad/redo/sd_dates.txt
+  scratchpad/redo/st00.txt
+  scratchpad/redo/v23b.sh
+  scratchpad/added.txt
+  scratchpad/v23.sh
+每一項皆在上述 scratchpad 路徑下；TMPDIR 在 redo 期間指向 scratchpad/redo；Wtmp 與 R（<DROPBOX-ROOT>\Game 與其 git-dir）及 W（<LEGACY-BACKUP-REPO>）的路徑交集：空（scratchpad 位於 <USER-HOME>\AppData\Local\Temp\claude\…，不在 R、也不在 W 之下）。
+自 S1（02:48:27）起未對 /tmp 寫入任何檔案（TMPDIR 指向 scratchpad；wrapper 與 awk／sort 皆未設 /tmp 路徑）。
+
+## PROCESS_LOG.md／STATE.md 的 stat（寫入前後各一次）
+寫入前（S1，02:48:27，早於本次任何寫入）：
+2026-10-14 09:40:08.254173500 +0800 31718 /c/ClaudeCode/workflow-backup/project/repeatable/game-automation/ankulua-gf/runtime/PROCESS_LOG.md
+2026-10-14 09:24:35.302858400 +0800 22787 /c/ClaudeCode/workflow-backup/project/repeatable/game-automation/ankulua-gf/STATE.md
+寫入後（S2，2026-10-15 02:55:01）：
+2026-10-14 09:40:08.254173500 +0800 31718 /c/ClaudeCode/workflow-backup/project/repeatable/game-automation/ankulua-gf/runtime/PROCESS_LOG.md
+2026-10-14 09:24:35.302858400 +0800 22787 /c/ClaudeCode/workflow-backup/project/repeatable/game-automation/ankulua-gf/STATE.md
+→ 前後相等：兩檔 mtime 為 2026-10-14，本次未動。
+
+## 其他需揭露
+- redo 內嘗試 1／2 的次序見 redo_note.md；嘗試 1 無任何寫入，嘗試 2 重跑原因為 awk 日期解析錯誤。
+- 第 1 次執行（40e45fe）的 /tmp 寫入屬已被 QA 退回的缺陷，不在本 redo 範圍；/tmp 內現存的非本 redo 所建檔案未碰。
+- workflow-backup 的 git status 另有其他 session 的未提交變更（plans/nikke-*、plans/pokecard-* 等），與本次無關，Evidence commit 以 pathspec 排除。

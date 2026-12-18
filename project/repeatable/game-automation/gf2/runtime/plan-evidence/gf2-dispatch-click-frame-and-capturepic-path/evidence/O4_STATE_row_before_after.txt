@@ -1,0 +1,7 @@
+## STATE.md anchor row full text (line 74) BEFORE
+| 派遣次數獎勵進頁重試＋里程碑領取（`GF2.py` 派遣區塊） | `/project-run` Contract `plans/gf2-livingroom-dispatch-weekly-claim`，QA 第 2 輪核准，O1／O2 GREEN，O3 RED 待真實輪次畫面（2026-10-09） | [items/todo-livingroom-dispatch-confirm-optional-wait.md](items/todo-livingroom-dispatch-confirm-optional-wait.md) |
+
+## AFTER
+| 派遣次數獎勵進頁重試＋里程碑領取（`GF2.py` 派遣區塊） | `/project-run` Contract `plans/gf2-livingroom-dispatch-weekly-claim`，QA 第 2 輪核准，O1／O2 GREEN，O3 RED 待真實輪次畫面（2026-10-09）；2026-10-15 診斷存證已部署：4 次里程碑點擊成功後各多存 1 幀 `<HHMMSS>_DispatchM31／139／247／355`（`plans/gf2-dispatch-click-frame-and-capturepic-path`），尚未被含「!」里程碑的真實輪次觸發、存證效果未驗證，O3 仍 RED；`GF2.py` 已改工作區、未 commit，待使用者決定 | [items/todo-livingroom-dispatch-confirm-optional-wait.md](items/todo-livingroom-dispatch-confirm-optional-wait.md) |
+
+## changed-row count (diff hunks): 1

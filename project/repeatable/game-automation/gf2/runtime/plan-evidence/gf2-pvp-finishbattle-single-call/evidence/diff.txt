@@ -1,0 +1,13 @@
+655c655,656
+<                 if (FinishBattle("1753844625145.png") == "Win"):
+---
+>                 fb_result = FinishBattle("1753844625145.png")
+>                 if (fb_result == "Win"):
+658c659
+<                 elif (FinishBattle("1753844625145.png") == "Lose"):
+---
+>                 elif (fb_result == "Lose"):
+660c661
+<                 elif (FinishBattle("1753844625145.png") == "NoEnter"):
+---
+>                 elif (fb_result == "NoEnter"):

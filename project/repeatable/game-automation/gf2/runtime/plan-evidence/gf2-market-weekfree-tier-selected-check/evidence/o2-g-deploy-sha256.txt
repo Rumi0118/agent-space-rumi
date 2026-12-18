@@ -1,0 +1,30 @@
+# O2-g deployment sha256 record (2026-10-07 00:30:59)
+GF2.py(post)   c979860010ca071222b04da3efa6688a4cd600b199ced543c591630fd8577549
+GF2.py(pre)    352817083083eab7dfb5e79266042561ce7ce4d56dc8ce8bb8ccf00242b0b9e4
+png deployed   e9f17373a9f5606dcec681456593bc5ba2a569f07c0bdf5f0f67b5079ac6bf95
+png evidence   e9f17373a9f5606dcec681456593bc5ba2a569f07c0bdf5f0f67b5079ac6bf95
+common.py      fd26317ef65f665b148d23a00e73e0c232e562b13a138b5636ffe2eb54050fec  (expected FD26317E...0FEC, read-only)
+O2-f: S=0.967 and Region(612,130,250,60) in GF2.py equal the O1 recorded values (grep above)
+O2-h order: png written 00:24 before py edit 00:29 (mtime); P1 pre/post java count = 0/0 (apply_o2.ps1 output); stubtest/compile runs also P1 0/0
+
+# 更正（QA 執行後審核缺口 2）
+上方「O2-h order: png written 00:24 … (mtime)」的依據不成立：Copy-Item 保留來源 mtime，png 的 00:24 只是來源裁切檔時間，不能證明寫入順序。
+寫入順序的實際依據＝`o2-tool-apply_o2.ps1.txt` 的步驟順序（第 15 行 png → 第 33 行 py），以及下列腳本輸出。
+
+# apply_o2.ps1 實際輸出（取自 session transcript 原文）
+## 第 1 次執行（中止；py 未寫入，png 已寫入屬冪等）— 原因：GF2.py 為 LF-only，腳本誤用 CRLF 比對
+P1 pre-check: java/javaw count = 0
+GF2.py sha256 now = 352817083083EAB7DFB5E79266042561CE7CE4D56DC8CE8BB8CCF00242B0B9E4 ; pre-edit copy = 352817083083EAB7DFB5E79266042561CE7CE4D56DC8CE8BB8CCF00242B0B9E4
+png written: E9F17373A9F5606DCEC681456593BC5BA2A569F07C0BDF5F0F67B5079AC6BF95
+pattern count 0 != 1 : def MarketEnterFree(Item):   (throw @ apply_o2.ps1:31，未進入寫 py 步驟)
+## 第 2 次執行（改 LF 後成功）
+P1 pre-check: java/javaw count = 0
+GF2.py sha256 now = 352817083083EAB7DFB5E79266042561CE7CE4D56DC8CE8BB8CCF00242B0B9E4 ; pre-edit copy = 352817083083EAB7DFB5E79266042561CE7CE4D56DC8CE8BB8CCF00242B0B9E4
+png written: E9F17373A9F5606DCEC681456593BC5BA2A569F07C0BDF5F0F67B5079AC6BF95
+P1 post-check: java/javaw count = 0
+GF2.py sha256 after = C979860010CA071222B04DA3EFA6688A4CD600B199CED543C591630FD8577549
+common.py sha256 = FD26317EF65F665B148D23A00E73E0C232E562B13A138B5636FFE2EB54050FEC
+
+# 補記
+O2(d)：Contract 寫 `jython -c "compile(open(...).read(),...)"`；實際用 `o2-tool-compilechk.py.txt`（檔案版，同一個 compile() 呼叫），對象為與部署版同 sha256 (c9798604…7549) 的中性檔名複本，輸出 COMPILE OK。
+O2(e)：stub harness 為 `o2-tool-stubtest.py.txt`（已含 Jython `exec x in env` 修正版）。

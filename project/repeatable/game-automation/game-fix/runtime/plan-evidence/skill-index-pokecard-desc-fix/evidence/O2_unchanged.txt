@@ -1,0 +1,6 @@
+IDENTICAL_SKILL
+5:CRLF
+52:CRLF
+IDENTICAL_TODO
+SKILL lines before/after: 261 / 261; bytes: 17765 / 17961
+TODO lines before/after: 802 / 802; bytes: 79553 / 79783

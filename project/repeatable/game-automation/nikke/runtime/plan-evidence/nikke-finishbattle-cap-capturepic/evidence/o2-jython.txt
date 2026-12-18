@@ -1,0 +1,19 @@
+# Jython compile check 2026-10-08 20:28:52
+---- BEFORE
+$ java -cp D:\Tools\sikulixide-2.0.5.jar org.python.util.jython jy_compile.py /c/Users/<HOME-MACHINE>/AppData/Local/Temp/claude/C--ClaudeCode/bc711829-9e4a-469a-884f-ab8cc542e7b9/scratchpad/fbcap/Nikke.before.py
+COMPILE_OK <USER-HOME>/AppData/Local/Temp/claude/C--ClaudeCode/bc711829-9e4a-469a-884f-ab8cc542e7b9/scratchpad/fbcap/Nikke.before.py
+exit=0
+---- AFTER
+$ java -cp D:\Tools\sikulixide-2.0.5.jar org.python.util.jython jy_compile.py /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py
+COMPILE_OK <DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py
+exit=0
+---- NEGATIVE (mis-indented CapturePic line, 10 spaces)
+$ java -cp D:\Tools\sikulixide-2.0.5.jar org.python.util.jython jy_compile.py /c/Users/<HOME-MACHINE>/AppData/Local/Temp/claude/C--ClaudeCode/bc711829-9e4a-469a-884f-ab8cc542e7b9/scratchpad/fbcap/Nikke.bad.py
+Traceback (most recent call last):
+  File "<LEGACY-BACKUP-REPO>/plans/nikke-finishbattle-cap-capturepic/evidence/jy_compile.py", line 3, in <module>
+    compile(open(f,'rb').read(), f, 'exec')
+  File "<USER-HOME>/AppData/Local/Temp/claude/C--ClaudeCode/bc711829-9e4a-469a-884f-ab8cc542e7b9/scratchpad/fbcap/Nikke.bad.py", line 719
+    savelog(1,'FinishBattle','WhileForceBreak')
+    ^
+SyntaxError: mismatched input '' expecting DEDENT
+exit=1

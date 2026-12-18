@@ -1,0 +1,21 @@
+O7 keyword check (B7 range; grep -c -e per string) 2026-09-30T14:54:46
+### B7b                                    2
+junction                                   10
+唯一實體                               2
+rmdir                                      2
+skip-worktree                              9
+--no-skip-worktree                         5
+git clean -x                               1
+autocrlf                                   3
+reset --hard                               2
+擋不住                                  1
+tmp-split                                  1
+backup-pre-split-54db8c5                   1
+per-clone                                  1
+他機                                     2
+pull                                       2
+agent/PROJECT.md §3                       1
+skills/game-scheduler-index/SKILL.md       1
+old-flow regex 'Copy-Item.{1,6}回 repo': 0
+RESUME.md diff vs HEAD numstat: 35	3	project/repeatable/game-automation/game-scheduler/runtime/RESUME.md
+pre-docs (HEAD) B7 range contains '### B7b': 0

@@ -1,0 +1,14 @@
+== TODO.md eol
+CR=0
+head3: 23 20 e5
+tail1:  \n
+TODO byte diff: 230; line120 old 81 new 311 (wc -c incl newline) => diff 230
+== SKILL.md eol
+i/lf    w/crlf  attr/                 	skills/game-sikulix-index/SKILL.md
+CR before=261 after=261
+lines before=261 after=261
+head3: 2d 2d 2d
+tail1 before:   . after:   .
+line 5 bytes before=17 after=17
+line 52 bytes before=126 after=322
+SKILL byte diff: 196

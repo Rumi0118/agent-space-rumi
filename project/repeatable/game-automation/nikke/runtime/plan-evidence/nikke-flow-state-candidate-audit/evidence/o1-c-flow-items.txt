@@ -1,0 +1,22 @@
+# o1-c  FLOW 6 項現況語意（靜態讀碼；Nikke.py sha256 = 6e30e842…3d31；common.py sha256 = fd26317e…0fec）
+# 指令：grep -n "run_flow|StepsRun|FLOW\b|detect_stage" Nikke.sikuli/Nikke.py libs/common.py
+
+[1] Nikke.py:517  FLOW = [ ... ]（位於 FrontlineBaseRecycleRoomUpdateEnter, L511-527）
+    3 個 stage：Enter_recycle_room(1753454475275.png, sec=25 wait delay=2) / Enter_upgrade_tab(1753454523555.png, 同參數) / Select_category(Item, 同參數)。
+    三個 stage 都「沒有」check 欄位 → detect_stage 退回以 action() 當偵測（會真的點擊）；此為既有狀態，在 Contract「不做」清單（RecycleRoomUpdateEnter）。
+    L514-516 註解已載明：Update() 本身的步驟重用 Item 於兩個不同畫面，所以仍留在 StepsRun。
+[2] Nikke.py:525  common.run_flow(FLOW, lambda: FrontlineBaseEnterBase())
+    recover = FrontlineBaseEnterBase（進基地）；回傳值未被使用，其後一律 return exists(Item,5)。
+[3] Nikke.py:535  common.StepsRun(steps, "FrontlineBaseRecycleRoomUpdate")
+    4 個 lambda 步驟（第 1 個為呼叫上面的 Enter），最多 5 輪、任一步失敗即整輪重來；第 5 輪後 savelog WhileForceBreak。屬「不做」清單（RecycleRoomUpdate）。
+[4] common.py:733  detect_stage(FLOW)
+    由尾到頭逐步：write_log("check "+name,"detail")；checker = step.get("check", step["action"])；命中則 write_log("detect "+name) 並回傳該 index；全不中回傳 -1。
+    語意：check 命中＝該步驟「已完成」。
+[5] common.py:748  run_flow(FLOW, recover)
+    idx = detect_stage；若 -1 → write_log("unknown stage")、呼叫 recover()、重新偵測；仍為 -1 則由步驟 0 全跑；
+    從 idx+1 起依序執行 action()，第一個失敗即 write_log(name+" fail","detail") 並 return False；全成功回 True。
+    與原本「失敗後繼續盲點後續步驟」的行為不同（C3(e) 差異清單第 1 項）。
+[6] common.py:718  StepsRun(steps, log)
+    最多 5 輪；每輪依序跑 steps，遇 False 即 break 本輪重來；5 輪後 savelog(1,log,'WhileForceBreak')。
+    與 run_flow 的差異：StepsRun 會整輪重試（重放前面已成功步驟的 delay），run_flow 才有「已完成階段跳過」。
+# 6 項皆已逐項讀碼。本稽核未修改 common.py（唯讀）。

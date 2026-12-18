@@ -1,0 +1,221 @@
+## date
+2026-10-15
+## sha256 TODO/SKILL
+0d7f11d92052bcf451b4400e249bdb3707a4772bcfda52a7153ebb09b83e016d *TODO.md
+0f951a278d96973a9465f3c4affc5b5784c4616215ab94be29dde6c5ec63fefe *skills/game-sikulix-index/SKILL.md
+## eol
+i/lf    w/lf    attr/                 	TODO.md
+i/lf    w/crlf  attr/                 	skills/game-sikulix-index/SKILL.md
+## SKILL L5/L52 CR state
+0000000   5   :   C   R   L   F   :   v   e   r   s   i   o   n   :    
+0000020   v   1   .   3   .   4  \r  \n   5   2   :   C   R   L   F   :
+0000040   |       `   P   o   k   e   C   a   r   d   .   p   y   `    
+0000060   |       P   o   k   e   m   o   n       T   C   G       P   o
+0000100   c   k   e   t       |       A   c   t   i   v   e       |    
+0000120   C   R   D       t   o       r   e   m   o   t   e       l   a
+0000140   p   t   o   p   ,       M   U   M   U       e   m   u   l   a
+0000160   t   o   r       o   n       l   a   p   t   o   p   ;       i
+0000200   n   c   l   u   d   e   s       L   i   m   i   t   E   n   d
+0000220   D   a   t   e       g   u   a   r   d       |  \r  \n
+0000236
+## TODO 120-127
+- [ ] **[M-iM-^AM-^JM-fM-^HM-2M-iM-;M-^^M-fM-^SM-^J][Claude] M-dM-?M-.M-fM--M-# game-sikulix-index PokeCard M-fM-^OM-^OM-hM-?M-0M-iM-^LM-/M-hM-*M-$**$
+  M-eM-^NM-^_M-fM-^VM-^GM-oM-<M-^Z$
+  SKILL.md M-hM-#M-! PokeCard M-iM-^BM-#M-hM-!M-^LM-eM-/M-+M-cM-^@M-^LM-eM-^PM-+ limit M-iM-^YM-^PM-fM-^YM-^BM-eM-^JM-^_M-hM-^CM-=M-oM-<M-^HLimitEndDate M-eM-.M-^HM-hM-!M-^[M-oM-<M-^IM-cM-^@M-^MM-oM-<M-^LM-hM-)M-2M-eM-^JM-^_M-hM-^CM-=M-eM->M-^^M-fM-^\M-*M-eM-/M-&M-dM-=M-^\M-cM-^@M-^B$
+  M-fM--M-#M-gM-"M-:M-fM-^OM-^OM-hM-?M-0M-oM-<M-^ZRunSelfPVP M-iM-^[M-^YM-eM-8M-3M-hM-^YM-^_M-dM-:M-^RM-fM-^IM-^SM-fM-^TM-6M-fM-^DM-^_M-hM-,M-^]M-oM-<M-^Lnavigation M-eM-7M-2M-dM-8M-&M-hM-!M-^LM-eM-^LM-^VM-oM-<M-^Hselfpvp_s1~s4M-oM-<M-^IM-cM-^@M-^B$
+  M-iM-^\M-^@M-dM->M-^] asset-set M-hM-&M-^OM-gM-/M-^DM-fM-^[M-4M-fM-^VM-0M-oM-<M-^Hasset-governance M-eM-7M-2M-iM-^@M-^@M-eM-=M-9M-oM-<M-^[PURPOSE.md M-eM-^EM-^HM-dM-?M-.M-fM--M-#M-fM-^OM-^OM-hM-?M-0M-oM-<M-^LSKILL.md M-gM-^IM-^HM-fM-^\M-,M-hM-^YM-^_ bumpM-oM-<M-^LM-dM-8M-^MM-eM-^FM-^MM-gM-^TM-( CHANGELOG.mdM-oM-<M-^IM-cM-^@M-^B$
+$
+$
+- [ ] **[M-iM-^AM-^JM-fM-^HM-2M-iM-;M-^^M-fM-^SM-^J][Claude] M-dM-?M-. Nikke InfinitePass() M-eM-^QM-<M-eM-^OM-+M-fM-^\M-*M-eM-.M-^ZM-gM->M-)M-eM-^GM-=M-eM-<M-^Ocrash**$
+## SKILL tail
+0000000   c   o   m   p   l   e   t   i   o   n       c   r   i   t   e
+0000020   r   i   a   .
+0000024
+## SKILL CR/lines/bytes
+261
+261
+17765
+## sibling sha256
+05e2520091ad9042aeefdcca0c7e0fb4cbd0fad40fb5a4bd95d4a64ed7abd9e4 *skills/game-sikulix-index/README.md
+b10be566a6a89a85071098556b2851f76323318be5bbadb4df0ac44d421025f0 *skills/game-sikulix-index/KNOWLEDGE.md
+d5a413c11edf55100c6d614a146cea548d1ab8b924a18a0ce076ab90d3a46d57 *skills/game-sikulix-index/USER-PROMPT.md
+## git status --short
+ M plans/nikke-flow-state-candidate-audit/nikke-flow-state-candidate-audit.md
+ M plans/nikke-log-review-round2-efficiency/nikke-log-review-round2-efficiency.md
+ M plans/pokecard-dailyget-claim-gift-confirm-guard/evidence/O5_status.txt
+ M plans/pokecard-friendclick-check-region-scope/pokecard-friendclick-check-region-scope.md
+ M project/repeatable/game-automation/game-scheduler/agent/PROJECT.md
+ M project/repeatable/game-automation/game-scheduler/runtime/PROCESS_LOG.md
+ M project/repeatable/game-automation/nikke/USER-PROMPT.md
+ M project/repeatable/game-automation/nikke/agent/PROJECT.md
+ M project/repeatable/game-automation/nikke/items/done-client-load-failure-incident-f14.md
+ M project/repeatable/game-automation/nikke/items/done-frontlinebase-getheart-hang-fix-f13.md
+ D project/repeatable/game-automation/nikke/items/todo-balalinkpostclick-sec0-risk-f15.md
+ M project/repeatable/game-automation/nikke/items/todo-blank-sikulix-ide-f5.md
+ D project/repeatable/game-automation/nikke/items/todo-counter-threshold-time-conversion-f14.md
+ M project/repeatable/game-automation/nikke/items/todo-infinitepassgetcheck-undefined.md
+ M project/repeatable/game-automation/nikke/items/todo-wait-click-fail-reduction-pointer.md
+ M project/repeatable/game-automation/pokecard/items/todo-dailyget-claim-gift-step3-fail-but-done-logged.md
+ M project/repeatable/game-automation/pokecard/items/todo-friendclick-slow-efficiency-measurement.md
+ M project/repeatable/game-automation/sikulix-maintain-method/INDEX.md
+ M project/repeatable/game-automation/sikulix-maintain-method/agent/AGENT.md
+ M project/repeatable/game-automation/sikulix-maintain-method/requirements-raw.md
+ M project/repeatable/game-automation/sikulix-maintain-method/runtime/PROCESS_LOG.md
+ M project/repeatable/home-assistant/audio-system/agent/PROJECT.md
+ M project/repeatable/home-assistant/audio-system/runtime/RESUME.md
+ M project/repeatable/home-assistant/home-assistant-maintain/agent/AGENT.md
+ M project/repeatable/home-assistant/home-assistant-maintain/agent/PROJECT.md
+ M project/repeatable/home-assistant/home-assistant-maintain/runtime/PROCESS_LOG.md
+ M project/repeatable/home-assistant/home-assistant-maintain/runtime/RESUME.md
+ M project/repeatable/home-life/fishtank/agent/AGENT.md
+ M project/repeatable/home-life/fishtank/agent/PROJECT.md
+ M project/repeatable/home-life/fishtank/runtime/PROCESS_LOG.md
+ M project/repeatable/home-life/fishtank/runtime/RESUME.md
+ D project/repeatable/home-life/home-devices/INDEX.md
+ D project/repeatable/home-life/home-devices/agent/AGENT.md
+ D project/repeatable/home-life/home-devices/agent/PROJECT.md
+ D project/repeatable/home-life/home-devices/requirements-raw.md
+ D project/repeatable/home-life/home-devices/runtime/PROCESS_LOG.md
+ D project/repeatable/home-life/home-devices/runtime/RESUME.md
+ M skills/_inbox/game-scheduler/SKILL.md
+ M skills/_inbox/game-scheduler/game-scheduler.ps1
+ M work-script/creditcard-statement-sync/token.json
+ M work-script/game-log-query/CHANGELOG.md
+ M work-script/game-log-query/game-log-query.ps1
+?? commands/game-log-review.md
+?? commands/sikulix-maintain-method.md
+?? plans/ankulua-gf-untracked-images-audit/evidence/
+?? plans/pokecard-backtitle-loop-fix/
+?? plans/pokecard-dailyget-claim-gift-confirm-guard/evidence/O5_run_20261012.txt
+?? plans/pokecard-dailyget-claim-gift-confirm-guard/evidence/O5_run_20261012_run2.txt
+?? plans/pokecard-dailyget-claim-gift-confirm-guard/evidence/O5_run_20261013.txt
+?? plans/pokecard-dailyget-claim-gift-confirm-guard/evidence/O5_run_20261014.txt
+?? plans/pokecard-friendclick-check-region-scope/evidence/O4_observation_1009.txt
+?? plans/pokecard-friendclick-check-region-scope/evidence/O4_observation_1010.txt
+?? plans/pokecard-friendclick-check-region-scope/evidence/O4_observation_1012.txt
+?? plans/pokecard-friendclick-check-region-scope/evidence/O4_observation_1012_run2.txt
+?? plans/pokecard-friendclick-check-region-scope/evidence/O4_observation_1013.txt
+?? plans/pokecard-friendclick-check-region-scope/evidence/O4_observation_1014.txt
+?? plans/pokecard-home-close-window-restart/
+?? plans/skill-index-pokecard-desc-fix/evidence/
+?? project/repeatable/game-automation/ankulua-gf/
+?? project/repeatable/game-automation/nikke/items/done-balalinkpostclick-sec0-risk-f15.md
+?? project/repeatable/game-automation/nikke/items/done-capturepic-permission-denied-fullpath.md
+?? project/repeatable/game-automation/nikke/items/done-counter-threshold-time-conversion-f14.md
+?? project/repeatable/game-automation/nikke/items/done-rebootremotebychrome-runcmd-cmdwindow-investigation.md
+?? project/repeatable/game-automation/nikke/items/todo-1778550144057-context-mismatch.md
+?? project/repeatable/game-automation/nikke/items/todo-1780481669791-infinitepass-location-lead.md
+?? project/repeatable/game-automation/nikke/items/todo-2026-09-16-peoplecheck-fail-repeat.md
+?? project/repeatable/game-automation/nikke/items/todo-2026-09-16-run-silent-termination.md
+?? project/repeatable/game-automation/nikke/items/todo-2026-09-26-27-runs-incomplete.md
+?? project/repeatable/game-automation/nikke/items/todo-2026-09-29-2221-run-silent-termination-f18.md
+?? project/repeatable/game-automation/nikke/items/todo-2026-10-03-0533-run-ended-without-nikke-end-after-tribetower.md
+?? project/repeatable/game-automation/nikke/items/todo-2026-10-05-remote-desktop-error-dialog-covering-game-screen.md
+?? project/repeatable/game-automation/nikke/items/todo-2026-10-06-backtitle-15min-timeout-after-infinitepass.md
+?? project/repeatable/game-automation/nikke/items/todo-balalink-chrome-not-logged-in.md
+?? project/repeatable/game-automation/nikke/items/todo-balalinkpostclick-f15-fix-triggered-still-failing-f17.md
+?? project/repeatable/game-automation/nikke/items/todo-detect-account-logout-stop-retry.md
+?? project/repeatable/game-automation/nikke/items/todo-f13-concurrent-file-edit-mystery.md
+?? project/repeatable/game-automation/nikke/items/todo-f13-popup-hang-rootcause.md
+?? project/repeatable/game-automation/nikke/items/todo-frontlinebasegetheart-finish-never-increments-loop-exhausts-cap.md
+?? project/repeatable/game-automation/nikke/items/todo-nikke-flow-state-candidates.md
+?? project/repeatable/game-automation/nikke/runtime/evidence/2026-10-07-backtitle-timeout/
+?? project/repeatable/game-automation/pokecard/items/todo-account2-home-stall-loading-spinner-20min.md
+?? project/repeatable/game-automation/sikulix-maintain-method/sop-known-good-snapshot.md
+?? project/repeatable/home-assistant/home-devices/
+?? project/repeatable/home-life/fishtank/runtime/evidence/2026-10-04-crayfish-feeding/
+?? project/repeatable/home-life/fishtank/runtime/evidence/2026-10-14-guppy-illness/
+?? work-script/creditcard-statement-sync/_staging/diag1.ps1
+?? "work-script/creditcard-statement-sync/_staging/extracted/115\345\271\26409\346\234\210.txt"
+?? work-script/creditcard-statement-sync/_staging/extracted/160963842081150916C.txt
+?? work-script/creditcard-statement-sync/_staging/extracted/160963842081150916RD.txt
+?? work-script/creditcard-statement-sync/_staging/extracted/ESUN_Estatement_11508.txt
+?? work-script/creditcard-statement-sync/_staging/extracted/TSB_Creditcard_Estatement_202609.txt
+?? work-script/creditcard-statement-sync/_staging/extracted/Yuanta-CreditCard_estatement_11507.txt
+?? work-script/creditcard-statement-sync/_staging/extracted/Yuanta-CreditCard_estatement_11508.txt
+?? work-script/creditcard-statement-sync/_staging/extracted/eStatement_202609.txt
+?? "work-script/creditcard-statement-sync/_staging/extracted/\344\277\241\347\224\250\345\215\241\351\233\273\345\255\220\345\270\263\345\226\256\346\266\210\350\262\273\346\230\216\347\264\260_11509.txt"
+?? "work-script/creditcard-statement-sync/_staging/extracted/\347\254\254\344\270\200\351\212\200\350\241\214\351\233\273\345\255\220\345\260\215\345\270\263\345\226\2562026\345\271\26409\346\234\210.txt"
+?? work-script/creditcard-statement-sync/_staging/fix1_overview_taborder.ps1
+?? work-script/creditcard-statement-sync/_staging/fix2_taborder_nudge.ps1
+?? work-script/creditcard-statement-sync/_staging/fix3_data_corrections.ps1
+?? "work-script/creditcard-statement-sync/_staging/transactions/115\345\271\26409\346\234\210.json"
+?? work-script/creditcard-statement-sync/_staging/transactions/ESUN_Estatement_11508.json
+?? work-script/creditcard-statement-sync/_staging/transactions/TSB_Creditcard_Estatement_202609.json
+?? work-script/creditcard-statement-sync/_staging/transactions/Yuanta-CreditCard_estatement_11507.json
+?? work-script/creditcard-statement-sync/_staging/transactions/Yuanta-CreditCard_estatement_11508.json
+?? work-script/creditcard-statement-sync/_staging/transactions/eStatement_202609.json
+?? work-script/creditcard-statement-sync/_staging/transactions/esun-202608-batch1.json
+?? work-script/creditcard-statement-sync/_staging/transactions/esun-2607-backfill.json
+?? work-script/creditcard-statement-sync/_staging/transactions/esun-bank-2609.json
+?? work-script/creditcard-statement-sync/_staging/transactions/esun-fixed-2609.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-2607-clear-mortgage-insurance.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-2607-fixedblock.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-2607-per-user-screenshot.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-2607-salary-split.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-2608-sept-rollover.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-encoding-rows54-60-E.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-encoding-rows54-60.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-fixedblock-dates.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-taobao-typo.json
+?? work-script/creditcard-statement-sync/_staging/transactions/shopee-item-fix-2608.json
+?? "work-script/creditcard-statement-sync/_staging/transactions/\344\277\241\347\224\250\345\215\241\351\233\273\345\255\220\345\270\263\345\226\256\346\266\210\350\262\273\346\230\216\347\264\260_11509.json"
+?? work-script/sikulix-known-good/
+## Game HEAD
+d274376
+## PokeCard.py sha256
+dd6c7bb762ebcbd79d9f789b49e1a7a2f26c0c12a1f634dde4735d26b2ad4b6b *<DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard.py
+## Game status PokeCard.sikuli
+ M Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard.html
+ M Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard.py
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1780299233569.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1780299266720.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1780299294630.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1780299480862.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1780299839472.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1787286344813.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1787316429632.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1787401357950.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1787457218890.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1787559975921.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1787717658481.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1787717698946.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1787717724555.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1787822134780.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1787999441625.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1788267355729.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1789014618649.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1789014725802.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1789014749258.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1789178531343.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1789211600003.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1789213708650.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1789386974332.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1789792800262.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1790095755928.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1790216476658.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1790216486130.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1790219747762.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1790219818340.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1790219841948.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1790302281737.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1790302304527.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1790755102280.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1790755161824.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1791861613401.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/1791980698113.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard.py.tmp.1092.1e32ba79a4a7
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard_probe.html
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard_probe.py
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/USER-PROMPT.md
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/pool_target.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/pool_team_check.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/pool_team_select.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/pvp_s1_ready_paizu.png
+?? Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/pvp_s1_ready_wanfa.png
+## counts
+21
+75
+## TODO wc
+802
+79553

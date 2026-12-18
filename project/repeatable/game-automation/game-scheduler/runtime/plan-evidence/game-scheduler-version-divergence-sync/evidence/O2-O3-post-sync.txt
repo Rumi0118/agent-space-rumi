@@ -1,0 +1,21 @@
+== O2 post-sync repo vs deployed (working tree), 2026-09-30T10:59:16
+CHANGELOG.md repo=8de7474ec2e5 dep=8de7474ec2e5 SAME
+README.md repo=5f4fe95fbd77 dep=5f4fe95fbd77 SAME
+game-scheduler.ps1 repo=09a86b09c81d dep=09a86b09c81d SAME
+gs-start.ps1 repo=4854307973fd dep=4854307973fd SAME
+gs-stop.ps1 repo=8bfd20e2d603 dep=8bfd20e2d603 SAME
+checked=5
+== cmp ps1 vs SKILL.md (repo ps1 minus BOM)
+cmp: no difference
+== O3 deployed 6 files post-sync
+game-scheduler.ps1 expected=09a86b09c81d pre=09a86b09c81d post=09a86b09c81d UNCHANGED
+SKILL.md expected=0fba1c5748c7 pre=0fba1c5748c7 post=0fba1c5748c7 UNCHANGED
+CHANGELOG.md expected=8de7474ec2e5 pre=8de7474ec2e5 post=8de7474ec2e5 UNCHANGED
+README.md expected=5f4fe95fbd77 pre=5f4fe95fbd77 post=5f4fe95fbd77 UNCHANGED
+gs-start.ps1 expected=4854307973fd pre=4854307973fd post=4854307973fd UNCHANGED
+gs-stop.ps1 expected=8bfd20e2d603 pre=8bfd20e2d603 post=8bfd20e2d603 UNCHANGED
+checked=6
+== ps1 vs SKILL.md deployed
+deployed cmp: no difference
+== README launch-path line still present?
+(none above = O4 F fixed by sync)

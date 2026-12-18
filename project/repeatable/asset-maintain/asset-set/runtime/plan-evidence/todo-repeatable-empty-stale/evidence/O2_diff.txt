@@ -1,0 +1,5 @@
+--- plans/todo-repeatable-empty-stale/evidence/TODO.full.before.md	2026-10-14 21:51:04.635218300 +0800
++++ TODO.md	2026-10-15 02:04:54.285207000 +0800
+@@ -677 +677 @@
+-- [ ] **[maintenance][Claude] project 的 repeatable 分類目前沒有成員** <haiku>
++- [x] **[maintenance][Claude] project 的 repeatable 分類目前沒有成員**（已完成 2026-10-15：commit 2a24af6、88a313b、ad1364e；project 分類已於 2026-09-08 重整為 one-shot／repeatable 兩桶且 repeatable 已有成員；下列 Notes 為 2026-08 撰寫時的歷史描述） <haiku>

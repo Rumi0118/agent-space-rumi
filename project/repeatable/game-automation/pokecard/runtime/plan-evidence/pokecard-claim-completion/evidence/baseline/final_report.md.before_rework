@@ -1,0 +1,111 @@
+# final_report.md — pokecard-claim-completion（Contract v3.2；E3→E5 自評）
+
+記錄時間：2026-11-01 04:10（協調者因額度中斷後要求續做，已重新逐項核對）。語言：繁體中文。只陳述事實；沒有任何 finding 具備成因三件套。
+
+## 0. 置頂：結論與未驗證清單
+
+**本次修改 0 項。** 對 PokeCard.py、PokeCardTest.py、PokeCardProbe.py、libs\common.py 及任何既有 .py 的修改為 0（sha256 前後相同、`fc /b` 無差異、def 數 69＝69）。唯一新增的程式檔是探針 `PokeCardProbeMail.sikuli\PokeCardProbeMail.py`（新檔，唯讀量測）。R2 因此不需要。
+
+**這次真實的結論：現況無可領項目、成因無直接證據、已記錄並擱置。** 本報告不宣稱使用者的問題已解決。
+
+N/A 的三個領取路徑（O4b、O5b、O6b）只能描述為「N/A-未驗證」：「可領→領取→畫面清空」這條路徑，信箱、任務面板、商店每日禮物三處在本次都沒有走過。
+
+### 未驗證清單（完整內容見 `unverified.md`，共 U1–U19）
+
+| # | 項目 | 狀態 |
+|---|------|------|
+| U1 | 信箱探測 6 次試驗 | 已執行 6/6；「有可領項目」首屏 0 次，部分仍未驗證 |
+| U2 | 任務面板 pre 截圖 | 已執行；有可領項目時的畫面沒有 |
+| U3 | 青綠像素代理 T | 未標定（亮態樣本 0 筆） |
+| U4 | 信箱現況是否有可領項目 | 6 次皆無；無法重現 10-30 型態 |
+| U5 | 探針 live 行為 | 部分已驗證；有已知缺陷 |
+| U6 | t1、t2、t6 首屏空白 | 未驗證 |
+| U7 | **O6b** 商店每日禮物領取路徑 | N/A-未驗證（R3） |
+| U8 | **O5b** 信箱領取路徑（合格 run 0／3） | N/A-未驗證（R3） |
+| U9 | **O4b** 任務面板領取路徑 | N/A-未驗證（R3） |
+| U10 | O4a 步驟圖與 log 序號對應、`visited=6` | 未驗證 |
+| U11 | account2 紅色「!」徽章 | 未驗證 |
+| U12 | 特級任務分頁鎖定列 | 未驗證 |
+| U13 | O1／O2／O3 擱置的 finding | 全部擱置，未解決 |
+| U14 | 3 條「本人擴充」＋13 條「呼叫者指示」分類 | 待使用者裁示 |
+| U15 | 無 E0 的 MEMORY 前快照 | 偏離揭露 |
+| U16 | 額外 2 次 live run 與探針編輯 | 偏離揭露 |
+| U17 | py3 `compile()` 通過不等於 Jython 通過 | 限制揭露 |
+| U18 | E2 探針缺陷 F2／F3 | 未修，accept |
+| U19 | 舊 `manifest_after.txt`（42 條）與正式 C9 比對 | 揭露 |
+
+另有 C7 範圍外項目：排程／真實主流程（含 timeout 路徑、`daily_reward_claimed` 旗標跨日）未驗證；驗證僅限測試 harness 與探針。item 待裁示記載「多日後以 `episodes.py` 重審 log」。
+
+## 1. Findings 與處置數量
+
+| 範圍 | 數量 | 處置 | 備註 |
+|---|---|---|---|
+| O1 | 17 | 17 defer（R4） | 沒有 fix；逐條見 `dispositions.md` |
+| O2 | 22 | 17 defer、5 accept | 5 accept＝舊 `daily_reward()` 內 L998、1001、1023、1028、1035（handler 自 1399 起不呼叫舊函式） |
+| O3 | F1–F7 | F1、F5、F6 defer；F2、F3、F4、F7 accept | O1 的 mail_receive 3 筆（O1-05、07、16）於 O3 重列，計一次 |
+| disposition＝fix | 0 | — | 故 O4a／O5a／O6a 的 covers 集合為空，附空集合核對表 |
+
+## 2. 十三項 outcome 自評（只有 GREEN／RED）
+
+| Outcome | 自評 | 證據路徑（均在 `plans/pokecard-claim-completion/evidence/` 下） | 偏離／限制 |
+|---|---|---|---|
+| O1 | GREEN | `episodes.csv`、`episodes_report.txt`、`dispositions.md` §1 | 17 筆全 defer（R4）；`episodes_report.txt` 內各函式 raw Status 行數與 segment tick 數逐項相等、重疊群兩算法聯集一致 |
+| O2 | GREEN | `exits.txt`、`exits_table.md`、`dispositions.md` §2 | 另有 3 條「本人擴充」＋13 條「呼叫者指示」的分類待裁示（U14），不影響 22 的計數 |
+| O3 | GREEN | `mail_probe\trial_table.md`、`mail_probe\trials_raw.jsonl`、`dispositions.md` §3 | 起始分類：空信箱 3、其他 3、有可領項目 0、有無法領取項目 0；探針缺陷 F2／F3 未修（U18） |
+| O4a | GREEN（有限制） | `o4\finding_map.md`、`o4\o4a_log_excerpt.txt`、`o4\` 內 16 張截圖、`o4\settle_raw.jsonl` | 兩帳號 `claims=0 notdone=0 final_ok=True`、結束於 mail_receive；截圖張數公式 7＋1 相符。限制：步驟圖未見「一覽」「每日」，靠唯讀補跑（settle）補到；「必得」「復刻得卡挑戰」下方列未見；step 與畫面差一格、`visited=6` 含空白快照，原因未查明 |
+| O4b | GREEN（N/A 路徑） | `o4\teal_calibration.md`、`o4\finding_map.md` §2、§3、§6、`rulings.md`（R3）、`unverified.md` U9 | 三條件齊備：兩法一致（目視＋樣板；像素代理 T 未標定，未使用）、R3 逐字授權、有未驗證條目。描述一律為 N/A-未驗證 |
+| O5a | GREEN（covers 為空） | `o5\o5_record.md` | 10 個範圍內 finding 皆缺三件套；無 `mail_receive_v2`；PokeCard.py diff＝0 |
+| O5b | GREEN（N/A 路徑） | `o5\runs_table.md`、`rulings.md`（R3）、`unverified.md` U8 | 合格 run 0／3（6 次全為無鑑別力）；缺口記入未驗證清單 |
+| O6a | GREEN（covers 為空） | `o6\o6_record.md` §1 | daily_get 6 個 finding 皆 defer；無 daily_get_v2 |
+| O6b | GREEN（N/A 路徑） | `o6\o6_record.md` §2、§3、`o6\gift_raw.jsonl`、`o6\gift_account{1,2}_shop.png`、`unverified.md` U7 | 兩帳號今日免費禮物已兌換（樣板 0.984／0.989＋目視，兩法一致）；本次沒有領取前後截圖 |
+| O7 | GREEN | `o7\o7_record.md`、`o7\sha256_after.txt`、`o7\compile_out.txt`、`o7\manifest_after_recomputed.txt` | 見第 4 節；compile 為 py3（限制 U17）；舊 `manifest_after.txt` 有 42 條（U19） |
+| O8a | GREEN | `o8\finding_item_map.md` | O1 17、O2 22、O3 7 逐筆對到主 item，小計核對無誤 |
+| O8b | GREEN | `items\todo-taskpanel-slow-open-20261101.md`、`items\todo-taskpanel-per-tab-completion-judgement-20261101.md`、原 item 頂部連結 | 原 item 拆成兩個獨立 item 並互連；四個既有 item 追加 2026-11-01 段（事實／不能說／待裁示） |
+| O8c | GREEN | `memory_compare.txt`、`causal_words.txt`、STATE.md 新列、PROCESS_LOG.md 新條目 | MEMORY 前後 25 對 25，差異 0；本次未寫 MEMORY；無 E0 前快照（U15） |
+
+註：O4b／O5b／O6b 的 GREEN 僅依 C8 的 N/A 路徑成立，不代表領取路徑已實測。
+
+## 3. Live run 與 C5
+
+本人的每次 live run 前後皆確認：`java -r` 0 個、`RemoteRun_lock.txt` 不存在、無等待者（逐次記錄見 `runs.md` §20 與各 run 的 log）。本次沒有停過 java，也沒有碰過他人的 lock。
+
+| Run | 時間 | 內容 |
+|---|---|---|
+| E2 探針（第一次） | 約 02:48 | 視窗不在，6 次試驗未跑 |
+| E2 探針（第二次） | 約 02:54 起 | 協調者選 B（`LAUNCH_IF_MISSING=True`），6 次試驗全部跑完，加 task 階段 pre 截圖 |
+| gift（O6） | 03:31:57–03:33:00 | 唯讀；商店兌換處截圖 |
+| O4a | 03:34:27–03:36:51 | 既有 harness → handler → `daily_reward_v2` |
+| settle（O4a 補） | 03:39:55–03:42:15 | 唯讀；補「一覽」「每日」畫面 |
+
+## 3.1 續做時的機器狀態（04:09–04:10 觀察，非本人）
+
+協調者通知：其他 session 的 `java -r`（Ankulua、Nikke）正在跑，`RemoteRun_lock.txt` 存在。實測 04:09 java 行程 4 個（含 `-r ..\Nikke.sikuli`、`-r ..\Ankulua.sikuli`），lock 檔存在（mtime 2026/11/1 04:09:10）。這些不是本人的：本人沒有殺、沒有碰 lock。本人在最後一次 live run（settle，03:42:15 結束）之後沒有任何 live run，也沒有尚未完成的 live 步驟（O6b 商店 pre 截圖已於 03:31:57–03:33:00 取得，見 `o6\gift_account{1,2}_shop.png`）；沒有需要排隊的 live 步驟，未新增未驗證條目。
+
+## 4. O7 完整性摘要
+
+- sha256 前後相同：PokeCard.py `A14498D7…`、PokeCardTest.py `4845FD77…`、PokeCardProbe.py `68AFD751…`、libs\common.py `FD26317E…`。
+- PokeCard.py：`fc /b` 無差異；def 69＝69；1617 行＝1617 行。
+- C9：39 條非目標 .py 的 manifest 前後 `Compare-Object` 差異 0。
+- 備份 `D:\GameKnownGood\PokeCard\2026-11-01_0145\`（改動前備份，不是 known-good，未跑 known-good.ps1）。
+- E5 量測（03:46:16、03:48:14）時無 java／javaw 行程、無 Sikuli／PokeCard 視窗；本次未開 IDE。04:09 起機器上出現他人的 java -r 與 lock（見 3.1），與本人無關。
+- MEMORY：25 檔前後 sha 相同。
+
+## 5. 偏離與限制清單（如實揭露）
+
+1. 沒有 E0 的 MEMORY 前快照；`memory_before.txt` 取自 E3 開始（U15）。
+2. 為補 O6／O4a 的畫面，在探針新增 gift、settle 兩個唯讀階段，並多跑 2 次 live run（U16）；皆未點任何領取鈕。
+3. exits.txt 的「不適用」中 3 條「本人擴充（不在封閉清單）」與 13 條「呼叫者指示」，分類待使用者裁示（U14）。
+4. 探針缺陷 F2（`pre` 量測在截圖之後）、F3（claim 門檻 0.5 點到「領取紀錄」分頁）未修，accept（U18）。
+5. O4a：step／畫面差一格、`visited=6` 含空白快照，原因未查明（U10）；「必得」與「復刻得卡挑戰」下方列未見（F-O4-6）；特級任務鎖定列（U12）、紅色「!」徽章（U11）未驗證。
+6. 青綠像素代理 T 未標定；分類只依樣板與目視（U3）。
+7. compile() 為 Blender Python 3.11.7；PokeCardProbe.py 帶 BOM，首次以 utf-8 解碼出現假失敗，改 utf-8-sig 後通過，兩次輸出都留在 `o7\compile_out.txt`（U17）。
+8. 舊 `manifest_after.txt`（E2 產生）多 3 條目標檔，正式比對改用重算的 39 條（U19）。
+9. 原 item `todo-daily-reward-rerun-20261031.md` 本來就是 BOM 加混合行尾（基線 11 行 CRLF）；我追加的段落為 CRLF，檔案維持混合行尾。
+10. 探針 L3–L4 的操作邊界說明超出「只留一行」的字面要求（`checklist.md` 群組 1），刪除不影響功能。
+11. 記錄 Write／Edit 目標的 `runs.md` 由 §24 補齊 E5 之後的寫入。
+
+## 6. 後續（需使用者裁示或條件出現）
+
+- 要繼續追，需要「任務面板或信箱或商店出現可領項目」的當日，同一時間點取得：畫面截圖、對應 log 行、可證偽的預測。三者齊備才能升級為 fix；升級後仍須先取得 R2 才可動 PokeCard.py。
+- U14 的分類歸屬。
+- 排程跑幾日後以 `episodes.py` 重審 log（C7）。

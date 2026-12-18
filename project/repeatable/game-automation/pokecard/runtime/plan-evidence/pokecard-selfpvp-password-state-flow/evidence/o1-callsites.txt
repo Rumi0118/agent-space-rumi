@@ -1,0 +1,32 @@
+﻿# Q4 call sites (Select-String on deployed PokeCard.py, 2026-10-22 17:51:26)
+750: def Self_pvp_password(acc):
+752: if (not region.exists("pvp_password_ready_marker.png",0)):
+753: if (region.exists("pvp_private_room_header.png",0)):
+754: if (common.pic_click("pvp_password_set_btn.png", region=region, delay=3)):
+755: common.write_log('Self_pvp_password setup')
+756: common.pic_click("pvp_password_input_host.png", method="wait", sec=10, delay=3, region=region)
+757: common.pic_click("pvp_password_input_guest.png", method="wait", sec=10, delay=3, region=region)
+761: common.pic_click("pvp_password_ok_btn.png", method="wait", sec=10, delay=3, region=region)
+763: if (region.exists("pvp_password_ready_marker.png",0)):
+764: common.write_log('Self_pvp_password setup check')
+768: def PersonalEnterSelfPVP(acc, account_name=None):
+792: "check": lambda: bool(region.exists("pvp_private_room_header.png", 0)),
+795: and common.pic_click("pvp_private_room_header.png", region=region, sec=90, method="find"),
+798: "name": "Enter_self_pvp_password",
+799: "check": lambda: bool(region.exists("pvp_password_ready_marker.png", 0)),
+800: "action": lambda: Self_pvp_password(acc),
+1086: if PersonalEnterSelfPVP(acc, account_name):
+1130: if (region.exists(Pattern("pvp_password_ready_marker.png").similar(0.90),0)):
+1142: if common.pic_click(Pattern("pvp_password_ready_marker.png").similar(0.90), method="find_all", return_count=True) == 2:
+
+# 6 templates (existence + mtime)
+pvp_password_set_btn.png  EXISTS  mtime=2026-06-01 15:38:31  size=4713
+pvp_password_input_host.png  EXISTS  mtime=2026-06-01 15:40:28  size=4629
+pvp_password_input_guest.png  EXISTS  mtime=2026-06-01 15:41:01  size=4503
+pvp_password_ok_btn.png  EXISTS  mtime=2026-06-01 15:43:23  size=4397
+pvp_password_ready_marker.png  EXISTS  mtime=2026-06-01 15:43:59  size=4361
+pvp_private_room_header.png  EXISTS  mtime=2026-06-01 15:38:00  size=33609
+
+# host Failed screenshots (Detail dirs, *pvp_password_input_host*.png)
+<NAS-SMB>\OldData\00 Old Game Log\Record\Detail : 0 file(s)
+<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail : 0 file(s)

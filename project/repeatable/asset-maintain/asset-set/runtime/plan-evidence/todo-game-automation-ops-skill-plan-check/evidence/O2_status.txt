@@ -1,0 +1,21 @@
+== (i) sha256sum skills (O2 rerun) ==
+3a5a27dbb6883a99aabeaf24dc671e3e66f74ada0a3a0a5bb08b65d2f957be2e *skills/_inbox/game-automation-ops/KNOWLEDGE.md
+c6edd3259fb751c2eb8ab5a91cbd57ce86025902f4cdb2096cf2be9400d8ebe3 *skills/_inbox/game-automation-ops/README.md
+991ce48b57387f9811cc08166879675dcf55a48f5b4bf3750ed98ab456a18ea1 *skills/_inbox/game-automation-ops/SKILL.md
+e7423c48a03b9ccf6d2da8e5521436c7f58dfb1a3913c2f6a6c1136de5400be2 *skills/_inbox/game-automation-ops/USER-PROMPT.md
+825be0be414faf0c8d25292d47443882eeca944272a8f55ae3562a2076ffaecc *skills/game-sikulix-index/SKILL.md
+SKILLS_SHA_IDENTICAL
+
+== (ii) status diff (plan-dir lines excluded) before vs after ==
+before lines=122 after lines=123
+0a1
+>  M TODO.md
+diff exit=1
+
+== (iii) git diff --cached --name-only ==
+plans/gf2-dispatch-click-frame-and-capturepic-path/gf2-dispatch-click-frame-and-capturepic-path.md
+(end; count=1)
+
+== (iv) unstaged tracked changes vs untracked, outside TODO.md and plan dir: made by this case? ==
+tracked-modified count (excluding plan dir)=45
+untracked count (excluding plan dir)=233

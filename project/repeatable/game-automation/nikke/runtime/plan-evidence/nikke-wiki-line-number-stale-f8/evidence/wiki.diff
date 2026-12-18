@@ -1,0 +1,20 @@
+25c25
+< updated: 2026-09-09
+---
+> updated: 2026-10-14
+409c409
+< `Nikke.py` 本地重複定義了 `ExistClickRandom`/`WaitClickRandom`/`WhileClickRandom`，完全沒有透過 `common.` 前綴呼叫共用 lib。掃描舊一代點擊函式呼叫量時，**只算 `common.X` 前綴會嚴重低估**——原掃描顯示 23 次，實際含本地 bare 呼叫共 226 處（10 倍差距）。
+---
+> （歷史狀態；live 無本地定義（`grep` 輸出 0，2026-10-14 實測；範圍：`Nikke.sikuli`、`libs` 下非 `_archived` 的 `.py` 搜 `ClickRandom`））`Nikke.py` 曾本地重複定義 `ExistClickRandom`/`WaitClickRandom`/`WhileClickRandom`，完全沒有透過 `common.` 前綴呼叫共用 lib。掃描舊一代點擊函式呼叫量時，**只算 `common.X` 前綴會嚴重低估**——原掃描顯示 23 次，實際含本地 bare 呼叫共 226 處（10 倍差距）。
+412c412
+< 遷移到 `pic_click` 時，本地 bare 版（`click + sleep(2) + click(100,100)`）對應 `delay=2, click_away=True`；`common.` 前綴版（`sleep(3)，無額外點擊`）對應 `delay=3`。兩種語法看起來相同，實際參數對應完全不同。
+---
+> 遷移到 `pic_click` 時（對照規則；live 無本地定義（`grep` 輸出 0，2026-10-14 實測），僅供對照舊程式碼使用），舊本地 bare 版（`click + sleep(2) + click(100,100)`）對應 `delay=2, click_away=True`；`common.` 前綴版（`sleep(3)，無額外點擊`）對應 `delay=3`。兩種語法看起來相同，實際參數對應完全不同。
+421c421
+< `InfinitePass()`（`Nikke.py:240`）呼叫一個從未定義的 `InfinitePassGetCheck`，會直接 exception 崩潰。watchdog 能在幾分鐘內偵測並重啟。遇到時不要誤判為新改動造成。
+---
+> `InfinitePass()`（`Nikke.py:244`，2026-10-14 實測，行號會隨編輯漂移，以 `grep -n "^def InfinitePass\b"` 為準）呼叫一個從未定義的 `InfinitePassGetCheck`，會直接 exception 崩潰。watchdog 能在幾分鐘內偵測並重啟。遇到時不要誤判為新改動造成。
+443c443
+< `ExitAPP()`（`Nikke.py:1253`）右鍵點擊工作列圖示後找不到選單項目時，原本是無限 `while True`，會永久卡住。2026-08-14 以 `WhileForceBreak` 模式修復（`tmp > 10` 時改呼叫 `RebootRemote()`）。log 特徵：`ExitAPP right click WhileForceBreak`。
+---
+> `ExitAPP()`（`Nikke.py:1262`，2026-10-14 實測，行號會隨編輯漂移，以 `grep -n "^def ExitAPP"` 為準）右鍵點擊工作列圖示後找不到選單項目時，原本是無限 `while True`，會永久卡住。2026-08-14 以 `WhileForceBreak` 模式修復（`tmp > 10` 時改呼叫 `RebootRemote()`）。log 特徵：`ExitAPP right click WhileForceBreak`。

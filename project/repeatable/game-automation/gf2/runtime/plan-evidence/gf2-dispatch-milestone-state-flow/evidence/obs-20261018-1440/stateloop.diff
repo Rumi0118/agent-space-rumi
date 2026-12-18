@@ -1,0 +1,48 @@
+130a131,156
+> def DispatchDialogLoop():
+>     # plans/gf2-dispatch-milestone-state-flow（2026-10-18）：本週派遣收益對話框依畫面狀態轉移（彈窗→關閉；領取獎勵畫面→GetRewardClick；領取鈕→領取；都沒有→捲一次再看；最多 6 輪）
+>     if not exists(Pattern("gf2-dispatch-dialog-title.png").similar(0.90), 5):
+>         common.write_log("[LivingRoom] dispatch dialog not shown", "detail")
+>         return True
+>     scrolled = False
+>     for _i in range(6):
+>         if exists(Pattern("gf2-itemdetail-title.png").similar(0.90), 0):
+>             common.write_log("[LivingRoom] dispatch state: popup", "detail")
+>             DispatchPopupClose("state")
+>         elif exists("1753837175128.png", 0):
+>             common.write_log("[LivingRoom] dispatch state: reward", "detail")
+>             GetRewardClick()
+>         elif exists("1764694778770.png", 3 if _i == 0 else 0):
+>             common.write_log("[LivingRoom] dispatch state: claim", "detail")
+>             common.pic_click("1764694778770.png", sec=10, method="exist", delay=3)
+>             GetRewardClick()
+>         elif not scrolled:
+>             common.write_log("[LivingRoom] dispatch state: scroll", "detail")
+>             scrolled = True
+>             DispatchScrollDiag()
+>         else:
+>             common.write_log("[LivingRoom] dispatch state: settled", "detail")
+>             break
+>     return True
+> 
+266c292
+<             # plans/gf2-dispatch-milestone-state-flow（2026-10-17）：每個里程碑改 FLOW；彈窗依畫面狀態偵測／關閉
+---
+>             # plans/gf2-dispatch-milestone-state-flow（2026-10-18）：對話框已開（標題在畫面上）就不再點里程碑；對話框內的狀態轉移見 DispatchDialogLoop
+269,270c295,296
+<                     "name": "OpenMilestone",
+<                     "check": lambda: False,  # 沒有「這個里程碑已點過」的正向畫面標記
+---
+>                     "name": "OpenDialog",
+>                     "check": lambda: exists(Pattern("gf2-dispatch-dialog-title.png").similar(0.90), 0),
+275,282c301
+<                 {"name": "ClosePopupAfterOpen", "check": lambda: False, "action": lambda: DispatchPopupClose("open")},
+<                 {"name": "Claim", "check": lambda: False, "action": lambda: (common.pic_click("1764694778770.png", sec=10, method="exist", delay=3) or True)},
+<                 {"name": "ProbeAfterClaim", "check": lambda: False, "action": lambda: DispatchPopupClose("after-claim")}, # plans/gf2-dispatch-milestone-state-flow（2026-10-18）：捲動前先關彈窗
+<                 {"name": "ScrollDiag", "check": lambda: False, "action": lambda: dx != 355 or DispatchScrollDiag()},
+<                 {"name": "ClosePopupAfterScroll", "check": lambda: False, "action": lambda: DispatchPopupClose("after-scroll")},
+<                 {"name": "ClaimAfterScroll", "check": lambda: False, "action": lambda: dx != 355 or (common.pic_click("1764694778770.png", sec=10, method="exist", delay=3) or True)},
+<                 {"name": "GetReward", "check": lambda: False, "action": lambda: (GetRewardClick() or True)},
+<                 {"name": "ClosePopupAfterReward", "check": lambda: False, "action": lambda: DispatchPopupClose("after-reward")},
+---
+>                 {"name": "DialogLoop", "check": lambda: False, "action": lambda: DispatchDialogLoop()},  # 迴圈內每輪重看畫面，沒有「做完了」的單一正向標記

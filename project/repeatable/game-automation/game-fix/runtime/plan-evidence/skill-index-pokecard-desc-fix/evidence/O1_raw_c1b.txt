@@ -1,0 +1,75 @@
+-- common.py scan
+(end common)
+-- 641-692
+def PersonalEnterLimit(acc, account_name=None):
+    region = acc["region"]
+
+    if not Enter_battle(acc, sec=15, clear_ad=True, stuck_capture_label="{}EBStuck".format(account_name or "unknown")):
+        common.write_log("PersonalEnterLimit: Enter_battle FAIL -> BackTitle")
+        BackTitle(acc)
+        return False
+    common.write_log("PersonalEnterLimit: Enter_battle OK")
+
+    if not Enter_personal(acc):
+        common.write_log("PersonalEnterLimit: Enter_personal FAIL -> BackTitle")
+        BackTitle(acc)
+        return False
+    common.write_log("PersonalEnterLimit: Enter_personal OK")
+
+    if region.exists("1778140915508.png", 15) and not region.exists("1778135768612.png", 0):
+        common.write_log("PersonalEnterLimit: CRD gone -> STATUS_EXIT")
+        acc["status"] = STATUS_EXIT
+        BackTitle(acc)
+        return False
+    common.write_log("PersonalEnterLimit: CRD found -> FLOW start")
+
+    FLOW = [
+        {
+            "name": "Enter_battie_limit",
+            "action": lambda:
+                common.pic_click("1778135768612.png", region=region)
+                and region.exists("1789386974332.png", 90),
+        },
+        {
+            # plans/pokecard-personalenterlimit-wheeltarget-timeout（2026-09-14）：check沿用短等待，action才加長等待
+            "name": "WheelToTarget_level",
+            "check": lambda:
+                WheelToTarget(acc, Pattern("1779246395840.png").similar(0.90), Pattern("1789386974332.png").targetOffset(-94,-1), "1778140628893.png", delay=25),
+            "action": lambda:
+                WheelToTarget(acc, Pattern("1779246395840.png").similar(0.90), Pattern("1789386974332.png").targetOffset(-96,-2), "1778140628893.png", delay=25, click_check_sec=30, stuck_capture_label="{}ELStuck".format(account_name or "unknown")),
+        },
+        {
+            "name": "BattleEnter",
+            "action": lambda:
+                BattleEnter(acc, "1782055866399.png", "1782055851790.png"),
+        }
+    ]
+    result = common.run_flow(
+        FLOW,
+        lambda: BackTitle(acc)
+    )
+    if result:
+        common.write_log("PersonalEnterLimit: GREEN LIGHT - FLOW complete")
+    else:
+        common.write_log("PersonalEnterLimit: RED LIGHT - FLOW failed")
+    return result
+-- 1055-1062
+        if PersonalEnterPool(acc):
+            acc["status"] = STATUS_BATTLE
+            acc["status_time"] = time.time()
+    elif acc["target"] == "limit":
+        if PersonalEnterLimit(acc, account_name):
+            acc["status"] = STATUS_BATTLE
+            acc["status_time"] = time.time()
+    elif acc["target"] == "random":
+-- 1392-1396
+#    accounts["account1"]["enable"] = True
+#    accounts["account2"]["enable"] = False
+#    BackTitle()
+#    BattleRepeatLimit(5)
+#    ExitAPP()
+### c2/c3
+65:accounts = {
+1228:def Game_run():
+1269:def RunPool(target="pool", win_target=1, run_account1=True, run_account2=True):
+1292:def RunSelfPVP(win_target):

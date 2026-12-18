@@ -1,0 +1,12 @@
+﻿# O2 preconditions 2026-10-26T23:35:42
+(b-before) java/javaw sikulix procs:
+  8816 java.exe hasR=True
+  12788 java.exe hasR=True
+Nikke.py LastWriteTime before: 2026-10-26T17:46:17 lines=1702
+snapshot output:
+OK snapshot: D:\GameKnownGood\Nikke\2026-10-26_2335 (376 files)
+
+  snap: 2026-10-26_1728
+  snap: 2026-10-26_2335
+  snap: broken-2026-10-01_2023
+  snap: pre-revert-2026-10-23

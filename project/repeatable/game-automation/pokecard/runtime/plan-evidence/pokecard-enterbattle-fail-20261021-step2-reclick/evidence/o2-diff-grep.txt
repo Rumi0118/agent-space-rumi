@@ -1,0 +1,44 @@
+## diff snapshot vs current
+530c530,539
+<         if (common.pic_click("pvp_s1_ready_wanfa.png", region=region, sec=10, method="find") and common.pic_click("pvp_others_battle_btn.png", region=region, sec=14, method="find")):
+---
+>         ready = common.pic_click("pvp_s1_ready_wanfa.png", region=region, sec=10, method="find")
+>         # plans/pokecard-enterbattle-fail-20261021-step2-reclick（2026-10-22）：步驟②失敗盲重點導覽圖示最多2次，圖示找不到即放棄
+>         for n in (1, 2):
+>             if ready:
+>                 break
+>             common.write_log('Enter_battle: step2 re-click {}'.format(n))
+>             if not common.pic_click(Pattern("1778119210457.png").similar(0.80), region=region, sec=sec):
+>                 break
+>             ready = common.pic_click("pvp_s1_ready_wanfa.png", region=region, sec=10, method="find")
+>         if (ready and common.pic_click("pvp_others_battle_btn.png", region=region, sec=14, method="find")):
+exit=1
+## diff before.py vs current
+530c530,539
+<         if (common.pic_click("pvp_s1_ready_wanfa.png", region=region, sec=10, method="find") and common.pic_click("pvp_others_battle_btn.png", region=region, sec=14, method="find")):
+---
+>         ready = common.pic_click("pvp_s1_ready_wanfa.png", region=region, sec=10, method="find")
+>         # plans/pokecard-enterbattle-fail-20261021-step2-reclick（2026-10-22）：步驟②失敗盲重點導覽圖示最多2次，圖示找不到即放棄
+>         for n in (1, 2):
+>             if ready:
+>                 break
+>             common.write_log('Enter_battle: step2 re-click {}'.format(n))
+>             if not common.pic_click(Pattern("1778119210457.png").similar(0.80), region=region, sec=sec):
+>                 break
+>             ready = common.pic_click("pvp_s1_ready_wanfa.png", region=region, sec=10, method="find")
+>         if (ready and common.pic_click("pvp_others_battle_btn.png", region=region, sec=14, method="find")):
+## def lines
+521:def Enter_battle(acc, sec=0, clear_ad=False, stuck_capture_label=None):
+546:def Enter_personal(acc):
+## (d) comment grep -B1 -A1
+530-        ready = common.pic_click("pvp_s1_ready_wanfa.png", region=region, sec=10, method="find")
+531:        # plans/pokecard-enterbattle-fail-20261021-step2-reclick（2026-10-22）：步驟②失敗盲重點導覽圖示最多2次，圖示找不到即放棄
+532-        for n in (1, 2):
+## (f) TMP/DBG
+(f) grep exit=1
+## (e) call sites
+521:def Enter_battle(acc, sec=0, clear_ad=False, stuck_capture_label=None):
+626:                Enter_battle(acc),
+663:    if not Enter_battle(acc, sec=15, clear_ad=True, stuck_capture_label="{}EBStuck".format(account_name or "unknown")):
+719:                Enter_battle(acc),
+774:            "action": lambda: Enter_battle(acc, stuck_capture_label="{}EBSP".format(account_name or "unknown")),  # 純診斷截圖（pokecard/items/todo-run-time-breakdown-20261018-selfpvp-friendclick.md）

@@ -1,0 +1,156 @@
+06:59:47_[pic_click][exist] Not Found: 1753837175128.png
+06:59:33_[pic_click][exist] Not Found: 1753836972243.png
+06:59:32_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:59:31_[pic_click][exist] Not Found: 1753836949990.png
+06:59:26_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:59:24_[pic_click][exist] Found: P(<DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:59:22_[pic_click] Click ignoe random cause offset
+06:59:22_[pic_click][exist] Not Found: <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:59:21_OpenRemote already open
+06:59:18_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:59:17_[pic_click][exist] Not Found: 1753838850004.png
+06:59:16_[pic_click][exist] Not Found: 1766018300684.png
+06:59:14_[pic_click][exist] Not Found: 1753839090102.png
+06:59:13_[pic_click][exist] Not Found: 1753837222969.png
+06:59:13_[pic_click][exist] Not Found: P(1755150371864.png) S: 0.85
+06:59:12_[pic_click][exist] Not Found: 1753947942083.png
+06:59:11_[pic_click][exist] Found: 1753837333869.png
+06:59:07_[pic_click][exist] Not Found: 1758791257304.png
+06:59:06_[pic_click][exist] Not Found: 1765280699141.png
+06:59:05_[pic_click][exist] Not Found: 1754361946024.png
+06:59:04_[pic_click][exist] Not Found: 1753840890885.png
+06:59:02_[pic_click][exist] Not Found: 1753837175128.png
+06:58:48_[pic_click][exist] Not Found: 1753836972243.png
+06:58:47_[pic_click][exist] Not Found: P(1753836960206.png) S: 0.8
+06:58:45_[pic_click][exist] Not Found: 1753836949990.png
+06:58:40_[pic_click][exist] Not Found: P(1780297936792.png) S: 0.7 T: 2,34
+06:58:38_[pic_click][exist] Found: P(<DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/1753932378459-1.png) S: 0.7 T: -799,3
+06:58:37_[pic_click] Click ignoe random cause offset
+06:58:37_[pic_click][exist] Not Found: <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli\Enter_chrome_BX303-1.png
+06:58:36_OpenRemote already open
+06:58:32_[pic_click][exist] Not Found: P(1763977167769.png) S: 0.9
+06:58:31_[pic_click][exist] Not Found: 1758791257304.png
+06:58:29_run ClosePopupAfterReward
+06:58:29_[pic_click][exist] Not Found: 1765280699141.png
+06:58:27_[pic_click][exist] Not Found: 1754361946024.png
+06:58:25_[pic_click][exist] Not Found: 1753840890885.png
+06:58:24_[pic_click][exist] Not Found: 1753837175128.png
+06:58:10_run GetReward
+06:58:08_[pic_click][wait] Found: P(gf2-itemdetail-title.png) S: 0.9 T: 883,0
+06:58:07_[pic_click] Click ignoe random cause offset
+06:58:06_[LivingRoom] dispatch popup found at after-scroll
+06:58:06_run ClosePopupAfterScroll
+06:58:04_run ScrollDiag
+06:58:03_[LivingRoom] dispatch popup found at after-claim
+06:58:03_run ProbeAfterClaim
+06:58:03_[pic_click][exist] Not Found: 1764694778770.png
+06:57:52_run Claim
+06:57:51_run ClosePopupAfterOpen
+06:57:50_[pic_click][wait] Found: P(1764309017387.png) S: 0.7 T: 355,49
+06:57:49_[pic_click] Click ignoe random cause offset
+06:57:49_run OpenMilestone
+06:57:49_unknown after recover, start from step 0
+06:57:49_check OpenMilestone
+06:57:49_check ClosePopupAfterOpen
+06:57:49_check Claim
+06:57:49_check ProbeAfterClaim
+06:57:49_check ScrollDiag
+06:57:49_check ClosePopupAfterScroll
+06:57:49_check GetReward
+06:57:48_check ClosePopupAfterReward
+06:57:48_unknown stage
+06:57:48_check OpenMilestone
+06:57:48_check ClosePopupAfterOpen
+06:57:48_check Claim
+06:57:48_check ProbeAfterClaim
+06:57:48_check ScrollDiag
+06:57:48_check ClosePopupAfterScroll
+06:57:48_check GetReward
+06:57:48_check ClosePopupAfterReward
+06:57:46_run ClosePopupAfterReward
+06:57:46_[pic_click][exist] Not Found: 1765280699141.png
+06:57:45_[pic_click][exist] Not Found: 1754361946024.png
+06:57:44_[pic_click][exist] Not Found: 1753840890885.png
+06:57:42_[pic_click][exist] Not Found: 1753837175128.png
+06:57:27_run GetReward
+06:57:26_run ClosePopupAfterScroll
+06:57:26_run ScrollDiag
+06:57:25_run ProbeAfterClaim
+06:57:25_[pic_click][exist] Not Found: 1764694778770.png
+06:57:14_run Claim
+06:57:13_run ClosePopupAfterOpen
+06:57:12_[pic_click][wait] Found: P(1764309017387.png) S: 0.7 T: 247,49
+06:57:11_[pic_click] Click ignoe random cause offset
+06:57:11_run OpenMilestone
+06:57:11_unknown after recover, start from step 0
+06:57:11_check OpenMilestone
+06:57:11_check ClosePopupAfterOpen
+06:57:11_check Claim
+06:57:11_check ProbeAfterClaim
+06:57:11_check ScrollDiag
+06:57:11_check ClosePopupAfterScroll
+06:57:11_check GetReward
+06:57:11_check ClosePopupAfterReward
+06:57:11_unknown stage
+06:57:11_check OpenMilestone
+06:57:11_check ClosePopupAfterOpen
+06:57:11_check Claim
+06:57:11_check ProbeAfterClaim
+06:57:11_check ScrollDiag
+06:57:11_check ClosePopupAfterScroll
+06:57:11_check GetReward
+06:57:11_check ClosePopupAfterReward
+06:57:10_run ClosePopupAfterReward
+06:57:10_[pic_click][exist] Not Found: 1765280699141.png
+06:57:08_[pic_click][exist] Not Found: 1754361946024.png
+06:57:07_[pic_click][exist] Not Found: 1753840890885.png
+06:57:05_[pic_click][exist] Not Found: 1753837175128.png
+06:56:51_run GetReward
+06:56:49_run ClosePopupAfterScroll
+06:56:49_run ScrollDiag
+06:56:47_run ProbeAfterClaim
+06:56:47_[pic_click][exist] Not Found: 1764694778770.png
+06:56:36_run Claim
+06:56:35_run ClosePopupAfterOpen
+06:56:34_[pic_click][wait] Found: P(1764309017387.png) S: 0.7 T: 139,49
+06:56:33_[pic_click] Click ignoe random cause offset
+06:56:33_run OpenMilestone
+06:56:33_unknown after recover, start from step 0
+06:56:33_check OpenMilestone
+06:56:33_check ClosePopupAfterOpen
+06:56:33_check Claim
+06:56:33_check ProbeAfterClaim
+06:56:33_check ScrollDiag
+06:56:33_check ClosePopupAfterScroll
+06:56:33_check GetReward
+06:56:33_check ClosePopupAfterReward
+06:56:33_unknown stage
+06:56:33_check OpenMilestone
+06:56:33_check ClosePopupAfterOpen
+06:56:33_check Claim
+06:56:33_check ProbeAfterClaim
+06:56:33_check ScrollDiag
+06:56:33_check ClosePopupAfterScroll
+06:56:33_check GetReward
+06:56:33_check ClosePopupAfterReward
+06:56:32_run ClosePopupAfterReward
+06:56:31_[pic_click][exist] Not Found: 1765280699141.png
+06:56:30_[pic_click][exist] Not Found: 1754361946024.png
+06:56:29_[pic_click][exist] Not Found: 1753840890885.png
+06:56:27_[pic_click][exist] Not Found: 1753837175128.png
+06:56:13_run GetReward
+06:56:12_run ClosePopupAfterScroll
+06:56:12_run ScrollDiag
+06:56:10_run ProbeAfterClaim
+06:56:10_[pic_click][exist] Not Found: 1764694778770.png
+06:56:00_run Claim
+06:55:58_run ClosePopupAfterOpen
+06:55:57_[pic_click][wait] Found: P(1764309017387.png) S: 0.7 T: 31,49
+06:55:56_[pic_click] Click ignoe random cause offset
+06:55:56_run OpenMilestone
+06:55:56_unknown after recover, start from step 0
+06:55:56_check OpenMilestone
+06:55:56_check ClosePopupAfterOpen
+06:55:56_check Claim
+06:55:56_check ProbeAfterClaim
+06:55:56_check ScrollDiag

@@ -1,0 +1,4 @@
+﻿# memory_compare.txt（O8c；MEMORY sha256 前後；2026-11-01 03:54:02）
+before（E3 開始）=25 檔；now=25 檔；差異條數=0
+
+再核對 04:24：before=25 now=25 差異條數=0

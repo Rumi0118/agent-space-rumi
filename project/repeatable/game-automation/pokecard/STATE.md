@@ -491,3 +491,62 @@
 
 - 沒有 `Traceback`／`RebootRemote`。`Enter_battle fail` 5 次（`EnterBattleSelfNew` 本日不計）。`CrdFrontNew` 0 次事件。
 - 損耗：`RunCMD Fail` 約 17 分；account2 重複登入到 `battle` 逾時約 30 分。
+
+## 舊 plans 與 TODO.md 轉入（2026-12-19）
+
+舊備份 repo 的 `plans/` 與 `TODO.md` 依內容性質分到本專案。plan 的完成狀態只認 plan 內的 `status` 記錄：全 GREEN 或帶 `(done)` 才放 `archive/`；有 RED 或沒有 status 記錄的放 `items/`，備註欄寫明。證據檔放 `runtime/plan-evidence/<名稱>/`，圖片與超過 1 MB 的檔案沒有帶入。
+
+| item | 內容 | 備註 |
+|---|---|---|
+| [archive/done-pokecard-agent-maintain-checklist-pointer.md](archive/done-pokecard-agent-maintain-checklist-pointer.md) | 舊 plan：pokecard-agent-maintain-checklist-pointer | 完成（plan 內 outcome 皆 GREEN 或原資料夾帶 (done)） |
+| [items/todo-pokecard-backtitle-home-recover-unify.md](items/todo-pokecard-backtitle-home-recover-unify.md) | 舊 plan：pokecard-backtitle-home-recover-unify | plan 內有 RED outcome，未完成 |
+| [items/todo-pokecard-backtitle-loop-fix.md](items/todo-pokecard-backtitle-loop-fix.md) | 舊 plan：pokecard-backtitle-loop-fix | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-pokecard-backtitle-no-reverify.md](items/todo-pokecard-backtitle-no-reverify.md) | 舊 plan：pokecard-backtitle-no-reverify | plan 內有 RED outcome，未完成 |
+| [items/todo-pokecard-battle-status-timeout-exit.md](items/todo-pokecard-battle-status-timeout-exit.md) | 舊 plan：pokecard-battle-status-timeout-exit | plan 內有 RED outcome，未完成 |
+| [items/todo-pokecard-capturepic-battle-not-found-overwrite.md](items/todo-pokecard-capturepic-battle-not-found-overwrite.md) | 舊 plan：pokecard-capturepic-battle-not-found-overwrite | plan 內有 RED outcome，未完成 |
+| [items/todo-pokecard-claim-completion.md](items/todo-pokecard-claim-completion.md) | 舊 plan：pokecard-claim-completion | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-pokecard-completion-screenshot-reliability.md](items/todo-pokecard-completion-screenshot-reliability.md) | 舊 plan：pokecard-completion-screenshot-reliability | plan 內有 RED outcome，未完成 |
+| [items/todo-pokecard-daily-chain-state-refactor.md](items/todo-pokecard-daily-chain-state-refactor.md) | 舊 plan：pokecard-daily-chain-state-refactor | plan 內有 RED outcome，未完成 |
+| [items/todo-pokecard-daily-collection-verified.md](items/todo-pokecard-daily-collection-verified.md) | 舊 plan：pokecard-daily-collection-verified | plan 內有 RED outcome，未完成 |
+| [archive/done-pokecard-daily-reward-taskpage-nav-fix.md](archive/done-pokecard-daily-reward-taskpage-nav-fix.md) | 舊 plan：pokecard-daily-reward-taskpage-nav-fix | 完成（plan 內 outcome 皆 GREEN 或原資料夾帶 (done)） |
+| [items/todo-pokecard-dailyget-claim-gift-confirm-guard.md](items/todo-pokecard-dailyget-claim-gift-confirm-guard.md) | 舊 plan：pokecard-dailyget-claim-gift-confirm-guard | plan 內沒有 status 記錄，完成與否待判定 |
+| [archive/done-pokecard-dailyget-completion-timing.md](archive/done-pokecard-dailyget-completion-timing.md) | 舊 plan：pokecard-dailyget-completion-timing | 完成（plan 內 outcome 皆 GREEN 或原資料夾帶 (done)） |
+| [items/todo-pokecard-enterbattle-fail-20261021-step2-reclick.md](items/todo-pokecard-enterbattle-fail-20261021-step2-reclick.md) | 舊 plan：pokecard-enterbattle-fail-20261021-step2-reclick | plan 內沒有 status 記錄，完成與否待判定 |
+| [archive/done-pokecard-enterbattle-stuck-tab-recovery.md](archive/done-pokecard-enterbattle-stuck-tab-recovery.md) | 舊 plan：pokecard-enterbattle-stuck-tab-recovery | 完成（plan 內 outcome 皆 GREEN 或原資料夾帶 (done)） |
+| [items/todo-pokecard-entergame-detect-per-account.md](items/todo-pokecard-entergame-detect-per-account.md) | 舊 plan：pokecard-entergame-detect-per-account | plan 內有 RED outcome，未完成 |
+| [items/todo-pokecard-f10-ad-loop-regression.md](items/todo-pokecard-f10-ad-loop-regression.md) | 舊 plan：pokecard-f10-ad-loop-regression | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-pokecard-f10-fix-audit.md](items/todo-pokecard-f10-fix-audit.md) | 舊 plan：pokecard-f10-fix-audit | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-pokecard-friendclick-check-region-scope.md](items/todo-pokecard-friendclick-check-region-scope.md) | 舊 plan：pokecard-friendclick-check-region-scope | plan 內有 RED outcome，未完成 |
+| [items/todo-pokecard-friendclick-collection-page-split.md](items/todo-pokecard-friendclick-collection-page-split.md) | 舊 plan：pokecard-friendclick-collection-page-split | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-pokecard-friendclick-collection-wall-stall-diagnosis.md](items/todo-pokecard-friendclick-collection-wall-stall-diagnosis.md) | 舊 plan：pokecard-friendclick-collection-wall-stall-diagnosis | plan 內沒有 status 記錄，完成與否待判定 |
+| [archive/done-pokecard-friendclick-completion-timing.md](archive/done-pokecard-friendclick-completion-timing.md) | 舊 plan：pokecard-friendclick-completion-timing | 完成（plan 內 outcome 皆 GREEN 或原資料夾帶 (done)） |
+| [archive/done-pokecard-friendclick-cross-account-starvation-root-fix.md](archive/done-pokecard-friendclick-cross-account-starvation-root-fix.md) | 舊 plan：pokecard-friendclick-cross-account-starvation-root-fix | 完成（plan 內 outcome 皆 GREEN 或原資料夾帶 (done)） |
+| [items/todo-pokecard-friendclick-dailyget-state-precision-redesign.md](items/todo-pokecard-friendclick-dailyget-state-precision-redesign.md) | 舊 plan：pokecard-friendclick-dailyget-state-precision-redesign | plan 內有 RED outcome，未完成 |
+| [items/todo-pokecard-friendclick-flow-simplify-and-comment-cleanup.md](items/todo-pokecard-friendclick-flow-simplify-and-comment-cleanup.md) | 舊 plan：pokecard-friendclick-flow-simplify-and-comment-cleanup | plan 內沒有 status 記錄，完成與否待判定 |
+| [archive/done-pokecard-friendclick-page-flow.md](archive/done-pokecard-friendclick-page-flow.md) | 舊 plan：pokecard-friendclick-page-flow | 完成（plan 內 outcome 皆 GREEN 或原資料夾帶 (done)） |
+| [items/todo-pokecard-friendclick-queue-drain-live-evidence-refresh.md](items/todo-pokecard-friendclick-queue-drain-live-evidence-refresh.md) | 舊 plan：pokecard-friendclick-queue-drain-live-evidence-refresh | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-pokecard-friendclick-queue-drain-timeout.md](items/todo-pokecard-friendclick-queue-drain-timeout.md) | 舊 plan：pokecard-friendclick-queue-drain-timeout | plan 內有 RED outcome，未完成 |
+| [items/todo-pokecard-home-close-window-restart.md](items/todo-pokecard-home-close-window-restart.md) | 舊 plan：pokecard-home-close-window-restart | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-pokecard-morning-run-completion-regression.md](items/todo-pokecard-morning-run-completion-regression.md) | 舊 plan：pokecard-morning-run-completion-regression | plan 內有 RED outcome，未完成 |
+| [items/todo-pokecard-personalenterlimit-enterbattle-zerowait.md](items/todo-pokecard-personalenterlimit-enterbattle-zerowait.md) | 舊 plan：pokecard-personalenterlimit-enterbattle-zerowait | plan 內有 RED outcome，未完成 |
+| [items/todo-pokecard-personalenterlimit-wheeltarget-timeout.md](items/todo-pokecard-personalenterlimit-wheeltarget-timeout.md) | 舊 plan：pokecard-personalenterlimit-wheeltarget-timeout | plan 內有 RED outcome，未完成 |
+| [items/todo-pokecard-runselfpvp-conditional-reboot.md](items/todo-pokecard-runselfpvp-conditional-reboot.md) | 舊 plan：pokecard-runselfpvp-conditional-reboot | plan 內有 RED outcome，未完成 |
+| [archive/done-pokecard-secondarytimeout-cross-account-margin.md](archive/done-pokecard-secondarytimeout-cross-account-margin.md) | 舊 plan：pokecard-secondarytimeout-cross-account-margin | 完成（plan 內 outcome 皆 GREEN 或原資料夾帶 (done)） |
+| [items/todo-pokecard-selfpvp-password-state-flow.md](items/todo-pokecard-selfpvp-password-state-flow.md) | 舊 plan：pokecard-selfpvp-password-state-flow | plan 內沒有 status 記錄，完成與否待判定 |
+| [archive/done-pokecard-selfpvp-room-exit-missing.md](archive/done-pokecard-selfpvp-room-exit-missing.md) | 舊 plan：pokecard-selfpvp-room-exit-missing | 完成（plan 內 outcome 皆 GREEN 或原資料夾帶 (done)） |
+| [items/todo-pokecard-timeout-inflation-revert.md](items/todo-pokecard-timeout-inflation-revert.md) | 舊 plan：pokecard-timeout-inflation-revert | plan 內有 RED outcome，未完成 |
+| [items/todo-pokecard-selfpvp-optimization.md](items/todo-pokecard-selfpvp-optimization.md) | 舊 plan：pokecard-selfpvp-optimization | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-pokecard-selfpvp-s2-fix.md](items/todo-pokecard-selfpvp-s2-fix.md) | 舊 plan：pokecard-selfpvp-s2-fix | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-oldtodo-63.md](items/todo-oldtodo-63.md) | 舊 TODO.md： PokeCard selfpvp s2 修復 — 主計畫追蹤（Phase 1-6） | 待辦 |
+| [items/todo-oldtodo-72.md](items/todo-oldtodo-72.md) | 舊 TODO.md： PokeCard selfpvp Phase1：環境穩定（日期 dialog + stale IDE） | 待辦 |
+| [items/todo-oldtodo-78.md](items/todo-oldtodo-78.md) | 舊 TODO.md： PokeCard selfpvp Phase2：截取 s2 載入後畫面 | 待辦 |
+| [items/todo-oldtodo-84.md](items/todo-oldtodo-84.md) | 舊 TODO.md： PokeCard selfpvp Phase3：裁切新 s2 樣板圖 + findAll 驗證 | 待辦 |
+| [items/todo-oldtodo-90.md](items/todo-oldtodo-90.md) | 舊 TODO.md： PokeCard selfpvp Phase4：代碼修正（s2 handler + 日期 dialog � | 待辦 |
+| [items/todo-oldtodo-97.md](items/todo-oldtodo-97.md) | 舊 TODO.md： PokeCard selfpvp Phase5：打包部署 + selfpvp 完整流程驗證 | 待辦 |
+| [items/todo-oldtodo-103.md](items/todo-oldtodo-103.md) | 舊 TODO.md： PokeCard selfpvp Phase6：更新 SKILL（遊戲慢反應知識 + proc | 待辦 |
+| [items/todo-oldtodo-108.md](items/todo-oldtodo-108.md) | 舊 TODO.md： 驗證 PokeCard RunSelfPVP 並行化效果 | 待辦 |
+| [archive/done-oldtodo-120.md](archive/done-oldtodo-120.md) | 舊 TODO.md： 修正 game-sikulix-index PokeCard 描述錯誤（已完成 2026-10-1 | 已完成 |
+| [archive/done-oldtodo-280.md](archive/done-oldtodo-280.md) | 舊 TODO.md： PokeCard: self_pvp handle_exit 卡死缺乏夥伴斷線恢復  | 已完成 |
+| [items/todo-oldtodo-380.md](items/todo-oldtodo-380.md) | 舊 TODO.md： PokeCard: RunSelfPVP(5) 結束後視窗未關閉，拖垮遠端筆電 | 待辦 |
+| [items/todo-oldtodo-389.md](items/todo-oldtodo-389.md) | 舊 TODO.md： PokeCard: account2 分頁疑似被廣告帶到不相關頁面，觸� | 待辦 |
+| [items/todo-oldtodo-409.md](items/todo-oldtodo-409.md) | 舊 TODO.md： PokeCard: friend_click() 改成 PAGE-based FLOW／STATE 設計  | 待辦 |

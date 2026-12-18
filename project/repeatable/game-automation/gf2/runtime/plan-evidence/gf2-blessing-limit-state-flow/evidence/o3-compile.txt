@@ -1,0 +1,4 @@
+COMPILE_OK
+COMPILE_OK
+    ^
+SyntaxError: mismatched input 'FLOW' expecting INDENT

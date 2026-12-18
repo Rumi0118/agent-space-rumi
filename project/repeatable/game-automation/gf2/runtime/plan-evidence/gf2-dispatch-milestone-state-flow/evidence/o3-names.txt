@@ -1,0 +1,38 @@
+### name availability (grep on actual GF2.py)
+11:    import common
+### GetRewardClick def
+105:def GetRewardClick():
+111:def DispatchPopupClose(stage, do_close=True):
+123:def DispatchScrollDiag():
+131:def FinishMission():
+211:def LivingRoom():
+### common.run_flow / detect_stage / CapturePic / pic_click / write_log defs
+92:def write_log(message=None, level="normal"):
+199:def CapturePic(item):
+219:def pic_click(pic,
+733:def detect_stage(FLOW):
+748:def run_flow(FLOW, recover):
+### other run_flow users in GF2.py
+283:            if not common.run_flow(FLOW, lambda: None):
+369:    if common.run_flow(FLOW, lambda: MarketEnter()):
+### GF2.py lines 1-20
+     1	try:
+     2	    import random
+     3	    import datetime
+     4	    import os,time
+     5	    import shutil
+     6	    import re
+     7	    from java.lang import Runtime, ProcessBuilder
+     8	    # 先加上公用函式資料夾路徑然後 import 裡面的 common.py
+     9	    import sys
+    10	    sys.path.append(r"<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\libs")
+    11	    import common
+    12	    sys.path.append(r"<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\libs\utility.sikuli")
+    13	    import utility
+    14	    from sikuli import *
+    15	
+    16	except Exception as e:
+    17	    import traceback
+    18	    err_msg = "Import Error: " + str(e)
+    19	    print(err_msg)  # 記錄詳細錯誤訊息 (0=>存檔並記log ,1=>只記log)
+    20	    traceback.print_exc()  # 印出完整 stack trace

@@ -1,0 +1,25 @@
+$ sed -n 7,16p module.sikuli/module.py
+def CapturePic(Path):
+    focusWindow = App.focusedWindow()
+    #Tmp_cap = Screen(0).capture(643,307,300,20)
+    Tmp_cap = Screen(0).capture(focusWindow)
+    New_spath = str(Path) + "Screenshot.png"
+    shutil.move (Tmp_cap, New_spath)
+
+def daycheck():
+    today = datetime.date.today()
+    yesterday = datetime.date.today() + datetime.timedelta(days=-1)
+$ sed -n 8,20p sample.sikuli/sample.py
+def CapturePic(item):
+    try:
+        item=str(item)
+        content = item[0:22]
+        focusWindow = App.focusedWindow()
+        Tmp_cap = capture(focusWindow)
+        New_spath = str(FilePath) + str(content)+ ".png"
+        shutil.move (Tmp_cap, New_spath)
+    except:
+        savelog("CapturePic","CapturePic Error")  #check (0=>存檔並記log ,1=>只記log)
+
+def daycheck():
+    today = datetime.date.today()

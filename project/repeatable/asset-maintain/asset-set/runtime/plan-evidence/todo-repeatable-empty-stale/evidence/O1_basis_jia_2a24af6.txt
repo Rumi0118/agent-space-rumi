@@ -1,0 +1,21 @@
+2a24af6 2026-09-02 creditcard-statement-sync: 建立repeatable專案 + 修new-month資料污染bug + 8月主要銀行入帳
+
+ .../repeatable/creditcard-statement-sync/INDEX.md  |  32 ++++
+ .../creditcard-statement-sync/agent/AGENT.md       |  51 ++++++
+ .../creditcard-statement-sync/agent/PROJECT.md     |  39 +++++
+ .../creditcard-statement-sync/requirements-raw.md  |  37 ++++
+ .../runtime/PROCESS_LOG.md                         | 151 +++++++++++++++++
+ .../creditcard-statement-sync/runtime/RESUME.md    |  61 +++++++
+ .../extracted/115\345\271\26408\346\234\210.txt"   | 187 +++++++++++++++++++++
+ .../_staging/extracted/CATHAY_FU02057642_08.txt    |  44 +++++
+ .../extracted/TSB_Creditcard_Estatement_202608.txt | 136 +++++++++++++++
+ .../_staging/extracted/eStatement_202608.txt       |   5 +
+ ...\350\262\273\346\230\216\347\264\260_11508.txt" | 182 ++++++++++++++++++++
+ ...\345\226\2562026\345\271\26408\346\234\210.txt" | 143 ++++++++++++++++
+ .../_staging/transactions/2608-cathay-batch.json   |  13 ++
+ .../_staging/transactions/2608-fubon-batch.json    |   6 +
+ .../_staging/transactions/2608-hsbc-batch.json     |  15 ++
+ .../_staging/transactions/2608-tsb-batch.json      |   5 +
+ .../creditcard-statement-sync/creditcard-sync.ps1  |  26 ++-
+ .../state/processed-manifest.json                  |  30 +++-
+ 18 files changed, 1156 insertions(+), 7 deletions(-)

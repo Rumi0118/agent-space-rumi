@@ -1,0 +1,47 @@
+## O3 post-edit checks: Bahamut  (Thu Oct 15 10:38:07     2026)
+## (1) diff before after
+29c29
+<         New_spath = str(common.LogPath) + "Detail\\" + str(content) + ".png"
+---
+>         New_spath = os.path.join(str(common.LogPath), "Detail", str(content) + ".png")
+diff exit=1 (1 = differences)
+-- diff in normal 'c' form must be exactly one line: 29c29
+## (2) Jython compile (before / after / negative control)
+--- before
+COMPILE_OK
+--- after
+COMPILE_OK
+--- negative-control (bad indent inserted at line 29)
+  File "<LEGACY-BACKUP-REPO>/plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/jy_compile.py", line 4, in <module>
+    compile(open(f, 'rb').read(), f, 'exec')
+  File "<USER-HOME>/AppData/Local/Temp/claude/C--ClaudeCode/8f9207fe-4cbc-4a32-8223-61a6122947a7/scratchpad/Bahamut.badindent.py", line 29
+    x = 1
+    ^
+SyntaxError: mismatched input '' expecting DEDENT
+## (3) bytes
+before: CR=0 LF=89 TAB=0
+after : CR=0 LF=89 TAB=0
+a89360d60e0ed23d634fd4ed40fa7a45f2303f06714737f0b1459054b0eb2350 *<USER-HOME>/AppData/Local/Temp/claude/C--ClaudeCode/8f9207fe-4cbc-4a32-8223-61a6122947a7/scratchpad/Bahamut.before.py
+e7a8cd656b24fd81c67875957b0b394b6889af9c1660eb059aba3c18ebdbc6b9 *<DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/Bahamut.sikuli/Bahamut.py
+line 29 leading_spaces=8
+        New_spath = os.path.join(str(common.LogPath), "Detail", str(content) + ".png")
+## (4) path expression test (Jython, real LogPath string)
+LogPath = <DROPBOX-ROOT>\Game\Ankulua\0AutoLog
+OLD     = <DROPBOX-ROOT>\Game\Ankulua\0AutoLogDetail\x.png
+NEW     = <DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\x.png
+OLD contains '0AutoLogDetail' (bug reproduced): True
+NEW contains '0AutoLog\Detail\' : True
+NEW expected == r'<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\x.png' : True
+isdir(dirname(NEW)) = True
+isdir(dirname(OLD)) = False
+## (5) git status --short -- Bahamut.sikuli Ankulua.sikuli (after edit)
+ M Sikulix.dota.v1.4/Sikulix-new/Bahamut.sikuli/Bahamut.py
+(end)
+## git diff -U0 of Bahamut
+diff --git a/Sikulix.dota.v1.4/Sikulix-new/Bahamut.sikuli/Bahamut.py b/Sikulix.dota.v1.4/Sikulix-new/Bahamut.sikuli/Bahamut.py
+index a52c2a8..193893c 100644
+--- a/Sikulix.dota.v1.4/Sikulix-new/Bahamut.sikuli/Bahamut.py
++++ b/Sikulix.dota.v1.4/Sikulix-new/Bahamut.sikuli/Bahamut.py
+@@ -29 +29 @@ def CapturePic(item):
+-        New_spath = str(common.LogPath) + "Detail\\" + str(content) + ".png"
++        New_spath = os.path.join(str(common.LogPath), "Detail", str(content) + ".png")

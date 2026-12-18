@@ -1,0 +1,170 @@
+== (v) dir sha256 (find -type f -print0 | sort -z | xargs -0 sha256sum) ==
+7073284a79daf1dc7180b6beb219aa36f49e0fabe4342f86ea6a48e3e754de59 *work-script/dropbox-game-bridge/CHANGELOG.md
+a005130152253bf7fe7811817baef62a95c099d27e06c95f6e9fa2a88332d9af *work-script/dropbox-game-bridge/PURPOSE.md
+bbbdf38c96fa1e81882a8b1062e6fd9d920bc9f31d8c5a6e4637b48db379d095 *work-script/dropbox-game-bridge/README.md
+d6cded9666e7870441ccd590f383a7410ae176b8e9dfcb1778d46eaf937b9e59 *work-script/dropbox-game-bridge/_run-hidden.vbs
+e164375dc5a3bf161c1af19b15561c096205bdc3f1c5ab1e149471ff81c3d4a8 *work-script/dropbox-game-bridge/archive/v1.0.0/CHANGELOG.md
+9e8fe0d6783669d5308e11dbd628931ad9b3eb2dc67e79a777da0b5a382149d3 *work-script/dropbox-game-bridge/archive/v1.0.0/PURPOSE.md
+b9812ebdf150b4363cf7636416dc2ff06afc138464ed0372717c66a4228ab738 *work-script/dropbox-game-bridge/archive/v1.0.0/README.md
+f5e0fbddb9faf697db50d71962c0c1021921b1ac0c5656fba07b0f63c4c176d2 *work-script/dropbox-game-bridge/pull-scripts.ps1
+1d5df84b7d309acc853687367fa4761a7f0ee4cce3833c381b9ffdf1ca74c5f7 *work-script/dropbox-game-bridge/push-log.ps1
+1710648f49b0135e29a35bd89b114bfd1df2fd215fcd6f35e1a6e504567841f7 *work-script/dropbox-game-bridge/register-tasks.ps1
+36a0e6d94d9da281805fb91da72ac9cd4a9b3e48cca8ac10a221ac6c7f0e6747 *work-script/dropbox-game-bridge/sync-both.ps1
+7d17ee3251217ba9c568f42aae7541790eead43ce57d9d4a7473a2c3ba59dca1 *work-script/dropbox-game-bridge/立即同步Game.lnk
+a17dcac0b587cbe5c0ecdd3d018f499458d1efeb8487c71100369b544bc7bdd5 *work-script/dropbox-game-bridge/立即拉回Script.lnk
+071fc9ea9a311d4cd6381e8051ea4298cce6137b74ecf3f6c2a026e51e0eed5d *work-script/dropbox-game-bridge/立即推送Log.lnk
+== (v) git status --short ==
+ M plans/gf2-livingroom-dispatch-confirm-guard/gf2-livingroom-dispatch-confirm-guard.md
+ M plans/gf2-livingroom-dispatch-weekly-claim/gf2-livingroom-dispatch-weekly-claim.md
+ M plans/gf2-market-weekfree-tier-selected-check/gf2-market-weekfree-tier-selected-check.md
+ M plans/nikke-flow-state-candidate-audit/nikke-flow-state-candidate-audit.md
+ M plans/nikke-log-review-round2-efficiency/nikke-log-review-round2-efficiency.md
+ M plans/pokecard-dailyget-claim-gift-confirm-guard/evidence/O5_status.txt
+ M plans/pokecard-friendclick-check-region-scope/pokecard-friendclick-check-region-scope.md
+ M project/repeatable/game-automation/game-scheduler/agent/PROJECT.md
+ M project/repeatable/game-automation/game-scheduler/runtime/PROCESS_LOG.md
+ M project/repeatable/game-automation/gf2/STATE.md
+ M project/repeatable/game-automation/gf2/USER-PROMPT.md
+ M project/repeatable/game-automation/gf2/agent/PROJECT.md
+ M project/repeatable/game-automation/gf2/items/todo-f3-special-event-dates.md
+ M project/repeatable/game-automation/gf2/items/todo-f6-0827-reboot-loop-rootcause.md
+ M project/repeatable/game-automation/gf2/items/todo-livingroom-dispatch-confirm-optional-wait.md
+ M project/repeatable/game-automation/gf2/items/todo-market-weekfree-mon-thu-reset-logic-unknown.md
+ M project/repeatable/game-automation/gf2/runtime/PROCESS_LOG.md
+ M project/repeatable/game-automation/gf2/runtime/wait-click-fails.md
+ M project/repeatable/game-automation/nikke/STATE.md
+ M project/repeatable/game-automation/nikke/USER-PROMPT.md
+ M project/repeatable/game-automation/nikke/agent/PROJECT.md
+ M project/repeatable/game-automation/nikke/items/done-client-load-failure-incident-f14.md
+ M project/repeatable/game-automation/nikke/items/done-frontlinebase-getheart-hang-fix-f13.md
+ D project/repeatable/game-automation/nikke/items/todo-balalinkpostclick-sec0-risk-f15.md
+ M project/repeatable/game-automation/nikke/items/todo-blank-sikulix-ide-f5.md
+ D project/repeatable/game-automation/nikke/items/todo-counter-threshold-time-conversion-f14.md
+ M project/repeatable/game-automation/nikke/items/todo-infinitepassgetcheck-undefined.md
+ M project/repeatable/game-automation/nikke/items/todo-wait-click-fail-reduction-pointer.md
+ M project/repeatable/game-automation/pokecard/STATE.md
+ M project/repeatable/game-automation/pokecard/items/todo-dailyget-claim-gift-step3-fail-but-done-logged.md
+ M project/repeatable/game-automation/pokecard/items/todo-friendclick-slow-efficiency-measurement.md
+ M project/repeatable/game-automation/pokecard/items/todo-mumu-store-window-covers-account2-startup-reboot.md
+ M project/repeatable/game-automation/pokecard/runtime/PROCESS_LOG.md
+ M project/repeatable/game-automation/sikulix-maintain-method/INDEX.md
+ M project/repeatable/game-automation/sikulix-maintain-method/agent/AGENT.md
+ M project/repeatable/game-automation/sikulix-maintain-method/requirements-raw.md
+ M project/repeatable/game-automation/sikulix-maintain-method/runtime/PROCESS_LOG.md
+ M project/repeatable/home-assistant/audio-system/agent/PROJECT.md
+ M project/repeatable/home-assistant/audio-system/runtime/RESUME.md
+ M project/repeatable/home-assistant/home-assistant-maintain/agent/AGENT.md
+ M project/repeatable/home-assistant/home-assistant-maintain/agent/PROJECT.md
+ M project/repeatable/home-assistant/home-assistant-maintain/runtime/PROCESS_LOG.md
+ M project/repeatable/home-assistant/home-assistant-maintain/runtime/RESUME.md
+ M project/repeatable/home-life/fishtank/agent/PROJECT.md
+ M project/repeatable/home-life/fishtank/runtime/PROCESS_LOG.md
+ M project/repeatable/home-life/fishtank/runtime/RESUME.md
+ D project/repeatable/home-life/home-devices/INDEX.md
+ D project/repeatable/home-life/home-devices/agent/AGENT.md
+ D project/repeatable/home-life/home-devices/agent/PROJECT.md
+ D project/repeatable/home-life/home-devices/requirements-raw.md
+ D project/repeatable/home-life/home-devices/runtime/PROCESS_LOG.md
+ D project/repeatable/home-life/home-devices/runtime/RESUME.md
+ M skills/_inbox/game-scheduler/SKILL.md
+ M skills/_inbox/game-scheduler/game-scheduler.ps1
+ M work-script/creditcard-statement-sync/token.json
+ M work-script/game-log-query/CHANGELOG.md
+ M work-script/game-log-query/game-log-query.ps1
+?? commands/game-log-review.md
+?? commands/sikulix-maintain-method.md
+?? plans/gf2-livingroom-dispatch-weekly-claim/evidence/
+?? plans/gf2-market-weekfree-tier-selected-check/evidence/
+?? plans/nikke-f6-missionspe-enddate-status/
+?? plans/pokecard-backtitle-loop-fix/
+?? plans/pokecard-dailyget-claim-gift-confirm-guard/evidence/O5_run_20261012.txt
+?? plans/pokecard-dailyget-claim-gift-confirm-guard/evidence/O5_run_20261012_run2.txt
+?? plans/pokecard-dailyget-claim-gift-confirm-guard/evidence/O5_run_20261013.txt
+?? plans/pokecard-dailyget-claim-gift-confirm-guard/evidence/O5_run_20261014.txt
+?? plans/pokecard-friendclick-check-region-scope/evidence/O4_observation_1009.txt
+?? plans/pokecard-friendclick-check-region-scope/evidence/O4_observation_1010.txt
+?? plans/pokecard-friendclick-check-region-scope/evidence/O4_observation_1012.txt
+?? plans/pokecard-friendclick-check-region-scope/evidence/O4_observation_1012_run2.txt
+?? plans/pokecard-friendclick-check-region-scope/evidence/O4_observation_1013.txt
+?? plans/pokecard-friendclick-check-region-scope/evidence/O4_observation_1014.txt
+?? plans/pokecard-home-close-window-restart/
+?? plans/todo-dropbox-bridge-stale-items/
+?? project/repeatable/game-automation/ankulua-gf/
+?? project/repeatable/game-automation/gf2/items/todo-finishbattle-guild-150-loop-cap-1006.md
+?? project/repeatable/game-automation/gf2/items/todo-getreward-daily-claimall-not-found.md
+?? project/repeatable/game-automation/gf2/items/todo-getreward-voyage-enterpage-force-break-1007.md
+?? project/repeatable/game-automation/gf2/items/todo-livingroom-break-room-not-enter-120s-wait.md
+?? project/repeatable/game-automation/gf2/items/todo-livingroom-excess-points-popup-icon-not-found.md
+?? project/repeatable/game-automation/gf2/items/todo-livingroom-operations-room-claim-force-break-rerun.md
+?? project/repeatable/game-automation/gf2/items/todo-market-weekfree-tier-template-matches-left-menu.md
+?? project/repeatable/game-automation/gf2/items/todo-missionpvp-numberocr-slow-gap.md
+?? project/repeatable/game-automation/gf2/items/todo-openremote-wait-fail-1004-evening.md
+?? project/repeatable/game-automation/gf2/items/todo-peakweekly-new-cycle-overlay-reconnect-loop-1013.md
+?? project/repeatable/game-automation/gf2/items/todo-remote-desktop-error-dialog-covers-screen-1005.md
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-02-wait-click-fails/
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-06-market-weekfree/
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-06-wait-click-fails/
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-08-dispatch-weekly-page/
+?? project/repeatable/game-automation/gf2/runtime/evidence/2026-10-09-dispatch-guard-false/
+?? project/repeatable/game-automation/nikke/items/done-balalinkpostclick-sec0-risk-f15.md
+?? project/repeatable/game-automation/nikke/items/done-capturepic-permission-denied-fullpath.md
+?? project/repeatable/game-automation/nikke/items/done-counter-threshold-time-conversion-f14.md
+?? project/repeatable/game-automation/nikke/items/done-rebootremotebychrome-runcmd-cmdwindow-investigation.md
+?? project/repeatable/game-automation/nikke/items/todo-1778550144057-context-mismatch.md
+?? project/repeatable/game-automation/nikke/items/todo-1780481669791-infinitepass-location-lead.md
+?? project/repeatable/game-automation/nikke/items/todo-2026-09-16-peoplecheck-fail-repeat.md
+?? project/repeatable/game-automation/nikke/items/todo-2026-09-16-run-silent-termination.md
+?? project/repeatable/game-automation/nikke/items/todo-2026-09-26-27-runs-incomplete.md
+?? project/repeatable/game-automation/nikke/items/todo-2026-09-29-2221-run-silent-termination-f18.md
+?? project/repeatable/game-automation/nikke/items/todo-2026-10-03-0533-run-ended-without-nikke-end-after-tribetower.md
+?? project/repeatable/game-automation/nikke/items/todo-2026-10-05-remote-desktop-error-dialog-covering-game-screen.md
+?? project/repeatable/game-automation/nikke/items/todo-2026-10-06-backtitle-15min-timeout-after-infinitepass.md
+?? project/repeatable/game-automation/nikke/items/todo-2026-10-08-finishbattle-100-cap-0531-0542.md
+?? project/repeatable/game-automation/nikke/items/todo-balalink-chrome-not-logged-in.md
+?? project/repeatable/game-automation/nikke/items/todo-balalinkpostclick-f15-fix-triggered-still-failing-f17.md
+?? project/repeatable/game-automation/nikke/items/todo-detect-account-logout-stop-retry.md
+?? project/repeatable/game-automation/nikke/items/todo-f13-concurrent-file-edit-mystery.md
+?? project/repeatable/game-automation/nikke/items/todo-f13-popup-hang-rootcause.md
+?? project/repeatable/game-automation/nikke/items/todo-frontlinebasegetheart-finish-never-increments-loop-exhausts-cap.md
+?? project/repeatable/game-automation/nikke/items/todo-nikke-flow-state-candidates.md
+?? project/repeatable/game-automation/nikke/runtime/evidence/2026-10-07-backtitle-timeout/
+?? project/repeatable/game-automation/pokecard/items/todo-account2-home-stall-loading-spinner-20min.md
+?? project/repeatable/game-automation/sikulix-maintain-method/sop-known-good-snapshot.md
+?? project/repeatable/home-assistant/home-devices/
+?? project/repeatable/home-life/fishtank/runtime/evidence/2026-10-04-crayfish-feeding/
+?? work-script/creditcard-statement-sync/_staging/diag1.ps1
+?? "work-script/creditcard-statement-sync/_staging/extracted/115\345\271\26409\346\234\210.txt"
+?? work-script/creditcard-statement-sync/_staging/extracted/160963842081150916C.txt
+?? work-script/creditcard-statement-sync/_staging/extracted/160963842081150916RD.txt
+?? work-script/creditcard-statement-sync/_staging/extracted/ESUN_Estatement_11508.txt
+?? work-script/creditcard-statement-sync/_staging/extracted/TSB_Creditcard_Estatement_202609.txt
+?? work-script/creditcard-statement-sync/_staging/extracted/Yuanta-CreditCard_estatement_11507.txt
+?? work-script/creditcard-statement-sync/_staging/extracted/Yuanta-CreditCard_estatement_11508.txt
+?? work-script/creditcard-statement-sync/_staging/extracted/eStatement_202609.txt
+?? "work-script/creditcard-statement-sync/_staging/extracted/\344\277\241\347\224\250\345\215\241\351\233\273\345\255\220\345\270\263\345\226\256\346\266\210\350\262\273\346\230\216\347\264\260_11509.txt"
+?? "work-script/creditcard-statement-sync/_staging/extracted/\347\254\254\344\270\200\351\212\200\350\241\214\351\233\273\345\255\220\345\260\215\345\270\263\345\226\2562026\345\271\26409\346\234\210.txt"
+?? work-script/creditcard-statement-sync/_staging/fix1_overview_taborder.ps1
+?? work-script/creditcard-statement-sync/_staging/fix2_taborder_nudge.ps1
+?? work-script/creditcard-statement-sync/_staging/fix3_data_corrections.ps1
+?? "work-script/creditcard-statement-sync/_staging/transactions/115\345\271\26409\346\234\210.json"
+?? work-script/creditcard-statement-sync/_staging/transactions/ESUN_Estatement_11508.json
+?? work-script/creditcard-statement-sync/_staging/transactions/TSB_Creditcard_Estatement_202609.json
+?? work-script/creditcard-statement-sync/_staging/transactions/Yuanta-CreditCard_estatement_11507.json
+?? work-script/creditcard-statement-sync/_staging/transactions/Yuanta-CreditCard_estatement_11508.json
+?? work-script/creditcard-statement-sync/_staging/transactions/eStatement_202609.json
+?? work-script/creditcard-statement-sync/_staging/transactions/esun-202608-batch1.json
+?? work-script/creditcard-statement-sync/_staging/transactions/esun-2607-backfill.json
+?? work-script/creditcard-statement-sync/_staging/transactions/esun-bank-2609.json
+?? work-script/creditcard-statement-sync/_staging/transactions/esun-fixed-2609.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-2607-clear-mortgage-insurance.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-2607-fixedblock.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-2607-per-user-screenshot.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-2607-salary-split.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-2608-sept-rollover.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-encoding-rows54-60-E.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-encoding-rows54-60.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-fixedblock-dates.json
+?? work-script/creditcard-statement-sync/_staging/transactions/fix-taobao-typo.json
+?? work-script/creditcard-statement-sync/_staging/transactions/shopee-item-fix-2608.json
+?? "work-script/creditcard-statement-sync/_staging/transactions/\344\277\241\347\224\250\345\215\241\351\233\273\345\255\220\345\270\263\345\226\256\346\266\210\350\262\273\346\230\216\347\264\260_11509.json"
+?? work-script/sikulix-known-good/

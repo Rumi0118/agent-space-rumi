@@ -216,3 +216,30 @@ un-test.ps1`，臨時資料夾跑、結束封存 OldData 後刪）單跑最後�
 | `EnterGame`（原 `EnterGameNew2`，2026-12-11 晉升正名；舊 `EnterGame` 移除封存 OldData `gf2-promotion-20261211`；啟動器 30 圈分支 12-09 20:56 `StartGame stuck, restart launcher` 已 live 走到過） | `EnterGame`（舊 `EnterGame` 保留） | `EnterGame`（`BackTitle()` 呼叫改接 New2） | 2026-11-27（觀察天數從 0 重算） | 3（12-02 12:21 出現 `EnterGame RebootRemote` 歸零；12-03～12-05 `LoginOk`；11-27 23:56 與 11-28 00:03 單跑 `LoginOk laps=2`，快樂路徑；BackTitle 最後交付版已單跑） | 觀察中；啟動器迴圈滿 30 圈分支未驗證（須看到 `StartGame stuck, restart launcher` 與 `*_EnterGameStartLoop.png`）；晉升後舊 `EnterGame` 移除（兩者開頭 24 行重複自然消失） |
 | `MarketListBuyAll`（原 MarketListBuyAllNew，2026-12-05 正名） | 六次 `MarketListBuy(...)`（舊函式已移除，移除前版本封存 OldData `game-fix\gf2\2026-12-05`） | 2026-11-22 | 達標（11-23、11-30 兩次每週實跑皆有 `buy success`） | 已晉升 2026-12-05，主流程的 `#TMP` 測試區塊一併拿掉；正名後 12-06 早輪正式排程有執行（六項 `buy not found`）；購買分支待下次每週實跑 |
 
+
+## 舊 plans 與 TODO.md 轉入（2026-12-19）
+
+舊備份 repo 的 `plans/` 與 `TODO.md` 依內容性質分到本專案。plan 的完成狀態只認 plan 內的 `status` 記錄：全 GREEN 或帶 `(done)` 才放 `archive/`；有 RED 或沒有 status 記錄的放 `items/`，備註欄寫明。證據檔放 `runtime/plan-evidence/<名稱>/`，圖片與超過 1 MB 的檔案沒有帶入。
+
+| item | 內容 | 備註 |
+|---|---|---|
+| [archive/done-gf2-agent-maintain-method-pointer.md](archive/done-gf2-agent-maintain-method-pointer.md) | 舊 plan：gf2-agent-maintain-method-pointer | 完成（plan 內 outcome 皆 GREEN 或原資料夾帶 (done)） |
+| [items/todo-gf2-blessing-limit-state-flow.md](items/todo-gf2-blessing-limit-state-flow.md) | 舊 plan：gf2-blessing-limit-state-flow | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-gf2-dispatch-click-frame-and-capturepic-path.md](items/todo-gf2-dispatch-click-frame-and-capturepic-path.md) | 舊 plan：gf2-dispatch-click-frame-and-capturepic-path | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-gf2-dispatch-milestone-state-flow.md](items/todo-gf2-dispatch-milestone-state-flow.md) | 舊 plan：gf2-dispatch-milestone-state-flow | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-gf2-dispatch-scroll-diagnostic-frame.md](items/todo-gf2-dispatch-scroll-diagnostic-frame.md) | 舊 plan：gf2-dispatch-scroll-diagnostic-frame | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-gf2-livingroom-dispatch-confirm-guard.md](items/todo-gf2-livingroom-dispatch-confirm-guard.md) | 舊 plan：gf2-livingroom-dispatch-confirm-guard | plan 內有 RED outcome，未完成 |
+| [items/todo-gf2-livingroom-dispatch-weekly-claim.md](items/todo-gf2-livingroom-dispatch-weekly-claim.md) | 舊 plan：gf2-livingroom-dispatch-weekly-claim | plan 內沒有 status 記錄，完成與否待判定 |
+| [archive/done-gf2-livingroom-redundant-backtitle-removal.md](archive/done-gf2-livingroom-redundant-backtitle-removal.md) | 舊 plan：gf2-livingroom-redundant-backtitle-removal | 完成（plan 內 outcome 皆 GREEN 或原資料夾帶 (done)） |
+| [archive/done-gf2-market-freeitem-flow-check-fix.md](archive/done-gf2-market-freeitem-flow-check-fix.md) | 舊 plan：gf2-market-freeitem-flow-check-fix | 完成（plan 內 outcome 皆 GREEN 或原資料夾帶 (done)） |
+| [items/todo-gf2-market-weekfree-tier-selected-check.md](items/todo-gf2-market-weekfree-tier-selected-check.md) | 舊 plan：gf2-market-weekfree-tier-selected-check | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-gf2-project-md-deploy-folder-mode.md](items/todo-gf2-project-md-deploy-folder-mode.md) | 舊 plan：gf2-project-md-deploy-folder-mode | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-gf2-pvp-finishbattle-single-call.md](items/todo-gf2-pvp-finishbattle-single-call.md) | 舊 plan：gf2-pvp-finishbattle-single-call | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-gf2-readme-deploy-folder-mode.md](items/todo-gf2-readme-deploy-folder-mode.md) | 舊 plan：gf2-readme-deploy-folder-mode | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-oldtodo-5.md](items/todo-oldtodo-5.md) | 舊 TODO.md： GF2 10-07 驗證與 known-good 快照（需使用者操作；Claude � | 待辦 |
+| [items/todo-oldtodo-17.md](items/todo-oldtodo-17.md) | 舊 TODO.md： 驗證 GF2.py 補回的 semaphore 實跑  | 待辦 |
+| [archive/done-oldtodo-205.md](archive/done-oldtodo-205.md) | 舊 TODO.md： GF2: 刪除 MarketOld() 死碼（2026-08-23） | 已完成 |
+| [items/todo-oldtodo-212.md](items/todo-oldtodo-212.md) | 舊 TODO.md： GF2: MissionPVPEnter() 加頁面狀態確認，減少 BackTitle 次� | 待辦 |
+| [archive/done-oldtodo-218.md](archive/done-oldtodo-218.md) | 舊 TODO.md： GF2: Guild() 第二段 BackTitle 優化（發現於 2026-08-28，實� | 已完成 |
+| [items/todo-oldtodo-224.md](items/todo-oldtodo-224.md) | 舊 TODO.md： GF2: LivingRoom() 移除多餘 BackTitle  | 待辦 |
+| [items/todo-oldtodo-466.md](items/todo-oldtodo-466.md) | 舊 TODO.md： GF2 12/17 伊利昂活動下篇：換下篇物資圖與日期變數  | 待辦 |

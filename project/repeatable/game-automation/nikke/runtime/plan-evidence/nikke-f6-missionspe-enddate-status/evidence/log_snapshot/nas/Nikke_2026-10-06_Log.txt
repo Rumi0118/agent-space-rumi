@@ -1,0 +1,528 @@
+23:45:29_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt deleted.
+23:45:29_Nikke_End
+23:45:29_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\Nikke_Nikke_2026-10-06_Log.txt created.
+23:45:05_[pic_click][wait][23:45:05] Failed: 1778550144057.png
+23:44:49_BalalinkPostClick_End
+23:44:38_BalalinkPostClick_New post, adding
+23:44:38_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=8258070529362401933&post_entry=home_recommend
+23:44:31_[pic_click][wait][23:44:31] Failed: 1778040700414.png
+23:44:09_BalalinkPostClick_visited: 4
+23:44:01_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=7566362483973062834&post_entry=home_recommend
+23:43:54_[pic_click][wait][23:43:54] Failed: 1778040700414.png
+23:43:39_[pic_click][wait][23:43:39] Failed: 1778037886190.png
+23:43:37_BalalinkPostClick_URL: https://www.blablalink.com/
+23:43:30_[pic_click][wait][23:43:30] Failed: 1778040700414.png
+23:43:09_BalalinkPostClick_New post, adding
+23:43:09_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=7566362483973062834&post_entry=home_recommend
+23:43:03_[pic_click][wait][23:43:03] Failed: 1778040700414.png
+23:42:41_BalalinkPostClick_visited: 3
+23:42:33_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=8548850941628602066&post_entry=home_recommend
+23:42:16_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=8548850941628602066&post_entry=home_recommend
+23:41:57_BalalinkPostClick_visited: 3
+23:41:49_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=8548850941628602066&post_entry=home_recommend
+23:41:42_[pic_click][wait][23:41:42] Failed: 1778040700414.png
+23:41:24_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=8548850941628602066&post_entry=home_recommend
+23:41:17_[pic_click][wait][23:41:17] Failed: 1778040700414.png
+23:40:54_BalalinkPostClick_visited: 3
+23:40:47_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=8548850941628602066&post_entry=home_recommend
+23:40:40_[pic_click][wait][23:40:40] Failed: 1778040700414.png
+23:40:18_BalalinkPostClick_New post, adding
+23:40:18_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=8548850941628602066&post_entry=home_recommend
+23:39:58_BalalinkPostClick_visited: 2
+23:39:47_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=1938358148846627300&post_entry=home_recommend
+23:39:40_[pic_click][wait][23:39:40] Failed: 1778040700414.png
+23:39:18_BalalinkPostClick_New post, adding
+23:39:18_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=1938358148846627300&post_entry=home_recommend
+23:39:11_[pic_click][wait][23:39:11] Failed: 1778040700414.png
+23:38:49_BalalinkPostClick_visited: 1
+23:38:40_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=3013304891785228330&post_entry=home_recommend
+23:38:33_[pic_click][wait][23:38:33] Failed: 1778040700414.png
+23:38:10_BalalinkPostClick_New post, adding
+23:38:10_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=3013304891785228330&post_entry=home_recommend
+23:38:03_[pic_click][wait][23:38:03] Failed: 1778040700414.png
+23:37:41_BalalinkPostClick_visited: 0
+23:37:40_[pic_click][wait][23:37:40] Failed: 1778550144057.png
+23:37:08_Balalink_Start
+23:37:08_Balalink_take Balalink x5
+23:36:29_[pic_click][wait][23:36:29] Failed: 1777975767541.png
+23:36:04_[pic_click][wait][23:36:04] Failed: 1777976182280.png
+23:35:23_Balalink_Start
+23:35:23_Balalink_take mouthly
+23:34:42_Balalink_Start
+23:34:42_Balalink_take daily
+23:34:33_ExitAPP_Start
+23:32:14_InfinitePass_enter check
+23:31:38_Infinite Enter
+23:30:56_[pic_click][wait][23:30:56] Failed: 1780481669791.png
+23:30:49_[pic_click][wait][23:30:49] Failed: 1743134065643.png
+23:30:33_[pic_click][wait][23:30:33] Failed: P(1734403843576.png) S: 0.8
+23:29:06_Infinite Enter
+23:28:56_InfinitePass_check sign
+23:28:12_InfinitePass_enter check
+23:27:31_Infinite Enter
+23:27:21_InfinitePass_Start
+23:22:31_FrontlineBaseLevelUp_start
+23:22:31_OpenBox_SSR confirm
+23:21:21_OpenBox_Not multi select
+23:21:21_OpenBox_item check
+23:21:15_OpenBox_sticker draw
+23:21:15_OpenBox_item not found
+23:21:10_OpenBox_sticker box 2
+23:21:10_OpenBox_item not found
+23:21:06_OpenBox_sticker box 1
+23:21:06_OpenBox_SSR confirm
+23:19:58_OpenBox_Not multi select
+23:19:58_OpenBox_item check
+23:19:48_OpenBox_collectibles box
+23:19:48_OpenBox_item not found
+23:19:45_OpenBox_maintainance box 2
+23:19:23_OpenBox_Check
+23:19:07_OpenBox_Not multi select
+23:19:07_OpenBox_item check
+23:19:01_OpenBox_maintainance box 1
+23:19:01_OpenBox_item not found
+23:18:57_OpenBox_skill box 3
+23:18:57_OpenBox_item check fail
+23:18:22_OpenBox_skill box 2 select
+23:18:22_OpenBox_item not found
+23:18:18_OpenBox_skill box 1 select
+23:18:18_OpenBox_item not found
+23:18:14_OpenBox_skill box 2
+23:18:14_OpenBox_item not found
+23:18:11_OpenBox_skill box 1
+23:18:11_OpenBox_SSR confirm
+23:17:02_OpenBox_Not multi select
+23:17:02_OpenBox_item check
+23:16:56_OpenBox_company weapon
+23:16:55_OpenBox_SSR confirm
+23:15:46_OpenBox_Not multi select
+23:15:46_OpenBox_item check
+23:15:40_OpenBox_module
+23:15:40_OpenBox_item not found
+23:15:36_OpenBox_battery
+23:15:36_OpenBox_item not found
+23:15:32_OpenBox_Recycle item II
+23:15:32_OpenBox_item not found
+23:15:28_OpenBox_item box red box
+23:15:28_OpenBox_item not found
+23:15:16_OpenBox_item box red ball
+23:13:03_MissionSpe_dailyget
+23:11:10_[pic_click][wait][23:11:10] Failed: 1778204322415.png
+23:10:00_MissionSpe_challenge
+23:08:47_MissionSpe_mission not run
+23:07:19_MissionSpe_Start mission
+23:07:17_PersonalChallenge_not detact
+23:07:02_PersonalChallenge_Start
+23:05:27_[pic_click][wait][23:05:27] Failed: 1722408019183.png
+23:05:20_[pic_click][wait][23:05:20] Failed: P(1762249843561.png) S: 0.9
+23:03:41_GetReward_GetAchievement
+23:02:12_GetReward_GetMail
+22:58:06_TribeTower_Enter: 1
+22:57:13_TribeTower_Enter: 0
+22:54:34_TribeTower_Enter: 0
+22:53:53_TribeTower_Start
+22:53:53_InterceptionBOSS_Tuesday Skip
+22:50:25_SimulationRoomQuick_Start
+22:49:22_Buy_BuyJunk skip
+22:46:21_Buy_BuyDiamond
+22:44:41_Buy_Start
+22:43:18_MoneyBuy_StartMouthly
+22:42:56_MoneyBuy_StartWeekly
+22:42:18_MoneyBuy_StartDaily
+22:33:50_PVP_Champion
+22:32:06_PVP_Rookie
+22:30:23_PVP_GetReward
+22:28:42_FrontlineBaseRecycleRoom_Sup start
+22:28:05_FrontlineBaseRecycleRoom_Def start
+22:27:28_FrontlineBaseRecycleRoom_Att start
+22:26:52_FrontlineBaseRecycleRoom_Abnormal start
+22:26:16_FrontlineBaseRecycleRoom_Pilgirm start
+22:25:40_FrontlineBaseRecycleRoom_Tetra start
+22:25:05_FrontlineBaseRecycleRoom_Missilis start
+22:24:26_[pic_click][wait][22:24:26] Failed: P(1773938865658.png) S: 0.85
+22:23:45_detect Enter_recycle_room
+22:23:41_[pic_click][wait][22:23:41] Failed: 1753454523555.png
+22:23:14_[pic_click][wait][22:23:14] Failed: 1753454920453.png
+22:21:44_unknown stage
+22:21:43_[pic_click][wait][22:21:43] Failed: 1753454475275.png
+22:21:16_[pic_click][wait][22:21:16] Failed: 1753454523555.png
+22:20:48_[pic_click][wait][22:20:48] Failed: 1753454920453.png
+22:20:16_FrontlineBaseRecycleRoom_Elysion start
+22:20:16_FrontlineBaseRecycleRoom_Start
+22:19:57_Friend_SendGift
+22:19:30_GetRewardDefense_Start
+22:18:46_GetRewardDefense_Start
+22:18:45_GetRewardDefense_GetResourceQuick skip
+22:18:20_GetRewardDefense_GetResourceQuick
+22:17:19_FrontlineBaseGetHeartStep_WhileForceBreak
+22:17:15_FrontlineBase_PeopleCheck fail
+22:17:06_FrontlineBase_GetHeartStep
+22:17:02_FrontlineBase_PeopleCheck fail
+22:16:52_FrontlineBase_GetHeartStep
+22:16:48_FrontlineBase_PeopleCheck fail
+22:16:39_FrontlineBase_GetHeartStep
+22:16:35_FrontlineBase_PeopleCheck fail
+22:16:26_FrontlineBase_GetHeartStep
+22:16:22_FrontlineBase_PeopleCheck fail
+22:16:12_FrontlineBase_GetHeartStep
+22:16:08_FrontlineBase_PeopleCheck fail
+22:15:59_FrontlineBase_GetHeartStep
+22:15:55_FrontlineBase_PeopleCheck fail
+22:15:46_FrontlineBase_GetHeartStep
+22:15:42_FrontlineBase_PeopleCheck fail
+22:15:32_FrontlineBase_GetHeartStep
+22:15:28_FrontlineBase_PeopleCheck fail
+22:15:19_FrontlineBase_GetHeartStep
+22:15:15_FrontlineBase_PeopleCheck fail
+22:15:05_FrontlineBase_GetHeartStep
+22:15:01_FrontlineBase_PeopleCheck fail
+22:14:52_FrontlineBase_GetHeartStep
+22:14:47_FrontlineBase_PeopleCheck fail
+22:14:38_FrontlineBase_GetHeartStep
+22:14:33_FrontlineBase_PeopleCheck fail
+22:14:24_FrontlineBase_GetHeartStep
+22:12:22_FrontlineBase_GetHeartEnter
+22:12:15_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\Nikke_FrontlineBaseGetHeart_2026-10-06_Log.txt not exists.
+22:11:16_FrontlineBaseGetHeartStep_WhileForceBreak
+22:11:12_FrontlineBase_PeopleCheck fail
+22:11:04_FrontlineBase_GetHeartStep
+22:10:59_FrontlineBase_PeopleCheck fail
+22:10:50_FrontlineBase_GetHeartStep
+22:10:46_FrontlineBase_PeopleCheck fail
+22:10:37_FrontlineBase_GetHeartStep
+22:10:33_FrontlineBase_PeopleCheck fail
+22:10:24_FrontlineBase_GetHeartStep
+22:10:20_FrontlineBase_PeopleCheck fail
+22:10:10_FrontlineBase_GetHeartStep
+22:10:06_FrontlineBase_PeopleCheck fail
+22:09:57_FrontlineBase_GetHeartStep
+22:09:53_FrontlineBase_PeopleCheck fail
+22:09:44_FrontlineBase_GetHeartStep
+22:09:40_FrontlineBase_PeopleCheck fail
+22:09:30_FrontlineBase_GetHeartStep
+22:09:26_FrontlineBase_PeopleCheck fail
+22:09:17_FrontlineBase_GetHeartStep
+22:09:13_FrontlineBase_PeopleCheck fail
+22:09:03_FrontlineBase_GetHeartStep
+22:08:59_FrontlineBase_PeopleCheck fail
+22:08:50_FrontlineBase_GetHeartStep
+22:08:46_FrontlineBase_PeopleCheck fail
+22:08:36_FrontlineBase_GetHeartStep
+22:08:32_FrontlineBase_PeopleCheck fail
+22:08:23_FrontlineBase_GetHeartStep
+22:05:18_FrontlineBase_GetHeartEnter
+22:05:13_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\Nikke_FrontlineBaseGetHeart_2026-10-06_Log.txt not exists.
+22:05:13_FrontlineBaseGetHeart_Start
+22:05:13_NikkeBaseMission_NikkeBaseMission finish
+22:05:13_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\Nikke_NikkeBaseMission_2026-10-06_Log.txt detected.
+22:05:13_NikkeBaseMission_NikkeBaseMission finish
+22:05:13_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\Nikke_NikkeBaseMission_2026-10-06_Log.txt detected.
+22:05:13_FrontlineBase_Mission-Set-off
+22:05:13_NikkeBaseMission_NikkeBaseMission finish
+22:05:13_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\Nikke_NikkeBaseMission_2026-10-06_Log.txt detected.
+22:05:13_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\Nikke_NikkeBaseMission_2026-10-06_Log.txt created.
+22:02:21_EnterGame_StartGame
+22:02:17_EnterGame_StartNikkeLauncherEnter
+22:01:17_RunCMD cmd: C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+22:01:15_EnterGame_StartNikkeLauncher
+22:01:04_OpenRemote Click-ASUS-BX303U
+22:00:52_OpenRemote ClickRemote
+22:00:04_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\Nikke_NikkeBaseMission_2026-10-06_Log.txt not exists.
+22:00:04_FrontlineBase_MissionComplete
+22:00:04_Nikke_Start. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+22:00:04_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt created.
+22:00:04_Semaphore released. Proceeding with execution.
+21:59:04_Semaphore detected, waiting for it to be released...
+21:58:03_Semaphore detected, waiting for it to be released...
+21:57:03_Semaphore detected, waiting for it to be released...
+21:56:03_Semaphore detected, waiting for it to be released...
+21:55:03_Semaphore detected, waiting for it to be released...
+21:54:03_Semaphore detected, waiting for it to be released...
+21:53:03_Semaphore detected, waiting for it to be released...
+21:52:03_Semaphore detected, waiting for it to be released...
+21:51:03_Semaphore detected, waiting for it to be released...
+21:50:03_Semaphore detected, waiting for it to be released...
+21:49:02_Semaphore detected, waiting for it to be released...
+21:48:02_Semaphore detected, waiting for it to be released...
+21:47:02_Semaphore detected, waiting for it to be released...
+21:46:02_Semaphore detected, waiting for it to be released...
+21:45:02_Semaphore detected, waiting for it to be released...
+21:44:02_Semaphore detected, waiting for it to be released...
+21:43:02_Semaphore detected, waiting for it to be released...
+21:42:02_Semaphore detected, waiting for it to be released...
+21:41:02_Semaphore detected, waiting for it to be released...
+21:40:02_Semaphore detected, waiting for it to be released...
+21:39:02_Semaphore detected, waiting for it to be released...
+21:38:02_Semaphore detected, waiting for it to be released...
+21:37:01_Semaphore detected, waiting for it to be released...
+21:36:01_Semaphore detected, waiting for it to be released...
+21:35:01_Semaphore detected, waiting for it to be released...
+21:34:01_Semaphore detected, waiting for it to be released...
+21:33:01_Semaphore detected, waiting for it to be released...
+21:32:01_Semaphore detected, waiting for it to be released...
+21:31:01_Semaphore detected, waiting for it to be released...
+21:30:01_Semaphore detected, waiting for it to be released...
+21:29:01_Semaphore detected, waiting for it to be released...
+21:28:01_Semaphore detected, waiting for it to be released...
+21:27:01_Semaphore detected, waiting for it to be released...
+21:26:01_Semaphore detected, waiting for it to be released...
+21:25:01_Semaphore detected, waiting for it to be released...
+21:24:01_Semaphore detected, waiting for it to be released...
+21:23:01_Semaphore detected, waiting for it to be released...
+21:22:01_Semaphore detected, waiting for it to be released...
+21:21:00_Semaphore detected, waiting for it to be released...
+21:20:00_Semaphore detected, waiting for it to be released...
+21:19:00_Semaphore detected, waiting for it to be released...
+21:18:00_Semaphore detected, waiting for it to be released...
+21:17:00_Semaphore detected, waiting for it to be released...
+21:16:00_Semaphore detected, waiting for it to be released...
+21:15:00_Semaphore detected, waiting for it to be released...
+21:14:00_Semaphore detected, waiting for it to be released...
+21:13:00_Semaphore detected, waiting for it to be released...
+21:12:00_Semaphore detected, waiting for it to be released...
+21:11:00_Semaphore detected, waiting for it to be released...
+21:10:00_Semaphore detected, waiting for it to be released...
+21:10:00_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt wait.
+06:20:06_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt deleted.
+06:20:06_Nikke_End
+06:20:06_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\Nikke_Nikke_2026-10-06_Log.txt created.
+06:19:43_[pic_click][wait][06:19:43] Failed: 1778550144057.png
+06:19:28_BalalinkPostClick_End
+06:19:18_BalalinkPostClick_New post, adding
+06:19:18_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=4120229102514915650
+06:19:11_[pic_click][wait][06:19:11] Failed: 1778040700414.png
+06:18:51_BalalinkPostClick_visited: 4
+06:18:43_BalalinkPostClick_URL: https://www.blablalink.com/user?openid=MjkwODAtMjk5OTQzODI1ODg3MjI0Njc0NQ==
+06:18:37_[pic_click][wait][06:18:37] Failed: 1778040700414.png
+06:18:17_BalalinkPostClick_URL: https://www.blablalink.com/
+06:18:11_[pic_click][wait][06:18:11] Failed: 1778040700414.png
+06:17:50_BalalinkPostClick_New post, adding
+06:17:50_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=4120229102514915650&post_entry=home_recommend
+06:17:43_[pic_click][wait][06:17:43] Failed: 1778040700414.png
+06:17:24_BalalinkPostClick_visited: 3
+06:17:16_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=5178664732026206973&post_entry=home_recommend
+06:17:09_[pic_click][wait][06:17:09] Failed: 1778040700414.png
+06:16:48_BalalinkPostClick_New post, adding
+06:16:48_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=5178664732026206973&post_entry=home_recommend
+06:16:42_[pic_click][wait][06:16:42] Failed: 1778040700414.png
+06:16:22_BalalinkPostClick_visited: 2
+06:16:14_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=1938358148846627300&post_entry=home_recommend
+06:16:07_[pic_click][wait][06:16:07] Failed: 1778040700414.png
+06:15:46_BalalinkPostClick_New post, adding
+06:15:46_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=1938358148846627300&post_entry=home_recommend
+06:15:40_[pic_click][wait][06:15:40] Failed: 1778040700414.png
+06:15:20_BalalinkPostClick_visited: 1
+06:15:12_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=3013304891785228330&post_entry=home_recommend
+06:15:06_[pic_click][wait][06:15:06] Failed: 1778040700414.png
+06:14:44_BalalinkPostClick_New post, adding
+06:14:44_BalalinkPostClick_URL: https://www.blablalink.com/post/detail?post_uuid=3013304891785228330&post_entry=home_recommend
+06:14:38_[pic_click][wait][06:14:38] Failed: 1778040700414.png
+06:14:17_BalalinkPostClick_visited: 0
+06:14:17_[pic_click][wait][06:14:17] Failed: 1778550144057.png
+06:13:45_Balalink_Start
+06:13:45_Balalink_take Balalink x5
+06:13:08_[pic_click][wait][06:13:08] Failed: 1777975767541.png
+06:12:43_[pic_click][wait][06:12:43] Failed: 1777976182280.png
+06:12:02_Balalink_Start
+06:12:02_Balalink_take mouthly
+06:11:21_Balalink_Start
+06:11:21_Balalink_take daily
+06:11:15_ExitAPP_Start
+06:09:05_InfinitePass_enter check
+06:06:25_EnterGame_StartGame
+06:06:21_EnterGame_StartNikkeLauncherEnter
+06:05:26_RunCMD cmd: C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+06:05:23_EnterGame_StartNikkeLauncher
+06:05:14_OpenRemote Click-ASUS-BX303U
+06:05:06_OpenRemote ClickRemote
+06:05:05_BackTitle_WhileForceBreak
+06:04:58_ExitAPP_Start
+05:49:41_Infinite Enter
+05:49:31_InfinitePass_check sign
+05:48:49_InfinitePass_enter check
+05:48:08_Infinite Enter
+05:47:58_InfinitePass_Start
+05:46:28_[pic_click][wait][05:46:28] Failed: 1777960070810.png
+05:46:13_[pic_click][wait][05:46:13] Failed: 1777960092026.png
+05:45:57_[pic_click][wait][05:45:57] Failed: P(1777959815126.png) S: 0.7 T: 38,-1
+05:45:42_[pic_click][wait][05:45:42] Failed: 1777959787193.png
+05:45:27_[pic_click][wait][05:45:27] Failed: 1753454523555.png
+05:43:09_FrontlineBaseLevelUp_start
+05:42:48_OpenBox_Check
+05:42:34_OpenBox_Not multi select
+05:42:34_OpenBox_item check
+05:42:28_OpenBox_sticker draw
+05:42:28_OpenBox_item not found
+05:42:25_OpenBox_sticker box 2
+05:42:25_OpenBox_item not found
+05:42:21_OpenBox_sticker box 1
+05:42:21_OpenBox_SSR confirm
+05:41:14_OpenBox_Not multi select
+05:41:14_OpenBox_item check
+05:41:08_OpenBox_collectibles box
+05:41:08_OpenBox_item not found
+05:41:05_OpenBox_maintainance box 2
+05:40:44_OpenBox_Check
+05:40:30_OpenBox_Not multi select
+05:40:30_OpenBox_item check
+05:40:24_OpenBox_maintainance box 1
+05:40:24_OpenBox_item not found
+05:40:21_OpenBox_skill box 3
+05:40:21_OpenBox_item check fail
+05:39:47_OpenBox_skill box 2 select
+05:39:47_OpenBox_item not found
+05:39:43_OpenBox_skill box 1 select
+05:39:43_OpenBox_item not found
+05:39:40_OpenBox_skill box 2
+05:39:40_OpenBox_item not found
+05:39:36_OpenBox_skill box 1
+05:39:36_OpenBox_SSR confirm
+05:38:30_OpenBox_Not multi select
+05:38:30_OpenBox_item check
+05:38:24_OpenBox_company weapon
+05:38:24_OpenBox_SSR confirm
+05:37:18_OpenBox_Not multi select
+05:37:18_OpenBox_item check
+05:37:12_OpenBox_module
+05:37:12_OpenBox_item not found
+05:37:09_OpenBox_battery
+05:37:08_OpenBox_item not found
+05:37:05_OpenBox_Recycle item II
+05:37:05_OpenBox_item not found
+05:37:02_OpenBox_item box red box
+05:36:55_OpenBox_Use
+05:36:51_OpenBox_Check
+05:36:37_OpenBox_multi select item use max
+05:36:36_OpenBox_item check
+05:36:24_OpenBox_item box red ball
+05:34:31_MissionSpe_dailyget
+05:31:50_MissionSpe_challenge
+05:29:20_MissionSpe_Start mission
+05:29:18_PersonalChallenge_not detact
+05:29:02_PersonalChallenge_Start
+05:27:41_[pic_click][wait][05:27:41] Failed: 1722408019183.png
+05:27:35_[pic_click][wait][05:27:35] Failed: P(1762249843561.png) S: 0.9
+05:26:09_GetReward_GetAchievement
+05:24:56_GetReward_GetMail
+05:21:16_TribeTower_Enter: 1
+05:18:29_TribeTower_Enter: 1
+05:15:54_TribeTower_Enter: 0
+05:13:32_TribeTower_Enter: 0
+05:12:54_TribeTower_Start
+05:12:54_InterceptionBOSS_Tuesday Skip
+05:11:55_SimulationRoomQuick_BIOS update reset
+05:11:28_SimulationRoomQuick_Start
+05:10:04_Buy_BuyJunk
+05:08:22_Buy_BuyPVP
+05:06:24_Buy_BuyDiamond
+05:03:35_[pic_click][wait][05:03:35] Failed: 1753635008968.png
+05:03:19_Buy_BuyNormal again
+05:03:01_Buy_BuyNormal
+05:02:41_Buy_Start
+05:01:21_MoneyBuy_StartMouthly
+05:01:10_MoneyBuy_StartWeekly
+05:00:46_MoneyBuy_StartDaily
+04:52:38_PVP_Champion
+04:51:36_PVProokie_WhileForceBreak
+04:47:05_PVP_Rookie
+04:45:21_PVP_GetReward
+04:43:43_FrontlineBaseRecycleRoom_Sup start
+04:43:07_FrontlineBaseRecycleRoom_Def start
+04:42:31_FrontlineBaseRecycleRoom_Att start
+04:41:55_FrontlineBaseRecycleRoom_Abnormal start
+04:41:19_FrontlineBaseRecycleRoom_Pilgirm start
+04:40:43_FrontlineBaseRecycleRoom_Tetra start
+04:40:06_FrontlineBaseRecycleRoom_Missilis start
+04:39:22_detect Enter_recycle_room
+04:39:17_[pic_click][wait][04:39:17] Failed: 1753454523555.png
+04:38:50_[pic_click][wait][04:38:50] Failed: 1753454920453.png
+04:37:25_unknown stage
+04:37:23_[pic_click][wait][04:37:23] Failed: 1753454475275.png
+04:36:56_[pic_click][wait][04:36:56] Failed: 1753454523555.png
+04:36:30_[pic_click][wait][04:36:30] Failed: 1753454920453.png
+04:35:58_FrontlineBaseRecycleRoom_Elysion start
+04:35:58_FrontlineBaseRecycleRoom_Start
+04:35:42_Friend_SendGift
+04:35:18_GetRewardDefense_Start
+04:34:35_GetRewardDefense_Start
+04:33:56_GetRewardDefense_GetResourceQuick
+04:32:57_FrontlineBaseGetHeartStep_WhileForceBreak
+04:32:54_FrontlineBase_PeopleCheck fail
+04:32:45_FrontlineBase_GetHeartStep
+04:32:41_FrontlineBase_PeopleCheck fail
+04:32:32_FrontlineBase_GetHeartStep
+04:32:28_FrontlineBase_PeopleCheck fail
+04:32:19_FrontlineBase_GetHeartStep
+04:32:15_FrontlineBase_PeopleCheck fail
+04:32:06_FrontlineBase_GetHeartStep
+04:32:02_FrontlineBase_PeopleCheck fail
+04:31:53_FrontlineBase_GetHeartStep
+04:31:48_FrontlineBase_PeopleCheck fail
+04:31:40_FrontlineBase_GetHeartStep
+04:31:36_FrontlineBase_PeopleCheck fail
+04:31:27_FrontlineBase_GetHeartStep
+04:31:23_FrontlineBase_PeopleCheck fail
+04:31:13_FrontlineBase_GetHeartStep
+04:31:09_FrontlineBase_PeopleCheck fail
+04:30:59_FrontlineBase_GetHeartStep
+04:30:55_FrontlineBase_PeopleCheck fail
+04:30:46_FrontlineBase_GetHeartStep
+04:30:42_FrontlineBase_PeopleCheck fail
+04:30:33_FrontlineBase_GetHeartStep
+04:30:29_FrontlineBase_PeopleCheck fail
+04:30:19_FrontlineBase_GetHeartStep
+04:30:15_FrontlineBase_PeopleCheck fail
+04:30:06_FrontlineBase_GetHeartStep
+04:28:05_FrontlineBase_GetHeartEnter
+04:27:59_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\Nikke_FrontlineBaseGetHeart_2026-10-06_Log.txt not exists.
+04:26:59_FrontlineBaseGetHeartStep_WhileForceBreak
+04:26:13_FrontlineBase_PeopleCheck
+04:26:09_FrontlineBase_GetHeartStep
+04:25:29_FrontlineBase_PeopleCheck
+04:25:25_FrontlineBase_GetHeartStep
+04:25:21_FrontlineBase_PeopleCheck fail
+04:25:12_FrontlineBase_GetHeartStep
+04:24:34_FrontlineBase_PeopleCheck
+04:24:30_FrontlineBase_GetHeartStep
+04:23:53_FrontlineBase_PeopleCheck
+04:23:48_FrontlineBase_GetHeartStep
+04:23:44_FrontlineBase_PeopleCheck fail
+04:23:35_FrontlineBase_GetHeartStep
+04:22:56_FrontlineBase_PeopleCheck
+04:22:52_FrontlineBase_GetHeartStep
+04:22:48_FrontlineBase_PeopleCheck fail
+04:22:39_FrontlineBase_GetHeartStep
+04:21:50_FrontlineBase_PeopleCheck
+04:21:45_FrontlineBase_GetHeartStep
+04:21:07_FrontlineBase_PeopleCheck
+04:21:02_FrontlineBase_GetHeartStep
+04:20:24_FrontlineBase_PeopleCheck
+04:20:20_FrontlineBase_GetHeartStep
+04:19:39_FrontlineBase_PeopleCheck
+04:19:35_FrontlineBase_GetHeartStep
+04:18:55_FrontlineBase_PeopleCheck
+04:18:51_FrontlineBase_GetHeartStep
+04:17:48_FrontlineBase_GetHeartEnter
+04:17:42_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\Nikke_FrontlineBaseGetHeart_2026-10-06_Log.txt not exists.
+04:17:42_FrontlineBaseGetHeart_Start
+04:17:37_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\Nikke_NikkeBaseMission_2026-10-06_Log.txt Invalid CheckDailyFinish action: SetOff not found
+04:15:22_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\Nikke_NikkeBaseMission_2026-10-06_Log.txt not exists.
+04:15:03_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\Nikke_NikkeBaseMission_2026-10-06_Log.txt not exists.
+04:15:03_FrontlineBase_Mission-Set-off
+04:14:57_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\Nikke_NikkeBaseMission_2026-10-06_Log.txt Invalid CheckDailyFinish action: Complete not found
+04:12:51_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\Nikke_NikkeBaseMission_2026-10-06_Log.txt not exists.
+04:10:06_EnterGame_StartGame
+04:10:01_EnterGame_StartNikkeLauncherEnter
+04:09:05_RunCMD cmd: C:\NIKKE_HMT\Launcher\nikke_launcher_hmt.exe
+04:09:02_EnterGame_StartNikkeLauncher
+04:08:54_OpenRemote Click-ASUS-BX303U
+04:08:48_OpenRemote ClickRemote
+04:08:00_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\Nikke_NikkeBaseMission_2026-10-06_Log.txt not exists.
+04:08:00_FrontlineBase_MissionComplete
+04:08:00_Nikke_Start. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+04:08:00_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt created.
+04:08:00_Semaphore released. Proceeding with execution.
+04:07:00_Semaphore detected, waiting for it to be released...
+04:06:00_Semaphore detected, waiting for it to be released...
+04:05:00_Semaphore detected, waiting for it to be released...
+04:05:00_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt wait.

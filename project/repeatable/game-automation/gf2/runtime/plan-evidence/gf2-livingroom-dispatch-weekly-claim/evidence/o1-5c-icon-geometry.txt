@@ -1,0 +1,8 @@
+O1(5) milestone-icon geometry (user screenshot user-screenshot-weekly-dispatch-25of25.png, 2560x1600 native; 路徑 project\repeatable\game-automation\gf2\runtime\evidence\2026-10-09-dispatch-guard-false\user-screenshot-weekly-dispatch-25of25.png)
+title template 1764309017387.png best match: scale 1.78 (246x41) at native (97,1149), score 0.94247 -> title centre native (220,1169.5)
+icon white-outline bbox (R,G,B>225) y1211-1302 (mid 1256.5); x mids 276 / 468 / 660 / 852 (spacing 192, exact; icon width ~73 -> radius ~46 native)
+native offset from title centre: dx 56 / 248 / 440 / 632 ; dy 87
+host offset (native/1.78): dx 31.5 / 139.3 / 247.2 / 355.1 ; dy 48.9
+chosen: DX1..4 = 31, 139, 247, 355 ; dy = 49. Tolerance: icon radius ~46/1.78 = ~26 host px, rounding error <=0.6 px
+cross-check: existing (357,52) -> native (635.5,92.6) -> 3.5 px right / 5.6 px below icon-25 centre (852,1256.5) => hits icon 25
+assumption (unproven): UI scales uniformly 1.78 (title 246/138=1.783 and 41/23=1.78, both axes) across the 16:10 native vs 16:9 host capture

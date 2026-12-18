@@ -1,0 +1,2 @@
+1b0b3c97cff364dde175ccd13b12b68d4d2bcfda5bda3b18fa683c69845a0369 *<DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard.py
+1b0b3c97cff364dde175ccd13b12b68d4d2bcfda5bda3b18fa683c69845a0369 *plans/pokecard-selfpvp-password-state-flow/evidence/PokeCard.before.py

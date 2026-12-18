@@ -1,0 +1,46 @@
+### c1 grep -rn --include=*.py -E 'run_flow\(|detect_stage\(' . | grep -v '/_archived/'
+./GF2.sikuli/GF2.py:340:    if common.run_flow(FLOW, lambda: MarketEnter()):
+./libs/common.py:733:def detect_stage(FLOW):
+./libs/common.py:748:def run_flow(FLOW, recover):
+./libs/common.py:749:    # plans/pokecard-daily-chain-state-refactor（2026-09-12）：跟上面 detect_stage()
+./libs/common.py:750:    # 的 check 修復是配對設計，不能只採用一個——detect_stage() 改用被動 check 後，
+./libs/common.py:756:    idx = detect_stage(FLOW)
+./libs/common.py:761:        idx = detect_stage(FLOW)
+./Nikke.sikuli/Nikke.py:525:    common.run_flow(FLOW, lambda: FrontlineBaseEnterBase())
+./PokeCard.sikuli/PokeCard.py:433:    return common.run_flow(FLOW, lambda: None)
+./PokeCard.sikuli/PokeCard.py:635:#    return common.run_flow(FLOW, BackTitle)
+./PokeCard.sikuli/PokeCard.py:636:    return common.run_flow(
+./PokeCard.sikuli/PokeCard.py:684:    result = common.run_flow(
+./PokeCard.sikuli/PokeCard.py:725:#    return common.run_flow(FLOW, BackTitle)
+./PokeCard.sikuli/PokeCard.py:726:    return common.run_flow(
+./PokeCard.sikuli/PokeCard.py:784:#    return common.run_flow(FLOW, BackTitle)
+./PokeCard.sikuli/PokeCard.py:785:    return common.run_flow(
+./PokeCard.sikuli/PokeCard.py:852:    return common.run_flow(
+./PokeCard.sikuli/PokeCard.py:892:    flow_done = common.run_flow(FLOW, lambda: BackTitle(acc))
+./PokeCard.sikuli/PokeCard.py:943:    if not common.run_flow(FLOW, lambda: BackTitle(acc)):
+./PokeCard.sikuli/PokeCard.py:989:    result = common.run_flow(FLOW, lambda: BackTitle(acc))
+c1_count=20
+
+### c2 FLOW = [
+./GF2.sikuli/GF2.py:319:    FLOW = [
+./Nikke.sikuli/Nikke.py:517:    FLOW = [
+./PokeCard.sikuli/PokeCard.py:416:    FLOW = [
+./PokeCard.sikuli/PokeCard.py:603:    FLOW = [
+./PokeCard.sikuli/PokeCard.py:663:    FLOW = [
+./PokeCard.sikuli/PokeCard.py:696:    FLOW = [
+./PokeCard.sikuli/PokeCard.py:751:    FLOW = [
+./PokeCard.sikuli/PokeCard.py:826:    FLOW = [
+./PokeCard.sikuli/PokeCard.py:880:    FLOW = [
+./PokeCard.sikuli/PokeCard.py:931:    FLOW = [
+./PokeCard.sikuli/PokeCard.py:976:    FLOW = [
+c2_count=11
+
+### c3 check lambda False
+./GF2.sikuli/GF2.py:323:            "check": lambda: False,
+./GF2.sikuli/GF2.py:332:            "check": lambda: False,  # 沒有「今天已領過」的正向畫面標記，每次都真的驗證一次
+./PokeCard.sikuli/PokeCard.py:848:            "check": lambda: False,
+c3_count=3
+
+### F-15 ls GF2.sikuli/gf2-*.png
+ls: cannot access 'GF2.sikuli/gf2-*.png': No such file or directory
+(exit=2)

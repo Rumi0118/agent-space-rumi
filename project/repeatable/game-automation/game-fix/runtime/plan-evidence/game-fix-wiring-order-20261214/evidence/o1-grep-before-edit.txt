@@ -1,0 +1,248 @@
+skills\game-fix\CHANGELOG.md:6:- 同日 /simply-check game-fix 判 no 後刪除無出處限制：規則 7 的離線比對句、6A 的「本次新寫」、flow-check 的「改碼前」時點（改為改完後跑，腳本只列與快照不同的函式）、SPEC 第 5 節過時的偵察骨架條。
+skills\game-fix\CHANGELOG.md:19:- simply-check 第一次 `no`（三處重複）：sop-ankulua.md 改指向 AGENT.md、不重抄；別名只留指令檔一處；`--all` 在指令檔只留指向。另修 SOP 讓載入失敗時會放鎖卻沒關遊戲的步驟、拿掉 LockHolder.py 的原因備註、SPEC-game-log-review 規則 9 出處改指 nikke item。複驗 `simply-1 | yes`。
+skills\game-fix\CHANGELOG.md:24:- 起因：Nikke 的 --all 在提問前沒用 /initiative 審核修法，拿錯誤說法問使用者。通則原本只綁開工前、收尾前。改為開工前、每次 AskUserQuestion 提問前、收尾前（候選 B，不在規則 12⑥ 複製內容）；SPEC §1.5 同步。
+skills\game-fix\CHANGELOG.md:35:## 2026-11-22 simply-check 第三輪（references 逐條口語詢問）
+skills\game-fix\CHANGELOG.md:43:## 2026-11-22 simply-check 清理
+skills\game-fix\CHANGELOG.md:45:/simply-check game-fix 回 no；使用者選「全部刪掉」。已刪 references 內無使用者原話出處或與已裁示衝突的句子：快照保留 3 份與 90 分鐘、guard 指向、接進主流程需許可、單跑結束三件事與排程避讓、grep CapturePic 對帳、中途提問類（存檔提示、終止行程先問）、git add 規則（7.2）、檔尾 toggle 改回註解與補跑 ExitAPP、semaphore 不強行執行、限時活動「不新增動作」與一行指標註解、CHANGELOG 6A「既有程式碼只記候選」。
+skills\game-fix\CHANGELOG.md:47:## 2026-11-22 simply-check 第二輪清理
+skills\game-fix\CHANGELOG.md:96:- 2026-11-22（`/simply-check` FAIL 後依使用者裁示修正，原話見 `history/requirements-raw.md`）：①「單條連續失敗 3 輪」保留 3 輪，但出口改為「換一種解法」，不是跳下一條 item，也不原地鑽牛角尖（`--all` 限制段，原「標卡關、換下一條」刪除）；②晉升門檻「連續 5 個排程日」與「每週／每月功能連續 2 次實際執行」使用者裁示兩個都保留；③刪除「一次最多 4 題」（規則 12⑤、開工前裁示、`--all` 階段 B）；④刪除 agent 自加、使用者沒說過的數字：規則 13 的「≤30 字」、步驟 3／6A 的「≥2 次」「≥4 行」「`-MinLines` 預設 4」。
+skills\game-fix\CHANGELOG.md:97:- 2026-11-22（`/simply-check` 第二次 FAIL 後補出處）：從歷史對話逐字找回使用者原話，補登於 `history/requirements-raw.md` 的「補登」節（11-02 步驟 7/8/9、11-03 步驟 6A、11-09 `--all` 階段 A/B/C、11-11 規則 6/8、11-16 規則 11、11-17 規則 12、11-18 規則整理、11-19 6A(b)、11-21 規則 13 與「本輪不動」）。只補出處，未改規則內容。
+skills\game-fix\CHANGELOG.md:99:- 2026-11-22（第三次 `/simply-check` FAIL 後，依使用者答覆刪除，答覆見 `history/requirements-raw.md` 最後一節）：規則 14 只留「ExitAPP 完成才放鎖、做不到就不放並回報」（刪②③④⑤與重複驗證句）；規則 11 刪觀察期例外與「保留並存」；規則 13 刪 grep 檢查與「同次更新標明取代」；規則 10 刪「復原動作／不原地等」；步驟 1 刪「看樣板圖」、步驟 4 與 `--all` 刪「鎖被佔用不啟動」、步驟 8／9 刪 CapturePic 核對／另存 items／排程截圖不碰；規則 12⑤與階段 B 刪「依影響大小排序」「說明後果」；`--all` 刪不動理由清單與「選專案問一題」，長期 item 句改引使用者 11-16 原話。
+skills\game-fix\CHANGELOG.md:100:- 2026-11-22（第四次 `/simply-check` FAIL 後）：補刪第三批「全刪」殘留（步驟 4 鎖檢查句、步驟 8「含沒標 #DBG…／要留的必須寫理由」、步驟 9「仍要當證據…」）；依使用者答覆刪規則 12⑤與階段 B 的「跨 item 合併」、刪「步驟 7、8、9 順序固定」整段（使用者：「最後要關遊戲，關了才放鎖」，已由規則 14＋步驟 7 涵蓋）。答覆見 `history/requirements-raw.md` 最後一節。
+skills\game-fix\CHANGELOG.md:101:- 2026-11-22（第五次 `/simply-check` FAIL 後，依使用者答覆刪除，答覆見 `history/requirements-raw.md` 最後一節）：規則 10 刪「條件客觀上做不到」例外（連同「必須使用者裁決的例外」段同類一條；使用者：每日次數用完要偵測並不跑，屬減少時間消耗 item，已記入該 item）；規則 11 ② 刪「py_compile 並單跑一次」；規則 8／11 ① 刪「另存文字檔」；階段 A 刪「不含 done-*、evidence*、archive」；刪 6A 後重複的「抽取後須重跑步驟 4～6」句。
+skills\game-fix\CHANGELOG.md:102:- 2026-11-22（第六次 `/simply-check` FAIL 後，依使用者答覆刪除，答覆見 `history/requirements-raw.md` 最後一節）：刪「裁示結果」記錄規定（規則 12⑥、開工前裁示列、階段 B、「本輪不動」bullet 內的記錄子句）、「不結案／不處理」延伸句、game-scheduler 無 items/ 特例句、重複的「最小幅度」bullet、「已移除」與「規則 9 已併入」老註記、「或需要人手操作遠端機」（無出處）。
+skills\game-fix\CHANGELOG.md:103:- 2026-11-22（第七次 `/simply-check` FAIL 後，依使用者答覆，答覆見 `history/requirements-raw.md` 最後一節）：規則 3 改為「common.py 影響範圍大，要先取得使用者裁示才能動」；刪「最小幅度」句、「不再問怎麼驗」句、步驟 6「不要做一半停下來問」句、步驟 1 timeout grep 掃描、「必須使用者裁決的例外」整節與 `--all` 限制中對應句、規則 12② 例外清單；合併重複：讀取順序 3～5、適用範圍 common.py 導流句、步驟 11 改指標、開工前裁示列與階段 B 問法改指標、「邊界」整節刪除。規則 8(a)、步驟 10 的出處補入 `history/requirements-raw.md`（2026-11-01、2026-10-22 原話）。
+skills\game-fix\CHANGELOG.md:104:- 2026-11-22（第八次 `/simply-check` FAIL 後，依使用者答覆，答覆見 `history/requirements-raw.md` 最後一節）：規則 4 刪「沒有例外」；規則 6 日期更正為 11-16 並引原話；規則 10 刪呼叫鏈／別的函式只記錄／可放棄例外；規則 12⑤ 刪「不堆檔名、樣板編號與術語」；規則 13 刪「最多一行指標註解」；規則 15 只留使用者原話（刪禁令句與重複的清理句）；步驟 2 刪前置條件、步驟 10 刪「只 append」、階段 A 刪「唯讀」、`--all` 刪「階段之間不中途停下來問」與 ankulua-gf 跑法句、階段 B 刪「效力只有這一輪」；合併重複：步驟 4／7 的 ExitAPP 順序併入規則 14、刪開工前裁示列、檔案地圖只留步驟／規則沒提到的檔；入口檔 `commands/game-fix.md` 同步刪「不再問要怎麼驗」與重複的 common.py 導流句。
+skills\game-fix\CHANGELOG.md:105:- 2026-11-22（第九次 `/simply-check` FAIL 後，答覆與找到的原話見 `history/requirements-raw.md` 最後兩節）：規則 4 補登出處（2026-08-20／08-24 使用者原話）；規則 12④ 刪「自然事件、截圖確認、預期警告是我的事」、規則 12⑤ 刪「先一句話說發生什麼事，再問想怎麼處理」；階段 B 刪「標註本輪不動（日期）」；`--all` 收尾總表經使用者答「保留」，登記為出處。
+skills\game-fix\CHANGELOG.md:106:- 2026-11-22（第十次 `/simply-check` FAIL 後，答覆與原話見 `history/requirements-raw.md` 最後兩節）：規則 10 改引使用者 2026-10-03 原話並修正失效的 item 檔名，刪我自己轉述的升級順序括號；步驟 7 刪「確認遊戲真的開著後」「找不到工作列圖示會 RebootRemote」；`--all` 階段 A 刪 New 掃描與「晉升進度」欄、限制句刪「記錄各輪證據」；依使用者經 GF2 session 轉來的大前提，把規則 15 搬成最前面的「最基礎運作想法」並與大前提合併（原規則 15 刪除）。
+skills\game-fix\CHANGELOG.md:108:- 2026-11-22（第十一次 `/simply-check` FAIL 後，答覆見 `history/requirements-raw.md` 最後一節）：刪「待裁示」記錄段（規則 12②③、階段 A 判準）；規則 13 刪自己新增的「裁示結果」字句；規則 11 刪「晉升追蹤表」欄位清單與「標已晉升」，只留 STATE.md 記接入日與連續成功天數；規則 6、步驟 11 同步。
+skills\game-fix\CHANGELOG.md:109:- 2026-11-22（第十二次 `/simply-check` FAIL 後，答覆見 `history/requirements-raw.md` 最後一節）：刪規則 11 ③ 細目、步驟 1／2 檢查細項、步驟 11 grep 核對、階段 A 佐證要求、步驟 10 遊戲腳本一句、檔案地圖 PROCESS_LOG append 句、階段 C「跳過（原因）」；commands/game-fix.md 刪與 SKILL.md 重複的 game-log-review 一行。
+skills\game-fix\CHANGELOG.md:110:- 2026-11-22（第十三次 `/simply-check` FAIL 後，答覆見 `history/requirements-raw.md` 最後一節）：規則 6 合併舊函式移除重複句；步驟 11 判準欄改「見規則 11」；規則 10 刪 ②（重複）與 ③「不是禁止縮短等待」；規則 1 刪 RESUME「待驗證」區流程；規則 12 與收尾列刪「沒有題目就不問」。
+skills\game-fix\CHANGELOG.md:111:- 2026-11-22（第十四次 `/simply-check` FAIL 後，答覆見 `history/requirements-raw.md` 最後兩節）：開頭「command 是入口」、步驟 6「自己跑自己修到好」、規則 8(a)「kill java＋清 lock」補使用者歷史原話出處；刪規則 3 的 guard 指向、步驟 0 的 checklist 指向、步驟 2 判準、步驟 3「state flow 版」、步驟 10 的 STATE／PROCESS_LOG、開頭 game-log-review 指路句；合併步驟 1／5／7 與階段 C 的重複判準、規則 14 的 `ExitAPP finish` 細節；階段 A 兩句經使用者答「兩句都留」登記為出處。
+skills\game-fix\CHANGELOG.md:112:- 2026-11-22 simply-check 第 15 輪（10 項）：規則 6 補使用者 10-22 原話出處；刪規則 6「接入只是試用」句、規則 11 ④ 與「不得標完成」句、規則 12② 括號清單、步驟 9／4／10 判準與收尾列的重複或自加判準、6A 重跑句、`--all`「含同日第二次」與「同一失敗原因」限定語、檔案地圖 maintain-method 列。
+skills\game-fix\CHANGELOG.md:113:- 2026-11-22 simply-check 第 16 輪（6 項）：規則 10 的跳過寫法枚舉、規則 11 正名括號、步驟 2「先看懂再蒐證…查完即拔」、步驟 3 參數化括號、`--all` 收尾「並記回 item」與裁決類型括號全部刪除。
+skills\game-fix\CHANGELOG.md:114:- 2026-11-22 simply-check 第 17 輪（4 項）：刪「讀取順序」整節與流程表步驟 1（步驟編號保留不重編）、規則 13 內容列舉括號、階段 C 七動作括號。
+skills\game-fix\CHANGELOG.md:116:- 2026-11-22 simply-check 第 18 輪（10 項）：刪步驟 11 列、步驟 4 重複收尾句、規則 8(b) 與 6A 重複句、步驟 8 grep 判準、`--all` 收尾／階段 B 重複與「不穿插動手」、規則 14「回報現況」、階段 A「近幾日」；規則 5 併入步驟 0（編號保留）。
+skills\game-fix\CHANGELOG.md:117:- 2026-11-22 simply-check 第 19 輪（4 項）：刪規則 5 空殼指標；步驟 0 只留使用者 10-01 原話為出處；`#DBG`／`#TMP` 標籤名改成「測試內容」；步驟 9 判準改「—」。
+skills\game-fix\CHANGELOG.md:118:- 2026-11-22 simply-check 第 20 輪（14 項＋command 檔 2 處）：步驟 4 簡化、刪步驟 2 CapturePic 句與步驟 5 列、步驟 3／6 判準改「—」、ExitAPP 順序只留規則 14、規則 6／8(b) 重複句、`--all` 範圍／階段重複句、開頭搬遷說明句；`commands/game-fix.md` 刪讀取步驟與空標題。
+skills\game-fix\CHANGELOG.md:119:- 2026-11-22 simply-check 第 21 輪（7 項）：刪規則 13／14 的重述句、步驟 6A「唯讀」、步驟 7／8／9 的 agent 自加列舉與括號、「路徑註記」段（與本檔搬遷對照重複）。
+skills\game-fix\CHANGELOG.md:120:- 2026-11-22 simply-check 第 22 輪（1 項）：階段 A 刪「事實段、各專案 STATE.md」讀取指示。
+skills\game-fix\CHANGELOG.md:121:- 2026-11-22 simply-check 第 23 輪（3 項）：規則 11 記錄處改「專案常駐文件」、步驟 2 引入 10-18 使用者原話、刪檔案地圖 history 列。
+skills\game-fix\CHANGELOG.md:122:- 2026-11-22 simply-check 第 24 輪（8 項）：規則 2／8(a)／8(b)／13 與步驟 3／6A／9／10 的 agent 自加細節與重複句刪除或改引使用者原話。
+skills\game-fix\CHANGELOG.md:123:- 2026-11-22 simply-check 第 25 輪（no，10 項）：規則 8(a) 改引使用者原話（08-23、11-01）；刪適用範圍重複 bullet、流程表空的「預期結果／判準」欄、6A「不改」、階段 A「後續 item 已處理」、「再問一次」、「（換假設、換做法）」、檔案地圖內容摘要；步驟 10 改指規則 13；收尾判準欄改「—」。SKILL.md 75 行。
+skills\game-fix\CHANGELOG.md:124:- 2026-11-22 simply-check 第 26 輪（no，11 項）：刪適用範圍整節與檔案地圖整節；步驟 3 改「依規則 6」、6A 改「依規則 12 問使用者」；規則 11、階段 B、收尾改只指向規則 12；刪規則 8 標題括號、步驟 9「Detail」、「其他專案一律不讀」、盤點表欄位清單、收尾總表內容清單；`--all` 限制兩句併一。
+skills\game-fix\CHANGELOG.md:125:- 2026-11-22 simply-check 第 27 輪（no，18 項）：刪「不改 command」、規則 11 記錄處與「依規則 12 問」、步驟 3／9／10 重複、6A「既有程式碼→問」、階段 A／B 封存字樣、規則 8(a)「排隊中的」、誤引的 11-16 與重複的「本輪不動」bullet；規則 12 改引 11-17 原話；規則 10 只留 11-12 原話。SKILL.md 61 行。
+skills\game-fix\CHANGELOG.md:126:- 2026-11-22 simply-check 第 28 輪（no，7 項）：步驟 6「回 3」改「回頭」；步驟 2 併入步驟 4；刪 `--all` 表判準欄；規則 11 ① 刪封存括號；規則 10 刪「放棄」；刪最基礎運作想法「起因」括號與「三個階段依序做」。SKILL.md 60 行。
+skills\game-fix\CHANGELOG.md:127:- 2026-11-22 simply-check 第 29 輪（yes，SIMPLY PASS）：SKILL.md 60 行，每條限制皆有 requirements-raw.md 出處；檢查員觀察（不構成偏差）：6A dup-check 路徑、`--all` 專案判定括號、步驟 7「依規則 14」指標、編號缺口。
+skills\game-fix\CHANGELOG.md:130:- 新增規則 18：動到的多步驟函式一律轉成 state flow（FLOW + run_flow）。出處：history/requirements-raw.md 2026-12-01 節。simply-check no：刪「或新建」「單跑驗證必須 FLOW 版」「沒轉不算完成」「沒動到不轉」（無原話或與規則 7／「動到的」重複），指標改指實際標題；SPEC 補第 18 列。
+skills\game-fix\CHANGELOG.md:134:- 規則 19 刪除 grep 盤點句（simply-check 第 2 輪 no：無原話出處，規則 10 已涵蓋）；第 3 輪 yes。
+skills\game-fix\SKILL.md:16:內容見 slash command `/initiative`（`commands/initiative.md`，即 `~/.claude/commands/initiative.md`），**開工前先讀該檔並照做，每次 `AskUserQuestion` 提問前與收尾前依該檔自檢**（2026-12-01 使用者：「用 /initiative審核你的做法」「為什麼你問我之前的修法沒有用/initiative審核過」「原本我預期 game-fix本來就該有，只是不知道為什麼沒跑到」）。
+skills\game-fix\SKILL.md:24:[Omitted long matching line]
+skills\game-fix\SKILL.md:28:11. **`XxxNew` 接入主流程不是終點，要走「晉升收尾」**（2026-11-16 使用者要求）。接入當天起，該函式進入觀察期。判準：**連續 5 個排程日**（每週／每月才跑的功能：連續 2 次實際執行）live 都看到該功能的確認事件，才算驗證完成。驗證完成後做三件事：①舊版函式移除；②新函式正名；③測試內容從主流程拿掉。
+skills\game-fix\SKILL.md:32:15. **給修法或方案時，每個限制、門檻、條件都要能指出使用者原話或 SPEC 出處，指不出來的就刪掉，不加進建議**（2026-11-24 使用者：「這個修復建議也很奇怪，多了很多多餘的限制，不加樣版圖之類的，這種agent自己額外加的限制應該simply-check要擋下來吧？」「把這一項寫進game-fix」）。
+skills\game-fix\SKILL.md:45:| 3 | 設計改動時，動到的多步驟函式依規則 18。**改完程式後跑 `<LEGACY-BACKUP-REPO>\work-script\sikulix-flow-check\flow-check.ps1 -Path <X>.py -Baseline <快照 X.py>`**，列出動到的函式與 RunFlow 有無（2026-12-11 使用者答 AskUserQuestion「state flow 規則一再漏做」：「加script檢查」）（2026-12-06 使用者答 AskUserQuestion「加指向（建議）」；起因：擬修法時漏掉規則 18，使用者：「這種流程類的不是說要用 STATE FLOW 處理嗎？」） |
+skills\game-fix\history\requirements-raw.md:82:以下為 `/simply-check` 檢查 game-fix 後，使用者對各項無出處限制的裁示（AskUserQuestion 答覆原話）：
+skills\game-fix\history\requirements-raw.md:97:（觸發：`/simply-check` 對 game-fix SKILL.md 回 `SIMPLY FAIL`。）
+skills\game-fix\history\requirements-raw.md:101:以下原話在 `/simply-check` 第二次回 `SIMPLY FAIL` 後，依使用者「先找」的指示從歷史對話逐字找回，作為對應規則的出處。
+skills\game-fix\history\requirements-raw.md:123:**2026-11-11（AskUserQuestion 答覆，規則 6 接入主流程／規則 8 封存）**
+skills\game-fix\history\requirements-raw.md:183:**2026-11-22（`/simply-check` 第二次 FAIL 後，使用者原話「先找 / 找不到 ASK 口語化問我」；以下為 AskUserQuestion 答覆）**
+skills\game-fix\history\requirements-raw.md:193:**2026-11-22（第三次 `/simply-check` 後再找回的原話，補登）**
+skills\game-fix\history\requirements-raw.md:300:- 處理：規則 12⑤「連續呼叫到問完」已是現行寫法；SKILL.md 無「最多 4 題」殘留。simply-check 迴圈改為：要求 subagent 窮舉全部 deviation，題目收齊後連續呼叫 AskUserQuestion 一次問完。memory `feedback_use_ask_tool_for_questions` 已補。
+skills\game-fix\history\requirements-raw.md:302:**2026-11-22（第十三輪 `/simply-check` FAIL 後，AskUserQuestion 一次問完三題；答覆 verbatim）**
+skills\game-fix\history\requirements-raw.md:308:**2026-11-22（第十四輪 `/simply-check` FAIL 後，我在使用者歷史打字原話中找到的出處，verbatim）**
+skills\game-fix\history\requirements-raw.md:327:## 2026-11-22 simply-check 第 15 輪（10 項 deviation）
+skills\game-fix\history\requirements-raw.md:341:## 2026-11-22 simply-check 第 16 輪（6 項 deviation，皆找不到使用者原話，依「能刪的一次刪完」處理，未另問）
+skills\game-fix\history\requirements-raw.md:349:## 2026-11-22 simply-check 第 17 輪（4 項 deviation，皆找不到使用者原話，依「能刪的一次刪完」處理，未另問）
+skills\game-fix\history\requirements-raw.md:355:## 2026-11-22 simply-check 第 18 輪（10 項 deviation；先搜轉錄檔 user_msgs／ask_answers，「近幾日」「回報現況」「不穿插動手」皆無使用者原話，依「能刪的一次刪完」「重複→全部合併、只留一處」處理，未另問）
+skills\game-fix\history\requirements-raw.md:367:## 2026-11-22 simply-check 第 19 輪（4 項 deviation；皆無逐字使用者原話，依「能刪的一次刪完」處理，未另問）
+skills\game-fix\history\requirements-raw.md:373:## 2026-11-22 simply-check 第 20 輪（14 項 + 目標檔外 2 處；皆無逐字使用者原話或為重複，依「能刪的一次刪完」「重複→合併只留一處」處理，未另問）
+skills\game-fix\history\requirements-raw.md:385:## 2026-11-22 simply-check 第 21 輪（6 項＋1 項弱出處；user_msgs／ask_answers 搜尋皆無使用者原話，依「能刪的一次刪完」「重複→合併只留一處」處理，未另問）
+skills\game-fix\history\requirements-raw.md:395:## 2026-11-22 simply-check 第 22 輪（1 項；user_msgs／ask_answers 搜尋無使用者原話，直接刪）
+skills\game-fix\history\requirements-raw.md:398:## 2026-11-22 simply-check 第 23 輪（3 項）
+skills\game-fix\history\requirements-raw.md:403:## 2026-11-22 simply-check 第 24 輪（8 項；皆無使用者原話，依「能刪的一次刪完」「重複→合併只留一處」處理，未另問）
+skills\game-fix\history\requirements-raw.md:413:## 2026-11-22 simply-check 第 25 輪（答案 no，10 項）處理記錄
+skills\game-fix\history\requirements-raw.md:417:## 2026-11-22 simply-check 第 26 輪（答案 no，11 項）處理記錄
+skills\game-fix\history\requirements-raw.md:420:## 2026-11-22 simply-check 第 27 輪（答案 no，18 項）處理記錄
+skills\game-fix\history\requirements-raw.md:424:## 2026-11-22 simply-check 第 28 輪（答案 no，7 項）處理記錄
+skills\game-fix\history\requirements-raw.md:428:## 2026-11-22 simply-check 第 30 輪（references 逐條口語詢問，使用者逐條裁示）
+skills\game-fix\history\requirements-raw.md:434:- 2026-11-22 simply-check 逐條詢問第 9 條：問「限時活動週四更新日慣例＋邊界與禁止事項」，使用者原話「這個東西要記在遊戲的專案不是記在 game-fix」→ 已從 sop-nikke-limited-event-recapture.md 刪除兩段（規則已存在 nikke/agent/AGENT.md 3a）。
+skills\game-fix\history\requirements-raw.md:448:- 2026-11-22 第 23 條：sop-run-validate 邊界「測試腳本殘留用完必清」與第 16 條重複，使用者原話「重點是要清，然後game-fix 要通過 simply-check」→ 只保留 sop-template-recapture 那一條（來源第 16 條），此處刪重複。
+skills\game-fix\history\requirements-raw.md:461:- 查證：「改完回步驟 4 重跑」「抽取後該函式重跑仍成功」原本在步驟 6A，第 15 輪 simply-check 因找不到使用者原話被刪（見上「第 15 輪」）。
+skills\game-fix\history\requirements-raw.md:463:- 使用者裁示（2026-11-22，回答是否補規則）：「你先擬出可以通過 simply-check 的方法，需要裁示再口語化 ASK 問我／把上面這個做法慣例紀錄到專案／做之後處理的根據」。→ 之後處理 game-fix 規則：先自己擬出能通過 simply-check 的做法（每條限制指到使用者原話、不加自創細節），確實需要使用者裁示才用 AskUserQuestion 口語化問。
+skills\game-fix\history\requirements-raw.md:465:- 使用者 2026-11-22：「Game-fix修改過後還需要通過 /simply-check 才能算完成」→ 記入專案 AGENT.md 第 5 點；SKILL.md 規則 7 新增句尚未通過 simply-check 前不算完成。
+skills\game-fix\history\requirements-raw.md:469:處理：照這句已把我依「一次刪完」改過的 fix-flow-details.md、sop-known-good-snapshot.md、sop-run-validate.md、sop-template-recapture.md、SKILL.md 規則 12 還原成改前原樣。之後 simply-check 列出的每一條無出處限制，一次一條用 AskUserQuestion 口語詢問，使用者答了才改。
+skills\game-fix\history\requirements-raw.md:472:使用者原話（回答「取鎖規定怎麼處理」時）：「前面我的要求幫我整理一個 game-fix-maintain-check 的的檢查，第一項先是已經有寫在專案的通過simply-check檢查，然後第三個要檢查結束要放鎖，第二個檢查結束要exitApp」
+skills\game-fix\history\requirements-raw.md:473:處理：新增 `commands/game-fix-maintain-check.md`（同步到 `~/.claude/commands/`），三項：1 已通過 simply-check、2 結束有 ExitAPP、3 結束有放鎖。「取鎖規定」那段（sop-template-recapture 21–27 行）與骨架 `finally` 放鎖的處理，使用者尚未給選項，維持現狀。
+skills\game-fix\history\requirements-raw.md:495:2026-11-22 處理 simply-check 第五輪清單第 3 項：使用者答「搬到專案記錄（建議）」。原問題：fix-flow-details.md「已知環境雷」7 行找不到原話，建議搬到專案記錄、從 skill 拿掉。處理：內容搬到 runtime/PROCESS_LOG.md「已知環境雷」節，skill 該段刪除。
+skills\game-fix\history\requirements-raw.md:499:2026-11-22 第五輪清單第 7、8 項（情境 A、B）：使用者答「沒有前因後果我沒辦法判斷」；補前因後果後答「老skill也要統整到game-fix然後刪除，讓狀況變單純」。處理見 items/todo-simply-check-not-passed-20261122.md。
+skills\game-fix\history\requirements-raw.md:511:- 2026-11-22 第 6 輪 simply-check FAIL 後，使用者：「你這樣一直停下來等我輸入，不符合我的期待」。據此不再逐群詢問，直接依已有裁示處理：fix-flow-details 改為直接關（對應原話「明明都直接關超多次了還在那邊假客氣」）；sop-template-recapture 刪 semaphore 殘留、§6.2、案例 B、裁圖腳本、XxxEndDate；patterns-and-methods 只留使用者原話；game-log-review 刪「待裁示」三段、「裁示結果」記錄、checklist 11 組、截圖數字。被刪內容原文搬到 runtime/PROCESS_LOG.md。
+skills\game-fix\history\requirements-raw.md:513:## 2026-11-22 補錄：patterns-and-methods.md 內使用者原話（逐字，供 simply-check 對照出處）
+skills\game-fix\history\requirements-raw.md:535:- 2026-11-22 使用者：「把這個積極度通則建立一個slash command 方便你往後又犯這個毛病我方便提醒，建立好之後game-fix這邊改用連結過去讀 command內容」。處理：新建 `commands/initiative.md`（含 live 副本），SKILL.md「積極度通則」改為連結到該指令。
+skills\game-fix\history\requirements-raw.md:538:"調整做事方針態度"」。處理：`commands/initiative.md` 開頭明寫用途為「調整做事方針態度」。
+skills\game-fix\history\requirements-raw.md:540:- 2026-11-23 使用者針對「空白禮物盒清單要不要比 14 分鐘更早走復原重試」的建議（先量基線再訂門檻）指出：「game-fix 裡面應該之前有個規定不要在等待時間跟 timeout 上面繞著處理的要求」「在問題解決的手法，我記得有要求要正面在運作前期解決問題讓步驟更精準而不是努力在事後補救」，要求確認 /game-fix 和 /initiative 有沒有寫；查證後只在 references（方法論 3）與本檔 2026-11-18 原話，沒成為規則；使用者答「寫進去」。處理：兩條方針（2026-09-17、2026-11-18 原話）寫進 `commands/initiative.md`（含收尾自檢一項），live 副本同步。
+skills\game-fix\history\requirements-raw.md:542:- 2026-11-23 使用者：「在 /game-log-review 的時候給方案也要經過 /initiative ，剛剛的建議其實是 review 過程給的／或者是給建議前經過 /game-fix 好像更好」。處理：選 /game-fix（它已連到 /initiative，一併涵蓋規則 10、方法論 3），`commands/game-log-review.md` 加規則 4，live 副本同步。
+skills\game-fix\history\requirements-raw.md:546:- 2026-11-24 使用者（看 Pokecard session 的修復建議截圖：「新函式、舊的保留；沿用 ListSnap/ListMoved，不加時間門檻、不加新樣板圖；失敗樣本離線全判為沒捲動」「連續 2 圈」）：「這個修復建議也很奇怪，多了很多多餘的限制，不加樣版圖之類的，這種agent自己額外加的限制應該simply-check要擋下來吧？」；我答：simply-check 只檢查檔案內規則，擋不到即時建議，建議把標準用在建議上；使用者：「把這一項寫進game-fix」。處理：SKILL.md 加硬性規則 15，SPEC-game-fix.md 規則表加第 15 列，live 同步。
+skills\game-fix\history\requirements-raw.md:548:- 2026-11-24 `/simply-check game-fix` 第 20 輪 FAIL：規則 12 ⑥「建議選項放第一個」無使用者原話（11-22 原話只要求查過往記錄與現況、給建議、不草草結案）。處理：刪該句，不新增機制。規則 15 本身該輪通過。
+skills\game-fix\history\requirements-raw.md:550:- 2026-11-24 使用者（規則 15 寫進 game-fix 後）：「也寫進log review，不是直接寫內容，而是連到simply-check」。處理：`commands/game-log-review.md` 加規則 6，只連到 skill `simply-check`，不重寫內容；live 副本同步。
+skills\game-fix\history\requirements-raw.md:552:## 2026-11-24 /initiative 加「不找理由跳過審查」
+skills\game-fix\history\requirements-raw.md:553:- 起因：我把 SPEC-game-log-review.md 改成新版後，自己判斷「只是整理已通過的規則」而沒跑 simply-check。
+skills\game-fix\history\requirements-raw.md:554:- 使用者原話：「要跑simply-check，不要找理由跳過審查」；接著：「在 /initiative 裡面加上避免找理由跳過審查的行為方向要求」。
+skills\game-fix\history\requirements-raw.md:555:- 處理：`commands/initiative.md`（及 live 副本）加一段，附原話。我補跑 simply-check 後發現 SPEC 有 5 處無出處／行號偏差，已修並通過。
+skills\game-fix\history\requirements-raw.md:564:- 使用者答「單跑測試期間要持續看管…要加規則嗎？」：「用 /initiative 方針處理，還有疑問再問我」。處理：不加規則；依 /initiative 自己處理。
+skills\game-fix\history\requirements-raw.md:574:- 2026-12-01 使用者（Nikke session 轉達 simply-check 時）：「state flow是我要求的」；「有問題口語化ASK問我」。
+skills\game-fix\history\requirements-raw.md:584:## 2026-12-01 提問前要用 /initiative 審核（Nikke session 轉述使用者原話，item `todo-ask-before-initiative-audit-of-fix-20261201.md` 第 6、13 行）
+skills\game-fix\history\requirements-raw.md:585:- 使用者：「用 /initiative審核你的做法」
+skills\game-fix\history\requirements-raw.md:586:- 使用者：「為什麼你問我之前的修法沒有用/initiative審核過」
+skills\game-fix\history\requirements-raw.md:606:- 使用者（答 AskUserQuestion）：「用 /initiative 檢查你的建議，你應該可以做得更好」
+skills\game-fix\history\requirements-raw.md:636:- 12-11 AskUserQuestion（state flow 規則一再漏做，是否在第 3 列加「逐支列進 item＋FLOW 狀態表」）：使用者答「加script檢查」。處理：新增 `work-script/sikulix-flow-check/flow-check.ps1`（與快照比對，列動到的函式與 run_flow 有無，只讀、不設通過門檻），SKILL.md 流程表第 3 列指向該腳本。
+skills\game-fix\history\requirements-raw.md:639:- 「我幾乎每天都跑game-fix, 可是你的觀察中跟實跑item都沒進度 /initiative」
+skills\game-fix\history\requirements-raw.md:644:- 12-11 使用者（針對我提議「登記成 user-deferred／等下一次自然事件」）：「用 /initiative 檢查你的提議\n就我看來依照你的提議\n這些 item 永遠都不可能完成」→ 處理：8 個未登記 item 逐一給可驗證的完成條件；規則類 item 以規則在位（grep 確認）結案，改碼類加觀察檢查宣告；`user-deferred` 只在使用者自己說本輪可跳過時才用。
+project\repeatable\game-automation\game-fix\README.md:4:description: "game-fix SKILL（修正 Nikke/GF2/PokeCard 函式的標準流程）本身的長期維護專案——references 規則清理、simply-check 通過、使用者裁示記錄。只管 SKILL 文件層；各遊戲腳本見 ../nikke ../gf2 ../pokecard。"
+project\repeatable\game-automation\game-fix\README.md:11:- 讓 game-fix 通過 `/simply-check`：每條限制都能指到使用者原話（出處限 game-fix 自己的 history/requirements-raw.md）。
+project\repeatable\game-automation\game-fix\SPEC-game-fix.md:12:通則本文在 slash command `/initiative`（`commands/initiative.md`），SKILL.md「積極度通則」只連結過去讀：卡關自己查證、補資訊、給建議，不放過不草草結案；規則沒涵蓋的情況照此判斷；每次 `AskUserQuestion` 提問前與收尾前自檢有無只記錄或放過而未解決的卡關點。出處：使用者 2026-11-22 原話（requirements-raw.md 530-538 行）；「每次提問前」時點為 2026-12-01 三句原話（requirements-raw.md 584-588 行）。
+project\repeatable\game-automation\game-fix\SPEC-game-fix.md:22:| 6 | 下 `/game-fix` 即授權改碼（不改時使用者用 `/game-log-review`）；試新點子另建 `XxxNew`；`XxxNew` 實跑成功直接接進主流程不再問；轉 state flow 也是另建 `XxxNew`；接入主流程前改動要先經 /initiative 自檢與 simply-check | 2026-10-22、2026-11-16、2026-12-01、2026-12-09、2026-12-11 |
+project\repeatable\game-automation\game-fix\SPEC-game-fix.md:36:0 known-good 快照 → 1 開頭先跑 `/game-log-review`（2026-12-11 使用者要求） → 3 改完程式後跑 `work-script/sikulix-flow-check/flow-check.ps1`（2026-12-11 使用者答「加script檢查」） → 4 單跑該函式 → 6 沒成功回頭改、自己迴圈到實跑成功 → 6A 重複片段檢查 → 7 跑完 `ExitAPP()`（依規則 8(c)）→ 8 拿掉測試碼 → 9 清測試截圖與測試在遠端機開出的東西（2026-12-02「這個不應該殘留／Game-fix應該有要求處理乾淨」，requirements-raw.md 2026-12-02「遠端殘留」節）→ 10 不談 git／commit。
+project\repeatable\game-automation\game-fix\SPEC-game-fix.md:44:使用者 2026-11-22：「Game-fix修改過後還需要通過 /simply-check 才能算完成」。檢查項目：
+project\repeatable\game-automation\game-fix\SPEC-game-fix.md:46:使用者 2026-11-22 原話：「前面我的要求幫我整理一個 game-fix-maintain-check 的的檢查，第一項先是已經有寫在專案的通過simply-check檢查，然後第三個要檢查結束要放鎖，第二個檢查結束要exitApp」；第 4 項：「也加到檢查」。2026-11-22 又裁示：「把 game-fix-maintain-check 刪除／把該規定的事項記錄到SPEC」——獨立指令已刪（封存在 `<NAS-SMB>\OldData\commands-retired\`），四項改以本節為準。
+project\repeatable\game-automation\game-fix\SPEC-game-fix.md:48:1. 已通過 `/simply-check game-fix`
+project\repeatable\game-automation\game-fix\SPEC-game-fix.md:55:- **simply-check 第 5 輪 FAIL 的 13 項＋game-log-review 項已逐項處理完（2026-11-22）**：無原話的整段已搬到 `runtime/PROCESS_LOG.md`（或 nikke 專案 `runtime/limited-event-recapture-SOP.md`），老 skill 已刪並封存。`/simply-check game-fix` 已通過（2026-12-01 規則整併後複驗）；各輪結果記在 `items/todo-simply-check-not-passed-20261122.md`。
+project\repeatable\game-automation\game-fix\SPEC-game-log-review.md:24:| 5 | 給方案或建議前先載入 skill `game-fix`（含連到 `/initiative`） | 542 |
+project\repeatable\game-automation\game-fix\SPEC-game-log-review.md:25:| 6 | 給修法或方案時依 skill `simply-check` 的標準自檢 | 546、550（範圍「修法或方案」同 SKILL.md 規則 15 的脈絡） |
+project\repeatable\game-automation\game-fix\SPEC-game-log-review.md:32:用 `/simply-check`。
+project\repeatable\game-automation\game-fix\SPEC.md:28:- 先自己擬出能過 simply-check 的做法；確實需要裁示才 `AskUserQuestion`，一次一條、口語化（使用者 2026-11-22：「你先擬出可以通過 simply-check 的方法，需要裁示再口語化 ASK 問我」）。不要對同一段重複問。
+project\repeatable\game-automation\game-fix\SPEC.md:31:- 修改後要通過 `/simply-check` 才算完成（使用者 2026-11-22）；`/game-fix` 的逐項完成檢查見 `SPEC-game-fix.md` 第 4 節。
+project\repeatable\game-automation\game-fix\STATE.md:16:- 已逐條詢問並套用第 9–31 條裁示，見 requirements-raw.md 與 CHANGELOG.md「simply-check 第三輪」。
+project\repeatable\game-automation\game-fix\STATE.md:24:- 2026-11-27 文件層已完成（各 item 內有完成／已解決行）：simply-check-references、game-log-review-clean、rule2-no-verbatim-source、simply-check-not-passed、all-mode-skipped-efficiency（規則側）、fixed-claim-without-rerun（規則側，行為待真實 /game-fix 觀察）。仍待真實使用觀察：realtime-suggestion-unsourced-limits、log-review-suggestion-tuned-timeout。
+project\repeatable\game-automation\game-fix\STATE.md:25:- 2026-11-27 已封存到 NAS `OldData\game-fix\game-fix-items-resolved\`（均已有完成／已解決紀錄）：simply-check-not-passed、simply-check-references、simply-check-source-scope、game-log-review-clean、rule2-no-verbatim-source、spec-date-quote-missing、spec-stale-rows、new-records-not-simply-checked、workflow-backup-pull-failed。
+project\repeatable\game-automation\game-fix\STATE.md:26:- 2026-11-27 simply-check game-fix SKILL／SPEC：yes（規則 17 改為「專案常駐文件」；cross-project-item-scope 規則側完成）。
+project\repeatable\game-automation\game-fix\STATE.md:35:- 2026-12-05 補記 12-04 重犯（提問前沒用 /initiative）：[done-ask-before-initiative-audit-of-fix-20261201.md](items/done-ask-before-initiative-audit-of-fix-20261201.md)；無出處限制的 12-04 重犯原已記在 [todo-realtime-suggestion-unsourced-limits-20261124.md](items/todo-realtime-suggestion-unsourced-limits-20261124.md)。
+project\repeatable\game-automation\game-fix\STATE.md:37:- 2026-12-13 結案 4 個機制 item（verify-only、start-with-game-log-review、ask-before-initiative：規則在位；all-mode 效率 item：已觀察到，Nikke 晉升前置移到 nikke speedup item）。game-fix 目前無未結 item。
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:82:以下為 `/simply-check` 檢查 game-fix 後，使用者對各項無出處限制的裁示（AskUserQuestion 答覆原話）：
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:97:（觸發：`/simply-check` 對 game-fix SKILL.md 回 `SIMPLY FAIL`。）
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:101:以下原話在 `/simply-check` 第二次回 `SIMPLY FAIL` 後，依使用者「先找」的指示從歷史對話逐字找回，作為對應規則的出處。
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:123:**2026-11-11（AskUserQuestion 答覆，規則 6 接入主流程／規則 8 封存）**
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:183:**2026-11-22（`/simply-check` 第二次 FAIL 後，使用者原話「先找 / 找不到 ASK 口語化問我」；以下為 AskUserQuestion 答覆）**
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:193:**2026-11-22（第三次 `/simply-check` 後再找回的原話，補登）**
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:300:- 處理：規則 12⑤「連續呼叫到問完」已是現行寫法；SKILL.md 無「最多 4 題」殘留。simply-check 迴圈改為：要求 subagent 窮舉全部 deviation，題目收齊後連續呼叫 AskUserQuestion 一次問完。memory `feedback_use_ask_tool_for_questions` 已補。
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:302:**2026-11-22（第十三輪 `/simply-check` FAIL 後，AskUserQuestion 一次問完三題；答覆 verbatim）**
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:308:**2026-11-22（第十四輪 `/simply-check` FAIL 後，我在使用者歷史打字原話中找到的出處，verbatim）**
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:327:## 2026-11-22 simply-check 第 15 輪（10 項 deviation）
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:341:## 2026-11-22 simply-check 第 16 輪（6 項 deviation，皆找不到使用者原話，依「能刪的一次刪完」處理，未另問）
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:349:## 2026-11-22 simply-check 第 17 輪（4 項 deviation，皆找不到使用者原話，依「能刪的一次刪完」處理，未另問）
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:355:## 2026-11-22 simply-check 第 18 輪（10 項 deviation；先搜轉錄檔 user_msgs／ask_answers，「近幾日」「回報現況」「不穿插動手」皆無使用者原話，依「能刪的一次刪完」「重複→全部合併、只留一處」處理，未另問）
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:367:## 2026-11-22 simply-check 第 19 輪（4 項 deviation；皆無逐字使用者原話，依「能刪的一次刪完」處理，未另問）
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:373:## 2026-11-22 simply-check 第 20 輪（14 項 + 目標檔外 2 處；皆無逐字使用者原話或為重複，依「能刪的一次刪完」「重複→合併只留一處」處理，未另問）
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:385:## 2026-11-22 simply-check 第 21 輪（6 項＋1 項弱出處；user_msgs／ask_answers 搜尋皆無使用者原話，依「能刪的一次刪完」「重複→合併只留一處」處理，未另問）
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:395:## 2026-11-22 simply-check 第 22 輪（1 項；user_msgs／ask_answers 搜尋無使用者原話，直接刪）
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:398:## 2026-11-22 simply-check 第 23 輪（3 項）
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:403:## 2026-11-22 simply-check 第 24 輪（8 項；皆無使用者原話，依「能刪的一次刪完」「重複→合併只留一處」處理，未另問）
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:413:## 2026-11-22 simply-check 第 25 輪（答案 no，10 項）處理記錄
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:417:## 2026-11-22 simply-check 第 26 輪（答案 no，11 項）處理記錄
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:420:## 2026-11-22 simply-check 第 27 輪（答案 no，18 項）處理記錄
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:424:## 2026-11-22 simply-check 第 28 輪（答案 no，7 項）處理記錄
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:428:## 2026-11-22 simply-check 第 30 輪（references 逐條口語詢問，使用者逐條裁示）
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:434:- 2026-11-22 simply-check 逐條詢問第 9 條：問「限時活動週四更新日慣例＋邊界與禁止事項」，使用者原話「這個東西要記在遊戲的專案不是記在 game-fix」→ 已從 sop-nikke-limited-event-recapture.md 刪除兩段（規則已存在 nikke/agent/AGENT.md 3a）。
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:448:- 2026-11-22 第 23 條：sop-run-validate 邊界「測試腳本殘留用完必清」與第 16 條重複，使用者原話「重點是要清，然後game-fix 要通過 simply-check」→ 只保留 sop-template-recapture 那一條（來源第 16 條），此處刪重複。
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:465:> 把 simply-check 還沒通過這件事情也記錄成 item
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:472:> 你先擬出可以通過 simply-check 的方法，需要裁示再口語化 ASK 問我
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:484:> Game-fix修改過後還需要通過 /simply-check 才能算完成（2026-11-22）
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:492:前面我的要求幫我整理一個 game-fix-maintain-check 的的檢查，第一項先是已經有寫在專案的通過simply-check檢查，然後第三個要檢查結束要放鎖，第二個檢查結束要exitApp
+project\repeatable\game-automation\game-fix\USER-PROMPT.md:522:- 「記得你的處理要經過 /initiative 和 /simply-check／前一次改壞是不是沒檢查」
+project\repeatable\game-automation\game-fix\agent\AGENT.md:4:2. 處理規則時先自己擬出能通過 simply-check 的做法（每條限制指到使用者原話、不加自創細節）；確實需要使用者裁示才用 AskUserQuestion 口語詢問，一次一條；答案立刻套用並記進 requirements-raw.md（含原話）。（使用者 2026-11-22：「你先擬出可以通過 simply-check 的方法，需要裁示再口語化 ASK 問我」）
+project\repeatable\game-automation\game-fix\agent\AGENT.md:7:5. game-fix 修改過後還需要通過 `/simply-check` 才能算完成（使用者 2026-11-22：「Game-fix修改過後還需要通過 /simply-check 才能算完成」）。全部處理完用 `/simply-check game-fix` 重跑（全新唯讀子代理，出處限 game-fix 自己的 history），逐字回報答案行與 PASS/FAIL。
+project\repeatable\game-automation\game-fix\items\done-2026-11-27-fix-details-must-persist-to-resident-docs.md:3:**狀態**：處理中（五個專案骨架已建、simply-check yes；只差確認事件）
+project\repeatable\game-automation\game-fix\items\done-2026-11-27-fix-details-must-persist-to-resident-docs.md:15:- 規則 17 文字精簡到只留使用者原話意思；`/simply-check` 跑 6 次，前 5 次 no（無出處的限制：晉升替代條件、刪完再確認、樣板必須含數字、改字的原話等，均已刪除或改回逐字），第 6 次 `simply-1 | yes | deviation: 無`。
+project\repeatable\game-automation\game-fix\items\done-2026-11-27-fix-details-must-persist-to-resident-docs.md:20:- 2026-11-27 後續：simply-check 指出規則 17 寫死檔名 `runtime/OPERATION-DETAILS.md` 無使用者原話，已改成「專案常駐文件（規則 13）」（SKILL.md、SPEC 第 17 列）；重跑 `simply-1 | yes | deviation: 無`。各專案的 OPERATION-DETAILS.md 檔本身保留。
+project\repeatable\game-automation\game-fix\items\done-all-mode-deferred-due-item-and-never-started-20261211.md:59:4. 限制與出處：延後字眼清單、「頭 5 行」兩處是我加的實作細節，非使用者原話，simply-check 若要求要有出處，需刪或改成更簡的判斷；接入前必須跑 /simply-check（12-11 使用者：「記得你的處理要經過 /initiative 和 /simply-check」）。
+project\repeatable\game-automation\game-fix\items\done-all-mode-deferred-due-item-and-never-started-20261211.md:62:**simply-check（2026-12-11，fresh subagent）第 1 輪**：`simply-1 | no`。無出處者：①延後字眼清單 ②只看前 5 行 ③標題抽取 2~20 字的 key 規則（與前兩項可併成「問題提到到期 item 即擋」）；A 帳本的「效率 item 非 advanced/closed → FAIL」「closed 必附證據」「observing 須宣告」超出原話（只有 `-UserQuote` 有出處）；C 的「到期必做」與 B 是同一判斷寫兩份，且使用者原話只管「觀察中 item」。
+project\repeatable\game-automation\game-fix\items\done-all-mode-deferred-due-item-and-never-started-20261211.md:64:**修訂後建議**：只做 B（精簡版）。擋不到「默默略過」的漏洞維持記錄、觀察是否再發生。待 simply-check 第 2 輪複驗。
+project\repeatable\game-automation\game-fix\items\done-all-mode-deferred-due-item-and-never-started-20261211.md:68:- 交接給處理的 session：建議方向＝精簡版 B（PreToolUse AskUserQuestion hook，草稿 `<USER-HOME>\AppData\Local\Temp\claude\s\268566942087\scratchpad\draft-block-defer-due-ask.ps1`，scratchpad 可能被清，內容已描述於上方）；接入前先跑 simply-check 第 2 輪複驗。`all-gate.ps1` 目前沒接進 `/game-fix --all`。
+project\repeatable\game-automation\game-fix\items\done-all-mode-skipped-efficiency-longterm-item-20261122.md:11:- 現行 `skills/game-fix/SKILL.md` 與 `--all` 相關的只有一句：「留在本輪的 item 不得不動，除非有使用者明確裁示『本輪不用動』」（SKILL.md:57）。「長期 item 每輪必須推進」這句不在 SKILL.md（`grep` 推進／長期 無命中）；CHANGELOG 記 2026-11-22 第三次 simply-check 後「長期 item 句改引使用者 11-16 原話」，現行檔內沒有該句。要求只存在於 pokecard 那個 item 的檔頭。
+project\repeatable\game-automation\game-fix\items\done-all-mode-skipped-efficiency-longterm-item-20261122.md:25:- 是否要在 `skills/game-fix/SKILL.md` 的 `--all` 補一句讓 Stage A 與收尾總表每次都列出「長期 item」與本輪推進了什麼（候選；需有使用者原話出處，11-16、11-21 的原話已在 `history/requirements-raw.md`，補了要過 simply-check）。使用者目前只要求「記錄原因」，未裁示補規則。
+project\repeatable\game-automation\game-fix\items\done-all-mode-skipped-efficiency-longterm-item-20261122.md:36:- 2026-11-24 `/game-fix --all pokecard` 本輪：長期效率類 item 本輪沒有新增量測、沒有改任何效率相關程式碼；本輪實際動手的只有兩個 mail_receive 畫面辨識修法（OK 提示框、空白禮物盒清單），都是「在畫面出現當下辨識並復原」，不是調 timeout／時間門檻（依 `/initiative`、規則 15）。兩者都待自然事件，不宣稱效益。本輪狀態表見 `pokecard/items/todo-phase-b-round2-active-plan-20261110.md` 的 2026-11-24 節。
+project\repeatable\game-automation\game-fix\items\done-ankulua-gf-handling-integrate-into-game-fix-20261204.md:40:## 2026-12-04 simply-check
+project\repeatable\game-automation\game-fix\items\done-ankulua-gf-handling-integrate-into-game-fix-20261204.md:47:- simply-check：第一次 `no`（三處重複，當天修掉），複驗 `simply-1 | yes`。
+project\repeatable\game-automation\game-fix\items\done-ankulua-gf-handling-integrate-into-game-fix-20261204.md:50:## 2026-12-11 結案（`/game-fix --all game-fix`，/initiative 自檢後）
+project\repeatable\game-automation\game-fix\items\done-ankulua-gf-handling-integrate-into-game-fix-20261204.md:51:- game-fix 這一側已完成：要做 1～4（sop-ankulua.md、SKILL 指向、指令對照、`--all`／SPEC 專案清單）12-05 完成，simply-check 複驗 `simply-1 | yes`。
+project\repeatable\game-automation\game-fix\items\done-ask-before-initiative-audit-of-fix-20261201.md:1:# todo — 向使用者提問（AskUserQuestion）前，沒有先用 /initiative 審核自己的修法（2026-12-01）
+project\repeatable\game-automation\game-fix\items\done-ask-before-initiative-audit-of-fix-20261201.md:6:- 使用者 12-01 先前已要求「用 /initiative審核你的做法」，12-01 又問「為什麼你問我之前的修法沒有用/initiative審核過」。
+project\repeatable\game-automation\game-fix\items\done-ask-before-initiative-audit-of-fix-20261201.md:7:- 我提問前做的是查 log、截圖、記錄；沒有逐項對照 `/initiative` 的自檢（有沒有只記錄／放過卡關點、有沒有用事後補救或 timeout 代替前期解決）就把題目丟給使用者。這是我做事的問題，不是使用者資訊不足。
+project\repeatable\game-automation\game-fix\items\done-ask-before-initiative-audit-of-fix-20261201.md:10:- 規則 12⑥ 要求提問前先做功課（查過往記錄與現況、附建議與理由）；`/initiative` 要求「收尾前自檢」。兩者都沒有明寫「提問前要對自己的修法跑 /initiative 審核」，所以我沒有把它當成提問前的固定動作。
+project\repeatable\game-automation\game-fix\items\done-ask-before-initiative-audit-of-fix-20261201.md:16:- 提問發生在流程中間（我拿修法選項問使用者的當下）；規則 12⑥ 只寫「先查記錄與現況、附建議與理由」，沒有連到 `/initiative`。所以兩個時間點之間的提問，沒有任何條文要求審核。
+project\repeatable\game-automation\game-fix\items\done-ask-before-initiative-audit-of-fix-20261201.md:17:- `commands/game-fix.md` 沒有出現 `initiative`（grep 無結果）；入口指令只載入 skill，連結只在 SKILL.md 一處。
+project\repeatable\game-automation\game-fix\items\done-ask-before-initiative-audit-of-fix-20261201.md:21:- 長 session 經過壓縮後，開工前讀過的 `/initiative` 內容是否還在我的有效脈絡中：我沒有證據證明或排除。
+project\repeatable\game-automation\game-fix\items\done-ask-before-initiative-audit-of-fix-20261201.md:25:- A. 規則 12⑥ 加一句：每次 `AskUserQuestion` 前，先對自己要附的修法／建議跑 `/initiative` 自檢（出處：使用者 2026-12-01 兩次要求「用 /initiative審核你的做法」「為什麼你問我之前的修法沒有用/initiative審核過」）。
+project\repeatable\game-automation\game-fix\items\done-ask-before-initiative-audit-of-fix-20261201.md:34:- 使用者裁示是否把「提問前先用 /initiative 審核自己的修法」寫進規則 12⑥。
+project\repeatable\game-automation\game-fix\items\done-ask-before-initiative-audit-of-fix-20261201.md:39:- 壓縮後通則是否有效的查證（本 session 實證）：本 session 壓縮後，系統把 /initiative 全文與 game-fix 全文以「先前已載入」附回；但附回的 game-fix 是**載入當時的舊版**（只到規則 14，沒有規則 15–18）。結論：壓縮後通則文字還在，但可能是舊版，所以「提問前」要實際對照 `/initiative`（再讀一次檔）而不是憑記憶；SKILL.md 的新時點正是每次提問前都要做這一步。
+project\repeatable\game-automation\game-fix\items\done-ask-before-initiative-audit-of-fix-20261201.md:40:- 仍不能說：沒有硬性攔截，靠 agent 自己做；確認事件＝下次 `--all` 的 AskUserQuestion 前有跑 /initiative。
+project\repeatable\game-automation\game-fix\items\done-ask-before-initiative-audit-of-fix-20261201.md:43:- `/simply-check game-fix`（fresh 唯讀 subagent，第 2 輪；第 1 輪 `no`＝SPEC §1.5 出處欄指錯位置，已改指 requirements-raw.md 530-538、584-588）：
+project\repeatable\game-automation\game-fix\items\done-ask-before-initiative-audit-of-fix-20261201.md:45:- `/initiative` 自檢：本次沒有只記錄或放過的卡關點（壓縮後舊版問題已查證並寫入上方；simply-check 第 1 輪 no 已當場修掉再複驗）；沒有用 timeout 或事後補救代替前期解決。
+project\repeatable\game-automation\game-fix\items\done-ask-before-initiative-audit-of-fix-20261201.md:46:- 仍待自然事件：下次 `--all` 的 AskUserQuestion 前實際有跑 /initiative 才算確認。
+project\repeatable\game-automation\game-fix\items\done-ask-before-initiative-audit-of-fix-20261201.md:49:- agent 沒先做功課就問「保留次數或拿掉」，使用者回「用 /initiative 檢查你的建議，你應該可以做得更好」（見 `todo-giveup-exit-needs-evidence-not-attempt-count-20261204.md`「事件與處理邏輯」）。
+project\repeatable\game-automation\game-fix\items\done-ask-before-initiative-audit-of-fix-20261201.md:53:- 我在收尾用 AskUserQuestion 式的提問「16 個 item 要等排程跑完，還是本輪先停」，沒有先用 /initiative 自檢；該問題的前提（要親自 live 單跑才算驗證）本身就錯，使用者回：「你要親自動手跑嗎?／沒有要用 log 的方式讓日常排程跑的時候就順便驗證嗎?／為什麼要選一個最耗費我時間和 token 的方法?」
+project\repeatable\game-automation\game-fix\items\done-consolidate-scattered-spec-while-fixing-20261213.md:34:做法 A：game-fix SKILL 規則 13 末尾加一句並附原話；SPEC-game-fix.md 規則 13 列同步；原話寫入 `history/requirements-raw.md`。只加使用者要求的「一併整理好」，上面「要做到的事」裡刪改舊文字那一段沒有原話，未寫成規則。計畫與證據：`plans/game-fix-consolidate-spec/`。本 item 的可驗證完成條件是規則已寫入且 `/simply-check game-fix` 為 yes（已達成）。
+project\repeatable\game-automation\game-fix\items\done-fix-plan-omitted-state-flow-rule18-20261206.md:22:3. 歷史：2026-11-22 使用者因 simply-check 無出處而刪掉流程表步驟 3 的「（state flow 版）」括號（requirements-raw 322），12-01 使用者才把它寫成硬規則 18。規則升格後沒有同時在流程裡留下被執行到的位置，12-01 當天的症狀（「寫了不聽話」）因此會重演。
+project\repeatable\game-automation\game-fix\items\done-fix-plan-omitted-state-flow-rule18-20261206.md:23:4. 我這次的做法（我自己的說明，不是 log 證據）：寫構想時只對照規則 10（逾時重試）與 `/initiative`，沒有把規則清單從頭到尾對一次。
+project\repeatable\game-automation\game-fix\items\done-fix-plan-omitted-state-flow-rule18-20261206.md:32:3. **流程缺口（要使用者裁示，依規則 12 放結尾問）**：在 SKILL.md「流程」表加一個指向規則 18 的位置，讓照流程表做事時一定會走到。建議做法：只加指向（例如「設計改動時，多步驟函式依規則 18」），不加新限制、不加新門檻、不加「沒轉不算完成」之類（那些在 CHANGELOG 第 120 行已因無出處被 simply-check 刪過）。出處：使用者 12-01「怎麼改game-fix你才會聽話」。是否採用、放在哪一列，由使用者決定；SKILL／SPEC 的修改需使用者許可，未問前不動。
+project\repeatable\game-automation\game-fix\items\done-fix-plan-omitted-state-flow-rule18-20261206.md:47:- simply-check 2026-12-06：yes（SKILL.md:24/27/34、SPEC:22,31、使用者原話 12-01、11-22）。
+project\repeatable\game-automation\game-fix\items\done-fix-plan-omitted-state-flow-rule18-20261206.md:58:出處：使用者 12-06「避免下次再犯一樣的錯／不要再漏掉了」、規則 18、`/initiative`「在前期把流程做對，不要事後補救」。
+project\repeatable\game-automation\game-fix\items\done-fix-plan-omitted-state-flow-rule18-20261206.md:60:simply-check 2026-12-08：simply-1 | yes（SKILL.md:12,27,34,35,44、initiative.md:7、使用者 12-06／12-08 原話）。
+project\repeatable\game-automation\game-fix\items\done-fix-plan-omitted-state-flow-rule18-20261206.md:68:- 機制已在位：`work-script\sikulix-flow-check\flow-check.ps1` 存在，game-fix SKILL 流程表第 3 列已寫「寫程式前先跑 flow-check.ps1」，出處為使用者答 AskUserQuestion「加script檢查」（12-11）。本 item 要的「機制，不要再漏」已完成。
+project\repeatable\game-automation\game-fix\items\done-fix-plan-omitted-state-flow-rule18-20261206.md:69:- 本輪沒有新增或修改任何多步驟函式，flow-check 的實際輸出留待 `/game-fix` 下次動多步驟函式時由流程第 3 列自然產生，這屬於流程使用，不是本 item 的未完成項。
+project\repeatable\game-automation\game-fix\items\done-force-break-exit-skips-finish-file-rerun-20261202.md:26:- 規則 19 已寫入 SKILL.md、SPEC-game-fix 第 19 列、CHANGELOG、requirements-raw.md 590-593。simply-check 第 1 輪 yes（備註：grep 盤點動作原話只到「處理規則也要避免以後出現一樣問題」；範圍寫 /game-fix 與 --all 比出處寬）。
+project\repeatable\game-automation\game-fix\items\done-force-break-exit-skips-finish-file-rerun-20261202.md:27:- 範圍已縮成只掛 `--all` 階段 A（與上方「要做」第 3 點一致）。使用者的 ASK 回覆沒有選項，這是依其既有裁示（先自己擬出能通過 simply-check 的做法）採最小範圍；若要改回每次 /game-fix 都掃，使用者再說。
+project\repeatable\game-automation\game-fix\items\done-force-break-exit-skips-finish-file-rerun-20261202.md:29:- simply-check 第 2 輪 no：規則 19 的「--all 階段 A grep force break 盤點」無使用者原話可指，規則 10 已涵蓋。已刪該句，規則 19 只留「視同逾時跳過、依規則 10 處理」；SPEC 第 19 列同步。其他專案的同類出口改由各專案修到相關函式時依規則 10 判斷。待複驗。
+project\repeatable\game-automation\game-fix\items\done-force-break-exit-skips-finish-file-rerun-20261202.md:30:- simply-check 第 3 輪 yes（`simply-1 | yes | deviation: 無`）：規則 19 只剩「視同逾時跳過、依規則 10 處理」，SKILL.md:35 與 SPEC 第 19 列一致。
+project\repeatable\game-automation\game-fix\items\done-game-fix-start-with-game-log-review-20261211.md:24:- simply-check：第 1 輪 no（無出處的「階段 A 沿用結果」已刪），複驗 yes。實際行為待下一次 `/game-fix` 觀察：開頭有沒有先跑 review。
+project\repeatable\game-automation\game-fix\items\done-game-sikulix-index-skill-stale-f7.md:65:- simply-check 第 1 輪 `no`：wiki 該段「game-scheduler SKILL.md 無任何 RebootV4 參照」與 `skills/game-scheduler-index/SKILL.md:91`（仍寫 24/7 常駐）矛盾，且「Watch-RunningProcess 不再過濾」無可查來源。已刪除該兩句、把 wiki 段改成「當時記載＋不採退役」，並把 game-scheduler-index:91 改為 12-06 實測事實。使用者授權依據：12-06「處理item」＋此 item「剩 wiki 端」。
+project\repeatable\game-automation\game-fix\items\done-log-review-started-fixing-20261124.md:31:## 2026-12-04 simply-check
+project\repeatable\game-automation\game-fix\items\done-log-review-started-fixing-20261124.md:39:- `/game-log-review GF2`：提建議前已載入 game-fix／initiative；全程只讀 log、截圖、程式，只寫 items，沒改程式、沒跑遊戲腳本。建議沒有新增逾時或次數限制。
+project\repeatable\game-automation\game-fix\items\done-log-review-started-fixing-20261124.md:48:## 2026-12-11 結案（/initiative 自檢後）
+project\repeatable\game-automation\game-fix\items\done-log-review-suggestion-tuned-timeout-20261123.md:1:# todo — /game-log-review 過程給的建議是「調 timeout 門檻」，未經 game-fix／initiative（2026-11-23）
+project\repeatable\game-automation\game-fix\items\done-log-review-suggestion-tuned-timeout-20261123.md:4:- 2026-11-23 使用者指出：空白禮物盒清單（「領取」灰掉）要不要比 14 分鐘更早復原重試，那個「先量基線再訂門檻」的建議是 `/game-log-review` 過程給的，未經 `/initiative`／`/game-fix`；使用者 2026-09-17 已裁示不要往調 timeout 的方向走（方法論 3）。
+project\repeatable\game-automation\game-fix\items\done-log-review-suggestion-tuned-timeout-20261123.md:5:- 已處理（文件層）：`commands/initiative.md` 加「前期做對、不繞 timeout」與自檢一項；`commands/game-log-review.md` 加規則 4（給方案前先載入 game-fix）；兩者 simply-check 皆 yes。
+project\repeatable\game-automation\game-fix\items\done-log-review-suggestion-tuned-timeout-20261123.md:16:- 空白禮物盒清單部分已移到 `pokecard/items/todo-mail-receive-blank-gift-box-list-grey-claim-20261123.md`；本 item 只剩 game-fix 文件層（已 simply-check 通過）與「下次 `/game-log-review` 實跑確認有先載入 game-fix」。
+project\repeatable\game-automation\game-fix\items\done-log-review-suggestion-tuned-timeout-20261123.md:26:- `/game-log-review GF2`：提建議前已載入 game-fix／initiative；全程只讀 log、截圖、程式，只寫 items，沒改程式、沒跑遊戲腳本。建議沒有新增逾時或次數限制。
+project\repeatable\game-automation\game-fix\items\done-log-review-suggestion-tuned-timeout-20261123.md:32:## 2026-12-11 結案（/initiative 自檢後）
+project\repeatable\game-automation\game-fix\items\done-log-review-suggestion-tuned-timeout-20261123.md:33:- 修法（給方案前載入 game-fix／initiative、依 simply-check 自檢）已是規則：`game-log-review.md:18-19`（規則 5、6，出處 2026-11-23／11-24 使用者原話）。使用者 12-11：「這些 item 永遠都不可能完成」，以規則在位結案。
+project\repeatable\game-automation\game-fix\items\done-realtime-suggestion-unsourced-limits-20261124.md:4:- 2026-11-24 使用者貼 Pokecard session 截圖：random 長跑 wheel 失敗 56 次、約 85 分空轉；建議選項 1 含「新函式、舊的保留／沿用 ListSnap/ListMoved／不加時間門檻、不加新樣板圖／失敗樣本離線全判為沒捲動／連續 2 圈清單沒捲動」。使用者：「多了很多多餘的限制，不加樣版圖之類的，這種agent自己額外加的限制應該simply-check要擋下來吧？」
+project\repeatable\game-automation\game-fix\items\done-realtime-suggestion-unsourced-limits-20261124.md:5:- 我的查證：simply-check 只檢查檔案內規則，擋不到即時建議；「新函式舊的保留」有出處（規則 6），「不加新樣板圖」「連續 2 圈」我在 game-fix 找不到出處（未搜遍整個專案）。「連續 2 圈」本身是計數門檻，與同句「不加時間門檻」矛盾。
+project\repeatable\game-automation\game-fix\items\done-realtime-suggestion-unsourced-limits-20261124.md:6:- 已處理（文件層）：SKILL.md 規則 15、game-log-review 規則 6（連到 simply-check），simply-check 通過。
+project\repeatable\game-automation\game-fix\items\done-realtime-suggestion-unsourced-limits-20261124.md:20:- 抓到的時間點：做完、裝上遠端之後跑 simply-check 才回 `no`，不是給方案當下自己擋下。
+project\repeatable\game-automation\game-fix\items\done-realtime-suggestion-unsourced-limits-20261124.md:24:- 結果：沒做到。`/simply-check`（唯讀子代理）回 `simply-1 | no`：已接主流程的 `InterceptionBOSSNew`（3 次）、`FrontlineBaseLevelUpFlowNew`（3 次）、`SimulationRoomQuickRetryNew`（重試 1 次）三個次數上限沒有使用者原話或 SPEC 出處；另「先轉哪些函式」一問可由既有裁示＋「排序由我自己判斷」取代。
+project\repeatable\game-automation\game-fix\items\done-realtime-suggestion-unsourced-limits-20261124.md:25:- 抓到的時間點：寫完、接進主流程之後才跑 simply-check 才抓到，不是給方案當下自己擋下。
+project\repeatable\game-automation\game-fix\items\done-realtime-suggestion-unsourced-limits-20261124.md:37:## 2026-12-11 結案（/initiative 自檢後）
+project\repeatable\game-automation\game-fix\items\done-retry-conversion-removed-restart-exit-stalled-daily-run-20261211.md:20:- 沒有跑獨立 simply-check／審查（使用者 12-11 追問，我找不到跑過的證據）。
+project\repeatable\game-automation\game-fix\items\done-retry-conversion-removed-restart-exit-stalled-daily-run-20261211.md:25:## 防止再發（simply-check 12-11 後定案：只併入既有規則，不新增機制）
+project\repeatable\game-automation\game-fix\items\done-retry-conversion-removed-restart-exit-stalled-daily-run-20261211.md:28:2. （2026-12-11 刪除）原擬「規則 7 加一句」，該句沒有使用者原話出處、自引循環，第三輪 simply-check 前已從規則 7 刪除；重試分支的確認事件沿用規則 7 原文「live 實跑看到確認事件」。
+project\repeatable\game-automation\game-fix\items\done-retry-conversion-removed-restart-exit-stalled-daily-run-20261211.md:29:3. **接入主流程前先經 /initiative 與 simply-check**。出處：使用者 12-11「記得你的處理要經過 /initiative 和 /simply-check／前一次改壞是不是沒檢查」（已逐字存入 USER-PROMPT.md）。
+project\repeatable\game-automation\game-fix\items\done-review-state-flow-miss-mechanism-20261208.md:31:自檢紀錄：simply-check 2026-12-08 yes（使用者 12-06／12-08 原話、規則 18、`/initiative`「在前期把流程做對」）。
+project\repeatable\game-automation\game-fix\items\done-review-state-flow-miss-mechanism-20261208.md:35:- 已做：`work-script/sikulix-flow-check/flow-check.ps1`（與快照比對，列動到的函式、RunFlow 有無；只讀、不設通過門檻）。實測對 Nikke.py 與 `D:\GameKnownGood\Nikke\2026-12-09_0913` 比對可列出 17 支，如 `BuyShopNew` RunFlow=是、`EnterGame` RunFlow=否。SKILL.md 流程表第 3 列指向該腳本。
+project\repeatable\game-automation\game-fix\items\done-review-state-flow-miss-mechanism-20261208.md:37:- simply-check 12-11：第 1 輪 no（「結論寫進 item」、ActionCalls 欄無出處，已刪），複驗 `simply-1 | yes`。
+project\repeatable\game-automation\game-fix\items\done-review-state-flow-miss-mechanism-20261208.md:40:- 機制已在位：`work-script\sikulix-flow-check\flow-check.ps1` 存在，game-fix SKILL 流程表第 3 列已寫「寫程式前先跑 flow-check.ps1」，出處為使用者答 AskUserQuestion「加script檢查」（12-11）。本 item 要的「機制，不要再漏」已完成。
+project\repeatable\game-automation\game-fix\items\done-review-state-flow-miss-mechanism-20261208.md:41:- 本輪沒有新增或修改任何多步驟函式，flow-check 的實際輸出留待 `/game-fix` 下次動多步驟函式時由流程第 3 列自然產生，這屬於流程使用，不是本 item 的未完成項。
+project\repeatable\game-automation\game-fix\items\done-single-run-toggle-left-in-production-file-evening-run-lost-20261206.md:24:## 2026-12-06 20:40 重新掃描（/initiative）
+project\repeatable\game-automation\game-fix\items\done-single-run-toggle-left-in-production-file-evening-run-lost-20261206.md:39:## 構想（修法，需先過 simply-check，每條要指到出處）
+project\repeatable\game-automation\game-fix\items\done-single-run-toggle-left-in-production-file-evening-run-lost-20261206.md:43:（2026-12-06 simply-check：原構想 2「雜湊比對」、原構想 3「回報前重讀」及 20:40 補充的「還原 mtime＝當下、間隔再讀」查不到使用者原話或 SPEC 出處，已刪；構想 1 讓正式檔不被碰，這些都用不到。）
+project\repeatable\game-automation\game-fix\items\done-single-run-toggle-left-in-production-file-evening-run-lost-20261206.md:58:## 2026-12-11 結案（`/game-fix --all game-fix`，/initiative 自檢後）
+project\repeatable\game-automation\game-fix\items\done-skipped-observation-items-never-progress-20261211.md:4:- 2026-12-11：「我幾乎每天都跑game-fix, 可是你的觀察中跟實跑item都沒進度 /initiative」
+project\repeatable\game-automation\game-fix\items\done-skipped-observation-items-never-progress-20261211.md:31:- 待做：Nikke 另 19 項、其他專案的觀察 item 補「觀察檢查」宣告（需逐項判斷確認事件）；兩個已滿 item 的晉升；simply-check 見上方「複驗 yes」行。
+project\repeatable\game-automation\game-fix\items\done-skipped-observation-items-never-progress-20261211.md:32:- simply-check 12-11：第 1 輪 no（「失敗須為 0」無出處，已刪；週月功能腳本不支援，已在檔頭註明並列未宣告），複驗 `simply-1 | yes`。SPEC 規則 11 列已補指向腳本。
+project\repeatable\game-automation\game-fix\items\done-skipped-observation-items-never-progress-20261211.md:43:- 晉升（規則 11）尚未做：Nikke 已滿 4 項需改 Nikke.py（移除舊函式、正名、拿掉測試內容）。12-11 09:44 有排程 java 持鎖在跑，依最基礎運作想法不動現役腳本；等鎖放掉、先做 known-good 快照、走 /initiative＋simply-check、改完單跑最後一版再晉升。
+project\repeatable\game-automation\game-fix\items\done-test-leftovers-on-remote-not-cleaned-20261202.md:33:## 2026-12-11 結案（/initiative 自檢後）
+project\repeatable\game-automation\game-fix\items\todo-game-fix-rules-observation-check-gf2-20261128.md:28:- 項目 4：**第一次不符合**——當天早上寫的重試次數上限沒有出處，事後 simply-check 抓出才刪。前案已結案，另開 game-fix `todo-unsourced-retry-counts-not-caught-before-wiring-20261213.md`。
+project\repeatable\game-automation\game-fix\items\todo-game-fix-rules-observation-check-gf2-20261128.md:31:- 依規則 2（2026-12-13）從 gf2 items 搬來：內容是 game-fix 機制的檢查。項目 4 晚上又一次不符合，記在 `todo-unsourced-retry-counts-not-caught-before-wiring-20261213.md`。
+project\repeatable\game-automation\game-fix\items\todo-unsourced-retry-counts-not-caught-before-wiring-20261213.md:1:# 沒有出處的重試次數上限在接入主流程後才被抓到（2026-12-13）
+project\repeatable\game-automation\game-fix\items\todo-unsourced-retry-counts-not-caught-before-wiring-20261213.md:7:- 改完當下沒擋住；事後跑 simply-check 得 `simply-1 | no` 才刪，改為「復原重試，超過 15 分重開遠端」。
+project\repeatable\game-automation\game-fix\items\todo-unsourced-retry-counts-not-caught-before-wiring-20261213.md:8:- 規則 6 已要求「接入主流程前要經 /initiative 自檢與 simply-check」，這次是先接入、後跑。
+project\repeatable\game-automation\game-fix\items\todo-unsourced-retry-counts-not-caught-before-wiring-20261213.md:11:未結案。觀察：下一次 `/game-fix` 是否在接入主流程之前就跑 simply-check。
+project\repeatable\game-automation\game-fix\items\todo-unsourced-retry-counts-not-caught-before-wiring-20261213.md:14:- `utility.py` 已接入的 `_OpenRemoteListNew` 直接改成「啟動程式」並上實機，之後才跑 simply-check，答 `no`（無出處），已刪回。規則 6 要求接入前就過 simply-check；這次是改已接入的函式，順序又反了。
+project\repeatable\game-automation\game-fix\runtime\LOG_REVIEW_PROCEDURE.md:3:2026-11-22 第 7 輪 simply-check：指令本文中指不到使用者逐字原話的細步驟，整份搬到這裡供查閱；指令本文只留有出處的部分。以下為搬出前原文。
+project\repeatable\game-automation\game-fix\runtime\PROCESS_LOG.md:4:- simply-check 四輪；逐條詢問使用者並套用第 9–31 條裁示；建立本專案目錄。詳見 skills/game-fix/history/PROCESS_LOG.md 與 CHANGELOG.md。
+project\repeatable\game-automation\game-fix\runtime\PROCESS_LOG.md:5:- 收回「能刪的一次刪完」、還原被誤改的 references 與 SKILL 規則 12；建立 SPEC 三檔並切開邊界；刪除 game-fix-maintain-check（先封存 OldData、cmp 核對），四項檢查寫入 SPEC-game-fix.md 第 4 節；對 game-fix 重跑 /simply-check（結果見 todo-simply-check-not-passed-20261122.md）。
+project\repeatable\game-automation\game-fix\runtime\PROCESS_LOG.md:437:## 2026-11-22 第 6 輪 simply-check 移出的內容（原文未改）
+project\repeatable\game-automation\game-fix\runtime\all-ledger\game-fix-20261211.json:48:                        "item":  "todo-ask-before-initiative-audit-of-fix-20261201.md",
+project\repeatable\game-automation\game-fix\runtime\all-ledger\game-fix-20261211.json:78:                        "note":  "SKILL 流程表第3列已接 flow-check.ps1（腳本存在），確認事件待下次改多步驟函式",
+project\repeatable\game-automation\game-fix\runtime\all-ledger\game-fix-20261211.json:85:                        "note":  "同上，flow-check.ps1 與 SKILL 第3列在位，待下次改碼自然事件",
+project\repeatable\game-automation\game-fix\runtime\all-ledger\nikke-20261212.json:253:                        "note":  "本輪照規則用 observation-check、flow-check、dup-check、all-gate 執行；次數上限無出處一事併入 todo-2026-12-05-game-window-frozen。",
+project\repeatable\game-automation\game-fix\runtime\all-ledger\nikke-20261213.json:253:                        "note":  "本輪照規則用 observation-check、flow-check、dup-check、all-gate 執行；次數上限無出處一事併入 todo-2026-12-05-game-window-frozen。",

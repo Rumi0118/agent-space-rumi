@@ -1,0 +1,3 @@
+# scratch repo, core.autocrlf=true; simulates syncing a BOM+CRLF deployed file over an LF-blob file
+git status --porcelain after sync commit: []
+i/lf    w/crlf  attr/                 	f.md

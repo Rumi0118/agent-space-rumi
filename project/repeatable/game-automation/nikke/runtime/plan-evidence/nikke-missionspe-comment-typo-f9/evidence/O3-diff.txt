@@ -1,0 +1,52 @@
+=== items/todo-missionspe-comment-typo-f9.md
+10a11,35
+> 
+> ## 2026-10-22 /project-run 追加（第 3 次，同引數；plans/nikke-missionspe-comment-typo-f9）
+> **事實**
+> - `Nikke.py` `MissionSpeEnter()`（`def` 在 :974）內 `:976`：註解由 `# 15 分鐘（秒數）` 改為 `# 5 分鐘（秒數）`；數字 `5 * 60` 未動；1 行換 1 行，行數不變（LF 1385、CR 0 前後相同），總位元組 −1。
+> - 全檔 `timeout =` 共 6 行對照（改動前）：
+>   | 行 | 數字 | 註解 | 判定 |
+>   |---|---|---|---|
+>   | :120 | 126*60 | 126 分鐘 | 一致 |
+>   | :150 | 15*60 | 15 分鐘 | 一致 |
+>   | :389 | 5*60 | 5 分鐘 | 一致 |
+>   | :461 | 5*60 | 5 分鐘 | 一致 |
+>   | :976 | 5*60 | 15 分鐘 | 不一致（本次改註解） |
+>   | :1206 | 15*60 | 15 分鐘 | 一致 |
+> - 改動前原文 `    timeout = 5 * 60             # 15 分鐘（秒數）`；改動後 `    timeout = 5 * 60             # 5 分鐘（秒數）`。
+> - 檢查：`diff` 恰 1 組 `976c976`；`#` 之前位元組相同；Jython before／after 皆 COMPILE_OK。
+> - 註解已與程式碼一致、Jython 可編譯、無執行期行為變更。game 倉 `Nikke.py` 未 commit，待使用者決定。
+> 
+> **不能說**
+> - 無執行期行為變更，無可觀察效果；沒有任何執行期結果可供實測確認。
+> - F9 是否尚有其他註解不符：僅查了 `timeout =` 行，未查其他註解。
+> - 5 分鐘是否為 `MissionSpeEnter` 想要的逾時值（若原意是 15 分鐘則要改數字，不是改註解）：未判定，本次沿用 2026-08-29 的 accept 裁示（改註解）。
+> - 本 item 內文「:916-917」與 PROJECT.md 的 924 為過期行號（實際 :976／:974），未修。
+> 
+> **待裁示**
+> - 無。（STATE FLOW 對照：本項為純註解，無點擊流程可轉；既有 audit 判 0 個候選，未推翻。）
+=== agent/PROJECT.md
+100c100
+< | `MissionSpeEnter` | 924 | timeout 寫 `5*60` 但註解寫「15 分鐘」——註解錯 |
+---
+> | `MissionSpeEnter` | 924 | timeout 寫 `5*60` 但註解寫「15 分鐘」——註解錯（2026-10-22 註解已改為 5 分鐘，見 plans/nikke-missionspe-comment-typo-f9；此列為改動前描述） |
+=== runtime/PROCESS_LOG.md
+1226a1227,1233
+> 
+> ## 2026-10-22 /project-run NIKKE（第 3 次，同引數：MissionSpeEnter 註解 F9）
+> - 目標：使用者「找一個有把握的問題修正；如果是點擊流程最好是可以修改成 STATE FLOW」（與第 1、2 次同引數）。
+> - 做了什麼：依 Contract plans/nikke-missionspe-comment-typo-f9（QA 第 1 輪核准，e9bec4f）O1 盤點（23 項）→ O2 Nikke.py :976 註解 `15 分鐘` 改 `5 分鐘`（1 行換 1 行）→ O3 文件同步。
+> - 結果：Jython 可編譯、diff 僅 1 組 `976c976`；**不是 STATE FLOW**（純註解，無點擊流程）；無執行期行為變更，無可觀察效果。選題理由：其他候選（F2 `InfinitePassGetCheck` 未定義等）需使用者裁示，非有把握類；F2 價值較高，留待裁示。
+> - 產出：items/todo-missionspe-comment-typo-f9.md 追加節；PROJECT.md `MissionSpeEnter` 列附加說明；USER-PROMPT.md 追加原文（第 3 次）。
+> - 未完成：game 倉 Nikke.py 與本節文件未 commit；5 分鐘是否為預期逾時值未判定。
+=== USER-PROMPT.md
+95a96,104
+> 
+> ---
+> 
+> 2026-10-22（第 3 次 /project-run，同引數）：
+> 
+> > 找一個有把握的問題修正
+> > 如果是點擊流程最好是可以修改成 STATE FLOW
+> 
+> （處理結果：選定 MissionSpeEnter() 的 timeout 註解錯字（F9，`15 分鐘` 改 `5 分鐘`）；純註解、非 STATE FLOW、無執行期行為變更；詳見 [items/todo-missionspe-comment-typo-f9.md](items/todo-missionspe-comment-typo-f9.md)／plans/nikke-missionspe-comment-typo-f9。）

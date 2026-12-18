@@ -1,0 +1,13 @@
+# O1(0) snapshot integrity (2026-10-14)
+## sha256sum (raw bytes)
+e80bd56700650c6bf06c2137571ba997602d87f0447f5b640ec99afa2690d251 *work-script/dropbox-game-bridge/CHANGELOG.md
+e80bd56700650c6bf06c2137571ba997602d87f0447f5b640ec99afa2690d251 *plans/dropbox-game-bridge-changelog-align/evidence/CHANGELOG.before.md
+## git hash-object
+f0e885d3cec3919b798724492b749d6636ff3bf3
+f0e885d3cec3919b798724492b749d6636ff3bf3
+## HEAD blob
+f0e885d3cec3919b798724492b749d6636ff3bf3
+## wc -l of snapshot
+29
+## git status --short -- work-script/dropbox-game-bridge (expect empty)
+(end)

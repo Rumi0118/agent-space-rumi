@@ -1,0 +1,15 @@
+== O3 pre-commit gates 2026-10-07 12:20:56
+HEAD now: a3c16bc969526b07554a813efb7b69e2938f76a4 (baseline a3c16bc9...)
+-- G1 cached names before (must be empty):
+[end G1]
+100644 blob d2ef07daa8288a378abccf4e77ebfb931a5e9633	Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py
+            ExitAPP()
+-- G2 diff headplus vs worktree (must be exactly the 2 WIP lines):
+36c36
+< MissionSpeEndDate = datetime.date(2026,10,1)
+---
+> MissionSpeEndDate = datetime.date(2026,10,8)
+42c42
+< MissionSpeMissionRepeat = Pattern("1790416638956.png").similar(0.80)
+---
+> MissionSpeMissionRepeat = Pattern("1790941405289.png").similar(0.90)

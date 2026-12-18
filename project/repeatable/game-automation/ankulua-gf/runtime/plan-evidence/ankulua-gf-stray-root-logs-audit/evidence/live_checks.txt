@@ -1,0 +1,372 @@
+run at: 2026-10-15 01:58:59
+
+===== (a) root listing =====
+--- ls -la non-dir entries in A (full-iso) ---
+-rw-r--r-- 1 <HOME-MACHINE> 197121  1432 2025-10-31 13:37:18.182127400 +0800 0AutoLog2025-10-31_Log.txt
+-rw-r--r-- 1 <HOME-MACHINE> 197121    74 2025-10-31 21:04:50.591714200 +0800 0AutoLogGirlsFrontline_Oct_31.txt
+--- find A -maxdepth 3 -name '0AutoLog*' -not -path '*/0AutoLog/*' ---
+/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0AutoLog
+/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0AutoLog2025-10-31_Log.txt
+/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0AutoLogGirlsFrontline_Oct_31.txt
+--- 0AutoLog* entries that are directories (maxdepth 1) ---
+/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0AutoLog
+
+===== (b) 0AutoLog2025-10-31_Log.txt =====
+  33 1432 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0AutoLog2025-10-31_Log.txt
+--- CR count / LF count ---
+33
+33
+--- cat -A ---
+13:37:18_restartNox_Retry closing Nox.exe (3/3)^M$
+13:37:14_restartNox_Retry closing Nox.exe (2/3)^M$
+13:37:11_restartNox_Retry closing Nox.exe (1/3)^M$
+13:37:11_RebootCheck_NoHomeIconRestart^M$
+13:03:55_RebootCheck_CheckStart^M$
+13:02:03_RebootCheck_CheckStart^M$
+13:01:16_RebootCheck_CheckStart^M$
+12:59:17_RebootCheck_CheckStart^M$
+12:55:50_RebootCheck_CheckStart^M$
+12:55:41_clickAnkulua_Desktop ankulua icon found, click.^M$
+12:55:39_close_all_explorer_windows_Close explorer not found^M$
+12:55:39_close_all_explorer_windows_Close Explorer^M$
+12:55:32_wait_click_Fail_1737126850565.png^M$
+12:54:55_restartNox_Dropbox.exe terminated.^M$
+12:51:25_restartNox_Started Nox.^M$
+12:50:55_restartNox_Started Dropbox.^M$
+12:50:55_restartNox_Closed Nox.exe and MultiPlayerManager.exe^M$
+12:50:52_restartNox_Retry closing Nox.exe (3/3)^M$
+12:50:48_restartNox_Retry closing Nox.exe (2/3)^M$
+12:50:45_restartNox_Retry closing Nox.exe (1/3)^M$
+12:50:45_RebootCheck_NoHomeIconRestart^M$
+12:48:26_CapturePic_CapturePic Error^M$
+12:47:55_CapturePic_CapturePic Error^M$
+12:47:04_RebootCheck_CheckStart^M$
+12:45:08_RebootCheck_CheckStart^M$
+12:39:55_RebootCheck_CheckStart^M$
+12:34:18_restartNox_Started Nox.^M$
+12:33:48_restartNox_Started Dropbox.^M$
+12:33:48_restartNox_Closed Nox.exe and MultiPlayerManager.exe^M$
+12:33:45_restartNox_Retry closing Nox.exe (3/3)^M$
+12:33:42_restartNox_Retry closing Nox.exe (2/3)^M$
+12:33:38_restartNox_Retry closing Nox.exe (1/3)^M$
+12:33:38_RebootCheck_NoHomeIconRestart^M$
+--- first line / last line ---
+13:37:18_restartNox_Retry closing Nox.exe (3/3)
+12:33:38_RebootCheck_NoHomeIconRestart
+--- label counts (longest-first prefix match on text after HH:MM:SS_) ---
+2 CapturePic
+8 RebootCheck_CheckStart
+3 RebootCheck_NoHomeIconRestart
+33 TOTAL
+1 clickAnkulua
+2 close_all_explorer_windows
+16 restartNox
+1 wait_click
+--- lines labelled 其他 (if any) ---
+(end 其他)
+
+===== (c) 0AutoLogGirlsFrontline_Oct_31.txt =====
+ 2 74 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0AutoLogGirlsFrontline_Oct_31.txt
+2
+21:04:50_GirlsFrontline: 497 min _Reboot^M$
+12:47:14_RebootCheck not exist^M$
+
+===== (d) Lua =====
+--- grep -n 'LogPath *=' A/*.lua ---
+/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/Auto1.lua:7:LogPath = rootPath .. "0AutoLog/"
+/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/Auto2.lua:7:LogPath = rootPath .. "0AutoLog/"
+/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/Maintain.lua:7:LogPath = rootPath .. "0AutoLog/"
+--- GeneralFunction.lua LogPath uses ---
+158:	local file = io.open(LogPath..LogName..os.date("_%b_%d")..".txt", "a")
+170:	if Alert then Path=LogPath..LogName..Name..".png"
+171:	else Path=LogPath.."Detail/"..LogName..Name..".png"
+182:    local filename = LogPath .. subPath .. LogName .. os.date("_%b_%d") .. ".txt"
+220:    return LogPath .. "Detail/" .. LogName .. Name .. DayString .. ".txt"
+266:	local FilePath=LogPath..FileName..".txt"
+278:	if (Fun=="Set_r" or Fun=="Set_w")then FilePath=LogPath.."Keep/"..LogName.. Name..".txt" end--; LogFileDetail("DataFile: "..FilePath);
+320:	FileCheck=LogPath.."Keep/"..LogName..Name..".txt"
+324:		FileTo=LogPath.."Keep/-"..LogName..Name..".txt"
+334:	FileCheck=LogPath.."Keep/"..Name..".txt"
+338:		FileTo=LogPath.."Keep/"..NameTo..".txt"
+--- GeneralFunction.lua line 158 ---
+	local file = io.open(LogPath..LogName..os.date("_%b_%d")..".txt", "a")
+
+===== (e) Python side =====
+--- common.py LogPath / LogFile ---
+13:LogPath = None
+14:LogFile = None
+41:    LogPath = os.path.join(BasePath, "Ankulua", "0AutoLog")
+49:    LogFile = os.path.join(LogPath, "%s_%s_Log.txt" % (ProjectName, day))
+61:        LogFile = os.path.join(LogPath, "%s_%s_Log.txt" % (ProjectName, current_day))
+--- grep str(common.LogPath)|str(LogPath)|LogPath *\+ in S (incl _archived), .py ---
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py:29:        New_spath = str(common.LogPath) + "Detail\\" + str(content) + ".png"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Bahamut.sikuli/Bahamut.py:29:        New_spath = str(common.LogPath) + "Detail\\" + str(content) + ".png"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/common.py:212:        New_spath = os.path.join(str(LogPath), "Detail", str(content) + ".png")
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootGun.py:7:LogFile=fileName=str(LogPath)+str(day)+"_Log.txt"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootGun.py:15:        New_spath = str(LogPath) + str(content)+ ".png"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootGun.py:47:    FileCheck=str(LogPath)+(str(Target)+"_"+str(Month[int(time.strftime("%m"))])+"_"+time.strftime("%d")+".txt")
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootV4.py:36:        New_spath = str(common.LogPath)+ "Detail\\" + str(content)+ ".png"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootV4.py:49:    FileCheck=str(common.LogPath)+(str(Target)+"_"+str(Month[int(time.strftime("%m"))])+"_"+time.strftime("%d")+".txt")
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/RebootSyno.sikuli/RebootSyno.py:8:LogFile=fileName=str(LogPath)+"RunCheck"+str(day)+"_Log.txt"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/RebootSyno.sikuli/RebootSyno.py:17:        New_spath = str(LogPath)+ "Detail\\" + str(content)+ ".png"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/RebootSyno.sikuli/RebootSyno.py:51:    FileCheck=str(LogPath)+(str(Target)+"_"+str(Month[int(time.strftime("%m"))])+"_"+time.strftime("%d")+".txt")
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/RebootSyno.sikuli/RebootSyno.py:91:LogFile=fileName=str(LogPath)+str(day)+"_Log.txt"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/residual-copies/GF2.sikuli-SevenKnightsReBirth.py:72:        New_spath = str(LogPath)+ "Detail\\" + str(content)+ ".png"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/residual-copies/Nikke.sikuli-Nikke_Rumi_1813R_Nov-16-033136-2024_Conflict.py:9:LogFile=fileName=str(LogPath)+"Nikke"+str(day)+"_Log.txt"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/residual-copies/Nikke.sikuli-RebootV4.py:66:        New_spath = str(LogPath)+ "Detail\\" + str(content)+ ".png"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/residual-copies/RebootV4.sikuli-SevenKnightsReBirth.py:10:LogFile=fileName=str(LogPath)+"RunCheck"+str(day)+"_Log.txt"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/residual-copies/RebootV4.sikuli-SevenKnightsReBirth.py:11:NikkeLog=str(LogPath)+"Nikke"+str(day)+"_Log.txt"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/residual-copies/RebootV4.sikuli-SevenKnightsReBirth.py:14:semaphore_file = str(LogPath) + "RemoteRun_lock.txt"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/residual-copies/RebootV4.sikuli-SevenKnightsReBirth.py:23:        New_spath = str(LogPath)+ "Detail\\" + str(content)+ ".png"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/residual-copies/RebootV4.sikuli-SevenKnightsReBirth.py:58:    FileCheck=str(LogPath)+(str(Target)+"_"+str(Month[int(time.strftime("%m"))])+"_"+time.strftime("%d")+".txt")
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/residual-copies/RebootV4.sikuli-SevenKnightsReBirth.py:240:LogFile=fileName=str(LogPath)+str(day)+"_Log.txt"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/residual-copies/RebootV4.sikuli-SevenKnightsReBirth.py:247:    LogFile=fileName=str(LogPath)+str(day)+"_Log.txt"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/residual-copies/RebootV4.sikuli-SevenKnightsReBirth.py:248:    NikkeLog=str(LogPath)+"Nikke"+str(day)+"_Log.txt"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/RouterFTI.sikuli/RouterFTI.py:9:LogFile=fileName=str(LogPath)+str(day)+"_Log.txt"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/SynoHelp.sikuli/SynoHelp.py:9:LogFile=fileName=str(LogPath)+str(day)+"_Log.txt"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/tempV4.sikuli/tempV4.py:7:LogFile=fileName=str(LogPath)+str(day)+"_Log.txt"
+--- supplementary: _Log\.txt in S (incl _archived), .py ---
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Bahamut.sikuli/Bahamut.py:43:    filename = "Bahamut_Bahamut_{}_Log.txt".format(day)
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/common.py:49:    LogFile = os.path.join(LogPath, "%s_%s_Log.txt" % (ProjectName, day))
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/common.py:50:    LogDetailFile = os.path.join(LogDetailPath, "%s_%s_Log.txt" % (ProjectName, day))
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/common.py:61:        LogFile = os.path.join(LogPath, "%s_%s_Log.txt" % (ProjectName, current_day))
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/common.py:182:    # 第一種格式：project + "_YYYY-MM-DD_Log.txt" sukilix 的 log
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/common.py:183:    pattern1 = os.path.join(LogPath, "{}{}_Log.txt".format(Target, day))
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/common.py:693:    filename = "{}_{}_{}_Log.txt".format(ProjectName, DetailLogTitle, day)
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/module.sikuli/module.py:75:    LogFile=str(Path)+str(day)+"_Log.txt"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootGun.py:7:LogFile=fileName=str(LogPath)+str(day)+"_Log.txt"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootV4.py:209:    filename = "{}_{}_{}_Log.txt".format(project, project, day)
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootV4.py:223:        LogFileTimeout = os.path.join(common.LogPath, "%s_%s_Log.txt" % (project, day))
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/sample.sikuli/sample.py:49:    LogFile=str(FilePath)+str(day)+"_Log.txt"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/RebootSyno.sikuli/RebootSyno.py:8:LogFile=fileName=str(LogPath)+"RunCheck"+str(day)+"_Log.txt"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/RebootSyno.sikuli/RebootSyno.py:91:LogFile=fileName=str(LogPath)+str(day)+"_Log.txt"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/residual-copies/Nikke.sikuli-Nikke_Rumi_1813R_Nov-16-033136-2024_Conflict.py:9:LogFile=fileName=str(LogPath)+"Nikke"+str(day)+"_Log.txt"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/residual-copies/RebootV4.sikuli-SevenKnightsReBirth.py:10:LogFile=fileName=str(LogPath)+"RunCheck"+str(day)+"_Log.txt"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/residual-copies/RebootV4.sikuli-SevenKnightsReBirth.py:11:NikkeLog=str(LogPath)+"Nikke"+str(day)+"_Log.txt"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/residual-copies/RebootV4.sikuli-SevenKnightsReBirth.py:240:LogFile=fileName=str(LogPath)+str(day)+"_Log.txt"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/residual-copies/RebootV4.sikuli-SevenKnightsReBirth.py:247:    LogFile=fileName=str(LogPath)+str(day)+"_Log.txt"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/residual-copies/RebootV4.sikuli-SevenKnightsReBirth.py:248:    NikkeLog=str(LogPath)+"Nikke"+str(day)+"_Log.txt"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/RouterFTI.sikuli/RouterFTI.py:9:LogFile=fileName=str(LogPath)+str(day)+"_Log.txt"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/SevenKnightsReBirth.sikuli/SevenKnight.py:418:    #            NikkeLog = "<DROPBOX-ROOT>\\Game\\Ankulua\\0AutoLog\\Nikke{}_Log.txt".format(datetime.date.today())
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/SynoHelp.sikuli/SynoHelp.py:9:LogFile=fileName=str(LogPath)+str(day)+"_Log.txt"
+/d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/_archived/tempV4.sikuli/tempV4.py:7:LogFile=fileName=str(LogPath)+str(day)+"_Log.txt"
+
+===== (f) tool read paths =====
+--- /c/ClaudeCode/workflow-backup/work-script/dropbox-game-bridge/push-log.ps1 (1d5df84b7d309acc 1139 B) ---
+3:$src     = "<DROPBOX-ROOT>\Game\Ankulua\0AutoLog"
+4:$dst     = "<NAS-DROPBOX-ROOT>\Game\Ankulua\0AutoLog"
+5:$logFile = "<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\push-log_run.log"
+--- /c/ClaudeCode/workflow-backup/work-script/game-log-query/game-log-query.ps1 (9e3fe593c1a5d8a1 16275 B) ---
+7:# Crystallized workflow: query/filter the Ankulua 0AutoLog game-automation
+16:# - Basic log naming: Ankulua\0AutoLog\<Project>_<yyyy-MM-dd>_Log.txt
+28:#   (Ankulua\0AutoLog\Detail\<Project>_<yyyy-MM-dd>_Log.txt), NOT the basic
+54:$LOG_ROOT = '<DROPBOX-ROOT>\Game\Ankulua\0AutoLog'
+--- /c/ClaudeCode/workflow-backup/work-script/game-scheduler/game-scheduler.ps1 (cdfd74b1af847c0f 27517 B) ---
+2:# 每 5 分鐘觸發 Ankulua / Bahamut / Nikke / GF2；PokeCard 僅手動觸發
+49:#   push-log.ps1 : 本機 0AutoLog → R:\CloudData\...\0AutoLog（/MIR，Dropbox 上傳用）
+50:#                + 本機 0AutoLog → NAS OldData（/MOV /MINAGE:1，封存用）
+58:$LogPath     = "<DROPBOX-ROOT>\Game\Ankulua\0AutoLog"
+65:    Ankulua  = Join-Path $SKLDir "Ankulua.bat"
+146:        robocopy $detail "$nasGame\Ankulua\0AutoLog\Detail" /E /PURGE /MT:2 /R:1 /W:2 /NJH /NJS "/LOG+:$lf"
+233:        $ws = if ($name -eq "Ankulua") { "Hidden" } else { "Normal" }
+392:        Invoke-Bat "Ankulua"
+397:                $nasDetail = Join-Path $NASGamePath "Ankulua\0AutoLog\Detail"
+475:$menuAnkulua       = New-Object System.Windows.Forms.ToolStripMenuItem
+476:$menuAnkulua.Text  = "▶ 立即執行 Ankulua"
+511:    $menuAnkulua, $menuBahamut, $menuNikke, $menuGF2, $menuPokeCard,
+541:$menuAnkulua.add_Click({  Invoke-Bat "Ankulua"  })
+--- /d/Dropbox/ImageShare/Dropbox/Game/game-scheduler/game-scheduler.ps1 (cdfd74b1af847c0f 27517 B) ---
+2:# 每 5 分鐘觸發 Ankulua / Bahamut / Nikke / GF2；PokeCard 僅手動觸發
+49:#   push-log.ps1 : 本機 0AutoLog → R:\CloudData\...\0AutoLog（/MIR，Dropbox 上傳用）
+50:#                + 本機 0AutoLog → NAS OldData（/MOV /MINAGE:1，封存用）
+58:$LogPath     = "<DROPBOX-ROOT>\Game\Ankulua\0AutoLog"
+65:    Ankulua  = Join-Path $SKLDir "Ankulua.bat"
+146:        robocopy $detail "$nasGame\Ankulua\0AutoLog\Detail" /E /PURGE /MT:2 /R:1 /W:2 /NJH /NJS "/LOG+:$lf"
+233:        $ws = if ($name -eq "Ankulua") { "Hidden" } else { "Normal" }
+392:        Invoke-Bat "Ankulua"
+397:                $nasDetail = Join-Path $NASGamePath "Ankulua\0AutoLog\Detail"
+475:$menuAnkulua       = New-Object System.Windows.Forms.ToolStripMenuItem
+476:$menuAnkulua.Text  = "▶ 立即執行 Ankulua"
+511:    $menuAnkulua, $menuBahamut, $menuNikke, $menuGF2, $menuPokeCard,
+541:$menuAnkulua.add_Click({  Invoke-Bat "Ankulua"  })
+
+===== (g) existing records =====
+98:| 根目錄 2 個 2025-10-31 殘留 log | 少 `/` 的檔名，低優先，建議 accept | [items/todo-stray-root-log-files.md](items/todo-stray-root-log-files.md) |
+--- grep -rn stray-root in workflow-backup (md only, excluding plans/ankulua-gf-stray-root-logs-audit) ---
+/c/ClaudeCode/workflow-backup/project/repeatable/game-automation/ankulua-gf/STATE.md:98:| 根目錄 2 個 2025-10-31 殘留 log | 少 `/` 的檔名，低優先，建議 accept | [items/todo-stray-root-log-files.md](items
+
+===== (h) writer-candidate anchors =====
+--- RebootV4.py 46-73 ---
+L1+45	def RankCheck(timecheck,Target):
+L2+45	    returnnum=0
+L3+45	    Month=["QQ","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
+L4+45	    FileCheck=str(common.LogPath)+(str(Target)+"_"+str(Month[int(time.strftime("%m"))])+"_"+time.strftime("%d")+".txt")
+L5+45	    if(os.path.exists(FileCheck)): # 0-> 檔案存在
+L6+45	        modify_time = time.localtime(os.stat(FileCheck).st_mtime) 
+L7+45	        HourNow = int(time.strftime("%H"))
+L8+45	        MinuteNow = int(time.strftime("%M"))
+L9+45	        hottimeUse=((HourNow-modify_time.tm_hour)*60)+(MinuteNow-modify_time.tm_min)
+L10+45	        print str(Target)+": "+str(hottimeUse)+" min"
+L11+45	        if(hottimeUse>timecheck):
+L12+45	            if (os.path.exists(FileCheck) and timecheck>10):
+L13+45	                f = file(FileCheck)
+L14+45	                s = f.read()
+L15+45	                a = s.split('\n')
+L16+45	                a.insert(0, time.strftime("%H:%M:%S")+"_"+str(Target)+": "+str(hottimeUse)+" min _Reboot") # 在第二行插入
+L17+45	                s = '\n'.join(a)
+L18+45	                f = file(FileCheck, 'w')
+L19+45	                f.write(s)
+L20+45	                f.close()
+L21+45	            returnnum=1
+L22+45	    if(os.path.exists(fileName)==0): # 1-> 檔案不存在
+L23+45	        common.savelog(1,"RebootCheck","not exist")  #check (0=>存檔並記log ,1=>只記log)
+L24+45	    if(os.path.exists(FileCheck)==0): # -> 檔案不存在
+L25+45	        f = open(FileCheck, 'a')
+L26+45	        f.write(time.strftime("%H:%M:%S")+"_RebootCheck not exist\n")
+L27+45	        f.close()
+L28+45	    return returnnum
+--- grep -n RankCheck RebootV4.py ---
+46:def RankCheck(timecheck,Target):
+285:    #    if(RankCheck(45,"GirlsFrontline") or (RankCheck(45,"GirlsFrontline2") and RankCheck(45,"Arknights"))):
+--- grep -n RankCheck RebootGun.py ---
+44:def RankCheck(timecheck,Target):
+122:#    if(RankCheck(30,"GunNox") or RankCheck(90,"FutureNet")):
+123:    if(RankCheck(30,"GunNox")):
+--- RebootGun.py 6-7 (LogPath) ---
+LogPath=Path="<USER-HOME>\Nox_share\Other\Dropbox\game\Transformer\\"
+LogFile=fileName=str(LogPath)+str(day)+"_Log.txt"
+--- common.py:41 ---
+    LogPath = os.path.join(BasePath, "Ankulua", "0AutoLog")
+--- RebootV4.py:49 ---
+    FileCheck=str(common.LogPath)+(str(Target)+"_"+str(Month[int(time.strftime("%m"))])+"_"+time.strftime("%d")+".txt")
+--- 推演 (string ops): LogPath = os.path.join(BasePath,'Ankulua','0AutoLog') (no trailing sep) + 'GirlsFrontline_Oct_31.txt' =>
+    <BasePath>\Ankulua\0AutoLog + GirlsFrontline_Oct_31.txt => <BasePath>\Ankulua\0AutoLogGirlsFrontline_Oct_31.txt
+--- label anchors in current S (non-_archived .py) ---
+[label: restartNox]
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py:78:def restartNox_inner():
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py:79:    """restartNox without semaphore management (outer script already holds it)."""
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py:83:            common.savelog(1, "restartNox", "Retry closing Nox.exe ({}/3)".format(i + 1))
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py:86:        common.savelog(1, "restartNox", "Closed Nox.exe and MultiPlayerManager.exe")
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py:92:        common.savelog(1, "restartNox", "Started Nox.")
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py:102:        common.savelog(1, "Exception", "restartNox_inner Error: " + str(e))
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py:118:        restartNox_inner()
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py:136:                restartNox_inner()
+[label: RebootCheck_CheckStart]
+  現行 S 未找到
+[label: RebootCheck_NoHomeIconRestart]
+  現行 S 未找到
+[label: RebootCheck]
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootGun.py:66:        savelog(1,"RebootCheck","not exist")  #check (0=>存檔並記log ,1=>只記log)
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootGun.py:126:        savelog(1,"====reboot=============\nRebootCheck","Over 60 min not modify\n=============reboot=
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootGun.py:128:#        savelog(1,"RebootCheck","Start")  #check (0=>存檔並記log ,1=>只記log)
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootV4.py:68:        common.savelog(1,"RebootCheck","not exist")  #check (0=>存檔並記log ,1=>只記log)
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootV4.py:71:        f.write(time.strftime("%H:%M:%S")+"_RebootCheck not exist\n")
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootV4.py:215:        common.savelog(1,"RebootCheck","HourNow < 4, skip Run")  #check (0=>存檔並記log ,1=>只記l
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootV4.py:226:            common.savelog(1,"RebootCheck","Not find finish, Run " + str(project))  #check (0=>存檔�
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootV4.py:230:            common.savelog(1,"RebootCheck","HourNow < 21, skip Run")  #check (0=>存檔並記log ,1=>�
+[label: clickAnkulua]
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py:67:def clickAnkulua():
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py:70:        common.savelog(1, "clickAnkulua", "Desktop ankulua icon found, click.")
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py:98:        clickAnkulua()
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py:120:    clickAnkulua()
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootV4.py:79:def clickAnkulua():
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootV4.py:82:            common.savelog(1,"clickAnkulua","Desktop ankulua icon found, click.")
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootV4.py:137:        clickAnkulua()
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootV4.py:252:        clickAnkulua()
+[label: close_all_explorer_windows]
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py:39:def close_all_explorer_windows_mouse():
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py:48:            common.savelog(1, "close_all_explorer_windows", "Close Explorer")
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py:49:    common.savelog(1, "close_all_explorer_windows", "Close explorer not found")
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py:64:    close_all_explorer_windows_mouse()
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootV4.py:101:    #close_all_explorer_windows()
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootV4.py:102:    close_all_explorer_windows_mouse()
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootV4.py:175:def close_all_explorer_windows():
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootV4.py:187:        common.savelog(1,"close_all_explorer_windows","Close Explorer")  #check (0=>存檔並記log ,1=
+[label: wait_click_Fail]
+  現行 S 未找到
+[label: wait_click]
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/module.sikuli/module.py:106:def wait_click(pic):
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/module.sikuli/module.py:116:        savelog(1,"wait_click_fail",pic)  #check (0=>存檔並記log ,1=>只記log)
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Mp3Edit.sikuli/Mp3Edit.py:14:def wait_click(pic):
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Mp3Edit.sikuli/Mp3Edit.py:30:#    wait_click("1477197268786.png")
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Mp3Edit.sikuli/Mp3Edit.py:32:        wait_click("1482839603952.png")
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Mp3Edit.sikuli/Mp3Edit.py:42:    wait_click("1476700430390.png")
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Mp3Edit.sikuli/Mp3Edit.py:43:    wait_click("1476700446021.png")
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Mp3Edit.sikuli/Mp3Edit.py:44:    wait_click("1476700465168.png")
+[label: CapturePic Error]
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py:33:        common.savelog(1, "Exception", "CapturePic Error: " + str(e))
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Bahamut.sikuli/Bahamut.py:33:        common.savelog(1, "Exception", "CapturePic Error: " + str(e))
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/GF.sikuli/GF.py:16:    err_msg = "CapturePic Error: " + str(e)
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/common.py:216:        err_msg = "CapturePic Error: " + str(e)
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootGun.py:19:        savelog(1,"CapturePic","CapturePic Error")  #check (0=>存檔並記log ,1=>只記log)
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootV4.py:41:        err_msg = "CapturePic Error: " + str(e)
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/sample.sikuli/sample.py:17:        savelog("CapturePic","CapturePic Error")  #check (0=>存檔並記log ,1=>只記log)
+[label: CapturePic]
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py:24:def CapturePic(item):
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py:33:        common.savelog(1, "Exception", "CapturePic Error: " + str(e))
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Bahamut.sikuli/Bahamut.py:24:def CapturePic(item):
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Bahamut.sikuli/Bahamut.py:33:        common.savelog(1, "Exception", "CapturePic Error: " + str(e))
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Bahamut.sikuli/Bahamut.py:67:    CapturePic(str(time.strftime('%H%M%S')) + "_Bahamut")
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Bahamut.sikuli/Bahamut.py:70:    CapturePic(str(time.strftime('%H%M%S')) + "_Bahamut")
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/GF.sikuli/GF.py:16:    err_msg = "CapturePic Error: " + str(e)
+  /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py:138:    common.CapturePic(str(time.strftime('%H%M%S'))+"_FinishBattle Fail")
+[label: Started Dropbox]
+  現行 S 未找到
+[label: Dropbox.exe terminated]
+  現行 S 未找到
+
+===== (h2) 補充：label 與 message 分開 grep（補 (h) 的黏字串 grep；不改 (h) 原文）=====
+說明：(h) 內以 'RebootCheck_CheckStart' 等黏合字串做 grep 得「未找到」，是因 common.savelog(check,item,message) 以 time + "_" + item + "_" + message 組字（common.py:113 起），源碼中 label 與 message 是分開的參數；以下用 message 單獨 grep。
+--- common.py savelog 組字（逐行）---
+L1+112	def savelog(check, item, message):
+L2+112	    """Write message to log file. check=0: write & log, 1: only log."""
+L3+112	    global LogFile
+L4+112	    try:
+L5+112	        ensure_logfile_current()
+L6+112	
+L7+112	        if check < 1:
+L8+112	            f = open(LogFile, 'a')
+L9+112	            f.write(time.strftime("%H:%M:%S") + str(message) + "\n")
+L10+112	            f.close()
+L11+112	
+L12+112	        if check < 2:
+L13+112	            if not os.path.exists(LogFile):
+L14+112	                f = open(LogFile, 'a')
+L15+112	                f.write(time.strftime("%H:%M:%S") + "_" + str(item) + "_" + str(message) + "\n")
+L16+112	                f.close()
+L17+112	            else:
+L18+112	                f = open(LogFile)
+L19+112	                s = f.read()
+L20+112	                a = s.split('\n')
+L21+112	                a.insert(0, time.strftime("%H:%M:%S") + "_" + str(item) + "_" + str(message))
+L22+112	                s = '\n'.join(a)
+L23+112	                f = open(LogFile, 'w')
+--- RebootV4.py 243-249 ---
+L1+242	    if (not exists("1697446610535.png")):
+L2+242	        common.savelog(1,"RebootCheck","NoHomeIconRestart")  #check (0=>存檔並記log ,1=>只記log)
+L3+242	        restartNox()
+L4+242	    Runtime.getRuntime().exec(os.path.join(BasePath, "AutoHotkeyScript\MoveRebootV4Window.exe"))
+L5+242	    while (1>0):
+L6+242	        common.init_paths(BasePath, "RebootV4", reset_hour=0)
+L7+242	        common.savelog(1,"RebootCheck","CheckStart")
+--- message anchors（現行 S，不含 _archived）---
+[message: CheckStart]  RebootV4.py:249  common.savelog(1,"RebootCheck","CheckStart")
+[message: NoHomeIconRestart]  RebootV4.py:244  common.savelog(1,"RebootCheck","NoHomeIconRestart")
+[wait_click + Fail_<pic>]  RebootGun.py:79  savelog(1,"wait_click","Fail"+"_"+str(pic))；module.py:116 為 "wait_click_fail"（小寫、不同形式）；common.py／RebootV4.py／Ankulua.py 內無 "wait_click" 標籤的 Fail 寫法（上方 (h) grep 'wait_click_Fail' 與 'Fail_' 為「現行 S 未找到」）
+[CapturePic + "CapturePic Error" 作為 label/message]  RebootGun.py:19  savelog(1,"CapturePic","CapturePic Error")；現行 RebootV4.py:41-42 與 Ankulua.py:33 是 savelog(1,"Exception","CapturePic Error: "+str(e))（label 不同）
+[Started Dropbox. / Dropbox.exe terminated.]  現行 S（不含 _archived）未找到；RebootV4.sikuli/CHANGELOG.md 記載移除 restartNox() 內啟動 Dropbox.exe 的行為：
+6:- **remove**: 移除 `restartNox()` 裡啟動 Dropbox.exe 的行為（`dropbox_path` 變數、`Runtime.getRuntime().exec(dropbox_path)`、對應 savelog）。Dropbox 已不需由腳本主動開啟。
+--- CHANGELOG.md 前 8 行（取日期）---
+# CHANGELOG — RebootV4.py
+
+僅記錄 2026-07-31 之後的異動；更早的歷史請查 `git log Sikulix-new/RebootV4.sikuli/RebootV4.py`。
+
+## 2026-07-31
+- **remove**: 移除 `restartNox()` 裡啟動 Dropbox.exe 的行為（`dropbox_path` 變數、`Runtime.getRuntime().exec(dropbox_path)`、對應 savelog）。Dropbox 已不需由腳本主動開啟。
+
+===== S2 snapshot 於 V4 另存 =====
+--- (h2) wait_click 完整計數（(h) 內該段 grep 以 head -8 截斷，此處用完整結果驗證上句）---
+現行 S（不含 _archived）.py 內含 'wait_click' 的行：module.py 2、Mp3Edit.py 35、RebootGun.py 9、RebootV4.py 1、sample.py 2（合計 49）；common.py、Ankulua.py 為 0。
+RebootV4.py 的 1 行是第 85 行被註解的呼叫：#            wait_click(Pattern("1697446410799.png")...）；產生 'wait_click_Fail_<pic>' 樣式的寫法只有 RebootGun.py:79。
+85:#            wait_click(Pattern("1697446410799.png").targetOffset(-1,-48)); wait(3); tmp=tmp+1;
+79:        savelog(1,"wait_click","Fail"+"_"+str(pic))  #check (0=>存檔並記log ,1=>只記log)

@@ -1,0 +1,11 @@
+00:44:54 G1 compile whole file OK
+00:44:55 G2 wiring lines found=1
+00:44:55 G2 original repr=u'    StallWatchdogNew()'
+00:44:55 G2 stripped repr=u'StallWatchdogNew()'
+00:44:55 G2 threads before=1 after=2
+00:44:55 G2 daemon threads: Thread-1:True, MainThread:False
+00:44:55 A start t=1793033096
+00:46:35 A end t=1793033196 dumps_in_A=0 []
+00:46:35 B start (silent 150s) t=1793033196
+00:49:05 B end t=1793033346 dumps_after_B=2 ['<DROPBOX-ROOT>\\Game\\Ankulua\\0AutoLog\\Detail\\004745_StallDump.txt', '<DROPBOX-ROOT>\\Game\\Ankulua\\0AutoLog\\Detail\\004845_StallDump.txt']
+00:49:05 DONE

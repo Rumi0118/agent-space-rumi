@@ -1,0 +1,23 @@
+NAS|//<NAS-IP>/OldData/00 Old Game Log/Record/GF2_2026-09-30_Log.txt
+NAS|//<NAS-IP>/OldData/00 Old Game Log/Record/GF2_2026-10-01_Log.txt
+NAS|//<NAS-IP>/OldData/00 Old Game Log/Record/GF2_2026-10-02_Log.txt
+NAS|//<NAS-IP>/OldData/00 Old Game Log/Record/GF2_2026-10-03_Log.txt
+NAS|//<NAS-IP>/OldData/00 Old Game Log/Record/GF2_2026-10-04_Log.txt
+NAS|//<NAS-IP>/OldData/00 Old Game Log/Record/GF2_2026-10-05_Log.txt
+NAS|//<NAS-IP>/OldData/00 Old Game Log/Record/GF2_2026-10-06_Log.txt
+NAS|//<NAS-IP>/OldData/00 Old Game Log/Record/GF2_2026-10-07_Log.txt
+NAS|//<NAS-IP>/OldData/00 Old Game Log/Record/GF2_2026-10-08_Log.txt
+NAS|//<NAS-IP>/OldData/00 Old Game Log/Record/GF2_2026-10-09_Log.txt
+NAS|//<NAS-IP>/OldData/00 Old Game Log/Record/GF2_2026-10-10_Log.txt
+NAS|//<NAS-IP>/OldData/00 Old Game Log/Record/GF2_2026-10-11_Log.txt
+NAS|//<NAS-IP>/OldData/00 Old Game Log/Record/GF2_2026-10-12_Log.txt
+NAS|//<NAS-IP>/OldData/00 Old Game Log/Record/GF2_2026-10-13_Log.txt
+NAS|//<NAS-IP>/OldData/00 Old Game Log/Record/GF2_2026-10-14_Log.txt
+NAS|//<NAS-IP>/OldData/00 Old Game Log/Record/GF2_2026-10-15_Log.txt
+NAS|//<NAS-IP>/OldData/00 Old Game Log/Record/GF2_2026-10-16_Log.txt
+NAS|//<NAS-IP>/OldData/00 Old Game Log/Record/GF2_2026-10-17_Log.txt
+NAS|//<NAS-IP>/OldData/00 Old Game Log/Record/GF2_2026-10-18_Log.txt
+NAS|//<NAS-IP>/OldData/00 Old Game Log/Record/GF2_2026-10-19_Log.txt
+NAS|//<NAS-IP>/OldData/00 Old Game Log/Record/GF2_2026-10-20_Log.txt
+LOCAL|/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0AutoLog/GF2_2026-10-21_Log.txt
+LOCAL|/d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0AutoLog/GF2_2026-10-22_Log.txt

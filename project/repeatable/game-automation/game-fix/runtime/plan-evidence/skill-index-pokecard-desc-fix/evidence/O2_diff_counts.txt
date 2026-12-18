@@ -1,0 +1,3 @@
+== hunk +/- line counts (excluding ---/+++ headers)
+todo +: 1  -: 1
+skill +: 2  -: 2

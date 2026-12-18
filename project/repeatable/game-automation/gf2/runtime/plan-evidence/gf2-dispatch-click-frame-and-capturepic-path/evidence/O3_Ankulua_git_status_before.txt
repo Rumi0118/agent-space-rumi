@@ -1,0 +1,2 @@
+﻿git status --short -- Bahamut.sikuli Ankulua.sikuli (before Ankulua edit; Bahamut already committed):
+(end; empty above = clean)

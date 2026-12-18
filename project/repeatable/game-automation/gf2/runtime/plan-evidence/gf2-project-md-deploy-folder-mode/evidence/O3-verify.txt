@@ -1,0 +1,65 @@
+# O3 驗證輸出（Git Bash，2026-10-15）
+
+## (1) item 檔
+$ perl -0777 -ne 'print tr/\r//, " ", tr/\n//' project/repeatable/game-automation/gf2/items/done-project-md-deploy-folder-mode.md
+0 41
+F-1 在 item 內命中列數：1
+F-2 在 item 內命中列數：1
+F-3 在 item 內命中列數：1
+F-4 在 item 內命中列數：1
+F-5 在 item 內命中列數：1
+F-6 在 item 內命中列數：1
+$ grep -n 'checked\|= 27' item
+17:- O1 `checked` = 27（(a)2＋(b)14＋(c)5＋(d)2＋(e)4），計數與 Contract 預期全部相符，無差異；原�
+
+## (2) STATE.md
+$ git diff -U0 -- project/repeatable/game-automation/gf2/STATE.md（行尾截 160 字）
+diff --git a/project/repeatable/game-automation/gf2/STATE.md b/project/repeatable/game-automation/gf2/STATE.md
+index 0c86a34..5cd5fc4 100644
+--- a/project/repeatable/game-automation/gf2/STATE.md
++++ b/project/repeatable/game-automation/gf2/STATE.md
+@@ -74,0 +75 @@
++| `agent/PROJECT.md` 部署形式說法更正（`.skl` 重打包 → 資料夾模式） | `/project-run` Contract `plans/gf2-project-md-deploy-folder-mode`，Q
+$ git diff --numstat
+1	0	project/repeatable/game-automation/gf2/STATE.md
+新列位置：前一列為『已完成索引』最後一列（派遣次數獎勵），後接空行與『待辦索引』：
+| 派遣次數獎勵進頁重試＋里程碑領取（`GF2.py` 派遣�
+| `agent/PROJECT.md` 部署形式說法更正（`.skl` 重打包 → �
+
+## 待辦索引（依優先順序，最優先在最上方）
+
+CR LF:
+0 118
+
+## (3) PROCESS_LOG.md（改前 809/809）
+CR LF = 816 816
+@@ -809,0 +810,7 @@
+7	0	project/repeatable/game-automation/gf2/runtime/PROCESS_LOG.md
+
+## (4) USER-PROMPT.md（改前 CR0/LF99）
+CR LF = 0 105
+@@ -99,0 +100,6 @@
+6	0	project/repeatable/game-automation/gf2/USER-PROMPT.md
+$ grep -F '"type":"queue-operation"' <主 session jsonl> | grep -F '"content":"/project-run 再選一個有把握的項目處理"}' （列數）
+5
+最後一列時間戳記：
+"timestamp":"2026-10-15T05:41:38.546Z"
+逐字比對：USER-PROMPT 新條目引文行 vs jsonl content 值
+USER-PROMPT: [/project-run 再選一個有把握的項目處理]
+jsonl      : [/project-run 再選一個有把握的項目處理]
+IDENTICAL
+
+## (5) 禁用詞（新增行）
+agent/PROJECT.md 新增行命中：0
+STATE.md 新增行命中：0
+runtime/PROCESS_LOG.md 新增行命中：0
+USER-PROMPT.md 新增行命中：0
+items/done-project-md-deploy-folder-mode.md 全檔命中：0
+
+## 補充：git status --short（targets）
+ M project/repeatable/game-automation/gf2/STATE.md
+ M project/repeatable/game-automation/gf2/USER-PROMPT.md
+ M project/repeatable/game-automation/gf2/agent/PROJECT.md
+ M project/repeatable/game-automation/gf2/runtime/PROCESS_LOG.md
+?? plans/gf2-project-md-deploy-folder-mode/evidence/
+?? project/repeatable/game-automation/gf2/items/done-project-md-deploy-folder-mode.md

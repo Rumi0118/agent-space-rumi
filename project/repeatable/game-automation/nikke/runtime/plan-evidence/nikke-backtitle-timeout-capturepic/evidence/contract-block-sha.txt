@@ -1,0 +1,8 @@
+== Contract block 未變檢查 2026-10-07 12:25:51
+HEAD(51f75f0 後) 版 49 行 sha256: 640bc5778ac398340ea139b4a280660fc6d9bb1f290602d393ab9aabf8845980
+目前檔案前 49 行 sha256:      640bc5778ac398340ea139b4a280660fc6d9bb1f290602d393ab9aabf8845980
+== Nikke.py 153-155 行首空白數重算（awk match /^ */）:
+153: 12
+154: 12
+155: 12
+tab count lines 153-155: 0

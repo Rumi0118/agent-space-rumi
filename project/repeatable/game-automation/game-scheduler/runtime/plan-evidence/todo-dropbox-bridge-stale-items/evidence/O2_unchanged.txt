@@ -1,0 +1,3 @@
+IDENTICAL
+cmd: cmp <(sed '247d;255d' plans/todo-dropbox-bridge-stale-items/evidence/TODO.full.before.md) <(sed '247d;255d' TODO.md) && echo IDENTICAL
+lines before=802 after=802; bytes before=78959 after=79338

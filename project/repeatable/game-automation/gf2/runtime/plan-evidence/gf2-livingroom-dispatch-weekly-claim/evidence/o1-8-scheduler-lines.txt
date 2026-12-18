@@ -1,0 +1,16 @@
+﻿# O1(8) 排程器原始碼讀值（<DROPBOX-ROOT>\Game\game-scheduler\game-scheduler.ps1，讀取時間 2026-10-09；格式：行號: 原文）
+27: #   - Scheduler 層：只做 Test-GameRunning 重複啟動防護、Watch-RunningProcess 清殘留鎖、Stop-GameScripts 強制清鎖
+60: $IntervalMin = 5
+95: Where-Object { $_.CommandLine -like "*$name.sikuli*" -or $_.CommandLine -like "*$name.bat*" }
+170: if ($c -ge $FreezeDebounceTicks) {
+171: Write-SchedLog "WARNING: $n screen unchanged for $c ticks (~$($c * $IntervalMin)min), possible freeze. Use Stop button."
+186: # 殘留鎖清理 —— 這是 Semaphore("wait") 無 timeout 的唯一補償，不可移除。
+191: Where-Object { $_.CommandLine -like '*-r *' }
+243: function Stop-GameScripts {
+254: if ($_.CommandLine -like '*sikulix*' -or $_.CommandLine -like '*sikuli*') {
+260: Write-SchedLog "Stop-GameScripts: killed $killed process(es), semaphore cleared"
+309: $FreezeDebounceTicks    = 3     # 連續3次tick(=15分鐘，IntervalMin=5)畫面幾乎不變才判定疑似凍結。
+522: $frozenGames = @($script:FreezeCount.Keys | Where-Object { $script:FreezeCount[$_] -ge $FreezeDebounceTicks } | Sort-Object)
+547: $menuStop.add_Click({     try { Stop-GameScripts }       catch { Write-SchedLog "ERROR Stop: $_"     } })
+579: $timer.Interval = $IntervalMin * 60 * 1000
+595: Write-SchedLog "GameScheduler started (interval: ${IntervalMin} min)"

@@ -1,0 +1,13 @@
+## USER-PROMPT.md appended tail (QA 執行後審核 K1 更正後)
+2026-10-15 — 派遣點擊後多存一幀＋Bahamut 路徑修
+
+> 3 點擊後多存可以
+> Bahamas 路徑幫他修
+> 用 /project-run 處理
+
+## verbatim check
+使用者原始訊息（主 session 逐字稿 8f9207fe-4cbc-4a32-8223-61a6122947a7.jsonl，JSON 內 \n 為換行）= 三行：
+  3 點擊後多存可以\nBahamas 路徑幫他修\n用 /project-run 處理
+以 grep -c -F 比對該三行形式於逐字稿：2 行命中（>=1）。
+USER-PROMPT.md 新條目逐行引文與上述三行逐字相同（含「Bahamas」，未校正）；CR 計數 0（LF）。
+第一版把三行以 " / " 併成單行，非逐字，被 QA 指出（K1），已更正；先前的 "1／1" 比對對象是 " / " 字串，作廢。

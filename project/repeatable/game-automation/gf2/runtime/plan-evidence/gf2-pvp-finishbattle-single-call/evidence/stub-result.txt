@@ -1,0 +1,7 @@
+old Win     calls=1 battle_count=1 iter_done=True logs=['FinishBattle success count: 1'] -> PASS
+old Lose    calls=2 battle_count=1 iter_done=True logs=['FinishBattle Fail'] -> PASS
+old NoEnter calls=3 battle_count=0 iter_done=False logs=['MissionPVP battle limit reached.'] -> PASS
+new Win     calls=1 battle_count=1 iter_done=True logs=['FinishBattle success count: 1'] -> PASS
+new Lose    calls=1 battle_count=1 iter_done=True logs=['FinishBattle Fail'] -> PASS
+new NoEnter calls=1 battle_count=0 iter_done=False logs=['MissionPVP battle limit reached.'] -> PASS
+FAILS=0

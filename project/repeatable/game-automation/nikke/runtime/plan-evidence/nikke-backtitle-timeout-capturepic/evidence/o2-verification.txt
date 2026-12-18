@@ -1,0 +1,31 @@
+== O2 verification 2026-10-07 12:20:36
+-- (1) diff before vs worktree (expect only 2 added lines at 153-154):
+152a153,154
+>             # plans/nikke-backtitle-timeout-capturepic（2026-10-07）：timeout 前補診斷截圖
+>             common.CapturePic(str(time.strftime('%H%M%S'))+"_BackTitleBreak")
+diff exit=1
+-- context lines 151-157:
+    while (1>0):
+        if time.time() - start_time > timeout:
+            # plans/nikke-backtitle-timeout-capturepic（2026-10-07）：timeout 前補診斷截圖
+            common.CapturePic(str(time.strftime('%H%M%S'))+"_BackTitleBreak")
+            ExitAPP()
+            start_time = time.time()      # 重設開始時間
+            common.savelog(1,'BackTitle','WhileForceBreak')
+-- (2) compile after:
+COMPILE_OK <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\Nikke.sikuli\Nikke.py
+-- (3) bytes: CR before/after:
+0
+0
+LF before/after:
+1332
+1334
+tab chars in new lines 153-154:
+0
+leading spaces line153/154:
+13
+13
+same indent as ExitAPP line 155:
+13
+-- (4) filename: HHMMSS(6)+_(1)+BackTitleBreak(14) = 21 <= 22
+sha256 after: 35fe0ee0ef40b1977d15f2acb80014e2e97217e0c39cfc0e9b1b06f365554d21

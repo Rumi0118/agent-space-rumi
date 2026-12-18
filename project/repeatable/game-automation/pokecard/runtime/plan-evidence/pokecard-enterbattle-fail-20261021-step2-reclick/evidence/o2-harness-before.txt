@@ -1,0 +1,63 @@
+C1: result=True clicks=0 wait=[] caps=0 logs=[] left=0
+  [PASS] C1 True
+  [PASS] C1 no clicks
+  [PASS] C1 wait 0
+C2: result=True clicks=1 wait=[10] caps=0 logs=[] left=0
+    call P(1778119210457.png,0.8,None) [('region', '<region>'), ('sec', 0)]
+    call pvp_s1_ready_wanfa.png [('method', 'find'), ('region', '<region>'), ('sec', 10)]
+    call pvp_others_battle_btn.png [('method', 'find'), ('region', '<region>'), ('sec', 14)]
+  [PASS] C2 True
+  [PASS] C2 seq
+  [PASS] C2 step2 find sec10
+  [PASS] C2 step3 find sec14
+  [PASS] C2 wait [10]
+  [PASS] C2 no cap/log
+  [PASS] C2 nav args
+C5: result=False clicks=1 wait=[] caps=1 logs=[] left=0
+    call P(1778119210457.png,0.8,None) [('region', '<region>'), ('sec', 0)]
+  [PASS] C5 False
+  [PASS] C5 only nav call
+  [PASS] C5 cap 1
+  [PASS] C5 no log
+C6: result=False clicks=1 wait=[] caps=1 logs=[] left=0
+    call P(1778119210457.png,0.8,None) [('region', '<region>'), ('sec', 0)]
+    call pvp_s1_ready_wanfa.png [('method', 'find'), ('region', '<region>'), ('sec', 10)]
+    call pvp_others_battle_btn.png [('method', 'find'), ('region', '<region>'), ('sec', 14)]
+  [PASS] C6 False
+  [PASS] C6 nav clicks 1
+  [PASS] C6 seq
+  [PASS] C6 cap 1
+  [PASS] C6 no wait
+C8: result=False clicks=1 wait=[] caps=0 logs=[] left=1
+    call P(1778119210457.png,0.8,None) [('region', '<region>'), ('sec', 0)]
+    call pvp_s1_ready_wanfa.png [('method', 'find'), ('region', '<region>'), ('sec', 10)]
+  [PASS] C8 False no cap
+C8b_stuck_at_step2_x3: result=False clicks=1 wait=[] caps=0 logs=[] left=4
+    call P(1778119210457.png,0.8,None) [('region', '<region>'), ('sec', 0)]
+    call pvp_s1_ready_wanfa.png [('method', 'find'), ('region', '<region>'), ('sec', 10)]
+  [PASS] C8b False no cap
+C8c_step1_fail_nolabel: result=False clicks=1 wait=[] caps=0 logs=[] left=0
+    call P(1778119210457.png,0.8,None) [('region', '<region>'), ('sec', 0)]
+  [PASS] C8c False no cap
+C8d_step3_fail_nolabel: result=False clicks=1 wait=[] caps=0 logs=[] left=0
+    call P(1778119210457.png,0.8,None) [('region', '<region>'), ('sec', 0)]
+    call pvp_s1_ready_wanfa.png [('method', 'find'), ('region', '<region>'), ('sec', 10)]
+    call pvp_others_battle_btn.png [('method', 'find'), ('region', '<region>'), ('sec', 14)]
+  [PASS] C8d False no cap
+C9n_sec15: result=True clicks=1 wait=[10] caps=0 logs=[] left=0
+    call P(1778119210457.png,0.8,None) [('region', '<region>'), ('sec', 15)]
+    call pvp_s1_ready_wanfa.png [('method', 'find'), ('region', '<region>'), ('sec', 10)]
+    call pvp_others_battle_btn.png [('method', 'find'), ('region', '<region>'), ('sec', 14)]
+C9n_sec0: result=True clicks=1 wait=[10] caps=0 logs=[] left=0
+    call P(1778119210457.png,0.8,None) [('region', '<region>'), ('sec', 0)]
+    call pvp_s1_ready_wanfa.png [('method', 'find'), ('region', '<region>'), ('sec', 10)]
+    call pvp_others_battle_btn.png [('method', 'find'), ('region', '<region>'), ('sec', 14)]
+C10n: result=True clicks=1 wait=[10] caps=0 logs=['Enter_battle ad found'] left=0
+    call P(1787822134780.png,None,(219, -416)) [('region', '<region>')]
+    call P(1778119210457.png,0.8,None) [('region', '<region>'), ('sec', 15)]
+    call pvp_s1_ready_wanfa.png [('method', 'find'), ('region', '<region>'), ('sec', 10)]
+    call pvp_others_battle_btn.png [('method', 'find'), ('region', '<region>'), ('sec', 14)]
+C10n_fail_step1: result=False clicks=1 wait=[] caps=1 logs=['Enter_battle ad found'] left=0
+    call P(1787822134780.png,None,(219, -416)) [('region', '<region>')]
+    call P(1778119210457.png,0.8,None) [('region', '<region>'), ('sec', 15)]
+RESULT before: ALL PASS

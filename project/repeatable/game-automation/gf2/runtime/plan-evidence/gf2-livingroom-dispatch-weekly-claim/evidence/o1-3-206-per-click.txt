@@ -1,0 +1,39 @@
+﻿== GF2_2026-10-01_Log.txt
+10:41:28  -> 206   | next: 10:41:40_[pic_click][exist] Found: 1753837787588.png
+10:42:56  -> 233-guard=false   | next: 10:43:02_[LivingRoom] dispatch confirm guard: not found within 5s, skip
+21:14:34  -> 233-guard=false   | next: 21:14:40_[LivingRoom] dispatch confirm guard: not found within 5s, skip
+== GF2_2026-10-02_Log.txt
+06:04:21  -> 206   | next: 06:04:36_[pic_click][exist] Not Found: 1753837787588.png
+06:05:09  -> 206   | next: 06:05:24_[pic_click][exist] Not Found: 1753837787588.png
+06:05:56  -> 206   | next: 06:06:12_[pic_click][exist] Not Found: 1753837787588.png
+06:06:44  -> 206   | next: 06:07:00_[pic_click][exist] Not Found: 1753837787588.png
+06:07:52  -> 233-guard=false   | next: 06:07:58_[LivingRoom] dispatch confirm guard: not found within 5s, skip
+07:03:44  -> 206   | next: 07:03:53_[pic_click][exist] Found: 1753837787588.png
+07:04:55  -> 233-guard=false   | next: 07:05:00_[LivingRoom] dispatch confirm guard: not found within 5s, skip
+21:16:03  -> 233-guard=false   | next: 21:16:08_[LivingRoom] dispatch confirm guard: not found within 5s, skip
+== GF2_2026-10-03_Log.txt
+07:33:03  -> 206   | next: 07:33:12_[pic_click][exist] Found: 1753837787588.png
+07:34:16  -> 233-guard=false   | next: 07:34:21_[LivingRoom] dispatch confirm guard: not found within 5s, skip
+== GF2_2026-10-04_Log.txt
+06:45:02  -> 206   | next: 06:45:11_[pic_click][exist] Found: 1753837787588.png
+06:46:14  -> 233-guard=false   | next: 06:46:19_[LivingRoom] dispatch confirm guard: not found within 5s, skip
+21:32:03  -> 233-guard=false   | next: 21:32:09_[LivingRoom] dispatch confirm guard: not found within 5s, skip
+== GF2_2026-10-05_Log.txt
+07:32:33  -> 206   | next: 07:32:42_[pic_click][exist] Found: 1753837787588.png
+07:33:54  -> 233-guard=false   | next: 07:34:00_[LivingRoom] dispatch confirm guard: not found within 5s, skip
+21:23:43  -> 233-guard=false   | next: 21:23:49_[LivingRoom] dispatch confirm guard: not found within 5s, skip
+== GF2_2026-10-06_Log.txt
+06:27:18  -> 206   | next: 06:27:27_[pic_click][exist] Found: 1753837787588.png
+06:28:28  -> 233-guard=false   | next: 06:28:33_[LivingRoom] dispatch confirm guard: not found within 5s, skip
+21:16:57  -> 233-guard=false   | next: 21:17:02_[LivingRoom] dispatch confirm guard: not found within 5s, skip
+== GF2_2026-10-07_Log.txt
+06:15:10  -> 206   | next: 06:15:19_[pic_click][exist] Found: 1753837787588.png
+06:16:21  -> 233-guard=false   | next: 06:16:26_[LivingRoom] dispatch confirm guard: not found within 5s, skip
+12:57:51  -> 233-guard=false   | next: 12:57:57_[LivingRoom] dispatch confirm guard: not found within 5s, skip
+21:55:58  -> 233-guard=false   | next: 21:56:04_[LivingRoom] dispatch confirm guard: not found within 5s, skip
+== GF2_2026-10-08_Log.txt
+06:18:26  -> 206   | next: 06:18:35_[pic_click][exist] Found: 1753837787588.png
+06:19:36  -> 233-guard=false   | next: 06:19:42_[LivingRoom] dispatch confirm guard: not found within 5s, skip
+06:11:31  -> 206   | next: 06:11:40_[pic_click][exist] Found: 1753837787588.png
+06:12:41  -> 233-guard=false   | next: 06:12:46_[LivingRoom] dispatch confirm guard: not found within 5s, skip
+TOTAL 206 clicks=13 followed-by-1753837787588-Found=9 ; 233 clicks=17 guard=false=17 guard=true=0

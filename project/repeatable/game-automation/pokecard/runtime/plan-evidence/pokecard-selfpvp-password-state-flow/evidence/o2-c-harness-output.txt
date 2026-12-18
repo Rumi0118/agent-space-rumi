@@ -1,0 +1,126 @@
+== S1 marker visible at entry  scenario={'marker_start': True, 'set_btn': True, 'header': True}
+  OLD  ret=True  virt_sec=0.0    clicks=[] type='' waits=[] captures=0
+       normal-level logs: Self_pvp_password setup check
+  NEW  ret=True  virt_sec=0.0    clicks=[] type='' waits=[] captures=0
+       normal-level logs: detect pwd_fill_and_ok | Self_pvp_password setup check
+       detail/other logs: check pwd_fill_and_ok@0.0 | current stage = pwd_fill_and_ok@0.0
+
+== S2 normal: dialog at setup+0, all ok  scenario={'marker_after_ok': 1, 'host': 0, 'guest': 0}
+  OLD  ret=True  virt_sec=26.0   clicks=[set_btn@0.0,input_host@3.0,input_guest@6.0,ok_btn@16.0] type='zxcvbnml' waits=[0.5@9.0,0.5@9.5,0.5@10.0,0.5@10.5,0.5@11.0,0.5@11.5,0.5@12.0,0.5@12.5,3@13.0,7@19.0] captures=0
+       normal-level logs: Self_pvp_password setup | Self_pvp_password setup check
+  NEW  ret=True  virt_sec=26.0   clicks=[set_btn@0.0,input_host@3.0,input_guest@6.0,ok_btn@16.0] type='zxcvbnml' waits=[0.5@9.0,0.5@9.5,0.5@10.0,0.5@10.5,0.5@11.0,0.5@11.5,0.5@12.0,0.5@12.5,3@13.0,7@19.0] captures=0
+       normal-level logs: unknown stage | Self_pvp_password setup | [pic_click][find] Found: pvp_password_input_host.png | Self_pvp_password setup check
+       detail/other logs: check pwd_fill_and_ok@0.0 | check pwd_dialog_open@0.0 | check pwd_fill_and_ok@0.0 | check pwd_dialog_open@0.0 | unknown after recover, start from step 0@0.0 | run pwd_dialog_open@0.0 | [pic_click][exist] Found: pvp_password_set_btn.png@3.0 | run pwd_fill_and_ok@3.0 | [pic_click][wait] Found: pvp_password_input_host.png@6.0 | [pic_click][wait] Found: pvp_password_input_guest.png@9.0 | [pic_click][wait] Found: pvp_password_ok_btn.png@19.0
+
+== S3a dialog open at entry, header hidden  scenario={'marker_after_ok': 1, 'host': 'pre', 'header': False, 'guest': 'pre'}
+  OLD  ret=False virt_sec=0.0    clicks=[] type='' waits=[] captures=0
+       normal-level logs: 
+  NEW  ret=True  virt_sec=23.0   clicks=[input_host@0.0,input_guest@3.0,ok_btn@13.0] type='zxcvbnml' waits=[0.5@6.0,0.5@6.5,0.5@7.0,0.5@7.5,0.5@8.0,0.5@8.5,0.5@9.0,0.5@9.5,3@10.0,7@16.0] captures=0
+       normal-level logs: detect pwd_dialog_open | Self_pvp_password setup check
+       detail/other logs: check pwd_fill_and_ok@0.0 | check pwd_dialog_open@0.0 | current stage = pwd_dialog_open@0.0 | run pwd_fill_and_ok@0.0 | [pic_click][wait] Found: pvp_password_input_host.png@3.0 | [pic_click][wait] Found: pvp_password_input_guest.png@6.0 | [pic_click][wait] Found: pvp_password_ok_btn.png@16.0
+
+== S3b dialog open at entry, header visible  scenario={'marker_after_ok': 1, 'host': 'pre', 'header': True, 'guest': 'pre'}
+  OLD  ret=True  virt_sec=26.0   clicks=[set_btn@0.0,input_host@3.0,input_guest@6.0,ok_btn@16.0] type='zxcvbnml' waits=[0.5@9.0,0.5@9.5,0.5@10.0,0.5@10.5,0.5@11.0,0.5@11.5,0.5@12.0,0.5@12.5,3@13.0,7@19.0] captures=0
+       normal-level logs: Self_pvp_password setup | Self_pvp_password setup check
+  NEW  ret=True  virt_sec=23.0   clicks=[input_host@0.0,input_guest@3.0,ok_btn@13.0] type='zxcvbnml' waits=[0.5@6.0,0.5@6.5,0.5@7.0,0.5@7.5,0.5@8.0,0.5@8.5,0.5@9.0,0.5@9.5,3@10.0,7@16.0] captures=0
+       normal-level logs: detect pwd_dialog_open | Self_pvp_password setup check
+       detail/other logs: check pwd_fill_and_ok@0.0 | check pwd_dialog_open@0.0 | current stage = pwd_dialog_open@0.0 | run pwd_fill_and_ok@0.0 | [pic_click][wait] Found: pvp_password_input_host.png@3.0 | [pic_click][wait] Found: pvp_password_input_guest.png@6.0 | [pic_click][wait] Found: pvp_password_ok_btn.png@16.0
+
+== S4 set_btn ok but host/guest never appear  scenario={}
+  OLD  ret=False virt_sec=47.0   clicks=[set_btn@0.0] type='zxcvbnml' waits=[0.5@23.0,0.5@23.5,0.5@24.0,0.5@24.5,0.5@25.0,0.5@25.5,0.5@26.0,0.5@26.5,3@27.0,7@40.0] captures=3
+       normal-level logs: Self_pvp_password setup | [pic_click][wait][18:05:26] Failed: pvp_password_input_host.png | [pic_click][wait][18:05:26] Failed: pvp_password_input_guest.png | [pic_click][wait][18:05:26] Failed: pvp_password_ok_btn.png
+  NEW  ret=False virt_sec=23.0   clicks=[set_btn@0.0] type='' waits=[] captures=2
+       normal-level logs: unknown stage | Self_pvp_password setup
+       detail/other logs: check pwd_fill_and_ok@0.0 | check pwd_dialog_open@0.0 | check pwd_fill_and_ok@0.0 | check pwd_dialog_open@0.0 | unknown after recover, start from step 0@0.0 | run pwd_dialog_open@0.0 | [pic_click][exist] Found: pvp_password_set_btn.png@3.0 | [pic_click][find] Not Found: pvp_password_input_host.png@13.0 | [pic_click][find] Not Found: pvp_password_input_guest.png@23.0 | pwd_dialog_open fail@23.0
+
+== S4b-1 host+guest appear at setup+12 persistently  scenario={'marker_after_ok': 1, 'host': 12, 'guest': 12}
+  OLD  ret=True  virt_sec=35.0   clicks=[set_btn@0.0,input_guest@15.0,ok_btn@25.0] type='zxcvbnml' waits=[0.5@18.0,0.5@18.5,0.5@19.0,0.5@19.5,0.5@20.0,0.5@20.5,0.5@21.0,0.5@21.5,3@22.0,7@28.0] captures=1
+       normal-level logs: Self_pvp_password setup | [pic_click][wait][18:05:26] Failed: pvp_password_input_host.png | Self_pvp_password setup check
+  NEW  ret=True  virt_sec=38.0   clicks=[set_btn@0.0,input_host@15.0,input_guest@18.0,ok_btn@28.0] type='zxcvbnml' waits=[0.5@21.0,0.5@21.5,0.5@22.0,0.5@22.5,0.5@23.0,0.5@23.5,0.5@24.0,0.5@24.5,3@25.0,7@31.0] captures=1
+       normal-level logs: unknown stage | Self_pvp_password setup | [pic_click][find] Found: pvp_password_input_guest.png | Self_pvp_password setup check
+       detail/other logs: check pwd_fill_and_ok@0.0 | check pwd_dialog_open@0.0 | check pwd_fill_and_ok@0.0 | check pwd_dialog_open@0.0 | unknown after recover, start from step 0@0.0 | run pwd_dialog_open@0.0 | [pic_click][exist] Found: pvp_password_set_btn.png@3.0 | [pic_click][find] Not Found: pvp_password_input_host.png@13.0 | run pwd_fill_and_ok@15.0 | [pic_click][wait] Found: pvp_password_input_host.png@18.0 | [pic_click][wait] Found: pvp_password_input_guest.png@21.0 | [pic_click][wait] Found: pvp_password_ok_btn.png@31.0
+
+== S4b-2 only guest at setup+12, host never matches  scenario={'marker_after_ok': 1, 'guest': 12}
+  OLD  ret=True  virt_sec=35.0   clicks=[set_btn@0.0,input_guest@15.0,ok_btn@25.0] type='zxcvbnml' waits=[0.5@18.0,0.5@18.5,0.5@19.0,0.5@19.5,0.5@20.0,0.5@20.5,0.5@21.0,0.5@21.5,3@22.0,7@28.0] captures=1
+       normal-level logs: Self_pvp_password setup | [pic_click][wait][18:05:27] Failed: pvp_password_input_host.png | Self_pvp_password setup check
+  NEW  ret=True  virt_sec=45.0   clicks=[set_btn@0.0,input_guest@25.0,ok_btn@35.0] type='zxcvbnml' waits=[0.5@28.0,0.5@28.5,0.5@29.0,0.5@29.5,0.5@30.0,0.5@30.5,0.5@31.0,0.5@31.5,3@32.0,7@38.0] captures=2
+       normal-level logs: unknown stage | Self_pvp_password setup | [pic_click][find] Found: pvp_password_input_guest.png | [pic_click][wait][18:05:27] Failed: pvp_password_input_host.png | Self_pvp_password setup check
+       detail/other logs: check pwd_fill_and_ok@0.0 | check pwd_dialog_open@0.0 | check pwd_fill_and_ok@0.0 | check pwd_dialog_open@0.0 | unknown after recover, start from step 0@0.0 | run pwd_dialog_open@0.0 | [pic_click][exist] Found: pvp_password_set_btn.png@3.0 | [pic_click][find] Not Found: pvp_password_input_host.png@13.0 | run pwd_fill_and_ok@15.0 | [pic_click][wait] Found: pvp_password_input_guest.png@28.0 | [pic_click][wait] Found: pvp_password_ok_btn.png@38.0
+
+== S5 header hidden, host/guest hidden (set_btn visible)  scenario={'header': False}
+  OLD  ret=False virt_sec=0.0    clicks=[] type='' waits=[] captures=0
+       normal-level logs: 
+  NEW  ret=False virt_sec=0.0    clicks=[] type='' waits=[] captures=0
+       normal-level logs: unknown stage
+       detail/other logs: check pwd_fill_and_ok@0.0 | check pwd_dialog_open@0.0 | check pwd_fill_and_ok@0.0 | check pwd_dialog_open@0.0 | unknown after recover, start from step 0@0.0 | run pwd_dialog_open@0.0 | pwd_dialog_open fail@0.0
+
+== S6a set_btn miss returns False  scenario={'set_btn': False, 'miss_value': False}
+  OLD  ret=False virt_sec=0.0    clicks=[] type='' waits=[] captures=0
+       normal-level logs: 
+  NEW  ret=False virt_sec=0.0    clicks=[] type='' waits=[] captures=0
+       normal-level logs: unknown stage
+       detail/other logs: check pwd_fill_and_ok@0.0 | check pwd_dialog_open@0.0 | check pwd_fill_and_ok@0.0 | check pwd_dialog_open@0.0 | unknown after recover, start from step 0@0.0 | run pwd_dialog_open@0.0 | [pic_click][exist] Not Found: pvp_password_set_btn.png@0.0 | pwd_dialog_open fail@0.0
+
+== S6b set_btn miss returns None  scenario={'set_btn': False, 'miss_value': None}
+  OLD  ret=False virt_sec=0.0    clicks=[] type='' waits=[] captures=0
+       normal-level logs: 
+  NEW  ret=False virt_sec=0.0    clicks=[] type='' waits=[] captures=0
+       normal-level logs: unknown stage
+       detail/other logs: check pwd_fill_and_ok@0.0 | check pwd_dialog_open@0.0 | check pwd_fill_and_ok@0.0 | check pwd_dialog_open@0.0 | unknown after recover, start from step 0@0.0 | run pwd_dialog_open@0.0 | [pic_click][exist] Not Found: pvp_password_set_btn.png@0.0 | pwd_dialog_open fail@0.0
+
+== S7 host+guest ok, ok_btn missing, no marker  scenario={'host': 0, 'guest': 0, 'ok': False}
+  OLD  ret=False virt_sec=33.0   clicks=[set_btn@0.0,input_host@3.0,input_guest@6.0] type='zxcvbnml' waits=[0.5@9.0,0.5@9.5,0.5@10.0,0.5@10.5,0.5@11.0,0.5@11.5,0.5@12.0,0.5@12.5,3@13.0,7@26.0] captures=1
+       normal-level logs: Self_pvp_password setup | [pic_click][wait][18:05:27] Failed: pvp_password_ok_btn.png
+  NEW  ret=False virt_sec=33.0   clicks=[set_btn@0.0,input_host@3.0,input_guest@6.0] type='zxcvbnml' waits=[0.5@9.0,0.5@9.5,0.5@10.0,0.5@10.5,0.5@11.0,0.5@11.5,0.5@12.0,0.5@12.5,3@13.0,7@26.0] captures=1
+       normal-level logs: unknown stage | Self_pvp_password setup | [pic_click][find] Found: pvp_password_input_host.png | [pic_click][wait][18:05:27] Failed: pvp_password_ok_btn.png
+       detail/other logs: check pwd_fill_and_ok@0.0 | check pwd_dialog_open@0.0 | check pwd_fill_and_ok@0.0 | check pwd_dialog_open@0.0 | unknown after recover, start from step 0@0.0 | run pwd_dialog_open@0.0 | [pic_click][exist] Found: pvp_password_set_btn.png@3.0 | run pwd_fill_and_ok@3.0 | [pic_click][wait] Found: pvp_password_input_host.png@6.0 | [pic_click][wait] Found: pvp_password_input_guest.png@9.0
+
+== S7b host ok, guest missing, ok present, marker after ok  scenario={'marker_after_ok': 1, 'host': 0, 'guest': None}
+  OLD  ret=True  virt_sec=33.0   clicks=[set_btn@0.0,input_host@3.0,ok_btn@23.0] type='zxcvbnml' waits=[0.5@16.0,0.5@16.5,0.5@17.0,0.5@17.5,0.5@18.0,0.5@18.5,0.5@19.0,0.5@19.5,3@20.0,7@26.0] captures=1
+       normal-level logs: Self_pvp_password setup | [pic_click][wait][18:05:27] Failed: pvp_password_input_guest.png | Self_pvp_password setup check
+  NEW  ret=True  virt_sec=33.0   clicks=[set_btn@0.0,input_host@3.0,ok_btn@23.0] type='zxcvbnml' waits=[0.5@16.0,0.5@16.5,0.5@17.0,0.5@17.5,0.5@18.0,0.5@18.5,0.5@19.0,0.5@19.5,3@20.0,7@26.0] captures=1
+       normal-level logs: unknown stage | Self_pvp_password setup | [pic_click][find] Found: pvp_password_input_host.png | [pic_click][wait][18:05:27] Failed: pvp_password_input_guest.png | Self_pvp_password setup check
+       detail/other logs: check pwd_fill_and_ok@0.0 | check pwd_dialog_open@0.0 | check pwd_fill_and_ok@0.0 | check pwd_dialog_open@0.0 | unknown after recover, start from step 0@0.0 | run pwd_dialog_open@0.0 | [pic_click][exist] Found: pvp_password_set_btn.png@3.0 | run pwd_fill_and_ok@3.0 | [pic_click][wait] Found: pvp_password_input_host.png@6.0 | [pic_click][wait] Found: pvp_password_ok_btn.png@26.0
+
+== S8a state0 False but marker appears at abs t=10  scenario={'marker_abs': 10}
+  OLD  ret=True  virt_sec=47.0   clicks=[set_btn@0.0] type='zxcvbnml' waits=[0.5@23.0,0.5@23.5,0.5@24.0,0.5@24.5,0.5@25.0,0.5@25.5,0.5@26.0,0.5@26.5,3@27.0,7@40.0] captures=3
+       normal-level logs: Self_pvp_password setup | [pic_click][wait][18:05:28] Failed: pvp_password_input_host.png | [pic_click][wait][18:05:28] Failed: pvp_password_input_guest.png | [pic_click][wait][18:05:28] Failed: pvp_password_ok_btn.png | Self_pvp_password setup check
+  NEW  ret=True  virt_sec=23.0   clicks=[set_btn@0.0] type='' waits=[] captures=2
+       normal-level logs: unknown stage | Self_pvp_password setup | Self_pvp_password setup check
+       detail/other logs: check pwd_fill_and_ok@0.0 | check pwd_dialog_open@0.0 | check pwd_fill_and_ok@0.0 | check pwd_dialog_open@0.0 | unknown after recover, start from step 0@0.0 | run pwd_dialog_open@0.0 | [pic_click][exist] Found: pvp_password_set_btn.png@3.0 | [pic_click][find] Not Found: pvp_password_input_host.png@13.0 | [pic_click][find] Not Found: pvp_password_input_guest.png@23.0 | pwd_dialog_open fail@23.0
+
+== S8b run_flow True but marker never  scenario={'host': 0, 'guest': 0, 'ok': True}
+  OLD  ret=False virt_sec=26.0   clicks=[set_btn@0.0,input_host@3.0,input_guest@6.0,ok_btn@16.0] type='zxcvbnml' waits=[0.5@9.0,0.5@9.5,0.5@10.0,0.5@10.5,0.5@11.0,0.5@11.5,0.5@12.0,0.5@12.5,3@13.0,7@19.0] captures=0
+       normal-level logs: Self_pvp_password setup
+  NEW  ret=False virt_sec=26.0   clicks=[set_btn@0.0,input_host@3.0,input_guest@6.0,ok_btn@16.0] type='zxcvbnml' waits=[0.5@9.0,0.5@9.5,0.5@10.0,0.5@10.5,0.5@11.0,0.5@11.5,0.5@12.0,0.5@12.5,3@13.0,7@19.0] captures=0
+       normal-level logs: unknown stage | Self_pvp_password setup | [pic_click][find] Found: pvp_password_input_host.png
+       detail/other logs: check pwd_fill_and_ok@0.0 | check pwd_dialog_open@0.0 | check pwd_fill_and_ok@0.0 | check pwd_dialog_open@0.0 | unknown after recover, start from step 0@0.0 | run pwd_dialog_open@0.0 | [pic_click][exist] Found: pvp_password_set_btn.png@3.0 | run pwd_fill_and_ok@3.0 | [pic_click][wait] Found: pvp_password_input_host.png@6.0 | [pic_click][wait] Found: pvp_password_input_guest.png@9.0 | [pic_click][wait] Found: pvp_password_ok_btn.png@19.0
+
+== S9 detect_stage probe click count (using the PW_FLOW captured from a NEW run)
+  PW_FLOW names: ['pwd_dialog_open', 'pwd_fill_and_ok']
+  screen=marker visible -> detect_stage idx=1, clicks=0, types=0, virt_sec=0.0
+  screen=dialog visible (host pre) -> detect_stage idx=0, clicks=0, types=0, virt_sec=0.0
+  screen=nothing visible -> detect_stage idx=-1, clicks=0, types=0, virt_sec=0.0
+== S10 outer FLOW names
+  OLD: ['Enter_battle', 'Enter_PVP', 'Enter_private_pvp', 'Enter_private_pvp_pwd', 'Enter_self_pvp_password']
+  NEW: ['Enter_battle', 'Enter_PVP', 'Enter_private_pvp', 'Enter_private_pvp_pwd', 'Enter_self_pvp_password']
+  identical: True
+
+== assertions (computed)
+  [PASS] S1 both True, click/type 0
+  [PASS] S2 OLD/NEW click sequence identical = set_btn,host,guest,ok; both True; type 8 chars
+  [PASS] S2 wait(3)/wait(7) once each in both
+  [PASS] S3a NEW True without set_btn click; OLD False
+  [PASS] S3b NEW does not click set_btn; OLD clicks set_btn
+  [PASS] S4 NEW False, type 0, only set_btn click, virt 23
+  [PASS] S4 OLD False, type 8 chars, virt 47
+  [PASS] S4b-1 NEW True and host clicked
+  [PASS] S4b-1 OLD host not clicked (Failed) and still True
+  [PASS] S4b-2 NEW True, virt_sec > OLD virt_sec (extra host wait)
+  [PASS] S5 both False, set_btn click 0
+  [PASS] S6a/S6b both versions False, type 0
+  [PASS] S7 both False, no 'setup check'
+  [PASS] S7b OLD/NEW click sequences + type identical
+  [PASS] S8a NEW final True though state0 returned False
+  [PASS] S8b NEW final False though run_flow True (ok click happened)
+  [PASS] S10 outer names identical

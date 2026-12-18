@@ -1,0 +1,35 @@
+git log --reverse --format='%h %s' 9561891..HEAD --grep='\[B7\]'
+8d52bac contract: [B7] game-scheduler repo/deployed version divergence sync
+b23ea54 sync: [B7] mirror deployed game-scheduler v1.4.0 (ps1/CHANGELOG/README) into repo backup
+73cfadd docs: [B7] RESUME record of game-scheduler version-divergence sync (mirror b23ea54)
+
+contract(8d52bac) is ancestor of sync(b23ea54): yes
+sync(b23ea54) is ancestor of docs(73cfadd): yes
+
+8d52bac contract: [B7] game-scheduler repo/deployed version divergence sync
+
+ .../game-scheduler-version-divergence-sync.md      | 60 ++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+
+b23ea54 sync: [B7] mirror deployed game-scheduler v1.4.0 (ps1/CHANGELOG/README) into repo backup
+
+ work-script/game-scheduler/CHANGELOG.md       | 173 +++++++++++++++++---------
+ work-script/game-scheduler/README.md          | 159 +++++++++++++++++++----
+ work-script/game-scheduler/game-scheduler.ps1 | 100 +++++++--------
+ 3 files changed, 297 insertions(+), 135 deletions(-)
+
+73cfadd docs: [B7] RESUME record of game-scheduler version-divergence sync (mirror b23ea54)
+
+ .../game-scheduler/runtime/RESUME.md               | 32 ++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+
+pre-commit git diff --cached --name-only (recorded at commit time in tool output):
+contract: plans/game-scheduler-version-divergence-sync/game-scheduler-version-divergence-sync.md
+sync: work-script/game-scheduler/CHANGELOG.md README.md game-scheduler.ps1
+docs: project/repeatable/game-automation/game-scheduler/runtime/RESUME.md (see docs-precommit.txt)
+
+aux numstat of other-session WIP now (baseline was 14/0 PROJECT.md, 10/0 PROCESS_LOG.md):
+14	0	project/repeatable/game-automation/game-scheduler/agent/PROJECT.md
+10	0	project/repeatable/game-automation/game-scheduler/runtime/PROCESS_LOG.md
+
+docs commit touches PROCESS_LOG or PROJECT.md? 0

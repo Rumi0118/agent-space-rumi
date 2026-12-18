@@ -37,3 +37,10 @@
 
 資料流：持股事實(tw-stock-holdings) → 取當日收盤價(stock-query-tool) → 填 Sheet(creditcard-statement-sync `agent/AGENT.md`「雜務股票區塊」)。
 一件事只在一處寫；別處用連結指過去，不複製內容。
+## 舊 plans 與 TODO.md 轉入（2026-12-19）
+
+舊備份 repo 的 `plans/` 與 `TODO.md` 依內容性質分到本專案。plan 的完成狀態只認 plan 內的 `status` 記錄：全 GREEN 或帶 `(done)` 才放 `archive/`；有 RED 或沒有 status 記錄的放 `items/`，備註欄寫明。證據檔放 `runtime/plan-evidence/<名稱>/`，圖片與超過 1 MB 的檔案沒有帶入。
+
+| item | 內容 | 備註 |
+|---|---|---|
+| [items/todo-oldtodo-530.md](items/todo-oldtodo-530.md) | 舊 TODO.md： 7786 展望待補 ChatGPT 側  | 待辦 |

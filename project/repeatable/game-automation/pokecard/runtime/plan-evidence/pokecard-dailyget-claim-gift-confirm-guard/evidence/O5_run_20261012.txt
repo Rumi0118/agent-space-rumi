@@ -1,0 +1,47 @@
+# O5 真實 run 觀察：2026-10-12 11:23:18–13:28:57（使用者手動觸發；修後 PokeCard.py 載入）
+# 輸入檔：<DROPBOX-ROOT>/Game/Ankulua/0AutoLog/Detail/PokeCard_2026-10-11_Log.txt（遊戲日 10-11 的檔，內含 10-12 這個 run；6438 行）
+# md5：0b4353f5b84b2e479403442f88f03ed0（量測於 2026-10-12 13:32 後，檔案 mtime 13:28:59）
+# 下界：PokeCard.py mtime 2026-10-11 10:25:52；取時間不早於它的最後一次 `PokeCard start.`＝11:23:18（run_start_line=19）
+#   注意：檔內另有 10-11 16:50:30 的 `PokeCard start.`（該次 run 停在 16:52:06 `OpenRemote`，沒有任何 account tick），在 11:23:18 之前，不計入。
+#   分類器只比較同日內時分秒；本次靠「取最後一次符合者」落在 10-12 的 run，已人工核對 run_start_line=19 為 11:23:18。
+# 指令：java -cp $JAR org.python.util.jython check_claim_gift_ticks.py <上列輸入檔> post-fix-run2-20261012 10:25:52 <Detail 目錄>
+# run 結束：主 log 13:28:57 `MAIN: RunPool(limit) done -> CloseRemote -> GREEN LIGHT complete run`；鎖檔空閒、無 java 程序；`Exception|Traceback|Error` 在主 log／detail log 皆 0 筆。
+# ---------------- 分類器輸出（原樣，已 tr -d '\r'）----------------
+INPUT path=<DROPBOX-ROOT>/Game/Ankulua/0AutoLog/Detail/PokeCard_2026-10-11_Log.txt lines=6438 label=post-fix-run2-20261012 min_time=10:25:52 run_start_line=19 run_start_time=11:23:18
+TICK account2 13:06:28 class=R2 stage_hit=False run_claim=True step1=False step2=False step3=False done=False fail2=False fail3=False claim_fail=True next_status=daily_get
+TICK account2 13:07:55 class=R1 stage_hit=False run_claim=True step1=True step2=True step3=True done=True fail2=False fail3=False claim_fail=False next_status=daily_reward
+TICK account1 13:13:40 class=R2 stage_hit=False run_claim=True step1=False step2=False step3=False done=False fail2=False fail3=False claim_fail=True next_status=daily_get
+TICK account1 13:14:31 class=R1 stage_hit=False run_claim=True step1=True step2=True step3=True done=True fail2=False fail3=False claim_fail=False next_status=daily_reward
+COUNTS R1=2 R2=2 R3=0 R4=0 unclassified=0 daily_get_ticks=4
+SCAN (資訊性，範圍=run 起點之後的 log 行)
+  KEY 'EnterGame Reboot.bat' hits=1
+    line 609: 11:44:22_EnterGame Reboot.bat XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+  KEY 'daily_get timeout' hits=0
+  KEY 'RunSelfPVP: secondary phase timed out' hits=0
+  KEY 'BackTitle WhileForceBreak_Reboot' hits=1
+    line 606: 11:38:53_BackTitle WhileForceBreak_Reboot #1
+  SHOTS RebootRemote count=1
+    113853_RebootRemote.png
+  SHOTS DGDone count=0
+# ---------------- 人工複核（逐字對照 Contract O5）----------------
+# (a) 新 run 內 R4 筆數 = 0                      → 成立
+# (b) 新 run 至少 1 個 R1 tick = 2（account2 13:07:55、account1 13:14:31）→ 成立
+#     R1 兩筆原始 log 已逐行核對：`run ClaimFreeDailyGift` → step1 `[exist] Found 1780569059301.png` → step2 `[wait] Found 1780563002355.png` → step3 `[wait] Found 1780563024597.png` → `daily_get done`；
+#     account2：13:07:55 起、13:08:13 `daily_get done`；account1：13:14:31 起，step1 13:14:36、step2 13:14:40、step3 13:14:43。
+# R2 後續結果（Contract 要求列出）：
+#     account2 13:06:28 tick：step1 `Not Found 1780569059301.png`（13:06:42）→ `ClaimFreeDailyGift fail`；下一個 daily_get tick（13:07:55，stage 直接判成 EnterShopRedeemPanel）R1 成功。
+#     account1 13:13:40 tick：step1 `Not Found`（13:13:54）→ `ClaimFreeDailyGift fail`；下一個 daily_get tick（13:14:31）R1 成功。
+#     兩個 R2 tick 的共同事實：起點皆為 `unknown stage` → recover → `unknown after recover, start from step 0` → `run EnterShopRedeemPanel`；沒有 `daily_get timeout`。成因沒有證據，不推論；是否與 10-10 17:13–17:14 的 step1 Not Found 同因，沒有證據。
+#     失敗分支「step2／step3 Failed」未被真實走過（本 run 兩個 R2 都是 step1 失敗，未走到 step2／step3），該分支只有 O3 模擬覆蓋。
+# 資訊性掃描（Contract 要求列出每筆；0 筆也寫明）：
+#     `EnterGame Reboot.bat`：1 筆，11:44:22。
+#     `*_RebootRemote*.png`：1 筆，113853_RebootRemote.png。
+#     `BackTitle WhileForceBreak_Reboot`：1 筆，11:38:53（#1），前一行 11:38:53 `find_games TIMEOUT: expected 2 but got 1`，11:38:56 `RunCMD cmd: C:\Tools\Reboot.bat`。
+#       → 上列三筆為同一事件，來源是 `BackTitle` 內部重開（`WhileForceBreak_Reboot`），不是 F2 的 14 分鐘逾時鏈。
+#       → 開 `113825_BackTitle_timeo.png`、`113853_RebootRemote.png`：左窗（account1）被「MuMu商店」分頁蓋住遊戲視窗，右窗（account2）在私人對戰房；與 items/todo-mumu-store-window-covers-account2-startup-reboot.md 同型（`got 1`）。
+#     `daily_get timeout`：0 筆；`RunSelfPVP: secondary phase timed out`：0 筆（皆已掃描）。
+#     F2（逾時→跳過 daily_reward 鎖→再跑 RunSelfPVP→RebootRemote）在本 run 沒有被觸發。
+# F5／DGDone 截圖：count=0 → 沒有畫面證據（成功路徑通常拍不到，不因此判 RED）。
+# F6：沒有 step2 Found＋step3 Failed 的 tick，沒有殘留對話框的回收事件可觀察。
+# 範圍聲明：O5 只驗證 log 輸出與 `_claim_free_gift` 回傳的對應關係，**不證明遊戲內禮物確實領取成功**；該部分只能由使用者目視兩個帳號的商店畫面旁證（本 run 沒有 DGDone 截圖）。
+# 狀態：機械判準 (a)(b) 成立；本檔是證據，Contract 完成與否待 QA 對 O5 的執行後複核，這裡不宣稱任務完成。

@@ -1,0 +1,74 @@
+﻿# O2(d)(e)(f)(g)(j) checks, 2026-10-22 18:05:56
+common.py sha256 (the file exec'd by the harness): FD26317EF65F665B148D23A00E73E0C232E562B13A138B5636FFE2EB54050FEC
+
+## (d) comment grep -n 'plans/pokecard-selfpvp-password-state-flow' with -B1 -A1
+    region = acc["region"]
+>> 752:     # plans/pokecard-selfpvp-password-state-flow（2026-10-22）：inner STATE FLOW，對話框 20 秒窗不變，host/guest 皆未出現即提早結束
+    def open_dialog():
+
+## (e) call sites / handle_battle_self_ready line contents (before vs after, excluding line numbers)
+before matching lines: 10 ; after matching lines: 10
+diff of those lines (before vs after; '=' means identical lines):
+  =>             "check": lambda: bool(region.exists("pvp_password_ready_marker.png", 0)),
+  <=     if (not region.exists("pvp_password_ready_marker.png",0)):
+
+## (f) grep #TMP|#DBG in PokeCard.py
+matches: 0
+
+## (g) diff before vs after (git diff --no-index)
+diff --git "a/<LEGACY-BACKUP-REPO>\\plans\\pokecard-selfpvp-password-state-flow\\evidence\\PokeCard.before.py" "b/<DROPBOX-ROOT>\\Game\\Sikulix.dota.v1.4\\Sikulix-new\\PokeCard.sikuli\\PokeCard.py"
+index 1c6b67c..6a0d194 100644
+--- "a/<LEGACY-BACKUP-REPO>\\plans\\pokecard-selfpvp-password-state-flow\\evidence\\PokeCard.before.py"
++++ "b/<DROPBOX-ROOT>\\Game\\Sikulix.dota.v1.4\\Sikulix-new\\PokeCard.sikuli\\PokeCard.py"
+@@ -750,15 +750,36 @@ def PersonalEnterRandom(acc):
+ def Self_pvp_password(acc):
+     region = acc["region"]
+-    if (not region.exists("pvp_password_ready_marker.png",0)):
+-        if (region.exists("pvp_private_room_header.png",0)):
+-            if (common.pic_click("pvp_password_set_btn.png", region=region, delay=3)):
+-                common.write_log('Self_pvp_password setup')
+-                common.pic_click("pvp_password_input_host.png", method="wait", sec=10, delay=3, region=region)
+-                common.pic_click("pvp_password_input_guest.png", method="wait", sec=10, delay=3, region=region)
+-#                type("zxcvbnml")
+-                common.slow_type("zxcvbnml")
+-                wait(3)
+-                common.pic_click("pvp_password_ok_btn.png", method="wait", sec=10, delay=3, region=region)
+-                wait(7)
++    # plans/pokecard-selfpvp-password-state-flow（2026-10-22）：inner STATE FLOW，對話框 20 秒窗不變，host/guest 皆未出現即提早結束
++    def open_dialog():
++        if (not region.exists("pvp_private_room_header.png",0)):
++            return False
++        if (not common.pic_click("pvp_password_set_btn.png", region=region, delay=3)):
++            return False
++        common.write_log('Self_pvp_password setup')
++        if (common.pic_click("pvp_password_input_host.png", method="find", sec=10, region=region)):
++            return True
++        return bool(common.pic_click("pvp_password_input_guest.png", method="find", sec=10, region=region))
++    def fill_and_ok():
++        common.pic_click("pvp_password_input_host.png", method="wait", sec=10, delay=3, region=region)
++        common.pic_click("pvp_password_input_guest.png", method="wait", sec=10, delay=3, region=region)
++#        type("zxcvbnml")
++        common.slow_type("zxcvbnml")
++        wait(3)
++        common.pic_click("pvp_password_ok_btn.png", method="wait", sec=10, delay=3, region=region)
++        wait(7)
++        return True
++    PW_FLOW = [
++        {
++            "name": "pwd_dialog_open",
++            "check": lambda: bool(region.exists("pvp_password_input_host.png", 0) or region.exists("pvp_password_input_guest.png", 0)),
++            "action": open_dialog,
++        },
++        {
++            "name": "pwd_fill_and_ok",
++            "check": lambda: bool(region.exists("pvp_password_ready_marker.png", 0)),
++            "action": fill_and_ok,
++        },
++    ]
++    common.run_flow(PW_FLOW, lambda: None)
+     if (region.exists("pvp_password_ready_marker.png",0)):
+         common.write_log('Self_pvp_password setup check')
+
+## (e) interpretation (added by agent)
+The single before/after difference above (marker check line if (not region.exists("pvp_password_ready_marker.png",0)): removed from, and the PW_FLOW state-1 check lambda added inside, Self_pvp_password) is inside the function the Contract allows to change.
+All other matched lines (the Self_pvp_password(acc) call site in PersonalEnterSelfPVP, the PersonalEnterSelfPVP( call site, def handle_battle_self_ready, and the two marker uses inside handle_battle_self_ready) are identical before vs after.

@@ -1,0 +1,94 @@
+2026-11-01 02:48:25 RUN_START run_id=20261101_024825 phases=['mail'] launch_if_missing=False epoch=1793472505
+2026-11-01 02:48:25 lock acquired
+2026-11-01 02:48:29 DetectWindows -> []
+2026-11-01 02:48:29 windows missing and LAUNCH_IF_MISSING=False -> no trial started
+2026-11-01 02:48:30 ready=False
+2026-11-01 02:48:30 lock released run_id=20261101_024825
+2026-11-01 02:54:13 RUN_START run_id=20261101_025413 phases=['mail', 'task'] launch_if_missing=True epoch=1793472853
+2026-11-01 02:54:14 lock acquired
+2026-11-01 02:54:19 DetectWindows -> []
+2026-11-01 02:54:19 windows missing -> EnterGame()
+2026-11-01 02:59:36 after EnterGame DetectWindows -> ['account1', 'account2']
+2026-11-01 03:12:49 ready=True
+2026-11-01 03:12:51 t1_account1 mail button clicked=True
+2026-11-01 03:12:55 t1_account1 panel_secs=4.1 x_secs=None
+2026-11-01 03:12:58 t1_account1 pre {"claim_rect": [309, 809, 144, 52], "claim_score": 0.643, "claim_teal": 0, "empty_match": true, "empty_score": 0.991, "panel_present": true, "x_present": true}
+2026-11-01 03:12:59 t1_account1 claim clicked
+2026-11-01 03:13:29 t1_account1 post30 done empty_match_series=[False, False, False, False, False, False, False, False, False, False]
+2026-11-01 03:13:32 t1_account1_ret ensure_lobby ok via X
+2026-11-01 03:13:33 t2_account1 mail button clicked=True
+2026-11-01 03:13:36 t2_account1 panel_secs=2.6 x_secs=2.6
+2026-11-01 03:13:39 t2_account1 pre {"claim_rect": [309, 809, 144, 52], "claim_score": 0.643, "claim_teal": 0, "empty_match": true, "empty_score": 0.991, "panel_present": true, "x_present": true}
+2026-11-01 03:13:39 t2_account1 claim clicked
+2026-11-01 03:14:10 t2_account1 post30 done empty_match_series=[False, False, False, False, False, False, False, False, False, False]
+2026-11-01 03:14:12 t2_account1_ret ensure_lobby ok via X
+2026-11-01 03:14:13 t3_account1 mail button clicked=True
+2026-11-01 03:14:17 t3_account1 panel_secs=3.1 x_secs=3.0
+2026-11-01 03:14:19 t3_account1 pre {"claim_rect": [309, 809, 144, 52], "claim_score": 0.643, "claim_teal": 0, "empty_match": true, "empty_score": 0.991, "panel_present": true, "x_present": true}
+2026-11-01 03:14:20 t3_account1 claim clicked
+2026-11-01 03:14:50 t3_account1 post30 done empty_match_series=[False, False, False, False, False, False, False, False, False, False]
+2026-11-01 03:14:52 t3_account1_ret ensure_lobby ok via X
+2026-11-01 03:14:54 t4_account2 mail button clicked=True
+2026-11-01 03:14:59 t4_account2 panel_secs=5.5 x_secs=5.4
+2026-11-01 03:15:03 t4_account2 pre {"claim_rect": [340, 742, 144, 52], "claim_score": 0.989, "claim_teal": 0, "empty_match": true, "empty_score": 0.993, "panel_present": true, "x_present": true}
+2026-11-01 03:15:03 t4_account2 claim clicked
+2026-11-01 03:15:34 t4_account2 post30 done empty_match_series=[True, True, True, True, True, True, True, True, True, True]
+2026-11-01 03:15:36 t4_account2_ret ensure_lobby ok via X
+2026-11-01 03:15:37 t5_account2 mail button clicked=True
+2026-11-01 03:15:40 t5_account2 panel_secs=2.5 x_secs=2.3
+2026-11-01 03:15:43 t5_account2 pre {"claim_rect": [340, 742, 144, 52], "claim_score": 0.989, "claim_teal": 0, "empty_match": true, "empty_score": 0.993, "panel_present": true, "x_present": true}
+2026-11-01 03:15:43 t5_account2 claim clicked
+2026-11-01 03:16:14 t5_account2 post30 done empty_match_series=[True, True, True, True, True, True, True, True, True, True]
+2026-11-01 03:16:16 t5_account2_ret ensure_lobby ok via X
+2026-11-01 03:16:18 t6_account2 mail button clicked=True
+2026-11-01 03:16:20 t6_account2 panel_secs=2.3 x_secs=2.2
+2026-11-01 03:16:23 t6_account2 pre {"claim_rect": [310, 810, 144, 52], "claim_score": 0.648, "claim_teal": 0, "empty_match": true, "empty_score": 0.993, "panel_present": true, "x_present": true}
+2026-11-01 03:16:23 t6_account2 claim clicked
+2026-11-01 03:16:54 t6_account2 post30 done empty_match_series=[False, False, False, False, False, False, False, False, False, False]
+2026-11-01 03:16:56 t6_account2_ret ensure_lobby ok via X
+2026-11-01 03:17:09 pre_account1 task panel clicked=True opened=True secs=10.9 ok_popup=False
+2026-11-01 03:17:17 pre_account1 step0 relx=117 seen=False teal=0
+2026-11-01 03:17:21 pre_account1 step1 relx=304 seen=True teal=0
+2026-11-01 03:17:25 pre_account1 step2 relx=460 seen=True teal=0
+2026-11-01 03:17:29 pre_account1 step3 relx=428 seen=False teal=0
+2026-11-01 03:17:33 pre_account1 step4 relx=428 seen=False teal=0
+2026-11-01 03:17:37 pre_account1 step5 relx=428 seen=False teal=0
+2026-11-01 03:17:41 pre_account1 step6 relx=428 seen=False teal=0
+2026-11-01 03:17:44 pre_account1 step7 relx=428 seen=False teal=0
+2026-11-01 03:17:48 pre_account1 step8 relx=428 seen=True teal=0
+2026-11-01 03:18:06 pre_account1_ret ensure_lobby ok via X
+2026-11-01 03:18:20 pre_account2 task panel clicked=True opened=True secs=11.9 ok_popup=False
+2026-11-01 03:18:28 pre_account2 step0 relx=117 seen=False teal=0
+2026-11-01 03:18:32 pre_account2 step1 relx=304 seen=True teal=0
+2026-11-01 03:18:36 pre_account2 step2 relx=460 seen=False teal=0
+2026-11-01 03:18:40 pre_account2 step3 relx=428 seen=False teal=0
+2026-11-01 03:18:43 pre_account2 step4 relx=428 seen=False teal=0
+2026-11-01 03:18:47 pre_account2 step5 relx=428 seen=False teal=0
+2026-11-01 03:18:51 pre_account2 step6 relx=428 seen=False teal=0
+2026-11-01 03:18:55 pre_account2 step7 relx=428 seen=True teal=0
+2026-11-01 03:19:13 pre_account2_ret ensure_lobby ok via X
+2026-11-01 03:19:13 lock released run_id=20261101_025413
+2026-11-01 03:31:57 RUN_START run_id=20261101_033157 phases=['gift'] launch_if_missing=True epoch=1793475117
+2026-11-01 03:31:57 lock acquired
+2026-11-01 03:31:59 DetectWindows -> ['account1', 'account2']
+2026-11-01 03:31:59 ready=True
+2026-11-01 03:32:28 gift_account1 {"account": "account1", "clicked": true, "done_ge_0_80": true, "done_redeemed_score": 0.984, "file": "gift_account1_shop.png", "free_btn_ge_0_80": false, "free_btn_score": 0.767, "kind": "gift_pre", "panel_score": 0.989, "panel_secs": 23.8, "panel_seen": true, "run_id": "20261101_033157", "wrong_panel_before_click": false, "wrong_panel_score": 0.993}
+2026-11-01 03:32:30 gift_account1_ret ensure_lobby ok via X
+2026-11-01 03:32:58 gift_account2 {"account": "account2", "clicked": true, "done_ge_0_80": true, "done_redeemed_score": 0.989, "file": "gift_account2_shop.png", "free_btn_ge_0_80": false, "free_btn_score": 0.772, "kind": "gift_pre", "panel_score": 0.988, "panel_secs": 22.8, "panel_seen": true, "run_id": "20261101_033157", "wrong_panel_before_click": false, "wrong_panel_score": 0.992}
+2026-11-01 03:33:00 gift_account2_ret ensure_lobby ok via X
+2026-11-01 03:33:00 lock released run_id=20261101_033157
+2026-11-01 03:39:55 RUN_START run_id=20261101_033955 phases=['settle'] launch_if_missing=True epoch=1793475595
+2026-11-01 03:39:55 lock acquired
+2026-11-01 03:39:56 DetectWindows -> ['account1', 'account2']
+2026-11-01 03:39:56 ready=True
+2026-11-01 03:40:07 settle_account1 task panel clicked=True opened=True secs=9.5
+2026-11-01 03:40:33 settle_account1 overview0 wait=25s teal=0 file=settle_account1_overview0.png
+2026-11-01 03:40:48 settle_account1 daily wait=15s teal=0 file=settle_account1_daily.png
+2026-11-01 03:41:04 settle_account1 overview1 wait=15s teal=0 file=settle_account1_overview1.png
+2026-11-01 03:41:06 settle_account1_ret ensure_lobby ok via X
+2026-11-01 03:41:17 settle_account2 task panel clicked=True opened=True secs=8.9
+2026-11-01 03:41:42 settle_account2 overview0 wait=25s teal=0 file=settle_account2_overview0.png
+2026-11-01 03:41:58 settle_account2 daily wait=15s teal=0 file=settle_account2_daily.png
+2026-11-01 03:42:14 settle_account2 overview1 wait=15s teal=0 file=settle_account2_overview1.png
+2026-11-01 03:42:15 settle_account2_ret ensure_lobby ok via X
+2026-11-01 03:42:15 lock released run_id=20261101_033955

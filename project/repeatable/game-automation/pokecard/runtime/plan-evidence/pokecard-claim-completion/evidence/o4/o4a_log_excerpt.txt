@@ -1,0 +1,38 @@
+﻿03:34:27_PokeCardTest DRv2 waiting lock
+03:34:27_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt wait.
+03:34:28_Semaphore released. Proceeding with execution.
+03:34:28_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt created.
+03:34:29_PokeCardTest DRv2 START account1
+03:34:29_account1 daily_reward
+03:34:29_unknown stage
+03:34:40_DRv2 panel opened=True
+03:34:47_DRv2 pass0 step0 click relx=117 seen=False teal=0
+03:34:52_DRv2 pass0 step1 click relx=304 seen=True teal=0
+03:34:56_DRv2 pass0 step2 click relx=460 seen=False teal=0
+03:35:00_DRv2 pass0 step3 click relx=428 seen=False teal=0
+03:35:04_DRv2 pass0 step4 click relx=428 seen=False teal=0
+03:35:08_DRv2 pass0 step5 click relx=428 seen=False teal=0
+03:35:13_DRv2 pass0 step6 click relx=428 seen=False teal=0
+03:35:17_DRv2 pass0 step7 click relx=428 seen=True teal=0
+03:35:17_DRv2 pass0 visited=6 claims=0 notdone=0
+03:35:33_DRv2 end total_claims=0 final_ok=True
+03:35:40_PokeCardTest handler account1 status=mail_receive -> True
+03:35:40_PokeCardTest DRv2 account1 -> True in 71s claimed=True
+03:35:40_PokeCardTest DRv2 START account2
+03:35:40_account2 daily_reward
+03:35:41_unknown stage
+03:35:51_DRv2 panel opened=True
+03:35:59_DRv2 pass0 step0 click relx=117 seen=False teal=0
+03:36:03_DRv2 pass0 step1 click relx=304 seen=True teal=0
+03:36:08_DRv2 pass0 step2 click relx=460 seen=False teal=0
+03:36:12_DRv2 pass0 step3 click relx=428 seen=False teal=0
+03:36:16_DRv2 pass0 step4 click relx=428 seen=False teal=0
+03:36:20_DRv2 pass0 step5 click relx=428 seen=False teal=0
+03:36:24_DRv2 pass0 step6 click relx=428 seen=False teal=0
+03:36:29_DRv2 pass0 step7 click relx=428 seen=True teal=0
+03:36:29_DRv2 pass0 visited=6 claims=0 notdone=0
+03:36:45_DRv2 end total_claims=0 final_ok=True
+03:36:51_PokeCardTest handler account2 status=mail_receive -> True
+03:36:51_PokeCardTest DRv2 account2 -> True in 70s claimed=True
+03:36:51_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt deleted.
+03:36:51_PokeCardTest lock released

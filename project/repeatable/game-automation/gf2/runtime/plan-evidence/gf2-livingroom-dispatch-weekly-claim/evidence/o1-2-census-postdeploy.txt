@@ -1,0 +1,20 @@
+﻿== 2026-09-30  main=Record first='13:10:04_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt deleted.' last='09:53:06_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt wait.' | anchors=1 [12:13:23_LivingRoom_Get dispatch revenue reawrd]
+   detail guardOld=0 [] guardNew=0 titleFoundViaPicClick=0 titleWaitFailed=0
+== 2026-10-01  main=Record first='21:57:04_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt deleted.' last='10:29:31_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt wait.' | anchors=2 [21:14:32_LivingRoom_Get dispatch revenue reawrd, 10:42:54_LivingRoom_Get dispatch revenue reawrd]
+   detail guardOld=2 [21:14:40,10:43:02] guardNew=0 titleFoundViaPicClick=0 titleWaitFailed=0
+== 2026-10-02  main=Record first='21:56:50_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt deleted.' last='05:04:07_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt wait.' | anchors=3 [21:16:01_LivingRoom_Get dispatch revenue reawrd, 07:04:53_LivingRoom_Get dispatch revenue reawrd, 06:07:51_LivingRoom_Get dispatch revenue reawrd]
+   detail guardOld=3 [21:16:08,07:05:00,06:07:58] guardNew=0 titleFoundViaPicClick=0 titleWaitFailed=0
+== 2026-10-03  main=Record first='08:25:19_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt deleted.' last='05:04:04_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt wait.' | anchors=1 [07:34:14_LivingRoom_Get dispatch revenue reawrd]
+   detail guardOld=1 [07:34:21] guardNew=0 titleFoundViaPicClick=0 titleWaitFailed=0
+== 2026-10-04  main=Record first='22:24:42_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt deleted.' last='05:04:07_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt wait.' | anchors=2 [21:32:01_LivingRoom_Get dispatch revenue reawrd, 06:46:12_LivingRoom_Get dispatch revenue reawrd]
+   detail guardOld=2 [21:32:09,06:46:19] guardNew=0 titleFoundViaPicClick=0 titleWaitFailed=0
+== 2026-10-05  main=Record first='22:36:16_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt deleted.' last='05:04:49_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt wait.' | anchors=2 [21:23:41_LivingRoom_Get dispatch revenue reawrd, 07:33:53_LivingRoom_Get dispatch revenue reawrd]
+   detail guardOld=2 [21:23:49,07:34:00] guardNew=0 titleFoundViaPicClick=0 titleWaitFailed=0
+== 2026-10-06  main=Record first='21:59:07_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt deleted.' last='05:04:57_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt wait.' | anchors=2 [21:16:55_LivingRoom_Get dispatch revenue reawrd, 06:28:26_LivingRoom_Get dispatch revenue reawrd]
+   detail guardOld=2 [21:17:02,06:28:33] guardNew=0 titleFoundViaPicClick=0 titleWaitFailed=0
+== 2026-10-07  main=Record first='22:38:52_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt deleted.' last='05:04:52_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt wait.' | anchors=3 [21:55:56_LivingRoom_Get dispatch revenue reawrd, 12:57:50_LivingRoom_Get dispatch revenue reawrd, 06:16:19_LivingRoom_Get dispatch revenue reawrd]
+   detail guardOld=3 [21:56:04,12:57:57,06:16:26] guardNew=0 titleFoundViaPicClick=0 titleWaitFailed=0
+== 2026-10-08  main=0AutoLog first='04:59:01_Semaphore detected, waiting for it to be released...' last='05:04:54_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt wait.' | anchors=1 [06:19:35_LivingRoom_Get dispatch revenue reawrd]
+   detail guardOld=2 [06:12:46,06:19:42] guardNew=0 titleFoundViaPicClick=0 titleWaitFailed=0
+== 2026-10-09  main=0AutoLog first='07:01:58_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\RemoteRun_lock.txt deleted.' last='05:00:01_Semaphore detected, waiting for it to be released...' | anchors=1 [06:12:39_LivingRoom_Get dispatch revenue reawrd]
+   detail guardOld=0 [] guardNew=0 titleFoundViaPicClick=0 titleWaitFailed=0

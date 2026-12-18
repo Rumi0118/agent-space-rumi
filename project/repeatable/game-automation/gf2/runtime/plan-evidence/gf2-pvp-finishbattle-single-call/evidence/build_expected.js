@@ -1,0 +1,16 @@
+const fs=require('fs');
+const b=fs.readFileSync('GF2.py.before');
+const s=b.toString('utf8');
+if(s.includes('\r')) throw new Error('CR present');
+const trail=s.endsWith('\n');
+let lines=s.split('\n'); if(trail) lines.pop();
+if(lines.length!==837) throw new Error('len '+lines.length);
+const sp=(n,t)=>' '.repeat(n)+t;
+const old=lines.slice(654,662);
+if(!old[0].startsWith(sp(16,'if (FinishBattle'))) throw new Error('old0');
+if(old[1]!==sp(20,'success_count += 1')) throw new Error('old1');
+if(old[7]!==sp(20,'break')) throw new Error('old7');
+const nw=[sp(16,'fb_result = FinishBattle("1753844625145.png")'),sp(16,'if (fb_result == "Win"):'),old[1],old[2],sp(16,'elif (fb_result == "Lose"):'),old[4],sp(16,'elif (fb_result == "NoEnter"):'),old[6],old[7]];
+const out=lines.slice(0,654).concat(nw,lines.slice(662));
+fs.writeFileSync('GF2.py.expected',out.join('\n')+(trail?'\n':''));
+console.log(out.length);

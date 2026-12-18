@@ -1,0 +1,32 @@
+--- /c/ClaudeCode/workflow-backup/plans/gf2-market-weekfree-tier-selected-check/evidence/GF2.py.pre-edit	2026-10-07 00:19:05.885885800 +0800
++++ /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py	2026-10-07 00:29:05.447362000 +0800
+@@ -294,14 +294,18 @@
+     else:
+         common.pic_click("1753839324111.png", sec=10, method="wait", delay=3)
+ 
+-def MarketEnterFree(Item):
++def MarketEnterFree(Item, Selected=None, TabRegion=None):
+     # gf2/items/done-market-weekfree-flow-check-regression-fix.md（2026-09-18）：FLOW/STATE設計
+     FLOW = [
+         {
+             "name": "Enter_ItemTab",
+             # plans/gf2-market-freeitem-flow-check-fix（2026-09-19）：分頁列常駐，check 會誤判
+             "check": lambda: False,
+-            "action": lambda: common.pic_click(Item, sec=14, method="wait", delay=3),
++            # plans/gf2-market-weekfree-tier-selected-check（2026-10-07）：臻品已選中先探測
++            "action": lambda:
++                (Selected and TabRegion.exists(Pattern(Selected).similar(0.967), 3))
++                or (common.pic_click(Item, sec=14, method="wait", delay=3, region=TabRegion) if TabRegion
++                    else common.pic_click(Item, sec=14, method="wait", delay=3)),
+         },
+         {
+             "name": "ClaimFree",
+@@ -373,7 +377,7 @@
+     common.savelog(1,'Market','Start')
+     common.savelog(1,'Market','Week free') # 每周獎勵
+ #    MarketEnterFree("1754298782335.png")
+-    MarketEnterFree("1783304109419.png")
++    MarketEnterFree("1783304109419.png", "1791303854742.png", Region(612,130,250,60))
+     common.savelog(1,'Market','Daily free') # 每日獎勵
+     MarketEnterFree("1753839431793.png")
+     common.savelog(1,'Market','Buy List') # 每周班組商店

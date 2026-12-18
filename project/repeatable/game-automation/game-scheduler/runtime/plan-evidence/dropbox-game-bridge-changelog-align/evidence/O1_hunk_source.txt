@@ -1,0 +1,150 @@
+COMMIT c6237d6 2026-07-27
+
+diff --git a/work-script/dropbox-game-bridge/_run-hidden.vbs b/work-script/dropbox-game-bridge/_run-hidden.vbs
+new file mode 100644
+index 0000000..c5b5a70
+--- /dev/null
++++ b/work-script/dropbox-game-bridge/_run-hidden.vbs
+@@ -0,0 +1,3 @@
++Set args = WScript.Arguments
++Set shell = CreateObject("WScript.Shell")
++shell.Run "powershell.exe -NoProfile -ExecutionPolicy Bypass -File """ & args(0) & """", 0, True
+diff --git a/work-script/dropbox-game-bridge/pull-scripts.ps1 b/work-script/dropbox-game-bridge/pull-scripts.ps1
+new file mode 100644
+index 0000000..63d3ba2
+--- /dev/null
++++ b/work-script/dropbox-game-bridge/pull-scripts.ps1
+@@ -0,0 +1,9 @@
++# pull-scripts.ps1
++# See README.md for full explanation of flags and design rationale.
++$src = "<DROPBOX-REAL-ROOT>\Game"
++$dst = "<DROPBOX-ROOT>\Game"
++$logFile = "<WORK-SCRIPT>\dropbox-game-bridge\pull-scripts_run.log"
++
++robocopy $src $dst /E /XO /MT:2 /R:1 /W:2 /NFL /NDL /NP /NJH /NJS `
++  /XD "<DROPBOX-REAL-ROOT>\Game\Ankulua\0AutoLog" `
++  "/LOG+:$logFile"
+diff --git a/work-script/dropbox-game-bridge/push-log.ps1 b/work-script/dropbox-game-bridge/push-log.ps1
+new file mode 100644
+index 0000000..93cccb1
+--- /dev/null
++++ b/work-script/dropbox-game-bridge/push-log.ps1
+@@ -0,0 +1,7 @@
++# push-log.ps1
++# See README.md for full explanation of flags and design rationale.
++$src = "<DROPBOX-ROOT>\Game\Ankulua\0AutoLog"
++$dst = "<DROPBOX-REAL-ROOT>\Game\Ankulua\0AutoLog"
++$logFile = "<WORK-SCRIPT>\dropbox-game-bridge\push-log_run.log"
++
++robocopy $src $dst /MIR /MT:2 /R:1 /W:2 /NFL /NDL /NP /NJH /NJS "/LOG+:$logFile"
+diff --git a/work-script/dropbox-game-bridge/register-tasks.ps1 b/work-script/dropbox-game-bridge/register-tasks.ps1
+new file mode 100644
+index 0000000..c5213ec
+--- /dev/null
++++ b/work-script/dropbox-game-bridge/register-tasks.ps1
+@@ -0,0 +1,29 @@
++# register-tasks.ps1
++# Idempotent: unregisters same-named tasks before recreating.
++# See README.md for full explanation of each setting.
++$toolDir = "<WORK-SCRIPT>\dropbox-game-bridge"
++$vbs = "$toolDir\_run-hidden.vbs"
++
++function Register-BridgeTask {
++    param([string]$Name, [string]$Ps1, [int]$IntervalMinutes, [int]$StartDelayMinutes)
++
++    Unregister-ScheduledTask -TaskName $Name -Confirm:$false -ErrorAction SilentlyContinue
++
++    $action = New-ScheduledTaskAction -Execute "wscript.exe" `
++        -Argument "`"$vbs`" `"$toolDir\$Ps1`""
++    # [TimeSpan]::MaxValue overflows the Task Scheduler XML duration schema (HRESULT 0x80041318).
++    # 3650 days (~10 years) is effectively indefinite for this tool and stays within the valid range.
++    $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes($StartDelayMinutes) `
++        -RepetitionInterval (New-TimeSpan -Minutes $IntervalMinutes) `
++        -RepetitionDuration (New-TimeSpan -Days 3650)
++    $settings = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew -Priority 7 `
++        -ExecutionTimeLimit (New-TimeSpan -Minutes 5) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
++
++    Register-ScheduledTask -TaskName $Name -Action $action -Trigger $trigger -Settings $settings `
++        -Description "dropbox-game-bridge: $Ps1, every $IntervalMinutes min, hidden window, must not interfere with Nox/Sikulix"
++}
++
++Register-BridgeTask -Name "GameLogBridge_Push" -Ps1 "push-log.ps1"      -IntervalMinutes 2  -StartDelayMinutes 0
++Register-BridgeTask -Name "GameLogBridge_Pull" -Ps1 "pull-scripts.ps1" -IntervalMinutes 10 -StartDelayMinutes 1
++
++Write-Output "Registered: GameLogBridge_Push (every 2 min), GameLogBridge_Pull (every 10 min, +1 min offset)"
+COMMIT 077bce7 2026-07-27
+
+diff --git a/work-script/dropbox-game-bridge/sync-both.ps1 b/work-script/dropbox-game-bridge/sync-both.ps1
+new file mode 100644
+index 0000000..960f34f
+--- /dev/null
++++ b/work-script/dropbox-game-bridge/sync-both.ps1
+@@ -0,0 +1,5 @@
++# sync-both.ps1
++# Runs push then pull sequentially. See README.md for design rationale.
++$toolDir = "<WORK-SCRIPT>\dropbox-game-bridge"
++& "$toolDir\push-log.ps1"
++& "$toolDir\pull-scripts.ps1"
+COMMIT 690e8c4 2026-08-13
+
+diff --git a/work-script/dropbox-game-bridge/push-log.ps1 b/work-script/dropbox-game-bridge/push-log.ps1
+index 93cccb1..5b9f8b6 100644
+--- a/work-script/dropbox-game-bridge/push-log.ps1
++++ b/work-script/dropbox-game-bridge/push-log.ps1
+@@ -3,2 +3,2 @@
+-$src = "<DROPBOX-ROOT>\Game\Ankulua\0AutoLog"
+-$dst = "<DROPBOX-REAL-ROOT>\Game\Ankulua\0AutoLog"
++$src     = "<DROPBOX-ROOT>\Game\Ankulua\0AutoLog"
++$dst     = "<DROPBOX-REAL-ROOT>\Game\Ankulua\0AutoLog"
+@@ -6,0 +7 @@ $logFile = "<WORK-SCRIPT>\dropbox-game-bridge\push-log_run.log"
++# 1. 鏡像（MIR）— DropboxRealSync 同步
+@@ -7,0 +9,10 @@ robocopy $src $dst /MIR /MT:2 /R:1 /W:2 /NFL /NDL /NP /NJH /NJS "/LOG+:$logFile"
++
++# 2. NAS 封存（MOV）— Detail 先於主目錄（⛔ 不可移除 /MINAGE:1）
++$nasRecord = "<NAS-SMB>\OldData\00 Old Game Log\Record"
++$nasDetail = "$nasRecord\Detail"
++$srcDetail = "$src\Detail"
++
++if (Test-Path $nasRecord) {
++    robocopy $srcDetail $nasDetail /MOV /MINAGE:1 /R:1 /W:3 /NFL /NJH /NJS "/LOG+:$logFile"
++    robocopy $src       $nasRecord /MOV /MINAGE:1 /R:1 /W:3 /NFL /NJH /NJS "/LOG+:$logFile"
++}
+COMMIT 2db121a 2026-08-23
+
+diff --git a/work-script/dropbox-game-bridge/pull-scripts.ps1 b/work-script/dropbox-game-bridge/pull-scripts.ps1
+index 63d3ba2..23c6780 100644
+--- a/work-script/dropbox-game-bridge/pull-scripts.ps1
++++ b/work-script/dropbox-game-bridge/pull-scripts.ps1
+@@ -3 +3 @@
+-$src = "<DROPBOX-REAL-ROOT>\Game"
++$src = "<NAS-DROPBOX-ROOT>\Game"
+@@ -5 +5 @@ $dst = "<DROPBOX-ROOT>\Game"
+-$logFile = "<WORK-SCRIPT>\dropbox-game-bridge\pull-scripts_run.log"
++$logFile = "<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\pull-scripts_run.log"
+@@ -8 +8 @@ robocopy $src $dst /E /XO /MT:2 /R:1 /W:2 /NFL /NDL /NP /NJH /NJS `
+-  /XD "<DROPBOX-REAL-ROOT>\Game\Ankulua\0AutoLog" `
++  /XD "<NAS-DROPBOX-ROOT>\Game\Ankulua\0AutoLog" `
+diff --git a/work-script/dropbox-game-bridge/push-log.ps1 b/work-script/dropbox-game-bridge/push-log.ps1
+index 5b9f8b6..27de1c0 100644
+--- a/work-script/dropbox-game-bridge/push-log.ps1
++++ b/work-script/dropbox-game-bridge/push-log.ps1
+@@ -4,2 +4,2 @@ $src     = "<DROPBOX-ROOT>\Game\Ankulua\0AutoLog"
+-$dst     = "<DROPBOX-REAL-ROOT>\Game\Ankulua\0AutoLog"
+-$logFile = "<WORK-SCRIPT>\dropbox-game-bridge\push-log_run.log"
++$dst     = "<NAS-DROPBOX-ROOT>\Game\Ankulua\0AutoLog"
++$logFile = "<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\push-log_run.log"
+@@ -7 +7,3 @@ $logFile = "<WORK-SCRIPT>\dropbox-game-bridge\push-log_run.log"
+-# 1. 鏡像（MIR）— DropboxRealSync 同步
++# 1. 鏡像（MIR）— <NAS-DROPBOX-ROOT>（NAS Cloud Sync 監控路徑）→ Dropbox cloud → 手機
++# ⚠️ 此步驟是今日 log 遠端可視性的唯一路徑，不可移除
++# 頻率由 Task Scheduler 控制（現為每 10 分鐘），2 分鐘時頻繁上傳會導致 NAS Cloud Sync auth 被撤銷
+diff --git a/work-script/dropbox-game-bridge/register-tasks.ps1 b/work-script/dropbox-game-bridge/register-tasks.ps1
+index c5213ec..11e76d3 100644
+--- a/work-script/dropbox-game-bridge/register-tasks.ps1
++++ b/work-script/dropbox-game-bridge/register-tasks.ps1
+@@ -26 +26 @@ function Register-BridgeTask {
+-Register-BridgeTask -Name "GameLogBridge_Push" -Ps1 "push-log.ps1"      -IntervalMinutes 2  -StartDelayMinutes 0
++Register-BridgeTask -Name "GameLogBridge_Push" -Ps1 "push-log.ps1"      -IntervalMinutes 10 -StartDelayMinutes 0
+@@ -29 +29 @@ Register-BridgeTask -Name "GameLogBridge_Pull" -Ps1 "pull-scripts.ps1" -Interval
+-Write-Output "Registered: GameLogBridge_Push (every 2 min), GameLogBridge_Pull (every 10 min, +1 min offset)"
++Write-Output "Registered: GameLogBridge_Push (every 10 min), GameLogBridge_Pull (every 10 min, +1 min offset)"

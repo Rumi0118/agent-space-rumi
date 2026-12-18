@@ -1,0 +1,2 @@
+N1 diff_pixels=511 outside_R=0
+N2 diff_pixels=536 outside_R=0

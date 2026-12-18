@@ -1,0 +1,29 @@
+== O3 post-commit 2026-10-07 12:21:18
+-- (1) show --stat:
+b8f9548b9f5944051cbf742c068cb028cbb2e48d a3c16bc969526b07554a813efb7b69e2938f76a4 nikke: BackTitle 15分鐘 timeout 分支補診斷截圖 CapturePic（診斷-only，不改流程）
+
+ Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py | 2 ++
+ 1 file changed, 2 insertions(+)
+-- added lines in commit:
++            # plans/nikke-backtitle-timeout-capturepic（2026-10-07）：timeout 前補診斷截圖
++            common.CapturePic(str(time.strftime('%H%M%S'))+"_BackTitleBreak")
+-- (2) worktree vs new HEAD -U0 (expect only the 2 WIP hunks):
+diff --git a/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py b/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py
+index 9cabd0c..d2842bf 100644
+--- a/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py
++++ b/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py
+@@ -36 +36 @@ semaphore_file = os.path.join(LogPath, "RemoteRun_lock.txt")
+-MissionSpeEndDate = datetime.date(2026,10,1)
++MissionSpeEndDate = datetime.date(2026,10,8)
+@@ -42 +42 @@ MissionSpeMissionEnter = "1790416610515.png"
+-MissionSpeMissionRepeat = Pattern("1790416638956.png").similar(0.80)
++MissionSpeMissionRepeat = Pattern("1790941405289.png").similar(0.90)
+hunks: 2
+-- (3) status --short count now vs baseline 244; diff of lists:
+244
+status list identical to baseline
+-- cached after commit (expect empty):
+-- (4) status -sb:
+## main...origin/main [ahead 1]
+1
+no push executed (I ran none)

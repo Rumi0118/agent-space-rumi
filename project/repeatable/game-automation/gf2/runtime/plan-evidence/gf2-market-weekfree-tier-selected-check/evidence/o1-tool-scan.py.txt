@@ -1,0 +1,19 @@
+# offline scan: Finder on saved Detail screenshots only
+import sys
+from sikuli import *
+base = r"<USER-HOME>\AppData\Local\Temp\claude\C--ClaudeCode\66231e7a-5661-4eb7-8809-bf4fbd433dba\scratchpad\o1"
+t = sys.argv[1]; outp = sys.argv[2]; floor = float(sys.argv[3])
+files = [l.strip() for l in open(base + r"\detail_list_win.txt") if l.strip()]
+out = open(base + "\\" + outp, "w")
+for p in files:
+    try:
+        f = Finder(p)
+        f.find(Pattern(base + "\\" + t + ".png").similar(floor))
+        if f.hasNext():
+            m = f.next(); out.write("HIT | %s | %.5f@(%d,%d)\n" % (p, m.getScore(), m.getX(), m.getY()))
+        else:
+            out.write("none | %s\n" % p)
+    except Exception, e:
+        out.write("ERR | %s | %s\n" % (p, str(e)[:80]))
+    out.flush()
+out.write("DONE\n"); out.close()

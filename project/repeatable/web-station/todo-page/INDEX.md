@@ -16,3 +16,12 @@
 
 - 線上程式：`\\192.168.14.14\web\todo-app\`（現役）、`\\192.168.14.14\web\ipad-todo-app\`（舊版）。
 - 本機：`C:\ClaudeCode\work-script\ipad-todo-app\` 存在（未盤點）；`todo-app` 沒有同名的本機資料夾。
+
+## 舊 plans 與 TODO.md 轉入（2026-12-19）
+
+舊備份 repo 的 `plans/` 與 `TODO.md` 依內容性質分到本專案。plan 的完成狀態只認 plan 內的 `status` 記錄：全 GREEN 或帶 `(done)` 才放 `archive/`；有 RED 或沒有 status 記錄的放 `items/`，備註欄寫明。證據檔放 `runtime/plan-evidence/<名稱>/`，圖片與超過 1 MB 的檔案沒有帶入。
+
+| item | 內容 | 備註 |
+|---|---|---|
+| [items/todo-ipad2-todo-app-spec.md](items/todo-ipad2-todo-app-spec.md) | 舊 plan：ipad2-todo-app-spec | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-oldtodo-755.md](items/todo-oldtodo-755.md) | 舊 TODO.md： iPad 2 相容型極簡 Todo List 系統（FastAPI+SQLite+Docker，Syn | 待辦 |

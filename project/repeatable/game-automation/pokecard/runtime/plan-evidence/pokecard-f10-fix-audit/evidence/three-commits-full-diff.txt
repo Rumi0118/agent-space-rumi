@@ -1,0 +1,328 @@
+=== d88628a ===
+commit d88628a01149d3611208a2997f94a320ae1521db
+Author: <HOME-MACHINE> <<ACCOUNT-EMAIL>>
+Date:   Wed Sep 9 11:47:59 2026 +0800
+
+    fix: F10 根因修復 — handle_friend_click/handle_daily_get 檢查 BackTitle 回傳值
+    
+    使用者發現：PokeCard 的 BackTitle() 是單次嘗試就回傳（多數路徑回傳 False），
+    跟 Nikke/GF2 的 BackTitle() 是 while 迴圈跑到真的回到標題才返回完全不同架構。
+    handle_friend_click()/handle_daily_get() 原本呼叫 BackTitle() 後不檢查回傳值，
+    不管有沒有真的回到標題都直接推進狀態，account1 因此卡在流程結束時停留的子頁面
+    （F10 事故：44b2ae7 加的診斷截圖 105256_account1DGStuck.png 直接拍到卡在
+    「朋友的收藏」瀏覽頁），下一步 handler 對著錯的畫面找目標，10 分鐘後逾時。
+    
+    改成檢查回傳值，沒回到標題就不推進狀態，讓下一輪 tick 重新呼叫該 handler
+    再試一次 BackTitle()，比照 handle_home()（PokeCard.py:810）既有的正確用法。
+    handle_daily_reward/handle_mail_receive 這兩個 handler 本身不直接呼叫
+    BackTitle()（BackTitle 是各自內部函式 daily_reward() 自己在成功分支呼叫），
+    不受影響。
+    
+    Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+
+ .../Sikulix-new/PokeCard.sikuli/PokeCard.py        | 22 ++++++++++++++++------
+ 1 file changed, 16 insertions(+), 6 deletions(-)
+
+commit d88628a01149d3611208a2997f94a320ae1521db
+Author: <HOME-MACHINE> <<ACCOUNT-EMAIL>>
+Date:   Wed Sep 9 11:47:59 2026 +0800
+
+    fix: F10 根因修復 — handle_friend_click/handle_daily_get 檢查 BackTitle 回傳值
+    
+    使用者發現：PokeCard 的 BackTitle() 是單次嘗試就回傳（多數路徑回傳 False），
+    跟 Nikke/GF2 的 BackTitle() 是 while 迴圈跑到真的回到標題才返回完全不同架構。
+    handle_friend_click()/handle_daily_get() 原本呼叫 BackTitle() 後不檢查回傳值，
+    不管有沒有真的回到標題都直接推進狀態，account1 因此卡在流程結束時停留的子頁面
+    （F10 事故：44b2ae7 加的診斷截圖 105256_account1DGStuck.png 直接拍到卡在
+    「朋友的收藏」瀏覽頁），下一步 handler 對著錯的畫面找目標，10 分鐘後逾時。
+    
+    改成檢查回傳值，沒回到標題就不推進狀態，讓下一輪 tick 重新呼叫該 handler
+    再試一次 BackTitle()，比照 handle_home()（PokeCard.py:810）既有的正確用法。
+    handle_daily_reward/handle_mail_receive 這兩個 handler 本身不直接呼叫
+    BackTitle()（BackTitle 是各自內部函式 daily_reward() 自己在成功分支呼叫），
+    不受影響。
+    
+    Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+
+diff --git a/Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard.py b/Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard.py
+index dc3d087..80bd2c3 100644
+--- a/Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard.py
++++ b/Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard.py
+@@ -919,9 +919,18 @@ def handle_friend_click(account_name, acc):
+         return
+ 
+     if friend_click(acc):
+-        BackTitle(acc)
+-        acc["status_time"] = time.time()
+-        acc["status"] = STATUS_DAILY_GET
++        # F10 根因修復（2026-09-09，使用者發現）：PokeCard 的 BackTitle() 是單次嘗試就
++        # 回傳（多數路徑回傳 False），不像 Nikke/GF2 的 BackTitle() 是 while 迴圈跑到
++        # 真的回到標題才返回。這裡原本不檢查回傳值，不管有沒有真的回到標題都直接推進
++        # 到 STATUS_DAILY_GET，account1 因此卡在 friend_click() 收好友流程結束時停留的
++        # 「朋友的收藏」子頁面，daily_get() 對著錯的畫面找目標，10 分鐘後逾時
++        # （F10 事故：44b2ae7 加的診斷截圖 105256_account1DGStuck.png 直接拍到這個畫面）。
++        # 改成檢查回傳值，沒回到標題就不推進狀態，讓下一輪 tick 重新呼叫
++        # friend_click()→BackTitle() 再試一次，比照 handle_home() 既有的正確用法
++        # （PokeCard.py:810）。
++        if BackTitle(acc):
++            acc["status_time"] = time.time()
++            acc["status"] = STATUS_DAILY_GET
+ 
+ def handle_daily_get(account_name, acc):
+     common.write_log(account_name + " daily_get")
+@@ -939,9 +948,10 @@ def handle_daily_get(account_name, acc):
+         return
+ 
+     if daily_get(acc):
+-        BackTitle(acc)
+-        acc["status_time"] = time.time()
+-        acc["status"] = STATUS_DAILY_REWARD
++        # F10 根因修復（2026-09-09），同 handle_friend_click 的修法與理由
++        if BackTitle(acc):
++            acc["status_time"] = time.time()
++            acc["status"] = STATUS_DAILY_REWARD
+ 
+ def handle_daily_reward(account_name, acc):
+     common.write_log(account_name + " daily_reward")
+
+=== bb3216d ===
+commit bb3216d2fa537dd57162049dcf4e8b0f68951462
+Author: <HOME-MACHINE> <<ACCOUNT-EMAIL>>
+Date:   Wed Sep 9 12:13:28 2026 +0800
+
+    fix: F10 續修 — daily_reward 與 friend_click 的 BackTitle 回傳值缺陷
+    
+    獨立審核發現 d88628a 不完整：
+    
+    1. handle_daily_reward 誤判為不受影響，實際上 daily_reward() 內部第 758 行
+       也呼叫 BackTitle(acc) 並丟棄回傳值、無條件 return True，跟已修的
+       handle_friend_click/handle_daily_get 是同一類缺陷，只是深了一層 call
+       frame。改成每次呼叫都嘗試 BackTitle() 並把它的回傳值直接當作
+       daily_reward() 自己的回傳值，不用另外改 handle_daily_reward()。
+    
+    2. 更關鍵：friend_click() 自己第 713-715 行不管 BackTitle() 有沒有真的
+       回到標題，都無條件點進好友列表子頁面。這代表 handle_friend_click 上一輪
+       修法留在 STATUS_FRIEND_CLICK 等 retry 時，下一個 tick 呼叫 friend_click()
+       會直接把帳號拖回卡住的畫面，讓外層 `if BackTitle(acc):` 幾乎等不到
+       True（獨立審核判斷為 livelock）。改成 BackTitle 沒成功就直接
+       return False，不再點進好友頁，讓下一輪 tick 單純重試 BackTitle。
+    
+    兩處都未做 runtime 驗證，需等 account1 真的再次卡在這條鏈路上，並有截圖佐證
+    才能視為修好。
+    
+    Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+
+ .../Sikulix-new/PokeCard.sikuli/PokeCard.py        | 23 +++++++++++++++++-----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
+
+commit bb3216d2fa537dd57162049dcf4e8b0f68951462
+Author: <HOME-MACHINE> <<ACCOUNT-EMAIL>>
+Date:   Wed Sep 9 12:13:28 2026 +0800
+
+    fix: F10 續修 — daily_reward 與 friend_click 的 BackTitle 回傳值缺陷
+    
+    獨立審核發現 d88628a 不完整：
+    
+    1. handle_daily_reward 誤判為不受影響，實際上 daily_reward() 內部第 758 行
+       也呼叫 BackTitle(acc) 並丟棄回傳值、無條件 return True，跟已修的
+       handle_friend_click/handle_daily_get 是同一類缺陷，只是深了一層 call
+       frame。改成每次呼叫都嘗試 BackTitle() 並把它的回傳值直接當作
+       daily_reward() 自己的回傳值，不用另外改 handle_daily_reward()。
+    
+    2. 更關鍵：friend_click() 自己第 713-715 行不管 BackTitle() 有沒有真的
+       回到標題，都無條件點進好友列表子頁面。這代表 handle_friend_click 上一輪
+       修法留在 STATUS_FRIEND_CLICK 等 retry 時，下一個 tick 呼叫 friend_click()
+       會直接把帳號拖回卡住的畫面，讓外層 `if BackTitle(acc):` 幾乎等不到
+       True（獨立審核判斷為 livelock）。改成 BackTitle 沒成功就直接
+       return False，不再點進好友頁，讓下一輪 tick 單純重試 BackTitle。
+    
+    兩處都未做 runtime 驗證，需等 account1 真的再次卡在這條鏈路上，並有截圖佐證
+    才能視為修好。
+    
+    Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+
+diff --git a/Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard.py b/Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard.py
+index 80bd2c3..a93391f 100644
+--- a/Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard.py
++++ b/Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard.py
+@@ -711,7 +711,14 @@ def PersonalEnterSelfPVP(acc):
+ def friend_click(acc):
+     region = acc["region"]
+     if not region.exists("1780840242900.png", 0):
+-        BackTitle(acc)
++        # F10 續修（2026-09-09，獨立審核抓到）：這裡原本不管 BackTitle() 有沒有真的
++        # 回到標題，都無條件點「1780562075422.png」進好友列表，等於每次 retry 都會把
++        # 帳號拖回卡住的「朋友的收藏」子頁面，讓 handle_friend_click 外層新加的
++        # `if BackTitle(acc):` 判斷幾乎永遠等不到 True（截圖 105256_account1DGStuck.png
++        # 證實卡點正是這個子頁面）。改成 BackTitle 沒回到標題就直接放棄這次，讓外層
++        # 下一輪 tick 重新呼叫，而不是先斬後奏地點進好友頁。
++        if not BackTitle(acc):
++            return False
+         common.pic_click("1780562075422.png", sec=0, delay=3, region=region)
+     common.pic_click("1780562096236.png", sec=0, delay=3, region=region)
+     m = region.exists("1780562135525.png", 30)
+@@ -754,10 +761,16 @@ def daily_reward(acc):
+         common.pic_click(Pattern("1780839949805.png").similar(0.80), delay=3, region=region)
+         common.pic_click(Pattern("1780675583812.png").similar(0.90), delay=3, region=region)
+         common.pic_click(Pattern("1780675733671.png").similar(0.80), delay=3, region=region)
+-        if common.pic_click("1780843837230.png", sec=10, delay=3, region=region):
+-            BackTitle(acc)
+-            return True
+-    return False
++        common.pic_click("1780843837230.png", sec=10, delay=3, region=region)
++    # F10 續修（2026-09-09，獨立審核抓到）：這裡原本只在上面 claim 成功那一格 tick 才呼叫
++    # BackTitle() 且直接丟棄回傳值、無條件 return True，跟 handle_friend_click/
++    # handle_daily_get 原本的缺陷是同一類、只是深了一層 call frame。改成每次呼叫都
++    # 嘗試 BackTitle() 並把它的回傳值當作 daily_reward() 自己的回傳值——BackTitle 本身
++    # 設計成可重複呼叫的漸進式動作（PassClick 等都是安全重試），這樣即使這次沒真的
++    # claim 到（例如彈窗已經自己消失），也不會卡在 return False 但再也不呼叫
++    # BackTitle() 的死路，跟 handle_daily_reward() 既有的 `if daily_reward(acc):` 判斷
++    # 天然接得起來，不用再動 handle_daily_reward() 本身。
++    return BackTitle(acc)
+ 
+ def mail_receive(acc):
+     region = acc["region"]
+
+=== c05a187 ===
+commit c05a18759c52b9ebbba66c1deb533f046721627d
+Author: <HOME-MACHINE> <<ACCOUNT-EMAIL>>
+Date:   Wed Sep 9 15:18:09 2026 +0800
+
+    fix: F10 續修 v2 — 使用者否決第二輪審核殘留的兩個風險
+    
+    第二輪獨立審核指出 bb3216d 換掉了 hang 風險，但引入/留下兩個新問題，使用者
+    明確否決兩者：
+    
+    1. daily_reward()：拿掉「無條件 return BackTitle(acc)」，改用
+       acc["daily_reward_claimed"] 標記是否真的點到最終領取鍵。沒點到（彈窗不存在
+       或任一步點擊失敗）一律 return False，不呼叫 BackTitle——避免 BackTitle
+       自己的關廣告/點首頁動作把畫面帶回標題、卻被誤判成「獎勵已領」而悄悄漏收。
+       只有真的 claim 成功後才會檢查 BackTitle，兩個條件都滿足才推進狀態。
+       daily_reward_claimed 在 RunSelfPVP() 每輪重置。
+    
+    2. friend_click()：40 次拖拉迴圈裡原本的兩個 return False 出口完全不呼叫
+       BackTitle，如果卡點發生在「社群 banner 仍可見」的畫面，713 行新加的 guard
+       會被整段繞過，同款卡死可能在更深一層重演。兩個出口都加上 BackTitle(acc)
+       當作放棄前的最後一次逃脫嘗試（回傳值丟棄，不影響原本的 True/False 語意，
+       不會像先前 713 行那樣有「繼續點進好友頁」的再入陷阱）。
+    
+    兩輪修法（含這次）均未經真實情境驗證。
+    
+    Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+
+ .../Sikulix-new/PokeCard.sikuli/PokeCard.py        | 40 ++++++++++++++++------
+ 1 file changed, 30 insertions(+), 10 deletions(-)
+
+commit c05a18759c52b9ebbba66c1deb533f046721627d
+Author: <HOME-MACHINE> <<ACCOUNT-EMAIL>>
+Date:   Wed Sep 9 15:18:09 2026 +0800
+
+    fix: F10 續修 v2 — 使用者否決第二輪審核殘留的兩個風險
+    
+    第二輪獨立審核指出 bb3216d 換掉了 hang 風險，但引入/留下兩個新問題，使用者
+    明確否決兩者：
+    
+    1. daily_reward()：拿掉「無條件 return BackTitle(acc)」，改用
+       acc["daily_reward_claimed"] 標記是否真的點到最終領取鍵。沒點到（彈窗不存在
+       或任一步點擊失敗）一律 return False，不呼叫 BackTitle——避免 BackTitle
+       自己的關廣告/點首頁動作把畫面帶回標題、卻被誤判成「獎勵已領」而悄悄漏收。
+       只有真的 claim 成功後才會檢查 BackTitle，兩個條件都滿足才推進狀態。
+       daily_reward_claimed 在 RunSelfPVP() 每輪重置。
+    
+    2. friend_click()：40 次拖拉迴圈裡原本的兩個 return False 出口完全不呼叫
+       BackTitle，如果卡點發生在「社群 banner 仍可見」的畫面，713 行新加的 guard
+       會被整段繞過，同款卡死可能在更深一層重演。兩個出口都加上 BackTitle(acc)
+       當作放棄前的最後一次逃脫嘗試（回傳值丟棄，不影響原本的 True/False 語意，
+       不會像先前 713 行那樣有「繼續點進好友頁」的再入陷阱）。
+    
+    兩輪修法（含這次）均未經真實情境驗證。
+    
+    Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+
+diff --git a/Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard.py b/Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard.py
+index a93391f..0270d3f 100644
+--- a/Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard.py
++++ b/Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard.py
+@@ -73,6 +73,7 @@ accounts = {
+         "self_pvp_win": False,  # True False
+         "reboot_count": 0,
+         "secondary_timeout": False,
++        "daily_reward_claimed": False,
+         "home_since": None,
+     },
+ 
+@@ -92,6 +93,7 @@ accounts = {
+         "self_pvp_win": True,  # True False
+         "reboot_count": 0,
+         "secondary_timeout": False,
++        "daily_reward_claimed": False,
+         "home_since": None,
+     }
+ }
+@@ -731,9 +733,19 @@ def friend_click(acc):
+             if region.exists(Pattern("1780562135525.png").targetOffset(344,403), 0):
+                 dragDrop(Pattern("1780562135525.png").targetOffset(344,403), Pattern("1780562135525.png").targetOffset(75,402))
+             else:
++                # F10 續修 v2（2026-09-09，使用者否決「guard 沒蓋到這裡」的殘留卡死風險）：
++                # 這兩個 return False 出口（沒東西可拖 / 等不到好友清單 m）原本完全不呼叫
++                # BackTitle，如果卡點剛好發生在「社群 banner 仍可見」的畫面，713 行的 guard
++                # 會被整段跳過，重試永遠落到這裡，每輪 tick 做一模一樣的動作卻沒有任何
++                # 逃脫嘗試，只能乾等 10 分鐘 SECONDARY_TIMEOUT。這裡不能像 713 行那樣把
++                # BackTitle 的結果拿來擋要不要繼續（因為後面已經沒有「繼續點進好友頁」這種
++                # 再入陷阱可言，函式本來就要 return False 了），純粹當作放棄這次前的最後一次
++                # 逃脫嘗試，回傳值丟棄不影響這裡的邏輯。
++                BackTitle(acc)
+                 return False
+             wait(2)
+         return True
++    BackTitle(acc)
+     return False
+ 
+ def daily_get(acc):
+@@ -756,20 +768,27 @@ def daily_reward(acc):
+         common.write_log('daily_reward done')
+     if common.pic_click("1780563265646.png", region=region):
+         common.write_log('get_reward')
+-    if region.exists("1778061107345.png", 0):
++    # F10 續修 v2（2026-09-09，使用者否決 v1 的「BackTitle 回到標題就算數」寫法——
++    # 那樣如果彈窗還沒跳出來或領取鏈中任一步失敗，BackTitle 自己的關廣告/點首頁動作
++    # 仍可能把畫面帶回標題，導致還沒真的領到獎勵就被判定完成，悄悄漏收，等於重演
++    # 使用者最初回報的症狀）。改成用 acc["daily_reward_claimed"] 標記「這輪有沒有真的
++    # 點到最終領取鍵」：還沒標記為 claimed 時，彈窗不存在或任一步點擊失敗都直接
++    # return False（不呼叫 BackTitle，維持原本「必須真的領到」的把關），只有真的點到
++    # 領取鍵那一格 tick 才設 claimed=True；claimed 之後（不管是這格 tick 剛設的還是
++    # 之前 tick 留下的）才會往下呼叫 BackTitle 並把它的回傳值當作 daily_reward() 的
++    # 回傳值——同時滿足「真的領到」跟「真的回到標題」兩個條件才推進狀態。
++    # daily_reward_claimed 在 RunSelfPVP() 每輪開始時重置（PokeCard.py 附近
++    # "secondary_timeout": False 那行旁邊），避免跨輪殘留。
++    if not acc.get("daily_reward_claimed"):
++        if not region.exists("1778061107345.png", 0):
++            return False
+         common.pic_click(Pattern("1780675673359.png").similar(0.80), delay=3, region=region)
+         common.pic_click(Pattern("1780839949805.png").similar(0.80), delay=3, region=region)
+         common.pic_click(Pattern("1780675583812.png").similar(0.90), delay=3, region=region)
+         common.pic_click(Pattern("1780675733671.png").similar(0.80), delay=3, region=region)
+-        common.pic_click("1780843837230.png", sec=10, delay=3, region=region)
+-    # F10 續修（2026-09-09，獨立審核抓到）：這裡原本只在上面 claim 成功那一格 tick 才呼叫
+-    # BackTitle() 且直接丟棄回傳值、無條件 return True，跟 handle_friend_click/
+-    # handle_daily_get 原本的缺陷是同一類、只是深了一層 call frame。改成每次呼叫都
+-    # 嘗試 BackTitle() 並把它的回傳值當作 daily_reward() 自己的回傳值——BackTitle 本身
+-    # 設計成可重複呼叫的漸進式動作（PassClick 等都是安全重試），這樣即使這次沒真的
+-    # claim 到（例如彈窗已經自己消失），也不會卡在 return False 但再也不呼叫
+-    # BackTitle() 的死路，跟 handle_daily_reward() 既有的 `if daily_reward(acc):` 判斷
+-    # 天然接得起來，不用再動 handle_daily_reward() 本身。
++        if not common.pic_click("1780843837230.png", sec=10, delay=3, region=region):
++            return False
++        acc["daily_reward_claimed"] = True
+     return BackTitle(acc)
+ 
+ def mail_receive(acc):
+@@ -1098,6 +1117,7 @@ def RunSelfPVP(win_target):
+         acc["target"] = "self_pvp"
+         acc["win_target"] = win_target
+         acc["secondary_timeout"] = False
++        acc["daily_reward_claimed"] = False
+ #        acc["win_count"] = 3
+         acc["win_count"] = common.CheckDailyFinish('daily_win_count', "get")
+     Game_run()
+

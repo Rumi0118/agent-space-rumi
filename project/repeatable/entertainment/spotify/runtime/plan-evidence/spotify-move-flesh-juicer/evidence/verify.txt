@@ -1,0 +1,2 @@
+比對：基準 backup/2026-09-25T06-44-15 vs 最新 <LEGACY-BACKUP-REPO>\work-script\spotify\backup\2026-09-25T06-47-22
+GREEN 全部檢查通過（Eng 360、Mandarin 760）

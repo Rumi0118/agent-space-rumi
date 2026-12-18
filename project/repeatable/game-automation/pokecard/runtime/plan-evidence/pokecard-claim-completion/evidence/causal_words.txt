@@ -1,0 +1,98 @@
+# causal_words.txt（O8c；E5）
+凍結字表（不得增刪）：所以|因此|原因是|根因|導致|造成|因為|由於|→
+範圍：evidence 目錄下我撰寫的 .md／.txt（不含 baseline、runs.md、memory_before、各 manifest、exits_raw、episodes_*、contract、compile_out、sha256_after、before_e3 副本），加上兩個新 item，加上追加到既有四個 item 的 2026-11-01 段落；final_report.md 另於其定稿後掃描（見檔尾）。
+判準：該詞是否被用來斷言「遊戲／程式某失敗的成因」。是→必須改寫或移除；否→逐項註記保留理由。
+
+## 結果摘要
+- 原因是／根因／導致／由於：0 命中。
+- 所以 1、因此 12、因為 2、造成 2：逐項判斷如下，均非遊戲／程式失敗成因主張（皆為程序性結論、方法限制、否定句或工具層說明）。
+- → ：58 命中（38 行）＋追加段 4 命中；全部為時序／呼叫鏈／對照箭頭（log 行序、A→B 函式呼叫、before→after、compile／對應表），無一用於斷言成因。
+
+## 逐項（非箭頭）
+- trial_table.md:40 [造成] 否定句（「非 O3 規定以外的遊戲動作造成可見變更」）；陳述 4 次點擊落在唯讀紀錄頁、未見狀態變更，非成因主張。保留。
+- finding_map.md:74 [因此] 證據效力推論：青綠代理未標定→不能單獨作判斷依據。屬方法限制，非遊戲行為成因。保留。
+- finding_map.md:96 [因為] 說明「O4a 實跑不能證明領取路徑可用」的理由＝畫面沒有可領項目（目視事實）。證據充分性推論，非成因主張。保留。
+- finding_map.md:104 [因此] N/A 規則的結果（領取路徑未驗證）；程序性結論。保留。
+- teal_calibration.md:10 [因此] 沒有亮態樣本→T 無法標定；方法限制。保留。
+- o5_record.md:22 [因此] 出現在「（不因此被視為已解決）」＝否定句，陳述 defer 的 finding 不被視為已解決；非成因主張。保留。
+- runs_table.md:19 [因此] R3 N/A 的程序結果（領取路徑未驗證）。保留。
+- o6_record.md:20 [因此] 同上：「（不因此被視為已解決）」否定句。保留。
+- o6_record.md:41 [所以] 程式碼流程推論：偵測只在 FLOW check 失敗時由 action 呼叫，故命中本身不構成錯誤。是對現行程式碼行為的描述，不是對任何失敗的成因主張；已同文註明「僅記錄」並列 defer。保留。
+- o6_record.md:47 [因此] O6b N/A 的程序結果（未驗證）。保留。
+- o7_record.md:8 [因為] 已改寫：該句現為「與 PRE-CHANGE.txt 大小相符」的量測對照，不再含因果詞（本掃描為改寫前的命中，重掃見檔尾）。
+- o7_record.md:29 [造成] 「首次 utf-8 解碼的 COMPILE_FAIL 為解碼方式造成」：工具層面，已以 utf-8-sig 重跑驗證（compile_out.txt 兩次輸出並存）。保留。
+- o7_record.md:34 [因此] IDE 行程 0→不存在覆寫路徑；程序性（以 Get-Process 量測為據）。保留。
+- checklist.md:23 [因此] diff＝0→沒有新註解需求；程序性。保留。
+- checklist.md:28 [因此] Grep 0 命中→沒有只有 action 沒有 check 的步驟；程序性。保留。
+- dispositions.md:4 [因此] 無三件套→沒有 fix；R4 規則的程序結果。保留。
+- unverified.md:11 [因此] 6 列無可領→無法重現 10-30 型態；程序性（O3 條文）。保留。
+
+## 逐項（→，僅列位置；皆判為時序／呼叫鏈／對照，非因果）
+- trial_table.md:33
+- finding_map.md:7
+- finding_map.md:8
+- finding_map.md:71
+- finding_map.md:79
+- finding_map.md:96
+- finding_map.md:104
+- o5_record.md:22
+- o6_record.md:20
+- o6_record.md:29
+- o6_record.md:36
+- o6_record.md:38
+- o6_record.md:45
+- o7_record.md:20
+- o7_record.md:41
+- o7_record.md:45
+- finding_item_map.md:1
+- checklist.md:8
+- checklist.md:28
+- dispositions.md:10
+- dispositions.md:11
+- dispositions.md:12
+- dispositions.md:41
+- dispositions.md:61
+- dispositions.md:67
+- exits.txt:393
+- exits.txt:526
+- exits.txt:552
+- exits.txt:574
+- exits_table.md:65
+- exits_table.md:67
+- exits_table.md:69
+- unverified.md:14
+- unverified.md:16
+- todo-taskpanel-slow-open-20261101.md:10
+- todo-taskpanel-slow-open-20261101.md:15
+- todo-taskpanel-per-tab-completion-judgement-20261101.md:15
+- todo-taskpanel-per-tab-completion-judgement-20261101.md:25
+- 追加段：todo-daily-reward-rerun-20261031.md:158、:160；todo-dailyget-claim-gift-step3-fail-but-done-logged.md:94（皆為 handler → v2、log 序、before→after）。
+
+## 另需處理的一行
+- todo-dailyget-claim-gift-step3-fail-but-done-logged.md:98 的「造成」出現在「不能說 … 1789823221157.png 的命中造成了任何失敗」＝否定句，屬『不能說』，保留。
+
+## 重掃（E5 收尾，2026-11-01 04:24；凍結詞表同上）
+範圍：本節之前未掃的檔：`o7\o7_record.md`（措辭修正後）、`final_report.md`。
+- final_report.md:7、:11、:77；o7_record.md:20、:41、:45：命中皆為「→」。
+判讀：用於 run 序列（E2 第一次 run → 第二次 run）、`fc`／`Compare-Object` 結果指向、「可領→領取→畫面清空」的路徑描述、`handler → v2` 呼叫順序；沒有一處主張失敗成因。（另有一處命中為「因此」，已在 final_report.md 3.1 節改寫刪除。）
+o7_record.md 修正：§4 將「為解碼方式造成」改為列出 SyntaxError 訊息與 BOM 事實，並註明 compile_out.txt 第一段 lines= 與 LF 計數未對齊；§5 刪除「因此…」；§7 刪除「屬篩選範圍不同」的解釋，改為陳述兩份清單的差異事實與「原因未追查」。
+`o7\compile_out.txt` 保留第一次輸出原文，其中「上方 COMPILE_FAIL 為解碼方式造成的 py3 假失敗」一句是當時的說明行；事實依據是 BOM（bom=True）與 utf-8-sig 重跑通過，不改原檔。
+
+## 重掃（QA 不核准後重做，2026-11-01 13:3x；凍結詞表同上）
+範圍：本次重做新增或改寫的檔案：`final_report.md`（整份重寫）、`unverified.md`（U13、U14、U20–U26）、`dispositions.md`（整份重寫）、`exits.txt`（重標與 Counts）、`episodes.csv`、`o4\finding_map.md`（§5、§6）、`o8\finding_item_map.md`、`o5\o5_record.md`、`o6\o6_record.md`、`o7\o7_record.md`（§4、§9）、`o7\compile_out.txt`、`checklist.md`、7 個 item、`STATE.md`、`runtime\PROCESS_LOG.md`。
+- 改寫刪除的命中：dispositions.md §1.2「所以」、§1.3 B3「所以」；o4\finding_map.md §6「因此」；unverified.md U23「所以」、U14「因此」；o6_record.md 第 41 行「所以」；final_report.md 草稿的「因此」「原因是」類措辭。
+- 保留的命中：
+  - `造成` 2 處（final_report.md 第 6 節、unverified.md U21）：皆為引述使用者原文「MuMu 視窗『造成』Nikke 卡頓是肯定的事情」，並註明是使用者對自己環境的判斷，不是本計畫從 log／截圖推出的結論；`runs.md` 末節亦有同一引述。
+  - `→`：沿用於 run 序列、`handler → v2` 呼叫順序、`fc`／`Compare-Object` 結果指向、「可領→領取→畫面清空」路徑描述，沒有一處主張失敗成因。
+  - 其他檔中先前即存在且 QA 已確認 PASS 的段落（如 o4\finding_map.md §4 的「因此」、unverified.md U4 的「因此」、checklist.md、STATE.md 舊列「根因」、無關 item）：未改，不屬本次重做範圍。
+- 有三件套者的承認方式：O1-17 的敘述限於「舊函式的完成判定樣板在該畫面沒有出現」與「v2 在同類畫面不 timeout」，並明寫「該日畫面為何停在該分頁，不下結論」。
+
+## 重掃（QA 第二輪後的文件修改，2026-11-01；凍結詞表同上）
+範圍：本次新增或改寫的行：o7\o7_record.md 第 52 行、unverified.md 第 30 行、final_report.md 第 33／48／111／116／174 行、checklist.md 最後一行、exits.txt 第 1 行、runs.md 第 230／231 行與 §26、pokecard\STATE.md 第 82 行、pokecard\runtime\PROCESS_LOG.md 第 2508 行。凍結詞（所以、因此、原因是、根因、導致、造成、因為、由於、→）命中 0 處。runs.md 第 224 行（「不能說」句內的引號詞）與第 228 行（使用者原文引述）的「造成」早已存在，本次未改。
+
+## 重掃（QA 第四輪後的文件更正與結案同步，2026-11-01；凍結詞表同上：所以|因此|原因是|根因|導致|造成|因為|由於|→；另掃「已修好」「已解決」「完成」）
+範圍：本輪新增或改寫的行，涵蓋 `o4\finding_map.md` §8.4–§8.8、`runs.md` §30 第 266–267 行與 §31、`unverified.md`（第 3、6–15 行與 U27–U33 列）、`final_report.md`（未完成結案版）、pokecard 專案的三份 item、`STATE.md`、`PROCESS_LOG.md` 的新增段。比對方式：與改前備份逐行比對，只掃新增或改寫的行。
+- 凍結詞表命中：0 處（掃描中曾命中 `造成` 一處在 final_report.md「接受…39 變 40」句，已改為「帶來」；`unverified.md` 第 3 行的「已解決」否定句已改為中性句）。
+- 「已修好」「已解決」：0 處。
+- 「完成」：新增行中只出現在「未完成結案」「不能宣告完成」「完成判定」「載入完成」等否定或描述用法，沒有「完成」作為結論的句子。
+- 保留不動的舊文字：`runs.md` §29 第 258 行的舊「因此」（先前節的凍結文字）；先前各重掃段記載的保留項。

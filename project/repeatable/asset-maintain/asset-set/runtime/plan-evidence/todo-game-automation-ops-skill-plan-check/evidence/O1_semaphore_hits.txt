@@ -1,0 +1,23 @@
+$ grep -n -i semaphore skills/_inbox/game-automation-ops/*.md
+skills/_inbox/game-automation-ops/KNOWLEDGE.md:38:## finish-semaphore-pattern
+skills/_inbox/game-automation-ops/KNOWLEDGE.md:44:**建立時機**：由 `common.Semaphore(path, "lock")` ONLY 在 session 完整跑完時寫入。中途崩潰或 watchdog 重啟不會建立，下次排程會重新觸發
+skills/_inbox/game-automation-ops/KNOWLEDGE.md:46:**Bahamut 特殊**：Bahamut 的 `finish_path` finish semaphore 保留（跟 running semaphore 不同），2026-08-08 semaphore deadlock 修復時刻意未移除。
+skills/_inbox/game-automation-ops/README.md:3:- 提供遊戲自動化系統的運維 SOP：排程未啟動診斷、bat 修復、finish semaphore 狀態確認
+skills/_inbox/game-automation-ops/README.md:5:- 讓排程未啟動事故發生後，有明確的診斷路徑（D:\GF2.txt 判讀 → semaphore 確認 → bat 語法核查）
+skills/_inbox/game-automation-ops/README.md:7:- 提供 finish semaphore 機制的完整說明（路徑格式、建立時機、觸發邏輯），供診斷與手動查詢使用
+skills/_inbox/game-automation-ops/SKILL.md:31:### Step 2 — Check Finish Semaphore
+skills/_inbox/game-automation-ops/SKILL.md:33:See `## Finish Semaphore` section. If the semaphore exists → today already completed → scheduler correctly skipped (not a bug).
+skills/_inbox/game-automation-ops/SKILL.md:71:## Finish Semaphore
+skills/_inbox/game-automation-ops/SKILL.md:79:### Identification rule (see `[[finish-semaphore-pattern]]`)
+skills/_inbox/game-automation-ops/SKILL.md:86:Written by `common.Semaphore(path, "lock")` **only** when the session completes fully.  
+skills/_inbox/game-automation-ops/SKILL.md:87:Crash or watchdog restart → semaphore NOT written → next schedule triggers.
+skills/_inbox/game-automation-ops/SKILL.md:92:semaphore absent → not completed today → trigger start
+skills/_inbox/game-automation-ops/SKILL.md:93:semaphore present → completed today → skip
+skills/_inbox/game-automation-ops/SKILL.md:182:- Log shows the run completed (ExitAPP fired, finish semaphore written), but you suspect some items were missed
+skills/_inbox/game-automation-ops/SKILL.md:200:1. Confirm semaphore is free:
+skills/_inbox/game-automation-ops/SKILL.md:215:   - Acquires semaphore
+skills/_inbox/game-automation-ops/SKILL.md:219:   - Releases semaphore
+skills/_inbox/game-automation-ops/SKILL.md:237:5. Main: `Semaphore wait → lock → BackTitle() → wait(2) → SaveShot(...) → ExitAPP() → Semaphore release`
+skills/_inbox/game-automation-ops/SKILL.md:247:| `game-automation-ops` (this SKILL) | Diagnosis, bat repair, semaphore explanation, post-run notification check |
+skills/_inbox/game-automation-ops/SKILL.md:257:- `finish-semaphore-pattern` — Project name repeated twice in filename is the key identifier; easy to confuse with regular detail log
+count=25 (matches), lines=skills/_inbox/game-automation-ops/KNOWLEDGE.md:3 skills/_inbox/game-automation-ops/README.md:3 skills/_inbox/game-automation-ops/SKILL.md:15 skills/_inbox/game-automation-ops/USER-PROMPT.md:0 

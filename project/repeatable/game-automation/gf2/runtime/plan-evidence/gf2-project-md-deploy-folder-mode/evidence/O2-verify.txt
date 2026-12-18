@@ -1,0 +1,39 @@
+# O2 驗證輸出（編輯後，Git Bash，2026-10-15）
+
+## 編輯前（已在 O1-raw.txt 記錄）：CR=139 LF=139、git status 空、sha256=b5ed32f1…e147；編輯前再確認一次：sha256 與 PROJECT.before.md 相同（編輯前輸出 b5ed32f1ca923d134409aa2c1b8a5aa7d1cc12f99ac7f290136fcd73a093e147）
+
+## (1) git diff -U0 全文見 O2-diff.txt；hunk 數與 numstat
+$ grep -c "^@@" evidence/O2-diff.txt
+2
+$ grep "^@@" evidence/O2-diff.txt
+@@ -20 +20 @@
+@@ -101,2 +101,2 @@ LivingRoom → Guild → LimitEvent → BossWeekly → Mission
+$ git diff --numstat -- project/repeatable/game-automation/gf2/agent/PROJECT.md
+3	3	project/repeatable/game-automation/gf2/agent/PROJECT.md
+
+## (2)
+$ grep -rn 'GF2\.skl' project/repeatable/game-automation/gf2/agent/PROJECT.md
+101:3. 不需重打包：`SKL\GF2.bat` 直接跑 `GF2.sikuli` 資料夾，工作區 `GF2.py` 即部署版，存檔後下次啟動生效；`SKL\GF2.skl`（2026-07-21 之後未更新）不在執行路徑上，不要重打包（2026-10-15 實測）
+$ grep -n 'Compress-Archive' project/repeatable/game-automation/gf2/agent/PROJECT.md
+[exit=1（1＝0 列）]
+
+## (3)
+$ perl -0777 -ne 'print tr/\r//, " ", tr/\n//' project/repeatable/game-automation/gf2/agent/PROJECT.md
+139 139
+
+## (4)
+$ cd project/repeatable/game-automation/gf2/agent && diff <(sed '20d;101d;102d' <evidence>/PROJECT.before.md) <(sed '20d;101d;102d' PROJECT.md)
+[diff exit=0；無輸出；比對行數 136]
+
+## (5)
+$ sed -n '20p;101p;102p' PROJECT.md | grep -cE '已修復|已解決|已領取'
+0
+
+## (6)
+$ sed -n '20p' PROJECT.md | grep -c '排隊不 skip'
+1
+
+## 補充：sha256 後
+e2c38e8fdf8d888d0dc3d3e90d44737c67b26385b763d140a0ddc3156e41ff8b *project/repeatable/game-automation/gf2/agent/PROJECT.md
+## 補充：git status --short -- PROJECT.md
+ M project/repeatable/game-automation/gf2/agent/PROJECT.md

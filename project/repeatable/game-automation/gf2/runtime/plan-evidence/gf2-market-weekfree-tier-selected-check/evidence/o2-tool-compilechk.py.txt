@@ -1,0 +1,4 @@
+import sys
+src = open(r'<USER-HOME>\AppData\Local\Temp\claude\C--ClaudeCode\66231e7a-5661-4eb7-8809-bf4fbd433dba\scratchpad\o1\post_src.py.txt').read()
+compile(src, 'x', 'exec')
+print('COMPILE OK, chars=%d' % len(src))

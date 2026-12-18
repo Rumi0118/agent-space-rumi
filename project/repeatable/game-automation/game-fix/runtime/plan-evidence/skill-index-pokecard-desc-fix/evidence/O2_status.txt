@@ -1,0 +1,16 @@
+== (g)(i) status diff (before vs after, excluding plans/skill-index-pokecard-desc-fix/)
+0a1
+>  M TODO.md
+39a41
+>  M skills/game-sikulix-index/SKILL.md
+diff rc=1
+== (g)(ii) cached
+(end cached)
+== (g)(iii) Game
+dd6c7bb762ebcbd79d9f789b49e1a7a2f26c0c12a1f634dde4735d26b2ad4b6b *<DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard.py
+d274376
+game status diff rc=0
+== (g)(iv) siblings
+05e2520091ad9042aeefdcca0c7e0fb4cbd0fad40fb5a4bd95d4a64ed7abd9e4 *skills/game-sikulix-index/README.md
+b10be566a6a89a85071098556b2851f76323318be5bbadb4df0ac44d421025f0 *skills/game-sikulix-index/KNOWLEDGE.md
+d5a413c11edf55100c6d614a146cea548d1ab8b924a18a0ce076ab90d3a46d57 *skills/game-sikulix-index/USER-PROMPT.md

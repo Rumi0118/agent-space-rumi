@@ -1,0 +1,9 @@
+# O4 baseline（編輯前，2026-10-08 20:3x；複本在 scratchpad fbcap/o4-*.before）
+說明：4 檔在編輯前已有本 session 稍早 log-review／他人的未 commit 修改，這些一併當基線；下面 diff 只含本任務新增／修改的行。
+-- PROJECT.md  before sha256=30045a2ab04b7d7fcd1f8f7fe3430ca3ed69b58a12c601be2f690d02a516fc84 lines=231 CR=231 LF=231
+-- todo-2026-10-08-finishbattle-100-cap-0531-0542.md  before sha256=1ff2f76047a7225eae36af550cf629fa3dab14bc5642c227b1fb21cca5d4ed6e lines=27 CR=0 LF=27
+-- STATE.md  before sha256=4fb6d7b692e15cad723cd4ecbbe4c5e43a342afd072e9bcd19458812a0ef5b39 lines=133 CR=133 LF=133
+-- PROCESS_LOG.md  before sha256=1d3255184fe11c6b626a17f6d46b59fef275bccb509539cc9943a69efa2184e8 lines=944 CR=880 LF=944
+git status --short（編輯前）: PROJECT.md ` M`；todo-2026-10-08-finishbattle… `??`（untracked）；STATE.md ` M`；PROCESS_LOG.md ` M`
+git diff --shortstat（編輯前）: PROJECT.md 1 file changed, 16 insertions(+)；STATE.md 1 file changed, 43 insertions(+), 8 deletions(-)；PROCESS_LOG.md 1 file changed, 465 insertions(+), 1 deletion(-)；item 為 untracked 無 diff
+EOL 觀察（Contract 只提 STATE.md 為 CRLF）：PROJECT.md 亦為 CRLF（231/231，無 BOM），本任務以 CRLF 追加；PROCESS_LOG.md 混行尾（880 CR／944 LF），append 用 LF；item LF。

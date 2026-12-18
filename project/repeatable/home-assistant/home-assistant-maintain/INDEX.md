@@ -30,3 +30,13 @@
 - **home-devices**：家用實體裝置規格的單一真相來源（遊戲自動化與 HA 共用）。
 
 本專案提到具體裝置規格時連結過去，不重複記錄。
+
+## 舊 plans 與 TODO.md 轉入（2026-12-19）
+
+舊備份 repo 的 `plans/` 與 `TODO.md` 依內容性質分到本專案。plan 的完成狀態只認 plan 內的 `status` 記錄：全 GREEN 或帶 `(done)` 才放 `archive/`；有 RED 或沒有 status 記錄的放 `items/`，備註欄寫明。證據檔放 `runtime/plan-evidence/<名稱>/`，圖片與超過 1 MB 的檔案沒有帶入。
+
+| item | 內容 | 備註 |
+|---|---|---|
+| [items/todo-oldtodo-480.md](items/todo-oldtodo-480.md) | 舊 TODO.md： 評估伊萊克斯洗衣機整合進 Home Assistant（家用機）： | 待辦 |
+| [items/todo-oldtodo-482.md](items/todo-oldtodo-482.md) | 舊 TODO.md： Home Assistant 主控面板不滿意，需要協助調整（家用機 | 待辦 |
+| [items/todo-oldtodo-748.md](items/todo-oldtodo-748.md) | 舊 TODO.md： 通勤天氣 App 延伸到手機/平板（Android APK 或 Home Assist | 待辦 |

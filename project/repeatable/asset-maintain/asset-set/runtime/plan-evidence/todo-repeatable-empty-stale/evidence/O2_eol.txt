@@ -1,0 +1,5 @@
+CR=0
+head3:  23 20 e5
+tail1:   \n
+old_line_bytes=88 new_line_bytes=303 delta=215
+file_delta=215

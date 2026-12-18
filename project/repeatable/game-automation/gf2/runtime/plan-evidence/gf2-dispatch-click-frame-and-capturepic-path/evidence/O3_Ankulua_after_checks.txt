@@ -1,0 +1,47 @@
+## O3 post-edit checks: Ankulua  (Thu Oct 15 11:22:17     2026)
+## (1) diff before after
+29c29
+<         New_spath = str(common.LogPath) + "Detail\\" + str(content) + ".png"
+---
+>         New_spath = os.path.join(str(common.LogPath), "Detail", str(content) + ".png")
+diff exit=1 (1 = differences)
+-- diff in normal 'c' form must be exactly one line: 29c29
+## (2) Jython compile (before / after / negative control)
+--- before
+COMPILE_OK
+--- after
+COMPILE_OK
+--- negative-control (bad indent inserted at line 29)
+  File "<LEGACY-BACKUP-REPO>/plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/jy_compile.py", line 4, in <module>
+    compile(open(f, 'rb').read(), f, 'exec')
+  File "<USER-HOME>/AppData/Local/Temp/claude/C--ClaudeCode/8f9207fe-4cbc-4a32-8223-61a6122947a7/scratchpad/Ankulua.badindent.py", line 29
+    x = 1
+    ^
+SyntaxError: mismatched input '' expecting DEDENT
+## (3) bytes
+before: CR=0 LF=160 TAB=0
+after : CR=0 LF=160 TAB=0
+62dfe4041c1d8305141b1bc911d6018a9c8d39819b63e51d810add6524497cec *<USER-HOME>/AppData/Local/Temp/claude/C--ClaudeCode/8f9207fe-4cbc-4a32-8223-61a6122947a7/scratchpad/Ankulua.before.py
+8579f109520ab1d2a83a7e009b685a9fdd0f761c052bbfff90d5e94a30f34ea8 *<DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py
+line 29 leading_spaces=8
+        New_spath = os.path.join(str(common.LogPath), "Detail", str(content) + ".png")
+## (4) path expression test (Jython, real LogPath string)
+LogPath = <DROPBOX-ROOT>\Game\Ankulua\0AutoLog
+OLD     = <DROPBOX-ROOT>\Game\Ankulua\0AutoLogDetail\x.png
+NEW     = <DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\x.png
+OLD contains '0AutoLogDetail' (bug reproduced): True
+NEW contains '0AutoLog\Detail\' : True
+NEW expected == r'<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\x.png' : True
+isdir(dirname(NEW)) = True
+isdir(dirname(OLD)) = False
+## (5) git status --short -- Bahamut.sikuli Ankulua.sikuli (after edit)
+ M Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py
+(end)
+## git diff -U0 of Ankulua
+diff --git a/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py b/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py
+index a0f6729..0dd8212 100644
+--- a/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py
++++ b/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py
+@@ -29 +29 @@ def CapturePic(item):
+-        New_spath = str(common.LogPath) + "Detail\\" + str(content) + ".png"
++        New_spath = os.path.join(str(common.LogPath), "Detail", str(content) + ".png")

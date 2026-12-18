@@ -1,0 +1,5 @@
+ad1364e 2026-09-08 taxonomy: project-bucket-restructure Checkpoint C — TAXONOMY + MEMORY + 收尾
+
+ TAXONOMY.md         | 14 +++++++-------
+ TAXONOMY.rules.json | 26 ++++++++++++++++++++------
+ 2 files changed, 27 insertions(+), 13 deletions(-)

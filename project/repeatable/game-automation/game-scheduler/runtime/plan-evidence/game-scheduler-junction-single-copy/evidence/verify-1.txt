@@ -1,0 +1,60 @@
+﻿== VERIFY 2026-09-30T14:51:11
+O2 LinkType=Junction Target=<DROPBOX-ROOT>\Game\game-scheduler
+FileID CHANGELOG.md repo=0x0000000000000000025e000000000036 dep=0x0000000000000000025e000000000036 SAME
+FileID README.md repo=0x00000000000000000255000000000d25 dep=0x00000000000000000255000000000d25 SAME
+FileID game-scheduler.ps1 repo=0x000000000000000001b30000000000b1 dep=0x000000000000000001b30000000000b1 SAME
+FileID gs-start.ps1 repo=0x00000000000000000720000000000e61 dep=0x00000000000000000720000000000e61 SAME
+FileID gs-stop.ps1 repo=0x00000000000000000682000000000e96 dep=0x00000000000000000682000000000e96 SAME
+O2 checked=5 same=5
+junction item count=16 deployed item count=16
+== O3 post
+gs-stop.ps1 expected=8bfd20e2d603 post=8bfd20e2d603 UNCHANGED
+gs-start.ps1 expected=4854307973fd post=4854307973fd UNCHANGED
+README.md expected=5f4fe95fbd77 post=5f4fe95fbd77 UNCHANGED
+SKILL.md expected=0fba1c5748c7 post=0fba1c5748c7 UNCHANGED
+CHANGELOG.md expected=8de7474ec2e5 post=8de7474ec2e5 UNCHANGED
+game-scheduler.ps1 expected=09a86b09c81d post=09a86b09c81d UNCHANGED
+PID=9984 alive=True StartTime=2026-09-21T08:40:39
+PID=6220 alive=True StartTime=2026-09-21T08:40:39
+O3 checked=8
+snapshot entries pre=16 post=16 identical=True
+== O4 check-ignore
+archive -> .gitignore:53:work-script/game-scheduler/*	work-script/game-scheduler/archive
+archive-log-now.bat -> .gitignore:53:work-script/game-scheduler/*	work-script/game-scheduler/archive-log-now.bat
+archive-onetime.ps1 -> .gitignore:53:work-script/game-scheduler/*	work-script/game-scheduler/archive-onetime.ps1
+deploy.ps1 -> .gitignore:53:work-script/game-scheduler/*	work-script/game-scheduler/deploy.ps1
+enable-process-audit.ps1 -> .gitignore:53:work-script/game-scheduler/*	work-script/game-scheduler/enable-process-audit.ps1
+game-sync.log -> .gitignore:53:work-script/game-scheduler/*	work-script/game-scheduler/game-sync.log
+gs-watcher.ps1 -> .gitignore:53:work-script/game-scheduler/*	work-script/game-scheduler/gs-watcher.ps1
+KNOWLEDGE.md -> .gitignore:53:work-script/game-scheduler/*	work-script/game-scheduler/KNOWLEDGE.md
+PURPOSE.md -> .gitignore:53:work-script/game-scheduler/*	work-script/game-scheduler/PURPOSE.md
+SKILL.md -> .gitignore:53:work-script/game-scheduler/*	work-script/game-scheduler/SKILL.md
+USER-PROMPT.md -> .gitignore:53:work-script/game-scheduler/*	work-script/game-scheduler/USER-PROMPT.md
+O4 checked=11 ignored=11
+git add -n work-script/game-scheduler: [The following paths and/or pathspecs matched paths that exist outside of your sparse-checkout definition, so will not be updated in the index: work-script/game-scheduler hint: If you intend to update such entries, try one of the following: hint: * Use the --sparse option. hint: * Disable or modify the sparsity rules. hint: Disable this message with "git config set advice.updateSparsePath false"]
+git add -n work-script: [add 'work-script/game-log-query/CHANGELOG.md';add 'work-script/game-log-query/game-log-query.ps1';add 'work-script/creditcard-statement-sync/_staging/diag1.ps1';add 'work-script/creditcard-statement-sync/_staging/extracted/160963842081150916C.txt';add 'work-script/creditcard-statement-sync/_staging/extracted/Yuanta-CreditCard_estatement_11507.txt';add 'work-script/creditcard-statement-sync/_staging/fix1_overview_taborder.ps1';add 'work-script/creditcard-statement-sync/_staging/fix2_taborder_nudge.ps1';add 'work-script/creditcard-statement-sync/_staging/fix3_data_corrections.ps1';add 'work-script/creditcard-statement-sync/_staging/transactions/Yuanta-CreditCard_estatement_11507.json';add 'work-script/creditcard-statement-sync/_staging/transactions/esun-202608-batch1.json';add 'work-script/creditcard-statement-sync/_staging/transactions/esun-2607-backfill.json';add 'work-script/creditcard-statement-sync/_staging/transactions/fix-2607-clear-mortgage-insurance.json';add 'work-script/creditcard-statement-sync/_staging/transactions/fix-2607-fixedblock.json';add 'work-script/creditcard-statement-sync/_staging/transactions/fix-2607-per-user-screenshot.json';add 'work-script/creditcard-statement-sync/_staging/transactions/fix-2607-salary-split.json';add 'work-script/creditcard-statement-sync/_staging/transactions/fix-2608-sept-rollover.json';add 'work-script/creditcard-statement-sync/_staging/transactions/fix-encoding-rows54-60-E.json';add 'work-script/creditcard-statement-sync/_staging/transactions/fix-encoding-rows54-60.json';add 'work-script/creditcard-statement-sync/_staging/transactions/fix-fixedblock-dates.json';add 'work-script/creditcard-statement-sync/_staging/transactions/fix-taobao-typo.json';add 'work-script/creditcard-statement-sync/_staging/transactions/shopee-item-fix-2608.json']
+== O5
+ls-files: work-script/game-scheduler/CHANGELOG.md, work-script/game-scheduler/README.md, work-script/game-scheduler/game-scheduler.ps1, work-script/game-scheduler/gs-start.ps1, work-script/game-scheduler/gs-stop.ps1
+ls-files --eol AFTER:
+i/lf    w/crlf  attr/                 	work-script/game-scheduler/CHANGELOG.md
+i/lf    w/crlf  attr/                 	work-script/game-scheduler/README.md
+i/lf    w/crlf  attr/                 	work-script/game-scheduler/game-scheduler.ps1
+i/lf    w/lf    attr/                 	work-script/game-scheduler/gs-start.ps1
+i/lf    w/lf    attr/                 	work-script/game-scheduler/gs-stop.ps1
+== O6 ls-files -v
+S work-script/game-scheduler/CHANGELOG.md
+S work-script/game-scheduler/README.md
+S work-script/game-scheduler/game-scheduler.ps1
+S work-script/game-scheduler/gs-start.ps1
+S work-script/game-scheduler/gs-stop.ps1
+status (skip-worktree on): []
+== O5(b) brief unset 2026-09-30T14:51:49
+ls-files -v (unset): H work-script/game-scheduler/CHANGELOG.md | H work-script/game-scheduler/README.md | H work-script/game-scheduler/game-scheduler.ps1 | H work-script/game-scheduler/gs-start.ps1 | H work-script/game-scheduler/gs-stop.ps1
+status (skip-worktree OFF, .gitignore active): []
+O5(b)/(c) D/M/T lines: 0
+re-set skip-worktree rc=0
+S work-script/game-scheduler/CHANGELOG.md
+S work-script/game-scheduler/README.md
+S work-script/game-scheduler/game-scheduler.ps1
+S work-script/game-scheduler/gs-start.ps1
+S work-script/game-scheduler/gs-stop.ps1

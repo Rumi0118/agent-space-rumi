@@ -1,0 +1,38 @@
+﻿parse errors: 0
+--- holder identification on real logs
+PASS  Nikke lock 12-14 10:00:13 -> Nikke
+PASS  GF2 lock 12-14 08:45:40 -> GF2
+PASS  Bahamut lock 12-14 04:10:54 -> none
+PASS  archived GF2 10-27 lock 06:07:52 -> GF2
+--- thresholds
+PASS  Nikke held 239 min -> act=False
+PASS  Nikke held 241 min -> act=True
+PASS  GF2 held 149 min -> act=False
+PASS  GF2 held 151 min -> act=True
+PASS  unknown holder (600 min) -> no action
+--- steps 1-4
+      log: Lock cap: Nikke held lock 241 min (cap 240 min)
+      log: Lock cap: stopped Nikke PID=1
+      log: Lock cap: stopped Nikke PID=2
+      log: Triggered RemoteReboot (PID=999)
+      log: Lock cap: RemoteReboot takeover started
+PASS  step1 log names holder and duration
+PASS  step2 only Nikke processes stopped (1,2)
+PASS  step3 lock kept
+PASS  step3 RemoteReboot started with takeover=1
+PASS  step3 env var cleared afterwards
+PASS  step3 lock time updated after successful start
+PASS  step3 next call does nothing
+PASS  RemoteReboot already running -> lock time unchanged, nothing started
+PASS  start failure -> lock kept, time unchanged
+--- step 5 hold
+PASS  held while queued scripts alive
+PASS  held while RemoteReboot alive
+PASS  released when queued and RemoteReboot ended (new Ankulua ignored)
+PASS  marker removed
+PASS  empty queue -> released after RemoteReboot ends
+--- tick: hour<4 removed, 04:00 cleanup, hold in trigger path
+PASS  01:00 tick runs and triggers Nikke
+PASS  04:00 first tick: cleanup + RemoteReboot only, takeover off
+PASS  tick skips held Nikke, still triggers GF2
+--- result: pass=26 fail=0

@@ -1,0 +1,177 @@
+##### L1 grep (ps1) 2026-10-14 18:12:47
+rc=1
+
+##### L1 CHANGELOG v1.4.0 (lines 1-37)
+﻿## v1.4.0 - 2026-08-30 - 移除 scheduler 端的等鎖／排隊層
+
+### 架構決定（使用者裁決）
+
+等鎖是各遊戲腳本自己的事：每支腳本開頭 common.Semaphore(..., "wait") 就會在那邊等，
+scheduler 不需要再包一層。scheduler 的唯一守門職責是「同一個專案不要被重複啟動」。
+
+前置作業（同批完成）：GF2.py / Bahamut.py / Ankulua.py 補回 wait/lock/finally release
+（先前只有 Nikke.py、PokeCard.py 有）。
+
+### Removed
+
+- `Test-SemFree`
+- `$script:PendingGame` / `$script:PendingQueuedAt`
+- `$pendingTimer`（2 秒輪詢的補觸發），連同 menuExit 裡的 .Stop()
+- `Invoke-Bat` 的 queued / deferred 分支
+- `Update-TrayMenu` 的「排隊」顯示
+- `Invoke-Tick` 裡 Ankulua 的 `if (Test-SemFree)` 前置判斷
+
+### Added
+
+- `Test-GameRunning($name)`：用行程命令列比對 `<name>.sikuli` / `<name>.bat`，
+  判斷該專案是否已在執行。用行程而非內部狀態，所以 gs-start.ps1、手動雙擊 bat 啟動的也算得到。
+- `Invoke-Bat` 開頭改為：已在跑就 log `<name> skip: already running` 並 return。
+
+### Changed
+
+- `$script:RunningProcess` / `$script:RunningGame`（單一槽）→ `$script:RunningProcs`（hashtable，
+  可同時追蹤多支）。`Watch-RunningProcess`、`Stop-GameScripts`、`Update-TrayMenu` 一併改。
+- **`Watch-RunningProcess` 不再於行程結束時刪除 semaphore**。腳本自己的 finally 會 release；
+  scheduler 若也刪，會誤刪剛接手的下一支腳本剛建立的鎖。殘留鎖清理只在
+  「無任何追蹤中的行程 + 無任何 SikuliX java + 鎖仍存在」時執行——這是 wait 無 timeout 的唯一補償，保留。
+
+### 附帶修掉的問題
+
+B1「暫停排程後 GF2 仍被觸發」（2026-08-29 23:17）根因是 `$pendingTimer` 沒有檢查
+`$script:Paused`。本版整個移除 pendingTimer，該問題隨之消失。
+
+##### L2 function locations
+60:$IntervalMin = 5
+79:function Get-GameDay($resetHour) {
+84:function Get-FinishSemPath($project, $resetHour) {
+93:function Test-GameRunning($name) {
+99:function Write-SchedLog($msg) {
+111:function Test-NASReachable {
+116:function Invoke-SyncAndArchive {
+152:function Watch-RunningProcess {
+171:                        Write-SchedLog "WARNING: $n screen unchanged for $c ticks (~$($c * $IntervalMin)min), possible freeze. Use Stop button."
+202:function Invoke-SyncCleanup {
+211:function Invoke-CompressGameLogs {
+226:function Invoke-Bat($name) {
+228:        Write-SchedLog "$name skip: already running"
+243:function Stop-GameScripts {
+264:function Show-ReadmeRules {
+309:$FreezeDebounceTicks    = 3     # 連續3次tick(=15分鐘，IntervalMin=5)畫面幾乎不變才判定疑似凍結。
+314:function Get-ScreenThumbBytes {
+336:function Test-ScreenFrozen($prevBytes, $currBytes) {
+346:function Save-FreezeCapture($name) {
+364:function Invoke-Tick {
+381:            Invoke-Bat "Nikke"
+385:            Invoke-Bat "GF2"
+389:            Invoke-Bat "Bahamut"
+392:        Invoke-Bat "Ankulua"
+430:function Test-StartupEnabled { Test-Path $StartupLnk }
+432:function Enable-Startup {
+443:function Disable-Startup {
+483:$menuPokeCard      = New-Object System.Windows.Forms.ToolStripMenuItem
+484:$menuPokeCard.Text = "▶ 立即執行 PokeCard"
+511:    $menuAnkulua, $menuBahamut, $menuNikke, $menuGF2, $menuPokeCard,
+518:function Update-TrayMenu {
+541:$menuAnkulua.add_Click({  Invoke-Bat "Ankulua"  })
+542:$menuBahamut.add_Click({  Invoke-Bat "Bahamut"  })
+543:$menuNikke.add_Click({    Invoke-Bat "Nikke"    })
+544:$menuGF2.add_Click({      Invoke-Bat "GF2"      })
+545:$menuPokeCard.add_Click({ Invoke-Bat "PokeCard" })
+579:$timer.Interval = $IntervalMin * 60 * 1000
+595:Write-SchedLog "GameScheduler started (interval: ${IntervalMin} min)"
+
+##### L2 Test-GameRunning (93-98)
+function Test-GameRunning($name) {
+    $hit = Get-CimInstance Win32_Process -Filter "name='java.exe' or name='cmd.exe'" |
+        Where-Object { $_.CommandLine -like "*$name.sikuli*" -or $_.CommandLine -like "*$name.bat*" }
+    [bool]$hit
+}
+
+##### L2 Invoke-Bat (226-242)
+function Invoke-Bat($name) {
+    if (Test-GameRunning $name) {
+        Write-SchedLog "$name skip: already running"
+        return
+    }
+    try {
+        $bat = $Bats[$name]
+        $ws = if ($name -eq "Ankulua") { "Hidden" } else { "Normal" }
+        $proc = Start-Process "cmd.exe" -ArgumentList "/c `"$bat`"" -WindowStyle $ws -PassThru
+        $script:RunningProcs[$name] = $proc
+        Write-SchedLog "Triggered $name (PID=$($proc.Id))"
+        Update-TrayMenu
+    } catch {
+        Write-SchedLog "ERROR: Failed to start $name — $_"
+    }
+}
+
+##### L2 Invoke-Tick (364-396)
+function Invoke-Tick {
+    try {
+        $script:LastTickTime = Get-Date
+        Update-TrayMenu
+
+        Invoke-SyncCleanup
+        Invoke-SyncAndArchive
+        Watch-RunningProcess
+
+        if ($script:Paused) { Write-SchedLog "Tick skipped (paused)"; return }
+
+        $hour = (Get-Date).Hour
+        if ($hour -lt 4) { Write-SchedLog "Tick skipped (hour < 4)"; return }
+
+        Write-SchedLog "Tick start"
+
+        if (-not (Test-Path (Get-FinishSemPath "Nikke" 4))) {
+            Invoke-Bat "Nikke"
+        } else { Write-SchedLog "Nikke skip: done today" }
+
+        if (-not (Test-Path (Get-FinishSemPath "GF2" 5))) {
+            Invoke-Bat "GF2"
+        } else { Write-SchedLog "GF2 skip: done today" }
+
+        if (-not (Test-Path (Get-FinishSemPath "Bahamut" 0))) {
+            Invoke-Bat "Bahamut"
+        } else { Write-SchedLog "Bahamut skip: done today" }
+
+        Invoke-Bat "Ankulua"
+
+        if ($hour -ge 21) {
+            $today = (Get-Date).Date
+            if ($script:EveningResetDate -ne $today) {
+##### L2 menuPokeCard click
+$menuPokeCard.add_Click({ Invoke-Bat "PokeCard" })
+
+##### L3 RebootV4 live state 2026-10-14 18:13:08
+(a) process CommandLine matching RebootV4, excluding own PID=18060 : count=0
+(b) scheduled tasks whose Actions match RebootV4: count=0
+(c) <USER-HOME>\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup : entries=5 RebootV4 matches=0
+      - claude-allow-click.exe - 捷徑.lnk
+      - desktop.ini
+      - GameScheduler-Watcher.lnk
+      - GameScheduler.lnk
+      - Home Assistant.lnk
+(c) C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Startup : entries=1 RebootV4 matches=0
+      - desktop.ini
+(d) HKCU:\Software\Microsoft\Windows\CurrentVersion\Run : values=0 RebootV4 matches=0
+(d) HKLM:\Software\Microsoft\Windows\CurrentVersion\Run : values=3 RebootV4 matches=0
+(d) HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Run : values=1 RebootV4 matches=0
+(e) <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\RebootV4.sikuli\RebootV4.py exists=True sha256=cb880e6cb49e97b9690430da473281726f20fa93f521343ef4a429afb10860ca mtime=2026-07-31 23:03:17
+(e) <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\RebootV4.bat exists=True sha256=3fccfc08babbec1c31d176497669795a7105914141d88840329706d5c1247baf mtime=2026-08-04 04:32:33
+
+##### L3 supplement: RebootV4 refs in ps1 / CHANGELOG (for 559 finding text)
+ps1 grep RebootV4:
+rc=0
+ps1 Watch-RunningProcess orphan-lock excerpt:
+35:    # 殘留鎖清理 —— 這是 Semaphore("wait") 無 timeout 的唯一補償，不可移除。
+39:        $sikulixRunning = Get-CimInstance Win32_Process -Filter "name='java.exe'" |
+42:            Write-SchedLog "WARNING: orphan lock + untracked java.exe. Use Stop button."
+45:            Write-SchedLog "Orphan lock cleared"
+CHANGELOG RebootV4 refs:
+134:- `Invoke-Tick` ?啣???蝚砌?頛芷?頛荔?hour ??21 ????Nikke/GF2 ??finish semaphore 摮嚗?亦洵銝頛芸歇摰?嚗? log 頞? 600 ???芣?堆??活閫貊 bat??頛臬? RebootV4 `check_project_need_start()` ?祉宏?ahamut 銝?蝚砌?頛迎???RebootV4 銵銝?湛?
+136:**雿輻????蝭????靽?嚗?*嚗ame-scheduler ???瑁??????迫?瑁?銝剛?祆?颲行?擐砌???閬?閬??????賣?撥?嗆??迫???祈?皜? semaphore / game-scheduler ??閫貊蝚砌?頛?nikke ??GF2 ??頛臬末???? RebootV4 摰?祇?靘?
+169:RebootV4 ??鞎砌遙?? sub-task #3??
+170:???斗敺?RebootV4 5 ?? loop 蝘颱漱 PowerShell orchestrator??
+rc=0
+ps1 RebootV4 count=0 (grep -c rc=1)
+(note: the 'rc=' lines in the previous supplement block are tr/head exit codes, not grep's; the count line above is authoritative. CHANGELOG lines 134-170 mention RebootV4 only in older version entries.)

@@ -1,0 +1,10 @@
+﻿[11:57:14] Tick done
+[11:57:14] Ankulua skip: already running
+[11:57:14] Bahamut skip: done today
+[11:57:14] GF2 skip: done today
+[11:57:14] Nikke skip: already running
+[11:57:13] Tick start
+[11:57:13] WARNING: orphan lock + untracked java.exe. Use Stop button.
+[11:57:13] SyncArchive job started
+[11:56:41] GameScheduler started (interval: 5 min)
+[11:54:30] Tick done

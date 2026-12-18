@@ -1,0 +1,14 @@
+# date +%F: 2026-10-14
+$ grep -n "^def InfinitePass\b\|^def ExitAPP\|^def FrontlineBaseRecycleRoomUpdateEnter\|^def FrontlineBaseRecycleRoomUpdate\|^def FrontlineBaseRecycleRoom" Nikke.py
+244:def InfinitePass():
+511:def FrontlineBaseRecycleRoomUpdateEnter(Item):
+528:def FrontlineBaseRecycleRoomUpdate(Item):
+562:def FrontlineBaseRecycleRoom():
+1262:def ExitAPP():
+$ grep -n "InfinitePassGetCheck" Nikke.py
+249:        InfinitePassGetCheck()
+$ grep -rn "ClickRandom" --include=*.py Nikke.sikuli libs (exclude _archived)
+(output lines: 0)
+$ grep -n "^def InfinitePassGetCheck" (all py under Nikke.sikuli, libs)
+(lines: 0)
+S0=S1=S2 sha256 6e30e84214dbce1d1c9a114fe50fffcfa8268a689c963a341bc48a2ad0a63d31 mtime 2026-10-08 20:28:29.594903500 +0800

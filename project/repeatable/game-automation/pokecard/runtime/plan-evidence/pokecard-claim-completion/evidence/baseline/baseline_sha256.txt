@@ -1,0 +1,11 @@
+﻿# baseline sha256 (taken 2026-11-01T01:45:57, before any change; copies in this folder)
+A14498D7B4F8B1CB18EBAE7D1268CBADA30FFA6327C77EBBFB374E0C6C723376  68351  PokeCard.py  <-  <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\PokeCard.sikuli\PokeCard.py
+4845FD778D6E4E92D7CBC177D5D7B1E9FCFA897E4D73C79BE42DC5EB42754A6A  1736  PokeCardTest.py  <-  <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\PokeCardTest.sikuli\PokeCardTest.py
+68AFD751F8A89F60C26669055EC82FDC7CB20DB6F29F52FAD5FC73688DA94F80  1977  PokeCardProbe.py  <-  <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\PokeCardProbe.sikuli\PokeCardProbe.py
+8216764C1F80427C6C7A7A48E3CA8C7FEBC9E1D756E38E37C37FC91CF3421DF2  67449  STATE.md  <-  <LEGACY-BACKUP-REPO>\project\repeatable\game-automation\pokecard\STATE.md
+6C16F6C9B30E40EFD1388CA3BF4F616EB56DC68482634BD5FCC8D17B9C61A5C7  244835  PROCESS_LOG.md  <-  <LEGACY-BACKUP-REPO>\project\repeatable\game-automation\pokecard\runtime\PROCESS_LOG.md
+0C3380F3D2C5D09BD9E88D1391C86735582E4A207350F49F9AC0F218947DF106  20399  items__todo-daily-reward-rerun-20261031.md  <-  <LEGACY-BACKUP-REPO>\project\repeatable\game-automation\pokecard\items\todo-daily-reward-rerun-20261031.md
+E0FB046F19B676A28E0D37E80E482A79E87A4A6469437E9A1A5AEB0A3435C554  13089  items__todo-mailreceive-claimallmail-confirm-not-found.md  <-  <LEGACY-BACKUP-REPO>\project\repeatable\game-automation\pokecard\items\todo-mailreceive-claimallmail-confirm-not-found.md
+5D1EC31393DF05F6018ECDA7CA2F8392A6F55E65F704142720263016C1C40F68  5438  items__todo-mail-receive-unswipeable-promo-pack.md  <-  <LEGACY-BACKUP-REPO>\project\repeatable\game-automation\pokecard\items\todo-mail-receive-unswipeable-promo-pack.md
+EFFFC58531A19383A96CA27A8E11D4AD54D58221E21578CC0D884984F230ED17  13677  items__todo-dailyget-claim-gift-step3-fail-but-done-logged.md  <-  <LEGACY-BACKUP-REPO>\project\repeatable\game-automation\pokecard\items\todo-dailyget-claim-gift-step3-fail-but-done-logged.md
+FC983928AF0E828D048BD6348596F27BA94CBE4E2D04E79D3C068B35DF030461  6034  items__todo-dailyreward-claimalltracks-repeated-fail.md  <-  <LEGACY-BACKUP-REPO>\project\repeatable\game-automation\pokecard\items\todo-dailyreward-claimalltracks-repeated-fail.md

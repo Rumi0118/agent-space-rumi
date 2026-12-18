@@ -1,0 +1,31 @@
+# Evidence commit 前 git diff --cached --stat（O4 (7)；本檔自身會一併納入同一 commit，故不在下列清單內）2026-10-11 10:32:47
+# STATE.md／runtime/PROCESS_LOG.md 以 hash-object＋update-index 只納入本次 hunk；工作區其他 session 的 hunk（STATE.md @@ -122、PROCESS_LOG.md 2087 起前段）未納入
+ .../evidence/O1_enumeration.txt                    |   44 +
+ .../evidence/O2_gamerepo_after.txt                 |    7 +
+ .../evidence/O2_precheck.txt                       |   19 +
+ .../evidence/O2_verification.txt                   |   28 +
+ .../evidence/O3_simulation.txt                     |   18 +
+ .../evidence/O4_verification.txt                   |   17 +
+ .../evidence/O5_baseline_20261010.txt              |   29 +
+ .../evidence/O5_status.txt                         |    9 +
+ .../evidence/PokeCard.pre-fix.py                   | 1404 ++++++++++++++++++++
+ .../evidence/check_claim_gift_ticks.py             |  157 +++
+ .../evidence/checklist_11.md                       |   20 +
+ .../evidence/comment_len_check.py                  |    7 +
+ .../evidence/simulate_claim_gift.py                |  118 ++
+ .../evidence/syntax_check.py                       |    5 +
+ .../repeatable/game-automation/pokecard/STATE.md   |    1 +
+ .../game-automation/pokecard/USER-PROMPT.md        |   10 +
+ .../game-automation/pokecard/agent/PROJECT.md      |    1 +
+ ...ilyget-claim-gift-step3-fail-but-done-logged.md |   52 +
+ .../pokecard/runtime/PROCESS_LOG.md                |   19 +
+ 19 files changed, 1965 insertions(+)
+
+# 工作區未納入的 pokecard 變更（他人／他 session）:
+MM project/repeatable/game-automation/pokecard/STATE.md
+M  project/repeatable/game-automation/pokecard/USER-PROMPT.md
+M  project/repeatable/game-automation/pokecard/agent/PROJECT.md
+A  project/repeatable/game-automation/pokecard/items/todo-dailyget-claim-gift-step3-fail-but-done-logged.md
+ M project/repeatable/game-automation/pokecard/items/todo-friendclick-slow-efficiency-measurement.md
+ M project/repeatable/game-automation/pokecard/items/todo-mumu-store-window-covers-account2-startup-reboot.md
+MM project/repeatable/game-automation/pokecard/runtime/PROCESS_LOG.md

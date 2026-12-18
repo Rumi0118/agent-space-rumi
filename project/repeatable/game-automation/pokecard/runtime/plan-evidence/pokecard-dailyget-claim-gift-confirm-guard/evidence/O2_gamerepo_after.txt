@@ -1,0 +1,7 @@
+# 修後遊戲 repo 狀態（證明含使用者 WIP、本 Contract 不 commit 遊戲 repo） 2026-10-11 10:32:19
+warning: in the working copy of 'Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard.py', LF will be replaced by CRLF the next time Git touches it
+ .../Sikulix-new/PokeCard.sikuli/PokeCard.py        | 170 +++++++++++----------
+ 1 file changed, 89 insertions(+), 81 deletions(-)
+md5 PokeCard.py: 625fe885831af96b508d83bf0de6c6dc
+mtime: 2026-10-11 10:25:52.946822900 +0800
+java PokeCard 執行中數: 0

@@ -1,0 +1,5 @@
+165:def FinishBattle(EnterPic): | comment=no
+355:        FinishBattle("1753838602480.png") | comment=no
+655:                if (FinishBattle("1753844625145.png") == "Win"): | comment=no
+658:                elif (FinishBattle("1753844625145.png") == "Lose"): | comment=no
+660:                elif (FinishBattle("1753844625145.png") == "NoEnter"): | comment=no

@@ -1,0 +1,27 @@
+時間 2026-11-01 03:48:14
+COMPILE_OK <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\PokeCardProbeMail.sikuli\PokeCardProbeMail.py
+COMPILE_OK <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\PokeCard.sikuli\PokeCard.py
+COMPILE_OK <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\PokeCardTest.sikuli\PokeCardTest.py
+COMPILE_FAIL <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\PokeCardProbe.sikuli\PokeCardProbe.py SyntaxError('invalid non-printable character U+FEFF', ('<DROPBOX-ROOT>\\Game\\Sikulix.dota.v1.4\\Sikulix-new\\PokeCardProbe.sikuli\\PokeCardProbe.py', 1, 1, '\ufeff# -*- coding: utf-8 -*-', 1, 1))
+COMPILE_OK <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\libs\common.py
+3.11.7
+PokeCard.sikuli\PokeCard.py sha256=A14498D7B4F8B1CB18EBAE7D1268CBADA30FFA6327C77EBBFB374E0C6C723376 defs=69
+PokeCardTest.sikuli\PokeCardTest.py sha256=4845FD778D6E4E92D7CBC177D5D7B1E9FCFA897E4D73C79BE42DC5EB42754A6A defs=0
+PokeCardProbe.sikuli\PokeCardProbe.py sha256=68AFD751F8A89F60C26669055EC82FDC7CB20DB6F29F52FAD5FC73688DA94F80 defs=0
+libs\common.py sha256=FD26317EF65F665B148D23A00E73E0C232E562B13A138B5636FFE2EB54050FEC defs=24
+PokeCardProbeMail.sikuli\PokeCardProbeMail.py sha256=E8F87C3FF18CD20501490326022284478048E336999764B9FCA4A0727EA243D8 defs=17
+fc PokeCard.py: Comparing files C:\CLAUDECODE\WORKFLOW-BACKUP\PLANS\POKECARD-CLAIM-COMPLETION\EVIDENCE\BASELINE\PokeCard.py and D:\DROPBOX\IMAGESHARE\DROPBOX\GAME\SIKULIX.DOTA.V1.4\SIKULIX-NEW\POKECARD.SIKULI\POKECARD.PY | FC: no differences encountered | 
+java/javaw: 0
+IDE-like windows: 0
+lock exists: False
+
+--- 重跑（以 utf-8-sig 解碼，因 PokeCardProbe.py 帶 BOM；上方 COMPILE_FAIL 為解碼方式造成的 py3 假失敗，非語法錯）---
+COMPILE_OK PokeCardProbeMail.sikuli\PokeCardProbeMail.py bom= False LF= 394 CR= 0
+COMPILE_OK PokeCard.sikuli\PokeCard.py bom= False LF= 1617 CR= 0
+COMPILE_OK PokeCardTest.sikuli\PokeCardTest.py bom= False LF= 41 CR= 4
+COMPILE_OK PokeCardProbe.sikuli\PokeCardProbe.py bom= True LF= 50 CR= 0
+COMPILE_OK libs\common.py bom= False LF= 780 CR= 780
+python 3.11.7
+
+--- 2026-11-01 重做註記（缺陷5） ---
+第一段原有 lines= 欄位（PokeCard.py 1580、PokeCardProbeMail.py 383、PokeCardTest.py 40、PokeCardProbe.py 50、common.py 780）已刪除。以 Blender Python 3.11.7 -I 重新計數：PokeCard.py LF 1617／splitlines 1617／非空白行 1464；PokeCardProbeMail.py LF 394／splitlines 394／非空白行 356；PokeCardTest.py LF 41；PokeCardProbe.py LF 50；common.py LF 780。1580 與 383 用空白行、純空白行、註解行、def 行等條件都對不出來，原計數方法未留存，無法重現，故不採用。檔案內容 sha256 未變（PokeCard.py A14498D7…）。正確行數以重跑段的 LF 計數為準（PokeCard.py 1617、PokeCardProbeMail.py 394）。舊 Python split('\n') 會多算 1（1618、395）。

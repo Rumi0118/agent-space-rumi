@@ -1,0 +1,8 @@
+== O2 (before unfollow)
+比對：基準 backup/2026-09-25T06-47-22 vs 最新 <LEGACY-BACKUP-REPO>\work-script\spotify\backup\2026-09-25T06-49-22
+GREEN 全部檢查通過
+
+== O3 (after unfollow)
+比對：基準 backup/2026-09-25T06-47-22 vs 最新 <LEGACY-BACKUP-REPO>\work-script\spotify\backup\2026-09-25T06-49-43
+GREEN 全部檢查通過
+Jpn 486 playlists 36

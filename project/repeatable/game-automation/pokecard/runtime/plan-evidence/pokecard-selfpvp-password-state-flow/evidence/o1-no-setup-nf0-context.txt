@@ -1,0 +1,52 @@
+﻿=== 2026-10-01 15:29:54 run Enter_self_pvp_password (line idx 1391, chronological) ===
+15:29:54_check Enter_private_pvp_pwd
+15:29:54_detect Enter_private_pvp_pwd
+15:29:54_current stage = Enter_private_pvp_pwd
+15:29:54_run Enter_self_pvp_password
+15:29:54_Self_pvp_password setup check
+15:29:55_account2 run. ########################################
+15:29:55_Status: battle_self_ready
+15:29:55_account2 battle self ready
+15:29:56_battle self ready
+15:29:56_[pic_click][find_all] Found: P(pvp_password_ready_marker.png) S: 0.9 - count: 2
+15:29:56_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\PokeCard_battle_self_start_2026-10-01_Log.txt created.
+15:30:02_[pic_click][click_all] Clicked 2 of 2: 1780300945077.png
+=== 2026-10-02 16:48:07 run Enter_self_pvp_password (line idx 898, chronological) ===
+16:48:06_check Enter_private_pvp_pwd
+16:48:07_detect Enter_private_pvp_pwd
+16:48:07_current stage = Enter_private_pvp_pwd
+16:48:07_run Enter_self_pvp_password
+16:48:07_Self_pvp_password setup check
+16:48:07_account1 run. ########################################
+16:48:07_Status: battle_end
+16:48:07_account1 battle end
+16:48:08_[pic_click][exist] Not Found: 1780456418811.png
+16:48:08_[pic_click][exist] Not Found: 1778061107345.png
+16:48:08_[pic_click][exist] Not Found: 1778062207441.png
+16:48:09_[pic_click][exist] Not Found: P(1778060997333.png) S: 0.8
+=== 2026-10-07 20:14:37 run Enter_self_pvp_password (line idx 10472, chronological) ===
+20:14:36_check Enter_private_pvp_pwd
+20:14:37_detect Enter_private_pvp_pwd
+20:14:37_current stage = Enter_private_pvp_pwd
+20:14:37_run Enter_self_pvp_password
+20:14:37_Self_pvp_password setup check
+20:14:38_account2 run. ########################################
+20:14:38_Status: battle_self_ready
+20:14:39_account2 battle self ready
+20:14:39_battle self ready
+20:14:40_[pic_click][find_all] Found: P(pvp_password_ready_marker.png) S: 0.9 - count: 2
+20:14:40_<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\PokeCard_battle_self_start_2026-10-07_Log.txt created.
+20:14:46_[pic_click][click_all] Clicked 2 of 2: 1780300945077.png
+=== 2026-10-15 15:37:09 run Enter_self_pvp_password (line idx 1667, chronological) ===
+15:37:08_check Enter_private_pvp_pwd
+15:37:09_detect Enter_private_pvp_pwd
+15:37:09_current stage = Enter_private_pvp_pwd
+15:37:09_run Enter_self_pvp_password
+15:37:09_Self_pvp_password setup check
+15:37:09_account1 run. ########################################
+15:37:09_Status: battle_end
+15:37:09_account1 battle end
+15:37:10_[pic_click][exist] Not Found: 1780456418811.png
+15:37:11_[pic_click][exist] Found: 1778061107345.png
+15:37:11_[pic_click][exist] Not Found: 1778062207441.png
+15:37:13_[pic_click][exist] Found: P(1778060997333.png) S: 0.8

@@ -1,0 +1,78 @@
+$ grep -n "import os" Bahamut.sikuli/Bahamut.py Ankulua.sikuli/Ankulua.py
+Bahamut.sikuli/Bahamut.py:3:    import os, time, shutil
+Ankulua.sikuli/Ankulua.py:3:    import os, time, shutil
+$ grep -n "BasePath =" Bahamut.sikuli/Bahamut.py Ankulua.sikuli/Ankulua.py
+Bahamut.sikuli/Bahamut.py:16:BasePath = r"<DROPBOX-ROOT>\Game"
+Ankulua.sikuli/Ankulua.py:16:BasePath = r"<DROPBOX-ROOT>\Game"
+$ grep -n "LogPath = " libs/common.py
+13:LogPath = None
+41:    LogPath = os.path.join(BasePath, "Ankulua", "0AutoLog")
+$ sed -n 199,217p libs/common.py   # common.CapturePic = correct template
+def CapturePic(item):
+    try:
+        item=str(item)
+        # project/repeatable/game-automation/nikke/items/done-capturepic-permission-denied-fullpath.md（2026-09-28）：item防呆消毒，防路徑字元＋保留時間戳前綴
+        if "_" in item:
+            prefix, rest = item.split("_", 1)
+            item = prefix + "_" + os.path.basename(rest)
+        else:
+            item = os.path.basename(item)
+        content = item[0:22]
+#        focusWindow = App.focusedWindow()
+#        Tmp_cap = capture(focusWindow)
+        Tmp_cap = capture(Screen())
+        New_spath = os.path.join(str(LogPath), "Detail", str(content) + ".png")
+        #Tmp_cap = Screen(0).capture(643,307,300,20)
+        shutil.move (Tmp_cap, New_spath)
+    except Exception as e:
+        err_msg = "CapturePic Error: " + str(e)
+        savelog(1, "CapturePic", err_msg)  # 記錄詳細錯誤訊息 (0=>存檔並記log ,1=>只記log)
+$ sed -n 24,34p Bahamut.sikuli/Bahamut.py
+def CapturePic(item):
+    try:
+        item = str(item)
+        content = item[0:22]
+        Tmp_cap = capture(Screen())
+        New_spath = str(common.LogPath) + "Detail\\" + str(content) + ".png"
+        shutil.move(Tmp_cap, New_spath)
+    except Exception as e:
+        import traceback
+        common.savelog(1, "Exception", "CapturePic Error: " + str(e))
+        traceback.print_exc()
+$ sed -n 24,34p Ankulua.sikuli/Ankulua.py
+def CapturePic(item):
+    try:
+        item = str(item)
+        content = item[0:22]
+        Tmp_cap = capture(Screen())
+        New_spath = str(common.LogPath) + "Detail\\" + str(content) + ".png"
+        shutil.move(Tmp_cap, New_spath)
+    except Exception as e:
+        import traceback
+        common.savelog(1, "Exception", "CapturePic Error: " + str(e))
+        traceback.print_exc()
+$ sed -n 60,72p Bahamut.sikuli/Bahamut.py
+    pb.start()
+    wait(10)
+
+    pb = ProcessBuilder([chrome_path, url])
+    pb.start()
+
+    wait(30)
+    CapturePic(str(time.strftime('%H%M%S')) + "_Bahamut")
+    type(Key.F5)
+    wait(30)
+    CapturePic(str(time.strftime('%H%M%S')) + "_Bahamut")
+
+    CloseChromeTab()
+
+## (h) Bahamut log CapturePic Error
+$ grep -n "CapturePic Error" <DROPBOX-ROOT>/Game/Ankulua/0AutoLog/Bahamut_2026-10-15_Log.txt
+6:04:06:40_Exception_CapturePic Error: [Errno 13] Permission denied: '<DROPBOX-ROOT>\\Game\\Ankulua\\0AutoLogDetail\\040639_Bahamut.png'
+7:04:06:09_Exception_CapturePic Error: [Errno 13] Permission denied: '<DROPBOX-ROOT>\\Game\\Ankulua\\0AutoLogDetail\\040607_Bahamut.png'
+$ ls Detail for 040607/040639 _Bahamut.png (expect none; failed)
+(end)
+$ ls -l 0AutoLog | grep -i Detail  (stray file created by bug?)
+drwxr-xr-x 1 <HOME-MACHINE> 197121     0 Oct 15 10:05 0AutoLog
+-rw-r--r-- 1 <HOME-MACHINE> 197121  1432 Oct 31  2025 0AutoLog2025-10-31_Log.txt
+-rw-r--r-- 1 <HOME-MACHINE> 197121    74 Oct 31  2025 0AutoLogGirlsFrontline_Oct_31.txt

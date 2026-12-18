@@ -1,0 +1,7 @@
+        FLOW = [
+            {"name":"BlessAll","check":lambda: exists(Pattern("gf2-bless-limit.png").similar(0.95),1),
+             "action":lambda: common.pic_click("1755769139373.png", sec=10, method="wait", delay=3)},
+            {"name":"BlessClaim","check":lambda: False,
+             "action":lambda: (GetRewardClick() or True) and (common.savelog(1,'GetRewardFriendHelp','Complete') or True)},
+        ]
+        common.run_flow(FLOW, lambda: common.pic_click("1755769090766.png", sec=10, method="wait", delay=3))

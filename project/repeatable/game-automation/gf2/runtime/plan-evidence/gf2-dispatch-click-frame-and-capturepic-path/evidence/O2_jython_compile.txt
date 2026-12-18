@@ -1,0 +1,13 @@
+$ java -cp D:\Tools\sikulixide-2.0.5.jar org.python.util.jython <evidence>\jy_compile.py <file>
+--- before  [<USER-HOME>/AppData/Local/Temp/claude/C--ClaudeCode/8f9207fe-4cbc-4a32-8223-61a6122947a7/scratchpad/GF2.before.py]
+COMPILE_OK
+--- after  [<DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py]
+COMPILE_OK
+--- negative-control (bad indent)  [<USER-HOME>/AppData/Local/Temp/claude/C--ClaudeCode/8f9207fe-4cbc-4a32-8223-61a6122947a7/scratchpad/GF2.badindent.py]
+Traceback (most recent call last):
+  File "<LEGACY-BACKUP-REPO>/plans/gf2-dispatch-click-frame-and-capturepic-path/evidence/jy_compile.py", line 4, in <module>
+    compile(open(f, 'rb').read(), f, 'exec')
+  File "<USER-HOME>/AppData/Local/Temp/claude/C--ClaudeCode/8f9207fe-4cbc-4a32-8223-61a6122947a7/scratchpad/GF2.badindent.py", line 248
+    common.CapturePic("x")
+    ^
+IndentationError: unindent does not match any outer indentation level

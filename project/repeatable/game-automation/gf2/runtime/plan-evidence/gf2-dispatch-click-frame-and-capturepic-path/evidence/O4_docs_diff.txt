@@ -1,0 +1,37 @@
+################ STATE.md  (diff before after)
+74c74
+< | 派遣次數獎勵進頁重試＋里程碑領取（`GF2.py` 派遣區塊） | `/project-run` Contract `plans/gf2-livingroom-dispatch-weekly-claim`，QA 第 2 輪核准，O1／O2 GREEN，O3 RED 待真實輪次畫面（2026-10-09） | [items/todo-livingroom-dispatch-confirm-optional-wait.md](items/todo-livingroom-dispatch-confirm-optional-wait.md) |
+---
+> | 派遣次數獎勵進頁重試＋里程碑領取（`GF2.py` 派遣區塊） | `/project-run` Contract `plans/gf2-livingroom-dispatch-weekly-claim`，QA 第 2 輪核准，O1／O2 GREEN，O3 RED 待真實輪次畫面（2026-10-09）；2026-10-15 診斷存證已部署：4 次里程碑點擊成功後各多存 1 幀 `<HHMMSS>_DispatchM31／139／247／355`（`plans/gf2-dispatch-click-frame-and-capturepic-path`），尚未被含「!」里程碑的真實輪次觸發、存證效果未驗證，O3 仍 RED；`GF2.py` 已改工作區、未 commit，待使用者決定 | [items/todo-livingroom-dispatch-confirm-optional-wait.md](items/todo-livingroom-dispatch-confirm-optional-wait.md) |
+-- exit=1
+################ items/todo-livingroom-dispatch-confirm-optional-wait.md  (diff before after)
+250a251,259
+> 
+> ## 2026-10-15 診斷存證已部署：4 次里程碑點擊成功後各多存 1 幀（使用者 2026-10-15 裁示「點擊後多存可以」）
+> 
+> - **改了什麼（事實）**：`GF2.py` `LivingRoom()` 派遣迴圈（`for dx in (31, 139, 247, 355):`）在 `if not common.pic_click(...targetOffset(dx,49)...): break` 之後、確認鍵 `common.pic_click("1764694778770.png", ...)` 之前，新增 1 行 `common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchM%d" % dx)`。只加診斷截圖，控制流程、`break` 條件、確認鍵 `exist`、`GetRewardClick()`、三個既有存證（`_DispatchPageIn`／`_DispatchClaimed`／`_DispatchGuardFalse`）全部不變。Contract 與證據：`plans/gf2-dispatch-click-frame-and-capturepic-path/`。
+> - **去哪看**：`<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\<HHMMSS>_DispatchM31.png`／`_DispatchM139`／`_DispatchM247`／`_DispatchM355`（依序對應 5／10／15／25 次里程碑）。每輪派遣區塊最多多 4 張（含沒有「!」的輪次）。
+> - **時間點**：`common.pic_click` 在點擊後內含 `sleep(delay)`（預設 0.5 秒），新增存證在這之後才執行，所以拍到的是點擊後約 0.5 秒的畫面；是否真的拍到領取畫面要看實際圖。
+> - **判讀注意**：(a) 這次只是部署診斷，尚未被含「!」里程碑的真實輪次觸發，存證效果未驗證；(b) 要等某次真實輪次在 `Detail\` 看見 `*_DispatchM*.png` 並開圖看過，才能補寫觀察；(c) 沒有「!」的輪次拍到的是未領取狀態下的畫面，不代表異常；(d) 檔名最長 19 字元（`HHMMSS_DispatchM139`），未超過 `CapturePic` 的 22 字元截斷上限。
+> - **GF2.py 狀態**：GF2.py 已改工作區、未 commit，待使用者決定（派遣區塊自 2026-10-09 起一直是未 commit 的工作區內容，HEAD 快照隔離做不出來；另依 AGENT 規則 6，commit／push 要先問使用者）。
+> - **O3 狀態**：`plans/gf2-livingroom-dispatch-weekly-claim` 的 O3 仍 RED，本節不改它。
+-- exit=1
+################ runtime/PROCESS_LOG.md  (diff before after)
+802a803,809
+> 
+> ## 2026-10-15 派遣點擊後多存一幀＋Bahamut／Ankulua 路徑修（plans/gf2-dispatch-click-frame-and-capturepic-path）
+> - **目標**：（1）`GF2.py` 派遣區塊 4 次里程碑點擊成功後各多存 1 幀診斷截圖；（2）`Bahamut.py`／`Ankulua.py` 的 `CapturePic` 路徑改 `os.path.join`，對齊 `libs/common.py`。
+> - **事實**：`GF2.py` 新增 1 行（`<HHMMSS>_DispatchM31／139／247／355`，落在里程碑點擊後約 0.5 秒），已改工作區、未 commit；`Bahamut.py:29` 已 commit `27ca60c`；`Ankulua.py:29` 因 Ankulua 執行中（PID 18988 起，10:10 起跑、約 11:19 結束後排程器 11:19:58 又起一輪、11:20:37 起才無 `-r ..\Ankulua` 程序），依等待協議等到閘門開啟後才編輯，已 commit `b225041`；兩個 commit 皆未 push。O1 稽核 checked＝41（`(a)` 逐字指令實得 3 列、變體補出 EBFixTest 2 列＝預期 5 列）；同型缺陷 `RebootV4.py:36`、`RebootGun.py:15` 登記為 finding（defer），不在本次範圍。
+> - **產出**：Contract `plans/gf2-dispatch-click-frame-and-capturepic-path/` 與 `evidence/`；STATE.md 錨點列、`items/todo-livingroom-dispatch-confirm-optional-wait.md`、`USER-PROMPT.md` 同步。
+> - **未完成**：診斷已部署，但尚未被含「!」里程碑的真實輪次觸發，存證效果未驗證；O3 仍 RED。Bahamut／Ankulua 路徑運算式已以 Jython 驗證，真實輪次尚未驗證（Ankulua.py 內沒有 CapturePic 呼叫點，只能驗證路徑運算式）。`GF2.py` 是否 commit 待使用者決定。
+> - **邊界**：不碰 `libs/common.py`、`RebootV4.py`、`RebootGun.py`、`PROJECT.md`；不 push；不啟動 GF2、不手動觸發排程。偏離 Contract：執行者工具集沒有 `ListAgents`，改以 list_sessions 加檔案 mtime／git 基線佐證沒有同儕 session 動這三個檔案。
+-- exit=1
+################ USER-PROMPT.md  (diff before after)
+91a92,97
+> 
+> ---
+> 
+> 2026-10-15 — 派遣點擊後多存一幀＋Bahamut 路徑修
+> 
+> > 3 點擊後多存可以 / Bahamas 路徑幫他修 / 用 /project-run 處理
+-- exit=1

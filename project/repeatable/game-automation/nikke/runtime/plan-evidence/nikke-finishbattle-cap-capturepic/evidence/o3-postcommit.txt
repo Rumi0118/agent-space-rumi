@@ -1,0 +1,52 @@
+# O3 post-commit 2026-10-08 20:30:42  NEW=d274376915d32fdd783b5c5a148a91f2ae536a1a
+-- (0) parent / 他人並行
+parent=7e9729958a0881ba5ddc3201b0afc8e5291674e8  G4HEAD=7e9729958a0881ba5ddc3201b0afc8e5291674e8
+(0) parent == G4 HEAD，期間無他人並行 commit
+git diff --name-only 7e9729958a0881ba5ddc3201b0afc8e5291674e8 d274376915d32fdd783b5c5a148a91f2ae536a1a^  (須不含 Nikke.py): []
+含 Nikke.py 的行數=0
+-- (1) git show --stat
+d274376915d32fdd783b5c5a148a91f2ae536a1a nikke: FinishBattle 100 輪上限分支補診斷截圖 CapturePic（診斷-only，不改流程）
+
+ Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py | 2 ++
+ 1 file changed, 2 insertions(+)
+git show 新增/刪除行:
++            # plans/nikke-finishbattle-cap-capturepic（2026-10-08）：撞上限前補診斷截圖
++            common.CapturePic(str(time.strftime('%H%M%S'))+"_FinishBattleCap")
+(1) commit 新增行與 O2 的 2 行逐字相同 (cmp 0)
+-- (2) 工作區 vs 新 HEAD  git diff -U0 -- Nikke.py
+warning: in the working copy of 'Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py', LF will be replaced by CRLF the next time Git touches it
+diff --git a/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py b/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py
+index 2f6a018..7f04a95 100644
+--- a/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py
++++ b/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py
+@@ -36 +36 @@ semaphore_file = os.path.join(LogPath, "RemoteRun_lock.txt")
+-MissionSpeEndDate = datetime.date(2026,10,1)
++MissionSpeEndDate = datetime.date(2026,10,8)
+@@ -42 +42 @@ MissionSpeMissionEnter = "1790416610515.png"
+-MissionSpeMissionRepeat = Pattern("1790416638956.png").similar(0.80)
++MissionSpeMissionRepeat = Pattern("1790941405289.png").similar(0.90)
+hunk 數=2
+(2) 與 G4 基線的 2 處 WIP hunk 逐字相同
+工作區 Nikke.py sha256=6e30e84214dbce1d1c9a114fe50fffcfa8268a689c963a341bc48a2ad0a63d31 (O2 後=6e30e842…3d31)
+-- (3) git status --short vs 提交前
+(3) status --short 提交前後完全相同（Nikke.py 仍 M：WIP+我的 2 行與新 HEAD 之差 = 2 處 WIP）
+-- (4) 未 push；ahead / ancestor
+## main...origin/main [ahead 3]
+(4) d274376915d32fdd783b5c5a148a91f2ae536a1a 在 HEAD 祖先鏈上
+d274376 nikke: FinishBattle 100 輪上限分支補診斷截圖 CapturePic（診斷-only，不改流程）
+7e97299 pokecard: BattleSurrender() as run_flow FLOW (menu / surrender item / confirm), resumes from whichever page is showing
+b8f9548 nikke: BackTitle 15分鐘 timeout 分支補診斷截圖 CapturePic（診斷-only，不改流程）
+a3c16bc pokecard: Game_run() routes accounts with region=None to STATUS_HOME instead of crashing in handlers
+cbdda75 pokecard: BackTitle/home recovery ladder -- close the window and restart first, reboot only if still stuck
+-- (5) commit message
+nikke: FinishBattle 100 輪上限分支補診斷截圖 CapturePic（診斷-only，不改流程）
+
+撞到 tmp>100 時，在 savelog(WhileForceBreak) 之前補一張 *_FinishBattleCap.png 到 0AutoLog\Detail\。
+只新增 1 行指標註解 + 1 行 common.CapturePic；不改上限值、控制流程與回傳值，不判斷根因。
+狀態：診斷已部署、尚未被真實上限觸發、截圖效果未驗證、根因未知。
+Contract／Evidence：plans/nikke-finishbattle-cap-capturepic（workflow-backup）
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+-- cached 現況 (須空)
+[]

@@ -1,0 +1,10 @@
+8eccdf3cad9a54ea0c45d60780b530d1c788e0c15f03a18cc7ce9db0e8018f64 1432 B | 2025-10-31 13:37:18.182127400 +0800 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0AutoLog2025-10-31_Log.txt
+5df84d1b232c41571c99668e1a484567682d37ec965a07e450536795ee1099b9 74 B | 2025-10-31 21:04:50.591714200 +0800 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0AutoLogGirlsFrontline_Oct_31.txt
+c058f025c24dd8614411930fcaf1cf4bb3f208330c98272a39d4301cd5a629c8 13949 B | 2026-05-29 18:53:51.682350600 +0800 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/Auto1.lua
+8949a986bcfbdb64e7f979c155e64dc40c75bf0c44fb4236aafd9e9eaf2ee643 9353 B | 2024-06-14 09:12:52.000000000 +0800 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/Auto2.lua
+6e28ed437758a59df03cdeb6a68ab872b4f176a5c1a95cf52d3f872e22bceeb5 5953 B | 2020-10-08 16:59:03.000000000 +0800 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/Maintain.lua
+d6772a5bd41feb817261677f44152945a21cc06e0f1ddc88dd3dfe844c31ca23 13843 B | 2026-04-27 10:16:00.222873900 +0800 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/GeneralFunction.lua
+fd26317ef65f665b148d23a00e73e0c232e562b13a138b5636ffe2eb54050fec 27723 B | 2026-09-28 19:07:27.306026300 +0800 /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/libs/common.py
+cb880e6cb49e97b9690430da473281726f20fa93f521343ef4a429afb10860ca 14555 B | 2026-07-31 23:03:17.086249400 +0800 /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootV4.py
+edf0e0a7aad075655e997237ed16d02c6aeb199895a8b419504e5ee2902709e0 5073 B | 2018-10-07 18:07:58.000000000 +0800 /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/RebootV4.sikuli/RebootGun.py
+62dfe4041c1d8305141b1bc911d6018a9c8d39819b63e51d810add6524497cec 5917 B | 2026-08-29 23:49:09.377418900 +0800 /d/Dropbox/ImageShare/Dropbox/Game/Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py

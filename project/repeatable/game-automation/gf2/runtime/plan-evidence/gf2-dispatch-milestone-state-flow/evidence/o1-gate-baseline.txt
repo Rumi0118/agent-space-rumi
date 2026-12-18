@@ -1,0 +1,31 @@
+=== i4 baseline 2026-10-17 23:41:58
+a072bfe9566385cab910c3ef1fa7851259f62817934cd94db7819651dcd3f5ac *GF2.py
+CR=0 LF=785 TAB=0
+hunks=0
+=== i5 git status
+=== i3 gate
+11052 "C:\Program Files (x86)\Java\jre1.8.0_503\bin\javaw.exe" -jar "<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar" 
+18376 java  -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsikuli.FromCommandLine -jar "<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar" -r ..\Nikke.sikuli
+14528 "C:\Program Files (x86)\Java\jre1.8.0_503\bin\java.exe" -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsikuli.FromCommandLine -jar <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar -r ..\Nikke.sikuli
+20744 java  -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsikuli.FromCommandLine -jar "<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar" -r ..\Ankulua.sikuli
+9592 "C:\Program Files (x86)\Java\jre1.8.0_503\bin\java.exe" -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsikuli.FromCommandLine -jar <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar -r ..\Ankulua.sikuli
+-rw-r--r-- 1 <HOME-MACHINE> 197121 4 Oct 17 21:37 /d/Dropbox/ImageShare/Dropbox/Game/Ankulua/0AutoLog/RemoteRun_lock.txt
+lockls: cannot access 'gf2-*.png': No such file or directory
+hunks=12
+=== i5 git status (redo, correct cwd)
+ M Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.html
+ M Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py
+ M Sikulix.dota.v1.4/Sikulix-new/libs/utility.sikuli/utility$py.class
+?? Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/1786325650000.png
+?? Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/1786325678118.png
+?? Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/1786325739089.png
+?? Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/1787936027431.png
+?? Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/1787936046369.png
+?? Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/1787936062134.png
+?? Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/1787936073972.png
+?? Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/1789703642925.png
+?? Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/1789703678429.png
+?? Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/1791303854742.png
+?? Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/1791484599698.png
+?? Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/1791484621025.png
+?? Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/SpecialEnter1.png

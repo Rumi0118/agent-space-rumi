@@ -1,0 +1,584 @@
+=== S1  no popup, all four dx
+events: expected 36, actual 36 -> PASS
+logs:   expected 104, actual 104 -> PASS
+check() side-effect watch (assert i): violations=[] -> PASS
+extra: events minus exists probes == O1(a) original sequence: True; 'unknown stage' lines=4 (expect 4); detail lines=100; total log lines=104; exists probes=16 (expect 16) -> PASS
+actual events:
+    00 ('pic_click', 'P(1764309017387.png,sim=None,off=(31, 49))', 10, 'wait', None, False)
+    01 ('CapturePic', '000000_DispatchM31')
+    02 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    03 ('pic_click', '1764694778770.png', 10, 'exist', 3, None)
+    04 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    05 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    06 ('GetRewardClick',)
+    07 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    08 ('pic_click', 'P(1764309017387.png,sim=None,off=(139, 49))', 10, 'wait', None, False)
+    09 ('CapturePic', '000000_DispatchM139')
+    10 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    11 ('pic_click', '1764694778770.png', 10, 'exist', 3, None)
+    12 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    13 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    14 ('GetRewardClick',)
+    15 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    16 ('pic_click', 'P(1764309017387.png,sim=None,off=(247, 49))', 10, 'wait', None, False)
+    17 ('CapturePic', '000000_DispatchM247')
+    18 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    19 ('pic_click', '1764694778770.png', 10, 'exist', 3, None)
+    20 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    21 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    22 ('GetRewardClick',)
+    23 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    24 ('pic_click', 'P(1764309017387.png,sim=None,off=(355, 49))', 10, 'wait', None, False)
+    25 ('CapturePic', '000000_DispatchM355')
+    26 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    27 ('pic_click', '1764694778770.png', 10, 'exist', 3, None)
+    28 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    29 ('hover', 'L(960,560)')
+    30 ('wheel', 'WD', 3)
+    31 ('sleep', 1)
+    32 ('CapturePic', '000000_DispatchScroll')
+    33 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    34 ('GetRewardClick',)
+    35 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+actual logs:
+    00 detail | check ClosePopupAfterReward
+    01 detail | check GetReward
+    02 detail | check ClosePopupAfterScroll
+    03 detail | check ScrollDiag
+    04 detail | check ProbeAfterClaim
+    05 detail | check Claim
+    06 detail | check ClosePopupAfterOpen
+    07 detail | check OpenMilestone
+    08 normal | unknown stage
+    09 detail | check ClosePopupAfterReward
+    10 detail | check GetReward
+    11 detail | check ClosePopupAfterScroll
+    12 detail | check ScrollDiag
+    13 detail | check ProbeAfterClaim
+    14 detail | check Claim
+    15 detail | check ClosePopupAfterOpen
+    16 detail | check OpenMilestone
+    17 detail | unknown after recover, start from step 0
+    18 detail | run OpenMilestone
+    19 detail | run ClosePopupAfterOpen
+    20 detail | run Claim
+    21 detail | run ProbeAfterClaim
+    22 detail | run ScrollDiag
+    23 detail | run ClosePopupAfterScroll
+    24 detail | run GetReward
+    25 detail | run ClosePopupAfterReward
+    26 detail | check ClosePopupAfterReward
+    27 detail | check GetReward
+    28 detail | check ClosePopupAfterScroll
+    29 detail | check ScrollDiag
+    30 detail | check ProbeAfterClaim
+    31 detail | check Claim
+    32 detail | check ClosePopupAfterOpen
+    33 detail | check OpenMilestone
+    34 normal | unknown stage
+    35 detail | check ClosePopupAfterReward
+    36 detail | check GetReward
+    37 detail | check ClosePopupAfterScroll
+    38 detail | check ScrollDiag
+    39 detail | check ProbeAfterClaim
+    40 detail | check Claim
+    41 detail | check ClosePopupAfterOpen
+    42 detail | check OpenMilestone
+    43 detail | unknown after recover, start from step 0
+    44 detail | run OpenMilestone
+    45 detail | run ClosePopupAfterOpen
+    46 detail | run Claim
+    47 detail | run ProbeAfterClaim
+    48 detail | run ScrollDiag
+    49 detail | run ClosePopupAfterScroll
+    50 detail | run GetReward
+    51 detail | run ClosePopupAfterReward
+    52 detail | check ClosePopupAfterReward
+    53 detail | check GetReward
+    54 detail | check ClosePopupAfterScroll
+    55 detail | check ScrollDiag
+    56 detail | check ProbeAfterClaim
+    57 detail | check Claim
+    58 detail | check ClosePopupAfterOpen
+    59 detail | check OpenMilestone
+    60 normal | unknown stage
+    61 detail | check ClosePopupAfterReward
+    62 detail | check GetReward
+    63 detail | check ClosePopupAfterScroll
+    64 detail | check ScrollDiag
+    65 detail | check ProbeAfterClaim
+    66 detail | check Claim
+    67 detail | check ClosePopupAfterOpen
+    68 detail | check OpenMilestone
+    69 detail | unknown after recover, start from step 0
+    70 detail | run OpenMilestone
+    71 detail | run ClosePopupAfterOpen
+    72 detail | run Claim
+    73 detail | run ProbeAfterClaim
+    74 detail | run ScrollDiag
+    75 detail | run ClosePopupAfterScroll
+    76 detail | run GetReward
+    77 detail | run ClosePopupAfterReward
+    78 detail | check ClosePopupAfterReward
+    79 detail | check GetReward
+    80 detail | check ClosePopupAfterScroll
+    81 detail | check ScrollDiag
+    82 detail | check ProbeAfterClaim
+    83 detail | check Claim
+    84 detail | check ClosePopupAfterOpen
+    85 detail | check OpenMilestone
+    86 normal | unknown stage
+    87 detail | check ClosePopupAfterReward
+    88 detail | check GetReward
+    89 detail | check ClosePopupAfterScroll
+    90 detail | check ScrollDiag
+    91 detail | check ProbeAfterClaim
+    92 detail | check Claim
+    93 detail | check ClosePopupAfterOpen
+    94 detail | check OpenMilestone
+    95 detail | unknown after recover, start from step 0
+    96 detail | run OpenMilestone
+    97 detail | run ClosePopupAfterOpen
+    98 detail | run Claim
+    99 detail | run ProbeAfterClaim
+    100 detail | run ScrollDiag
+    101 detail | run ClosePopupAfterScroll
+    102 detail | run GetReward
+    103 detail | run ClosePopupAfterReward
+
+S1 log counts: total=104 detail=100 normal=4 unknown_stage=4 (per milestone: 26.0 lines)
+
+=== S2  popup appears at open (dx=31)
+events: expected 12, actual 12 -> PASS
+logs:   expected 27, actual 27 -> PASS
+check() side-effect watch (assert i): violations=[] -> PASS
+extra: found+capture+click(883,0)+re-probe present -> PASS
+actual events:
+    00 ('pic_click', 'P(1764309017387.png,sim=None,off=(31, 49))', 10, 'wait', None, False)
+    01 ('CapturePic', '000000_DispatchM31')
+    02 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    03 ('CapturePic', '000000_DispatchPopup')
+    04 ('pic_click', 'P(gf2-itemdetail-title.png,sim=0.9,off=(883, 0))', 10, 'wait', None, False)
+    05 ('sleep', 1)
+    06 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 0)
+    07 ('pic_click', '1764694778770.png', 10, 'exist', 3, None)
+    08 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    09 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    10 ('GetRewardClick',)
+    11 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+actual logs:
+    00 detail | check ClosePopupAfterReward
+    01 detail | check GetReward
+    02 detail | check ClosePopupAfterScroll
+    03 detail | check ScrollDiag
+    04 detail | check ProbeAfterClaim
+    05 detail | check Claim
+    06 detail | check ClosePopupAfterOpen
+    07 detail | check OpenMilestone
+    08 normal | unknown stage
+    09 detail | check ClosePopupAfterReward
+    10 detail | check GetReward
+    11 detail | check ClosePopupAfterScroll
+    12 detail | check ScrollDiag
+    13 detail | check ProbeAfterClaim
+    14 detail | check Claim
+    15 detail | check ClosePopupAfterOpen
+    16 detail | check OpenMilestone
+    17 detail | unknown after recover, start from step 0
+    18 detail | run OpenMilestone
+    19 detail | run ClosePopupAfterOpen
+    20 detail | [LivingRoom] dispatch popup found at open
+    21 detail | run Claim
+    22 detail | run ProbeAfterClaim
+    23 detail | run ScrollDiag
+    24 detail | run ClosePopupAfterScroll
+    25 detail | run GetReward
+    26 detail | run ClosePopupAfterReward
+
+=== S3  popup appears at after-claim (dx=31): that step only logs+captures, next probe closes
+events: expected 13, actual 13 -> PASS
+logs:   expected 28, actual 28 -> PASS
+check() side-effect watch (assert i): violations=[] -> PASS
+extra: after-claim step window events=[('CapturePic', '000000_DispatchPopup')] (only CapturePic, no click); found at after-scroll once and closed; none at after-reward -> PASS
+actual events:
+    00 ('pic_click', 'P(1764309017387.png,sim=None,off=(31, 49))', 10, 'wait', None, False)
+    01 ('CapturePic', '000000_DispatchM31')
+    02 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    03 ('pic_click', '1764694778770.png', 10, 'exist', 3, None)
+    04 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    05 ('CapturePic', '000000_DispatchPopup')
+    06 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    07 ('CapturePic', '000000_DispatchPopup')
+    08 ('pic_click', 'P(gf2-itemdetail-title.png,sim=0.9,off=(883, 0))', 10, 'wait', None, False)
+    09 ('sleep', 1)
+    10 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 0)
+    11 ('GetRewardClick',)
+    12 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+actual logs:
+    00 detail | check ClosePopupAfterReward
+    01 detail | check GetReward
+    02 detail | check ClosePopupAfterScroll
+    03 detail | check ScrollDiag
+    04 detail | check ProbeAfterClaim
+    05 detail | check Claim
+    06 detail | check ClosePopupAfterOpen
+    07 detail | check OpenMilestone
+    08 normal | unknown stage
+    09 detail | check ClosePopupAfterReward
+    10 detail | check GetReward
+    11 detail | check ClosePopupAfterScroll
+    12 detail | check ScrollDiag
+    13 detail | check ProbeAfterClaim
+    14 detail | check Claim
+    15 detail | check ClosePopupAfterOpen
+    16 detail | check OpenMilestone
+    17 detail | unknown after recover, start from step 0
+    18 detail | run OpenMilestone
+    19 detail | run ClosePopupAfterOpen
+    20 detail | run Claim
+    21 detail | run ProbeAfterClaim
+    22 detail | [LivingRoom] dispatch popup found at after-claim
+    23 detail | run ScrollDiag
+    24 detail | run ClosePopupAfterScroll
+    25 detail | [LivingRoom] dispatch popup found at after-scroll
+    26 detail | run GetReward
+    27 detail | run ClosePopupAfterReward
+
+=== S4  popup appears at after-scroll (dx=355)
+events: expected 16, actual 16 -> PASS
+logs:   expected 27, actual 27 -> PASS
+check() side-effect watch (assert i): violations=[] -> PASS
+extra: _DispatchScroll capture index 8 is before first popup capture index 10 -> PASS
+actual events:
+    00 ('pic_click', 'P(1764309017387.png,sim=None,off=(355, 49))', 10, 'wait', None, False)
+    01 ('CapturePic', '000000_DispatchM355')
+    02 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    03 ('pic_click', '1764694778770.png', 10, 'exist', 3, None)
+    04 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    05 ('hover', 'L(960,560)')
+    06 ('wheel', 'WD', 3)
+    07 ('sleep', 1)
+    08 ('CapturePic', '000000_DispatchScroll')
+    09 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    10 ('CapturePic', '000000_DispatchPopup')
+    11 ('pic_click', 'P(gf2-itemdetail-title.png,sim=0.9,off=(883, 0))', 10, 'wait', None, False)
+    12 ('sleep', 1)
+    13 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 0)
+    14 ('GetRewardClick',)
+    15 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+actual logs:
+    00 detail | check ClosePopupAfterReward
+    01 detail | check GetReward
+    02 detail | check ClosePopupAfterScroll
+    03 detail | check ScrollDiag
+    04 detail | check ProbeAfterClaim
+    05 detail | check Claim
+    06 detail | check ClosePopupAfterOpen
+    07 detail | check OpenMilestone
+    08 normal | unknown stage
+    09 detail | check ClosePopupAfterReward
+    10 detail | check GetReward
+    11 detail | check ClosePopupAfterScroll
+    12 detail | check ScrollDiag
+    13 detail | check ProbeAfterClaim
+    14 detail | check Claim
+    15 detail | check ClosePopupAfterOpen
+    16 detail | check OpenMilestone
+    17 detail | unknown after recover, start from step 0
+    18 detail | run OpenMilestone
+    19 detail | run ClosePopupAfterOpen
+    20 detail | run Claim
+    21 detail | run ProbeAfterClaim
+    22 detail | run ScrollDiag
+    23 detail | run ClosePopupAfterScroll
+    24 detail | [LivingRoom] dispatch popup found at after-scroll
+    25 detail | run GetReward
+    26 detail | run ClosePopupAfterReward
+
+=== S5  popup appears at after-reward (dx=31)
+events: expected 12, actual 12 -> PASS
+logs:   expected 27, actual 27 -> PASS
+check() side-effect watch (assert i): violations=[] -> PASS
+actual events:
+    00 ('pic_click', 'P(1764309017387.png,sim=None,off=(31, 49))', 10, 'wait', None, False)
+    01 ('CapturePic', '000000_DispatchM31')
+    02 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    03 ('pic_click', '1764694778770.png', 10, 'exist', 3, None)
+    04 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    05 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    06 ('GetRewardClick',)
+    07 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    08 ('CapturePic', '000000_DispatchPopup')
+    09 ('pic_click', 'P(gf2-itemdetail-title.png,sim=0.9,off=(883, 0))', 10, 'wait', None, False)
+    10 ('sleep', 1)
+    11 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 0)
+actual logs:
+    00 detail | check ClosePopupAfterReward
+    01 detail | check GetReward
+    02 detail | check ClosePopupAfterScroll
+    03 detail | check ScrollDiag
+    04 detail | check ProbeAfterClaim
+    05 detail | check Claim
+    06 detail | check ClosePopupAfterOpen
+    07 detail | check OpenMilestone
+    08 normal | unknown stage
+    09 detail | check ClosePopupAfterReward
+    10 detail | check GetReward
+    11 detail | check ClosePopupAfterScroll
+    12 detail | check ScrollDiag
+    13 detail | check ProbeAfterClaim
+    14 detail | check Claim
+    15 detail | check ClosePopupAfterOpen
+    16 detail | check OpenMilestone
+    17 detail | unknown after recover, start from step 0
+    18 detail | run OpenMilestone
+    19 detail | run ClosePopupAfterOpen
+    20 detail | run Claim
+    21 detail | run ProbeAfterClaim
+    22 detail | run ScrollDiag
+    23 detail | run ClosePopupAfterScroll
+    24 detail | run GetReward
+    25 detail | run ClosePopupAfterReward
+    26 detail | [LivingRoom] dispatch popup found at after-reward
+
+=== S6  milestone click fails -> one attempt, loop aborted (original break)
+events: expected 1, actual 1 -> PASS
+logs:   expected 20, actual 20 -> PASS
+check() side-effect watch (assert i): violations=[] -> PASS
+extra: exactly one call (the milestone click), loop aborted (events=1) -> PASS
+actual events:
+    00 ('pic_click', 'P(1764309017387.png,sim=None,off=(31, 49))', 10, 'wait', None, False)
+actual logs:
+    00 detail | check ClosePopupAfterReward
+    01 detail | check GetReward
+    02 detail | check ClosePopupAfterScroll
+    03 detail | check ScrollDiag
+    04 detail | check ProbeAfterClaim
+    05 detail | check Claim
+    06 detail | check ClosePopupAfterOpen
+    07 detail | check OpenMilestone
+    08 normal | unknown stage
+    09 detail | check ClosePopupAfterReward
+    10 detail | check GetReward
+    11 detail | check ClosePopupAfterScroll
+    12 detail | check ScrollDiag
+    13 detail | check ProbeAfterClaim
+    14 detail | check Claim
+    15 detail | check ClosePopupAfterOpen
+    16 detail | check OpenMilestone
+    17 detail | unknown after recover, start from step 0
+    18 detail | run OpenMilestone
+    19 detail | OpenMilestone fail
+
+=== S7  only dx==355 has hover/wheel/_DispatchScroll
+events: expected 36, actual 36 -> PASS
+logs:   expected 104, actual 104 -> PASS
+check() side-effect watch (assert i): violations=[] -> PASS
+extra: no hover/wheel/_DispatchScroll before the dx=355 milestone (24 events); exactly one each overall -> PASS
+actual events:
+    00 ('pic_click', 'P(1764309017387.png,sim=None,off=(31, 49))', 10, 'wait', None, False)
+    01 ('CapturePic', '000000_DispatchM31')
+    02 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    03 ('pic_click', '1764694778770.png', 10, 'exist', 3, None)
+    04 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    05 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    06 ('GetRewardClick',)
+    07 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    08 ('pic_click', 'P(1764309017387.png,sim=None,off=(139, 49))', 10, 'wait', None, False)
+    09 ('CapturePic', '000000_DispatchM139')
+    10 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    11 ('pic_click', '1764694778770.png', 10, 'exist', 3, None)
+    12 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    13 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    14 ('GetRewardClick',)
+    15 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    16 ('pic_click', 'P(1764309017387.png,sim=None,off=(247, 49))', 10, 'wait', None, False)
+    17 ('CapturePic', '000000_DispatchM247')
+    18 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    19 ('pic_click', '1764694778770.png', 10, 'exist', 3, None)
+    20 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    21 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    22 ('GetRewardClick',)
+    23 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    24 ('pic_click', 'P(1764309017387.png,sim=None,off=(355, 49))', 10, 'wait', None, False)
+    25 ('CapturePic', '000000_DispatchM355')
+    26 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    27 ('pic_click', '1764694778770.png', 10, 'exist', 3, None)
+    28 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    29 ('hover', 'L(960,560)')
+    30 ('wheel', 'WD', 3)
+    31 ('sleep', 1)
+    32 ('CapturePic', '000000_DispatchScroll')
+    33 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    34 ('GetRewardClick',)
+    35 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+actual logs:
+    00 detail | check ClosePopupAfterReward
+    01 detail | check GetReward
+    02 detail | check ClosePopupAfterScroll
+    03 detail | check ScrollDiag
+    04 detail | check ProbeAfterClaim
+    05 detail | check Claim
+    06 detail | check ClosePopupAfterOpen
+    07 detail | check OpenMilestone
+    08 normal | unknown stage
+    09 detail | check ClosePopupAfterReward
+    10 detail | check GetReward
+    11 detail | check ClosePopupAfterScroll
+    12 detail | check ScrollDiag
+    13 detail | check ProbeAfterClaim
+    14 detail | check Claim
+    15 detail | check ClosePopupAfterOpen
+    16 detail | check OpenMilestone
+    17 detail | unknown after recover, start from step 0
+    18 detail | run OpenMilestone
+    19 detail | run ClosePopupAfterOpen
+    20 detail | run Claim
+    21 detail | run ProbeAfterClaim
+    22 detail | run ScrollDiag
+    23 detail | run ClosePopupAfterScroll
+    24 detail | run GetReward
+    25 detail | run ClosePopupAfterReward
+    26 detail | check ClosePopupAfterReward
+    27 detail | check GetReward
+    28 detail | check ClosePopupAfterScroll
+    29 detail | check ScrollDiag
+    30 detail | check ProbeAfterClaim
+    31 detail | check Claim
+    32 detail | check ClosePopupAfterOpen
+    33 detail | check OpenMilestone
+    34 normal | unknown stage
+    35 detail | check ClosePopupAfterReward
+    36 detail | check GetReward
+    37 detail | check ClosePopupAfterScroll
+    38 detail | check ScrollDiag
+    39 detail | check ProbeAfterClaim
+    40 detail | check Claim
+    41 detail | check ClosePopupAfterOpen
+    42 detail | check OpenMilestone
+    43 detail | unknown after recover, start from step 0
+    44 detail | run OpenMilestone
+    45 detail | run ClosePopupAfterOpen
+    46 detail | run Claim
+    47 detail | run ProbeAfterClaim
+    48 detail | run ScrollDiag
+    49 detail | run ClosePopupAfterScroll
+    50 detail | run GetReward
+    51 detail | run ClosePopupAfterReward
+    52 detail | check ClosePopupAfterReward
+    53 detail | check GetReward
+    54 detail | check ClosePopupAfterScroll
+    55 detail | check ScrollDiag
+    56 detail | check ProbeAfterClaim
+    57 detail | check Claim
+    58 detail | check ClosePopupAfterOpen
+    59 detail | check OpenMilestone
+    60 normal | unknown stage
+    61 detail | check ClosePopupAfterReward
+    62 detail | check GetReward
+    63 detail | check ClosePopupAfterScroll
+    64 detail | check ScrollDiag
+    65 detail | check ProbeAfterClaim
+    66 detail | check Claim
+    67 detail | check ClosePopupAfterOpen
+    68 detail | check OpenMilestone
+    69 detail | unknown after recover, start from step 0
+    70 detail | run OpenMilestone
+    71 detail | run ClosePopupAfterOpen
+    72 detail | run Claim
+    73 detail | run ProbeAfterClaim
+    74 detail | run ScrollDiag
+    75 detail | run ClosePopupAfterScroll
+    76 detail | run GetReward
+    77 detail | run ClosePopupAfterReward
+    78 detail | check ClosePopupAfterReward
+    79 detail | check GetReward
+    80 detail | check ClosePopupAfterScroll
+    81 detail | check ScrollDiag
+    82 detail | check ProbeAfterClaim
+    83 detail | check Claim
+    84 detail | check ClosePopupAfterOpen
+    85 detail | check OpenMilestone
+    86 normal | unknown stage
+    87 detail | check ClosePopupAfterReward
+    88 detail | check GetReward
+    89 detail | check ClosePopupAfterScroll
+    90 detail | check ScrollDiag
+    91 detail | check ProbeAfterClaim
+    92 detail | check Claim
+    93 detail | check ClosePopupAfterOpen
+    94 detail | check OpenMilestone
+    95 detail | unknown after recover, start from step 0
+    96 detail | run OpenMilestone
+    97 detail | run ClosePopupAfterOpen
+    98 detail | run Claim
+    99 detail | run ProbeAfterClaim
+    100 detail | run ScrollDiag
+    101 detail | run ClosePopupAfterScroll
+    102 detail | run GetReward
+    103 detail | run ClosePopupAfterReward
+
+=== S8  popup stays after close click
+events: expected 21, actual 21 -> PASS
+logs:   expected 33, actual 33 -> PASS
+check() side-effect watch (assert i): violations=[] -> PASS
+extra: 'still present after close at open' logged and flow continued to GetRewardClick -> PASS
+actual events:
+    00 ('pic_click', 'P(1764309017387.png,sim=None,off=(31, 49))', 10, 'wait', None, False)
+    01 ('CapturePic', '000000_DispatchM31')
+    02 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    03 ('CapturePic', '000000_DispatchPopup')
+    04 ('pic_click', 'P(gf2-itemdetail-title.png,sim=0.9,off=(883, 0))', 10, 'wait', None, False)
+    05 ('sleep', 1)
+    06 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 0)
+    07 ('pic_click', '1764694778770.png', 10, 'exist', 3, None)
+    08 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    09 ('CapturePic', '000000_DispatchPopup')
+    10 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    11 ('CapturePic', '000000_DispatchPopup')
+    12 ('pic_click', 'P(gf2-itemdetail-title.png,sim=0.9,off=(883, 0))', 10, 'wait', None, False)
+    13 ('sleep', 1)
+    14 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 0)
+    15 ('GetRewardClick',)
+    16 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 1)
+    17 ('CapturePic', '000000_DispatchPopup')
+    18 ('pic_click', 'P(gf2-itemdetail-title.png,sim=0.9,off=(883, 0))', 10, 'wait', None, False)
+    19 ('sleep', 1)
+    20 ('exists', 'P(gf2-itemdetail-title.png,sim=0.9,off=None)', 0)
+actual logs:
+    00 detail | check ClosePopupAfterReward
+    01 detail | check GetReward
+    02 detail | check ClosePopupAfterScroll
+    03 detail | check ScrollDiag
+    04 detail | check ProbeAfterClaim
+    05 detail | check Claim
+    06 detail | check ClosePopupAfterOpen
+    07 detail | check OpenMilestone
+    08 normal | unknown stage
+    09 detail | check ClosePopupAfterReward
+    10 detail | check GetReward
+    11 detail | check ClosePopupAfterScroll
+    12 detail | check ScrollDiag
+    13 detail | check ProbeAfterClaim
+    14 detail | check Claim
+    15 detail | check ClosePopupAfterOpen
+    16 detail | check OpenMilestone
+    17 detail | unknown after recover, start from step 0
+    18 detail | run OpenMilestone
+    19 detail | run ClosePopupAfterOpen
+    20 detail | [LivingRoom] dispatch popup found at open
+    21 detail | [LivingRoom] dispatch popup still present after close at open
+    22 detail | run Claim
+    23 detail | run ProbeAfterClaim
+    24 detail | [LivingRoom] dispatch popup found at after-claim
+    25 detail | run ScrollDiag
+    26 detail | run ClosePopupAfterScroll
+    27 detail | [LivingRoom] dispatch popup found at after-scroll
+    28 detail | [LivingRoom] dispatch popup still present after close at after-scroll
+    29 detail | run GetReward
+    30 detail | run ClosePopupAfterReward
+    31 detail | [LivingRoom] dispatch popup found at after-reward
+    32 detail | [LivingRoom] dispatch popup still present after close at after-reward
+
+SUMMARY: S1=PASS, S2=PASS, S3=PASS, S4=PASS, S5=PASS, S6=PASS, S7=PASS, S8=PASS
+ALL_PASS

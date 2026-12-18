@@ -1,0 +1,18 @@
+## O1(a) pre-A snapshot
+809:            common.pic_click("1780562428575.png", method="click_all")
+842:            "check": lambda: bool(common.pic_click("1780562428575.png", method="find_all", return_count=True) > 2),
+1120:    if common.pic_click(Pattern("pvp_password_ready_marker.png").similar(0.90), method="find_all", return_count=True) == 2:
+1123:        common.pic_click("1780300945077.png", method="click_all")
+1316:    common.pic_click("1778230771505.png", method="click_all")
+count=5
+## O1(b) pre-A friend_click global-API lines
+7:        hover(m)
+9:        wait(1)
+11:        wait(5)
+21:                hover(m)
+23:                wait(5)
+24:                dragDrop(Pattern("1780562135525.png").targetOffset(344,403), Pattern("1780562135525.png").targetOffset(75,402))
+30:            wait(2)
+count=7
+## friend_click def line
+790:def friend_click(account_name, acc):

@@ -1,0 +1,44 @@
+O1 enumeration（基於改檔前快照 PokeCard.pre-fix.py，md5 4ceccef66fe5dbaadce25e44f5b399f1；2026-10-11）
+
+== (a) grep -nE '^\s*[A-Za-z_][A-Za-z_0-9]*\s*=\s*common\.pic_click\(' ==
+872:        step2 = common.pic_click("1780563002355.png", method="wait", sec=10, delay=3, region=region)
+873:        step3 = common.pic_click("1780563024597.png", method="wait", sec=10, delay=3, region=region)
+(a) 行數: 2
+
+== (b) grep -niE "write_log\(.*(done|complete)" ==
+689:        common.write_log("PersonalEnterLimit: GREEN LIGHT - FLOW complete")
+875:        common.write_log('daily_get done')
+907:            common.write_log('daily_reward done')
+961:            common.write_log('mail_receive done')
+1287:        common.write_log("RunPool account={} DONE".format(account))
+1288:    common.write_log("RunPool COMPLETE target={}".format(target))
+1306:    common.write_log("RunSelfPVP COMPLETE")
+1329:    common.write_log("MaintainAccount DONE account={}".format(account))
+1368:        common.write_log("MAIN: daily_reward NOT done -> RunSelfPVP(5) then RunPool(limit,50)")
+1374:        common.write_log("MAIN: RunSelfPVP done -> RunPool(limit,50)")
+1376:        common.write_log("MAIN: RunPool(limit) done -> CloseRemote -> GREEN LIGHT complete run")
+(b) 行數: 11
+checked = (a)+(b) = 13（與寫定時一致，無差異）
+
+== 逐處判定（所在函式 / 有無 guard / 語意 / 判定）==
+L872 step2 = common.pic_click("1780563002355.png", method="wait") | daily_get 內 _claim_free_gift | 指派後無任何判斷（修前） | 確認步驟結果 | 指派保留；由新增 guard 開始使用其值（非獨立修改）
+L873 step3 = common.pic_click("1780563024597.png", method="wait") | 同上 | 同上 | 確認步驟結果 | 同 L872
+L875 write_log('daily_get done') | daily_get 內 _claim_free_gift | 無 guard（L874 BackTitle(acc) 之後無條件執行，L876 無條件 return True） | 確認後才應宣告 | 應改：在 L874 之前新增 guard，使 L875 的 done 紀錄與 L876 的 return True 皆不在失敗路徑上；L875 該行本身不改
+L907 write_log('daily_reward done') | daily_reward 內 _open_reward_track_panel（904 起） | 有：if common.pic_click("1780563024597.png", region=region): 守住 done 紀錄；函式本身 return True（導覽動作語意，註解寫明找不到不算失敗） | 確認後才宣告 | 已有 guard，不改（回傳 True 為導覽語意，不屬本次範圍）
+L961 write_log('mail_receive done') | mail_receive 內 _open_mail_panel（951–963）| 有：if common.pic_click("1780563024597.png", region=region): 守住；函式 return True（導覽語意） | 確認後才宣告 | 已有 guard，不改
+L689 PersonalEnterLimit: GREEN LIGHT - FLOW complete | PersonalEnterLimit | 有：if result:（result=run_flow 回傳）| 流程訊息，由 FLOW 回傳值守住 | 非步驟成功宣告，不改
+L1287 RunPool account=… DONE / L1288 RunPool COMPLETE | RunPool | 迴圈結束後的流程訊息 | 流程訊息 | 非步驟成功宣告，不改
+L1306 RunSelfPVP COMPLETE | RunSelfPVP | Game_run() 結束後訊息 | 流程訊息 | 非步驟成功宣告，不改
+L1329 MaintainAccount DONE | MaintainAccount | while not BackTitle(acc) 迴圈之後 | 流程訊息（由迴圈守住）| 非步驟成功宣告，不改
+L1368 MAIN: daily_reward NOT done … | 模組層級主流程 try 區塊（快照 1348 起，不在任何 def 內）| 條件分支訊息 | 流程訊息 | 非步驟成功宣告，不改
+L1374 MAIN: RunSelfPVP done -> RunPool | 同上 | 流程訊息 | 流程訊息 | 非步驟成功宣告，不改
+L1376 MAIN: RunPool(limit) done -> CloseRemote -> GREEN LIGHT complete run | 同上 | 流程訊息 | 流程訊息 | 非步驟成功宣告，不改
+
+disposition=fix 的 finding 只有 L875 所在的 _claim_free_gift（含 L872/L873 的使用）；其他函式無同型缺陷，無新增 defer/accept 項。
+
+== (c) _claim_free_gift 回 False 時的完整路徑（快照行號）==
+1. common.run_flow（libs/common.py 748 起）：idx=detect_stage(FLOW)（733 起，由後往前執行 check）；action 回 False 時寫 "<name> fail" 並 return False。
+2. daily_get() 尾端（快照約 891–897）：flow_done=False -> DGDone 零等待核對 -> flow_done or common.pic_click(已兌換 1780563047420.png, sec=10, delay=3)（預設 exist 方法，會點擊）。
+3. handle_daily_get()（快照 1148–1170）：daily_get 回 False 則不推進，下個 tick 重跑；status_time 超過 SECONDARY_TIMEOUT 即 STATUS_EXIT + acc["secondary_timeout"]=True + DGStuck 截圖。
+4. RunSelfPVP()（1296–1312）：每輪開頭 secondary_timeout=False（1300）；結尾若有帳號 secondary_timeout 則寫 "RunSelfPVP: secondary phase timed out for …"、不 CheckDailyFinish('daily_reward','lock')。
+5. 主流程（1366–1372）：if not CheckDailyFinish('daily_reward','exists'): RunSelfPVP(5)；再次未鎖則 utility.RebootRemote()（libs/utility.sikuli/utility.py 122–126，拍 *_RebootRemote 截圖並寫 "EnterGame Reboot.bat XXXX…"）。

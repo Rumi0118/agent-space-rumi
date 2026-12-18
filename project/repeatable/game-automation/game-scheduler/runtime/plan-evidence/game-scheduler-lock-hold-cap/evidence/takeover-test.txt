@@ -1,0 +1,7 @@
+﻿RemoteReboot takeover test (copy: BasePath -> temp, OpenRemote branch disabled), 2026-12-14 11:55, newest line first
+--- takeover (GS_REBOOT_TAKEOVER=1, lock pre-existing): finished, lock released
+11:55:17 RemoteRun_lock.txt deleted.
+11:55:17 RemoteReboot_Script done.
+11:55:17 RemoteReboot_Script start.
+11:55:17 RemoteReboot_Takeover: keep existing lock.
+--- normal (no env, no lock): wait -> created -> start -> done -> deleted, finished, lock released

@@ -1,0 +1,29 @@
+ M STATE.md
+ M agent/PROJECT.md
+ M items/done-client-load-failure-incident-f14.md
+ M items/done-frontlinebase-getheart-hang-fix-f13.md
+ D items/todo-balalinkpostclick-sec0-risk-f15.md
+ M items/todo-blank-sikulix-ide-f5.md
+ D items/todo-counter-threshold-time-conversion-f14.md
+ M items/todo-infinitepassgetcheck-undefined.md
+ M items/todo-wait-click-fail-reduction-pointer.md
+ M runtime/PROCESS_LOG.md
+?? items/done-balalinkpostclick-sec0-risk-f15.md
+?? items/done-capturepic-permission-denied-fullpath.md
+?? items/done-counter-threshold-time-conversion-f14.md
+?? items/done-rebootremotebychrome-runcmd-cmdwindow-investigation.md
+?? items/todo-1778550144057-context-mismatch.md
+?? items/todo-1780481669791-infinitepass-location-lead.md
+?? items/todo-2026-09-16-peoplecheck-fail-repeat.md
+?? items/todo-2026-09-16-run-silent-termination.md
+?? items/todo-2026-09-26-27-runs-incomplete.md
+?? items/todo-2026-09-29-2221-run-silent-termination-f18.md
+?? items/todo-2026-10-03-0533-run-ended-without-nikke-end-after-tribetower.md
+?? items/todo-2026-10-05-remote-desktop-error-dialog-covering-game-screen.md
+?? items/todo-2026-10-06-backtitle-15min-timeout-after-infinitepass.md
+?? items/todo-2026-10-08-finishbattle-100-cap-0531-0542.md
+?? items/todo-balalinkpostclick-f15-fix-triggered-still-failing-f17.md
+?? items/todo-detect-account-logout-stop-retry.md
+?? items/todo-f13-concurrent-file-edit-mystery.md
+?? items/todo-f13-popup-hang-rootcause.md
+?? items/todo-frontlinebasegetheart-finish-never-increments-loop-exhausts-cap.md

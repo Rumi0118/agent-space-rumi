@@ -39,3 +39,34 @@ D:\...\Game\game-scheduler\SKILL.md（源碼本體）   ← 唯一權威
 `llm-wiki/wiki/game-automation-system.md`；跨腳本共用資源的協作流程 → 看
 `commands/game-shared-change-guard.md`（原 `project/repeatable/game-automation/sikulix-game-automation/` 專案已於 2026-09-09 拆解，內容分散到這兩處）。
 本專案只管「什麼時候觸發、怎麼排隊、怎麼同步封存、怎麼部署」。
+
+## 舊 plans 與 TODO.md 轉入（2026-12-19）
+
+舊備份 repo 的 `plans/` 與 `TODO.md` 依內容性質分到本專案。plan 的完成狀態只認 plan 內的 `status` 記錄：全 GREEN 或帶 `(done)` 才放 `archive/`；有 RED 或沒有 status 記錄的放 `items/`，備註欄寫明。證據檔放 `runtime/plan-evidence/<名稱>/`，圖片與超過 1 MB 的檔案沒有帶入。
+
+| item | 內容 | 備註 |
+|---|---|---|
+| [items/todo-dropbox-game-bridge-changelog-align.md](items/todo-dropbox-game-bridge-changelog-align.md) | 舊 plan：dropbox-game-bridge-changelog-align | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-dropbox-game-bridge-readme-align.md](items/todo-dropbox-game-bridge-readme-align.md) | 舊 plan：dropbox-game-bridge-readme-align | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-game-scheduler-freeze-detection.md](items/todo-game-scheduler-freeze-detection.md) | 舊 plan：game-scheduler-freeze-detection | plan 內有 RED outcome，未完成 |
+| [items/todo-game-scheduler-junction-single-copy.md](items/todo-game-scheduler-junction-single-copy.md) | 舊 plan：game-scheduler-junction-single-copy | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-game-scheduler-lock-hold-cap.md](items/todo-game-scheduler-lock-hold-cap.md) | 舊 plan：game-scheduler-lock-hold-cap | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-game-scheduler-project-init.md](items/todo-game-scheduler-project-init.md) | 舊 plan：game-scheduler-project-init | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-game-scheduler-version-divergence-sync.md](items/todo-game-scheduler-version-divergence-sync.md) | 舊 plan：game-scheduler-version-divergence-sync | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-game-wiki-scheduler-queue-claims-stale.md](items/todo-game-wiki-scheduler-queue-claims-stale.md) | 舊 plan：game-wiki-scheduler-queue-claims-stale | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-scheduler-paused-overnight-close.md](items/todo-scheduler-paused-overnight-close.md) | 舊 plan：scheduler-paused-overnight-close | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-todo-dropbox-bridge-stale-items.md](items/todo-todo-dropbox-bridge-stale-items.md) | 舊 plan：todo-dropbox-bridge-stale-items | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-game-scheduler-docs-update-20260816.md](items/todo-game-scheduler-docs-update-20260816.md) | 舊 plan：game-scheduler-docs-update-20260816 | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-movelog-integration-plan.md](items/todo-movelog-integration-plan.md) | 舊 plan：movelog-integration-plan | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-oldtodo-27.md](items/todo-oldtodo-27.md) | 舊 TODO.md： SikuliX 啟動 BAT 的 Done echo 作用不如預期且 LOG 位置需� | 待辦 |
+| [archive/done-oldtodo-49.md](archive/done-oldtodo-49.md) | 舊 TODO.md： RebootV4 排程責任拆分（主計畫） | 已完成 |
+| [archive/done-oldtodo-57.md](archive/done-oldtodo-57.md) | 舊 TODO.md： RebootV4 縮減（移除已拆出邏輯，依賴 #1~4 穩定 1 週後 | 已完成 |
+| [items/todo-oldtodo-150.md](items/todo-oldtodo-150.md) | 舊 TODO.md： Semaphore卡死缺乏自動釋放機制 | 待辦 |
+| [items/todo-oldtodo-201.md](items/todo-oldtodo-201.md) | 舊 TODO.md： NAS舊Game Log依分類自動壓縮（家用機負責）：<NAS-SMB> | 待辦 |
+| [items/todo-oldtodo-230.md](items/todo-oldtodo-230.md) | 舊 TODO.md： 驗證 2604-06.exe SFX 雙擊解壓縮  | 待辦 |
+| [items/todo-oldtodo-234.md](items/todo-oldtodo-234.md) | 舊 TODO.md： 確認 Q3 自動壓縮觸發（2026-10-01）  | 待辦 |
+| [items/todo-oldtodo-242.md](items/todo-oldtodo-242.md) | 舊 TODO.md： 手動刪除 D:DropboxRealSync  | 待辦 |
+| [archive/done-oldtodo-247.md](archive/done-oldtodo-247.md) | 舊 TODO.md： dropbox-game-bridge README.md 對齊現況（已完成 2026-10-14：c | 已完成 |
+| [archive/done-oldtodo-255.md](archive/done-oldtodo-255.md) | 舊 TODO.md： dropbox-game-bridge CHANGELOG.md 補 v1.3.0（已完成 2026-10-14： | 已完成 |
+| [items/todo-oldtodo-267.md](items/todo-oldtodo-267.md) | 舊 TODO.md： game-scheduler 運行中是舊碼，需重跑 deploy.ps1  | 待辦 |
+| [items/todo-oldtodo-274.md](items/todo-oldtodo-274.md) | 舊 TODO.md： game-sync log 每日 227MB，輪替有效但產出量過大  | 待辦 |

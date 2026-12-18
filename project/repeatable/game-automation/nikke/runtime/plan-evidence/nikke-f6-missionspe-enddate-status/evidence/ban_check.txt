@@ -1,0 +1,5 @@
+## L_ban = 已修復|已解決|修好|已解除|已恢復|已處理|已關閉|正常運作|功能正常|問題不存在|結案|停擺的原因
+--- item.diff '+' lines
+rc=1  (1 = no match)
+--- PROCESS_LOG added lines (1088-1094)
+rc=1  (1 = no match)

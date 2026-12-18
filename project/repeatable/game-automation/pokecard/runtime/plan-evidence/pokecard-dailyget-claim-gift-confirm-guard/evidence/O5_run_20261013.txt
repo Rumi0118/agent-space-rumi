@@ -1,0 +1,23 @@
+# O5 真實 run 觀察 #3：2026-10-13 15:17:54–17:47:11（修後 PokeCard.py 載入；檔案 mtime 10-13 11:55:57＝使用者在 10-13 另有修改，guard 行 PokeCard.py:875 仍在）
+# 輸入檔：<DROPBOX-ROOT>/Game/Ankulua/0AutoLog/Detail/PokeCard_2026-10-13_Log.txt（5789 行；run_start_line=1，起點 15:17:54）；md5：bb25b330d832414f7841db131db38ee5（量測於 18:3x）
+# 指令：java -cp $JAR org.python.util.jython check_claim_gift_ticks.py <輸入檔> run3_1013 11:55:57 -
+# run 結束：主 log 17:47:09 `MAIN: RunPool(limit) done -> CloseRemote -> GREEN LIGHT complete run`；17:47:11 鎖已刪；Exception|Traceback 0 筆。
+# 注意：此 run 的 PokeCard.py 與 10-12 兩個 run 不同檔（mtime 10-11 10:25:52 → 10-13 11:55:57），guard 以外的使用者 WIP 差異未逐行比對。
+# ---------------- 分類器輸出（原樣，已 tr -d '\r'）----------------
+INPUT path=<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\Detail\PokeCard_2026-10-13_Log.txt lines=5789 label=run3_1013 min_time=11:55:57 run_start_line=1 run_start_time=15:17:54
+TICK account2 17:28:52 class=R2 stage_hit=False run_claim=True step1=False step2=False step3=False done=False fail2=False fail3=False claim_fail=True next_status=daily_get
+TICK account2 17:30:22 class=R1 stage_hit=False run_claim=True step1=True step2=True step3=True done=True fail2=False fail3=False claim_fail=False next_status=daily_reward
+TICK account1 17:33:09 class=R2 stage_hit=False run_claim=True step1=False step2=False step3=False done=False fail2=False fail3=False claim_fail=True next_status=daily_get
+TICK account1 17:33:52 class=R1 stage_hit=False run_claim=True step1=True step2=True step3=True done=True fail2=False fail3=False claim_fail=False next_status=daily_reward
+COUNTS R1=2 R2=2 R3=0 R4=0 unclassified=0 daily_get_ticks=4
+SCAN (資訊性，範圍=run 起點之後的 log 行)
+  KEY 'EnterGame Reboot.bat' hits=3
+    line 531: 15:39:03_EnterGame Reboot.bat XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+    line 548: 15:45:13_EnterGame Reboot.bat XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+    line 894: 16:08:34_EnterGame Reboot.bat XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+  KEY 'daily_get timeout' hits=0
+  KEY 'RunSelfPVP: secondary phase timed out' hits=0
+  KEY 'BackTitle WhileForceBreak_Reboot' hits=3
+    line 528: 15:33:36_BackTitle WhileForceBreak_Reboot #1
+    line 545: 15:39:47_BackTitle WhileForceBreak_Reboot #1
+    line 891: 16:03:06_BackTitle WhileForceBreak_Reboot #2

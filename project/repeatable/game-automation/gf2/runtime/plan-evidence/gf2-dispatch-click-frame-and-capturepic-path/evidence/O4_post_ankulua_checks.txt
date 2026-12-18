@@ -1,0 +1,15 @@
+## post Ankulua commit checks Thu Oct 15 11:23:24     2026
+status lines before=263 after=262
+diff before vs after (status --short):
+21d20
+< ?? Ankulua/GirlsFrontline/image/00CombatEnterFail.png
+(exit 1)
+GF2 status:  M Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py
+GF2 hunks: 12
+Ankulua/Bahamut status: []
+branch: ## main...origin/main [ahead 5]
+reflog:
+b225041 HEAD@{0}: commit: Ankulua: CapturePic 路徑改 os.path.join（LogPath 與 Detail 之間缺分隔符號，Errno 13）
+27ca60c HEAD@{1}: commit: Bahamut: CapturePic 路徑改 os.path.join（LogPath 與 Detail 之間缺分隔符號，Errno 13）
+d274376 HEAD@{2}: commit: nikke: FinishBattle 100 輪上限分支補診斷截圖 CapturePic（診斷-only，不改流程）
+7e97299 HEAD@{3}: commit: pokecard: BattleSurrender() as run_flow FLOW (menu / surrender item / confirm), resumes from whichever page is showing

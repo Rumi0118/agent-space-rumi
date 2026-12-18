@@ -1,0 +1,22 @@
+template size 51 x 39
+step-2 rows: 18
+#	png	acct	region best score	ctr(x,y) in region	on nav4(+-40px)	>=0.80	>=0.60	full-desktop best	full ctr(x,y)	full inside region
+1	190228_account1EBStuck.png	account1	0.996	(359,933)	True	True	True	0.996	(651,959)	True
+3	190911_account1EBStuck.png	account1	0.996	(359,933)	True	True	True	0.996	(651,959)	True
+7	191638_account1EBStuck.png	account1	0.996	(359,933)	True	True	True	0.996	(651,959)	True
+8	191652_account1EBStuck.png	account1	0.996	(359,933)	True	True	True	0.996	(651,959)	True
+12	192758_account1EBStuck.png	account1	0.996	(359,933)	True	True	True	0.996	(651,959)	True
+16	193620_account1EBStuck.png	account1	0.996	(359,933)	True	True	True	0.996	(651,959)	True
+18	194604_account1EBStuck.png	account1	0.993	(359,932)	True	True	True	0.993	(651,958)	True
+20	195501_account1EBStuck.png	account1	0.993	(359,932)	True	True	True	0.993	(651,958)	True
+21	200014_account2EBStuck.png	account2	0.994	(358,933)	True	True	True	0.994	(1472,959)	True
+23	200729_account2EBStuck.png	account2	0.994	(358,933)	True	True	True	0.994	(1472,959)	True
+24	200744_account2EBStuck.png	account2	0.994	(358,933)	True	True	True	0.994	(1472,959)	True
+28	201911_account2EBStuck.png	account2	0.994	(358,933)	True	True	True	0.994	(1472,959)	True
+31	202844_account2EBStuck.png	account2	0.994	(358,933)	True	True	True	0.994	(1472,959)	True
+32	202859_account2EBStuck.png	account2	0.994	(358,933)	True	True	True	0.994	(1472,959)	True
+35	203818_account2EBStuck.png	account2	0.975	(358,932)	True	True	True	0.975	(1472,958)	True
+37	205130_account2EBStuck.png	account2	0.975	(358,932)	True	True	True	0.975	(1472,958)	True
+39	210035_account2EBStuck.png	account2	0.975	(358,932)	True	True	True	0.975	(1472,958)	True
+40	210050_account2EBStuck.png	account2	0.975	(358,932)	True	True	True	0.975	(1472,958)	True
+TOTAL rows=18  >=0.80:18  >=0.60:18  on-nav4:18

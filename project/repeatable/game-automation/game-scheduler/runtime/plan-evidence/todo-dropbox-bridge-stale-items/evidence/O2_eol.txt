@@ -1,0 +1,6 @@
+CR=0
+head3= 23 20 e5
+tail1=  \n
+title lines bytes (incl newline) old=169 new=548 delta=379
+file wc -c before=78959 after=79338 delta=379
+ls-files --eol: i/lf    w/lf    attr/                 	TODO.md

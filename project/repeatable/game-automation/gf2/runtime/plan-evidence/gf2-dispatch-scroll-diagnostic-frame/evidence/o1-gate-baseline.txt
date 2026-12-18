@@ -1,0 +1,50 @@
+### gate P1
+
+
+ProcessId   : 16184
+CommandLine : "C:\Program Files (x86)\Java\jre1.8.0_503\bin\javaw.exe" -jar "<DROPBOX-ROOT>\Game\Sikulix
+              .dota.v1.4\Sikulix-new\SKL\sikulix.jar" 
+
+ProcessId   : 16732
+CommandLine : java  -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsikuli.FromCommandLine -jar "<DROPBOX-ROOT>
+              \Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar" -r ..\Nikke.sikuli
+
+ProcessId   : 14960
+CommandLine : "C:\Program Files (x86)\Java\jre1.8.0_503\bin\java.exe" -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsikuli.F
+              romCommandLine -jar <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar -r .
+              .\Nikke.sikuli
+
+ProcessId   : 20688
+CommandLine : java  -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsikuli.FromCommandLine -jar "<DROPBOX-ROOT>
+              \Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar" -r ..\Ankulua.sikuli
+
+ProcessId   : 18544
+CommandLine : "C:\Program Files (x86)\Java\jre1.8.0_503\bin\java.exe" -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsikuli.F
+              romCommandLine -jar <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar -r .
+              .\Ankulua.sikuli
+
+
+
+### lock
+exists
+lock### baseline
+CR=0 LF=780 TAB=0
+9a7c5aace6abb91f4886d1f35985f0817f2a622be5a2fa0e95800871a62c0df5 *GF2.sikuli/GF2.py
+### status
+warning: could not open directory 'Sikulix.dota.v1.4/Sikulix-new/Sikulix.dota.v1.4/Sikulix-new/': No such file or directory
+ M GF2.sikuli/GF2.html
+ M GF2.sikuli/GF2.py
+ M libs/utility.sikuli/utility$py.class
+?? GF2.sikuli/1786325650000.png
+?? GF2.sikuli/1786325678118.png
+?? GF2.sikuli/1786325739089.png
+?? GF2.sikuli/1787936027431.png
+?? GF2.sikuli/1787936046369.png
+?? GF2.sikuli/1787936062134.png
+?? GF2.sikuli/1787936073972.png
+?? GF2.sikuli/1789703642925.png
+?? GF2.sikuli/1789703678429.png
+?? GF2.sikuli/1791303854742.png
+?? GF2.sikuli/1791484599698.png
+?? GF2.sikuli/1791484621025.png
+?? GF2.sikuli/SpecialEnter1.png

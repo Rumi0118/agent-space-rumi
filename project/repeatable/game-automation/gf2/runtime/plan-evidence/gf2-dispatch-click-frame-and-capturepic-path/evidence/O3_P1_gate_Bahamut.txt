@@ -1,0 +1,20 @@
+﻿=== P1 check [O3 P1/P1b Bahamut gate] at 2026-10-15 10:37:35 ===
+--- java/javaw processes (Win32_Process)
+PID=8416 PPID=6584 Created=2026-10-13 11:21:13 Name=javaw.exe
+  CMD="C:\Program Files (x86)\Java\jre1.8.0_503\bin\javaw.exe" -jar "<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar" 
+PID=13256 PPID=15408 Created=2026-10-15 10:05:25 Name=java.exe
+  CMD=java  -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsikuli.FromCommandLine -jar "<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar" -r ..\PokeCard.sikuli
+PID=13780 PPID=13256 Created=2026-10-15 10:05:25 Name=java.exe
+  CMD="C:\Program Files (x86)\Java\jre1.8.0_503\bin\java.exe" -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsikuli.FromCommandLine -jar <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar -r ..\PokeCard.sikuli
+PID=18988 PPID=20692 Created=2026-10-15 10:10:08 Name=java.exe
+  CMD=java  -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsikuli.FromCommandLine -jar "<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar" -r ..\Ankulua.sikuli
+PID=20328 PPID=18988 Created=2026-10-15 10:10:09 Name=java.exe
+  CMD="C:\Program Files (x86)\Java\jre1.8.0_503\bin\java.exe" -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsikuli.FromCommandLine -jar <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar -r ..\Ankulua.sikuli
+--- matches by script
+-r ..\GF2 : 0 process(es)
+-r ..\Bahamut : 0 process(es)
+-r ..\Ankulua : 2 process(es) PIDs=18988,20328
+-r ..\PokeCard : 2 process(es) PIDs=13256,13780
+-r ..\Nikke : 0 process(es)
+--- RemoteRun_lock.txt (read-only)
+exists; content=[lock]; LastWriteTime=2026-10-15 10:05:39

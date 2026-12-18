@@ -1,0 +1,53 @@
+{
+  "version": "1.0.0",
+  "description": "Machine-readable enforcement rules for workflow-backup Contract. Human-readable source: CONTRACT.md.",
+  "rules": [
+    {
+      "id": "I-1-1",
+      "description": "Within the delivery range (commits since last delivery or branch diff vs main), the commit writing '## Contract' must precede: (a) any commit writing '## Evidence', and (b) any commit touching files listed in 'targets:'.",
+      "check": "contract_commit_before_evidence_and_targets",
+      "applies_when": "targets_non_empty",
+      "on_violation": "REFUSE"
+    },
+    {
+      "id": "I-1-2",
+      "description": "Every outcome must have a corresponding evidence entry. Every finding must have a disposition (fix | accept | defer).",
+      "check": "all_outcomes_have_evidence_and_all_findings_have_disposition",
+      "on_violation": "REFUSE"
+    },
+    {
+      "id": "I-1-3",
+      "description": "For audit-kind outcomes: 'checked' count must match scope total, and 'enumeration' must be present.",
+      "check": "audit_checked_matches_scope_and_enumeration_exists",
+      "on_violation": "REFUSE"
+    },
+    {
+      "id": "I-1-4",
+      "description": "For fix-kind outcomes: 'audit_ref' must be present and must reference an existing audit outcome that precedes it.",
+      "check": "fix_has_valid_audit_ref",
+      "on_violation": "REFUSE"
+    },
+    {
+      "id": "I-1-5",
+      "description": "The Contract block must not be modified after any Evidence commit exists, unless the modifying commit message starts with 'contract-amend:'.",
+      "check": "contract_not_modified_after_evidence_without_amend_prefix",
+      "on_violation": "REFUSE"
+    },
+    {
+      "id": "I-1-6",
+      "description": "Files changed in the delivery range that are not in 'targets:' (excluding plans/<name>/ itself) must either be added to targets via a contract-amend: commit, or REFUSE.",
+      "check": "changed_files_within_declared_targets",
+      "applies_when": "targets_non_empty",
+      "on_violation": "REFUSE"
+    }
+  ],
+  "refuse_message_template": {
+    "format": "REFUSE: I-1 規則 {rule_id}（{rule_description}）\n  問題：{specific_issue}\n  修法：{remediation}",
+    "required_parts": ["rule_id", "specific_issue", "remediation"]
+  },
+  "notes": {
+    "scope": "判定範圍 = 本次交付所含的 commit（branch 相對主線的差集）",
+    "targets_empty": "targets 留空時，規則 I-1-1(b) 與 I-1-6 不生效，強制力降級",
+    "p0_bootstrap_exemption": "P0 bootstrap commits 豁免所有規則；豁免僅限 bootstrap commit 本身"
+  }
+}

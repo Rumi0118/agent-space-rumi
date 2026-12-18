@@ -1,0 +1,6 @@
+<0.50	-	780x150	<LEGACY-BACKUP-REPO>/plans/gf2-livingroom-dispatch-weekly-claim/evidence/crop-milestones.png
+0.5012	1032,29	1920x1080	<LEGACY-BACKUP-REPO>/plans/gf2-livingroom-dispatch-weekly-claim/evidence/frames/pre-0928-230239_wait-failed.png
+0.5023	1043,29	1920x1080	<LEGACY-BACKUP-REPO>/plans/gf2-livingroom-dispatch-weekly-claim/evidence/frames/pre-0929-065112_wait-failed.png
+0.5000	1058,29	1920x1080	<LEGACY-BACKUP-REPO>/plans/gf2-livingroom-dispatch-weekly-claim/evidence/frames/pre-0929-211247_wait-failed.png
+<0.50	-	210x43	<LEGACY-BACKUP-REPO>/plans/gf2-market-weekfree-tier-selected-check/evidence/1791303854742.png
+<0.50	-	210x43	<LEGACY-BACKUP-REPO>/plans/gf2-market-weekfree-tier-selected-check/evidence/template_selected_crop_from_1001_620_140_210x43.png

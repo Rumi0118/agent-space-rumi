@@ -1,0 +1,2 @@
+﻿git status --short -- Bahamut.sikuli Ankulua.sikuli (before edit):
+(end; empty above = clean)

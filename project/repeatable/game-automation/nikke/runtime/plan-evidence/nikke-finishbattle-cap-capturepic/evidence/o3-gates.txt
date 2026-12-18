@@ -1,0 +1,43 @@
+# O3 gates 2026-10-08 20:30:39
+snapshot: HEAD=7e9729958a0881ba5ddc3201b0afc8e5291674e8 blob=9cabd0ccb8a839e354e782a09da18aec77e44bda (G4: HEAD=7e9729958a0881ba5ddc3201b0afc8e5291674e8 blob=9cabd0ccb8a839e354e782a09da18aec77e44bda)
+snapshot sha256: e7af14b9ec284f04c8f63a0ea3e0f24c024479f1ac895128df13b3ec75af72a5; CR=0
+headplus2: lines=1336 (head=1334); sha256=68443da2f257ab224c2ffc3233de629b976118750b65ce8e480c741068ade912
+diff head -> headplus2:
+716a717,718
+>             # plans/nikke-finishbattle-cap-capturepic（2026-10-08）：撞上限前補診斷截圖
+>             common.CapturePic(str(time.strftime('%H%M%S'))+"_FinishBattleCap")
+G1 git diff --cached --name-only (update-index 前，須為空): []
+G2 diff(headplus2 vs 工作區):
+36c36
+< MissionSpeEndDate = datetime.date(2026,10,1)
+---
+> MissionSpeEndDate = datetime.date(2026,10,8)
+42c42
+< MissionSpeMissionRepeat = Pattern("1790416638956.png").similar(0.80)
+---
+> MissionSpeMissionRepeat = Pattern("1790941405289.png").similar(0.90)
+G2 PASS: 恰好等於 2 處 WIP（:36 MissionSpeEndDate、:42 MissionSpeMissionRepeat）
+G5 update-index 前一刻 HEAD:Nikke.py blob=9cabd0ccb8a839e354e782a09da18aec77e44bda (snapshot=9cabd0ccb8a839e354e782a09da18aec77e44bda, G4=9cabd0ccb8a839e354e782a09da18aec77e44bda); HEAD now=7e9729958a0881ba5ddc3201b0afc8e5291674e8
+G5 PASS
+hash-object -w => 2f6a018265d1d1f149d8d01990b37badf4b8e4d6; mode=100644
+G3 git diff --cached --name-only: [Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py]
+G3 git diff --cached 全文:
+diff --git a/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py b/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py
+index 9cabd0c..2f6a018 100644
+--- a/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py
++++ b/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py
+@@ -714,6 +714,8 @@ def FinishBattle(EnterPic):
+     while (1>0):
+         tmp=tmp+1
+         if tmp>100:
++            # plans/nikke-finishbattle-cap-capturepic（2026-10-08）：撞上限前補診斷截圖
++            common.CapturePic(str(time.strftime('%H%M%S'))+"_FinishBattleCap")
+             savelog(1,'FinishBattle','WhileForceBreak')
+             break
+         common.pic_click("1722244380656.png", sec=0, method="exist", delay=2, click_away=True)
+G3 新增行=2 刪除行=0
+G3 PASS
+[main d274376] nikke: FinishBattle 100 輪上限分支補診斷截圖 CapturePic（診斷-only，不改流程）
+ 1 file changed, 2 insertions(+)
+git commit exit=0
+NEW COMMIT = d274376915d32fdd783b5c5a148a91f2ae536a1a

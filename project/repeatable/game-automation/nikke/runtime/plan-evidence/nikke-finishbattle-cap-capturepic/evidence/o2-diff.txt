@@ -1,0 +1,21 @@
+# O2 evidence 2026-10-08 20:29:20
+before sha256 (scratchpad fbcap/Nikke.before.py, 編輯前立即複製): 35fe0ee0ef40b1977d15f2acb80014e2e97217e0c39cfc0e9b1b06f365554d21  (= Contract 起草值 35fe0ee0…4d21，相符)
+after  sha256: 6e30e84214dbce1d1c9a114fe50fffcfa8268a689c963a341bc48a2ad0a63d31
+lines before=1334 after=1336
+CR before=0 after=0; LF before=1334 after=1336 (差 +2)
+tab in new lines=0; indent(awk RLENGTH) of :717 :718 = 12 12 
+-- diff before after (全文)
+716a717,718
+>             # plans/nikke-finishbattle-cap-capturepic（2026-10-08）：撞上限前補診斷截圖
+>             common.CapturePic(str(time.strftime('%H%M%S'))+"_FinishBattleCap")
+added=2 removed=0
+-- 去掉新增 2 行後與 before 逐字比對: IDENTICAL
+-- 使用者 WIP 仍在: 
+MissionSpeEndDate = datetime.date(2026,10,8)
+MissionSpeMissionRepeat = Pattern("1790941405289.png").similar(0.90)
+-- 上限值/控制流: :716 if tmp>100: | :719 savelog(1,'FinishBattle','WhileForceBreak') | :720 break
+-- 檔名長度: 'HHMMSS_FinishBattleCap' = 6+1+15 = 22; item[0:22]=123456_FinishBattleCap 等於整個 item，不截斷（恰在邊界，R3）
+-- jy_compile.py sha256: f3b543c73704f2b82ad6b191baea19b90ac613710fdd10b413f6d7c910d38eb2 (原檔 plans/nikke-backtitle-timeout-capturepic/evidence/jy_compile.py: f3b543c73704f2b82ad6b191baea19b90ac613710fdd10b413f6d7c910d38eb2)
+   註：該檔實際內容為 print('COMPILE_OK ' + f)（Contract 文字寫 print('COMPILE_OK')，為近似描述；兩者皆含 COMPILE_OK，判定口徑不變，非偏差）
+-- Jython 三次輸出見 o2-jython.txt：BEFORE=COMPILE_OK、AFTER=COMPILE_OK、NEGATIVE=SyntaxError 且無 COMPILE_OK
+-- 狀態：診斷已部署（僅工作區，O3 才 commit）、尚未被真實上限觸發、截圖效果未驗證、根因未知

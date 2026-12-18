@@ -1,0 +1,6 @@
+方法：主 log 每行開頭 HH:mm:ss 轉秒，加 Detail 內以 HHMMSS_ 開頭的檔名時間；日界 04:00 故 00:xx～03:xx 排在當日 log 末端（本檔已含 00:xx 單跑行）；以時間軸排序後列出相鄰差 >900 秒者。指令：Get-Content Nikke_2026-10-26_Log.txt + Get-ChildItem Detail。本檔 2026-10-27T01:04:46 重跑；Detail 僅剩本機未封存檔，歷史段以主 log 為準。
+主 log 時間點數=446
+gap 11576s from 00:49:05 to 04:02:01
+gap 41239s from 06:04:06 to 17:31:25
+gap 3086s from 17:45:46 to 18:37:12
+gap 10443s from 20:17:59 to 23:12:02

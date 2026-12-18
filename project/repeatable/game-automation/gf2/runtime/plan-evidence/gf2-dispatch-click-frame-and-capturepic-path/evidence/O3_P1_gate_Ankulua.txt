@@ -1,0 +1,16 @@
+﻿=== P1 check [O3 P1/P1b Ankulua gate (after wait)] at 2026-10-15 11:20:18 ===
+--- java/javaw processes (Win32_Process)
+PID=8416 PPID=6584 Created=2026-10-13 11:21:13 Name=javaw.exe
+  CMD="C:\Program Files (x86)\Java\jre1.8.0_503\bin\javaw.exe" -jar "<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar" 
+PID=2756 PPID=18096 Created=2026-10-15 11:19:58 Name=java.exe
+  CMD=java  -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsikuli.FromCommandLine -jar "<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar" -r ..\Ankulua.sikuli
+PID=1988 PPID=2756 Created=2026-10-15 11:19:58 Name=java.exe
+  CMD="C:\Program Files (x86)\Java\jre1.8.0_503\bin\java.exe" -Xms64M -Xmx512M -Dfile.encoding=UTF-8 -Dsikuli.FromCommandLine -jar <DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar -r ..\Ankulua.sikuli
+--- matches by script
+-r ..\GF2 : 0 process(es)
+-r ..\Bahamut : 0 process(es)
+-r ..\Ankulua : 2 process(es) PIDs=2756,1988
+-r ..\PokeCard : 0 process(es)
+-r ..\Nikke : 0 process(es)
+--- RemoteRun_lock.txt (read-only)
+lock file absent

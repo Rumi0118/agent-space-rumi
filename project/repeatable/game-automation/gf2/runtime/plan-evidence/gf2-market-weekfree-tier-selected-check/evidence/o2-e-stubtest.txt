@@ -1,0 +1,36 @@
+﻿extracted from common.py: detect_stage lines 733-747, run_flow lines 748-776 (1-based, end exclusive)
+case (i): Selected=None, Region=None (post-edit call shape vs current)
+  [PASS] (i) tab pic_click args identical to current [('pic_click', ('1783304109419.png',), (('delay', 3), ('method', 'wait'), ('sec', 14)))]
+  [PASS] (i) no region key 
+case (vi): Daily call -- pre-edit function vs post-edit function under same stubs
+  [PASS] (vi) full pic_click/savelog/MarketEnter/GetRewardClick sequence identical (pre vs post) len=7/7
+   pre-edit sequence: ["('MarketEnter',)", "('pic_click', ('1783304109419.png',), (('delay', 3), ('method', 'wait'), ('sec', 14)))", "('pic_click', (Pattern(1753839451945.png,sim=0.9),), (('method', 'find'), ('sec', 10)))", "('pic_click', (Pattern(1753839451945.png,sim=0.9),), (('delay', 3), ('method', 'wait'), ('sec', 10))", "('pic_click', ('1753839474180.png',), (('delay', 3), ('method', 'wait'), ('sec', 10)))", "('GetRewardClick',)", "('savelog', (1, 'Market', 'Complete market daily buy'))"]
+   function line ranges: pre (297, 320), post (297, 324)
+case (ii): Selected given, Region.exists hits
+  [PASS] (ii) tab pic_click NOT called 
+  [PASS] (ii) probe called once on the passed Region object (same object) 
+  [PASS] (ii) probe timeout == 3 
+  [PASS] (ii) probe pattern file and similar == S Pattern(sel_tmpl.png,sim=0.967)
+  [PASS] (ii) Enter_ItemTab action return value is truthy <Match>
+  [PASS] (ii) ClaimFree called (find on 1753839451945.png) 
+  [PASS] (ii) GetRewardClick called 
+  [PASS] (ii) final savelog == Complete market daily buy [(1, 'Market', 'Complete market daily buy')]
+  [PASS] (ii) recover (MarketEnter) called exactly once 
+case (iii): Selected given, probe misses, pic_click true
+  [PASS] (iii) probe called once, timeout 3 
+  [PASS] (iii) pic_click once with region=<same Region>, method=wait, sec=14, delay=3 [('pic_click', ('1783304109419.png',), (('delay', 3), ('method', 'wait'), ('region', <StubRegion R3>), ('sec', 14)))]
+  [PASS] (iii) ClaimFree called 
+  [PASS] (iii) final savelog == Complete market daily buy 
+case (iv): check lambdas always False
+  [PASS] (iv) Enter_ItemTab check() is False 
+  [PASS] (iv) ClaimFree check() is False 
+  [PASS] (iv) source: Enter_ItemTab check is 'lambda: False' 
+case (v): probe misses and pic_click returns None (Failed)
+  [PASS] (v) final savelog == No free items found. [(1, 'Market', 'No free items found.')]
+  [PASS] (v) ClaimFree NOT called 
+  [PASS] (v) tab pic_click got region=<same Region> 
+source facts on post-edit function
+  [PASS] method="wait" kept and no method="exist" 
+  [PASS] probe is a Region method call (.exists on the passed region), not a global exists( 
+
+SUMMARY: 24/24 checks passed

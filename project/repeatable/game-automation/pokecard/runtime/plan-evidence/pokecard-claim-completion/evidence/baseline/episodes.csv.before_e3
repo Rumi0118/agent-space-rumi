@@ -1,0 +1,20 @@
+﻿來源檔,session起始,session_idx,序號,帳號,函式,首tick,末tick,tick數,首tick檔案行,末tick檔案行,Detail失敗行數_算法一,Detail失敗行數_算法二,未歸屬行數,結尾,disposition,備註
+PokeCard_2026-10-30_Log.txt,s1@14:12:09,1,1,account2,daily_get,16:16:17,16:17:07,2,1978,1970,1,2,0,多tick完成,,algo1!=algo2 but member of declared cross-account overlap group (compared as union); done line at 16:17:31 (L1967); next Status=daily_reward
+PokeCard_2026-10-30_Log.txt,s1@14:12:09,1,2,account1,daily_get,16:16:42,16:19:02,4,1974,1948,2,2,0,多tick完成,,done line at 16:19:25 (L1945); next Status=daily_reward
+PokeCard_2026-10-30_Log.txt,s1@14:12:09,1,3,account2,daily_reward,16:18:18,16:22:29,8,1960,1902,0,0,0,done後同帳號再入同函式,,done line at 16:22:50 (L1899); next Status=daily_reward
+PokeCard_2026-10-30_Log.txt,s1@14:12:09,1,4,account1,daily_reward,16:19:43,16:21:38,5,1939,1907,0,0,0,多tick完成,,next Status=mail_receive
+PokeCard_2026-10-30_Log.txt,s1@14:12:09,1,5,account1,mail_receive,16:22:51,16:23:30,2,1897,1888,1,1,0,多tick完成,,next Status=exit
+PokeCard_2026-10-30_Log.txt,s1@14:12:09,1,6,account2,daily_reward,16:23:14,16:28:19,17,1892,1778,0,0,0,多tick完成,,next Status=mail_receive
+PokeCard_2026-10-30_Log.txt,s1@14:12:09,1,7,account2,mail_receive,16:28:45,16:42:50,35,1771,1532,34,34,0,timeout->STATUS_EXIT,,timeout line at 16:42:50 (L1530); next Status=exit
+PokeCard_2026-10-30_Log.txt,s2@10:07:49,2,8,account1,daily_get,10:44:55,10:46:23,2,656,648,1,1,0,多tick完成,,next Status=daily_reward
+PokeCard_2026-10-30_Log.txt,s2@10:07:49,2,9,account1,daily_reward,10:47:36,10:48:47,2,640,630,0,0,0,多tick完成,,next Status=mail_receive
+PokeCard_2026-10-30_Log.txt,s2@10:07:49,2,10,account2,daily_get,10:49:09,10:49:50,2,626,617,1,1,0,多tick完成,,next Status=daily_reward
+PokeCard_2026-10-30_Log.txt,s2@10:07:49,2,11,account1,mail_receive,10:49:34,10:49:34,1,622,622,0,0,0,一次完成,,next Status=exit
+PokeCard_2026-10-30_Log.txt,s2@10:07:49,2,12,account2,daily_reward,10:50:01,10:50:40,5,610,582,0,0,0,多tick完成,,next Status=mail_receive
+PokeCard_2026-10-30_Log.txt,s2@10:07:49,2,13,account2,mail_receive,10:50:59,10:50:59,1,575,575,0,0,0,一次完成,,next Status=exit
+PokeCard_2026-10-31_Log.txt,s1@14:33:13,1,1,account2,daily_get,15:54:43,15:55:34,2,3113,3105,1,2,0,多tick完成,,algo1!=algo2 but member of declared cross-account overlap group (compared as union); done line at 15:55:53 (L3102); next Status=daily_reward
+PokeCard_2026-10-31_Log.txt,s1@14:33:13,1,2,account1,daily_get,15:55:08,15:55:54,2,3109,3100,1,1,0,多tick完成,,done line at 15:56:14 (L3097); next Status=daily_reward
+PokeCard_2026-10-31_Log.txt,s1@14:33:13,1,3,account2,daily_reward,15:56:15,15:58:12,5,3095,3063,0,0,0,多tick完成,,next Status=mail_receive
+PokeCard_2026-10-31_Log.txt,s1@14:33:13,1,4,account1,daily_reward,15:56:19,16:00:34,8,3091,3033,0,0,0,done後同帳號再入同函式,,done line at 16:00:53 (L3030); next Status=daily_reward
+PokeCard_2026-10-31_Log.txt,s1@14:33:13,1,5,account2,mail_receive,15:59:03,16:00:55,4,3054,3028,3,3,0,多tick完成,,next Status=exit
+PokeCard_2026-10-31_Log.txt,s1@14:33:13,1,6,account1,daily_reward,16:01:29,16:10:25,33,3023,2799,0,0,0,timeout->STATUS_EXIT,,timeout line at 16:10:25 (L2797); next Status=exit

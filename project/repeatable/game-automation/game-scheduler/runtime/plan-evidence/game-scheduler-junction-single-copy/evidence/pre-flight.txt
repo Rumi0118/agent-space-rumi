@@ -1,0 +1,68 @@
+﻿== PRE-FLIGHT 2026-09-30T14:49:23
+HEAD=0eb7251
+gitignore status: []
+freeze-detection commits:
+ba89dd8 contract: draft game-scheduler-freeze-detection
+== O1 repo dir
+Get-ChildItem -Force count=5
+CHANGELOG.md
+game-scheduler.ps1
+gs-start.ps1
+gs-stop.ps1
+README.md
+dir attrs: Directory  ReparsePoint=False
+CHANGELOG.md repo=8de7474ec2e5 dep=8de7474ec2e5 SAME
+game-scheduler.ps1 repo=09a86b09c81d dep=09a86b09c81d SAME
+gs-start.ps1 repo=4854307973fd dep=4854307973fd SAME
+gs-stop.ps1 repo=8bfd20e2d603 dep=8bfd20e2d603 SAME
+README.md repo=5f4fe95fbd77 dep=5f4fe95fbd77 SAME
+git status -- dir: []
+== O5(c) eol BEFORE
+i/lf    w/crlf  attr/                 	work-script/game-scheduler/CHANGELOG.md
+i/lf    w/crlf  attr/                 	work-script/game-scheduler/README.md
+i/lf    w/crlf  attr/                 	work-script/game-scheduler/game-scheduler.ps1
+i/lf    w/lf    attr/                 	work-script/game-scheduler/gs-start.ps1
+i/lf    w/lf    attr/                 	work-script/game-scheduler/gs-stop.ps1
+== O3 baseline deployed hashes
+game-scheduler.ps1 09a86b09c81d377a6f42696d0b248d73b4c7a9d164e3e695c44cb958a30728da
+SKILL.md 0fba1c5748c70a2a35b5dc6125fe69ea5ce8da9242e3c9293726dbb0d78bca6c
+CHANGELOG.md 8de7474ec2e5a56fde52c9a96fa01ec91fe887ace0cc9548a91999900629e296
+README.md 5f4fe95fbd779a945282bdb311b7f7a2dabcb4cf062bc57ade13cf3714232b38
+gs-start.ps1 4854307973fd7962a9893560f84601b4d860663acc2239bd001ea8c2f2a4504a
+gs-stop.ps1 8bfd20e2d6036921fa3994fe86750637c72c64fd02293f9a3a74ccf0864855f5
+== procs
+PID=6220 StartTime=2026-09-21T08:40:39
+PID=9984 StartTime=2026-09-21T08:40:39
+== deployed dir snapshot (name|size|isDir)
+archive|DIR
+archive-log-now.bat|874
+archive-onetime.ps1|2101
+CHANGELOG.md|11067
+deploy.ps1|3026
+enable-process-audit.ps1|1456
+game-scheduler.ps1|21978
+game-sync.log|2427992726
+gs-start.ps1|1227
+gs-stop.ps1|856
+gs-watcher.ps1|3688
+KNOWLEDGE.md|6582
+PURPOSE.md|2430
+README.md|7566
+SKILL.md|21975
+USER-PROMPT.md|1732
+== untracked deployed items (O4 scope)
+count=11
+archive
+archive-log-now.bat
+archive-onetime.ps1
+deploy.ps1
+enable-process-audit.ps1
+game-sync.log
+gs-watcher.ps1
+KNOWLEDGE.md
+PURPOSE.md
+SKILL.md
+USER-PROMPT.md
+== WIP numstat baseline
+14	0	project/repeatable/game-automation/game-scheduler/agent/PROJECT.md
+10	0	project/repeatable/game-automation/game-scheduler/runtime/PROCESS_LOG.md

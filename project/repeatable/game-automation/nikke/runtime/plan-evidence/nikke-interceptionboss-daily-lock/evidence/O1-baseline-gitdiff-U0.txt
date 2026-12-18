@@ -1,0 +1,127 @@
+﻿diff --git a/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py b/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py
+index 2f6a018..1b552f7 100644
+--- a/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py
++++ b/Sikulix.dota.v1.4/Sikulix-new/Nikke.sikuli/Nikke.py
+@@ -36 +36 @@ semaphore_file = os.path.join(LogPath, "RemoteRun_lock.txt")
+-MissionSpeEndDate = datetime.date(2026,10,1)
++MissionSpeEndDate = datetime.date(2026,10,29)
+@@ -38 +38 @@ MissionSpe = True # True, False
+-MissionSpeIcon = "1789882497563.png"
++MissionSpeIcon = "1792068300001.png"
+@@ -40,3 +40,3 @@ MissionSpeEnterPage = "MissionSpeEnterPage.png"  # 大活動才有入口 Enter
+-MissionSpeMission = Pattern("1790416565217.png").targetOffset(-3,16)
+-MissionSpeMissionEnter = "1790416610515.png"
+-MissionSpeMissionRepeat = Pattern("1790416638956.png").similar(0.80)
++MissionSpeMission = Pattern("1792068300002.png").similar(0.90)
++MissionSpeMissionEnter = "1792068300003.png"
++MissionSpeMissionRepeat = Pattern("1792068300004.png").similar(0.90)
+@@ -444,0 +445 @@ def FrontlineBaseMissionSetOff():
++# ---- GetHeart（state flow 版；2026-10-21 使用者裁示取代原三個函式、原三函式已刪，見 nikke/items/todo-frontlinebasegetheart-finish-never-increments-loop-exhausts-cap.md）
+@@ -445,0 +447 @@ def FrontlineBaseGetHeartPeopleAsk():
++        # 回傳 True＝彈窗正常處理完（確認成功）；False＝AutoFail 或 5 分鐘 timeout
+@@ -463 +465,2 @@ def FrontlineBaseGetHeartPeopleAsk():
+-                break
++                return False
++        return True
+@@ -465,15 +468,10 @@ def FrontlineBaseGetHeartPeopleAsk():
+-def FrontlineBaseGetHeartStep():
+-    if (not exists("1734404996833.png",5)):
+-        savelog(1,'FrontlineBase','GetHeartEnter')
+-        FrontlineBaseEnterBase()
+-        common.pic_click("1734404723933.png", method="wait", sec=14, delay=14, click_away=True)
+-        common.pic_click("1734404745632.png", method="wait", sec=14, delay=14, click_away=True)
+-        common.pic_click(Pattern("1734404826139.png").similar(0.90), method="wait", sec=14, delay=14, click_away=True)
+-        common.pic_click(Pattern("1778765419601.png").targetOffset(-455,183), method="wait", sec=14, delay=14, click_away=True)
+-#        common.pic_click("1734404723933.png", sec=5, method="wait", delay=2, click_away=True)
+-#        common.pic_click("1734404745632.png", sec=10, method="wait", delay=2, click_away=True)
+-#        common.pic_click(Pattern("1734404826139.png").similar(0.90), sec=25, method="wait", delay=2, click_away=True) 
+-#        if (exists("1778765419601.png",5)):
+-#            common.pic_click(Pattern("1778765419601.png").targetOffset(-455,183), sec=1, method="wait", random_click=False)
+-#            sleep(2)
+-#            click(Location(100,100))
++def FrontlineBaseGetHeartEnterList():
++    savelog(1,'FrontlineBase','GetHeartEnter')
++    FrontlineBaseEnterBase()
++    common.pic_click("1734404723933.png", method="wait", sec=14, delay=14, click_away=True)
++    common.pic_click("1734404745632.png", method="wait", sec=14, delay=14, click_away=True)
++    common.pic_click(Pattern("1734404826139.png").similar(0.90), method="wait", sec=14, delay=14, click_away=True)
++    common.pic_click(Pattern("1778765419601.png").targetOffset(-455,183), method="wait", sec=14, delay=14, click_away=True)
++    return True
++
++def FrontlineBaseGetHeartClickCounsel():
+@@ -481,0 +480,3 @@ def FrontlineBaseGetHeartStep():
++    return True
++
++def FrontlineBaseGetHeartClickConfirm():
+@@ -485,2 +485,0 @@ def FrontlineBaseGetHeartStep():
+-        if not FrontlineBaseGetHeartPeopleAsk():
+-            return False
+@@ -488,4 +487,22 @@ def FrontlineBaseGetHeartStep():
+-    else:
+-        savelog(1,'FrontlineBase','PeopleCheck fail')
+-        return False
+-    
++    savelog(1,'FrontlineBase','PeopleCheck fail')
++    return False
++
++def FrontlineBaseGetHeartStep():
++    # state flow：check＝「這一步做完的畫面是否就是現在這張」，detect_stage 由最後一步往前找
++    # ClickConfirm / PeopleAsk 的 check 固定 False：這兩步不從中途接續，避免卡住的彈窗被當成可接續狀態
++    FLOW = [
++        {"name": "EnterCounselList",
++         "check": lambda: exists("1734404996833.png", 0),
++         "action": FrontlineBaseGetHeartEnterList},
++        {"name": "ClickCounsel",
++         "check": lambda: exists("1734405028432.png", 0),
++         "action": FrontlineBaseGetHeartClickCounsel},
++        {"name": "ClickConfirm",
++         "check": lambda: False,
++         "action": FrontlineBaseGetHeartClickConfirm},
++        {"name": "PeopleAsk",
++         "check": lambda: False,
++         "action": FrontlineBaseGetHeartPeopleAsk},
++    ]
++    return common.run_flow(FLOW, lambda: None)
++
+@@ -493 +510,7 @@ def FrontlineBaseGetHeart():
+-    finish = 0
++    # 日計數器（CheckDailyFinish get/increase，04:00 換日）只在 PeopleAsk 確認處理完才 +1；
++    # 達 10 → lock 當日 FrontlineBaseGetHeart；連續 fail 超過上限 → 提早收手
++    # 每次進入名單都從第 1 位開始，已諮詢過的妮姬（諮詢鈕灰）會排前面逐一 fail，
++    # 所以上限必須隨「今日已完成數」增加：finish + 3（容忍 timeout 未計數造成的少算）。
++    # 10-18 12:2x 實測：固定上限 8 時，前 8 位都已諮詢過，剛好在第 9 位（可諮詢）之前收手。
++    finish_title = 'FrontlineBaseGetHeartCount'
++    fail_streak = 0
+@@ -498,0 +522,5 @@ def FrontlineBaseGetHeart():
++    finish = common.CheckDailyFinish(finish_title, "get")
++    if finish >= 10:
++        common.CheckDailyFinish('FrontlineBaseGetHeart', "lock")
++        BackTitle()
++        return
+@@ -501 +529,4 @@ def FrontlineBaseGetHeart():
+-            finish + 1
++            finish = common.CheckDailyFinish(finish_title, "increase")
++            fail_streak = 0
++        else:
++            fail_streak = fail_streak + 1
+@@ -505,0 +537,6 @@ def FrontlineBaseGetHeart():
++            savelog(1,'FrontlineBaseGetHeartStep','CountReached')
++            break
++        fail_limit = finish + 3
++        if (fail_streak >= fail_limit):
++            savelog(1,'FrontlineBaseGetHeartStep','FailStreakBreak')
++            break
+@@ -1285,0 +1323,5 @@ try:
++    # 等待 semaphore 檔案消失（代表其他程序已完成）
++    common.Semaphore(semaphore_file, "wait")
++    # 建立 semaphore 檔案，表示這個程序正在執行
++    common.Semaphore(semaphore_file, "lock")
++
+@@ -1301,6 +1343 @@ try:
+-    # 等待 semaphore 檔案消失（代表其他程序已完成）
+-    common.Semaphore(semaphore_file, "wait")
+-    # 建立 semaphore 檔案，表示這個程序正在執行
+-    common.Semaphore(semaphore_file, "lock")
+-    
+-    savelog(1,'Nikke','Start. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')
++    savelog(1,'Nikke','Start.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')

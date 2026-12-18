@@ -1,0 +1,110 @@
+diff --git a/Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py b/Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py
+index d96488d..f67ccd9 100644
+--- a/Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py
++++ b/Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py
+@@ -36 +36 @@ semaphore_file = os.path.join(LogPath, "RemoteRun_lock.txt")
+-SpecialEndDate1 = datetime.date(2026, 9,17)
++SpecialEndDate1 = datetime.date(2026,10, 7)
+@@ -38 +38 @@ SpecialEnter1_run = True # True, False
+-SpecialEnter1 = "1787936027431.png"
++SpecialEnter1 = "SpecialEnter1.png"
+@@ -40,3 +40,3 @@ SpecialEnter2Enable = True
+-SpecialEnter2 = "1787936046369.png"
+-SpecialRepeatPage = "1787936062134.png"
+-SpecialRepeatEnter = "1787936073972.png"
++SpecialEnter2 = "1789703642925.png"
++SpecialRepeatPage = Pattern("1787936062134.png").similar(0.80)
++SpecialRepeatEnter = "1789703678429.png"
+@@ -44 +44 @@ SpecialRepeatEnter = "1787936073972.png"
+-SpecialEndDate2 = datetime.date(2026, 8,26)
++SpecialEndDate2 = datetime.date(2026,10,29)
+@@ -46 +46 @@ SpecialEnter2_run = True # True, False
+-SpecialEnter1_2 = "1786325650000.png"
++SpecialEnter1_2 = "SpecialEnter1.png"
+@@ -48,3 +48,3 @@ SpecialEnter2Enable_2 = False
+-SpecialEnter2_2 = "1778833866210.png"
+-SpecialRepeatPage_2 = "1786325678118.png"
+-SpecialRepeatEnter_2 = "1786325739089.png"
++SpecialEnter2_2 = "1778833866210.png" #XXXXXXXXXXX
++SpecialRepeatPage_2 = "1791484599698.png"
++SpecialRepeatEnter_2 = "1791484621025.png"
+@@ -110,0 +111,20 @@ def GetRewardClick():
++def DispatchPopupClose(stage, do_close=True):
++    # plans/gf2-dispatch-milestone-state-flow（2026-10-17）：偵測物品詳情彈窗並記下是在哪個階段發現的；do_close=True 才點彈窗自己的 X
++    if exists(Pattern("gf2-itemdetail-title.png").similar(0.90), 1):
++        common.write_log("[LivingRoom] dispatch popup found at " + stage, "detail")
++        common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchPopup")
++        if do_close:
++            common.pic_click(Pattern("gf2-itemdetail-title.png").similar(0.90).targetOffset(883,0), sec=10, method="wait", random_click=False)
++            sleep(1)
++            if exists(Pattern("gf2-itemdetail-title.png").similar(0.90), 0):
++                common.write_log("[LivingRoom] dispatch popup still present after close at " + stage, "detail")
++    return True
++
++def DispatchScrollDiag():
++    # plans/gf2-dispatch-scroll-diagnostic-frame（2026-10-16）：捲動後存證（原樣搬入 FLOW）
++    hover(Location(960, 560))
++    wheel(WHEEL_DOWN, 3)
++    sleep(1)
++    common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchScroll")
++    return True
++
+@@ -233,3 +253,33 @@ def LivingRoom():
+-    common.pic_click(Pattern("1764308797771.png").targetOffset(141,266), sec=10, method="wait", random_click=False)
+-    if exists(Pattern("1764309017387.png"), 5):
+-        common.pic_click(Pattern("1764309017387.png").targetOffset(357,52), sec=10, method="wait", random_click=False)
++    # plans/gf2-livingroom-dispatch-weekly-claim（2026-10-09）：進頁重試＋里程碑領取
++    entered = False
++    for _try in range(2):
++        if _try == 1 and not exists(Pattern("1764308797771.png"), 0):
++            entered = exists(Pattern("1764309017387.png"), 5)
++            break
++        common.pic_click(Pattern("1764308797771.png").targetOffset(141,245), sec=10, method="wait", random_click=False)
++        if exists(Pattern("1764309017387.png"), 5):
++            entered = True
++            break
++    if entered:
++        common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchPageIn")
++        for dx in (31, 139, 247, 355):
++            # plans/gf2-dispatch-milestone-state-flow（2026-10-17）：每個里程碑改 FLOW；彈窗依畫面狀態偵測／關閉
++            FLOW = [
++                {
++                    "name": "OpenMilestone",
++                    "check": lambda: False,  # 沒有「這個里程碑已點過」的正向畫面標記
++                    "action": lambda:
++                        common.pic_click(Pattern("1764309017387.png").targetOffset(dx,49), sec=10, method="wait", random_click=False)
++                        and (common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchM%d" % dx) or True), # plans/gf2-dispatch-click-frame-and-capturepic-path（2026-10-15）：點擊後存證
++                },
++                {"name": "ClosePopupAfterOpen", "check": lambda: False, "action": lambda: DispatchPopupClose("open")},
++                {"name": "Claim", "check": lambda: False, "action": lambda: (common.pic_click("1764694778770.png", sec=10, method="exist", delay=3) or True)},
++                {"name": "ProbeAfterClaim", "check": lambda: False, "action": lambda: DispatchPopupClose("after-claim", False)},
++                {"name": "ScrollDiag", "check": lambda: False, "action": lambda: dx != 355 or DispatchScrollDiag()},
++                {"name": "ClosePopupAfterScroll", "check": lambda: False, "action": lambda: DispatchPopupClose("after-scroll")},
++                {"name": "GetReward", "check": lambda: False, "action": lambda: (GetRewardClick() or True)},
++                {"name": "ClosePopupAfterReward", "check": lambda: False, "action": lambda: DispatchPopupClose("after-reward")},
++            ]
++            if not common.run_flow(FLOW, lambda: None):
++                break
++        common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchClaimed")
+@@ -237,3 +287,2 @@ def LivingRoom():
+-        common.write_log("[LivingRoom] dispatch confirm guard: not found within 5s, skip", "detail")
+-    common.pic_click("1764694778770.png", sec=10, method="exist", delay=3)
+-    GetRewardClick()
++        common.write_log("[LivingRoom] dispatch confirm guard: not found after 2 tries, skip", "detail")
++        common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchGuardFalse") # items/todo-livingroom-dispatch-confirm-optional-wait（2026-10-08）：else 分支存證
+@@ -297 +346 @@ def MarketEnter():
+-def MarketEnterFree(Item):
++def MarketEnterFree(Item, Selected=None, TabRegion=None):
+@@ -304 +353,5 @@ def MarketEnterFree(Item):
+-            "action": lambda: common.pic_click(Item, sec=14, method="wait", delay=3),
++            # plans/gf2-market-weekfree-tier-selected-check（2026-10-07）：臻品已選中先探測
++            "action": lambda:
++                (Selected and TabRegion.exists(Pattern(Selected).similar(0.967), 3))
++                or (common.pic_click(Item, sec=14, method="wait", delay=3, region=TabRegion) if TabRegion
++                    else common.pic_click(Item, sec=14, method="wait", delay=3)),
+@@ -376 +429 @@ def Market():
+-    MarketEnterFree("1783304109419.png")
++    MarketEnterFree("1783304109419.png", "1791303854742.png", Region(612,130,250,60))
+@@ -405 +458 @@ def LimitEvent():
+-    if SpecialEnter1_run and game_day < SpecialEndDate1:
++    if SpecialEnter1_run and game_day <= SpecialEndDate1: # 到期日當天仍執行（items/todo-f3-special-event-dates 2026-10-07）

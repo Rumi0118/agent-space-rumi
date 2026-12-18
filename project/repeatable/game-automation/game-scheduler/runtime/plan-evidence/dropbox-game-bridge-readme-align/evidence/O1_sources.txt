@@ -1,0 +1,182 @@
+######## SOURCE: push-log.ps1 (sha256 1d5df84b7d309acc853687367fa4761a7f0ee4cce3833c381b9ffdf1ca74c5f7; bytes 1139; CR=20)
+# push-log.ps1
+# See README.md for full explanation of flags and design rationale.
+$src     = "<DROPBOX-ROOT>\Game\Ankulua\0AutoLog"
+$dst     = "<NAS-DROPBOX-ROOT>\Game\Ankulua\0AutoLog"
+$logFile = "<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\push-log_run.log"
+
+# 1. 鏡像（MIR）— <NAS-DROPBOX-ROOT>（NAS Cloud Sync 監控路徑）→ Dropbox cloud → 手機
+# ⚠️ 此步驟是今日 log 遠端可視性的唯一路徑，不可移除
+# 頻率由 Task Scheduler 控制（現為每 10 分鐘），2 分鐘時頻繁上傳會導致 NAS Cloud Sync auth 被撤銷
+robocopy $src $dst /MIR /MT:2 /R:1 /W:2 /NFL /NDL /NP /NJH /NJS "/LOG+:$logFile"
+
+# 2. NAS 封存（MOV）— Detail 先於主目錄（⛔ 不可移除 /MINAGE:1）
+$nasRecord = "<NAS-SMB>\OldData\00 Old Game Log\Record"
+$nasDetail = "$nasRecord\Detail"
+$srcDetail = "$src\Detail"
+
+if (Test-Path $nasRecord) {
+    robocopy $srcDetail $nasDetail /MOV /MINAGE:1 /R:1 /W:3 /NFL /NJH /NJS "/LOG+:$logFile"
+    robocopy $src       $nasRecord /MOV /MINAGE:1 /R:1 /W:3 /NFL /NJH /NJS "/LOG+:$logFile"
+}
+
+######## SOURCE: pull-scripts.ps1 (sha256 f5e0fbddb9faf697db50d71962c0c1021921b1ac0c5656fba07b0f63c4c176d2; bytes 424; CR=9)
+# pull-scripts.ps1
+# See README.md for full explanation of flags and design rationale.
+$src = "<NAS-DROPBOX-ROOT>\Game"
+$dst = "<DROPBOX-ROOT>\Game"
+$logFile = "<DROPBOX-ROOT>\Game\Ankulua\0AutoLog\pull-scripts_run.log"
+
+robocopy $src $dst /E /XO /MT:2 /R:1 /W:2 /NFL /NDL /NP /NJH /NJS `
+  /XD "<NAS-DROPBOX-ROOT>\Game\Ankulua\0AutoLog" `
+  "/LOG+:$logFile"
+
+######## SOURCE: sync-both.ps1 (sha256 36a0e6d94d9da281805fb91da72ac9cd4a9b3e48cca8ac10a221ac6c7f0e6747; bytes 203; CR=0)
+# sync-both.ps1
+# Runs push then pull sequentially. See README.md for design rationale.
+$toolDir = "<WORK-SCRIPT>\dropbox-game-bridge"
+& "$toolDir\push-log.ps1"
+& "$toolDir\pull-scripts.ps1"
+
+######## SOURCE: _run-hidden.vbs (sha256 d6cded9666e7870441ccd590f383a7410ae176b8e9dfcb1778d46eaf937b9e59; bytes 168; CR=0)
+Set args = WScript.Arguments
+Set shell = CreateObject("WScript.Shell")
+shell.Run "powershell.exe -NoProfile -ExecutionPolicy Bypass -File """ & args(0) & """", 0, True
+
+######## SOURCE: register-tasks.ps1 (sha256 1710648f49b0135e29a35bd89b114bfd1df2fd215fcd6f35e1a6e504567841f7; bytes 1764; CR=29)
+# register-tasks.ps1
+# Idempotent: unregisters same-named tasks before recreating.
+# See README.md for full explanation of each setting.
+$toolDir = "<WORK-SCRIPT>\dropbox-game-bridge"
+$vbs = "$toolDir\_run-hidden.vbs"
+
+function Register-BridgeTask {
+    param([string]$Name, [string]$Ps1, [int]$IntervalMinutes, [int]$StartDelayMinutes)
+
+    Unregister-ScheduledTask -TaskName $Name -Confirm:$false -ErrorAction SilentlyContinue
+
+    $action = New-ScheduledTaskAction -Execute "wscript.exe" `
+        -Argument "`"$vbs`" `"$toolDir\$Ps1`""
+    # [TimeSpan]::MaxValue overflows the Task Scheduler XML duration schema (HRESULT 0x80041318).
+    # 3650 days (~10 years) is effectively indefinite for this tool and stays within the valid range.
+    $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes($StartDelayMinutes) `
+        -RepetitionInterval (New-TimeSpan -Minutes $IntervalMinutes) `
+        -RepetitionDuration (New-TimeSpan -Days 3650)
+    $settings = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew -Priority 7 `
+        -ExecutionTimeLimit (New-TimeSpan -Minutes 5) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
+
+    Register-ScheduledTask -TaskName $Name -Action $action -Trigger $trigger -Settings $settings `
+        -Description "dropbox-game-bridge: $Ps1, every $IntervalMinutes min, hidden window, must not interfere with Nox/Sikulix"
+}
+
+Register-BridgeTask -Name "GameLogBridge_Push" -Ps1 "push-log.ps1"      -IntervalMinutes 10 -StartDelayMinutes 0
+Register-BridgeTask -Name "GameLogBridge_Pull" -Ps1 "pull-scripts.ps1" -IntervalMinutes 10 -StartDelayMinutes 1
+
+Write-Output "Registered: GameLogBridge_Push (every 10 min), GameLogBridge_Pull (every 10 min, +1 min offset)"
+
+######## SOURCE: llm-wiki/wiki/game-automation-system.md:113
+**dropbox-game-bridge 正確路徑**：`<NAS-DROPBOX-ROOT>\Game\`（2026-08-21 更正，舊路徑 `D:\DropboxRealSync` 是 Dropbox Smart Sync placeholder，從未實際同步）
+######## SOURCE: Export-ScheduledTask GameLogBridge_Push (sha256 of UTF8 text DFF10C09845F99D421E9D5FE08CAC543883A97D10007271E804E56A3A1DCF806)
+<?xml version="1.0" encoding="UTF-16"?>
+<Task version="1.3" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Description>dropbox-game-bridge: push-log.ps1, every 10 min, hidden window, must not interfere with Nox/Sikulix</Description>
+    <URI>\GameLogBridge_Push</URI>
+  </RegistrationInfo>
+  <Principals>
+    <Principal id="Author">
+      <UserId>S-1-5-21-1173004043-1805983342-423124493-1001</UserId>
+      <LogonType>InteractiveToken</LogonType>
+    </Principal>
+  </Principals>
+  <Settings>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <ExecutionTimeLimit>PT5M</ExecutionTimeLimit>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <IdleSettings>
+      <Duration>PT10M</Duration>
+      <WaitTimeout>PT1H</WaitTimeout>
+      <StopOnIdleEnd>true</StopOnIdleEnd>
+      <RestartOnIdle>false</RestartOnIdle>
+    </IdleSettings>
+    <UseUnifiedSchedulingEngine>true</UseUnifiedSchedulingEngine>
+  </Settings>
+  <Triggers>
+    <TimeTrigger>
+      <StartBoundary>2026-08-20T17:55:11+08:00</StartBoundary>
+      <Repetition>
+        <Interval>PT10M</Interval>
+        <Duration>P3650D</Duration>
+        <StopAtDurationEnd>true</StopAtDurationEnd>
+      </Repetition>
+    </TimeTrigger>
+  </Triggers>
+  <Actions Context="Author">
+    <Exec>
+      <Command>wscript.exe</Command>
+      <Arguments>"<WORK-SCRIPT>\dropbox-game-bridge\_run-hidden.vbs" "<WORK-SCRIPT>\dropbox-game-bridge\push-log.ps1"</Arguments>
+    </Exec>
+  </Actions>
+</Task>
+
+######## SOURCE: Export-ScheduledTask GameLogBridge_Pull (sha256 of UTF8 text 82A50710E2ADFD93B2D88C6D5F90ED41D7ADBBDAA7E1FCAC6BA9EE6144B14A59)
+<?xml version="1.0" encoding="UTF-16"?>
+<Task version="1.3" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Description>dropbox-game-bridge: pull-scripts.ps1, every 10 min, hidden window, must not interfere with Nox/Sikulix</Description>
+    <URI>\GameLogBridge_Pull</URI>
+  </RegistrationInfo>
+  <Principals>
+    <Principal id="Author">
+      <UserId>S-1-5-21-1173004043-1805983342-423124493-1001</UserId>
+      <LogonType>InteractiveToken</LogonType>
+    </Principal>
+  </Principals>
+  <Settings>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <ExecutionTimeLimit>PT5M</ExecutionTimeLimit>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <IdleSettings>
+      <Duration>PT10M</Duration>
+      <WaitTimeout>PT1H</WaitTimeout>
+      <StopOnIdleEnd>true</StopOnIdleEnd>
+      <RestartOnIdle>false</RestartOnIdle>
+    </IdleSettings>
+    <UseUnifiedSchedulingEngine>true</UseUnifiedSchedulingEngine>
+  </Settings>
+  <Triggers>
+    <TimeTrigger>
+      <StartBoundary>2026-08-20T17:56:12+08:00</StartBoundary>
+      <Repetition>
+        <Interval>PT10M</Interval>
+        <Duration>P3650D</Duration>
+        <StopAtDurationEnd>true</StopAtDurationEnd>
+      </Repetition>
+    </TimeTrigger>
+  </Triggers>
+  <Actions Context="Author">
+    <Exec>
+      <Command>wscript.exe</Command>
+      <Arguments>"<WORK-SCRIPT>\dropbox-game-bridge\_run-hidden.vbs" "<WORK-SCRIPT>\dropbox-game-bridge\pull-scripts.ps1"</Arguments>
+    </Exec>
+  </Actions>
+</Task>
+
+######## SOURCE: lnk <LEGACY-BACKUP-REPO>\work-script\dropbox-game-bridge\立即同步Game.lnk (sha256 7D17EE3251217BA9C568F42AAE7541790EEAD43CE57D9D4A7473A2C3BA59DCA1)
+TargetPath=C:\Windows\system32\wscript.exe
+Arguments="<WORK-SCRIPT>\dropbox-game-bridge\_run-hidden.vbs" "<WORK-SCRIPT>\dropbox-game-bridge\sync-both.ps1"
+WorkingDirectory=<WORK-SCRIPT>\dropbox-game-bridge
+######## SOURCE: lnk <LEGACY-BACKUP-REPO>\work-script\dropbox-game-bridge\立即拉回Script.lnk (sha256 A17DCAC0B587CBE5C0ECDD3D018F499458D1EFEB8487C71100369B544BC7BDD5)
+TargetPath=C:\Windows\system32\wscript.exe
+Arguments="<WORK-SCRIPT>\dropbox-game-bridge\_run-hidden.vbs" "<WORK-SCRIPT>\dropbox-game-bridge\pull-scripts.ps1"
+WorkingDirectory=<WORK-SCRIPT>\dropbox-game-bridge
+######## SOURCE: lnk <LEGACY-BACKUP-REPO>\work-script\dropbox-game-bridge\立即推送Log.lnk (sha256 071FC9EA9A311D4CD6381E8051EA4298CCE6137B74ECF3F6C2A026E51E0EED5D)
+TargetPath=C:\Windows\system32\wscript.exe
+Arguments="<WORK-SCRIPT>\dropbox-game-bridge\_run-hidden.vbs" "<WORK-SCRIPT>\dropbox-game-bridge\push-log.ps1"
+WorkingDirectory=<WORK-SCRIPT>\dropbox-game-bridge
+######## SOURCE: lnk <USER-HOME>\Desktop\立即同步Game.lnk (sha256 7D17EE3251217BA9C568F42AAE7541790EEAD43CE57D9D4A7473A2C3BA59DCA1)
+TargetPath=C:\Windows\system32\wscript.exe
+Arguments="<WORK-SCRIPT>\dropbox-game-bridge\_run-hidden.vbs" "<WORK-SCRIPT>\dropbox-game-bridge\sync-both.ps1"
+WorkingDirectory=<WORK-SCRIPT>\dropbox-game-bridge

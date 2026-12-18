@@ -1,0 +1,16 @@
+# O2(f) 位元組級 EOL／BOM 檢查（每個 Edit 步驟後立即執行；core.autocrlf=true，git diff 看不出 LF-only 新行）
+[before] live README == snapshot (cmp identical)
+[before] CR=135 LF(wc -l)=135 bytes=9255 bytes_without_CR+CR=9255 first3=232064 git_numstat_changed=0 total_lines=135 => PASS
+[F01] CR=135 LF(wc -l)=135 bytes=9261 bytes_without_CR+CR=9261 first3=232064 git_numstat_changed=2 total_lines=135 => PASS
+[F02] CR=135 LF(wc -l)=135 bytes=9313 bytes_without_CR+CR=9313 first3=232064 git_numstat_changed=4 total_lines=135 => PASS
+[F03] CR=135 LF(wc -l)=135 bytes=9325 bytes_without_CR+CR=9325 first3=232064 git_numstat_changed=6 total_lines=135 => PASS
+[F06] CR=135 LF(wc -l)=135 bytes=9671 bytes_without_CR+CR=9671 first3=232064 git_numstat_changed=8 total_lines=135 => PASS
+[F07] CR=135 LF(wc -l)=135 bytes=9769 bytes_without_CR+CR=9769 first3=232064 git_numstat_changed=10 total_lines=135 => PASS
+[F13] CR=135 LF(wc -l)=135 bytes=9761 bytes_without_CR+CR=9761 first3=232064 git_numstat_changed=12 total_lines=135 => PASS
+[F14] CR=135 LF(wc -l)=135 bytes=9809 bytes_without_CR+CR=9809 first3=232064 git_numstat_changed=14 total_lines=135 => PASS
+[F15] CR=135 LF(wc -l)=135 bytes=9846 bytes_without_CR+CR=9846 first3=232064 git_numstat_changed=16 total_lines=135 => PASS
+[F05] CR=145 LF(wc -l)=145 bytes=10497 bytes_without_CR+CR=10497 first3=232064 git_numstat_changed=28 total_lines=145 => PASS
+[F08] CR=148 LF(wc -l)=148 bytes=10604 bytes_without_CR+CR=10604 first3=232064 git_numstat_changed=37 total_lines=148 => PASS
+[F09] CR=150 LF(wc -l)=150 bytes=10694 bytes_without_CR+CR=10694 first3=232064 git_numstat_changed=39 total_lines=150 => PASS
+[F10] CR=155 LF(wc -l)=155 bytes=10946 bytes_without_CR+CR=10946 first3=232064 git_numstat_changed=48 total_lines=155 => PASS
+[F07b: QA-D1 L38 改完整路徑] CR=155 LF(wc -l)=155 bytes=10983 bytes_without_CR+CR=10983 first3=232064 git_numstat_changed=48 total_lines=155 => PASS

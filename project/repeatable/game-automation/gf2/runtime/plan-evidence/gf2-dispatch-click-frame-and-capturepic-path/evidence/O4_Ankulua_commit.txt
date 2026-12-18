@@ -1,0 +1,27 @@
+## O4 Ankulua commit  Thu Oct 15 11:23:03     2026
+P1b: -r ..\Ankulua java processes right before commit:
+0
+G1: git diff --cached --name-only (before add), expect empty:
+  []
+warning: in the working copy of 'Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py', LF will be replaced by CRLF the next time Git touches it
+G2: git diff --cached --name-only after add:
+Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py
+G3: numstat/hunks:
+1	1	Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py
+files=1 hunks=1
+warning: in the working copy of 'Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py', LF will be replaced by CRLF the next time Git touches it
+commit exit=0
+b225041 Ankulua: CapturePic 路徑改 os.path.join（LogPath 與 Detail 之間缺分隔符號，Errno 13）
+27ca60c Bahamut: CapturePic 路徑改 os.path.join（LogPath 與 Detail 之間缺分隔符號，Errno 13）
+d274376 nikke: FinishBattle 100 輪上限分支補診斷截圖 CapturePic（診斷-only，不改流程）
+b225041fa6eb29041d99c4ef3742f8753454cd0e
+
+plans/gf2-dispatch-click-frame-and-capturepic-path O3：Ankulua.py:29 一行，對齊 libs/common.py 的 os.path.join 寫法。路徑運算式已以 Jython 驗證，真實輪次尚未驗證（Ankulua.py 內沒有 CapturePic 呼叫點）。
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+
+ Sikulix.dota.v1.4/Sikulix-new/Ankulua.sikuli/Ankulua.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+--- status -sb
+## main...origin/main [ahead 5]

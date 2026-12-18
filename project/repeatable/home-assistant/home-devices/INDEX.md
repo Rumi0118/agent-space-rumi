@@ -26,3 +26,12 @@
 
 `agent/PROJECT.md` 的內容是 2026-08-29 轉檔時**原封搬移**，未逐項對現實校對。
 引用具體數字、路徑、版本前先確認。
+
+## 舊 plans 與 TODO.md 轉入（2026-12-19）
+
+舊備份 repo 的 `plans/` 與 `TODO.md` 依內容性質分到本專案。plan 的完成狀態只認 plan 內的 `status` 記錄：全 GREEN 或帶 `(done)` 才放 `archive/`；有 RED 或沒有 status 記錄的放 `items/`，備註欄寫明。證據檔放 `runtime/plan-evidence/<名稱>/`，圖片與超過 1 MB 的檔案沒有帶入。
+
+| item | 內容 | 備註 |
+|---|---|---|
+| [items/todo-oldtodo-492.md](items/todo-oldtodo-492.md) | 舊 TODO.md： 電腦直連 BIQU B1 Plus SE 印表機，取代隨身碟中轉（家� | 待辦 |
+| [items/todo-oldtodo-494.md](items/todo-oldtodo-494.md) | 舊 TODO.md： ROG Ally X 底座設計（支撐+Type-C減壓+喇叭+散熱）  | 待辦 |

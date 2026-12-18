@@ -1,0 +1,7 @@
+### O3(8) no GF2 commit
+8d53785 GF2: guard LivingRoom() dispatch-count confirm click (line 234)
+5c66551 gf2: trim MarketEnterFree() comment to one-line pointer (方法論1 comment discipline)
+db5c140 gf2: remove 2 redundant BackTitle() calls in LivingRoom()
+ M Sikulix.dota.v1.4/Sikulix-new/GF2.sikuli/GF2.py
+### arithmetic LF: 785 + 20 + (new 18 added - ... )
+before LF=785 after LF=814

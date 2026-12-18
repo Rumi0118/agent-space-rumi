@@ -1,0 +1,81 @@
+### (1) numstat
+warning: in the working copy of 'project/repeatable/game-automation/gf2/STATE.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'project/repeatable/game-automation/gf2/USER-PROMPT.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'project/repeatable/game-automation/gf2/items/todo-livingroom-dispatch-confirm-optional-wait.md', LF will be replaced by CRLF the next time Git touches it
+1	0	project/repeatable/game-automation/gf2/STATE.md
+13	0	project/repeatable/game-automation/gf2/USER-PROMPT.md
+9	0	project/repeatable/game-automation/gf2/items/todo-livingroom-dispatch-confirm-optional-wait.md
+7	0	project/repeatable/game-automation/gf2/runtime/PROCESS_LOG.md
+### git status (whole repo, short)
+ M plans/nikke-flow-state-candidate-audit/nikke-flow-state-candidate-audit.md
+ M plans/nikke-log-review-round2-efficiency/nikke-log-review-round2-efficiency.md
+ M plans/pokecard-dailyget-claim-gift-confirm-guard/evidence/O5_status.txt
+ M plans/pokecard-friendclick-check-region-scope/pokecard-friendclick-check-region-scope.md
+ M project/repeatable/game-automation/game-scheduler/agent/PROJECT.md
+ M project/repeatable/game-automation/game-scheduler/runtime/PROCESS_LOG.md
+ M project/repeatable/game-automation/gf2/STATE.md
+ M project/repeatable/game-automation/gf2/USER-PROMPT.md
+ M project/repeatable/game-automation/gf2/items/todo-livingroom-dispatch-confirm-optional-wait.md
+ M project/repeatable/game-automation/gf2/runtime/PROCESS_LOG.md
+ M project/repeatable/game-automation/nikke/USER-PROMPT.md
+ M project/repeatable/game-automation/nikke/agent/PROJECT.md
+ M project/repeatable/game-automation/nikke/items/done-client-load-failure-incident-f14.md
+ M project/repeatable/game-automation/nikke/items/done-frontlinebase-getheart-hang-fix-f13.md
+ D project/repeatable/game-automation/nikke/items/todo-balalinkpostclick-sec0-risk-f15.md
+ M project/repeatable/game-automation/nikke/items/todo-blank-sikulix-ide-f5.md
+ D project/repeatable/game-automation/nikke/items/todo-counter-threshold-time-conversion-f14.md
+ M project/repeatable/game-automation/nikke/items/todo-infinitepassgetcheck-undefined.md
+ M project/repeatable/game-automation/nikke/items/todo-wait-click-fail-reduction-pointer.md
+ M project/repeatable/game-automation/pokecard/items/todo-dailyget-claim-gift-step3-fail-but-done-logged.md
+ M project/repeatable/game-automation/pokecard/items/todo-friendclick-slow-efficiency-measurement.md
+ M project/repeatable/game-automation/sikulix-maintain-method/agent/AGENT.md
+ M project/repeatable/game-automation/sikulix-maintain-method/requirements-raw.md
+ M project/repeatable/game-automation/sikulix-maintain-method/runtime/PROCESS_LOG.md
+ M project/repeatable/home-assistant/audio-system/agent/PROJECT.md
+ M project/repeatable/home-assistant/audio-system/runtime/RESUME.md
+ M project/repeatable/home-assistant/home-assistant-maintain/agent/AGENT.md
+ M project/repeatable/home-assistant/home-assistant-maintain/agent/PROJECT.md
+ M project/repeatable/home-assistant/home-assistant-maintain/runtime/PROCESS_LOG.md
+ M project/repeatable/home-assistant/home-assistant-maintain/runtime/RESUME.md
+### (2) line endings
+STATE.md CR=0 LF=121
+USER-PROMPT.md CR=0 LF=124
+items/todo-livingroom-dispatch-confirm-optional-wait.md CR=0 LF=281
+runtime/PROCESS_LOG.md CR=840 LF=840
+### (3) affirmative-word grep over added lines
+warning: in the working copy of 'project/repeatable/game-automation/gf2/STATE.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'project/repeatable/game-automation/gf2/USER-PROMPT.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'project/repeatable/game-automation/gf2/items/todo-livingroom-dispatch-confirm-optional-wait.md', LF will be replaced by CRLF the next time Git touches it
+1:+| **10-16 11:xx：依使用者裁示「先做第一個，加診斷存幀」，`GF2.py` 派遣迴圈在第 4 個里程碑（`dx == 355`，對應 25）的確認鍵 `exist` 之後新增 5 行（`hover(Location(960, 560))`→`wheel(WHEEL_DOWN, 3)`→`sleep(1)`�
+20:+- **判讀注意**：(a) 滾輪經 Chrome 遠端桌面是否真的捲動遊戲內對話框，沒有證據；若沒捲動，`_DispatchScroll` 會和 `_DispatchM355` 一樣，那時要另案改用拖曳；(b) steps=3 是估計值，可能捲過頭或不夠�
+(end of grep; hits above)
+### (4) USER-PROMPT quote bytes
+/usr/bin/bash: line 7: /tmp_q.txt: Permission denied
+### (3) hit detail: matched words with context (git diff -U0 + lines)
+1:�� RED、不寫「已修復」「已領�
+20:��!」也不等於領取成功，要看領�
+### (4) USER-PROMPT quotes vs standard strings
+cmp: IDENTICAL (3 lines, 90 bytes)
+--- appended USER-PROMPT block:
+
+---
+
+2026-10-16 — 「25」領取失敗回報
+
+> 25」領取 今天看是失敗的
+> 前幾天的有領去
+
+---
+
+2026-10-16 — 先做第一個，加診斷存幀
+
+> 先做第一個，加診斷存幀
+### (5) STATE rows 14-16 (first 60 chars)
+| **10-07 更正：下列「2 輪皆乾淨」漏看一件事
+| **10-16 11:xx：依使用者裁示「先做第一個，加
+| **10-16 10:xx：`/game-log-review gf2`（第十二次，�
+### (3) 命中分類（手動判讀，輸出因終端編碼顯示亂碼，以下為原文判讀）
+- 命中 1：STATE.md 新列「O3 仍 RED、不寫「已修復」「已領取」」→ 否定／規則敘述，非肯定句。
+- 命中 2：item 新節判讀注意 (d)「出現領取鈕或「!」也不等於領取成功」→ 否定句。
+肯定句數＝0。
+備註：上方 (4) 區段第一次執行時，我誤把輸出導向 `/tmp_q.txt` 而得到 `Permission denied`（無害，沒有寫入任何檔案），已改用 scratchpad 檔案重跑，結果見下方 cmp IDENTICAL。

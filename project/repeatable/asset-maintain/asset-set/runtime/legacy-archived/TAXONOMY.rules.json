@@ -1,0 +1,90 @@
+{
+  "version": "1.0.0",
+  "description": "Machine-readable rules for workflow-backup asset placement. Human-readable source: TAXONOMY.md.",
+  "rules": [
+    {
+      "id": "R1",
+      "description": "skills/_inbox/ and skills/_registry/ are unrestricted admission zones; no format check applies.",
+      "pattern": "skills/_*/**",
+      "action": "allow"
+    },
+    {
+      "id": "R2",
+      "description": "skills/ formal zone requires SKILL.md to exist in the directory.",
+      "pattern": "skills/*/",
+      "requires": "SKILL.md",
+      "action": "enforce"
+    },
+    {
+      "id": "R3",
+      "description": "plans/ entries must be directories, not flat .md files.",
+      "pattern": "plans/*/",
+      "action": "enforce"
+    },
+    {
+      "id": "R6",
+      "description": "project/ holds project records, split into exactly two buckets (merged from three on 2026-09-08: longterm/ folded into repeatable/). one-shot/ entries carry a leading YYYYMMDD- prefix on the directory name; repeatable/ does not.",
+      "pattern": "project/*/",
+      "allowed": ["one-shot", "repeatable"],
+      "action": "enforce"
+    },
+    {
+      "id": "R7",
+      "description": "project/one-shot/ entries must be directories, not flat .md files, at exactly two levels (project/one-shot/<name>/). Every one-shot project directory carries the six-file skeleton; their RESUME.md records the closure instead of a next step once done.",
+      "pattern": "project/one-shot/*/",
+      "requires": [
+        "INDEX.md",
+        "requirements-raw.md",
+        "agent/AGENT.md",
+        "agent/PROJECT.md",
+        "runtime/RESUME.md",
+        "runtime/PROCESS_LOG.md"
+      ],
+      "action": "enforce"
+    },
+    {
+      "id": "R9",
+      "description": "project/repeatable/ is domain/topic nested (project/repeatable/<domain>/<topic>/). The domain layer (project/repeatable/<domain>/, two levels) is a plain grouping container and carries no skeleton requirement — only the topic layer (three levels) does, except project/repeatable/asset-maintain/claude-fail-count/ (see R10). Current domains: game-automation, home-life, finance, asset-maintain (added 2026-09-08), home-assistant (added 2026-09-08; home-devices moved in from home-life, split out from general home-life topics), entertainment (added 2026-09-09; spotify playlist cleanup and free-game deal alerts, two unrelated topics grouped only by theme), web-station (added 2026-10-28; web services on the NAS web share plus their overview: overview, comic, todo-page, commute-weather, free-game; comic and free-game moved in from entertainment, commute-weather moved in from one-shot).",
+      "pattern": "project/repeatable/*/*/",
+      "requires": [
+        "INDEX.md",
+        "requirements-raw.md",
+        "agent/AGENT.md",
+        "agent/PROJECT.md",
+        "runtime/RESUME.md",
+        "runtime/PROCESS_LOG.md"
+      ],
+      "action": "enforce"
+    },
+    {
+      "id": "R10",
+      "description": "project/repeatable/asset-maintain/claude-fail-count/ is a documented exception to R9's six-file skeleton (added 2026-09-08). It is a lightweight, ever-growing Claude Code failure ledger (INDEX.md classification index + categories/*.md dated event records) with no session-continuation need, mirrored (structure only, no case content) from R:\\claude-skills\\02-project\\repeatable\\asset-maintain\\claude-fail-count.",
+      "pattern": "project/repeatable/asset-maintain/claude-fail-count/",
+      "requires": [
+        "INDEX.md",
+        "NOTES.md"
+      ],
+      "action": "enforce"
+    },
+    {
+      "id": "R5",
+      "description": "commands/ stores slash command .md definitions for ~/ .claude/commands/ sync.",
+      "pattern": "commands/*.md",
+      "action": "allow"
+    },
+    {
+      "id": "R4",
+      "description": "Root-level .md regulation files are limited to exactly two: TAXONOMY.md and CONTRACT.md.",
+      "max_root_regulation_files": 2,
+      "allowed": ["TAXONOMY.md", "CONTRACT.md"],
+      "action": "enforce"
+    },
+    {
+      "id": "R8",
+      "description": "project/one-shot/ entries are named YYYYMMDD-<name> while open. On completion (via commands/close-one-shot.md, after CONTRACT.md's three completion rules pass), the directory is renamed to (done)YYYYMMDD-<name>, where YYYYMMDD is the completion-confirmation date (not the creation date). repeatable/ never carries this marker.",
+      "pattern": "project/one-shot/*/",
+      "naming": "^(\\(done\\))?[0-9]{8}-.+$",
+      "action": "enforce"
+    }
+  ]
+}

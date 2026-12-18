@@ -1,0 +1,40 @@
+## (1) pre-A snapshot md5 + diff changed-line count (must be 5)
+a5aaed0f2add7cbed596cbf7a11fd811 *<LEGACY-BACKUP-REPO>/plans/pokecard-friendclick-check-region-scope/evidence/PokeCard.pre-A.py
+5
+## (2) restore test (must be empty): drop the comment line, remove region=region from the 2 sites only, diff vs snapshot
+[restore-diff exit=0]
+## (3) find_all/click_all sites
+810:            common.pic_click("1780562428575.png", method="click_all", region=region)
+843:            "check": lambda: bool(common.pic_click("1780562428575.png", method="find_all", region=region, return_count=True) > 2),
+1121:    if common.pic_click(Pattern("pvp_password_ready_marker.png").similar(0.90), method="find_all", return_count=True) == 2:
+1124:        common.pic_click("1780300945077.png", method="click_all")
+1317:    common.pic_click("1778230771505.png", method="click_all")
+## (3b) pre-A same grep
+809:            common.pic_click("1780562428575.png", method="click_all")
+842:            "check": lambda: bool(common.pic_click("1780562428575.png", method="find_all", return_count=True) > 2),
+1120:    if common.pic_click(Pattern("pvp_password_ready_marker.png").similar(0.90), method="find_all", return_count=True) == 2:
+1123:        common.pic_click("1780300945077.png", method="click_all")
+1316:    common.pic_click("1778230771505.png", method="click_all")
+## (4) syntax
+SYNTAX_OK <DROPBOX-ROOT>/Game/Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard.py
+## (5) def count now vs pre-A
+53
+53
+## (6) 9a context
+        loop_start_time = time.time()  # plans/pokecard-friendclick-cross-account-starvation-root-fix（09-14）：純監控用計時
+        for _ in range(3):
+            # plans/pokecard-friendclick-check-region-scope（2026-10-08）：搜尋限定本帳號視窗
+            common.pic_click("1780562428575.png", method="click_all", region=region)
+            if region.exists(Pattern("1780562135525.png").targetOffset(344,403), 3):
+## (7) comment summary length (method 1: <=15 chars)
+SUMMARY_CHARS 9 : 搜尋限定本帳號視窗
+## diff full
+809c809,810
+<             common.pic_click("1780562428575.png", method="click_all")
+---
+>             # plans/pokecard-friendclick-check-region-scope（2026-10-08）：搜尋限定本帳號視窗
+>             common.pic_click("1780562428575.png", method="click_all", region=region)
+842c843
+<             "check": lambda: bool(common.pic_click("1780562428575.png", method="find_all", return_count=True) > 2),
+---
+>             "check": lambda: bool(common.pic_click("1780562428575.png", method="find_all", region=region, return_count=True) > 2),

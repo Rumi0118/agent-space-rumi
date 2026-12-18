@@ -1,0 +1,4 @@
+﻿PRECHECK has_current_frames=True
+PRECHECK java_threads=9
+PRECHECK setDaemon_ok isDaemon=True
+PRECHECK python=2.7.1 (default:0df7adb1b397, Jun 30 2017, 19:02:43)  [Java HotSpot(TM) Client VM (Oracle Corporation)]

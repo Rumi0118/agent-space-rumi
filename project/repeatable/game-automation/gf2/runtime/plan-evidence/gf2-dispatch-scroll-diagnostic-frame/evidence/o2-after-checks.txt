@@ -1,0 +1,61 @@
+### (1a) diff before vs after
+249a250,254
+>             if dx == 355: # plans/gf2-dispatch-scroll-diagnostic-frame（2026-10-16）：捲動後存證
+>                 hover(Location(960, 560))
+>                 wheel(WHEEL_DOWN, 3)
+>                 sleep(1)
+>                 common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchScroll")
+diff exit=1
+### (1b) hunks
+hunks=12
+@@ -36 +36 @@ semaphore_file = os.path.join(LogPath, "RemoteRun_lock.txt")
+@@ -38 +38 @@ SpecialEnter1_run = True # True, False
+@@ -40,3 +40,3 @@ SpecialEnter2Enable = True
+@@ -44 +44 @@ SpecialRepeatEnter = "1787936073972.png"
+@@ -46 +46 @@ SpecialEnter2_run = True # True, False
+@@ -48,3 +48,3 @@ SpecialEnter2Enable_2 = False
+@@ -233,3 +233,24 @@ def LivingRoom():
+@@ -237,3 +258,2 @@ def LivingRoom():
+@@ -297 +317 @@ def MarketEnter():
+@@ -304 +324,5 @@ def MarketEnterFree(Item):
+@@ -376 +400 @@ def Market():
+@@ -405 +429 @@ def LimitEvent():
+### (1c) content lines identical (strip @@ headers)
+2c2
+< index d96488d..b03f527 100644
+---
+> index d96488d..c433181 100644
+44a45,49
+> +            if dx == 355: # plans/gf2-dispatch-scroll-diagnostic-frame（2026-10-16）：捲動後存證
+> +                hover(Location(960, 560))
+> +                wheel(WHEEL_DOWN, 3)
+> +                sleep(1)
+> +                common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchScroll")
+
+### (2) sed -n 250,254p
+            if dx == 355: # plans/gf2-dispatch-scroll-diagnostic-frame（2026-10-16）：捲動後存證
+                hover(Location(960, 560))
+                wheel(WHEEL_DOWN, 3)
+                sleep(1)
+                common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchScroll")
+### (2) indent
+12 spaces:             if dx == 355: # plans/gf2-dispatch-scroll-diagnostic-frame（2026-10-16）：捲動後存證
+16 spaces:                 hover(Location(960, 560))
+16 spaces:                 wheel(WHEEL_DOWN, 3)
+16 spaces:                 sleep(1)
+16 spaces:                 common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchScroll")
+### (3) counts
+CR=0 LF=785 TAB=0
+a072bfe9566385cab910c3ef1fa7851259f62817934cd94db7819651dcd3f5ac *GF2.sikuli/GF2.py
+### context
+                break
+            common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchM%d" % dx) # plans/gf2-dispatch-click-frame-and-capturepic-path（2026-10-15）：點擊後存證
+            common.pic_click("1764694778770.png", sec=10, method="exist", delay=3)
+            if dx == 355: # plans/gf2-dispatch-scroll-diagnostic-frame（2026-10-16）：捲動後存證
+                hover(Location(960, 560))
+                wheel(WHEEL_DOWN, 3)
+                sleep(1)
+                common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchScroll")
+            GetRewardClick()
+        common.CapturePic(str(time.strftime('%H%M%S'))+"_DispatchClaimed")
+    else:

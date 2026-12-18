@@ -1,0 +1,8 @@
+﻿# O2(k) AGENT P1/P2/P3 snapshot, 2026-10-22 17:58:36 (facts only, not a basis for live run)
+P2/semaphore: Test-Path RemoteRun_lock.txt = False
+P1: java/javaw processes:
+  pid=4336 created=2026/10/19 下午 12:17:58 cmd="C:\Program Files (x86)\Java\jre1.8.0_503\bin\javaw.exe" -jar "<DROPBOX-ROOT>\Game\Sikulix.dota.v1.4\Sikulix-new\SKL\sikulix.jar" 
+  any with '-r ..\PokeCard.sikuli' : 0
+P3: game repo git status for PokeCard.py:
+   M Sikulix.dota.v1.4/Sikulix-new/PokeCard.sikuli/PokeCard.py
+  HEAD: b225041

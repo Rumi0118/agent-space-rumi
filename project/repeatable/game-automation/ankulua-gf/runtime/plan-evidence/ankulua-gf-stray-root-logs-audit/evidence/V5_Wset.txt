@@ -1,0 +1,8 @@
+Wset（本次實際寫入路徑集合，逐次彙整）：
+project/repeatable/game-automation/ankulua-gf/items/todo-stray-root-log-files.md   （第 3 行 Edit；檔尾追加 Edit）
+plans/ankulua-gf-stray-root-logs-audit/ankulua-gf-stray-root-logs-audit.md        （計畫 E1–E5 補強；contract-amend 改日期）
+plans/ankulua-gf-stray-root-logs-audit/evidence/**                                  （本次 evidence 檔）
+
+targets： item todo-stray-root-log-files.md ； plans/ankulua-gf-stray-root-logs-audit/**
+Wset ⊆ targets：是。與 J4 不改清單交集：空（殘留檔、.lua、.py、game repo、STATE.md、runtime/PROCESS_LOG.md、agent/**、wiki、skills/**、CONTRACT.md、TAXONOMY.md 皆未寫入；STATE/PROCESS_LOG stat 前後相同，見 V5_stat_before/after）。
+附註：evidence 暫存腳本放在 session scratchpad（非專案路徑），不屬 Wset。

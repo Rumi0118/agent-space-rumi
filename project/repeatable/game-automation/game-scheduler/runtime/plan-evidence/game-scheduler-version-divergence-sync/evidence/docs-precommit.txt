@@ -1,0 +1,6 @@
+docs commit pre-commit: git diff --cached --name-only
+project/repeatable/game-automation/game-scheduler/runtime/RESUME.md
+--- git diff --cached -- RESUME.md (added-line range check)
+32	0	project/repeatable/game-automation/game-scheduler/runtime/RESUME.md
+hunks: 1
+@@ -105,0 +106,32 @@ v1.3.6 以下中文亂碼（需確認能否從 git 歷史取回原文）。

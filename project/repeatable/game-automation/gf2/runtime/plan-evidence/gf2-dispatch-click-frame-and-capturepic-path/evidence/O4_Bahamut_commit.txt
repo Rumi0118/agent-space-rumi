@@ -1,0 +1,18 @@
+## O4 Bahamut commit  Thu Oct 15 10:39:03     2026
+G1: git diff --cached --name-only (before add), expect empty:
+[]
+warning: in the working copy of 'Sikulix.dota.v1.4/Sikulix-new/Bahamut.sikuli/Bahamut.py', LF will be replaced by CRLF the next time Git touches it
+G2: git diff --cached --name-only after add:
+Sikulix.dota.v1.4/Sikulix-new/Bahamut.sikuli/Bahamut.py
+files=1 hunks=1 added=1 deleted=1
+warning: in the working copy of 'Sikulix.dota.v1.4/Sikulix-new/Bahamut.sikuli/Bahamut.py', LF will be replaced by CRLF the next time Git touches it
+commit exit=0
+27ca60c Bahamut: CapturePic 路徑改 os.path.join（LogPath 與 Detail 之間缺分隔符號，Errno 13）
+d274376 nikke: FinishBattle 100 輪上限分支補診斷截圖 CapturePic（診斷-only，不改流程）
+27ca60c033501a66d743d86c778ed79ca2b6e586 Bahamut: CapturePic 路徑改 os.path.join（LogPath 與 Detail 之間缺分隔符號，Errno 13）
+
+ Sikulix.dota.v1.4/Sikulix-new/Bahamut.sikuli/Bahamut.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+--- status -sb
+## main...origin/main [ahead 4]
+--- push count: none executed

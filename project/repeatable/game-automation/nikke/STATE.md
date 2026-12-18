@@ -290,3 +290,29 @@
 - 12-12 單跑只驗到「已簽」分支；「未簽→點卡片」要看 12-13 第一輪。LIP 入口若改版，`InfinitePassNew` 會每 15 分鐘重開並持續重試、當日排程停在這裡。使用者裁示：「如果真的重複，留遊戲內點出來的那個」、AskUserQuestion「拿掉網頁版，修遊戲內」。
 - 原網頁版（本機 Chrome 開 pass.levelinfinite.com）當初是保險（使用者：「當初因為遊戲點出來的步驟太長常常失敗／所以才做了兩套保險」），12-12 截圖顯示停在登入視窗領不到，已從 `Balalink()` 移除；圖封存在 `\\192.168.14.14\OldData\sikulix-test-archive\Nikke-lip-web-images_20261212`。
 - 保險改做在遊戲內路徑本身：每步確認到位才往下、失敗重試。
+
+## 舊 plans 與 TODO.md 轉入（2026-12-19）
+
+舊備份 repo 的 `plans/` 與 `TODO.md` 依內容性質分到本專案。plan 的完成狀態只認 plan 內的 `status` 記錄：全 GREEN 或帶 `(done)` 才放 `archive/`；有 RED 或沒有 status 記錄的放 `items/`，備註欄寫明。證據檔放 `runtime/plan-evidence/<名稱>/`，圖片與超過 1 MB 的檔案沒有帶入。
+
+| item | 內容 | 備註 |
+|---|---|---|
+| [archive/done-nikke-20261025-evening-stall.md](archive/done-nikke-20261025-evening-stall.md) | 舊 plan：nikke-20261025-evening-stall | 完成（plan 內 outcome 皆 GREEN 或原資料夾帶 (done)） |
+| [items/todo-nikke-20261026-evening-launcher-stall.md](items/todo-nikke-20261026-evening-launcher-stall.md) | 舊 plan：nikke-20261026-evening-launcher-stall | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-nikke-20261026-frontlinebase-mission-stateflow.md](items/todo-nikke-20261026-frontlinebase-mission-stateflow.md) | 舊 plan：nikke-20261026-frontlinebase-mission-stateflow | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-nikke-agent-maintain-method-pointer.md](items/todo-nikke-agent-maintain-method-pointer.md) | 舊 plan：nikke-agent-maintain-method-pointer | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-nikke-backtitle-timeout-capturepic.md](items/todo-nikke-backtitle-timeout-capturepic.md) | 舊 plan：nikke-backtitle-timeout-capturepic | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-nikke-closeremotechrome-loop-cap.md](items/todo-nikke-closeremotechrome-loop-cap.md) | 舊 plan：nikke-closeremotechrome-loop-cap | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-nikke-f6-missionspe-enddate-status.md](items/todo-nikke-f6-missionspe-enddate-status.md) | 舊 plan：nikke-f6-missionspe-enddate-status | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-nikke-finishbattle-cap-capturepic.md](items/todo-nikke-finishbattle-cap-capturepic.md) | 舊 plan：nikke-finishbattle-cap-capturepic | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-nikke-flow-state-candidate-audit.md](items/todo-nikke-flow-state-candidate-audit.md) | 舊 plan：nikke-flow-state-candidate-audit | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-nikke-interceptionboss-daily-lock.md](items/todo-nikke-interceptionboss-daily-lock.md) | 舊 plan：nikke-interceptionboss-daily-lock | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-nikke-log-review-round2-efficiency.md](items/todo-nikke-log-review-round2-efficiency.md) | 舊 plan：nikke-log-review-round2-efficiency | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-nikke-missionspe-comment-typo-f9.md](items/todo-nikke-missionspe-comment-typo-f9.md) | 舊 plan：nikke-missionspe-comment-typo-f9 | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-nikke-sikulix-index-skill-stale-f7.md](items/todo-nikke-sikulix-index-skill-stale-f7.md) | 舊 plan：nikke-sikulix-index-skill-stale-f7 | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-nikke-wiki-line-number-stale-f8.md](items/todo-nikke-wiki-line-number-stale-f8.md) | 舊 plan：nikke-wiki-line-number-stale-f8 | plan 內沒有 status 記錄，完成與否待判定 |
+| [items/todo-oldtodo-127.md](items/todo-oldtodo-127.md) | 舊 TODO.md： 修 Nikke InfinitePass() 呼叫未定義函式crash | 待辦 |
+| [items/todo-oldtodo-131.md](items/todo-oldtodo-131.md) | 舊 TODO.md： 查 Nikke CapturePic 偶發路徑拼接錯誤 | 待辦 |
+| [items/todo-oldtodo-136.md](items/todo-oldtodo-136.md) | 舊 TODO.md： 確認NIKKE前哨基地派遣任務註解狀態 | 待辦 |
+| [archive/done-oldtodo-208.md](archive/done-oldtodo-208.md) | 舊 TODO.md： Nikke: EnterArk() 加頁面狀態確認，避免無條件 BackTitle� | 已完成 |
+| [archive/done-oldtodo-221.md](archive/done-oldtodo-221.md) | 舊 TODO.md： Nikke: MoneyBuyStep 連續 3 次 BackTitle 優化（2026-08-24 commit | 已完成 |

@@ -1,0 +1,17 @@
+# O4 verification 2026-10-11 10:31:46
+(1a) PROJECT.md 索引列含 Contract 且含『未 commit』: 1
+(1b) PROJECT.md 索引區含 Contract 名稱列數: 1
+(2a) item 含 Contract 名稱行數: 1
+(2b) item 完成措辭 grep -cE '已修復|已解決|修復完成|已完成': 0
+(3a) STATE 含 Contract 名稱行數: 1
+(3b) STATE 指向 item 列數: 1
+(4) PROCESS_LOG 標題數: 1
+(5a) USER-PROMPT 原話1: 1
+(5b) USER-PROMPT 原話2: 1
+(6a) checklist 列數: 11
+(6b) checklist 每列欄位數(應皆為 6 個 | 分隔符):      11 6 
+(6c) 群組 3/5/9/10 列:
+| 3 | 精準度優先於延長 timeout | 適用 | 本次不是延長任何 timeout：step2
+| 5 | 多個同時症狀分開記錄，不編成單一因果故事 | 適用 | 本次兩個
+| 9 | Pattern 1「成功後單次確認閘」 | 適用，但本次不是確認閘重試 | 
+| 10 | 觀察——跨帳號長呼叫佔用單執行緒主迴圈 | 適用，評為弱 | �
