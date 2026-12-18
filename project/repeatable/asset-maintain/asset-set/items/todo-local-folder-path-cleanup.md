@@ -66,3 +66,18 @@
 ### 步驟 (a) 完成（2026-12-19）
 
 NAS IP 已換成占位符（29 個檔案、48 處；換完後 email、帳號、主機名、NAS IP 掃描皆為 0），`pokecard` 共 182 個檔案已提交並推上 GitHub（`9afa8116`）。下一步：(b) 移除 26 個專案舊路徑 junction，(c) CLAUDE.md 補規則，兩者仍待使用者同意。
+
+### 步驟 (b) 完成（2026-12-19，使用者原話：「好，做 (b)，移除 26 個舊路徑 junction」）
+
+- 實際共 27 個 junction（26 個專案 + `one-shot`），全部用單純的目錄刪除指令移除（不帶遞迴旗標，只會刪連結本身）；`workflow-backup\project\` 現在只剩空資料夾骨架，沒有任何檔案。
+- agent-space-rumi 的專案檔案移除前後都是 4133 個，真身未受影響。
+
+### 使用者提議：整個 workflow-backup 資料夾直接封存（2026-12-19，原話：「是不是能夠乾脆一點把workflow-backup資料夾整個封存」）
+
+整包封存可行，且是 (d) 的收尾方式；封存前要先處理這些仍在被用的東西（2026-12-19 唯讀盤點）：
+1. `work-script`：`C:\ClaudeCode\work-script` junction 指向它，約 25000 個檔案，`settings.json` 與排程仍引用，必須先搬走並改引用。
+2. `commands\game-shared-change-guard.md`：`~/.claude/commands` 與三個 repo 都找不到，其餘 commands 與 3 個 agents 已有副本。
+3. 沒有新位置的內容：`llm-wiki`（271 檔）、`plans`（1048 檔）、`desktop-tools`（36 檔）、`TAXONOMY`、`CONTRACT`、`TODO.md`。使用者 2026-12-17 說「用不到就不搬」，封存等於放棄；需使用者確認這些真的不要，還是各搬去哪。
+4. `skills\_inbox\game-scheduler` 指向 Dropbox，不在三個 repo 內，確認不要再用。
+
+封存方式：整個資料夾改名為明確的封存名稱，放在不會被誤讀的位置，並在 CLAUDE.md 註明「已封存、不可讀寫」。
